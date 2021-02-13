@@ -1,0 +1,28 @@
+require('./bootstrap');
+
+window.Vue = require('vue');
+
+Vue.component('app-component', require('./components/App.vue').default);
+Vue.component('spinner', require('./components/widgets/Spinner.vue').default);
+Vue.component('v-resultados', require('./components/resultados/Index.vue').default);
+Vue.component('sesgalenplus-sis-filiacion', require('./components/sisGalenPlus/SisFiliacion.vue').default);
+Vue.component('modal-items-examen-plantilla', require('./views/laboratorio/examenPlantillas/ModalItemsPlantilla.vue').default);
+Vue.component('formulario-item-plantilla', require('./views/laboratorio/itemsPlantilla/Formulario.vue').default);
+
+//Plugins
+import vuetify from './plugins/vuetify';
+import store from "./store/index";
+import router from './routes';
+import VueHasErrorLaravel from 'vue-has-error-laravel';
+//support Laravel permission to vuejs
+import LaravelPermissionToVueJS from './plugins/laravel-permission-to-vuejs'
+Vue.use(LaravelPermissionToVueJS)
+
+store.commit('SET_ENV_VUE', process.env.NODE_ENV);
+
+const app = new Vue({
+    el: '#app',
+    vuetify,
+    store,
+    router
+});

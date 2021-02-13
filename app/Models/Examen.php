@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Examen extends Model
+{
+
+    /**
+     * Indica si el modelo tiene marcas de tiempo.
+     *
+     * @var bool
+     */
+
+    public $timestamps = false;
+
+    /**
+     * Tabla asociada con el modelo.
+     *
+     * @var string
+     */
+
+    protected $table = 'Examenes';
+
+    /**
+     * PrimaryKey asociada con la tabla.
+     *
+     * @var string
+     */
+
+    protected $primaryKey = 'IdExamen';
+
+    /**
+     * Nombre de conexion del modelo.
+     *
+     * @var string
+     */
+    protected $connection = 'sqlsrv';
+
+    /**
+     * Atributos que no se ocultaran
+     */
+    protected $hidden = [
+        'pivot',
+    ];
+
+
+     /**
+     * Atributos que son asignables en masa.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'IdExamen',
+        'IdOrdenLaboratorio',
+        'IdAreaLaboratorio',
+        'Descripcion',
+        'Comentarios',
+    ];
+
+
+    /**
+     * Las pruebas que pertenecen a un examen.
+     */
+    public function pruebas()
+    {
+        return $this->hasMany('App\Models\Prueba', 'IdExamen', 'IdExamen')->Ordered();
+    }
+
+    public function areaLaboratorio()
+    {
+        return $this->belongsTo('App\Models\Laboratorio\AreaLaboratorio','IdAreaLaboratorio','IdAreaLaboratorio');
+    }
+    public function empleadoValido()
+    {
+        return $this->belongsTo('App\User','IdEmpleadoValido','IdEmpleado');
+    }
+}

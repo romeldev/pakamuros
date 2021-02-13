@@ -1,0 +1,129 @@
+<?php
+
+namespace App;
+
+use App\Models\Authorization\Rol;
+use App\Models\Authorization\TipoCargo;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
+
+class User extends Authenticatable
+{
+    use Notifiable;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+
+    public $timestamps = false;
+
+    protected $remember_token = 'claveVWeb';
+
+    protected $hidden = ['pivot'];
+
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+
+    protected $table = 'Empleados';
+
+    /**
+     * The primary key associated with the table.
+     *
+     * @var string
+     */
+
+    protected $primaryKey = 'IdEmpleado';
+
+    /**
+     * The connection name for the model.
+     *
+     * @var string
+     */
+    protected $connection = 'sqlsrv_sigh';
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'esActivo' => 'boolean',
+        'Agregar' => 'boolean',
+        'Modificar' => 'boolean',
+        'Eliminar' => 'boolean',
+        'Consultar' => 'boolean',
+    ];
+
+    public static function Validar($idEmpleado)
+    {
+        if (!$idEmpleado) {
+            throw new UserUnauthorizedException();
+        };
+    }
+
+    public function medico(){
+        return $this->hasOne('App\Models\Medico','IdEmpleado','IdEmpleado');
+    }
+
+    /**
+     * The roles that belong to the user.
+     */
+    public function roles()
+    {
+        return $this->belongsToMany(Rol::class, 'UsuariosRoles', 'IdEmpleado', 'IdRol');
+    }
+
+    /**
+     * The cargos that belong to the user.
+     */
+    public function cargos()
+    {
+        return $this->belongsToMany(TipoCargo::class, 'EmpleadosCargos', 'idEmpleado', 'idCargo');
+    }
+
+    public function scopeBarItems($query)
+    {
+        return $query->selectRaw('RolesItems.*,ListBarGrupos.Texto as TextGrupo,ListBarGrupos.Clave as ClaveGrupo,ListBarItems.Texto as TextoItem, ListBarItems.Clave as ClaveItem')
+                     ->join('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
+                     ->join('RolesItems', 'UsuariosRoles.IdRol', '=', 'RolesItems.IdRol')
+                     ->join('ListBarItems', 'RolesItems.IdListItem', '=', 'ListBarItems.IdListItem')
+                     ->join('ListBarGrupos', 'ListBarItems.IdListGrupo', '=', 'ListBarGrupos.IdListGrupo')
+                     ->orderBy('ListBarGrupos.Clave')
+                     ->where('Empleados.IdEmpleado' , '=', $this->IdEmpleado);
+    }
+    public function scopeBarGroups($query)
+    {
+        return $query->selectRaw('ListBarGrupos.IdListGrupo,ListBarGrupos.Texto,ListBarGrupos.Clave')
+                     ->join('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
+                     ->join('RolesItems', 'UsuariosRoles.IdRol', '=', 'RolesItems.IdRol')
+                     ->join('ListBarItems', 'RolesItems.IdListItem', '=', 'ListBarItems.IdListItem')
+                     ->join('ListBarGrupos', 'ListBarItems.IdListGrupo', '=', 'ListBarGrupos.IdListGrupo')
+                     ->groupByRaw('ListBarGrupos.IdListGrupo,ListBarGrupos.Texto,ListBarGrupos.Clave')
+                     ->where('Empleados.IdEmpleado' , '=', $this->IdEmpleado);
+    }
+    public function scopeSpecialPermissions($query)
+    {
+        return $query->selectRaw('Permisos.*')
+                     ->join('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
+                     ->join('RolesPermisos', 'UsuariosRoles.IdRol', '=', 'RolesPermisos.IdRol')
+                     ->join('Permisos', 'RolesPermisos.IdPermiso', '=', 'Permisos.IdPermiso')
+                     ->orderBy('Permisos.Modulo')
+                     ->where('Empleados.IdEmpleado' , '=', $this->IdEmpleado);
+    }
+}
+
+
+class UserUnauthorizedException extends UnauthorizedHttpException
+{
+    public function __construct($code = 0, $message = "", \Throwable $previous = null)
+    {
+        parent::__construct(401, 'No estas autorizado para realizar esta acción', $previous);
+    }
+}

@@ -1,0 +1,30 @@
+import Vue from "vue";
+import VueRouter from "vue-router";
+import { labRoutes } from './laboratorio';
+import { cajaRoutes } from './caja';
+import { sisRoutes } from './sis';
+import { CQRoutes } from './centroQuirurgico';
+import { unauthorizedRoute } from './unauthorized';
+import { oxigenoRoutes } from './oxigeno';
+import { mantenimiento } from './mantenimiento';
+
+Vue.use(VueRouter);
+
+const routes = [
+    labRoutes,
+    cajaRoutes,
+    sisRoutes,
+    CQRoutes,
+    mantenimiento,
+    oxigenoRoutes,
+    //Authorized siempre tiene que ir al final
+    unauthorizedRoute,
+];
+
+const router = new VueRouter({
+    mode: "history",
+    base: process.env.APP_URL,
+    routes
+});
+
+export default router;

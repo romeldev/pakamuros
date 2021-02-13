@@ -1,0 +1,126 @@
+<?php
+
+namespace App\Http\Controllers\Caja;
+
+use App\Http\Controllers\Controller;
+use App\Jobs\NuevoComprobante;
+use App\Models\Facturacion\CajaComprobantePago;
+use App\Models\Facturacion\HGJFacturacionElectronicaControl;
+use App\Models\Facturacion\Paciente;
+use App\Models\Facturacion\Proveedor;
+use Barryvdh\DomPDF\Facade as PDF;
+use Carbon\Carbon;
+use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Mpdf\HTMLParserMode;
+use Mpdf\Mpdf;
+
+class ReporteCajaController extends Controller
+{
+    public function reporte_diario(Request $request)
+    {
+        $cajeros = $this->getCajeros();
+        $fecha = $request->txtFecha;
+        $idCajero = $request->txtIdCajero;
+        $resultados = $this->getResultadosBusquedaReporteDiario($idCajero, $fecha);
+        \Illuminate\Support\Facades\Request::flash();
+        return view('caja.reporte.diario_caja.form_diario_caja', compact('cajeros', 'resultados'));
+    }
+
+    private function getCajeros()
+    {
+        $query = "select IdEmpleado, ApellidoPaterno, ApellidoMaterno, Nombres from SIGH.dbo.Empleados
+                  where IdEmpleado in (select distinct IdCajero from CajaGestion)";
+        $cajeros = DB::connection("sqlsrv_sigh")->select($query);
+        foreach ($cajeros as $cajero) {
+            $cajero->id = $cajero->IdEmpleado;
+            $cajero->value = strtoupper($cajero->ApellidoPaterno . " " . $cajero->ApellidoMaterno . ", " . $cajero->Nombres);
+        }
+        return $cajeros;
+    }
+
+    private function getResultadosBusquedaReporteDiario($idCajero, $fecha)
+    {
+        if ($idCajero == null) {
+            return null;
+        }
+        $resultados = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_GESTION_LISTA_PORFECHA_USUARIO ?, ?", [$idCajero, $fecha]);
+        return $resultados;
+    }
+
+    public function pdf_reporte_diario2($idCajaGestion)
+    {
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO ?", [$idCajaGestion]);
+        $cabecera = array(
+            "IdGestionCaja" => $resultado[0]->IdGestionCaja,
+            "FechaApertura" => $resultado[0]->FechaApertura,
+            "FechaCierre" => $resultado[0]->FechaCierre,
+            "DescripcionCaja" => $resultado[0]->DescripcionCaja,
+            "NombreCajero" => $resultado[0]->NombreCajero,
+        );
+
+        $format_pdf = "ticket";
+        $dimensionPapel = array(0, 0, 221.104, 500);
+        $pdf = PDF::loadView('caja.reporte.diario_caja.pdf_diario_caja', compact('cabecera'));
+        $filename = "Reporte_Pagos";
+        return $pdf->stream($filename . '.pdf');
+    }
+
+    public function pdf_reporte_diario($idCajaGestion)
+    {
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO ?", [$idCajaGestion]);
+        $cabecera = array(
+            "IdGestionCaja" => $resultado[0]->IdGestionCaja,
+            "FechaApertura" => $resultado[0]->FechaApertura,
+            "FechaCierre" => $resultado[0]->FechaCierre,
+            "DescripcionCaja" => $resultado[0]->DescripcionCaja,
+            "NombreCajero" => $resultado[0]->NombreCajero,
+            "Turno" => $resultado[0]->DescripcionTurno,
+        );
+
+        $format_pdf = "ticket";
+        $width = 78;
+        $margin_right = 2;
+        $margin_left = 2;
+
+
+        $pdf = new Mpdf([
+            'mode' => 'utf-8',
+            'format' => [$width, 120],
+            'margin_top' => 0,
+            'margin_right' => $margin_right,
+            'margin_bottom' => 0,
+            'margin_left' => $margin_left
+        ]);
+
+        $path_css = asset('css/style_pdf_print.css');
+        $stylesheet = file_get_contents($path_css);
+        $vista = view('caja.reporte.diario_caja.pdf_diario_caja', compact('cabecera','resultado'));
+        $html = $vista->render();
+        $pdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
+        $pdf->WriteHTML($html, HTMLParserMode::HTML_BODY);
+        $pdf->output('', 'I');
+    }
+
+    public function cajeros()
+    {
+        $cajeros = $this->getCajeros();
+        if (count($cajeros) > 0) {
+            return ['status' => 200, 'message' => 'OK', 'cajeros' => $cajeros];
+        }
+
+        return ['status' => 200, 'message' => 'No se encuentran registros'];
+    }
+
+    public function reportes(Request $request){
+        $fecha = $request->txtFecha;
+        $idCajero = $request->idCajero;
+        $reportes = $this->getResultadosBusquedaReporteDiario($idCajero, $fecha);
+        if (count($reportes) > 0) {
+            return ['status' => 200, 'message' => 'OK', 'reportes' => $reportes];
+        }
+
+        return ['status' => 200, 'message' => 'No se encuentran registros'];
+    }
+}

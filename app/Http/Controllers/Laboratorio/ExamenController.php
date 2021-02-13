@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Controllers\Laboratorio;
+use App\Http\Controllers\Controller;
+use App\Models\Auditoria;
+use App\Models\Examen;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+
+class ExamenController extends Controller
+{
+    public function listarConPruebasPorIdOrdenLaboratorio(Request $request)
+    {
+        $idOrden = $request->IdOrdenLaboratorio;
+        $key = 'OL.ExamenesPorIdOL.'.$idOrden;
+        $examenes =   Cache::remember($key, 180, function () use($idOrden) {
+            $sinAgrupar = Examen::where('IdOrdenLaboratorio', $idOrden)->with(['pruebas','areaLaboratorio','empleadoValido'=> function ($query) {
+                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+            }])->withCount('pruebas')->orderBy('pruebas_count', 'asc')->get();
+            $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
+            return $agrupados;
+        });
+
+        if (!$examenes->isEmpty()) {
+            return ['status' => 200, 'message' => 'OK', 'examenes' => $examenes];
+        } else {
+            return ['status' => 200, 'message' => 'OK', 'examenes' => $examenes];
+        }
+    }
+    public function validarExamen(Examen $examen,Request $request)
+    {
+        try {
+            $examen->IdEmpleadoValido = $request->IdEmpleado;
+            $examen->save();
+            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Validar', $examen->IdExamen);
+        } catch (\Throwable $th) {
+            return ['status' => 500, 'message' => $th->getMessage()];
+        }
+        Cache::forget('OL.ExamenesPorIdOL.' . $examen->IdOrdenLaboratorio);
+        return ['status' => 200, 'message' => 'Validado con exito'];
+    }
+}

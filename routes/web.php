@@ -1,0 +1,75 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+/*
+DB::listen(function($e){
+    echo($e->sql);
+});*/
+
+//Paginas
+Route::get('resultados', 'Resultados\PageController@index');
+Route::get('/', 'HomeController@welcome')->middleware('guest');
+Route::get('cache/clear', 'CacheController@clear');
+
+//Laboratorio
+Route::group(['prefix' => 'laboratorio','namespace' => 'Laboratorio'], function () {
+    Route::get('orden/resultado/exportar/{orden}', 'OrdenLaboratorioController@ExportPDF')->middleware('auth');
+    Route::get('orden/resultado/exportar/{orden}/{area}', 'OrdenLaboratorioController@ExportPDFPorArea')->middleware('auth');
+    Route::get('orden/resultado/revisar/{orden}', 'OrdenLaboratorioController@visualizarResultadosPDF');
+    Route::get('orden/informe', 'OrdenLaboratorioController@ExportExcel')->middleware('auth');
+    Route::get('prueba/{orden}', 'OrdenLaboratorioController@prueba');
+});
+
+// Authentication Routes...
+Route::get('login', 'Auth\LoginController@showLoginForm')->name('login');
+//Route::post('login', 'Auth\LoginController@login');
+Route::post('logout', 'AuthenticateController@logout')->name('logout')->middleware('auth');
+//Ruta para cambiar contraseña
+Route::post('acount/update', 'AuthenticateController@update')->middleware('auth');
+
+// Registration Routes...
+Route::get('register', 'Auth\RegisterController@showRegistrationForm')->name('register');
+Route::post('register', 'Auth\RegisterController@register');
+
+//Personal routes
+Route::post('/login', 'AuthenticateController@login');
+
+Route::get('/home', 'HomeController@index')->name('home');
+
+Route::get('/spa', 'SpaController@index')->name('spa.index');
+Route::get('/spa/{any}', 'SpaController@index')->name('spa')->where('any', '.*');
+
+
+Route::group(['prefix' => 'quirurgico', 'namespace' => 'Quirurgico'], function () {
+    Route::get('prueba', 'PruebaController@prueba');
+});
+
+Route::group(['prefix' => 'comprobantes', 'namespace' => 'Facturacion'], function () {
+    Route::get('anular/{idCajaComprobantePago}', 'IntegracionFacturacionController@voidInvoice');
+    Route::get('summaries-status/{idCajaComprobantePago}', 'IntegracionFacturacionController@SummariesStatus');
+    Route::get('procesar/anulaciones', 'IntegracionFacturacionController@procesarAnulacionComprobantes');
+});
+
+Route::get('items/{idEmpleado}','Laboratorio\AutorizacionController@permisos');
+/*
+Route::get('/test', function ()
+{
+    \App\Models\SisFiliacion::buscarAsegurados(160, 7, 2, '71068282', '');
+});*/
+
+//Facturacion
+include __DIR__ . '/modules/FacturacionRoute.php';
+include __DIR__ . '/modules/MigracionTarifarioRoute.php';
+include __DIR__.'/modules/CajaRoute.php';
+include __DIR__.'/modules/OxigenoRouteWeb.php';

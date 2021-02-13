@@ -1,0 +1,40 @@
+export const labRoutes = {
+    path: "/spa",
+    name: "homeLab",
+    //redirect: "/spa/laboratorio/orden",
+    component: () =>
+        import("../layouts/Dashboard.vue"),
+    children: [
+        {
+            path: "/spa/laboratorio/orden",
+            name: "laboratorio.orden.index",
+            component: require('../views/laboratorio/laboratorio/orden/Index.vue').default,
+        },
+        {
+            path: "/spa/laboratorio/orden/registro",
+            name: "laboratorio.orden.registro",
+            component: require('../views/laboratorio/laboratorio/orden/Formulario.vue').default,
+        },
+        {
+            path: "/spa/laboratorio/resultados/:IdOrdenLaboratorio",
+            name: "laboratorio.orden.resultados",
+            component: require('../views/laboratorio/laboratorio/resultados/FormularioPruebas.vue').default,
+            props: true
+        },
+        {
+            path: "/spa/personal",
+            name: "personal-index",
+            component: require('../views/laboratorio/personal/Index.vue').default,
+        },
+        {
+            path: "/spa/examen-plantillas",
+            name: "examen-plantillas",
+            component: require('../views/laboratorio/examenPlantillas/Index.vue').default,
+        },
+        {
+            path: "/spa/items-plantilla",
+            name: "items-plantilla",
+            component: require('../views/laboratorio/itemsPlantilla/Index.vue').default,
+        },
+    ]
+};

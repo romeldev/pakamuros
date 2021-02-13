@@ -1,0 +1,337 @@
+<template>
+  <div>
+    <v-row v-if="loading" justify="center">
+      <spinner></spinner>
+    </v-row>
+    <v-card v-for="(area, index) in items" :key="index">
+      <v-card-title class="blue-grey lighten-5 justify-center"
+        >ÁREA: {{ index }}
+      </v-card-title>
+      <v-card class="d-flex flex-wrap mt-3" flat tile>
+        <v-row justify="center">
+          <v-card
+            v-for="(examen, index) in area"
+            :key="index"
+            class="mb-4 ml-2"
+            elevation="0"
+            outlined
+            width="46vw"
+          >
+            <v-card-title>{{ examen.Descripcion }} </v-card-title>
+            <v-card-text>
+              <v-simple-table>
+                <template v-slot:default>
+                  <thead>
+                    <tr>
+                      <th class="text-left">Descripción</th>
+                      <th class="text-left">Medida</th>
+                      <th class="text-left">Valor Referencial</th>
+                      <th class="text-left">Resultado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      v-for="(input, index) in examen.pruebas"
+                      :key="index"
+                      :class="checkInput(input)"
+                    >
+                      <td>
+                        <div class="text-wrap" style="width: 6rem; font-size: 0.7rem">
+                          {{ input.Descripcion }}
+                        </div>
+                      </td>
+                      <td>
+                        <div style="font-size: 0.7rem">
+                          {{ input.Medida }}
+                        </div>
+                      </td>
+                      <td>
+                        <div style="font-size: 0.7rem">
+                          {{ getValorReferencial(input) }}
+                        </div>
+                      </td>
+                      <td>
+                        <v-text-field
+                          v-if="input.TipoCampo == 'number'"
+                          type="number"
+                          v-model="input.Resultado"
+                          :rules="[(value) => !!value || 'requerido.']"
+                        ></v-text-field>
+                        <v-text-field
+                          v-if="input.TipoCampo == 'string'"
+                          type="text"
+                          v-model="input.Resultado"
+                          :rules="[(value) => !!value || 'requerido.']"
+                        ></v-text-field>
+
+                        <select
+                          v-if="input.TipoCampo == 'combo'"
+                          class="custom-select"
+                          v-model="input.Resultado"
+                        >
+                          <option selected value="">Seleccione resultado...</option>
+                          <option v-for="(value, index) in input.DatosCombo" :key="index">
+                            {{ value }}
+                          </option>
+                        </select>
+                        <textarea
+                          class="form-control"
+                          rows="6"
+                          v-model="input.Resultado"
+                          v-if="input.TipoCampo == 'text'"
+                          placeholder="Ingrese resultado"
+                          required
+                        ></textarea>
+                      </td>
+                    </tr>
+                  </tbody>
+                </template>
+              </v-simple-table>
+            </v-card-text>
+            <v-card-actions>
+              <textarea
+                class="form-control"
+                rows="4"
+                v-model="examen.Comentarios"
+                placeholder="Comentario"
+              ></textarea>
+            </v-card-actions>
+            <v-card-actions>
+              <v-chip class="ma-2" :color="examen.empleado_valido===null?'error':'indigo darken-3'" outlined label>
+                <v-icon left> {{examen.empleado_valido===null?'mdi-close-octagon-outline':'mdi-book-check-outline'}} </v-icon>
+                {{examen.empleado_valido===null?'Validacion pendiente':`Validado por: ${examen.empleado_valido.ApellidoPaterno} ${examen.empleado_valido.ApellidoMaterno} ${examen.empleado_valido.Nombres} `}}
+              </v-chip>
+              <v-spacer />
+              <v-btn
+                v-if="cargos('Validar resultados (Laboratorio)') && examen.empleado_valido===null"
+                color="primary"
+                outlined
+                :loading="loadingValidar"
+                @click="validar(examen)"
+                class="white--text"
+                title="Verifica que el resultado es correcto"
+                >Validar</v-btn
+              >
+            </v-card-actions>
+          </v-card>
+        </v-row>
+      </v-card>
+    </v-card>
+
+    <v-footer app class="text--accent-3" style="height: 3rem">
+      <v-btn
+        color="error"
+        class="mx-3"
+        @click="$router.push({ name: 'laboratorio.orden.index' })"
+        :disabled="loadingGuardar"
+        :loading="loadingGuardar"
+      >
+      <v-icon left dark color="white"> mdi-arrow-left-bold-box-outline </v-icon>
+        Atras
+      </v-btn>
+      <span class="black--text">{{ Paciente }}</span>
+      <v-spacer></v-spacer>
+      <v-btn
+        color="primary"
+        @click="save"
+        :disabled="loadingGuardar"
+        :loading="loadingGuardar"
+      >
+        Guardar
+      </v-btn>
+    </v-footer>
+  </div>
+</template>
+
+<script>
+export default {
+  props: ["IdOrdenLaboratorio", "Paciente"],
+  data: () => ({
+    items: [],
+    loading: true,
+    loadingValidar: false,
+    loadingGuardar: false,
+  }),
+  watch: {},
+  created() {
+    this.$store.dispatch("is", "LA");
+    this.searchExamenesPorIdOrden();
+  },
+  methods: {
+    searchExamenesPorIdOrden() {
+      this.loading = true;
+      axios
+        .post(`/api/examen/listar-por-id-orden`, {
+          IdOrdenLaboratorio: this.IdOrdenLaboratorio,
+        })
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.items = data.examenes;
+          } else {
+            this.swalMessage(data.message);
+          }
+          this.loading = false;
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+    },
+    save() {
+      this.loadingGuardar = true;
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      axios
+        .post("/api/laboratorio/orden/completar", {
+          examenes: this.items,
+          IdEmpleado: id,
+          IdOrdenLaboratorio: this.IdOrdenLaboratorio,
+        })
+        .then(({ data }) => {
+          if (data.status == "200") {
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+            /*
+            window.history.length > 1
+              ? this.$router.go(-1)
+              : this.$router.push({ name: "laboratorio.orden.index" });*/
+          }
+          this.loadingGuardar = false;
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+          if (error.response.status == 422) {
+            //console.log(errors);
+            this.errors = error.response.data.errors;
+          } else {
+            this.close();
+          }
+          this.loadingGuardar = false;
+          // console.log(error.config);
+        });
+    },
+    validar({IdExamen}) {
+      this.loadingValidar = true;
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      axios
+        .post(`/api/laboratorio/orden/examen/validar/${IdExamen}`, {
+          IdEmpleado: id
+        })
+        .then(({ data }) => {
+          if (data.status == "200") {
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+            this.searchExamenesPorIdOrden();
+          }
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+          if (error.response.status == 422) {
+            //console.log(errors);
+            this.errors = error.response.data.errors;
+          } else {
+            this.close();
+          }
+          // console.log(error.config);
+        }).finally(()=>{
+            this.loadingValidar = false;
+        });
+    },
+    add() {},
+    remove(index) {
+      this.items.splice(index, 1);
+    },
+    getValorReferencial(item) {
+      let tipoValorReferencial = item.TipoValorReferencial;
+      let valorRef;
+      switch (tipoValorReferencial) {
+        case "rango":
+          valorRef = `${item.MinimoValorReferencial} A ${item.MaximoValorReferencial}`;
+          return valorRef;
+          break;
+        case "menorQue":
+          valorRef = `< ${item.MaximoValorReferencial}`;
+          return valorRef;
+          break;
+        case "mayorQue":
+          valorRef = `${item.MinimoValorReferencial} <`;
+          return valorRef;
+          break;
+
+        default:
+          return "";
+
+          break;
+      }
+    },
+    checkInput(item) {
+      let color = "black--text";
+      let tipValRef = item.TipoValorReferencial;
+      let tipCampo = item.TipoCampo;
+      let result = item.Resultado;
+      let min = item.MinimoValorReferencial;
+      let max = item.MaximoValorReferencial;
+      if (result) {
+        if (tipCampo === "number" && result.length > 0) {
+          switch (tipValRef) {
+            case "rango":
+              if (result < min) {
+                color = "indigo--text";
+              }
+              if (result > max) {
+                color = "red--text";
+              }
+              return color;
+              break;
+            case "menorQue":
+              if (result > max) {
+                color = "red--text";
+              }
+              return color;
+              break;
+            case "mayorQue":
+              if (result < min) {
+                color = "red--text";
+              }
+              break;
+
+            default:
+              return "";
+
+              break;
+          }
+        }
+      }
+      return color;
+    },
+    swalMessage(message, title = "Advertencia!", icon = "warning") {
+      Swal.fire({
+        title: title,
+        text: message,
+        icon: icon,
+        confirmButtonText: "Ok",
+      });
+    },
+  },
+};
+</script>
+
+<style></style>

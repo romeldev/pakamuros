@@ -1,0 +1,205 @@
+<?php
+
+namespace App\Http\Controllers\Oxigeno;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\ContenedorRequest;
+use App\Models\Auditoria;
+use App\Models\Oxigeno\Contenedor;
+use App\Models\Oxigeno\Movimiento;
+use App\Models\Oxigeno\Servicio;
+use App\Models\Oxigeno\TipoContenedor;
+use Carbon\Carbon;
+use Dompdf\Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class ContenedorController extends Controller
+{
+    const defaultPageSize = 9;
+
+    public function select(Request $request)
+    {
+        $consulta = $request->consulta;
+        $contenedores = [];
+        switch ($consulta) {
+            case 'S':
+                {
+                    $tipoContenedorPlanta = TipoContenedor::where('produccion', 1)->where('estado', 1)->pluck('id');
+                    $contenedores = Contenedor::with(['tipo_propietario'])
+                        ->where('es_origen', 1)
+                        ->where('estado', 1)
+                        ->where('disponibilidad', '>', 0)
+                        ->whereNotIn('id_tipo_contenedor', $tipoContenedorPlanta)->get();
+                }
+                break;
+            case 'I':
+                {
+                    $tipoContenedorPlanta = TipoContenedor::where('produccion', 1)->where('estado', 1)->pluck('id');
+                    $contenedores = Contenedor::with(['tipo_propietario'])
+                        ->where('estado', 1)
+                        ->where('es_origen',1)
+                        ->where('id_tipo_contenedor', '!=', 5)
+                        ->whereRaw('disponibilidad < capacidad')
+                        ->whereNotIn('id_tipo_contenedor', $tipoContenedorPlanta)->get();
+                }
+                break;
+            case 'IP':
+                {
+                    $tipoContenedorPlanta = TipoContenedor::where('produccion', 1)->where('estado', 1)->pluck('id');
+                    $contenedores = Contenedor::with(['tipo_propietario'])->where('estado', 1)->whereIn('id_tipo_contenedor', $tipoContenedorPlanta)->get();
+                }
+                break;
+            case 'IPR':
+                {
+                    $contenedores = Contenedor::with(['tipo_propietario'])->whereRaw('disponibilidad < capacidad')->where('estado', 1)->whereIn('id_tipo_contenedor', [1,5])->get();
+                }
+                break;
+        }
+        return $contenedores;
+    }
+
+    public function search(Request $request)
+    {
+        $tipoBusqueda = $request->tipo;
+        $paramBusqueda = $request->parametro;
+        $pageSize = $request->pagesize ?? self::defaultPageSize;
+        $resultados = null;
+        $condicional = "";
+
+        switch ($tipoBusqueda) {
+            case 'serie':
+                {
+                    $condicional = "serie like '%$paramBusqueda%'";
+                };
+                break;
+        }
+
+        $resultados = Contenedor::with(['marca', 'tipo_contenedor', 'tipo_propietario'])
+            ->whereRaw($condicional)
+            ->orderBy('id', 'desc')
+            ->paginate($pageSize);
+
+        if (!$resultados->isEmpty()) {
+            return ['status' => 200, 'message' => 'OK', 'respuesta' => $resultados];
+        } else {
+            return ['status' => 200, 'message' => 'No se encontraron registros', 'respuesta' => []];
+        }
+    }
+
+    public function show(Request $request)
+    {
+        try {
+            $contenedor = Contenedor::with('tipo_propietario', 'marca', 'tipo_contenedor')->find($request->id);
+            if ($contenedor) {
+                return ['status' => 200, 'message' => 'OK', 'respuesta' => $contenedor];
+            } else {
+                throw new Exception("No se encontró el registro");
+            }
+        } catch (\Exception $e) {
+            return ['status' => 200, 'message' => $e->getMessage()];
+        }
+    }
+
+    public function store(Request $request)
+    {
+        $request->merge($request->contenedor);
+        switch ((int)$request->id_tipo_contenedor) {
+            case 1:
+            case 2:
+            case 3:
+                $this->validate($request, ContenedorRequest::rulesStoreOtros(), [], ContenedorRequest::attributesContenedor());
+                break;
+            case 4:
+                $this->validate($request, ContenedorRequest::rulesStorePlantaProductora(), [], ContenedorRequest::attributesContenedor());
+                break;
+            default:
+                return ['status' => 500, 'message' => "Seleccione un tipo de contenedor admitido."];
+        }
+
+        try
+        {
+
+            DB::beginTransaction();
+            $requestContenedor = $request->contenedor;
+            $requestContenedor["IdEmpleado"] = $request->IdEmpleado;
+            $requestContenedor["estado"] = 1;
+            $requestContenedor["capacidad"] = $requestContenedor["capacidad"] ?? 0;
+            $requestContenedor["capacidad_produccion"] = $requestContenedor["capacidad_produccion"] ?? 0;
+            $requestContenedor["ubicacion_actual"] = Servicio::find($requestContenedor["id_servicio_actual"])->Nombre;
+            $contenedor = Contenedor::registrar($requestContenedor);
+            Contenedor::registrarStockInicial($contenedor);
+
+            DB::commit();
+            return ['status' => 200, 'message' => 'Registro creado satisfactoriamente'];
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ['status' => 500, 'message' => $e->getMessage()];
+        }
+    }
+
+    public function update(Request $request)
+    {
+        $request->merge($request->contenedor);
+        switch ((int)$request->id_tipo_contenedor)
+        {
+            case 1:
+            case 2:
+            case 3:
+                $this->validate($request, ContenedorRequest::rulesUpdateOtros(), [], ContenedorRequest::attributesContenedor());
+                break;
+            case 4:
+                $this->validate($request, ContenedorRequest::rulesUpdatePlantaProductora(), [], ContenedorRequest::attributesContenedor());
+                break;
+            default:
+                return ['status' => 500, 'message' => "Seleccione un tipo de contenedor admitido."];
+        }
+
+        try
+        {
+            $request->request->remove('id_tipo_contenedor');
+            $request->request->remove('disponibilidad');
+            $request->request->remove('id_servicio_actual');
+            $request->request->remove('id_servicio_origen');
+            $request->request->remove('ubicacion_actual');
+            $request->request->remove('es_origen');
+            $request->request->remove('estado');
+
+
+            DB::beginTransaction();
+            $requestContenedor = $request->toArray();
+            $contenedor = Contenedor::find($requestContenedor["id"]);
+            $contenedor->fill($requestContenedor);
+            $contenedor->save();
+
+            Auditoria::Registrar($request->IdEmpleado, $contenedor->getTable(), 'Actualizar', $contenedor->id);
+
+            DB::commit();
+            return ['status' => 200, 'message' => 'Registro actualizado satisfactoriamente'];
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ['status' => 500, 'message' => $e->getMessage()];
+        }
+    }
+
+    public function baja(Request $request)
+    {
+        try {
+            DB::beginTransaction();
+            $contenedor = Contenedor::find($request->id);
+            $contenedor->fecha_baja = date('Y-m-d');
+            $contenedor->motivo_baja = $request->motivo_baja;
+            $contenedor->usuario_baja = $request->IdEmpleado;
+            $contenedor->estado = 0;
+            $contenedor->save();
+
+            Auditoria::Registrar($request->IdEmpleado, $contenedor->getTable(), "BAJA", $contenedor->id);
+
+            DB::commit();
+            return ['status' => 200, 'message' => 'Baja satisfactoria'];
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ['status' => 500, 'message' => $e->getMessage()];
+        }
+    }
+}

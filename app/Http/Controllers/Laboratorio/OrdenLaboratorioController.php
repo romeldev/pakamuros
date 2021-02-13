@@ -1,0 +1,371 @@
+<?php
+
+namespace App\Http\Controllers\Laboratorio;
+
+use App\Http\Controllers\Controller;
+
+use App\Exports\OrdenesLaboratorioExport;
+use App\Http\Requests\OrdenLaboratorioStoreRequest;
+use App\Models\Auditoria;
+use App\Models\Examen;
+use App\Models\ExamenPlantilla;
+use App\Models\OrdenLaboratorio;
+use App\Models\Prueba;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Barryvdh\DomPDF\Facade as PDF;
+use Exception;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Maatwebsite\Excel\Facades\Excel;
+
+class OrdenLaboratorioController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Request $request)
+    {
+        $pagesize = $request->pagesize;
+        $ordenes = OrdenLaboratorio::orderBy('IdOrdenLaboratorio', 'desc')
+        ->paginate($pagesize);
+        if (!$ordenes->isEmpty()) {
+            return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes];
+        } else {
+            return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes];
+        }
+    }
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(OrdenLaboratorioStoreRequest $request)
+    {
+        try {
+            DB::beginTransaction();
+            $maxIdOrden =  OrdenLaboratorio::max('IdOrdenLaboratorio');
+            $request->merge([
+                'IdOrdenLaboratorio' => (int) $maxIdOrden + 1,
+            ]);
+            //Habilito la inserción de primary key
+            DB::unprepared('SET IDENTITY_INSERT OrdenesLaboratorio ON');
+            $orden = OrdenLaboratorio::create($request->all());
+            //Deshabilito la inserción de primary key
+            DB::unprepared('SET IDENTITY_INSERT OrdenesLaboratorio OFF');
+            foreach ($request->examenes as $key => $value) {
+                $maxIdExam =  Examen::max('IdExamen');
+                //Habilito la inserción de primary key
+                DB::unprepared('SET IDENTITY_INSERT Examenes ON');
+                $examen = Examen::create([
+                    'IdExamen'           => (int) $maxIdExam + 1,
+                    'IdOrdenLaboratorio' => $orden->IdOrdenLaboratorio,
+                    'IdAreaLaboratorio'  => $value['IdAreaLaboratorio'],
+                    'Descripcion'        => $value['Descripcion']
+                ]);
+                //Deshabilito la inserción de primary key
+                DB::unprepared('SET IDENTITY_INSERT Examenes OFF');
+                $plantilla = ExamenPlantilla::find($value['IdExamenPlantilla']);
+                $pruebas = $plantilla->pruebas;
+                //Habilito la inserción de primary key
+                DB::unprepared('SET IDENTITY_INSERT Pruebas ON');
+                foreach ($pruebas as $key => $value) {
+                    $maxIdPrueba =  Prueba::max('IdPrueba');
+                    $prueba = $value->replicate()->fill([
+                        'IdExamen' => $examen->IdExamen
+                    ]);
+                    $prueba->IdPrueba = (int) $maxIdPrueba + 1;
+                    $prueba->IdExamen = $examen->IdExamen;
+                    $prueba->EsPlantilla = false;
+                    $prueba->save();
+                }
+                //Deshabilito la inserción de primary key
+                DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
+            }
+            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Registrar', $orden->IdOrdenLaboratorio);
+            DB::commit();
+        } catch (Exception $th) {
+            DB::rollback();
+            return ['status' => 500, 'message' => $th->getMessage()];
+        }
+        return ['status' => 200, 'message' => 'Creado con exito'];
+    }
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function completarOrden(Request $request)
+    {
+        try {
+            DB::beginTransaction();
+            $estado = 'Completado';
+            foreach ($request->examenes as $key => $area) {
+                foreach ($area as $key => $value) {
+                    $examen = Examen::find($value['IdExamen']);
+                    $examen->Comentarios = $value['Comentarios'];
+                    $examen->save();
+                    $pruebas = $value['pruebas'];
+                    foreach ($pruebas as $key => $prueba) {
+                        DB::table('pruebas')
+                            ->where('IdPrueba', $prueba['IdPrueba'])
+                            ->update(['Resultado' => $prueba['Resultado'], 'Metodo' => $prueba['Metodo']]);
+                    }
+                    if ($examen->IdEmpleadoValido === null) {
+                        $estado = 'Procesando';
+                    }
+                }
+            }
+            DB::table('OrdenesLaboratorio')
+                ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
+                ->update(['Estado' => $estado]);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollback();
+            return ['status' => 500, 'message' => $th];
+        }
+        Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio);
+        Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
+        return ['status' => 200, 'message' => 'Registro completado'];
+    }
+
+    /**
+     * Retorna un pdf con los resultados de examenes de una orden de paciente
+     * @param \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function ExportPDFObsoleto(OrdenLaboratorio $orden)
+    {
+        $orden->load('examenes.pruebas');
+        $pdf = PDF::loadView('pdf.laboratorio.exportarResultado', compact('orden'));
+        $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
+        //Storage::makeDirectory($pdf_path);
+        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
+
+        return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
+        //return $pdf->stream(storage_path('app/' . $pdf_path . '/'. Carbon::now()->format('Y-m-d')."- N° ". $orden->IdOrdenLaboratorio . '.pdf'));
+        //return $pdf->download($orden->ApellidosNombres . ' '.date('d-m-Y', strtotime($orden->FechaCreacion)). '.pdf');
+    }
+    /**
+     * Retorna un pdf con los resultados de examenes de una orden de paciente
+     * @param \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function ExportPDF(OrdenLaboratorio $orden)
+    {
+        /*$orden->load(['examenes' => function ($query)use($area) {
+            return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
+        }]);*/
+        $idOrden = $orden->IdOrdenLaboratorio;
+        $key = 'OL.ExamenesPorIdOL.'.$idOrden;
+        $items =   Cache::remember($key, 180, function () use($idOrden) {
+            $sinAgrupar = Examen::where('IdOrdenLaboratorio', $idOrden)
+            ->with(['pruebas','areaLaboratorio','empleadoValido'=> function ($query) {
+                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');}])
+            ->withCount('pruebas')
+            ->orderBy('pruebas_count', 'desc')->get();
+            $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
+            return $agrupados;
+        });
+
+        $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden','items'));
+        $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
+        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
+
+        return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
+    }
+    /**
+     * Retorna un pdf con los resultados de examenes de una orden de paciente
+     * @param \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function ExportPDFPorArea(OrdenLaboratorio $orden,$area)
+    {
+        /*$orden->load(['examenes' => function ($query)use($area) {
+            return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
+        }]);*/
+        $idOrden = $orden->IdOrdenLaboratorio;
+        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden],['IdAreaLaboratorio',$area]])
+                   ->with(['pruebas','areaLaboratorio','empleadoValido'=> function ($query) {
+                    $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');}])
+                   ->withCount('pruebas')->orderBy('pruebas_count', 'desc')->get();
+        $items = $items->groupBy('areaLaboratorio.Nombre');
+
+        $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden','items'));
+        $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
+        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
+
+        return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
+    }
+    /**
+     * Retorna un pdf con los resultados de examenes de una orden de paciente
+     * @param \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function visualizarResultadosPDF(OrdenLaboratorio $orden)
+    {
+        $orden->load('examenes.pruebas');
+        $user = OrdenLaboratorio::completadoPor($orden->IdOrdenLaboratorio);
+        $pdf = PDF::loadView('pdf.laboratorio.visualizarResultado', compact('orden', 'user'));
+        $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
+        if ($user == null) {
+            return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
+        } else {
+            return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($user->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
+        }
+        //return $pdf->stream(storage_path('app/' . $pdf_path . '/'. Carbon::now()->format('Y-m-d')."- N° ". $orden->IdOrdenLaboratorio . '.pdf'));
+        //return $pdf->download($orden->ApellidosNombres . ' '.date('d-m-Y', strtotime($orden->FechaCreacion)). '.pdf');
+    }
+
+    /**
+     * Retorna una vista de como se imprimira una orden
+     * @param \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\View
+     */
+    public function prueba(OrdenLaboratorio $orden)
+    {
+        $orden->load('examenes.pruebas');
+        return view('pdf.laboratorio.visualizarResultado', compact('orden'));
+    }
+
+    /**
+     * Retorna un excel con los resultados de ordenes
+     * @param \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function ExportEXCEL()
+    {
+        $ordenesLaboratorio = OrdenLaboratorio::select(
+            'IdOrdenLaboratorio',
+            'TipoReferencia',
+            'CodigoReferencia',
+            'Estado',
+            'FechaCreacion',
+            'IdPaciente',
+            'NroHistoriaClinica',
+            'ApellidosNombres'
+        )->get();
+        return Excel::download(new OrdenesLaboratorioExport($ordenesLaboratorio), 'ordenes-list.xlsx');
+    }
+    //Buscar ordenes de laboratorio
+    public function buscar(Request $request)
+    {
+        $paramBusqueda = $request->parametro;
+        $tipoBusqueda = $request->tipo;
+        $pagesize = $request->pagesize;
+        $ordenes = "";
+        $ordenes = OrdenLaboratorio::whereRaw("upper(" . $tipoBusqueda . ") like upper('%' +'" . $paramBusqueda . "' + '%')")
+            ->orderBy('FechaCreacion', 'desc')
+            ->paginate($pagesize);
+        if (!$ordenes->isEmpty()) {
+            return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes];
+        } else {
+            return ['status' => 200, 'message' => 'No se encuentran registros', 'ordenes' => $ordenes];
+        }
+    }
+    public function delete(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $id = $request->IdOrdenLaboratorio;
+            $orden = OrdenLaboratorio::findOrFail($id);
+            foreach ($orden->examenes as $key => $examen) {
+                foreach ($examen->pruebas as $key => $prueba) {
+                    Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Eliminar', $prueba->IdPrueba);
+                    $prueba->delete();
+                }
+                Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examen->IdExamen);
+                $examen->delete();
+            }
+            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id);
+            $orden->delete();
+            DB::commit();
+        } catch (Exception $th) {
+            DB::rollback();
+            return ['status' => 500, 'message' => $th->getMessage()];
+        }
+        Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
+        return ['status' => 200, 'message' => 'OK'];
+    }
+    public function cambiarEstadoImpresion(Request $request)
+    {
+        try {
+            DB::table('OrdenesLaboratorio')
+                ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
+                ->update(['EstadoImpresion' => 'Impreso']);
+        } catch (\Throwable $e) {
+            return Session::flash('error', $e->getMessage());
+        }
+        return ['status' => 200, 'message' => 'OK', 'respuesta' => 'Actualizado'];
+    }
+    public function editarExamenes(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $orden = OrdenLaboratorio::find($request->IdOrdenLaboratorio);
+            $examenes = $orden->examenes;
+            $examenesReg = $examenes->pluck('Descripcion');
+            $examenesRegArray = $examenesReg->toArray();
+            $examenesNew = $request->examenes;
+            foreach ($examenesNew as $key => $value) {
+                //Se esta agregando un nuevo examen a la orden
+                if (!in_array($value['Descripcion'], $examenesRegArray)) {
+                    $maxIdExam =  Examen::max('IdExamen');
+                    //Habilito la inserción de primary key
+                    DB::unprepared('SET IDENTITY_INSERT Examenes ON');
+                    $examen = Examen::create([
+                        'IdExamen'           => (int) $maxIdExam + 1,
+                        'IdOrdenLaboratorio' => $orden->IdOrdenLaboratorio,
+                        'IdAreaLaboratorio'  => $value['IdAreaLaboratorio'],
+                        'Descripcion'        => $value['Descripcion']
+                    ]);
+                    //Deshabilito la inserción de primary key
+                    DB::unprepared('SET IDENTITY_INSERT Examenes OFF');
+                    $plantilla = ExamenPlantilla::find($value['IdExamenPlantilla']);
+                    $pruebas = $plantilla->pruebas;
+                    //Habilito la inserción de primary key
+                    DB::unprepared('SET IDENTITY_INSERT Pruebas ON');
+                    foreach ($pruebas as $key => $value) {
+                        $maxIdPrueba =  Prueba::max('IdPrueba');
+                        $prueba = $value->replicate()->fill([
+                            'IdExamen' => $examen->IdExamen
+                        ]);
+                        $prueba->IdPrueba = (int) $maxIdPrueba + 1;
+                        $prueba->IdExamen = $examen->IdExamen;
+                        $prueba->EsPlantilla = false;
+                        $prueba->save();
+                    }
+                    //Deshabilito la inserción de primary key
+                    DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
+                };
+            }
+            $examenesNewArray = [];
+            foreach ($examenesNew as $key => $examenNew) {
+                array_push($examenesNewArray, $examenNew['Descripcion']);
+            }
+            foreach ($examenes as $key => $examenReg) {
+                $examenRedDes = $examenReg['Descripcion'];
+                if (!in_array($examenRedDes, $examenesNewArray)) {
+                    foreach ($examenReg->pruebas as $key => $prueba) {
+                        Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Eliminar', $prueba->IdPrueba);
+                        $prueba->delete();
+                    }
+                    Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen);
+                    $examenReg->delete();
+                }
+            }
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollback();
+            return ['status' => 200, 'message' => $th->getMessage()];
+        }
+        Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Editar', $orden->IdOrdenLaboratorio);
+        Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
+        return ['status' => 200, 'message' => 'Items sincronizados'];
+    }
+}

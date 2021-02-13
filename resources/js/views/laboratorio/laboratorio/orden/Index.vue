@@ -1,0 +1,525 @@
+<template>
+  <v-card>
+    <v-card-title>
+      <v-row>
+        <v-col cols="9" class="py-0">
+          <div class="input-group">
+            <span
+              class="input-group-text"
+              id="inputGroup-sizing-default"
+              style="width: 220px !important"
+              >Tipo Busqueda de paciente:</span
+            >
+            <div style="width: 200px !important">
+              <v-select
+                dense
+                solo
+                hide-details
+                single-line
+                class="form-control"
+                label="Tip. Busq. Paciente"
+                v-model="tipBusSelecOrd"
+                :items="tiposBusquedasOrd"
+                item-value="id"
+                item-text="value"
+                persistent-hint
+              ></v-select>
+            </div>
+            <v-text-field
+              class="form-control my-0 py-0"
+              style="width: 200px !important"
+              v-model="searchValue"
+              label="Parametro busqueda de paciente"
+              single-line
+              hide-details
+              v-on:keyup.enter="searchOrdenes"
+            ></v-text-field>
+            <v-btn
+              depressed
+              class="btn btn-outline-secondary"
+              color="primary"
+              :loading="loading"
+              @click="searchOrdenes"
+            >
+              Buscar
+            </v-btn>
+          </div>
+        </v-col>
+        <v-col cols="3" class="py-0 d-flex justify-space-between" align-self="end">
+          <v-btn
+            depressed
+            class="btn btn-outline-secondary mb-2"
+            color="secundary"
+            :loading="loading"
+            @click="limpiar()"
+          >
+            Limpiar
+          </v-btn>
+          <v-btn
+            color="green darken-1"
+            dark
+            class="mb-2"
+            @click="$router.push({ name: 'laboratorio.orden.registro' })"
+          >
+            Registrar
+          </v-btn>
+        </v-col>
+      </v-row>
+    </v-card-title>
+    <v-card-text class="pb-0">
+      <v-data-table
+        :headers="headers"
+        :items="items"
+        :loading="loading"
+        loading-text="Consultando Ordenes de laboratorio..."
+        class="elevation-1"
+        disable-pagination
+        :item-class="isEmergencia"
+        :hide-default-footer="true"
+      >
+        <template v-slot:item.Estado="{ item }">
+          <!-- <v-chip class="ma-2" color="amber" small dark text-color="black">Proceso</v-chip>-->
+          <v-chip
+            class="ma-2 py-0 my-0"
+            :color="getColor(item)"
+            label
+            x-small
+            dark
+            text-color="white"
+          >
+            {{ item.Estado }}
+          </v-chip>
+          <v-chip
+            class="ma-2 py-0 my-0"
+            :color="getColorImpresion(item)"
+            label
+            outlined
+            x-small
+            dark
+            :text-color="getColorImpresion(item)"
+          >
+            {{ item.EstadoImpresion }}
+          </v-chip>
+        </template>
+        <template v-slot:item.Sexo="{ item }">
+          <ul>
+            <li>
+              <span>{{ item.Sexo }}</span>
+            </li>
+            <li>
+              <span>{{ item.Edad }}</span>
+            </li>
+          </ul>
+        </template>
+        <template v-slot:item.DescripcionServicio="{ item }">
+         <v-icon v-if="isEmergencia(item)" color="error" left dark title="Emergencia"> mdi-alert-decagram-outline </v-icon>
+          {{item.DescripcionServicio}}
+        </template>
+        <template v-slot:item.areas="{ item }">
+          <div v-for="(area, i) in depurarAreas(item.areas)" :key="i" class="py-0 my-0">
+            <span style="font-size: 0.6rem" class="py-0 my-0">{{ area.Nombre }}</span>
+          </div>
+        </template>
+        <template v-slot:item.actions="{ item }">
+          <v-menu bottom offset-y>
+            <template v-slot:activator="{ on, attrs }">
+              <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary">
+                Acciones disponibles
+                <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon></v-btn
+              >
+            </template>
+            <v-list>
+              <v-list-item
+                @click="
+                  $router.push({
+                    name: 'laboratorio.orden.resultados',
+                    params: {
+                      IdOrdenLaboratorio: item.IdOrdenLaboratorio,
+                      Paciente: item.ApellidosNombres,
+                    },
+                  })
+                "
+              >
+                <v-list-item-title class="blue-grey--text">
+                  <v-icon color="blue-grey" left dark> mdi-beaker-plus-outline </v-icon>
+                  Ingresar Resultados</v-list-item-title
+                >
+              </v-list-item>
+              <v-list-item @click="downloadInformePaciente(item)">
+                <v-list-item-title class="green--text">
+                  <v-icon color="green" left dark> mdi-file-pdf </v-icon>
+                  Reporte completo</v-list-item-title
+                >
+              </v-list-item>
+              <v-list-item @click="displayReportByArea(item)">
+                <v-list-item-title class="teal--text">
+                  <v-icon color="teal" left dark> mdi-file-pdf </v-icon>
+                  Reporte por area</v-list-item-title
+                >
+              </v-list-item>
+              <v-list-item @click="editarExamenes(item)">
+                <v-list-item-title class="blue--text">
+                  <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
+                  Editar examenes</v-list-item-title
+                >
+              </v-list-item>
+              <v-list-item
+                v-if="item.EstadoImpresion === 'No Impreso'"
+                @click="cambiarEstadoImpresion(item)"
+              >
+                <v-list-item-title class="black--text">
+                  <v-icon color="black" left dark> mdi-printer-check </v-icon>
+                  Marcar como Impreso</v-list-item-title
+                >
+              </v-list-item>
+              <v-list-item @click="eliminar(item)" color="red">
+                <v-list-item-title class="red--text">
+                  <v-icon color="red" left dark>mdi-trash-can-outline</v-icon>
+                  Eliminar</v-list-item-title
+                >
+              </v-list-item>
+            </v-list>
+          </v-menu>
+        </template>
+        <template slot="no-data">
+          <v-btn @click="loadItems()" color="primary">Volver a cargar</v-btn>
+        </template> </v-data-table
+      ><v-row>
+        <v-col cols="4" sm="3">
+          <v-select
+            v-model="pageSize"
+            :items="pageSizes"
+            label="Items per Page"
+            @change="handlePageSizeChange"
+          ></v-select>
+        </v-col>
+        <v-col cols="12" sm="9">
+          <v-pagination
+            v-model="page"
+            :length="totalPages"
+            total-visible="7"
+            next-icon="mdi-menu-right"
+            prev-icon="mdi-menu-left"
+            @input="handlePageChange"
+          ></v-pagination>
+        </v-col>
+      </v-row>
+    </v-card-text>
+    <v-card-actions> </v-card-actions>
+    <modal-editar-examenes
+      :return.sync="realizoCambios"
+      :searchParam="searchParam"
+      :showModal.sync="showModalEditarExamenes"
+    />
+    <dialog-tipo-reporte
+      :parametro="idOrdenSelected"
+      :lista="areas"
+      :showDialog.sync="reportByArea"
+    />
+  </v-card>
+</template>
+
+<script>
+import ModalEditarExamenes from "./ModalEditarExamenes.vue";
+import DialogTipoReporte from "./DialogTipoReporte.vue";
+export default {
+  components: {
+    ModalEditarExamenes,
+    DialogTipoReporte,
+  },
+  data: () => ({
+    searchValue: "",
+    showModalEditarExamenes: false,
+    realizoCambios: false,
+    reportByArea: false,
+    areas: [],
+    searchParam: null,
+    idOrdenSelected: null,
+    page: 1,
+    totalPages: 0,
+    loading: false,
+    pageSize: 9,
+    pageSizes: [3, 6, 9],
+    items: [],
+    diagnosticSelected: "",
+    headers: [],
+    tiposBusquedasOrd: [
+      { id: "ApellidosNombres", value: "Apell. y Nomb." },
+      { id: "NroHistoriaClinica", value: "N° Historia Clinica" },
+      { id: "NroDocumento", value: "Doc. Identidad" },
+    ],
+    tipBusSelecOrd: "ApellidosNombres",
+  }),
+  watch: {
+    realizoCambios(val) {
+      if (val === true) {
+        this.loadItems();
+      }
+    },
+  },
+  created() {
+    this.$store.dispatch("is", "LA");
+  },
+  mounted() {
+    this.headers = [
+      //{ text: "Tip. Referen.", value: "TipoReferencia" },
+      //{ text: "Cod. Referen.", value: "CodigoReferencia" },
+      { text: "Estados", value: "Estado", width: "5rem" },
+      { text: "N° Doc.", value: "NroDocumento" },
+      { text: "Apell. y Nomb.", value: "ApellidosNombres" },
+      { text: "Sexo/Edad", value: "Sexo" },
+      { text: "Servicio", value: "DescripcionServicio" },
+      { text: "Areas", value: "areas" },
+      //{ text: "Medic. Tratan.", value: "DescripcionMedicoTratante" },
+      { text: "Fecha", value: "FechaCreacion" },
+      { text: "Acciones", value: "actions", sortable: false },
+    ];
+    this.loadItems();
+  },
+  methods: {
+    initialForm() {
+      this.page = 1;
+      this.totalPages = 0;
+      this.items = [];
+    },
+    handlePageChange(value) {
+      this.page = value;
+      if (this.procedenciaId === null) {
+        this.loadItems();
+      } else {
+        this.searchOrdenes();
+      }
+    },
+    handlePageSizeChange(size) {
+      this.pageSize = size;
+      this.page = 1;
+      if (this.procedenciaId === null) {
+        this.loadItems();
+      } else {
+        this.searchOrdenes();
+      }
+    },
+    swalMessage(message, title = "Advertencia!", icon = "warning") {
+      Swal.fire({
+        title: title,
+        text: message,
+        icon: icon,
+        confirmButtonText: "Ok",
+      });
+    },
+    isEmergencia({ tipo_servicio }) {
+      if (tipo_servicio != null) {
+        switch (tipo_servicio.IdTipoServicio) {
+          case 2:
+            return true;
+            break;
+          case 4:
+            return true;
+            break;
+          default:
+            return false;
+            break;
+        }
+      }else{
+          return false;
+      }
+    },
+    getColor({ Estado }) {
+      switch (Estado) {
+        case "Ingresado":
+          return "blue";
+          break;
+        case "Procesando":
+          return "amber";
+          break;
+        case "Completado":
+          return "green accent-3";
+          break;
+        default:
+          return "amber";
+          break;
+      }
+    },
+    getColorImpresion({ EstadoImpresion }) {
+      switch (EstadoImpresion) {
+        case "Impreso":
+          return "black";
+          break;
+        case "No Impreso":
+          return "red";
+          break;
+        default:
+          return "red";
+          break;
+      }
+    },
+    loadItems() {
+      this.items = [];
+      this.loading = true;
+      const crsfToken = document
+        .querySelector('meta[name="csrf-token"]')
+        .getAttribute("content");
+      window.axios.defaults.headers.common["X-CSRF-TOKEN"] = crsfToken;
+      axios
+        .post(`/api/laboratorio/orden`, {
+          page: this.page,
+          pagesize: this.pageSize,
+        })
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.items = data.ordenes.data;
+            this.totalPages = data.ordenes.last_page;
+          } else {
+            this.swalMessage(data.message);
+          }
+          this.loading = false;
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+    },
+    searchOrdenes() {
+      this.loading = true;
+      axios
+        .post(`/api/laboratorio/orden/buscar`, {
+          tipo: this.tipBusSelecOrd,
+          parametro: this.searchValue,
+          page: this.page,
+          pagesize: this.pageSize,
+        })
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.items = data.ordenes.data;
+            this.totalPages = data.ordenes.last_page;
+          } else {
+            this.swalMessage(data.message);
+          }
+          this.loading = false;
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+    },
+    eliminar({ IdOrdenLaboratorio }) {
+      Swal.fire({
+        title: "Estas seguro?",
+        text: "Esta acción no se podra revertir!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Si, borrar!",
+        cancelButtonText: "Cancelar",
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.loading = true;
+          //Empleado
+          let id = this.$store.getters.GET_USER_ID;
+          axios
+            .post(`/api/laboratorio/orden/eliminar`, {
+              IdOrdenLaboratorio: IdOrdenLaboratorio,
+              IdEmpleado: id,
+            })
+            .then(({ data }) => {
+              if (data.message == "OK") {
+                this.loadItems();
+              } else {
+                this.swalMessage(data.message);
+              }
+            })
+            .catch((error) => {
+              if (error.response) {
+                if (error.response.status === 401) {
+                }
+              } else if (error.request) {
+                // console.log(error.request);
+              } else {
+                // console.log("Error", error.message);
+              }
+              // console.log(error.config);
+            })
+            .finally(() => {
+              this.loading = false;
+            });
+        }
+      });
+    },
+    cambiarEstadoImpresion({ IdOrdenLaboratorio }) {
+      this.loading = true;
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      axios
+        .post(`/api/laboratorio/orden/estado/impreso`, {
+          IdOrdenLaboratorio: IdOrdenLaboratorio,
+          IdEmpleado: id,
+        })
+        .then(({ data }) => {
+          console.log(data);
+          if (data.message == "OK") {
+            this.loadItems();
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    limpiar() {
+      this.searchValue = "";
+    },
+    editarExamenes({ IdOrdenLaboratorio }) {
+      this.searchParam = IdOrdenLaboratorio;
+      this.showModalEditarExamenes = true;
+      this.realizoCambios = false;
+    },
+    downloadInformePaciente(item) {
+      window.open(
+        `/laboratorio/orden/resultado/exportar/${item.IdOrdenLaboratorio}`,
+        "_blank"
+      );
+      if (item.Estado === "Completado") {
+        this.cambiarEstadoImpresion(item);
+      }
+    },
+    displayReportByArea({ areas, IdOrdenLaboratorio }) {
+      this.areas = this.depurarAreas(areas);
+      this.idOrdenSelected = IdOrdenLaboratorio;
+      this.reportByArea = true;
+    },
+    depurarAreas(areas) {
+      let set = new Set(areas.map(JSON.stringify));
+      return Array.from(set).map(JSON.parse);
+    },
+  },
+};
+</script>
+
+<style></style>
