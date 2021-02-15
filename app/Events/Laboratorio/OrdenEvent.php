@@ -26,9 +26,13 @@ class OrdenEvent implements ShouldBroadcastNow
      *
      * @return void
      */
-    public function __construct( Int $orden_id,String $action,$user_id = null,$display_message = true, $message = null)
+    public function __construct( Int $orden_id,String $action,Int $user_id,$display_message = true, $message = null)
     {
-        $temp_orden = OrdenLaboratorio::find($orden_id);
+        if ($action === 'Eliminar') {
+            $temp_orden = $message;
+        }else{
+            $temp_orden = OrdenLaboratorio::find($orden_id);
+        }
         $temp_user = User::find($user_id);
         $temp_mssg = "";
         switch ($action) {
@@ -42,7 +46,7 @@ class OrdenEvent implements ShouldBroadcastNow
                 $temp_mssg = "Elimino una orden";
                 break;
             case 'ActualizoImpresion':
-                $temp_mssg = "";
+                $temp_mssg = "Actualizo el estado de impresion de una orden";
                 break;
             case 'EditarExamenes':
                 $temp_mssg = "Edito los examenes de una orden";

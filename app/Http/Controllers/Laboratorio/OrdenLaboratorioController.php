@@ -295,7 +295,7 @@ class OrdenLaboratorioController extends Controller
             return ['status' => 500, 'message' => $th->getMessage()];
         }
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
-        event(new OrdenEvent((int)$orden->IdOrdenLaboratorio,"Eliminar",$request->IdEmpleado));
+        event(new OrdenEvent((int)$orden->IdOrdenLaboratorio,"Eliminar",$request->IdEmpleado,true,$orden));
         return ['status' => 200, 'message' => 'OK'];
     }
     public function cambiarEstadoImpresion(Request $request)
@@ -307,7 +307,7 @@ class OrdenLaboratorioController extends Controller
         } catch (\Throwable $e) {
             return Session::flash('error', $e->getMessage());
         }
-        event(new OrdenEvent((int)$request->IdOrdenLaboratorio,"ActualizoImpresion",null,null));
+        event(new OrdenEvent((int)$request->IdOrdenLaboratorio,"ActualizoImpresion",$request->IdEmpleado,null));
         return ['status' => 200, 'message' => 'OK', 'respuesta' => 'Actualizado'];
     }
     public function editarExamenes(Request $request)

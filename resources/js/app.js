@@ -13,7 +13,6 @@ Vue.component('formulario-item-plantilla', require('./views/laboratorio/itemsPla
 import vuetify from './plugins/vuetify';
 import store from "./store/index";
 import router from './routes';
-import VueHasErrorLaravel from 'vue-has-error-laravel';
 //support Laravel permission to vuejs
 import LaravelPermissionToVueJS from './plugins/laravel-permission-to-vuejs'
 Vue.use(LaravelPermissionToVueJS)

@@ -289,7 +289,6 @@ export default {
       { text: "Acciones", value: "actions", sortable: false },
     ];
     Echo.private("laboratorio").listen(".ordenEvents", (e) => {
-      console.log(e);
       if (this.searchValue.length < 5) {
         this.echoAction(e);
       }
@@ -492,7 +491,6 @@ export default {
           IdEmpleado: id,
         })
         .then(({ data }) => {
-          console.log(data);
           if (data.message == "OK") {
             this.loadItems();
           } else {
@@ -541,19 +539,22 @@ export default {
       let set = new Set(areas.map(JSON.stringify));
       return Array.from(set).map(JSON.parse);
     },
-    echoAction({ action, orden }) {
-      console.log(action);
-      let _items = [];
+    echoAction({ action, orden, message }) {
       let foundIndex = null;
+      Toast.fire({
+              icon: "info",
+              title: message,
+            });
+      //Toastr.info(message)
       switch (action) {
         case "Registrar":
           this.ordenes.unshift(orden);
           break;
         case "Resultado":
-            this.ordenUpdate(orden);
+          this.ordenUpdate(orden);
           break;
         case "ActualizoImpresion":
-            this.ordenUpdate(orden);
+          this.ordenUpdate(orden);
           break;
         case "Eliminar":
           foundIndex = this.ordenes.findIndex(
@@ -568,21 +569,23 @@ export default {
           break;
       }
     },
-    ordenUpdate(orden){
-        foundIndex = this.ordenes.findIndex(
-            (x) => x.IdOrdenLaboratorio === orden.IdOrdenLaboratorio
-          );
-          if (foundIndex >= 0) {
-            this.ordenes.forEach((element) => {
-              if (element.IdOrdenLaboratorio === orden.IdOrdenLaboratorio) {
-                _items.push(orden);
-              } else {
-                _items.push(element);
-              }
-            });
-            this.ordenes = _items;
+    ordenUpdate(orden) {
+      let foundIndex = null;
+      let _items = [];
+      foundIndex = this.ordenes.findIndex(
+        (x) => x.IdOrdenLaboratorio === orden.IdOrdenLaboratorio
+      );
+      if (foundIndex >= 0) {
+        this.ordenes.forEach((element) => {
+          if (element.IdOrdenLaboratorio === orden.IdOrdenLaboratorio) {
+            _items.push(orden);
+          } else {
+            _items.push(element);
           }
-    }
+        });
+        this.ordenes = _items;
+      }
+    },
   },
 };
 </script>

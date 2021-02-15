@@ -25,8 +25,7 @@ Route::get('resultados', 'Resultados\PageController@index');
 Route::get('/', 'HomeController@welcome')->middleware('guest');
 Route::get('cache/clear', 'CacheController@clear');
 Route::get('test/websockets', function(){
-    $orden = OrdenLaboratorio::find(18);
-    event(new NewOrdenEvent($orden,"Registrar"));
+    event(new OrdenEvent(18,"Eliminar",738,null));
 });
 
 //Laboratorio

@@ -12,11 +12,12 @@ try {
     window.Swal = require('sweetalert2');
     window.Moment = require('moment');
     window.Moment.locale('es');
+    window.Toastr = require('toastr');
     window.Toast = Swal.mixin({
         toast: true,
         position: 'top-end',
         showConfirmButton: false,
-        timer: 3000,
+        timer: 6000,
         timerProgressBar: true,
         didOpen: (toast) => {
             toast.addEventListener('mouseenter', Swal.stopTimer)
@@ -52,10 +53,11 @@ window.Echo = new Echo({
     cluster: process.env.MIX_PUSHER_APP_CLUSTER,
     wsHost: window.location.hostname,
     wsPort: 6001,
-    wssPort: 6001,
+    //wssPort: 6001,
     disableStats: true,
     encrypted: false,
-    enabledTransports: ['ws','wss'],
+    //enabledTransports: ['ws','wss'],
+    enabledTransports: ['ws'],
 });
 //prueba
 window.Echo.private("laboratorio").listen(".ordenEvents", (e) => {
