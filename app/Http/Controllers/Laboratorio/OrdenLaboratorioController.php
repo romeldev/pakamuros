@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Laboratorio;
 
+use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Controller;
 
 use App\Exports\OrdenesLaboratorioExport;
@@ -92,6 +93,9 @@ class OrdenLaboratorioController extends Controller
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
+        $orden->EstadoImpresion = 'No Impreso';
+        $orden->save();
+        event(new OrdenEvent($orden->IdOrdenLaboratorio,"Registrar",$request->IdEmpleado));
         return ['status' => 200, 'message' => 'Creado con exito'];
     }
     /**
@@ -131,6 +135,7 @@ class OrdenLaboratorioController extends Controller
         }
         Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio);
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
+        event(new OrdenEvent((int)$request->IdOrdenLaboratorio,"Resultado",$request->IdEmpleado));
         return ['status' => 200, 'message' => 'Registro completado'];
     }
 
@@ -290,6 +295,7 @@ class OrdenLaboratorioController extends Controller
             return ['status' => 500, 'message' => $th->getMessage()];
         }
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
+        event(new OrdenEvent((int)$orden->IdOrdenLaboratorio,"Eliminar",$request->IdEmpleado));
         return ['status' => 200, 'message' => 'OK'];
     }
     public function cambiarEstadoImpresion(Request $request)
@@ -301,6 +307,7 @@ class OrdenLaboratorioController extends Controller
         } catch (\Throwable $e) {
             return Session::flash('error', $e->getMessage());
         }
+        event(new OrdenEvent((int)$request->IdOrdenLaboratorio,"ActualizoImpresion",null,null));
         return ['status' => 200, 'message' => 'OK', 'respuesta' => 'Actualizado'];
     }
     public function editarExamenes(Request $request)
@@ -364,8 +371,9 @@ class OrdenLaboratorioController extends Controller
             DB::rollback();
             return ['status' => 200, 'message' => $th->getMessage()];
         }
-        Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Editar', $orden->IdOrdenLaboratorio);
+        Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'EditarExamenes', $orden->IdOrdenLaboratorio);
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
+        event(new OrdenEvent((int)$request->IdOrdenLaboratorio,"EditarExamenes",$request->IdEmpleado));
         return ['status' => 200, 'message' => 'Items sincronizados'];
     }
 }

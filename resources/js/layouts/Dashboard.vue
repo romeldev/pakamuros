@@ -89,44 +89,49 @@
     </v-app-bar>
     <v-main>
       <div class="mx-2">
-        <router-view />
+        <transition mode="out-in">
+          <router-view />
+        </transition>
       </div>
     </v-main>
     <v-navigation-drawer v-model="rightDrawer" :right="right" temporary fixed>
       <v-list>
-          <v-list-item-group>
-        <v-list-item @click.native="right = !right">
-          <v-list-item-action>
-            <v-icon light>mdi-repeat</v-icon>
-          </v-list-item-action>
-          <v-list-item-title>Switch drawer (click me)</v-list-item-title>
-        </v-list-item>
-        <v-list-item @click.native="displayPassForm">
-          <v-list-item-action>
-            <v-icon light>mdi-shield-lock-outline</v-icon>
-          </v-list-item-action>
-          <v-list-item-title>Cambiar contraseña</v-list-item-title>
-        </v-list-item>
-        <v-list-item @click.native="logout">
-          <v-list-item-action>
-            <v-icon light>mdi-power-standby</v-icon>
-          </v-list-item-action>
-          <v-list-item-title>Cerrar sesión</v-list-item-title>
-        </v-list-item>
-      </v-list-item-group>
+        <v-list-item-group>
+          <v-list-item @click.native="right = !right">
+            <v-list-item-action>
+              <v-icon light>mdi-repeat</v-icon>
+            </v-list-item-action>
+            <v-list-item-title>Switch drawer (click me)</v-list-item-title>
+          </v-list-item>
+          <v-list-item @click.native="displayPassForm">
+            <v-list-item-action>
+              <v-icon light>mdi-shield-lock-outline</v-icon>
+            </v-list-item-action>
+            <v-list-item-title>Cambiar contraseña</v-list-item-title>
+          </v-list-item>
+          <v-list-item @click.native="logout">
+            <v-list-item-action>
+              <v-icon light>mdi-power-standby</v-icon>
+            </v-list-item-action>
+            <v-list-item-title>Cerrar sesión</v-list-item-title>
+          </v-list-item>
+        </v-list-item-group>
       </v-list>
     </v-navigation-drawer>
     <!-- <v-footer :absolute="!fixed" app>
                      <span>&copy; {{ new Date().getFullYear() }}</span>
                     </v-footer> -->
-    <password-form :showDialog.sync="showPassForm" :return.sync="returnPassForm"></password-form>
+    <password-form
+      :showDialog.sync="showPassForm"
+      :return.sync="returnPassForm"
+    ></password-form>
   </v-app>
 </template>
 
 <script>
-import passwordForm from '../components/DialogPassChange';
+import passwordForm from "../components/DialogPassChange";
 export default {
-components: {passwordForm},
+  components: { passwordForm },
   props: ["user"],
   data() {
     return {
@@ -341,10 +346,19 @@ components: {passwordForm},
           console.log(error.config);
         });
     },
-    displayPassForm(){
-        this.rightDrawer = false;
-        this.showPassForm = true;
-    }
+    displayPassForm() {
+      this.rightDrawer = false;
+      this.showPassForm = true;
+    },
   },
 };
 </script>
+<style>
+.v-enter-active,
+.v-leave-active {
+  transition: opacity 0.3s;
+}
+.v-enter, .v-leave-to /* .fade-leave-active below version 2.1.8 */ {
+  opacity: 0;
+}
+</style>

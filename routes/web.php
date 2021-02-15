@@ -1,5 +1,8 @@
 <?php
 
+use App\Events\Laboratorio\OrdenEvent;
+use App\Events\Laboratorio\NewOrdenEvent;
+use App\Models\OrdenLaboratorio;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +24,10 @@ DB::listen(function($e){
 Route::get('resultados', 'Resultados\PageController@index');
 Route::get('/', 'HomeController@welcome')->middleware('guest');
 Route::get('cache/clear', 'CacheController@clear');
+Route::get('test/websockets', function(){
+    $orden = OrdenLaboratorio::find(18);
+    event(new NewOrdenEvent($orden,"Registrar"));
+});
 
 //Laboratorio
 Route::group(['prefix' => 'laboratorio','namespace' => 'Laboratorio'], function () {

@@ -9,17 +9,20 @@
     "license": "MIT",
     "require": {
         "php": "^7.2.5|^8.0",
+        "barryvdh/laravel-dompdf": "^0.8.7",
+        "beyondcode/laravel-websockets": "^1.9",
+        "doctrine/dbal": "^2.12.1",
+        "econea/nusoap": "^0.9.10",
         "fideloper/proxy": "^4.4",
         "fruitcake/laravel-cors": "^2.0",
         "guzzlehttp/guzzle": "^6.3.1|^7.0.1",
         "laravel/framework": "^7.29",
         "laravel/tinker": "^2.5",
         "laravel/ui": "2.*",
-        "barryvdh/laravel-dompdf": "^0.8.7",
-        "doctrine/dbal": "^2.12.1",
-        "econea/nusoap": "^0.9.10",
         "maatwebsite/excel": "^3.1",
-        "mpdf/mpdf": "^8.0"
+        "mpdf/mpdf": "^8.0",
+        "pusher/pusher-php-server": "^4.1",
+        "react/dns": "^1.4"
     },
     "require-dev": {
         "facade/ignition": "^2.0",

@@ -18,6 +18,12 @@ class EventServiceProvider extends ServiceProvider
         Registered::class => [
             SendEmailVerificationNotification::class,
         ],
+        'App\Events\Laboratorio\OrdenEvent' => [
+            'App\Listeners\Laboratorio\OrdenEventListener'
+        ],
+        'App\Events\Laboratorio\NewOrdenEvent' => [
+            'App\Listeners\Laboratorio\NewOrdenEventListener'
+        ],
     ];
 
     /**

@@ -69,8 +69,9 @@
     <v-card-text class="pb-0">
       <v-data-table
         :headers="headers"
-        :items="items"
+        :items="ordenes"
         :loading="loading"
+        item-key="IdOrdenLaboratorio"
         loading-text="Consultando Ordenes de laboratorio..."
         class="elevation-1"
         disable-pagination
@@ -86,8 +87,8 @@
             x-small
             dark
             text-color="white"
+            v-text="item.Estado"
           >
-            {{ item.Estado }}
           </v-chip>
           <v-chip
             class="ma-2 py-0 my-0"
@@ -96,9 +97,9 @@
             outlined
             x-small
             dark
+            v-text="item.EstadoImpresion"
             :text-color="getColorImpresion(item)"
           >
-            {{ item.EstadoImpresion }}
           </v-chip>
         </template>
         <template v-slot:item.Sexo="{ item }">
@@ -112,8 +113,10 @@
           </ul>
         </template>
         <template v-slot:item.DescripcionServicio="{ item }">
-         <v-icon v-if="isEmergencia(item)" color="error" left dark title="Emergencia"> mdi-alert-decagram-outline </v-icon>
-          {{item.DescripcionServicio}}
+          <v-icon v-if="isEmergencia(item)" color="error" left dark title="Emergencia">
+            mdi-alert-decagram-outline
+          </v-icon>
+          {{ item.DescripcionServicio }}
         </template>
         <template v-slot:item.areas="{ item }">
           <div v-for="(area, i) in depurarAreas(item.areas)" :key="i" class="py-0 my-0">
@@ -232,6 +235,7 @@ export default {
     showModalEditarExamenes: false,
     realizoCambios: false,
     reportByArea: false,
+    isSearch: false,
     areas: [],
     searchParam: null,
     idOrdenSelected: null,
@@ -257,6 +261,16 @@ export default {
       }
     },
   },
+  computed: {
+    ordenes: {
+      get() {
+        return this.items;
+      },
+      set(val) {
+        this.items = val;
+      },
+    },
+  },
   created() {
     this.$store.dispatch("is", "LA");
   },
@@ -274,6 +288,12 @@ export default {
       { text: "Fecha", value: "FechaCreacion" },
       { text: "Acciones", value: "actions", sortable: false },
     ];
+    Echo.private("laboratorio").listen(".ordenEvents", (e) => {
+      console.log(e);
+      if (this.searchValue.length < 5) {
+        this.echoAction(e);
+      }
+    });
     this.loadItems();
   },
   methods: {
@@ -284,7 +304,7 @@ export default {
     },
     handlePageChange(value) {
       this.page = value;
-      if (this.procedenciaId === null) {
+      if (!this.isSearch) {
         this.loadItems();
       } else {
         this.searchOrdenes();
@@ -293,7 +313,7 @@ export default {
     handlePageSizeChange(size) {
       this.pageSize = size;
       this.page = 1;
-      if (this.procedenciaId === null) {
+      if (!this.isSearch) {
         this.loadItems();
       } else {
         this.searchOrdenes();
@@ -320,8 +340,8 @@ export default {
             return false;
             break;
         }
-      }else{
-          return false;
+      } else {
+        return false;
       }
     },
     getColor({ Estado }) {
@@ -354,6 +374,7 @@ export default {
       }
     },
     loadItems() {
+      this.isSearch = false;
       this.items = [];
       this.loading = true;
       const crsfToken = document
@@ -388,6 +409,7 @@ export default {
     },
     searchOrdenes() {
       this.loading = true;
+      this.isSearch = true;
       axios
         .post(`/api/laboratorio/orden/buscar`, {
           tipo: this.tipBusSelecOrd,
@@ -493,6 +515,7 @@ export default {
         });
     },
     limpiar() {
+      this.isSearch = false;
       this.searchValue = "";
     },
     editarExamenes({ IdOrdenLaboratorio }) {
@@ -518,6 +541,48 @@ export default {
       let set = new Set(areas.map(JSON.stringify));
       return Array.from(set).map(JSON.parse);
     },
+    echoAction({ action, orden }) {
+      console.log(action);
+      let _items = [];
+      let foundIndex = null;
+      switch (action) {
+        case "Registrar":
+          this.ordenes.unshift(orden);
+          break;
+        case "Resultado":
+            this.ordenUpdate(orden);
+          break;
+        case "ActualizoImpresion":
+            this.ordenUpdate(orden);
+          break;
+        case "Eliminar":
+          foundIndex = this.ordenes.findIndex(
+            (x) => x.IdOrdenLaboratorio === orden.IdOrdenLaboratorio
+          );
+          if (foundIndex >= 0) {
+            this.ordenes.splice(foundIndex, 1);
+          }
+          break;
+
+        default:
+          break;
+      }
+    },
+    ordenUpdate(orden){
+        foundIndex = this.ordenes.findIndex(
+            (x) => x.IdOrdenLaboratorio === orden.IdOrdenLaboratorio
+          );
+          if (foundIndex >= 0) {
+            this.ordenes.forEach((element) => {
+              if (element.IdOrdenLaboratorio === orden.IdOrdenLaboratorio) {
+                _items.push(orden);
+              } else {
+                _items.push(element);
+              }
+            });
+            this.ordenes = _items;
+          }
+    }
   },
 };
 </script>
