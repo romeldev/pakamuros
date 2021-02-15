@@ -541,22 +541,27 @@ export default {
     },
     echoAction({ action, orden, message }) {
       let foundIndex = null;
-      Toast.fire({
-              icon: "info",
-              title: message,
-            });
-      //Toastr.info(message)
       switch (action) {
-        case "Registrar":
+          case "Registrar":
+          Toastr.info(message);
           this.ordenes.unshift(orden);
           break;
         case "Resultado":
+            Toastr.warning(message);
           this.ordenUpdate(orden);
           break;
         case "ActualizoImpresion":
+            Toastr.warning(message);
           this.ordenUpdate(orden);
           break;
+        case "Completo":
+            Toastr.success(message);
+          break;
+        case "EditarExamenes":
+            Toastr.error(message);
+          break;
         case "Eliminar":
+            Toastr.error(message);
           foundIndex = this.ordenes.findIndex(
             (x) => x.IdOrdenLaboratorio === orden.IdOrdenLaboratorio
           );

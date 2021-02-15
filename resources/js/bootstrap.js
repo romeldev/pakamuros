@@ -13,6 +13,11 @@ try {
     window.Moment = require('moment');
     window.Moment.locale('es');
     window.Toastr = require('toastr');
+    window.Toastr.options = {
+        preventDuplicates: true,
+        preventOpenDuplicates: true,
+        positionClass: "toast-top-left",
+      };
     window.Toast = Swal.mixin({
         toast: true,
         position: 'top-end',
@@ -60,6 +65,3 @@ window.Echo = new Echo({
     enabledTransports: ['ws'],
 });
 //prueba
-window.Echo.private("laboratorio").listen(".ordenEvents", (e) => {
-    console.log(e);
-  });

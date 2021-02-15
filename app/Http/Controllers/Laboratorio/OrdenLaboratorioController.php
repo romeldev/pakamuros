@@ -32,7 +32,7 @@ class OrdenLaboratorioController extends Controller
     {
         $pagesize = $request->pagesize;
         $ordenes = OrdenLaboratorio::orderBy('IdOrdenLaboratorio', 'desc')
-        ->paginate($pagesize);
+            ->paginate($pagesize);
         if (!$ordenes->isEmpty()) {
             return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes];
         } else {
@@ -95,7 +95,7 @@ class OrdenLaboratorioController extends Controller
         }
         $orden->EstadoImpresion = 'No Impreso';
         $orden->save();
-        event(new OrdenEvent($orden->IdOrdenLaboratorio,"Registrar",$request->IdEmpleado));
+        event(new OrdenEvent($orden->IdOrdenLaboratorio, "Registrar", $request->IdEmpleado));
         return ['status' => 200, 'message' => 'Creado con exito'];
     }
     /**
@@ -106,9 +106,9 @@ class OrdenLaboratorioController extends Controller
      */
     public function completarOrden(Request $request)
     {
+        $estado = 'Completado';
         try {
             DB::beginTransaction();
-            $estado = 'Completado';
             foreach ($request->examenes as $key => $area) {
                 foreach ($area as $key => $value) {
                     $examen = Examen::find($value['IdExamen']);
@@ -135,7 +135,11 @@ class OrdenLaboratorioController extends Controller
         }
         Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio);
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
-        event(new OrdenEvent((int)$request->IdOrdenLaboratorio,"Resultado",$request->IdEmpleado));
+        if ($estado === 'Completado') {
+            event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Completo", $request->IdEmpleado));
+        } else {
+            event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Resultado", $request->IdEmpleado));
+        }
         return ['status' => 200, 'message' => 'Registro completado'];
     }
 
@@ -167,18 +171,19 @@ class OrdenLaboratorioController extends Controller
             return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
         }]);*/
         $idOrden = $orden->IdOrdenLaboratorio;
-        $key = 'OL.ExamenesPorIdOL.'.$idOrden;
-        $items =   Cache::remember($key, 180, function () use($idOrden) {
+        $key = 'OL.ExamenesPorIdOL.' . $idOrden;
+        $items =   Cache::remember($key, 180, function () use ($idOrden) {
             $sinAgrupar = Examen::where('IdOrdenLaboratorio', $idOrden)
-            ->with(['pruebas','areaLaboratorio','empleadoValido'=> function ($query) {
-                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');}])
-            ->withCount('pruebas')
-            ->orderBy('pruebas_count', 'desc')->get();
+                ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+                    $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+                }])
+                ->withCount('pruebas')
+                ->orderBy('pruebas_count', 'desc')->get();
             $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
             return $agrupados;
         });
 
-        $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden','items'));
+        $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
 
@@ -189,19 +194,20 @@ class OrdenLaboratorioController extends Controller
      * @param \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function ExportPDFPorArea(OrdenLaboratorio $orden,$area)
+    public function ExportPDFPorArea(OrdenLaboratorio $orden, $area)
     {
         /*$orden->load(['examenes' => function ($query)use($area) {
             return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
         }]);*/
         $idOrden = $orden->IdOrdenLaboratorio;
-        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden],['IdAreaLaboratorio',$area]])
-                   ->with(['pruebas','areaLaboratorio','empleadoValido'=> function ($query) {
-                    $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');}])
-                   ->withCount('pruebas')->orderBy('pruebas_count', 'desc')->get();
+        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['IdAreaLaboratorio', $area]])
+            ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+            }])
+            ->withCount('pruebas')->orderBy('pruebas_count', 'desc')->get();
         $items = $items->groupBy('areaLaboratorio.Nombre');
 
-        $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden','items'));
+        $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
 
@@ -295,7 +301,7 @@ class OrdenLaboratorioController extends Controller
             return ['status' => 500, 'message' => $th->getMessage()];
         }
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
-        event(new OrdenEvent((int)$orden->IdOrdenLaboratorio,"Eliminar",$request->IdEmpleado,true,$orden));
+        event(new OrdenEvent((int)$orden->IdOrdenLaboratorio, "Eliminar", $request->IdEmpleado, true, $orden));
         return ['status' => 200, 'message' => 'OK'];
     }
     public function cambiarEstadoImpresion(Request $request)
@@ -307,7 +313,7 @@ class OrdenLaboratorioController extends Controller
         } catch (\Throwable $e) {
             return Session::flash('error', $e->getMessage());
         }
-        event(new OrdenEvent((int)$request->IdOrdenLaboratorio,"ActualizoImpresion",$request->IdEmpleado,null));
+        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "ActualizoImpresion", $request->IdEmpleado));
         return ['status' => 200, 'message' => 'OK', 'respuesta' => 'Actualizado'];
     }
     public function editarExamenes(Request $request)
@@ -373,7 +379,7 @@ class OrdenLaboratorioController extends Controller
         }
         Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'EditarExamenes', $orden->IdOrdenLaboratorio);
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
-        event(new OrdenEvent((int)$request->IdOrdenLaboratorio,"EditarExamenes",$request->IdEmpleado));
+        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "EditarExamenes", $request->IdEmpleado));
         return ['status' => 200, 'message' => 'Items sincronizados'];
     }
 }

@@ -51,6 +51,9 @@ class OrdenEvent implements ShouldBroadcastNow
             case 'EditarExamenes':
                 $temp_mssg = "Edito los examenes de una orden";
                 break;
+            case 'Completo':
+                $temp_mssg = "Completo la validación de una orden";
+                break;
 
             default:
                 $temp_mssg = "default";

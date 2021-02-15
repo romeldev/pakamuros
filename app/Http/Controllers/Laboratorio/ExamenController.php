@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Controllers\Laboratorio;
+
+use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Auditoria;
 use App\Models\Examen;
