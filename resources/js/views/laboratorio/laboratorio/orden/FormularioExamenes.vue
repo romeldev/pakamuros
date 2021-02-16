@@ -130,7 +130,7 @@ export default {
       this.items = [];
     },
     remove(item) {
-      let index = this.items.indexOf(item);
+      let index = this.itemsSelected.findIndex((x) => x.Descripcion === item.Descripcion);
       var itemRemovido = this.itemsSelected.splice(index, 1);
       this.items.push(itemRemovido[0]);
     },

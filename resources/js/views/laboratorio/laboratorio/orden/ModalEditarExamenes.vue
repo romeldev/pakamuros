@@ -28,7 +28,7 @@
                   :loading="loading"
                   :search="searchItems"
                   :footer-props="{
-                    'items-per-page-options': [5,10, 15],
+                    'items-per-page-options': [5, 10, 15],
                   }"
                   :items-per-page="5"
                 >
@@ -71,7 +71,9 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="red darken-1" text @click="close()">Cancelar</v-btn>
-          <v-btn color="blue darken-1" :loading="loadingSave" outlined @click="save()">Guardar</v-btn>
+          <v-btn color="blue darken-1" :loading="loadingSave" outlined @click="save()"
+            >Guardar</v-btn
+          >
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -202,8 +204,9 @@ export default {
             // console.log("Error", error.message);
           }
           // console.log(error.config);
-        }).finally(() =>{
-            this.loadingSave = false;
+        })
+        .finally(() => {
+          this.loadingSave = false;
         });
     },
     add(item) {
@@ -218,9 +221,10 @@ export default {
       this.items = [];
     },
     remove(item) {
-        Swal.fire({
+      Swal.fire({
         title: "Estas seguro?",
-        text: "Si hay datos ingresados en este examen, estos se borraran permanentemente!",
+        text:
+          "Si hay datos ingresados en este examen, estos se borraran permanentemente!",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#3085d6",
@@ -229,9 +233,9 @@ export default {
         cancelButtonText: "Cancelar",
       }).then((result) => {
         if (result.isConfirmed) {
-      let index = this.items.indexOf(item);
-      var itemRemovido = this.itemsSelected.splice(index, 1);
-      this.items.push(itemRemovido[0]);
+          let index = this.itemsSelected.findIndex((x) => x.Descripcion === item.Descripcion);
+          var itemRemovido = this.itemsSelected.splice(index, 1);
+          this.items.push(itemRemovido[0]);
         }
       });
     },

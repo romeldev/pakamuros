@@ -325,6 +325,7 @@ class OrdenLaboratorioController extends Controller
             $examenesReg = $examenes->pluck('Descripcion');
             $examenesRegArray = $examenesReg->toArray();
             $examenesNew = $request->examenes;
+            //Agrega nuevos examenes a una orden
             foreach ($examenesNew as $key => $value) {
                 //Se esta agregando un nuevo examen a la orden
                 if (!in_array($value['Descripcion'], $examenesRegArray)) {
@@ -357,6 +358,7 @@ class OrdenLaboratorioController extends Controller
                     DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
                 };
             }
+            //Eliminar examenes de una orden
             $examenesNewArray = [];
             foreach ($examenesNew as $key => $examenNew) {
                 array_push($examenesNewArray, $examenNew['Descripcion']);
@@ -364,6 +366,7 @@ class OrdenLaboratorioController extends Controller
             foreach ($examenes as $key => $examenReg) {
                 $examenRedDes = $examenReg['Descripcion'];
                 if (!in_array($examenRedDes, $examenesNewArray)) {
+                   // dd($examenReg);
                     foreach ($examenReg->pruebas as $key => $prueba) {
                         Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Eliminar', $prueba->IdPrueba);
                         $prueba->delete();
