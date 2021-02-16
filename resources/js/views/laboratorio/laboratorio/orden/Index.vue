@@ -273,6 +273,11 @@ export default {
   },
   created() {
     this.$store.dispatch("is", "LA");
+    Echo.private("laboratorio").listen(".ordenEvents", (e) => {
+      if (this.searchValue.length < 5) {
+        this.echoAction(e);
+      }
+    });
   },
   mounted() {
     this.headers = [
@@ -288,12 +293,12 @@ export default {
       { text: "Fecha", value: "FechaCreacion" },
       { text: "Acciones", value: "actions", sortable: false },
     ];
-    Echo.private("laboratorio").listen(".ordenEvents", (e) => {
-      if (this.searchValue.length < 5) {
-        this.echoAction(e);
-      }
-    });
     this.loadItems();
+  },
+  beforeDestroy() {
+    // using "removeListener" here, but this should be whatever $socket provides
+    // for removing listeners
+    Echo.leave("laboratorio");
   },
   methods: {
     initialForm() {
@@ -542,26 +547,26 @@ export default {
     echoAction({ action, orden, message }) {
       let foundIndex = null;
       switch (action) {
-          case "Registrar":
+        case "Registrar":
           Toastr.info(message);
           this.ordenes.unshift(orden);
           break;
         case "Resultado":
-            Toastr.warning(message);
+          Toastr.warning(message);
           this.ordenUpdate(orden);
           break;
         case "ActualizoImpresion":
-            Toastr.warning(message);
+          Toastr.warning(message);
           this.ordenUpdate(orden);
           break;
         case "Completo":
-            Toastr.success(message);
+          Toastr.success(message);
           break;
         case "EditarExamenes":
-            Toastr.error(message);
+          Toastr.error(message);
           break;
         case "Eliminar":
-            Toastr.error(message);
+          Toastr.error(message);
           foundIndex = this.ordenes.findIndex(
             (x) => x.IdOrdenLaboratorio === orden.IdOrdenLaboratorio
           );
