@@ -24,6 +24,7 @@ DB::listen(function($e){
 Route::get('resultados', 'Resultados\PageController@index');
 Route::get('/', 'HomeController@welcome')->middleware('guest');
 Route::get('cache/clear', 'CacheController@clear');
+//Route::get('mantenimiento/prestacion-sis', 'Mantenimiento\PrestacionSisController@clonar');
 
 //Laboratorio
 Route::group(['prefix' => 'laboratorio','namespace' => 'Laboratorio'], function () {

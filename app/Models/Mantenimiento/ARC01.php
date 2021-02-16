@@ -57,6 +57,6 @@ class ARC01 extends Model
 
     public function detallesReglasConvenio()
     {
-        return $this->belongsToMany('App\Mantenimiento\ADetalleReglaConvenio','a_serviciosconvenio','rc01_IdRegla','rcc_IdRCC');
+        return $this->belongsToMany('App\Models\Mantenimiento\ADetalleReglaConvenio','src_IdRegla','src_IdRCC','src_IdRCC','rcc_IdRCC');
     }
 }

@@ -42,12 +42,9 @@ class ADetalleReglaConvenio extends Model
      * @var array
      */
     protected $fillable = [
-        'ser_IdServicio',
-        'ser_CodSer',
-        'ser_Descripcion',
-        'ser_IdTipoServicio',
-        'ser_Uci',
-        'ser_Hosp',
-        'ser_IdEstado',
+        'rcc_IdRCC',
+        'rcc_IdConvenio',
+        'rcc_IdRC',
+        'rcc_IdEstado',
     ];
 }

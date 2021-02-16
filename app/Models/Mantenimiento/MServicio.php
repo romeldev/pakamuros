@@ -29,6 +29,10 @@ class MServicio extends Model
      */
 
     protected $primaryKey = 'ser_IdServicio';
+    public $incrementing = false;
+
+    // In Laravel 6.0+ make sure to also set $keyType
+    protected $keyType = 'string';
 
     /**
      * Nombre de conexion del modelo.
@@ -51,4 +55,9 @@ class MServicio extends Model
         'ser_Hosp',
         'ser_IdEstado',
     ];
+
+    public function arcs01()
+    {
+        return $this->hasMany('App\Models\Mantenimiento\ARC01','rc01_IdServicio','ser_IdServicio');
+    }
 }

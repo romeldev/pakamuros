@@ -37,4 +37,10 @@ class ServicioConvenio extends Model
      * @var string
      */
     protected $connection = 'sqlsrv_sigh_sis';
+
+    protected $fillable = [
+        'src_IdRCC',
+        'src_IdRegla',
+        'src_IdEstado'
+    ];
 }
