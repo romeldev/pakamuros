@@ -262,6 +262,12 @@ export default {
               clave: "OXBC",
             },
             {
+              icon: "mdi-transfer",
+              title: "Trasiego",
+              to: { name: "trasiego" },
+              clave: "OXTR",
+            },
+            {
               icon: "mdi-water-minus",
               title: "Registro de consumo",
               to: { name: "registro-consumo" },

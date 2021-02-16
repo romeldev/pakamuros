@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 
 class ProduccionController extends Controller
 {
+    const defaultPageSize = 9;
     public function search(Request $request)
     {
         $tipoBusqueda = $request->tipo;

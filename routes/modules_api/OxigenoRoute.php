@@ -32,4 +32,9 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     // Produccion
     Route::post('produccion/search', 'ProduccionController@search');
     Route::post('produccion/store', 'ProduccionController@store');
+
+    // Trasiego
+    Route::post('trasiego/search', 'TrasiegoController@search');
+    Route::post('trasiego/store', 'TrasiegoController@store');
+
 });

@@ -514,6 +514,7 @@
             :idContenedor.sync="idContenedorVer"
         ></modal-ver-contenedor>
 
+
     </div>
 </template>
 
@@ -764,6 +765,12 @@ export default {
     methods: {
 
         verContenedorForm(item) {
+            this.operacion = "ver";
+            this.idContenedorVer = item.id;
+            this.dialogVerContenedor = true;
+        },
+
+        trasiegoForm(item) {
             this.operacion = "ver";
             this.idContenedorVer = item.id;
             this.dialogVerContenedor = true;

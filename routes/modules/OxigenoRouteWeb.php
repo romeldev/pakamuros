@@ -3,4 +3,5 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function ()
 {
     Route::get('produccion/guia/pdf/{produccion}', 'ProduccionController@export_guia_pdf');
     Route::get('reporte/{tipo_reporte}', 'ReporteOxigenoController@exportar_excel');
+    Route::get('trasiego/guia/pdf/{id}', 'TrasiegoController@export_guia_pdf');
 });

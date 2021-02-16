@@ -11,6 +11,11 @@ export const oxigenoRoutes = {
             component: require('../views/oxigeno/GestionContenedor.vue').default,
         },
         {
+            path: "/spa/oxigeno/trasiego",
+            name: "trasiego",
+            component: require('../views/oxigeno/Trasiego').default,
+        },
+        {
             path: "/spa/oxigeno/registro-consumo",
             name: "registro-consumo",
             component: require('../views/oxigeno/RegistroConsumo.vue').default,

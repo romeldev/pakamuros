@@ -55,6 +55,24 @@ class ContenedorController extends Controller
                     $contenedores = Contenedor::with(['tipo_propietario'])->whereRaw('disponibilidad < capacidad')->where('estado', 1)->whereIn('id_tipo_contenedor', [1,5])->get();
                 }
                 break;
+            case 'TRASIEGO-ABASTECIDO':
+                {
+                    $contenedores = Contenedor::with(['tipo_propietario'])
+                        ->whereRaw('disponibilidad < capacidad')
+                        ->where('es_origen', 1)
+                        ->where('estado', 1)
+                        ->whereIn('id_tipo_contenedor', [1])->get();
+                } break;
+            case 'TRASIEGO-ABASTECEDOR':
+            {
+                $exceptoId = $request->id;
+                $contenedores = Contenedor::with(['tipo_propietario'])
+                    ->whereRaw('disponibilidad > 0')
+                    ->where('es_origen', 1)
+                    ->where('estado', 1)
+                    ->where('id','!=', $exceptoId)
+                    ->whereIn('id_tipo_contenedor', [1])->get();
+            } break;
         }
         return $contenedores;
     }
