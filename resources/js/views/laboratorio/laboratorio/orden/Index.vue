@@ -560,6 +560,7 @@ export default {
           this.ordenUpdate(orden);
           break;
         case "Completo":
+          this.ordenUpdate(orden);
           Toastr.success(message);
           break;
         case "EditarExamenes":

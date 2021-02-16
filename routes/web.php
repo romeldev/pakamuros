@@ -24,9 +24,6 @@ DB::listen(function($e){
 Route::get('resultados', 'Resultados\PageController@index');
 Route::get('/', 'HomeController@welcome')->middleware('guest');
 Route::get('cache/clear', 'CacheController@clear');
-Route::get('test/websockets', function(){
-    event(new OrdenEvent(18,"Eliminar",738,null));
-});
 
 //Laboratorio
 Route::group(['prefix' => 'laboratorio','namespace' => 'Laboratorio'], function () {
