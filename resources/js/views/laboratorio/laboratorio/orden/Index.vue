@@ -554,6 +554,7 @@ export default {
         case "Registrar":
           Toastr.info(message);
           this.ordenes.unshift(orden);
+          this.ordenes.splice(-1, 1);
           break;
         case "Resultado":
           Toastr.warning(message);

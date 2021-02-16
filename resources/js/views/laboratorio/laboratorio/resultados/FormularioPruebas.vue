@@ -54,12 +54,14 @@
                         <v-text-field
                           v-if="input.TipoCampo == 'number'"
                           type="number"
+                          :disabled="deshabilitarInput(input.Resultado,examen)"
                           v-model="input.Resultado"
                           :rules="[(value) => !!value || 'requerido.']"
                         ></v-text-field>
                         <v-text-field
                           v-if="input.TipoCampo == 'string'"
                           type="text"
+                          :disabled="deshabilitarInput(input.Resultado,examen)"
                           v-model="input.Resultado"
                           :rules="[(value) => !!value || 'requerido.']"
                         ></v-text-field>
@@ -67,6 +69,7 @@
                         <select
                           v-if="input.TipoCampo == 'combo'"
                           class="custom-select"
+                          :disabled="deshabilitarInput(input.Resultado,examen)"
                           v-model="input.Resultado"
                         >
                           <option selected value="">Seleccione resultado...</option>
@@ -77,6 +80,7 @@
                         <textarea
                           class="form-control"
                           rows="6"
+                          :disabled="deshabilitarInput(input.Resultado,examen)"
                           v-model="input.Resultado"
                           v-if="input.TipoCampo == 'text'"
                           placeholder="Ingrese resultado"
@@ -92,6 +96,7 @@
               <textarea
                 class="form-control"
                 rows="4"
+                :disabled="deshabilitarInput(examen.Comentarios,examen)"
                 v-model="examen.Comentarios"
                 placeholder="Comentario"
               ></textarea>
@@ -330,6 +335,14 @@ export default {
         confirmButtonText: "Ok",
       });
     },
+    deshabilitarInput(input,examen){
+        /*if (examen.empleado_valido!=null && input.length > 0) {
+            return true;
+        }else{
+            return false;
+        }*/
+        return false;
+    }
   },
 };
 </script>
