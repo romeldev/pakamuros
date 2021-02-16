@@ -175,7 +175,11 @@
                   Marcar como Impreso</v-list-item-title
                 >
               </v-list-item>
-              <v-list-item @click="eliminar(item)" color="red">
+              <v-list-item
+                @click="eliminar(item)"
+                color="red"
+                v-if="item.Estado != 'Completado'"
+              >
                 <v-list-item-title class="red--text">
                   <v-icon color="red" left dark>mdi-trash-can-outline</v-icon>
                   Eliminar</v-list-item-title
@@ -564,7 +568,27 @@ export default {
           Toastr.success(message);
           break;
         case "EditarExamenes":
-          Toastr.error(message);
+          Swal.fire({
+            title: "Mensaje informativo",
+            text: message + " ¿Desea revisar la orden?",
+            icon: "info",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Si",
+            cancelButtonText: "Ignorar",
+          }).then((result) => {
+            if (result.isConfirmed) {
+              this.$router.push({
+                name: "laboratorio.orden.resultados",
+                params: {
+                  IdOrdenLaboratorio: orden.IdOrdenLaboratorio,
+                  Paciente: orden.ApellidosNombres,
+                },
+              });
+            }
+          });
+          //Toastr.error(message);
           break;
         case "Eliminar":
           Toastr.error(message);
