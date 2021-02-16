@@ -14,15 +14,17 @@ try {
     window.Moment.locale('es');
     window.Toastr = require('toastr');
     window.Toastr.options = {
-        preventDuplicates: true,
-        preventOpenDuplicates: true,
+        closeButton: true,
+        timeOut: 12000,
+        preventDuplicates: false,
+        preventOpenDuplicates: false,
         positionClass: "toast-top-left",
       };
     window.Toast = Swal.mixin({
         toast: true,
         position: 'top-end',
         showConfirmButton: false,
-        timer: 6000,
+        timer: 12000,
         timerProgressBar: true,
         didOpen: (toast) => {
             toast.addEventListener('mouseenter', Swal.stopTimer)
