@@ -292,18 +292,22 @@ class OrdenLaboratorioController extends Controller
         try {
             $id = $request->IdOrdenLaboratorio;
             $orden = OrdenLaboratorio::findOrFail($id);
-            foreach ($orden->examenes as $key => $examen) {
+            $examenes = $orden->examenes;
+            foreach ( $examenes as $key => $examen) {
                 foreach ($examen->pruebas as $key => $prueba) {
                     Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Eliminar', $prueba->IdPrueba);
                     $prueba->delete();
                 }
                 Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examen->IdExamen);
                 $examen->delete();
+                if ($examen->IdEmpleadoValido != null) {
+                    throw new \Exception("No se puede eliminar esta orden porque tiene al menos un examen validado");
+                }
             }
             Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id);
             $orden->delete();
             DB::commit();
-        } catch (Exception $th) {
+        } catch (\Exception $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
