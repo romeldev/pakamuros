@@ -101,7 +101,7 @@
                 placeholder="Comentario"
               ></textarea>
             </v-card-actions>
-            <v-card-actions>
+            <v-card-actions class="my-0 py-0">
               <v-chip
                 class="ma-2"
                 :color="examen.empleado_valido === null ? 'error' : 'indigo darken-3'"
@@ -135,6 +135,11 @@
                 title="Verifica que el resultado es correcto"
                 >Validar</v-btn
               >
+            </v-card-actions>
+            <v-card-actions v-if="examen.FechaValidacion != null" class="my-0 py-0">
+              <v-chip color='indigo darken-3' outlined label class="ma-2">
+                  {{`Fecha y hora de validación: ${formatearFechaHora(examen)}`}}
+              </v-chip>
             </v-card-actions>
           </v-card>
         </v-row>
@@ -377,6 +382,9 @@ export default {
         return false;
       }
     },
+    formatearFechaHora({FechaValidacion,HoraValidacion}){
+        return `${FechaValidacion} ${HoraValidacion.slice(0,8)}`
+    }
   },
 };
 </script>

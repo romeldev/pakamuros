@@ -142,11 +142,7 @@ class OrdenLaboratorioController extends Controller
         }
         Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio);
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
-        if ($estado === 'Completado') {
-            event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Completo", $request->IdEmpleado));
-        } else {
-            event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Resultado", $request->IdEmpleado));
-        }
+        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Resultado", $request->IdEmpleado));
         return ['status' => 200, 'message' => 'Registro completado'];
     }
 
@@ -293,7 +289,7 @@ class OrdenLaboratorioController extends Controller
             $id = $request->IdOrdenLaboratorio;
             $orden = OrdenLaboratorio::findOrFail($id);
             $examenes = $orden->examenes;
-            foreach ( $examenes as $key => $examen) {
+            foreach ($examenes as $key => $examen) {
                 foreach ($examen->pruebas as $key => $prueba) {
                     Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Eliminar', $prueba->IdPrueba);
                     $prueba->delete();
@@ -367,9 +363,6 @@ class OrdenLaboratorioController extends Controller
                     }
                     //Deshabilito la inserción de primary key
                     DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
-                    $orden->Estado = "Procesando";
-                    $orden->EstadoImpresion = "No Impreso";
-                    $orden->save();
                 };
             }
             //Eliminar examenes de una orden
@@ -389,6 +382,7 @@ class OrdenLaboratorioController extends Controller
                     $examenReg->delete();
                 }
             }
+            $this->verificarEstado($request->IdOrdenLaboratorio, $request->IdEmpleado);
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
@@ -398,5 +392,21 @@ class OrdenLaboratorioController extends Controller
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
         event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "EditarExamenes", $request->IdEmpleado));
         return ['status' => 200, 'message' => 'Items sincronizados'];
+    }
+    public function verificarEstado(Int $IdOrdenLaboratorio, Int $IdEmpleado)
+    {
+        $examenes = DB::table('Examenes')->where('IdOrdenLaboratorio', $IdOrdenLaboratorio)->get();
+        $estado = "Completado";
+        foreach ($examenes as $key => $examen) {
+            if ($examen->IdEmpleadoValido === null) {
+                $estado = "Procesando";
+            }
+        }
+        DB::table('OrdenesLaboratorio')
+            ->where('IdOrdenLaboratorio', $IdOrdenLaboratorio)
+            ->update(['Estado' => $estado]);
+        if ($estado === "Completado") {
+            event(new OrdenEvent((int)$IdOrdenLaboratorio, "Completo", (int)$IdEmpleado));
+        }
     }
 }
