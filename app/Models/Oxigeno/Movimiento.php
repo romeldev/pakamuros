@@ -157,7 +157,7 @@ class Movimiento extends Model
 
     public function getHoraDesAttribute()
     {
-        return ($this->hora) ? substr($this->hora, 0, 8) : null;
+        return date('h:i A', strtotime($this->hora));
     }
 
     public function getEstadoDesAttribute()

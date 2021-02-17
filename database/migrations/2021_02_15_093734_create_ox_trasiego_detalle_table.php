@@ -17,9 +17,9 @@ class CreateOxTrasiegoDetalleTable extends Migration
             $table->bigIncrements('id');
             $table->unsignedBigInteger('id_trasiego');
             $table->unsignedBigInteger('id_contenedor');
-            $table->float('anterior_litros');
-            $table->float('actual_litros');
-            $table->float('cantidad_litros');
+            $table->decimal('anterior_litros', 10, 2);
+            $table->decimal('actual_litros', 10, 2);
+            $table->decimal('cantidad_litros', 10, 2);
             $table->foreign('id_trasiego')->references('id')->on('ox_trasiego');
             $table->foreign('id_contenedor')->references('id')->on('ox_contenedor');
 

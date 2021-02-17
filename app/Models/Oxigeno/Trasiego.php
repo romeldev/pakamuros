@@ -12,11 +12,14 @@ class Trasiego extends Model
     public $incrementing = true;
     protected $dates = ['fecha'];
     protected $appends = ['estado_des', 'fecha_des', 'hora_des'];
+    protected $with = ["contenedor"];
     protected $fillable = [
         'fecha',
         'hora',
         'id_contenedor',
         'cantidad_litros',
+        'cantidad_m3',
+        'nom_usuario',
         'estado'
     ];
 
@@ -32,6 +35,8 @@ class Trasiego extends Model
         {
             Auditoria::Registrar($idEmpleado, $trasiego->getTable(), "Registrar", $trasiego->id);
         }
+
+        return $trasiego;
     }
 
 
@@ -56,6 +61,18 @@ class Trasiego extends Model
 
     public function getHoraDesAttribute()
     {
-        return ($this->hora) ? substr($this->hora, 0, 8): null;
+        return date('h:i A', strtotime($this->hora));
     }
+
+    // Relaciones
+    public function contenedor()
+    {
+        return $this->belongsTo('App\Models\Oxigeno\Contenedor', 'id_contenedor', 'id');
+    }
+    public function detalles()
+    {
+        return $this->hasMany(TrasiegoDetalle::class, 'id_trasiego', 'id');
+    }
+
+
 }

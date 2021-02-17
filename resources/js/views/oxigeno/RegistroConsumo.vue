@@ -55,6 +55,14 @@
                 />
             </v-col>
 
+            <v-col cols="4" class="py-0" v-if="mostrarBusquedaSerie">
+                <v-text-field
+                    type="text"
+                    v-model="searchValue"
+                    label="Ingrese serie:"
+                />
+            </v-col>
+
             <v-col cols="2" class="">
                 <v-btn depressed color="primary" :loading="loading" @click="buscarMovimiento()" title="Buscar">
                     <i class="fa fa-search"></i>
@@ -687,6 +695,10 @@ export default {
             return (this.opcionBusquedaSelect != null && this.opcionBusquedaSelect === 'fecha');
         },
 
+        mostrarBusquedaSerie() {
+            return (this.opcionBusquedaSelect != null && this.opcionBusquedaSelect === 'serie');
+        },
+
         // Formulario
         mostrarComprobanteField() {
             return (this.movimiento.id_tipo_movimiento == 5 || this.movimiento.id_tipo_movimiento == 7);
@@ -868,6 +880,7 @@ export default {
                 {id: "tipo_movimiento", nombre: "Tipo de consumo"},
                 {id: "tipo_contenedor", nombre: "Tipo de contenedor"},
                 {id: "fecha", nombre: "Fecha"},
+                {id: "serie", nombre: "Serie"},
             ];
 
             this.opcionBusquedaSelect = "tipo_movimiento";
