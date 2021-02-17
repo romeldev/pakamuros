@@ -221,23 +221,32 @@ export default {
       this.items = [];
     },
     remove(item) {
-      Swal.fire({
-        title: "Estas seguro?",
-        text:
-          "Si hay datos ingresados en este examen, estos se borraran permanentemente!",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Si, borrar examen!",
-        cancelButtonText: "Cancelar",
-      }).then((result) => {
-        if (result.isConfirmed) {
-          let index = this.itemsSelected.findIndex((x) => x.Descripcion === item.Descripcion);
-          var itemRemovido = this.itemsSelected.splice(index, 1);
-          this.items.push(itemRemovido[0]);
-        }
-      });
+      if (item.IdEmpleadoValido === undefined || item.IdEmpleadoValido === null) {
+        Swal.fire({
+          title: "Estas seguro?",
+          text:
+            "Si hay datos ingresados en este examen, estos se borraran permanentemente!",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#3085d6",
+          cancelButtonColor: "#d33",
+          confirmButtonText: "Si, borrar examen!",
+          cancelButtonText: "Cancelar",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            let index = this.itemsSelected.findIndex(
+              (x) => x.Descripcion === item.Descripcion
+            );
+            var itemRemovido = this.itemsSelected.splice(index, 1);
+            this.items.push(itemRemovido[0]);
+          }
+        });
+      }else{
+          Toast.fire({
+            icon: "warning",
+            title: 'Los examenes validados no pueden ser eliminados',
+          });
+      }
     },
     removeAll() {
       this.items = this.itemsSelected;

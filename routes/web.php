@@ -3,6 +3,7 @@
 use App\Events\Laboratorio\OrdenEvent;
 use App\Events\Laboratorio\NewOrdenEvent;
 use App\Models\OrdenLaboratorio;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -25,6 +26,7 @@ Route::get('resultados', 'Resultados\PageController@index');
 Route::get('/', 'HomeController@welcome')->middleware('guest');
 Route::get('cache/clear', 'CacheController@clear');
 //Route::get('mantenimiento/prestacion-sis', 'Mantenimiento\PrestacionSisController@clonar');
+Route::get('examen-plantilla/test', 'Laboratorio\ExamenPlantillaController@listarPorIdOrdenLaboratorio');
 
 //Laboratorio
 Route::group(['prefix' => 'laboratorio','namespace' => 'Laboratorio'], function () {
