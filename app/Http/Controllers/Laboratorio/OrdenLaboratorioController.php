@@ -116,9 +116,16 @@ class OrdenLaboratorioController extends Controller
                     $examen->save();
                     $pruebas = $value['pruebas'];
                     foreach ($pruebas as $key => $prueba) {
+                        $resultado = $prueba['Resultado'];
+                        if (strlen($resultado) === 0) {
+                            $resultado = null;
+                        }
                         DB::table('pruebas')
-                            ->where('IdPrueba', $prueba['IdPrueba'])
-                            ->update(['Resultado' => $prueba['Resultado'], 'Metodo' => $prueba['Metodo']]);
+                            ->where([['IdPrueba', $prueba['IdPrueba']]])
+                            ->update([
+                                'Resultado' => $prueba['Resultado'],
+                                'Metodo' => $prueba['Metodo']
+                            ]);
                     }
                     if ($examen->IdEmpleadoValido === null) {
                         $estado = 'Procesando';
@@ -135,11 +142,7 @@ class OrdenLaboratorioController extends Controller
         }
         Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio);
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
-        if ($estado === 'Completado') {
-            event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Completo", $request->IdEmpleado));
-        } else {
-            event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Resultado", $request->IdEmpleado));
-        }
+        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Resultado", $request->IdEmpleado));
         return ['status' => 200, 'message' => 'Registro completado'];
     }
 
@@ -285,18 +288,22 @@ class OrdenLaboratorioController extends Controller
         try {
             $id = $request->IdOrdenLaboratorio;
             $orden = OrdenLaboratorio::findOrFail($id);
-            foreach ($orden->examenes as $key => $examen) {
+            $examenes = $orden->examenes;
+            foreach ($examenes as $key => $examen) {
                 foreach ($examen->pruebas as $key => $prueba) {
                     Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Eliminar', $prueba->IdPrueba);
                     $prueba->delete();
                 }
                 Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examen->IdExamen);
                 $examen->delete();
+                if ($examen->IdEmpleadoValido != null) {
+                    throw new \Exception("No se puede eliminar esta orden porque tiene al menos un examen validado");
+                }
             }
             Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id);
             $orden->delete();
             DB::commit();
-        } catch (Exception $th) {
+        } catch (\Exception $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
@@ -366,7 +373,7 @@ class OrdenLaboratorioController extends Controller
             foreach ($examenes as $key => $examenReg) {
                 $examenRedDes = $examenReg['Descripcion'];
                 if (!in_array($examenRedDes, $examenesNewArray)) {
-                   // dd($examenReg);
+                    // dd($examenReg);
                     foreach ($examenReg->pruebas as $key => $prueba) {
                         Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Eliminar', $prueba->IdPrueba);
                         $prueba->delete();
@@ -375,6 +382,7 @@ class OrdenLaboratorioController extends Controller
                     $examenReg->delete();
                 }
             }
+            $this->verificarEstado($request->IdOrdenLaboratorio, $request->IdEmpleado);
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
@@ -384,5 +392,21 @@ class OrdenLaboratorioController extends Controller
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
         event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "EditarExamenes", $request->IdEmpleado));
         return ['status' => 200, 'message' => 'Items sincronizados'];
+    }
+    public function verificarEstado(Int $IdOrdenLaboratorio, Int $IdEmpleado)
+    {
+        $examenes = DB::table('Examenes')->where('IdOrdenLaboratorio', $IdOrdenLaboratorio)->get();
+        $estado = "Completado";
+        foreach ($examenes as $key => $examen) {
+            if ($examen->IdEmpleadoValido === null) {
+                $estado = "Procesando";
+            }
+        }
+        DB::table('OrdenesLaboratorio')
+            ->where('IdOrdenLaboratorio', $IdOrdenLaboratorio)
+            ->update(['Estado' => $estado]);
+        if ($estado === "Completado") {
+            event(new OrdenEvent((int)$IdOrdenLaboratorio, "Completo", (int)$IdEmpleado));
+        }
     }
 }

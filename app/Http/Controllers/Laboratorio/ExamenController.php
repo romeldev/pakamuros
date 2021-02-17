@@ -41,6 +41,8 @@ class ExamenController extends Controller
             return ['status' => 500, 'message' => $th->getMessage()];
         }
         Cache::forget('OL.ExamenesPorIdOL.' . $examen->IdOrdenLaboratorio);
+        $orden = new OrdenLaboratorioController;
+        $orden->verificarEstado($examen->IdOrdenLaboratorio,$request->IdEmpleado);
         return ['status' => 200, 'message' => 'Validado con exito'];
     }
 }
