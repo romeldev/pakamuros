@@ -116,9 +116,16 @@ class OrdenLaboratorioController extends Controller
                     $examen->save();
                     $pruebas = $value['pruebas'];
                     foreach ($pruebas as $key => $prueba) {
+                        $resultado = $prueba['Resultado'];
+                        if (strlen($resultado) === 0) {
+                            $resultado = null;
+                        }
                         DB::table('pruebas')
-                            ->where('IdPrueba', $prueba['IdPrueba'])
-                            ->update(['Resultado' => $prueba['Resultado'], 'Metodo' => $prueba['Metodo']]);
+                            ->where([['IdPrueba', $prueba['IdPrueba']]])
+                            ->update([
+                                'Resultado' => $prueba['Resultado'],
+                                'Metodo' => $prueba['Metodo']
+                            ]);
                     }
                     if ($examen->IdEmpleadoValido === null) {
                         $estado = 'Procesando';
@@ -356,6 +363,9 @@ class OrdenLaboratorioController extends Controller
                     }
                     //Deshabilito la inserción de primary key
                     DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
+                    $orden->Estado = "Procesando";
+                    $orden->EstadoImpresion = "No Impreso";
+                    $orden->save();
                 };
             }
             //Eliminar examenes de una orden
@@ -366,7 +376,7 @@ class OrdenLaboratorioController extends Controller
             foreach ($examenes as $key => $examenReg) {
                 $examenRedDes = $examenReg['Descripcion'];
                 if (!in_array($examenRedDes, $examenesNewArray)) {
-                   // dd($examenReg);
+                    // dd($examenReg);
                     foreach ($examenReg->pruebas as $key => $prueba) {
                         Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Eliminar', $prueba->IdPrueba);
                         $prueba->delete();
