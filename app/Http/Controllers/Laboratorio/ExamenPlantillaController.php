@@ -104,7 +104,8 @@ class ExamenPlantillaController extends Controller
     {
         $idOrden = $request->IdOrdenLaboratorio;
         $examensOrden = Examen::where('IdOrdenLaboratorio', $idOrden)->pluck('Descripcion');
-        $resultado = ExamenPlantilla::select('IdExamenPlantilla','Descripcion','IdAreaLaboratorio')->where('ExamenPlantillas.Estado','Activo')
+        $resultado = ExamenPlantilla::select('IdExamenPlantilla','Descripcion','IdAreaLaboratorio')
+                     ->where('ExamenPlantillas.Estado','Activo')
                      ->whereIn('Descripcion',$examensOrden)->get();
 
         if (!$resultado->isEmpty()) {

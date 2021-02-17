@@ -45,7 +45,7 @@
                     {{ Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno }}
                 </div>
                 <div class="col-6" style="float: left;">
-                    Fecha y hora: {{ date('d-m-Y h:i A') }}
+                    Fecha y hora de impresion: {{ date('d-m-Y h:i A') }}
                 </div>
             </div>
         </div>
@@ -64,10 +64,10 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-3" style="float: left;">
-                    Fecha: {{ date('d-m-Y', strtotime($orden->FechaCreacion)) }}
+                <div class="col-6" style="float: left;">
+                    Fecha de registro: {{ date('d-m-Y h:i A', strtotime($orden->FechaCreacion)) }}
                 </div>
-                <div class="col-9" style="float: left;">
+                <div class="col-6" style="float: left;">
                     <!--Dr: {{ preg_replace('/[- ]+[0-9]+/', '', $orden->DescripcionMedicoTratante) }}-->
                 </div>
             </div>
@@ -126,8 +126,13 @@
                     </tr>
                     @if ($examen->empleadoValido != null)
                     <tr class="with-border">
-                        <th colspan="4" class="with-border">
+                        <th colspan="2" class="with-border">
                             <div>{{ "VALIDADO POR: ".$examen->empleadoValido->ApellidoPaterno." ". $examen->empleadoValido->ApellidoMaterno." ". $examen->empleadoValido->Nombres}}</div>
+                        </th>
+                        <th colspan="2" class="with-border">
+                            @if ($examen->HoraValidacion != null)
+                            <div>{{ "Fecha y hora de validación: ".$examen->FechaValidacion." ". date('h:i A', strtotime($examen->HoraValidacion))}}</div>
+                            @endif
                         </th>
                     </tr>
                     @endif

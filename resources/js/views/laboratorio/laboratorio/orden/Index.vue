@@ -446,7 +446,7 @@ export default {
           // console.log(error.config);
         });
     },
-    eliminar({ IdOrdenLaboratorio }) {
+    eliminar({ IdOrdenLaboratorio}) {
       Swal.fire({
         title: "Estas seguro?",
         text: "Esta acción no se podra revertir!",

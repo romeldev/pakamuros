@@ -57,6 +57,8 @@ class Examen extends Model
         'IdAreaLaboratorio',
         'Descripcion',
         'Comentarios',
+        'FechaValidacion',
+        'HoraValidadcion',
     ];
 
 

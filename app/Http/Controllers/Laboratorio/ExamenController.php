@@ -33,6 +33,8 @@ class ExamenController extends Controller
     {
         try {
             $examen->IdEmpleadoValido = $request->IdEmpleado;
+            $examen->FechaValidacion = date('d-m-Y');
+            $examen->HoraValidacion = date('H:i');
             $examen->save();
             Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Validar', $examen->IdExamen);
         } catch (\Throwable $th) {
