@@ -70,7 +70,7 @@ class Examen extends Model
      * @var array
      */
     protected $casts = [
-        'HoraTomaPrueba' => 'datetime:H:i'
+        //'HoraTomaPrueba' => 'datetime:H:i'
     ];
 
     /**
