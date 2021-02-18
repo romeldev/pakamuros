@@ -36,7 +36,10 @@
                       :class="checkInput(input)"
                     >
                       <td>
-                        <div class="text-wrap" style="width: 6rem; font-size: 0.7rem">
+                        <div
+                          class="text-wrap"
+                          style="width: 6rem; font-size: 0.7rem"
+                        >
                           {{ input.Descripcion }}
                         </div>
                       </td>
@@ -72,8 +75,13 @@
                           :disabled="deshabilitarInput(input.Resultado, examen)"
                           v-model="input.Resultado"
                         >
-                          <option selected value="">Seleccione resultado...</option>
-                          <option v-for="(value, index) in input.DatosCombo" :key="index">
+                          <option selected value="">
+                            Seleccione resultado...
+                          </option>
+                          <option
+                            v-for="(value, index) in input.DatosCombo"
+                            :key="index"
+                          >
                             {{ value }}
                           </option>
                         </select>
@@ -104,7 +112,9 @@
             <v-card-actions class="my-0 py-0">
               <v-chip
                 class="ma-2"
-                :color="examen.empleado_valido === null ? 'error' : 'indigo darken-3'"
+                :color="
+                  examen.empleado_valido === null ? 'error' : 'indigo darken-3'
+                "
                 outlined
                 label
               >
@@ -128,6 +138,18 @@
                   examen.empleado_valido === null
                 "
                 color="primary"
+                @click="save"
+                :disabled="loadingGuardar"
+                :loading="loadingGuardar"
+              >
+                Guardar
+              </v-btn>
+              <v-btn
+                v-if="
+                  cargos('Validar resultados (Laboratorio)') &&
+                  examen.empleado_valido === null
+                "
+                color="primary"
                 outlined
                 :loading="loadingValidar"
                 @click="validar(examen)"
@@ -136,9 +158,14 @@
                 >Validar</v-btn
               >
             </v-card-actions>
-            <v-card-actions v-if="examen.FechaValidacion != null" class="my-0 py-0">
-              <v-chip color='indigo darken-3' outlined label class="ma-2">
-                  {{`Fecha y hora de validación: ${formatearFechaHora(examen)}`}}
+            <v-card-actions
+              v-if="examen.FechaValidacion != null"
+              class="my-0 py-0"
+            >
+              <v-chip color="indigo darken-3" outlined label class="ma-2">
+                {{
+                  `Fecha y hora de validación: ${formatearFechaHora(examen)}`
+                }}
               </v-chip>
             </v-card-actions>
           </v-card>
@@ -154,7 +181,9 @@
         :disabled="loadingGuardar"
         :loading="loadingGuardar"
       >
-        <v-icon left dark color="white"> mdi-arrow-left-bold-box-outline </v-icon>
+        <v-icon left dark color="white">
+          mdi-arrow-left-bold-box-outline
+        </v-icon>
         Atras
       </v-btn>
       <span class="black--text">{{ Paciente }}</span>
@@ -271,16 +300,44 @@ export default {
           //Empleado
           let id = this.$store.getters.GET_USER_ID;
           axios
-            .post(`/api/laboratorio/orden/examen/validar/${IdExamen}`, {
+            .post("/api/laboratorio/orden/completar", {
+              examenes: this.items,
               IdEmpleado: id,
+              IdOrdenLaboratorio: this.IdOrdenLaboratorio,
             })
             .then(({ data }) => {
               if (data.status == "200") {
-                Toast.fire({
-                  icon: "success",
-                  title: data.message,
-                });
-                this.searchExamenesPorIdOrden();
+                axios
+                  .post(`/api/laboratorio/orden/examen/validar/${IdExamen}`, {
+                    IdEmpleado: id,
+                  })
+                  .then(({ data }) => {
+                    if (data.status == "200") {
+                      Toast.fire({
+                        icon: "success",
+                        title: data.message,
+                      });
+                      this.searchExamenesPorIdOrden();
+                    } else {
+                      this.swalMessage(data.message);
+                    }
+                  })
+                  .catch((error) => {
+                    Toast.fire({
+                      icon: "error",
+                      title: error.response.data.message,
+                    });
+                    if (error.response.status == 422) {
+                      //console.log(errors);
+                      this.errors = error.response.data.errors;
+                    } else {
+                      this.close();
+                    }
+                    // console.log(error.config);
+                  })
+                  .finally(() => {
+                    this.loadingValidar = false;
+                  });
               } else {
                 this.swalMessage(data.message);
               }
@@ -299,7 +356,7 @@ export default {
               // console.log(error.config);
             })
             .finally(() => {
-              this.loadingValidar = false;
+              this.loadingGuardar = false;
             });
         }
       });
@@ -377,14 +434,14 @@ export default {
     },
     deshabilitarInput(input, examen) {
       if (examen.empleado_valido != null) {
-        return false;
+        return true;
       } else {
         return false;
       }
     },
-    formatearFechaHora({FechaValidacion,HoraValidacion}){
-        return `${FechaValidacion} ${HoraValidacion.slice(0,8)}`
-    }
+    formatearFechaHora({ FechaValidacion, HoraValidacion }) {
+      return `${FechaValidacion} ${HoraValidacion.slice(0, 8)}`;
+    },
   },
 };
 </script>
