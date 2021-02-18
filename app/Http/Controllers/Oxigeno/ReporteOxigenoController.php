@@ -10,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Auditoria;
 use App\Models\Oxigeno\Contenedor;
 use App\Models\Oxigeno\Movimiento;
+use App\Models\Oxigeno\MovimientoView;
 use App\Models\Oxigeno\Produccion;
 use App\Models\Oxigeno\TipoMovimiento;
 use Barryvdh\DomPDF\Facade as PDF;
@@ -23,6 +24,8 @@ class ReporteOxigenoController extends Controller
     {
         $fechaInicio = $request->fecha_inicio;
         $fechaFin = $request->fecha_fin;
+        $horaInicio = $request->hora_inicio;
+        $horaFin = $request->hora_fin;
 
         switch ($tipoReporte)
         {
@@ -61,11 +64,20 @@ class ReporteOxigenoController extends Controller
                 $nombre_archivo = "ingreso_{$fechaInicio}_{$fechaFin}.xlsx";
                 return Excel::download(new IngresoOxigenoExport($movimientos), $nombre_archivo);
             } break;
-            case 'bien_contenedor': {
-                $contenedores   = Contenedor::where('estado', 1)->get();
-                $fechaInicio    = date('d-m-Y');
+            case 'bien_contenedor':
+            {
+                $contenedores = Contenedor::where('estado', 1)->get();
+                $fechaInicio = date('d-m-Y');
                 $nombre_archivo = "bien_contenedor_{$fechaInicio}.xlsx";
                 return Excel::download(new BienContenedorOxigenoExport($contenedores), $nombre_archivo);
+            } break;
+            case 'grafico_general': {
+                $fechaHoraInicio = "$fechaInicio $horaInicio";
+                $fechaHoraFin = "$fechaFin $horaFin";
+                $fechaHoraInicioUnix = strtotime($fechaHoraInicio);
+                $fechaHoraFinUnix = strtotime($fechaHoraFin);
+                $movimientos = MovimientoView::whereBetween('fecha_hora_unix', [$fechaHoraInicioUnix, $fechaHoraFinUnix])->get();
+                dd($movimientos->toArray());
             } break;
         }
     }
