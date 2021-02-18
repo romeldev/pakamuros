@@ -59,6 +59,9 @@ class Examen extends Model
         'Comentarios',
         'FechaValidacion',
         'HoraValidadcion',
+        'FechaTomaPrueba',
+        'HoraTomaPrueba',
+        'TipoMuestra'
     ];
 
 

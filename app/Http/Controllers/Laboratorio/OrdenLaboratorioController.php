@@ -113,6 +113,9 @@ class OrdenLaboratorioController extends Controller
                 foreach ($area as $key => $value) {
                     $examen = Examen::find($value['IdExamen']);
                     $examen->Comentarios = $value['Comentarios'];
+                    $examen->FechaTomaPrueba = $value['FechaTomaPrueba']===null?null:$value['FechaTomaPrueba'];
+                    $examen->HoraTomaPrueba = $value['HoraTomaPrueba']===null?null:$value['HoraTomaPrueba'];
+                    $examen->TipoMuestra = $value['TipoMuestra'];
                     $examen->save();
                     $pruebas = $value['pruebas'];
                     foreach ($pruebas as $key => $prueba) {

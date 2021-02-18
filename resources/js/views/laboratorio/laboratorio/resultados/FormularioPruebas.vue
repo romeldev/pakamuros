@@ -18,6 +18,73 @@
             width="46vw"
           >
             <v-card-title>{{ examen.Descripcion }} </v-card-title>
+            <v-card-title>
+              <v-row>
+                <v-col cols="12">
+                  <div class="input-group">
+                    <span
+                      class="input-group-text"
+                      style="width: 250px !important"
+                      id="input-date"
+                      >Fecha de toma de muestra:
+                    </span>
+                    <div style="width: 250px !important">
+                      <v-text-field
+                        class="form-control my-0 py-0"
+                        name="txtFecha"
+                        type="date"
+                        v-model="examen.FechaTomaPrueba"
+                      ></v-text-field>
+                    </div>
+                  </div>
+                </v-col>
+                <v-col cols="12">
+                  <div class="form-group">
+                    <div class="input-group">
+                      <span
+                        class="input-group-text"
+                        style="width: 250px !important"
+                        id="input-edad"
+                        >Hora de toma de muestra:
+                      </span>
+                      <div style="width: 250px !important">
+                        <v-text-field
+                          type="time"
+                          class="form-control my-0 py-0"
+                          v-model="examen.HoraTomaPrueba"
+                        ></v-text-field>
+                      </div>
+                    </div>
+                  </div>
+                </v-col>
+              </v-row>
+              <v-row>
+                <v-col cols="12" class="pt-0">
+                  <div class="input-group">
+                    <span
+                      class="input-group-text"
+                      id="inputGroup-sizing-default"
+                      style="width: 250px !important"
+                      >Tipo de muestra:</span
+                    >
+                    <div>
+                      <v-autocomplete
+                        dense
+                        solo
+                        hide-details
+                        single-line
+                        class="form-control"
+                        label="Seleccione el tipo de muestra"
+                        v-model="examen.TipoMuestra"
+                        :items="tiposMuestras"
+                        auto-select-first
+                      >
+                      </v-autocomplete>
+                    </div>
+                  </div>
+                </v-col>
+              </v-row>
+            </v-card-title>
             <v-card-text>
               <v-simple-table>
                 <template v-slot:default>
@@ -206,6 +273,19 @@ export default {
   data: () => ({
     items: [],
     loading: true,
+    tiposMuestras: [
+      "SUERO",
+      "PLASMA",
+      "SANGRE TOTAL",
+      "ORINA",
+      "LCR",
+      "LIQUIDO PLEURAL",
+      "LIQUIDO ASCITICO",
+      "HECES",
+      "SECRECION",
+      "ESPUTO",
+      "SEMEN",
+    ],
     loadingValidar: false,
     loadingGuardar: false,
   }),
