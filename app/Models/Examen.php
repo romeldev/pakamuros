@@ -64,6 +64,14 @@ class Examen extends Model
         'TipoMuestra'
     ];
 
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'HoraTomaPrueba' => 'datetime:H:i'
+    ];
 
     /**
      * Las pruebas que pertenecen a un examen.
