@@ -45,7 +45,11 @@
             </v-btn>
           </div>
         </v-col>
-        <v-col cols="3" class="py-0 d-flex justify-space-between" align-self="end">
+        <v-col
+          cols="3"
+          class="py-0 d-flex justify-space-between"
+          align-self="end"
+        >
           <v-btn
             depressed
             class="btn btn-outline-secondary mb-2"
@@ -113,14 +117,26 @@
           </ul>
         </template>
         <template v-slot:item.DescripcionServicio="{ item }">
-          <v-icon v-if="isEmergencia(item)" color="error" left dark title="Emergencia">
+          <v-icon
+            v-if="isEmergencia(item)"
+            color="error"
+            left
+            dark
+            title="Emergencia"
+          >
             mdi-alert-decagram-outline
           </v-icon>
           {{ item.DescripcionServicio }}
         </template>
         <template v-slot:item.areas="{ item }">
-          <div v-for="(area, i) in depurarAreas(item.areas)" :key="i" class="py-0 my-0">
-            <span style="font-size: 0.6rem" class="py-0 my-0">{{ area.Nombre }}</span>
+          <div
+            v-for="(area, i) in depurarAreas(item.areas)"
+            :key="i"
+            class="py-0 my-0"
+          >
+            <span style="font-size: 0.6rem" class="py-0 my-0">{{
+              area.Nombre
+            }}</span>
           </div>
         </template>
         <template v-slot:item.actions="{ item }">
@@ -128,7 +144,9 @@
             <template v-slot:activator="{ on, attrs }">
               <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary">
                 Acciones disponibles
-                <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon></v-btn
+                <v-icon right dark>
+                  mdi-arrow-down-drop-circle-outline
+                </v-icon></v-btn
               >
             </template>
             <v-list>
@@ -144,7 +162,9 @@
                 "
               >
                 <v-list-item-title class="blue-grey--text">
-                  <v-icon color="blue-grey" left dark> mdi-beaker-plus-outline </v-icon>
+                  <v-icon color="blue-grey" left dark>
+                    mdi-beaker-plus-outline
+                  </v-icon>
                   Ingresar Resultados</v-list-item-title
                 >
               </v-list-item>
@@ -446,7 +466,7 @@ export default {
           // console.log(error.config);
         });
     },
-    eliminar({ IdOrdenLaboratorio}) {
+    eliminar({ IdOrdenLaboratorio }) {
       Swal.fire({
         title: "Estas seguro?",
         text: "Esta acción no se podra revertir!",

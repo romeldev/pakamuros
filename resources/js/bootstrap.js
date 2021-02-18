@@ -12,6 +12,7 @@ try {
     window.Swal = require('sweetalert2');
     window.Moment = require('moment');
     window.Moment.locale('es');
+    window.Toastify = require('toastify-js');
     window.Toastr = require('toastr');
     window.Toastr.options = {
         closeButton: true,
