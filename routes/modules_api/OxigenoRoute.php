@@ -37,4 +37,7 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('trasiego/search', 'TrasiegoController@search');
     Route::post('trasiego/store', 'TrasiegoController@store');
 
+    // Ajuste
+    Route::post('contenedor/ajuste', 'ContenedorController@ajuste');
+
 });

@@ -66,27 +66,41 @@
                             <template v-slot:activator="{ on, attrs }">
                                 <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary">
                                     Acciones
-                                    <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon></v-btn
+                                    <v-icon right dark> mdi-arrow-down-drop-circle-outline</v-icon>
+                                </v-btn
                                 >
                             </template>
                             <v-list>
                                 <v-list-item @click="verContenedorForm(item)">
                                     <v-list-item-title class="blue-grey--text">
-                                        <v-icon color="blue-grey" left dark> mdi-eye </v-icon>
-                                        Ver</v-list-item-title
+                                        <v-icon color="blue-grey" left dark> mdi-eye</v-icon>
+                                        Ver
+                                    </v-list-item-title
                                     >
                                 </v-list-item>
 
-                                <v-list-item @click="editarContenedorForm(item)" v-if="item.estado==1 && item.id_tipo_contenedor!=5">
+                                <v-list-item @click="editarContenedorForm(item)"
+                                             v-if="item.estado==1 && item.id_tipo_contenedor!=5">
                                     <v-list-item-title class="blue--text">
-                                        <v-icon color="blue" left dark> mdi-pencil </v-icon>
-                                        Editar</v-list-item-title>
+                                        <v-icon color="blue" left dark> mdi-pencil</v-icon>
+                                        Editar
+                                    </v-list-item-title>
                                 </v-list-item>
 
-                                <v-list-item @click="darBajaForm(item)" v-if="item.estado==1 && item.id_tipo_contenedor!=5" color="red">
+                                <v-list-item @click="ajusteForm(item)"
+                                             v-if="item.estado==1 && item.id_tipo_contenedor==1">
+                                    <v-list-item-title class="orange--text">
+                                        <v-icon color="orange" left dark>mdi-transfer</v-icon>
+                                        Ajuste
+                                    </v-list-item-title>
+                                </v-list-item>
+
+                                <v-list-item @click="darBajaForm(item)"
+                                             v-if="item.estado==1 && item.id_tipo_contenedor!=5" color="red">
                                     <v-list-item-title class="red--text">
                                         <v-icon color="red" left dark>mdi-trash-can-outline</v-icon>
-                                        Dar de baja</v-list-item-title>
+                                        Dar de baja
+                                    </v-list-item-title>
                                 </v-list-item>
                             </v-list>
                         </v-menu>
@@ -294,11 +308,11 @@
                                             ></v-select>
 
                                             <v-text-field v-if="operacion=='registrar'"
-                                                type="number"
-                                                v-model="objetoContenedor.disponibilidad"
-                                                :error-messages="errors.disponibilidad"
-                                                label="Disponibilidad (en m3) *"
-                                                :disabled="bloquearDisponibilidadField"
+                                                          type="number"
+                                                          v-model="objetoContenedor.disponibilidad"
+                                                          :error-messages="errors.disponibilidad"
+                                                          label="Disponibilidad (en m3) *"
+                                                          :disabled="bloquearDisponibilidadField"
                                             />
                                         </v-col>
                                     </v-row>
@@ -306,21 +320,21 @@
                                     <div v-if="operacion==='registrar'">
                                         <v-list-item-title>Ubicación del bien (Origen)</v-list-item-title>
                                         <v-row>
-                                                <v-col cols="12" class="my-0 py-0">
-                                                    <v-autocomplete
-                                                        :error-messages="errors.id_servicio_origen"
-                                                        dense
-                                                        filled
-                                                        label="Servicio"
-                                                        tabIndex="-2"
-                                                        v-model="servicioOrigen"
-                                                        :items="servicios_origen"
-                                                        item-value="IdServicio"
-                                                        item-text="DescripcionLarga"
-                                                        return-object
-                                                        class="px-0 py-0">
-                                                    </v-autocomplete>
-                                                </v-col>
+                                            <v-col cols="12" class="my-0 py-0">
+                                                <v-autocomplete
+                                                    :error-messages="errors.id_servicio_origen"
+                                                    dense
+                                                    filled
+                                                    label="Servicio"
+                                                    tabIndex="-2"
+                                                    v-model="servicioOrigen"
+                                                    :items="servicios_origen"
+                                                    item-value="IdServicio"
+                                                    item-text="DescripcionLarga"
+                                                    return-object
+                                                    class="px-0 py-0">
+                                                </v-autocomplete>
+                                            </v-col>
 
                                             <v-col cols="12" class="my-0 py-0">
                                                 <v-list-item-title>Ubicación del bien (Actual)</v-list-item-title>
@@ -352,7 +366,7 @@
                                     </div>
 
 
-                                    <v-list-item-title>Accesorios </v-list-item-title>
+                                    <v-list-item-title>Accesorios</v-list-item-title>
                                     <v-row>
                                         <v-col cols="6" class="my-0 py-0">
                                             <v-select
@@ -439,7 +453,7 @@
             </v-dialog>
         </v-row>
 
-<!--        Modal: Dar de baja contenedor-->
+        <!--        Modal: Dar de baja contenedor-->
         <v-row justify="center">
             <v-dialog
                 v-model="dialogoBaja"
@@ -514,6 +528,11 @@
             :idContenedor.sync="idContenedorVer"
         ></modal-ver-contenedor>
 
+        <modal-ajuste-contenedor
+            :showModal.sync="dialogoAjuste"
+            :contenedor.sync="objetoContenedor"
+        ></modal-ajuste-contenedor>
+
 
     </div>
 </template>
@@ -521,11 +540,13 @@
 <script>
 import ModalPaciente from "./ModalPaciente";
 import ModalVerContenedor from "./ModalVerContenedor";
+import ModalAjusteContenedor from "./ModalAjusteContenedor";
 
 export default {
     components: {
         ModalPaciente,
-        ModalVerContenedor
+        ModalVerContenedor,
+        ModalAjusteContenedor
     },
     data: () => ({
         dialogVerContenedor: false,
@@ -557,6 +578,7 @@ export default {
 
         dialogoContenedor: false,
         dialogoBaja: false,
+        dialogoAjuste: false,
         contenedorBusquedaSelect: "serie",
         contenedorTiposBusqueda: [],
         searchValue: '',
@@ -597,6 +619,9 @@ export default {
             flujometro: null,
             frasco_humidificador: null,
             carro_portable: null,
+            tipo_contenedor: {
+                descripcion: ""
+            }
         },
 
         // Datos de select API
@@ -655,13 +680,19 @@ export default {
 
         'objetoContenedor.capacidad': {
             handler: function (val, oldVal) {
-                this.objetoContenedor.disponibilidad = val;
+                if (this.operacion == 'registrar') {
+
+                    this.objetoContenedor.disponibilidad = val;
+                }
+
             }
         },
 
         'objetoContenedor.capacidad_produccion': {
             handler: function (val, oldVal) {
-                this.objetoContenedor.disponibilidad = 0;
+                if (this.operacion == 'registrar') {
+                    this.objetoContenedor.disponibilidad = 0;
+                }
             }
         },
 
@@ -669,8 +700,7 @@ export default {
             handler: function (val, oldVal) {
                 if (val != undefined) {
                     let contenedor = this.tiposContenedor.find(contenedor => contenedor.id === val);
-                    if (this.operacion === "registrar")
-                    {
+                    if (this.operacion === "registrar") {
                         this.objetoContenedor.valvula = "NO TIENE";
                         this.objetoContenedor.flujometro = "NO TIENE";
                         this.objetoContenedor.regulador = "NO TIENE";
@@ -683,8 +713,7 @@ export default {
 
                     }
 
-                    if (contenedor.produccion == 1)
-                    {
+                    if (contenedor.produccion == 1) {
                         this.accesoriosEstado = false;
                     } else {
                         this.accesoriosEstado = true;
@@ -698,7 +727,7 @@ export default {
             handler: function (val, oldVal) {
 
                 if (this.flagSearchAxios === false) {
-                    if(val == 1) {
+                    if (val == 1) {
                         this.objetoContenedor.n_iden_propietario = '20230089630';
                         this.objetoContenedor.nom_propietario = 'HOSPITAL GENERAL DE JAÉN';
                     } else {
@@ -710,8 +739,7 @@ export default {
                 if (val == 3) {
                     this.btnContenedorBuscarDialogForm = "paciente";
                     this.btnContenedorBuscarDialogEstado = true;
-                }
-                else {
+                } else {
                     this.btnContenedorBuscarDialogForm = "";
                     this.btnContenedorBuscarDialogEstado = false;
                 }
@@ -722,8 +750,7 @@ export default {
 
         'objetoContenedor.es_origen': {
             handler: function (val, oldVal) {
-                if (val)
-                {
+                if (val) {
                     this.copiarDatosOrigen();
                 }
             },
@@ -776,10 +803,8 @@ export default {
             this.dialogVerContenedor = true;
         },
 
-        copiarDatosOrigen()
-        {
-            if (this.objetoContenedor.es_origen)
-            {
+        copiarDatosOrigen() {
+            if (this.objetoContenedor.es_origen) {
                 this.servicios = this.servicios_origen;
                 this.servicio = this.servicioOrigen;
             }
@@ -813,15 +838,14 @@ export default {
         },
 
         itemFilaEstilo(item) {
-            return item.estado == "0"?"red lighten-5":"";
+            return item.estado == "0" ? "red lighten-5" : "";
         },
 
         getServicios() {
             axios
                 .post(`/api/oxigeno/servicio/select`)
-                .then(({ data }) => {
-                    if (data.message == "OK")
-                    {
+                .then(({data}) => {
+                    if (data.message == "OK") {
                         this.servicios_origen = data.resultados;
                         this.servicios = data.resultados;
                     }
@@ -849,10 +873,9 @@ export default {
                 this.dialogPaciente = true;
             }
         },
-        storeContenedor()
-        {
+        storeContenedor() {
             this.loading = true;
-            let url = (this.operacion==="registrar")?'/api/oxigeno/contenedor/store':'/api/oxigeno/contenedor/update';
+            let url = (this.operacion === "registrar") ? '/api/oxigeno/contenedor/store' : '/api/oxigeno/contenedor/update';
             axios.post(url, {
                 contenedor: this.objetoContenedor,
                 IdEmpleado: this.$store.getters.GET_USER_ID
@@ -873,8 +896,7 @@ export default {
                 .catch((error) => {
                     if (error.response.status == 422) {
                         this.errors = error.response.data.errors;
-                    } else
-                    {
+                    } else {
                         Toast.fire({
                             icon: "error",
                             title: error.response.data.message,
@@ -893,7 +915,13 @@ export default {
             this.tituloDialogoContenedor = "Registrar"
 
             for (var key in this.objetoContenedor) {
-                this.objetoContenedor[key] = null;
+                if (key == 'tipo_contenedor') {
+                    this.objetoContenedor[key] = {
+                        descripcion: ''
+                    };
+                } else {
+                    this.objetoContenedor[key] = null;
+                }
             }
 
             // Setear valores
@@ -901,11 +929,11 @@ export default {
 
             this.getServicios();
 
-            if(this.servicios.length > 0) {
+            if (this.servicios.length > 0) {
                 this.servicio = this.servicios[0];
             }
 
-            if(this.servicios_origen.length > 0) {
+            if (this.servicios_origen.length > 0) {
                 this.servicioOrigen = this.servicios_origen[0];
             }
             this.objetoContenedor.f_prueba = new Date().toISOString().substr(0, 10);
@@ -917,7 +945,13 @@ export default {
             this.operacion = "editar";
             this.tituloDialogoContenedor = "Editar"
             for (var key in this.objetoContenedor) {
-                this.objetoContenedor[key] = null;
+                if (key == 'tipo_contenedor') {
+                    this.objetoContenedor[key] = {
+                        descripcion: ''
+                    };
+                } else {
+                    this.objetoContenedor[key] = null;
+                }
             }
             this.buscarContenedorPorId(item.id);
             this.dialogoContenedor = true;
@@ -925,13 +959,24 @@ export default {
         },
         darBajaForm(item) {
             for (var key in this.objetoContenedor) {
-                this.objetoContenedor[key] = null;
+                if (key == 'tipo_contenedor') {
+                    this.objetoContenedor[key] = {
+                        descripcion: ''
+                    };
+                } else {
+                    this.objetoContenedor[key] = null;
+                }
             }
             this.buscarContenedorPorId(item.id);
             this.dialogoBaja = true;
         },
+
+        ajusteForm(item) {
+            this.objetoContenedor = item;
+            this.dialogoAjuste = true;
+        },
         darBajaStore() {
-            if(this.objetoContenedor.motivo_baja <= 0) {
+            if (this.objetoContenedor.motivo_baja <= 0) {
                 this.swalMessage("Debe indicar el motivo de baja", "Error", "error");
                 return;
             }
@@ -944,7 +989,7 @@ export default {
             })
                 .then(({data}) => {
                     if (data.status === 200) {
-                        Toast.fire({icon:"success", title:data.message});
+                        Toast.fire({icon: "success", title: data.message});
                         this.dialogoBaja = false;
                         this.buscarContenedor();
                     } else {
@@ -991,10 +1036,8 @@ export default {
                     if (data.message === "OK") {
                         this.items = data.respuesta.data;
                         this.totalPages = data.respuesta.last_page;
-                    } else
-                    {
-                        if(this.primeraBusqueda)
-                        {
+                    } else {
+                        if (this.primeraBusqueda) {
                             Toast.fire({icon: "error", title: data.message});
                         }
                         this.primeraBusqueda = true;

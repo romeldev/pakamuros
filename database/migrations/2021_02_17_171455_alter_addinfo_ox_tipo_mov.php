@@ -13,10 +13,14 @@ class AlterAddinfoOxTipoMov extends Migration
      */
     public function up()
     {
-        $dato = ["id" => 11,"tipo" => "C","descripcion" => "AJUSTE", "estado" => 1];
-        $model = new \App\Models\Oxigeno\TipoMovimiento();
-        $model->fill($dato);
-        $model->save();
+        $tipoMovimiento = \App\Models\Oxigeno\TipoMovimiento::find(11);
+        if(!$tipoMovimiento)
+        {
+            $dato = ["id" => 11,"tipo" => "C","descripcion" => "AJUSTE", "estado" => 1];
+            $model = new \App\Models\Oxigeno\TipoMovimiento();
+            $model->fill($dato);
+            $model->save();
+        }
     }
 
     /**
@@ -26,6 +30,6 @@ class AlterAddinfoOxTipoMov extends Migration
      */
     public function down()
     {
-        \App\Models\Oxigeno\TipoMovimiento::find(11)->delete();
+        //\App\Models\Oxigeno\TipoMovimiento::find(11)->delete();
     }
 }

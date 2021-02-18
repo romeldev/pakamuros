@@ -201,7 +201,7 @@ class Movimiento extends Model
         }
         else
         {
-            return $coleccion;
+            return (object) $coleccion;
         }
     }
 

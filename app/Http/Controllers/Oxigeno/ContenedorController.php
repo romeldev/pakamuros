@@ -220,4 +220,47 @@ class ContenedorController extends Controller
             return ['status' => 500, 'message' => $e->getMessage()];
         }
     }
+
+    public function ajuste(Request $request)
+    {
+        $this->validate($request, ContenedorRequest::rulesAjusteDisponibilidad(), [], ContenedorRequest::attributesContenedor());
+        try {
+            DB::beginTransaction();
+
+            // Encontrar contenedor
+            $contenedor = Contenedor::find($request->id_contenedor);
+
+            // Calcular cantidad de ajuste
+            $cantidadAjuste = $request->nueva_disponibilidad - $contenedor->disponibilidad;
+
+            // Actualizar contenedor
+            $contenedor->disponibilidad = $request->nueva_disponibilidad;
+            $contenedor->save();
+
+            // Registrar movimiento
+            $movimiento = new Movimiento();
+            $movimiento->id_tipo_movimiento = 11;
+            $movimiento->id_contenedor = $contenedor->id;
+            $movimiento->cantidad = $cantidadAjuste;
+            $movimiento->saldo = $contenedor->disponibilidad;
+            $movimiento->id_servicio_actual = $contenedor->id_servicio_actual;
+            $movimiento->id_servicio_anterior = $contenedor->id_servicio_anterior;
+            $movimiento->ubicacion_anterior = $contenedor->ubicacion_anterior;
+            $movimiento->estado = 'ACTIVO';
+            $movimiento->tipo_destino = "SIN MOVIMIENTO";
+            $movimiento->setFechaHora();
+            $movimiento->save();
+
+            // Registro de auditoria
+            Auditoria::Registrar($request->IdEmpleado, $contenedor->getTable(), "AJUSTE", $contenedor->id);
+
+            DB::commit();
+            return ['status' => 200, 'message' => 'Ajuste satisfactorio'];
+        }
+        catch (\Exception $e)
+        {
+            DB::rollBack();
+            return ['status' => 500, 'message' => $e->getMessage()];
+        }
+    }
 }

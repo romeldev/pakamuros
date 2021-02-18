@@ -14,6 +14,7 @@ try {
     window.Moment.locale('es');
     window.Toastify = require('toastify-js');
     window.Toastr = require('toastr');
+    window.Chart = require('chart.js');
     window.Toastr.options = {
         closeButton: true,
         timeOut: 12000,

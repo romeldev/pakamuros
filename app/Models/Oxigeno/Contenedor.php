@@ -12,6 +12,11 @@ class Contenedor extends Model
     protected $dates = ['f_prueba', 'fecha_baja'];
     protected $appends = ['estado_descripcion', 'esorigen_descripcion', 'descripcion', 'servicio_des', 'servicio_actual_des', 'servicio_origen_des'];
     public $timestamps = false;
+    protected $casts    = [
+        'capacidad' => 'float',
+        'capacidad_produccion' => 'float',
+        'disponibilidad' => 'float'
+    ];
     protected $fillable = [
         'id_tipo_contenedor',
         'id_marca',

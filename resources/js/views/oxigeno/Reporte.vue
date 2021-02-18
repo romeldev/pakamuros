@@ -24,36 +24,6 @@
                 ></v-select>
             </v-col>
 
-            <v-col cols="4" class="py-0" v-if="mostrarBusquedaTipoMovimiento">
-                <v-select
-                    v-model="searchValue"
-                    item-text="descripcion"
-                    item-value="id"
-                    :items="tiposMovimiento"
-                    label="Seleccione tipo de ingreso:"
-                >
-                </v-select>
-            </v-col>
-
-            <v-col cols="4" class="py-0" v-if="mostrarBusquedaTipoContenedor">
-                <v-select
-                    v-model="searchValue"
-                    item-text="descripcion"
-                    item-value="id"
-                    :items="tiposContenedor"
-                    label="Seleccione tipo de contenedor:"
-                >
-                </v-select>
-            </v-col>
-
-            <v-col cols="4" class="py-0" v-if="mostrarBusquedaFecha">
-                <v-text-field
-                    type="date"
-                    v-model="searchValue"
-                    label="Ingrese fecha:"
-                />
-            </v-col>
-
         </v-row>
 
         <div class="row" v-if="mostrarBusquedaProduccion || mostrarBusquedaConsumo || mostrarBusquedaIngreso">

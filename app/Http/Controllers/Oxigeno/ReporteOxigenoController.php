@@ -36,10 +36,13 @@ class ReporteOxigenoController extends Controller
                 return Excel::download(new ProduccionOxigenoExport($movimientos), $nombre_archivo);
             }break;
             case 'reporte_consumo': {
-                $tiposMovimiento = TipoMovimiento::where('tipo', 'S')->pluck('id');
+                $controlMovimientoAdmitido = [11];
+                $tiposMovimiento = TipoMovimiento::whereIn('tipo', ['S'])->pluck('id');
+                $tiposMovimiento = array_merge($tiposMovimiento->toArray(), $controlMovimientoAdmitido);
                 $movimientos = Movimiento::whereIn('id_tipo_movimiento', $tiposMovimiento)
                     ->where('fecha', '>=', $fechaInicio)
                     ->where('fecha', '<=', $fechaFin)
+                    ->where('cantidad', '<=', 0)
                     ->where('estado', 'ACTIVO')
                     ->get();
                 $nombre_archivo = "consumo_{$fechaInicio}_{$fechaFin}.xlsx";
@@ -47,7 +50,9 @@ class ReporteOxigenoController extends Controller
 
             } break;
             case 'reporte_ingreso': {
+//                $controlMovimientoAdmitido = [11];
                 $tiposMovimiento = TipoMovimiento::where('tipo', 'E')->where('id', '!=', 4)->pluck('id');
+//                $tiposMovimiento = array_merge($tiposMovimiento->toArray(), $controlMovimientoAdmitido);
                 $movimientos = Movimiento::whereIn('id_tipo_movimiento', $tiposMovimiento)
                     ->where('fecha', '>=', $fechaInicio)
                     ->where('fecha', '<=', $fechaFin)

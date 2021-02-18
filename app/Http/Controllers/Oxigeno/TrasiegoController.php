@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\TrasiegoRequest;
 use App\Models\Auditoria;
 use App\Models\Oxigeno\Contenedor;
+use App\Models\Oxigeno\Movimiento;
 use App\Models\Oxigeno\Produccion;
 use App\Models\Oxigeno\Trasiego;
 use App\Models\Oxigeno\TrasiegoDetalle;
@@ -51,7 +52,7 @@ class TrasiegoController extends Controller
 
     private function convertirLitrosAMetros($litros)
     {
-        return $litros / 10000.0;
+        return $litros / 1000.0;
     }
 
     public function store(Request $request)
@@ -68,10 +69,29 @@ class TrasiegoController extends Controller
 
             $contenedorSumar = Contenedor::find($request->id_contenedor);
             $contenedorSumar->disponibilidad += $request->cantidad_m3;
+            $contenedorSumar->save();
+
+            // AJUSTE: ENTRADA (SOBRE LA CANTIDAD DE OXIGENO QUE SE AGREGA)
+            $movimiento = new Movimiento();
+            $movimiento->id_tipo_movimiento = 11;
+            $movimiento->id_contenedor = $contenedorSumar->id;
+            $movimiento->cantidad = $request->cantidad_m3;
+            $movimiento->saldo = $contenedorSumar->disponibilidad;
+            $movimiento->id_servicio_actual = $contenedorSumar->id_servicio_actual;
+            $movimiento->id_servicio_anterior = $contenedorSumar->id_servicio_anterior;
+            $movimiento->ubicacion_anterior = $contenedorSumar->ubicacion_anterior;
+            $movimiento->estado = 'ACTIVO';
+            $movimiento->tipo_destino = "SIN MOVIMIENTO";
+            $movimiento->setFechaHora();
+            $movimiento->save();
+
+
+            Auditoria::Registrar($request->IdEmpleado, $contenedorSumar->getTable(), "AJUSTE - TRASIEGO {$trasiego->id}", $contenedorSumar->id);
+
             foreach ($request->detalle as $detalle)
             {
                 $contenedorRestar       = Contenedor::find($detalle["id"]);
-                $transferenciaMetros    =  $this->convertirLitrosAMetros($detalle["cantidad_litros"]);
+                $transferenciaMetros    = $this->convertirLitrosAMetros($detalle["cantidad_litros"]);
                 $contenedorRestar->disponibilidad -= $transferenciaMetros;
                 $contenedorRestar->save();
 
@@ -83,6 +103,22 @@ class TrasiegoController extends Controller
                 $trasiegoDetalle->actual_litros = $detalle["actual_litros"];
                 $trasiegoDetalle->cantidad_litros = $detalle["cantidad_litros"];
                 $trasiegoDetalle->save();
+
+                // AJUSTE: SALIDA (SOBRE LA CANTIDAD DE OXIGENO QUE SE TRANSIFERE)
+                $movimiento = new Movimiento();
+                $movimiento->id_tipo_movimiento = 11;
+                $movimiento->id_contenedor = $contenedorRestar->id;
+                $movimiento->cantidad = $transferenciaMetros * (-1);
+                $movimiento->saldo = $contenedorRestar->disponibilidad;
+                $movimiento->id_servicio_actual = $contenedorRestar->id_servicio_actual;
+                $movimiento->id_servicio_anterior = $contenedorRestar->id_servicio_anterior;
+                $movimiento->ubicacion_anterior = $contenedorRestar->ubicacion_anterior;
+                $movimiento->estado = 'ACTIVO';
+                $movimiento->tipo_destino = "SIN MOVIMIENTO";
+                $movimiento->setFechaHora();
+                $movimiento->save();
+
+                Auditoria::Registrar($request->IdEmpleado, $contenedorRestar->getTable(), "AJUSTE - TRASIEGO {$trasiego->id}", $contenedorRestar->id);
             }
 
             DB::commit();

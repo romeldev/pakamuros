@@ -152,6 +152,15 @@ class ContenedorRequest extends FormRequest
         ];
     }
 
+    public static function rulesAjusteDisponibilidad()
+    {
+        return [
+            'id_contenedor'             => 'required',
+            'nueva_disponibilidad'      => 'required|numeric|gt:0',
+
+        ];
+    }
+
     public static function attributesContenedor()
     {
         return [
@@ -183,6 +192,9 @@ class ContenedorRequest extends FormRequest
             'flujometro'                => 'flujómetro',
             'frasco_humidificador'      => 'frasco humidificador',
             'carro_portable'            => 'carro portable',
+
+            // Temp attributes
+            'nueva_disponibilidad'      => 'nueva disponibilidad (m3)'
         ];
     }
 //    protected function prepareForValidation()
