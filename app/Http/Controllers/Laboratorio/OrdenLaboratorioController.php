@@ -141,7 +141,7 @@ class OrdenLaboratorioController extends Controller
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
-            return ['status' => 500, 'message' => $th];
+            return ['status' => 500, 'message' => $th->getMessage()];
         }
         Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio);
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
