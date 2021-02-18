@@ -67,7 +67,7 @@
                     <template v-slot:item.actions="{ item }">
                         <v-btn
                             :loading="loading"
-                            title="Ver"
+                            title="Ver detalle"
                             color="primary" fab x-small dark @click="generarGuiaPdf(item)">
                             <v-icon>mdi-eye</v-icon>
                         </v-btn>
@@ -154,7 +154,7 @@
                             <v-form ref="trasiegoform">
 
                                 <div class="row">
-                                    <div class="col-sm-12 col-md-12 mb-0 pb-0">
+                                    <div class="col-sm-12 col-md-12 mt-2 mb-0 pb-0">
                                         <v-alert color="blue-grey lighten-5">Solo se muestran cilindros que se
                                             encuentren en almacén, con cantidad (m3) menor a su capacidad.
                                         </v-alert>
@@ -385,10 +385,10 @@ export default {
                     sortable: false,
                     value: "id",
                 },
-                {text: "Lote", value: "lote"},
+                {text: "Serie Cilindro", value: "contenedor.serie"},
                 {text: "Fecha", value: "fecha_des"},
                 {text: "Hora", value: "hora_des"},
-                {text: "Cant. litros", value: "cantidad_litros"},
+                {text: "+ Trasiego (Litros)", value: "cantidad_litros"},
                 {text: "Estado", value: "estado_des"},
                 {text: "", value: "actions", sortable: false},
             ];
@@ -611,6 +611,13 @@ export default {
 
         },
 
+        nombreUsuario() {
+            let apellidoPat = this.$store.getters.GET_USER.ApellidoPaterno;
+            let apellidoMat = this.$store.getters.GET_USER.ApellidoMaterno;
+            let nombres     = this.$store.getters.GET_USER.Nombres;
+            return `${apellidoPat} ${apellidoMat} ${nombres}`;
+        },
+
         storeTrasiego() {
             this.loading = true;
 
@@ -620,7 +627,8 @@ export default {
                 cantidad_m3: this.convertirLitrosAM3(this.cantidadLlenada),
                 cantidad_litros: this.cantidadLlenada,
                 detalle: this.items_detail,
-                IdEmpleado: this.$store.getters.GET_USER_ID
+                IdEmpleado: this.$store.getters.GET_USER_ID,
+                nom_usuario: this.nombreUsuario()
             })
                 .then(({data}) => {
                     if (data.status === 200) {

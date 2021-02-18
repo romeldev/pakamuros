@@ -52,6 +52,17 @@ class MovimientoController extends Controller
                         $condicional = "fecha = '$paramBusqueda'";
                     };
                     break;
+                case 'serie':
+                    {
+                        $contenedoresId = Contenedor::where('serie', 'like', '%'.$paramBusqueda.'%')->pluck('id');
+                        $condicional = count($contenedoresId) == 0 ? $condicionalContenedor : "id_contenedor in (";
+                        foreach ($contenedoresId as $id)
+                        {
+                            $condicional.=$id . ",";
+                        }
+                        $condicional.= count($contenedoresId) == 0 ? "":"0)";
+                    };
+                    break;
                 default:
                     {
                         $condicional = "true = true";

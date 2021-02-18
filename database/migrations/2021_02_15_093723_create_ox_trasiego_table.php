@@ -19,8 +19,9 @@ class CreateOxTrasiegoTable extends Migration
             $table->foreign('id_contenedor')->references('id')->on('ox_contenedor');
             $table->date('fecha');
             $table->time('hora');
-            $table->float('cantidad_m3');
-            $table->float('cantidad_litros');
+            $table->decimal('cantidad_m3', 10, 2);
+            $table->decimal('cantidad_litros', 10, 2);
+            $table->string('nom_usuario')->nullable();
             $table->unsignedInteger('estado');
             $table->timestamps();
         });

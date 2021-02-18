@@ -41,7 +41,7 @@ class Produccion extends Model
 
     public function getHoraDesAttribute()
     {
-        return ($this->hora) ? substr($this->hora, 0, 8): null;
+        return ($this->hora) ? substr($this->hora, 0, 8) : null;
     }
 
     public function movimientos()

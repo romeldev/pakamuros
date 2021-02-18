@@ -54,6 +54,14 @@
                 />
             </v-col>
 
+            <v-col cols="4" class="py-0" v-if="mostrarBusquedaSerie">
+                <v-text-field
+                    type="text"
+                    v-model="searchValue"
+                    label="Ingrese serie:"
+                />
+            </v-col>
+
             <v-col cols="2" class="">
                 <v-btn depressed color="primary" :loading="loading" @click="buscarMovimiento()" title="Buscar">
                     <i class="fa fa-search"></i>
@@ -415,6 +423,10 @@ export default {
             return (this.opcionBusquedaSelect != null && this.opcionBusquedaSelect === 'fecha');
         },
 
+        mostrarBusquedaSerie() {
+            return (this.opcionBusquedaSelect != null && this.opcionBusquedaSelect === 'serie');
+        },
+
         mostrarMoverOrigenField() {
             if (this.movimiento.id_contenedor != null)
             {
@@ -545,6 +557,7 @@ export default {
                 {id: "tipo_movimiento", nombre: "Tipo de ingreso"},
                 {id: "tipo_contenedor", nombre: "Tipo de contenedor"},
                 {id: "fecha", nombre: "Fecha"},
+                {id: "serie", nombre: "Serie"},
             ];
 
             this.opcionBusquedaSelect = "tipo_movimiento";
