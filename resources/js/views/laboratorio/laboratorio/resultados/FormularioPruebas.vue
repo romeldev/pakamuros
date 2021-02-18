@@ -31,7 +31,7 @@
                     <div style="width: 250px !important">
                       <v-text-field
                         class="form-control my-0 py-0"
-                        :disabled="loadingGuardar"
+                        :disabled="deshabilitarInput(input.Resultado, examen)"
                         name="txtFecha"
                         type="date"
                         v-model="examen.FechaTomaPrueba"
@@ -51,7 +51,7 @@
                       <div style="width: 250px !important">
                         <v-text-field
                           type="time"
-                          :disabled="loadingGuardar"
+                          :disabled="deshabilitarInput(input.Resultado, examen)"
                           class="form-control my-0 py-0"
                           v-model="examen.HoraTomaPrueba"
                         ></v-text-field>
@@ -75,7 +75,7 @@
                         solo
                         hide-details
                         single-line
-                        :disabled="loadingGuardar"
+                        :disabled="deshabilitarInput(input.Resultado, examen)"
                         class="form-control"
                         label="Seleccione el tipo de muestra"
                         v-model="examen.TipoMuestra"
