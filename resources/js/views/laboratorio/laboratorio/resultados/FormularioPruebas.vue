@@ -31,6 +31,7 @@
                     <div style="width: 250px !important">
                       <v-text-field
                         class="form-control my-0 py-0"
+                        :disabled="loadingGuardar"
                         name="txtFecha"
                         type="date"
                         v-model="examen.FechaTomaPrueba"
@@ -50,6 +51,7 @@
                       <div style="width: 250px !important">
                         <v-text-field
                           type="time"
+                          :disabled="loadingGuardar"
                           class="form-control my-0 py-0"
                           v-model="examen.HoraTomaPrueba"
                         ></v-text-field>
@@ -73,6 +75,7 @@
                         solo
                         hide-details
                         single-line
+                        :disabled="loadingGuardar"
                         class="form-control"
                         label="Seleccione el tipo de muestra"
                         v-model="examen.TipoMuestra"
@@ -285,6 +288,10 @@ export default {
       "SECRECION",
       "ESPUTO",
       "SEMEN",
+      "RASPADO DE PIEL",
+      "SECRECION FARINGEA",
+      "SECRECION VAGINAL",
+      "SECRECION DE HERIDA",
     ],
     loadingValidar: false,
     loadingGuardar: false,
