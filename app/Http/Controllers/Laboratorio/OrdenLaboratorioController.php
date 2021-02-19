@@ -213,13 +213,12 @@ class OrdenLaboratorioController extends Controller
             ->withCount('pruebas')->orderBy('pruebas_count', 'desc')->get();
         $items = $items->groupBy('areaLaboratorio.Nombre');
 
-        $pdf = new PDF();
-        $pdf::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
+        $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
 
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
 
-        return $pdf::stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
+        return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
     }
     /**
      * Retorna un pdf con los resultados de examenes de una orden de paciente
