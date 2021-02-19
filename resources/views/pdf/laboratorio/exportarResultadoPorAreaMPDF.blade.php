@@ -9,50 +9,34 @@
 </head>
 
 <body>
-    <header>
+    <htmlpageheader name="page-header">
         <table width="100%">
             <tr>
                 <td width="120px" rowspan="3">
                     <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 120px; height: 60px;">
                 </td>
-                <td width="100%">
-                    <div class="col-12 header title" style="float: center;">
+                <td width="100%" align="center" class="myfixed">
+                    <div class="header title">
                         HOSPITAL GENERAL DE JAÉN
                     </div>
                 </td>
             </tr>
             <tr>
-                <td width="90%">
+                <td width="100%" align="center">
                     <div class="header sub-title">
                         Laboratorio Clinico
                     </div>
                 </td>
             </tr>
             <tr>
-                <td width="90%">
+                <td width="100%" align="center">
                     <div class="header sub-title">
                         Orden N° {{ $orden->IdOrdenLaboratorio }}
                     </div>
                 </td>
             </tr>
         </table>
-    </header>
-    <footer>
-        <div class="detalles-border-less">
-            <div class="row">
-                <div class="col-6" style="float: left;">
-                    Generado por:
-                    {{ Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno }}
-                </div>
-                <div class="col-6" style="float: left;">
-                    Fecha y hora de impresion: {{ date('d-m-Y h:i A') }}
-                </div>
-            </div>
-        </div>
-        <div class="info_footer">
-            Página <span class="pagenum"></span>
-        </div>
-    </footer>
+    </htmlpageheader>
     <div class="container">
         <div class="paciente">
             <div class="row">
@@ -165,6 +149,22 @@
         @endforeach
 
     </div>
+    <htmlpagefooter name="page-footer">
+        <div class="detalles-border-less">
+            <div class="row">
+                <div class="col-6" style="float: left;">
+                    Generado por:
+                    {{ Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno }}
+                </div>
+                <div class="col-6" style="float: left;">
+                    Fecha y hora de impresion: {{ date('d-m-Y h:i A') }}
+                </div>
+            </div>
+        </div>
+        <div>
+            Página {PAGENO} de {nbpg}
+        </div>
+    </htmlpagefooter>
 
 </body>
 
@@ -172,21 +172,38 @@
 <style type="text/css">
     @page {
         margin: 70px 25px;
+        header: page-header;
+        footer: page-footer;
     }
 
-    .body {
-        background-image: url({{ public_path('img/hosp-svg.jpg') }});
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-        background-position: center;
-        opacity: 0.2!important;
+    .center {
+        align: "center";
     }
-
-    .pagenum:before {
-        content: counter(page);
+    .header{
+        display: block;
+        text-align: center;
+        width: 100%;
     }
+    .title{
+        font-weight: bold;
+        font-size: 20px;
+        text-align: center;
+    }
+    .myfixed {
+    position: absolute;
+    overflow: hidden;
+    left: 0;
+    right: 0;
+    width: 100vw;   /* you must specify a width */
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid #000088;
+    background-color: #EEDDFF;
+}
 
-    .level1 {
+.level1 {
         box-decoration-break: slice;
     }
 
@@ -372,5 +389,4 @@
     .indigo--text {
         color: blue;
     }
-
 </style>

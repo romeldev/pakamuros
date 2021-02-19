@@ -20,6 +20,7 @@ use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Maatwebsite\Excel\Facades\Excel;
+use MPDF;
 
 class OrdenLaboratorioController extends Controller
 {
@@ -166,11 +167,6 @@ class OrdenLaboratorioController extends Controller
         //return $pdf->stream(storage_path('app/' . $pdf_path . '/'. Carbon::now()->format('Y-m-d')."- N° ". $orden->IdOrdenLaboratorio . '.pdf'));
         //return $pdf->download($orden->ApellidosNombres . ' '.date('d-m-Y', strtotime($orden->FechaCreacion)). '.pdf');
     }
-    /**
-     * Retorna un pdf con los resultados de examenes de una orden de paciente
-     * @param \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function ExportPDF(OrdenLaboratorio $orden)
     {
         /*$orden->load(['examenes' => function ($query)use($area) {
@@ -190,6 +186,41 @@ class OrdenLaboratorioController extends Controller
         });
 
         $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
+        $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
+        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
+
+        return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
+    }
+    /**
+     * Retorna un pdf con los resultados de examenes de una orden de paciente
+     * @param \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function ExportPDFNew(OrdenLaboratorio $orden)
+    {
+        /*$orden->load(['examenes' => function ($query)use($area) {
+            return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
+        }]);*/
+        $idOrden = $orden->IdOrdenLaboratorio;
+        $key = 'OL.ExamenesPorIdOL.' . $idOrden;
+        $items =   Cache::remember($key, 180, function () use ($idOrden) {
+            $sinAgrupar = Examen::where('IdOrdenLaboratorio', $idOrden)
+                ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+                    $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+                }])
+                ->withCount('pruebas')
+                ->orderBy('pruebas_count', 'asc')->get();
+            $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
+            return $agrupados;
+        });
+
+
+        $pdf = MPDF::loadView('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'));
+        $pdf->getMpdf()->SetWatermarkImage(
+            public_path('img/hosp-svg.jpg'),
+            1,
+        );
+        $pdf->getMpdf()->showWatermarkImage = true;
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
 
@@ -300,9 +331,9 @@ class OrdenLaboratorioController extends Controller
                 }
                 Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examen->IdExamen);
                 $examen->delete();
-                if ($examen->IdEmpleadoValido != null) {
+                /*if ($examen->IdEmpleadoValido != null) {
                     throw new \Exception("No se puede eliminar esta orden porque tiene al menos un examen validado");
-                }
+                }*/
             }
             Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id);
             $orden->delete();

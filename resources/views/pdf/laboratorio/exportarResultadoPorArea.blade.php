@@ -56,7 +56,7 @@
     <div class="container">
         <div class="paciente">
             <div class="row">
-                <div class="col-6" style="float: left; opacity:1;">
+                <div class="col-6" style="float: left;">
                     Paciente: {{ $orden->ApellidosNombres }}
                 </div>
                 <div class="col-3" style="float: left;">

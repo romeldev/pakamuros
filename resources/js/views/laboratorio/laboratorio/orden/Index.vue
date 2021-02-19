@@ -198,7 +198,7 @@
               <v-list-item
                 @click="eliminar(item)"
                 color="red"
-                v-if="item.Estado != 'Completado'"
+                v-if="verificarPermiso(item)"
               >
                 <v-list-item-title class="red--text">
                   <v-icon color="red" left dark>mdi-trash-can-outline</v-icon>
@@ -642,6 +642,19 @@ export default {
         this.ordenes = _items;
       }
     },
+    verificarPermiso(item){
+        let _estado = false;
+        if (item.Estado != 'Completado') {
+            _estado = false;
+        }else{
+             _estado = true;
+        }
+         let id = this.$store.getters.GET_USER_ID;
+        if (id === 738 || id === 4076) {
+            _estado = true;
+        }
+        return _estado;
+    }
   },
 };
 </script>
