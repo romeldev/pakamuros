@@ -56,7 +56,7 @@
     <div class="container">
         <div class="paciente">
             <div class="row">
-                <div class="col-6" style="float: left;">
+                <div class="col-6" style="float: left; opacity:1;">
                     Paciente: {{ $orden->ApellidosNombres }}
                 </div>
                 <div class="col-3" style="float: left;">
@@ -114,7 +114,7 @@
                             <tr class="with-border">
                                 <th colspan="4" class="with-border">
                                     <div>Tipo de muestra:
-                                        {{ $examen->TipoMuestra}}
+                                        {{ $examen->TipoMuestra }}
                                     </div>
                                 </th>
                             </tr>
@@ -172,6 +172,14 @@
 <style type="text/css">
     @page {
         margin: 70px 25px;
+    }
+
+    .body {
+        background-image: url({{ public_path('img/hosp-svg.jpg') }});
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+        opacity: 0.2!important;
     }
 
     .pagenum:before {
