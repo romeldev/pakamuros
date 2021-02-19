@@ -101,6 +101,24 @@
                                 <div class="title">{{ $examen->Descripcion }}</div>
                             </th>
                         </tr>
+                        @if ($examen->HoraTomaPrueba != null && $examen->FechaTomaPrueba != null)
+                            <tr class="with-border">
+                                <th colspan="4" class="with-border">
+                                    <div>Fecha y hora de toma de prueba:
+                                        {{ $examen->FechaTomaPrueba . '  ' . date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
+                                    </div>
+                                </th>
+                            </tr>
+                        @endif
+                        @if ($examen->TipoMuestra)
+                            <tr class="with-border">
+                                <th colspan="4" class="with-border">
+                                    <div>Tipo de muestra:
+                                        {{ $examen->TipoMuestra}}
+                                    </div>
+                                </th>
+                            </tr>
+                        @endif
                         <tr class="with-border">
                             <th class="with-border" width="25%">Descripción</th>
                             <th class="with-border">Resultado</th>
@@ -160,9 +178,17 @@
         content: counter(page);
     }
 
-    .level1 { box-decoration-break: slice; }
-    .level2 { box-decoration-break: clone; }
-    .level3 { box-decoration-break: clone; }
+    .level1 {
+        box-decoration-break: slice;
+    }
+
+    .level2 {
+        box-decoration-break: clone;
+    }
+
+    .level3 {
+        box-decoration-break: clone;
+    }
 
     header {
         position: fixed;
