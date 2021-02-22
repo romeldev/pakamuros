@@ -521,7 +521,7 @@ export default {
     },
     deshabilitarInput(input, examen) {
       if (examen.empleado_valido != null) {
-        return true;
+        return false;
       } else {
         return false;
       }
