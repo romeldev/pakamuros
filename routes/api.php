@@ -112,4 +112,5 @@ Route::group(['prefix' => 'resultados', 'namespace' => 'Resultados'], function (
 });
 
 include __DIR__ . '/modules_api/OxigenoRoute.php';
+include __DIR__ . '/modules_api/ConfiguracionRoute.php';
 

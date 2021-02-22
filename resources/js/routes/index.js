@@ -7,6 +7,7 @@ import { CQRoutes } from './centroQuirurgico';
 import { unauthorizedRoute } from './unauthorized';
 import { oxigenoRoutes } from './oxigeno';
 import { mantenimiento } from './mantenimiento';
+import { configuracionRoutes } from './configuracion';
 
 Vue.use(VueRouter);
 
@@ -17,6 +18,7 @@ const routes = [
     CQRoutes,
     mantenimiento,
     oxigenoRoutes,
+    configuracionRoutes,
     //Authorized siempre tiene que ir al final
     unauthorizedRoute,
 ];
