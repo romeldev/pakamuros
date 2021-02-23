@@ -106,18 +106,18 @@ class IntegracionFacturacionFarmaciaController extends Controller
             $item_codigo_interno                = $objDetalle->Codigo;
             $item_descripcion                   = $objDetalle->Nombre;
             $item_codigo_producto_sunat         = null;
-            $item_unidad_de_medida              = $objDetalle->EsCPT == 1 ? "ZZ" : "NIU";
-            $item_cantidad                      = $objDetalle->Cantidad;
-            $item_valor_unitario                = $objDetalle->PrecioUnitario;
+            $item_unidad_de_medida              = "NIU";
+            $item_cantidad                      = $objDetalle->cantidad;
+            $item_valor_unitario                = $objDetalle->precio;
             $item_codigo_tipo_precio            = "01";
-            $item_precio_unitario               = $objDetalle->PrecioUnitario;
+            $item_precio_unitario               = $objDetalle->precio;
             $item_codigo_tipo_afectacion_igv    = "30";
-            $item_total_base_igv                = $objDetalle->Cantidad * $objDetalle->PrecioUnitario;
+            $item_total_base_igv                = $objDetalle->cantidad * $objDetalle->precio;
             $item_porcentaje_igv                = 18.00;
             $item_total_igv                     = 0.00;
             $item_total_impuestos               = 0.00;
-            $item_total_valor_item              = $objDetalle->Cantidad * $objDetalle->PrecioUnitario;
-            $item_total_item                    = $objDetalle->Cantidad * $objDetalle->PrecioUnitario;
+            $item_total_valor_item              = $objDetalle->cantidad * $objDetalle->precio;
+            $item_total_item                    = $objDetalle->cantidad * $objDetalle->precio;
             $itemsRest[]                      =
                 [
                     'codigo_interno'                    =>  $item_codigo_interno,
