@@ -5,17 +5,33 @@
                 <h4>Migración de tarifario</h4>
                 <hr class="mb-1 pb-1">
                 <div class="alert alert-info pb-0">
-                    La opción migración de tarifario te permitirá actualizar los precios y migrar nuevos productos al tarifario.
+                    La opción migración de tarifario te permitirá actualizar los precios y migrar nuevos productos al
+                    tarifario.
                     <ul>
-                        <li>Cuando se trata únicamente de actualizar precios, se debe consignar que producto/plan se desea actualizar.</li>
+                        <li>Cuando se trata únicamente de actualizar precios, se debe consignar que producto/plan se
+                            desea actualizar.
+                        </li>
                         <li>
-                            Cuando se trata de un nuevo producto, por defecto el sistema asume que es precio particular. En ese sentido,
-                            debe indicar a qué planes es replicado el precio. Los planes que no son replicados asumirán precio cero.
+                            Cuando se trata de un nuevo producto, por defecto el sistema asume que es precio particular.
+                            En ese sentido,
+                            debe indicar a qué planes es replicado el precio. Los planes que no son replicados asumirán
+                            precio cero.
                             <br>
-                            <strong>Nota: </strong>Se recomienda marca precio es cero cuando se trata de nuevos productos.
+                            <strong>Nota: </strong>Se recomienda marcar precio es cero cuando se trata de nuevos
+                            productos.
                         </li>
                     </ul>
                 </div>
+
+                <div class="alert alert-danger pb-0" v-if="Object.keys(errors).length > 0">
+                    Los siguientes errores han sido identificados:
+                    <ul>
+                        <div v-for="error in errors">
+                            <li>{{ error[0] }}</li>
+                        </div>
+                    </ul>
+                </div>
+
             </v-col>
         </v-row>
 
@@ -24,14 +40,16 @@
                 <h5 class="mt-2">OPCIONES</h5>
                 <hr class="mt-0">
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="true" v-model="crear_registro" id="chkCrearRegistro">
+                    <input class="form-check-input" type="checkbox" value="true" v-model="crear_registro"
+                           id="chkCrearRegistro">
                     <label class="form-check-label" for="chkCrearRegistro">
                         Crear nuevos ítems si no son identificados por código
                     </label>
                 </div>
 
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="true" v-model="reemplazar_des" id="chkReemplazarDescripcion">
+                    <input class="form-check-input" type="checkbox" value="true" v-model="reemplazar_des"
+                           id="chkReemplazarDescripcion">
                     <label class="form-check-label" for="chkReemplazarDescripcion">
                         Reemplazar descripciones (ítems identificados por código)
                     </label>
@@ -41,23 +59,27 @@
                 <hr class="mt-0">
 
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="true" v-model="precio_cero" id="chkPrecioCero">
+                    <input class="form-check-input" type="checkbox" value="true" v-model="precio_cero"
+                           id="chkPrecioCero">
                     <label class="form-check-label" for="chkPrecioCero">
-                        Si el precio es cero, permitir Precio = 0
+                        Permitir que se use sin precio, si el valor de precio = 0
                     </label>
                 </div>
 
                 <p>Seleccione productos planes a crear / reemplazar precios:</p>
 
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="true" v-model="seleccionar_todo_precio" id="chkSeleccionarTodoPrecio">
+                    <input class="form-check-input" type="checkbox" value="true" v-model="seleccionar_todo_precio"
+                           id="chkSeleccionarTodoPrecio">
                     <label class="form-check-label" for="chkSeleccionarTodoPrecio">
                         {{ labelSeleccionarTodoPrecio }}
                     </label>
                 </div>
 
                 <div class="form-check" v-for="(item, i) in tiposFinanciamientoShow" :key="i">
-                    <input class="form-check-input" type="checkbox" :value="item.IdTipoFinanciamiento" v-model="tiposFinanciamientoPrecio" :id="item.IdTipoFinanciamiento" :disabled="item.IdTipoFinanciamiento == 1 && crear_registro">
+                    <input class="form-check-input" type="checkbox" :value="item.IdTipoFinanciamiento"
+                           v-model="tiposFinanciamientoPrecio" :id="item.IdTipoFinanciamiento"
+                           :disabled="item.IdTipoFinanciamiento == 1 && crear_registro">
                     <label class="form-check-label" :for="item.IdTipoFinanciamiento">
                         {{ item.IdTipoFinanciamiento }} = {{ item.Descripcion }}
                     </label>
@@ -68,15 +90,30 @@
             <div class="col-12 col-md-6">
                 <h5 class="mt-2">SUBIR ARCHIVO</h5>
                 <div class="form-group">
+                    <div class="alert alert-info pb-0">
+                        <ul>
+                            <li>La cabecera del archivo debe tener 3 columnas obligatorias, en mayúscula y sin tildes:</li>
+                            <ul>
+                                <li>Código</li>
+                                <li>Descripción</li>
+                                <li>Precio</li>
+                            </ul>
+                            <li>Asegúrese que todas las celdas incluyan datos.</li>
+                            <li>La columna precio no debe contener letras.</li>
+                            <li>El archivo Excel a subir solo debe contener una hoja de cálculo.</li>
+                        </ul>
+                    </div>
+
                     <label class="" for="txtArchivo">Subir archivo tarifario: </label>
-                    <input type="file" class="form-control" id="txtArchivo" name="txtArchivo">
+                    <input
+                        accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                        type="file" class="form-control" id="txtArchivo" name="txtArchivo" ref="txtArchivo" @change="handleFileUpload()">
                 </div>
 
                 <button class="btn btn-primary btn-block" @click="migrar">COMENZAR MIGRACIÓN</button>
 
             </div>
         </div>
-
 
 
     </div>
@@ -90,15 +127,17 @@ export default {
         reemplazar_des: false,
         precio_cero: false,
         seleccionar_todo_precio: false,
+        archivo: null,
         tiposFinanciamientoShow: [],
-        tiposFinanciamientoPrecio: []
+        tiposFinanciamientoPrecio: [],
+        errors: []
     }),
     created() {
         this.getTiposFinanciamiento();
     },
     computed: {
         labelSeleccionarTodoPrecio() {
-            return (this.seleccionar_todo_precio)?"Desmarcar todo":"Seleccionar todo";
+            return (this.seleccionar_todo_precio) ? "Desmarcar todo" : "Seleccionar todo";
         },
     },
     watch: {
@@ -106,32 +145,59 @@ export default {
             if (valor) {
                 this.tiposFinanciamientoPrecio = this.tiposFinanciamientoShow.map(a => a.IdTipoFinanciamiento);
             } else {
-                this.tiposFinanciamientoPrecio = (this.crear_registro)?[1]:[];
+                this.tiposFinanciamientoPrecio = (this.crear_registro) ? [1] : [];
             }
         },
         crear_registro(valor) {
-            if(valor) {
+            if (valor) {
                 this.tiposFinanciamientoPrecio.push(1);
             }
         }
     },
     methods: {
-        getTiposFinanciamiento()
-        {
+        getTiposFinanciamiento() {
             let url = '/api/configuracion/tipos-financiamiento/select';
             axios.post(url, {tipo: 'catalogo-servicio'})
                 .then(({data}) => {
-                this.tiposFinanciamientoShow = data;
-            });
+                    this.tiposFinanciamientoShow = data;
+                });
         },
-        migrar()
-        {
-            if(this.tiposFinanciamientoPrecio.length <= 0) {
-                this.toastError("Debe indicar al menos un tipo de producto/plan");
-                return;
-            }
+        migrar() {
+            // if (this.tiposFinanciamientoPrecio.length <= 0) {
+            //     this.toastError("Debe indicar al menos un tipo de producto/plan");
+            //     return;
+            // }
 
-            this.toastSuccess("Migración realizada satisfactoriamente");
+            // Estructura para enviar archivos mediantes AJAX
+            let formData = new FormData();
+            formData.append('archivo', this.archivo);
+            const datos = {
+                crear_registro: this.crear_registro,
+                reemplazar_des: this.reemplazar_des,
+                precio_cero: this.precio_cero,
+                tiposFinanciamiento: this.tiposFinanciamientoPrecio
+            }
+            formData.append('propiedades', JSON.stringify(datos));
+            // formData.append('crear_registro', this.crear_registro);
+            // formData.append('reemplazar_des', this.reemplazar_des);
+            // formData.append('precio_cero', this.precio_cero);
+            // formData.append('tiposFinanciamiento', this.tiposFinanciamientoPrecio);
+
+            // Enviar archivo mediante axios
+            let url = '/api/configuracion/catalogo-servicio/migrar';
+            axios.post(url, formData,{ headers: {"Content-Type": "multipart/form-data"}})
+                .then(({data}) => {
+                    this.errors = [];
+                    this.toastSuccess(data.message);
+                })
+                .catch((error) => {
+                    if (error.response.status === 422) {
+                        this.errors = error.response.data.errors;
+                    } else
+                    {
+                        this.toastError(error.response.data.message);
+                    }
+                });
         },
 
         // Mensajes TOAST
@@ -147,7 +213,11 @@ export default {
                 icon: "success",
                 title: mensaje,
             });
-        }
+        },
+
+        handleFileUpload() {
+            this.archivo = this.$refs.txtArchivo.files[0];
+        },
     }
 }
 </script>
