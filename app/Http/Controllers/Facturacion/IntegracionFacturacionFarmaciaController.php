@@ -159,6 +159,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
 
         // Codificar JSON
         $comprobanteAPIJSON         = json_encode($comprobanteAPI);
+        dd($comprobanteAPI);
         //        exit($comprobanteAPIJSON);
         $respuestaAPI               = $this->curlRequestAPI($comprobanteAPIJSON, 'documents');
         return $respuestaAPI;
