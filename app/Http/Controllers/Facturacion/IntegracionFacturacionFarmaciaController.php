@@ -15,7 +15,6 @@ class IntegracionFacturacionFarmaciaController extends Controller
         $objMovimiento                    = FarmMovimiento::find($idCajaComprobantePago);
         $objComprobante = FarmMovimiento::movimientoVentas($objMovimiento->MovNumero);
         $objComprobanteDetalles = FarmMovimiento::detallesMovimientoVentas($objMovimiento->MovNumero);
-        dd($objComprobanteDetalles);
 
         if (empty($objComprobante)) {
             throw new \Exception("No se ha encontrado el comprobante con el ID $idCajaComprobantePago");
@@ -23,7 +22,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
 
         // DATOS GENERALES
         $comprobanteAPI                                         = array();
-        $documento = explode("-", $objMovimiento->DOcumentoNumero);
+        $documento = explode("-", $objMovimiento->DocumentoNumero);
         $comprobanteAPI["serie_documento"]                      = $documento[0];
         $comprobanteAPI["numero_documento"]                     = intval($documento[1]);
         $comprobanteAPI["fecha_de_emision"]                     = $objMovimiento->fechaCreacion->format('Y-m-d');
@@ -76,6 +75,8 @@ class IntegracionFacturacionFarmaciaController extends Controller
                 $cliente["telefono"]                                = $objPaciente->Telefono;
             }
         } else {
+            throw new \Exception("No se ha encontrado el paciente");
+            /*
             $cliente["codigo_tipo_documento_identidad"]         = "0";
             $cliente["numero_documento"]                        = "99999999";
             $cliente["apellidos_y_nombres_o_razon_social"]      = $objComprobanteDetalles[0]['Nombres'] . $objComprobanteDetalles[0]['ApellidoPaterno']. $objComprobanteDetalles[0]['ApellidoMaterno'];
@@ -83,7 +84,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
             $cliente["ugibeo"]                                  = "60801";
             $cliente["direccion"]                               = "-";
             $cliente["correo_electronico"]                      = null;
-            $cliente["telefono"]                                = null;
+            $cliente["telefono"]                                = null;*/
         }
 
         $comprobanteAPI["datos_del_cliente_o_receptor"] = $cliente;
@@ -144,157 +145,22 @@ class IntegracionFacturacionFarmaciaController extends Controller
         $pagosRest["codigo_metodo_pago"]                = "01";
         $pagosRest["codigo_destino_pago"]               = null;
         $pagosRest["referencia"]                        = "EFECT";
-        $pagosRest["monto"]                             = $objComprobante->Total;
+        $pagosRest["monto"]                             = $objMovimiento->Total;
         $comprobanteAPI["pagos"][]                      = $pagosRest;
 
+
         // :: DATOS ADICIONALES
-        $objDetalle                                 = $objDetalles[0];
-        $adicional_idCajero                         = "ID Cajero: {$objDetalle->IdCajero}";
-        $adicional_idCajaGestion                    = "ID Gestión Caja: {$objDetalle->IdGestionCaja}";
-        $adicional_nombreCaja                       = "Nombre caja: {$objDetalle->nombreCaja}";
-        $adicional_usuarioDespacho                  = "Usuario caja: {$objDetalle->UsuarioDespacho}";
-        $comprobanteAPI["informacion_adicional"]    = "$adicional_idCajero|$adicional_idCajaGestion|$adicional_nombreCaja|$adicional_usuarioDespacho";
+        $objDetalle                                 = $objComprobanteDetalles[0];
+        $adicional_idCajero                         = "ID Cajero: {$objMovimiento->idUsuario}";
+        //$adicional_idCajaGestion                    = "ID Gestión Caja: {$$objMovimiento->IdGestionCaja}";
+        //$adicional_nombreCaja                       = "Nombre caja: {$objDetalle->nombreCaja}";
+        $adicional_usuarioDespacho                  = "Usuario caja: {$objDetalle->Nombres } {$objDetalle->ApellidoPaterno} {$objDetalle->ApellidoMaterno}";
+        $comprobanteAPI["informacion_adicional"]    = "$adicional_idCajero|$adicional_usuarioDespacho";
 
         // Codificar JSON
         $comprobanteAPIJSON         = json_encode($comprobanteAPI);
         //        exit($comprobanteAPIJSON);
         $respuestaAPI               = $this->curlRequestAPI($comprobanteAPIJSON, 'documents');
-        return $respuestaAPI;
-    }
-
-    public function procesarAnulacionComprobantes()
-    {
-        $objComprobantesAnular = HGJFacturacionElectronicaControl::where([['enviado', 0], ['tipo_operacion', 2]])->get();
-        if ($objComprobantesAnular->count() === 0) {
-            throw new Exception("No se encontraron comprobantes pedientes de anulacion");
-        } else {
-            $comprobantesAnulados = 0;
-            $comprobantesSinAnular = 0;
-            foreach ($objComprobantesAnular as $key => $objComprobante) {
-                $respuesta = $this->voidInvoice($objComprobante->idComprobantePago);
-                if ($respuesta) {
-                    $comprobantesAnulados++;
-                } else {
-                    $comprobantesSinAnular++;
-                }
-            }
-        }
-        return "$comprobantesAnulados comprobantes fueron procesados y $comprobantesSinAnular no fueron anulados ";
-    }
-
-    public function voidInvoice($idCajaComprobantePago)
-    {
-        //Busca peticion de anulacion que aun no se ha enviado
-        if (!$objComprobanteAnular = HGJFacturacionElectronicaControl::where([['idComprobantePago', $idCajaComprobantePago], ['enviado', 0], ['tipo_operacion', 2]])->first()) {
-            //throw new \Exception("El comprobante con el ID $idCajaComprobantePago no tiene peticion de anulación");
-            return false;
-        } else {
-            //Busca comprobantes que han sido enviados
-            if (!$objComprobante = HGJFacturacionElectronicaControl::where([['idComprobantePago', $idCajaComprobantePago], ['enviado', 1], ['tipo_operacion', 1]])->first()) {
-                //throw new \Exception("No se ha encontrado el comprobante con el ID $idCajaComprobantePago");
-                return false;
-            } else {
-                //Datos a enviar
-                $comprobanteApi = array();
-                $comprobanteAPI["fecha_de_emision_de_documentos"] = date('Y-m-d', strtotime($objComprobante->fecha));
-                if ($objComprobanteAnular->id_tipo_comprobante == 3) {
-                    $comprobanteAPI["codigo_tipo_proceso"]            = "3";
-                }
-                $respuesta                                        = json_decode($objComprobante->respuesta);
-                if (empty($respuesta)) {
-                    //throw new \Exception("No se ha encontrado el comprobante con el ID $idCajaComprobantePago en la facturacion electronica");
-                    return false;
-                } else {
-                    if (!$respuesta->success) {
-                        //throw new \Exception("El comprobante con el ID $idCajaComprobantePago no se envio correctamente");
-                        return false;
-                    } else {
-                        $data                                             = $respuesta->data;
-                        $documento                                        = array();
-                        $documento["external_id"]                         = $data->external_id;
-                        $documento["motivo_anulacion"]                         = "NO ESPECIFICO";
-                        $documentos                                       = [$documento];
-                        $comprobanteAPI["documentos"]                     = $documentos;
-
-                        // Codificar JSON
-                        $comprobanteAPIJSON         = json_encode($comprobanteAPI);
-                        // exit($comprobanteAPIJSON);
-                        ($comprobanteAPIJSON);
-                        //dd($objComprobanteAnular->id_tipo_comprobante);
-                        if ($objComprobanteAnular->id_tipo_comprobante == 3) {
-                            //dd($comprobanteAPIJSON);
-                            //Boletas
-                            $respuestaAPI               = $this->curlRequestAPI($comprobanteAPIJSON, 'summaries');
-                            $respuesta = json_decode($respuestaAPI);
-                            //consultar estado de tiket de anulación
-                            if ($respuesta->success === true) {
-                                $objComprobanteAnular->respuesta          = $respuestaAPI;
-                                $objComprobanteAnular->enviado            = 1;
-                                $objComprobanteAnular->save();
-                                // Codificar JSON
-                                $data         = json_encode($respuesta->data);
-                                $respuestaAPI = $this->curlRequestAPI($data, 'summaries/status');
-
-                                $objComprobanteAnular->respuesta_tiket    = $respuestaAPI;
-                                $objComprobanteAnular->save();
-                                return true;
-                            } else {
-                                $objComprobanteAnular->respuesta          = $respuestaAPI;
-                                $objComprobanteAnular->enviado            = 0;
-                                $objComprobanteAnular->save();
-                                return false;
-                            }
-                        } else {
-                            //Facturas
-                            $respuestaAPI               = $this->curlRequestAPI($comprobanteAPIJSON, 'voided');
-                            $respuesta = json_decode($respuestaAPI);
-                            if ($respuesta->success === true) {
-                                $objComprobanteAnular->respuesta          = $respuestaAPI;
-                                $objComprobanteAnular->enviado            = 1;
-                                $objComprobanteAnular->save();
-                                // Codificar JSON
-                                $data         = json_encode($respuesta->data);
-                                $respuestaAPI = $this->curlRequestAPI($data, 'voided/status');
-
-                                $objComprobanteAnular->respuesta_tiket    = $respuestaAPI;
-                                $objComprobanteAnular->save();
-                                return true;
-                            } else {
-                                $objComprobanteAnular->respuesta          = $respuestaAPI;
-                                $objComprobanteAnular->enviado            = 0;
-                                $objComprobanteAnular->save();
-                                return false;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    public function SummariesStatus($idCajaComprobantePago)
-    {
-        if (!$objComprobante = HGJFacturacionElectronicaControl::where([['idComprobantePago', $idCajaComprobantePago], ['enviado', 1], ['tipo_operacion', 2]])->first()) {
-            throw new \Exception("No se ha encontrado el comprobante con el ID $idCajaComprobantePago");
-        }
-
-        //dd($objComprobante->tipo_operacion);
-
-        if ($objComprobante->tipo_operacion != "2") {
-            throw new \Exception("No se ha solicitado la anulacion de este comprobante");
-        }
-
-        $respuesta                                        = json_decode($objComprobante->respuesta);
-        if (empty($respuesta)) {
-            throw new \Exception("No se ha encontrado el comprobante con el ID $idCajaComprobantePago en la facturacion electronica");
-        }
-        if (!$respuesta->success) {
-            throw new \Exception("El comprobante con el ID $idCajaComprobantePago no se envio correctamente");
-        }
-        // Codificar JSON
-        $comprobanteAPIJSON         = json_encode($respuesta->data);
-        //        exit($comprobanteAPIJSON);
-        $respuestaAPI               = $this->curlRequestAPI($comprobanteAPIJSON, 'summaries/status');
         return $respuestaAPI;
     }
 

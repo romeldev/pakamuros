@@ -124,12 +124,15 @@ class OrdenLaboratorioController extends Controller
                         if (strlen($resultado) === 0) {
                             $resultado = null;
                         }
-                        DB::table('pruebas')
-                            ->where([['IdPrueba', $prueba['IdPrueba']]])
-                            ->update([
-                                'Resultado' => $prueba['Resultado'],
-                                'Metodo' => $prueba['Metodo']
-                            ]);
+                        $temp_prueba = Prueba::find($prueba['IdPrueba']);
+                        if ($temp_prueba->Resultado === null && $resultado != null) {
+                            Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Resultado',$prueba['IdPrueba']);
+                        }else if ($temp_prueba->Resultado != $resultado){
+                            Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar',$prueba['IdPrueba']);
+                        }
+                        $temp_prueba->Resultado = $prueba['Resultado'];
+                        $temp_prueba->Metodo = $prueba['Metodo'];
+                        $temp_prueba->save();
                     }
                     if ($examen->IdEmpleadoValido === null) {
                         $estado = 'Procesando';
@@ -140,14 +143,14 @@ class OrdenLaboratorioController extends Controller
                 ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
                 ->update(['Estado' => $estado]);
             DB::commit();
+            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio);
         } catch (\Throwable $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
-        Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio);
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
         event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Resultado", $request->IdEmpleado));
-        return ['status' => 200, 'message' => 'Registro completado'];
+        return ['status' => 200, 'message' => 'Registro actualizado'];
     }
 
     /**

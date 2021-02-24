@@ -36,7 +36,7 @@ class FarmMovimiento extends Model
     {
         return DB::connection("sqlsrv_sigh")->table("farmMovimientoVentas")
         ->where('movNumero',$mov_numero)
-        ->get();
+        ->first();
     }
     public static function detallesMovimientoVentas($mov_numero)
     {
