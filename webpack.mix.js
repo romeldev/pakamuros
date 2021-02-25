@@ -19,4 +19,4 @@ if (mix.inProduction()) {
     mix.version();
 }
 
-mix.browserSync('sgh.test');
+//mix.browserSync('sgh.test');

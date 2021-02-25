@@ -41,6 +41,22 @@
                 label="Medida"
               ></v-text-field>
             </v-col>
+            <v-col cols="6" sm="3" md="3" class="py-0">
+              <v-text-field
+                    width="40px"
+                    :error-messages="errors.Orden"
+                    type="number"
+                    min="1"
+                    max="50"
+                    v-model="editedItem.Orden"
+                    label="Prioridad"
+                  ></v-text-field>
+            </v-col>
+          </v-row>
+          <v-row>
+              <v-col cols="12">
+                  <span>*El sistema ordenara las pruebas de mayor a menor prioridad al momento de ingresar resultados</span>
+              </v-col>
           </v-row>
           <v-row class="py-0" v-if="showReferencial">
             <v-col cols="12" sm="12" md="12" class="py-0">
@@ -124,6 +140,7 @@ export default {
       Descripcion: "",
       Metodo: "",
       Medida: "",
+      Orden: 1,
       TieneValorReferencial: false,
       TipoValorReferencial: null,
       MinimoValorReferencial: null,
@@ -137,6 +154,7 @@ export default {
       Descripcion: "",
       Metodo: "",
       Medida: "",
+      Orden: 1,
       TieneValorReferencial: false,
       TipoValorReferencial: null,
       MinimoValorReferencial: null,

@@ -41,6 +41,7 @@ class PruebaUpdateRequest extends FormRequest
             'IdPrueba' => ['required'],
             'Descripcion' => ['required'],
             'Medida' => ['nullable'],
+            'Orden' => ['required','numeric'],
             'TieneValorReferencial' => ['required'],
             'TipoValorReferencial' =>  $tieneValorReferencial ? ['required'] : ['nullable'],
             'MinimoValorReferencial' => $reglaMinValRef,
