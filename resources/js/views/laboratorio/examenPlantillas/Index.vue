@@ -24,7 +24,13 @@
             <v-spacer></v-spacer>
             <v-dialog v-model="dialog" max-width="500px">
               <template v-slot:activator="{ on, attrs }">
-                <v-btn class="mx-4 mb-2" color="primary" dark v-bind="attrs" v-on="on">
+                <v-btn
+                  class="mx-4 mb-2"
+                  color="primary"
+                  dark
+                  v-bind="attrs"
+                  v-on="on"
+                >
                   Registrar Examen
                 </v-btn>
               </template>
@@ -38,7 +44,9 @@
                       <v-col cols="12" sm="12" md="12">
                         <div class="form-group">
                           <div class="input-group">
-                            <span class="input-group-text" id="input-date">Nombre: </span>
+                            <span class="input-group-text" id="input-date"
+                              >Nombre:
+                            </span>
                             <v-text-field
                               class="form-control my-0 py-0"
                               :error-messages="errors.Descripcion"
@@ -55,7 +63,9 @@
                       </v-col>
                       <v-col cols="12" class="pt-0">
                         <div class="input-group">
-                          <span class="input-group-text" id="inputGroup-sizing-default"
+                          <span
+                            class="input-group-text"
+                            id="inputGroup-sizing-default"
                             >Area:</span
                           >
                           <div style="width: 300px !important">
@@ -88,26 +98,37 @@
                 </v-card-actions>
                 <v-card-actions class="py-0 my-0"
                   ><ul>
-                    <li class="red--text" v-for="(ite, i) in itemsSimilares" :key="i">
+                    <li
+                      class="red--text"
+                      v-for="(ite, i) in itemsSimilares"
+                      :key="i"
+                    >
                       {{ `${Math.round(ite.per)}%  - ${ite.nombre}` }}
                     </li>
                   </ul></v-card-actions
                 >
                 <v-card-actions>
                   <v-spacer></v-spacer>
-                  <v-btn color="blue darken-1" text @click="close"> Cancelar </v-btn>
-                  <v-btn color="blue darken-1" text @click="save"> Guardar </v-btn>
+                  <v-btn color="blue darken-1" text @click="close">
+                    Cancelar
+                  </v-btn>
+                  <v-btn color="blue darken-1" text @click="save">
+                    Guardar
+                  </v-btn>
                 </v-card-actions>
               </v-card>
             </v-dialog>
             <v-dialog v-model="dialogDelete" max-width="500px">
               <v-card>
                 <v-card-title class="headline"
-                  >Estas seguro que deseas eliminar esta plantilla?</v-card-title
+                  >Estas seguro que deseas eliminar esta
+                  plantilla?</v-card-title
                 >
                 <v-card-actions>
                   <v-spacer></v-spacer>
-                  <v-btn color="blue darken-1" text @click="closeDelete">Cancelar</v-btn>
+                  <v-btn color="blue darken-1" text @click="closeDelete"
+                    >Cancelar</v-btn
+                  >
                   <v-btn color="blue darken-1" text @click="deleteItemConfirm"
                     >Confirmar</v-btn
                   >
@@ -129,7 +150,7 @@
         <template v-slot:item.Estado="{ item }">
           <v-chip
             class="ma-2 py-0 my-0"
-            :color="item.Estado==='Activo'?'green darken-1':'error'"
+            :color="item.Estado === 'Activo' ? 'green darken-1' : 'error'"
             label
             x-small
             dark
@@ -143,25 +164,45 @@
             small
             color="green darken-1"
             class="mr-2"
-            @click="showItemsPlantillaModal('Editar', item.IdExamenPlantilla)"
+            @click="
+              showItemsPlantillaModal(
+                'Editar',
+                item.IdExamenPlantilla,
+                item.Descripcion
+              )
+            "
           >
             mdi-test-tube
           </v-icon>
           <v-icon
             small
             color="green darken-1"
-            @click="showItemsPlantillaModal('Listar', item.IdExamenPlantilla)"
+            @click="
+              showItemsPlantillaModal(
+                'Listar',
+                item.IdExamenPlantilla,
+                item.Descripcion
+              )
+            "
             >mdi-eye</v-icon
           >
         </template>
         <template v-slot:item.actions="{ item }">
-            <v-btn x-small outlined color="green darken-1" class="mr-2" @click="editItem(item)">Editar</v-btn>
+          <v-btn
+            x-small
+            outlined
+            color="green darken-1"
+            class="mr-2"
+            @click="editItem(item)"
+            >Editar</v-btn
+          >
         </template>
         <template v-slot:no-data>
           <v-btn color="primary" @click="initialize()"> Reset </v-btn>
         </template>
       </v-data-table>
       <modal-items-examen-plantilla
+        :title="modalTitle"
         :showModal.sync="dialogoBusquedaItem"
         :searchType="tipoBusqueda"
         :searchParam.sync="paramBusDiag"
@@ -177,6 +218,7 @@ export default {
     dialog: false,
     searchValue: "",
     dialogItemPlantilla: false,
+    modalTitle: "",
     dialogDelete: false,
     dialogoBusquedaItem: false,
     loading: false,
@@ -212,14 +254,19 @@ export default {
     itemsSimilares() {
       let _lista = [];
       this.desserts.forEach((element) => {
-        let per = this.similarity(this.editedItem.Descripcion,element.Descripcion);
+        let per = this.similarity(
+          this.editedItem.Descripcion,
+          element.Descripcion
+        );
         per = per * 100;
         if (per > 45) {
-            let _item = {per:per,nombre:element.Descripcion}
-            _lista.push(_item);
+          let _item = { per: per, nombre: element.Descripcion };
+          _lista.push(_item);
         }
       });
-      _lista.sort(function(a, b){return b.per-a.per});
+      _lista.sort(function (a, b) {
+        return b.per - a.per;
+      });
       return _lista;
     },
   },
@@ -276,9 +323,10 @@ export default {
         this.loadingLaboratorio = false;
       });
     },
-    showItemsPlantillaModal(tipo, param) {
+    showItemsPlantillaModal(tipo, param, title) {
       this.tipoBusqueda = tipo;
       this.paramBusDiag = param;
+      this.modalTitle = title;
       this.dialogoBusquedaItem = true;
     },
     editItem(item) {
@@ -393,7 +441,8 @@ export default {
             if (j > 0) {
               var newValue = costs[j - 1];
               if (s1.charAt(i - 1) != s2.charAt(j - 1))
-                newValue = Math.min(Math.min(newValue, lastValue), costs[j]) + 1;
+                newValue =
+                  Math.min(Math.min(newValue, lastValue), costs[j]) + 1;
               costs[j - 1] = lastValue;
               lastValue = newValue;
             }
@@ -414,7 +463,10 @@ export default {
       if (longerLength == 0) {
         return 1.0;
       }
-      return (longerLength - this.editDistance(longer, shorter)) / parseFloat(longerLength);
+      return (
+        (longerLength - this.editDistance(longer, shorter)) /
+        parseFloat(longerLength)
+      );
     },
   },
 };

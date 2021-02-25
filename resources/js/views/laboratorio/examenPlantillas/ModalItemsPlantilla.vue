@@ -2,8 +2,12 @@
   <v-row justify="center">
     <v-dialog v-model="showModal" persistent max-width="80vw">
       <v-card>
-        <v-card-title>
+        <v-card-title class="py-0 my-0">
+          {{title}}
+        </v-card-title>
+        <v-card-title class="py-0 my-0">
           <v-text-field
+          class="py-0 my-0"
             v-model="searchValue"
             append-icon="mdi-magnify"
             label="Ingrese el nombre a buscar"
@@ -22,7 +26,7 @@
             v-model="itemsSelected"
             :show-select="searchType === 'Editar'"
             item-key="IdPrueba"
-            sort-by="select"
+            :custom-sort="customSort"
           >
           </v-data-table>
         </v-card-text>
@@ -46,10 +50,11 @@
 <script>
 export default {
   props: {
+    title: { default: "" },
     showModal: { type: Boolean, default: false },
     searchType: { type: String },
-    searchParam: { type: Number/String },
-    return: { type: Object/Array},
+    searchParam: { type: Number / String },
+    return: { type: Object / Array },
   },
   data: () => ({
     loading: false,
@@ -73,7 +78,7 @@ export default {
       },
       set(val) {
         this.$emit("update:showModal", val);
-        this.$emit("update:searchParam", '');
+        this.$emit("update:searchParam", "");
         this.searchValue = "";
       },
     },
@@ -90,6 +95,7 @@ export default {
       { text: "Medida", value: "Medida" },
       { text: "Valor referencial", value: "ValorReferencial" },
       { text: "Tipo Campo", value: "TipoCampo" },
+      { text: "Priridad", value: "Orden" },
       { text: "Datos seleccionables", value: "DatosCombo" },
     ];
   },
@@ -193,6 +199,22 @@ export default {
       this.items = [];
       this.itemsSelected = [];
       this.modalState = false;
+    },
+    customSort(items, index, isDesc) {
+      if (this.searchType === "Editar") {
+        items.sort((a, b) => {
+          if (isDesc != "false") {
+            let foundIndex = 1;
+            foundIndex = this.itemsSelected.findIndex(
+              (x) => x.IdPrueba === a.IdPrueba
+            );
+            return foundIndex === -1 ? 1 : -1;
+          } else {
+            return b[index] < a[index] ? -1 : 1;
+          }
+        });
+      }
+      return items;
     },
     swalMessage(message, title = "Advertencia!", icon = "warning") {
       Swal.fire({
