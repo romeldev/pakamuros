@@ -70,7 +70,7 @@
                     Fecha: {{ date('d-m-Y', strtotime($orden->FechaCreacion)) }}
                 </div>
                 <div class="col-9" style="float: left;">
-                    Dr: {{ preg_replace('/[- ]+[0-9]+/', '', $orden->DescripcionMedicoTratante) }}
+                   <!-- Dr: {{ preg_replace('/[- ]+[0-9]+/', '', $orden->DescripcionMedicoTratante) }}-->
                 </div>
             </div>
             <div class="row">

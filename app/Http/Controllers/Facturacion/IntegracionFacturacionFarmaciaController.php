@@ -28,7 +28,9 @@ class IntegracionFacturacionFarmaciaController extends Controller
         $comprobanteAPI["fecha_de_emision"]                     = $objMovimiento->fechaCreacion->format('Y-m-d');
         $comprobanteAPI["hora_de_emision"]                      = $objMovimiento->fechaCreacion->format('H:i:s');
         $comprobanteAPI["codigo_tipo_operacion"]                = "0101";
-        $comprobanteAPI["codigo_tipo_documento"]                = ($objMovimiento->DocumentoIdtipo == 16) ? "01" : "03";
+        //Como solo se utilizaran boletas se configura "03" por default
+        //$comprobanteAPI["codigo_tipo_documento"]                = ($objMovimiento->DocumentoIdtipo == 16) ? "03" : "01";
+        $comprobanteAPI["codigo_tipo_documento"]                = "03";
         $comprobanteAPI["codigo_tipo_moneda"]                   = "PEN";
         $comprobanteAPI["fecha_de_vencimiento"]                 = $objMovimiento->fechaCreacion->format('Y-m-d');
         $comprobanteAPI["numero_orden_de_compra"]               = $objMovimiento->MovNumero;
@@ -90,6 +92,16 @@ class IntegracionFacturacionFarmaciaController extends Controller
         $comprobanteAPI["datos_del_cliente_o_receptor"] = $cliente;
 
         $totalesRest                                        = array();
+
+        // ######################################################################################
+
+        $totalesRest["total_exportacion"]                  = 0.00;
+        $totalesRest["total_operaciones_gravadas"]         = 0.00;
+
+        // SISGALENPLUS tiene una particularidad: Guarda los datos de manera diferente para boleta que para factura
+        // Para boleta el subtotal incluye la exoneracion o descuento.
+        // Para factura el subtotal no incluye la exoneracion o descuento.
+        $totalesRest["total_operaciones_inafectas"]     = $objMovimiento->Total;
 
         $totalesRest["total_operaciones_exoneradas"]       = 0.00;
         $totalesRest["total_operaciones_gratuitas"]        = 0.00;
@@ -159,7 +171,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
 
         // Codificar JSON
         $comprobanteAPIJSON         = json_encode($comprobanteAPI);
-        dd($comprobanteAPI);
+        //dd($comprobanteAPI,$comprobanteAPIJSON);
         //        exit($comprobanteAPIJSON);
         $respuestaAPI               = $this->curlRequestAPI($comprobanteAPIJSON, 'documents');
         return $respuestaAPI;

@@ -4,7 +4,9 @@
       <v-row align="center" justify="center">
         <v-col cols="12">
           <v-card>
-            <v-card-title class="title font-weight-regular justify-space-between">
+            <v-card-title
+              class="title font-weight-regular justify-space-between"
+            >
               <span>{{ currentTitle }}</span>
               <v-avatar
                 color="primary lighten-2"
@@ -40,9 +42,39 @@
                         v-on:keyup.enter="dialogoBusquedaPac = true"
                       ></v-text-field>
                     </v-col>
+                    <v-col cols="2" sm="2" md="2" class="py-0">
+                      <v-btn
+                        color="success"
+                        outlined
+                        dark
+                        @click="dialogoBusquedaPac = true"
+                      >
+                        <div class="text-wrap" style="width: 8rem">
+                          Buscar Paciente
+                        </div>
+                        <v-icon right dark>mdi-account-search</v-icon>
+                      </v-btn>
+                    </v-col>
                     <v-col cols="2" sm="2" md="1" class="py-0">
-                      <v-btn color="success" fab dark @click="dialogoBusquedaPac = true">
-                        <v-icon>mdi-account-search</v-icon>
+                      <v-checkbox
+                        v-model="ordenLaboratorio.EsExterno"
+                        disabled
+                        label="Paciente externo"
+                        color="primary"
+                        hide-details
+                      ></v-checkbox>
+                    </v-col>
+                    <v-col cols="2" sm="2" md="1" class="py-0">
+                      <v-btn
+                        color="primary"
+                        outlined
+                        :disabled="!ordenLaboratorio.EsExterno"
+                        @click="pacienteExtDialog=true"
+                      >
+                        <div class="text-wrap" style="width: 8rem">
+                          Paciente Externo
+                        </div>
+                        <v-icon right dark>mdi-account-search</v-icon>
                       </v-btn>
                     </v-col>
                   </v-row>
@@ -208,12 +240,14 @@
                     <v-col class="py-0" cols="4" sm="2" md="1">
                       <v-btn
                         color="success"
-                        fab
-                        x-large
+                        outlined
                         dark
                         @click="dialogoBusquedaDiag = true"
                       >
-                        <v-icon>mdi-virus</v-icon>
+                        <div class="text-wrap" style="width: 8rem">
+                          Buscar Diagnostico
+                        </div>
+                        <v-icon right dark>mdi-virus</v-icon>
                       </v-btn>
                     </v-col>
                   </v-row>
@@ -345,21 +379,39 @@
                     :searchParam="paramBusDiag"
                     :return.sync="diagnostico"
                   ></modal-diagnostico>
+                  <form-paciente-ext
+                    :showModal.sync="pacienteExtDialog"
+                    :return.sync="paciente"
+                  ></form-paciente-ext>
                 </v-card-text>
               </v-window-item>
               <v-window-item :value="2">
-                <examenes-form :nuevoFormulario.sync="nuevoFormExamen"></examenes-form>
+                <examenes-form
+                  :nuevoFormulario.sync="nuevoFormExamen"
+                ></examenes-form>
               </v-window-item>
             </v-window>
           </v-card>
         </v-col>
       </v-row>
-      <v-footer app  class="text--accent-3" style="height: 3rem">
-        <router-link v-if="step === 1" :to="{ name: 'laboratorio.orden.index' }">
+      <v-footer app class="text--accent-3" style="height: 3rem">
+        <router-link
+          v-if="step === 1"
+          :to="{ name: 'laboratorio.orden.index' }"
+        >
           <v-btn color="error"> Cancelar </v-btn>
         </router-link>
-        <v-btn :disabled="step === 1" @click="step--" v-if="step != 1" color="blue-grey" class="white--text">
-          <v-icon left dark color="white"> mdi-arrow-left-bold-box-outline </v-icon> Atras
+        <v-btn
+          :disabled="step === 1"
+          @click="step--"
+          v-if="step != 1"
+          color="blue-grey"
+          class="white--text"
+        >
+          <v-icon left dark color="white">
+            mdi-arrow-left-bold-box-outline
+          </v-icon>
+          Atras
         </v-btn>
         <v-spacer></v-spacer>
         <v-btn
@@ -377,12 +429,14 @@
 </template>
 <script>
 import ExamenesForm from "./FormularioExamenes.vue";
+import FormPacienteExt from "./FormPacienteExt.vue";
 import ModalPaciente from "../../ModalPaciente.vue";
 import ModalDiagnostico from "../../ModalDiagnostico.vue";
 import ModalAtenciones from "../../ModalAtenciones.vue";
 export default {
   components: {
     ExamenesForm,
+    FormPacienteExt,
     ModalPaciente,
     ModalDiagnostico,
     ModalAtenciones,
@@ -392,6 +446,7 @@ export default {
     dialogoBusquedaPac: false,
     dialogoBusquedaDiag: false,
     dialogoBusquedaAtenc: false,
+    pacienteExtDialog: false,
     nuevoFormExamen: false,
     disabledBtnAten: true,
     disabledByAntecion: false,
@@ -401,6 +456,7 @@ export default {
     },
     ordenLaboratorio: {
       IdOrdenLaboratorio: "",
+      EsExterno: false,
       TipoReferencia: "",
       CodigoReferencia: "",
       Fecha: "",
@@ -443,6 +499,7 @@ export default {
       IdOrdenLaboratorio: "",
       TipoReferencia: "",
       CodigoReferencia: "",
+      EsExterno: false,
       Fecha: "",
       //Paciente
       IdPaciente: "",
@@ -580,9 +637,11 @@ export default {
           }
         });
         if (val.sis_fua_atencion != null) {
-          this.ordenLaboratorio.CodigoSeguro = `${val.sis_fua_atencion.FuaDisa} ${
-            val.sis_fua_atencion.FuaLote
-          } ${Number(val.sis_fua_atencion.FuaNumero)}`;
+          this.ordenLaboratorio.CodigoSeguro = `${
+            val.sis_fua_atencion.FuaDisa
+          } ${val.sis_fua_atencion.FuaLote} ${Number(
+            val.sis_fua_atencion.FuaNumero
+          )}`;
         }
         this.disabledByAntecion = true;
       }
@@ -628,7 +687,10 @@ export default {
       { id: "ApeNom", nombre: "Apell. y Nomb." },
       { id: "IdPaciente", nombre: "Id de Paciente" },
     ];
-    this.tiposReferencias = [{ Descripcion: "N° Boleta" }, { Descripcion: "N° Receta" }];
+    this.tiposReferencias = [
+      { Descripcion: "N° Boleta" },
+      { Descripcion: "N° Receta" },
+    ];
     this.tipBusSelecPac = { id: "ApeNom", nombre: "Apellidos y Nombres" };
     this.getMedicos();
     this.getPersonal();
@@ -702,25 +764,25 @@ export default {
         })
         .catch((error) => {
           if (error.response.status == 422) {
-          Toast.fire({
-            icon: "error",
-            title: 'Los datos ingresados no son validos',
-          });
+            Toast.fire({
+              icon: "error",
+              title: "Los datos ingresados no son validos",
+            });
             this.errors = error.response.data.errors;
             this.step = 1;
             if (this.errors.examenes) {
               this.swalMessage("No se seleccionado ningun examen");
             }
           } else {
-          Toast.fire({
-            icon: "error",
-            title: error.response.data.message,
-          });
+            Toast.fire({
+              icon: "error",
+              title: error.response.data.message,
+            });
             this.limpiarFormulario();
           }
           // console.log(error.config);
         })
-        .finally(()=>{
+        .finally(() => {
           this.loading.guardar = false;
         });
     },
