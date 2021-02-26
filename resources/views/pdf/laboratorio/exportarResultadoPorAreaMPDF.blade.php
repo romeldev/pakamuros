@@ -16,62 +16,57 @@
                     <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 120px; height: 60px;">
                 </td>
                 <td width="100%" align="center" class="myfixed">
-                    <div class="header title">
+                    <div class="title">
                         HOSPITAL GENERAL DE JAÉN
                     </div>
                 </td>
             </tr>
             <tr>
                 <td width="100%" align="center">
-                    <div class="header sub-title">
+                    <div class="sub-title">
                         Laboratorio Clinico
                     </div>
                 </td>
             </tr>
             <tr>
                 <td width="100%" align="center">
-                    <div class="header sub-title">
+                    <div class="sub-title">
                         Orden N° {{ $orden->IdOrdenLaboratorio }}
                     </div>
                 </td>
             </tr>
         </table>
+        <table width="100%" class="paciente">
+            <tr>
+                <td align="left">
+                    Paciente: {{ $orden->ApellidosNombres }}
+                </td>
+                <td>
+                    Edad: {{ $orden->Edad }}
+                </td>
+                <td>
+                    Sexo: {{ $orden->Sexo }}
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Fecha de registro: {{ date('d-m-Y h:i A', strtotime($orden->FechaCreacion)) }}
+                </td>
+                <td>
+                    Servicio: {{ $orden->DescripcionServicio }}
+                </td>
+                <td>
+                    Cama: {{ $orden->Cama }}
+                </td>
+            </tr>
+        </table>
     </htmlpageheader>
     <div class="container">
-        <div class="paciente">
-            <div class="row">
-                <div class="col-6" style="float: left; opacity:1;">
-                    Paciente: {{ $orden->ApellidosNombres }}
-                </div>
-                <div class="col-3" style="float: left;">
-                    Edad: {{ $orden->Edad }}
-                </div>
-                <div class="col-3" style="float: left;">
-                    Sexo: {{ $orden->Sexo }}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-6" style="float: left;">
-                    Fecha de registro: {{ date('d-m-Y h:i A', strtotime($orden->FechaCreacion)) }}
-                </div>
-                <div class="col-6" style="float: left;">
-                    <!--Dr: {{ preg_replace('/[- ]+[0-9]+/', '', $orden->DescripcionMedicoTratante) }}-->
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-6" style="float: left;">
-                    Servicio: {{ $orden->DescripcionServicio }}
-                </div>
-                <div class="col-4" style="float: left;">
-                    Cama: {{ $orden->Cama }}
-                </div>
-            </div>
-        </div>
         @foreach ($items as $key => $examenes)
             <table class="col-12 examen pb-2" style="border: none!important;">
                 <thead>
                     <tr>
-                        <th colspan="4">
+                        <th colspan="4" align="center">
                             <div class="title-2">{{ $key }}</div>
                         </th>
                     </tr>
@@ -81,7 +76,7 @@
                 <table class="col-12 examen pb-2 with-border" style="page-break-inside:avoid;">
                     <thead class="with-border">
                         <tr class="with-border">
-                            <th colspan="4" class="with-border">
+                            <th colspan="4" class="with-border" align="center">
                                 <div class="title">{{ $examen->Descripcion }}</div>
                             </th>
                         </tr>
@@ -171,7 +166,7 @@
 </html>
 <style type="text/css">
     @page {
-        margin: 70px 25px;
+        margin-top: 50mm;
         header: page-header;
         footer: page-footer;
     }
@@ -179,31 +174,34 @@
     .center {
         align: "center";
     }
-    .header{
+
+    .header {
         display: block;
         text-align: center;
         width: 100%;
     }
-    .title{
-        font-weight: bold;
-        font-size: 20px;
-        text-align: center;
-    }
-    .myfixed {
-    position: absolute;
-    overflow: hidden;
-    left: 0;
-    right: 0;
-    width: 100vw;   /* you must specify a width */
-    margin-top: auto;
-    margin-bottom: auto;
-    margin-left: auto;
-    margin-right: auto;
-    border: 1px solid #000088;
-    background-color: #EEDDFF;
-}
 
-.level1 {
+    .title {
+        font-weight: bold;
+        font-family: sans-serif;
+        font-size: 25px;
+        text-align: left;
+    }
+
+    .myfixed {
+        position: absolute;
+        overflow: hidden;
+        left: 0;
+        right: 0;
+        width: 100vw;
+        /* you must specify a width */
+        margin-top: auto;
+        margin-bottom: auto;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .level1 {
         box-decoration-break: slice;
     }
 
@@ -284,8 +282,9 @@
 
     .paciente {
         padding: 10px 10px 10px 10px;
+        margin-top: 10px;
         border: 2px solid black;
-        border-radius: 5px;
+        border-radius: 10px !important;
     }
 
     .detalles {
@@ -299,8 +298,6 @@
         padding: 10px 10px 10px 10px;
 
     }
-
-    .examenes {}
 
     .examen {
         border: 1px solid black;
@@ -389,4 +386,5 @@
     .indigo--text {
         color: blue;
     }
+
 </style>
