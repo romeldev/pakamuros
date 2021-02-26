@@ -58,7 +58,6 @@
                     <v-col cols="2" sm="2" md="1" class="py-0">
                       <v-checkbox
                         v-model="ordenLaboratorio.EsExterno"
-                        disabled
                         label="Paciente externo"
                         color="primary"
                         hide-details
