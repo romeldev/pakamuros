@@ -59,7 +59,9 @@
                     Paciente: {{ $orden->ApellidosNombres }}
                 </div>
                 <div class="col-3" style="float: left;">
+                    @if ($orden->IdPaciente != 0)
                     Edad: {{ $orden->Edad }}
+                    @endif
                 </div>
                 <div class="col-3" style="float: left;">
                     Sexo: {{ $orden->Sexo }}
