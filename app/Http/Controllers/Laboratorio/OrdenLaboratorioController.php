@@ -126,9 +126,9 @@ class OrdenLaboratorioController extends Controller
                         }
                         $temp_prueba = Prueba::find($prueba['IdPrueba']);
                         if ($temp_prueba->Resultado === null && $resultado != null) {
-                            Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Resultado',$prueba['IdPrueba']);
-                        }else if ($temp_prueba->Resultado != $resultado){
-                            Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar',$prueba['IdPrueba']);
+                            Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba']);
+                        } else if ($temp_prueba->Resultado != $resultado) {
+                            Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba']);
                         }
                         $temp_prueba->Resultado = $prueba['Resultado'];
                         $temp_prueba->Metodo = $prueba['Metodo'];
@@ -189,6 +189,7 @@ class OrdenLaboratorioController extends Controller
         });
 
         $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
+
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
 
@@ -217,8 +218,17 @@ class OrdenLaboratorioController extends Controller
             return $agrupados;
         });
 
+        $mpdfConfig = array(
+            'mode' => 'utf-8',
+            'format' => 'A4',
+            'setAutoBottomMargin' => 'stretch',
+            'margin_header' => 5,    // 30mm not pixel
+            'margin_top' => 40,    // 30mm not pixel
+            'margin_footer' => 0,     // 10mm
+            'orientation' => 'P'
+        );
 
-        $pdf = MPDF::loadView('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'));
+        $pdf = MPDF::loadView('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'), [], $mpdfConfig);
         $pdf->getMpdf()->SetWatermarkImage(
             public_path('img/hosp-svg.jpg'),
             1,
