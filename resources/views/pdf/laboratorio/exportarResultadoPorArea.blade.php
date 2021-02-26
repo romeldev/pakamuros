@@ -248,30 +248,27 @@
                 </td>
             </tr>
         </table>
-        <table width="100%" class="paciente">
-            <tr>
-                <td align="left">
+        <div class="paciente">
+            <div class="row">
+                <div class="col-6" style="float: left;">
                     Paciente: {{ $orden->ApellidosNombres }}
-                </td>
-                <td>
+                </div>
+                <div class="col-3" style="float: left;">
                     Edad: {{ $orden->Edad }}
-                </td>
-                <td>
+                </div>
+                <div class="col-3" style="float: left;">
                     Sexo: {{ $orden->Sexo }}
-                </td>
-            </tr>
-            <tr>
-                <td>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6" style="float: left;">
                     Fecha de registro: {{ date('d-m-Y h:i A', strtotime($orden->FechaCreacion)) }}
-                </td>
-                <td>
+                </div>
+                <div class="col-6" style="float: left;">
                     Servicio: {{ $orden->DescripcionServicio }}
-                </td>
-                <td>
-                    Cama: {{ $orden->Cama }}
-                </td>
-            </tr>
-        </table>
+                </div>
+            </div>
+        </div>
     </header>
     <footer>
         <div class="detalles-border-less">
