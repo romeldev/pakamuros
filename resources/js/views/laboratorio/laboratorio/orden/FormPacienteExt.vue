@@ -29,14 +29,14 @@
             <v-col cols="12">
               <v-text-field
                 class="form-control my-0 py-0"
-                label="N° Documento"
+                label="N° Documento (Si no tiene N° de documento ingresar 0)"
                 v-model="paciente.NroDocumento"
               ></v-text-field>
             </v-col>
             <v-col cols="12">
               <v-text-field
                 class="form-control my-0 py-0"
-                label="N° Historia Clinica (Si no tiene historia dejar en 0)"
+                label="N° Historia Clinica (Si no tiene historia ingresar 0)"
                 v-model="paciente.NroHistoriaClinica"
               ></v-text-field>
             </v-col>
