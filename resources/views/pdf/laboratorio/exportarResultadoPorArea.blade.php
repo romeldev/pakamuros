@@ -297,76 +297,76 @@
                         </th>
                     </tr>
                 </thead>
-            </table>
-            @foreach ($examenes as $examen)
-                <table class="col-12 examen pb-2 with-border" style="page-break-inside:avoid;">
-                    <thead class="with-border">
-                        <tr class="with-border">
-                            <th colspan="4" class="with-border">
-                                <div class="title">{{ $examen->Descripcion }}</div>
-                            </th>
-                        </tr>
-                        @if ($examen->HoraTomaPrueba != null && $examen->FechaTomaPrueba != null)
+                @foreach ($examenes as $examen)
+                    <table class="col-12 examen pb-2 with-border" style="page-break-inside:avoid;">
+                        <thead class="with-border">
                             <tr class="with-border">
                                 <th colspan="4" class="with-border">
-                                    <div>Fecha y hora de toma de prueba:
-                                        {{ $examen->FechaTomaPrueba . '  ' . date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
-                                    </div>
+                                    <div class="title">{{ $examen->Descripcion }}</div>
                                 </th>
                             </tr>
-                        @endif
-                        @if ($examen->TipoMuestra)
-                            <tr class="with-border">
-                                <th colspan="4" class="with-border">
-                                    <div>Tipo de muestra:
-                                        {{ $examen->TipoMuestra }}
-                                    </div>
-                                </th>
-                            </tr>
-                        @endif
-                        <tr class="with-border">
-                            <th class="with-border" width="25%">Descripción</th>
-                            <th class="with-border">Resultado</th>
-                            <th class="with-border">Medida</th>
-                            <th class="with-border">Valor Ref.</th>
-                        </tr>
-                    </thead>
-                    <tbody class="with-border">
-                        @foreach ($examen->pruebas as $prueba)
-                            <tr class="{{ $prueba->validarResultado() }} with-border">
-                                <td class="with-border">{{ $prueba->Descripcion }}</td>
-                                <td class="with-border">{{ $prueba->Resultado }}</td>
-                                <td class="with-border">{{ $prueba->Medida }}</td>
-                                <td class="with-border">{{ $prueba->valorReferencialFormateado() }}</td>
-                            </tr>
-                        @endforeach
-                        <tr class="with-border">
-                            <td class="with-border">
-                                Comentarios:
-                            </td>
-                            <td colspan="3" class="with-border wrap">
-                                {{ $examen->Comentarios }}
-                            </td>
-                        </tr>
-                        @if ($examen->empleadoValido != null)
-                            <tr class="with-border">
-                                <th colspan="2" class="with-border">
-                                    <div>
-                                        {{ 'VALIDADO POR: ' . $examen->empleadoValido->ApellidoPaterno . ' ' . $examen->empleadoValido->ApellidoMaterno . ' ' . $examen->empleadoValido->Nombres }}
-                                    </div>
-                                </th>
-                                <th colspan="2" class="with-border">
-                                    @if ($examen->HoraValidacion != null)
-                                        <div>
-                                            {{ 'Fecha y hora de validación: ' . $examen->FechaValidacion . ' ' . date('h:i A', strtotime($examen->HoraValidacion)) }}
+                            @if ($examen->HoraTomaPrueba != null && $examen->FechaTomaPrueba != null)
+                                <tr class="with-border">
+                                    <th colspan="4" class="with-border">
+                                        <div>Fecha y hora de toma de prueba:
+                                            {{ $examen->FechaTomaPrueba . '  ' . date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
                                         </div>
-                                    @endif
-                                </th>
+                                    </th>
+                                </tr>
+                            @endif
+                            @if ($examen->TipoMuestra)
+                                <tr class="with-border">
+                                    <th colspan="4" class="with-border">
+                                        <div>Tipo de muestra:
+                                            {{ $examen->TipoMuestra }}
+                                        </div>
+                                    </th>
+                                </tr>
+                            @endif
+                            <tr class="with-border">
+                                <th class="with-border" width="25%">Descripción</th>
+                                <th class="with-border">Resultado</th>
+                                <th class="with-border">Medida</th>
+                                <th class="with-border">Valor Ref.</th>
                             </tr>
-                        @endif
-                    </tbody>
-                </table>
-            @endforeach
+                        </thead>
+                        <tbody class="with-border">
+                            @foreach ($examen->pruebas as $prueba)
+                                <tr class="{{ $prueba->validarResultado() }} with-border">
+                                    <td class="with-border">{{ $prueba->Descripcion }}</td>
+                                    <td class="with-border">{{ $prueba->Resultado }}</td>
+                                    <td class="with-border">{{ $prueba->Medida }}</td>
+                                    <td class="with-border">{{ $prueba->valorReferencialFormateado() }}</td>
+                                </tr>
+                            @endforeach
+                            <tr class="with-border">
+                                <td class="with-border">
+                                    Comentarios:
+                                </td>
+                                <td colspan="3" class="with-border wrap">
+                                    {{ $examen->Comentarios }}
+                                </td>
+                            </tr>
+                            @if ($examen->empleadoValido != null)
+                                <tr class="with-border">
+                                    <th colspan="2" class="with-border">
+                                        <div>
+                                            {{ 'VALIDADO POR: ' . $examen->empleadoValido->ApellidoPaterno . ' ' . $examen->empleadoValido->ApellidoMaterno . ' ' . $examen->empleadoValido->Nombres }}
+                                        </div>
+                                    </th>
+                                    <th colspan="2" class="with-border">
+                                        @if ($examen->HoraValidacion != null)
+                                            <div>
+                                                {{ 'Fecha y hora de validación: ' . $examen->FechaValidacion . ' ' . date('h:i A', strtotime($examen->HoraValidacion)) }}
+                                            </div>
+                                        @endif
+                                    </th>
+                                </tr>
+                            @endif
+                        </tbody>
+                    </table>
+                @endforeach
+            </table>
         @endforeach
 
     </div>

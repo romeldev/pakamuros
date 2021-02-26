@@ -31,10 +31,14 @@ class PruebaUpdateRequest extends FormRequest
         $tipoValorReferencial = $this->request->get('TipoValorReferencial');
         $reglaMinValRef = ['nullable'];
         $reglaMaxValRef = ['nullable'];
-        if ( $tieneValorReferencial && $tipoValorReferencial != 'mayorQue') {
+        if ( $tieneValorReferencial && $tipoValorReferencial === 'mayorQue') {
             $reglaMinValRef = ['required','numeric'];
         }
-        if ( $tieneValorReferencial && $tipoValorReferencial != 'menorQue') {
+        if ( $tieneValorReferencial && $tipoValorReferencial === 'rango') {
+            $reglaMinValRef = ['required','numeric'];
+            $reglaMaxValRef = ['required','numeric'];
+        }
+        if ( $tieneValorReferencial && $tipoValorReferencial === 'menorQue') {
             $reglaMaxValRef = ['required','numeric'];
         }
         return [
