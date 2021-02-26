@@ -112,7 +112,7 @@ export default {
     },
     addPaciente() {
       let _vacios = 0;
-      this.paciente.ApellidosNombres = `${this.apePat} ${this.apeMat} ${this.nombre}`;
+      this.paciente.ApellidosNombres = `${this.apePat.trim()} ${this.apeMat.trim()} ${this.nombre.trim()}`;
       this.paciente.IdTipoSexo = this.paciente.IdTipoSexo ? 1 : 2;
       for (var key in this.paciente) {
         if (this.paciente[key] === "") {
