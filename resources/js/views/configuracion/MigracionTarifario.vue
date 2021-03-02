@@ -55,6 +55,14 @@
                     </label>
                 </div>
 
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="true" v-model="actualizar_codminsa"
+                           id="chkActualizarCodigoMinsa">
+                    <label class="form-check-label" for="chkActualizarCodigoMinsa">
+                        Actualizar código MINSA
+                    </label>
+                </div>
+
                 <h5 class="mt-2">PRODUCTO / PLAN</h5>
                 <hr class="mt-0">
 
@@ -97,6 +105,7 @@
                                 <li>Código</li>
                                 <li>Descripción</li>
                                 <li>Precio</li>
+                                <li>Código MINSA</li>
                             </ul>
                             <li>Asegúrese que todas las celdas incluyan datos.</li>
                             <li>La columna precio no debe contener letras.</li>
@@ -127,6 +136,7 @@ export default {
         reemplazar_des: false,
         precio_cero: false,
         seleccionar_todo_precio: false,
+        actualizar_codminsa: false,
         archivo: null,
         tiposFinanciamientoShow: [],
         tiposFinanciamientoPrecio: [],
@@ -175,6 +185,7 @@ export default {
                 crear_registro: this.crear_registro,
                 reemplazar_des: this.reemplazar_des,
                 precio_cero: this.precio_cero,
+                actualizar_codminsa: this.actualizar_codminsa,
                 tiposFinanciamiento: this.tiposFinanciamientoPrecio
             }
             formData.append('propiedades', JSON.stringify(datos));

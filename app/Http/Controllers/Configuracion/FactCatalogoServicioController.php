@@ -41,6 +41,7 @@ class FactCatalogoServicioController extends Controller
         $crearRegistro = (bool)$request->crear_registro;
         $reemplazarDescrip = (bool)$request->reemplazar_des;
         $precioCero = (bool)$request->precio_cero;
+        $actualizarCodigoMinsa = (bool)$request->actualizar_codminsa;
         $tiposFinanciamiento = $request->tiposFinanciamiento;
         $archivo = $request->archivo;
 
@@ -54,6 +55,7 @@ class FactCatalogoServicioController extends Controller
                     $codigo = strval($fila[0]);
                     $descripcion = $fila[1];
                     $precio = $fila[2];
+                    $codigoMINSA = $fila[3];
                     $seUsaSinPrecio = null;
 
                     // Buscar producto en base a su codigo
@@ -62,14 +64,23 @@ class FactCatalogoServicioController extends Controller
                     // Verificar que el producto exista
                     if ($producto) {
 
+                        // Actualizar estado del producto
+                        $producto->idEstado = true;
+                        $producto->save();
+
                         // :: a :: Reemplazar descripcion, si reemplazarDescrip es verdadero
                         if ($reemplazarDescrip) {
-                            $producto->idEstado = true;
                             $producto->Nombre = $descripcion;
                             $producto->save();
                         }
 
-                        // :: b :: Reemplazar valor de seUsaSinPrecio
+                        // :: b :: Actualizar codigo MINSA, si actualizarCodigoMinsa es verdadero
+                        if ($actualizarCodigoMinsa) {
+                            $producto->CodMINSA = $codigoMINSA;
+                            $producto->save();
+                        }
+
+                        // :: c :: Reemplazar valor de seUsaSinPrecio
                         $seUsaSinPrecio = $precioCero;
 
                         // Recorrer los planes de financiamiento para encontrar informacion asociada al plan
@@ -113,8 +124,8 @@ class FactCatalogoServicioController extends Controller
 
                             $producto = new FactCatalogoServicios();
                             $producto->Codigo = $codigo;
-                            $producto->CodigoSIS = $codigo;
-                            $producto->CodMINSA = $codigo;
+                            $producto->CodigoSIS = $codigoMINSA;
+                            $producto->CodMINSA = $codigoMINSA;
                             $producto->Nombre = $descripcion;
                             $producto->NombreMINSA = $descripcion;
                             $producto->IdServicioGrupo = $idServicioGrupo;
@@ -129,18 +140,16 @@ class FactCatalogoServicioController extends Controller
                             $producto->LabResultadoAutomatico = false;
                             $producto->save();
 
-                            Log::crear('@migrar',$producto->getTable(),$producto->IdProducto,"Producto insertado en la migracion");
+                            Log::crear('@migrar', $producto->getTable(), $producto->IdProducto, "Producto insertado en la migracion");
 
                             // Obtener planes
                             $planes = TiposFinanciamiento::where('SeIngresPrecios', '1')->where('esSalida', '1')->get();
 
                             // Insertar precios para los diferentes planes
-                            foreach ($planes as $plan)
-                            {
+                            foreach ($planes as $plan) {
                                 $tipo = $plan->IdTipoFinanciamiento;
 
-                                if(in_array($tipo, $tiposFinanciamiento))
-                                {
+                                if (in_array($tipo, $tiposFinanciamiento)) {
                                     $catalogoPlan = new FactCatalogoServiciosHosp();
                                     $catalogoPlan->IdProducto = $producto->IdProducto;
                                     $catalogoPlan->IdTipoFinanciamiento = $tipo;
@@ -148,11 +157,8 @@ class FactCatalogoServicioController extends Controller
                                     $catalogoPlan->PrecioUnitario = $precio;
                                     $catalogoPlan->SeUsaSinPrecio = $seUsaSinPrecio;
                                     $catalogoPlan->save();
-                                }
-                                else
-                                {
-                                    if($seUsaSinPrecio)
-                                    {
+                                } else {
+                                    if ($seUsaSinPrecio) {
                                         $catalogoPlan = new FactCatalogoServiciosHosp();
                                         $catalogoPlan->IdProducto = $producto->IdProducto;
                                         $catalogoPlan->IdTipoFinanciamiento = $tipo;
