@@ -338,6 +338,7 @@ export default {
   mounted() {
     const userEx = this.$store.getters.GET_USER;
     this.title = `${userEx.Nombres} ${userEx.ApellidoPaterno} ${userEx.ApellidoMaterno}`;
+    this.title = this.title.toUpperCase();
     this.VueEnv = this.$store.getters.GET_ENV_VUE;
     this.LaravelEnv = this.$store.getters.GET_ENV_LARAVEL;
   },

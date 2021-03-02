@@ -90,7 +90,8 @@ class OrdenLaboratorio extends Model
      * @var array
      */
     protected $casts = [
-        'TriajeCovic' => 'boolean'
+        'TriajeCovic' => 'boolean',
+        'FechaCreacion' => 'datetime:d-m-Y h:i A'
     ];
 
     /**
