@@ -8,8 +8,8 @@
               Este formulario solo debe ser utilizado si es que no se localizo al
               paciente despues de buscarlo mediante todos los diferentes tipos de busqueda. <br />
               <strong
-                >Los pacientes ingresados por esta opcion seran monitoreados
-                verficicados.</strong
+                >Los pacientes ingresados por esta opcion seran monitoreados y
+                verificados.</strong
               >
             </div>
           </v-alert>
