@@ -1,8 +1,18 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="modalState" persistent max-width="500px">
+    <v-dialog v-model="modalState" persistent max-width="700px">
       <v-card>
         <v-card-title> Formulario de paciente externo </v-card-title>
+        <v-alert dense outlined type="error">
+            <div style="display: block !important">
+              Este formulario solo debe ser utilizado si es que no se localizo al
+              paciente con los diferentes tipos de busqueda. <br />
+              <strong
+                >Los pacientes ingresados por esta opcion seran monitoreados
+                verficicados.</strong
+              >
+            </div>
+          </v-alert>
         <v-card-text class="pb-0">
           <v-row>
             <v-col cols="12">
