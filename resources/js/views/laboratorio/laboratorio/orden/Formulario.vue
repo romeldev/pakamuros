@@ -175,7 +175,6 @@
                       v-show="tipoSeguro.Descripcion == 'SIS'"
                     >
                       <v-text-field
-                        :disabled="disabledByAntecion"
                         :error-messages="errors.CodigoSeguro"
                         :rules="reglaNotNull"
                         label="Codigo Seguro"
@@ -198,7 +197,6 @@
                   <v-row>
                     <v-col class="py-0" cols="12" sm="6" md="4">
                       <v-autocomplete
-                        :disabled="disabledByAntecion"
                         :error-messages="errors.IdMedicoTratante"
                         tabIndex="-4"
                         dense
@@ -208,7 +206,6 @@
                         :items="medicos"
                         item-value="IdMedico"
                         item-text="ApellidosNombres"
-                        clearable
                         return-object
                         class="px-0 py-0"
                         :rules="reglaNull"
@@ -645,6 +642,15 @@ export default {
         this.disabledByAntecion = true;
       }
     },
+    'ordenLaboratorio.EsExterno': {
+            handler: function (val, oldVal) {
+                if (val) {
+                    this.tipoSeguro = {"IdFuenteFinanciamiento":1,"Descripcion":"PARTICULAR"};
+                }else{
+                    this.tipoSeguro = { IdFuenteFinanciamiento: 3, Descripcion: "SIS" }
+                }
+            }
+        },
   },
   computed: {
     sexoPaciente() {
