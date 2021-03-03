@@ -6,7 +6,7 @@
         <v-alert dense outlined type="error">
             <div style="display: block !important">
               Este formulario solo debe ser utilizado si es que no se localizo al
-              paciente con los diferentes tipos de busqueda. <br />
+              paciente despues de buscarlo mediante todos los diferentes tipos de busqueda. <br />
               <strong
                 >Los pacientes ingresados por esta opcion seran monitoreados
                 verficicados.</strong
