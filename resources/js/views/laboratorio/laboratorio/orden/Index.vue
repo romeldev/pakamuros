@@ -555,9 +555,9 @@ export default {
         `/laboratorio/orden/resultado/exportar/${item.IdOrdenLaboratorio}`,
         "_blank"
       );
-      if (item.Estado === "Completado") {
+      /*if (item.Estado === "Completado") {
         this.cambiarEstadoImpresion(item);
-      }
+      }*/
     },
     displayReportByArea({ areas, IdOrdenLaboratorio }) {
       this.areas = this.depurarAreas(areas);
@@ -570,6 +570,7 @@ export default {
     },
     echoAction({ action, orden, message }) {
       let foundIndex = null;
+      message = message.toUpperCase();
       switch (action) {
         case "Registrar":
           Toastr.info(message);
