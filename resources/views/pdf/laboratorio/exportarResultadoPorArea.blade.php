@@ -83,8 +83,8 @@
     }
 
     .table-breaker{
-        /*page-break-inside:avoid;*/
-        page-break-inside:auto;
+        page-break-inside:avoid;
+        /*page-break-inside:auto;*/
     }
 
     /*Owner*/
