@@ -82,6 +82,11 @@
         page-break-after: never;
     }
 
+    .table-breaker{
+        /*page-break-inside:avoid;*/
+        page-break-inside:auto;
+    }
+
     /*Owner*/
 
     div.header {
@@ -104,7 +109,7 @@
 
     div.title-2 {
         font-weight: bold;
-        font-size: 30px;
+        font-size: 25px;
         text-align: center;
         background-color: #d0d0d0;
     }
@@ -309,7 +314,7 @@
                     $area = $key;
                 }
             @endphp
-                <table class="col-12 examen pb-2 with-border" style="page-break-inside:avoid;">
+                <table class="col-12 examen pb-2 with-border table-breaker">
                     <thead class="with-border">
                         @if ($num === 0)
                             <tr style="border: none!important;">
