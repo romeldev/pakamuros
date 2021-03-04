@@ -53,7 +53,7 @@ class FactCatalogoServicioController extends Controller
                 foreach ($hoja as $fila) {
                     // Extraer datos de celdas de interes
                     $codigo = strval($fila[0]);
-                    $descripcion = $fila[1];
+                    $descripcion = substr($fila[1], 0, 255);
                     $precio = $fila[2];
                     $codigoMINSA = $fila[3];
                     $seUsaSinPrecio = null;
