@@ -18,6 +18,35 @@
             <v-window v-model="step">
               <v-window-item :value="1">
                 <v-card-text>
+                  <!-- Es Programa-->
+                  <v-row>
+                    <v-col cols="6" class="py-0">
+                      <div class="d-flex flex-row">
+                        <div class="p-2">Es programa? *</div>
+                        <div class="p-2">
+                          <input
+                            type="radio"
+                            id="one"
+                            value="true"
+                            v-model="ordenLaboratorio.EsPrograma"
+                          />
+                          <label for="one">SI</label>
+                        </div>
+                        <div class="p-2">
+                          <input
+                            type="radio"
+                            id="two"
+                            value="false"
+                            v-model="ordenLaboratorio.EsPrograma"
+                          />
+                          <label for="two">NO</label>
+                        </div>
+                        <div class="p-2 red--text" v-if="errors.EsPrograma">
+                            *{{errors.EsPrograma[0]}}
+                        </div>
+                      </div>
+                    </v-col>
+                  </v-row>
                   <!-- Seccion Paciente-->
                   <v-row>
                     <v-col cols="4" sm="4" md="2" class="py-0">
@@ -68,7 +97,7 @@
                         color="primary"
                         outlined
                         :disabled="!ordenLaboratorio.EsExterno"
-                        @click="pacienteExtDialog=true"
+                        @click="pacienteExtDialog = true"
                       >
                         <div class="text-wrap" style="width: 8rem">
                           Paciente Externo
@@ -490,6 +519,7 @@ export default {
       IdEmpleado: "",
       Cama: null,
       Estado: "Ingresado",
+      EsPrograma: null,
     },
     ordenLaboratorioOriginal: {
       IdOrdenLaboratorio: "",
@@ -642,15 +672,18 @@ export default {
         this.disabledByAntecion = true;
       }
     },
-    'ordenLaboratorio.EsExterno': {
-            handler: function (val, oldVal) {
-                if (val) {
-                    this.tipoSeguro = {"IdFuenteFinanciamiento":1,"Descripcion":"PARTICULAR"};
-                }else{
-                    this.tipoSeguro = { IdFuenteFinanciamiento: 3, Descripcion: "SIS" }
-                }
-            }
-        },
+    "ordenLaboratorio.EsExterno": {
+      handler: function (val, oldVal) {
+        if (val) {
+          this.tipoSeguro = {
+            IdFuenteFinanciamiento: 1,
+            Descripcion: "PARTICULAR",
+          };
+        } else {
+          this.tipoSeguro = { IdFuenteFinanciamiento: 3, Descripcion: "SIS" };
+        }
+      },
+    },
   },
   computed: {
     sexoPaciente() {
@@ -953,5 +986,10 @@ export default {
 <style>
 .v-input--selection-controls {
   margin-top: 0px !important;
+}
+.flex-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 </style>

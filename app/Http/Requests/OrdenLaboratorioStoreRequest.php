@@ -63,6 +63,7 @@ class OrdenLaboratorioStoreRequest extends FormRequest
             'DescripcionServicio' => ['nullable'],
             'examenes' => ['required'],
             'IdEmpleado' => ['nullable'],
+            'EsPrograma' => ['required'],
         ];
     }
 
