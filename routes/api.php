@@ -38,6 +38,8 @@ Route::group(['namespace' => 'Laboratorio'], function () {
         Route::post('orden/examen/validar/{examen}', 'ExamenController@validarExamen');
         //Items de plantilla de examen
         Route::post('prueba/list-pluck', 'PruebaController@listPluck');
+        //rEPORTES
+        Route::get('reporte/last-eight-week', 'ReporteController@lastEightWeekReport');
     });
     //Examenes
     Route::post('examen/listar-por-id-orden', 'ExamenController@listarConPruebasPorIdOrdenLaboratorio');

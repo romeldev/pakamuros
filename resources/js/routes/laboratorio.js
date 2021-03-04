@@ -6,6 +6,11 @@ export const labRoutes = {
         import("../layouts/Dashboard.vue"),
     children: [
         {
+            path: "/spa/laboratorio/reportes",
+            name: "laboratorio.orden.reportes",
+            component: require('../views/laboratorio/reportes/Index.vue').default,
+        },
+        {
             path: "/spa/laboratorio/orden",
             name: "laboratorio.orden.index",
             component: require('../views/laboratorio/laboratorio/orden/Index.vue').default,
