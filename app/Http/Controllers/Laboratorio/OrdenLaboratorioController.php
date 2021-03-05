@@ -183,7 +183,8 @@ class OrdenLaboratorioController extends Controller
                     $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
                 }])
                 ->withCount('pruebas')
-                ->orderBy('pruebas_count', 'desc')->get();
+                //->orderBy('pruebas_count', 'desc')
+                ->get();
             $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
             return $agrupados;
         });
@@ -254,7 +255,9 @@ class OrdenLaboratorioController extends Controller
             ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }])
-            ->withCount('pruebas')->orderBy('pruebas_count', 'desc')->get();
+            ->withCount('pruebas')
+            //->orderBy('pruebas_count', 'desc')
+            ->get();
         $items = $items->groupBy('areaLaboratorio.Nombre');
 
         $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
