@@ -155,12 +155,12 @@ export default {
               to: { name: "laboratorio.orden.index" },
               clave: "specialItem",
             },
-            {
+           /* {
               icon: "mdi-clipboard-edit-outline",
               title: "Reportes",
               to: { name: "laboratorio.orden.reportes" },
               clave: "specialItem",
-            },
+            },*/
             {
               icon: "mdi-account-outline",
               title: "Personal",

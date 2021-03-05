@@ -3,11 +3,11 @@
     <v-dialog v-model="showModal" persistent max-width="80vw">
       <v-card>
         <v-card-title class="py-0 my-0">
-          {{title}}
+          {{ title }}
         </v-card-title>
         <v-card-title class="py-0 my-0">
           <v-text-field
-          class="py-0 my-0"
+            class="py-0 my-0"
             v-model="searchValue"
             append-icon="mdi-magnify"
             label="Ingrese el nombre a buscar"
@@ -201,18 +201,20 @@ export default {
       this.modalState = false;
     },
     customSort(items, index, isDesc) {
-      if (this.searchType === "Editar") {
-        items.sort((a, b) => {
-          if (isDesc != "false") {
-            let foundIndex = 1;
-            foundIndex = this.itemsSelected.findIndex(
-              (x) => x.IdPrueba === a.IdPrueba
-            );
-            return foundIndex === -1 ? 1 : -1;
-          } else {
-            return b[index] < a[index] ? -1 : 1;
-          }
-        });
+      if (this.itemsSelected) {
+        if (this.searchType === "Editar") {
+          items.sort((a, b) => {
+            if (isDesc != "false") {
+              let foundIndex = 1;
+              foundIndex = this.itemsSelected.findIndex(
+                (x) => x.IdPrueba === a.IdPrueba
+              );
+              return foundIndex === -1 ? 1 : -1;
+            } else {
+              return b[index] < a[index] ? -1 : 1;
+            }
+          });
+        }
       }
       return items;
     },
