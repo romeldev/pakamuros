@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Facturacion;
 use App\Http\Controllers\Controller;
 use App\Jobs\NuevoComprobante;
 use App\Models\Facturacion\CajaComprobantePago;
+use App\Models\Facturacion\Empleado;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\Models\Facturacion\Paciente;
 use App\Models\Facturacion\Proveedor;
@@ -225,7 +226,7 @@ class IntegracionFacturacionController extends Controller
         // Codificar JSON
         $comprobanteAPIJSON         = json_encode($comprobanteAPI);
         //        exit($comprobanteAPIJSON);
-        $respuestaAPI               = $this->curlRequestAPI($comprobanteAPIJSON, 'documents');
+        $respuestaAPI               = $this->curlRequestAPI($comprobanteAPIJSON, 'documents', $adicional_idCajero);
         return $respuestaAPI;
     }
 
@@ -365,14 +366,31 @@ class IntegracionFacturacionController extends Controller
         return $respuestaAPI;
     }
 
-    private function curlRequestAPI($jsonToSend, $route)
+    private function curlRequestAPI($jsonToSend, $route, $idCajero)
     {
+        // *****************************************************************
+        // *****************************************************************
+        // Obtener API KEY DE CAJERO
+        // *****************************************************************
+        // *****************************************************************
+
+        $empleado   = Empleado::find($idCajero);
+        $key        = null;
+        if($empleado)
+        {
+            $key    = $empleado->key_fact;
+        }
+        $key = $key ?? 'W6HC6ZMAolYDBCl8ZleEulJvTS2hicRV1xToBV0qRVYCmKBgzp';
+
+        // *****************************************************************
+        // *****************************************************************
+
         $curl               = curl_init();
         $configuracion      = app('config')->get('facturacion');
         $endpoint           = $configuracion["endpoint"];
         $endpoint           = $endpoint . $route;
-        $keyAutorization    = $configuracion["key_autorization"];
-
+        // $keyAutorization    = $configuracion["key_autorization"];
+        $keyAutorization    = $key;
 
         curl_setopt_array($curl, array(
             CURLOPT_URL             => $endpoint,
