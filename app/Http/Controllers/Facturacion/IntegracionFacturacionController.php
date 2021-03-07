@@ -226,7 +226,7 @@ class IntegracionFacturacionController extends Controller
         // Codificar JSON
         $comprobanteAPIJSON         = json_encode($comprobanteAPI);
         //        exit($comprobanteAPIJSON);
-        $respuestaAPI               = $this->curlRequestAPI($comprobanteAPIJSON, 'documents', $adicional_idCajero);
+        $respuestaAPI               = $this->curlRequestAPI($comprobanteAPIJSON, 'documents', $objDetalle->IdCajero);
         return $respuestaAPI;
     }
 
