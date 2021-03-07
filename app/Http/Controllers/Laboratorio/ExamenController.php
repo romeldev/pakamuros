@@ -18,7 +18,9 @@ class ExamenController extends Controller
         $examenes =   Cache::remember($key, 180, function () use($idOrden) {
             $sinAgrupar = Examen::where('IdOrdenLaboratorio', $idOrden)->with(['pruebas','areaLaboratorio','empleadoValido'=> function ($query) {
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
-            }])->withCount('pruebas')->orderBy('pruebas_count', 'asc')->get();
+            }])->withCount('pruebas')
+            ->orderBy('pruebas_count', 'asc')
+            ->get();
             $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
             return $agrupados;
         });

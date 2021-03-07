@@ -1,0 +1,571 @@
+<template>
+  <div>
+    <v-row v-if="loading" justify="center">
+      <spinner></spinner>
+    </v-row>
+    <v-card v-for="(area, index) in items" :key="index">
+      <v-card-title class="blue-grey lighten-5 justify-center"
+        >ÁREA: {{ index }}
+      </v-card-title>
+      <v-card flat tile>
+        <v-row justify="center">
+          <v-card
+            v-for="(examen, index) in area"
+            :key="index"
+            class="mb-4 ml-2"
+            elevation="0"
+            outlined
+            width="100vw"
+          >
+            <v-card-title>{{ examen.Descripcion }} </v-card-title>
+            <v-card-title>
+              <v-row>
+                <v-col cols="12">
+                  <div class="input-group">
+                    <span
+                      class="input-group-text"
+                      style="width: 250px !important"
+                      id="input-date"
+                      >Fecha de toma de muestra:
+                    </span>
+                    <div style="width: 250px !important">
+                      <v-text-field
+                        class="form-control my-0 py-0"
+                        :disabled="
+                          deshabilitarInput(examen.HoraTomaPrueba, examen)
+                        "
+                        name="txtFecha"
+                        type="date"
+                        v-model="examen.FechaTomaPrueba"
+                      ></v-text-field>
+                    </div>
+                  </div>
+                </v-col>
+                <v-col cols="12">
+                  <div class="form-group">
+                    <div class="input-group">
+                      <span
+                        class="input-group-text"
+                        style="width: 250px !important"
+                        id="input-edad"
+                        >Hora de toma de muestra:
+                      </span>
+                      <div style="width: 250px !important">
+                        <v-text-field
+                          type="time"
+                          :disabled="
+                            deshabilitarInput(examen.HoraTomaPrueba, examen)
+                          "
+                          class="form-control my-0 py-0"
+                          v-model="examen.HoraTomaPrueba"
+                        ></v-text-field>
+                      </div>
+                    </div>
+                  </div>
+                </v-col>
+              </v-row>
+              <v-row>
+                <v-col cols="12" class="pt-0">
+                  <div class="input-group">
+                    <span
+                      class="input-group-text"
+                      id="inputGroup-sizing-default"
+                      style="width: 250px !important"
+                      >Tipo de muestra:</span
+                    >
+                    <div>
+                      <v-autocomplete
+                        dense
+                        solo
+                        hide-details
+                        single-line
+                        :disabled="
+                          deshabilitarInput(examen.TipoMuestra, examen)
+                        "
+                        class="form-control"
+                        label="Seleccione el tipo de muestra"
+                        v-model="examen.TipoMuestra"
+                        :items="tiposMuestras"
+                        auto-select-first
+                      >
+                      </v-autocomplete>
+                    </div>
+                  </div>
+                </v-col>
+              </v-row>
+            </v-card-title>
+            <v-card-text class="error">
+              <div id="container">
+                <v-simple-table>
+                  <template v-slot:default>
+                    <thead>
+                      <tr>
+                        <th class="text-left">Descripción</th>
+                        <th class="text-left">Medida</th>
+                        <th class="text-left">Valor Referencial</th>
+                        <th class="text-left">Resultado</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr
+                        v-for="(input, index) in examen.pruebas"
+                        :key="index"
+                        :class="checkInput(input)"
+                      >
+                        <td>
+                          <div
+                            class="text-wrap"
+                            style="width: 6rem; font-size: 0.7rem"
+                          >
+                            {{ input.Descripcion }}
+                          </div>
+                        </td>
+                        <td>
+                          <div style="font-size: 0.7rem">
+                            {{ input.Medida }}
+                          </div>
+                        </td>
+                        <td>
+                          <div style="font-size: 0.7rem">
+                            {{ getValorReferencial(input) }}
+                          </div>
+                        </td>
+                        <td>
+                          <v-text-field
+                            v-if="input.TipoCampo == 'number'"
+                            type="number"
+                            :disabled="
+                              deshabilitarInput(input.Resultado, examen)
+                            "
+                            v-model="input.Resultado"
+                            :rules="[(value) => !!value || 'requerido.']"
+                          ></v-text-field>
+                          <v-text-field
+                            v-if="input.TipoCampo == 'string'"
+                            type="text"
+                            :disabled="
+                              deshabilitarInput(input.Resultado, examen)
+                            "
+                            v-model="input.Resultado"
+                            :rules="[(value) => !!value || 'requerido.']"
+                          ></v-text-field>
+
+                          <select
+                            v-if="input.TipoCampo == 'combo'"
+                            class="custom-select"
+                            :disabled="
+                              deshabilitarInput(input.Resultado, examen)
+                            "
+                            v-model="input.Resultado"
+                          >
+                            <option selected value="">
+                              Seleccione resultado...
+                            </option>
+                            <option
+                              v-for="(value, index) in input.DatosCombo"
+                              :key="index"
+                            >
+                              {{ value }}
+                            </option>
+                          </select>
+                          <textarea
+                            class="form-control"
+                            rows="6"
+                            :disabled="
+                              deshabilitarInput(input.Resultado, examen)
+                            "
+                            v-model="input.Resultado"
+                            v-if="input.TipoCampo == 'text'"
+                            placeholder="Ingrese resultado"
+                            required
+                          ></textarea>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </template>
+                </v-simple-table>
+              </div>
+            </v-card-text>
+            <v-card-actions>
+              <textarea
+                class="form-control"
+                rows="4"
+                :disabled="deshabilitarInput(examen.Comentarios, examen)"
+                v-model="examen.Comentarios"
+                placeholder="Comentario"
+              ></textarea>
+            </v-card-actions>
+            <v-card-actions class="my-0 py-0">
+              <v-chip
+                class="ma-2"
+                :color="
+                  examen.empleado_valido === null ? 'error' : 'indigo darken-3'
+                "
+                outlined
+                label
+              >
+                <v-icon left>
+                  {{
+                    examen.empleado_valido === null
+                      ? "mdi-close-octagon-outline"
+                      : "mdi-book-check-outline"
+                  }}
+                </v-icon>
+                {{
+                  examen.empleado_valido === null
+                    ? "Validacion pendiente"
+                    : `Validado por: ${examen.empleado_valido.ApellidoPaterno} ${examen.empleado_valido.ApellidoMaterno} ${examen.empleado_valido.Nombres} `
+                }}
+              </v-chip>
+              <v-spacer />
+              <v-btn
+                v-if="
+                  cargos('Validar resultados (Laboratorio)') &&
+                  examen.empleado_valido === null
+                "
+                color="primary"
+                @click="save"
+                :disabled="loadingGuardar"
+                :loading="loadingGuardar"
+              >
+                Guardar
+              </v-btn>
+              <v-btn
+                v-if="
+                  cargos('Validar resultados (Laboratorio)') &&
+                  examen.empleado_valido === null
+                "
+                color="primary"
+                outlined
+                :loading="loadingValidar"
+                @click="validar(examen)"
+                class="white--text"
+                title="Verifica que el resultado es correcto"
+                >Validar</v-btn
+              >
+            </v-card-actions>
+            <v-card-actions
+              v-if="examen.FechaValidacion != null"
+              class="my-0 py-0"
+            >
+              <v-chip color="indigo darken-3" outlined label class="ma-2">
+                {{
+                  `Fecha y hora de validación: ${formatearFechaHora(examen)}`
+                }}
+              </v-chip>
+            </v-card-actions>
+          </v-card>
+        </v-row>
+      </v-card>
+    </v-card>
+
+    <v-footer app class="text--accent-3" style="height: 3rem">
+      <v-btn
+        color="error"
+        class="mx-3"
+        @click="$router.push({ name: 'laboratorio.orden.index' })"
+        :disabled="loadingGuardar"
+        :loading="loadingGuardar"
+      >
+        <v-icon left dark color="white">
+          mdi-arrow-left-bold-box-outline
+        </v-icon>
+        Atras
+      </v-btn>
+      <span class="black--text">{{ Paciente }}</span>
+      <v-spacer></v-spacer>
+      <v-btn
+        color="primary"
+        @click="save"
+        :disabled="loadingGuardar"
+        :loading="loadingGuardar"
+      >
+        Guardar
+      </v-btn>
+    </v-footer>
+  </div>
+</template>
+
+<script>
+export default {
+  props: ["IdOrdenLaboratorio", "Paciente"],
+  data: () => ({
+    items: [],
+    loading: true,
+    tiposMuestras: [
+      "SUERO",
+      "PLASMA",
+      "SANGRE TOTAL",
+      "ORINA",
+      "LCR",
+      "LIQUIDO PLEURAL",
+      "LIQUIDO ASCITICO",
+      "HECES",
+      "SECRECION",
+      "ESPUTO",
+      "SEMEN",
+      "RASPADO DE PIEL",
+      "SECRECION FARINGEA",
+      "SECRECION VAGINAL",
+      "SECRECION DE HERIDA",
+    ],
+    cols: 2,
+    loadingValidar: false,
+    loadingGuardar: false,
+  }),
+  watch: {},
+  computed: {
+    columns () {
+      let columns = []
+      let mid = Math.ceil(this.items.length / this.cols)
+      for (let col = 0; col < this.cols; col++) {
+        columns.push(this.items.slice(col * mid, col * mid + mid))
+      }
+      return columns
+    }
+  },
+  created() {
+    this.$store.dispatch("is", "LA");
+    this.searchExamenesPorIdOrden();
+  },
+  methods: {
+    searchExamenesPorIdOrden() {
+      this.loading = true;
+      axios
+        .post(`/api/examen/listar-por-id-orden`, {
+          IdOrdenLaboratorio: this.IdOrdenLaboratorio,
+        })
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.items = data.examenes;
+          } else {
+            this.swalMessage(data.message);
+          }
+          this.loading = false;
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+    },
+    save() {
+      this.loadingGuardar = true;
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      axios
+        .post("/api/laboratorio/orden/completar", {
+          examenes: this.items,
+          IdEmpleado: id,
+          IdOrdenLaboratorio: this.IdOrdenLaboratorio,
+        })
+        .then(({ data }) => {
+          if (data.status == "200") {
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+            this.searchExamenesPorIdOrden();
+            /*
+            window.history.length > 1
+              ? this.$router.go(-1)
+              : this.$router.push({ name: "laboratorio.orden.index" });*/
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+          if (error.response.status == 422) {
+            //console.log(errors);
+            this.errors = error.response.data.errors;
+          } else {
+            this.close();
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loadingGuardar = false;
+        });
+    },
+    validar({ IdExamen }) {
+      Swal.fire({
+        title: "Estas seguro?",
+        text:
+          "Una vez validado no se podran modificar los resultados de este examen!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Si, validar examen!",
+        cancelButtonText: "Cancelar",
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.loadingValidar = true;
+          //Empleado
+          let id = this.$store.getters.GET_USER_ID;
+          axios
+            .post("/api/laboratorio/orden/completar", {
+              examenes: this.items,
+              IdEmpleado: id,
+              IdOrdenLaboratorio: this.IdOrdenLaboratorio,
+            })
+            .then(({ data }) => {
+              if (data.status == "200") {
+                axios
+                  .post(`/api/laboratorio/orden/examen/validar/${IdExamen}`, {
+                    IdEmpleado: id,
+                  })
+                  .then(({ data }) => {
+                    if (data.status == "200") {
+                      Toast.fire({
+                        icon: "success",
+                        title: data.message,
+                      });
+                      this.searchExamenesPorIdOrden();
+                    } else {
+                      this.swalMessage(data.message);
+                    }
+                  })
+                  .catch((error) => {
+                    Toast.fire({
+                      icon: "error",
+                      title: error.response.data.message,
+                    });
+                    if (error.response.status == 422) {
+                      //console.log(errors);
+                      this.errors = error.response.data.errors;
+                    } else {
+                      this.close();
+                    }
+                    // console.log(error.config);
+                  })
+                  .finally(() => {
+                    this.loadingValidar = false;
+                  });
+              } else {
+                this.swalMessage(data.message);
+              }
+            })
+            .catch((error) => {
+              Toast.fire({
+                icon: "error",
+                title: error.response.data.message,
+              });
+              if (error.response.status == 422) {
+                //console.log(errors);
+                this.errors = error.response.data.errors;
+              } else {
+                this.close();
+              }
+              // console.log(error.config);
+            })
+            .finally(() => {
+              this.loadingGuardar = false;
+            });
+        }
+      });
+    },
+    getValorReferencial(item) {
+      let tipoValorReferencial = item.TipoValorReferencial;
+      let valorRef;
+      switch (tipoValorReferencial) {
+        case "rango":
+          valorRef = `${item.MinimoValorReferencial} A ${item.MaximoValorReferencial}`;
+          return valorRef;
+          break;
+        case "menorQue":
+          valorRef = `< ${item.MaximoValorReferencial}`;
+          return valorRef;
+          break;
+        case "mayorQue":
+          valorRef = `${item.MinimoValorReferencial} <`;
+          return valorRef;
+          break;
+
+        default:
+          return "";
+
+          break;
+      }
+    },
+    checkInput(item) {
+      let color = "black--text";
+      let tipValRef = item.TipoValorReferencial;
+      let tipCampo = item.TipoCampo;
+      let result = item.Resultado;
+      let min = item.MinimoValorReferencial;
+      let max = item.MaximoValorReferencial;
+      if (result) {
+        if (tipCampo === "number" && result.length > 0) {
+          switch (tipValRef) {
+            case "rango":
+              if (result < min) {
+                color = "indigo--text";
+              }
+              if (result > max) {
+                color = "red--text";
+              }
+              return color;
+              break;
+            case "menorQue":
+              if (result > max) {
+                color = "red--text";
+              }
+              return color;
+              break;
+            case "mayorQue":
+              if (result < min) {
+                color = "red--text";
+              }
+              break;
+
+            default:
+              return "";
+
+              break;
+          }
+        }
+      }
+      return color;
+    },
+    swalMessage(message, title = "Advertencia!", icon = "warning") {
+      Swal.fire({
+        title: title,
+        text: message,
+        icon: icon,
+        confirmButtonText: "Ok",
+      });
+    },
+    deshabilitarInput(input, examen) {
+      if (examen.empleado_valido != null) {
+        return false;
+      } else {
+        return false;
+      }
+    },
+    formatearFechaHora({ FechaValidacion, HoraValidacion }) {
+      return `${FechaValidacion} ${HoraValidacion.slice(0, 8)}`;
+    },
+  },
+};
+</script>
+
+<style scoped>
+#container {
+    column-count:2;
+    -moz-column-count:2;
+    -webkit-column-count:2;
+
+    width:95vw;
+}
+</style>
