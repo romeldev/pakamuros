@@ -54,7 +54,7 @@ class PruebaController extends Controller
             'DatosCombo' => $request['DatosCombo'],
         ]);
 
-        Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Registrar', $prueba->IdPrueba);
+        Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Registrar', $prueba->IdPrueba,'Plantilla');
         return ['status' => 200, 'message' => 'Creado con exito'];
     }
     /**
@@ -78,7 +78,7 @@ class PruebaController extends Controller
             'TipoCampo' => $request['TipoCampo'],
             'DatosCombo' => json_encode($request['DatosCombo']),
         ]);
-        Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Actualizar', $request['IdPrueba']);
+        Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Actualizar', $request['IdPrueba'],'Plantilla');
         return ['status' => 200, 'message' => 'Editado con exito'];
     }
 }

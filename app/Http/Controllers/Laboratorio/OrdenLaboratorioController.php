@@ -105,6 +105,7 @@ class OrdenLaboratorioController extends Controller
                 }
                 //Deshabilito la inserción de primary key
                 DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
+                Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen);
             }
             Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Registrar', $orden->IdOrdenLaboratorio);
             DB::commit();

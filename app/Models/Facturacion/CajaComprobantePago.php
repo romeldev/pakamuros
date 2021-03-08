@@ -50,6 +50,10 @@ class CajaComprobantePago extends Model
     {
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion @NroSerie = '$serie', @NroDocumento='$correlativo';");
     }
+    public static function detalleComprobanteFarmacia($serie, $correlativo)
+    {
+        return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$serie', @NroDocumento='$correlativo';");
+    }
 
 
 }

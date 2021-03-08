@@ -290,6 +290,7 @@ export default {
       { id: "ApellidosNombres", value: "Apell. y Nomb." },
       { id: "NroHistoriaClinica", value: "N° Historia Clinica" },
       { id: "NroDocumento", value: "Doc. Identidad" },
+      { id: "IdOrdenLaboratorio", value: "N° Orden Laboratorio" },
     ],
     estadosBusquedasOrd: [
       { id: "Todos", value: "Todos" },
