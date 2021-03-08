@@ -100,6 +100,7 @@ class OrdenLaboratorioController extends Controller
                     $prueba->IdPrueba = (int) $maxIdPrueba + 1;
                     $prueba->IdExamen = $examen->IdExamen;
                     $prueba->EsPlantilla = false;
+                    $prueba->Resultado = NULL;
                     $prueba->save();
                 }
                 //Deshabilito la inserción de primary key
@@ -142,12 +143,14 @@ class OrdenLaboratorioController extends Controller
                             $resultado = null;
                         }
                         $temp_prueba = Prueba::find($prueba['IdPrueba']);
-                        if ($temp_prueba->Resultado === null && $resultado != null) {
-                            Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba'],$prueba['Resultado']);
-                        } else if ($temp_prueba->Resultado != $resultado) {
-                            Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba'],$prueba['Resultado']);
+                        if ($resultado != null) {
+                            if ($temp_prueba->Resultado === null) {
+                                Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba'], $resultado);
+                            } else if ($temp_prueba->Resultado != $resultado) {
+                                Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba'], $resultado);
+                            }
                         }
-                        $temp_prueba->Resultado = $prueba['Resultado'];
+                        $temp_prueba->Resultado = $resultado;
                         $temp_prueba->Metodo = $prueba['Metodo'];
                         $temp_prueba->save();
                     }
@@ -361,7 +364,7 @@ class OrdenLaboratorioController extends Controller
                 break;
         }
         $ordenes = "";
-        $ordenes = OrdenLaboratorio::whereRaw("upper(" . $tipoBusqueda . ") like upper('%' +'" . $paramBusqueda . "' + '%')".$estadoQuery)
+        $ordenes = OrdenLaboratorio::whereRaw("upper(" . $tipoBusqueda . ") like upper('%' +'" . $paramBusqueda . "' + '%')" . $estadoQuery)
             ->orderBy('FechaCreacion', 'desc')
             ->paginate($pagesize);
         if (!$ordenes->isEmpty()) {
