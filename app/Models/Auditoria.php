@@ -40,7 +40,7 @@ class Auditoria extends Model
      */
     protected $connection = 'sqlsrv';
 
-    public static function Registrar($idEmpleado, $tabla, $accion, $idReferencial)
+    public static function Registrar($idEmpleado, $tabla, $accion, $idReferencial, $detalle = null)
     {
         if ($idEmpleado) {
             //Habilito la inserción de primary key
@@ -52,6 +52,7 @@ class Auditoria extends Model
             $auditoria->Tabla = $tabla;
             $auditoria->Accion = $accion;
             $auditoria->IdReferencial = $idReferencial;
+            $auditoria->Detalle = $detalle;
 
             $auditoria->save();
             //Deshabilito la inserción de primary key
