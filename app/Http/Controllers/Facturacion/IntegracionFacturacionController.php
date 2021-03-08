@@ -19,7 +19,7 @@ class IntegracionFacturacionController extends Controller
     {
         $comprobantesPendientes = HGJFacturacionElectronicaControl::pendiente()->get();
         foreach ($comprobantesPendientes as $pendiente) {
-            $respuestaJSON = $this->newInvoiceApi($pendiente->idComprobantePago);
+            $respuestaJSON = $this->newInvoice($pendiente->idComprobantePago);
             $pendiente->respuesta   = $respuestaJSON;
             $pendiente->enviado     = 1;
             $pendiente->save();
@@ -27,7 +27,7 @@ class IntegracionFacturacionController extends Controller
         }
     }
 
-    public function newInvoiceApi($idCajaComprobantePago)
+    public function newInvoice($idCajaComprobantePago)
     {
         //        $idCajaComprobantePago              = 1109;
         $objComprobante                     = CajaComprobantePago::find($idCajaComprobantePago);
