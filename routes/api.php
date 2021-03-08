@@ -21,6 +21,7 @@ DB::listen(function($e){
 Route::group(['namespace' => 'Laboratorio'], function () {
     Route::group(['prefix' => 'laboratorio'], function () {
         Route::post('orden', 'OrdenLaboratorioController@index');
+        Route::post('orden/incomplete-list', 'OrdenLaboratorioController@incompleteList');
         Route::post('orden/store', 'OrdenLaboratorioController@store');
         Route::post('orden/buscar', 'OrdenLaboratorioController@buscar');
         Route::post('orden/eliminar', 'OrdenLaboratorioController@delete');

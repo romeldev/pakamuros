@@ -41,6 +41,23 @@ class OrdenLaboratorioController extends Controller
         }
     }
     /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function incompleteList(Request $request)
+    {
+        $pagesize = $request->pagesize;
+        $ordenes = OrdenLaboratorio::orderBy('IdOrdenLaboratorio', 'desc')
+            ->where('Estado', '!=', 'Completado')
+            ->paginate($pagesize);
+        if (!$ordenes->isEmpty()) {
+            return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes];
+        } else {
+            return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes];
+        }
+    }
+    /**
      * Store a newly created resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
@@ -126,9 +143,9 @@ class OrdenLaboratorioController extends Controller
                         }
                         $temp_prueba = Prueba::find($prueba['IdPrueba']);
                         if ($temp_prueba->Resultado === null && $resultado != null) {
-                            Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba']);
+                            Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba'],$prueba['Resultado']);
                         } else if ($temp_prueba->Resultado != $resultado) {
-                            Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba']);
+                            Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba'],$prueba['Resultado']);
                         }
                         $temp_prueba->Resultado = $prueba['Resultado'];
                         $temp_prueba->Metodo = $prueba['Metodo'];
@@ -323,8 +340,28 @@ class OrdenLaboratorioController extends Controller
         $paramBusqueda = $request->parametro;
         $tipoBusqueda = $request->tipo;
         $pagesize = $request->pagesize;
+        $estado = $request->estado;
+        $estadoQuery = "";
+        switch ($estado) {
+            case 'Ingresado':
+                $estadoQuery = " and Estado = 'Ingresado'";
+                break;
+            case 'Procesando':
+                $estadoQuery = " and Estado = 'Procesando'";
+                break;
+            case 'Completado':
+                $estadoQuery = " and Estado = 'Completado'";
+                break;
+            case 'Incompleto':
+                $estadoQuery = " and Estado != 'Completado'";
+                break;
+
+            default:
+                $estadoQuery = "";
+                break;
+        }
         $ordenes = "";
-        $ordenes = OrdenLaboratorio::whereRaw("upper(" . $tipoBusqueda . ") like upper('%' +'" . $paramBusqueda . "' + '%')")
+        $ordenes = OrdenLaboratorio::whereRaw("upper(" . $tipoBusqueda . ") like upper('%' +'" . $paramBusqueda . "' + '%')".$estadoQuery)
             ->orderBy('FechaCreacion', 'desc')
             ->paginate($pagesize);
         if (!$ordenes->isEmpty()) {

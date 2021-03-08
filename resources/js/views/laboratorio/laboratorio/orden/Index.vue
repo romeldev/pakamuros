@@ -27,13 +27,28 @@
             </div>
             <v-text-field
               class="form-control my-0 py-0"
-              style="width: 200px !important"
+              style="width: 170px !important"
               v-model="searchValue"
               label="Parametro busqueda de paciente"
               single-line
               hide-details
               v-on:keyup.enter="searchOrdenes"
             ></v-text-field>
+            <div style="width: 130px !important">
+              <v-select
+                dense
+                solo
+                hide-details
+                single-line
+                class="form-control"
+                label="Estados"
+                v-model="estadoBusSelecOrd"
+                :items="estadosBusquedasOrd"
+                item-value="id"
+                item-text="value"
+                persistent-hint
+              ></v-select>
+            </div>
             <v-btn
               depressed
               class="btn btn-outline-secondary"
@@ -276,7 +291,15 @@ export default {
       { id: "NroHistoriaClinica", value: "N° Historia Clinica" },
       { id: "NroDocumento", value: "Doc. Identidad" },
     ],
+    estadosBusquedasOrd: [
+      { id: "Todos", value: "Todos" },
+      { id: "Ingresado", value: "Ingresados" },
+      { id: "Procesando", value: "Procesando" },
+      { id: "Completado", value: "Completados" },
+      { id: "Incompleto", value: "Incompletos" },
+    ],
     tipBusSelecOrd: "ApellidosNombres",
+    estadoBusSelecOrd: "Todos",
   }),
   watch: {
     realizoCambios(val) {
@@ -435,6 +458,40 @@ export default {
           // console.log(error.config);
         });
     },
+    loadImcompleteItems() {
+      this.isSearch = false;
+      this.items = [];
+      this.loading = true;
+      const crsfToken = document
+        .querySelector('meta[name="csrf-token"]')
+        .getAttribute("content");
+      window.axios.defaults.headers.common["X-CSRF-TOKEN"] = crsfToken;
+      axios
+        .post(`/api/laboratorio/orden/incomplete-list`, {
+          page: this.page,
+          pagesize: this.pageSize,
+        })
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.items = data.ordenes.data;
+            this.totalPages = data.ordenes.last_page;
+          } else {
+            this.swalMessage(data.message);
+          }
+          this.loading = false;
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+    },
     searchOrdenes() {
       this.loading = true;
       this.isSearch = true;
@@ -442,6 +499,7 @@ export default {
         .post(`/api/laboratorio/orden/buscar`, {
           tipo: this.tipBusSelecOrd,
           parametro: this.searchValue,
+          estado: this.estadoBusSelecOrd,
           page: this.page,
           pagesize: this.pageSize,
         })
@@ -544,6 +602,7 @@ export default {
     limpiar() {
       this.isSearch = false;
       this.searchValue = "";
+      this.estadoBusSelecOrd = "Todos";
     },
     editarExamenes({ IdOrdenLaboratorio }) {
       this.searchParam = IdOrdenLaboratorio;
@@ -643,19 +702,19 @@ export default {
         this.ordenes = _items;
       }
     },
-    verificarPermiso(item){
-        let _estado = false;
-        if (item.Estado != 'Completado') {
-            _estado = false;
-        }else{
-             _estado = true;
-        }
-         let id = this.$store.getters.GET_USER_ID;
-        if (id === 738 || id === 4076) {
-            _estado = true;
-        }
-        return _estado;
-    }
+    verificarPermiso(item) {
+      let _estado = false;
+      if (item.Estado != "Completado") {
+        _estado = false;
+      } else {
+        _estado = true;
+      }
+      let id = this.$store.getters.GET_USER_ID;
+      if (id === 738 || id === 4076) {
+        _estado = true;
+      }
+      return _estado;
+    },
   },
 };
 </script>
