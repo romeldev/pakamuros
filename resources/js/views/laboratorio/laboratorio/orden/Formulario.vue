@@ -42,7 +42,7 @@
                           <label for="two">NO</label>
                         </div>
                         <div class="p-2 red--text" v-if="errors.EsPrograma">
-                            *{{errors.EsPrograma[0]}}
+                          *{{ errors.EsPrograma[0] }}
                         </div>
                       </div>
                     </v-col>
@@ -614,8 +614,8 @@ export default {
     personal: [],
     fuentesFinanciamiento: [],
     procedencias: [],
-    procedencia: { IdDepartamento: 2, Nombre: "HOSPITALIZACION" },
-    procedenciaOriginal: { IdDepartamento: 2, Nombre: "HOSPITALIZACION" },
+    procedencia: null,
+    procedenciaOriginal: null,
     servicios: [],
     servicio: {},
     tiposReferencias: [],
@@ -627,13 +627,16 @@ export default {
   watch: {
     procedencias(val) {
       if (val.length > 0) {
-        this.buscarServicoPorIdProcedencia();
+        //this.buscarServicoPorIdProcedencia();
       }
     },
     servicios(val) {
       if (val.length > 0) {
         //this.servicio = val[0];
       }
+    },
+    servicio(val) {
+      this.buscarProcedenciasporIdServicio();
     },
     paciente(val) {
       let idTipoSexo = parseInt(val.IdTipoSexo);
@@ -734,6 +737,7 @@ export default {
     this.getPersonal();
     this.getFuentesFinanciamiento();
     this.getProcedencias();
+    this.getServicios();
     this.getTiposSexo();
     this.tiposBusquedasDiag = [
       { id: "CodigoCIE10", nombre: "Codigo CIE 10" },
@@ -912,6 +916,28 @@ export default {
           // console.log(error.config);
         });
     },
+    getServicios() {
+      axios
+        .post(`/api/servicios/listar`)
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.servicios = data.servicios;
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+    },
     getTiposSexo() {
       axios
         .post(`/api/tipos-sexo/listar-select`)
@@ -943,6 +969,31 @@ export default {
         .then(({ data }) => {
           if (data.message == "OK") {
             this.servicios = data.servicios;
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+    },
+    buscarProcedenciasporIdServicio() {
+      let IdServicio = this.servicio.IdServicio;
+      axios
+        .post(`/api/procedencias/listar-por-id-servicio`, {
+          IdServicio: IdServicio,
+        })
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.procedencia = data.procedencia[0];
           } else {
             this.swalMessage(data.message);
           }

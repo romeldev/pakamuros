@@ -13,6 +13,23 @@ class ServicioController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    public function listar()
+    {
+        $servicios = Servicio::select('IdServicio', 'Servicios.Nombre')
+        ->orderBy('Servicios.Nombre')
+        ->get();
+
+        if (!$servicios->isEmpty()) {
+            return ['status' => 200, 'message' => 'OK', 'servicios' => $servicios];
+        } else {
+            return ['status' => 200, 'message' => 'No se encuentran registros', 'servicios' => $servicios];
+        }
+    }
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function listarPorIdProcedenciaSelect(Request $request)
     {
         $id = $request->IdDepartamento;

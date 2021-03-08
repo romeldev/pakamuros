@@ -58,6 +58,8 @@ Route::group(['namespace' => 'Laboratorio'], function () {
     Route::post('fuentes-financiamiento/listar-select', 'FuenteFinanciamientoController@listarSelect');
 
     Route::post('procedencias/listar-select', 'ProcedenciaController@listarSelect');
+    Route::post('procedencias/listar-por-id-servicio', 'ProcedenciaController@buscarPorIdServicio');
+    Route::post('servicios/listar', 'ServicioController@listar');
     Route::post('servicios/listar-por-procedencia-select', 'ServicioController@listarPorIdProcedenciaSelect');
     Route::post('tipos-sexo/listar-select', 'TipoSexoController@listarSelect');
     //Plantillas de examen

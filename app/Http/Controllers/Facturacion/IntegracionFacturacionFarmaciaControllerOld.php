@@ -3,11 +3,8 @@
 namespace App\Http\Controllers\Facturacion;
 
 use App\Http\Controllers\Controller;
-use App\Models\Facturacion\CajaComprobantePago;
-use App\Models\Facturacion\Empleado;
 use App\Models\Facturacion\FarmMovimiento;
 use App\Models\Facturacion\Paciente;
-use App\Models\Facturacion\Proveedor;
 use Illuminate\Http\Request;
 
 class IntegracionFacturacionFarmaciaController extends Controller
@@ -15,42 +12,34 @@ class IntegracionFacturacionFarmaciaController extends Controller
     public function newInvoiceApi($idCajaComprobantePago)
     {
         //        $idCajaComprobantePago              = 1109;
-        $objComprobante                     = CajaComprobantePago::find($idCajaComprobantePago);
+        $objMovimiento                    = FarmMovimiento::find($idCajaComprobantePago);
+        $objComprobante = FarmMovimiento::movimientoVentas($objMovimiento->MovNumero);
+        $objComprobanteDetalles = FarmMovimiento::detallesMovimientoVentas($objMovimiento->MovNumero);
 
         if (empty($objComprobante)) {
             throw new \Exception("No se ha encontrado el comprobante con el ID $idCajaComprobantePago");
         }
 
-        $cajero = Empleado::find($objComprobante->IdCajero);
-
         // DATOS GENERALES
         $comprobanteAPI                                         = array();
-        $comprobanteAPI["serie_documento"]                      = $objComprobante->NroSerie;
-        $comprobanteAPI["numero_documento"]                     = intval($objComprobante->NroDocumento);
-        $comprobanteAPI["fecha_de_emision"]                     = $objComprobante->fechaEmision->format('Y-m-d');
-        $comprobanteAPI["hora_de_emision"]                      = $objComprobante->fechaEmision->format('H:i:s');
+        $documento = explode("-", $objMovimiento->DocumentoNumero);
+        $comprobanteAPI["serie_documento"]                      = $documento[0];
+        $comprobanteAPI["numero_documento"]                     = intval($documento[1]);
+        $comprobanteAPI["fecha_de_emision"]                     = $objMovimiento->fechaCreacion->format('Y-m-d');
+        $comprobanteAPI["hora_de_emision"]                      = $objMovimiento->fechaCreacion->format('H:i:s');
         $comprobanteAPI["codigo_tipo_operacion"]                = "0101";
-        $comprobanteAPI["codigo_tipo_documento"]                = ($objComprobante->IdTipoComprobante == 2) ? "01" : "03";
+        //Como solo se utilizaran boletas se configura "03" por default
+        //$comprobanteAPI["codigo_tipo_documento"]                = ($objMovimiento->DocumentoIdtipo == 16) ? "03" : "01";
+        $comprobanteAPI["codigo_tipo_documento"]                = "03";
         $comprobanteAPI["codigo_tipo_moneda"]                   = "PEN";
-        $comprobanteAPI["fecha_de_vencimiento"]                 = $objComprobante->fechaEmision->format('Y-m-d');
-        $comprobanteAPI["numero_orden_de_compra"]               = $objComprobante->IdComprobantePago;
+        $comprobanteAPI["fecha_de_vencimiento"]                 = $objMovimiento->fechaCreacion->format('Y-m-d');
+        $comprobanteAPI["numero_orden_de_compra"]               = $objMovimiento->MovNumero;
 
         // DATOS DEL PACIENTE
         $cliente                                                = array();
 
-        if (!empty($objComprobante->RUC)) {
-            // Comprobante emitido con factura
-            $objProveedor                                       = Proveedor::where('Ruc', $objComprobante->RUC)->firstOrFail();
-            $cliente["codigo_tipo_documento_identidad"]         = "6";
-            $cliente["numero_documento"]                        = $objProveedor->Ruc;
-            $cliente["apellidos_y_nombres_o_razon_social"]      = $objProveedor->RazonSocial;
-            $cliente["codigo_pais"]                             = "PE";
-            $cliente["ugibeo"]                                  = "60801";
-            $cliente["direccion"]                               = $objProveedor->direccion;
-            $cliente["correo_electronico"]                      = $objProveedor->email;
-            $cliente["telefono"]                                = null;
-        } else if (!empty($objComprobante->IdPaciente)) {
-            $objPaciente                                        = Paciente::find($objComprobante->IdPaciente);
+        if (!empty($objComprobante->idPaciente)) {
+            $objPaciente                                        = Paciente::find($objComprobante->idPaciente);
             switch ($objPaciente->IdDocIdentidad) {
                 case 1: {
                         $cliente["codigo_tipo_documento_identidad"]         = "1";
@@ -88,47 +77,22 @@ class IntegracionFacturacionFarmaciaController extends Controller
                 $cliente["telefono"]                                = $objPaciente->Telefono;
             }
         } else {
+            throw new \Exception("No se ha encontrado el paciente");
+            /*
             $cliente["codigo_tipo_documento_identidad"]         = "0";
             $cliente["numero_documento"]                        = "99999999";
-            $cliente["apellidos_y_nombres_o_razon_social"]      = $objComprobante->RazonSocial;
+            $cliente["apellidos_y_nombres_o_razon_social"]      = $objComprobanteDetalles[0]['Nombres'] . $objComprobanteDetalles[0]['ApellidoPaterno']. $objComprobanteDetalles[0]['ApellidoMaterno'];
             $cliente["codigo_pais"]                             = "PE";
             $cliente["ugibeo"]                                  = "60801";
             $cliente["direccion"]                               = "-";
             $cliente["correo_electronico"]                      = null;
-            $cliente["telefono"]                                = null;
+            $cliente["telefono"]                                = null;*/
         }
 
         $comprobanteAPI["datos_del_cliente_o_receptor"] = $cliente;
 
-        //DATOS DE DESCUENTO (OPCIONAL - Solo enviar cuando existe descuento)
-        if ($objComprobante->Exoneraciones > 0.00) {
-            $descuentoRest                                  = array();
-            $descuentoRest["codigo"]                        = "02";
-            $descuentoRest["descripcion"]                   = "DESCUENTO GLOBAL QUE AFECTA LA BASE IMPONIBLE";
-            $descuentoRest["factor"]                        = round($objComprobante->Exoneraciones / $objComprobante->SubTotal, 2);
-            $descuentoRest["monto"]                         = round($objComprobante->Exoneraciones, 2);
-
-            // SISGALENPLUS tiene una particularidad: Guarda los datos de manera diferente para boleta que para factura
-            // Para boleta el subtotal incluye la exoneracion o descuento.
-            // Para factura el subtotal no incluye la exoneracion o descuento.
-            // 2 = Factura en SISGALENPLUS
-            if ($objComprobante->IdTipoComprobante == 2) {
-                $descuentoRest["base"]                          = $objComprobante->SubTotal + $objComprobante->Exoneraciones;
-            } else {
-                $descuentoRest["base"]                          = $objComprobante->SubTotal;
-            }
-
-            $comprobanteAPI["descuentos"][]                 = $descuentoRest;
-        }
-
-
-        // MONTOS TOTALES
         $totalesRest                                        = array();
-        // ######################################################################################
-        // Solo enviar si existe un descuento registrado
-        if ($objComprobante->Exoneraciones > 0.00) {
-            $totalesRest["total_descuentos"]                = $objComprobante->Exoneraciones;
-        }
+
         // ######################################################################################
 
         $totalesRest["total_exportacion"]                  = 0.00;
@@ -137,42 +101,36 @@ class IntegracionFacturacionFarmaciaController extends Controller
         // SISGALENPLUS tiene una particularidad: Guarda los datos de manera diferente para boleta que para factura
         // Para boleta el subtotal incluye la exoneracion o descuento.
         // Para factura el subtotal no incluye la exoneracion o descuento.
-        // 2 = Factura en SISGALENPLUS
-        if ($objComprobante->IdTipoComprobante == 2) {
-            $totalesRest["total_operaciones_inafectas"]     = $objComprobante->SubTotal + $objComprobante->Exoneraciones;
-        } else {
-            $totalesRest["total_operaciones_inafectas"]     = $objComprobante->SubTotal;
-        }
+        $totalesRest["total_operaciones_inafectas"]     = $objMovimiento->Total;
 
         $totalesRest["total_operaciones_exoneradas"]       = 0.00;
         $totalesRest["total_operaciones_gratuitas"]        = 0.00;
         $totalesRest["total_igv"]                          = 0.00;
         $totalesRest["total_impuestos"]                    = 0.00;
-        $totalesRest["total_valor"]                        = $objComprobante->Total;
-        $totalesRest["total_venta"]                        = $objComprobante->Total;
+        $totalesRest["total_valor"]                        = $objMovimiento->Total;
+        $totalesRest["total_venta"]                        = $objMovimiento->Total;
         $comprobanteAPI["totales"]                         = $totalesRest;
 
 
         // ITEMS DE CADA PRODUCTO
-        $objDetalles    =   CajaComprobantePago::detalleComprobanteFarmacia($objComprobante->NroSerie,  $objComprobante->NroDocumento);
         $itemsRest    = array();
 
-        foreach ($objDetalles as $objDetalle) {
+        foreach ($objComprobanteDetalles as $objDetalle) {
             $item_codigo_interno                = $objDetalle->Codigo;
-            $item_descripcion                   = $objDetalle->NombreProducto;
+            $item_descripcion                   = $objDetalle->Nombre;
             $item_codigo_producto_sunat         = null;
             $item_unidad_de_medida              = "NIU";
             $item_cantidad                      = $objDetalle->cantidad;
-            $item_valor_unitario                = $objDetalle->PrecioUnitario;
+            $item_valor_unitario                = $objDetalle->precio;
             $item_codigo_tipo_precio            = "01";
-            $item_precio_unitario               = $objDetalle->PrecioUnitario;
+            $item_precio_unitario               = $objDetalle->precio;
             $item_codigo_tipo_afectacion_igv    = "30";
-            $item_total_base_igv                = $objDetalle->cantidad * $objDetalle->PrecioUnitario;
+            $item_total_base_igv                = $objDetalle->cantidad * $objDetalle->precio;
             $item_porcentaje_igv                = 18.00;
             $item_total_igv                     = 0.00;
             $item_total_impuestos               = 0.00;
-            $item_total_valor_item              = $objDetalle->cantidad * $objDetalle->PrecioUnitario;
-            $item_total_item                    = $objDetalle->cantidad * $objDetalle->PrecioUnitario;
+            $item_total_valor_item              = $objDetalle->cantidad * $objDetalle->precio;
+            $item_total_item                    = $objDetalle->cantidad * $objDetalle->precio;
             $itemsRest[]                      =
                 [
                     'codigo_interno'                    =>  $item_codigo_interno,
@@ -199,21 +157,23 @@ class IntegracionFacturacionFarmaciaController extends Controller
         $pagosRest["codigo_metodo_pago"]                = "01";
         $pagosRest["codigo_destino_pago"]               = null;
         $pagosRest["referencia"]                        = "EFECT";
-        $pagosRest["monto"]                             = $objComprobante->Total;
+        $pagosRest["monto"]                             = $objMovimiento->Total;
         $comprobanteAPI["pagos"][]                      = $pagosRest;
 
+
         // :: DATOS ADICIONALES
-        $objDetalle                                 = $objDetalles[0];
-        $adicional_idCajero                         = "ID Cajero: {$objDetalle->IdCajero}";
-        $adicional_idCajaGestion                    = "ID Gestión Caja: {$objComprobante->IdGestionCaja}";
-        $adicional_nombreCaja                       = "Nombre caja: {$objDetalle->nombreCaja}";
-        $adicional_usuarioDespacho                  = "Usuario caja: {$cajero->Nombres} {$cajero->ApellidoPaterno} {$cajero->ApellidoMaterno}";
-        $comprobanteAPI["informacion_adicional"]    = "$adicional_idCajero|$adicional_idCajaGestion|$adicional_nombreCaja|$adicional_usuarioDespacho";
+        $objDetalle                                 = $objComprobanteDetalles[0];
+        $adicional_idCajero                         = "ID Cajero: {$objMovimiento->idUsuario}";
+        //$adicional_idCajaGestion                    = "ID Gestión Caja: {$$objMovimiento->IdGestionCaja}";
+        //$adicional_nombreCaja                       = "Nombre caja: {$objDetalle->nombreCaja}";
+        $adicional_usuarioDespacho                  = "Usuario caja: {$objDetalle->Nombres } {$objDetalle->ApellidoPaterno} {$objDetalle->ApellidoMaterno}";
+        $comprobanteAPI["informacion_adicional"]    = "$adicional_idCajero|$adicional_usuarioDespacho";
 
         // Codificar JSON
         $comprobanteAPIJSON         = json_encode($comprobanteAPI);
+        //dd($comprobanteAPI,$comprobanteAPIJSON);
         //        exit($comprobanteAPIJSON);
-        $respuestaAPI               = $this->curlRequestAPI($comprobanteAPIJSON, 'documents', $objDetalle->IdCajero);
+        $respuestaAPI               = $this->curlRequestAPI($comprobanteAPIJSON, 'documents');
         return $respuestaAPI;
     }
 
