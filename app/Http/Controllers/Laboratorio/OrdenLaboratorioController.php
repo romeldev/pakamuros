@@ -45,17 +45,12 @@ class OrdenLaboratorioController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function incompleteList(Request $request)
+    public function incompleteList()
     {
-        $pagesize = $request->pagesize;
-        $ordenes = OrdenLaboratorio::orderBy('IdOrdenLaboratorio', 'desc')
-            ->where('Estado', '!=', 'Completado')
-            ->paginate($pagesize);
-        if (!$ordenes->isEmpty()) {
-            return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes];
-        } else {
-            return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes];
-        }
+        $ordenes = OrdenLaboratorio::without('areas','tipoServicio')->select(DB::raw("COUNT(OrdenesLaboratorio.IdOrdenLaboratorio) AS CANT"))
+            ->whereRaw("OrdenesLaboratorio.FechaCreacion >= DATEADD(WEEK, -1, GETDATE()) AND OrdenesLaboratorio.Estado != 'Completado'")
+            ->first();
+        return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes??['CANT' => "0"]];
     }
     /**
      * Store a newly created resource in storage.

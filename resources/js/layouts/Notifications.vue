@@ -1,4 +1,5 @@
 <template>
+  <!--<v-menu bottom left open-on-hover>-->
   <v-menu bottom left open-on-hover>
     <template v-slot:activator="{ on, attrs }">
       <v-badge
@@ -23,10 +24,10 @@
           >No tiene notificaciónes</v-list-item-title
         >
       </v-list-item>
-      <v-list-item v-for="(notification, i) in notifications" :key="i">
+      <v-list-item v-for="(notification, i) in notifications" :key="i" :class="notification.class">
         <v-list-item-subtitle>{{ notification.message }}</v-list-item-subtitle>
       </v-list-item>
-      <v-divider v-if="tieneNotificaciones"></v-divider>
+      <v-divider v-if="tieneNotificaciones" class="my-0 py-0" ></v-divider>
       <v-list-item v-if="tieneNotificaciones" @click="clearNotifications()">
         <v-list-item-subtitle>Limpiar Notificaciones</v-list-item-subtitle>
       </v-list-item>
@@ -60,10 +61,6 @@ export default {
     },
   },
   created(){
-      this.$store.commit("SET_ADD_NOTIFICATION", {
-      class: '',
-      message: "Tienes ordenes pendientes",
-    });
   },
   methods: {
     clearNotifications() {
@@ -75,5 +72,10 @@ export default {
 <style scoped>
 .sin-notificaciones{
    background-image: linear-gradient(to right, #00b09b, #96c93d)!important;
+}
+.ordenes-pendientes{
+   background-image: radial-gradient(circle, rgba(251,173,63,1) 0%, rgba(252,70,70,1) 100%)!important;
+   color: white!important;
+   font-weight: bold;
 }
 </style>

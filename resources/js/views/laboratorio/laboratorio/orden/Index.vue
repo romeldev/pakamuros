@@ -357,6 +357,7 @@ export default {
       { text: "Acciones", value: "actions", sortable: false },
     ];
     this.loadItems();
+    this.loadImcompleteItems();
   },
   beforeDestroy() {
     // using "removeListener" here, but this should be whatever $socket provides
@@ -475,38 +476,19 @@ export default {
         });
     },
     loadImcompleteItems() {
-      this.isSearch = false;
-      this.items = [];
-      this.loading = true;
-      const crsfToken = document
-        .querySelector('meta[name="csrf-token"]')
-        .getAttribute("content");
-      window.axios.defaults.headers.common["X-CSRF-TOKEN"] = crsfToken;
       axios
-        .post(`/api/laboratorio/orden/incomplete-list`, {
-          page: this.page,
-          pagesize: this.pageSize,
-        })
+        .post(`/api/laboratorio/orden/incomplete-list`)
         .then(({ data }) => {
           if (data.message == "OK") {
-            this.items = data.ordenes.data;
-            this.totalPages = data.ordenes.last_page;
-          } else {
-            this.swalMessage(data.message);
+            let _cant = data.ordenes.CANT;
+            this.$store.commit("SET_ADD_NOTIFICATION", {
+              key: "OrdenesPendientes",
+              class: "ordenes-pendientes text--white",
+              message: `${_cant} ordenes sin completar en los ultimos 7 dias`,
+            });
           }
-          this.loading = false;
         })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
-            }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        });
+        .catch((error) => {});
     },
     searchOrdenes() {
       this.loading = true;

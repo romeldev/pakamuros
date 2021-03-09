@@ -18,7 +18,24 @@ export const dashboard = {
         },
         SET_ADD_NOTIFICATION(state, value) {
             let _notifications = JSON.parse(state.notifications);
-            _notifications.push(value);
+            let foundIndex = null;
+            let _items = [];
+            foundIndex = _notifications.findIndex(
+                (x) => x.key === value.key
+            );
+            if (foundIndex >= 0) {
+                _notifications.forEach((element) => {
+                    if (element.key === value.key) {
+                        _items.push(value);
+                    } else {
+                        _items.push(element);
+                    }
+                });
+                _notifications = _items;
+            } else {
+                _notifications.unshift(value);
+            }
+
             state.notifications = JSON.stringify(_notifications);
         },
         CLEAR_NOTIFICATIONS(state) {
