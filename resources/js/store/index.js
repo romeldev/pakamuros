@@ -9,8 +9,9 @@ Vue.use(Vuex);
 import { auth } from './auth';
 import { config } from './config';
 import { lab } from './lab';
+import { dashboard } from './dashboard';
 const dataState = new createPersistedState({
-    paths: ['auth.user','auth.cargos','auth.items','auth.groups','lab.paciente','lab.pruebaOrden','config.env'],
+    paths: ['auth.user','auth.cargos','auth.items','auth.groups','lab.paciente','lab.pruebaOrden','config.env','dashboard.notifications','dashboard.display'],
     storage: {
         getItem: (key) => ls.get(key),
         setItem: (key, value) => ls.set(key, value),
@@ -22,7 +23,8 @@ export default new Vuex.Store({
     modules: {
         auth,
         config,
-        lab
+        lab,
+        dashboard
     },
     plugins: [dataState],
 });

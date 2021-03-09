@@ -1,5 +1,3 @@
-import store from './index'
-import axios from 'axios'
 export const config = {
     state:{
         VueEnv: 'development',

@@ -80,7 +80,16 @@
         <v-icon left> mdi-wrench</v-icon>
         Desarrollador LARAVEL
       </v-chip>
-      <v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
+      <notifications></notifications>
+      <v-btn
+        @click="update"
+        fab
+        dark
+        outlined
+        title="Actualizar"
+        small
+        color="primary"
+      >
         <v-icon>mdi-refresh</v-icon>
       </v-btn>
       <v-btn icon @click.stop="rightDrawer = !rightDrawer">
@@ -130,8 +139,9 @@
 
 <script>
 import passwordForm from "../components/DialogPassChange";
+import notifications from "./Notifications.vue";
 export default {
-  components: { passwordForm },
+  components: { passwordForm, notifications },
   props: ["user"],
   data() {
     return {
@@ -155,7 +165,7 @@ export default {
               to: { name: "laboratorio.orden.index" },
               clave: "specialItem",
             },
-           /* {
+            /* {
               icon: "mdi-clipboard-edit-outline",
               title: "Reportes",
               to: { name: "laboratorio.orden.reportes" },
@@ -320,20 +330,19 @@ export default {
           ],
         },
 
-          {
-              icon: "mdi-tools",
-              clave: "FC",
-              title: "Ajustes SGP",
-              items: [
-                  {
-                      icon: "mdi-database-import",
-                      title: "Migración tarifario",
-                      to: { name: "migracion-tarifario" },
-                      clave: "FacturacionCatalogoServicios",
-                  }
-              ],
-          },
-
+        {
+          icon: "mdi-tools",
+          clave: "FC",
+          title: "Ajustes SGP",
+          items: [
+            {
+              icon: "mdi-database-import",
+              title: "Migración tarifario",
+              to: { name: "migracion-tarifario" },
+              clave: "FacturacionCatalogoServicios",
+            },
+          ],
+        },
       ],
       miniVariant: false,
       right: true,
@@ -342,6 +351,10 @@ export default {
     };
   },
   mounted() {
+    /*this.$store.commit("SET_ADD_NOTIFICATION", {
+      cant: 8,
+      message: "Tienes ordenes pendientes",
+    });*/
     const userEx = this.$store.getters.GET_USER;
     this.title = `${userEx.Nombres} ${userEx.ApellidoPaterno} ${userEx.ApellidoMaterno}`;
     this.title = this.title.toUpperCase();
@@ -381,7 +394,7 @@ export default {
   },
 };
 </script>
-<style>
+<style scoped>
 .v-enter-active,
 .v-leave-active {
   transition: opacity 0.3s;

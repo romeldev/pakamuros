@@ -1,0 +1,79 @@
+<template>
+  <v-menu bottom left open-on-hover>
+    <template v-slot:activator="{ on, attrs }">
+      <v-badge
+        :color="numberNotifications === 0 ? 'primary' : 'error'"
+        :content="numberNotifications"
+        :value="numberNotifications"
+        left
+        class="mx-3"
+      >
+        <v-icon
+          :color="numberNotifications === 0 ? 'primary' : 'error'"
+          v-bind="attrs"
+          v-on="on"
+        >
+          mdi-bell-outline
+        </v-icon>
+      </v-badge>
+    </template>
+    <v-list class="overflow-y-auto my-0 py-0" max-height="400">
+      <v-list-item v-if="!tieneNotificaciones" class="sin-notificaciones">
+        <v-list-item-title
+          >No tiene notificaciónes</v-list-item-title
+        >
+      </v-list-item>
+      <v-list-item v-for="(notification, i) in notifications" :key="i">
+        <v-list-item-subtitle>{{ notification.message }}</v-list-item-subtitle>
+      </v-list-item>
+      <v-divider v-if="tieneNotificaciones"></v-divider>
+      <v-list-item v-if="tieneNotificaciones" @click="clearNotifications()">
+        <v-list-item-subtitle>Limpiar Notificaciones</v-list-item-subtitle>
+      </v-list-item>
+    </v-list>
+  </v-menu>
+</template>
+
+<script>
+export default {
+  computed: {
+    notifications: {
+      get() {
+        return this.$store.getters.GET_NOTIFICATIONS;
+      }
+    },
+    numberNotifications: {
+      get() {
+        let _items = this.$store.getters.GET_NOTIFICATIONS;
+        return _items.length;
+      },
+    },
+    tieneNotificaciones: {
+      get() {
+        let _items = this.$store.getters.GET_NOTIFICATIONS;
+        if (_items.length === 0) {
+          return false;
+        } else {
+          return true;
+        }
+      },
+    },
+  },
+  created(){
+      this.$store.commit("SET_ADD_NOTIFICATION", {
+      class: '',
+      message: "Tienes ordenes pendientes",
+    });
+  },
+  methods: {
+    clearNotifications() {
+      this.$store.commit("CLEAR_NOTIFICATIONS");
+    },
+  },
+};
+</script>
+<style scoped>
+.sin-notificaciones{
+   background-image: linear-gradient(to right, #00b09b, #96c93d)!important;
+}
+</style>
