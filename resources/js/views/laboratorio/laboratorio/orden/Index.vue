@@ -1,5 +1,19 @@
 <template>
   <v-card>
+    <v-fab-transition>
+      <v-btn
+        fab
+        large
+        absolute
+        v-show="false"
+        dark
+        bottom
+        right
+        class="v-btn--example"
+      >
+        <v-icon>mdi-bell-outline</v-icon>
+      </v-btn>
+    </v-fab-transition>
     <v-card-title>
       <v-row>
         <v-col cols="9" class="py-0">
@@ -116,6 +130,7 @@
             outlined
             x-small
             dark
+            @click="cambiarEstadoImpresion(item)"
             v-text="item.EstadoImpresion"
             :text-color="getColorImpresion(item)"
           >
@@ -569,36 +584,38 @@ export default {
         }
       });
     },
-    cambiarEstadoImpresion({ IdOrdenLaboratorio }) {
-      this.loading = true;
-      //Empleado
-      let id = this.$store.getters.GET_USER_ID;
-      axios
-        .post(`/api/laboratorio/orden/estado/impreso`, {
-          IdOrdenLaboratorio: IdOrdenLaboratorio,
-          IdEmpleado: id,
-        })
-        .then(({ data }) => {
-          if (data.message == "OK") {
-            this.loadItems();
-          } else {
-            this.swalMessage(data.message);
-          }
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
+    cambiarEstadoImpresion({ IdOrdenLaboratorio, EstadoImpresion }) {
+      if (EstadoImpresion !== "Impreso") {
+        this.loading = true;
+        //Empleado
+        let id = this.$store.getters.GET_USER_ID;
+        axios
+          .post(`/api/laboratorio/orden/estado/impreso`, {
+            IdOrdenLaboratorio: IdOrdenLaboratorio,
+            IdEmpleado: id,
+          })
+          .then(({ data }) => {
+            if (data.message == "OK") {
+              this.loadItems();
+            } else {
+              this.swalMessage(data.message);
             }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        })
-        .finally(() => {
-          this.loading = false;
-        });
+          })
+          .catch((error) => {
+            if (error.response) {
+              if (error.response.status === 401) {
+              }
+            } else if (error.request) {
+              // console.log(error.request);
+            } else {
+              // console.log("Error", error.message);
+            }
+            // console.log(error.config);
+          })
+          .finally(() => {
+            this.loading = false;
+          });
+      }
     },
     limpiar() {
       this.isSearch = false;
@@ -720,4 +737,11 @@ export default {
 };
 </script>
 
-<style></style>
+<style scoped>
+/* This is for documentation purposes and will not be needed in your application */
+.v-btn--example {
+  bottom: 0;
+  position: absolute;
+  margin: 25px 25px 25px 25px;
+}
+</style>
