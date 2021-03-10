@@ -61,51 +61,89 @@
             </td>
         </tr>
     </table>
+    @php
+        $subtotal = 0;
+        $exoneraciones = 0;
+        $total = 0;
+        $devuelto = 0;
+    @endphp
     @foreach ($collection as $keyO => $origen)
-    <div class="title">{{ $keyO }}</div>
+        <div class="title">{{ $keyO }}</div>
         <div>
             @foreach ($origen as $keyT => $tipo)
-            <div class="sub-title">{{ $keyT }}</div>
+                <div class="sub-title">{{ $keyT }}</div>
                 <div>
-                    <table class="full-width mt-10 mb-10">
-                        <thead class="">
-                            <tr>
-                                <th class="border-top-bottom desc-9 text-left">SERIE</th>
-                                <th class="border-top-bottom desc-9 text-left">NUMERO</th>
-                                <th class="border-top-bottom desc-9 text-left">SUBT.</th>
-                                <th class="border-top-bottom desc-9 text-left">EXON.</th>
-                                <th class="border-top-bottom desc-9 text-left">TOTAL</th>
-                                <th class="border-top-bottom desc-9 text-left">ESTADO</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @php
-                                $subtotal = 0;
-                                $exoneraciones = 0;
-                                $total = 0;
-                            @endphp
-                            @foreach ($tipo as $comprobante)
-                                @php
-                                    $subtotal += $comprobante->SubTotal;
-                                    $exoneraciones += $comprobante->Exoneraciones;
-                                    $total += $comprobante->Total;
-                                @endphp
+                    @if ($keyT !== 'N.CREDITO')
+                        <table class="full-width mt-10 mb-10">
+                            <thead class="">
                                 <tr>
-                                    <th class="desc-9 text-left font-none">{{ $comprobante->NroSerie }}</th>
-                                    <th class="desc-9 text-left font-none">{{ $comprobante->NroDocumento }}</th>
-                                    <th class="desc-9 text-left font-none">
-                                        {{ number_format($comprobante->SubTotal, 2) }}
-                                    </th>
-                                    <th class="desc-9 text-left font-none">
-                                        {{ number_format($comprobante->Exoneraciones, 2) }}</th>
-                                    <th class="desc-9 text-left font-none">
-                                        {{ number_format($comprobante->Total, 2) }}
-                                    </th>
-                                    <th class="desc-9 text-left font-none">{{ $comprobante->DescripcionEstado }}</th>
+                                    <th class="border-top-bottom desc-9 text-left">SERIE</th>
+                                    <th class="border-top-bottom desc-9 text-left">NUMERO</th>
+                                    <th class="border-top-bottom desc-9 text-left">SUBT.</th>
+                                    <th class="border-top-bottom desc-9 text-left">EXON.</th>
+                                    <th class="border-top-bottom desc-9 text-left">TOTAL</th>
+                                    <th class="border-top-bottom desc-9 text-left">ESTADO</th>
                                 </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                @foreach ($tipo as $comprobante)
+                                    @php
+                                        $subtotal += $comprobante->SubTotal;
+                                        $exoneraciones += $comprobante->Exoneraciones;
+                                        $total += $comprobante->Total;
+                                    @endphp
+                                    <tr>
+                                        <th class="desc-9 text-left font-none">{{ $comprobante->NroSerie }}</th>
+                                        <th class="desc-9 text-left font-none">{{ $comprobante->NroDocumento }}</th>
+                                        <th class="desc-9 text-left font-none">
+                                            {{ number_format($comprobante->SubTotal, 2) }}
+                                        </th>
+                                        <th class="desc-9 text-left font-none">
+                                            {{ number_format($comprobante->Exoneraciones, 2) }}</th>
+                                        <th class="desc-9 text-left font-none">
+                                            {{ number_format($comprobante->Total, 2) }}
+                                        </th>
+                                        <th class="desc-9 text-left font-none">{{ $comprobante->DescripcionEstado }}
+                                        </th>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    @else
+                        <table class="full-width mt-10 mb-10">
+                            <thead class="">
+                                <tr>
+                                    <th class="border-top-bottom desc-9 text-left">SERIE</th>
+                                    <th class="border-top-bottom desc-9 text-left">NUMERO</th>
+                                    <th colspan="2" class="border-top-bottom desc-9 text-left">DOC.AFEC.</th>
+                                    <th class="border-top-bottom desc-9 text-left">TOTAL</th>
+                                    <th class="border-top-bottom desc-9 text-left">TIP.NOTA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($tipo as $comprobante)
+                                    @php
+                                        $subtotal += $comprobante->SubTotal;
+                                        $exoneraciones += $comprobante->Exoneraciones;
+                                        $total += $comprobante->Total;
+                                        $devuelto += (-1)*$comprobante->Total;
+                                    @endphp
+                                    <tr>
+                                        <th class="desc-9 text-left font-none">{{ $comprobante->NroSerie }}</th>
+                                        <th class="desc-9 text-left font-none">{{ $comprobante->NroDocumento }}</th>
+                                        <th colspan="2" class="desc-9 text-left font-none">
+                                            {{ $comprobante->serie_afectado . '-' . $comprobante->correlativo_afectado }}
+                                        </th>
+                                        <th class="desc-9 text-left font-none">
+                                            {{ number_format($comprobante->Total, 2) }}
+                                        </th>
+                                        <th class="desc-9 text-left font-none">{{ $comprobante->DescripcionEstado }}
+                                        </th>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    @endif
                 </div>
             @endforeach
         </div>
@@ -133,6 +171,14 @@
             </td>
             <td>
                 <p class="desc">{{ $exoneraciones }}</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p class="desc">DEVUELTO:</p>
+            </td>
+            <td>
+                <p class="desc">{{ $devuelto }}</p>
             </td>
         </tr>
 
