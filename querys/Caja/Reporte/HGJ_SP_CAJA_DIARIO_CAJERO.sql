@@ -5,7 +5,7 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-CREATE PROCEDURE [dbo].[HGJ_SP_CAJA_DIARIO_CAJERO](@PIDGESTIONCAJA INT)
+ALTER PROCEDURE [dbo].[HGJ_SP_CAJA_DIARIO_CAJERO](@PIDGESTIONCAJA INT)
 AS
 	select
 	cg.IdGestionCaja, cg.FechaApertura, cg.FechaCierre, ccp.fechaEmision,
@@ -26,4 +26,26 @@ AS
 	left join CajaTiposComprobante ctc on ccp.IdTipoComprobante = ctc.IdTipoComprobante
 	left join CajaEstadosComprobante cec on ccp.IdEstadoComprobante = cec.IdEstadoComprobante
 	where cg.IdGestionCaja = @PIDGESTIONCAJA
-	order by ctc.IdTipoComprobante asc
+	UNION
+	select
+	cg.IdGestionCaja, cg.FechaApertura, cg.FechaCierre, cd.fechaDevolucion as fechaEmision,
+	cc.Descripcion as DescripcionCaja, ct.Descripcion as DescripcionTurno,
+	UPPER(e.ApellidoPaterno) +' '+UPPER(e.ApellidoMaterno) +', '+UPPER(e.Nombres) as NombreCajero,
+	'N.CREDITO' as DescripcionTipo,
+	LEFT(cd.notaCreditoNumero, 4) as NroSerie, 
+	REPLACE(cd.notaCreditoNumero, LEFT(cd.notaCreditoNumero, 5), '') as NroDocumento,
+	ccp.RazonSocial,
+	(case cec.IdEstadoComprobante when 9 then 0 else ccp.SubTotal end) as SubTotal,
+	ccp.Exoneraciones,
+	(case cec.IdEstadoComprobante when 9 then 0 else ccp.Total end)*-1 as Total,
+	cec.IdEstadoComprobante, upper(cec.Descripcion) as DescripcionEstado, (case when ccp.idFarmacia is null then 'SERVICIO' else 'FARMACIA' end) as tipo_origen
+	from 
+	CajaComprobantesPago ccp inner join CajaDevoluciones cd on ccp.IdComprobantePago = cd.idComprobantePago
+	inner join CajaGestion cg on cd.IdGestionCaja = cg.IdGestionCaja
+	inner join CajaCaja cc on cg.IdCaja = cc.IdCaja
+	inner join CajaTurno ct on cg.IdTurno = ct.IdTurno
+	inner join Empleados e on cg.IdCajero = e.IdEmpleado
+	left join CajaTiposComprobante ctc on ccp.IdTipoComprobante = ctc.IdTipoComprobante
+	left join CajaEstadosComprobante cec on ccp.IdEstadoComprobante = cec.IdEstadoComprobante
+	where cg.IdGestionCaja = @PIDGESTIONCAJA
+	--order by IdTipoComprobante asc
