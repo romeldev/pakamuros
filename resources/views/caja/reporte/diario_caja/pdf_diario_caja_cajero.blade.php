@@ -155,7 +155,7 @@
             </td>
         </tr>¿
     </table>
-    <table class="full-width">
+    <table class="full-width mb-20">
         <tr>
             <td width="" class="pt-3">
                 <p class="desc">SUBTOTAL:</p>
@@ -196,10 +196,11 @@
                 <p class="desc">Observaciones:</p>
             </td>
             <td>
-                <p class="desc">{{ $total }}</p>
+                <p class="desc"></p>
             </td>
         </tr>
     </table>
+    <div class="mb-20 mt-20"></div>
     <table class="full-width mt-20">
         <tr>
             <td width="" class="text-center pt-3">

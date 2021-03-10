@@ -191,17 +191,16 @@ class ReporteCajaController extends Controller
         $collection = $collection->groupBy('tipo_origen')->transform(function($item, $k) {
             return $item->groupBy('DescripcionTipo');
         });
-        //dd($collection);
 
         $format_pdf = "ticket";
         $width = 78;
-        $margin_right = 2;
-        $margin_left = 2;
+        $margin_right = 4;
+        $margin_left = 4;
 
 
         $pdf = new Mpdf([
             'mode' => 'utf-8',
-            'format' => [$width, 120],
+            'format' => [$width, 110],
             'margin_top' => 0,
             'margin_right' => $margin_right,
             'margin_bottom' => 0,
