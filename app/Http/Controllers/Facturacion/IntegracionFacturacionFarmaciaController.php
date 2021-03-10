@@ -256,6 +256,13 @@ class IntegracionFacturacionFarmaciaController extends Controller
         $comprobanteAPI["codigo_tipo_moneda"] = "PEN";
         $comprobanteAPI["numero_orden_de_compra"] = $objComprobante->IdComprobantePago;
 
+        // DOCUMENTO AFECTADO
+        $documentoAfectado                                      = array();
+        $documentoAfectado["serie_documento"]                   = $objComprobante->NroSerie;
+        $documentoAfectado["numero_documento"]                  = intval($objComprobante->NroDocumento);
+        $documentoAfectado["codigo_tipo_documento"]             = ($objComprobante->IdTipoComprobante == 2) ? "01" : "03";
+        $comprobanteAPI["documento_afectado"]                   = $documentoAfectado;
+
         // DATOS DEL PACIENTE ------------------------------------------------------------------------------------------
         $cliente = array();
 
