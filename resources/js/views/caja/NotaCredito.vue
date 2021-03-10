@@ -205,7 +205,7 @@ export default {
                 return;
             }
 
-            this.motivo = '';
+            this.motivoNota = '';
 
             this.loadingBuscarComprobante = true;
             // Buscar comprobante

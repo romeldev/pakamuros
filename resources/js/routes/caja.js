@@ -8,7 +8,7 @@ export const cajaRoutes = {
         {
             path: "/spa/caja/notacredito",
             name: "caja-notacredito",
-            component: require('../views/caja/Devolucion.vue').default,
+            component: require('../views/caja/NotaCredito.vue').default,
         },
         {
             path: "/spa/caja/reportes",

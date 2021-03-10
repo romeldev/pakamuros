@@ -199,7 +199,7 @@ export default {
                     items: [
                         {
                             icon: "mdi-cash",
-                            title: "Devoluciones",
+                            title: "Nota de crédito",
                             to: {name: "caja-notacredito"},
                             clave: "NotaCredito",
                         },
