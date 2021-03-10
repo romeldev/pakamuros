@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Caja;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionController;
 use App\Jobs\NuevoComprobante;
+use App\Models\Caja\CajaDevoluciones;
 use App\Models\Caja\CajaGestion;
+use App\Models\Facturacion\Caja;
 use App\Models\Facturacion\CajaComprobantePago;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\Models\Facturacion\Paciente;
@@ -24,9 +26,11 @@ class CajaController extends Controller
         try
         {
             $idCajero         = $request->IdEmpleado;
-            $cajaGestion    = CajaGestion::where('IdCajero', $idCajero)->where('EstadoLote', 'A')->orderBy('FechaApertura', 'desc')->first();
+            $cajaGestion      = CajaGestion::where('IdCajero', $idCajero)->where('EstadoLote', 'A')->orderBy('FechaApertura', 'desc')->first();
             if($cajaGestion)
             {
+                $caja             = Caja::find($cajaGestion->IdCaja);
+                $cajaGestion->Descripcion = $caja->Descripcion;
                 return ['status' => 200, 'message' => 'OK', 'resultado' => $cajaGestion];
             } else {
                 throw new \Exception("No cuenta con una caja aperturada en este momento.");
@@ -54,7 +58,7 @@ class CajaController extends Controller
                 }
                 else
                 {
-                    throw new \Exception("El comprobante ya ha sido anulado.");
+                    throw new \Exception("El comprobante ya ha sido anulado/devuelto.");
                 }
             }
             else
@@ -81,7 +85,39 @@ class CajaController extends Controller
         {
             $objetoFacturador = new IntegracionFacturacionController();
             $respuesta = $objetoFacturador->newCreditNote($idComprobantePago, $idTipoNota, $motivoNota, $idCajero, $idGestionCaja);
-            return ['status' => 200, 'message' => "OK", 'resultado' => json_decode($respuesta)];
+            $respuesta = json_decode($respuesta);
+
+            if($respuesta->success)
+            {
+                // Agregar URL del sitio web
+                $configuracion      = app('config')->get('facturacion');
+                $respuesta->url = $configuracion['url'];
+
+                // Realizar cambios sobre el comprobante
+                $objComprobante = CajaComprobantePago::find($idComprobantePago);
+                $objComprobante->IdEstadoComprobante = ($idTipoNota=='01')?9:6;
+                $objComprobante->save();
+
+                // Datos de nota de credito son guardados en la tabla CajaDevoluciones
+                $cajaDevolucion = new CajaDevoluciones();
+                $cajaDevolucion->idComprobantePago = $idComprobantePago;
+                $cajaDevolucion->montoDevuelto = $objComprobante->Total;
+                $cajaDevolucion->montoTotal = $objComprobante->Total;
+                $cajaDevolucion->fechaDevolucion = Carbon::now();
+                $cajaDevolucion->idUsuario = $idCajero;
+                $cajaDevolucion->motivo = $motivoNota;
+                $cajaDevolucion->IdGestionCaja = $idGestionCaja;
+                $cajaDevolucion->IdEstadoComprobante = $objComprobante->IdEstadoComprobante;
+                $cajaDevolucion->notaCreditoNumero = $respuesta->data->number;
+                $cajaDevolucion->external_id = $respuesta->data->external_id;
+                $cajaDevolucion->save();
+
+                return ['status' => 200, 'message' => "Nota de crédito generada satisfactoriamente", 'resultado' => $respuesta];
+            }
+            else
+            {
+                throw new \Exception("Ha ocurrido un error al momento de generar la nota de crédito. Contacter con el área de Informática.");
+            }
         }
         catch (\Exception $e)
         {

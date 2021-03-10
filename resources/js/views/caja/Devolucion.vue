@@ -1,7 +1,7 @@
 <template>
     <div class="container-fluid mt-4">
 
-        <div class="row" v-if="!mostrarFormNotaCredito">
+        <div class="row" v-if="mostrarFragmentoPagina === 0">
             <div class="col-12">
                 <div class="alert alert-info">
                     Tiene que tener una caja aperturada para poder registrar una nota de crédito. <br>
@@ -10,14 +10,23 @@
             </div>
         </div>
 
-        <div class="row" v-if="mostrarFormNotaCredito">
+        <div class="row" v-if="mostrarFragmentoPagina > 0">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    La caja aperturada en la cual se guardará la nota de crédito es: {{ gestionCaja.Descripcion }} <br>
+                    El número de gestión de caja es: {{ gestionCaja.IdGestionCaja }}
+                </div>
+            </div>
+        </div>
+
+        <div class="row" v-if="mostrarFragmentoPagina > 0">
             <div class="col-12">
                 <h5>EMITIR NOTA DE CRÉDITO</h5>
                 <hr>
             </div>
         </div>
 
-        <div class="row mt-0 pt-0" v-if="mostrarFormNotaCredito">
+        <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina > 0">
             <div class="col-5">
                 <v-text-field
                     type="text"
@@ -34,7 +43,7 @@
             </div>
             <div class="col-2">
                 <v-btn
-                    :loading="loadingBuscarComprobante"
+                    :loading="loadingBuscarComprobante === 1"
                     title="Ver detalle"
                     color="primary" block dark @click="buscarComprobante()">
                     <v-icon>mdi-layers-search-outline</v-icon>
@@ -42,7 +51,7 @@
             </div>
         </div>
 
-        <div class="row mt-0 pt-0" v-if="mostrarFormNotaCredito">
+        <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina === 2">
             <table class="table table-bordered table-hover">
                 <tr class="bg bg-info">
                     <th>Concepto</th>
@@ -63,7 +72,7 @@
             </table>
         </div>
 
-        <div class="row mt-0 pt-0" v-if="mostrarFormNotaCredito">
+        <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina === 2">
             <div class="col-6">
                 <v-select
                     label="Tipo de nota de crédito"
@@ -82,7 +91,7 @@
             </div>
         </div>
 
-        <div class="row mt-0 pt-0" v-if="mostrarFormNotaCredito">
+        <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina === 2">
             <div class="col-4 offset-8">
                 <v-btn
                     :loading="loadingRegistrarNota"
@@ -90,6 +99,31 @@
                     color="primary" block dark @click="registrarNotaCredito()">
                     Registrar nota de crédito
                 </v-btn>
+            </div>
+        </div>
+
+        <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina === 3">
+            <div class="col-12">
+                <h5>Datos de nota de crédito generada</h5>
+                <hr>
+                <table class="table table-bordered table-hover">
+                    <tr class="bg bg-success">
+                        <th>Concepto</th>
+                        <th>Descripción</th>
+                    </tr>
+                    <tr>
+                        <td>Comprobante</td>
+                        <td>{{ notaCredito.data.number }}</td>
+                    </tr>
+                    <tr>
+                        <td>Archivo generado para SUNAT</td>
+                        <td>{{ notaCredito.data.filename }}</td>
+                    </tr>
+                    <tr>
+                        <td>Imprimir formato 50mm</td>
+                        <td><a :href="notaCredito.url+'print/document/'+notaCredito.data.external_id+'/ticket_50'" target="_blank">Click aquí</a></td>
+                    </tr>
+                </table>
             </div>
         </div>
 
@@ -107,7 +141,7 @@ export default {
 
         loadingBuscarComprobante: false,
         loadingRegistrarNota: false,
-        mostrarFormNotaCredito: false,
+        mostrarFragmentoPagina: 0,
         serie: null,
         correlativo: null,
         gestionCaja: {
@@ -115,12 +149,22 @@ export default {
             IdCaja: '',
             IdCajero: '',
             EstadoLote: '',
+            Descripcion: '',
         },
         comprobante: {
             NroSerie: '',
             NroDocumento: '',
             RazonSocial: '',
             Total: ''
+        },
+        notaCredito: {
+            data: {
+                number: '',
+                filename: '',
+                external_id: '',
+                hash: '',
+            },
+            url: ''
         }
     }),
     created() {
@@ -144,7 +188,7 @@ export default {
                 .then(({data}) => {
                     if (data.status === 200) {
                         this.gestionCaja = data.resultado;
-                        this.mostrarFormNotaCredito = true;
+                        this.mostrarFragmentoPagina = 1;
                     } else {
                         this.toastError(data.message);
                     }
@@ -161,6 +205,8 @@ export default {
                 return;
             }
 
+            this.motivo = '';
+
             this.loadingBuscarComprobante = true;
             // Buscar comprobante
             let url = "/api/caja/buscar-comprobante";
@@ -172,6 +218,7 @@ export default {
                 .then(({data}) => {
                     if (data.status === 200) {
                         this.comprobante = data.resultado;
+                        this.mostrarFragmentoPagina = 2;
                         this.toastSuccess("Comprobante identificado satisfactoriamente");
                     } else {
                         this.toastError(data.message);
@@ -184,8 +231,6 @@ export default {
         },
 
         registrarNotaCredito() {
-
-
             if(this.opcionTipoNota == null)
             {
                 this.toastError("Debe seleccionar un tipo de nota de crédito.");
@@ -202,6 +247,7 @@ export default {
             let confirmar = confirm("¿Está seguro de continuar? Esta operación no puede ser revertida.");
             if(confirmar)
             {
+                this.loadingRegistrarNota = true;
                 let url = "/api/caja/registrar-notacredito";
                 axios.post(url, {
                     IdEmpleado: this.$store.getters.GET_USER_ID,
@@ -212,11 +258,17 @@ export default {
                 })
                     .then(({data}) => {
                         if (data.status === 200) {
-                            this.toastSuccess("Exito");
+                            this.notaCredito = data.resultado;
+                            this.mostrarFragmentoPagina = 3;
+                            this.toastSuccess(data.message);
+                            this.loadingRegistrarNota = false;
                         } else {
                             this.toastError(data.message);
                         }
                     })
+                    .finally(() => {
+                        this.loadingBuscarComprobante = false;
+                    });
             }
             else
             {
