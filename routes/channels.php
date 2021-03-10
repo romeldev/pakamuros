@@ -17,6 +17,8 @@ Broadcast::channel('App.User.{id}', function ($user, $id) {
     return (int) $user->id === (int) $id;
 });
 
-Broadcast::channel('laboratorio',function(){
-    return true;
+Broadcast::channel('laboratorio', function ($user) {
+    if (auth()->check()) {
+        return $user->datos();
+    }
 });

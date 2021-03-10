@@ -481,11 +481,13 @@ export default {
         .then(({ data }) => {
           if (data.message == "OK") {
             let _cant = data.ordenes.CANT;
-            this.$store.commit("SET_ADD_NOTIFICATION", {
-              key: "OrdenesPendientes",
-              class: "ordenes-pendientes text--white",
-              message: `${_cant} ordenes sin completar en los ultimos 7 dias`,
-            });
+            if (_cant > 0) {
+              this.$store.commit("SET_ADD_NOTIFICATION", {
+                key: "OrdenesPendientes",
+                class: "ordenes-pendientes text--white",
+                message: `${_cant} ordenes sin completar en los ultimos 7 dias`,
+              });
+            }
           }
         })
         .catch((error) => {});
