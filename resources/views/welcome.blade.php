@@ -75,7 +75,7 @@
                     @auth
                         <a href="{{ url('/spa') }}">Inicio</a>
                     @else
-                        <a href="{{ route('login') }}">Login</a>
+                        <a href="{{ route('login') }}">Iniciar sesión</a>
                     @endauth
                 </div>
             @endif
