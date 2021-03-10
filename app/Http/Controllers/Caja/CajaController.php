@@ -116,7 +116,8 @@ class CajaController extends Controller
             }
             else
             {
-                throw new \Exception("Ha ocurrido un error al momento de generar la nota de crédito. Contacter con el área de Informática.");
+                $mensaje = $respuesta->message ?? '';
+                throw new \Exception("Ha ocurrido un error al momento de generar la nota de crédito. Contactar con el área de Informática. Error: $mensaje");
             }
         }
         catch (\Exception $e)
