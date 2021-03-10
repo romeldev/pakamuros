@@ -4,5 +4,7 @@ Route::group(['prefix' => 'caja', 'namespace' => 'Caja'], function () {
     Route::post('caja-aperturada', 'CajaController@getCajaAperturada');
     Route::post('registrar-notacredito', 'CajaController@registrarNotaCredito');
     Route::post('cajeros', 'ReporteCajaController@cajeros');
-    Route::post('reportes', 'ReporteCajaController@reportes');
+    Route::post('cajas', 'ReporteCajaController@cajas');
+    Route::post('reportes/cajero', 'ReporteCajaController@reportes');
+    Route::post('reportes/caja', 'ReporteCajaController@reportes');
 });

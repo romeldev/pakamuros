@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Caja;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\NuevoComprobante;
+use App\Models\Facturacion\Caja;
 use App\Models\Facturacion\CajaComprobantePago;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\Models\Facturacion\Paciente;
@@ -67,7 +68,7 @@ class ReporteCajaController extends Controller
         return $pdf->stream($filename . '.pdf');
     }
 
-    public function pdf_reporte_diario($idCajaGestion)
+    public function pdf_reporte_diario_cajero($idCajaGestion)
     {
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO ?", [$idCajaGestion]);
         $cabecera = array(
@@ -123,4 +124,54 @@ class ReporteCajaController extends Controller
 
         return ['status' => 200, 'message' => 'No se encuentran registros'];
     }
+
+    public function cajas()
+    {
+        $cajas = Caja::listarTodas();
+        if (count($cajas) > 0) {
+            return ['status' => 200, 'message' => 'OK', 'cajas' => $cajas];
+        }
+
+        return ['status' => 200, 'message' => 'No se encuentran registros'];
+    }
+
+    public function pdf_reporte_diario_caja($idCaja,$fecha)
+    {
+
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO_CAJA ?,?", [$idCaja,$fecha]);
+        //dd($resultado);
+        $cabecera = array(
+            "IdGestionCaja" => $resultado[0]->IdGestionCaja,
+            "FechaApertura" => $resultado[0]->FechaApertura,
+            "FechaCierre" => $resultado[0]->FechaCierre,
+            "DescripcionCaja" => $resultado[0]->DescripcionCaja,
+            "NombreCajero" => $resultado[0]->NombreCajero,
+            "Turno" => $resultado[0]->DescripcionTurno,
+        );
+
+        $format_pdf = "ticket";
+        $width = 78;
+        $margin_right = 2;
+        $margin_left = 2;
+
+
+        $pdf = new Mpdf([
+            'mode' => 'utf-8',
+            'format' => [$width, 120],
+            'margin_top' => 0,
+            'margin_right' => $margin_right,
+            'margin_bottom' => 0,
+            'margin_left' => $margin_left
+        ]);
+
+        $path_css = asset('css/style_pdf_print.css');
+        $stylesheet = file_get_contents($path_css);
+        $vista = view('caja.reporte.diario_caja.pdf_diario_caja', compact('cabecera','resultado'));
+        $html = $vista->render();
+        $pdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
+        $pdf->WriteHTML($html, HTMLParserMode::HTML_BODY);
+        $pdf->output('', 'I');
+    }
+
+
 }

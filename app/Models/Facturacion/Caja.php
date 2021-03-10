@@ -3,6 +3,7 @@
 namespace App\Models\Facturacion;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class Caja extends Model
 {
@@ -28,4 +29,9 @@ class Caja extends Model
         "FormatoImp2Cinta",
         "IdTipoComprobante2"
     ];
+
+    public static function listarTodas()
+    {
+        return DB::connection("sqlsrv_sigh")->select("exec CajaCajaSeleccionarTodos ");
+    }
 }
