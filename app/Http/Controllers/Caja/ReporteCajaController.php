@@ -194,8 +194,8 @@ class ReporteCajaController extends Controller
 
         $format_pdf = "ticket";
         $width = 78;
-        $margin_right = 4;
-        $margin_left = 4;
+        $margin_right = 2;
+        $margin_left = 6;
 
 
         $pdf = new Mpdf([
