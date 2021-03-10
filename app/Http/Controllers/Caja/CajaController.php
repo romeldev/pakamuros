@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Caja;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionController;
+use App\Http\Controllers\Facturacion\IntegracionFacturacionFarmaciaController;
 use App\Jobs\NuevoComprobante;
 use App\Models\Caja\CajaDevoluciones;
 use App\Models\Caja\CajaGestion;
@@ -83,7 +84,17 @@ class CajaController extends Controller
 
         try
         {
-            $objetoFacturador = new IntegracionFacturacionController();
+            $objComprobante = CajaComprobantePago::find($idComprobantePago);
+
+            if($objComprobante->idFarmacia)
+            {
+                $objetoFacturador = new IntegracionFacturacionFarmaciaController();
+            }
+            else
+            {
+                $objetoFacturador = new IntegracionFacturacionController();
+            }
+
             $respuesta = $objetoFacturador->newCreditNote($idComprobantePago, $idTipoNota, $motivoNota, $idCajero, $idGestionCaja);
             $respuesta = json_decode($respuesta);
 

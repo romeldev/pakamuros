@@ -37,7 +37,7 @@ class NuevoComprobanteFarmacia implements ShouldQueue
         try
         {
             $objIntegracion                     = new IntegracionFacturacionFarmaciaController();
-            $respuestaJSON                      = $objIntegracion->newInvoiceApi($this->IdComprobantePago);
+            $respuestaJSON                      = $objIntegracion->newInvoice($this->IdComprobantePago);
             $objFacturacionControl              = HGJFacturacionElectronicaControl::where([
                                                    ['idComprobantePago', $this->IdComprobantePago],['tipo_operacion',1],['origen','FARMACIA']])->firstOrFail();
             if (gettype($respuestaJSON) === "integer") {
