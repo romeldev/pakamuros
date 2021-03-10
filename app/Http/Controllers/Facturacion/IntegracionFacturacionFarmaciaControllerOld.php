@@ -7,7 +7,7 @@ use App\Models\Facturacion\FarmMovimiento;
 use App\Models\Facturacion\Paciente;
 use Illuminate\Http\Request;
 
-class IntegracionFacturacionFarmaciaController extends Controller
+class IntegracionFacturacionFarmaciaControllerOld extends Controller
 {
     public function newInvoiceApi($idCajaComprobantePago)
     {
