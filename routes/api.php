@@ -88,11 +88,6 @@ Route::group(['prefix' => 'sis', 'namespace' => 'SSis'], function () {
     Route::post('filiacion/store', 'SisFiliacionController@store');
 });
 
-Route::group(['prefix' => 'caja', 'namespace' => 'Caja'], function () {
-    Route::post('cajeros', 'ReporteCajaController@cajeros');
-    Route::post('reportes', 'ReporteCajaController@reportes');
-});
-
 Route::group(['prefix' => 'cqx', 'namespace' => 'Quirurgico'], function () {
     Route::post('fac-catalogo-servicios/buscar', 'FactCatalogoServicioController@listar');
     Route::post('cirujano/listar', 'CirujanoController@listar');
@@ -118,4 +113,5 @@ Route::group(['prefix' => 'resultados', 'namespace' => 'Resultados'], function (
 
 include __DIR__ . '/modules_api/OxigenoRoute.php';
 include __DIR__ . '/modules_api/ConfiguracionRoute.php';
+include __DIR__ . '/modules_api/CajaRoute.php';
 

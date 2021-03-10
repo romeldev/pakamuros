@@ -16,4 +16,9 @@ class Empleado extends Model
         "IdEmpleado",
         "key_fact",
     ];
+
+    public function getNombreCompletoAttribute()
+    {
+        return strtoupper($this->ApellidoPaterno.' '.$this->ApellidoMaterno.' '.$this->Nombres);
+    }
 }
