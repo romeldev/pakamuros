@@ -32,6 +32,6 @@ class Caja extends Model
 
     public static function listarTodas()
     {
-        return DB::connection("sqlsrv_sigh")->select("exec CajaCajaSeleccionarTodos ");
+        return DB::connection("sqlsrv_sigh")->select("exec CajaCajaSeleccionarTodos");
     }
 }

@@ -1,0 +1,29 @@
+USE [SIGH]
+GO
+/****** Object:  StoredProcedure [dbo].[HGJ_SP_CAJA_DIARIO]    Script Date: 10/03/2021 10:17:47 a. m. ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE PROCEDURE [dbo].[HGJ_SP_CAJA_DIARIO_CAJERO](@PIDGESTIONCAJA INT)
+AS
+	select
+	cg.IdGestionCaja, cg.FechaApertura, cg.FechaCierre, ccp.fechaEmision,
+	cc.Descripcion as DescripcionCaja, ct.Descripcion as DescripcionTurno,
+	UPPER(e.ApellidoPaterno) +' '+UPPER(e.ApellidoMaterno) +', '+UPPER(e.Nombres) as NombreCajero,
+	ctc.Descripcion as DescripcionTipo,
+	ccp.NroSerie, ccp.NroDocumento, ccp.RazonSocial,
+	(case cec.IdEstadoComprobante when 9 then 0 else ccp.SubTotal end) as SubTotal,
+	ccp.Exoneraciones,
+	(case cec.IdEstadoComprobante when 9 then 0 else ccp.Total end) as Total,
+	cec.IdEstadoComprobante, upper(cec.Descripcion) as DescripcionEstado, (case when ccp.idFarmacia is null then 'SERVICIO' else 'FARMACIA' end) as tipo_origen
+	from
+	CajaGestion cg
+	inner join CajaCaja cc on cg.IdCaja = cc.IdCaja
+	inner join CajaTurno ct on cg.IdTurno = ct.IdTurno
+	inner join Empleados e on cg.IdCajero = e.IdEmpleado
+	left join CajaComprobantesPago ccp on cg.IdGestionCaja = ccp.IdGestionCaja
+	left join CajaTiposComprobante ctc on ccp.IdTipoComprobante = ctc.IdTipoComprobante
+	left join CajaEstadosComprobante cec on ccp.IdEstadoComprobante = cec.IdEstadoComprobante
+	where cg.IdGestionCaja = @PIDGESTIONCAJA
+	order by ctc.IdTipoComprobante asc

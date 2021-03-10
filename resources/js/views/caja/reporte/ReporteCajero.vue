@@ -56,7 +56,7 @@
                     class="btn btn-primary btn-sm text-white"
                     :href="`/caja/reporte_diario_cajero/` + reporte.id"
                     target="_blank"
-                    ><i class="fa fa-file-pdf"></i
+                    ><i class="fa fa-file-pdf error"></i
                   ></a>
                 </td>
               </tr>
