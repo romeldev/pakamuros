@@ -11,7 +11,7 @@ import { config } from './config';
 import { lab } from './lab';
 import { dashboard } from './dashboard';
 const dataState = new createPersistedState({
-    paths: ['auth.user','auth.cargos','auth.items','auth.groups','lab.paciente','lab.pruebaOrden','config.env','dashboard.notifications','dashboard.display'],
+    paths: ['auth.user','auth.cargos','auth.items','auth.groups','lab.paciente','lab.pruebaOrden','config.env'],
     storage: {
         getItem: (key) => ls.get(key),
         setItem: (key, value) => ls.set(key, value),

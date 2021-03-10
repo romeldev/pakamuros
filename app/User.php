@@ -72,6 +72,15 @@ class User extends Authenticatable
         return $this->hasOne('App\Models\Medico','IdEmpleado','IdEmpleado');
     }
 
+    public function datos(){
+        return [
+        'IdEmpleado' => $this->IdEmpleado,
+        'Usuario' => $this->Usuario,
+        'ApellidoPaterno' => $this->ApellidoPaterno,
+        'Nombres' => $this->Nombres,
+    ];
+    }
+
     /**
      * The roles that belong to the user.
      */
