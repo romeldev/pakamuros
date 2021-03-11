@@ -52,10 +52,14 @@
               <v-select
                 dense
                 solo
-                :dark="estadoBusSelecOrd==='Incompleto'"
+                :dark="estadoBusSelecOrd === 'Incompleto'"
                 hide-details
                 single-line
-                :class="estadoBusSelecOrd==='Incompleto'?'form-control error':'form-control'"
+                :class="
+                  estadoBusSelecOrd === 'Incompleto'
+                    ? 'form-control error'
+                    : 'form-control'
+                "
                 label="Estados"
                 v-model="estadoBusSelecOrd"
                 :items="estadosBusquedasOrd"
@@ -132,9 +136,9 @@
             x-small
             dark
             @click="cambiarEstadoImpresion(item)"
-            v-text="item.EstadoImpresion"
             :text-color="getColorImpresion(item)"
           >
+          {{`${item.NumeroImpresion === 0?'':item.NumeroImpresion} ${item.EstadoImpresion}`}}
           </v-chip>
         </template>
         <template v-slot:item.Sexo="{ item }">
@@ -586,37 +590,35 @@ export default {
       });
     },
     cambiarEstadoImpresion({ IdOrdenLaboratorio, EstadoImpresion }) {
-      if (EstadoImpresion !== "Impreso") {
-        this.loading = true;
-        //Empleado
-        let id = this.$store.getters.GET_USER_ID;
-        axios
-          .post(`/api/laboratorio/orden/estado/impreso`, {
-            IdOrdenLaboratorio: IdOrdenLaboratorio,
-            IdEmpleado: id,
-          })
-          .then(({ data }) => {
-            if (data.message == "OK") {
-              this.loadItems();
-            } else {
-              this.swalMessage(data.message);
+      this.loading = true;
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      axios
+        .post(`/api/laboratorio/orden/estado/impreso`, {
+          IdOrdenLaboratorio: IdOrdenLaboratorio,
+          IdEmpleado: id,
+        })
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.loadItems();
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
             }
-          })
-          .catch((error) => {
-            if (error.response) {
-              if (error.response.status === 401) {
-              }
-            } else if (error.request) {
-              // console.log(error.request);
-            } else {
-              // console.log("Error", error.message);
-            }
-            // console.log(error.config);
-          })
-          .finally(() => {
-            this.loading = false;
-          });
-      }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
     },
     limpiar() {
       this.isSearch = false;

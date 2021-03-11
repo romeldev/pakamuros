@@ -83,6 +83,7 @@ class OrdenLaboratorio extends Model
         'Cama',
         'Estado',
         'EsPrograma',
+        'NumeroImpresion',
     ];
 
     /**
@@ -93,6 +94,7 @@ class OrdenLaboratorio extends Model
     protected $casts = [
         'TriajeCovic' => 'boolean',
         'EsPrograma' => 'boolean',
+        'NumeroImpresion' => 'Integer',
         'FechaCreacion' => 'datetime:d-m-Y h:i A'
     ];
 

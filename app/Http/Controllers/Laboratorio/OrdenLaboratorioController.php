@@ -455,7 +455,7 @@ class OrdenLaboratorioController extends Controller
         try {
             DB::table('OrdenesLaboratorio')
                 ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
-                ->update(['EstadoImpresion' => 'Impreso']);
+                ->update(['EstadoImpresion' => 'Impreso','NumeroImpresion' => DB::raw('NumeroImpresion + 1')]);
         } catch (\Throwable $e) {
             return Session::flash('error', $e->getMessage());
         }
