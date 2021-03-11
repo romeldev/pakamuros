@@ -622,6 +622,7 @@ export default {
       this.isSearch = false;
       this.searchValue = "";
       this.estadoBusSelecOrd = "Todos";
+      this.searchOrdenes();
     },
     editarExamenes({ IdOrdenLaboratorio }) {
       this.searchParam = IdOrdenLaboratorio;
