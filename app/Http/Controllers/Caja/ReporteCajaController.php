@@ -200,7 +200,7 @@ class ReporteCajaController extends Controller
 
         $pdf = new Mpdf([
             'mode' => 'utf-8',
-            'format' => [$width, 110],
+            //'format' => [$width, 110],
             'margin_top' => 0,
             'margin_right' => $margin_right,
             'margin_bottom' => 0,

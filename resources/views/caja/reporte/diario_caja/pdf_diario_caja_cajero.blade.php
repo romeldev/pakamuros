@@ -7,7 +7,8 @@
     <table class="full-width">
         <tr>
             <td class="text-center">
-                <h4>HOSPITAL GENERAL DE JAÉN</h4>
+                <br>
+                <h4>HOSPITAL GENERAL JAÉN</h4>
             </td>
         </tr>
         <tr>
@@ -19,7 +20,7 @@
     <table class="full-width">
         <tr>
             <td width="" class="pt-3">
-                <p class="desc">ID Caja:</p>
+                <p class="desc">ID. CAJA:</p>
             </td>
             <td width="" class="pt-3">
                 <p class="desc">{{ $cabecera['IdGestionCaja'] }}</p>
@@ -28,7 +29,7 @@
 
         <tr>
             <td>
-                <p class="desc">F. Apertura:</p>
+                <p class="desc">F. APERTURA:</p>
             </td>
             <td>
                 <p class="desc">{{ $cabecera['FechaApertura'] }}</p>
@@ -37,7 +38,7 @@
 
         <tr>
             <td>
-                <p class="desc">F. Cierre:</p>
+                <p class="desc">F. CIERRE:</p>
             </td>
             <td>
                 <p class="desc">{{ $cabecera['FechaCierre'] }}</p>
@@ -46,7 +47,7 @@
 
         <tr>
             <td class="align-top">
-                <p class="desc">Cajero:</p>
+                <p class="desc">CAJERO:</p>
             </td>
             <td>
                 <p class="desc">{{ $cabecera['NombreCajero'] }}</p>
@@ -161,7 +162,7 @@
                 <p class="desc">SUBTOTAL:</p>
             </td>
             <td width="" class="pt-3">
-                <p class="desc">{{ $subtotal }}</p>
+                <p class="desc">S/ {{ $subtotal }}</p>
             </td>
         </tr>
 
@@ -170,7 +171,7 @@
                 <p class="desc">EXONERACIONES:</p>
             </td>
             <td>
-                <p class="desc">{{ $exoneraciones }}</p>
+                <p class="desc">S/ {{ $exoneraciones }}</p>
             </td>
         </tr>
         <tr>
@@ -178,7 +179,7 @@
                 <p class="desc">DEVUELTO:</p>
             </td>
             <td>
-                <p class="desc">{{ $devuelto }}</p>
+                <p class="desc">S/ {{ $devuelto }}</p>
             </td>
         </tr>
 
@@ -187,13 +188,18 @@
                 <p class="desc">TOTAL RECAUDADO:</p>
             </td>
             <td>
-                <p class="desc">{{ $total }}</p>
+                <p class="desc">S/ {{ $total }}</p>
             </td>
         </tr>
 
         <tr>
             <td>
-                <p class="desc">Observaciones:</p>
+                <p class="desc">Observaciones:
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                </p>
             </td>
             <td>
                 <p class="desc"></p>
@@ -205,22 +211,10 @@
         <tr>
             <td width="" class="text-center pt-3">
                 <p class="desc">.......................................</p>
-            </td>
-        </tr>
-        <tr>
-            <td class="text-center">
                 <p class="desc">Firma Cajero</p>
             </td>
-        </tr>
-    </table>
-    <table class="full-width mt-20">
-        <tr>
             <td width="" class="text-center pt-3">
                 <p class="desc">.......................................</p>
-            </td>
-        </tr>
-        <tr>
-            <td class="text-center">
                 <p class="desc">Firma Recepción</p>
             </td>
         </tr>
