@@ -31,7 +31,9 @@
                     <div style="width: 250px !important">
                       <v-text-field
                         class="form-control my-0 py-0"
-                        :disabled="deshabilitarInput(examen.HoraTomaPrueba, examen)"
+                        :disabled="
+                          deshabilitarInput(examen.HoraTomaPrueba, examen)
+                        "
                         name="txtFecha"
                         type="date"
                         v-model="examen.FechaTomaPrueba"
@@ -51,7 +53,9 @@
                       <div style="width: 250px !important">
                         <v-text-field
                           type="time"
-                          :disabled="deshabilitarInput(examen.HoraTomaPrueba, examen)"
+                          :disabled="
+                            deshabilitarInput(examen.HoraTomaPrueba, examen)
+                          "
                           class="form-control my-0 py-0"
                           v-model="examen.HoraTomaPrueba"
                         ></v-text-field>
@@ -75,7 +79,9 @@
                         solo
                         hide-details
                         single-line
-                        :disabled="deshabilitarInput(examen.TipoMuestra, examen)"
+                        :disabled="
+                          deshabilitarInput(examen.TipoMuestra, examen)
+                        "
                         class="form-control"
                         label="Seleccione el tipo de muestra"
                         v-model="examen.TipoMuestra"
@@ -208,7 +214,7 @@
                   examen.empleado_valido === null
                 "
                 color="primary"
-                @click="save"
+                @click="saveExamen(examen)"
                 :disabled="loadingGuardar"
                 :loading="loadingGuardar"
               >
@@ -345,6 +351,48 @@ export default {
               title: data.message,
             });
             this.searchExamenesPorIdOrden();
+            /*
+            window.history.length > 1
+              ? this.$router.go(-1)
+              : this.$router.push({ name: "laboratorio.orden.index" });*/
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+          if (error.response.status == 422) {
+            //console.log(errors);
+            this.errors = error.response.data.errors;
+          } else {
+            this.close();
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loadingGuardar = false;
+        });
+    },
+    saveExamen(examen) {
+      console.log(examen);
+      this.loadingGuardar = true;
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      axios
+        .post("/api/laboratorio/examen/completar", {
+          examen: examen,
+          IdEmpleado: id,
+          IdOrdenLaboratorio: this.IdOrdenLaboratorio,
+        })
+        .then(({ data }) => {
+          if (data.status == "200") {
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
             /*
             window.history.length > 1
               ? this.$router.go(-1)

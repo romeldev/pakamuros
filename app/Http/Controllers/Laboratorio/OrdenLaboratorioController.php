@@ -47,10 +47,10 @@ class OrdenLaboratorioController extends Controller
      */
     public function incompleteList()
     {
-        $ordenes = OrdenLaboratorio::without('areas','tipoServicio')->select(DB::raw("COUNT(OrdenesLaboratorio.IdOrdenLaboratorio) AS CANT"))
+        $ordenes = OrdenLaboratorio::without('areas', 'tipoServicio')->select(DB::raw("COUNT(OrdenesLaboratorio.IdOrdenLaboratorio) AS CANT"))
             ->whereRaw("OrdenesLaboratorio.FechaCreacion >= DATEADD(WEEK, -1, GETDATE()) AND OrdenesLaboratorio.Estado != 'Completado'")
             ->first();
-        return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes??['CANT' => "0"]];
+        return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes ?? ['CANT' => "0"]];
     }
     /**
      * Store a newly created resource in storage.
@@ -154,6 +154,58 @@ class OrdenLaboratorioController extends Controller
                         $estado = 'Procesando';
                     }
                 }
+            }
+            DB::table('OrdenesLaboratorio')
+                ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
+                ->update(['Estado' => $estado]);
+            DB::commit();
+            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio);
+        } catch (\Throwable $th) {
+            DB::rollback();
+            return ['status' => 500, 'message' => $th->getMessage()];
+        }
+        Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
+        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Resultado", $request->IdEmpleado));
+        return ['status' => 200, 'message' => 'Registro actualizado'];
+    }
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function completarExamen(Request $request)
+    {
+        $estado = 'Completado';
+        try {
+            DB::beginTransaction();
+            $value = $request->examen;
+            $examen = Examen::find($value['IdExamen']);
+            $examen->Comentarios = $value['Comentarios'];
+            $examen->FechaTomaPrueba = $value['FechaTomaPrueba'] === null ? null : $value['FechaTomaPrueba'];
+            $examen->HoraTomaPrueba = $value['HoraTomaPrueba'] === null ? null : $value['HoraTomaPrueba'];
+            $examen->TipoMuestra = $value['TipoMuestra'];
+            $examen->save();
+            $pruebas = $value['pruebas'];
+            foreach ($pruebas as $key => $prueba) {
+                $resultado = $prueba['Resultado'];
+                if (strlen($resultado) === 0) {
+                    $resultado = null;
+                }
+                $temp_prueba = Prueba::find($prueba['IdPrueba']);
+                if ($resultado != null) {
+                    if ($temp_prueba->Resultado === null) {
+                        Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba'], $resultado);
+                    } else if ($temp_prueba->Resultado != $resultado) {
+                        Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba'], $resultado);
+                    }
+                }
+                $temp_prueba->Resultado = $resultado;
+                $temp_prueba->Metodo = $prueba['Metodo'];
+                $temp_prueba->save();
+            }
+            if ($examen->IdEmpleadoValido === null) {
+                $estado = 'Procesando';
             }
             DB::table('OrdenesLaboratorio')
                 ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
