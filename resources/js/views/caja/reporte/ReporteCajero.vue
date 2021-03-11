@@ -54,9 +54,15 @@
                 <td>
                   <a
                     class="btn btn-primary btn-sm text-white"
-                    :href="`/caja/reporte_diario_cajero/` + reporte.id"
+                    :href="`/caja/reporte_diario_cajero/${reporte.id}/a4`"
                     target="_blank"
                     ><i class="fa fa-file-pdf error"></i
+                  ></a>
+                  <a
+                    class="btn btn-primary btn-sm text-white"
+                    :href="`/caja/reporte_diario_cajero/${reporte.id}/ticket`"
+                    target="_blank"
+                    ><i class="fas fa-receipt"></i
                   ></a>
                 </td>
               </tr>

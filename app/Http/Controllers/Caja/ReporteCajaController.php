@@ -174,7 +174,7 @@ class ReporteCajaController extends Controller
         $pdf->WriteHTML($html, HTMLParserMode::HTML_BODY);
         $pdf->output('', 'I');
     }
-    public function pdf_reporte_diario_cajero($idCajaGestion)
+    public function pdf_reporte_diario_cajero($idCajaGestion, $format_pdf)
     {
 
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO_CAJERO ?", [$idCajaGestion]);
@@ -189,31 +189,40 @@ class ReporteCajaController extends Controller
 
         $collection = collect($resultado);
 
-        $collection = $collection->groupBy('tipo_origen')->transform(function($item, $k) {
+        $collection = $collection->groupBy('tipo_origen')->transform(function ($item, $k) {
             return $item->groupBy('DescripcionTipo');
         });
 
-        $format_pdf = "ticket";
         $width = 78;
         $margin_right = 8;
         $margin_left = 8;
-
-
-        $pdf = new Mpdf([
-            'mode' => 'utf-8',
-            //'format' => [$width, 110],
-            'margin_top' => 0,
-            'margin_right' => $margin_right,
-            'margin_bottom' => 0,
-            'margin_left' => $margin_left
-        ]);
-
-        $usuarioGenera = "Generado por: ".Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
-        $pdf->SetFooter('{DATE d-m-Y h:i A}|'.$usuarioGenera.'|{PAGENO}/{nbpg}');
-
         $path_css = asset('css/style_pdf_print.css');
         $stylesheet = file_get_contents($path_css);
-        $vista = view('caja.reporte.diario_caja.pdf_diario_caja_cajero', compact('cabecera', 'collection'));
+        if ($format_pdf === 'a4') {
+            $pdf = new Mpdf([
+                'mode' => 'utf-8',
+                //'format' => [$width, 110],
+                'margin_top' => 0,
+                'margin_right' => $margin_right,
+                'margin_bottom' => 0,
+                'margin_left' => $margin_left
+            ]);
+
+            $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+            $pdf->SetFooter('{DATE d-m-Y h:i A}|' . $usuarioGenera . '|{PAGENO}/{nbpg}');
+            $vista = view('caja.reporte.diario_caja.pdf_diario_caja_cajero', compact('cabecera', 'collection'));
+        } else {
+            $pdf = new Mpdf([
+                'mode' => 'utf-8',
+                'format' => [$width, 110],
+                'margin_top' => 0,
+                'margin_right' => $margin_right,
+                'margin_bottom' => 0,
+                'margin_left' => $margin_left
+            ]);
+            $vista = view('caja.reporte.diario_caja.pdf_diario_caja_cajero_ticket', compact('cabecera', 'collection'));
+        }
+
         $html = $vista->render();
         $pdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
         $pdf->WriteHTML($html, HTMLParserMode::HTML_BODY);
