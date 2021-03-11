@@ -133,7 +133,7 @@ class ReporteCajaController extends Controller
         if ($idCaja == null) {
             return null;
         }
-        $reportes = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_VERIFICAR_APERTURA ?,?", [$idCaja,$fecha]);
+        $reportes = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_VERIFICAR_APERTURA ?,?", [$idCaja, $fecha]);
         if (count($reportes) > 0) {
             return ['status' => 200, 'message' => 'OK', 'reportes' => $reportes];
         }
@@ -153,7 +153,7 @@ class ReporteCajaController extends Controller
 
     public function pdf_reporte_diario_caja($idCaja, $fecha)
     {
-        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO_CAJA ?,?", [$idCaja,$fecha]);
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO_CAJA ?,?", [$idCaja, $fecha]);
         $cabecera = array(
             "IdGestionCaja" => $resultado[0]->IdGestionCaja,
             "FechaApertura" => $resultado[0]->FechaApertura,
@@ -165,7 +165,7 @@ class ReporteCajaController extends Controller
 
         $collection = collect($resultado);
 
-        $collection = $collection->groupBy([['NombreCajero'],['tipo_origen'],['DescripcionTipo']]);
+        $collection = $collection->groupBy([['NombreCajero'], ['tipo_origen'], ['DescripcionTipo']]);
         /*
         ->transform(function ($item, $k) {
             return $item->groupBy('DescripcionTipo');
@@ -175,13 +175,13 @@ class ReporteCajaController extends Controller
 
         $format_pdf = "ticket";
         $width = 78;
-        $margin_right = 2;
-        $margin_left = 2;
+        $margin_right = 10;
+        $margin_left = 10;
 
 
         $pdf = new Mpdf([
             'mode' => 'utf-8',
-           // 'format' => [$width, 120],
+            // 'format' => [$width, 120],
             'margin_top' => 0,
             'margin_right' => $margin_right,
             'margin_bottom' => 0,
@@ -216,11 +216,13 @@ class ReporteCajaController extends Controller
         });
 
         $width = 78;
-        $margin_right = 8;
-        $margin_left = 8;
+        $margin_right = 4;
+        $margin_left = 4;
         $path_css = asset('css/style_pdf_print.css');
         $stylesheet = file_get_contents($path_css);
         if ($format_pdf === 'a4') {
+            $margin_right = 10;
+            $margin_left = 10;
             $pdf = new Mpdf([
                 'mode' => 'utf-8',
                 //'format' => [$width, 110],
