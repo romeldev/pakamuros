@@ -126,6 +126,20 @@ class ReporteCajaController extends Controller
 
         return ['status' => 200, 'message' => 'No se encuentran registros'];
     }
+    public function reportesCajaDiario(Request $request)
+    {
+        $fecha = $request->txtFecha;
+        $idCaja = $request->idCaja;
+        if ($idCaja == null) {
+            return null;
+        }
+        $reportes = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_VERIFICAR_APERTURA ?,?", [$idCaja,$fecha]);
+        if (count($reportes) > 0) {
+            return ['status' => 200, 'message' => 'OK', 'reportes' => $reportes];
+        }
+
+        return ['status' => 200, 'message' => 'No se encuentran registros'];
+    }
 
     public function cajas()
     {
@@ -139,9 +153,7 @@ class ReporteCajaController extends Controller
 
     public function pdf_reporte_diario_caja($idCaja, $fecha)
     {
-
-        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO_CAJA ?,?", [$idCaja, $fecha]);
-        //dd($resultado);
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO_CAJA ?,?", [$idCaja,$fecha]);
         $cabecera = array(
             "IdGestionCaja" => $resultado[0]->IdGestionCaja,
             "FechaApertura" => $resultado[0]->FechaApertura,
@@ -151,6 +163,16 @@ class ReporteCajaController extends Controller
             "Turno" => $resultado[0]->DescripcionTurno,
         );
 
+        $collection = collect($resultado);
+
+        $collection = $collection->groupBy([['NombreCajero'],['tipo_origen'],['DescripcionTipo']]);
+        /*
+        ->transform(function ($item, $k) {
+            return $item->groupBy('DescripcionTipo');
+        });*/
+
+        //dd($collection);
+
         $format_pdf = "ticket";
         $width = 78;
         $margin_right = 2;
@@ -159,7 +181,7 @@ class ReporteCajaController extends Controller
 
         $pdf = new Mpdf([
             'mode' => 'utf-8',
-            'format' => [$width, 120],
+           // 'format' => [$width, 120],
             'margin_top' => 0,
             'margin_right' => $margin_right,
             'margin_bottom' => 0,
@@ -168,7 +190,7 @@ class ReporteCajaController extends Controller
 
         $path_css = asset('css/style_pdf_print.css');
         $stylesheet = file_get_contents($path_css);
-        $vista = view('caja.reporte.diario_caja.pdf_diario_caja', compact('cabecera', 'resultado'));
+        $vista = view('caja.reporte.diario_caja.pdf_diario_caja_caja', compact('cabecera', 'collection'));
         $html = $vista->render();
         $pdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
         $pdf->WriteHTML($html, HTMLParserMode::HTML_BODY);

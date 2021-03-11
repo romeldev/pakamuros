@@ -7,12 +7,21 @@
         <form @submit.prevent="buscarReportes">
           <div class="form-group">
             <label for="txtFecha">Seleccione fecha de apertura de caja</label>
-            <input type="date" class="form-control" name="txtFecha" v-model="txtFecha" />
+            <input
+              type="date"
+              class="form-control"
+              name="txtFecha"
+              v-model="txtFecha"
+            />
           </div>
 
           <div class="form-group">
             <label for="txtIdCaja">Seleccione caja</label>
-            <select class="form-control" name="txtIdCaja" v-model="cajaSelected">
+            <select
+              class="form-control"
+              name="txtIdCaja"
+              v-model="cajaSelected"
+            >
               <option v-for="(caja, i) in cajas" :key="i" :value="caja.IdCaja">
                 {{ caja.Descripcion }}
               </option>
@@ -22,6 +31,46 @@
             Generar reporte
           </button>
         </form>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <h5>Resultados de búsqueda</h5>
+        <div class="table-responsive">
+          <table class="table table-hover table-striped table-sm">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>CAJA</th>
+                <th>USUARIO</th>
+                <th>F. APERTURA</th>
+                <th>F. CIERRE</th>
+                <th>-</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr v-if="reportes === null">
+                <th colspan="6">Sin resultados para búsqueda.</th>
+              </tr>
+              <tr v-else v-for="(reporte, i) in reportes" :key="i">
+                <td>{{ reporte.id }}</td>
+                <td>{{ reporte.caja }}</td>
+                <td>{{ reporte.usuario }}</td>
+                <td>{{ reporte.faper }}</td>
+                <td>{{ reporte.fcierre }}</td>
+                <td>
+                  <a
+                    class="btn btn-primary btn-sm text-white"
+                    :href="`/caja/reporte_diario_caja/${cajaSelected}/${txtFecha}`"
+                    target="_blank"
+                    ><i class="fa fa-file-pdf error"></i
+                  ></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -58,10 +107,18 @@ export default {
       });
     },
     buscarReportes() {
-      window.open(
-        `/caja/reporte_diario_caja/${this.cajaSelected}/${this.txtFecha}`,
-        "_blank"
-      );
+      this.reportes = null;
+      axios
+        .post("/api/caja/reportes/caja", {
+          idCaja: this.cajaSelected,
+          txtFecha: this.txtFecha,
+        })
+        .then(({ data }) => {
+          if (data.message === "OK") {
+            this.reportes = data.reportes;
+          }
+          this.loading = false;
+        });
     },
   },
 };

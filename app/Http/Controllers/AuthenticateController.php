@@ -123,11 +123,16 @@ class AuthenticateController extends Controller
      */
     public function logout(Request $request)
     {
+        $user = Auth::User();
+
+        Auditoria::Registrar($user->IdEmpleado, 'Empleados', 'LogOut', $user->IdEmpleado);
+
         $this->guard()->logout();
 
         $request->session()->invalidate();
 
         $request->session()->regenerateToken();
+
 
         return $this->loggedOut($request) ?: redirect('/');
     }
