@@ -459,6 +459,7 @@ class OrdenLaboratorioController extends Controller
         } catch (\Throwable $e) {
             return Session::flash('error', $e->getMessage());
         }
+        Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Actualizo', $request->IdOrdenLaboratorio,'Actualizo estado de impresion');
         event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "ActualizoImpresion", $request->IdEmpleado));
         return ['status' => 200, 'message' => 'OK', 'respuesta' => 'Actualizado'];
     }
