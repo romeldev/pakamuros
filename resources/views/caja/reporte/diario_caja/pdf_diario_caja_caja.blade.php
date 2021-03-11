@@ -44,23 +44,6 @@
                 <p class="desc">{{ $cabecera['FechaCierre'] }}</p>
             </td>
         </tr>
-
-        <tr>
-            <td class="align-top">
-                <p class="desc">CAJERO:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $cabecera['NombreCajero'] }}</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <p class="desc">TURNO:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $cabecera['Turno'] }}</p>
-            </td>
-        </tr>
     </table>
     @php
         $subtotal = 0;

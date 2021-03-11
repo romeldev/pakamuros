@@ -153,11 +153,22 @@ class ReporteCajaController extends Controller
 
     public function pdf_reporte_diario_caja($idCaja, $fecha)
     {
+        $fechaCierre = null;
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO_CAJA ?,?", [$idCaja, $fecha]);
+        foreach ($resultado as $key => $value) {
+            $newDate = date('Y-m-d H:i', strtotime($value->FechaCierre));
+            if ($fechaCierre == null) {
+                $fechaCierre = $newDate;
+            } else {
+                if ($newDate > $fechaCierre) {
+                    $fechaCierre = $newDate;
+                }
+            }
+        }
         $cabecera = array(
             "IdGestionCaja" => $resultado[0]->IdGestionCaja,
-            "FechaApertura" => $resultado[0]->FechaApertura,
-            "FechaCierre" => $resultado[0]->FechaCierre,
+            "FechaApertura" => date('Y-m-d H:i', strtotime($resultado[0]->FechaApertura)),
+            "FechaCierre" =>  $fechaCierre,
             "DescripcionCaja" => $resultado[0]->DescripcionCaja,
             "NombreCajero" => $resultado[0]->NombreCajero,
             "Turno" => $resultado[0]->DescripcionTurno,
@@ -166,10 +177,6 @@ class ReporteCajaController extends Controller
         $collection = collect($resultado);
 
         $collection = $collection->groupBy([['NombreCajero'], ['tipo_origen'], ['DescripcionTipo']]);
-        /*
-        ->transform(function ($item, $k) {
-            return $item->groupBy('DescripcionTipo');
-        });*/
 
         //dd($collection);
 

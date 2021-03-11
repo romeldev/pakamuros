@@ -52,9 +52,10 @@
               <v-select
                 dense
                 solo
+                :dark="estadoBusSelecOrd==='Incompleto'"
                 hide-details
                 single-line
-                class="form-control"
+                :class="estadoBusSelecOrd==='Incompleto'?'form-control error':'form-control'"
                 label="Estados"
                 v-model="estadoBusSelecOrd"
                 :items="estadosBusquedasOrd"
@@ -323,6 +324,14 @@ export default {
         this.loadItems();
       }
     },
+    displayEvent(val) {
+      if (val != null) {
+        if (val.key === "OrdenesPendientes") {
+          this.estadoBusSelecOrd = "Incompleto";
+          this.searchOrdenes();
+        }
+      }
+    },
   },
   computed: {
     ordenes: {
@@ -331,6 +340,14 @@ export default {
       },
       set(val) {
         this.items = val;
+      },
+    },
+    displayEvent: {
+      get() {
+        return this.$store.getters.GET_DISPATCH_EVENT;
+      },
+      set(val) {
+        this.$store.commit("SET_DISPATCH_EVENT", val);
       },
     },
   },
@@ -482,7 +499,7 @@ export default {
           if (data.message == "OK") {
             let _cant = data.ordenes.CANT;
             if (_cant > 0) {
-              this.$store.commit("SET_ADD_NOTIFICATION", {
+              this.$store.dispatch("ADD_NOTIFICATION", {
                 key: "OrdenesPendientes",
                 class: "ordenes-pendientes text--white",
                 message: `${_cant} ordenes sin completar en los ultimos 7 dias`,

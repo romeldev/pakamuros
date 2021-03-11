@@ -24,7 +24,7 @@
           >No tiene notificaciónes</v-list-item-title
         >
       </v-list-item>
-      <v-list-item v-for="(notification, i) in notifications" :key="i" :class="notification.class">
+      <v-list-item v-for="(notification, i) in notifications" :key="i" :class="notification.class" @click="dispachEvent(notification)">
         <v-list-item-subtitle>{{ notification.message }}</v-list-item-subtitle>
       </v-list-item>
       <v-divider v-if="tieneNotificaciones" class="my-0 py-0" ></v-divider>
@@ -64,7 +64,10 @@ export default {
   },
   methods: {
     clearNotifications() {
-      this.$store.commit("CLEAR_NOTIFICATIONS");
+      this.$store.dispatch("CLEAR_NOTIFICATIONS");
+    },
+    dispachEvent(notification) {
+      this.$store.dispatch("DISPATCH_EVENT",notification);
     },
   },
 };
