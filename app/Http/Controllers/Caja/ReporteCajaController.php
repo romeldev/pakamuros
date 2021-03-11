@@ -13,6 +13,7 @@ use Barryvdh\DomPDF\Facade as PDF;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Mpdf\HTMLParserMode;
 use Mpdf\Mpdf;
@@ -206,6 +207,9 @@ class ReporteCajaController extends Controller
             'margin_bottom' => 0,
             'margin_left' => $margin_left
         ]);
+
+        $usuarioGenera = "Generado por: ".Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf->SetFooter('{DATE d-m-Y h:i A}|'.$usuarioGenera.'|{PAGENO}/{nbpg}');
 
         $path_css = asset('css/style_pdf_print.css');
         $stylesheet = file_get_contents($path_css);

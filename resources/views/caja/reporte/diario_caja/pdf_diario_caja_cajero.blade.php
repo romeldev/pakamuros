@@ -219,6 +219,24 @@
             </td>
         </tr>
     </table>
+
+    <htmlpagefooter name="page-footer">
+        <div class="detalles-border-less">
+            <div class="row">
+                <div class="col-6" style="float: left;">
+                    Generado por:
+                    {{ Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno }}
+                </div>
+                <div class="col-6" style="float: left;">
+                    Fecha y hora de impresion: {{ date('d-m-Y h:i A') }}
+                </div>
+            </div>
+        </div>
+        <div>
+            Página {PAGENO} de {nbpg}
+        </div>
+    </htmlpagefooter>
+
 </body>
 
 </html>

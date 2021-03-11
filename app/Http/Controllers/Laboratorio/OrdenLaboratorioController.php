@@ -238,7 +238,7 @@ class OrdenLaboratorioController extends Controller
         //return $pdf->stream(storage_path('app/' . $pdf_path . '/'. Carbon::now()->format('Y-m-d')."- N° ". $orden->IdOrdenLaboratorio . '.pdf'));
         //return $pdf->download($orden->ApellidosNombres . ' '.date('d-m-Y', strtotime($orden->FechaCreacion)). '.pdf');
     }
-    public function ExportPDF(OrdenLaboratorio $orden)
+    public function ExportPDFXYZ(OrdenLaboratorio $orden)
     {
         /*$orden->load(['examenes' => function ($query)use($area) {
             return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
@@ -269,7 +269,7 @@ class OrdenLaboratorioController extends Controller
      * @param \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function ExportPDFNew(OrdenLaboratorio $orden)
+    public function ExportPDF(OrdenLaboratorio $orden)
     {
         /*$orden->load(['examenes' => function ($query)use($area) {
             return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
