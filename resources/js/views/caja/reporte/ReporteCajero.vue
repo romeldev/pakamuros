@@ -91,7 +91,6 @@ export default {
         },
     },
     created() {
-        //this.$store.dispatch("can", "GestionCaja");
         this.initialize();
     },
     methods: {

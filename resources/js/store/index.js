@@ -9,7 +9,7 @@ Vue.use(Vuex);
 import { auth } from './auth';
 import { config } from './config';
 import { lab } from './lab';
-import { dashboard } from './dashboard';
+import { notification } from './notification';
 const dataState = new createPersistedState({
     paths: ['auth.user','auth.cargos','auth.items','auth.groups','lab.paciente','lab.pruebaOrden','config.env'],
     storage: {
@@ -24,7 +24,7 @@ export default new Vuex.Store({
         auth,
         config,
         lab,
-        dashboard
+        notification
     },
     plugins: [dataState],
 });

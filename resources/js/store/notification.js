@@ -1,4 +1,4 @@
-export const dashboard = {
+export const notification = {
     state: {
         notifications: "[]",
         display: true,
@@ -16,18 +16,6 @@ export const dashboard = {
         },
     },
     actions: {
-        can({ commit, dispatch }, permission) {
-            var jsPermissions = store.getters.getPermissions;
-            var permissions = JSON.parse(jsPermissions);
-            if (!Array.isArray(permissions)) {
-                return router.push({ name: "unauthorized" });
-            }
-            if (permissions.includes(permission)) {
-                return true;
-            } else {
-                return router.push({ name: "unauthorized" });
-            }
-        },
         CLEAR_NOTIFICATIONS({ commit }) {
             commit("SET_NOTIFICATIONS", []);
         },
