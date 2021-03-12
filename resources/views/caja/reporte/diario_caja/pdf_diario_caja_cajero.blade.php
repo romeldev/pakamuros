@@ -179,7 +179,7 @@
                         <th class="desc-9 text-left font-none">{{ $contenidoFila->NombreProducto }}</th>
                         <th class="desc-9 text-left font-none">{{ number_format($contenidoFila->Cantidad, 2) }}</th>
                         <th class="desc-9 text-left font-none">{{ number_format($contenidoFila->PrecioUnitario, 2) }}</th>
-                        <th class="desc-9 text-left font-none">{{ number_format($contenidoFila->totalPorPagar, 2) }}</th>
+                        <th class="desc-9 text-left font-none">{{ number_format($contenidoFila->Cantidad * $contenidoFila->PrecioUnitario, 2) }}</th>
                     </tr>
                 @endforeach
                 </tbody>

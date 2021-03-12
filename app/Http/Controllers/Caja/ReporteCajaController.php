@@ -217,7 +217,12 @@ class ReporteCajaController extends Controller
             "Turno" => $resultado[0]->DescripcionTurno,
         );
 
-        $productos = GestionCajaProductosView::where('IdGestionCaja', $idCajaGestion)->where('IdEstadoComprobante', 4)->orderBy('TipoOrigen', 'desc')->get();
+        $productos = GestionCajaProductosView::
+        where('IdGestionCaja', $idCajaGestion)
+            ->where('IdEstadoComprobante', 4)
+            ->groupBy('Codigo', 'NombreProducto', 'Cantidad', 'PrecioUnitario', 'TipoOrigen')
+            ->select('Codigo', 'NombreProducto', DB::raw('sum(cantidad) as Cantidad'), 'PrecioUnitario', 'TipoOrigen')
+            ->orderBy('TipoOrigen', 'desc')->get();
         $productosColeccion = $productos->groupBy('TipoOrigen');
 
         $collection = collect($resultado);
