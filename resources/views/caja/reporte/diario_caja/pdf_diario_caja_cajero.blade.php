@@ -62,6 +62,10 @@
             </td>
         </tr>
     </table>
+    <hr style="margin-bottom: 0px;">
+    <h4 style="margin: 0px;"> <strong>REPORTE DETALLADO POR COMPROBANTES</strong></h4>
+    <hr style="margin: 0px;">
+
     @php
         $subtotal = 0;
         $exoneraciones = 0;
@@ -69,10 +73,10 @@
         $devuelto = 0;
     @endphp
     @foreach ($collection as $keyO => $origen)
-        <div class="title">{{ $keyO }}</div>
+        <div class="sub-title" style="text-align: left">{{ $keyO }}</div>
         <div>
             @foreach ($origen as $keyT => $tipo)
-                <div class="sub-title">{{ $keyT }}</div>
+                <div class="sub-title" style="text-align: left">----------→ {{ strtoupper($keyT) }}</div>
                 <div>
                     @if ($keyT !== 'N.CREDITO')
                         <table class="full-width mt-10 mb-10">
@@ -80,6 +84,7 @@
                                 <tr>
                                     <th class="border-top-bottom desc-9 text-left">SERIE</th>
                                     <th class="border-top-bottom desc-9 text-left">NUMERO</th>
+                                    <th class="border-top-bottom desc-9 text-left">PAC / RAZÓN SOCIAL</th>
                                     <th class="border-top-bottom desc-9 text-left">SUBT.</th>
                                     <th class="border-top-bottom desc-9 text-left">EXON.</th>
                                     <th class="border-top-bottom desc-9 text-left">TOTAL</th>
@@ -96,6 +101,7 @@
                                     <tr>
                                         <th class="desc-9 text-left font-none">{{ $comprobante->NroSerie }}</th>
                                         <th class="desc-9 text-left font-none">{{ $comprobante->NroDocumento }}</th>
+                                        <th class="desc-9 text-left font-none">{{ $comprobante->RazonSocial }}</th>
                                         <th class="desc-9 text-left font-none">
                                             {{ number_format($comprobante->SubTotal, 2) }}
                                         </th>
@@ -149,6 +155,43 @@
             @endforeach
         </div>
     @endforeach
+
+    @if(count($productosColeccion) >0)
+        <hr style="margin-bottom: 0px;">
+        <h4 style="margin: 0px;"> <strong>REPORTE DETALLADO POR PRODUCTOS</strong></h4>
+        <hr style="margin: 0px;">
+        @foreach ($productosColeccion as $clave => $contenido)
+            <div class="sub-title" style="text-align: left">{{ $clave }}</div>
+            <table class="full-width mt-10 mb-10">
+                <thead class="">
+                <tr>
+                    <th class="border-top-bottom desc-9 text-left" width="60px">CÓDIGO</th>
+                    <th class="border-top-bottom desc-9 text-left" width="400px">NOMBRE</th>
+                    <th class="border-top-bottom desc-9 text-left" width="80px">CANTIDAD</th>
+                    <th class="border-top-bottom desc-9 text-left" width="80px">P. UNIT.</th>
+                    <th class="border-top-bottom desc-9 text-left" width="80px">SUBTOTAL</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach ($contenido as $contenidoFila)
+                    <tr>
+                        <th class="desc-9 text-left font-none">{{ $contenidoFila->Codigo }}</th>
+                        <th class="desc-9 text-left font-none">{{ $contenidoFila->NombreProducto }}</th>
+                        <th class="desc-9 text-left font-none">{{ number_format($contenidoFila->Cantidad, 2) }}</th>
+                        <th class="desc-9 text-left font-none">{{ number_format($contenidoFila->PrecioUnitario, 2) }}</th>
+                        <th class="desc-9 text-left font-none">{{ number_format($contenidoFila->totalPorPagar, 2) }}</th>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        @endforeach
+
+
+
+
+
+    @endif
+
     <table class="full-width">
         <tr>
             <td class="text-left">

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Caja;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\NuevoComprobante;
+use App\Models\Caja\GestionCajaProductosView;
 use App\Models\Facturacion\Caja;
 use App\Models\Facturacion\CajaComprobantePago;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
@@ -216,8 +217,10 @@ class ReporteCajaController extends Controller
             "Turno" => $resultado[0]->DescripcionTurno,
         );
 
-        $collection = collect($resultado);
+        $productos = GestionCajaProductosView::where('IdGestionCaja', $idCajaGestion)->where('IdEstadoComprobante', 4)->orderBy('TipoOrigen', 'desc')->get();
+        $productosColeccion = $productos->groupBy('TipoOrigen');
 
+        $collection = collect($resultado);
         $collection = $collection->groupBy('tipo_origen')->transform(function ($item, $k) {
             return $item->groupBy('DescripcionTipo');
         });
@@ -241,7 +244,7 @@ class ReporteCajaController extends Controller
 
             $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
             $pdf->SetFooter('{DATE d-m-Y h:i A}|' . $usuarioGenera . '|{PAGENO}/{nbpg}');
-            $vista = view('caja.reporte.diario_caja.pdf_diario_caja_cajero', compact('cabecera', 'collection'));
+            $vista = view('caja.reporte.diario_caja.pdf_diario_caja_cajero', compact('cabecera', 'collection', 'productosColeccion'));
         } else {
             $pdf = new Mpdf([
                 'mode' => 'utf-8',

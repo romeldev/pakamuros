@@ -26,7 +26,7 @@ class AddNumeroImpresionToOrdenLaboratorio extends Migration
     public function down()
     {
         Schema::table('OrdenesLaboratorio', function (Blueprint $table) {
-            $table->integer('NumeroImpresion');
+            $table->dropColumn('NumeroImpresion');
         });
     }
 }
