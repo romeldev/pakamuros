@@ -69,3 +69,4 @@ export const log = {
         },
     }
 }
+ //this.$store.dispatch("STORE_LOG", {dateTime: new Date().toISOString(),log: error, idEmpleado: id});
