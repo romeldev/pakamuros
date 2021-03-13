@@ -29,6 +29,8 @@ class Log extends Model
      */
     protected $connection = 'sqlsrv';
 
+    protected $dateFormat = 'M j Y h:i:s';
+
     /**
      * Atributos que son asignables en masa.
      *
@@ -43,13 +45,14 @@ class Log extends Model
         'Detalle'
     ];
 
-    public static function crear($accion,$tabla,$id_referencia = null,$detalle = null,$id_empleado = null){
+    public static function crear($accion, $tabla, $id_referencia = null, $detalle = null, $id_empleado = null)
+    {
         $log = Log::create([
-            "Accion" =>$accion,
+            "Accion" => $accion,
             "Tabla" => $tabla,
-            "IdReferencia"=>$id_referencia,
-            "IdEmpleado"=>$id_empleado,
-            "Detalle"=>$detalle
+            "IdReferencia" => $id_referencia,
+            "IdEmpleado" => $id_empleado,
+            "Detalle" => $detalle
         ]);
         return $log;
     }

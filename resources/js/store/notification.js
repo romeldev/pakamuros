@@ -71,4 +71,9 @@ export const notification = {
             }
         },
     }
+    /*this.$store.dispatch("ADD_NOTIFICATION", {
+                key: "OrdenesPendientes",
+                class: "ordenes-pendientes text--white",
+                message: `${_cant} ordenes sin completar en los ultimos 7 dias`,
+              });*/
 }

@@ -209,9 +209,7 @@
               </v-chip>
               <v-spacer />
               <v-btn
-                v-if="
-                  examen.empleado_valido === null
-                "
+                v-if="examen.empleado_valido === null"
                 color="primary"
                 @click="saveExamen(examen)"
                 :disabled="loadingGuardar"
@@ -322,19 +320,24 @@ export default {
           this.loading = false;
         })
         .catch((error) => {
-            let _texerror = JSON.stringify(error);
-            let _index = _texerror.indexOf("Network Error");
-            if (_index !== -1) {
-                this.swalMessage("El sistema no pudo comunicarse con el servidor","Error de conexion","error");
-            }else{
-          if (error.response) {
-            if (error.response.status === 401) {
-            }
-          } else if (error.request) {
-            // console.log(error.request);
+          let _texerror = JSON.stringify(error);
+          let _index = _texerror.indexOf("Network Error");
+          if (_index !== -1) {
+            this.swalMessage(
+              "El sistema no pudo comunicarse con el servidor",
+              "Error de conexion",
+              "error"
+            );
           } else {
-            // console.log("Error", error.message);
-          }}
+            if (error.response) {
+              if (error.response.status === 401) {
+              }
+            } else if (error.request) {
+              // console.log(error.request);
+            } else {
+              // console.log("Error", error.message);
+            }
+          }
           // console.log(error.config);
         });
     },
@@ -364,21 +367,26 @@ export default {
           }
         })
         .catch((error) => {
-            let _texerror = JSON.stringify(error);
-            let _index = _texerror.indexOf("Network Error");
-            if (_index !== -1) {
-                this.swalMessage("El sistema no pudo comunicarse con el servidor","Error de conexion","error");
-            }else{
-          Toast.fire({
-            icon: "error",
-            title: error.response.data.message,
-          });
-          if (error.response.status == 422) {
-            //console.log(errors);
-            this.errors = error.response.data.errors;
+          let _texerror = JSON.stringify(error);
+          let _index = _texerror.indexOf("Network Error");
+          if (_index !== -1) {
+            this.swalMessage(
+              "El sistema no pudo comunicarse con el servidor",
+              "Error de conexion",
+              "error"
+            );
           } else {
-            this.close();
-          }}
+            Toast.fire({
+              icon: "error",
+              title: error.response.data.message,
+            });
+            if (error.response.status == 422) {
+              //console.log(errors);
+              this.errors = error.response.data.errors;
+            } else {
+              this.close();
+            }
+          }
           // console.log(error.config);
         })
         .finally(() => {
@@ -386,7 +394,6 @@ export default {
         });
     },
     saveExamen(examen) {
-      console.log(examen);
       this.loadingGuardar = true;
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
@@ -411,21 +418,27 @@ export default {
           }
         })
         .catch((error) => {
-            let _texerror = JSON.stringify(error);
-            let _index = _texerror.indexOf("Network Error");
-            if (_index !== -1) {
-                this.swalMessage("El sistema no pudo comunicarse con el servidor","Error de conexion","error");
-            }else{
-          Toast.fire({
-            icon: "error",
-            title: error.response.data.message,
-          });
-          if (error.response.status == 422) {
-            //console.log(errors);
-            this.errors = error.response.data.errors;
+          let _texerror = JSON.stringify(error);
+          let _index = _texerror.indexOf("Network Error");
+          if (_index !== -1) {
+            this.swalMessage(
+              "El sistema no pudo comunicarse con el servidor",
+              "Error de conexion",
+              "error"
+            );
+            //this.$store.dispatch("STORE_LOG", {dateTime: new Date().toISOString(),log: error, idEmpleado: id});
           } else {
-            this.close();
-          }}
+            Toast.fire({
+              icon: "error",
+              title: error.response.data.message,
+            });
+            if (error.response.status == 422) {
+              //console.log(errors);
+              this.errors = error.response.data.errors;
+            } else {
+              this.close();
+            }
+          }
           // console.log(error.config);
         })
         .finally(() => {
@@ -492,24 +505,30 @@ export default {
               }
             })
             .catch((error) => {
-                let _texerror = JSON.stringify(error);
-                let _index = _texerror.indexOf("Network Error");
-                if (_index !== -1) {
-                    this.swalMessage("El sistema no pudo comunicarse con el servidor","Error de conexion","error");
-                }else{
-              Toast.fire({
-                icon: "error",
-                title: error.response.data.message,
-              });
-              if (error.response.status == 422) {
-                //console.log(errors);
-                this.errors = error.response.data.errors;
+              let _texerror = JSON.stringify(error);
+              let _index = _texerror.indexOf("Network Error");
+              if (_index !== -1) {
+                this.swalMessage(
+                  "El sistema no pudo comunicarse con el servidor",
+                  "Error de conexion",
+                  "error"
+                );
               } else {
-                this.close();
-              }}
+                Toast.fire({
+                  icon: "error",
+                  title: error.response.data.message,
+                });
+                if (error.response.status == 422) {
+                  //console.log(errors);
+                  this.errors = error.response.data.errors;
+                } else {
+                  this.close();
+                }
+              }
               // console.log(error.config);
             })
             .finally(() => {
+              this.loadingValidar = false;
               this.loadingGuardar = false;
             });
         }

@@ -111,6 +111,9 @@ Route::group(['prefix' => 'resultados', 'namespace' => 'Resultados'], function (
     Route::post('procedencias/listar-select', 'ProcedenciaController@listarSelect');
     Route::post('servicios/listar-por-procedencia-select', 'ServicioController@listarPorIdProcedenciaSelect');
 });
+Route::group(['prefix' => 'log'], function () {
+    Route::post('store/disconnected', 'LogController@storeDisconnected');
+});
 
 include __DIR__ . '/modules_api/OxigenoRoute.php';
 include __DIR__ . '/modules_api/ConfiguracionRoute.php';

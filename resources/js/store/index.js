@@ -10,8 +10,9 @@ import { auth } from './auth';
 import { config } from './config';
 import { lab } from './lab';
 import { notification } from './notification';
+import { log } from './log';
 const dataState = new createPersistedState({
-    paths: ['auth.user','auth.cargos','auth.items','auth.groups','lab.paciente','lab.pruebaOrden','config.env'],
+    paths: ['auth.user','auth.cargos','auth.items','auth.groups','lab.paciente','lab.pruebaOrden','config.env','log.logs'],
     storage: {
         getItem: (key) => ls.get(key),
         setItem: (key, value) => ls.set(key, value),
@@ -24,7 +25,8 @@ export default new Vuex.Store({
         auth,
         config,
         lab,
-        notification
+        notification,
+        log
     },
     plugins: [dataState],
 });
