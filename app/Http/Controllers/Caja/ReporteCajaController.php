@@ -91,9 +91,9 @@ class ReporteCajaController extends Controller
         $pdf = new Mpdf([
             'mode' => 'utf-8',
             'format' => [$width, 120],
-            'margin_top' => 0,
+            'margin_top' => 7,
             'margin_right' => $margin_right,
-            'margin_bottom' => 0,
+            'margin_bottom' => 20,
             'margin_left' => $margin_left
         ]);
 
@@ -241,9 +241,9 @@ class ReporteCajaController extends Controller
             $pdf = new Mpdf([
                 'mode' => 'utf-8',
                 //'format' => [$width, 110],
-                'margin_top' => 0,
+                'margin_top' => 7,
                 'margin_right' => $margin_right,
-                'margin_bottom' => 0,
+                'margin_bottom' => 20,
                 'margin_left' => $margin_left
             ]);
 
