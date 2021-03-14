@@ -344,7 +344,7 @@ export default {
         accion: "click-guardar-order",
         tabla: Moment().format("Y-M-D HH:mm:ss"),
         id_referencia: null,
-        detalle: examen,
+        detalle: this.items,
         id_empleado: id,
       });
       axios
