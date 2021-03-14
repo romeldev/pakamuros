@@ -45,6 +45,8 @@ class Examen extends Model
         'pivot',
     ];
 
+    protected $with = ['subexamenes'];
+
 
      /**
      * Atributos que son asignables en masa.
@@ -61,7 +63,8 @@ class Examen extends Model
         'HoraValidadcion',
         'FechaTomaPrueba',
         'HoraTomaPrueba',
-        'TipoMuestra'
+        'TipoMuestra',
+        'child'
     ];
 
     /**
@@ -70,7 +73,8 @@ class Examen extends Model
      * @var array
      */
     protected $casts = [
-        'HoraTomaPrueba' => 'datetime:H:i'
+        'HoraTomaPrueba' => 'datetime:H:i',
+        'child' => 'boolean',
     ];
 
     /**
@@ -88,5 +92,11 @@ class Examen extends Model
     public function empleadoValido()
     {
         return $this->belongsTo('App\User','IdEmpleadoValido','IdEmpleado');
+    }
+    /**
+     * Get the subexamenes that owns the examen
+     */
+    public function subexamenes(){
+        return $this->hasMany('App\Models\ExamenPlantilla','ExamenPlantilla_id','IdExamenPlantilla');
     }
 }

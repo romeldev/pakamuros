@@ -66,6 +66,7 @@ Route::group(['namespace' => 'Laboratorio'], function () {
     //Plantillas de examen
     Route::post('examen-plantillas/', 'ExamenPlantillaController@index');
     Route::post('examen-plantillas/listar-select', 'ExamenPlantillaController@listarSelect');
+    Route::post('examen-plantillas/listar-padres-select', 'ExamenPlantillaController@listarPadreSelect');
     Route::post('examen-plantillas/store', 'ExamenPlantillaController@store');
     Route::post('examen-plantillas/update', 'ExamenPlantillaController@update');
     Route::post('examen-plantillas/sincronizarItems', 'ExamenPlantillaController@sincronizarItems');

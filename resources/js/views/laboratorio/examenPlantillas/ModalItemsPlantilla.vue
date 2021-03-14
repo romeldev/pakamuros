@@ -46,7 +46,6 @@
     </v-dialog>
   </v-row>
 </template>
-
 <script>
 export default {
   props: {

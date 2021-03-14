@@ -18,6 +18,7 @@ export default {
     this.$store.commit('SET_GROUPS',this.groups);
     this.$store.commit('SET_SPECIAL_PERMISSIONS',this.specials);
     this.$store.commit('SET_ENV_LARAVEL',this.env);
+    this.$store.dispatch("DISPATCH_LOGS");
   }
 };
 </script>

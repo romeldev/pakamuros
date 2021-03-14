@@ -383,6 +383,7 @@ export default {
   beforeDestroy() {
     // using "removeListener" here, but this should be whatever $socket provides
     // for removing listeners
+    //Echo.disconnect();
     Echo.leave("laboratorio");
   },
   methods: {

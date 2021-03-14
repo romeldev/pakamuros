@@ -11,7 +11,7 @@ class LogController extends Controller
     {
         $datos = $request->logs;
         foreach ($datos as $key => $dato) {
-            Log::crear('error-desconectado', $dato['dateTime'], null,json_encode($dato['log']) ,$dato['idEmpleado']);
+            Log::crear($dato['accion'], $dato['tabla'], $dato['id_referencia'],json_encode($dato['detalle']) ,$dato['id_empleado']);
         }
         return ['status' => 200, 'message' => 'Logs registrados con exito'];
     }

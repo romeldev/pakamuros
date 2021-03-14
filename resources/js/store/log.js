@@ -10,10 +10,12 @@ export const log = {
         },
     },
     actions: {
-        async STORE_LOG({ getters, commit, dispatch }, value) {
+        STORE_LOG({ commit, dispatch }, value) {
             commit("SET_ADD_LOG", value);
+            dispatch("DISPATCH_LOGS")
+        },
+        DISPATCH_LOGS({ getters, commit, dispatch }) {
             let _logs = getters.GET_LOGS;
-            console.log(_logs);
             let _sent = false;
             var tick = function () {
                 if (_logs.length > 0 && _sent === false) {

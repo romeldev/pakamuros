@@ -69,40 +69,14 @@ class OrdenLaboratorioController extends Controller
             //Habilito la inserción de primary key
             DB::unprepared('SET IDENTITY_INSERT OrdenesLaboratorio ON');
             $orden = OrdenLaboratorio::create($request->all());
+            $IdOrdenLaboratorio = $orden->IdOrdenLaboratorio;
+            $IdEmpleado = $request->IdEmpleado;
             //Deshabilito la inserción de primary key
             DB::unprepared('SET IDENTITY_INSERT OrdenesLaboratorio OFF');
             foreach ($request->examenes as $key => $value) {
-                $maxIdExam =  Examen::max('IdExamen');
-                //Habilito la inserción de primary key
-                DB::unprepared('SET IDENTITY_INSERT Examenes ON');
-                $examen = Examen::create([
-                    'IdExamen'           => (int) $maxIdExam + 1,
-                    'IdOrdenLaboratorio' => $orden->IdOrdenLaboratorio,
-                    'IdAreaLaboratorio'  => $value['IdAreaLaboratorio'],
-                    'Descripcion'        => $value['Descripcion']
-                ]);
-                //Deshabilito la inserción de primary key
-                DB::unprepared('SET IDENTITY_INSERT Examenes OFF');
-                $plantilla = ExamenPlantilla::find($value['IdExamenPlantilla']);
-                $pruebas = $plantilla->pruebas;
-                //Habilito la inserción de primary key
-                DB::unprepared('SET IDENTITY_INSERT Pruebas ON');
-                foreach ($pruebas as $key => $value) {
-                    $maxIdPrueba =  Prueba::max('IdPrueba');
-                    $prueba = $value->replicate()->fill([
-                        'IdExamen' => $examen->IdExamen
-                    ]);
-                    $prueba->IdPrueba = (int) $maxIdPrueba + 1;
-                    $prueba->IdExamen = $examen->IdExamen;
-                    $prueba->EsPlantilla = false;
-                    $prueba->Resultado = NULL;
-                    $prueba->save();
-                }
-                //Deshabilito la inserción de primary key
-                DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
-                Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen);
+                $this->clonarExamenSinHijos($value, $IdOrdenLaboratorio, $IdEmpleado);
             }
-            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Registrar', $orden->IdOrdenLaboratorio);
+            Auditoria::Registrar($IdEmpleado, 'OrdenesLaboratorio', 'Registrar',  $IdOrdenLaboratorio);
             DB::commit();
         } catch (Exception $th) {
             DB::rollback();
@@ -110,7 +84,7 @@ class OrdenLaboratorioController extends Controller
         }
         $orden->EstadoImpresion = 'No Impreso';
         $orden->save();
-        event(new OrdenEvent($orden->IdOrdenLaboratorio, "Registrar", $request->IdEmpleado));
+        event(new OrdenEvent($IdOrdenLaboratorio, "Registrar", $IdEmpleado));
         return ['status' => 200, 'message' => 'Creado con exito'];
     }
     /**
@@ -145,10 +119,10 @@ class OrdenLaboratorioController extends Controller
                             } else if ($temp_prueba->Resultado != $resultado) {
                                 Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba'], $resultado);
                             }
+                            $temp_prueba->Resultado = $resultado;
+                            $temp_prueba->Metodo = $prueba['Metodo'];
+                            $temp_prueba->save();
                         }
-                        $temp_prueba->Resultado = $resultado;
-                        $temp_prueba->Metodo = $prueba['Metodo'];
-                        $temp_prueba->save();
                     }
                     if ($examen->IdEmpleadoValido === null) {
                         $estado = 'Procesando';
@@ -199,10 +173,10 @@ class OrdenLaboratorioController extends Controller
                     } else if ($temp_prueba->Resultado != $resultado) {
                         Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba'], $resultado);
                     }
+                    $temp_prueba->Resultado = $resultado;
+                    $temp_prueba->Metodo = $prueba['Metodo'];
+                    $temp_prueba->save();
                 }
-                $temp_prueba->Resultado = $resultado;
-                $temp_prueba->Metodo = $prueba['Metodo'];
-                $temp_prueba->save();
             }
             if ($examen->IdEmpleadoValido === null) {
                 $estado = 'Procesando';
@@ -455,11 +429,11 @@ class OrdenLaboratorioController extends Controller
         try {
             DB::table('OrdenesLaboratorio')
                 ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
-                ->update(['EstadoImpresion' => 'Impreso','NumeroImpresion' => DB::raw('NumeroImpresion + 1')]);
+                ->update(['EstadoImpresion' => 'Impreso', 'NumeroImpresion' => DB::raw('NumeroImpresion + 1')]);
         } catch (\Throwable $e) {
             return Session::flash('error', $e->getMessage());
         }
-        Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Actualizo', $request->IdOrdenLaboratorio,'Actualizo estado de impresion');
+        Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Actualizo', $request->IdOrdenLaboratorio, 'Actualizo estado de impresion');
         event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "ActualizoImpresion", $request->IdEmpleado));
         return ['status' => 200, 'message' => 'OK', 'respuesta' => 'Actualizado'];
     }
@@ -548,5 +522,40 @@ class OrdenLaboratorioController extends Controller
         if ($estado === "Completado") {
             event(new OrdenEvent((int)$IdOrdenLaboratorio, "Completo", (int)$IdEmpleado));
         }
+    }
+    private function clonarExamenConHijos(Examen $examen)
+    {
+    }
+    private function clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado)
+    {
+        $maxIdExam =  Examen::max('IdExamen');
+        //Habilito la inserción de primary key
+        DB::unprepared('SET IDENTITY_INSERT Examenes ON');
+        $examen = Examen::create([
+            'IdExamen'           => (int) $maxIdExam + 1,
+            'IdOrdenLaboratorio' => $IdOrdenLaboratorio,
+            'IdAreaLaboratorio'  => $examen_old['IdAreaLaboratorio'],
+            'Descripcion'        => $examen_old['Descripcion']
+        ]);
+        //Deshabilito la inserción de primary key
+        DB::unprepared('SET IDENTITY_INSERT Examenes OFF');
+        $plantilla = ExamenPlantilla::find($examen_old['IdExamenPlantilla']);
+        $pruebas = $plantilla->pruebas;
+        //Habilito la inserción de primary key
+        DB::unprepared('SET IDENTITY_INSERT Pruebas ON');
+        foreach ($pruebas as $key => $examen_old) {
+            $maxIdPrueba =  Prueba::max('IdPrueba');
+            $prueba = $examen_old->replicate()->fill([
+                'IdExamen' => $examen->IdExamen
+            ]);
+            $prueba->IdPrueba = (int) $maxIdPrueba + 1;
+            $prueba->IdExamen = $examen->IdExamen;
+            $prueba->EsPlantilla = false;
+            $prueba->Resultado = NULL;
+            $prueba->save();
+        }
+        //Deshabilito la inserción de primary key
+        DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
+        Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen);
     }
 }

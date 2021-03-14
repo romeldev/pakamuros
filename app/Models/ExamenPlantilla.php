@@ -44,6 +44,8 @@ class ExamenPlantilla extends Model
         'pivot',
     ];
 
+    protected $with = ['subexamenes'];
+
 
      /**
      * Atributos que son asignables en masa.
@@ -53,7 +55,19 @@ class ExamenPlantilla extends Model
     protected $fillable = [
         'Descripcion',
         'Estado',
-        'IdAreaLaboratorio'
+        'IdAreaLaboratorio',
+        'ExamenPlantilla_id',
+        'child'
+    ];
+
+        /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'child'              => 'boolean',
+        'ExamenPlantilla_id' => 'integer',
     ];
 
     /**
@@ -71,5 +85,11 @@ class ExamenPlantilla extends Model
         return $this->belongsTo('App\Models\Laboratorio\AreaLaboratorio', 'IdAreaLaboratorio', 'IdAreaLaboratorio');
     }
 
+    /**
+     * Get the subexamenes that owns the examen
+     */
+    public function subexamenes(){
+        return $this->hasMany('App\Models\ExamenPlantilla','ExamenPlantilla_id','IdExamenPlantilla');
+    }
 
 }

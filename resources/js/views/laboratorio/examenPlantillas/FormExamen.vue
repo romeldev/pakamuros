@@ -1,0 +1,350 @@
+<template>
+  <v-row justify="center">
+    <v-dialog v-model="dialogState" max-width="500px">
+      <v-card>
+        <v-card-title>
+          <span class="headline">{{ formTitle }}</span>
+        </v-card-title>
+        <v-card-text>
+          <v-container>
+            <v-row>
+              <v-col cols="12" sm="12" md="12">
+                <div class="form-group">
+                  <div class="input-group">
+                    <span class="input-group-text" style="width: 100px!important" id="inputGroup-sizing-default"
+                      >Nombre:
+                    </span>
+                    <v-text-field
+                      class="form-control my-0 py-0"
+                      :error-messages="errors.Descripcion"
+                      v-model="editedItem.Descripcion"
+                    ></v-text-field>
+                  </div>
+                </div>
+              </v-col>
+              <v-col cols="12" sm="12" md="12" class="pt-0">
+                <v-radio-group v-model="editedItem.Estado" row>
+                  <v-radio label="Activo" value="Activo"></v-radio>
+                  <v-radio label="Inactivo" value="Inactivo"></v-radio>
+                </v-radio-group>
+              </v-col>
+              <v-col cols="12" class="pt-0">
+                <div class="input-group">
+                  <span class="input-group-text" style="width: 100px!important" id="inputGroup-sizing-default"
+                    >Area:</span
+                  >
+                  <div style="width: 300px !important">
+                    <v-autocomplete
+                      dense
+                      solo
+                      hide-details
+                      single-line
+                      class="form-control"
+                      v-model="editedItem.IdAreaLaboratorio"
+                      :items="areasLaboratorio"
+                      :error-messages="errors.IdAreaLaboratorio"
+                      item-value="IdAreaLaboratorio"
+                      item-text="Nombre"
+                    >
+                    </v-autocomplete>
+                  </div>
+                </div>
+              </v-col>
+              <v-col v-if="errors['IdAreaLaboratorio']">
+                <span class="is-invalid red--text">{{
+                  errors.IdAreaLaboratorio
+                }}</span>
+              </v-col>
+              <v-col v-if="child" cols="12" class="pt-0">
+                <div class="input-group">
+                  <span class="input-group-text" style="width: 100px!important" id="inputGroup-sizing-default"
+                    >Plantilla:</span
+                  >
+                  <div style="width: 300px !important">
+                    <v-autocomplete
+                      dense
+                      solo
+                      hide-details
+                      single-line
+                      clearable
+                      class="form-control"
+                      v-model="editedItem.ExamenPlantilla_id"
+                      :items="padres"
+                      :error-messages="errors.ExamenPlantilla_id"
+                      item-value="IdExamenPlantilla"
+                      item-text="Descripcion"
+                    >
+                    </v-autocomplete>
+                  </div>
+                </div>
+              </v-col>
+            </v-row>
+          </v-container>
+        </v-card-text>
+        <v-card-actions class="py-0 my-0 red--text"
+          >*Examens registrados similares:
+        </v-card-actions>
+        <v-card-actions class="py-0 my-0"
+          ><ul>
+            <li class="red--text" v-for="(ite, i) in itemsSimilares" :key="i">
+              {{ `${Math.round(ite.per)}%  - ${ite.nombre}` }}
+            </li>
+          </ul></v-card-actions
+        >
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="blue darken-1" text @click="close"> Cancelar </v-btn>
+          <v-btn color="blue darken-1" text @click="save"> Guardar </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+  </v-row>
+</template>
+
+<script>
+export default {
+  props: {
+    dialog: { type: Boolean, default: false },
+    action: { type: String },
+    child: { type: Boolean, default: true },
+    item: { type: Object },
+    return: { type: Boolean, default: false },
+  },
+  data: () => ({
+    editedIndex: -1,
+    areasLaboratorio: [],
+    desserts: [],
+    padres: [],
+    editedItem: {
+      IdExamenPlantilla: "",
+      Descripcion: "",
+      IdAreaLaboratorio: "1",
+      Estado: "Activo",
+      IdEmpleado: "",
+      ExamenPlantilla_id: null,
+      child: true,
+    },
+    defaultItem: {
+      IdExamenPlantilla: "",
+      Descripcion: "",
+      IdAreaLaboratorio: "1",
+      Estado: "Activo",
+      IdEmpleado: "",
+      ExamenPlantilla_id: null,
+      child: true,
+    },
+    items: [
+      { id: "number", value: "Numero" },
+      { id: "string", value: "Texto corto" },
+      { id: "text", value: "Texto largo" },
+      { id: "combo", value: "Opciones" },
+    ],
+    tiposValorReferencial: [
+      { id: "rango", value: "rango" },
+      { id: "menorQue", value: "Menor qué" },
+      { id: "mayorQue", value: "Mayor qué" },
+    ],
+    errors: [],
+  }),
+  computed: {
+    formTitle() {
+      return this.editedIndex === -1 ? "Ingrese los datos" : "Edite los datos";
+    },
+    itemsSimilares() {
+      let _lista = [];
+      if (this.desserts.length > 0) {
+        this.desserts.forEach((element) => {
+          let per = this.similarity(
+            this.editedItem.Descripcion,
+            element.Descripcion
+          );
+          per = per * 100;
+          if (per > 45) {
+            let _item = { per: per, nombre: element.Descripcion };
+            _lista.push(_item);
+          }
+        });
+        _lista.sort(function (a, b) {
+          return b.per - a.per;
+        });
+      }
+      return _lista;
+    },
+    dialogState: {
+      get() {
+        if (this.dialog) {
+          this.$emit("update:return", false);
+        }
+        return this.dialog;
+      },
+      set(val) {
+        this.$emit("update:dialog", val);
+        this.$emit("update:action", "crear");
+        this.$emit("update:child", true);
+      },
+    },
+  },
+  watch: {
+    action(val) {
+      if (val === "editar") {
+        this.editItem(this.item);
+        this.$emit("update:child", this.editedItem.child);
+      } else {
+        if (!this.child) {
+          this.editedItem.child = false;
+        }
+      }
+    },
+    child(val) {
+      if (val) {
+        console.log("hijo");
+      } else {
+        console.log("padre");
+      }
+    },
+  },
+  created() {
+    this.getAreasLaboratorio();
+    this.getPlantillas();
+  },
+  methods: {
+    getAreasLaboratorio() {
+      axios.post("/api/laboratorio/areas/listar-select").then(({ data }) => {
+        this.areasLaboratorio = data.resultado;
+      });
+    },
+    getPlantillas() {
+      axios
+        .post("/api/examen-plantillas/listar-padres-select")
+        .then(({ data }) => {
+          this.padres = data.resultado;
+        });
+    },
+    editItem(item) {
+      this.editedIndex = { IdPersonal: item.IdPersonal };
+      this.editedItem = Object.assign({}, item);
+    },
+    close() {
+      this.$nextTick(() => {
+        this.editedItem = Object.assign({}, this.defaultItem);
+        this.editedIndex = -1;
+        this.errors = [];
+      });
+
+      this.$emit("update:action", "crear");
+      this.$emit("update:child", true);
+      this.dialogState = false;
+    },
+    save() {
+      let id = this.$store.getters.GET_USER_ID;
+      this.editedItem.IdEmpleado = id;
+      this.errors = [];
+      if (this.editedIndex === -1) {
+        axios
+          .post("/api/examen-plantillas/store", this.editedItem)
+          .then(({ data }) => {
+            if (data.status == "200") {
+              Toast.fire({
+                icon: "success",
+                title: data.message,
+              });
+              this.$emit("update:return", true);
+              this.close();
+            }
+          })
+          .catch((error) => {
+            Toast.fire({
+              icon: "error",
+              title: error.response.data.message,
+            });
+            if (error.response.status == 422) {
+              //console.log(errors);
+              this.errors = error.response.data.errors;
+            } else {
+              this.close();
+            }
+            // console.log(error.config);
+          });
+      } else {
+        let url = "/api/examen-plantillas/update";
+        axios
+          .post(url, this.editedItem)
+          .then(({ data }) => {
+            if (data.status == "200") {
+              Toast.fire({
+                icon: "success",
+                title: data.message,
+              });
+              this.$emit("update:return", true);
+              this.close();
+            }
+          })
+          .catch((error) => {
+            Toast.fire({
+              icon: "error",
+              title: error.response.data.message,
+            });
+            if (error.response.status == 422) {
+              //console.log(errors);
+              this.errors = error.response.data.errors;
+            } else {
+              this.close();
+            }
+            // console.log(error.config);
+          });
+      }
+    },
+    swalMessage(message, title = "Advertencia!", icon = "warning") {
+      Swal.fire({
+        title: title,
+        text: message,
+        icon: icon,
+        confirmButtonText: "OK",
+      });
+    },
+    editDistance(s1, s2) {
+      s1 = s1.toLowerCase();
+      s2 = s2.toLowerCase();
+
+      var costs = new Array();
+      for (var i = 0; i <= s1.length; i++) {
+        var lastValue = i;
+        for (var j = 0; j <= s2.length; j++) {
+          if (i == 0) costs[j] = j;
+          else {
+            if (j > 0) {
+              var newValue = costs[j - 1];
+              if (s1.charAt(i - 1) != s2.charAt(j - 1))
+                newValue =
+                  Math.min(Math.min(newValue, lastValue), costs[j]) + 1;
+              costs[j - 1] = lastValue;
+              lastValue = newValue;
+            }
+          }
+        }
+        if (i > 0) costs[s2.length] = lastValue;
+      }
+      return costs[s2.length];
+    },
+    similarity(s1, s2) {
+      var longer = s1;
+      var shorter = s2;
+      if (s1.length < s2.length) {
+        longer = s2;
+        shorter = s1;
+      }
+      var longerLength = longer.length;
+      if (longerLength == 0) {
+        return 1.0;
+      }
+      return (
+        (longerLength - this.editDistance(longer, shorter)) /
+        parseFloat(longerLength)
+      );
+    },
+  },
+};
+</script>
+
+<style>
+</style>

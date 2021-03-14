@@ -68,6 +68,7 @@ Route::group(['prefix' => 'comprobantes', 'namespace' => 'Facturacion'], functio
 });
 
 Route::get('items/{idEmpleado}','Laboratorio\AutorizacionController@permisos');
+Route::get('plantillas/prueba','Laboratorio\ExamenPlantillaController@index');
 /*
 Route::get('/test', function ()
 {

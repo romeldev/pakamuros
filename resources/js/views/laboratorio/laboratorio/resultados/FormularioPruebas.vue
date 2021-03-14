@@ -209,7 +209,10 @@
               </v-chip>
               <v-spacer />
               <v-btn
-                v-if="examen.empleado_valido === null"
+                v-if="
+                  examen.empleado_valido === null &&
+                  verificarResultadosExamen(examen)
+                "
                 color="primary"
                 @click="saveExamen(examen)"
                 :disabled="loadingGuardar"
@@ -220,7 +223,8 @@
               <v-btn
                 v-if="
                   cargos('Validar resultados (Laboratorio)') &&
-                  examen.empleado_valido === null
+                  examen.empleado_valido === null &&
+                  verificarResultadosExamen(examen)
                 "
                 color="primary"
                 outlined
@@ -336,6 +340,13 @@ export default {
       this.loadingGuardar = true;
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
+      this.$store.dispatch("STORE_LOG", {
+        accion: "click-guardar-order",
+        tabla: Moment().format("Y-M-D HH:mm:ss"),
+        id_referencia: null,
+        detalle: examen,
+        id_empleado: id,
+      });
       axios
         .post("/api/laboratorio/orden/completar", {
           examenes: this.items,
@@ -382,6 +393,13 @@ export default {
       this.loadingGuardar = true;
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
+      this.$store.dispatch("STORE_LOG", {
+        accion: "click-guardar-examen",
+        tabla: Moment().format("Y-M-D HH:mm:ss"),
+        id_referencia: null,
+        detalle: examen,
+        id_empleado: id,
+      });
       axios
         .post("/api/laboratorio/examen/completar", {
           examen: examen,
@@ -423,7 +441,16 @@ export default {
           this.loadingGuardar = false;
         });
     },
-    validar({ IdExamen }) {
+    validar(examen) {
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      this.$store.dispatch("STORE_LOG", {
+        accion: "click-validar-examen",
+        tabla: Moment().format("Y-M-D HH:mm:ss"),
+        id_referencia: null,
+        detalle: examen,
+        id_empleado: id,
+      });
       Swal.fire({
         title: "Estas seguro?",
         text:
@@ -437,20 +464,23 @@ export default {
       }).then((result) => {
         if (result.isConfirmed) {
           this.loadingValidar = true;
-          //Empleado
-          let id = this.$store.getters.GET_USER_ID;
+
+          this.loadingGuardar = true;
           axios
-            .post("/api/laboratorio/orden/completar", {
-              examenes: this.items,
+            .post("/api/laboratorio/examen/completar", {
+              examen: examen,
               IdEmpleado: id,
               IdOrdenLaboratorio: this.IdOrdenLaboratorio,
             })
             .then(({ data }) => {
               if (data.status == "200") {
                 axios
-                  .post(`/api/laboratorio/orden/examen/validar/${IdExamen}`, {
-                    IdEmpleado: id,
-                  })
+                  .post(
+                    `/api/laboratorio/orden/examen/validar/${examen.IdExamen}`,
+                    {
+                      IdEmpleado: id,
+                    }
+                  )
                   .then(({ data }) => {
                     if (data.status == "200") {
                       Toast.fire({
@@ -475,7 +505,7 @@ export default {
                         this.close();
                       }
                     } else {
-                        this.verificarConexion(error);
+                      this.verificarConexion(error);
                     }
 
                     // console.log(error.config);
@@ -505,7 +535,6 @@ export default {
               // console.log(error.config);
             })
             .finally(() => {
-              this.loadingValidar = false;
               this.loadingGuardar = false;
             });
         }
@@ -593,6 +622,7 @@ export default {
       return `${FechaValidacion} ${HoraValidacion.slice(0, 8)}`;
     },
     verificarConexion(error) {
+      let id = this.$store.getters.GET_USER_ID;
       let _texerror = JSON.stringify(error);
       let _index = _texerror.indexOf("Network Error");
       if (_index !== -1) {
@@ -601,6 +631,13 @@ export default {
           "Error de conexion",
           "error"
         );
+        this.$store.dispatch("STORE_LOG", {
+          accion: "error-conexion",
+          tabla: Moment().format("Y-M-D HH:mm:ss"),
+          id_referencia: null,
+          detalle: error,
+          id_empleado: id,
+        });
       }
     },
   },

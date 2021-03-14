@@ -186,7 +186,7 @@ export default {
                         },
                         {
                             icon: "mdi-test-tube",
-                            title: "Items-plantilla",
+                            title: "Pruebas",
                             to: {name: "items-plantilla"},
                             clave: "specialItem",
                         },
