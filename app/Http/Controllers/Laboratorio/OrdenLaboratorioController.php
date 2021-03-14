@@ -395,6 +395,33 @@ class OrdenLaboratorioController extends Controller
             return ['status' => 200, 'message' => 'No se encuentran registros', 'ordenes' => $ordenes];
         }
     }
+    //Buscar ordenes de laboratorio
+    public function buscarPrevias(Request $request)
+    {
+        $paciente = $request->paciente;
+        $idPaciente = (int) $paciente['IdPaciente'];
+        $NroHistoriaClinica = (int) $paciente['NroHistoriaClinica'];
+        $NroDocumento = (int) $paciente['NroDocumento'];
+        $ApellidosNombres = $paciente['ApellidosNombres'];
+
+        $condition = " ";
+        if ($idPaciente !== 0) {
+            $condition = $condition . "IdPaciente = $idPaciente or ";
+        }
+        if ($NroHistoriaClinica !== 0) {
+            $condition = $condition . "NroHistoriaClinica = $NroHistoriaClinica or ";
+        }
+        if ($NroDocumento !== 0) {
+            $condition = $condition . "NroDocumento = $NroDocumento or ";
+        }
+
+        $condition = $condition . "ApellidosNombres = '$ApellidosNombres'";
+
+        $resultado = OrdenLaboratorio::whereRaw("OrdenesLaboratorio.FechaCreacion >= DATEADD(day, -1, GETDATE()) AND (" . $condition.")")
+            ->orderBy('FechaCreacion', 'desc')
+            ->get();
+            return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
     public function delete(Request $request)
     {
         DB::beginTransaction();
