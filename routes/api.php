@@ -24,6 +24,7 @@ Route::group(['namespace' => 'Laboratorio'], function () {
         Route::post('orden/incomplete-list', 'OrdenLaboratorioController@incompleteList');
         Route::post('orden/store', 'OrdenLaboratorioController@store');
         Route::post('orden/buscar', 'OrdenLaboratorioController@buscar');
+        Route::post('orden/buscar-previas', 'OrdenLaboratorioController@buscarPrevias');
         Route::post('orden/eliminar', 'OrdenLaboratorioController@delete');
         Route::post('orden/completar', 'OrdenLaboratorioController@completarOrden');
         Route::post('examen/completar', 'OrdenLaboratorioController@completarExamen');

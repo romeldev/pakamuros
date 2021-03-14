@@ -19,8 +19,8 @@
               <v-window-item :value="1">
                 <v-card-text>
                   <!-- Es Programa-->
-                  <v-row>
-                    <v-col cols="6" class="py-0">
+                  <v-row justify="space-between">
+                    <v-col cols="auto" class="py-0">
                       <div class="d-flex flex-row">
                         <div class="p-2">Es programa? *</div>
                         <div class="p-2">
@@ -38,6 +38,35 @@
                             id="two"
                             value="false"
                             v-model="ordenLaboratorio.EsPrograma"
+                          />
+                          <label for="two">NO</label>
+                        </div>
+                        <div class="p-2 red--text" v-if="errors.EsPrograma">
+                          *{{ errors.EsPrograma[0] }}
+                        </div>
+                      </div>
+                    </v-col>
+                    <v-col cols="auto" class="py-0 grey--text">
+                      <div class="d-flex flex-row">
+                        <div class="p-2 small">
+                          Buscar automaticamente Ordenes previas 24hrs del
+                          paciente seleccionado?
+                        </div>
+                        <div class="p-2">
+                          <input
+                            type="radio"
+                            id="one"
+                            value="true"
+                            v-model="automaticSearchOrdenPrevias"
+                          />
+                          <label for="one" class="small">SI</label>
+                        </div>
+                        <div class="p-2 small">
+                          <input
+                            type="radio"
+                            id="two"
+                            value="false"
+                            v-model="automaticSearchOrdenPrevias"
                           />
                           <label for="two">NO</label>
                         </div>
@@ -144,6 +173,13 @@
                                 @click="dialogoBusquedaAtenc = true"
                               >
                                 Buscar atenciones
+                              </v-btn>
+                              <v-btn
+                                x-small
+                                dark
+                                @click="buscarOrdenesPrevias(true)"
+                              >
+                                Ordenes previas
                               </v-btn>
                             </td>
                           </tr>
@@ -408,6 +444,11 @@
                     :showModal.sync="pacienteExtDialog"
                     :return.sync="paciente"
                   ></form-paciente-ext>
+                  <modal-ordenes-previas
+                    :showModal.sync="dialogoBusquedaOrdenesPrevias"
+                    :paciente="paciente"
+                    :ordenesPrevias="ordenesPrevias"
+                  ></modal-ordenes-previas>
                 </v-card-text>
               </v-window-item>
               <v-window-item :value="2">
@@ -458,6 +499,7 @@ import FormPacienteExt from "./FormPacienteExt.vue";
 import ModalPaciente from "../../ModalPaciente.vue";
 import ModalDiagnostico from "../../ModalDiagnostico.vue";
 import ModalAtenciones from "../../ModalAtenciones.vue";
+import ModalOrdenesPrevias from "./ModalOrdenesPrevias.vue";
 export default {
   components: {
     ExamenesForm,
@@ -465,12 +507,15 @@ export default {
     ModalPaciente,
     ModalDiagnostico,
     ModalAtenciones,
+    ModalOrdenesPrevias,
   },
   data: () => ({
     step: 1,
     dialogoBusquedaPac: false,
     dialogoBusquedaDiag: false,
     dialogoBusquedaAtenc: false,
+    dialogoBusquedaOrdenesPrevias: false,
+    automaticSearchOrdenPrevias: true,
     pacienteExtDialog: false,
     nuevoFormExamen: false,
     disabledBtnAten: true,
@@ -622,6 +667,7 @@ export default {
     tiposSexo: [],
     atencion: {},
     paramBusAten: "",
+    ordenesPrevias: [],
     errors: [],
   }),
   watch: {
@@ -644,6 +690,7 @@ export default {
       this.disabledBtnAten = false;
       if (val.length != 0) {
         this.dialogoBusquedaAtenc = true;
+        this.buscarOrdenesPrevias(this.automaticSearchOrdenPrevias);
       }
     },
     atencion(val) {
@@ -1009,6 +1056,34 @@ export default {
           }
           // console.log(error.config);
         });
+    },
+    buscarOrdenesPrevias(automatic) {
+        if (automatic == true) {
+           axios
+        .post(`/api/laboratorio/orden/buscar-previas`, {
+          paciente: this.paciente,
+        })
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.ordenesPrevias = data.resultado;
+            if (this.ordenesPrevias.length > 0) {
+                this.dialogoBusquedaOrdenesPrevias = true;
+            }
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+        }
+
     },
     swalMessage(message, title = "Advertencia!", icon = "warning") {
       Swal.fire({
