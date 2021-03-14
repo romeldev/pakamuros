@@ -94,8 +94,14 @@ class IntegracionFacturacionFarmaciaController extends Controller
                 $cliente["telefono"] = $objPaciente->Telefono;
             }
         } else {
-            $cliente["codigo_tipo_documento_identidad"] = "0";
-            $cliente["numero_documento"] = "99999999";
+            if (strlen($objComprobante->DNI ?? '') == 8) {
+                $cliente["codigo_tipo_documento_identidad"] = "1";
+                $cliente["numero_documento"] = $objComprobante->DNI;
+            } else {
+                $cliente["codigo_tipo_documento_identidad"] = "0";
+                $cliente["numero_documento"] = "99999999";
+            }
+
             $cliente["apellidos_y_nombres_o_razon_social"] = $objComprobante->RazonSocial;
             $cliente["codigo_pais"] = "PE";
             $cliente["ugibeo"] = "60801";
@@ -320,8 +326,14 @@ class IntegracionFacturacionFarmaciaController extends Controller
                 $cliente["telefono"] = $objPaciente->Telefono;
             }
         } else {
-            $cliente["codigo_tipo_documento_identidad"] = "0";
-            $cliente["numero_documento"] = "99999999";
+            if (strlen($objComprobante->DNI ?? '') == 8) {
+                $cliente["codigo_tipo_documento_identidad"] = "1";
+                $cliente["numero_documento"] = $objComprobante->DNI;
+            } else {
+                $cliente["codigo_tipo_documento_identidad"] = "0";
+                $cliente["numero_documento"] = "99999999";
+            }
+
             $cliente["apellidos_y_nombres_o_razon_social"] = $objComprobante->RazonSocial;
             $cliente["codigo_pais"] = "PE";
             $cliente["ugibeo"] = "60801";
