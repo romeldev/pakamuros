@@ -36,7 +36,7 @@ class SisFiliacionController extends Controller
                 (object)["lot_IdTablaSiasis" => "6", "com_Descripcion" => "No Asegurado SIS", "tfrm_Descripcion" => "Filiación"],
                 (object)["lot_IdTablaSiasis" => "A", "com_Descripcion" => "Semi-Subsidiado", "tfrm_Descripcion" => "Afiliación AUS"],
                 (object)["lot_IdTablaSiasis" => "1", "com_Descripcion" => "Semi-Subsidiado", "tfrm_Descripcion" => "Afiliación AUS"],
-                (object)["lot_IdTablaSiasis" => "8", "com_Descripcion" => "Semi-Subsidiado", "tfrm_Descripcion" => "Afiliación AUS"],
+                (object)["lot_IdTablaSiasis" => "8", "com_Descripcion" => "Semi-Subsidiado", "tfrm_Descripcion" => "Afiliación Temporal"],
                 (object)["lot_IdTablaSiasis" => "7", "com_Descripcion" => "Subsidiado", "tfrm_Descripcion" => "Afiliación AUS"],
                 (object)["lot_IdTablaSiasis" => "3", "com_Descripcion" => "Subsidiado", "tfrm_Descripcion" => "Afiliación AUS Mod. Anterior"],
                 (object)["lot_IdTablaSiasis" => "4", "com_Descripcion" => "Subsidiado", "tfrm_Descripcion" => "Afiliación LPIS"],
