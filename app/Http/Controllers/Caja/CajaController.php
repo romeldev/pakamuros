@@ -114,7 +114,6 @@ class CajaController extends Controller
                 $cajaDevolucion->idComprobantePago = $idComprobantePago;
                 $cajaDevolucion->montoDevuelto = $objComprobante->Total;
                 $cajaDevolucion->montoTotal = $objComprobante->Total;
-                $cajaDevolucion->fechaDevolucion = Carbon::now();
                 $cajaDevolucion->idUsuario = $idCajero;
                 $cajaDevolucion->motivo = $motivoNota;
                 $cajaDevolucion->IdGestionCaja = $idGestionCaja;
