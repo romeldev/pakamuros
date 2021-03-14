@@ -417,10 +417,10 @@ class OrdenLaboratorioController extends Controller
 
         $condition = $condition . "ApellidosNombres = '$ApellidosNombres'";
 
-        $resultado = OrdenLaboratorio::whereRaw("OrdenesLaboratorio.FechaCreacion >= DATEADD(day, -1, GETDATE()) AND (" . $condition.")")
+        $resultado = OrdenLaboratorio::whereRaw("OrdenesLaboratorio.FechaCreacion >= DATEADD(day, -1, GETDATE()) AND (" . $condition . ")")
             ->orderBy('FechaCreacion', 'desc')
             ->get();
-            return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
     public function delete(Request $request)
     {
@@ -428,20 +428,21 @@ class OrdenLaboratorioController extends Controller
         try {
             $id = $request->IdOrdenLaboratorio;
             $orden = OrdenLaboratorio::findOrFail($id);
-            $examenes = $orden->examenes;
-            foreach ($examenes as $key => $examen) {
-                foreach ($examen->pruebas as $key => $prueba) {
-                    Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Eliminar', $prueba->IdPrueba);
-                    $prueba->delete();
-                }
-                Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examen->IdExamen);
-                $examen->delete();
-                /*if ($examen->IdEmpleadoValido != null) {
-                    throw new \Exception("No se puede eliminar esta orden porque tiene al menos un examen validado");
-                }*/
-            }
-            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id);
-            $orden->delete();
+            $key = 'OL.ExamenesPorIdOL.' . $id;
+            $examenes =   Cache::remember($key, 180, function () use ($id) {
+                $sinAgrupar = Examen::where('IdOrdenLaboratorio', $id)->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+                    $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+                }])->withCount('pruebas')
+                    ->orderBy('pruebas_count', 'asc')
+                    ->get();
+                $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
+                return $agrupados;
+            });
+            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id,json_encode($examenes->toArray()));
+            DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
+            DB::delete("delete from Examenes WHERE IdOrdenLaboratorio = '$id'");
+            DB::delete("delete from OrdenesLaboratorio WHERE IdOrdenLaboratorio = '$id'");
+            Cache::forget('OL.ExamenesPorIdOL.' . $id);
             DB::commit();
         } catch (\Exception $th) {
             DB::rollback();
@@ -514,13 +515,11 @@ class OrdenLaboratorioController extends Controller
             foreach ($examenes as $key => $examenReg) {
                 $examenRedDes = $examenReg['Descripcion'];
                 if (!in_array($examenRedDes, $examenesNewArray)) {
+                    $examen_s = $examenReg->load('pruebas');
                     // dd($examenReg);
-                    foreach ($examenReg->pruebas as $key => $prueba) {
-                        Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Eliminar', $prueba->IdPrueba);
-                        $prueba->delete();
-                    }
-                    Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen);
-                    $examenReg->delete();
+                    Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar',$examenReg->IdExamen,json_encode($examen_s->toArray()));
+                    DB::delete("delete from Pruebas where IdExamen = '$examenReg->IdExamen'");
+                    DB::delete("delete from Examenes WHERE IdExamen = '$examenReg->IdExamen'");
                 }
             }
             $this->verificarEstado($request->IdOrdenLaboratorio, $request->IdEmpleado);
