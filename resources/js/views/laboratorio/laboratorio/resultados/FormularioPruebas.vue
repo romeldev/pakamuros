@@ -342,9 +342,9 @@ export default {
       let id = this.$store.getters.GET_USER_ID;
       this.$store.dispatch("STORE_LOG", {
         accion: "click-guardar-order",
-        tabla: Moment().format("Y-M-D HH:mm:ss"),
-        id_referencia: null,
-        detalle: this.items,
+        tabla: "OrdenesLaboratorio",
+        id_referencia: this.IdOrdenLaboratorio,
+        detalle: {FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"), detalles: this.items},
         id_empleado: id,
       });
       axios
@@ -395,9 +395,9 @@ export default {
       let id = this.$store.getters.GET_USER_ID;
       this.$store.dispatch("STORE_LOG", {
         accion: "click-guardar-examen",
-        tabla: Moment().format("Y-M-D HH:mm:ss"),
-        id_referencia: null,
-        detalle: examen,
+        tabla: "Examenes",
+        id_referencia: examen.IdExamen,
+        detalle:  {FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"), detalles: examen},
         id_empleado: id,
       });
       axios
@@ -446,9 +446,9 @@ export default {
       let id = this.$store.getters.GET_USER_ID;
       this.$store.dispatch("STORE_LOG", {
         accion: "click-validar-examen",
-        tabla: Moment().format("Y-M-D HH:mm:ss"),
-        id_referencia: null,
-        detalle: examen,
+        tabla: "Examenes",
+        id_referencia: examen.IdExamen,
+        detalle:  {FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"), detalles: examen},
         id_empleado: id,
       });
       Swal.fire({
@@ -633,9 +633,9 @@ export default {
         );
         this.$store.dispatch("STORE_LOG", {
           accion: "error-conexion",
-          tabla: Moment().format("Y-M-D HH:mm:ss"),
+          tabla: null,
           id_referencia: null,
-          detalle: error,
+          detalle: {FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"), detalles: error},
           id_empleado: id,
         });
       }
