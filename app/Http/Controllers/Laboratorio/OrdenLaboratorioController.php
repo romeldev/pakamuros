@@ -406,13 +406,13 @@ class OrdenLaboratorioController extends Controller
 
         $condition = " ";
         if ($idPaciente !== 0) {
-            $condition = $condition . "IdPaciente = $idPaciente or ";
+            $condition = $condition . "IdPaciente = '$idPaciente' or ";
         }
         if ($NroHistoriaClinica !== 0) {
-            $condition = $condition . "NroHistoriaClinica = $NroHistoriaClinica or ";
+            $condition = $condition . "NroHistoriaClinica = '$NroHistoriaClinica' or ";
         }
         if ($NroDocumento !== 0) {
-            $condition = $condition . "NroDocumento = $NroDocumento or ";
+            $condition = $condition . "NroDocumento = '$NroDocumento' or ";
         }
 
         $condition = $condition . "ApellidosNombres = '$ApellidosNombres'";
