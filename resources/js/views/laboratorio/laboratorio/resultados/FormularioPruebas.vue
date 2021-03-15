@@ -341,7 +341,7 @@ export default {
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
       this.$store.dispatch("STORE_LOG", {
-        accion: "click-guardar-resultados-order",
+        accion: "click-guardar-resultados-orden",
         tabla: "OrdenesLaboratorio",
         id_referencia: this.IdOrdenLaboratorio,
         detalle: {FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"), detalles: this.items},
