@@ -835,7 +835,7 @@ export default {
       let id = this.$store.getters.GET_USER_ID;
       this.ordenLaboratorio.IdEmpleado = id;
       this.$store.dispatch("STORE_LOG", {
-        accion: "click-registrar-orden",
+        accion: "click-guardar-nueva-orden",
         tabla: "OrdenesLaboratorio",
         id_referencia: null,
         detalle: {
