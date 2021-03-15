@@ -102,19 +102,19 @@ class OrdenLaboratorioController extends Controller
                 foreach ($area as $key => $value) {
                     $examen = Examen::find($value['IdExamen']);
                     $examen->Comentarios = $value['Comentarios'];
-                    $examen->FechaTomaPrueba = $value['FechaTomaPrueba'] === null ? null : $value['FechaTomaPrueba'];
-                    $examen->HoraTomaPrueba = $value['HoraTomaPrueba'] === null ? null : $value['HoraTomaPrueba'];
+                    $examen->FechaTomaPrueba = $value['FechaTomaPrueba'];
+                    $examen->HoraTomaPrueba =  $value['HoraTomaPrueba'];
                     $examen->TipoMuestra = $value['TipoMuestra'];
                     $examen->save();
                     $pruebas = $value['pruebas'];
                     foreach ($pruebas as $key => $prueba) {
                         $resultado = $prueba['Resultado'];
                         if (strlen($resultado) === 0) {
-                            $resultado = null;
+                            $resultado = NULL;
                         }
                         $temp_prueba = Prueba::find($prueba['IdPrueba']);
-                        if ($resultado != null) {
-                            if ($temp_prueba->Resultado === null) {
+                        if ($resultado !== NULL) {
+                            if ($temp_prueba->Resultado === NULL) {
                                 Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba'], $resultado);
                             } else if ($temp_prueba->Resultado != $resultado) {
                                 Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba'], $resultado);
@@ -124,7 +124,7 @@ class OrdenLaboratorioController extends Controller
                             $temp_prueba->save();
                         }
                     }
-                    if ($examen->IdEmpleadoValido === null) {
+                    if ($examen->IdEmpleadoValido === NULL) {
                         $estado = 'Procesando';
                     }
                 }
@@ -156,19 +156,19 @@ class OrdenLaboratorioController extends Controller
             $value = $request->examen;
             $examen = Examen::find($value['IdExamen']);
             $examen->Comentarios = $value['Comentarios'];
-            $examen->FechaTomaPrueba = $value['FechaTomaPrueba'] === null ? null : $value['FechaTomaPrueba'];
-            $examen->HoraTomaPrueba = $value['HoraTomaPrueba'] === null ? null : $value['HoraTomaPrueba'];
+            $examen->FechaTomaPrueba = $value['FechaTomaPrueba'];
+            $examen->HoraTomaPrueba = $value['HoraTomaPrueba'];
             $examen->TipoMuestra = $value['TipoMuestra'];
             $examen->save();
             $pruebas = $value['pruebas'];
             foreach ($pruebas as $key => $prueba) {
                 $resultado = $prueba['Resultado'];
                 if (strlen($resultado) === 0) {
-                    $resultado = null;
+                    $resultado = NULL;
                 }
                 $temp_prueba = Prueba::find($prueba['IdPrueba']);
-                if ($resultado != null) {
-                    if ($temp_prueba->Resultado === null) {
+                if ($resultado !== NULL) {
+                    if ($temp_prueba->Resultado === NULL) {
                         Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba'], $resultado);
                     } else if ($temp_prueba->Resultado != $resultado) {
                         Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba'], $resultado);
@@ -178,7 +178,7 @@ class OrdenLaboratorioController extends Controller
                     $temp_prueba->save();
                 }
             }
-            if ($examen->IdEmpleadoValido === null) {
+            if ($examen->IdEmpleadoValido === NULL) {
                 $estado = 'Procesando';
             }
             DB::table('OrdenesLaboratorio')
@@ -320,7 +320,7 @@ class OrdenLaboratorioController extends Controller
         $user = OrdenLaboratorio::completadoPor($orden->IdOrdenLaboratorio);
         $pdf = PDF::loadView('pdf.laboratorio.visualizarResultado', compact('orden', 'user'));
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
-        if ($user == null) {
+        if ($user == NULL) {
             return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
         } else {
             return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($user->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
@@ -538,7 +538,7 @@ class OrdenLaboratorioController extends Controller
         $examenes = DB::table('Examenes')->where('IdOrdenLaboratorio', $IdOrdenLaboratorio)->get();
         $estado = "Completado";
         foreach ($examenes as $key => $examen) {
-            if ($examen->IdEmpleadoValido === null) {
+            if ($examen->IdEmpleadoValido === NULL) {
                 $estado = "Procesando";
             }
         }
