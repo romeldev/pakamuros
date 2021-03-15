@@ -438,7 +438,7 @@ class OrdenLaboratorioController extends Controller
                 $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
                 return $agrupados;
             });
-            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id,json_encode($examenes->toArray()));
+            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, json_encode(['orden'=>$orden->toArray(),'examenes'=>$examenes->toArray()]));
             DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
             DB::delete("delete from Examenes WHERE IdOrdenLaboratorio = '$id'");
             DB::delete("delete from OrdenesLaboratorio WHERE IdOrdenLaboratorio = '$id'");
@@ -517,7 +517,7 @@ class OrdenLaboratorioController extends Controller
                 if (!in_array($examenRedDes, $examenesNewArray)) {
                     $examen_s = $examenReg->load('pruebas');
                     // dd($examenReg);
-                    Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar',$examenReg->IdExamen,json_encode($examen_s->toArray()));
+                    Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examen_s->toArray()));
                     DB::delete("delete from Pruebas where IdExamen = '$examenReg->IdExamen'");
                     DB::delete("delete from Examenes WHERE IdExamen = '$examenReg->IdExamen'");
                 }
