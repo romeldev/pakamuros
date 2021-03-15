@@ -834,6 +834,16 @@ export default {
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
       this.ordenLaboratorio.IdEmpleado = id;
+      this.$store.dispatch("STORE_LOG", {
+        accion: "click-registrar-orden",
+        tabla: "OrdenesLaboratorio",
+        id_referencia: null,
+        detalle: {
+          FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
+          detalles: this.ordenLaboratorio,
+        },
+        id_empleado: id,
+      });
       axios
         .post(`/api/laboratorio/orden/store`, this.ordenLaboratorio)
         .then(({ data }) => {
@@ -1058,32 +1068,31 @@ export default {
         });
     },
     buscarOrdenesPrevias(automatic) {
-        if (automatic == true) {
-           axios
-        .post(`/api/laboratorio/orden/buscar-previas`, {
-          paciente: this.paciente,
-        })
-        .then(({ data }) => {
-          if (data.message == "OK") {
-            this.ordenesPrevias = data.resultado;
-            if (this.ordenesPrevias.length > 0) {
+      if (automatic == true) {
+        axios
+          .post(`/api/laboratorio/orden/buscar-previas`, {
+            paciente: this.paciente,
+          })
+          .then(({ data }) => {
+            if (data.message == "OK") {
+              this.ordenesPrevias = data.resultado;
+              if (this.ordenesPrevias.length > 0) {
                 this.dialogoBusquedaOrdenesPrevias = true;
+              }
             }
-          }
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
+          })
+          .catch((error) => {
+            if (error.response) {
+              if (error.response.status === 401) {
+              }
+            } else if (error.request) {
+              // console.log(error.request);
+            } else {
+              // console.log("Error", error.message);
             }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        });
-        }
-
+            // console.log(error.config);
+          });
+      }
     },
     swalMessage(message, title = "Advertencia!", icon = "warning") {
       Swal.fire({

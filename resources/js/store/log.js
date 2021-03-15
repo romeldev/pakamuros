@@ -12,7 +12,10 @@ export const log = {
     actions: {
         STORE_LOG({ commit, dispatch }, value) {
             commit("SET_ADD_LOG", value);
-            dispatch("DISPATCH_LOGS")
+            setTimeout(function() {
+                dispatch("DISPATCH_LOGS")
+            }, 7000)
+
         },
         DISPATCH_LOGS({ getters, commit, dispatch }) {
             let _logs = getters.GET_LOGS;

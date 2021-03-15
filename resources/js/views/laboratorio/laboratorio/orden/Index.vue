@@ -138,7 +138,11 @@
             @click="cambiarEstadoImpresion(item)"
             :text-color="getColorImpresion(item)"
           >
-          {{`${item.NumeroImpresion === 0?'':item.NumeroImpresion} ${item.EstadoImpresion}`}}
+            {{
+              `${item.NumeroImpresion === 0 ? "" : item.NumeroImpresion} ${
+                item.EstadoImpresion
+              }`
+            }}
           </v-chip>
         </template>
         <template v-slot:item.Sexo="{ item }">
@@ -546,7 +550,7 @@ export default {
           // console.log(error.config);
         });
     },
-    eliminar({ IdOrdenLaboratorio }) {
+    eliminar(orden) {
       Swal.fire({
         title: "Estas seguro?",
         text: "Esta acción no se podra revertir!",
@@ -561,9 +565,19 @@ export default {
           this.loading = true;
           //Empleado
           let id = this.$store.getters.GET_USER_ID;
+          this.$store.dispatch("STORE_LOG", {
+            accion: "click-eliminar-orden",
+            tabla: "OrdenesLaboratorio",
+            id_referencia: orden.IdOrdenLaboratorio,
+            detalle: {
+              FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
+              detalles: orden,
+            },
+            id_empleado: id,
+          });
           axios
             .post(`/api/laboratorio/orden/eliminar`, {
-              IdOrdenLaboratorio: IdOrdenLaboratorio,
+              IdOrdenLaboratorio: orden.IdOrdenLaboratorio,
               IdEmpleado: id,
             })
             .then(({ data }) => {

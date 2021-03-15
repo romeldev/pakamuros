@@ -341,7 +341,7 @@ export default {
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
       this.$store.dispatch("STORE_LOG", {
-        accion: "click-guardar-order",
+        accion: "click-guardar-resultados-order",
         tabla: "OrdenesLaboratorio",
         id_referencia: this.IdOrdenLaboratorio,
         detalle: {FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"), detalles: this.items},
@@ -394,7 +394,7 @@ export default {
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
       this.$store.dispatch("STORE_LOG", {
-        accion: "click-guardar-examen",
+        accion: "click-guardar-resultados-examen",
         tabla: "Examenes",
         id_referencia: examen.IdExamen,
         detalle:  {FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"), detalles: examen},
@@ -445,7 +445,7 @@ export default {
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
       this.$store.dispatch("STORE_LOG", {
-        accion: "click-validar-examen",
+        accion: "click-validar-resultados-examen",
         tabla: "Examenes",
         id_referencia: examen.IdExamen,
         detalle:  {FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"), detalles: examen},
