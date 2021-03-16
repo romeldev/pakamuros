@@ -234,7 +234,7 @@ class OrdenLaboratorioController extends Controller
         $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
 
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
-        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
+        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio,json_encode(['orden'=>$orden->toArray(),'examenes'=>$items->toArray()]));
 
         return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
     }
