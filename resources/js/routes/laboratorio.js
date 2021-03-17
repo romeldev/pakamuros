@@ -23,7 +23,7 @@ export const labRoutes = {
         {
             path: "/spa/laboratorio/resultados/:IdOrdenLaboratorio",
             name: "laboratorio.orden.resultados",
-            component: require('../views/laboratorio/laboratorio/resultados/FormularioPruebas.vue').default,
+            component: require('../views/laboratorio/laboratorio/resultados/FormularioResultados.vue').default,
             props: true
         },
         {

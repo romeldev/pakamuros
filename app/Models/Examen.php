@@ -45,7 +45,7 @@ class Examen extends Model
         'pivot',
     ];
 
-    protected $with = ['subexamenes'];
+    protected $with = ['subexamenes','empleadoValido','pruebas'];
 
 
      /**

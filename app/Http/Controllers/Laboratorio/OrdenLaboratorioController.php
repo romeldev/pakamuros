@@ -178,20 +178,14 @@ class OrdenLaboratorioController extends Controller
                     $temp_prueba->save();
                 }
             }
-            if ($examen->IdEmpleadoValido === NULL) {
-                $estado = 'Procesando';
-            }
-            DB::table('OrdenesLaboratorio')
-                ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
-                ->update(['Estado' => $estado]);
             DB::commit();
-            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio);
+            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $examen->IdOrdenLaboratorio);
         } catch (\Throwable $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
-        Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
-        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Resultado", $request->IdEmpleado));
+        Cache::forget('OL.ExamenesPorIdOL.' . $examen->IdOrdenLaboratorio);
+        event(new OrdenEvent((int)$examen->IdOrdenLaboratorio, "Resultado", $request->IdEmpleado));
         return ['status' => 200, 'message' => 'Registro actualizado'];
     }
 
@@ -490,12 +484,23 @@ class OrdenLaboratorioController extends Controller
             foreach ($examenes as $key => $examenReg) {
                 $examenRedDes = $examenReg['Descripcion'];
                 if (!in_array($examenRedDes, $examenesNewArray)) {
-                    $examen_s = $examenReg->load('pruebas');
+                    //$examen_s = $examenReg->load('pruebas');
                     // dd($examenReg);
-                    Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examen_s->toArray()));
-                    DB::delete("delete from Pruebas where IdExamen = '$examenReg->IdExamen'");
-                    DB::delete("delete from Examenes WHERE child = '1' and IdExamen = '$examenReg->IdExamen'");
-                    DB::delete("delete from Examenes WHERE child = '0' and IdExamen = '$examenReg->IdExamen'");
+                    if ($examenReg->examen_id === null) {
+                        if ($examenReg->child) {
+                            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg->toArray()));
+                            DB::delete("delete from Pruebas where IdExamen = '$examenReg->IdExamen'");
+                            DB::delete("delete from Examenes WHERE IdExamen = '$examenReg->IdExamen'");
+                        } else {
+                            $subExamenes = $examenReg->subexamenes;
+                            foreach ($subExamenes as $key => $subexamen) {
+                                DB::delete("delete from Pruebas where IdExamen = '$subexamen->IdExamen'");
+                            }
+                            DB::delete("delete from Examenes WHERE child = '1' and examen_id = '$examenReg->IdExamen'");
+                            DB::delete("delete from Examenes WHERE child = '0' and IdExamen = '$examenReg->IdExamen'");
+                            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg->toArray()));
+                        }
+                    }
                 }
             }
             $this->verificarEstado($request->IdOrdenLaboratorio, $request->IdEmpleado);
@@ -514,7 +519,7 @@ class OrdenLaboratorioController extends Controller
         $examenes = DB::table('Examenes')->where('IdOrdenLaboratorio', $IdOrdenLaboratorio)->get();
         $estado = "Completado";
         foreach ($examenes as $key => $examen) {
-            if ($examen->IdEmpleadoValido === NULL) {
+            if ($examen->IdEmpleadoValido === NULL && $examen->child) {
                 $estado = "Procesando";
             }
         }
