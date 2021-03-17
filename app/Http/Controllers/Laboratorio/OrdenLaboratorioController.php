@@ -74,7 +74,7 @@ class OrdenLaboratorioController extends Controller
             //Deshabilito la inserción de primary key
             DB::unprepared('SET IDENTITY_INSERT OrdenesLaboratorio OFF');
             foreach ($request->examenes as $key => $value) {
-                $this->clonarExamenSinHijos($value, $IdOrdenLaboratorio, $IdEmpleado);
+                $this->clonaExamen($value, $IdOrdenLaboratorio, $IdEmpleado);
             }
             Auditoria::Registrar($IdEmpleado, 'OrdenesLaboratorio', 'Registrar',  $IdOrdenLaboratorio);
             DB::commit();
@@ -234,7 +234,7 @@ class OrdenLaboratorioController extends Controller
         $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
 
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
-        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio,json_encode(['orden'=>$orden->toArray(),'examenes'=>$items->toArray()]));
+        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio, json_encode(['orden' => $orden->toArray(), 'examenes' => $items->toArray()]));
 
         return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
     }
@@ -438,9 +438,10 @@ class OrdenLaboratorioController extends Controller
                 $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
                 return $agrupados;
             });
-            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, json_encode(['orden'=>$orden->toArray(),'examenes'=>$examenes->toArray()]));
+            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, json_encode(['orden' => $orden->toArray(), 'examenes' => $examenes->toArray()]));
             DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
-            DB::delete("delete from Examenes WHERE IdOrdenLaboratorio = '$id'");
+            DB::delete("delete from Examenes WHERE child = 1 and IdOrdenLaboratorio = '$id'");
+            DB::delete("delete from Examenes WHERE child = 0 and IdOrdenLaboratorio = '$id'");
             DB::delete("delete from OrdenesLaboratorio WHERE IdOrdenLaboratorio = '$id'");
             Cache::forget('OL.ExamenesPorIdOL.' . $id);
             DB::commit();
@@ -470,7 +471,7 @@ class OrdenLaboratorioController extends Controller
         DB::beginTransaction();
         try {
             $orden = OrdenLaboratorio::find($request->IdOrdenLaboratorio);
-            $examenes = $orden->examenes;
+            $examenes = $orden->examenes->sortBy('child');
             $examenesReg = $examenes->pluck('Descripcion');
             $examenesRegArray = $examenesReg->toArray();
             $examenesNew = $request->examenes;
@@ -478,33 +479,7 @@ class OrdenLaboratorioController extends Controller
             foreach ($examenesNew as $key => $value) {
                 //Se esta agregando un nuevo examen a la orden
                 if (!in_array($value['Descripcion'], $examenesRegArray)) {
-                    $maxIdExam =  Examen::max('IdExamen');
-                    //Habilito la inserción de primary key
-                    DB::unprepared('SET IDENTITY_INSERT Examenes ON');
-                    $examen = Examen::create([
-                        'IdExamen'           => (int) $maxIdExam + 1,
-                        'IdOrdenLaboratorio' => $orden->IdOrdenLaboratorio,
-                        'IdAreaLaboratorio'  => $value['IdAreaLaboratorio'],
-                        'Descripcion'        => $value['Descripcion']
-                    ]);
-                    //Deshabilito la inserción de primary key
-                    DB::unprepared('SET IDENTITY_INSERT Examenes OFF');
-                    $plantilla = ExamenPlantilla::find($value['IdExamenPlantilla']);
-                    $pruebas = $plantilla->pruebas;
-                    //Habilito la inserción de primary key
-                    DB::unprepared('SET IDENTITY_INSERT Pruebas ON');
-                    foreach ($pruebas as $key => $value) {
-                        $maxIdPrueba =  Prueba::max('IdPrueba');
-                        $prueba = $value->replicate()->fill([
-                            'IdExamen' => $examen->IdExamen
-                        ]);
-                        $prueba->IdPrueba = (int) $maxIdPrueba + 1;
-                        $prueba->IdExamen = $examen->IdExamen;
-                        $prueba->EsPlantilla = false;
-                        $prueba->save();
-                    }
-                    //Deshabilito la inserción de primary key
-                    DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
+                    $this->clonaExamen($value, $orden->IdOrdenLaboratorio, $request->IdEmpleado);
                 };
             }
             //Eliminar examenes de una orden
@@ -519,7 +494,8 @@ class OrdenLaboratorioController extends Controller
                     // dd($examenReg);
                     Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examen_s->toArray()));
                     DB::delete("delete from Pruebas where IdExamen = '$examenReg->IdExamen'");
-                    DB::delete("delete from Examenes WHERE IdExamen = '$examenReg->IdExamen'");
+                    DB::delete("delete from Examenes WHERE child = '1' and IdExamen = '$examenReg->IdExamen'");
+                    DB::delete("delete from Examenes WHERE child = '0' and IdExamen = '$examenReg->IdExamen'");
                 }
             }
             $this->verificarEstado($request->IdOrdenLaboratorio, $request->IdEmpleado);
@@ -549,10 +525,15 @@ class OrdenLaboratorioController extends Controller
             event(new OrdenEvent((int)$IdOrdenLaboratorio, "Completo", (int)$IdEmpleado));
         }
     }
-    private function clonarExamenConHijos(Examen $examen)
+    private  function clonaExamen($examen_old, $IdOrdenLaboratorio, $IdEmpleado)
     {
+        if ($examen_old['child']) {
+            $this->clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado);
+        } else {
+            $this->clonarExamenConHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado);
+        }
     }
-    private function clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado)
+    private function clonarExamenConHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado)
     {
         $maxIdExam =  Examen::max('IdExamen');
         //Habilito la inserción de primary key
@@ -561,7 +542,30 @@ class OrdenLaboratorioController extends Controller
             'IdExamen'           => (int) $maxIdExam + 1,
             'IdOrdenLaboratorio' => $IdOrdenLaboratorio,
             'IdAreaLaboratorio'  => $examen_old['IdAreaLaboratorio'],
-            'Descripcion'        => $examen_old['Descripcion']
+            'Descripcion'        => $examen_old['Descripcion'],
+            'child'        => $examen_old['child'],
+        ]);
+        //Deshabilito la inserción de primary key
+        DB::unprepared('SET IDENTITY_INSERT Examenes OFF');
+        $plantilla = ExamenPlantilla::find($examen_old['IdExamenPlantilla']);
+        $subexamenes = $plantilla->subexamenes;
+        foreach ($subexamenes as $key => $examen_old) {
+            $this->clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $examen->IdExamen);
+        }
+        Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen);
+    }
+    private function clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $Id_padre = NULL)
+    {
+        $maxIdExam =  Examen::max('IdExamen');
+        //Habilito la inserción de primary key
+        DB::unprepared('SET IDENTITY_INSERT Examenes ON');
+        $examen = Examen::create([
+            'IdExamen'           => (int) $maxIdExam + 1,
+            'IdOrdenLaboratorio' => $IdOrdenLaboratorio,
+            'IdAreaLaboratorio'  => $examen_old['IdAreaLaboratorio'],
+            'Descripcion'        => $examen_old['Descripcion'],
+            'child'        => $examen_old['child'],
+            'examen_id'        => $Id_padre,
         ]);
         //Deshabilito la inserción de primary key
         DB::unprepared('SET IDENTITY_INSERT Examenes OFF');

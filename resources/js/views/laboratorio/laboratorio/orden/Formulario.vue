@@ -826,8 +826,10 @@ export default {
       this.ordenLaboratorio.IdTipoSeguro = this.tipoSeguro.IdFuenteFinanciamiento;
       this.ordenLaboratorio.TipoSeguro = this.tipoSeguro.Descripcion;
       //Procedencia
-      this.ordenLaboratorio.IdProcedencia = this.procedencia.IdDepartamento;
-      this.ordenLaboratorio.DescripcionProcedencia = this.procedencia.Nombre;
+      if (this.procedencia) {
+        this.ordenLaboratorio.IdProcedencia = this.procedencia.IdDepartamento;
+        this.ordenLaboratorio.DescripcionProcedencia = this.procedencia.Nombre;
+      }
       //Servicio
       this.ordenLaboratorio.IdServicio = this.servicio.IdServicio;
       this.ordenLaboratorio.DescripcionServicio = this.servicio.Nombre;

@@ -1,1 +1,1719 @@
-(window.webpackJsonp=window.webpackJsonp||[]).push([[0],{"0P8L":function(t,e,i){(t.exports=i("I1BE")(!1)).push([t.i,".v-enter-active[data-v-4b1e4862],.v-leave-active[data-v-4b1e4862]{transition:opacity .3s}.v-enter[data-v-4b1e4862],.v-leave-to[data-v-4b1e4862]{opacity:0}",""])},"7+MM":function(t,e,i){"use strict";i("QttE")},OjJY:function(t,e,i){(t.exports=i("I1BE")(!1)).push([t.i,".sin-notificaciones[data-v-0e25be44]{background-image:linear-gradient(90deg,#00b09b,#96c93d)!important}.ordenes-pendientes[data-v-0e25be44]{background-image:radial-gradient(circle,#fbad3f 0,#fc4646 100%)!important;color:#fff!important;font-weight:700}",""])},QttE:function(t,e,i){var o=i("OjJY");"string"==typeof o&&(o=[[t.i,o,""]]);var a={hmr:!0,transform:void 0,insertInto:void 0};i("aET+")(o,a);o.locals&&(t.exports=o.locals)},exXM:function(t,e,i){"use strict";i("iPIX")},iPIX:function(t,e,i){var o=i("0P8L");"string"==typeof o&&(o=[[t.i,o,""]]);var a={hmr:!0,transform:void 0,insertInto:void 0};i("aET+")(o,a);o.locals&&(t.exports=o.locals)},l7YP:function(t,e,i){"use strict";i.r(e);var o={props:{showDialog:{type:Boolean,default:!1,required:!0},return:{type:Boolean,default:!1,required:!0}},data:function(){return{valid:!1,password:"",btnLoading:!1,lockState:!0,btnDisable:!1,passwordConfirm:"",errors:[],passRules:[function(t){return!!t||"No se puede dejar este campo vacio"},function(t){return t.length>=6||"Debe de contener más de 6 caracteres"}]}},computed:{dialogState:{get:function(){return this.showDialog},set:function(t){this.password="",this.passwordConfirm="",this.$emit("update:showDialog",t)}}},watch:{password:function(t){t.length>6&&(this.errors=[])}},methods:{checkPass:function(t){return t!=this.password?(this.btnDisable=!0,"La confirmacion no coincide"):(this.btnDisable=!1,!0)},save:function(){var t=this,e=document.querySelector('meta[name="csrf-token"]').getAttribute("content");window.axios.defaults.headers.common["X-CSRF-TOKEN"]=e,this.btnLoading=!0,axios.post("/acount/update",{pass:this.password,passConfirm:this.passwordConfirm}).then((function(e){var i=e.data;200===i.status?(Toast.fire({icon:"success",title:i.message}),location.reload(!0),t.dialogState=!1):Toast.fire({icon:"error",title:i.message})})).catch((function(e){422==e.response.status?(Toast.fire({icon:"error",title:"Los datos ingresados no son validos"}),t.errors=e.response.data.errors):Toast.fire({icon:"error",title:e.response.data.message})})).finally((function(){t.btnLoading=!1}))},close:function(){this.$emit("update:return",!1),this.dialogState=!1},changeIcon:function(){this.lockState=!this.lockState}}},a=i("KHd+"),n=Object(a.a)(o,(function(){var t=this,e=t.$createElement,i=t._self._c||e;return i("div",{staticClass:"text-center"},[i("v-dialog",{attrs:{width:"500"},model:{value:t.dialogState,callback:function(e){t.dialogState=e},expression:"dialogState"}},[i("v-card",[i("v-card-title",[t._v(" Cambiar contraseña ")]),t._v(" "),i("v-card-text",[i("v-form",{model:{value:t.valid,callback:function(e){t.valid=e},expression:"valid"}},[i("v-container",[i("v-row",[i("v-col",{attrs:{cols:"12"}},[i("v-text-field",{attrs:{rules:t.passRules,"error-messages":t.errors.pass,"append-outer-icon":t.lockState?"mdi-eye-off":"mdi-eye",type:t.lockState?"password":"text",label:"Nueva contraseña",required:""},on:{"click:append-outer":t.changeIcon},model:{value:t.password,callback:function(e){t.password=e},expression:"password"}})],1),t._v(" "),i("v-col",{attrs:{cols:"12"}},[i("v-text-field",{attrs:{"error-messages":t.errors.passConfirm,"append-outer-icon":t.lockState?"mdi-eye-off":"mdi-eye",rules:[t.checkPass],type:t.lockState?"password":"text",label:"Repetir contraseña",required:""},on:{"click:append-outer":t.changeIcon},model:{value:t.passwordConfirm,callback:function(e){t.passwordConfirm=e},expression:"passwordConfirm"}})],1)],1)],1)],1)],1),t._v(" "),i("v-card-actions",{staticClass:"d-flex justify-space-between"},[i("v-btn",{staticClass:"m-2",attrs:{outlined:"",color:"red"},on:{click:t.close}},[t._v(" Cancelar ")]),t._v(" "),i("v-btn",{staticClass:"m-2",attrs:{color:"primary",disabled:t.btnDisable,loading:t.btnLoading},on:{click:t.save}},[t._v("\n          Guardar cambios\n        ")])],1)],1)],1)],1)}),[],!1,null,null,null).exports,s={computed:{notifications:{get:function(){return this.$store.getters.GET_NOTIFICATIONS}},numberNotifications:{get:function(){return this.$store.getters.GET_NOTIFICATIONS.length}},tieneNotificaciones:{get:function(){return 0!==this.$store.getters.GET_NOTIFICATIONS.length}}},created:function(){},methods:{clearNotifications:function(){this.$store.dispatch("CLEAR_NOTIFICATIONS")},dispachEvent:function(t){this.$store.dispatch("DISPATCH_EVENT",t)}}},r=(i("7+MM"),{components:{passwordForm:n,notifications:Object(a.a)(s,(function(){var t=this,e=t.$createElement,i=t._self._c||e;return i("v-menu",{attrs:{bottom:"",left:"","open-on-hover":""},scopedSlots:t._u([{key:"activator",fn:function(e){var o=e.on,a=e.attrs;return[i("v-badge",{staticClass:"mx-3",attrs:{color:0===t.numberNotifications?"primary":"error",content:t.numberNotifications,value:t.numberNotifications,left:""}},[i("v-icon",t._g(t._b({attrs:{color:0===t.numberNotifications?"primary":"error"}},"v-icon",a,!1),o),[t._v("\n        mdi-bell-outline\n      ")])],1)]}}])},[t._v(" "),i("v-list",{staticClass:"overflow-y-auto my-0 py-0",attrs:{"max-height":"400"}},[t.tieneNotificaciones?t._e():i("v-list-item",{staticClass:"sin-notificaciones"},[i("v-list-item-title",[t._v("No tiene notificaciónes")])],1),t._v(" "),t._l(t.notifications,(function(e,o){return i("v-list-item",{key:o,class:e.class,on:{click:function(i){return t.dispachEvent(e)}}},[i("v-list-item-subtitle",[t._v(t._s(e.message))])],1)})),t._v(" "),t.tieneNotificaciones?i("v-divider",{staticClass:"my-0 py-0"}):t._e(),t._v(" "),t.tieneNotificaciones?i("v-list-item",{on:{click:function(e){return t.clearNotifications()}}},[i("v-list-item-subtitle",[t._v("Limpiar Notificaciones")])],1):t._e()],2)],1)}),[],!1,null,"0e25be44",null).exports},props:["user"],data:function(){return{clipped:!1,showPassForm:!1,returnPassForm:!1,VueEnv:"development",LaravelEnv:"local",drawer:!1,fixed:!1,noAction:!1,grupos:[{icon:"mdi-flask",clave:"LA",title:"Laboratorio",items:[{icon:"mdi-clipboard-edit-outline",title:"Ordenes",to:{name:"laboratorio.orden.index"},clave:"specialItem"},{icon:"mdi-account-outline",title:"Personal",to:{name:"personal-index"},clave:"restringido"},{icon:"mdi-notebook-outline",title:"Plantillas",to:{name:"examen-plantillas"},clave:"specialItem"},{icon:"mdi-test-tube",title:"Pruebas",to:{name:"items-plantilla"},clave:"specialItem"}]},{icon:"mdi-cash-register",clave:"CA",title:"Caja",items:[{icon:"mdi-cash",title:"Nota de crédito",to:{name:"caja-notacredito"},clave:"NotaCredito"},{icon:"mdi-file-pdf",title:"Reporte caja diario",to:{name:"caja-reporte"},clave:"GestionCaja"}]},{icon:"mdi-shield-account-outline",clave:"SI",title:"Gestion de seguros SIS",items:[{icon:"mdi-file-pdf",title:"Mantenimiento asegurado",to:{name:"mantenimiento-asegurado"},clave:"Fua"}]},{icon:"mdi-charity",clave:"CQ",title:"Centro Quirurgico",items:[{icon:"mdi-clipboard-edit-outline",title:"Orden Pre-Operatoria",to:{name:"CQ-solicitud-sala-operaciones"},clave:"CQSalas"},{icon:"mdi-clipboard-check-outline",title:"Admision de Orden Operatoria",to:"/spa/personal",clave:"CPO"},{icon:"mdi-hand-saw",title:"Módulo Quirúrgico",to:"/spa/examen-plantillas",clave:"PO"},{icon:"mdi-medical-bag",title:"Dirección Medica",to:"/spa/items-plantilla",clave:"DireccionM"},{icon:"mdi-clipboard-list-outline",title:"Programación de Salas",to:"/spa/items-plantilla",clave:"PCM"},{icon:"mdi-knife",title:"Sala de Operaciones",to:"/spa/items-plantilla",clave:"SalaOp"},{icon:"mdi-doctor",title:"Asignación de Anestesiologos",to:"/spa/items-plantilla",clave:"SalaOp"}]},{icon:"mdi-hospital-box-outline",clave:"OX",title:"Oxígeno",items:[{icon:"mdi-clipboard-edit-outline",title:"Bienes contenedores",to:{name:"gestion-contenedor"},clave:"OXBC"},{icon:"mdi-transfer",title:"Trasiego",to:{name:"trasiego"},clave:"OXTR"},{icon:"mdi-water-minus",title:"Registro de consumo",to:{name:"registro-consumo"},clave:"OXCO"},{icon:"mdi-water-plus",title:"Registro de ingresos",to:{name:"registro-ingreso"},clave:"OXIN"},{icon:"mdi-shape-circle-plus",title:"Producción",to:{name:"produccion"},clave:"OXPR"},{icon:"mdi-file-pdf",title:"Reportes",to:{name:"reportes"},clave:"OXRE"}]},{icon:"mdi-progress-wrench",clave:"SG",title:"Mantenimiento",items:[{icon:"mdi-account-settings",title:"Usuarios y Roles",to:{name:"mantenimiento-usuarios"},clave:"Empleado"},{icon:"mdi-file-table-outline",title:"Catalogo Servicios",to:{name:"mantenimiento-facturacion-catalogo-servicios"},clave:"FacturacionCatalogoServicios"}]},{icon:"mdi-tools",clave:"FC",title:"Ajustes SGP",items:[{icon:"mdi-database-import",title:"Migración tarifario",to:{name:"migracion-tarifario"},clave:"FacturacionCatalogoServicios"}]}],miniVariant:!1,right:!0,rightDrawer:!1,title:"JOEL TORRES FARRO"}},mounted:function(){var t=this.$store.getters.GET_USER;this.title="".concat(t.Nombres," ").concat(t.ApellidoPaterno," ").concat(t.ApellidoMaterno),this.title=this.title.toUpperCase(),this.VueEnv=this.$store.getters.GET_ENV_VUE,this.LaravelEnv=this.$store.getters.GET_ENV_LARAVEL},methods:{update:function(){axios.get("/cache/clear").then((function(t){})).catch((function(t){})).finally((function(){window.location.reload(!0)}))},logout:function(){var t=document.querySelector('meta[name="csrf-token"]').getAttribute("content");window.axios.defaults.headers.common["X-CSRF-TOKEN"]=t,axios.post("/logout").then((function(t){location.reload(!0)})).catch((function(t){console.log(t.config)}))},displayPassForm:function(){this.rightDrawer=!1,this.showPassForm=!0}}}),c=(i("exXM"),Object(a.a)(r,(function(){var t=this,e=t.$createElement,i=t._self._c||e;return i("v-app",{attrs:{dark:""}},[i("v-navigation-drawer",{attrs:{"mini-variant":t.miniVariant,clipped:t.clipped,fixed:"",app:""},model:{value:t.drawer,callback:function(e){t.drawer=e},expression:"drawer"}},[i("v-list",t._l(t.grupos,(function(e,o){return t.barGroup(e.clave)?i("v-list-group",{key:o,attrs:{value:!1,"prepend-icon":e.icon,"no-action":t.noAction},scopedSlots:t._u([{key:"activator",fn:function(){return[i("v-list-item-content",[i("v-list-item-title",[i("div",{staticClass:"text-wrap",staticStyle:{width:"6rem"}},[t._v("\n                                "+t._s(e.title)+"\n                            ")])])],1)]},proxy:!0}],null,!0)},[t._v(" "),t._l(e.items,(function(e,o){return t.barItem(e.clave)?i("v-list-item",{key:o,staticClass:"ml-3",attrs:{to:e.to,router:"",exact:""}},[i("v-list-item-action",[i("v-icon",[t._v(t._s(e.icon))])],1),t._v(" "),i("v-list-item-content",[i("v-list-item-title",[i("div",{staticClass:"text-wrap",staticStyle:{width:"6rem"}},[t._v("\n                                "+t._s(e.title)+"\n                            ")])])],1)],1):t._e()}))],2):t._e()})),1)],1),t._v(" "),i("v-app-bar",{attrs:{"clipped-left":t.clipped,fixed:"",app:""}},[i("v-app-bar-nav-icon",{on:{click:function(e){e.stopPropagation(),t.drawer=!t.drawer}}}),t._v(" "),i("v-btn",{attrs:{icon:""},on:{click:function(e){e.stopPropagation(),t.fixed=!t.fixed}}},[i("v-icon",[t._v("mdi-minus")])],1),t._v(" "),i("v-toolbar-title",{domProps:{textContent:t._s(t.title)}}),t._v(" "),i("v-spacer"),t._v(" "),"development"===t.VueEnv?i("v-chip",{staticClass:"ma-2",attrs:{color:"green accent-4",outlined:""}},[i("v-icon",{attrs:{left:""}},[t._v(" mdi-wrench")]),t._v("\n            Desarrollador VUE\n        ")],1):t._e(),t._v(" "),"local"===t.LaravelEnv?i("v-chip",{staticClass:"ma-2",attrs:{color:"red darken-4",outlined:""}},[i("v-icon",{attrs:{left:""}},[t._v(" mdi-wrench")]),t._v("\n            Desarrollador LARAVEL\n        ")],1):t._e(),t._v(" "),i("notifications"),t._v(" "),i("v-btn",{attrs:{fab:"",dark:"",outlined:"",title:"Actualizar",small:"",color:"primary"},on:{click:t.update}},[i("v-icon",[t._v("mdi-refresh")])],1),t._v(" "),i("v-btn",{attrs:{icon:""},on:{click:function(e){e.stopPropagation(),t.rightDrawer=!t.rightDrawer}}},[i("v-icon",[t._v("mdi-menu")])],1)],1),t._v(" "),i("v-main",[i("div",{staticClass:"mx-2"},[i("transition",{attrs:{mode:"out-in"}},[i("router-view")],1)],1)]),t._v(" "),i("v-navigation-drawer",{attrs:{right:t.right,temporary:"",fixed:""},model:{value:t.rightDrawer,callback:function(e){t.rightDrawer=e},expression:"rightDrawer"}},[i("v-list",[i("v-list-item-group",[i("v-list-item",{nativeOn:{click:function(e){t.right=!t.right}}},[i("v-list-item-action",[i("v-icon",{attrs:{light:""}},[t._v("mdi-repeat")])],1),t._v(" "),i("v-list-item-title",[t._v("Switch drawer (click me)")])],1),t._v(" "),i("v-list-item",{nativeOn:{click:function(e){return t.displayPassForm(e)}}},[i("v-list-item-action",[i("v-icon",{attrs:{light:""}},[t._v("mdi-shield-lock-outline")])],1),t._v(" "),i("v-list-item-title",[t._v("Cambiar contraseña")])],1),t._v(" "),i("v-list-item",{nativeOn:{click:function(e){return t.logout(e)}}},[i("v-list-item-action",[i("v-icon",{attrs:{light:""}},[t._v("mdi-power-standby")])],1),t._v(" "),i("v-list-item-title",[t._v("Cerrar sesión")])],1)],1)],1)],1),t._v(" "),i("password-form",{attrs:{showDialog:t.showPassForm,return:t.returnPassForm},on:{"update:showDialog":function(e){t.showPassForm=e},"update:show-dialog":function(e){t.showPassForm=e},"update:return":function(e){t.returnPassForm=e}}})],1)}),[],!1,null,"4b1e4862",null));e.default=c.exports}}]);
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([[0],{
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DialogPassChange.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/DialogPassChange.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    showDialog: {
+      type: Boolean,
+      "default": false,
+      required: true
+    },
+    "return": {
+      type: Boolean,
+      "default": false,
+      required: true
+    }
+  },
+  data: function data() {
+    return {
+      valid: false,
+      password: "",
+      btnLoading: false,
+      lockState: true,
+      btnDisable: false,
+      passwordConfirm: "",
+      errors: [],
+      passRules: [function (v) {
+        return !!v || "No se puede dejar este campo vacio";
+      }, function (v) {
+        return v.length >= 6 || "Debe de contener más de 6 caracteres";
+      }]
+    };
+  },
+  computed: {
+    dialogState: {
+      get: function get() {
+        return this.showDialog;
+      },
+      set: function set(val) {
+        this.password = "";
+        this.passwordConfirm = "";
+        this.$emit("update:showDialog", val);
+      }
+    }
+  },
+  watch: {
+    password: function password(val) {
+      if (val.length > 6) {
+        this.errors = [];
+      }
+    }
+  },
+  methods: {
+    checkPass: function checkPass(value) {
+      if (value != this.password) {
+        this.btnDisable = true;
+        return "La confirmacion no coincide";
+      } else {
+        this.btnDisable = false;
+        return true;
+      }
+    },
+    save: function save() {
+      var _this = this;
+
+      var crsfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+      window.axios.defaults.headers.common["X-CSRF-TOKEN"] = crsfToken;
+      this.btnLoading = true;
+      axios.post("/acount/update", {
+        pass: this.password,
+        passConfirm: this.passwordConfirm
+      }).then(function (_ref) {
+        var data = _ref.data;
+
+        if (data.status === 200) {
+          Toast.fire({
+            icon: "success",
+            title: data.message
+          });
+          location.reload(true);
+          _this.dialogState = false;
+        } else {
+          Toast.fire({
+            icon: "error",
+            title: data.message
+          });
+        }
+      })["catch"](function (error) {
+        if (error.response.status == 422) {
+          Toast.fire({
+            icon: "error",
+            title: "Los datos ingresados no son validos"
+          });
+          _this.errors = error.response.data.errors;
+        } else {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message
+          });
+        }
+      })["finally"](function () {
+        _this.btnLoading = false;
+      });
+    },
+    close: function close() {
+      this.$emit("update:return", false);
+      this.dialogState = false;
+    },
+    changeIcon: function changeIcon() {
+      this.lockState = !this.lockState;
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Dashboard.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/layouts/Dashboard.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _components_DialogPassChange__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../components/DialogPassChange */ "./resources/js/components/DialogPassChange.vue");
+/* harmony import */ var _Notifications_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Notifications.vue */ "./resources/js/layouts/Notifications.vue");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    passwordForm: _components_DialogPassChange__WEBPACK_IMPORTED_MODULE_0__["default"],
+    notifications: _Notifications_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  props: ["user"],
+  data: function data() {
+    return {
+      clipped: false,
+      showPassForm: false,
+      returnPassForm: false,
+      VueEnv: "development",
+      LaravelEnv: "local",
+      drawer: false,
+      fixed: false,
+      noAction: false,
+      grupos: [{
+        icon: "mdi-flask",
+        clave: "LA",
+        title: "Laboratorio",
+        items: [{
+          icon: "mdi-clipboard-edit-outline",
+          title: "Ordenes",
+          to: {
+            name: "laboratorio.orden.index"
+          },
+          clave: "specialItem"
+        },
+        /* {
+          icon: "mdi-clipboard-edit-outline",
+          title: "Reportes",
+          to: { name: "laboratorio.orden.reportes" },
+          clave: "specialItem",
+        },*/
+        {
+          icon: "mdi-account-outline",
+          title: "Personal",
+          to: {
+            name: "personal-index"
+          },
+          clave: "restringido"
+        }, {
+          icon: "mdi-notebook-outline",
+          title: "Plantillas",
+          to: {
+            name: "examen-plantillas"
+          },
+          clave: "specialItem"
+        }, {
+          icon: "mdi-test-tube",
+          title: "Pruebas",
+          to: {
+            name: "items-plantilla"
+          },
+          clave: "specialItem"
+        }]
+      }, {
+        icon: "mdi-cash-register",
+        clave: "CA",
+        title: "Caja",
+        items: [{
+          icon: "mdi-cash",
+          title: "Nota de crédito",
+          to: {
+            name: "caja-notacredito"
+          },
+          clave: "NotaCredito"
+        }, {
+          icon: "mdi-file-pdf",
+          title: "Reporte caja diario",
+          to: {
+            name: "caja-reporte"
+          },
+          clave: "GestionCaja"
+        }]
+      }, {
+        icon: "mdi-shield-account-outline",
+        clave: "SI",
+        title: "Gestion de seguros SIS",
+        items: [{
+          icon: "mdi-file-pdf",
+          title: "Mantenimiento asegurado",
+          to: {
+            name: "mantenimiento-asegurado"
+          },
+          clave: "Fua"
+        }]
+      }, {
+        icon: "mdi-charity",
+        clave: "CQ",
+        title: "Centro Quirurgico",
+        items: [{
+          icon: "mdi-clipboard-edit-outline",
+          title: "Orden Pre-Operatoria",
+          to: {
+            name: "CQ-solicitud-sala-operaciones"
+          },
+          clave: "CQSalas"
+        }, {
+          icon: "mdi-clipboard-check-outline",
+          title: "Admision de Orden Operatoria",
+          to: "/spa/personal",
+          clave: "CPO"
+        }, {
+          icon: "mdi-hand-saw",
+          title: "Módulo Quirúrgico",
+          to: "/spa/examen-plantillas",
+          clave: "PO"
+        }, {
+          icon: "mdi-medical-bag",
+          title: "Dirección Medica",
+          to: "/spa/items-plantilla",
+          clave: "DireccionM"
+        }, {
+          icon: "mdi-clipboard-list-outline",
+          title: "Programación de Salas",
+          to: "/spa/items-plantilla",
+          clave: "PCM"
+        }, {
+          icon: "mdi-knife",
+          title: "Sala de Operaciones",
+          to: "/spa/items-plantilla",
+          clave: "SalaOp"
+        }, {
+          icon: "mdi-doctor",
+          title: "Asignación de Anestesiologos",
+          to: "/spa/items-plantilla",
+          clave: "SalaOp"
+        }]
+      }, {
+        icon: "mdi-hospital-box-outline",
+        clave: "OX",
+        title: "Oxígeno",
+        items: [{
+          icon: "mdi-clipboard-edit-outline",
+          title: "Bienes contenedores",
+          to: {
+            name: "gestion-contenedor"
+          },
+          clave: "OXBC"
+        }, {
+          icon: "mdi-transfer",
+          title: "Trasiego",
+          to: {
+            name: "trasiego"
+          },
+          clave: "OXTR"
+        }, {
+          icon: "mdi-water-minus",
+          title: "Registro de consumo",
+          to: {
+            name: "registro-consumo"
+          },
+          clave: "OXCO"
+        }, {
+          icon: "mdi-water-plus",
+          title: "Registro de ingresos",
+          to: {
+            name: "registro-ingreso"
+          },
+          clave: "OXIN"
+        }, {
+          icon: "mdi-shape-circle-plus",
+          title: "Producción",
+          to: {
+            name: "produccion"
+          },
+          clave: "OXPR"
+        }, {
+          icon: "mdi-file-pdf",
+          title: "Reportes",
+          to: {
+            name: "reportes"
+          },
+          clave: "OXRE"
+        }]
+      }, {
+        icon: "mdi-progress-wrench",
+        clave: "SG",
+        title: "Mantenimiento",
+        items: [{
+          icon: "mdi-account-settings",
+          title: "Usuarios y Roles",
+          to: {
+            name: "mantenimiento-usuarios"
+          },
+          clave: "Empleado"
+        }, {
+          icon: "mdi-file-table-outline",
+          title: "Catalogo Servicios",
+          to: {
+            name: "mantenimiento-facturacion-catalogo-servicios"
+          },
+          clave: "FacturacionCatalogoServicios"
+        }]
+      }, {
+        icon: "mdi-tools",
+        clave: "FC",
+        title: "Ajustes SGP",
+        items: [{
+          icon: "mdi-database-import",
+          title: "Migración tarifario",
+          to: {
+            name: "migracion-tarifario"
+          },
+          clave: "FacturacionCatalogoServicios"
+        }]
+      }],
+      miniVariant: false,
+      right: true,
+      rightDrawer: false,
+      title: "JOEL TORRES FARRO"
+    };
+  },
+  mounted: function mounted() {
+    /*this.$store.commit("SET_ADD_NOTIFICATION", {
+      cant: 8,
+      message: "Tienes ordenes pendientes",
+    });*/
+    var userEx = this.$store.getters.GET_USER;
+    this.title = "".concat(userEx.Nombres, " ").concat(userEx.ApellidoPaterno, " ").concat(userEx.ApellidoMaterno);
+    this.title = this.title.toUpperCase();
+    this.VueEnv = this.$store.getters.GET_ENV_VUE;
+    this.LaravelEnv = this.$store.getters.GET_ENV_LARAVEL;
+  },
+  methods: {
+    update: function update() {
+      axios.get("/cache/clear").then(function (response) {})["catch"](function (error) {//console.log(error.config);
+      })["finally"](function () {
+        window.location.reload(true);
+      });
+    },
+    logout: function logout() {
+      var crsfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+      window.axios.defaults.headers.common["X-CSRF-TOKEN"] = crsfToken;
+      axios.post("/logout").then(function (response) {
+        location.reload(true);
+      })["catch"](function (error) {
+        console.log(error.config);
+      });
+    },
+    displayPassForm: function displayPassForm() {
+      this.rightDrawer = false;
+      this.showPassForm = true;
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Notifications.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/layouts/Notifications.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  computed: {
+    notifications: {
+      get: function get() {
+        return this.$store.getters.GET_NOTIFICATIONS;
+      }
+    },
+    numberNotifications: {
+      get: function get() {
+        var _items = this.$store.getters.GET_NOTIFICATIONS;
+        return _items.length;
+      }
+    },
+    tieneNotificaciones: {
+      get: function get() {
+        var _items = this.$store.getters.GET_NOTIFICATIONS;
+
+        if (_items.length === 0) {
+          return false;
+        } else {
+          return true;
+        }
+      }
+    }
+  },
+  created: function created() {},
+  methods: {
+    clearNotifications: function clearNotifications() {
+      this.$store.dispatch("CLEAR_NOTIFICATIONS");
+    },
+    dispachEvent: function dispachEvent(notification) {
+      this.$store.dispatch("DISPATCH_EVENT", notification);
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Dashboard.vue?vue&type=style&index=0&id=533aa8e0&scoped=true&lang=css&":
+/*!************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--7-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--7-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/layouts/Dashboard.vue?vue&type=style&index=0&id=533aa8e0&scoped=true&lang=css& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.v-enter-active[data-v-533aa8e0],\n.v-leave-active[data-v-533aa8e0] {\n    transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0], .v-leave-to[data-v-533aa8e0] /* .fade-leave-active below version 2.1.8 */\n{\n    opacity: 0;\n}\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Notifications.vue?vue&type=style&index=0&id=5ee70f34&scoped=true&lang=css&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--7-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--7-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/layouts/Notifications.vue?vue&type=style&index=0&id=5ee70f34&scoped=true&lang=css& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.sin-notificaciones[data-v-5ee70f34]{\n   background-image: linear-gradient(to right, #00b09b, #96c93d)!important;\n}\n.ordenes-pendientes[data-v-5ee70f34]{\n   background-image: radial-gradient(circle, rgba(251,173,63,1) 0%, rgba(252,70,70,1) 100%)!important;\n   color: white!important;\n   font-weight: bold;\n}\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Dashboard.vue?vue&type=style&index=0&id=533aa8e0&scoped=true&lang=css&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--7-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--7-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/layouts/Dashboard.vue?vue&type=style&index=0&id=533aa8e0&scoped=true&lang=css& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../node_modules/css-loader??ref--7-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--7-2!../../../node_modules/vue-loader/lib??vue-loader-options!./Dashboard.vue?vue&type=style&index=0&id=533aa8e0&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Dashboard.vue?vue&type=style&index=0&id=533aa8e0&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Notifications.vue?vue&type=style&index=0&id=5ee70f34&scoped=true&lang=css&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--7-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--7-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/layouts/Notifications.vue?vue&type=style&index=0&id=5ee70f34&scoped=true&lang=css& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../node_modules/css-loader??ref--7-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--7-2!../../../node_modules/vue-loader/lib??vue-loader-options!./Notifications.vue?vue&type=style&index=0&id=5ee70f34&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Notifications.vue?vue&type=style&index=0&id=5ee70f34&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DialogPassChange.vue?vue&type=template&id=58394f18&":
+/*!*******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/DialogPassChange.vue?vue&type=template&id=58394f18& ***!
+  \*******************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    { staticClass: "text-center" },
+    [
+      _c(
+        "v-dialog",
+        {
+          attrs: { width: "500" },
+          model: {
+            value: _vm.dialogState,
+            callback: function($$v) {
+              _vm.dialogState = $$v
+            },
+            expression: "dialogState"
+          }
+        },
+        [
+          _c(
+            "v-card",
+            [
+              _c("v-card-title", [_vm._v(" Cambiar contraseña ")]),
+              _vm._v(" "),
+              _c(
+                "v-card-text",
+                [
+                  _c(
+                    "v-form",
+                    {
+                      model: {
+                        value: _vm.valid,
+                        callback: function($$v) {
+                          _vm.valid = $$v
+                        },
+                        expression: "valid"
+                      }
+                    },
+                    [
+                      _c(
+                        "v-container",
+                        [
+                          _c(
+                            "v-row",
+                            [
+                              _c(
+                                "v-col",
+                                { attrs: { cols: "12" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      rules: _vm.passRules,
+                                      "error-messages": _vm.errors.pass,
+                                      "append-outer-icon": _vm.lockState
+                                        ? "mdi-eye-off"
+                                        : "mdi-eye",
+                                      type: _vm.lockState ? "password" : "text",
+                                      label: "Nueva contraseña",
+                                      required: ""
+                                    },
+                                    on: {
+                                      "click:append-outer": _vm.changeIcon
+                                    },
+                                    model: {
+                                      value: _vm.password,
+                                      callback: function($$v) {
+                                        _vm.password = $$v
+                                      },
+                                      expression: "password"
+                                    }
+                                  })
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-col",
+                                { attrs: { cols: "12" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      "error-messages": _vm.errors.passConfirm,
+                                      "append-outer-icon": _vm.lockState
+                                        ? "mdi-eye-off"
+                                        : "mdi-eye",
+                                      rules: [_vm.checkPass],
+                                      type: _vm.lockState ? "password" : "text",
+                                      label: "Repetir contraseña",
+                                      required: ""
+                                    },
+                                    on: {
+                                      "click:append-outer": _vm.changeIcon
+                                    },
+                                    model: {
+                                      value: _vm.passwordConfirm,
+                                      callback: function($$v) {
+                                        _vm.passwordConfirm = $$v
+                                      },
+                                      expression: "passwordConfirm"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                { staticClass: "d-flex justify-space-between" },
+                [
+                  _c(
+                    "v-btn",
+                    {
+                      staticClass: "m-2",
+                      attrs: { outlined: "", color: "red" },
+                      on: { click: _vm.close }
+                    },
+                    [_vm._v(" Cancelar ")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      staticClass: "m-2",
+                      attrs: {
+                        color: "primary",
+                        disabled: _vm.btnDisable,
+                        loading: _vm.btnLoading
+                      },
+                      on: { click: _vm.save }
+                    },
+                    [_vm._v("\n          Guardar cambios\n        ")]
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Dashboard.vue?vue&type=template&id=533aa8e0&scoped=true&":
+/*!*********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/layouts/Dashboard.vue?vue&type=template&id=533aa8e0&scoped=true& ***!
+  \*********************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-app",
+    { attrs: { dark: "" } },
+    [
+      _c(
+        "v-navigation-drawer",
+        {
+          attrs: {
+            "mini-variant": _vm.miniVariant,
+            clipped: _vm.clipped,
+            fixed: "",
+            app: ""
+          },
+          model: {
+            value: _vm.drawer,
+            callback: function($$v) {
+              _vm.drawer = $$v
+            },
+            expression: "drawer"
+          }
+        },
+        [
+          _c(
+            "v-list",
+            _vm._l(_vm.grupos, function(grupo, i) {
+              return _vm.barGroup(grupo.clave)
+                ? _c(
+                    "v-list-group",
+                    {
+                      key: i,
+                      attrs: {
+                        value: false,
+                        "prepend-icon": grupo.icon,
+                        "no-action": _vm.noAction
+                      },
+                      scopedSlots: _vm._u(
+                        [
+                          {
+                            key: "activator",
+                            fn: function() {
+                              return [
+                                _c(
+                                  "v-list-item-content",
+                                  [
+                                    _c("v-list-item-title", [
+                                      _c(
+                                        "div",
+                                        {
+                                          staticClass: "text-wrap",
+                                          staticStyle: { width: "6rem" }
+                                        },
+                                        [
+                                          _vm._v(
+                                            "\n                                " +
+                                              _vm._s(grupo.title) +
+                                              "\n                            "
+                                          )
+                                        ]
+                                      )
+                                    ])
+                                  ],
+                                  1
+                                )
+                              ]
+                            },
+                            proxy: true
+                          }
+                        ],
+                        null,
+                        true
+                      )
+                    },
+                    [
+                      _vm._v(" "),
+                      _vm._l(grupo.items, function(item, j) {
+                        return _vm.barItem(item.clave)
+                          ? _c(
+                              "v-list-item",
+                              {
+                                key: j,
+                                staticClass: "ml-3",
+                                attrs: { to: item.to, router: "", exact: "" }
+                              },
+                              [
+                                _c(
+                                  "v-list-item-action",
+                                  [_c("v-icon", [_vm._v(_vm._s(item.icon))])],
+                                  1
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "v-list-item-content",
+                                  [
+                                    _c("v-list-item-title", [
+                                      _c(
+                                        "div",
+                                        {
+                                          staticClass: "text-wrap",
+                                          staticStyle: { width: "6rem" }
+                                        },
+                                        [
+                                          _vm._v(
+                                            "\n                                " +
+                                              _vm._s(item.title) +
+                                              "\n                            "
+                                          )
+                                        ]
+                                      )
+                                    ])
+                                  ],
+                                  1
+                                )
+                              ],
+                              1
+                            )
+                          : _vm._e()
+                      })
+                    ],
+                    2
+                  )
+                : _vm._e()
+            }),
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-app-bar",
+        { attrs: { "clipped-left": _vm.clipped, fixed: "", app: "" } },
+        [
+          _c("v-app-bar-nav-icon", {
+            on: {
+              click: function($event) {
+                $event.stopPropagation()
+                _vm.drawer = !_vm.drawer
+              }
+            }
+          }),
+          _vm._v(" "),
+          _c(
+            "v-btn",
+            {
+              attrs: { icon: "" },
+              on: {
+                click: function($event) {
+                  $event.stopPropagation()
+                  _vm.fixed = !_vm.fixed
+                }
+              }
+            },
+            [_c("v-icon", [_vm._v("mdi-minus")])],
+            1
+          ),
+          _vm._v(" "),
+          _c("v-toolbar-title", {
+            domProps: { textContent: _vm._s(_vm.title) }
+          }),
+          _vm._v(" "),
+          _c("v-spacer"),
+          _vm._v(" "),
+          (_vm.VueEnv === "development"
+          ? true
+          : false)
+            ? _c(
+                "v-chip",
+                {
+                  staticClass: "ma-2",
+                  attrs: { color: "green accent-4", outlined: "" }
+                },
+                [
+                  _c("v-icon", { attrs: { left: "" } }, [
+                    _vm._v(" mdi-wrench")
+                  ]),
+                  _vm._v("\n            Desarrollador VUE\n        ")
+                ],
+                1
+              )
+            : _vm._e(),
+          _vm._v(" "),
+          (_vm.LaravelEnv === "local"
+          ? true
+          : false)
+            ? _c(
+                "v-chip",
+                {
+                  staticClass: "ma-2",
+                  attrs: { color: "red darken-4", outlined: "" }
+                },
+                [
+                  _c("v-icon", { attrs: { left: "" } }, [
+                    _vm._v(" mdi-wrench")
+                  ]),
+                  _vm._v("\n            Desarrollador LARAVEL\n        ")
+                ],
+                1
+              )
+            : _vm._e(),
+          _vm._v(" "),
+          _c("notifications"),
+          _vm._v(" "),
+          _c(
+            "v-btn",
+            {
+              attrs: {
+                fab: "",
+                dark: "",
+                outlined: "",
+                title: "Actualizar",
+                small: "",
+                color: "primary"
+              },
+              on: { click: _vm.update }
+            },
+            [_c("v-icon", [_vm._v("mdi-refresh")])],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-btn",
+            {
+              attrs: { icon: "" },
+              on: {
+                click: function($event) {
+                  $event.stopPropagation()
+                  _vm.rightDrawer = !_vm.rightDrawer
+                }
+              }
+            },
+            [_c("v-icon", [_vm._v("mdi-menu")])],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("v-main", [
+        _c(
+          "div",
+          { staticClass: "mx-2" },
+          [
+            _c(
+              "transition",
+              { attrs: { mode: "out-in" } },
+              [_c("router-view")],
+              1
+            )
+          ],
+          1
+        )
+      ]),
+      _vm._v(" "),
+      _c(
+        "v-navigation-drawer",
+        {
+          attrs: { right: _vm.right, temporary: "", fixed: "" },
+          model: {
+            value: _vm.rightDrawer,
+            callback: function($$v) {
+              _vm.rightDrawer = $$v
+            },
+            expression: "rightDrawer"
+          }
+        },
+        [
+          _c(
+            "v-list",
+            [
+              _c(
+                "v-list-item-group",
+                [
+                  _c(
+                    "v-list-item",
+                    {
+                      nativeOn: {
+                        click: function($event) {
+                          _vm.right = !_vm.right
+                        }
+                      }
+                    },
+                    [
+                      _c(
+                        "v-list-item-action",
+                        [
+                          _c("v-icon", { attrs: { light: "" } }, [
+                            _vm._v("mdi-repeat")
+                          ])
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c("v-list-item-title", [
+                        _vm._v("Switch drawer (click me)")
+                      ])
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-list-item",
+                    {
+                      nativeOn: {
+                        click: function($event) {
+                          return _vm.displayPassForm($event)
+                        }
+                      }
+                    },
+                    [
+                      _c(
+                        "v-list-item-action",
+                        [
+                          _c("v-icon", { attrs: { light: "" } }, [
+                            _vm._v("mdi-shield-lock-outline")
+                          ])
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c("v-list-item-title", [_vm._v("Cambiar contraseña")])
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-list-item",
+                    {
+                      nativeOn: {
+                        click: function($event) {
+                          return _vm.logout($event)
+                        }
+                      }
+                    },
+                    [
+                      _c(
+                        "v-list-item-action",
+                        [
+                          _c("v-icon", { attrs: { light: "" } }, [
+                            _vm._v("mdi-power-standby")
+                          ])
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c("v-list-item-title", [_vm._v("Cerrar sesión")])
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("password-form", {
+        attrs: { showDialog: _vm.showPassForm, return: _vm.returnPassForm },
+        on: {
+          "update:showDialog": function($event) {
+            _vm.showPassForm = $event
+          },
+          "update:show-dialog": function($event) {
+            _vm.showPassForm = $event
+          },
+          "update:return": function($event) {
+            _vm.returnPassForm = $event
+          }
+        }
+      })
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Notifications.vue?vue&type=template&id=5ee70f34&scoped=true&":
+/*!*************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/layouts/Notifications.vue?vue&type=template&id=5ee70f34&scoped=true& ***!
+  \*************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-menu",
+    {
+      attrs: { bottom: "", left: "", "open-on-hover": "" },
+      scopedSlots: _vm._u([
+        {
+          key: "activator",
+          fn: function(ref) {
+            var on = ref.on
+            var attrs = ref.attrs
+            return [
+              _c(
+                "v-badge",
+                {
+                  staticClass: "mx-3",
+                  attrs: {
+                    color: _vm.numberNotifications === 0 ? "primary" : "error",
+                    content: _vm.numberNotifications,
+                    value: _vm.numberNotifications,
+                    left: ""
+                  }
+                },
+                [
+                  _c(
+                    "v-icon",
+                    _vm._g(
+                      _vm._b(
+                        {
+                          attrs: {
+                            color:
+                              _vm.numberNotifications === 0
+                                ? "primary"
+                                : "error"
+                          }
+                        },
+                        "v-icon",
+                        attrs,
+                        false
+                      ),
+                      on
+                    ),
+                    [_vm._v("\n        mdi-bell-outline\n      ")]
+                  )
+                ],
+                1
+              )
+            ]
+          }
+        }
+      ])
+    },
+    [
+      _vm._v(" "),
+      _c(
+        "v-list",
+        {
+          staticClass: "overflow-y-auto my-0 py-0",
+          attrs: { "max-height": "400" }
+        },
+        [
+          !_vm.tieneNotificaciones
+            ? _c(
+                "v-list-item",
+                { staticClass: "sin-notificaciones" },
+                [_c("v-list-item-title", [_vm._v("No tiene notificaciónes")])],
+                1
+              )
+            : _vm._e(),
+          _vm._v(" "),
+          _vm._l(_vm.notifications, function(notification, i) {
+            return _c(
+              "v-list-item",
+              {
+                key: i,
+                class: notification.class,
+                on: {
+                  click: function($event) {
+                    return _vm.dispachEvent(notification)
+                  }
+                }
+              },
+              [
+                _c("v-list-item-subtitle", [
+                  _vm._v(_vm._s(notification.message))
+                ])
+              ],
+              1
+            )
+          }),
+          _vm._v(" "),
+          _vm.tieneNotificaciones
+            ? _c("v-divider", { staticClass: "my-0 py-0" })
+            : _vm._e(),
+          _vm._v(" "),
+          _vm.tieneNotificaciones
+            ? _c(
+                "v-list-item",
+                {
+                  on: {
+                    click: function($event) {
+                      return _vm.clearNotifications()
+                    }
+                  }
+                },
+                [
+                  _c("v-list-item-subtitle", [_vm._v("Limpiar Notificaciones")])
+                ],
+                1
+              )
+            : _vm._e()
+        ],
+        2
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./resources/js/components/DialogPassChange.vue":
+/*!******************************************************!*\
+  !*** ./resources/js/components/DialogPassChange.vue ***!
+  \******************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _DialogPassChange_vue_vue_type_template_id_58394f18___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./DialogPassChange.vue?vue&type=template&id=58394f18& */ "./resources/js/components/DialogPassChange.vue?vue&type=template&id=58394f18&");
+/* harmony import */ var _DialogPassChange_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./DialogPassChange.vue?vue&type=script&lang=js& */ "./resources/js/components/DialogPassChange.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _DialogPassChange_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _DialogPassChange_vue_vue_type_template_id_58394f18___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _DialogPassChange_vue_vue_type_template_id_58394f18___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/DialogPassChange.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/DialogPassChange.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************!*\
+  !*** ./resources/js/components/DialogPassChange.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DialogPassChange_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./DialogPassChange.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DialogPassChange.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DialogPassChange_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/DialogPassChange.vue?vue&type=template&id=58394f18&":
+/*!*************************************************************************************!*\
+  !*** ./resources/js/components/DialogPassChange.vue?vue&type=template&id=58394f18& ***!
+  \*************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_DialogPassChange_vue_vue_type_template_id_58394f18___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./DialogPassChange.vue?vue&type=template&id=58394f18& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/DialogPassChange.vue?vue&type=template&id=58394f18&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_DialogPassChange_vue_vue_type_template_id_58394f18___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_DialogPassChange_vue_vue_type_template_id_58394f18___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/layouts/Dashboard.vue":
+/*!********************************************!*\
+  !*** ./resources/js/layouts/Dashboard.vue ***!
+  \********************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Dashboard_vue_vue_type_template_id_533aa8e0_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Dashboard.vue?vue&type=template&id=533aa8e0&scoped=true& */ "./resources/js/layouts/Dashboard.vue?vue&type=template&id=533aa8e0&scoped=true&");
+/* harmony import */ var _Dashboard_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Dashboard.vue?vue&type=script&lang=js& */ "./resources/js/layouts/Dashboard.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Dashboard_vue_vue_type_style_index_0_id_533aa8e0_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Dashboard.vue?vue&type=style&index=0&id=533aa8e0&scoped=true&lang=css& */ "./resources/js/layouts/Dashboard.vue?vue&type=style&index=0&id=533aa8e0&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Dashboard_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Dashboard_vue_vue_type_template_id_533aa8e0_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Dashboard_vue_vue_type_template_id_533aa8e0_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "533aa8e0",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/layouts/Dashboard.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/layouts/Dashboard.vue?vue&type=script&lang=js&":
+/*!*********************************************************************!*\
+  !*** ./resources/js/layouts/Dashboard.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./Dashboard.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Dashboard.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/layouts/Dashboard.vue?vue&type=style&index=0&id=533aa8e0&scoped=true&lang=css&":
+/*!*****************************************************************************************************!*\
+  !*** ./resources/js/layouts/Dashboard.vue?vue&type=style&index=0&id=533aa8e0&scoped=true&lang=css& ***!
+  \*****************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_style_index_0_id_533aa8e0_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader!../../../node_modules/css-loader??ref--7-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--7-2!../../../node_modules/vue-loader/lib??vue-loader-options!./Dashboard.vue?vue&type=style&index=0&id=533aa8e0&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Dashboard.vue?vue&type=style&index=0&id=533aa8e0&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_style_index_0_id_533aa8e0_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_style_index_0_id_533aa8e0_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_style_index_0_id_533aa8e0_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_style_index_0_id_533aa8e0_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./resources/js/layouts/Dashboard.vue?vue&type=template&id=533aa8e0&scoped=true&":
+/*!***************************************************************************************!*\
+  !*** ./resources/js/layouts/Dashboard.vue?vue&type=template&id=533aa8e0&scoped=true& ***!
+  \***************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_template_id_533aa8e0_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./Dashboard.vue?vue&type=template&id=533aa8e0&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Dashboard.vue?vue&type=template&id=533aa8e0&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_template_id_533aa8e0_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Dashboard_vue_vue_type_template_id_533aa8e0_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/layouts/Notifications.vue":
+/*!************************************************!*\
+  !*** ./resources/js/layouts/Notifications.vue ***!
+  \************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Notifications_vue_vue_type_template_id_5ee70f34_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Notifications.vue?vue&type=template&id=5ee70f34&scoped=true& */ "./resources/js/layouts/Notifications.vue?vue&type=template&id=5ee70f34&scoped=true&");
+/* harmony import */ var _Notifications_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Notifications.vue?vue&type=script&lang=js& */ "./resources/js/layouts/Notifications.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Notifications_vue_vue_type_style_index_0_id_5ee70f34_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Notifications.vue?vue&type=style&index=0&id=5ee70f34&scoped=true&lang=css& */ "./resources/js/layouts/Notifications.vue?vue&type=style&index=0&id=5ee70f34&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Notifications_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Notifications_vue_vue_type_template_id_5ee70f34_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Notifications_vue_vue_type_template_id_5ee70f34_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "5ee70f34",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/layouts/Notifications.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/layouts/Notifications.vue?vue&type=script&lang=js&":
+/*!*************************************************************************!*\
+  !*** ./resources/js/layouts/Notifications.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Notifications_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib??ref--4-0!../../../node_modules/vue-loader/lib??vue-loader-options!./Notifications.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Notifications.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Notifications_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/layouts/Notifications.vue?vue&type=style&index=0&id=5ee70f34&scoped=true&lang=css&":
+/*!*********************************************************************************************************!*\
+  !*** ./resources/js/layouts/Notifications.vue?vue&type=style&index=0&id=5ee70f34&scoped=true&lang=css& ***!
+  \*********************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Notifications_vue_vue_type_style_index_0_id_5ee70f34_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader!../../../node_modules/css-loader??ref--7-1!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/src??ref--7-2!../../../node_modules/vue-loader/lib??vue-loader-options!./Notifications.vue?vue&type=style&index=0&id=5ee70f34&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Notifications.vue?vue&type=style&index=0&id=5ee70f34&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Notifications_vue_vue_type_style_index_0_id_5ee70f34_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Notifications_vue_vue_type_style_index_0_id_5ee70f34_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Notifications_vue_vue_type_style_index_0_id_5ee70f34_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Notifications_vue_vue_type_style_index_0_id_5ee70f34_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./resources/js/layouts/Notifications.vue?vue&type=template&id=5ee70f34&scoped=true&":
+/*!*******************************************************************************************!*\
+  !*** ./resources/js/layouts/Notifications.vue?vue&type=template&id=5ee70f34&scoped=true& ***!
+  \*******************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Notifications_vue_vue_type_template_id_5ee70f34_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib??vue-loader-options!./Notifications.vue?vue&type=template&id=5ee70f34&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/layouts/Notifications.vue?vue&type=template&id=5ee70f34&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Notifications_vue_vue_type_template_id_5ee70f34_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Notifications_vue_vue_type_template_id_5ee70f34_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ })
+
+}]);

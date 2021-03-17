@@ -26,7 +26,7 @@
               class="mx-4 mb-2"
               color="blue-grey darken-4"
               dark
-              v-if="false"
+              v-if="true"
               @click="storeItem(false)"
             >
               Registrar Plantilla

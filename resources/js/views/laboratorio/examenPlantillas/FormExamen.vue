@@ -11,7 +11,10 @@
               <v-col cols="12" sm="12" md="12">
                 <div class="form-group">
                   <div class="input-group">
-                    <span class="input-group-text" style="width: 100px!important" id="inputGroup-sizing-default"
+                    <span
+                      class="input-group-text"
+                      style="width: 100px !important"
+                      id="inputGroup-sizing-default"
                       >Nombre:
                     </span>
                     <v-text-field
@@ -30,7 +33,10 @@
               </v-col>
               <v-col cols="12" class="pt-0">
                 <div class="input-group">
-                  <span class="input-group-text" style="width: 100px!important" id="inputGroup-sizing-default"
+                  <span
+                    class="input-group-text"
+                    style="width: 100px !important"
+                    id="inputGroup-sizing-default"
                     >Area:</span
                   >
                   <div style="width: 300px !important">
@@ -57,7 +63,10 @@
               </v-col>
               <v-col v-if="child" cols="12" class="pt-0">
                 <div class="input-group">
-                  <span class="input-group-text" style="width: 100px!important" id="inputGroup-sizing-default"
+                  <span
+                    class="input-group-text"
+                    style="width: 100px !important"
+                    id="inputGroup-sizing-default"
                     >Plantilla:</span
                   >
                   <div style="width: 300px !important">
@@ -189,16 +198,13 @@ export default {
       if (val === "editar") {
         this.editItem(this.item);
         this.$emit("update:child", this.editedItem.child);
-      } else {
-        if (!this.child) {
-          this.editedItem.child = false;
-        }
       }
     },
     child(val) {
       if (val) {
         console.log("hijo");
       } else {
+        this.editedItem.child = false;
         console.log("padre");
       }
     },

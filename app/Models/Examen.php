@@ -64,6 +64,7 @@ class Examen extends Model
         'FechaTomaPrueba',
         'HoraTomaPrueba',
         'TipoMuestra',
+        'examen_id',
         'child'
     ];
 
@@ -75,6 +76,7 @@ class Examen extends Model
     protected $casts = [
         'HoraTomaPrueba' => 'datetime:H:i',
         'child' => 'boolean',
+        'examen_id' => 'integer',
     ];
 
     /**
@@ -97,6 +99,6 @@ class Examen extends Model
      * Get the subexamenes that owns the examen
      */
     public function subexamenes(){
-        return $this->hasMany('App\Models\ExamenPlantilla','ExamenPlantilla_id','IdExamenPlantilla');
+        return $this->hasMany('App\Models\Examen','examen_id','IdExamen');
     }
 }

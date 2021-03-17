@@ -144,6 +144,7 @@ export default {
         mostrarFragmentoPagina: 0,
         serie: null,
         correlativo: null,
+        errors: [],
         gestionCaja: {
             IdGestionCaja: '',
             IdCaja: '',
