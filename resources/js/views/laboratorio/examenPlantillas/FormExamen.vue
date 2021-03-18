@@ -87,6 +87,17 @@
                   </div>
                 </div>
               </v-col>
+              <v-col cols="6" sm="3" md="3" class="py-0">
+                <v-text-field
+                  width="40px"
+                  :error-messages="errors.prioridad"
+                  type="number"
+                  min="1"
+                  max="50"
+                  v-model="editedItem.prioridad"
+                  label="Prioridad"
+                ></v-text-field>
+              </v-col>
             </v-row>
           </v-container>
         </v-card-text>
@@ -132,6 +143,7 @@ export default {
       IdEmpleado: "",
       ExamenPlantilla_id: null,
       child: true,
+      prioridad: 1,
     },
     defaultItem: {
       IdExamenPlantilla: "",
@@ -141,6 +153,7 @@ export default {
       IdEmpleado: "",
       ExamenPlantilla_id: null,
       child: true,
+      prioridad: 1,
     },
     items: [
       { id: "number", value: "Numero" },

@@ -82,6 +82,11 @@
         page-break-after: never;
     }
 
+    .table-breaker{
+        page-break-inside:avoid;
+        /*page-break-inside:auto;*/
+    }
+
     /*Owner*/
 
     div.header {
@@ -106,6 +111,7 @@
         font-weight: bold;
         font-size: 25px;
         text-align: center;
+        background-color: #d0d0d0;
     }
 
     div.sub-title {
@@ -254,7 +260,9 @@
                     Paciente: {{ $orden->ApellidosNombres }}
                 </div>
                 <div class="col-3" style="float: left;">
+                    @if ($orden->IdPaciente != 0)
                     Edad: {{ $orden->Edad }}
+                    @endif
                 </div>
                 <div class="col-3" style="float: left;">
                     Sexo: {{ $orden->Sexo }}
@@ -288,19 +296,33 @@
     </footer>
     <div id="watermark"><img src="{{ public_path('img/hosp-svg.jpg') }}" height="100%" width="100%"></div>
     <div class="container">
+        @php
+            $num = 0;
+            $area = null;
+        @endphp
         @foreach ($items as $key => $examenes)
-            <table class="col-12 examen pb-2" style="border: none!important;">
-                <thead>
-                    <tr>
-                        <th colspan="4">
-                            <div class="title-2">{{ $key }}</div>
-                        </th>
-                    </tr>
-                </thead>
-            </table>
             @foreach ($examenes as $examen)
-                <table class="col-12 examen pb-2 with-border" style="page-break-inside:avoid;">
+            @php
+                if ($area === $key) {
+                    $num++;
+                } else {
+                    $num = 0;
+                }
+                if ($area === null) {
+                    $area = $key;
+                } elseif ($area != $key) {
+                    $area = $key;
+                }
+            @endphp
+                <table class="col-12 examen pb-2 with-border table-breaker">
                     <thead class="with-border">
+                        @if ($num === 0)
+                            <tr style="border: none!important;">
+                                <th colspan="4">
+                                    <div class="title-2">{{ $key }}</div>
+                                </th>
+                            </tr>
+                        @endif
                         <tr class="with-border">
                             <th colspan="4" class="with-border">
                                 <div class="title">{{ $examen->Descripcion }}</div>

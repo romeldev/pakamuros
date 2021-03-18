@@ -57,7 +57,8 @@ class ExamenPlantilla extends Model
         'Estado',
         'IdAreaLaboratorio',
         'ExamenPlantilla_id',
-        'child'
+        'child',
+        'prioridad'
     ];
 
         /**

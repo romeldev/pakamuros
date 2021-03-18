@@ -2,12 +2,7 @@
   <v-card class="d-flex flex-wrap mt-3" flat tile>
     <v-row justify="center">
       <div v-for="(subexamen, index) in examenes" :key="index">
-        <v-card
-          class="mb-4 ml-2"
-          elevation="0"
-          outlined
-          width="46vw"
-        >
+        <v-card class="mb-4 ml-2" elevation="0" outlined width="46vw">
           <v-card-title>{{ subexamen.Descripcion }} </v-card-title>
           <v-card-title>
             <v-row>
@@ -308,7 +303,6 @@ export default {
             window.history.length > 1
               ? this.$router.go(-1)
               : this.$router.push({ name: "laboratorio.orden.index" });*/
-            this.$emit("update:action", "valido");
           } else {
             this.swalMessage(data.message);
           }
@@ -382,7 +376,8 @@ export default {
                         icon: "success",
                         title: data.message,
                       });
-                      this.searchExamenesPorIdOrden();
+
+                      this.$emit("update:action", "valido");
                     } else {
                       this.swalMessage(data.message);
                     }

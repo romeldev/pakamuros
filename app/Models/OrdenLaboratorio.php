@@ -103,7 +103,7 @@ class OrdenLaboratorio extends Model
      */
     public function examenes()
     {
-        return $this->hasMany('App\Models\Examen', 'IdOrdenLaboratorio', 'IdOrdenLaboratorio');
+        return $this->hasMany('App\Models\Examen', 'IdOrdenLaboratorio', 'IdOrdenLaboratorio')->Ordered();
     }
     /**
      * Las pruebas que pertenecen a una orden de laboratorio.

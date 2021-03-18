@@ -214,7 +214,7 @@ class OrdenLaboratorioController extends Controller
         $idOrden = $orden->IdOrdenLaboratorio;
         $key = 'OL.ExamenesPorIdOL.' . $idOrden;
         $items =   Cache::remember($key, 180, function () use ($idOrden) {
-            $sinAgrupar = Examen::where('IdOrdenLaboratorio', $idOrden)
+            $sinAgrupar = Examen::where([['IdOrdenLaboratorio', $idOrden],['examen_id','=', null]])
                 ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
                     $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
                 }])
@@ -225,7 +225,11 @@ class OrdenLaboratorioController extends Controller
             return $agrupados;
         });
 
+        //dd($items->toArray());
+
         $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
+
+        //dd($items->toArray());
 
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio, json_encode(['orden' => $orden->toArray(), 'examenes' => $items->toArray()]));
@@ -549,6 +553,7 @@ class OrdenLaboratorioController extends Controller
             'IdAreaLaboratorio'  => $examen_old['IdAreaLaboratorio'],
             'Descripcion'        => $examen_old['Descripcion'],
             'child'        => $examen_old['child'],
+            'prioridad'        => $examen_old['prioridad'],
         ]);
         //Deshabilito la inserción de primary key
         DB::unprepared('SET IDENTITY_INSERT Examenes OFF');
@@ -570,6 +575,7 @@ class OrdenLaboratorioController extends Controller
             'IdAreaLaboratorio'  => $examen_old['IdAreaLaboratorio'],
             'Descripcion'        => $examen_old['Descripcion'],
             'child'        => $examen_old['child'],
+            'prioridad'        => $examen_old['prioridad'],
             'examen_id'        => $Id_padre,
         ]);
         //Deshabilito la inserción de primary key
