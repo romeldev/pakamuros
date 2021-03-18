@@ -103,7 +103,7 @@ class Examen extends Model
      * Get the subexamenes that owns the examen
      */
     public function subexamenes(){
-        return $this->hasMany('App\Models\Examen','examen_id','IdExamen')->Ordereds();
+        return $this->hasMany('App\Models\Examen','examen_id','IdExamen');
     }
     public function scopeOrdereds($query)
     {
