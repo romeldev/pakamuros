@@ -215,10 +215,9 @@ export default {
     },
     child(val) {
       if (val) {
-        console.log("hijo");
+          this.getPlantillas();
       } else {
         this.editedItem.child = false;
-        console.log("padre");
       }
     },
   },

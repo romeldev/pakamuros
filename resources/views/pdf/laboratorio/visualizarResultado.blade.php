@@ -8,145 +8,30 @@
     <title></title>
 </head>
 
-<body>
-    <header>
-        <table width="100%">
-            <tr>
-                <td width="10%" rowspan="3">
-                    <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 60px; height: 60px;">
-                </td>
-                <td width="90%">
-                    <div class="col-12 header title" style="float: center;">
-                        HOSPITAL GENERAL DE JAÉN
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td width="90%">
-                    <div class="header sub-title">
-                        Laboratorio Clinico
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td width="90%">
-                    <div class="header sub-title">
-                        Orden N° {{ $orden->IdOrdenLaboratorio }}
-                    </div>
-                </td>
-            </tr>
-        </table>
-    </header>
-    <footer>
-        <div class="detalles-border-less">
-            <div class="col-6" style="float: left;">
-                @if ($user != null)
-                Generado por:
-                    {{ $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno }}
-                @endif
-            </div>
-            <div class="col-6" style="float: left;">
-                @if ($user != null)
-                    Fecha y hora: {{ date('d-m-Y h:i A', strtotime($user->FechaCreacion)) }}
-                @endif
-            </div>
-        </div>
-    </footer>
-    <div class="container">
-        <div class="paciente">
-            <div class="row">
-                <div class="col-6" style="float: left;">
-                    Paciente: {{ $orden->ApellidosNombres }}
-                </div>
-                <div class="col-3" style="float: left;">
-                    @if ($orden->IdPaciente != 0)
-                    Edad: {{ $orden->Edad }}
-                    @endif
-                </div>
-                <div class="col-3" style="float: left;">
-                    Sexo: {{ $orden->Sexo }}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-3" style="float: left;">
-                    Fecha: {{ date('d-m-Y', strtotime($orden->FechaCreacion)) }}
-                </div>
-                <div class="col-9" style="float: left;">
-                   <!-- Dr: {{ preg_replace('/[- ]+[0-9]+/', '', $orden->DescripcionMedicoTratante) }}-->
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-6" style="float: left;">
-                    Servicio: {{ $orden->DescripcionServicio }}
-                </div>
-                <div class="col-4" style="float: left;">
-                    Cama: {{ $orden->Cama }}
-                </div>
-            </div>
-        </div>
-        @foreach ($orden->examenes as $examen)
-            <table class="col-12 examen pb-2 with-border">
-                <thead class="with-border">
-                    <tr class="with-border">
-                        <th colspan="5" class="with-border">
-                            <div class="title">{{ $examen->Descripcion }}</div>
-                        </th>
-                    </tr>
-                </thead>
-                <thead class="with-border">
-                    <tr class="with-border">
-                        <th class="with-border">Descripción</th>
-                        <th class="with-border">Resultado</th>
-                        <th class="with-border">Metodo</th>
-                        <th class="with-border">Medida</th>
-                        <th class="with-border">Valor Ref.</th>
-                    </tr>
-                </thead>
-                <tbody class="with-border">
-                    @foreach ($examen->pruebas as $prueba)
-                        <tr class="{{ $prueba->validarResultado() }} with-border">
-                            <td class="with-border">{{ $prueba->Descripcion }}</td>
-                            <td class="with-border">{{ $prueba->Resultado }}</td>
-                            <td class="with-border">{{ $prueba->Metodo }}</td>
-                            <td class="with-border">{{ $prueba->Medida }}</td>
-                            <td class="with-border">{{ $prueba->valorReferencialFormateado() }}</td>
-                        </tr>
-                    @endforeach
-                    <tr class="with-border">
-                        <td class="with-border">
-                            Comentarios:
-                        </td>
-                        <td colspan="4" class="with-border">
-                            {{ $examen->Comentarios }}
-                        </td>
-                    </tr>
-                    @if ($examen->empleadoValido != null)
-                    <tr class="with-border">
-                        <th colspan="5" class="with-border">
-                            <div>{{ "VALIDADO POR: ".$examen->empleadoValido->ApellidoPaterno." ". $examen->empleadoValido->ApellidoMaterno." ". $examen->empleadoValido->Nombres}}</div>
-                        </th>
-                    </tr>
-                    @endif
-                </tbody>
-            </table>
-        @endforeach
 
-    </div>
-
-</body>
-
-</html>
 <style type="text/css">
     @page {
-        margin: 70px 25px;
+        margin-top: 1.7cm;
+        margin-bottom: 2cm;
+    }
+
+    #watermark {
+        position: fixed;
+        top: 50%;
+        left: 45%;
+        /* bring your own prefixes */
+        transform: translate(-50%, -50%);
+        width: 600px;
+        height: 400px;
+        opacity: .1;
     }
 
     header {
         position: fixed;
-        top: -60px;
+        top: -70px;
         left: 0px;
         right: 0px;
-        height: 50px;
+        height: 200px;
     }
 
     footer {
@@ -157,6 +42,38 @@
         height: 50px;
     }
 
+    body {
+        font: 10pt Georgia, "Times New Roman", Times, serif;
+        line-height: 1.3;
+        margin-top: 1.8cm;
+    }
+
+    .pagenum:before {
+        content: counter(page);
+
+    }
+
+    .info_footer {
+        position: fixed;
+        left: 80%;
+        top: 90%;
+        /* bring your own prefixes */
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    .level1 {
+        box-decoration-break: slice;
+    }
+
+    .level2 {
+        box-decoration-break: clone;
+    }
+
+    .level3 {
+        box-decoration-break: clone;
+    }
+
     p {
         page-break-after: always;
     }
@@ -165,12 +82,16 @@
         page-break-after: never;
     }
 
-    /*Owner*/
-
-    body {
-        font: 10pt Georgia, "Times New Roman", Times, serif;
-        line-height: 1.3;
+    .table-breaker {
+        page-break-inside: avoid;
+        /*page-break-inside:auto;*/
     }
+    .table-unbreaker {
+        page-break-inside: auto;
+        /*page-break-inside:auto;*/
+    }
+
+    /*Owner*/
 
     div.header {
         display: block;
@@ -188,6 +109,20 @@
         font-weight: bold;
         font-size: 20px;
         text-align: center;
+    }
+
+    div.title-2 {
+        font-weight: bold;
+        font-size: 25px;
+        text-align: center;
+        background-color: #d0d0d0;
+    }
+
+    div.title-3 {
+        font-weight: bold;
+        font-size: 25px;
+        text-align: center;
+        background-color: #EEEEEE;
     }
 
     div.sub-title {
@@ -220,8 +155,6 @@
 
     }
 
-    .examenes {}
-
     .examen {
         border: 1px solid black;
         padding-top: 10px
@@ -235,14 +168,6 @@
     }
 
     /* Fix overflow of headers and content */
-    body {
-        padding-top: 50px;
-    }
-
-    table,
-    th,
-    td {}
-
     .with-border {
         border: 1px solid black;
         border-collapse: collapse;
@@ -311,3 +236,269 @@
     }
 
 </style>
+
+<body>
+    <header>
+        <table width="100%">
+            <tr>
+                <td width="120px" rowspan="3">
+                    <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 120px; height: 60px;">
+                </td>
+                <td width="100%">
+                    <div class="col-12 header title" style="float: center;">
+                        HOSPITAL GENERAL DE JAÉN
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td width="90%">
+                    <div class="header sub-title">
+                        Laboratorio Clinico
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td width="90%">
+                    <div class="header sub-title">
+                        Orden N° {{ $orden->IdOrdenLaboratorio }}
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <div class="paciente">
+            <div class="row">
+                <div class="col-6" style="float: left;">
+                    Paciente: {{ $orden->ApellidosNombres }}
+                </div>
+                <div class="col-3" style="float: left;">
+                    @if ($orden->IdPaciente != 0)
+                        Edad: {{ $orden->Edad }}
+                    @endif
+                </div>
+                <div class="col-3" style="float: left;">
+                    Sexo: {{ $orden->Sexo }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6" style="float: left;">
+                    Fecha de registro: {{ date('d-m-Y h:i A', strtotime($orden->FechaCreacion)) }}
+                </div>
+                <div class="col-6" style="float: left;">
+                    Servicio: {{ $orden->DescripcionServicio }}
+                </div>
+            </div>
+        </div>
+    </header>
+    <footer>
+        <div class="detalles-border-less">
+            <div class="row">
+                <div class="col-6" style="float: left;">
+                    @if ($user != null)
+                    Registrado por:
+                        {{ $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno }}
+                    @endif
+                </div>
+                <div class="col-6" style="float: left;">
+                    @if ($user != null)
+                        Fecha y hora de registro: {{ date('d-m-Y h:i A', strtotime($user->FechaCreacion)) }}
+                    @endif
+                </div>
+            </div>
+            <div class="info_footer">
+                Página <span class="pagenum"></span>
+            </div>
+        </div>
+    </footer>
+    <div id="watermark"><img src="{{ public_path('img/hosp-svg.jpg') }}" height="100%" width="100%"></div>
+    <div class="container">
+        @php
+            $num = 0;
+            $area = null;
+        @endphp
+        @foreach ($items as $key => $examenes)
+            @foreach ($examenes as $examen)
+                @php
+                    if ($area === $key) {
+                        $num++;
+                    } else {
+                        $num = 0;
+                    }
+                    if ($area === null) {
+                        $area = $key;
+                    } elseif ($area != $key) {
+                        $area = $key;
+                    }
+                @endphp
+                <table class="col-12 examen pb-2 with-border table-breaker">
+                    <thead class="with-border">
+                        @if ($num === 0)
+                            <tr style="border: none!important;">
+                                <th colspan="4">
+                                    <div class="title-2">{{ $key }}</div>
+                                </th>
+                            </tr>
+                        @endif
+                        @if ($examen->child)
+                        <tr class="with-border">
+                            <th colspan="4" class="with-border">
+                                <div class="title">{{ $examen->Descripcion }}</div>
+                            </th>
+                        </tr>
+                        @else
+                        <tr class="with-border">
+                            <th colspan="4" class="with-border">
+                                <div class="title-3">{{ $examen->Descripcion }}</div>
+                            </th>
+                        </tr>
+                        @endif
+                        @if ($examen->HoraTomaPrueba != null && $examen->FechaTomaPrueba != null && $examen->child)
+                            <tr class="with-border">
+                                <th colspan="4" class="with-border">
+                                    <div>Fecha y hora de toma de prueba:
+                                        {{ $examen->FechaTomaPrueba . '  ' . date('h:i A', strtotime($examen->HoraTomaPrueba)) }}
+                                    </div>
+                                </th>
+                            </tr>
+                        @endif
+                        @if ($examen->TipoMuestra && $examen->child)
+                            <tr class="with-border">
+                                <th colspan="4" class="with-border">
+                                    <div>Tipo de muestra:
+                                        {{ $examen->TipoMuestra }}
+                                    </div>
+                                </th>
+                            </tr>
+                        @endif
+                        @if ($examen->child)
+                            <tr class="with-border">
+                                <th class="with-border" width="25%">Descripción</th>
+                                <th class="with-border">Resultado</th>
+                                <th class="with-border">Medida</th>
+                                <th class="with-border">Valor Ref.</th>
+                            </tr>
+                        @endif
+                    </thead>
+                    @if ($examen->child)
+                        <tbody class="with-border">
+                            @foreach ($examen->pruebas as $prueba)
+                                <tr class="{{ $prueba->validarResultado() }} with-border">
+                                    <td class="with-border">{{ $prueba->Descripcion }}</td>
+                                    <td class="with-border">{{ $prueba->Resultado }}</td>
+                                    <td class="with-border">{{ $prueba->Medida }}</td>
+                                    <td class="with-border">{{ $prueba->valorReferencialFormateado() }}</td>
+                                </tr>
+                            @endforeach
+                            @if ($examen->child)
+                                <tr class="with-border">
+                                    <td class="with-border">
+                                        Comentarios:
+                                    </td>
+                                    <td colspan="3" class="with-border wrap">
+                                        {{ $examen->Comentarios }}
+                                    </td>
+                                </tr>
+                            @endif
+                            @if ($examen->empleadoValido != null)
+                                <tr class="with-border">
+                                    <th colspan="2" class="with-border">
+                                        <div>
+                                            {{ 'VALIDADO POR: ' . $examen->empleadoValido->ApellidoPaterno . ' ' . $examen->empleadoValido->ApellidoMaterno . ' ' . $examen->empleadoValido->Nombres }}
+                                        </div>
+                                    </th>
+                                    <th colspan="2" class="with-border">
+                                        @if ($examen->HoraValidacion != null)
+                                            <div>
+                                                {{ 'Fecha y hora de validación: ' . $examen->FechaValidacion . ' ' . date('h:i A', strtotime($examen->HoraValidacion)) }}
+                                            </div>
+                                        @endif
+                                    </th>
+                                </tr>
+                            @endif
+                        </tbody>
+                    @else
+                    @php
+                        $subExamenes = $examen->subexamenes->reverse();
+                    @endphp
+                        @foreach ($subExamenes as $subexamen)
+                        <table class="col-12 examen pb-2 with-border table-unbreaker">
+                            <thead class="with-border">
+                                <tr class="with-border">
+                                    <th colspan="4" class="with-border">
+                                        <div class="title">{{ $subexamen->Descripcion }}</div>
+                                    </th>
+                                </tr>
+                                @if ($subexamen->HoraTomaPrueba != null && $subexamen->FechaTomaPrueba != null && $subexamen->child)
+                                    <tr class="with-border">
+                                        <th colspan="4" class="with-border">
+                                            <div>Fecha y hora de toma de prueba:
+                                                {{ $subexamen->FechaTomaPrueba . '  ' . date('h:i A', strtotime($subexamen->HoraTomaPrueba)) }}
+                                            </div>
+                                        </th>
+                                    </tr>
+                                @endif
+                                @if ($subexamen->TipoMuestra && $subexamen->child)
+                                    <tr class="with-border">
+                                        <th colspan="4" class="with-border">
+                                            <div>Tipo de muestra:
+                                                {{ $subexamen->TipoMuestra }}
+                                            </div>
+                                        </th>
+                                    </tr>
+                                @endif
+                                @if ($subexamen->child)
+                                    <tr class="with-border">
+                                        <th class="with-border" width="25%">Descripción</th>
+                                        <th class="with-border">Resultado</th>
+                                        <th class="with-border">Medida</th>
+                                        <th class="with-border">Valor Ref.</th>
+                                    </tr>
+                                @endif
+                            </thead>
+                            <tbody class="with-border">
+                                @foreach ($subexamen->pruebas as $prueba)
+                                    <tr class="{{ $prueba->validarResultado() }} with-border">
+                                        <td class="with-border">{{ $prueba->Descripcion }}</td>
+                                        <td class="with-border">{{ $prueba->Resultado }}</td>
+                                        <td class="with-border">{{ $prueba->Medida }}</td>
+                                        <td class="with-border">{{ $prueba->valorReferencialFormateado() }}</td>
+                                    </tr>
+                                @endforeach
+                                @if ($subexamen->child)
+                                    <tr class="with-border">
+                                        <td class="with-border">
+                                            Comentarios:
+                                        </td>
+                                        <td colspan="3" class="with-border wrap">
+                                            {{ $subexamen->Comentarios }}
+                                        </td>
+                                    </tr>
+                                @endif
+                                @if ($subexamen->empleadoValido != null)
+                                    <tr class="with-border">
+                                        <th colspan="2" class="with-border">
+                                            <div>
+                                                {{ 'VALIDADO POR: ' . $subexamen->empleadoValido->ApellidoPaterno . ' ' . $subexamen->empleadoValido->ApellidoMaterno . ' ' . $subexamen->empleadoValido->Nombres }}
+                                            </div>
+                                        </th>
+                                        <th colspan="2" class="with-border">
+                                            @if ($subexamen->HoraValidacion != null)
+                                                <div>
+                                                    {{ 'Fecha y hora de validación: ' . $subexamen->FechaValidacion . ' ' . date('h:i A', strtotime($subexamen->HoraValidacion)) }}
+                                                </div>
+                                            @endif
+                                        </th>
+                                    </tr>
+                                @endif
+                            </tbody>
+                        </table>
+                        @endforeach
+                    @endif
+                </table>
+            @endforeach
+        @endforeach
+
+    </div>
+
+</body>
+
+</html>

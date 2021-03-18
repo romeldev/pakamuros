@@ -314,9 +314,22 @@ class OrdenLaboratorioController extends Controller
      */
     public function visualizarResultadosPDF(OrdenLaboratorio $orden)
     {
-        $orden->load('examenes.pruebas');
+        //$orden->load('examenes.pruebas');
+        $idOrden = $orden->IdOrdenLaboratorio;
+        $key = 'OL.ExamenesPorIdOL.' . $idOrden;
+        $items =   Cache::remember($key, 180, function () use ($idOrden) {
+            $sinAgrupar = Examen::where([['IdOrdenLaboratorio', $idOrden],['examen_id','=', null]])
+                ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+                    $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+                }])
+                ->withCount('pruebas')
+                //->orderBy('pruebas_count', 'desc')
+                ->get();
+            $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
+            return $agrupados;
+        });
         $user = OrdenLaboratorio::completadoPor($orden->IdOrdenLaboratorio);
-        $pdf = PDF::loadView('pdf.laboratorio.visualizarResultado', compact('orden', 'user'));
+        $pdf = PDF::loadView('pdf.laboratorio.visualizarResultado', compact('orden', 'user','items'));
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
         if ($user == NULL) {
             return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');

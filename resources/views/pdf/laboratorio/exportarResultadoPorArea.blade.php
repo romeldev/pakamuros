@@ -117,6 +117,12 @@
         text-align: center;
         background-color: #d0d0d0;
     }
+    div.title-3 {
+        font-weight: bold;
+        font-size: 25px;
+        text-align: center;
+        background-color: #EEEEEE;
+    }
 
     div.sub-title {
         font-weight: bold;
@@ -327,11 +333,19 @@
                                 </th>
                             </tr>
                         @endif
+                        @if ($examen->child)
                         <tr class="with-border">
                             <th colspan="4" class="with-border">
                                 <div class="title">{{ $examen->Descripcion }}</div>
                             </th>
                         </tr>
+                        @else
+                        <tr class="with-border">
+                            <th colspan="4" class="with-border">
+                                <div class="title-3">{{ $examen->Descripcion }}</div>
+                            </th>
+                        </tr>
+                        @endif
                         @if ($examen->HoraTomaPrueba != null && $examen->FechaTomaPrueba != null && $examen->child)
                             <tr class="with-border">
                                 <th colspan="4" class="with-border">
@@ -397,7 +411,10 @@
                             @endif
                         </tbody>
                     @else
-                        @foreach ($examen->subexamenes as $subexamen)
+                    @php
+                        $subExamenes = $examen->subexamenes->reverse();
+                    @endphp
+                        @foreach ($subExamenes as $subexamen)
                         <table class="col-12 examen pb-2 with-border table-unbreaker">
                             <thead class="with-border">
                                 <tr class="with-border">
