@@ -256,7 +256,7 @@
             </div>
             <div v-if="!examen.child">
               <v-card class="mb-4 ml-2" elevation="0" outlined width="100vw">
-                <v-card-title>{{ examen.Descripcion }} </v-card-title>
+                <v-card-title class="justify-center">{{ examen.Descripcion }} </v-card-title>
                 <v-card-text>
                   <exams-component
                     :examenes.sync="examen.subexamenes"
