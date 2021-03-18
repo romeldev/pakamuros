@@ -100,32 +100,20 @@ class OrdenLaboratorioController extends Controller
             DB::beginTransaction();
             foreach ($request->examenes as $key => $area) {
                 foreach ($area as $key => $value) {
-                    $examen = Examen::find($value['IdExamen']);
-                    $examen->Comentarios = $value['Comentarios'];
-                    $examen->FechaTomaPrueba = $value['FechaTomaPrueba'];
-                    $examen->HoraTomaPrueba =  $value['HoraTomaPrueba'];
-                    $examen->TipoMuestra = $value['TipoMuestra'];
-                    $examen->save();
-                    $pruebas = $value['pruebas'];
-                    foreach ($pruebas as $key => $prueba) {
-                        $resultado = $prueba['Resultado'];
-                        if (strlen($resultado) === 0) {
-                            $resultado = NULL;
+                    if ($value['child']) {
+                        $examen = Examen::find($value['IdExamen']);
+                        $this->saveExamen($value, $examen, $request->IdEmpleado);
+                        if ($examen->IdEmpleadoValido === NULL) {
+                            $estado = 'Procesando';
                         }
-                        $temp_prueba = Prueba::find($prueba['IdPrueba']);
-                        if ($resultado !== NULL) {
-                            if ($temp_prueba->Resultado === NULL) {
-                                Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba'], $resultado);
-                            } else if ($temp_prueba->Resultado != $resultado) {
-                                Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba'], $resultado);
+                    } else {
+                        foreach ($value['subexamenes'] as $key => $subexamen) {
+                            $examen = Examen::find($subexamen['IdExamen']);
+                            $this->saveExamen($subexamen, $examen, $request->IdEmpleado);
+                            if ($examen->IdEmpleadoValido === NULL) {
+                                $estado = 'Procesando';
                             }
-                            $temp_prueba->Resultado = $resultado;
-                            $temp_prueba->Metodo = $prueba['Metodo'];
-                            $temp_prueba->save();
                         }
-                    }
-                    if ($examen->IdEmpleadoValido === NULL) {
-                        $estado = 'Procesando';
                     }
                 }
             }
@@ -150,42 +138,19 @@ class OrdenLaboratorioController extends Controller
      */
     public function completarExamen(Request $request)
     {
-        $estado = 'Completado';
+        $value = $request->examen;
+        $examen = Examen::find($value['IdExamen']);
+        $idOrdenLaboratorio = $value['IdOrdenLaboratorio'];
         try {
             DB::beginTransaction();
-            $value = $request->examen;
-            $examen = Examen::find($value['IdExamen']);
-            $examen->Comentarios = $value['Comentarios'];
-            $examen->FechaTomaPrueba = $value['FechaTomaPrueba'];
-            $examen->HoraTomaPrueba = $value['HoraTomaPrueba'];
-            $examen->TipoMuestra = $value['TipoMuestra'];
-            $examen->save();
-            $pruebas = $value['pruebas'];
-            foreach ($pruebas as $key => $prueba) {
-                $resultado = $prueba['Resultado'];
-                if (strlen($resultado) === 0) {
-                    $resultado = NULL;
-                }
-                $temp_prueba = Prueba::find($prueba['IdPrueba']);
-                if ($resultado !== NULL) {
-                    if ($temp_prueba->Resultado === NULL) {
-                        Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba'], $resultado);
-                    } else if ($temp_prueba->Resultado != $resultado) {
-                        Auditoria::Registrar($request->IdEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba'], $resultado);
-                    }
-                    $temp_prueba->Resultado = $resultado;
-                    $temp_prueba->Metodo = $prueba['Metodo'];
-                    $temp_prueba->save();
-                }
-            }
+            $this->saveExamen($value, $examen, $request->IdEmpleado);
             DB::commit();
-            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $examen->IdOrdenLaboratorio);
         } catch (\Throwable $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
-        Cache::forget('OL.ExamenesPorIdOL.' . $examen->IdOrdenLaboratorio);
-        event(new OrdenEvent((int)$examen->IdOrdenLaboratorio, "Resultado", $request->IdEmpleado));
+        Cache::forget('OL.ExamenesPorIdOL.' . $idOrdenLaboratorio);
+        event(new OrdenEvent((int)$idOrdenLaboratorio, "Resultado", $request->IdEmpleado));
         return ['status' => 200, 'message' => 'Registro actualizado'];
     }
 
@@ -214,7 +179,7 @@ class OrdenLaboratorioController extends Controller
         $idOrden = $orden->IdOrdenLaboratorio;
         $key = 'OL.ExamenesPorIdOL.' . $idOrden;
         $items =   Cache::remember($key, 180, function () use ($idOrden) {
-            $sinAgrupar = Examen::where([['IdOrdenLaboratorio', $idOrden],['examen_id','=', null]])
+            $sinAgrupar = Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null]])
                 ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
                     $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
                 }])
@@ -318,7 +283,7 @@ class OrdenLaboratorioController extends Controller
         $idOrden = $orden->IdOrdenLaboratorio;
         $key = 'OL.ExamenesPorIdOL.' . $idOrden;
         $items =   Cache::remember($key, 180, function () use ($idOrden) {
-            $sinAgrupar = Examen::where([['IdOrdenLaboratorio', $idOrden],['examen_id','=', null]])
+            $sinAgrupar = Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null]])
                 ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
                     $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
                 }])
@@ -329,7 +294,7 @@ class OrdenLaboratorioController extends Controller
             return $agrupados;
         });
         $user = OrdenLaboratorio::completadoPor($orden->IdOrdenLaboratorio);
-        $pdf = PDF::loadView('pdf.laboratorio.visualizarResultado', compact('orden', 'user','items'));
+        $pdf = PDF::loadView('pdf.laboratorio.visualizarResultado', compact('orden', 'user', 'items'));
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
         if ($user == NULL) {
             return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
@@ -611,5 +576,32 @@ class OrdenLaboratorioController extends Controller
         //Deshabilito la inserción de primary key
         DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
         Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen);
+    }
+    private function saveExamen($value, Examen $examen, $idEmpleado)
+    {
+        $examen->Comentarios = $value['Comentarios'];
+        $examen->FechaTomaPrueba = $value['FechaTomaPrueba'];
+        $examen->HoraTomaPrueba = $value['HoraTomaPrueba'];
+        $examen->TipoMuestra = $value['TipoMuestra'];
+        $examen->save();
+        $pruebas = $value['pruebas'];
+        foreach ($pruebas as $key => $prueba) {
+            $resultado = $prueba['Resultado'];
+            if (strlen($resultado) === 0) {
+                $resultado = NULL;
+            }
+            $temp_prueba = Prueba::find($prueba['IdPrueba']);
+            if ($resultado !== NULL) {
+                if ($temp_prueba->Resultado === NULL) {
+                    Auditoria::Registrar($idEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba'], $resultado);
+                } else if ($temp_prueba->Resultado != $resultado) {
+                    Auditoria::Registrar($idEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba'], $resultado);
+                }
+                $temp_prueba->Resultado = $resultado;
+                $temp_prueba->Metodo = $prueba['Metodo'];
+                $temp_prueba->save();
+            }
+        }
+        Auditoria::Registrar($idEmpleado, 'OrdenesLaboratorio', 'Resultado', $examen->IdOrdenLaboratorio);
     }
 }
