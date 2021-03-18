@@ -392,6 +392,7 @@
                         :items="procedencias"
                         item-value="IdDepartamento"
                         item-text="Nombre"
+                        clearable
                         return-object
                         tabIndex="-3"
                         class="px-0 py-0"
@@ -691,6 +692,11 @@ export default {
       if (val.length != 0) {
         this.dialogoBusquedaAtenc = true;
         this.buscarOrdenesPrevias(this.automaticSearchOrdenPrevias);
+      }
+    },
+    procedencia(val) {
+      if (val === null) {
+        this.getServicios();
       }
     },
     atencion(val) {
@@ -1020,29 +1026,31 @@ export default {
         });
     },
     buscarServicoPorIdProcedencia() {
-      let idDepartamento = this.procedencia.IdDepartamento;
-      axios
-        .post(`/api/servicios/listar-por-procedencia-select`, {
-          IdDepartamento: idDepartamento,
-        })
-        .then(({ data }) => {
-          if (data.message == "OK") {
-            this.servicios = data.servicios;
-          } else {
-            this.swalMessage(data.message);
-          }
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
+      if (this.procedencia) {
+        let idDepartamento = this.procedencia.IdDepartamento;
+        axios
+          .post(`/api/servicios/listar-por-procedencia-select`, {
+            IdDepartamento: idDepartamento,
+          })
+          .then(({ data }) => {
+            if (data.message == "OK") {
+              this.servicios = data.servicios;
+            } else {
+              this.swalMessage(data.message);
             }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        });
+          })
+          .catch((error) => {
+            if (error.response) {
+              if (error.response.status === 401) {
+              }
+            } else if (error.request) {
+              // console.log(error.request);
+            } else {
+              // console.log("Error", error.message);
+            }
+            // console.log(error.config);
+          });
+      }
     },
     buscarProcedenciasporIdServicio() {
       let IdServicio = this.servicio.IdServicio;
