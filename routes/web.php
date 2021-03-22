@@ -3,6 +3,7 @@
 use App\Events\Laboratorio\OrdenEvent;
 use App\Events\Laboratorio\NewOrdenEvent;
 use App\Models\OrdenLaboratorio;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -68,7 +69,12 @@ Route::group(['prefix' => 'comprobantes', 'namespace' => 'Facturacion'], functio
 });
 
 Route::get('items/{idEmpleado}','Laboratorio\AutorizacionController@permisos');
-Route::get('plantillas/prueba','Laboratorio\ExamenPlantillaController@index');
+Route::get('reportes/reportes',function(){
+    $user = Auth::User();
+    $reporte = $user->ReportPermissions()->get();
+    $roles = $user->roles;
+    dd($roles->toArray(),$reporte->toArray());
+});
 /*
 Route::get('/test', function ()
 {

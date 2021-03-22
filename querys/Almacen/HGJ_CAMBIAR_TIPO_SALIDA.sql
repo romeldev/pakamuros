@@ -32,7 +32,7 @@ BEGIN TRANSACTION [Tran1]
       update farmSaldoMensual set IdTipoSalidaBienInsumo=@TIPOSALIDA  where idProducto=@IDPRODUCTO and  idAlmacen=@IDALMACEN;
 
   IF (SELECT COUNT(*) FROM FarmSaldoMensualDetallado where idProducto=@IDPRODUCTO and  idAlmacen=@IDALMACEN) = 0
-      RAISERROR('EL PRODUCTO NO EXISTE EN farmSaldoMensual.', 11, 1);
+      RAISERROR('EL PRODUCTO NO EXISTE EN FarmSaldoMensualDetallado.', 11, 1);
   ELSE
       update FarmSaldoMensualDetallado set IdTipoSalidaBienInsumo=@TIPOSALIDA  where idProducto=@IDPRODUCTO and  idAlmacen=@IDALMACEN;
 

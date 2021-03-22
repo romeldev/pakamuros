@@ -68,17 +68,19 @@ class User extends Authenticatable
         };
     }
 
-    public function medico(){
-        return $this->hasOne('App\Models\Medico','IdEmpleado','IdEmpleado');
+    public function medico()
+    {
+        return $this->hasOne('App\Models\Medico', 'IdEmpleado', 'IdEmpleado');
     }
 
-    public function datos(){
+    public function datos()
+    {
         return [
-        'IdEmpleado' => $this->IdEmpleado,
-        'Usuario' => $this->Usuario,
-        'ApellidoPaterno' => $this->ApellidoPaterno,
-        'Nombres' => $this->Nombres,
-    ];
+            'IdEmpleado' => $this->IdEmpleado,
+            'Usuario' => $this->Usuario,
+            'ApellidoPaterno' => $this->ApellidoPaterno,
+            'Nombres' => $this->Nombres,
+        ];
     }
 
     /**
@@ -100,31 +102,43 @@ class User extends Authenticatable
     public function scopeBarItems($query)
     {
         return $query->selectRaw('RolesItems.*,ListBarGrupos.Texto as TextGrupo,ListBarGrupos.Clave as ClaveGrupo,ListBarItems.Texto as TextoItem, ListBarItems.Clave as ClaveItem')
-                     ->join('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
-                     ->join('RolesItems', 'UsuariosRoles.IdRol', '=', 'RolesItems.IdRol')
-                     ->join('ListBarItems', 'RolesItems.IdListItem', '=', 'ListBarItems.IdListItem')
-                     ->join('ListBarGrupos', 'ListBarItems.IdListGrupo', '=', 'ListBarGrupos.IdListGrupo')
-                     ->orderBy('ListBarGrupos.Clave')
-                     ->where('Empleados.IdEmpleado' , '=', $this->IdEmpleado);
+            ->join('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
+            ->join('RolesItems', 'UsuariosRoles.IdRol', '=', 'RolesItems.IdRol')
+            ->join('ListBarItems', 'RolesItems.IdListItem', '=', 'ListBarItems.IdListItem')
+            ->join('ListBarGrupos', 'ListBarItems.IdListGrupo', '=', 'ListBarGrupos.IdListGrupo')
+            ->orderBy('ListBarGrupos.Clave')
+            ->where('Empleados.IdEmpleado', '=', $this->IdEmpleado);
     }
     public function scopeBarGroups($query)
     {
         return $query->selectRaw('ListBarGrupos.IdListGrupo,ListBarGrupos.Texto,ListBarGrupos.Clave')
-                     ->join('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
-                     ->join('RolesItems', 'UsuariosRoles.IdRol', '=', 'RolesItems.IdRol')
-                     ->join('ListBarItems', 'RolesItems.IdListItem', '=', 'ListBarItems.IdListItem')
-                     ->join('ListBarGrupos', 'ListBarItems.IdListGrupo', '=', 'ListBarGrupos.IdListGrupo')
-                     ->groupByRaw('ListBarGrupos.IdListGrupo,ListBarGrupos.Texto,ListBarGrupos.Clave')
-                     ->where('Empleados.IdEmpleado' , '=', $this->IdEmpleado);
+            ->join('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
+            ->join('RolesItems', 'UsuariosRoles.IdRol', '=', 'RolesItems.IdRol')
+            ->join('ListBarItems', 'RolesItems.IdListItem', '=', 'ListBarItems.IdListItem')
+            ->join('ListBarGrupos', 'ListBarItems.IdListGrupo', '=', 'ListBarGrupos.IdListGrupo')
+            ->groupByRaw('ListBarGrupos.IdListGrupo,ListBarGrupos.Texto,ListBarGrupos.Clave')
+            ->where('Empleados.IdEmpleado', '=', $this->IdEmpleado);
     }
     public function scopeSpecialPermissions($query)
     {
         return $query->selectRaw('Permisos.*')
-                     ->join('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
-                     ->join('RolesPermisos', 'UsuariosRoles.IdRol', '=', 'RolesPermisos.IdRol')
-                     ->join('Permisos', 'RolesPermisos.IdPermiso', '=', 'Permisos.IdPermiso')
-                     ->orderBy('Permisos.Modulo')
-                     ->where('Empleados.IdEmpleado' , '=', $this->IdEmpleado);
+            ->join('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
+            ->join('RolesPermisos', 'UsuariosRoles.IdRol', '=', 'RolesPermisos.IdRol')
+            ->join('Permisos', 'RolesPermisos.IdPermiso', '=', 'Permisos.IdPermiso')
+            ->orderBy('Permisos.Modulo')
+            ->where('Empleados.IdEmpleado', '=', $this->IdEmpleado);
+    }
+    public function scopeReportPermissions($query)
+    {
+        return $query->selectRaw('RolesReportes.idRol, RolesReportes.IdReporte, ListBarReporte.Reporte, ListBarReporte.MODULO,
+        ListBarReporte.id_MenuReporte, RolesReportes.tieneAcceso')
+            ->join('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
+            ->join('RolesReportes', 'UsuariosRoles.IdRol', '=', 'RolesReportes.IdRol')
+            ->join('ListBarReporte', 'RolesReportes.IdReporte', '=', 'ListBarReporte.IdReporte')
+            ->groupByRaw('RolesReportes.idRol, RolesReportes.IdReporte, ListBarReporte.Reporte, ListBarReporte.MODULO,
+            ListBarReporte.id_MenuReporte, RolesReportes.tieneAcceso')
+            ->orderBy('RolesReportes.IdReporte')
+            ->where([['Empleados.IdEmpleado', '=', $this->IdEmpleado], ['RolesReportes.TieneAcceso', '1']]);
     }
 }
 
