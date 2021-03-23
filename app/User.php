@@ -130,12 +130,12 @@ class User extends Authenticatable
     }
     public function scopeReportPermissions($query)
     {
-        return $query->selectRaw('RolesReportes.idRol, RolesReportes.IdReporte, ListBarReporte.Reporte, ListBarReporte.MODULO,
+        return $query->selectRaw('RolesReportes.IdReporte, ListBarReporte.Reporte, ListBarReporte.MODULO,
         ListBarReporte.id_MenuReporte, RolesReportes.tieneAcceso')
             ->join('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
             ->join('RolesReportes', 'UsuariosRoles.IdRol', '=', 'RolesReportes.IdRol')
             ->join('ListBarReporte', 'RolesReportes.IdReporte', '=', 'ListBarReporte.IdReporte')
-            ->groupByRaw('RolesReportes.idRol, RolesReportes.IdReporte, ListBarReporte.Reporte, ListBarReporte.MODULO,
+            ->groupByRaw('RolesReportes.IdReporte, ListBarReporte.Reporte, ListBarReporte.MODULO,
             ListBarReporte.id_MenuReporte, RolesReportes.tieneAcceso')
             ->orderBy('RolesReportes.IdReporte')
             ->where([['Empleados.IdEmpleado', '=', $this->IdEmpleado], ['RolesReportes.TieneAcceso', '1']]);
