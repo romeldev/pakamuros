@@ -72,11 +72,11 @@ export default {
       {
         icon: "mdi-file-pdf",
         clave: "ARCHIVO CLINICO",
-        title: "Reportes",
+        title: "Reportes ARCH.CLIN.",
         items: [
           {
             icon: "mdi-file-pdf",
-            title: "Reporte caja diario",
+            title: "H.C. Solicitadas",
             to: { name: "report-hc-solicitudes" },
             clave: "ID_HCSOLICPORSERV",
           },
