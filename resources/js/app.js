@@ -16,6 +16,9 @@ import router from './routes';
 //support Laravel permission to vuejs
 import LaravelPermissionToVueJS from './plugins/laravel-permission-to-vuejs'
 Vue.use(LaravelPermissionToVueJS)
+//support ordenes prototype
+import OrdenesPrototype from './plugins/ordenes-prototype'
+Vue.use(OrdenesPrototype)
 
 store.commit('SET_ENV_VUE', process.env.NODE_ENV);
 

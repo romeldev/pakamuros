@@ -12,7 +12,7 @@ import { lab } from './lab';
 import { notification } from './notification';
 import { log } from './log';
 const dataState = new createPersistedState({
-    paths: ['auth.user','auth.cargos','auth.items','auth.groups','lab.paciente','lab.pruebaOrden','config.env','log.logs'],
+    paths: ['auth.user','auth.cargos','auth.items','auth.groups','auth.reportPermissions','lab.paciente','lab.pruebaOrden','config.env','log.logs'],
     storage: {
         getItem: (key) => ls.get(key),
         setItem: (key, value) => ls.set(key, value),

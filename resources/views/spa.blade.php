@@ -33,6 +33,7 @@
         :groups="{{json_encode($user->BarGroups()->pluck('Clave')->toArray())}}"
         :cargos="{{json_encode($user->cargos->pluck('Cargo')->toArray())}}"
         :specials="{{json_encode($user->SpecialPermissions()->get())}}"
+        :reportes="{{json_encode($user->ReportPermissions()->get())}}"
         :env="{{json_encode(config("app.env"))}}"
         />
     </div>

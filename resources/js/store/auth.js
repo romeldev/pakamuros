@@ -7,6 +7,7 @@ export const auth = {
         cargos: null,
         groups: null,
         specialPermissions: null,
+        reportPermissions: null,
     },
     getters: {
         GET_USER: (state) => {
@@ -27,6 +28,9 @@ export const auth = {
         },
         GET_SPECIAL_PERMISSIONS: (state) => {
             return JSON.parse(state.specialPermissions);
+        },
+        GET_REPORT_PERMISSIONS: (state) => {
+            return JSON.parse(state.reportPermissions);
         },
     },
     actions: {
@@ -72,6 +76,9 @@ export const auth = {
         },
         SET_SPECIAL_PERMISSIONS(state, value) {
             state.specialPermissions = JSON.stringify(value);
+        },
+        SET_REPORT_PERMISSIONS(state, value) {
+            state.reportPermissions = JSON.stringify(value);
         },
     }
 }

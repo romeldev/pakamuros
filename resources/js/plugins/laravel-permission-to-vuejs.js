@@ -88,21 +88,31 @@ export default {
             for (var i = 0; i < ObPermissions.length; i++) {
                 if (ObPermissions[i].ClaveItem === clave && ObPermissions[i][accion]) {
                     _return = true;
+                    break;
                 }
             }
             return _return;
         }
-        Vue.prototype.verificarResultadosExamen = function (examen) {
+        Vue.prototype.canReportItem = function (value) {
+            const report_permissions = store.getters.GET_REPORT_PERMISSIONS;
             var _return = false;
-            let _pruebas = examen.pruebas;
-            _pruebas.forEach(element => {
-                if (element.Resultado == "") {
-                    element.Resultado = null;
-                }
-                if (element.Resultado != null) {
+            for (var i = 0; i < report_permissions.length; i++) {
+                if (report_permissions[i].IdMenuReporte === value) {
                     _return = true;
+                    break;
                 }
-            });
+            }
+            return _return;
+        }
+        Vue.prototype.canReportGroup = function (value) {
+            const report_permissions = store.getters.GET_REPORT_PERMISSIONS;
+            var _return = false;
+            for (var i = 0; i < report_permissions.length; i++) {
+                if (report_permissions[i].MODULO === value) {
+                    _return = true;
+                    break;
+                }
+            }
             return _return;
         }
     }

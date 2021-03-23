@@ -1,6 +1,45 @@
 <template>
   <v-navigation-drawer v-model="drawerRight" :right="rightD" temporary fixed>
     <v-list>
+      <v-list-group
+        v-for="(grupo, i) in grupos"
+        :key="i"
+        :value="false"
+        :prepend-icon="grupo.icon"
+        v-if="canReportGroup(grupo.clave)"
+        :no-action="noAction"
+      >
+        <template v-slot:activator>
+          <v-list-item-content>
+            <v-list-item-title>
+              <div class="text-wrap" style="width: 6rem">
+                {{ grupo.title }}
+              </div>
+            </v-list-item-title>
+          </v-list-item-content>
+        </template>
+
+        <v-list-item
+          v-for="(item, j) in grupo.items"
+          :key="j"
+          :to="item.to"
+          router
+          exact
+          v-if="canReportItem(item.clave)"
+          class="ml-3"
+        >
+          <v-list-item-action>
+            <v-icon>{{ item.icon }}</v-icon>
+          </v-list-item-action>
+          <v-list-item-content>
+            <v-list-item-title>
+              <div class="text-wrap" style="width: 6rem">
+                {{ item.title }}
+              </div>
+            </v-list-item-title>
+          </v-list-item-content>
+        </v-list-item>
+      </v-list-group>
       <v-list-item-group>
         <v-list-item @click.native="rightD = !rightD">
           <v-list-item-action>
@@ -21,70 +60,25 @@
           <v-list-item-title>Cerrar sesión</v-list-item-title>
         </v-list-item>
       </v-list-item-group>
-      <v-list-group
-        v-for="(grupo, i) in grupos"
-        :key="i"
-        :value="false"
-        :prepend-icon="grupo.icon"
-        :no-action="noAction"
-        v-if="barGroup(grupo.clave)"
-      >
-        <template v-slot:activator>
-          <v-list-item-content>
-            <v-list-item-title>
-              <div class="text-wrap" style="width: 6rem">
-                {{ grupo.title }}
-              </div>
-            </v-list-item-title>
-          </v-list-item-content>
-        </template>
-
-        <v-list-item
-          v-for="(item, j) in grupo.items"
-          :key="j"
-          :to="item.to"
-          router
-          exact
-          v-if="barItem(item.clave)"
-          class="ml-3"
-        >
-          <v-list-item-action>
-            <v-icon>{{ item.icon }}</v-icon>
-          </v-list-item-action>
-          <v-list-item-content>
-            <v-list-item-title>
-              <div class="text-wrap" style="width: 6rem">
-                {{ item.title }}
-              </div>
-            </v-list-item-title>
-          </v-list-item-content>
-        </v-list-item>
-      </v-list-group>
     </v-list>
   </v-navigation-drawer>
 </template>
 
 <script>
 export default {
-  props: ["rightDrawer", "right", "showDialog","noAction"],
+  props: ["rightDrawer", "right", "showDialog", "noAction"],
   data: () => ({
-      grupos: [
+    grupos: [
       {
         icon: "mdi-file-pdf",
-        clave: "CA",
+        clave: "ARCHIVO CLINICO",
         title: "Reportes",
         items: [
           {
-            icon: "mdi-cash",
-            title: "Nota de crédito",
-            to: { name: "caja-notacredito" },
-            clave: "NotaCredito",
-          },
-          {
             icon: "mdi-file-pdf",
             title: "Reporte caja diario",
-            to: { name: "caja-reporte" },
-            clave: "GestionCaja",
+            to: { name: "report-hc-solicitudes" },
+            clave: "ID_HCSOLICPORSERV",
           },
         ],
       },

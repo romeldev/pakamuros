@@ -69,11 +69,10 @@ Route::group(['prefix' => 'comprobantes', 'namespace' => 'Facturacion'], functio
 });
 
 Route::get('items/{idEmpleado}','Laboratorio\AutorizacionController@permisos');
-Route::get('reportes/reportes',function(){
-    $user = Auth::User();
-    $reporte = $user->ReportPermissions()->get();
-    $roles = $user->roles;
-    dd($roles->toArray(),$reporte->toArray());
+
+//Laboratorio
+Route::group(['prefix' => 'reports','namespace' => 'Report'], function () {
+    Route::get('hc/solicitadas', 'ArchivoClinicoController@searchReport')->middleware('auth');
 });
 /*
 Route::get('/test', function ()

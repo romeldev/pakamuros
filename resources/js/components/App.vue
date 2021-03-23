@@ -7,7 +7,7 @@
 <script>
 export default {
   name: "App",
-  props: ['user','items','groups','cargos','specials','env'],
+  props: ['user','items','groups','cargos','specials','reportes','env'],
   data: () => ({
     //
   }),
@@ -17,6 +17,7 @@ export default {
     this.$store.commit('SET_ITEMS',this.items);
     this.$store.commit('SET_GROUPS',this.groups);
     this.$store.commit('SET_SPECIAL_PERMISSIONS',this.specials);
+    this.$store.commit('SET_REPORT_PERMISSIONS',this.reportes);
     this.$store.commit('SET_ENV_LARAVEL',this.env);
     this.$store.dispatch("DISPATCH_LOGS");
   }
