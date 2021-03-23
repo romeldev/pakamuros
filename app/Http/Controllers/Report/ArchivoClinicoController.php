@@ -17,7 +17,7 @@ class ArchivoClinicoController extends Controller
         $tiempoMayor = $request->tiempoMayor;
         $condition = "(CAST(c.Fecha as date) BETWEEN '$fechaMenor' AND '$fechaMayor')";
         if ($tiempoMenor != 'null' & $tiempoMayor!= 'null') {
-            $condition = $condition."AND (c.HoraInicio BETWEEN '$tiempoMenor' AND '$tiempoMayor')";
+            $condition = $condition." AND (c.HoraInicio BETWEEN '$tiempoMenor' AND '$tiempoMayor')";
         }
         $historias = DB::connection('sqlsrv_sigh')->table("Citas as c")
             ->join("Pacientes as p", "p.IdPaciente", "=", "c.IdPaciente")
