@@ -13,7 +13,7 @@
                     class="input-group-text"
                     style="width: 150px !important"
                     id="input-date"
-                    >Fecha:
+                    >Fecha inicio:
                   </span>
                   <v-text-field
                     class="form-control my-0 py-0"
@@ -31,7 +31,7 @@
                     class="input-group-text"
                     style="width: 200px !important"
                     id="input-edad"
-                    >Hora:
+                    >Hora inicio:
                   </span>
                   <v-text-field
                     type="time"
@@ -50,7 +50,7 @@
                     class="input-group-text"
                     style="width: 150px !important"
                     id="input-date"
-                    >Fecha:
+                    >Fecha fin:
                   </span>
                   <v-text-field
                     class="form-control my-0 py-0"
@@ -68,7 +68,7 @@
                     class="input-group-text"
                     style="width: 200px !important"
                     id="input-edad"
-                    >Hora:
+                    >Hora fin:
                   </span>
                   <v-text-field
                     type="time"
