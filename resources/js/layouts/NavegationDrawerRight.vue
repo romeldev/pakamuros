@@ -72,7 +72,7 @@ export default {
       {
         icon: "mdi-file-pdf",
         clave: "ARCHIVO CLINICO",
-        title: "Reportes ARCH.CLIN.",
+        title: "Reportes Arch.Clin.",
         items: [
           {
             icon: "mdi-file-pdf",
