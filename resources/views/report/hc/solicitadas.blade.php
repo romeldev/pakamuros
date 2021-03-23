@@ -129,6 +129,7 @@
     div.sub-title {
         font-weight: bold;
         text-align: center;
+        font-size: 15px;
     }
 
     .container {
@@ -255,7 +256,7 @@
             <tr>
                 <td width="90%">
                     <div class="header sub-title">
-
+                        Reporte de historias clinicas solicitadas
                     </div>
                 </td>
             </tr>
