@@ -6,7 +6,7 @@
         <hr />
         <form @submit.prevent="generarReporte">
           <v-row>
-            <v-col cols="5">
+            <v-col cols="auto">
               <div class="form-group">
                 <div class="input-group">
                   <span
@@ -24,7 +24,7 @@
                 </div>
               </div>
             </v-col>
-            <v-col cols="5">
+            <v-col cols="auto">
               <div class="form-group">
                 <div class="input-group">
                   <span
@@ -42,8 +42,9 @@
               </div>
             </v-col>
           </v-row>
+          <v-divider></v-divider>
           <v-row>
-            <v-col cols="5">
+            <v-col cols="auto">
               <div class="form-group">
                 <div class="input-group">
                   <span
@@ -61,7 +62,7 @@
                 </div>
               </div>
             </v-col>
-            <v-col cols="5">
+            <v-col cols="auto">
               <div class="form-group">
                 <div class="input-group">
                   <span
