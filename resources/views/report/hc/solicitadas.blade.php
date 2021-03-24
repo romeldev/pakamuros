@@ -256,7 +256,7 @@
             <tr>
                 <td width="90%">
                     <div class="header sub-title">
-                        Reporte de historias clinicas solicitadas
+                        Reporte de citas solicitadas
                     </div>
                 </td>
             </tr>
