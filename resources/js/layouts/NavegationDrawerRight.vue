@@ -76,7 +76,7 @@ export default {
         items: [
           {
             icon: "mdi-file-pdf",
-            title: "H.C. Solicitadas",
+            title: "Citas Solicitadas",
             to: { name: "report-hc-solicitudes" },
             clave: "ID_HCSOLICPORSERV",
           },

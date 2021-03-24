@@ -2,7 +2,7 @@
   <div class="container">
     <div class="row">
       <div class="col-12">
-        <h3>Reporte de solicitud de historias clinicas</h3>
+        <h3>Reporte de citas solicitadas</h3>
         <hr />
         <form @submit.prevent="generarReporte">
           <v-row>
