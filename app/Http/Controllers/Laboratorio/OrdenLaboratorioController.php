@@ -451,10 +451,13 @@ class OrdenLaboratorioController extends Controller
             $examenesReg = $examenes->pluck('Descripcion');
             $examenesRegArray = $examenesReg->toArray();
             $examenesNew = $request->examenes;
+            $examenesAdded = [];
+            $examenesRemoved = [];
             //Agrega nuevos examenes a una orden
             foreach ($examenesNew as $key => $value) {
                 //Se esta agregando un nuevo examen a la orden
                 if (!in_array($value['Descripcion'], $examenesRegArray)) {
+                    array_push($examenesAdded,$value['Descripcion']);
                     $this->clonaExamen($value, $orden->IdOrdenLaboratorio, $request->IdEmpleado);
                 };
             }
@@ -469,6 +472,7 @@ class OrdenLaboratorioController extends Controller
                     //$examen_s = $examenReg->load('pruebas');
                     // dd($examenReg);
                     if ($examenReg->examen_id === null) {
+                        array_push($examenesRemoved,$examenRedDes);
                         if ($examenReg->child) {
                             Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg->toArray()));
                             DB::delete("delete from Pruebas where IdExamen = '$examenReg->IdExamen'");
@@ -492,8 +496,9 @@ class OrdenLaboratorioController extends Controller
             return ['status' => 200, 'message' => $th->getMessage()];
         }
         Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'EditarExamenes', $orden->IdOrdenLaboratorio);
+        $message = ['added' => $examenesAdded,'removed' => $examenesRemoved];
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
-        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "EditarExamenes", $request->IdEmpleado));
+        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "EditarExamenes", $request->IdEmpleado, true, $message));
         return ['status' => 200, 'message' => 'Items sincronizados'];
     }
     public function verificarEstado(Int $IdOrdenLaboratorio, Int $IdEmpleado)

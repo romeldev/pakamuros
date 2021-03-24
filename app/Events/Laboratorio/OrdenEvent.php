@@ -26,11 +26,11 @@ class OrdenEvent implements ShouldBroadcastNow
      *
      * @return void
      */
-    public function __construct( Int $orden_id,String $action,Int $user_id,$display_message = true, $message = null)
+    public function __construct(Int $orden_id, String $action, Int $user_id, $display_message = true, $message = null)
     {
         if ($action === 'Eliminar') {
             $temp_orden = $message;
-        }else{
+        } else {
             $temp_orden = OrdenLaboratorio::find($orden_id);
         }
         $temp_user = User::find($user_id);
@@ -50,6 +50,18 @@ class OrdenEvent implements ShouldBroadcastNow
                 break;
             case 'EditarExamenes':
                 $temp_mssg = "Edito los examenes de una orden";
+                if (count($message['added']) > 0) {
+                    $temp_mssg = $temp_mssg . ", Agregando: ";
+                    foreach ($message['added'] as $key => $add) {
+                        $temp_mssg = $temp_mssg . " '" . $add . "',";
+                    }
+                }
+                if (count($message['removed']) > 0) {
+                    $temp_mssg = $temp_mssg . ", Eliminando: ";
+                    foreach ($message['removed'] as $key => $rem) {
+                        $temp_mssg = $temp_mssg . " '" . $rem . "',";
+                    }
+                }
                 break;
             case 'Completo':
                 $temp_mssg = "Completo la validación de una orden";
@@ -59,10 +71,10 @@ class OrdenEvent implements ShouldBroadcastNow
                 $temp_mssg = "default";
                 break;
         }
-        $this->orden = $temp_orden->load('areas','tipoServicio');
+        $this->orden = $temp_orden->load('areas', 'tipoServicio');
         $this->action = $action;
         $this->display_message = $display_message;
-        $this->message = $temp_user->Nombres." ".$temp_user->ApellidoPaterno." ".$temp_mssg;
+        $this->message = $temp_user->Nombres . " " . $temp_user->ApellidoPaterno . " " . $temp_mssg;
     }
 
     /**
