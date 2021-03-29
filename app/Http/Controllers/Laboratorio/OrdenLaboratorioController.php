@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Laboratorio;
 
+use App\Classes\MPDFClass;
 use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Controller;
 
@@ -20,7 +21,8 @@ use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Maatwebsite\Excel\Facades\Excel;
-use MPDF;
+use Mpdf\HTMLParserMode;
+use Mpdf\Mpdf;
 
 class OrdenLaboratorioController extends Controller
 {
@@ -32,7 +34,7 @@ class OrdenLaboratorioController extends Controller
     public function index(Request $request)
     {
         $pagesize = $request->pagesize;
-        $ordenes = OrdenLaboratorio::orderBy('IdOrdenLaboratorio', 'desc')
+        $ordenes = OrdenLaboratorio::orderBy('IdOrdenLaboratorio', 'desc')->withCount('customviews')
             ->paginate($pagesize);
         if (!$ordenes->isEmpty()) {
             return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes];
@@ -171,7 +173,7 @@ class OrdenLaboratorioController extends Controller
         //return $pdf->stream(storage_path('app/' . $pdf_path . '/'. Carbon::now()->format('Y-m-d')."- N° ". $orden->IdOrdenLaboratorio . '.pdf'));
         //return $pdf->download($orden->ApellidosNombres . ' '.date('d-m-Y', strtotime($orden->FechaCreacion)). '.pdf');
     }
-    public function ExportPDF(OrdenLaboratorio $orden)
+    public function ExportPDFcurrent(OrdenLaboratorio $orden)
     {
         /*$orden->load(['examenes' => function ($query)use($area) {
             return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
@@ -206,7 +208,7 @@ class OrdenLaboratorioController extends Controller
      * @param \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function ExportPDFNew(OrdenLaboratorio $orden)
+    public function ExportPDF(OrdenLaboratorio $orden)
     {
         /*$orden->load(['examenes' => function ($query)use($area) {
             return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
@@ -214,36 +216,56 @@ class OrdenLaboratorioController extends Controller
         $idOrden = $orden->IdOrdenLaboratorio;
         $key = 'OL.ExamenesPorIdOL.' . $idOrden;
         $items =   Cache::remember($key, 180, function () use ($idOrden) {
-            $sinAgrupar = Examen::where('IdOrdenLaboratorio', $idOrden)
+            $sinAgrupar = Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['custom_view', '=', NULL]])
                 ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
                     $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
-                }])
-                ->withCount('pruebas')
-                ->orderBy('pruebas_count', 'asc')->get();
-            $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
-            return $agrupados;
+                }])->get()->groupBy('areaLaboratorio.Nombre');
+            return $sinAgrupar;
         });
 
-        $mpdfConfig = array(
+        //dd($items->toArray());
+
+        $width = 78;
+        $path_css = asset('css/style_pdf_print.css');
+        $stylesheet = file_get_contents($path_css);
+        $margin_right = 10;
+        $margin_left = 10;
+        $pdf = new Mpdf([
             'mode' => 'utf-8',
-            'format' => 'A4',
-            'setAutoBottomMargin' => 'stretch',
-            'margin_header' => 5,    // 30mm not pixel
-            'margin_top' => 40,    // 30mm not pixel
-            'margin_footer' => 0,     // 10mm
-            'orientation' => 'P'
-        );
+            //'format' => [$width, 110],
+            'margin_top' => 40,
+            'margin_right' => $margin_right,
+            'margin_bottom' => 20,
+            'margin_left' => $margin_left
+        ]);
 
-        $pdf = MPDF::loadView('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'), [], $mpdfConfig);
-        $pdf->getMpdf()->SetWatermarkImage(
-            public_path('img/hosp-svg.jpg'),
-            1,
-        );
-        $pdf->getMpdf()->showWatermarkImage = true;
-        $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $edad = $orden->IdPaciente != 0 ? "Edad: " . $orden->Edad : '';
+        $header = view('pdf.laboratorio.header', compact('orden'));
+        $htmlH = $header->render();
+        $pdf->SetHTMLHeader($htmlH);
+        $pdf->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $vista = view('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'));
+        $html = $vista->render();
+        $pdf->showWatermarkImage = true;
+        $pdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
+        $pdf->WriteHTML($html, HTMLParserMode::HTML_BODY);
+
+        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['custom_view', '!=', NULL]])
+            ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+            }])->get()->groupBy('areaLaboratorio.Nombre', true);
+
+        foreach ($items as $key => $area) {
+            foreach ($area as $key => $plantilla) {
+                $pdf->WriteHTML('<pagebreak>');
+                $vista = view('pdf.laboratorio.custom_view.' . $plantilla->custom_view, compact('orden', 'items'));
+                $html = $vista->render();
+                $pdf->WriteHTML($html, HTMLParserMode::HTML_BODY);
+            }
+        }
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
-
-        return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
+        $pdf->output('', 'I');
     }
     /**
      * Retorna un pdf con los resultados de examenes de una orden de paciente
@@ -271,6 +293,41 @@ class OrdenLaboratorioController extends Controller
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
 
         return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
+    }
+    /**
+     * Retorna un pdf con los resultados de examenes de una orden de paciente usando una vista personalizada
+     * @param \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function CustomReports(Request $request)
+    {
+        $idOrden = $request->idordenlaboratorio;
+        $custom_view = $request->custom_view;
+        $orden = OrdenLaboratorio::without(['areas', 'customviews'])->find($idOrden);
+        $idexamen = $request->idexamen;
+        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['IdExamen', $idexamen]])
+            ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+            }])
+            ->get();
+        /*->transform(function ($examen) {
+                $examen->subexamenes = $examen->setRelation('subexamenes', $examen->subexamenes->keyBy('clave_e'));
+                return $examen;
+            })
+            ->keyBy('clave_e')
+            ->groupBy('areaLaboratorio.Nombre',true);*/
+
+        //$items = $items->setRelation('subexamenes', $items->subexamenes->keyBy('clave_e'));
+
+        $items = $items->groupBy('areaLaboratorio.Nombre', true);
+
+        $pdf = new MPDFClass();
+
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Pagina{PAGENO} de {nbpg}');
+        $pdf->loadView('pdf.laboratorio.custom_view.' . $custom_view, compact('orden', 'items'));
+        $pdf->stream();
     }
     /**
      * Retorna un pdf con los resultados de examenes de una orden de paciente
@@ -457,7 +514,7 @@ class OrdenLaboratorioController extends Controller
             foreach ($examenesNew as $key => $value) {
                 //Se esta agregando un nuevo examen a la orden
                 if (!in_array($value['Descripcion'], $examenesRegArray)) {
-                    array_push($examenesAdded,$value['Descripcion']);
+                    array_push($examenesAdded, $value['Descripcion']);
                     $this->clonaExamen($value, $orden->IdOrdenLaboratorio, $request->IdEmpleado);
                 };
             }
@@ -472,7 +529,7 @@ class OrdenLaboratorioController extends Controller
                     //$examen_s = $examenReg->load('pruebas');
                     // dd($examenReg);
                     if ($examenReg->examen_id === null) {
-                        array_push($examenesRemoved,$examenRedDes);
+                        array_push($examenesRemoved, $examenRedDes);
                         if ($examenReg->child) {
                             Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg->toArray()));
                             DB::delete("delete from Pruebas where IdExamen = '$examenReg->IdExamen'");
@@ -496,7 +553,7 @@ class OrdenLaboratorioController extends Controller
             return ['status' => 200, 'message' => $th->getMessage()];
         }
         Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'EditarExamenes', $orden->IdOrdenLaboratorio);
-        $message = ['added' => $examenesAdded,'removed' => $examenesRemoved];
+        $message = ['added' => $examenesAdded, 'removed' => $examenesRemoved];
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
         event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "EditarExamenes", $request->IdEmpleado, true, $message));
         return ['status' => 200, 'message' => 'Items sincronizados'];
@@ -535,8 +592,10 @@ class OrdenLaboratorioController extends Controller
             'IdOrdenLaboratorio' => $IdOrdenLaboratorio,
             'IdAreaLaboratorio'  => $examen_old['IdAreaLaboratorio'],
             'Descripcion'        => $examen_old['Descripcion'],
-            'child'        => $examen_old['child'],
-            'prioridad'        => $examen_old['prioridad'],
+            'child'              => $examen_old['child'],
+            'prioridad'          => $examen_old['prioridad'],
+            'custom_view'        => $examen_old['custom_view'],
+            'clave_e'        => $examen_old['IdExamenPlantilla'],
         ]);
         //Deshabilito la inserción de primary key
         DB::unprepared('SET IDENTITY_INSERT Examenes OFF');
@@ -559,6 +618,8 @@ class OrdenLaboratorioController extends Controller
             'Descripcion'        => $examen_old['Descripcion'],
             'child'        => $examen_old['child'],
             'prioridad'        => $examen_old['prioridad'],
+            'custom_view'        => $examen_old['custom_view'],
+            'clave_e'        => $examen_old['IdExamenPlantilla'],
             'examen_id'        => $Id_padre,
         ]);
         //Deshabilito la inserción de primary key
@@ -567,13 +628,14 @@ class OrdenLaboratorioController extends Controller
         $pruebas = $plantilla->pruebas;
         //Habilito la inserción de primary key
         DB::unprepared('SET IDENTITY_INSERT Pruebas ON');
-        foreach ($pruebas as $key => $examen_old) {
+        foreach ($pruebas as $key => $prueba_old) {
             $maxIdPrueba =  Prueba::max('IdPrueba');
-            $prueba = $examen_old->replicate()->fill([
+            $prueba = $prueba_old->replicate()->fill([
                 'IdExamen' => $examen->IdExamen
             ]);
             $prueba->IdPrueba = (int) $maxIdPrueba + 1;
             $prueba->IdExamen = $examen->IdExamen;
+            $prueba->clave_p = $prueba_old->IdPrueba;
             $prueba->EsPlantilla = false;
             $prueba->Resultado = NULL;
             $prueba->save();

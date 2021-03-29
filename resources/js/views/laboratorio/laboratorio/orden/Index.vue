@@ -213,6 +213,12 @@
                   Reporte completo</v-list-item-title
                 >
               </v-list-item>
+              <v-list-item v-if="item.customviews_count > 0" @click="displayReportByCustomViews(item)">
+                <v-list-item-title class="indigo--text">
+                  <v-icon color="indigo" left dark> mdi-file-pdf </v-icon>
+                  Reporte por plantillas</v-list-item-title
+                >
+              </v-list-item>
               <v-list-item @click="displayReportByArea(item)">
                 <v-list-item-title class="teal--text">
                   <v-icon color="teal" left dark> mdi-file-pdf </v-icon>
@@ -282,24 +288,33 @@
       :lista="areas"
       :showDialog.sync="reportByArea"
     />
+    <dialog-custom-reports
+      :parametro="idOrdenSelected"
+      :lista="customViews"
+      :showDialog.sync="reportByCustomView"
+    />
   </v-card>
 </template>
 
 <script>
 import ModalEditarExamenes from "./ModalEditarExamenes.vue";
 import DialogTipoReporte from "./DialogTipoReporte.vue";
+import DialogCustomReports from "./DialogCustomReports";
 export default {
   components: {
     ModalEditarExamenes,
     DialogTipoReporte,
+    DialogCustomReports
   },
   data: () => ({
     searchValue: "",
     showModalEditarExamenes: false,
     realizoCambios: false,
     reportByArea: false,
+    reportByCustomView: false,
     isSearch: false,
     areas: [],
+    customViews: [],
     searchParam: null,
     idOrdenSelected: null,
     page: 1,
@@ -659,6 +674,11 @@ export default {
       this.areas = this.depurarAreas(areas);
       this.idOrdenSelected = IdOrdenLaboratorio;
       this.reportByArea = true;
+    },
+    displayReportByCustomViews({ customviews, IdOrdenLaboratorio }) {
+      this.customViews = customviews;
+      this.idOrdenSelected = IdOrdenLaboratorio;
+      this.reportByCustomView = true;
     },
     depurarAreas(areas) {
       let set = new Set(areas.map(JSON.stringify));

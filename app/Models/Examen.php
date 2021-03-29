@@ -69,7 +69,9 @@ class Examen extends Model
         'TipoMuestra',
         'examen_id',
         'child',
-        'prioridad'
+        'prioridad',
+        'custom_view',
+        'clave_e'
     ];
 
     /**
@@ -117,5 +119,14 @@ class Examen extends Model
     public function scopeGetOrderede($query)
     {
         return $this->scopeOrdered($query)->get();
+    }
+    public function scopeCustomView($query)
+    {
+        return $query->select('Examenes.IdExamen','Examenes.custom_view',"Examenes.IdOrdenLaboratorio","Examenes.clave_e")->where("custom_view", "!=",NULL);
+    }
+
+    public function scopeGetCustomView($query)
+    {
+        return $this->scopeCustomView($query)->get();
     }
 }

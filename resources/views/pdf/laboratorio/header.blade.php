@@ -1,0 +1,64 @@
+<html>
+
+<body>
+    <header>
+        <table width="100%">
+            <tr>
+                <td width="20%" rowspan="3">
+                    <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 160px; height: 60px;">
+                </td>
+                <td width="80%" class="title text-center">
+                    HOSPITAL GENERAL JAÉN
+                </td>
+                <td width="20%" class="sub-title text-left">
+                    ORDEN   N° {{ $orden->IdOrdenLaboratorio }}
+                </td>
+            </tr>
+            <tr>
+                <td width="80%" class="title text-center">
+                    LABORATORIO CLINICO
+                </td>
+                <td width="20%" class="sub-title text-left">
+                    EDICION  N° 01
+                </td>
+            </tr>
+            <tr>
+                <td width="80%" class="title text-center">
+
+                </td>
+                <td width="20%" class="sub-title text-left">
+                    IMPRESION N° {{$orden->NumeroImpresion+1}}
+                </td>
+            </tr>
+        </table>
+    </header>
+    <table width="100%" class="mt-10">
+        <thead>
+            <tr>
+                <th colspan="4" class="sub-title text-left">
+                    DATOS DEL PACIENTE
+                </th>
+            </tr>
+        </thead>
+        <tr>
+            <td width="50%" class="text-left">
+                Apellidos y Nombres: {{ $orden->ApellidosNombres }}
+            </td>
+            <td width="50%" class="text-left">
+                @if ($orden->IdPaciente != 0)
+                    Edad: {{ $orden->Edad }}
+                @endif
+            </td>
+        </tr>
+        <tr>
+            <td width="50%">
+                Servicio: {{ $orden->DescripcionServicio }}
+            </td>
+            <td width="50%">
+                Sexo: {{ $orden->Sexo }}
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

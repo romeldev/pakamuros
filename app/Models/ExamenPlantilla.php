@@ -58,7 +58,8 @@ class ExamenPlantilla extends Model
         'IdAreaLaboratorio',
         'ExamenPlantilla_id',
         'child',
-        'prioridad'
+        'prioridad',
+        'custom_view'
     ];
 
         /**

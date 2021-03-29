@@ -32,6 +32,7 @@ Route::get('cache/clear', 'CacheController@clear');
 Route::group(['prefix' => 'laboratorio','namespace' => 'Laboratorio'], function () {
     Route::get('orden/resultado/exportar/{orden}', 'OrdenLaboratorioController@ExportPDF')->middleware('auth');
     Route::get('orden/resultado/exportar/{orden}/{area}', 'OrdenLaboratorioController@ExportPDFPorArea')->middleware('auth');
+    Route::get('orden/resultado/custom-reports', 'OrdenLaboratorioController@CustomReports')->middleware('auth');
     Route::get('orden/resultado/revisar/{orden}', 'OrdenLaboratorioController@visualizarResultadosPDF');
     Route::get('orden/informe', 'OrdenLaboratorioController@ExportExcel')->middleware('auth');
     Route::get('prueba/{orden}', 'OrdenLaboratorioController@prueba');

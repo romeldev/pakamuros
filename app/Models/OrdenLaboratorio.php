@@ -38,7 +38,7 @@ class OrdenLaboratorio extends Model
      */
     protected $connection = 'sqlsrv';
 
-    protected $with = ['areas', 'tipoServicio'];
+    protected $with = ['areas', 'tipoServicio','customviews'];
 
     /**
      * The attributes that should be hidden for arrays.
@@ -104,6 +104,13 @@ class OrdenLaboratorio extends Model
     public function examenes()
     {
         return $this->hasMany('App\Models\Examen', 'IdOrdenLaboratorio', 'IdOrdenLaboratorio')->Orderede();
+    }
+    /**
+     * Los examenes que pertenecen a una orden de laboratorio.
+     */
+    public function customviews()
+    {
+        return $this->hasMany('App\Models\Examen', 'IdOrdenLaboratorio', 'IdOrdenLaboratorio')->CustomView()->without(['subexamenes','empleadoValido','pruebas']);
     }
     /**
      * Las pruebas que pertenecen a una orden de laboratorio.

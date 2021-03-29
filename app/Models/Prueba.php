@@ -73,7 +73,8 @@ class Prueba extends Model
         'MaximoValorReferencial',
         'Metodo',
         'TipoCampo',
-        'DatosCombo'
+        'DatosCombo',
+        'clave_p'
     ];
     /**
      * Los examenes a los que pertenece item

@@ -87,7 +87,7 @@
                   </div>
                 </div>
               </v-col>
-              <v-col cols="6" sm="3" md="3" class="py-0">
+              <v-col cols="6" class="py-0">
                 <v-text-field
                   width="40px"
                   :error-messages="errors.prioridad"
@@ -96,6 +96,15 @@
                   max="50"
                   v-model="editedItem.prioridad"
                   label="Prioridad"
+                ></v-text-field>
+              </v-col>
+              <v-col cols="6" class="py-0">
+                <v-text-field
+                  width="40px"
+                  :error-messages="errors.custom_view"
+                  type="text"
+                  v-model="editedItem.custom_view"
+                  label="vista personalizada"
                 ></v-text-field>
               </v-col>
             </v-row>
@@ -144,6 +153,7 @@ export default {
       ExamenPlantilla_id: null,
       child: true,
       prioridad: 1,
+      custom_view: "",
     },
     defaultItem: {
       IdExamenPlantilla: "",
@@ -154,6 +164,7 @@ export default {
       ExamenPlantilla_id: null,
       child: true,
       prioridad: 1,
+      custom_view: "",
     },
     items: [
       { id: "number", value: "Numero" },
