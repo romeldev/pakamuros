@@ -215,15 +215,10 @@ class OrdenLaboratorioController extends Controller
         }]);*/
         $idOrden = $orden->IdOrdenLaboratorio;
         $key = 'OL.ExamenesPorIdOL.' . $idOrden;
-        $items =   Cache::remember($key, 180, function () use ($idOrden) {
-            $sinAgrupar = Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['custom_view', '=', NULL]])
-                ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
-                    $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
-                }])->get()->groupBy('areaLaboratorio.Nombre');
-            return $sinAgrupar;
-        });
-
-        //dd($items->toArray());
+        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['custom_view', '=', NULL]])
+        ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+            $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+        }])->get()->groupBy('areaLaboratorio.Nombre');
 
         $width = 78;
         $path_css = asset('css/style_pdf_print.css');
