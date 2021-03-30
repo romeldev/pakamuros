@@ -63,7 +63,8 @@ Route::group(['prefix' => 'quirurgico', 'namespace' => 'Quirurgico'], function (
 });
 
 Route::group(['prefix' => 'comprobantes', 'namespace' => 'Facturacion'], function () {
-    Route::get('enviar/{idCajaComprobantePago}', 'IntegracionFacturacionController@newInvoice');
+    Route::get('enviar/serv/{idCajaComprobantePago}', 'IntegracionFacturacionController@newInvoice');
+    Route::get('enviar/farm/{idCajaComprobantePago}', 'IntegracionFacturacionFarmaciaController@newInvoice');
     Route::get('anular/{idCajaComprobantePago}', 'IntegracionFacturacionController@voidInvoice');
     Route::get('summaries-status/{idCajaComprobantePago}', 'IntegracionFacturacionController@SummariesStatus');
     Route::get('procesar/anulaciones', 'IntegracionFacturacionController@procesarAnulacionComprobantes');
