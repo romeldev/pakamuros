@@ -29,7 +29,7 @@ class Log extends Model
      */
     protected $connection = 'sqlsrv';
 
-    protected $dateFormat = 'M j Y H:i:s';
+    protected $dateFormat = 'Y-m-d H:i:s';
 
     /**
      * Atributos que son asignables en masa.
