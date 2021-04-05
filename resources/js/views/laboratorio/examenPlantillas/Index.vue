@@ -31,12 +31,7 @@
             >
               Registrar Plantilla
             </v-btn>
-            <v-btn
-              class="mx-4 mb-2"
-              color="primary"
-              dark
-              @click="storeItem()"
-            >
+            <v-btn class="mx-4 mb-2" color="primary" dark @click="storeItem()">
               Registrar Examen
             </v-btn>
             <v-btn
@@ -209,10 +204,20 @@ export default {
     },
     editItem(item) {
       this.actionOfForm = "editar";
+      let _plant = item.parents_id;
+      let _new = [];
+      _plant.forEach((element) => {
+        if (element.parent_id) {
+          _new.push(element.parent_id);
+        } else {
+          _new.push(element);
+        }
+      });
+      item.parents_id = _new;
       this.item = item;
       this.dialogFormExamen = true;
     },
-    storeItem(child=true) {
+    storeItem(child = true) {
       //this.actionOfForm = "crear";
       this.child = child;
       this.dialogFormExamen = true;

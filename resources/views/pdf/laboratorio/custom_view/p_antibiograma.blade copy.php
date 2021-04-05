@@ -2,27 +2,41 @@
 
 <body>
     <watermarkimage src="{{ public_path('img/hosp-svg.jpg') }}" alpha="0.2" size="140,80" />
-    <table width="100%" class="mt-10">
-        <tr width='100%'>
-            <th width="100%" class="text-center title-2">
-                <div class="title-2">MICROBIOLOGIA</div>
-            </th>
-        </tr>
-        <tr width='100%'>
-            <th class="border-top-bottom text-center">
-                <div class="title">UROCULTIVO</div>
-            </th>
-        </tr>
-    </table>
     @php
-        $vowels = ['UROCULTIVO', '(', ')','-'];
+        $vowels = ['UROCULTIVO', '(', ')', '-'];
+        $num = 0;
+        $area = null;
     @endphp
     @foreach ($items as $akey => $area)
         @foreach ($area as $plkey => $plantilla)
             @foreach ($plantilla->subexamenes as $ekey => $examen)
+            @php
+                if ($area === $akey) {
+                    $num++;
+                } else {
+                    $num = 0;
+                }
+                if ($area === null) {
+                    $area = $akey;
+                } elseif ($area != $akey) {
+                    $area = $akey;
+                }
+            @endphp
                 @if ($examen->clave_e != 10124)
                     <table width="100%" class="mt-10">
                         <thead>
+                            @if ($num === 0)
+                                <tr width='100%'>
+                                    <th colspan="4" width="100%" class="text-center title-2">
+                                        <div class="title-2">{{ $akey }}</div>
+                                    </th>
+                                </tr>
+                                <tr width='100%'>
+                                    <th colspan="4" class="border-top-bottom text-center">
+                                        <div class="title">{{$plantilla->Descripcion}}</div>
+                                    </th>
+                                </tr>
+                            @endif
                             <tr>
                                 <th colspan="2" class="sub-title text-left">
                                     {{ str_replace($vowels, '', $examen->Descripcion) }}

@@ -57,6 +57,7 @@ class MPDFClass
         $this->mpdf->PDFAauto = $this->getConfig('pdfaauto') ?? false;
 
         $this->mpdf->showWatermarkText  = $this->getConfig('show_watermark');
+        $this->mpdf->showWatermarkImage  = $this->getConfig('show_watermark_image');
         $this->mpdf->watermark_font     = $this->getConfig('watermark_font');
         $this->mpdf->watermarkTextAlpha = $this->getConfig('watermark_text_alpha');
         $path_css = asset('css/style_pdf_print.css');
@@ -105,6 +106,19 @@ class MPDFClass
 	}
 
 	/**
+	 * Load a Header View and convert to Header HTML
+	 *
+	 * @param string $view
+	 * @param array $data
+	 * @param array $mergeData
+	 * @return Pdf
+	 */
+	public function loadHeaderView($view, $data = [], $mergeData = [])
+	{
+		return $this->mpdf->SetHTMLHeader(View::make($view, $data, $mergeData)->render());
+	}
+
+	/**
 	 * Load a View and convert to HTML
 	 *
 	 * @param string $view
@@ -116,17 +130,21 @@ class MPDFClass
 	{
 		return $this->mpdf->WriteHTML(View::make($view, $data, $mergeData)->render());
 	}
+
 	/**
-	 * Load a View and convert to Header HTML
+	 * Load a View and convert to HTML
 	 *
 	 * @param string $view
 	 * @param array $data
 	 * @param array $mergeData
 	 * @return Pdf
 	 */
-	public function loadHeaderView($view, $data = [], $mergeData = [])
+	public function addView($view, $data = [], $mergeData = [], $pagebreak = true)
 	{
-		return $this->mpdf->SetHTMLHeader(View::make($view, $data, $mergeData)->render());
+        if ($pagebreak) {
+            $this->mpdf->WriteHTML('<pagebreak>');
+        }
+		return $this->mpdf->WriteHTML(View::make($view, $data, $mergeData)->render());
 	}
 
     /**

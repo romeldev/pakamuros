@@ -7,107 +7,106 @@
         </v-card-title>
         <v-card-text>
           <v-container>
-            <v-row>
-              <v-col cols="12" sm="12" md="12">
-                <div class="form-group">
+            <fieldset class="border-box">
+              <legend>Configuración básica</legend>
+              <v-row>
+                <v-col cols="12" sm="12" md="12">
+                  <div class="form-group">
+                    <div class="input-group">
+                      <span
+                        class="input-group-text"
+                        style="width: 100px !important"
+                        id="inputGroup-sizing-default"
+                        >Nombre:
+                      </span>
+                      <v-text-field
+                        class="form-control my-0 py-0"
+                        :error-messages="errors.Descripcion"
+                        v-model="editedItem.Descripcion"
+                      ></v-text-field>
+                    </div>
+                  </div>
+                </v-col>
+                <v-col cols="12" sm="12" md="12" class="pt-0">
+                  <v-radio-group v-model="editedItem.Estado" row>
+                    <v-radio label="Activo" value="Activo"></v-radio>
+                    <v-radio label="Inactivo" value="Inactivo"></v-radio>
+                  </v-radio-group>
+                </v-col>
+                <v-col cols="12" class="pt-0">
                   <div class="input-group">
                     <span
                       class="input-group-text"
                       style="width: 100px !important"
                       id="inputGroup-sizing-default"
-                      >Nombre:
-                    </span>
-                    <v-text-field
-                      class="form-control my-0 py-0"
-                      :error-messages="errors.Descripcion"
-                      v-model="editedItem.Descripcion"
-                    ></v-text-field>
-                  </div>
-                </div>
-              </v-col>
-              <v-col cols="12" sm="12" md="12" class="pt-0">
-                <v-radio-group v-model="editedItem.Estado" row>
-                  <v-radio label="Activo" value="Activo"></v-radio>
-                  <v-radio label="Inactivo" value="Inactivo"></v-radio>
-                </v-radio-group>
-              </v-col>
-              <v-col cols="12" class="pt-0">
-                <div class="input-group">
-                  <span
-                    class="input-group-text"
-                    style="width: 100px !important"
-                    id="inputGroup-sizing-default"
-                    >Area:</span
-                  >
-                  <div style="width: 300px !important">
-                    <v-autocomplete
-                      dense
-                      solo
-                      hide-details
-                      single-line
-                      class="form-control"
-                      v-model="editedItem.IdAreaLaboratorio"
-                      :items="areasLaboratorio"
-                      :error-messages="errors.IdAreaLaboratorio"
-                      item-value="IdAreaLaboratorio"
-                      item-text="Nombre"
+                      >Area:</span
                     >
-                    </v-autocomplete>
+                    <div style="width: 300px !important">
+                      <v-autocomplete
+                        dense
+                        solo
+                        hide-details
+                        single-line
+                        class="form-control"
+                        v-model="editedItem.IdAreaLaboratorio"
+                        :items="areasLaboratorio"
+                        :error-messages="errors.IdAreaLaboratorio"
+                        item-value="IdAreaLaboratorio"
+                        item-text="Nombre"
+                      >
+                      </v-autocomplete>
+                    </div>
                   </div>
-                </div>
-              </v-col>
-              <v-col v-if="errors['IdAreaLaboratorio']">
-                <span class="is-invalid red--text">{{
-                  errors.IdAreaLaboratorio
-                }}</span>
-              </v-col>
-              <v-col v-if="child" cols="12" class="pt-0">
-                <div class="input-group">
-                  <span
-                    class="input-group-text"
-                    style="width: 100px !important"
-                    id="inputGroup-sizing-default"
-                    >Plantilla:</span
+                </v-col>
+                <v-col v-if="errors['IdAreaLaboratorio']">
+                  <span class="is-invalid red--text">{{
+                    errors.IdAreaLaboratorio
+                  }}</span>
+                </v-col>
+              </v-row>
+            </fieldset>
+            <fieldset class="mt-10">
+              <legend>Configuración avanzada(Opcional)</legend>
+              <v-row>
+                <v-col v-if="child" cols="12">
+                  <v-autocomplete
+                    dense
+                    solo
+                    single-line
+                    clearable
+                    multiple
+                    class="form-control"
+                    label="Plantillas"
+                    v-model="editedItem.parents_id"
+                    :items="padres"
+                    :error-messages="errors.ExamenPlantilla_id"
+                    item-value="IdExamenPlantilla"
+                    item-text="Descripcion"
                   >
-                  <div style="width: 300px !important">
-                    <v-autocomplete
-                      dense
-                      solo
-                      hide-details
-                      single-line
-                      clearable
-                      class="form-control"
-                      v-model="editedItem.ExamenPlantilla_id"
-                      :items="padres"
-                      :error-messages="errors.ExamenPlantilla_id"
-                      item-value="IdExamenPlantilla"
-                      item-text="Descripcion"
-                    >
-                    </v-autocomplete>
-                  </div>
-                </div>
-              </v-col>
-              <v-col cols="6" class="py-0">
-                <v-text-field
-                  width="40px"
-                  :error-messages="errors.prioridad"
-                  type="number"
-                  min="1"
-                  max="50"
-                  v-model="editedItem.prioridad"
-                  label="Prioridad"
-                ></v-text-field>
-              </v-col>
-              <v-col cols="6" class="py-0">
-                <v-text-field
-                  width="40px"
-                  :error-messages="errors.custom_view"
-                  type="text"
-                  v-model="editedItem.custom_view"
-                  label="vista personalizada"
-                ></v-text-field>
-              </v-col>
-            </v-row>
+                  </v-autocomplete>
+                </v-col>
+                <v-col cols="6" class="py-0">
+                  <v-text-field
+                    width="40px"
+                    :error-messages="errors.prioridad"
+                    type="number"
+                    min="1"
+                    max="50"
+                    v-model="editedItem.prioridad"
+                    label="Prioridad"
+                  ></v-text-field>
+                </v-col>
+                <v-col cols="6" class="py-0">
+                  <v-text-field
+                    width="40px"
+                    :error-messages="errors.custom_view"
+                    type="text"
+                    v-model="editedItem.custom_view"
+                    label="vista personalizada"
+                  ></v-text-field>
+                </v-col>
+              </v-row>
+            </fieldset>
           </v-container>
         </v-card-text>
         <v-card-actions class="py-0 my-0 red--text"
@@ -150,7 +149,8 @@ export default {
       IdAreaLaboratorio: "1",
       Estado: "Activo",
       IdEmpleado: "",
-      ExamenPlantilla_id: null,
+      ExamenPlantilla_id: [],
+      parents_id: [],
       child: true,
       prioridad: 1,
       custom_view: "",
@@ -161,7 +161,8 @@ export default {
       IdAreaLaboratorio: "1",
       Estado: "Activo",
       IdEmpleado: "",
-      ExamenPlantilla_id: null,
+      ExamenPlantilla_id: [],
+      parents_id: [],
       child: true,
       prioridad: 1,
       custom_view: "",
@@ -216,6 +217,30 @@ export default {
         this.$emit("update:child", true);
       },
     },
+    plantillas: {
+      get() {
+        let _plant = this.editedItem.parents_id;
+        let _new = [];
+        _plant.forEach((element) => {
+            if (element.parent_id) {
+                _new.push(element.parent_id);
+            }else{
+                _new.push(element);
+            }
+        });
+        console.log(this.editedItem.parents_id)
+        console.log(_new)
+        return _new;
+      },
+      set(val) {
+        let _plant = val;
+        let _new = [];
+        _plant.forEach((element) => {
+          _new.push(element);
+        });
+        this.editedItem.parents_id = _new;
+      },
+    },
   },
   watch: {
     action(val) {
@@ -226,7 +251,7 @@ export default {
     },
     child(val) {
       if (val) {
-          this.getPlantillas();
+        this.getPlantillas();
       } else {
         this.editedItem.child = false;
       }
@@ -375,5 +400,20 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
+fieldset {
+  display: block;
+  margin-inline-start: 2px !important;
+  margin-inline-end: 2px !important;
+  padding-block-start: 0.35em !important;
+  padding-inline-start: 0.75em !important;
+  padding-inline-end: 0.75em !important;
+  padding-block-end: 0.625em !important;
+  min-inline-size: min-content !important;
+  border-width: 2px !important;
+  border-style: groove !important;
+  border-color: threedface !important;
+  border-image: initial !important;
+  width: 100%;
+}
 </style>

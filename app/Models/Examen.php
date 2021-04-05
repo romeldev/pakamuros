@@ -122,7 +122,7 @@ class Examen extends Model
     }
     public function scopeCustomView($query)
     {
-        return $query->select('Examenes.IdExamen','Examenes.custom_view',"Examenes.IdOrdenLaboratorio","Examenes.clave_e")->where("custom_view", "!=",NULL);
+        return $query->select('Examenes.IdExamen','Examenes.Descripcion','Examenes.custom_view',"Examenes.IdOrdenLaboratorio","Examenes.clave_e")->where("custom_view", "!=",NULL);
     }
 
     public function scopeGetCustomView($query)

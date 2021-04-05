@@ -44,7 +44,7 @@ class ExamenPlantilla extends Model
         'pivot',
     ];
 
-    protected $with = ['subexamenes'];
+    protected $with = ['subexamenes','parents_id'];
 
 
      /**
@@ -70,6 +70,8 @@ class ExamenPlantilla extends Model
     protected $casts = [
         'child'              => 'boolean',
         'ExamenPlantilla_id' => 'integer',
+        'IdExamenPlantilla' => 'integer',
+        'parent_id' => 'integer',
     ];
 
     /**
@@ -89,9 +91,31 @@ class ExamenPlantilla extends Model
 
     /**
      * Get the subexamenes that owns the examen
-     */
+     *//*
     public function subexamenes(){
         return $this->hasMany('App\Models\ExamenPlantilla','ExamenPlantilla_id','IdExamenPlantilla');
+    }*/
+    /**
+     * Get the subexamenes that owns the examen
+     */
+    public function parents(){
+        return $this->belongsToMany('App\Models\ExamenPlantilla', 'plantilla_plantilla', 'child_id', 'parent_id');
+    }
+    public function parents_id(){
+        return $this->belongsToMany('App\Models\ExamenPlantilla', 'plantilla_plantilla', 'child_id', 'parent_id')->ParentsID()->without(['subexamenes','parents_id']);
+    }
+    public function subexamenes(){
+        return $this->belongsToMany('App\Models\ExamenPlantilla', 'plantilla_plantilla', 'parent_id', 'child_id')->without(['subexamenes']);
+    }
+
+    public function scopeParentsID($query)
+    {
+        return $query->select('parent_id');
+    }
+
+    public function scopeGetParentsID($query)
+    {
+        return $this->scopeParentsID($query)->get();
     }
 
 }

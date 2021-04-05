@@ -214,53 +214,50 @@ class OrdenLaboratorioController extends Controller
             return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
         }]);*/
         $idOrden = $orden->IdOrdenLaboratorio;
-        $key = 'OL.ExamenesPorIdOL.' . $idOrden;
         $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['custom_view', '=', NULL]])
-        ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
-            $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
-        }])->get()->groupBy('areaLaboratorio.Nombre');
+            ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+            }])->get()->groupBy('areaLaboratorio.Nombre');
 
-        $width = 78;
-        $path_css = asset('css/style_pdf_print.css');
-        $stylesheet = file_get_contents($path_css);
-        $margin_right = 10;
-        $margin_left = 10;
-        $pdf = new Mpdf([
-            'mode' => 'utf-8',
-            //'format' => [$width, 110],
-            'margin_top' => 40,
-            'margin_right' => $margin_right,
-            'margin_bottom' => 20,
-            'margin_left' => $margin_left
-        ]);
 
         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
-        $edad = $orden->IdPaciente != 0 ? "Edad: " . $orden->Edad : '';
-        $header = view('pdf.laboratorio.header', compact('orden'));
-        $htmlH = $header->render();
-        $pdf->SetHTMLHeader($htmlH);
-        $pdf->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        $vista = view('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'));
-        $html = $vista->render();
-        $pdf->showWatermarkImage = true;
-        $pdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
-        $pdf->WriteHTML($html, HTMLParserMode::HTML_BODY);
-
+        $pdf = new MPDFClass();
+        $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $pageBreaker = true;
+        $cantSinPlantilla = count($items);
+        if ($cantSinPlantilla > 0) {
+            $pdf->loadView('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'));
+        }
         $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['custom_view', '!=', NULL]])
             ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }])->get()->groupBy('areaLaboratorio.Nombre', true);
 
-        foreach ($items as $key => $area) {
-            foreach ($area as $key => $plantilla) {
-                $pdf->WriteHTML('<pagebreak>');
-                $vista = view('pdf.laboratorio.custom_view.' . $plantilla->custom_view, compact('orden', 'items'));
-                $html = $vista->render();
-                $pdf->WriteHTML($html, HTMLParserMode::HTML_BODY);
+        $p_area = null;
+        $num = 0;
+        foreach ($items as $akey => $area) {
+            foreach ($area as $plkey => $plantilla) {
+                if ($p_area === $akey) {
+                    $num++;
+                } else {
+                    $num = 0;
+                }
+                if ($p_area === null) {
+                    $p_area = $akey;
+                } elseif ($p_area != $akey) {
+                    $p_area = $akey;
+                }
+                if ($cantSinPlantilla === 0 || $plantilla->child) {
+                    $pageBreaker = false;
+                } elseif (!$plantilla->child) {
+                    $pageBreaker = true;
+                }
+                $pdf->addView('pdf.laboratorio.custom_view.' . $plantilla->custom_view, compact('orden', 'plantilla', 'akey', 'area', 'num'), [], $pageBreaker);
             }
         }
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
-        $pdf->output('', 'I');
+        $pdf->stream();
     }
     /**
      * Retorna un pdf con los resultados de examenes de una orden de paciente
@@ -273,7 +270,7 @@ class OrdenLaboratorioController extends Controller
             return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
         }]);*/
         $idOrden = $orden->IdOrdenLaboratorio;
-        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['IdAreaLaboratorio', $area]])
+        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['IdAreaLaboratorio', $area], ['custom_view', '=', NULL]])
             ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }])
@@ -282,7 +279,26 @@ class OrdenLaboratorioController extends Controller
             ->get();
         $items = $items->groupBy('areaLaboratorio.Nombre');
 
-        $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass();
+        $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $pageBreaker = true;
+        if (count($items) > 0) {
+            $pdf->loadView('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'));
+        } else {
+            $pageBreaker = false;
+        }
+        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['IdAreaLaboratorio', $area], ['custom_view', '!=', NULL]])
+            ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+            }])->get()->groupBy('areaLaboratorio.Nombre', true);
+
+        foreach ($items as $key => $area) {
+            foreach ($area as $key => $plantilla) {
+                $pdf->addView('pdf.laboratorio.custom_view.' . $plantilla->custom_view, compact('orden', 'items'), [], $pageBreaker);
+            }
+        }
 
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
@@ -316,12 +332,35 @@ class OrdenLaboratorioController extends Controller
 
         $items = $items->groupBy('areaLaboratorio.Nombre', true);
 
-        $pdf = new MPDFClass();
 
+        $cantSinPlantilla = count($items);
         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass();
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Pagina{PAGENO} de {nbpg}');
-        $pdf->loadView('pdf.laboratorio.custom_view.' . $custom_view, compact('orden', 'items'));
+        $p_area = null;
+        $num = 0;
+        foreach ($items as $akey => $area) {
+            foreach ($area as $plkey => $plantilla) {
+                if ($p_area === $akey) {
+                    $num++;
+                } else {
+                    $num = 0;
+                }
+                if ($p_area === null) {
+                    $p_area = $akey;
+                } elseif ($p_area != $akey) {
+                    $p_area = $akey;
+                }
+                if ($cantSinPlantilla === 0 || $plantilla->child) {
+                    $pageBreaker = false;
+                } elseif (!$plantilla->child) {
+                    $pageBreaker = true;
+                }
+                $pdf->loadView('pdf.laboratorio.custom_view.' . $plantilla->custom_view, compact('orden', 'plantilla', 'akey', 'area', 'num'));
+            }
+        }
+        $pdf->getMpdf()->showWatermarkImage = true;
         $pdf->stream();
     }
     /**
@@ -331,22 +370,53 @@ class OrdenLaboratorioController extends Controller
      */
     public function visualizarResultadosPDF(OrdenLaboratorio $orden)
     {
-        //$orden->load('examenes.pruebas');
         $idOrden = $orden->IdOrdenLaboratorio;
-        $key = 'OL.ExamenesPorIdOL.' . $idOrden;
-        $items =   Cache::remember($key, 180, function () use ($idOrden) {
-            $sinAgrupar = Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null]])
-                ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
-                    $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
-                }])
-                ->withCount('pruebas')
-                //->orderBy('pruebas_count', 'desc')
-                ->get();
-            $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
-            return $agrupados;
-        });
+        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['custom_view', '=', NULL]])
+            ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+            }])->get()->groupBy('areaLaboratorio.Nombre');
+
+
         $user = OrdenLaboratorio::completadoPor($orden->IdOrdenLaboratorio);
-        $pdf = PDF::loadView('pdf.laboratorio.visualizarResultado', compact('orden', 'user', 'items'));
+        $pdf = new MPDFClass();
+        $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
+        if ($user != null) {
+            $usuarioGenera = "Generado por: " . $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno;
+            $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        }
+        $cantSinPlantilla = count($items);
+        $pageBreaker = true;
+        if ($cantSinPlantilla > 0) {
+            $pdf->loadView('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'));
+        }
+        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['custom_view', '!=', NULL]])
+            ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
+                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+            }])->get()->groupBy('areaLaboratorio.Nombre', true);
+
+        $p_area = null;
+        $num = 0;
+        foreach ($items as $akey => $area) {
+            foreach ($area as $plkey => $plantilla) {
+                if ($p_area === $akey) {
+                    $num++;
+                } else {
+                    $num = 0;
+                }
+                if ($p_area === null) {
+                    $p_area = $akey;
+                } elseif ($p_area != $akey) {
+                    $p_area = $akey;
+                }
+                if ($cantSinPlantilla === 0 || $plantilla->child) {
+                    $pageBreaker = false;
+                } elseif (!$plantilla->child) {
+                    $pageBreaker = true;
+                }
+                $pdf->addView('pdf.laboratorio.custom_view.' . $plantilla->custom_view, compact('orden', 'plantilla', 'akey', 'area', 'num'), [], $pageBreaker);
+            }
+        }
+
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
         if ($user == NULL) {
             return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');

@@ -14,7 +14,7 @@
               >
                 <v-list-item-title class="red--text">
                   <v-icon color="red" left dark>mdi-file-pdf</v-icon>
-                  {{ item.custom_view }}</v-list-item-title
+                  {{ item.Descripcion }}</v-list-item-title
                 >
               </v-list-item>
             </v-list>

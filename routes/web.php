@@ -1,10 +1,4 @@
 <?php
-
-use App\Events\Laboratorio\OrdenEvent;
-use App\Events\Laboratorio\NewOrdenEvent;
-use App\Models\OrdenLaboratorio;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 /*

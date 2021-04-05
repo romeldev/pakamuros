@@ -15,6 +15,7 @@ return [
 	'author'               => '',
 	'watermark'            => '',
 	'show_watermark'       => true,
+	'show_watermark_image'       => true,
 	'watermark_font'       => 'sans-serif',
 	'display_mode'         => 'fullpage',
 	'watermark_text_alpha' => 0.1,
