@@ -22,6 +22,8 @@ class ArchivoClinicoController extends Controller
         $historias = DB::connection('sqlsrv_sigh')->table("Citas as c")
             ->join("Pacientes as p", "p.IdPaciente", "=", "c.IdPaciente")
             ->join("Servicios as s", "s.IdServicio", "=", "c.IdServicio")
+            ->leftJoin("Medicos as m", "m.IdMedico", "=", "c.IdMedico")
+            ->leftJoin("Empleados as e", "e.IdEmpleado", "=", "m.IdEmpleado")
             ->select(
                 "c.Fecha",
                 "c.HoraInicio",
@@ -31,7 +33,8 @@ class ArchivoClinicoController extends Controller
                 "p.PrimerNombre",
                 "p.SegundoNombre",
                 "p.Telefono",
-                "s.Nombre as Servicio"
+                "s.Nombre as Servicio",
+                DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres  AS Doctor")
             )
             ->orderByRaw("c.Fecha,s.Nombre,c.HoraInicio")
             ->whereRaw($condition)
