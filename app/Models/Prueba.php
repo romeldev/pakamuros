@@ -55,6 +55,8 @@ class Prueba extends Model
         'EsPlantilla' => 'boolean',
         'MinimoValorReferencial' => 'double',
         'MaximoValorReferencial' => 'double',
+        'tiene_val_ref_det' => 'boolean',
+        'val_ref_det' => 'array',
     ];
     /**
      * Atributos que son asignables en masa.
@@ -74,7 +76,9 @@ class Prueba extends Model
         'Metodo',
         'TipoCampo',
         'DatosCombo',
-        'clave_p'
+        'clave_p',
+        'tiene_val_ref_det',
+        'val_ref_det'
     ];
     /**
      * Los examenes a los que pertenece item
