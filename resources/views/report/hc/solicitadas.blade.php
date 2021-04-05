@@ -287,6 +287,7 @@
                     <th class="with-border">Apell. y Nomb.</th>
                     <th class="with-border" width="10%">Telefono</th>
                     <th class="with-border">Servicio</th>
+                    <th class="with-border">Doctor</th>
                 </tr>
             </thead>
             <tbody class="with-border">
@@ -298,6 +299,7 @@
                         <td class="with-border">{{ $hc->ApellidoPaterno ." ". $hc->ApellidoMaterno." ". $hc->PrimerNombre." ". $hc->SegundoNombre}}</td>
                         <td class="with-border">{{ $hc->Telefono}}</td>
                         <td class="with-border">{{ $hc->Servicio}}</td>
+                        <td class="with-border">{{ $hc->Doctor}}</td>
                     </tr>
                 @endforeach
             </tbody>
