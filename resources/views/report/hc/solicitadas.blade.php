@@ -285,9 +285,9 @@
                     <th class="with-border" width="7%">H.Inicio</th>
                     <th class="with-border" width="7%">N° H.C.</th>
                     <th class="with-border">Apell. y Nomb.</th>
-                    <th class="with-border" width="10%">Telefono</th>
+                    <th class="with-border" width="10%">Teléfono</th>
                     <th class="with-border">Servicio</th>
-                    <th class="with-border">Medico</th>
+                    <th class="with-border">Médico</th>
                 </tr>
             </thead>
             <tbody class="with-border">
