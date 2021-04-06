@@ -7020,6 +7020,54 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -7044,10 +7092,11 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
         Medida: "",
         Orden: 1,
         TieneValorReferencial: false,
-        tiene_val_ref_det: false,
         TipoValorReferencial: null,
         MinimoValorReferencial: null,
         MaximoValorReferencial: null,
+        tiene_val_ref_det: false,
+        val_ref_det: null,
         TipoCampo: "number",
         DatosCombo: "",
         IdEmpleado: ""
@@ -7063,6 +7112,7 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
         TipoValorReferencial: null,
         MinimoValorReferencial: null,
         MaximoValorReferencial: null,
+        val_ref_det: null,
         TipoCampo: "number",
         DatosCombo: "",
         IdEmpleado: ""
@@ -7080,16 +7130,14 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
         id: "combo",
         value: "Opciones"
       }],
-      tiposValorReferencial: [{
-        id: "rango",
-        value: "rango"
-      }, {
-        id: "menorQue",
-        value: "Menor qué"
-      }, {
-        id: "mayorQue",
-        value: "Mayor qué"
-      }],
+      tiposValorReferencial: [],
+      tiposValorReferencialDet: [],
+      tipoReferenciales: [],
+      tipRefDef: [],
+      tipRefSelected: null,
+      tipValRefDet: null,
+      minValRefDet: null,
+      maxValRefDet: null,
       errors: []
     };
   },
@@ -7114,6 +7162,14 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
         return true;
       }
     },
+    disabledMinDet: function disabledMinDet() {
+      if (this.editedItem.tiene_val_ref_det && this.tipValRefDet != "menorQue") {
+        return false;
+      } else {
+        this.minValRefDet = null;
+        return true;
+      }
+    },
     disabledMax: function disabledMax() {
       if (this.editedItem.TieneValorReferencial && this.editedItem.TipoValorReferencial != "mayorQue") {
         return false;
@@ -7122,12 +7178,63 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
         return true;
       }
     },
+    disabledMaxDet: function disabledMaxDet() {
+      if (this.editedItem.tiene_val_ref_det && this.tipValRefDet != "mayorQue") {
+        return false;
+      } else {
+        this.maxValRefDet = null;
+        return true;
+      }
+    },
+    checkAddRef: function checkAddRef() {
+      if (this.editedItem.tiene_val_ref_det) {
+        if (this.tipRefSelected) {
+          switch (this.tipValRefDet) {
+            case "rango":
+              if (this.minValRefDet < this.maxValRefDet) {
+                return true;
+              } else {
+                return false;
+              }
+
+              break;
+
+            case "menorQue":
+              if (this.maxValRefDet > 0) {
+                return true;
+              } else {
+                return false;
+              }
+
+              break;
+
+            case "mayorQue":
+              if (this.minValRefDet) {
+                return true;
+              } else {
+                return false;
+              }
+
+              break;
+
+            default:
+              return false;
+              break;
+          }
+        } else {
+          return false;
+        }
+      } else {
+        return false;
+      }
+    },
     showReferencial: function showReferencial() {
       if (this.editedItem.TipoCampo != "number") {
         this.editedItem.TieneValorReferencial = false;
         this.editedItem.TipoValorReferencial = null;
         this.editedItem.MinimoValorReferencial = null;
         this.editedItem.MaximoValorReferencial = null;
+        this.editedItem.val_ref_det = null;
         return false;
       } else {
         return true;
@@ -7177,13 +7284,41 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
   },
   created: function created() {
     this.cargarItems();
+    this.tiposValorReferencial = [{
+      id: "rango",
+      value: "rango"
+    }, {
+      id: "menorQue",
+      value: "Menor qué"
+    }, {
+      id: "mayorQue",
+      value: "Mayor qué"
+    }];
+    this.tiposValorReferencialDet = this.tiposValorReferencial.slice();
+    this.tipoReferenciales = [{
+      id: "adultos",
+      value: "Adultos"
+    }, {
+      id: "hombres",
+      value: "Hombres"
+    }, {
+      id: "mujeres",
+      value: "Mujeres"
+    }, {
+      id: "neonatos",
+      value: "Recien nacidos"
+    }, {
+      id: "ninos",
+      value: "Niños"
+    }];
+    this.tipRefDef = this.tipoReferenciales.slice();
   },
   methods: {
     cargarItems: function cargarItems() {
       var _this2 = this;
 
-      axios.post("/api/laboratorio/prueba/list-pluck").then(function (_ref) {
-        var data = _ref.data;
+      axios.post("/api/laboratorio/prueba/list-pluck").then(function (_ref2) {
+        var data = _ref2.data;
 
         if (data.message == "OK") {
           _this2.pruebas = data.examenplantillas;
@@ -7239,8 +7374,8 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
       }
 
       if (this.editedIndex === -1) {
-        axios.post("/api/prueba/store", this.editedItem).then(function (_ref2) {
-          var data = _ref2.data;
+        axios.post("/api/prueba/store", this.editedItem).then(function (_ref3) {
+          var data = _ref3.data;
 
           if (data.status == "200") {
             Toast.fire({
@@ -7266,8 +7401,8 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
         });
       } else {
         var url = "/api/prueba/update";
-        axios.post(url, this.editedItem).then(function (_ref3) {
-          var data = _ref3.data;
+        axios.post(url, this.editedItem).then(function (_ref4) {
+          var data = _ref4.data;
 
           if (data.status == "200") {
             Toast.fire({
@@ -7292,6 +7427,49 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
 
         });
       }
+    },
+    addRefVal: function addRefVal() {
+      var _this5 = this;
+
+      var _ref = {
+        id: this.tipRefSelected,
+        tipo: this.tipValRefDet,
+        min: this.minValRefDet,
+        max: this.maxValRefDet
+      };
+
+      if (this.editedItem.val_ref_det) {
+        this.editedItem.val_ref_det.push(_ref);
+      } else {
+        this.editedItem.val_ref_det = [_ref];
+      }
+
+      var foundIndex = this.tipoReferenciales.findIndex(function (x) {
+        return x.id === _this5.tipRefSelected;
+      });
+
+      if (foundIndex >= 0) {
+        this.tipoReferenciales.splice(foundIndex, 1);
+        this.clearRef();
+      }
+    },
+    remRefVal: function remRefVal(id) {
+      var foundIndex = this.editedItem.val_ref_det.findIndex(function (x) {
+        return x.id === id;
+      });
+
+      if (foundIndex >= 0) {
+        this.editedItem.val_ref_det.splice(foundIndex, 1);
+      }
+
+      var _item = this.tipRefDef.find(function (x) {
+        return x.id === id;
+      });
+
+      this.tipoReferenciales.push(_item);
+    },
+    clearRef: function clearRef() {
+      this.tipValRefDet = this.minValRefDet = this.maxValRefDet = null;
     },
     swalMessage: function swalMessage(message) {
       var title = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "Advertencia!";
@@ -120238,7 +120416,7 @@ var render = function() {
   return _c(
     "v-dialog",
     {
-      attrs: { "max-width": "800px" },
+      attrs: { "max-width": "85vw" },
       model: {
         value: _vm.dialogState,
         callback: function($$v) {
@@ -120262,346 +120440,67 @@ var render = function() {
             { staticClass: "py-0" },
             [
               _c(
-                "v-container",
+                "v-row",
                 [
                   _c(
-                    "v-row",
-                    { staticClass: "py-0" },
+                    "v-col",
+                    { attrs: { cols: "9" } },
                     [
                       _c(
-                        "v-col",
-                        {
-                          staticClass: "py-0",
-                          attrs: { cols: "12", sm: "6", md: "6" }
-                        },
-                        [
-                          _c("v-text-field", {
-                            attrs: {
-                              "error-messages": _vm.errors.Descripcion,
-                              label: "Descripcion."
-                            },
-                            model: {
-                              value: _vm.editedItem.Descripcion,
-                              callback: function($$v) {
-                                _vm.$set(_vm.editedItem, "Descripcion", $$v)
-                              },
-                              expression: "editedItem.Descripcion"
-                            }
-                          })
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "v-col",
-                        {
-                          staticClass: "py-0",
-                          attrs: { cols: "12", sm: "6", md: "6" }
-                        },
-                        [
-                          _c("v-text-field", {
-                            attrs: {
-                              "error-messages": _vm.errors.Metodo,
-                              label: "Metodo"
-                            },
-                            model: {
-                              value: _vm.editedItem.Metodo,
-                              callback: function($$v) {
-                                _vm.$set(_vm.editedItem, "Metodo", $$v)
-                              },
-                              expression: "editedItem.Metodo"
-                            }
-                          })
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-row",
-                    { staticClass: "py-0" },
-                    [
-                      _c(
-                        "v-col",
-                        {
-                          staticClass: "py-0",
-                          attrs: { cols: "12", sm: "6", md: "6" }
-                        },
-                        [
-                          _c("v-select", {
-                            attrs: {
-                              items: _vm.items,
-                              "item-text": "value",
-                              "item-value": "id",
-                              label: "Tipo de respuesta"
-                            },
-                            on: {
-                              change: function($event) {
-                                _vm.editedItem.DatosCombo = ""
-                              }
-                            },
-                            model: {
-                              value: _vm.editedItem.TipoCampo,
-                              callback: function($$v) {
-                                _vm.$set(_vm.editedItem, "TipoCampo", $$v)
-                              },
-                              expression: "editedItem.TipoCampo"
-                            }
-                          })
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "v-col",
-                        {
-                          staticClass: "py-0",
-                          attrs: { cols: "6", sm: "3", md: "3" }
-                        },
-                        [
-                          _c("v-text-field", {
-                            attrs: {
-                              "error-messages": _vm.errors.Medida,
-                              label: "Medida"
-                            },
-                            model: {
-                              value: _vm.editedItem.Medida,
-                              callback: function($$v) {
-                                _vm.$set(_vm.editedItem, "Medida", $$v)
-                              },
-                              expression: "editedItem.Medida"
-                            }
-                          })
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "v-col",
-                        {
-                          staticClass: "py-0",
-                          attrs: { cols: "6", sm: "3", md: "3" }
-                        },
-                        [
-                          _c("v-text-field", {
-                            attrs: {
-                              width: "40px",
-                              "error-messages": _vm.errors.Orden,
-                              type: "number",
-                              min: "1",
-                              max: "50",
-                              label: "Prioridad"
-                            },
-                            model: {
-                              value: _vm.editedItem.Orden,
-                              callback: function($$v) {
-                                _vm.$set(_vm.editedItem, "Orden", $$v)
-                              },
-                              expression: "editedItem.Orden"
-                            }
-                          })
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-row",
-                    [
-                      _c("v-col", { attrs: { cols: "12" } }, [
-                        _c("span", [
-                          _vm._v(
-                            "*El sistema ordenara las pruebas de mayor a menor prioridad al\n              momento de ingresar resultados"
-                          )
-                        ])
-                      ])
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _vm.showOptions
-                    ? _c(
-                        "v-row",
-                        { staticClass: "py-0" },
+                        "v-container",
                         [
                           _c(
-                            "v-col",
-                            {
-                              staticClass: "py-0",
-                              attrs: { cols: "12", sm: "12", md: "12" }
-                            },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  "error-messages": _vm.errors.DatosCombo,
-                                  disabled: _vm.editedItem.TipoCampo != "combo",
-                                  label:
-                                    "Opciones a mostrar (Cada opcion debe estar separada de una coma)"
-                                },
-                                model: {
-                                  value: _vm.editedItem.DatosCombo,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.editedItem, "DatosCombo", $$v)
-                                  },
-                                  expression: "editedItem.DatosCombo"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      )
-                    : _vm._e(),
-                  _vm._v(" "),
-                  _vm.showReferencial
-                    ? _c(
-                        "v-row",
-                        { staticClass: "py-0" },
-                        [
-                          _c(
-                            "v-col",
-                            { staticClass: "py-0", attrs: { cols: "12" } },
+                            "v-row",
+                            { staticClass: "py-0" },
                             [
                               _c(
-                                "v-row",
+                                "v-col",
                                 {
                                   staticClass: "py-0",
-                                  attrs: { align: "center" }
+                                  attrs: { cols: "12", sm: "6", md: "6" }
                                 },
                                 [
-                                  _c(
-                                    "v-col",
-                                    { attrs: { cols: "3" } },
-                                    [
-                                      _c("v-checkbox", {
-                                        staticClass: "shrink mr-2 mt-0",
-                                        attrs: {
-                                          label: "Valor referencial general"
-                                        },
-                                        model: {
-                                          value:
-                                            _vm.editedItem
-                                              .TieneValorReferencial,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "TieneValorReferencial",
-                                              $$v
-                                            )
-                                          },
-                                          expression:
-                                            "editedItem.TieneValorReferencial"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
-                                    {
-                                      staticClass: "py-0",
-                                      attrs: { cols: "4", sm: "3", md: "3" }
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      "error-messages": _vm.errors.Descripcion,
+                                      label: "Descripcion."
                                     },
-                                    [
-                                      _c("v-select", {
-                                        attrs: {
-                                          "error-messages":
-                                            _vm.errors.TipoValorReferencial,
-                                          disabled: !_vm.editedItem
-                                            .TieneValorReferencial,
-                                          items: _vm.tiposValorReferencial,
-                                          "item-text": "value",
-                                          "item-value": "id",
-                                          label: "Tipo de valor referencial"
-                                        },
-                                        model: {
-                                          value:
-                                            _vm.editedItem.TipoValorReferencial,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "TipoValorReferencial",
-                                              $$v
-                                            )
-                                          },
-                                          expression:
-                                            "editedItem.TipoValorReferencial"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
-                                    {
-                                      staticClass: "py-0",
-                                      attrs: { cols: "3" }
+                                    model: {
+                                      value: _vm.editedItem.Descripcion,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.editedItem,
+                                          "Descripcion",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "editedItem.Descripcion"
+                                    }
+                                  })
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-col",
+                                {
+                                  staticClass: "py-0",
+                                  attrs: { cols: "12", sm: "6", md: "6" }
+                                },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      "error-messages": _vm.errors.Metodo,
+                                      label: "Metodo"
                                     },
-                                    [
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          width: "40px",
-                                          "error-messages":
-                                            _vm.errors.MinimoValorReferencial,
-                                          disabled: _vm.disabledMin,
-                                          label: "Valor minimo"
-                                        },
-                                        model: {
-                                          value:
-                                            _vm.editedItem
-                                              .MinimoValorReferencial,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "MinimoValorReferencial",
-                                              $$v
-                                            )
-                                          },
-                                          expression:
-                                            "editedItem.MinimoValorReferencial"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
-                                    { staticClass: "py-0" },
-                                    [
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          width: "40px",
-                                          "error-messages":
-                                            _vm.errors.MaximoValorReferencial,
-                                          disabled: _vm.disabledMax,
-                                          label: "Valor maximo"
-                                        },
-                                        model: {
-                                          value:
-                                            _vm.editedItem
-                                              .MaximoValorReferencial,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "MaximoValorReferencial",
-                                              $$v
-                                            )
-                                          },
-                                          expression:
-                                            "editedItem.MaximoValorReferencial"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  )
+                                    model: {
+                                      value: _vm.editedItem.Metodo,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.editedItem, "Metodo", $$v)
+                                      },
+                                      expression: "editedItem.Metodo"
+                                    }
+                                  })
                                 ],
                                 1
                               )
@@ -120610,138 +120509,144 @@ var render = function() {
                           ),
                           _vm._v(" "),
                           _c(
-                            "v-col",
-                            { staticClass: "py-0", attrs: { cols: "12" } },
+                            "v-row",
+                            { staticClass: "py-0" },
                             [
                               _c(
-                                "v-row",
+                                "v-col",
                                 {
                                   staticClass: "py-0",
-                                  attrs: { align: "center" }
+                                  attrs: { cols: "12", sm: "6", md: "6" }
                                 },
+                                [
+                                  _c("v-select", {
+                                    attrs: {
+                                      items: _vm.items,
+                                      "item-text": "value",
+                                      "item-value": "id",
+                                      label: "Tipo de respuesta"
+                                    },
+                                    on: {
+                                      change: function($event) {
+                                        _vm.editedItem.DatosCombo = ""
+                                      }
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.TipoCampo,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.editedItem,
+                                          "TipoCampo",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "editedItem.TipoCampo"
+                                    }
+                                  })
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-col",
+                                {
+                                  staticClass: "py-0",
+                                  attrs: { cols: "6", sm: "3", md: "3" }
+                                },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      "error-messages": _vm.errors.Medida,
+                                      label: "Medida"
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.Medida,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.editedItem, "Medida", $$v)
+                                      },
+                                      expression: "editedItem.Medida"
+                                    }
+                                  })
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-col",
+                                {
+                                  staticClass: "py-0",
+                                  attrs: { cols: "6", sm: "3", md: "3" }
+                                },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      width: "40px",
+                                      "error-messages": _vm.errors.Orden,
+                                      type: "number",
+                                      min: "1",
+                                      max: "50",
+                                      label: "Prioridad"
+                                    },
+                                    model: {
+                                      value: _vm.editedItem.Orden,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.editedItem, "Orden", $$v)
+                                      },
+                                      expression: "editedItem.Orden"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "v-row",
+                            [
+                              _c("v-col", { attrs: { cols: "12" } }, [
+                                _c("span", [
+                                  _vm._v(
+                                    "*El sistema ordenara las pruebas de mayor a menor prioridad\n                  al momento de ingresar resultados"
+                                  )
+                                ])
+                              ])
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _vm.showOptions
+                            ? _c(
+                                "v-row",
+                                { staticClass: "py-0 my-0" },
                                 [
                                   _c(
                                     "v-col",
-                                    { attrs: { cols: "3" } },
-                                    [
-                                      _c("v-checkbox", {
-                                        staticClass: "shrink mr-2 mt-0",
-                                        attrs: {
-                                          label: "Valor referencial detallado"
-                                        },
-                                        model: {
-                                          value:
-                                            _vm.editedItem.tiene_val_ref_det,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "tiene_val_ref_det",
-                                              $$v
-                                            )
-                                          },
-                                          expression:
-                                            "editedItem.tiene_val_ref_det"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
                                     {
                                       staticClass: "py-0",
-                                      attrs: { cols: "4", sm: "3", md: "3" }
-                                    },
-                                    [
-                                      _c("v-select", {
-                                        attrs: {
-                                          "error-messages":
-                                            _vm.errors.TipoValorReferencial,
-                                          disabled: !_vm.editedItem
-                                            .TieneValorReferencial,
-                                          items: _vm.tiposValorReferencial,
-                                          "item-text": "value",
-                                          "item-value": "id",
-                                          label: "Tipo de valor referencial"
-                                        },
-                                        model: {
-                                          value:
-                                            _vm.editedItem.TipoValorReferencial,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "TipoValorReferencial",
-                                              $$v
-                                            )
-                                          },
-                                          expression:
-                                            "editedItem.TipoValorReferencial"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
-                                    {
-                                      staticClass: "py-0",
-                                      attrs: { cols: "3" }
+                                      attrs: { cols: "12", sm: "12", md: "12" }
                                     },
                                     [
                                       _c("v-text-field", {
                                         attrs: {
-                                          width: "40px",
                                           "error-messages":
-                                            _vm.errors.MinimoValorReferencial,
-                                          disabled: _vm.disabledMin,
-                                          label: "Valor minimo"
+                                            _vm.errors.DatosCombo,
+                                          disabled:
+                                            _vm.editedItem.TipoCampo != "combo",
+                                          label:
+                                            "Opciones a mostrar (Cada opcion debe estar separada de una coma)"
                                         },
                                         model: {
-                                          value:
-                                            _vm.editedItem
-                                              .MinimoValorReferencial,
+                                          value: _vm.editedItem.DatosCombo,
                                           callback: function($$v) {
                                             _vm.$set(
                                               _vm.editedItem,
-                                              "MinimoValorReferencial",
+                                              "DatosCombo",
                                               $$v
                                             )
                                           },
-                                          expression:
-                                            "editedItem.MinimoValorReferencial"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
-                                    { staticClass: "py-0" },
-                                    [
-                                      _c("v-text-field", {
-                                        attrs: {
-                                          width: "40px",
-                                          "error-messages":
-                                            _vm.errors.MaximoValorReferencial,
-                                          disabled: _vm.disabledMax,
-                                          label: "Valor maximo"
-                                        },
-                                        model: {
-                                          value:
-                                            _vm.editedItem
-                                              .MaximoValorReferencial,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.editedItem,
-                                              "MaximoValorReferencial",
-                                              $$v
-                                            )
-                                          },
-                                          expression:
-                                            "editedItem.MaximoValorReferencial"
+                                          expression: "editedItem.DatosCombo"
                                         }
                                       })
                                     ],
@@ -120750,39 +120655,492 @@ var render = function() {
                                 ],
                                 1
                               )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.showReferencial
+                            ? _c(
+                                "v-row",
+                                { staticClass: "py-0 my-0" },
+                                [
+                                  _c(
+                                    "v-col",
+                                    {
+                                      staticClass: "py-0 my-0",
+                                      attrs: { cols: "12" }
+                                    },
+                                    [
+                                      _c(
+                                        "v-row",
+                                        {
+                                          staticClass: "py-0",
+                                          attrs: { align: "center" }
+                                        },
+                                        [
+                                          _c(
+                                            "v-col",
+                                            {
+                                              staticClass: "pb-0 mb-0",
+                                              attrs: { cols: "3" }
+                                            },
+                                            [
+                                              _c("v-checkbox", {
+                                                staticClass: "shrink mr-2 mt-0",
+                                                attrs: {
+                                                  label:
+                                                    "Valor referencial general"
+                                                },
+                                                model: {
+                                                  value:
+                                                    _vm.editedItem
+                                                      .TieneValorReferencial,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.editedItem,
+                                                      "TieneValorReferencial",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "editedItem.TieneValorReferencial"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-col",
+                                            {
+                                              staticClass: "pb-0 mb-0",
+                                              attrs: {
+                                                cols: "4",
+                                                sm: "3",
+                                                md: "3"
+                                              }
+                                            },
+                                            [
+                                              _c("v-select", {
+                                                attrs: {
+                                                  "error-messages":
+                                                    _vm.errors
+                                                      .TipoValorReferencial,
+                                                  disabled: !_vm.editedItem
+                                                    .TieneValorReferencial,
+                                                  items:
+                                                    _vm.tiposValorReferencial,
+                                                  "item-text": "value",
+                                                  "item-value": "id",
+                                                  label:
+                                                    "Tipo de valor referencial"
+                                                },
+                                                model: {
+                                                  value:
+                                                    _vm.editedItem
+                                                      .TipoValorReferencial,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.editedItem,
+                                                      "TipoValorReferencial",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "editedItem.TipoValorReferencial"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-col",
+                                            {
+                                              staticClass: "pb-0 mb-0",
+                                              attrs: { cols: "3" }
+                                            },
+                                            [
+                                              _c("v-text-field", {
+                                                attrs: {
+                                                  width: "40px",
+                                                  "error-messages":
+                                                    _vm.errors
+                                                      .MinimoValorReferencial,
+                                                  disabled: _vm.disabledMin,
+                                                  label: "Valor minimo"
+                                                },
+                                                model: {
+                                                  value:
+                                                    _vm.editedItem
+                                                      .MinimoValorReferencial,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.editedItem,
+                                                      "MinimoValorReferencial",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "editedItem.MinimoValorReferencial"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-col",
+                                            { staticClass: "pb-0 mb-0" },
+                                            [
+                                              _c("v-text-field", {
+                                                attrs: {
+                                                  width: "40px",
+                                                  "error-messages":
+                                                    _vm.errors
+                                                      .MaximoValorReferencial,
+                                                  disabled: _vm.disabledMax,
+                                                  label: "Valor maximo"
+                                                },
+                                                model: {
+                                                  value:
+                                                    _vm.editedItem
+                                                      .MaximoValorReferencial,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.editedItem,
+                                                      "MaximoValorReferencial",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "editedItem.MaximoValorReferencial"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    {
+                                      staticClass: "py-0 my-0",
+                                      attrs: { cols: "12" }
+                                    },
+                                    [
+                                      _c(
+                                        "v-row",
+                                        {
+                                          staticClass: "py-0 my-0",
+                                          attrs: { align: "center" }
+                                        },
+                                        [
+                                          _c(
+                                            "v-col",
+                                            {
+                                              staticClass: "py-0 my-0",
+                                              attrs: { cols: "3" }
+                                            },
+                                            [
+                                              _c("v-checkbox", {
+                                                staticClass: "shrink mr-2 mt-0",
+                                                attrs: {
+                                                  label:
+                                                    "Valor referencial detallado"
+                                                },
+                                                model: {
+                                                  value:
+                                                    _vm.editedItem
+                                                      .tiene_val_ref_det,
+                                                  callback: function($$v) {
+                                                    _vm.$set(
+                                                      _vm.editedItem,
+                                                      "tiene_val_ref_det",
+                                                      $$v
+                                                    )
+                                                  },
+                                                  expression:
+                                                    "editedItem.tiene_val_ref_det"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-col",
+                                            {
+                                              staticClass: "py-0 my-0",
+                                              attrs: { cols: "2" }
+                                            },
+                                            [
+                                              _c("v-select", {
+                                                attrs: {
+                                                  disabled: !_vm.editedItem
+                                                    .tiene_val_ref_det,
+                                                  items: _vm.tipoReferenciales,
+                                                  "item-text": "value",
+                                                  "item-value": "id",
+                                                  label: "Tipo"
+                                                },
+                                                model: {
+                                                  value: _vm.tipRefSelected,
+                                                  callback: function($$v) {
+                                                    _vm.tipRefSelected = $$v
+                                                  },
+                                                  expression: "tipRefSelected"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-col",
+                                            {
+                                              staticClass: "py-0 my-0",
+                                              attrs: { cols: "2" }
+                                            },
+                                            [
+                                              _c("v-select", {
+                                                attrs: {
+                                                  disabled: !_vm.editedItem
+                                                    .tiene_val_ref_det,
+                                                  items:
+                                                    _vm.tiposValorReferencialDet,
+                                                  "item-text": "value",
+                                                  "item-value": "id",
+                                                  label: "Tipo de referencial"
+                                                },
+                                                model: {
+                                                  value: _vm.tipValRefDet,
+                                                  callback: function($$v) {
+                                                    _vm.tipValRefDet = $$v
+                                                  },
+                                                  expression: "tipValRefDet"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-col",
+                                            {
+                                              staticClass: "py-0 my-0",
+                                              attrs: { cols: "2" }
+                                            },
+                                            [
+                                              _c("v-text-field", {
+                                                attrs: {
+                                                  width: "40px",
+                                                  disabled: _vm.disabledMinDet,
+                                                  label: "Valor minimo"
+                                                },
+                                                model: {
+                                                  value: _vm.minValRefDet,
+                                                  callback: function($$v) {
+                                                    _vm.minValRefDet = $$v
+                                                  },
+                                                  expression: "minValRefDet"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-col",
+                                            {
+                                              staticClass: "py-0 my-0",
+                                              attrs: { cols: "2" }
+                                            },
+                                            [
+                                              _c("v-text-field", {
+                                                attrs: {
+                                                  width: "40px",
+                                                  disabled: _vm.disabledMaxDet,
+                                                  label: "Valor maximo"
+                                                },
+                                                model: {
+                                                  value: _vm.maxValRefDet,
+                                                  callback: function($$v) {
+                                                    _vm.maxValRefDet = $$v
+                                                  },
+                                                  expression: "maxValRefDet"
+                                                }
+                                              })
+                                            ],
+                                            1
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-col",
+                                            {
+                                              staticClass: "py-0 my-0",
+                                              attrs: { cols: "1" }
+                                            },
+                                            [
+                                              _c(
+                                                "v-btn",
+                                                {
+                                                  attrs: {
+                                                    color: "success",
+                                                    fab: "",
+                                                    "x-small": "",
+                                                    disabled: !_vm.checkAddRef
+                                                  },
+                                                  on: { click: _vm.addRefVal }
+                                                },
+                                                [_vm._v("+")]
+                                              )
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    {
+                                      staticClass: "py-0 my-0",
+                                      attrs: { cols: "12" }
+                                    },
+                                    [
+                                      _vm.editedItem.val_ref_det
+                                        ? _c(
+                                            "table",
+                                            _vm._l(
+                                              _vm.editedItem.val_ref_det,
+                                              function(item, i) {
+                                                return _c("tr", { key: i }, [
+                                                  _c(
+                                                    "td",
+                                                    [
+                                                      _c(
+                                                        "v-btn",
+                                                        {
+                                                          staticClass: "mr-4",
+                                                          attrs: {
+                                                            color: "error",
+                                                            fab: "",
+                                                            "x-small": ""
+                                                          },
+                                                          on: {
+                                                            click: function(
+                                                              $event
+                                                            ) {
+                                                              return _vm.remRefVal(
+                                                                item.id
+                                                              )
+                                                            }
+                                                          }
+                                                        },
+                                                        [_vm._v("-")]
+                                                      )
+                                                    ],
+                                                    1
+                                                  ),
+                                                  _vm._v(" "),
+                                                  _c("td", [
+                                                    _vm._v(_vm._s(item.id))
+                                                  ])
+                                                ])
+                                              }
+                                            ),
+                                            0
+                                          )
+                                        : _vm._e()
+                                    ]
+                                  )
+                                ],
+                                1
+                              )
+                            : _vm._e()
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "3" } },
+                    [
+                      _c(
+                        "v-container",
+                        [
+                          _c(
+                            "v-row",
+                            { staticClass: "py-0" },
+                            [
+                              _c(
+                                "v-col",
+                                {
+                                  staticClass: "py-0 red--text",
+                                  attrs: { cols: "12" }
+                                },
+                                [
+                                  _vm._v(
+                                    "\n                *Pruebas similares ya registradas:\n              "
+                                  )
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-col",
+                                { staticClass: "py-0", attrs: { cols: "12" } },
+                                [
+                                  _c(
+                                    "ul",
+                                    _vm._l(_vm.itemsSimilares, function(
+                                      prue,
+                                      i
+                                    ) {
+                                      return _c(
+                                        "li",
+                                        { key: i, staticClass: "red--text" },
+                                        [
+                                          _vm._v(
+                                            "\n                    " +
+                                              _vm._s(
+                                                Math.round(prue.per) +
+                                                  "%  - " +
+                                                  prue.nombre
+                                              ) +
+                                              "\n                  "
+                                          )
+                                        ]
+                                      )
+                                    }),
+                                    0
+                                  )
+                                ]
+                              )
                             ],
                             1
                           )
                         ],
                         1
                       )
-                    : _vm._e()
+                    ],
+                    1
+                  )
                 ],
                 1
               )
             ],
             1
           ),
-          _vm._v(" "),
-          _c("v-card-actions", { staticClass: "py-0 my-0 red--text" }, [
-            _vm._v("*Pruebas registradas similares:\n    ")
-          ]),
-          _vm._v(" "),
-          _c("v-card-actions", { staticClass: "py-0 my-0" }, [
-            _c(
-              "ul",
-              _vm._l(_vm.itemsSimilares, function(prue, i) {
-                return _c("li", { key: i, staticClass: "red--text" }, [
-                  _vm._v(
-                    "\n          " +
-                      _vm._s(Math.round(prue.per) + "%  - " + prue.nombre) +
-                      "\n        "
-                  )
-                ])
-              }),
-              0
-            )
-          ]),
           _vm._v(" "),
           _c(
             "v-card-actions",
