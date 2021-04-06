@@ -287,7 +287,7 @@
                     <th class="with-border">Apell. y Nomb.</th>
                     <th class="with-border" width="10%">Telefono</th>
                     <th class="with-border">Servicio</th>
-                    <th class="with-border">Doctor</th>
+                    <th class="with-border">Medico</th>
                 </tr>
             </thead>
             <tbody class="with-border">
