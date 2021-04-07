@@ -73,7 +73,7 @@ class ExamenPlantillaController extends Controller
             'prioridad'                  => $request['prioridad'],
             'custom_view'                => $request['custom_view'],
         ]);
-        Auditoria::Registrar($request->IdEmpleado, 'ExamenPlantillas', 'Registrar', $examenPlantilla->IdExamenPlantilla);
+        Auditoria::Registrar($request->IdEmpleado, 'ExamenPlantillas', 'Registrar', $examenPlantilla->IdExamenPlantilla,$request['Descripcion']);
         Cache::forget('OL.ExamePlantillaListarSelect');
         return ['status' => 200, 'message' => 'Creado con exito'];
     }
@@ -101,7 +101,7 @@ class ExamenPlantillaController extends Controller
             'prioridad'                  => $request['prioridad'],
             'custom_view'                => $request['custom_view'],
         ]);
-        Auditoria::Registrar($request->IdEmpleado, 'ExamenPlantillas', 'Actualizar', $request['IdExamenPlantilla']);
+        Auditoria::Registrar($request->IdEmpleado, 'ExamenPlantillas', 'Actualizar', $request['IdExamenPlantilla'],$request['Descripcion']);
         Cache::forget('OL.ExamePlantillaListarSelect');
         return ['status' => 200, 'message' => 'Editado con exito'];
     }
