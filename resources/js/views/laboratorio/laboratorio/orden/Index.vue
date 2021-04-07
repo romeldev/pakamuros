@@ -189,17 +189,7 @@
               >
             </template>
             <v-list>
-              <v-list-item
-                @click="
-                  $router.push({
-                    name: 'laboratorio.orden.resultados',
-                    params: {
-                      IdOrdenLaboratorio: item.IdOrdenLaboratorio,
-                      Paciente: item.ApellidosNombres,
-                    },
-                  })
-                "
-              >
+              <v-list-item @click="ingresarResultados(item)">
                 <v-list-item-title class="blue-grey--text">
                   <v-icon color="blue-grey" left dark>
                     mdi-beaker-plus-outline
@@ -213,7 +203,10 @@
                   Reporte completo</v-list-item-title
                 >
               </v-list-item>
-              <v-list-item v-if="item.customviews_count > 0" @click="displayReportByCustomViews(item)">
+              <v-list-item
+                v-if="item.customviews_count > 0"
+                @click="displayReportByCustomViews(item)"
+              >
                 <v-list-item-title class="indigo--text">
                   <v-icon color="indigo" left dark> mdi-file-pdf </v-icon>
                   Reporte por plantillas</v-list-item-title
@@ -304,7 +297,7 @@ export default {
   components: {
     ModalEditarExamenes,
     DialogTipoReporte,
-    DialogCustomReports
+    DialogCustomReports,
   },
   data: () => ({
     searchValue: "",
@@ -481,6 +474,19 @@ export default {
           return "red";
           break;
       }
+    },
+    ingresarResultados(item) {
+      this.$store.commit("SET_PACIENTE", {
+        id: item.IdPaciente,
+        nombre: item.ApellidosNombres,
+        sexo: item.Sexo,
+      });
+      this.$router.push({
+        name: "laboratorio.orden.resultados",
+        params: {
+          IdOrdenLaboratorio: item.IdOrdenLaboratorio,
+        },
+      });
     },
     loadItems() {
       this.isSearch = false;

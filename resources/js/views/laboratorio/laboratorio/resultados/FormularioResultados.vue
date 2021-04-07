@@ -121,7 +121,16 @@
                           </td>
                           <td>
                             <div style="font-size: 0.7rem">
-                              {{ getValorReferencial(input) }}
+                              <div v-if="input.TieneValorReferencial">
+                                {{ getValorReferencial(input) }}
+                              </div>
+                              <ul type="”A”" v-if="input.tiene_val_ref_det">
+                                <li
+                                  v-for="(vrd, i) in input.val_ref_det"
+                                  :key="i"
+                                  v-text="formatRefDet(vrd)"
+                                />
+                              </ul>
                             </div>
                           </td>
                           <td>
@@ -256,7 +265,9 @@
             </div>
             <div v-if="!examen.child">
               <v-card class="mb-4 ml-2" elevation="0" outlined width="100vw">
-                <v-card-title class="justify-center red--text">{{ examen.Descripcion }} </v-card-title>
+                <v-card-title class="justify-center red--text"
+                  >{{ examen.Descripcion }}
+                </v-card-title>
                 <v-card-text>
                   <exams-component
                     :examenes.sync="examen.subexamenes"
@@ -356,7 +367,9 @@
         </v-icon>
         Atras
       </v-btn>
-      <span class="black--text">{{ Paciente }}</span>
+      <span class="deep-orange--text accent-4" v-if="Paciente.nombre"
+        >PACIENTE: {{ Paciente.nombre }}</span
+      >
       <v-spacer></v-spacer>
       <v-btn
         color="primary"
@@ -373,7 +386,7 @@
 <script>
 import ExamsComponent from "./componente-examenes.vue";
 export default {
-  props: ["IdOrdenLaboratorio", "Paciente"],
+  props: ["IdOrdenLaboratorio"],
   components: {
     ExamsComponent,
   },
@@ -381,6 +394,7 @@ export default {
     items: [],
     loading: true,
     examsAction: "",
+    Paciente: "",
     tiposMuestras: [
       "SUERO",
       "PLASMA",
@@ -411,6 +425,8 @@ export default {
   },
   created() {
     this.$store.dispatch("is", "LA");
+    this.Paciente = this.$store.getters.GET_PACIENTE.nombre;
+    this.searchPacParam();
     this.searchExamenesPorIdOrden();
   },
   methods: {
@@ -436,6 +452,33 @@ export default {
             // console.log(error.request);
           } else {
             this.verificarConexion(error);
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+    },
+    searchPacParam() {
+      let _pac = this.$store.getters.GET_PACIENTE;
+      axios
+        .post(`/api/paciente/buscar-param`, { id: _pac.id })
+        .then(({ data }) => {
+          this.$store.commit("SET_PACIENTE", {
+            id: _pac.id,
+            nombre: _pac.nombre,
+            sexo: _pac.sexo,
+            fechNac: data.fechNac,
+            edad: data.edad,
+            idSexo: data.idSexo,
+          });
+          this.Paciente = this.$store.getters.GET_PACIENTE;
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
             // console.log("Error", error.message);
           }
           // console.log(error.config);
@@ -679,43 +722,74 @@ export default {
     },
     checkInput(item) {
       let color = "black--text";
+      let tieneValRef = item.TieneValorReferencial;
       let tipValRef = item.TipoValorReferencial;
       let tipCampo = item.TipoCampo;
       let result = item.Resultado;
       let min = item.MinimoValorReferencial;
       let max = item.MaximoValorReferencial;
-      if (result) {
-        if (tipCampo === "number" && result.length > 0) {
-          switch (tipValRef) {
-            case "rango":
-              if (result < min) {
-                color = "indigo--text";
-              }
-              if (result > max) {
-                color = "red--text";
-              }
-              return color;
-              break;
-            case "menorQue":
-              if (result > max) {
-                color = "red--text";
-              }
-              return color;
-              break;
-            case "mayorQue":
-              if (result < min) {
-                color = "red--text";
-              }
-              break;
+      let tienevalRefDet = item.tiene_val_ref_det;
+      let valRefDet = item.val_ref_det;
+      if (tieneValRef) {
+        if (result) {
+          if (tipCampo === "number" && result.length > 0) {
+            color = this.switchInput(tipValRef, result, min, max);
+          }
+        }
+      }
+      if (tienevalRefDet) {
+        if (result) {
+          if (tipCampo === "number" && result.length > 0) {
+              if (valRefDet.id === "adultos") {
 
-            default:
-              return "";
+              }
+            switch (valRefDet.id) {
+              case "adultos":
+                break;
+              case "hombres":
+                break;
+              case "mujeres":
+                break;
+              case "neonatos":
+                break;
+              case "ninos":
+                break;
 
-              break;
+              default:
+                break;
+            }
+            color = this.switchInput(tipValRef, result, min, max);
           }
         }
       }
       return color;
+    },
+    switchInput(tipValRef, result, min, max) {
+      let _cls = "black--text";
+      switch (tipValRef) {
+        case "rango":
+          if (result < min) {
+            _cls = "indigo--text";
+          }
+          if (result > max) {
+            _cls = "red--text";
+          }
+          break;
+        case "menorQue":
+          if (result > max) {
+            _cls = "red--text";
+          }
+          break;
+        case "mayorQue":
+          if (result < min) {
+            _cls = "red--text";
+          }
+
+        default:
+          _cls = "";
+          break;
+      }
+      return _cls;
     },
     swalMessage(message, title = "Advertencia!", icon = "warning") {
       Swal.fire({

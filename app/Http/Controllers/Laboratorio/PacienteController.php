@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Laboratorio;
+
 use App\Http\Controllers\Controller;
 
 use App\Models\Paciente;
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\DB;
 class PacienteController extends Controller
 {
     const nElementosPagina = 10;
+    const adulto = 17;
+    const niño = 0;
     public function buscar(Request $request)
     {
         $tipoBusqueda = $request->tipo;
@@ -50,5 +53,19 @@ class PacienteController extends Controller
         } else {
             return ['status' => 200, 'message' => 'No se encontro el paciente buscado', 'pacientes' => $paciente];
         }
+    }
+    public function buscarParam(Request $request)
+    {
+        $calEdad = "FLOOR((CAST (GetDate() AS INTEGER) - CAST(FechaNacimiento AS INTEGER)) / 365.25)";
+        $id = $request->id;
+        $paciente = Paciente::select(
+            'IdPaciente as id',
+            'IdTipoSexo as idSexo',
+            'FechaNacimiento as fechNac',
+            DB::raw("$calEdad AS edad"),
+            DB::raw("case when ($calEdad) > " . self::adulto . " then 'adulto' when ($calEdad) > " . self::niño . " then 'niño' Else 'neonato' END AS categoria"),
+        )->where('IdPaciente', $id)->firstOrFail();
+
+        return $paciente;
     }
 }

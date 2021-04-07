@@ -7284,36 +7284,39 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
   },
   created: function created() {
     this.cargarItems();
-    this.tiposValorReferencial = [{
-      id: "rango",
-      value: "rango"
-    }, {
-      id: "menorQue",
-      value: "Menor qué"
-    }, {
-      id: "mayorQue",
-      value: "Mayor qué"
-    }];
-    this.tiposValorReferencialDet = this.tiposValorReferencial.slice();
-    this.tipoReferenciales = [{
-      id: "adultos",
-      value: "Adultos"
-    }, {
-      id: "hombres",
-      value: "Hombres"
-    }, {
-      id: "mujeres",
-      value: "Mujeres"
-    }, {
-      id: "neonatos",
-      value: "Recien nacidos"
-    }, {
-      id: "ninos",
-      value: "Niños"
-    }];
-    this.tipRefDef = this.tipoReferenciales.slice();
+    this.defaultValues();
   },
   methods: {
+    defaultValues: function defaultValues() {
+      this.tiposValorReferencial = [{
+        id: "rango",
+        value: "rango"
+      }, {
+        id: "menorQue",
+        value: "Menor qué"
+      }, {
+        id: "mayorQue",
+        value: "Mayor qué"
+      }];
+      this.tiposValorReferencialDet = this.tiposValorReferencial.slice();
+      this.tipoReferenciales = [{
+        id: "adultos",
+        value: "Adultos"
+      }, {
+        id: "hombres",
+        value: "Hombres"
+      }, {
+        id: "mujeres",
+        value: "Mujeres"
+      }, {
+        id: "neonatos",
+        value: "Recien nacidos"
+      }, {
+        id: "ninos",
+        value: "Niños"
+      }];
+      this.tipRefDef = this.tipoReferenciales.slice();
+    },
     cargarItems: function cargarItems() {
       var _this2 = this;
 
@@ -7351,6 +7354,7 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
         _this3.errors = [];
       });
       this.dialogState = false;
+      this.defaultValues();
     },
     save: function save() {
       var _this4 = this;
@@ -7460,6 +7464,10 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
 
       if (foundIndex >= 0) {
         this.editedItem.val_ref_det.splice(foundIndex, 1);
+
+        if (this.editedItem.val_ref_det.length === 0) {
+          this.editedItem.val_ref_det = null;
+        }
       }
 
       var _item = this.tipRefDef.find(function (x) {
@@ -7467,6 +7475,29 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
       });
 
       this.tipoReferenciales.push(_item);
+    },
+    formatRef: function formatRef(item) {
+      var _msg = "";
+
+      switch (item.tipo) {
+        case "rango":
+          _msg = "".concat(item.id, ": ").concat(item.min, " - ").concat(item.max);
+          break;
+
+        case "menorQue":
+          _msg = "".concat(item.id, ": < ").concat(item.max);
+          break;
+
+        case "mayorQue":
+          _msg = "".concat(item.id, ": ").concat(item.min, " <");
+          break;
+
+        default:
+          _msg = "error";
+          break;
+      }
+
+      return _msg;
     },
     clearRef: function clearRef() {
       this.tipValRefDet = this.minValRefDet = this.maxValRefDet = null;
@@ -7536,6 +7567,16 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -7688,22 +7729,22 @@ __webpack_require__.r(__webpack_exports__);
     },
     getValorReferencial: function getValorReferencial(item) {
       var tipoValorReferencial = item.TipoValorReferencial;
-      var valorRef;
+      var _msg = "";
 
       switch (tipoValorReferencial) {
         case "rango":
-          valorRef = "".concat(item.MinimoValorReferencial, " A ").concat(item.MaximoValorReferencial);
-          return valorRef;
+          _msg = "General: ".concat(item.MinimoValorReferencial, " A ").concat(item.MaximoValorReferencial);
+          return _msg;
           break;
 
         case "menorQue":
-          valorRef = "< ".concat(item.MaximoValorReferencial);
-          return valorRef;
+          _msg = "General: < ".concat(item.MaximoValorReferencial);
+          return _msg;
           break;
 
         case "mayorQue":
-          valorRef = "".concat(item.MinimoValorReferencial, " <");
-          return valorRef;
+          _msg = "General: ".concat(item.MinimoValorReferencial, " <");
+          return _msg;
           break;
 
         default:
@@ -9769,13 +9810,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
 
 
 
@@ -10014,6 +10048,19 @@ __webpack_require__.r(__webpack_exports__);
           return "red";
           break;
       }
+    },
+    ingresarResultados: function ingresarResultados(item) {
+      this.$store.commit("SET_PACIENTE", {
+        id: item.IdPaciente,
+        nombre: item.ApellidosNombres,
+        sexo: item.Sexo
+      });
+      this.$router.push({
+        name: "laboratorio.orden.resultados",
+        params: {
+          IdOrdenLaboratorio: item.IdOrdenLaboratorio
+        }
+      });
     },
     loadItems: function loadItems() {
       var _this2 = this;
@@ -11273,9 +11320,22 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ["IdOrdenLaboratorio", "Paciente"],
+  props: ["IdOrdenLaboratorio"],
   components: {
     ExamsComponent: _componente_examenes_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
@@ -11284,6 +11344,7 @@ __webpack_require__.r(__webpack_exports__);
       items: [],
       loading: true,
       examsAction: "",
+      Paciente: "",
       tiposMuestras: ["SUERO", "PLASMA", "SANGRE TOTAL", "ORINA", "LCR", "LIQUIDO PLEURAL", "LIQUIDO ASCITICO", "HECES", "SECRECION", "ESPUTO", "SEMEN", "RASPADO DE PIEL", "SECRECION FARINGEA", "SECRECION VAGINAL", "SECRECION DE HERIDA"],
       loadingValidar: false,
       loadingGuardar: false
@@ -11299,6 +11360,8 @@ __webpack_require__.r(__webpack_exports__);
   },
   created: function created() {
     this.$store.dispatch("is", "LA");
+    this.Paciente = this.$store.getters.GET_PACIENTE.nombre;
+    this.searchPacParam();
     this.searchExamenesPorIdOrden();
   },
   methods: {
@@ -11329,8 +11392,36 @@ __webpack_require__.r(__webpack_exports__);
 
       });
     },
-    save: function save() {
+    searchPacParam: function searchPacParam() {
       var _this2 = this;
+
+      var _pac = this.$store.getters.GET_PACIENTE;
+      axios.post("/api/paciente/buscar-param", {
+        id: _pac.id
+      }).then(function (_ref2) {
+        var data = _ref2.data;
+
+        _this2.$store.commit("SET_PACIENTE", {
+          id: _pac.id,
+          nombre: _pac.nombre,
+          sexo: _pac.sexo,
+          fechNac: data.fechNac,
+          edad: data.edad,
+          idSexo: data.idSexo
+        });
+
+        _this2.Paciente = _this2.$store.getters.GET_PACIENTE;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {// console.log(error.request);
+        } else {// console.log("Error", error.message);
+          } // console.log(error.config);
+
+      });
+    },
+    save: function save() {
+      var _this3 = this;
 
       this.loadingGuardar = true; //Empleado
 
@@ -11349,65 +11440,6 @@ __webpack_require__.r(__webpack_exports__);
         examenes: this.items,
         IdEmpleado: id,
         IdOrdenLaboratorio: this.IdOrdenLaboratorio
-      }).then(function (_ref2) {
-        var data = _ref2.data;
-
-        if (data.status == "200") {
-          Toast.fire({
-            icon: "success",
-            title: data.message
-          });
-
-          _this2.searchExamenesPorIdOrden();
-          /*
-          window.history.length > 1
-            ? this.$router.go(-1)
-            : this.$router.push({ name: "laboratorio.orden.index" });*/
-
-        } else {
-          _this2.swalMessage(data.message);
-        }
-      })["catch"](function (error) {
-        if (error.response) {
-          Toast.fire({
-            icon: "error",
-            title: error.response.data.message
-          });
-
-          if (error.response.status == 422) {
-            //console.log(errors);
-            _this2.errors = error.response.data.errors;
-          } else {
-            _this2.close();
-          }
-        } else {
-          _this2.verificarConexion(error);
-        } // console.log(error.config);
-
-      })["finally"](function () {
-        _this2.loadingGuardar = false;
-      });
-    },
-    saveExamen: function saveExamen(examen) {
-      var _this3 = this;
-
-      this.loadingGuardar = true; //Empleado
-
-      var id = this.$store.getters.GET_USER_ID;
-      this.$store.dispatch("STORE_LOG", {
-        accion: "click-guardar-resultados-examen",
-        tabla: "Examenes",
-        id_referencia: examen.IdExamen,
-        detalle: {
-          FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
-          detalles: examen
-        },
-        id_empleado: id
-      });
-      axios.post("/api/laboratorio/examen/completar", {
-        examen: examen,
-        IdEmpleado: id,
-        IdOrdenLaboratorio: this.IdOrdenLaboratorio
       }).then(function (_ref3) {
         var data = _ref3.data;
 
@@ -11416,10 +11448,13 @@ __webpack_require__.r(__webpack_exports__);
             icon: "success",
             title: data.message
           });
+
+          _this3.searchExamenesPorIdOrden();
           /*
           window.history.length > 1
             ? this.$router.go(-1)
             : this.$router.push({ name: "laboratorio.orden.index" });*/
+
         } else {
           _this3.swalMessage(data.message);
         }
@@ -11444,8 +11479,64 @@ __webpack_require__.r(__webpack_exports__);
         _this3.loadingGuardar = false;
       });
     },
-    validar: function validar(examen) {
+    saveExamen: function saveExamen(examen) {
       var _this4 = this;
+
+      this.loadingGuardar = true; //Empleado
+
+      var id = this.$store.getters.GET_USER_ID;
+      this.$store.dispatch("STORE_LOG", {
+        accion: "click-guardar-resultados-examen",
+        tabla: "Examenes",
+        id_referencia: examen.IdExamen,
+        detalle: {
+          FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
+          detalles: examen
+        },
+        id_empleado: id
+      });
+      axios.post("/api/laboratorio/examen/completar", {
+        examen: examen,
+        IdEmpleado: id,
+        IdOrdenLaboratorio: this.IdOrdenLaboratorio
+      }).then(function (_ref4) {
+        var data = _ref4.data;
+
+        if (data.status == "200") {
+          Toast.fire({
+            icon: "success",
+            title: data.message
+          });
+          /*
+          window.history.length > 1
+            ? this.$router.go(-1)
+            : this.$router.push({ name: "laboratorio.orden.index" });*/
+        } else {
+          _this4.swalMessage(data.message);
+        }
+      })["catch"](function (error) {
+        if (error.response) {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message
+          });
+
+          if (error.response.status == 422) {
+            //console.log(errors);
+            _this4.errors = error.response.data.errors;
+          } else {
+            _this4.close();
+          }
+        } else {
+          _this4.verificarConexion(error);
+        } // console.log(error.config);
+
+      })["finally"](function () {
+        _this4.loadingGuardar = false;
+      });
+    },
+    validar: function validar(examen) {
+      var _this5 = this;
 
       //Empleado
       var id = this.$store.getters.GET_USER_ID;
@@ -11470,20 +11561,20 @@ __webpack_require__.r(__webpack_exports__);
         cancelButtonText: "Cancelar"
       }).then(function (result) {
         if (result.isConfirmed) {
-          _this4.loadingValidar = true;
-          _this4.loadingGuardar = true;
+          _this5.loadingValidar = true;
+          _this5.loadingGuardar = true;
           axios.post("/api/laboratorio/examen/completar", {
             examen: examen,
             IdEmpleado: id,
-            IdOrdenLaboratorio: _this4.IdOrdenLaboratorio
-          }).then(function (_ref4) {
-            var data = _ref4.data;
+            IdOrdenLaboratorio: _this5.IdOrdenLaboratorio
+          }).then(function (_ref5) {
+            var data = _ref5.data;
 
             if (data.status == "200") {
               axios.post("/api/laboratorio/orden/examen/validar/".concat(examen.IdExamen), {
                 IdEmpleado: id
-              }).then(function (_ref5) {
-                var data = _ref5.data;
+              }).then(function (_ref6) {
+                var data = _ref6.data;
 
                 if (data.status == "200") {
                   Toast.fire({
@@ -11491,9 +11582,9 @@ __webpack_require__.r(__webpack_exports__);
                     title: data.message
                   });
 
-                  _this4.searchExamenesPorIdOrden();
+                  _this5.searchExamenesPorIdOrden();
                 } else {
-                  _this4.swalMessage(data.message);
+                  _this5.swalMessage(data.message);
                 }
               })["catch"](function (error) {
                 if (error.response) {
@@ -11504,19 +11595,19 @@ __webpack_require__.r(__webpack_exports__);
 
                   if (error.response.status == 422) {
                     //console.log(errors);
-                    _this4.errors = error.response.data.errors;
+                    _this5.errors = error.response.data.errors;
                   } else {
-                    _this4.close();
+                    _this5.close();
                   }
                 } else {
-                  _this4.verificarConexion(error);
+                  _this5.verificarConexion(error);
                 } // console.log(error.config);
 
               })["finally"](function () {
-                _this4.loadingValidar = false;
+                _this5.loadingValidar = false;
               });
             } else {
-              _this4.swalMessage(data.message);
+              _this5.swalMessage(data.message);
             }
           })["catch"](function (error) {
             if (error.response) {
@@ -11527,16 +11618,16 @@ __webpack_require__.r(__webpack_exports__);
 
               if (error.response.status == 422) {
                 //console.log(errors);
-                _this4.errors = error.response.data.errors;
+                _this5.errors = error.response.data.errors;
               } else {
-                _this4.close();
+                _this5.close();
               }
             } else {
-              _this4.verificarConexion(error);
+              _this5.verificarConexion(error);
             } // console.log(error.config);
 
           })["finally"](function () {
-            _this4.loadingGuardar = false;
+            _this5.loadingGuardar = false;
           });
         }
       });
@@ -11568,50 +11659,88 @@ __webpack_require__.r(__webpack_exports__);
     },
     checkInput: function checkInput(item) {
       var color = "black--text";
+      var tieneValRef = item.TieneValorReferencial;
       var tipValRef = item.TipoValorReferencial;
       var tipCampo = item.TipoCampo;
       var result = item.Resultado;
       var min = item.MinimoValorReferencial;
       var max = item.MaximoValorReferencial;
+      var tienevalRefDet = item.tiene_val_ref_det;
+      var valRefDet = item.val_ref_det;
 
-      if (result) {
-        if (tipCampo === "number" && result.length > 0) {
-          switch (tipValRef) {
-            case "rango":
-              if (result < min) {
-                color = "indigo--text";
-              }
+      if (tieneValRef) {
+        if (result) {
+          if (tipCampo === "number" && result.length > 0) {
+            color = this.switchInput(tipValRef, result, min, max);
+          }
+        }
+      }
 
-              if (result > max) {
-                color = "red--text";
-              }
+      if (tienevalRefDet) {
+        if (result) {
+          if (tipCampo === "number" && result.length > 0) {
+            if (valRefDet.id === "adultos") {}
 
-              return color;
-              break;
+            switch (valRefDet.id) {
+              case "adultos":
+                break;
 
-            case "menorQue":
-              if (result > max) {
-                color = "red--text";
-              }
+              case "hombres":
+                break;
 
-              return color;
-              break;
+              case "mujeres":
+                break;
 
-            case "mayorQue":
-              if (result < min) {
-                color = "red--text";
-              }
+              case "neonatos":
+                break;
 
-              break;
+              case "ninos":
+                break;
 
-            default:
-              return "";
-              break;
+              default:
+                break;
+            }
+
+            color = this.switchInput(tipValRef, result, min, max);
           }
         }
       }
 
       return color;
+    },
+    switchInput: function switchInput(tipValRef, result, min, max) {
+      var _cls = "black--text";
+
+      switch (tipValRef) {
+        case "rango":
+          if (result < min) {
+            _cls = "indigo--text";
+          }
+
+          if (result > max) {
+            _cls = "red--text";
+          }
+
+          break;
+
+        case "menorQue":
+          if (result > max) {
+            _cls = "red--text";
+          }
+
+          break;
+
+        case "mayorQue":
+          if (result < min) {
+            _cls = "red--text";
+          }
+
+        default:
+          _cls = "";
+          break;
+      }
+
+      return _cls;
     },
     swalMessage: function swalMessage(message) {
       var title = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "Advertencia!";
@@ -11630,9 +11759,9 @@ __webpack_require__.r(__webpack_exports__);
         return false;
       }
     },
-    formatearFechaHora: function formatearFechaHora(_ref6) {
-      var FechaValidacion = _ref6.FechaValidacion,
-          HoraValidacion = _ref6.HoraValidacion;
+    formatearFechaHora: function formatearFechaHora(_ref7) {
+      var FechaValidacion = _ref7.FechaValidacion,
+          HoraValidacion = _ref7.HoraValidacion;
       return "".concat(FechaValidacion, " ").concat(HoraValidacion.slice(0, 8));
     },
     verificarConexion: function verificarConexion(error) {
@@ -11670,6 +11799,15 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -41150,7 +41288,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* This is for documentation purposes and will not be needed in your application */\n.v-btn--example[data-v-0d7b3a90] {\n  bottom: 0;\n  position: absolute;\n  margin: 25px 25px 25px 25px;\n}\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* This is for documentation purposes and will not be needed in your application */\n.v-btn--example[data-v-0d7b3a90] {\n  bottom: 0;\n  position: absolute;\n  margin: 25px 25px 25px 25px;\n}\n", ""]);
 
 // exports
 
@@ -121051,7 +121189,11 @@ var render = function() {
                                                   ),
                                                   _vm._v(" "),
                                                   _c("td", [
-                                                    _vm._v(_vm._s(item.id))
+                                                    _vm._v(
+                                                      _vm._s(
+                                                        _vm.formatRef(item)
+                                                      )
+                                                    )
                                                   ])
                                                 ])
                                               }
@@ -121268,11 +121410,27 @@ var render = function() {
                     fn: function(ref) {
                       var item = ref.item
                       return [
-                        _vm._v(
-                          "\n          " +
-                            _vm._s(_vm.getValorReferencial(item)) +
-                            "\n        "
-                        )
+                        item.TieneValorReferencial
+                          ? _c("div", [
+                              _vm._v(_vm._s(_vm.getValorReferencial(item)))
+                            ])
+                          : _vm._e(),
+                        _vm._v(" "),
+                        item.tiene_val_ref_det
+                          ? _c(
+                              "ul",
+                              { attrs: { type: "”A”" } },
+                              _vm._l(item.val_ref_det, function(vrd, i) {
+                                return _c("li", {
+                                  key: i,
+                                  domProps: {
+                                    textContent: _vm._s(_vm.formatRefDet(vrd))
+                                  }
+                                })
+                              }),
+                              0
+                            )
+                          : _vm._e()
                       ]
                     }
                   },
@@ -124189,14 +124347,7 @@ var render = function() {
                                 {
                                   on: {
                                     click: function($event) {
-                                      return _vm.$router.push({
-                                        name: "laboratorio.orden.resultados",
-                                        params: {
-                                          IdOrdenLaboratorio:
-                                            item.IdOrdenLaboratorio,
-                                          Paciente: item.ApellidosNombres
-                                        }
-                                      })
+                                      return _vm.ingresarResultados(item)
                                     }
                                   }
                                 },
@@ -125602,15 +125753,56 @@ var render = function() {
                                                                   }
                                                                 },
                                                                 [
-                                                                  _vm._v(
-                                                                    "\n                            " +
-                                                                      _vm._s(
-                                                                        _vm.getValorReferencial(
-                                                                          input
-                                                                        )
-                                                                      ) +
-                                                                      "\n                          "
-                                                                  )
+                                                                  input.TieneValorReferencial
+                                                                    ? _c(
+                                                                        "div",
+                                                                        [
+                                                                          _vm._v(
+                                                                            "\n                              " +
+                                                                              _vm._s(
+                                                                                _vm.getValorReferencial(
+                                                                                  input
+                                                                                )
+                                                                              ) +
+                                                                              "\n                            "
+                                                                          )
+                                                                        ]
+                                                                      )
+                                                                    : _vm._e(),
+                                                                  _vm._v(" "),
+                                                                  input.tiene_val_ref_det
+                                                                    ? _c(
+                                                                        "ul",
+                                                                        {
+                                                                          attrs: {
+                                                                            type:
+                                                                              "”A”"
+                                                                          }
+                                                                        },
+                                                                        _vm._l(
+                                                                          input.val_ref_det,
+                                                                          function(
+                                                                            vrd,
+                                                                            i
+                                                                          ) {
+                                                                            return _c(
+                                                                              "li",
+                                                                              {
+                                                                                key: i,
+                                                                                domProps: {
+                                                                                  textContent: _vm._s(
+                                                                                    _vm.formatRefDet(
+                                                                                      vrd
+                                                                                    )
+                                                                                  )
+                                                                                }
+                                                                              }
+                                                                            )
+                                                                          }
+                                                                        ),
+                                                                        0
+                                                                      )
+                                                                    : _vm._e()
                                                                 ]
                                                               )
                                                             ]),
@@ -126098,7 +126290,12 @@ var render = function() {
                                   _c(
                                     "v-card-title",
                                     { staticClass: "justify-center red--text" },
-                                    [_vm._v(_vm._s(examen.Descripcion) + " ")]
+                                    [
+                                      _vm._v(
+                                        _vm._s(examen.Descripcion) +
+                                          "\n              "
+                                      )
+                                    ]
                                   ),
                                   _vm._v(" "),
                                   _c(
@@ -126355,9 +126552,11 @@ var render = function() {
             1
           ),
           _vm._v(" "),
-          _c("span", { staticClass: "black--text" }, [
-            _vm._v(_vm._s(_vm.Paciente))
-          ]),
+          _vm.Paciente.nombre
+            ? _c("span", { staticClass: "deep-orange--text accent-4" }, [
+                _vm._v("PACIENTE: " + _vm._s(_vm.Paciente.nombre))
+              ])
+            : _vm._e(),
           _vm._v(" "),
           _c("v-spacer"),
           _vm._v(" "),
@@ -126684,15 +126883,44 @@ var render = function() {
                                                 }
                                               },
                                               [
-                                                _vm._v(
-                                                  "\n                      " +
-                                                    _vm._s(
-                                                      _vm.getValorReferencial(
-                                                        input
+                                                input.TieneValorReferencial
+                                                  ? _c("div", [
+                                                      _vm._v(
+                                                        "\n                        " +
+                                                          _vm._s(
+                                                            _vm.getValorReferencial(
+                                                              input
+                                                            )
+                                                          ) +
+                                                          "\n                      "
                                                       )
-                                                    ) +
-                                                    "\n                    "
-                                                )
+                                                    ])
+                                                  : _vm._e(),
+                                                _vm._v(" "),
+                                                input.tiene_val_ref_det
+                                                  ? _c(
+                                                      "ul",
+                                                      {
+                                                        attrs: { type: "”A”" }
+                                                      },
+                                                      _vm._l(
+                                                        input.val_ref_det,
+                                                        function(vrd, i) {
+                                                          return _c("li", {
+                                                            key: i,
+                                                            domProps: {
+                                                              textContent: _vm._s(
+                                                                _vm.formatRefDet(
+                                                                  vrd
+                                                                )
+                                                              )
+                                                            }
+                                                          })
+                                                        }
+                                                      ),
+                                                      0
+                                                    )
+                                                  : _vm._e()
                                               ]
                                             )
                                           ]),
@@ -199213,6 +199441,30 @@ __webpack_require__.r(__webpack_exports__);
 
       return _return;
     };
+
+    Vue.prototype.formatRefDet = function (ref) {
+      var _msg = "";
+
+      switch (ref.tipo) {
+        case "rango":
+          _msg = "".concat(ref.id, ": ").concat(ref.min, " - ").concat(ref.max);
+          break;
+
+        case "menorQue":
+          _msg = "".concat(ref.id, ": < ").concat(ref.max);
+          break;
+
+        case "mayorQue":
+          _msg = "".concat(ref.id, ": ").concat(ref.min, " <");
+          break;
+
+        default:
+          _msg = "error en el formateo";
+          break;
+      }
+
+      return _msg;
+    };
   }
 });
 
@@ -199822,7 +200074,7 @@ var lab = {
   },
   getters: {
     GET_PACIENTE: function GET_PACIENTE(state) {
-      return state.paciente;
+      return JSON.parse(state.paciente);
     },
     GET_PRUEBA_ORDEN: function GET_PRUEBA_ORDEN(state) {
       return state.pruebaOrden;
@@ -199834,7 +200086,7 @@ var lab = {
   actions: {},
   mutations: {
     SET_PACIENTE: function SET_PACIENTE(state, value) {
-      state.paciente = value;
+      state.paciente = JSON.stringify(value);
     },
     SET_PRUEBA_ORDEN: function SET_PRUEBA_ORDEN(state, value) {
       state.pruebaOrden = value;

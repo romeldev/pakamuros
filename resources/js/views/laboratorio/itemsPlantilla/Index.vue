@@ -30,13 +30,23 @@
           loading-text="Consultando items..."
         >
           <template v-slot:item.MinimoValorReferencial="{ item }">
-            {{ getValorReferencial(item) }}
+              <div v-if="item.TieneValorReferencial">{{ getValorReferencial(item) }}</div>
+              <ul type=”A” v-if="item.tiene_val_ref_det">
+                  <li v-for="(vrd,i) in item.val_ref_det" :key=i v-text="formatRefDet(vrd)"></li>
+              </ul>
           </template>
           <template v-slot:item.TipoCampo="{ item }">
             {{ getTipoCampo(item.TipoCampo) }}
           </template>
           <template v-slot:item.actions="{ item }">
-              <v-btn x-small outlined color="green darken-1" class="mr-2" @click="editItem(item)">Editar</v-btn>
+            <v-btn
+              x-small
+              outlined
+              color="green darken-1"
+              class="mr-2"
+              @click="editItem(item)"
+              >Editar</v-btn
+            >
           </template>
         </v-data-table>
         <formulario-item-plantilla
@@ -134,24 +144,23 @@ export default {
     },
     getValorReferencial(item) {
       let tipoValorReferencial = item.TipoValorReferencial;
-      let valorRef;
+      let _msg = "";
       switch (tipoValorReferencial) {
         case "rango":
-          valorRef = `${item.MinimoValorReferencial} A ${item.MaximoValorReferencial}`;
-          return valorRef;
+          _msg = `General: ${item.MinimoValorReferencial} A ${item.MaximoValorReferencial}`;
+          return _msg;
           break;
         case "menorQue":
-          valorRef = `< ${item.MaximoValorReferencial}`;
-          return valorRef;
+          _msg = `General: < ${item.MaximoValorReferencial}`;
+          return _msg;
           break;
         case "mayorQue":
-          valorRef = `${item.MinimoValorReferencial} <`;
-          return valorRef;
+          _msg = `General: ${item.MinimoValorReferencial} <`;
+          return _msg;
           break;
 
         default:
           return "";
-
           break;
       }
     },

@@ -183,7 +183,7 @@
                           >-</v-btn
                         >
                       </td>
-                      <td>{{ item.id }}</td>
+                      <td>{{ formatRef(item) }}</td>
                     </tr>
                   </table>
                 </v-col>
@@ -420,22 +420,25 @@ export default {
   },
   created() {
     this.cargarItems();
-    this.tiposValorReferencial = [
-      { id: "rango", value: "rango" },
-      { id: "menorQue", value: "Menor qué" },
-      { id: "mayorQue", value: "Mayor qué" },
-    ];
-    this.tiposValorReferencialDet = this.tiposValorReferencial.slice();
-    this.tipoReferenciales = [
-      { id: "adultos", value: "Adultos" },
-      { id: "hombres", value: "Hombres" },
-      { id: "mujeres", value: "Mujeres" },
-      { id: "neonatos", value: "Recien nacidos" },
-      { id: "ninos", value: "Niños" },
-    ];
-    this.tipRefDef = this.tipoReferenciales.slice();
+    this.defaultValues();
   },
   methods: {
+    defaultValues() {
+      this.tiposValorReferencial = [
+        { id: "rango", value: "rango" },
+        { id: "menorQue", value: "Menor qué" },
+        { id: "mayorQue", value: "Mayor qué" },
+      ];
+      this.tiposValorReferencialDet = this.tiposValorReferencial.slice();
+      this.tipoReferenciales = [
+        { id: "adultos", value: "Adultos" },
+        { id: "hombres", value: "Hombres" },
+        { id: "mujeres", value: "Mujeres" },
+        { id: "neonatos", value: "Recien nacidos" },
+        { id: "ninos", value: "Niños" },
+      ];
+      this.tipRefDef = this.tipoReferenciales.slice();
+    },
     cargarItems() {
       axios
         .post(`/api/laboratorio/prueba/list-pluck`)
@@ -470,6 +473,7 @@ export default {
         this.errors = [];
       });
       this.dialogState = false;
+      this.defaultValues();
     },
     save() {
       let id = this.$store.getters.GET_USER_ID;
@@ -568,9 +572,31 @@ export default {
       );
       if (foundIndex >= 0) {
         this.editedItem.val_ref_det.splice(foundIndex, 1);
+        if (this.editedItem.val_ref_det.length === 0) {
+          this.editedItem.val_ref_det = null;
+        }
       }
       let _item = this.tipRefDef.find((x) => x.id === id);
       this.tipoReferenciales.push(_item);
+    },
+    formatRef(item) {
+      let _msg = "";
+      switch (item.tipo) {
+        case "rango":
+          _msg = `${item.id}: ${item.min} - ${item.max}`;
+          break;
+        case "menorQue":
+          _msg = `${item.id}: < ${item.max}`;
+          break;
+        case "mayorQue":
+          _msg = `${item.id}: ${item.min} <`;
+          break;
+
+        default:
+          _msg = `error`;
+          break;
+      }
+      return _msg;
     },
     clearRef() {
       this.tipValRefDet = this.minValRefDet = this.maxValRefDet = null;

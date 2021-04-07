@@ -112,7 +112,16 @@
                     </td>
                     <td>
                       <div style="font-size: 0.7rem">
-                        {{ getValorReferencial(input) }}
+                        <div v-if="input.TieneValorReferencial">
+                          {{ getValorReferencial(input) }}
+                        </div>
+                        <ul type="”A”" v-if="input.tiene_val_ref_det">
+                          <li
+                            v-for="(vrd, i) in input.val_ref_det"
+                            :key="i"
+                            v-text="formatRefDet(vrd)"
+                          ></li>
+                        </ul>
                       </div>
                     </td>
                     <td>
