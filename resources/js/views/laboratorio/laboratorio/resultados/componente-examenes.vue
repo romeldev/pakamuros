@@ -502,6 +502,16 @@ export default {
       }
       return color;
     },
+    checkParentRef(item) {
+        let _state = false;
+        if (item.parentvalrefdet) {
+            if (item.parentvalrefdet.val_ref_det) {
+                console.log('paso')
+                _state = true;
+            }
+        }
+        return _state;
+    },
     swalMessage(message, title = "Advertencia!", icon = "warning") {
       Swal.fire({
         title: title,

@@ -37,9 +37,8 @@ class Prueba extends Model
      */
     protected $connection = 'sqlsrv';
 
-    protected $hidden = [
-        'pivot',
-    ];
+    protected $hidden = ['pivot'];
+    protected $with = ['parentvalrefdet'];
 
     protected $orderBy = 'Orden';
     protected $orderDirection = 'DESC';
@@ -86,6 +85,16 @@ class Prueba extends Model
     public function examenPlantillas()
     {
         return $this->belongsToMany('App\Models\ExamenPlantilla', 'ExamenItemPlantilla', 'IdItemPlantilla', 'IdExamenPlantilla');
+    }
+
+
+    public function parent()
+    {
+        return $this->belongsTo('App\Models\Prueba', 'clave_p', 'IdPrueba');
+    }
+    public function parentvalrefdet()
+    {
+        return $this->belongsTo('App\Models\Prueba', 'clave_p', 'IdPrueba')->ParamRefDet();
     }
 
     /**
@@ -233,5 +242,14 @@ class Prueba extends Model
     public function scopeGetOrdered($query)
     {
         return $this->scopeOrdered($query)->get();
+    }
+    public function scopeParamRefDet($query)
+    {
+        return $query->select('IdPrueba', 'clave_p', 'val_ref_det');
+    }
+
+    public function scopeGetParamRefDet($query)
+    {
+        return $this->scopeParamRefDet($query)->get();
     }
 }

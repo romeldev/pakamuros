@@ -15,6 +15,7 @@ export default {
         }
         Vue.prototype.formatRefDet = function (ref) {
             let _msg = "";
+            console.log(ref)
             switch (ref.tipo) {
                 case "rango":
                     _msg = `${ref.id}: ${ref.min} - ${ref.max}`;

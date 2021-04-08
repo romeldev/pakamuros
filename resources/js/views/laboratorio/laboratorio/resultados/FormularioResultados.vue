@@ -124,9 +124,10 @@
                               <div v-if="input.TieneValorReferencial">
                                 {{ getValorReferencial(input) }}
                               </div>
-                              <ul type="”A”" v-if="input.tiene_val_ref_det">
+                              <ul type="”A”" v-if="checkParentRef(input)">
                                 <li
-                                  v-for="(vrd, i) in input.val_ref_det"
+                                  v-for="(vrd, i) in input.parentvalrefdet
+                                    .val_ref_det"
                                   :key="i"
                                   v-text="formatRefDet(vrd)"
                                 />
@@ -468,6 +469,7 @@ export default {
             sexo: _pac.sexo,
             fechNac: data.fechNac,
             edad: data.edad,
+            categoria: data.categoria,
             idSexo: data.idSexo,
           });
           this.Paciente = this.$store.getters.GET_PACIENTE;
@@ -738,27 +740,39 @@ export default {
         }
       }
       if (tienevalRefDet) {
-        if (result) {
-          if (tipCampo === "number" && result.length > 0) {
-              if (valRefDet.id === "adultos") {
-
+        if (this.checkParentRef(item)) {
+          if (result) {
+            if (tipCampo === "number" && result.length > 0) {
+              if (this.Paciente.categoria) {
+                valRefDet.forEach((element) => {
+                  if (element.id === this.Paciente.categoria) {
+                    color = this.switchInput(
+                      element.tipo,
+                      result,
+                      element.min,
+                      element.max
+                    );
+                  }
+                });
               }
-            switch (valRefDet.id) {
-              case "adultos":
-                break;
-              case "hombres":
-                break;
-              case "mujeres":
-                break;
-              case "neonatos":
-                break;
-              case "ninos":
-                break;
 
-              default:
-                break;
+              switch (valRefDet.id) {
+                case "adultos":
+                  break;
+                case "hombres":
+                  break;
+                case "mujeres":
+                  break;
+                case "neonatos":
+                  break;
+                case "ninos":
+                  break;
+
+                default:
+                  break;
+              }
+              color = this.switchInput(tipValRef, result, min, max);
             }
-            color = this.switchInput(tipValRef, result, min, max);
           }
         }
       }
@@ -790,6 +804,16 @@ export default {
           break;
       }
       return _cls;
+    },
+    checkParentRef(item) {
+      let _state = false;
+      if (item.parentvalrefdet) {
+        if (item.parentvalrefdet.val_ref_det) {
+          console.log("paso");
+          _state = true;
+        }
+      }
+      return _state;
     },
     swalMessage(message, title = "Advertencia!", icon = "warning") {
       Swal.fire({

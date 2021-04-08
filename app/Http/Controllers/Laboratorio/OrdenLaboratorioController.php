@@ -703,6 +703,7 @@ class OrdenLaboratorioController extends Controller
             $prueba->clave_p = $prueba_old->IdPrueba;
             $prueba->EsPlantilla = false;
             $prueba->Resultado = NULL;
+            $prueba->val_ref_det = NULL;
             $prueba->save();
         }
         //Deshabilito la inserción de primary key
