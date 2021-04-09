@@ -7300,19 +7300,19 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
       }];
       this.tiposValorReferencialDet = this.tiposValorReferencial.slice();
       this.tipoReferenciales = [{
-        id: "adultos",
+        id: "adulto",
         value: "Adultos"
       }, {
-        id: "hombres",
+        id: "hombre",
         value: "Hombres"
       }, {
-        id: "mujeres",
+        id: "mujer",
         value: "Mujeres"
       }, {
-        id: "neonatos",
+        id: "neonato",
         value: "Recien nacidos"
       }, {
-        id: "ninos",
+        id: "niño",
         value: "Niños"
       }];
       this.tipRefDef = this.tipoReferenciales.slice();
@@ -10050,11 +10050,6 @@ __webpack_require__.r(__webpack_exports__);
       }
     },
     ingresarResultados: function ingresarResultados(item) {
-      this.$store.commit("SET_PACIENTE", {
-        id: item.IdPaciente,
-        nombre: item.ApellidosNombres,
-        sexo: item.Sexo
-      });
       this.$router.push({
         name: "laboratorio.orden.resultados",
         params: {
@@ -11334,6 +11329,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ["IdOrdenLaboratorio"],
@@ -11361,7 +11360,6 @@ __webpack_require__.r(__webpack_exports__);
   },
   created: function created() {
     this.$store.dispatch("is", "LA");
-    this.Paciente = this.$store.getters.GET_PACIENTE.nombre;
     this.searchPacParam();
     this.searchExamenesPorIdOrden();
   },
@@ -11396,23 +11394,11 @@ __webpack_require__.r(__webpack_exports__);
     searchPacParam: function searchPacParam() {
       var _this2 = this;
 
-      var _pac = this.$store.getters.GET_PACIENTE;
       axios.post("/api/paciente/buscar-param", {
-        id: _pac.id
+        id: this.IdOrdenLaboratorio
       }).then(function (_ref2) {
         var data = _ref2.data;
-
-        _this2.$store.commit("SET_PACIENTE", {
-          id: _pac.id,
-          nombre: _pac.nombre,
-          sexo: _pac.sexo,
-          fechNac: data.fechNac,
-          edad: data.edad,
-          categoria: data.categoria,
-          idSexo: data.idSexo
-        });
-
-        _this2.Paciente = _this2.$store.getters.GET_PACIENTE;
+        _this2.Paciente = data;
       })["catch"](function (error) {
         if (error.response) {
           if (error.response.status === 401) {}
@@ -11670,7 +11656,11 @@ __webpack_require__.r(__webpack_exports__);
       var min = item.MinimoValorReferencial;
       var max = item.MaximoValorReferencial;
       var tienevalRefDet = item.tiene_val_ref_det;
-      var valRefDet = item.val_ref_det;
+      var valRefDet = null;
+
+      if (item.parentvalrefdet) {
+        valRefDet = item.parentvalrefdet.val_ref_det;
+      }
 
       if (tieneValRef) {
         if (result) {
@@ -11685,34 +11675,20 @@ __webpack_require__.r(__webpack_exports__);
           if (result) {
             if (tipCampo === "number" && result.length > 0) {
               if (this.Paciente.categoria) {
-                valRefDet.forEach(function (element) {
+                valRefDet.every(function (element) {
                   if (element.id === _this6.Paciente.categoria) {
                     color = _this6.switchInput(element.tipo, result, element.min, element.max);
+                    return false;
                   }
+
+                  if (element.id === _this6.Paciente.sexo) {
+                    color = _this6.switchInput(element.tipo, result, element.min, element.max);
+                    return false;
+                  }
+
+                  return true;
                 });
               }
-
-              switch (valRefDet.id) {
-                case "adultos":
-                  break;
-
-                case "hombres":
-                  break;
-
-                case "mujeres":
-                  break;
-
-                case "neonatos":
-                  break;
-
-                case "ninos":
-                  break;
-
-                default:
-                  break;
-              }
-
-              color = this.switchInput(tipValRef, result, min, max);
             }
           }
         }
@@ -11725,27 +11701,29 @@ __webpack_require__.r(__webpack_exports__);
 
       switch (tipValRef) {
         case "rango":
-          if (result < min) {
+          if (result <= min) {
             _cls = "indigo--text";
           }
 
-          if (result > max) {
+          if (result >= max) {
             _cls = "red--text";
           }
 
           break;
 
         case "menorQue":
-          if (result > max) {
+          if (result >= max) {
             _cls = "red--text";
           }
 
           break;
 
         case "mayorQue":
-          if (result < min) {
+          if (result <= min) {
             _cls = "red--text";
           }
+
+          break;
 
         default:
           _cls = "";
@@ -11759,7 +11737,6 @@ __webpack_require__.r(__webpack_exports__);
 
       if (item.parentvalrefdet) {
         if (item.parentvalrefdet.val_ref_det) {
-          console.log("paso");
           _state = true;
         }
       }
@@ -12079,9 +12056,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     examenes: {
+      type: Object / Array
+    },
+    Paciente: {
       type: Object / Array
     },
     action: {
@@ -12274,58 +12255,97 @@ __webpack_require__.r(__webpack_exports__);
       }
     },
     checkInput: function checkInput(item) {
+      var _this3 = this;
+
       var color = "black--text";
+      var tieneValRef = item.TieneValorReferencial;
       var tipValRef = item.TipoValorReferencial;
       var tipCampo = item.TipoCampo;
       var result = item.Resultado;
       var min = item.MinimoValorReferencial;
       var max = item.MaximoValorReferencial;
+      var tienevalRefDet = item.tiene_val_ref_det;
+      var valRefDet = null;
 
-      if (result) {
-        if (tipCampo === "number" && result.length > 0) {
-          switch (tipValRef) {
-            case "rango":
-              if (result < min) {
-                color = "indigo--text";
+      if (item.parentvalrefdet) {
+        valRefDet = item.parentvalrefdet.val_ref_det;
+      }
+
+      if (tieneValRef) {
+        if (result) {
+          if (tipCampo === "number" && result.length > 0) {
+            color = this.switchInput(tipValRef, result, min, max);
+          }
+        }
+      }
+
+      if (tienevalRefDet) {
+        if (this.checkParentRef(item)) {
+          if (result) {
+            if (tipCampo === "number" && result.length > 0) {
+              if (this.Paciente.categoria) {
+                valRefDet.every(function (element) {
+                  if (element.id === _this3.Paciente.categoria) {
+                    color = _this3.switchInput(element.tipo, result, element.min, element.max);
+                    return false;
+                  }
+
+                  if (element.id === _this3.Paciente.sexo) {
+                    color = _this3.switchInput(element.tipo, result, element.min, element.max);
+                    return false;
+                  }
+
+                  return true;
+                });
               }
-
-              if (result > max) {
-                color = "red--text";
-              }
-
-              return color;
-              break;
-
-            case "menorQue":
-              if (result > max) {
-                color = "red--text";
-              }
-
-              return color;
-              break;
-
-            case "mayorQue":
-              if (result < min) {
-                color = "red--text";
-              }
-
-              break;
-
-            default:
-              return "";
-              break;
+            }
           }
         }
       }
 
       return color;
     },
+    switchInput: function switchInput(tipValRef, result, min, max) {
+      var _cls = "black--text";
+
+      switch (tipValRef) {
+        case "rango":
+          if (result <= min) {
+            _cls = "indigo--text";
+          }
+
+          if (result >= max) {
+            _cls = "red--text";
+          }
+
+          break;
+
+        case "menorQue":
+          if (result >= max) {
+            _cls = "red--text";
+          }
+
+          break;
+
+        case "mayorQue":
+          if (result <= min) {
+            _cls = "red--text";
+          }
+
+          break;
+
+        default:
+          _cls = "";
+          break;
+      }
+
+      return _cls;
+    },
     checkParentRef: function checkParentRef(item) {
       var _state = false;
 
       if (item.parentvalrefdet) {
         if (item.parentvalrefdet.val_ref_det) {
-          console.log('paso');
           _state = true;
         }
       }
@@ -41324,7 +41344,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* This is for documentation purposes and will not be needed in your application */\n.v-btn--example[data-v-0d7b3a90] {\n  bottom: 0;\n  position: absolute;\n  margin: 25px 25px 25px 25px;\n}\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* This is for documentation purposes and will not be needed in your application */\n.v-btn--example[data-v-0d7b3a90] {\n  bottom: 0;\n  position: absolute;\n  margin: 25px 25px 25px 25px;\n}\n", ""]);
 
 // exports
 
@@ -126344,6 +126364,7 @@ var render = function() {
                                       _c("exams-component", {
                                         attrs: {
                                           examenes: examen.subexamenes,
+                                          Paciente: _vm.Paciente,
                                           action: _vm.examsAction
                                         },
                                         on: {
@@ -126353,6 +126374,12 @@ var render = function() {
                                               "subexamenes",
                                               $event
                                             )
+                                          },
+                                          "update:Paciente": function($event) {
+                                            _vm.Paciente = $event
+                                          },
+                                          "update:paciente": function($event) {
+                                            _vm.Paciente = $event
                                           },
                                           "update:action": function($event) {
                                             _vm.examsAction = $event
@@ -126594,7 +126621,16 @@ var render = function() {
           _vm._v(" "),
           _vm.Paciente.nombre
             ? _c("span", { staticClass: "deep-orange--text accent-4" }, [
-                _vm._v("PACIENTE: " + _vm._s(_vm.Paciente.nombre))
+                _vm._v(
+                  "PACIENTE:\n      " +
+                    _vm._s(
+                      _vm.Paciente.nombre +
+                        " - " +
+                        _vm.Paciente.categoria +
+                        " - " +
+                        _vm.Paciente.sexo
+                    )
+                )
               ])
             : _vm._e(),
           _vm._v(" "),
@@ -126937,14 +126973,15 @@ var render = function() {
                                                     ])
                                                   : _vm._e(),
                                                 _vm._v(" "),
-                                                input.tiene_val_ref_det
+                                                _vm.checkParentRef(input)
                                                   ? _c(
                                                       "ul",
                                                       {
                                                         attrs: { type: "”A”" }
                                                       },
                                                       _vm._l(
-                                                        input.val_ref_det,
+                                                        input.parentvalrefdet
+                                                          .val_ref_det,
                                                         function(vrd, i) {
                                                           return _c("li", {
                                                             key: i,
@@ -199484,7 +199521,6 @@ __webpack_require__.r(__webpack_exports__);
 
     Vue.prototype.formatRefDet = function (ref) {
       var _msg = "";
-      console.log(ref);
 
       switch (ref.tipo) {
         case "rango":

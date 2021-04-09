@@ -83,13 +83,11 @@ class PruebaController extends Controller
         $prueba->MaximoValorReferencial = $request['MaximoValorReferencial'];
         $prueba->TipoCampo = $request['TipoCampo'];
         $prueba->DatosCombo = json_encode($request['DatosCombo']);
-        if ($request['val_ref_det'] != NULL && $prueba->tiene_val_ref_det) {
-            dd('paso');
+        if ($request['val_ref_det'] != NULL && $request['tiene_val_ref_det']) {
             $prueba->tiene_val_ref_det = true;
             $prueba->val_ref_det = $request['val_ref_det'];
             $prueba->save();
         }else{
-            dd('paso no',$prueba->tiene_val_ref_det);
             $prueba->tiene_val_ref_det = false;
             $prueba->val_ref_det = NULL;
             $prueba->save();

@@ -272,6 +272,7 @@
                 <v-card-text>
                   <exams-component
                     :examenes.sync="examen.subexamenes"
+                    :Paciente.sync="Paciente"
                     :action.sync="examsAction"
                   ></exams-component>
                 </v-card-text>
@@ -369,7 +370,10 @@
         Atras
       </v-btn>
       <span class="deep-orange--text accent-4" v-if="Paciente.nombre"
-        >PACIENTE: {{ Paciente.nombre }}</span
+        >PACIENTE:
+        {{
+          `${Paciente.nombre} - ${Paciente.categoria} - ${Paciente.sexo}`
+        }}</span
       >
       <v-spacer></v-spacer>
       <v-btn
@@ -426,7 +430,6 @@ export default {
   },
   created() {
     this.$store.dispatch("is", "LA");
-    this.Paciente = this.$store.getters.GET_PACIENTE.nombre;
     this.searchPacParam();
     this.searchExamenesPorIdOrden();
   },
@@ -459,20 +462,10 @@ export default {
         });
     },
     searchPacParam() {
-      let _pac = this.$store.getters.GET_PACIENTE;
       axios
-        .post(`/api/paciente/buscar-param`, { id: _pac.id })
+        .post(`/api/paciente/buscar-param`, { id: this.IdOrdenLaboratorio })
         .then(({ data }) => {
-          this.$store.commit("SET_PACIENTE", {
-            id: _pac.id,
-            nombre: _pac.nombre,
-            sexo: _pac.sexo,
-            fechNac: data.fechNac,
-            edad: data.edad,
-            categoria: data.categoria,
-            idSexo: data.idSexo,
-          });
-          this.Paciente = this.$store.getters.GET_PACIENTE;
+          this.Paciente = data;
         })
         .catch((error) => {
           if (error.response) {
@@ -731,7 +724,10 @@ export default {
       let min = item.MinimoValorReferencial;
       let max = item.MaximoValorReferencial;
       let tienevalRefDet = item.tiene_val_ref_det;
-      let valRefDet = item.val_ref_det;
+      let valRefDet = null;
+      if (item.parentvalrefdet) {
+        valRefDet = item.parentvalrefdet.val_ref_det;
+      }
       if (tieneValRef) {
         if (result) {
           if (tipCampo === "number" && result.length > 0) {
@@ -744,7 +740,7 @@ export default {
           if (result) {
             if (tipCampo === "number" && result.length > 0) {
               if (this.Paciente.categoria) {
-                valRefDet.forEach((element) => {
+                valRefDet.every((element) => {
                   if (element.id === this.Paciente.categoria) {
                     color = this.switchInput(
                       element.tipo,
@@ -752,26 +748,20 @@ export default {
                       element.min,
                       element.max
                     );
+                    return false;
                   }
+                  if (element.id === this.Paciente.sexo) {
+                    color = this.switchInput(
+                      element.tipo,
+                      result,
+                      element.min,
+                      element.max
+                    );
+                    return false;
+                  }
+                  return true;
                 });
               }
-
-              switch (valRefDet.id) {
-                case "adultos":
-                  break;
-                case "hombres":
-                  break;
-                case "mujeres":
-                  break;
-                case "neonatos":
-                  break;
-                case "ninos":
-                  break;
-
-                default:
-                  break;
-              }
-              color = this.switchInput(tipValRef, result, min, max);
             }
           }
         }
@@ -782,23 +772,23 @@ export default {
       let _cls = "black--text";
       switch (tipValRef) {
         case "rango":
-          if (result < min) {
+          if (result <= min) {
             _cls = "indigo--text";
           }
-          if (result > max) {
+          if (result >= max) {
             _cls = "red--text";
           }
           break;
         case "menorQue":
-          if (result > max) {
+          if (result >= max) {
             _cls = "red--text";
           }
           break;
         case "mayorQue":
-          if (result < min) {
+          if (result <= min) {
             _cls = "red--text";
           }
-
+          break;
         default:
           _cls = "";
           break;
@@ -809,7 +799,6 @@ export default {
       let _state = false;
       if (item.parentvalrefdet) {
         if (item.parentvalrefdet.val_ref_det) {
-          console.log("paso");
           _state = true;
         }
       }

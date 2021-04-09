@@ -476,11 +476,6 @@ export default {
       }
     },
     ingresarResultados(item) {
-      this.$store.commit("SET_PACIENTE", {
-        id: item.IdPaciente,
-        nombre: item.ApellidosNombres,
-        sexo: item.Sexo,
-      });
       this.$router.push({
         name: "laboratorio.orden.resultados",
         params: {

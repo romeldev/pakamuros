@@ -431,11 +431,11 @@ export default {
       ];
       this.tiposValorReferencialDet = this.tiposValorReferencial.slice();
       this.tipoReferenciales = [
-        { id: "adultos", value: "Adultos" },
-        { id: "hombres", value: "Hombres" },
-        { id: "mujeres", value: "Mujeres" },
-        { id: "neonatos", value: "Recien nacidos" },
-        { id: "ninos", value: "Niños" },
+        { id: "adulto", value: "Adultos" },
+        { id: "hombre", value: "Hombres" },
+        { id: "mujer", value: "Mujeres" },
+        { id: "neonato", value: "Recien nacidos" },
+        { id: "niño", value: "Niños" },
       ];
       this.tipRefDef = this.tipoReferenciales.slice();
     },

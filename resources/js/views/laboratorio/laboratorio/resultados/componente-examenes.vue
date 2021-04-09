@@ -115,12 +115,13 @@
                         <div v-if="input.TieneValorReferencial">
                           {{ getValorReferencial(input) }}
                         </div>
-                        <ul type="”A”" v-if="input.tiene_val_ref_det">
+                        <ul type="”A”" v-if="checkParentRef(input)">
                           <li
-                            v-for="(vrd, i) in input.val_ref_det"
+                            v-for="(vrd, i) in input.parentvalrefdet
+                              .val_ref_det"
                             :key="i"
                             v-text="formatRefDet(vrd)"
-                          ></li>
+                          />
                         </ul>
                       </div>
                     </td>
@@ -258,6 +259,7 @@
 export default {
   props: {
     examenes: { type: Object / Array },
+    Paciente: { type: Object / Array },
     action: { type: String },
   },
   data: () => ({
@@ -464,53 +466,92 @@ export default {
     },
     checkInput(item) {
       let color = "black--text";
+      let tieneValRef = item.TieneValorReferencial;
       let tipValRef = item.TipoValorReferencial;
       let tipCampo = item.TipoCampo;
       let result = item.Resultado;
       let min = item.MinimoValorReferencial;
       let max = item.MaximoValorReferencial;
-      if (result) {
-        if (tipCampo === "number" && result.length > 0) {
-          switch (tipValRef) {
-            case "rango":
-              if (result < min) {
-                color = "indigo--text";
+      let tienevalRefDet = item.tiene_val_ref_det;
+      let valRefDet = null;
+      if (item.parentvalrefdet) {
+        valRefDet = item.parentvalrefdet.val_ref_det;
+      }
+      if (tieneValRef) {
+        if (result) {
+          if (tipCampo === "number" && result.length > 0) {
+            color = this.switchInput(tipValRef, result, min, max);
+          }
+        }
+      }
+      if (tienevalRefDet) {
+        if (this.checkParentRef(item)) {
+          if (result) {
+            if (tipCampo === "number" && result.length > 0) {
+              if (this.Paciente.categoria) {
+                valRefDet.every((element) => {
+                  if (element.id === this.Paciente.categoria) {
+                    color = this.switchInput(
+                      element.tipo,
+                      result,
+                      element.min,
+                      element.max
+                    );
+                    return false;
+                  }
+                  if (element.id === this.Paciente.sexo) {
+                    color = this.switchInput(
+                      element.tipo,
+                      result,
+                      element.min,
+                      element.max
+                    );
+                    return false;
+                  }
+                  return true;
+                });
               }
-              if (result > max) {
-                color = "red--text";
-              }
-              return color;
-              break;
-            case "menorQue":
-              if (result > max) {
-                color = "red--text";
-              }
-              return color;
-              break;
-            case "mayorQue":
-              if (result < min) {
-                color = "red--text";
-              }
-              break;
-
-            default:
-              return "";
-
-              break;
+            }
           }
         }
       }
       return color;
     },
+    switchInput(tipValRef, result, min, max) {
+      let _cls = "black--text";
+      switch (tipValRef) {
+        case "rango":
+          if (result <= min) {
+            _cls = "indigo--text";
+          }
+          if (result >= max) {
+            _cls = "red--text";
+          }
+          break;
+        case "menorQue":
+          if (result >= max) {
+            _cls = "red--text";
+          }
+          break;
+        case "mayorQue":
+          if (result <= min) {
+            _cls = "red--text";
+          }
+          break;
+        default:
+          _cls = "";
+          break;
+      }
+      return _cls;
+    },
     checkParentRef(item) {
-        let _state = false;
-        if (item.parentvalrefdet) {
-            if (item.parentvalrefdet.val_ref_det) {
-                console.log('paso')
-                _state = true;
-            }
+      let _state = false;
+      if (item.parentvalrefdet) {
+        if (item.parentvalrefdet.val_ref_det) {
+          _state = true;
         }
-        return _state;
+      }
+      return _state;
     },
     swalMessage(message, title = "Advertencia!", icon = "warning") {
       Swal.fire({
