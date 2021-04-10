@@ -134,18 +134,36 @@ class Prueba extends Model
     public function valorReferencialFormateado()
     {
         $tipValRef = $this->TipoValorReferencial;
+        //dd($this->toArray());
+        $valRef = "";
+        if ($this->TieneValorReferencial) {
+            $valRef = $this->switchInputFormt($tipValRef, $this->MinimoValorReferencial, $this->MaximoValorReferencial);
+        }
+        if ($this->parentvalrefdet) {
+            if ($this->parentvalrefdet->tiene_val_ref_det) {
+                $valrefDet = $this->parentvalrefdet->val_ref_det;
+                foreach ($valrefDet as $key => $valdet) {
+                    $valRef .= $valdet["id"].": ". $this->switchInputFormt($valdet["tipo"], $valdet["min"], $valdet["max"]).", ";
+                }
+            }
+            //dd($this->toArray());
+        }
+        return $valRef;
+    }
+    private function switchInputFormt($tipValRef, $min, $max)
+    {
         $valRef = "";
         switch ($tipValRef) {
             case "rango":
-                $valRef = $this->MinimoValorReferencial . " A " . $this->MaximoValorReferencial;
+                $valRef = $min . " A " . $max;
                 return $valRef;
                 break;
             case "menorQue":
-                $valRef = "< " . $this->MaximoValorReferencial;
+                $valRef = "< " . $max;
                 return $valRef;
                 break;
             case "mayorQue":
-                $valRef = $this->MaximoValorReferencial . " <";
+                $valRef = $min . " <";
                 return $valRef;
                 break;
             default:
@@ -245,7 +263,7 @@ class Prueba extends Model
     }
     public function scopeParamRefDet($query)
     {
-        return $query->select('IdPrueba', 'clave_p', 'val_ref_det');
+        return $query->select('IdPrueba', 'clave_p', 'val_ref_det','tiene_val_ref_det');
     }
 
     public function scopeGetParamRefDet($query)
