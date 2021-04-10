@@ -143,7 +143,7 @@ class Prueba extends Model
             if ($this->parentvalrefdet->tiene_val_ref_det) {
                 $valrefDet = $this->parentvalrefdet->val_ref_det;
                 foreach ($valrefDet as $key => $valdet) {
-                    $valRef .= $valdet["id"].": ". $this->switchInputFormt($valdet["tipo"], $valdet["min"], $valdet["max"]).", ";
+                    $valRef .= $valdet["id"] . ": " . $this->switchInputFormt($valdet["tipo"], $valdet["min"], $valdet["max"]) . ", ";
                 }
             }
             //dd($this->toArray());
@@ -201,6 +201,7 @@ class Prueba extends Model
                     if ($result < $min) {
                         $color = "red--text";
                     }
+                    return $color;
                     break;
 
                 default:
@@ -212,7 +213,7 @@ class Prueba extends Model
     }
     public function validarResultado()
     {
-        $color = "black--text";
+        $clss = "black--text";
         $tipValRef = $this->TipoValorReferencial;
         $tipCampo = $this->TipoCampo;
         $result = $this->Resultado;
@@ -222,22 +223,20 @@ class Prueba extends Model
             switch ($tipValRef) {
                 case "rango":
                     if ($result < $min) {
-                        $color = "indigo--text";
+                        $clss = "indigo--text";
                     }
                     if ($result > $max) {
-                        $color = "red--text";
+                        $clss = "red--text";
                     }
-                    return $color;
                     break;
                 case "menorQue":
                     if ($result > $max) {
-                        $color = "red--text";
+                        $clss = "red--text";
                     }
-                    return $color;
                     break;
                 case "mayorQue":
                     if ($result < $min) {
-                        $color = "red--text";
+                        $clss = "red--text";
                     }
                     break;
 
@@ -247,6 +246,7 @@ class Prueba extends Model
                     break;
             }
         }
+        return $clss;
     }
     public function scopeOrdered($query)
     {
@@ -263,7 +263,7 @@ class Prueba extends Model
     }
     public function scopeParamRefDet($query)
     {
-        return $query->select('IdPrueba', 'clave_p', 'val_ref_det','tiene_val_ref_det');
+        return $query->select('IdPrueba', 'clave_p', 'val_ref_det', 'tiene_val_ref_det');
     }
 
     public function scopeGetParamRefDet($query)

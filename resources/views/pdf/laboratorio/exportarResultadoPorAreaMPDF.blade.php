@@ -64,7 +64,7 @@
                             <th class="border-box text-left" width="25%">Descripción</th>
                             <th class="border-box text-left">Resultado</th>
                             <th class="border-box text-left">Medida</th>
-                            <th class="border-box text-left">Valor Ref.</th>
+                            <th width='25%' class="border-box text-left">Valor Ref.</th>
                         </tr>
                     @endif
                 </thead>
@@ -140,7 +140,7 @@
                                                 <th class="border-box" width="25%">Descripción</th>
                                                 <th class="border-box">Resultado</th>
                                                 <th class="border-box">Medida</th>
-                                                <th class="border-box">Valor Ref.</th>
+                                                <th width='25%' class="border-box">Valor Ref.</th>
                                             </tr>
                                         @endif
                                     </thead>

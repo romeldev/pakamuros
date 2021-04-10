@@ -701,3 +701,15 @@ p {
   margin-top: 1.8cm;
 }
 
+tr.red--text td {
+  color: red !important;
+}
+
+tr.indigo--text td {
+  color: blue !important;
+}
+
+tr.black--text td {
+  color: black !important;
+}
+

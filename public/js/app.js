@@ -11701,25 +11701,25 @@ __webpack_require__.r(__webpack_exports__);
 
       switch (tipValRef) {
         case "rango":
-          if (result <= min) {
+          if (parseFloat(result) < parseFloat(min)) {
             _cls = "indigo--text";
           }
 
-          if (result >= max) {
+          if (parseFloat(result) > parseFloat(max)) {
             _cls = "red--text";
           }
 
           break;
 
         case "menorQue":
-          if (result >= max) {
+          if (parseFloat(result) >= parseFloat(max)) {
             _cls = "red--text";
           }
 
           break;
 
         case "mayorQue":
-          if (result <= min) {
+          if (parseFloat(result) <= parseFloat(min)) {
             _cls = "red--text";
           }
 
@@ -12310,25 +12310,25 @@ __webpack_require__.r(__webpack_exports__);
 
       switch (tipValRef) {
         case "rango":
-          if (result <= min) {
+          if (parseFloat(result) < parseFloat(min)) {
             _cls = "indigo--text";
           }
 
-          if (result >= max) {
+          if (parseFloat(result) > parseFloat(max)) {
             _cls = "red--text";
           }
 
           break;
 
         case "menorQue":
-          if (result >= max) {
+          if (parseFloat(result) >= parseFloat(max)) {
             _cls = "red--text";
           }
 
           break;
 
         case "mayorQue":
-          if (result <= min) {
+          if (parseFloat(result) <= parseFloat(min)) {
             _cls = "red--text";
           }
 
@@ -41287,7 +41287,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\nfieldset[data-v-0766e39e] {\n  display: block;\n  -webkit-margin-start: 2px !important;\n          margin-inline-start: 2px !important;\n  -webkit-margin-end: 2px !important;\n          margin-inline-end: 2px !important;\n  -webkit-padding-before: 0.35em !important;\n          padding-block-start: 0.35em !important;\n  -webkit-padding-start: 0.75em !important;\n          padding-inline-start: 0.75em !important;\n  -webkit-padding-end: 0.75em !important;\n          padding-inline-end: 0.75em !important;\n  -webkit-padding-after: 0.625em !important;\n          padding-block-end: 0.625em !important;\n  min-inline-size: -webkit-min-content !important;\n  min-inline-size: -moz-min-content !important;\n  min-inline-size: min-content !important;\n  border-width: 2px !important;\n  border-style: groove !important;\n  border-color: threedface !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n  width: 100%;\n}\n", ""]);
+exports.push([module.i, "\nfieldset[data-v-0766e39e] {\r\n  display: block;\r\n  -webkit-margin-start: 2px !important;\r\n          margin-inline-start: 2px !important;\r\n  -webkit-margin-end: 2px !important;\r\n          margin-inline-end: 2px !important;\r\n  -webkit-padding-before: 0.35em !important;\r\n          padding-block-start: 0.35em !important;\r\n  -webkit-padding-start: 0.75em !important;\r\n          padding-inline-start: 0.75em !important;\r\n  -webkit-padding-end: 0.75em !important;\r\n          padding-inline-end: 0.75em !important;\r\n  -webkit-padding-after: 0.625em !important;\r\n          padding-block-end: 0.625em !important;\r\n  min-inline-size: -webkit-min-content !important;\r\n  min-inline-size: -moz-min-content !important;\r\n  min-inline-size: min-content !important;\r\n  border-width: 2px !important;\r\n  border-style: groove !important;\r\n  border-color: threedface !important;\r\n  -o-border-image: initial !important;\r\n     border-image: initial !important;\r\n  width: 100%;\n}\r\n", ""]);
 
 // exports
 
@@ -41306,7 +41306,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.v-messages__message {\n  color: red !important;\n}\n", ""]);
+exports.push([module.i, "\n.v-messages__message {\r\n  color: red !important;\n}\r\n", ""]);
 
 // exports
 
@@ -41325,7 +41325,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\n.v-input--selection-controls {\n  margin-top: 0px !important;\n}\n.flex-center {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n", ""]);
+exports.push([module.i, "\n.v-input--selection-controls {\r\n  margin-top: 0px !important;\n}\n.flex-center {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\n}\r\n", ""]);
 
 // exports
 
@@ -41344,7 +41344,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* This is for documentation purposes and will not be needed in your application */\n.v-btn--example[data-v-0d7b3a90] {\n  bottom: 0;\n  position: absolute;\n  margin: 25px 25px 25px 25px;\n}\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* This is for documentation purposes and will not be needed in your application */\n.v-btn--example[data-v-0d7b3a90] {\r\n  bottom: 0;\r\n  position: absolute;\r\n  margin: 25px 25px 25px 25px;\n}\r\n", ""]);
 
 // exports
 

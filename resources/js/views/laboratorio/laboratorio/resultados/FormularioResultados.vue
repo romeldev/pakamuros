@@ -772,20 +772,20 @@ export default {
       let _cls = "black--text";
       switch (tipValRef) {
         case "rango":
-          if (result <= min) {
+          if (parseFloat(result) < parseFloat(min)) {
             _cls = "indigo--text";
           }
-          if (result >= max) {
+          if (parseFloat(result) > parseFloat(max)) {
             _cls = "red--text";
           }
           break;
         case "menorQue":
-          if (result >= max) {
+          if (parseFloat(result) >= parseFloat(max)) {
             _cls = "red--text";
           }
           break;
         case "mayorQue":
-          if (result <= min) {
+          if (parseFloat(result) <= parseFloat(min)) {
             _cls = "red--text";
           }
           break;
