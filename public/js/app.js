@@ -8166,6 +8166,236 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    showModal: {
+      type: Boolean,
+      "default": false
+    },
+    ordenId: {
+      type: Number / String
+    },
+    "return": {
+      type: Boolean,
+      "default": false
+    }
+  },
+  data: function data() {
+    return {
+      persona: {
+        apell_nom: "",
+        tipo_doc: "DNI",
+        nro_doc: "",
+        tipo_persona: "EXTERNO"
+      },
+      tipo: "EXTERNO",
+      doc_types: [{
+        id: "DNI",
+        descripcion: "DNI"
+      }, {
+        id: "CEDULA",
+        descripcion: "CEDULA"
+      }],
+      personal: [],
+      personalSelected: null,
+      errors: null
+    };
+  },
+  watch: {
+    modalState: function modalState(val) {
+      if (val === true) {
+        this.initialForm();
+      }
+    }
+  },
+  computed: {
+    modalState: {
+      get: function get() {
+        return this.showModal;
+      },
+      set: function set(val) {
+        this.$emit("update:showModal", val);
+      }
+    }
+  },
+  mounted: function mounted() {
+    var _this = this;
+
+    axios.post("/api/personal/listar-all-select").then(function (_ref) {
+      var data = _ref.data;
+
+      if (data.message == "OK") {
+        _this.personal = data.personal;
+      } else {
+        _this.swalMessage(data.message);
+      }
+    })["catch"](function (error) {
+      if (error.response) {
+        if (error.response.status === 401) {}
+      } else if (error.request) {// console.log(error.request);
+      } else {// console.log("Error", error.message);
+        } // console.log(error.config);
+
+    });
+  },
+  methods: {
+    initialForm: function initialForm() {
+      this.persona = {
+        id_orden: null,
+        apell_nom: "",
+        tipo_doc: "DNI",
+        nro_doc: "",
+        tipo_persona: "EXTERNO"
+      };
+    },
+    addPersona: function addPersona() {
+      if (this.personalSelected) {
+        this.persona = {
+          id_orden: this.ordenId,
+          apell_nom: this.personalSelected.ApellidosNombres,
+          tipo_doc: "DNI",
+          nro_doc: this.personalSelected.DNI,
+          tipo_persona: "INTERNO"
+        };
+        this.save();
+      } else if (this.persona.apell_nom.length > 0 && this.persona.nro_doc.length > 0) {
+        this.persona.id_orden = this.ordenId;
+        this.save();
+      } else {
+        this.swalMessage("Ingrese los datos de la persona que esta recogiendo los resultados");
+      }
+    },
+    save: function save() {
+      var _this2 = this;
+
+      axios.post("/api/laboratorio/orden-recogida/store", this.persona).then(function (_ref2) {
+        var data = _ref2.data;
+
+        if (data.status == "200") {
+          Toast.fire({
+            icon: "success",
+            title: data.message
+          });
+          window.open("/laboratorio/orden/resultado/exportar/".concat(_this2.ordenId), "_blank");
+
+          _this2.close();
+        }
+      })["catch"](function (error) {
+        Toast.fire({
+          icon: "error",
+          title: error.response.data.message
+        });
+
+        if (error.response.status == 422) {
+          //console.log(errors);
+          _this2.errors = error.response.data.errors;
+        } else {
+          _this2.close();
+        } // console.log(error.config);
+
+      });
+    },
+    close: function close() {
+      this.$emit("update:showModal", false);
+      this.personalSelected = null;
+      this.initialForm();
+    },
+    swalMessage: function swalMessage(message) {
+      var title = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "Advertencia!";
+      var icon = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "warning";
+      Swal.fire({
+        title: title,
+        text: message,
+        icon: icon,
+        confirmButtonText: "Ok"
+      });
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/orden/Formulario.vue?vue&type=script&lang=js&":
 /*!**********************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/laboratorio/orden/Formulario.vue?vue&type=script&lang=js& ***!
@@ -9519,6 +9749,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ModalEditarExamenes_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ModalEditarExamenes.vue */ "./resources/js/views/laboratorio/laboratorio/orden/ModalEditarExamenes.vue");
 /* harmony import */ var _DialogTipoReporte_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./DialogTipoReporte.vue */ "./resources/js/views/laboratorio/laboratorio/orden/DialogTipoReporte.vue");
 /* harmony import */ var _DialogCustomReports__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./DialogCustomReports */ "./resources/js/views/laboratorio/laboratorio/orden/DialogCustomReports.vue");
+/* harmony import */ var _FormPersonaRecogio__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./FormPersonaRecogio */ "./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue");
 //
 //
 //
@@ -9810,6 +10041,11 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+
 
 
 
@@ -9817,12 +10053,14 @@ __webpack_require__.r(__webpack_exports__);
   components: {
     ModalEditarExamenes: _ModalEditarExamenes_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
     DialogTipoReporte: _DialogTipoReporte_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    DialogCustomReports: _DialogCustomReports__WEBPACK_IMPORTED_MODULE_2__["default"]
+    DialogCustomReports: _DialogCustomReports__WEBPACK_IMPORTED_MODULE_2__["default"],
+    FormPersonaRecogio: _FormPersonaRecogio__WEBPACK_IMPORTED_MODULE_3__["default"]
   },
   data: function data() {
     return {
       searchValue: "",
       showModalEditarExamenes: false,
+      showFormPersonaRecoge: false,
       realizoCambios: false,
       reportByArea: false,
       reportByCustomView: false,
@@ -10234,8 +10472,13 @@ __webpack_require__.r(__webpack_exports__);
       this.realizoCambios = false;
     },
     downloadInformePaciente: function downloadInformePaciente(item) {
-      window.open("/laboratorio/orden/resultado/exportar/".concat(item.IdOrdenLaboratorio), "_blank");
-      /*if (item.Estado === "Completado") {
+      this.showFormPersonaRecoge = true;
+      this.idOrdenSelected = item.IdOrdenLaboratorio;
+      /*
+      window.open(
+        `/laboratorio/orden/resultado/exportar/${item.IdOrdenLaboratorio}`,
+        "_blank"
+      );if (item.Estado === "Completado") {
         this.cambiarEstadoImpresion(item);
       }*/
     },
@@ -41344,7 +41587,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* This is for documentation purposes and will not be needed in your application */\n.v-btn--example[data-v-0d7b3a90] {\n  bottom: 0;\n  position: absolute;\n  margin: 25px 25px 25px 25px;\n}\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* This is for documentation purposes and will not be needed in your application */\n.v-btn--example[data-v-0d7b3a90] {\n  bottom: 0;\n  position: absolute;\n  margin: 25px 25px 25px 25px;\n}\n", ""]);
 
 // exports
 
@@ -122062,6 +122305,231 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue?vue&type=template&id=f7c8d7a0&":
+/*!**********************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue?vue&type=template&id=f7c8d7a0& ***!
+  \**********************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-row",
+    { attrs: { justify: "center" } },
+    [
+      _c(
+        "v-dialog",
+        {
+          attrs: { persistent: "", "max-width": "700px" },
+          model: {
+            value: _vm.modalState,
+            callback: function($$v) {
+              _vm.modalState = $$v
+            },
+            expression: "modalState"
+          }
+        },
+        [
+          _c(
+            "v-card",
+            [
+              _c("v-card-title", [
+                _vm._v(
+                  "\n        Formulario de persona que recoge resultados\n      "
+                )
+              ]),
+              _vm._v(" "),
+              _c(
+                "v-tabs",
+                {
+                  on: {
+                    change: function($event) {
+                      return _vm.initialForm()
+                    }
+                  }
+                },
+                [
+                  _c("v-tab", [_vm._v("EXTERNO")]),
+                  _vm._v(" "),
+                  _c("v-tab", [_vm._v("PERSONAL HOSPITALARIO")]),
+                  _vm._v(" "),
+                  _c(
+                    "v-tab-item",
+                    [
+                      _c(
+                        "v-card-text",
+                        { staticClass: "pb-0" },
+                        [
+                          _c(
+                            "v-row",
+                            [
+                              _c(
+                                "v-col",
+                                { attrs: { cols: "12" } },
+                                [
+                                  _c("v-text-field", {
+                                    staticClass: "form-control my-0 py-0",
+                                    attrs: { label: "Apellido y Nombres" },
+                                    model: {
+                                      value: _vm.persona.apell_nom,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.persona, "apell_nom", $$v)
+                                      },
+                                      expression: "persona.apell_nom"
+                                    }
+                                  })
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-col",
+                                { attrs: { cols: "6" } },
+                                [
+                                  _c("v-select", {
+                                    attrs: {
+                                      dense: "",
+                                      solo: "",
+                                      "hide-details": "",
+                                      "single-line": "",
+                                      items: _vm.doc_types,
+                                      label: "Tipo Documento",
+                                      "item-text": "descripcion",
+                                      "item-value": "id"
+                                    },
+                                    model: {
+                                      value: _vm.persona.tipo_doc,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.persona, "tipo_doc", $$v)
+                                      },
+                                      expression: "persona.tipo_doc"
+                                    }
+                                  })
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-col",
+                                { attrs: { cols: "6" } },
+                                [
+                                  _c("v-text-field", {
+                                    staticClass: "form-control my-0 py-0",
+                                    attrs: { label: "N° Documento" },
+                                    model: {
+                                      value: _vm.persona.nro_doc,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.persona, "nro_doc", $$v)
+                                      },
+                                      expression: "persona.nro_doc"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-tab-item",
+                    [
+                      _c(
+                        "v-col",
+                        { staticClass: "py-0", attrs: { cols: "12" } },
+                        [
+                          _c("v-autocomplete", {
+                            staticClass: "px-0 py-0",
+                            attrs: {
+                              dense: "",
+                              filled: "",
+                              clearable: "",
+                              label: "Personal hospitalario",
+                              items: _vm.personal,
+                              "return-object": "",
+                              "item-text": "ApellidosNombres"
+                            },
+                            model: {
+                              value: _vm.personalSelected,
+                              callback: function($$v) {
+                                _vm.personalSelected = $$v
+                              },
+                              expression: "personalSelected"
+                            }
+                          })
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                [
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { color: "red darken-1", text: "" },
+                      on: {
+                        click: function($event) {
+                          return _vm.close()
+                        }
+                      }
+                    },
+                    [_vm._v(" Cerrar ")]
+                  ),
+                  _vm._v(" "),
+                  _c("v-spacer"),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { color: "blue darken-1", text: "" },
+                      on: {
+                        click: function($event) {
+                          return _vm.addPersona()
+                        }
+                      }
+                    },
+                    [_vm._v("\n          Guardar\n        ")]
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/orden/Formulario.vue?vue&type=template&id=453e4ffc&":
 /*!**************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/laboratorio/orden/Formulario.vue?vue&type=template&id=453e4ffc& ***!
@@ -124795,6 +125263,21 @@ var render = function() {
           },
           "update:show-dialog": function($event) {
             _vm.reportByCustomView = $event
+          }
+        }
+      }),
+      _vm._v(" "),
+      _c("form-persona-recogio", {
+        attrs: {
+          showModal: _vm.showFormPersonaRecoge,
+          ordenId: _vm.idOrdenSelected
+        },
+        on: {
+          "update:showModal": function($event) {
+            _vm.showFormPersonaRecoge = $event
+          },
+          "update:show-modal": function($event) {
+            _vm.showFormPersonaRecoge = $event
           }
         }
       })
@@ -201847,6 +202330,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormPacienteExt_vue_vue_type_template_id_4d89f8f2___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormPacienteExt_vue_vue_type_template_id_4d89f8f2___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue":
+/*!*********************************************************************************!*\
+  !*** ./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue ***!
+  \*********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _FormPersonaRecogio_vue_vue_type_template_id_f7c8d7a0___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FormPersonaRecogio.vue?vue&type=template&id=f7c8d7a0& */ "./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue?vue&type=template&id=f7c8d7a0&");
+/* harmony import */ var _FormPersonaRecogio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormPersonaRecogio.vue?vue&type=script&lang=js& */ "./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _FormPersonaRecogio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _FormPersonaRecogio_vue_vue_type_template_id_f7c8d7a0___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FormPersonaRecogio_vue_vue_type_template_id_f7c8d7a0___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************!*\
+  !*** ./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormPersonaRecogio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormPersonaRecogio.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormPersonaRecogio_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue?vue&type=template&id=f7c8d7a0&":
+/*!****************************************************************************************************************!*\
+  !*** ./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue?vue&type=template&id=f7c8d7a0& ***!
+  \****************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormPersonaRecogio_vue_vue_type_template_id_f7c8d7a0___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormPersonaRecogio.vue?vue&type=template&id=f7c8d7a0& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/orden/FormPersonaRecogio.vue?vue&type=template&id=f7c8d7a0&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormPersonaRecogio_vue_vue_type_template_id_f7c8d7a0___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormPersonaRecogio_vue_vue_type_template_id_f7c8d7a0___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

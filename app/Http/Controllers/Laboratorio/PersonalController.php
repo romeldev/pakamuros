@@ -47,6 +47,15 @@ class PersonalController extends Controller
             return ['status' => 200, 'message' => 'No se encuentran personal registrado', 'personal' => $personal];
         }
     }
+    public function listarAllSelect()
+    {
+        //$personal = Personal::select('IdPersonal',DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' '+ Nombres AS ApellidosNombres"))->get();
+
+        $personal = User::select('Empleados.IdEmpleado','DNI',DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' '+ Nombres AS ApellidosNombres"))
+        ->get();
+
+        return ['status' => 200, 'message' => 'OK', 'personal' => $personal];
+    }
 
     /**
      * Crea un unevo registro en base de datos.

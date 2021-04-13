@@ -286,6 +286,10 @@
       :lista="customViews"
       :showDialog.sync="reportByCustomView"
     />
+    <form-persona-recogio
+      :showModal.sync="showFormPersonaRecoge"
+      :ordenId="idOrdenSelected"
+    />
   </v-card>
 </template>
 
@@ -293,15 +297,18 @@
 import ModalEditarExamenes from "./ModalEditarExamenes.vue";
 import DialogTipoReporte from "./DialogTipoReporte.vue";
 import DialogCustomReports from "./DialogCustomReports";
+import FormPersonaRecogio from "./FormPersonaRecogio";
 export default {
   components: {
     ModalEditarExamenes,
     DialogTipoReporte,
     DialogCustomReports,
+    FormPersonaRecogio,
   },
   data: () => ({
     searchValue: "",
     showModalEditarExamenes: false,
+    showFormPersonaRecoge: false,
     realizoCambios: false,
     reportByArea: false,
     reportByCustomView: false,
@@ -663,11 +670,13 @@ export default {
       this.realizoCambios = false;
     },
     downloadInformePaciente(item) {
+        this.showFormPersonaRecoge = true;
+        this.idOrdenSelected = item.IdOrdenLaboratorio;
+      /*
       window.open(
         `/laboratorio/orden/resultado/exportar/${item.IdOrdenLaboratorio}`,
         "_blank"
-      );
-      /*if (item.Estado === "Completado") {
+      );if (item.Estado === "Completado") {
         this.cambiarEstadoImpresion(item);
       }*/
     },

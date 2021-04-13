@@ -21,6 +21,7 @@ DB::listen(function($e){
 Route::group(['namespace' => 'Laboratorio'], function () {
     Route::group(['prefix' => 'laboratorio'], function () {
         Route::post('orden', 'OrdenLaboratorioController@index');
+        Route::post('orden-recogida/store', 'OrdenRecogidaController@store');
         Route::post('orden/incomplete-list', 'OrdenLaboratorioController@incompleteList');
         Route::post('orden/store', 'OrdenLaboratorioController@store');
         Route::post('orden/buscar', 'OrdenLaboratorioController@buscar');
@@ -52,6 +53,7 @@ Route::group(['namespace' => 'Laboratorio'], function () {
     Route::post('medico/listar', 'MedicoController@listar');
     Route::post('diagnostico/buscar', 'DiagnosticoController@buscar');
     Route::post('personal/listar-select', 'PersonalController@listarSelect');
+    Route::post('personal/listar-all-select', 'PersonalController@listarAllSelect');
     Route::post('personal/', 'PersonalController@index');
     Route::post('personal/store', 'PersonalController@store');
     Route::post('personal/update', 'PersonalController@update');

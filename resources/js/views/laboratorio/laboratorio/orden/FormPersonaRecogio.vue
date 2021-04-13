@@ -1,0 +1,215 @@
+<template>
+  <v-row justify="center">
+    <v-dialog v-model="modalState" persistent max-width="700px">
+      <v-card>
+        <v-card-title>
+          Formulario de persona que recoge resultados
+        </v-card-title>
+        <v-tabs @change="initialForm()">
+          <v-tab>EXTERNO</v-tab>
+          <v-tab>PERSONAL HOSPITALARIO</v-tab>
+          <v-tab-item>
+            <v-card-text class="pb-0">
+              <v-row>
+                <v-col cols="12">
+                  <v-text-field
+                    class="form-control my-0 py-0"
+                    label="Apellido y Nombres"
+                    v-model="persona.apell_nom"
+                  ></v-text-field>
+                </v-col>
+                <v-col cols="6">
+                  <v-select
+                    v-model="persona.tipo_doc"
+                    dense
+                    solo
+                    hide-details
+                    single-line
+                    :items="doc_types"
+                    label="Tipo Documento"
+                    item-text="descripcion"
+                    item-value="id"
+                  ></v-select>
+                </v-col>
+                <v-col cols="6">
+                  <v-text-field
+                    class="form-control my-0 py-0"
+                    label="N° Documento"
+                    v-model="persona.nro_doc"
+                  ></v-text-field>
+                </v-col>
+              </v-row>
+            </v-card-text>
+          </v-tab-item>
+          <v-tab-item>
+            <v-col class="py-0" cols="12">
+              <v-autocomplete
+                dense
+                filled
+                clearable
+                label="Personal hospitalario"
+                v-model="personalSelected"
+                :items="personal"
+                return-object
+                item-text="ApellidosNombres"
+                class="px-0 py-0"
+              >
+              </v-autocomplete>
+            </v-col>
+          </v-tab-item>
+        </v-tabs>
+        <v-card-actions>
+          <v-btn color="red darken-1" text @click="close()"> Cerrar </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn color="blue darken-1" text @click="addPersona()">
+            Guardar
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+  </v-row>
+</template>
+
+<script>
+export default {
+  props: {
+    showModal: { type: Boolean, default: false },
+    ordenId: { type: Number / String },
+    return: { type: Boolean, default: false },
+  },
+  data: () => ({
+    persona: {
+      apell_nom: "",
+      tipo_doc: "DNI",
+      nro_doc: "",
+      tipo_persona: "EXTERNO",
+    },
+    tipo: "EXTERNO",
+    doc_types: [
+      { id: "DNI", descripcion: "DNI" },
+      { id: "CEDULA", descripcion: "CEDULA" },
+    ],
+    personal: [],
+    personalSelected: null,
+    errors: null,
+  }),
+  watch: {
+    modalState(val) {
+      if (val === true) {
+        this.initialForm();
+      }
+    },
+  },
+  computed: {
+    modalState: {
+      get() {
+        return this.showModal;
+      },
+      set(val) {
+        this.$emit("update:showModal", val);
+      },
+    },
+  },
+  mounted() {
+    axios
+      .post(`/api/personal/listar-all-select`)
+      .then(({ data }) => {
+        if (data.message == "OK") {
+          this.personal = data.personal;
+        } else {
+          this.swalMessage(data.message);
+        }
+      })
+      .catch((error) => {
+        if (error.response) {
+          if (error.response.status === 401) {
+          }
+        } else if (error.request) {
+          // console.log(error.request);
+        } else {
+          // console.log("Error", error.message);
+        }
+        // console.log(error.config);
+      });
+  },
+  methods: {
+    initialForm() {
+      this.persona = {
+        id_orden: null,
+        apell_nom: "",
+        tipo_doc: "DNI",
+        nro_doc: "",
+        tipo_persona: "EXTERNO",
+      };
+    },
+    addPersona() {
+      if (this.personalSelected) {
+        this.persona = {
+          id_orden: this.ordenId,
+          apell_nom: this.personalSelected.ApellidosNombres,
+          tipo_doc: "DNI",
+          nro_doc: this.personalSelected.DNI,
+          tipo_persona: "INTERNO",
+        };
+        this.save();
+      } else if (
+        this.persona.apell_nom.length > 0 &&
+        this.persona.nro_doc.length > 0
+      ) {
+        this.persona.id_orden = this.ordenId;
+        this.save();
+      } else {
+        this.swalMessage(
+          "Ingrese los datos de la persona que esta recogiendo los resultados"
+        );
+      }
+    },
+    save() {
+      axios
+        .post("/api/laboratorio/orden-recogida/store", this.persona)
+        .then(({ data }) => {
+          if (data.status == "200") {
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+            window.open(
+              `/laboratorio/orden/resultado/exportar/${this.ordenId}`,
+              "_blank"
+            );
+            this.close();
+          }
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+          if (error.response.status == 422) {
+            //console.log(errors);
+            this.errors = error.response.data.errors;
+          } else {
+            this.close();
+          }
+          // console.log(error.config);
+        });
+    },
+    close() {
+      this.$emit("update:showModal", false);
+      this.personalSelected = null;
+      this.initialForm();
+    },
+    swalMessage(message, title = "Advertencia!", icon = "warning") {
+      Swal.fire({
+        title: title,
+        text: message,
+        icon: icon,
+        confirmButtonText: "Ok",
+      });
+    },
+  },
+};
+</script>
+
+<style>
+</style>
