@@ -786,7 +786,7 @@ export default {
           break;
         case "mayorQue":
           if (parseFloat(result) <= parseFloat(min)) {
-            _cls = "red--text";
+            _cls = "indigo--text";
           }
           break;
         default:

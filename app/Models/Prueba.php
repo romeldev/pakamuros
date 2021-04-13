@@ -146,7 +146,6 @@ class Prueba extends Model
                     $valRef .= $valdet["id"] . ": " . $this->switchInputFormt($valdet["tipo"], $valdet["min"], $valdet["max"]) . ", ";
                 }
             }
-            //dd($this->toArray());
         }
         return $valRef;
     }
@@ -211,42 +210,98 @@ class Prueba extends Model
             }
         }
     }
-    public function validarResultado()
+    public function validarResultado($paciente)
     {
         $clss = "black--text";
+        $tieneValRef = $this->TieneValorReferencial;
         $tipValRef = $this->TipoValorReferencial;
         $tipCampo = $this->TipoCampo;
         $result = $this->Resultado;
         $min = $this->MinimoValorReferencial;
         $max = $this->MaximoValorReferencial;
-        if ($tipCampo === "number" && strlen($result) > 0) {
-            switch ($tipValRef) {
-                case "rango":
-                    if ($result < $min) {
-                        $clss = "indigo--text";
+        $tienevalRefDet = $this->tiene_val_ref_det;
+        $valRefDet = [];
+        if ($this->parentvalrefdet) {
+          $valRefDet = $this->parentvalrefdet->val_ref_det;
+        }
+        if ($tieneValRef) {
+            if ($result) {
+                if ($tipCampo === "number" && strlen($result) > 0) {
+                    $clss = $this->switchValidarRes($tipValRef, $result, $min, $max);
+                }
+            }
+        }
+        if ($tienevalRefDet) {
+            if ($this->checkParentRef()) {
+                if ($result) {
+                    if ($tipCampo === "number" && strlen($result) > 0) {
+                        if ($paciente->categoria) {
+                            foreach ($valRefDet as $key => $element) {
+                                if ($element["id"] === $paciente->categoria) {
+                                    $clss = $this->switchValidarRes(
+                                        $element["tipo"],
+                                        $result,
+                                        $element["min"],
+                                        $element["max"]
+                                    );
+                                    break;
+                                }
+                                if ($element["id"] === $paciente->sexo) {
+                                    $clss = $this->switchValidarRes(
+                                        $element["tipo"],
+                                        $result,
+                                        $element["min"],
+                                        $element["max"]
+                                    );
+                                    break;
+                                }
+                            }
+                        }
                     }
-                    if ($result > $max) {
-                        $clss = "red--text";
-                    }
-                    break;
-                case "menorQue":
-                    if ($result > $max) {
-                        $clss = "red--text";
-                    }
-                    break;
-                case "mayorQue":
-                    if ($result < $min) {
-                        $clss = "red--text";
-                    }
-                    break;
-
-                default:
-                    return "";
-
-                    break;
+                }
             }
         }
         return $clss;
+    }
+    private function switchValidarRes($tipValRef, $result, $min, $max)
+    {
+        $clss = "black--text";
+        switch ($tipValRef) {
+            case "rango":
+                if ($result < $min) {
+                    $clss = "indigo--text";
+                }
+                if ($result > $max) {
+                    $clss = "red--text";
+                }
+                break;
+            case "menorQue":
+                if ($result >= $max) {
+                    $clss = "red--text";
+                }
+                break;
+            case "mayorQue":
+                if ($result <= $min) {
+                    $clss = "indigo--text";
+                }
+                break;
+
+            default:
+                return "";
+
+                break;
+        }
+        return $clss;
+    }
+    private function checkParentRef()
+    {
+        $_state = false;
+        if ($this->parentvalrefdet) {
+            if ($this->parentvalrefdet->val_ref_det) {
+                $_state = true;
+            }
+        }
+        return $_state;
     }
     public function scopeOrdered($query)
     {
