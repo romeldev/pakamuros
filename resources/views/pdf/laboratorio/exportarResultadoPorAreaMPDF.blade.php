@@ -147,7 +147,7 @@
                                     </thead>
                                     <tbody class="border-box">
                                         @foreach ($subexamen->pruebas as $prueba)
-                                            <tr class="{{ $prueba->validarResultado() }} border-box">
+                                            <tr class="{{ $prueba->validarResultado($paciente) }} border-box">
                                                 <td class="border-box">{{ $prueba->Descripcion }}</td>
                                                 <td class="border-box">{{ $prueba->Resultado }}</td>
                                                 <td class="border-box">{{ $prueba->Medida }}</td>
