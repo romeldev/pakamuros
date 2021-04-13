@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Laboratorio\OrdenRecogida;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
@@ -177,5 +178,10 @@ class OrdenLaboratorio extends Model
             ->join(DB::Raw('SIGH.dbo.Empleados'), 'Auditorias.IdEmpleado', '=', DB::Raw('SIGH.dbo.Empleados.IdEmpleado'))
             ->orderBy('Auditorias.IdAuditoria', 'desc')
             ->where([['Auditorias.IdReferencial', '=', $IdOrdenLaboratorio], ['Auditorias.Accion', '=', 'Resultado']])->first();
+    }
+    public function recogidoPor()
+    {
+        return OrdenRecogida::where('id_orden',$this->IdOrdenLaboratorio)
+        ->orderBy('id', 'desc')->first();
     }
 }

@@ -58,6 +58,14 @@
                 Sexo: {{ $orden->Sexo }}
             </td>
         </tr>
+        @php
+            $recogio = $orden->recogidoPor();
+        @endphp
+        @if ($recogio)
+        <tr>
+            <td colspan="4" class="sub-title text-left">RECOGIDO POR: {{$recogio->apell_nom}}</td>
+        </tr>
+        @endif
     </table>
 </body>
 

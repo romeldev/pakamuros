@@ -62,7 +62,7 @@
           <v-btn color="red darken-1" text @click="close()"> Cerrar </v-btn>
           <v-spacer></v-spacer>
           <v-btn color="blue darken-1" text @click="addPersona()">
-            Guardar
+            Generar reporte
           </v-btn>
         </v-card-actions>
       </v-card>

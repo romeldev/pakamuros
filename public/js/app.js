@@ -122508,7 +122508,7 @@ var render = function() {
                         }
                       }
                     },
-                    [_vm._v("\n          Guardar\n        ")]
+                    [_vm._v("\n          Generar reporte\n        ")]
                   )
                 ],
                 1
