@@ -6,6 +6,7 @@
     @php
         $num = 0;
         $area = null;
+        $paciente = App\Models\Paciente::parametros($orden->IdOrdenLaboratorio);
     @endphp
     @foreach ($items as $key => $examenes)
         @foreach ($examenes as $examen)
@@ -71,7 +72,7 @@
                 @if ($examen->child)
                     <tbody class="with-border">
                         @foreach ($examen->pruebas as $prueba)
-                            <tr class="{{ $prueba->validarResultado() }} border-box">
+                            <tr class="{{ $prueba->validarResultado($paciente) }} border-box">
                                 <td class="border-box text-left">{{ $prueba->Descripcion }}</td>
                                 <td class="border-box text-left">{{ $prueba->Resultado }}</td>
                                 <td class="border-box text-left">{{ $prueba->Medida }}</td>
