@@ -53,7 +53,7 @@
                         </tr>
                     @endforeach
                     <tr>
-                        <td colspan="2">COMENTARIOS: {{ $examen->Comentarios }}</td>
+                        <td colspan="2">Interpretación/Comentarios: {{ $examen->Comentarios }}</td>
                     </tr>
                     @if ($examen->empleadoValido != null)
                         <tr>
@@ -186,7 +186,7 @@
                     <td colspan="2" class="title text-center">S: SENSIBLE I: INTERMEDIO R: RESISTENTE</td>
                 </tr>
                 <tr>
-                    <td colspan="2">COMENTARIOS: {{ $examen->Comentarios }}</td>
+                    <td colspan="2">Interpretación/Comentarios: {{ $examen->Comentarios }}</td>
                 </tr>
                 @if ($examen->empleadoValido != null)
                     <tr>

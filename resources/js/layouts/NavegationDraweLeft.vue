@@ -64,7 +64,7 @@ export default {
             icon: "mdi-clipboard-edit-outline",
             title: "Ordenes",
             to: { name: "laboratorio.orden.index" },
-            clave: "specialItem",
+            clave: "OrdenesPatologia",
           },
           /* {
                           icon: "mdi-clipboard-edit-outline",

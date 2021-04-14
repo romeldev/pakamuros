@@ -386,7 +386,7 @@
                             @if ($examen->child)
                                 <tr class="with-border">
                                     <td class="with-border">
-                                        Comentarios:
+                                        Interpretación/Comentarios:
                                     </td>
                                     <td colspan="3" class="with-border wrap">
                                         {{ $examen->Comentarios }}
@@ -461,7 +461,7 @@
                                 @if ($subexamen->child)
                                     <tr class="with-border">
                                         <td class="with-border">
-                                            Comentarios:
+                                            Interpretación/Comentarios:
                                         </td>
                                         <td colspan="3" class="with-border wrap">
                                             {{ $subexamen->Comentarios }}

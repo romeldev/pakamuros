@@ -813,11 +813,16 @@ export default {
       });
     },
     deshabilitarInput(input, examen) {
+        let _state = false;
       if (examen.empleado_valido != null) {
-        return false;
+        _state = true;
       } else {
-        return false;
+        _state = false;
       }
+      if (this.cargos('Respons.Laboratorio')) {
+          _state = false;
+      }
+      return _state;
     },
     formatearFechaHora({ FechaValidacion, HoraValidacion }) {
       return `${FechaValidacion} ${HoraValidacion.slice(0, 8)}`;
