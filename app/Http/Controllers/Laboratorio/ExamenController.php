@@ -45,4 +45,19 @@ class ExamenController extends Controller
         $orden->verificarEstado($examen->IdOrdenLaboratorio,$request->IdEmpleado);
         return ['status' => 200, 'message' => 'Validado con exito'];
     }
+    public function verificarExamen(Examen $examen,Request $request)
+    {
+        try {
+            $examen->IdEmpleadoVerifico = $request->IdEmpleado;
+            $examen->FechaVerificacion = date('d-m-Y H:i');
+            $examen->save();
+            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Verificar', $examen->IdExamen);
+        } catch (\Throwable $th) {
+            return ['status' => 500, 'message' => $th->getMessage()];
+        }
+        Cache::forget('OL.ExamenesPorIdOL.' . $examen->IdOrdenLaboratorio);
+        $orden = new OrdenLaboratorioController;
+        $orden->verificarEstado($examen->IdOrdenLaboratorio,$request->IdEmpleado);
+        return ['status' => 200, 'message' => 'Verificado con exito'];
+    }
 }

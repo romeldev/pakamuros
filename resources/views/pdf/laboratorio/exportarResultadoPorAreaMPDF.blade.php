@@ -105,6 +105,22 @@
                                 </th>
                             </tr>
                         @endif
+                        @if ($examen->empleadoVerifico != null)
+                            <tr>
+                                <th colspan="2" class="border-top-bottom text-left">
+                                    <div>
+                                        {{ 'VERIFICADO POR: ' . $examen->empleadoVerifico->ApellidoPaterno . ' ' . $examen->empleadoVerifico->ApellidoMaterno . ' ' . $examen->empleadoVerifico->Nombres }}
+                                    </div>
+                                </th>
+                                <th colspan="2" class="border-top-bottom text-left">
+                                    @if ($examen->FechaVerificacion != null)
+                                        <div>
+                                            {{ 'VERIFICADO EL: ' . $examen->FechaVerificacion}}
+                                        </div>
+                                    @endif
+                                </th>
+                            </tr>
+                        @endif
                     </tbody>
                 @else
                     @php
@@ -176,6 +192,22 @@
                                                     @if ($subexamen->HoraValidacion != null)
                                                         <div>
                                                             {{ 'Validado el: ' . $subexamen->FechaValidacion . ' ' . date('h:i A', strtotime($subexamen->HoraValidacion)) }}
+                                                        </div>
+                                                    @endif
+                                                </th>
+                                            </tr>
+                                        @endif
+                                        @if ($subexamen->empleadoVerifico != null)
+                                            <tr>
+                                                <th colspan="2" class="border-top-bottom  text-left">
+                                                    <div>
+                                                        {{ 'VERIFICADO POR: ' . $subexamen->empleadoVerifico->ApellidoPaterno . ' ' . $subexamen->empleadoVerifico->ApellidoMaterno . ' ' . $subexamen->empleadoVerifico->Nombres }}
+                                                    </div>
+                                                </th>
+                                                <th colspan="2" class="border-top-bottom  text-left">
+                                                    @if ($subexamen->FechaVerificacion != null)
+                                                        <div>
+                                                            {{ 'VERIFICADO EL: ' . $subexamen->FechaVerificacion}}
                                                         </div>
                                                     @endif
                                                 </th>

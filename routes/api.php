@@ -40,6 +40,7 @@ Route::group(['namespace' => 'Laboratorio'], function () {
         Route::post('editar/examenes','OrdenLaboratorioController@editarExamenes');
         //Examenes
         Route::post('orden/examen/validar/{examen}', 'ExamenController@validarExamen');
+        Route::post('orden/examen/verificar/{examen}', 'ExamenController@verificarExamen');
         //Items de plantilla de examen
         Route::post('prueba/list-pluck', 'PruebaController@listPluck');
         //rEPORTES

@@ -47,7 +47,7 @@ class OrdenLaboratorioStoreRequest extends FormRequest
             'IdMedicoTratante' => ['nullable'],
             'DescripcionMedicoTratante' => ['nullable'],
             //
-            'IdTomaMuestra' => ['nullable'],
+            'IdTomaMuestra' => ['required'],
             'IdBioquimicaInmunologia' => ['nullable'],
             'IdHematologiaInmunologiaEco' => ['nullable'],
             'TriajeCOVID' => ['required'],
@@ -78,6 +78,7 @@ class OrdenLaboratorioStoreRequest extends FormRequest
         return [
             'IdPaciente.required' => "Debe de ingresar el paciente",
             'IdServicio.required' => "Debe de seleccionar el servicio",
+            'IdTomaMuestra.required' => "Debe de seleccionar el personal que toma/recibe la muestra",
         ];
     }
 }

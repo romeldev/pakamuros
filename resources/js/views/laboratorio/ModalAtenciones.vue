@@ -1,8 +1,15 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="showModal" persistent max-width="850px">
+    <v-dialog v-model="showModal" persistent max-width="70vw">
       <v-card>
-        <v-card-title> Atenciones <v-spacer/><span class="red--text" style="font-size: 0.7rem">*Dar preferencia a la atención con fecha de ingreso más reciente</span></v-card-title>
+        <v-card-title>
+          Atenciones <v-spacer /><span
+            class="red--text"
+            style="font-size: 0.7rem"
+            >*Dar preferencia a la atención con fecha de ingreso más
+            reciente</span
+          ></v-card-title
+        >
         <v-card-text class="pb-0">
           <v-data-table
             :headers="headers"
@@ -17,6 +24,11 @@
             </template>
             <template v-slot:item.IdServicioIngreso="{ item }">
               {{ item.servicio.Nombre }}
+            </template>
+            <template v-slot:item.medico="{ item }">
+              <div v-if="item.medico">
+                {{ `${item.medico.empleado.ApellidoPaterno} ${item.medico.empleado.ApellidoMaterno} ${item.medico.empleado.Nombres}` }}
+              </div>
             </template>
             <template v-slot:item.actions="{ item }">
               <v-btn
@@ -67,9 +79,9 @@ export default {
       { text: "*Fecha Ingreso", value: "FechaIngreso" },
       { text: "Hora Ingreso", value: "HoraIngreso" },
       { text: "Fecha Egreso", value: "FechaEgreso" },
-      { text: "Hora Egreso", value: "HoraEgreso" },
-      { text: "Procedencia", value: "IdTipoServicio" },
+      { text: "Especialidad", value: "IdTipoServicio" },
       { text: "Servicio", value: "IdServicioIngreso" },
+      { text: "Medico", value: "medico" },
       { text: "", value: "actions", sortable: false },
     ];
   },

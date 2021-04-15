@@ -204,7 +204,7 @@
                     :color="
                       examen.empleado_valido === null
                         ? 'error'
-                        : 'indigo darken-3'
+                        : 'green darken-3'
                     "
                     outlined
                     label
@@ -226,7 +226,7 @@
                   <v-btn
                     v-if="
                       examen.empleado_valido === null &&
-                      verificarResultadosExamen(examen)
+                      verificarInputsExamen(examen)
                     "
                     color="primary"
                     @click="saveExamen(examen)"
@@ -239,9 +239,9 @@
                     v-if="
                       cargos('Validar resultados (Laboratorio)') &&
                       examen.empleado_valido === null &&
-                      verificarResultadosExamen(examen)
+                      verificarInputsExamen(examen)
                     "
-                    color="primary"
+                    color="success"
                     outlined
                     :loading="loadingValidar"
                     @click="validar(examen)"
@@ -249,16 +249,77 @@
                     title="Verifica que el resultado es correcto"
                     >Validar</v-btn
                   >
+                  <v-btn
+                    v-if="
+                      cargos('Verificar resultados (Laboratorio)') &&
+                      examen.empleado_verifico === null &&
+                      verificarInputsExamen(examen)
+                    "
+                    color="primary"
+                    outlined
+                    :loading="loadingValidar"
+                    @click="verificar(examen)"
+                    class="white--text"
+                    title="Verifica que el resultado es correcto"
+                    >Verificar</v-btn
+                  >
                 </v-card-actions>
-                <v-card-actions
-                  v-if="examen.FechaValidacion != null"
-                  class="my-0 py-0"
-                >
-                  <v-chip color="indigo darken-3" outlined label class="ma-2">
+                <v-card-actions v-if="examen.FechaValidacion" class="my-0 py-0">
+                  <v-chip
+                    color="green darken-3"
+                    outlined
+                    label
+                    class="ma-2"
+                    v-if="examen.FechaValidacion"
+                  >
                     {{
                       `Fecha y hora de validación: ${formatearFechaHora(
                         examen
                       )}`
+                    }}
+                  </v-chip>
+                </v-card-actions>
+                <v-card-actions
+                  v-if="examen.FechaVerificacion"
+                  class="my-0 py-0"
+                >
+                  <v-chip
+                    class="ma-2"
+                    :color="
+                      examen.empleado_verifico === null
+                        ? 'error'
+                        : 'indigo darken-3'
+                    "
+                    outlined
+                    label
+                  >
+                    <v-icon left>
+                      {{
+                        examen.empleado_verifico === null
+                          ? "mdi-close-octagon-outline"
+                          : "mdi-book-check-outline"
+                      }}
+                    </v-icon>
+                    {{
+                      examen.empleado_verifico === null
+                        ? "Verificacion pendiente"
+                        : `Verificado por: ${examen.empleado_verifico.ApellidoPaterno} ${examen.empleado_verifico.ApellidoMaterno} ${examen.empleado_verifico.Nombres} `
+                    }}
+                  </v-chip>
+                </v-card-actions>
+                <v-card-actions
+                  v-if="examen.FechaVerificacion"
+                  class="my-0 py-0"
+                >
+                  <v-chip
+                    color="indigo darken-3"
+                    outlined
+                    label
+                    class="ma-2"
+                    v-if="examen.FechaVerificacion"
+                  >
+                    {{
+                      `Fecha y hora de verificacion: ${examen.FechaVerificacion}`
                     }}
                   </v-chip>
                 </v-card-actions>
@@ -276,7 +337,7 @@
                     :action.sync="examsAction"
                   ></exams-component>
                 </v-card-text>
-                <v-card-actions>
+                <v-card-actions class="mr-8">
                   <textarea
                     class="form-control"
                     rows="4"
@@ -285,13 +346,13 @@
                     placeholder="Comentario"
                   ></textarea>
                 </v-card-actions>
-                <v-card-actions class="my-0 py-0">
+                <v-card-actions class="my-0 py-0 mr-8">
                   <v-chip
                     class="ma-2"
                     :color="
                       examen.empleado_valido === null
                         ? 'error'
-                        : 'indigo darken-3'
+                        : 'green darken-3'
                     "
                     outlined
                     label
@@ -311,10 +372,7 @@
                   </v-chip>
                   <v-spacer />
                   <v-btn
-                    v-if="
-                      examen.empleado_valido === null &&
-                      verificarResultadosExamen(examen)
-                    "
+                    v-if="examen.empleado_valido === null"
                     color="primary"
                     @click="saveExamen(examen)"
                     :disabled="loadingGuardar"
@@ -325,10 +383,9 @@
                   <v-btn
                     v-if="
                       cargos('Validar resultados (Laboratorio)') &&
-                      examen.empleado_valido === null &&
-                      verificarResultadosExamen(examen)
+                      examen.empleado_valido === null
                     "
-                    color="primary"
+                    color="success"
                     outlined
                     :loading="loadingValidar"
                     @click="validar(examen)"
@@ -336,16 +393,76 @@
                     title="Verifica que el resultado es correcto"
                     >Validar</v-btn
                   >
+                  <v-btn
+                    v-if="
+                       examen.empleado_verifico === null &&
+                      cargos('Verificar resultados (Laboratorio)')
+                    "
+                    color="primary"
+                    outlined
+                    :loading="loadingValidar"
+                    @click="verificar(examen)"
+                    class="white--text"
+                    title="Verifica que el resultado es correcto"
+                    >Verificar</v-btn
+                  >
                 </v-card-actions>
                 <v-card-actions
                   v-if="examen.FechaValidacion != null"
-                  class="my-0 py-0"
-                >
-                  <v-chip color="indigo darken-3" outlined label class="ma-2">
+                  class="my-0 py-0">
+                  <v-chip
+                    color="green darken-3"
+                    outlined
+                    label
+                    class="ma-2"
+                    v-if="examen.FechaValidacion != null">
                     {{
                       `Fecha y hora de validación: ${formatearFechaHora(
                         examen
                       )}`
+                    }}
+                  </v-chip>
+                </v-card-actions>
+                <v-card-actions
+                  v-if="examen.FechaVerificacion"
+                  class="my-0 py-0">
+                  <v-chip
+                    class="ma-2"
+                    :color="
+                      examen.empleado_verifico === null
+                        ? 'error'
+                        : 'indigo darken-3'
+                    "
+                    outlined
+                    label
+                  >
+                    <v-icon left>
+                      {{
+                        examen.empleado_verifico === null
+                          ? "mdi-close-octagon-outline"
+                          : "mdi-book-check-outline"
+                      }}
+                    </v-icon>
+                    {{
+                      examen.empleado_verifico === null
+                        ? "Verificacion pendiente"
+                        : `Verificado por: ${examen.empleado_verifico.ApellidoPaterno} ${examen.empleado_verifico.ApellidoMaterno} ${examen.empleado_verifico.Nombres} `
+                    }}
+                  </v-chip>
+                </v-card-actions>
+                <v-card-actions
+                  v-if="examen.FechaVerificacion"
+                  class="my-0 py-0"
+                >
+                  <v-chip
+                    color="indigo darken-3"
+                    outlined
+                    label
+                    class="ma-2"
+                    v-if="examen.FechaVerificacion"
+                  >
+                    {{
+                      `Fecha y hora de verificacion: ${examen.FechaVerificacion}`
                     }}
                   </v-chip>
                 </v-card-actions>
@@ -593,16 +710,6 @@ export default {
     validar(examen) {
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
-      this.$store.dispatch("STORE_LOG", {
-        accion: "click-validar-resultados-examen",
-        tabla: "Examenes",
-        id_referencia: examen.IdExamen,
-        detalle: {
-          FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
-          detalles: examen,
-        },
-        id_empleado: id,
-      });
       Swal.fire({
         title: "Estas seguro?",
         text:
@@ -691,6 +798,88 @@ export default {
             });
         }
       });
+    },
+    async saveExamenAsync(examen) {
+      let _state = false;
+      this.loadingGuardar = true;
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      axios
+        .post("/api/laboratorio/examen/completar", {
+          examen: examen,
+          IdEmpleado: id,
+          IdOrdenLaboratorio: this.IdOrdenLaboratorio,
+        })
+        .then(({ data }) => {
+          if (data.status == "200") {
+            _state = true;
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            Toast.fire({
+              icon: "error",
+              title: error.response.data.message,
+            });
+            if (error.response.status == 422) {
+              //console.log(errors);
+              this.errors = error.response.data.errors;
+            } else {
+              this.close();
+            }
+          } else {
+            this.verificarConexion(error);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loadingGuardar = false;
+          return _state;
+        });
+    },
+    async verificar(examen) {
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      await this.saveExamenAsync(examen);
+      this.loadingGuardar = true;
+      axios
+        .post(`/api/laboratorio/orden/examen/verificar/${examen.IdExamen}`, {
+          IdEmpleado: id,
+        })
+        .then(({ data }) => {
+          if (data.status == "200") {
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+            this.searchExamenesPorIdOrden();
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            Toast.fire({
+              icon: "error",
+              title: error.response.data.message,
+            });
+            if (error.response.status == 422) {
+              //console.log(errors);
+              this.errors = error.response.data.errors;
+            } else {
+              this.close();
+            }
+          } else {
+            this.verificarConexion(error);
+          }
+
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loadingValidar = false;
+        });
     },
     getValorReferencial(item) {
       let tipoValorReferencial = item.TipoValorReferencial;
@@ -813,14 +1002,14 @@ export default {
       });
     },
     deshabilitarInput(input, examen) {
-        let _state = false;
+      let _state = false;
       if (examen.empleado_valido != null) {
         _state = true;
       } else {
         _state = false;
       }
-      if (this.cargos('Respons.Laboratorio')) {
-          _state = false;
+      if (this.cargos("Respons.Laboratorio")) {
+        _state = false;
       }
       return _state;
     },

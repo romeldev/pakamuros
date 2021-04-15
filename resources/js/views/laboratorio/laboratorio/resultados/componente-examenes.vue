@@ -193,7 +193,7 @@
             <v-chip
               class="ma-2"
               :color="
-                subexamen.empleado_valido === null ? 'error' : 'indigo darken-3'
+                subexamen.empleado_valido === null ? 'error' : 'green darken-3'
               "
               outlined
               label
@@ -215,7 +215,7 @@
             <v-btn
               v-if="
                 subexamen.empleado_valido === null &&
-                verificarResultadosExamen(subexamen)
+                verificarInputsExamen(subexamen)
               "
               color="primary"
               @click="saveExamen(subexamen)"
@@ -228,9 +228,9 @@
               v-if="
                 cargos('Validar resultados (Laboratorio)') &&
                 subexamen.empleado_valido === null &&
-                verificarResultadosExamen(subexamen)
+                verificarInputsExamen(subexamen)
               "
-              color="primary"
+              color="success"
               outlined
               :loading="loadingValidar"
               @click="validar(subexamen)"
@@ -238,15 +238,72 @@
               title="Verifica que el resultado es correcto"
               >Validar</v-btn
             >
+            <v-btn
+              v-if="
+                cargos('Verificar resultados (Laboratorio)') &&
+                verificarInputsExamen(subexamen) &&
+                subexamen.empleado_verifico === null
+              "
+              color="primary"
+              outlined
+              :loading="loadingValidar"
+              @click="verificar(subexamen)"
+              class="white--text"
+              title="Verifica que el resultado es correcto"
+              >Verificar</v-btn
+            >
           </v-card-actions>
           <v-card-actions
-            v-if="subexamen.FechaValidacion != null"
+            v-if="
+              subexamen.FechaValidacion != null ||
+              subexamen.FechaVerificacion != null
+            "
             class="my-0 py-0"
           >
-            <v-chip color="indigo darken-3" outlined label class="ma-2">
+            <v-chip
+              color="green darken-3"
+              outlined
+              label
+              class="ma-2"
+              v-if="subexamen.FechaValidacion != null"
+            >
               {{
                 `Fecha y hora de validación: ${formatearFechaHora(subexamen)}`
               }}
+            </v-chip>
+          </v-card-actions>
+          <v-card-actions v-if="subexamen.FechaVerificacion" class="my-0 py-0">
+            <v-chip
+              class="ma-2"
+              :color="
+                subexamen.empleado_verifico === null ? 'error' : 'indigo darken-3'
+              "
+              outlined
+              label
+            >
+              <v-icon left>
+                {{
+                  subexamen.empleado_verifico === null
+                    ? "mdi-close-octagon-outline"
+                    : "mdi-book-check-outline"
+                }}
+              </v-icon>
+              {{
+                subexamen.empleado_verifico === null
+                  ? "Verificacion pendiente"
+                  : `Verificado por: ${subexamen.empleado_verifico.ApellidoPaterno} ${subexamen.empleado_verifico.ApellidoMaterno} ${subexamen.empleado_verifico.Nombres} `
+              }}
+            </v-chip>
+          </v-card-actions>
+          <v-card-actions v-if="subexamen.FechaVerificacion" class="my-0 py-0">
+            <v-chip
+              color="indigo darken-3"
+              outlined
+              label
+              class="ma-2"
+              v-if="subexamen.FechaVerificacion"
+            >
+              {{ `Fecha y hora de verificacion: ${subexamen.FechaVerificacion}` }}
             </v-chip>
           </v-card-actions>
         </v-card>
@@ -440,6 +497,88 @@ export default {
             });
         }
       });
+    },
+    async saveExamenAsync(examen) {
+      let _state = false;
+      this.loadingGuardar = true;
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      axios
+        .post("/api/laboratorio/examen/completar", {
+          examen: examen,
+          IdEmpleado: id,
+          IdOrdenLaboratorio: this.IdOrdenLaboratorio,
+        })
+        .then(({ data }) => {
+          if (data.status == "200") {
+            _state = true;
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            Toast.fire({
+              icon: "error",
+              title: error.response.data.message,
+            });
+            if (error.response.status == 422) {
+              //console.log(errors);
+              this.errors = error.response.data.errors;
+            } else {
+              this.close();
+            }
+          } else {
+            this.verificarConexion(error);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loadingGuardar = false;
+          return _state;
+        });
+    },
+    async verificar(examen) {
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      await this.saveExamenAsync(examen);
+      this.loadingGuardar = true;
+      axios
+        .post(`/api/laboratorio/orden/examen/verificar/${examen.IdExamen}`, {
+          IdEmpleado: id,
+        })
+        .then(({ data }) => {
+          if (data.status == "200") {
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+            this.$emit("update:action", "valido");
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            Toast.fire({
+              icon: "error",
+              title: error.response.data.message,
+            });
+            if (error.response.status == 422) {
+              //console.log(errors);
+              this.errors = error.response.data.errors;
+            } else {
+              this.close();
+            }
+          } else {
+            this.verificarConexion(error);
+          }
+
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loadingValidar = false;
+        });
     },
     getValorReferencial(item) {
       let tipoValorReferencial = item.TipoValorReferencial;

@@ -1,6 +1,6 @@
 export default {
     install(Vue, options) {
-        Vue.prototype.verificarResultadosExamen = function (examen) {
+        Vue.prototype.verificarInputsExamen = function (examen) {
             var _return = false;
             let _pruebas = examen.pruebas;
             _pruebas.forEach(element => {

@@ -71,6 +71,22 @@
                             </td>
                         </tr>
                     @endif
+                    @if ($examen->empleadoVerifico != null)
+                        <tr>
+                            <td class="text-left border-top-bottom">
+                                <div>
+                                    {{ 'VERIFICADO POR: ' . $examen->empleadoVerifico->ApellidoPaterno . ' ' . $examen->empleadoVerifico->ApellidoMaterno . ' ' . $examen->empleadoVerifico->Nombres }}
+                                </div>
+                            </td>
+                            <td class="text-left border-top-bottom">
+                                @if ($examen->FechaVerificacion != null)
+                                    <div>
+                                        {{ 'Fecha y hora de verificación: ' . $examen->FechaVerificacion}}
+                                    </div>
+                                @endif
+                            </td>
+                        </tr>
+                    @endif
                 </tbody>
             </table>
         @else
@@ -199,6 +215,22 @@
                             @if ($examen->HoraValidacion != null)
                                 <div>
                                     {{ 'Fecha y hora de validación: ' . $examen->FechaValidacion . ' ' . date('h:i A', strtotime($examen->HoraValidacion)) }}
+                                </div>
+                            @endif
+                        </th>
+                    </tr>
+                @endif
+                @if ($examen->empleadoVerifico != null)
+                    <tr>
+                        <th class="text-left border-top-bottom">
+                            <div>
+                                {{ 'VERIFICADO POR: ' . $examen->empleadoVerifico->ApellidoPaterno . ' ' . $examen->empleadoVerifico->ApellidoMaterno . ' ' . $examen->empleadoVerifico->Nombres }}
+                            </div>
+                        </th>
+                        <th class="text-left border-top-bottom">
+                            @if ($examen->FechaVerificacion != null)
+                                <div>
+                                    {{ 'Fecha y hora de verificación: ' . $examen->FechaVerificacion}}
                                 </div>
                             @endif
                         </th>

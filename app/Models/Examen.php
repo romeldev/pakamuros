@@ -45,7 +45,7 @@ class Examen extends Model
         'pivot',
     ];
 
-    protected $with = ['subexamenes','empleadoValido','pruebas'];
+    protected $with = ['subexamenes','empleadoValido','empleadoVerifico','pruebas'];
 
     protected $orderBy = 'Prioridad';
     protected $orderDirection = 'DESC';
@@ -83,6 +83,7 @@ class Examen extends Model
         'HoraTomaPrueba' => 'datetime:H:i',
         'child' => 'boolean',
         'examen_id' => 'integer',
+        'FechaVerificacion' => 'datetime:d-m-Y h:i A'
     ];
 
     /**
@@ -100,6 +101,10 @@ class Examen extends Model
     public function empleadoValido()
     {
         return $this->belongsTo('App\User','IdEmpleadoValido','IdEmpleado');
+    }
+    public function empleadoVerifico()
+    {
+        return $this->belongsTo('App\User','IdEmpleadoVerifico','IdEmpleado');
     }
     /**
      * Get the subexamenes that owns the examen

@@ -339,38 +339,8 @@
                         :error-messages="errors.IdTomaMuestra"
                         dense
                         filled
-                        label="Toma Muestra"
+                        label="Toma/Recibe Muestra"
                         v-model="ordenLaboratorio.IdTomaMuestra"
-                        :items="personal"
-                        item-value="IdEmpleado"
-                        item-text="ApellidosNombres"
-                        class="px-0 py-0"
-                        :rules="reglaNull"
-                      >
-                      </v-autocomplete>
-                    </v-col>
-                    <v-col class="py-0" cols="6" sm="6" md="4">
-                      <v-autocomplete
-                        :error-messages="errors.IdBioquimicaInmunologia"
-                        dense
-                        filled
-                        label="Bioquimica Inmunologia"
-                        v-model="ordenLaboratorio.IdBioquimicaInmunologia"
-                        :items="personal"
-                        item-value="IdEmpleado"
-                        item-text="ApellidosNombres"
-                        class="px-0 py-0"
-                        :rules="reglaNull"
-                      >
-                      </v-autocomplete>
-                    </v-col>
-                    <v-col class="py-0" cols="6" sm="6" md="4">
-                      <v-autocomplete
-                        :error-messages="errors.IdHematologiaInmunologiaEco"
-                        dense
-                        filled
-                        label="Hematologia Inmunologia ECO"
-                        v-model="ordenLaboratorio.IdHematologiaInmunologiaEco"
                         :items="personal"
                         item-value="IdEmpleado"
                         item-text="ApellidosNombres"
@@ -387,7 +357,7 @@
                         :error-messages="errors.IdProcedencia"
                         dense
                         filled
-                        label="Procedencia"
+                        label="Especialidad"
                         v-model="procedencia"
                         :items="procedencias"
                         item-value="IdDepartamento"
