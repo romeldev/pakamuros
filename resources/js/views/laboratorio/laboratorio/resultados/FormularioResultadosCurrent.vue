@@ -395,7 +395,7 @@
                   >
                   <v-btn
                     v-if="
-                       examen.empleado_verifico === null &&
+                      examen.empleado_verifico === null &&
                       cargos('Verificar resultados (Laboratorio)')
                     "
                     color="primary"
@@ -409,13 +409,15 @@
                 </v-card-actions>
                 <v-card-actions
                   v-if="examen.FechaValidacion != null"
-                  class="my-0 py-0">
+                  class="my-0 py-0"
+                >
                   <v-chip
                     color="green darken-3"
                     outlined
                     label
                     class="ma-2"
-                    v-if="examen.FechaValidacion != null">
+                    v-if="examen.FechaValidacion != null"
+                  >
                     {{
                       `Fecha y hora de validación: ${formatearFechaHora(
                         examen
@@ -425,7 +427,8 @@
                 </v-card-actions>
                 <v-card-actions
                   v-if="examen.FechaVerificacion"
-                  class="my-0 py-0">
+                  class="my-0 py-0"
+                >
                   <v-chip
                     class="ma-2"
                     :color="
@@ -563,10 +566,10 @@ export default {
           } else {
             this.swalMessage(data.message);
           }
-          this.loading = false;
         })
         .catch((error) => {
           if (error.response) {
+            this.swalMessage(error.response);
             if (error.response.status === 401) {
             }
           } else if (error.request) {
@@ -576,6 +579,9 @@ export default {
             // console.log("Error", error.message);
           }
           // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
         });
     },
     searchPacParam() {
