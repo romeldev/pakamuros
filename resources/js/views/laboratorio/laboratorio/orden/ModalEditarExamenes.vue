@@ -116,7 +116,7 @@ export default {
   mounted() {
     this.headers = [
       { text: "Descripción", value: "Descripcion" },
-      { text: "", value: "actions" },
+      { text: "", value: "actions", width: "3rem" },
     ];
   },
   methods: {

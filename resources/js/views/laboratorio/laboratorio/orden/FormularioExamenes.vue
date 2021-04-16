@@ -91,7 +91,7 @@ export default {
     this.getExamenes();
     this.headers = [
       { text: "Descripción", value: "Descripcion" },
-      { text: "", value: "actions" },
+      { text: "", value: "actions", width: "3rem" },
     ];
   },
   methods: {

@@ -19,6 +19,9 @@ Vue.use(LaravelPermissionToVueJS)
 //support ordenes prototype
 import OrdenesPrototype from './plugins/ordenes-prototype'
 Vue.use(OrdenesPrototype)
+//support js prototype
+import JSPrototype from './plugins/js-prototype'
+Vue.use(JSPrototype)
 
 store.commit('SET_ENV_VUE', process.env.NODE_ENV);
 
