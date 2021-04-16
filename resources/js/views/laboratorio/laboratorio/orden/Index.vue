@@ -96,6 +96,7 @@
           <v-btn
             color="green darken-1"
             dark
+            v-if="can('OrdenesPatologia','Agregar')"
             class="mb-2"
             @click="$router.push({ name: 'laboratorio.orden.registro' })"
           >
@@ -218,7 +219,7 @@
                   Reporte por area</v-list-item-title
                 >
               </v-list-item>
-              <v-list-item @click="editarExamenes(item)">
+              <v-list-item v-if="can('OrdenesPatologia','Modificar')" @click="editarExamenes(item)">
                 <v-list-item-title class="blue--text">
                   <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
                   Editar examenes</v-list-item-title
@@ -776,10 +777,13 @@ export default {
       } else {
         _estado = true;
       }
-      let id = this.$store.getters.GET_USER_ID;
-      if (id === 738 || id === 4076) {
+      if (this.cargos("Respons.Laboratorio")) {
         _estado = true;
       }
+      /*let id = this.$store.getters.GET_USER_ID;
+      if (id === 738 || id === 4076) {
+        _estado = true;
+      }*/
       return _estado;
     },
   },
