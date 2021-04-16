@@ -18,7 +18,20 @@
                     v-model="persona.apell_nom"
                   ></v-text-field>
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="3">
+                  <v-select
+                    v-model="persona.tipo_persona"
+                    dense
+                    solo
+                    hide-details
+                    single-line
+                    :items="personal_types"
+                    label="Tipo Personal"
+                    item-text="descripcion"
+                    item-value="id"
+                  ></v-select>
+                </v-col>
+                <v-col cols="3">
                   <v-select
                     v-model="persona.tipo_doc"
                     dense
@@ -35,6 +48,7 @@
                   <v-text-field
                     class="form-control my-0 py-0"
                     label="N° Documento"
+                    type="number"
                     v-model="persona.nro_doc"
                   ></v-text-field>
                 </v-col>
@@ -84,10 +98,13 @@ export default {
       nro_doc: "",
       tipo_persona: "EXTERNO",
     },
-    tipo: "EXTERNO",
     doc_types: [
       { id: "DNI", descripcion: "DNI" },
       { id: "CEDULA", descripcion: "CEDULA" },
+    ],
+    personal_types: [
+      { id: "EXTERNO", descripcion: "EXTERNO" },
+      { id: "HOSPITALARIO", descripcion: "HOSPITALARIO" },
     ],
     personal: [],
     personalSelected: null,
@@ -149,7 +166,7 @@ export default {
           apell_nom: this.personalSelected.ApellidosNombres,
           tipo_doc: "DNI",
           nro_doc: this.personalSelected.DNI,
-          tipo_persona: "INTERNO",
+          tipo_persona: "HOSPITALARIO",
         };
         this.save();
       } else if (
@@ -157,6 +174,7 @@ export default {
         this.persona.nro_doc.length > 0
       ) {
         this.persona.id_orden = this.ordenId;
+        this.persona.apell_nom = this.persona.apell_nom.toUpperCase();
         this.save();
       } else {
         this.swalMessage(

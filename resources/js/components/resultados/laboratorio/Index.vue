@@ -8,7 +8,7 @@
               class="input-group-text"
               id="inputGroup-sizing-default"
               style="width: 180px !important"
-              >Procedencia:</span
+              >Especialidad:</span
             >
             <div>
               <v-autocomplete
@@ -127,10 +127,28 @@
           >
             {{ item.Estado }}
           </v-chip>
+          <v-chip
+            class="ma-2 py-0 my-0"
+            :color="monthDiff(item.FechaCreacion) > 2 ? 'error' : 'green accent-3'"
+            label
+            x-small
+            dark
+            text-color="black"
+          >
+            {{ monthDiff(item.FechaCreacion) > 2 ? "NO VIGENTE" : "VIGENTE" }}
+          </v-chip>
         </template>
         <template v-slot:item.DescripcionServicio="{ item }">
-         <v-icon v-if="isEmergencia(item)" color="error" left dark title="Emergencia"> mdi-alert-decagram-outline </v-icon>
-          {{item.DescripcionServicio.toUpperCase()}}
+          <v-icon
+            v-if="isEmergencia(item)"
+            color="error"
+            left
+            dark
+            title="Emergencia"
+          >
+            mdi-alert-decagram-outline
+          </v-icon>
+          {{ item.DescripcionServicio.toUpperCase() }}
         </template>
         <template v-slot:item.DescripcionProcedencia="{ item }">
           {{ item.DescripcionProcedencia.toUpperCase() }}
@@ -199,27 +217,31 @@ export default {
     tipBusSelecOrd: "ApellidosNombres",
   }),
   watch: {
-      servicioId(val){
-          if (val === undefined) {
-              this.servicioId = null;
-          }
+    servicioId(val) {
+      if (val === undefined) {
+        this.servicioId = null;
+      } else {
+        this.buscarProcedenciasporIdServicio();
       }
-  },
-  created() {
-    //this.$store.dispatch("is", "LA");
+    },
+    procedenciaId(val) {
+      if (val === null) {
+        this.getServicios();
+      }
+    },
   },
   mounted() {
     this.headers = [
       //{ text: "Tip. Referen.", value: "TipoReferencia" },
       //{ text: "Cod. Referen.", value: "CodigoReferencia" },
-      { text: "ESTADO", value: "Estado" },
+      { text: "ESTADO", value: "Estado",width: "5rem" },
       { text: "N° DOC.", value: "NroDocumento" },
       { text: "APELL. Y NOMB.", value: "ApellidosNombres" },
       { text: "SEXO", value: "Sexo" },
       { text: "EDAD", value: "Edad" },
       { text: "PROCEDENCIA", value: "DescripcionProcedencia" },
       { text: "SERVICIO", value: "DescripcionServicio" },
-     // { text: "MEDIC. TRATAN.", value: "DescripcionMedicoTratante" },
+      // { text: "MEDIC. TRATAN.", value: "DescripcionMedicoTratante" },
       { text: "FECHA", value: "FechaCreacion" },
       { text: "RESULTADO", value: "actions", sortable: false },
     ];
@@ -232,6 +254,7 @@ export default {
       this.page = 1;
       this.totalPages = 0;
       this.items = [];
+      this.getServicios();
     },
     handlePageChange(value) {
       this.page = value;
@@ -274,7 +297,30 @@ export default {
           break;
       }
     },
-
+    buscarProcedenciasporIdServicio() {
+      axios
+        .post(`/api/procedencias/listar-por-id-servicio`, {
+          IdServicio: this.servicioId,
+        })
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.procedenciaId = data.procedencia[0].IdDepartamento;
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+    },
     loadItems() {
       this.loading = true;
       this.isSearch = false;
@@ -301,8 +347,9 @@ export default {
             // console.log("Error", error.message);
           }
           // console.log(error.config);
-        }).finally(()=>{
-            this.isSearch = false;
+        })
+        .finally(() => {
+          this.isSearch = false;
           this.loading = false;
         });
     },
@@ -342,6 +389,28 @@ export default {
           this.loading = false;
         });
     },
+    getServicios() {
+      axios
+        .post(`/api/servicios/listar`)
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.servicios = data.servicios;
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+    },
     getProcedencias() {
       axios
         .post(`/api/resultados/procedencias/listar-select`)
@@ -366,9 +435,9 @@ export default {
     },
     buscarServicoPorIdProcedencia() {
       if (this.procedenciaId === undefined) {
-          this.servicios = [];
-          this.procedenciaId = null;
-          this.servicioId = null;
+        this.servicios = [];
+        this.procedenciaId = null;
+        this.servicioId = null;
       } else {
         axios
           .post(`/api/resultados/servicios/listar-por-procedencia-select`, {
@@ -412,15 +481,27 @@ export default {
             return false;
             break;
         }
-      }else{
-          return false;
+      } else {
+        return false;
       }
     },
-    clearableProcedencia(){
-        this.procedenciaId = null;
+    clearableProcedencia() {
+      this.procedenciaId = null;
     },
-    clearableServicio(){
-        this.servicioId = null;
+    clearableServicio() {
+      this.servicioId = null;
+    },
+    monthDiff(d1) {
+      d1 = d1.split(" ");
+      d1 = d1[0];
+      d1 = d1.split("-");
+      d1 = new Date(`${d1[1]}-${d1[0]}-${d1[2]}`);
+      let d2 = new Date();
+      var months;
+      months = (d2.getFullYear() - d1.getFullYear()) * 12;
+      months -= d1.getMonth();
+      months += d2.getMonth();
+      return months <= 0 ? 0 : months;
     },
     downloadInformePaciente(item) {
       window.open(

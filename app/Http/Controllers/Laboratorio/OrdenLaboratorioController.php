@@ -284,22 +284,37 @@ class OrdenLaboratorioController extends Controller
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $pageBreaker = true;
-        if (count($items) > 0) {
+        $cantSinPlantilla = count($items);
+        if ($cantSinPlantilla > 0) {
             $pdf->loadView('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'));
-        } else {
-            $pageBreaker = false;
         }
         $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['IdAreaLaboratorio', $area], ['custom_view', '!=', NULL]])
             ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }])->get()->groupBy('areaLaboratorio.Nombre', true);
 
-        foreach ($items as $key => $area) {
-            foreach ($area as $key => $plantilla) {
-                $pdf->addView('pdf.laboratorio.custom_view.' . $plantilla->custom_view, compact('orden', 'items'), [], $pageBreaker);
+        $p_area = null;
+        $num = 0;
+        foreach ($items as $akey => $area) {
+            foreach ($area as $plkey => $plantilla) {
+                if ($p_area === $akey) {
+                    $num++;
+                } else {
+                    $num = 0;
+                }
+                if ($p_area === null) {
+                    $p_area = $akey;
+                } elseif ($p_area != $akey) {
+                    $p_area = $akey;
+                }
+                if ($cantSinPlantilla === 0 || $plantilla->child) {
+                    $pageBreaker = false;
+                } elseif (!$plantilla->child) {
+                    $pageBreaker = true;
+                }
+                $pdf->addView('pdf.laboratorio.custom_view.' . $plantilla->custom_view, compact('orden', 'plantilla', 'akey', 'area', 'num'), [], $pageBreaker);
             }
         }
-
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
 
