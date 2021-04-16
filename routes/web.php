@@ -70,12 +70,12 @@ Route::get('items/{idEmpleado}','Laboratorio\AutorizacionController@permisos');
 Route::group(['prefix' => 'reports','namespace' => 'Report'], function () {
     Route::get('hc/solicitadas', 'ArchivoClinicoController@searchReport')->middleware('auth');
 });
-
+/*
 Route::get('/test', function ()
 {
     $prueba = \App\Models\Prueba::find(291617)->load('parentvalrefdet');
     dd($prueba->toArray());
-});
+});*/
 
 //Facturacion
 include __DIR__ . '/modules/FacturacionRoute.php';
