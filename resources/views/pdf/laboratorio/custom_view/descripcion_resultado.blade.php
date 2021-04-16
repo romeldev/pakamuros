@@ -27,6 +27,7 @@
     @php
         $vowels = ['UROCULTIVO', '(', ')', '-'];
         $num = 0;
+        $paciente = App\Models\Paciente::parametros($orden->IdOrdenLaboratorio);
     @endphp
     <table class="mt-10" style="border: none!important;" width="100%">
         <thead>
@@ -56,7 +57,7 @@
         @if ($plantilla->child)
             <tbody class="with-border">
                 @foreach ($plantilla->pruebas as $prueba)
-                    <tr class="{{ $prueba->validarResultado() }} border-box">
+                    <tr class="{{ $prueba->validarResultado($paciente) }} border-box">
                         <td class="border-box text-left">{{ $prueba->Descripcion }}</td>
                         <td colspan="3" class="border-box text-left">{{ $prueba->Resultado }}</td>
                     </tr>
@@ -143,7 +144,7 @@
                             </thead>
                             <tbody class="border-box">
                                 @foreach ($subexamen->pruebas as $prueba)
-                                    <tr class="{{ $prueba->validarResultado() }} border-box">
+                                    <tr class="{{ $prueba->validarResultado($paciente) }} border-box">
                                         <td class="border-box">{{ $prueba->Descripcion }}</td>
                                         <td colspan="3" class="border-box">{{ $prueba->Resultado }}</td>
                                         </td>

@@ -1070,4 +1070,9 @@ export default {
 };
 </script>
 
-<style></style>
+<style scoped>
+td {
+  display: table-cell;
+  vertical-align: top;
+}
+</style>

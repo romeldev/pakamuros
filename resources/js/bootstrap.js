@@ -17,7 +17,7 @@ try {
     window.Chart = require('chart.js');
     window.Toastr.options = {
         closeButton: true,
-        timeOut: 12000,
+        timeOut: 8000,
         preventDuplicates: false,
         preventOpenDuplicates: false,
         positionClass: "toast-top-left",
@@ -26,7 +26,7 @@ try {
         toast: true,
         position: 'top-end',
         showConfirmButton: false,
-        timer: 12000,
+        timer: 2000,
         timerProgressBar: true,
         didOpen: (toast) => {
             toast.addEventListener('mouseenter', Swal.stopTimer)
