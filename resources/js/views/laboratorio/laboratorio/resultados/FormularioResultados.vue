@@ -1071,7 +1071,7 @@ export default {
 </script>
 
 <style scoped>
-td {
+table > tr > td  {
   display: table-cell;
   vertical-align: top;
 }

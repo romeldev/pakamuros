@@ -42181,7 +42181,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\ntd[data-v-bf737728] {\n  display: table-cell;\n  vertical-align: top;\n}\n", ""]);
+exports.push([module.i, "\ntable > tr > td[data-v-bf737728]  {\n  display: table-cell;\n  vertical-align: top;\n}\n", ""]);
 
 // exports
 
@@ -42200,7 +42200,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\ntd[data-v-18c96816] {\n  display: table-cell;\n  vertical-align: top;\n}\n", ""]);
+exports.push([module.i, "\ntable > tr > td[data-v-18c96816] {\n  display: table-cell;\n  vertical-align: top;\n}\n", ""]);
 
 // exports
 
