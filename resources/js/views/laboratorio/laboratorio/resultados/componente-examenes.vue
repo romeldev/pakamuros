@@ -7,7 +7,7 @@
           elevation="0"
           outlined
           :key="index_s"
-          :width="subexamen.pruebas.divide().length > 1 ? '98vw' : '47vw'"
+          :width="subexamen.pruebas.divide().length > 1 ? '95vw' : '47vw'"
         >
           <v-card-title>{{ subexamen.Descripcion }} </v-card-title>
           <v-card-title>
@@ -87,7 +87,7 @@
             </v-row>
           </v-card-title>
           <v-card-text>
-            <table width="100%">
+            <table width="98%">
               <tr>
                 <td
                   v-for="(col, index_col) in subexamen.pruebas.divide()"
@@ -232,6 +232,7 @@
                 subexamen.empleado_valido === null &&
                 verificarInputsExamen(subexamen)
               "
+              class="mr-2"
               color="primary"
               @click="saveExamen(subexamen)"
               :disabled="loadingGuardar"
@@ -249,7 +250,7 @@
               outlined
               :loading="loadingValidar"
               @click="validar(subexamen)"
-              class="white--text"
+              class="white--text mr-2"
               title="Verifica que el resultado es correcto"
               >Validar</v-btn
             >
@@ -263,7 +264,7 @@
               outlined
               :loading="loadingValidar"
               @click="verificar(subexamen)"
-              class="white--text"
+              class="white--text mr-2"
               title="Verifica que el resultado es correcto"
               >Verificar</v-btn
             >

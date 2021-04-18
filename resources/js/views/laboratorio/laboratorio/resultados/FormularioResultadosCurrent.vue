@@ -326,7 +326,7 @@
               </v-card>
             </div>
             <div v-if="!examen.child">
-              <v-card class="mb-4 ml-2" elevation="0" outlined width="100vw">
+              <v-card class="mb-4" elevation="0" outlined width="98vw">
                 <v-card-title class="justify-center red--text"
                   >{{ examen.Descripcion }}
                 </v-card-title>

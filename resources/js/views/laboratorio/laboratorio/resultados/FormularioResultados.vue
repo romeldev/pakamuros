@@ -96,7 +96,7 @@
                   </v-row>
                 </v-card-title>
                 <v-card-text>
-                  <table width="100%">
+                  <table width="98%">
                     <tr>
                       <td
                         v-for="(col, index_col) in examen.pruebas.divide()"
@@ -349,7 +349,7 @@
               </v-card>
             </div>
             <div v-if="!examen.child">
-              <v-card class="mb-4 ml-2" elevation="0" outlined width="98vw" :key="index_e">
+              <v-card class="mb-4" elevation="0" outlined width="98vw" :key="index_e">
                 <v-card-title class="justify-center red--text"
                   >{{ examen.Descripcion }}
                 </v-card-title>
