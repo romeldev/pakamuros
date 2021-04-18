@@ -3,15 +3,21 @@
     <v-row v-if="loading" justify="center">
       <spinner></spinner>
     </v-row>
-    <v-card v-for="(area, index) in items" :key="index">
+    <v-card v-for="(area, key_a, index_a) in items" :key="index_a">
       <v-card-title class="blue-grey lighten-5 justify-center"
-        >ÁREA: {{ index }}
+        >ÁREA: {{ key_a  }}
       </v-card-title>
-      <v-card class="d-flex flex-wrap mt-3" flat tile>
+      <v-card-text class="d-flex flex-wrap mt-3" flat tile>
         <v-row justify="center">
-          <div v-for="(examen, index) in area" :key="index">
+          <div v-for="(examen, index_e) in area" :key="index_e">
             <div v-if="examen.child">
-              <v-card class="mb-4 ml-2" elevation="0" outlined :width="examen.pruebas.divide().length > 1?'98vw':'47vw'">
+              <v-card
+                class="mb-4 ml-2"
+                elevation="0"
+                outlined
+                :key="index_e"
+                :width="examen.pruebas.divide().length > 1 ? '98vw' : '47vw'"
+              >
                 <v-card-title>{{ examen.Descripcion }} </v-card-title>
                 <v-card-title>
                   <v-row>
@@ -112,8 +118,8 @@
                             </thead>
                             <tbody>
                               <tr
-                                v-for="(input, index) in col"
-                                :key="index"
+                                v-for="(input, index_i) in col"
+                                :key="index_i"
                                 :class="checkInput(input)"
                               >
                                 <td>
@@ -180,8 +186,8 @@
                                       Seleccione resultado...
                                     </option>
                                     <option
-                                      v-for="(value, index) in input.DatosCombo"
-                                      :key="index"
+                                      v-for="(value, index_v) in input.DatosCombo"
+                                      :key="index_v"
                                     >
                                       {{ value }}
                                     </option>
@@ -343,7 +349,7 @@
               </v-card>
             </div>
             <div v-if="!examen.child">
-              <v-card class="mb-4 ml-2" elevation="0" outlined width="98vw">
+              <v-card class="mb-4 ml-2" elevation="0" outlined width="98vw" :key="index_e">
                 <v-card-title class="justify-center red--text"
                   >{{ examen.Descripcion }}
                 </v-card-title>
@@ -490,7 +496,7 @@
             </div>
           </div>
         </v-row>
-      </v-card>
+      </v-card-text>
     </v-card>
 
     <v-footer app class="text--accent-3" style="height: 3rem">
@@ -526,11 +532,11 @@
 </template>
 
 <script>
-import ExamsComponent from "./componente-examenes.vue";
+//import ExamsComponent from "./componente-examenes.vue";
 export default {
   props: ["IdOrdenLaboratorio"],
   components: {
-    ExamsComponent,
+    'ExamsComponent':()=>import('./componente-examenes.vue'),
   },
   data: () => ({
     items: [],
@@ -580,14 +586,6 @@ export default {
         .then(({ data }) => {
           if (data.message == "OK") {
             this.items = data.examenes;
-            let _num = [];
-            for (var area in this.items) {
-              for (var examen in this.items[area]) {
-                console.log(examen);
-                _num = this.items[area][examen].pruebas.divide();
-                console.log(_num);
-              }
-            }
           } else {
             this.swalMessage(data.message);
           }
@@ -1071,7 +1069,7 @@ export default {
 </script>
 
 <style scoped>
-table > tr > td  {
+table > tr > td {
   display: table-cell;
   vertical-align: top;
 }

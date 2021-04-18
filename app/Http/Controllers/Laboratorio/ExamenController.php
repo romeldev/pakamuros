@@ -16,9 +16,11 @@ class ExamenController extends Controller
         $idOrden = $request->IdOrdenLaboratorio;
         $key = 'OL.ExamenesPorIdOL.'.$idOrden;
         $examenes =   Cache::remember($key, 180, function () use($idOrden) {
-            $agrupados = Examen::where([['IdOrdenLaboratorio', $idOrden],['examen_id', '=', null]])->with(['pruebas','areaLaboratorio','empleadoValido'=> function ($query) {
+            $agrupados = Examen::where([['IdOrdenLaboratorio', $idOrden],['examen_id', '=', null]])
+            ->with(['pruebas','areaLaboratorio','empleadoValido'=> function ($query) {
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }])->withCount('pruebas')
+            ->orderBy('prioridad','DESC')
             ->get()->groupBy('areaLaboratorio.Nombre');
             return $agrupados;
         });

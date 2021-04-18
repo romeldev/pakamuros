@@ -1,11 +1,12 @@
 <template>
   <v-card class="d-flex flex-wrap mt-3" flat tile>
     <v-row justify="center">
-      <div v-for="(subexamen, index) in examenes" :key="index">
+      <div v-for="(subexamen, index_s) in examenes" :key="index_s">
         <v-card
           class="mb-4 ml-2"
           elevation="0"
           outlined
+          :key="index_s"
           :width="subexamen.pruebas.divide().length > 1 ? '98vw' : '47vw'"
         >
           <v-card-title>{{ subexamen.Descripcion }} </v-card-title>
@@ -104,8 +105,8 @@
                       </thead>
                       <tbody>
                         <tr
-                          v-for="(input, index) in col"
-                          :key="index"
+                          v-for="(input, index_in) in col"
+                          :key="index_in"
                           :class="checkInput(input)"
                         >
                           <td>
@@ -128,9 +129,9 @@
                               </div>
                               <ul type="”A”" v-if="checkParentRef(input)">
                                 <li
-                                  v-for="(vrd, i) in input.parentvalrefdet
+                                  v-for="(vrd, ivr) in input.parentvalrefdet
                                     .val_ref_det"
-                                  :key="i"
+                                  :key="ivr"
                                   v-text="formatRefDet(vrd)"
                                 />
                               </ul>
@@ -168,8 +169,8 @@
                                 Seleccione resultado...
                               </option>
                               <option
-                                v-for="(value, index) in input.DatosCombo"
-                                :key="index"
+                                v-for="(value, index_val) in input.DatosCombo"
+                                :key="index_val"
                               >
                                 {{ value }}
                               </option>
