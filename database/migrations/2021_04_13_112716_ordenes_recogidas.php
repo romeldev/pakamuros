@@ -16,6 +16,7 @@ class OrdenesRecogidas extends Migration
         Schema::create('ordenes_recogidas', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('id_orden');
+            $table->unsignedBigInteger('id_empleado');
             $table->string('tipo_doc');
             $table->string('apell_nom');
             $table->string('nro_doc');

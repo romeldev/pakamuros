@@ -40,6 +40,7 @@ class OrdenRecogida extends Model
         'id_orden',
         'tipo_doc',
         'apell_nom',
+        'id_empleado',
         'nro_doc',
         'tipo_persona',
     ];

@@ -1,11 +1,17 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="modalState" persistent :max-width="recogieron.length > 0?'80vw':'60vw'">
+    <v-dialog
+      v-model="modalState"
+      persistent
+      :max-width="recogieron.length > 0 ? '80vw' : '60vw'"
+    >
       <v-card>
         <v-card-text>
           <v-row>
-            <v-col :cols="recogieron.length > 0?'7':'12'">
-              <v-card-title>Registro de persona que recoge los resultados </v-card-title>
+            <v-col :cols="recogieron.length > 0 ? '7' : '12'">
+              <v-card-title
+                >Registro de persona que recoge los resultados
+              </v-card-title>
               <v-tabs @change="initialForm()">
                 <v-tab>EXTERNO</v-tab>
                 <v-tab>PERSONAL HOSPITALARIO</v-tab>
@@ -75,33 +81,33 @@
               </v-tabs>
             </v-col>
             <v-col cols="5" v-if="recogieron.length > 0">
-                <table width="100%">
-                    <thead>
-                        <tr>
-                            <th colspan="2">
-                                Personas que han recogido los resultados
-                            </th>
-                        </tr>
-                        <tr>
-                            <th width="70%">
-                                Apellidos y Nombres
-                            </th>
-                            <th width="30%">
-                                Fecha impresión
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="(item, index_r) in recogieron" :key="index_r" class="border-top border-bottom">
-                            <td>
-                                 {{ item.apell_nom }}
-                            </td>
-                            <td>
-                                 {{ item.created_at }}
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+              <table width="100%">
+                <thead>
+                  <tr>
+                    <th colspan="2" class="pb-4 pt-3">
+                      Personas que han recogido los resultados
+                    </th>
+                  </tr>
+                  <tr>
+                    <th width="70%">Apellidos y Nombres</th>
+                    <th width="30%">Fecha impresión</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="(item, index_r) in recogieron"
+                    :key="index_r"
+                    class="border-top border-bottom"
+                  >
+                    <td>
+                      {{ item.apell_nom }}
+                    </td>
+                    <td>
+                      {{ item.created_at }}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </v-col>
           </v-row>
         </v-card-text>
@@ -127,6 +133,7 @@ export default {
       apell_nom: "",
       tipo_doc: "DNI",
       nro_doc: "",
+      id_empleado: "",
       tipo_persona: "EXTERNO",
     },
     doc_types: [
@@ -146,10 +153,6 @@ export default {
     modalState(val) {
       if (val === true) {
         this.initialForm();
-      }
-    },
-    ordenId(val) {
-      if (val) {
         this.searchRecogieron();
       }
     },
@@ -191,20 +194,21 @@ export default {
       this.persona = {
         id_orden: null,
         apell_nom: "",
+        id_empleado: null,
         tipo_doc: "DNI",
         nro_doc: "",
         tipo_persona: "EXTERNO",
       };
     },
     addPersona() {
+      const id = this.$store.getters.GET_USER_ID;
+      this.persona.id_empleado = id;
       if (this.personalSelected) {
-        this.persona = {
-          id_orden: this.ordenId,
-          apell_nom: this.personalSelected.ApellidosNombres,
-          tipo_doc: "DNI",
-          nro_doc: this.personalSelected.DNI,
-          tipo_persona: "HOSPITALARIO",
-        };
+        this.persona.id_orden = this.ordenId;
+        this.persona.apell_nom = this.personalSelected.ApellidosNombres;
+        this.persona.tipo_doc = "DNI";
+        this.persona.nro_doc = this.personalSelected.DNI;
+        this.persona.tipo_persona = "HOSPITALARIO";
         this.save();
       } else if (
         this.persona.apell_nom.length > 0 &&
