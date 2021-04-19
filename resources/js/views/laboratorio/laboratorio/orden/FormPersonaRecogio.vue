@@ -1,83 +1,95 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="modalState" persistent max-width="700px">
+    <v-dialog v-model="modalState" persistent max-width="80vw">
       <v-card>
-        <v-card-title>
-          Formulario de persona que recoge resultados
-        </v-card-title>
-        <v-tabs @change="initialForm()">
-          <v-tab>EXTERNO</v-tab>
-          <v-tab>PERSONAL HOSPITALARIO</v-tab>
-          <v-tab-item>
-            <v-card-text class="pb-0">
-              <v-row>
-                <v-col cols="12">
-                  <v-text-field
-                    class="form-control my-0 py-0"
-                    label="Apellido y Nombres"
-                    v-model="persona.apell_nom"
-                  ></v-text-field>
-                </v-col>
-                <v-col cols="3">
-                  <v-select
-                    v-model="persona.tipo_persona"
-                    dense
-                    solo
-                    hide-details
-                    single-line
-                    :items="personal_types"
-                    label="Tipo Personal"
-                    item-text="descripcion"
-                    item-value="id"
-                  ></v-select>
-                </v-col>
-                <v-col cols="3">
-                  <v-select
-                    v-model="persona.tipo_doc"
-                    dense
-                    solo
-                    hide-details
-                    single-line
-                    :items="doc_types"
-                    label="Tipo Documento"
-                    item-text="descripcion"
-                    item-value="id"
-                  ></v-select>
-                </v-col>
-                <v-col cols="6">
-                  <v-text-field
-                    class="form-control my-0 py-0"
-                    label="N° Documento"
-                    type="number"
-                    v-model="persona.nro_doc"
-                  ></v-text-field>
-                </v-col>
-              </v-row>
-            </v-card-text>
-          </v-tab-item>
-          <v-tab-item>
-            <v-col class="py-0" cols="12">
-              <v-autocomplete
-                dense
-                filled
-                clearable
-                label="Personal hospitalario"
-                v-model="personalSelected"
-                :items="personal"
-                return-object
-                item-text="ApellidosNombres"
-                class="px-0 py-0"
-              >
-              </v-autocomplete>
+        <v-card-text>
+          <v-row>
+            <v-col cols="8">
+              <v-card-title>Registro de persona que recoge </v-card-title>
+              <v-tabs @change="initialForm()">
+                <v-tab>EXTERNO</v-tab>
+                <v-tab>PERSONAL HOSPITALARIO</v-tab>
+                <v-tab-item>
+                  <v-card-text class="pb-0">
+                    <v-row>
+                      <v-col cols="12">
+                        <v-text-field
+                          class="form-control my-0 py-0"
+                          label="Apellido y Nombres"
+                          v-model="persona.apell_nom"
+                        ></v-text-field>
+                      </v-col>
+                      <v-col cols="3">
+                        <v-select
+                          v-model="persona.tipo_persona"
+                          dense
+                          solo
+                          hide-details
+                          single-line
+                          :items="personal_types"
+                          label="Tipo Personal"
+                          item-text="descripcion"
+                          item-value="id"
+                        ></v-select>
+                      </v-col>
+                      <v-col cols="3">
+                        <v-select
+                          v-model="persona.tipo_doc"
+                          dense
+                          solo
+                          hide-details
+                          single-line
+                          :items="doc_types"
+                          label="Tipo Documento"
+                          item-text="descripcion"
+                          item-value="id"
+                        ></v-select>
+                      </v-col>
+                      <v-col cols="6">
+                        <v-text-field
+                          class="form-control my-0 py-0"
+                          label="N° Documento"
+                          type="number"
+                          v-model="persona.nro_doc"
+                        ></v-text-field>
+                      </v-col>
+                    </v-row>
+                  </v-card-text>
+                </v-tab-item>
+                <v-tab-item>
+                  <v-col class="py-0" cols="12">
+                    <v-autocomplete
+                      dense
+                      filled
+                      clearable
+                      label="Personal hospitalario"
+                      v-model="personalSelected"
+                      :items="personal"
+                      return-object
+                      item-text="ApellidosNombres"
+                      class="px-0 py-0"
+                    >
+                    </v-autocomplete>
+                  </v-col>
+                </v-tab-item>
+              </v-tabs>
             </v-col>
-          </v-tab-item>
-        </v-tabs>
+            <v-col cols="4">
+              <v-card-title> Personas que han recogido </v-card-title>
+              <v-card-text>
+                <ul>
+                  <li v-for="(item, index_r) in recogieron" :key="index_r">
+                    {{ item.apell_nom }}
+                  </li>
+                </ul>
+              </v-card-text>
+            </v-col>
+          </v-row>
+        </v-card-text>
         <v-card-actions>
-          <v-btn color="red darken-1" text @click="close()"> Cerrar </v-btn>
+          <v-btn color="error" @click="close()"> Cerrar </v-btn>
           <v-spacer></v-spacer>
-          <v-btn color="blue darken-1" text @click="addPersona()">
-            Generar reporte
-          </v-btn>
+          <v-btn color="primary" @click="addPersona()"> Generar reporte </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -109,11 +121,17 @@ export default {
     personal: [],
     personalSelected: null,
     errors: null,
+    recogieron: [],
   }),
   watch: {
     modalState(val) {
       if (val === true) {
         this.initialForm();
+      }
+    },
+    ordenId(val) {
+      if (val) {
+        this.searchRecogieron();
       }
     },
   },
@@ -181,6 +199,17 @@ export default {
           "Ingrese los datos de la persona que esta recogiendo los resultados"
         );
       }
+    },
+    async searchRecogieron() {
+      axios
+        .post(`/api/laboratorio/orden-recogida/recogieron-list`, {
+          ordenId: this.ordenId,
+        })
+        .then(({ data }) => {
+          if (data.status == 200) {
+            this.recogieron = data.recogieron;
+          }
+        });
     },
     save() {
       axios

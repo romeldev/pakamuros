@@ -27,14 +27,15 @@ Object.defineProperty(Array.prototype, 'divide', {
     value: function () {
         var that = this;
         var total = [];
-        var count_records = that.length;
-        var table_one = that.slice(0, count_records / 2 + 0.5);
-        var table_two = that.slice(count_records / 2 + 0.5, count_records);
-        if (table_one.length > 0) {
-            total.push(table_one);
-        }
-        if (table_two.length > 0) {
-            total.push(table_two);
+        var len = that.length;
+        if (len > 1) {
+            var table_one = that.slice(0, len / 2 + 0.5);
+            total[0] = table_one;
+            var table_two = that.slice(len / 2 + 0.5, len);
+            total[1] = table_two;
+        } else {
+            var table_one = that.slice(0, len / 2 + 0.5);
+            total[0] = table_one;
         }
         return total;
     }
