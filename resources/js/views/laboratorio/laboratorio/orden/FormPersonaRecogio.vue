@@ -4,8 +4,8 @@
       <v-card>
         <v-card-text>
           <v-row>
-            <v-col :cols="recogieron.length > 0?'8':'12'">
-              <v-card-title>Registro de persona que recoge </v-card-title>
+            <v-col :cols="recogieron.length > 0?'7':'12'">
+              <v-card-title>Registro de persona que recoge los resultados </v-card-title>
               <v-tabs @change="initialForm()">
                 <v-tab>EXTERNO</v-tab>
                 <v-tab>PERSONAL HOSPITALARIO</v-tab>
@@ -74,15 +74,34 @@
                 </v-tab-item>
               </v-tabs>
             </v-col>
-            <v-col cols="4" v-if="recogieron.length > 0">
-              <v-card-title> Personas que han recogido </v-card-title>
-              <v-card-text>
-                <ul>
-                  <li v-for="(item, index_r) in recogieron" :key="index_r">
-                    {{ item.apell_nom }}
-                  </li>
-                </ul>
-              </v-card-text>
+            <v-col cols="5" v-if="recogieron.length > 0">
+                <table width="100%">
+                    <thead>
+                        <tr>
+                            <th colspan="2">
+                                Personas que han recogido los resultados
+                            </th>
+                        </tr>
+                        <tr>
+                            <th width="70%">
+                                Apellidos y Nombres
+                            </th>
+                            <th width="30%">
+                                Fecha impresión
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="(item, index_r) in recogieron" :key="index_r" class="border-top border-bottom">
+                            <td>
+                                 {{ item.apell_nom }}
+                            </td>
+                            <td>
+                                 {{ item.created_at }}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </v-col>
           </v-row>
         </v-card-text>

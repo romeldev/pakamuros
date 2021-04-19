@@ -43,4 +43,12 @@ class OrdenRecogida extends Model
         'nro_doc',
         'tipo_persona',
     ];
+        /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'created_at' => 'datetime:d-m-Y h:i A'
+    ];
 }
