@@ -21,8 +21,7 @@ class OrdenesRecogidas extends Migration
             $table->string('apell_nom');
             $table->string('nro_doc');
             $table->string('tipo_persona');
-
-            $table->timestamps();
+            $table->dateTime('fecha_creacion')->useCurrent();
         });
     }
 

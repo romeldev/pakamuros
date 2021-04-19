@@ -103,7 +103,7 @@
                       {{ item.apell_nom }}
                     </td>
                     <td>
-                      {{ item.created_at }}
+                      {{ item.fecha_creacion }}
                     </td>
                   </tr>
                 </tbody>

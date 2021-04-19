@@ -7,6 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 class OrdenRecogida extends Model
 {
     /**
+    * Indica si el modelo tiene marcas de tiempo.
+    *
+    * @var bool
+    */
+
+   public $timestamps = false;
+    /**
      * Tabla asociada con el modelo.
      *
      * @var string
@@ -43,6 +50,7 @@ class OrdenRecogida extends Model
         'id_empleado',
         'nro_doc',
         'tipo_persona',
+        'fecha_creacion',
     ];
         /**
      * The attributes that should be cast to native types.
@@ -50,6 +58,6 @@ class OrdenRecogida extends Model
      * @var array
      */
     protected $casts = [
-        'created_at' => 'datetime:d-m-Y h:i A'
+        'fecha_creacion' => 'datetime:d-m-Y h:i A'
     ];
 }
