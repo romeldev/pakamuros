@@ -64,8 +64,6 @@
                         </div>
                       </div>
                     </v-col>
-                  </v-row>
-                  <v-row>
                     <v-col cols="12" class="pt-0">
                       <div class="input-group">
                         <span
