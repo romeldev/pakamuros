@@ -12,10 +12,11 @@
               <v-card-title
                 >Registro de persona que recoge los resultados
               </v-card-title>
-              <v-tabs @change="initialForm()">
-                <v-tab>EXTERNO</v-tab>
-                <v-tab>PERSONAL HOSPITALARIO</v-tab>
-                <v-tab-item>
+              <v-tabs v-model="tab" @change="initialForm()">
+                <v-tab key="0">EXTERNO</v-tab>
+                <v-tab key="1">PERSONAL HOSPITALARIO</v-tab>
+                <v-tab key="2">PACIENTE</v-tab>
+                <v-tab-item key="0">
                   <v-card-text class="pb-0">
                     <v-row>
                       <v-col cols="12">
@@ -64,7 +65,7 @@
                     </v-row>
                   </v-card-text>
                 </v-tab-item>
-                <v-tab-item>
+                <v-tab-item key="1">
                   <v-col class="py-0" cols="12">
                     <v-autocomplete
                       dense
@@ -78,6 +79,24 @@
                       class="px-0 py-0"
                     >
                     </v-autocomplete>
+                  </v-col>
+                </v-tab-item>
+                <v-tab-item key="2">
+                  <v-col class="py-0" cols="12">
+                    <v-autocomplete
+                      v-model="paciente"
+                      :items="pacientes"
+                      :loading="isLoading"
+                      :search-input.sync="searchP"
+                      hide-no-data
+                      hide-selected
+                      item-text="ApellidosNombres"
+                      item-value="DNI"
+                      label="Pacientes"
+                      placeholder="Ingresa apellidos y nombres para buscar"
+                      prepend-icon="mdi-account-search"
+                      return-object
+                    ></v-autocomplete>
                   </v-col>
                 </v-tab-item>
               </v-tabs>
@@ -131,6 +150,8 @@ export default {
     return: { type: Boolean, default: false },
   },
   data: () => ({
+    tab: 0,
+    isLoading: false,
     persona: {
       apell_nom: "",
       tipo_doc: "DNI",
@@ -147,7 +168,11 @@ export default {
       { id: "HOSPITALARIO", descripcion: "HOSPITALARIO" },
     ],
     personal: [],
-    rules: [v => (v && v.length >= 8) || 'Debe tener 8 digitos como minimo'],
+    entries: [],
+    paciente: null,
+    searchP: null,
+    descriptionLimit: 40,
+    rules: [(v) => (v && v.length >= 8) || "Debe tener 8 digitos como minimo"],
     personalSelected: null,
     errors: null,
     recogieron: [],
@@ -159,6 +184,35 @@ export default {
         this.searchRecogieron();
       }
     },
+    paciente(val) {
+      if (val) {
+        this.persona.id_orden = this.ordenId;
+        this.persona.apell_nom = val.ApellidosNombres;
+        this.persona.tipo_doc = "DNI";
+        this.persona.nro_doc = val.DNI;
+        this.persona.tipo_persona = "PACIENTE";
+      } else {
+        this.initialForm();
+      }
+    },
+    searchP(val) {
+      if (this.pacientes.length > 0) return;
+
+      // Items have already been requested
+      if (this.isLoading) return;
+
+      this.isLoading = true;
+      axios
+        .post(`/api/paciente/listar-all-select`)
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.entries = data.personal;
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .finally(() => (this.isLoading = false));
+    },
   },
   computed: {
     modalState: {
@@ -168,6 +222,16 @@ export default {
       set(val) {
         this.$emit("update:showModal", val);
       },
+    },
+    pacientes() {
+      return this.entries.map((entry) => {
+        const ApellidosNombres =
+          entry.ApellidosNombres.length > this.descriptionLimit
+            ? entry.ApellidosNombres.slice(0, this.descriptionLimit) + "..."
+            : entry.ApellidosNombres;
+
+        return Object.assign({}, entry, { ApellidosNombres });
+      });
     },
   },
   mounted() {
@@ -202,6 +266,9 @@ export default {
         nro_doc: "",
         tipo_persona: "EXTERNO",
       };
+      this.paciente = null;
+      this.searchP = null;
+      //
     },
     addPersona() {
       const id = this.$store.getters.GET_USER_ID;
@@ -270,6 +337,7 @@ export default {
     close() {
       this.$emit("update:showModal", false);
       this.personalSelected = null;
+      this.tab = 0;
       this.initialForm();
     },
     swalMessage(message, title = "Advertencia!", icon = "warning") {

@@ -78,4 +78,15 @@ class PacienteController extends Controller
 
         return $paciente;
     }
+    public function listAllSelect()
+    {
+        $paciente = Paciente::select(
+            'IdPaciente',
+            'NroDocumento AS DNI',
+            DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' ' + COALESCE(PrimerNombre,'')+ ' '
+         + COALESCE(SegundoNombre,'')+ ' ' + COALESCE(TercerNombre,'') AS ApellidosNombres")
+        )->get();
+
+        return ['status' => 200, 'message' => 'OK', 'personal' => $paciente];
+    }
 }

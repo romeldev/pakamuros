@@ -52,6 +52,7 @@ Route::group(['namespace' => 'Laboratorio'], function () {
     //recursos
     Route::post('paciente/buscar', 'PacienteController@buscar');
     Route::post('paciente/buscar-param', 'PacienteController@buscarParam');
+    Route::post('paciente/listar-all-select', 'PacienteController@listAllSelect');
     Route::post('medico/listar', 'MedicoController@listar');
     Route::post('diagnostico/buscar', 'DiagnosticoController@buscar');
     Route::post('personal/listar-select', 'PersonalController@listarSelect');
