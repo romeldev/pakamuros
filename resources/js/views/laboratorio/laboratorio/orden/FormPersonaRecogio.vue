@@ -1,10 +1,10 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="modalState" persistent max-width="80vw">
+    <v-dialog v-model="modalState" persistent :max-width="recogieron.length > 0?'80vw':'60vw'">
       <v-card>
         <v-card-text>
           <v-row>
-            <v-col cols="8">
+            <v-col :cols="recogieron.length > 0?'8':'12'">
               <v-card-title>Registro de persona que recoge </v-card-title>
               <v-tabs @change="initialForm()">
                 <v-tab>EXTERNO</v-tab>
@@ -74,7 +74,7 @@
                 </v-tab-item>
               </v-tabs>
             </v-col>
-            <v-col cols="4">
+            <v-col cols="4" v-if="recogieron.length > 0">
               <v-card-title> Personas que han recogido </v-card-title>
               <v-card-text>
                 <ul>
