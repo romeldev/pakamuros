@@ -53,9 +53,11 @@
                       </v-col>
                       <v-col cols="6">
                         <v-text-field
-                          class="form-control my-0 py-0"
+                          class="my-0 py-0"
                           label="N° Documento"
+                          required
                           type="number"
+                          :rules="rules"
                           v-model="persona.nro_doc"
                         ></v-text-field>
                       </v-col>
@@ -145,6 +147,7 @@ export default {
       { id: "HOSPITALARIO", descripcion: "HOSPITALARIO" },
     ],
     personal: [],
+    rules: [v => (v && v.length >= 8) || 'Debe tener 8 digitos como minimo'],
     personalSelected: null,
     errors: null,
     recogieron: [],
