@@ -89,12 +89,12 @@
                       :loading="isLoading"
                       :search-input.sync="searchP"
                       hide-no-data
-                      hide-selected
                       item-text="ApellidosNombres"
                       item-value="DNI"
                       label="Pacientes"
                       placeholder="Ingresa apellidos y nombres para buscar"
                       prepend-icon="mdi-account-search"
+                      clearable
                       return-object
                     ></v-autocomplete>
                   </v-col>
