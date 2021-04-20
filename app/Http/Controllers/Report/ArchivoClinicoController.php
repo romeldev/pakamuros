@@ -44,7 +44,14 @@ class ArchivoClinicoController extends Controller
 
 
         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
-        $pdf = new MPDFClass(['margin_top'=> 25]);
+        $pdf = new MPDFClass(
+            [
+                'margin_top'   => 25,
+                'margin_bottom' => 20,
+                'margin_header'        => 5,
+                'margin_footer'        => 5,
+            ]
+        );
         $pdf->loadHeaderView('report.hc.header');
         $pdf->loadView('report.hc.solicitadasMPDF', compact('historias'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
