@@ -13,7 +13,7 @@ const mix = require('laravel-mix');
 
 mix.js('resources/js/app.js', 'public/js')
     .sass('resources/sass/app.scss', 'public/css')
-    .sass('resources/sass/style_pdf_print.scss', 'public/css')
+    .copy('resources/sass/style_pdf_print.css', 'public/css')
     .copy('resources/img', 'public/img');
 
 if (mix.inProduction()) {
