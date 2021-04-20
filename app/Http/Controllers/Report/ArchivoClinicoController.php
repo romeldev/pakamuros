@@ -52,9 +52,9 @@ class ArchivoClinicoController extends Controller
                 'margin_footer'        => 5,
             ]
         );
-        $pdf->loadHeaderView('report.hc.header');
+        $pdf->loadHeaderView('pdf.hc.header');
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        $pdf->loadViewHard('report.hc.solicitadasMPDF', compact('historias'));
+        $pdf->loadViewHard('pdf.hc.citasSolicitadas', compact('historias'));
         //$pdf = PDF::loadView('report.hc.solicitadas', compact('historias'));
 
         return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');

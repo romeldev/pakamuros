@@ -13,11 +13,11 @@
         <table class="col-12 examen pb-2 border-box table-breaker">
             <thead class="border-box">
                 <tr class="border-box">
-                    <th class="border-box" width="13%">Fecha</th>
+                    <th class="border-box" width="8%">Fecha</th>
                     <th class="border-box" width="7%">H.Inicio</th>
                     <th class="border-box" width="7%">N° H.C.</th>
                     <th class="border-box">Apell. y Nomb.</th>
-                    <th class="border-box" width="10%">Teléfono</th>
+                    <th class="border-box" width="9%">Teléfono</th>
                     <th class="border-box">Servicio</th>
                     <th class="border-box">Médico</th>
                 </tr>
