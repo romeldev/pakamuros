@@ -36,7 +36,9 @@ class ExamenPlantillaController extends Controller
     {
         $examenplantillas = Cache::rememberForever('OL.ExamePlantillaListarSelect', function () {
             return ExamenPlantilla::select('IdExamenPlantilla', 'Descripcion', 'IdAreaLaboratorio', 'child', 'prioridad', 'custom_view')
-            ->without('subexamenes')->where([['Estado', 'Activo'], ['ExamenPlantilla_id', '=', null]])->get();
+                ->without('subexamenes')
+                ->leftJoin('plantilla_plantilla as p', 'ExamenPlantillas.IdExamenPlantilla', '=', 'p.child_id')
+                ->where([['Estado', 'Activo'], ['p.child_id', '=', null]])->get();
         });
 
         if (!$examenplantillas->isEmpty()) {
@@ -49,7 +51,7 @@ class ExamenPlantillaController extends Controller
     {
         try {
             $resultado = ExamenPlantilla::select('IdExamenPlantilla', 'Descripcion', 'IdAreaLaboratorio', 'child', 'custom_view')
-            ->without('subexamenes')->where([['Estado', 'Activo'], ['child', '=', false]])->get();
+                ->without('subexamenes')->where([['Estado', 'Activo'], ['child', '=', false]])->get();
         } catch (Exception $e) {
             return ['status' => 500, 'message' => $e->getMessage(), 'resultado' => ''];
         }
@@ -78,7 +80,7 @@ class ExamenPlantillaController extends Controller
             'custom_view'                => $request['custom_view'],
         ]);
         $examenPlantilla->parents()->sync($request['parents_id']);
-        Auditoria::Registrar($request->IdEmpleado, 'ExamenPlantillas', 'Registrar', $examenPlantilla->IdExamenPlantilla,$request['Descripcion']);
+        Auditoria::Registrar($request->IdEmpleado, 'ExamenPlantillas', 'Registrar', $examenPlantilla->IdExamenPlantilla, $request['Descripcion']);
         Cache::forget('OL.ExamePlantillaListarSelect');
         return ['status' => 200, 'message' => 'Creado con exito'];
     }
@@ -107,7 +109,7 @@ class ExamenPlantillaController extends Controller
         $examen->save();
         $examen->parents()->sync($request['parents_id']);
 
-        Auditoria::Registrar($request->IdEmpleado, 'ExamenPlantillas', 'Actualizar', $request['IdExamenPlantilla'],$request['Descripcion']);
+        Auditoria::Registrar($request->IdEmpleado, 'ExamenPlantillas', 'Actualizar', $request['IdExamenPlantilla'], $request['Descripcion']);
         Cache::forget('OL.ExamePlantillaListarSelect');
         return ['status' => 200, 'message' => 'Editado con exito'];
     }
@@ -136,10 +138,10 @@ class ExamenPlantillaController extends Controller
         $idOrden = $request->IdOrdenLaboratorio;
         $excluir =   Examen::where('IdOrdenLaboratorio', $idOrden)->pluck('Descripcion');
         $resultado =   ExamenPlantilla::select('IdExamenPlantilla', 'Descripcion', 'IdAreaLaboratorio', 'child', 'prioridad', 'custom_view')
-                       ->without('subexamenes')
-                       ->leftJoin('plantilla_plantilla as p', 'ExamenPlantillas.IdExamenPlantilla', '=', 'p.child_id')
-                       ->where([['Estado', 'Activo'], ['p.child_id', '=', null]])
-                       ->whereNotIn('Descripcion', $excluir)->get();
+            ->without('subexamenes')
+            ->leftJoin('plantilla_plantilla as p', 'ExamenPlantillas.IdExamenPlantilla', '=', 'p.child_id')
+            ->where([['Estado', 'Activo'], ['p.child_id', '=', null]])
+            ->whereNotIn('Descripcion', $excluir)->get();
 
         if (!$resultado->isEmpty()) {
             return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado];
@@ -155,7 +157,7 @@ class ExamenPlantillaController extends Controller
             ->join("Examenes as e", "e.Descripcion", "=", "ExamenPlantillas.Descripcion")
             ->without('subexamenes')
             ->leftJoin('plantilla_plantilla as p', 'ExamenPlantillas.IdExamenPlantilla', '=', 'p.child_id')
-            ->where([['ExamenPlantillas.Estado', 'Activo'],['p.child_id', '=', null], ['e.IdOrdenLaboratorio', $idOrden]])
+            ->where([['ExamenPlantillas.Estado', 'Activo'], ['p.child_id', '=', null], ['e.IdOrdenLaboratorio', $idOrden]])
             //->whereIn('ExamenPlantillas.Descripcion',$examensOrden)
             ->get();
 
