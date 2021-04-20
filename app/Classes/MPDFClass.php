@@ -130,6 +130,33 @@ class MPDFClass
 	{
 		return $this->mpdf->WriteHTML(View::make($view, $data, $mergeData)->render());
 	}
+	/**
+	 * Load a View and convert to HTML
+	 *
+	 * @param string $view
+	 * @param array $data
+	 * @param array $mergeData
+	 * @return Pdf
+	 */
+	public function loadViewHard($view, $data = [], $mergeData = [])
+	{
+		$html = View::make($view, $data, $mergeData)->render();
+        $long_html = strlen($html);
+        $long_int  = intval($long_html / 100000);
+
+        if ($long_int > 0) {
+            for ($i = 0; $i < $long_int; $i++) {
+                $temp_html = substr($html, ($i * 100000), 99999);
+                $this->mpdf->WriteHTML($temp_html);
+            }
+            //Last block
+            $temp_html = substr($html, ($i * 100000), ($long_html - ($i * 100000)));
+            $this->mpdf->WriteHTML($temp_html);
+        } else {
+            $this->mpdf->WriteHTML($html);
+        }
+        return $this->mpdf;
+	}
 
 	/**
 	 * Load a View and convert to HTML
