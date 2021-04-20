@@ -42,7 +42,7 @@ class ArchivoClinicoController extends Controller
             ->whereRaw($condition)
             ->get();
 
-        ini_set("pcre.backtrack_limit", "1000000000");
+        ini_set("pcre.backtrack_limit", "10000000");
         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
         $pdf = new MPDFClass(
             [
