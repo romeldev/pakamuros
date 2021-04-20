@@ -24,7 +24,7 @@
                 </td>
             </tr>
             <tr>
-                <td width="80%" class="text-center" style="font-size: 15px;">
+                <td width="80%" class="text-center" style="font-size: 12px;">
                     REPORTE DE CITAS SOLICITADAS
                 </td>
                 <td width="20%" class="sub-title text-left">
