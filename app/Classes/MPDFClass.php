@@ -138,7 +138,7 @@ class MPDFClass
 	 * @param array $mergeData
 	 * @return Pdf
 	 */
-	public function loadViewHard($view, $data = [], $mergeData = [])
+	public function loadViewHeavy($view, $data = [], $mergeData = [])
 	{
 		$html = View::make($view, $data, $mergeData)->render();
         $long_html = strlen($html);
