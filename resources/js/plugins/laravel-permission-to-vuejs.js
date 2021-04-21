@@ -1,4 +1,4 @@
-import store from '../store/'
+import store from '../config/store/'
 export default {
     install(Vue, options) {
         Vue.prototype.barItem = function (value) {

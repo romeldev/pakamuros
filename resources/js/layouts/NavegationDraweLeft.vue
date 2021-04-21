@@ -51,7 +51,7 @@
 </template>
 
 <script>
-import {groupsLeft} from './config/groups';
+import {groupsLeft} from '../config/groups';
 export default {
   props: ["drawer", "miniVariant", "clipped", "noAction"],
   data: () => ({

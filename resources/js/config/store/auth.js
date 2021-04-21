@@ -1,5 +1,5 @@
 import store from './index'
-import router from '../routes'
+import router from '../../routes'
 export const auth = {
     state: {
         user: null,
