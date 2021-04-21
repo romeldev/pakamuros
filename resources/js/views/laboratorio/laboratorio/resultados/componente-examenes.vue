@@ -366,16 +366,6 @@ export default {
       this.loadingGuardar = true;
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
-      this.$store.dispatch("STORE_LOG", {
-        accion: "click-guardar-resultados-examen",
-        tabla: "Examenes",
-        id_referencia: examen.IdExamen,
-        detalle: {
-          FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
-          detalles: examen,
-        },
-        id_empleado: id,
-      });
       axios
         .post("/api/laboratorio/examen/completar", {
           examen: examen,
@@ -419,16 +409,6 @@ export default {
     validar(examen) {
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
-      this.$store.dispatch("STORE_LOG", {
-        accion: "click-validar-resultados-examen",
-        tabla: "Examenes",
-        id_referencia: examen.IdExamen,
-        detalle: {
-          FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
-          detalles: examen,
-        },
-        id_empleado: id,
-      });
       Swal.fire({
         title: "Estas seguro?",
         text:

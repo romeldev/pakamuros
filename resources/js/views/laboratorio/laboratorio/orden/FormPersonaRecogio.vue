@@ -150,7 +150,7 @@ export default {
     return: { type: Boolean, default: false },
   },
   data: () => ({
-    tab: 0,
+    tab: 1,
     isLoading: false,
     persona: {
       apell_nom: "",
@@ -337,7 +337,7 @@ export default {
     close() {
       this.$emit("update:showModal", false);
       this.personalSelected = null;
-      this.tab = 0;
+      this.tab = 1;
       this.initialForm();
     },
     swalMessage(message, title = "Advertencia!", icon = "warning") {

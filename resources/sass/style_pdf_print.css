@@ -627,6 +627,10 @@ p {
 .mx-auto {
   margin-left: auto !important;
 }
+.title-general {
+    font-weight: bold;
+    font-size: 20px;
+}
 .title {
     font-weight: bold;
     font-size: 15px;

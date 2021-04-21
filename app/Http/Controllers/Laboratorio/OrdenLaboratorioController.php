@@ -743,13 +743,17 @@ class OrdenLaboratorioController extends Controller
                 if ($temp_prueba->Resultado === NULL) {
                     Auditoria::Registrar($idEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba'], $resultado);
                 } else if ($temp_prueba->Resultado != $resultado) {
-                    Auditoria::Registrar($idEmpleado, 'Pruebas', 'Editar', $prueba['IdPrueba'], $resultado);
+                    $acccion = 'Editar';
+                    if ($examen->IdEmpleadoValido!==NULL) {
+                        $acccion = 'Corregir';
+                    }
+                    Auditoria::Registrar($idEmpleado, 'Pruebas', $acccion, $prueba['IdPrueba'], $resultado);
                 }
                 $temp_prueba->Resultado = $resultado;
                 $temp_prueba->Metodo = $prueba['Metodo'];
                 $temp_prueba->save();
             }
         }
-        Auditoria::Registrar($idEmpleado, 'OrdenesLaboratorio', 'Resultado', $examen->IdOrdenLaboratorio);
+       // Auditoria::Registrar($idEmpleado, 'OrdenesLaboratorio', 'Resultado', $examen->IdOrdenLaboratorio);
     }
 }

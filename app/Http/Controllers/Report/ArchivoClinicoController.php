@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Report;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use Barryvdh\DomPDF\Facade as PDF;
+use App\Classes\MPDFClass;
 
 class ArchivoClinicoController extends Controller
 {
@@ -16,8 +18,8 @@ class ArchivoClinicoController extends Controller
         $tiempoMenor = $request->tiempoMenor;
         $tiempoMayor = $request->tiempoMayor;
         $condition = "(CAST(c.Fecha as date) BETWEEN '$fechaMenor' AND '$fechaMayor')";
-        if ($tiempoMenor != 'null' & $tiempoMayor!= 'null') {
-            $condition = $condition." AND (c.HoraInicio BETWEEN '$tiempoMenor' AND '$tiempoMayor')";
+        if ($tiempoMenor != 'null' & $tiempoMayor != 'null') {
+            $condition = $condition . " AND (c.HoraInicio BETWEEN '$tiempoMenor' AND '$tiempoMayor')";
         }
         $historias = DB::connection('sqlsrv_sigh')->table("Citas as c")
             ->join("Pacientes as p", "p.IdPaciente", "=", "c.IdPaciente")
@@ -40,10 +42,21 @@ class ArchivoClinicoController extends Controller
             ->whereRaw($condition)
             ->get();
 
-
-        $pdf = PDF::loadView('report.hc.solicitadas', compact('historias'));
+        //ini_set("pcre.backtrack_limit", "1000000");
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass(
+            [
+                'margin_top'   => 25,
+                'margin_bottom' => 20,
+                'margin_header'        => 5,
+                'margin_footer'        => 5,
+            ]
+        );
+        $pdf->loadHeaderView('pdf.hc.header');
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $pdf->loadViewHeavy('pdf.hc.citasSolicitadas', compact('historias'));
+        //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
 
         return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
-
     }
 }

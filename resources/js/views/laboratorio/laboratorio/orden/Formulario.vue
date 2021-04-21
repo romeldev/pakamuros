@@ -812,16 +812,6 @@ export default {
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
       this.ordenLaboratorio.IdEmpleado = id;
-      this.$store.dispatch("STORE_LOG", {
-        accion: "click-guardar-nueva-orden",
-        tabla: "OrdenesLaboratorio",
-        id_referencia: null,
-        detalle: {
-          FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
-          detalles: this.ordenLaboratorio,
-        },
-        id_empleado: id,
-      });
       axios
         .post(`/api/laboratorio/orden/store`, this.ordenLaboratorio)
         .then(({ data }) => {

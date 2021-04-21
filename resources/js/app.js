@@ -11,7 +11,7 @@ Vue.component('formulario-item-plantilla', require('./views/laboratorio/itemsPla
 
 //Plugins
 import vuetify from './plugins/vuetify';
-import store from "./store/index";
+import store from "./config/store";
 import router from './routes';
 //support Laravel permission to vuejs
 import LaravelPermissionToVueJS from './plugins/laravel-permission-to-vuejs'
