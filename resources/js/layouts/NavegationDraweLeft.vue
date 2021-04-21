@@ -51,7 +51,7 @@
 </template>
 
 <script>
-import {groups} from './grupos';
+import {groupsLeft} from './config/groups';
 export default {
   props: ["drawer", "miniVariant", "clipped", "noAction"],
   data: () => ({
@@ -68,7 +68,7 @@ export default {
     },
   },
   created() {
-      this.grupos = groups;
+      this.grupos = groupsLeft;
   },
 };
 </script>
