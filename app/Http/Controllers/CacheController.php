@@ -19,4 +19,9 @@ class CacheController extends Controller
         }
         return ['status'=>200,'message'=>'Cache limpiada con exito'];
     }
+
+    public function phpInfo()
+    {
+        return phpinfo();
+    }
 }
