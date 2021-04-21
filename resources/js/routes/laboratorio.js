@@ -27,6 +27,11 @@ export const labRoutes = {
             props: true
         },
         {
+            path: "/spa/laboratorio/patologia/orden",
+            name: "anatomiaPatologica.orden.index",
+            component: require('../views/laboratorio/anatomiaPatologica/orden/Index.vue').default
+        },
+        {
             path: "/spa/personal",
             name: "personal-index",
             component: require('../views/laboratorio/personal/Index.vue').default,

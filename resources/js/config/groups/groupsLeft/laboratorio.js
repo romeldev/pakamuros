@@ -9,6 +9,12 @@ export const labGroup = {
             to: { name: "laboratorio.orden.index" },
             clave: "OrdenesPatologia",
         },
+        {
+            icon: "mdi-xamarin-outline",
+            title: "Anatomia Patológica",
+            to: { name: "anatomiaPatologica.orden.index" },
+            clave: "OrdenesPatologia",
+        },
         /* {
                         icon: "mdi-clipboard-edit-outline",
                         title: "Reportes",
