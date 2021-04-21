@@ -54,8 +54,8 @@ class ArchivoClinicoController extends Controller
         );
         $pdf->loadHeaderView('pdf.hc.header');
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        //$pdf->loadViewHard('pdf.hc.citasSolicitadas', compact('historias'));
-        $pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
+        $pdf->loadViewHard('pdf.hc.citasSolicitadas', compact('historias'));
+        //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
 
         return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
     }
