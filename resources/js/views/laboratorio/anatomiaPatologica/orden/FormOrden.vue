@@ -7,8 +7,42 @@
         </v-card-title>
         <v-card-text>
           <fieldset>
-            <legend>Datos de cabecera
-
+            <legend>
+              Datos de cabecera
+              <v-row>
+                <v-col class="px-1 pt-1 mt-1">
+                  <v-text-field
+                    dense
+                    hide-details
+                    v-model="search.nro_his_cli"
+                    label="N° H.C."
+                  ></v-text-field>
+                </v-col>
+                <v-col class="px-1 pt-1 mt-1">
+                  <v-text-field
+                    dense
+                    hide-details
+                    v-model="search.nro_movim"
+                    label="N° Movim."
+                  ></v-text-field>
+                </v-col>
+                <v-col class="px-1 pt-1 mt-1">
+                  <v-text-field
+                    dense
+                    hide-details
+                    v-model="search.nro_cuenta"
+                    label="N° Cuenta"
+                  ></v-text-field>
+                </v-col>
+                <v-col class="px-1 pt-1 mt-1">
+                  <v-text-field
+                    dense
+                    hide-details
+                    v-model="search.paciente"
+                    label="Paciente"
+                  ></v-text-field>
+                </v-col>
+              </v-row>
             </legend>
           </fieldset>
         </v-card-text>
