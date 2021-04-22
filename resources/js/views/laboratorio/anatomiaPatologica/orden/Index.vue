@@ -45,6 +45,8 @@
                   dense
                   hide-details
                   type="datetime"
+                  placeholder="_ _/_ _/_ _ _ _  _ _:_ _"
+                  v-mask="['##/##/#### ##:##','##/##/#### ##:##']"
                   v-model="search.fecha_movim_inicio"
                   label="Fecha Movim. Inicio"
                 ></v-text-field>
@@ -54,6 +56,8 @@
                   dense
                   hide-details
                   type="datetime"
+                  placeholder="_ _/_ _/_ _ _ _  _ _:_ _"
+                  v-mask="['##/##/#### ##:##','##/##/#### ##:##']"
                   v-model="search.fecha_movim_fin"
                   label="Fecha Movim. Fin"
                 ></v-text-field>
@@ -84,12 +88,17 @@ export default {
       nro_movim: "",
       nro_cuenta: "",
       paciente: "",
-      fecha_movim_inicio: new Date().toLocaleString("en-GB", {timeZone: "America/Lima"}).replace(',', '').substr(0, 16),
-      fecha_movim_fin: new Date().toLocaleString("en-GB", {timeZone: "America/Lima"}).replace(',', '').substr(0, 16),
+      fecha_movim_inicio: new Date()
+        .toLocaleString("en-GB", { timeZone: "America/Lima" })
+        .replace(",", "")
+        .substr(0, 16),
+      fecha_movim_fin: new Date()
+        .toLocaleString("en-GB", { timeZone: "America/Lima" })
+        .replace(",", "")
+        .substr(0, 16),
     },
   }),
-  created() {
-  }
+  created() {},
 };
 </script>
 
