@@ -63,7 +63,24 @@ export default {
     ordenId: { type: Number / String },
     return: { type: Object / Array, default: [] },
   },
-  data: () => ({}),
+  data: () => ({
+      search: {
+      nro_his_cli: "",
+      nro_movim: "",
+      nro_cuenta: "",
+      paciente: "",
+    },
+      orden: {
+          IdMovimiento: null,
+          IdOrden: null,
+          IdPaciente: null,
+          FechaCreacion: null,
+          IdCuentaAtencion: null,
+          nroHistoriaClinica: null,
+          ApellidoPaterno: null,
+          ApellidoMaterno: null,
+      }
+  }),
   watch: {
     modalState(val) {},
   },

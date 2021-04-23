@@ -6113,6 +6113,104 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   name: "patologia",
   components: {
@@ -6122,26 +6220,72 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      showFormOrden: true,
+      loading: false,
+      showFormOrden: false,
       actionFormOrden: "new",
       returnFormOrden: {},
       ordernId: 0,
-      search: {
+      filter: {
         nro_his_cli: "",
         nro_movim: "",
         nro_cuenta: "",
-        paciente: "",
+        paciente: ""
+      },
+      search: {
         fecha_movim_inicio: "",
         fecha_movim_fin: "",
         filtrar_cpt: false,
         fecha_cpt_inicio: "",
         fecha_cpt_fin: ""
-      }
+      },
+      entries: [],
+      comprobantes: [],
+      movimientoSelected: null,
+      comprobanteSelected: null
     };
   },
   watch: {
-    "search.filtrar_cpt": {
+    "filter.filtrar_cpt": {
       handler: function handler(val, oldVal) {}
+    }
+  },
+  computed: {
+    factOrdenesServicios: function factOrdenesServicios() {
+      var _this = this;
+
+      return this.entries.filter(function (entry) {
+        var nroHistoriaClinica = entry.nroHistoriaClinica,
+            IdMovimiento = entry.IdMovimiento,
+            IdCuentaAtencion = entry.IdCuentaAtencion,
+            Paciente = entry.Paciente;
+        var estado = true;
+
+        if (_this.filter.nro_his_cli.length > 0) {
+          if (!(nroHistoriaClinica == _this.filter.nro_his_cli)) {
+            return false;
+          }
+        }
+
+        if (_this.filter.nro_movim.length) {
+          if (!(IdMovimiento == _this.filter.nro_movim)) {
+            return false;
+          }
+        }
+
+        if (_this.filter.nro_cuenta.length) {
+          if (!(IdCuentaAtencion == _this.filter.nro_cuenta)) {
+            return false;
+          }
+        }
+
+        if (_this.filter.paciente.length) {
+          if (!(Paciente == _this.filter.paciente.toUpperCase())) {
+            return false;
+          }
+        }
+
+        return estado;
+      });
     }
   },
   created: function created() {},
@@ -6156,9 +6300,59 @@ __webpack_require__.r(__webpack_exports__);
   },
   methods: {
     openFormOrden: function openFormOrden() {
-      var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'new';
+      var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "new";
       this.actionFormOrden = action;
       this.showFormOrden = true;
+    },
+    searchFactOrdenServicio: function searchFactOrdenServicio() {
+      var _this2 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/buscar-orden-servicio-fechas", {
+        param: this.search
+      }).then(function (_ref) {
+        var data = _ref.data;
+        _this2.entries = data.resultado;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {// console.log(error.request);
+        } else {// console.log("Error", error.message);
+          } // console.log(error.config);
+
+      })["finally"](function () {
+        _this2.loading = false;
+      });
+      this.searchFactOrdenServicioComprobante();
+    },
+    searchFactOrdenServicioComprobante: function searchFactOrdenServicioComprobante() {
+      var _this3 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/buscar-orden-servicio-fechas-comprobante", {
+        param: this.search
+      }).then(function (_ref2) {
+        var data = _ref2.data;
+        _this3.comprobantes = data.resultado;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {// console.log(error.request);
+        } else {// console.log("Error", error.message);
+          } // console.log(error.config);
+
+      })["finally"](function () {
+        _this3.loading = false;
+      });
+    },
+    selectMovimiento: function selectMovimiento(element) {
+      this.movimientoSelected = element.IdMovimiento;
+    },
+    selectComprobante: function selectComprobante(element) {
+      this.comprobanteSelected = element.IdComprobantePago;
+    },
+    dateTimeFormat: function dateTimeFormat(dateTime) {
+      return Moment(dateTime).format("YYYY-MM-DD hh:mm a");
     }
   }
 });
@@ -41619,10 +41813,10 @@ exports.push([module.i, "\n.loader {\n    color: #42b883;\n    font-size: 90px;\
 
 /***/ }),
 
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&lang=css&":
-/*!*******************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&lang=css& ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&id=5258e445&scoped=true&lang=css&":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&id=5258e445&scoped=true&lang=css& ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -41631,7 +41825,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\nfieldset {\n  display: block;\n  -webkit-margin-start: 2px !important;\n          margin-inline-start: 2px !important;\n  -webkit-margin-end: 2px !important;\n          margin-inline-end: 2px !important;\n  -webkit-padding-before: 0.35em !important;\n          padding-block-start: 0.35em !important;\n  -webkit-padding-start: 0.75em !important;\n          padding-inline-start: 0.75em !important;\n  -webkit-padding-end: 0.75em !important;\n          padding-inline-end: 0.75em !important;\n  -webkit-padding-after: 0.625em !important;\n          padding-block-end: 0.625em !important;\n  min-inline-size: -webkit-min-content !important;\n  min-inline-size: -moz-min-content !important;\n  min-inline-size: min-content !important;\n  border-width: 2px !important;\n  border-style: groove !important;\n  border-color: threedface !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n  width: 100%;\n  height: 100%;\n}\nlegend {\n  font-size: 14px;\n  display: block !important;\n  -webkit-padding-start: 2px !important;\n          padding-inline-start: 2px !important;\n  -webkit-padding-end: 2px !important;\n          padding-inline-end: 2px !important;\n  border-width: initial !important;\n  border-style: none !important;\n  border-color: initial !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n}\n", ""]);
+exports.push([module.i, "\nfieldset[data-v-5258e445] {\n  display: block;\n  -webkit-margin-start: 2px !important;\n          margin-inline-start: 2px !important;\n  -webkit-margin-end: 2px !important;\n          margin-inline-end: 2px !important;\n  -webkit-padding-before: 0.35em !important;\n          padding-block-start: 0.35em !important;\n  -webkit-padding-start: 0.75em !important;\n          padding-inline-start: 0.75em !important;\n  -webkit-padding-end: 0.75em !important;\n          padding-inline-end: 0.75em !important;\n  -webkit-padding-after: 0.625em !important;\n          padding-block-end: 0.625em !important;\n  min-inline-size: -webkit-min-content !important;\n  min-inline-size: -moz-min-content !important;\n  min-inline-size: min-content !important;\n  border-width: 1px !important;\n  border-style: groove !important;\n  border-color: threedface !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n  width: 100%;\n  height: 100%;\n}\nlegend[data-v-5258e445] {\n  font-size: 14px;\n  display: block !important;\n  -webkit-padding-start: 2px !important;\n          padding-inline-start: 2px !important;\n  -webkit-padding-end: 2px !important;\n          padding-inline-end: 2px !important;\n  border-width: initial !important;\n  border-style: none !important;\n  border-color: initial !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n}\ntr > td[data-v-5258e445] {\n  font-size: 11px !important;\n}\ntr > th[data-v-5258e445] {\n  font-size: 11px !important;\n}\ndiv.scroll[data-v-5258e445] {\n  margin: 4px, 4px;\n  padding: 4px;\n  height: 25vh;\n  overflow-x: hidden;\n  overflow-y: auto;\n  text-align: justify;\n}\n", ""]);
 
 // exports
 
@@ -41707,7 +41901,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\r\n/* This is for documentation purposes and will not be needed in your application */\n.v-btn--example[data-v-0d7b3a90] {\r\n  bottom: 0;\r\n  position: absolute;\r\n  margin: 25px 25px 25px 25px;\n}\r\n", ""]);
+exports.push([module.i, "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n/* This is for documentation purposes and will not be needed in your application */\n.v-btn--example[data-v-0d7b3a90] {\n  bottom: 0;\n  position: absolute;\n  margin: 25px 25px 25px 25px;\n}\n", ""]);
 
 // exports
 
@@ -110894,15 +111088,15 @@ if(false) {}
 
 /***/ }),
 
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&lang=css&":
-/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&lang=css& ***!
-  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&id=5258e445&scoped=true&lang=css&":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&id=5258e445&scoped=true&lang=css& ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 
-var content = __webpack_require__(/*! !../../../../../../node_modules/css-loader??ref--6-1!../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=style&index=0&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&lang=css&");
+var content = __webpack_require__(/*! !../../../../../../node_modules/css-loader??ref--6-1!../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=style&index=0&id=5258e445&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&id=5258e445&scoped=true&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -120982,10 +121176,10 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=template&id=5258e445&":
-/*!****************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=template&id=5258e445& ***!
-  \****************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=template&id=5258e445&scoped=true&":
+/*!****************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=template&id=5258e445&scoped=true& ***!
+  \****************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -121067,417 +121261,498 @@ var render = function() {
       _vm._v(" "),
       _c(
         "v-card-text",
+        { staticStyle: { height: "31vh", "background-color": "blue" } },
         [
           _c(
             "v-row",
             [
               _c(
                 "v-col",
-                { attrs: { cols: "4" } },
+                { staticClass: "px-1 pt-1 mt-1", attrs: { cols: "4" } },
                 [
-                  _c("v-card", { attrs: { elevation: "0" } }, [
-                    _c(
-                      "fieldset",
-                      [
-                        _c("legend", [_vm._v("BÚSQUEDA")]),
-                        _vm._v(" "),
-                        _c(
-                          "v-row",
-                          [
-                            _c(
-                              "v-col",
-                              { staticClass: "px-1 pt-1 mt-1" },
-                              [
-                                _c("v-text-field", {
-                                  attrs: {
-                                    dense: "",
-                                    "hide-details": "",
-                                    label: "N° H.C."
-                                  },
-                                  model: {
-                                    value: _vm.search.nro_his_cli,
-                                    callback: function($$v) {
-                                      _vm.$set(_vm.search, "nro_his_cli", $$v)
+                  _c(
+                    "v-card",
+                    {
+                      staticStyle: { height: "30vh" },
+                      attrs: { elevation: "0" }
+                    },
+                    [
+                      _c(
+                        "fieldset",
+                        [
+                          _c("legend", [_vm._v("BÚSQUEDA")]),
+                          _vm._v(" "),
+                          _c(
+                            "v-row",
+                            [
+                              _c(
+                                "v-col",
+                                { staticClass: "px-1 pt-1 mt-1" },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      "hide-details": "",
+                                      label: "N° H.C."
                                     },
-                                    expression: "search.nro_his_cli"
-                                  }
-                                })
-                              ],
-                              1
-                            ),
-                            _vm._v(" "),
-                            _c(
-                              "v-col",
-                              { staticClass: "px-1 pt-1 mt-1" },
-                              [
-                                _c("v-text-field", {
-                                  attrs: {
-                                    dense: "",
-                                    "hide-details": "",
-                                    label: "N° Movim."
-                                  },
-                                  model: {
-                                    value: _vm.search.nro_movim,
-                                    callback: function($$v) {
-                                      _vm.$set(_vm.search, "nro_movim", $$v)
+                                    model: {
+                                      value: _vm.filter.nro_his_cli,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.filter, "nro_his_cli", $$v)
+                                      },
+                                      expression: "filter.nro_his_cli"
+                                    }
+                                  })
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-col",
+                                { staticClass: "px-1 pt-1 mt-1" },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      "hide-details": "",
+                                      label: "N° Movim."
                                     },
-                                    expression: "search.nro_movim"
-                                  }
-                                })
-                              ],
-                              1
-                            ),
-                            _vm._v(" "),
-                            _c(
-                              "v-col",
-                              { staticClass: "px-1 pt-1 mt-1" },
-                              [
-                                _c("v-text-field", {
-                                  attrs: {
-                                    dense: "",
-                                    "hide-details": "",
-                                    label: "N° Cuenta"
-                                  },
-                                  model: {
-                                    value: _vm.search.nro_cuenta,
-                                    callback: function($$v) {
-                                      _vm.$set(_vm.search, "nro_cuenta", $$v)
+                                    model: {
+                                      value: _vm.filter.nro_movim,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.filter, "nro_movim", $$v)
+                                      },
+                                      expression: "filter.nro_movim"
+                                    }
+                                  })
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-col",
+                                { staticClass: "px-1 pt-1 mt-1" },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      "hide-details": "",
+                                      label: "N° Cuenta"
                                     },
-                                    expression: "search.nro_cuenta"
-                                  }
-                                })
-                              ],
-                              1
-                            ),
-                            _vm._v(" "),
-                            _c(
-                              "v-col",
-                              { staticClass: "px-1 pt-1 mt-1" },
-                              [
-                                _c("v-text-field", {
-                                  attrs: {
-                                    dense: "",
-                                    "hide-details": "",
-                                    label: "Paciente"
-                                  },
-                                  model: {
-                                    value: _vm.search.paciente,
-                                    callback: function($$v) {
-                                      _vm.$set(_vm.search, "paciente", $$v)
+                                    model: {
+                                      value: _vm.filter.nro_cuenta,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.filter, "nro_cuenta", $$v)
+                                      },
+                                      expression: "filter.nro_cuenta"
+                                    }
+                                  })
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-col",
+                                { staticClass: "px-1 pt-1 mt-1" },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      "hide-details": "",
+                                      label: "Paciente"
                                     },
-                                    expression: "search.paciente"
-                                  }
-                                })
+                                    model: {
+                                      value: _vm.filter.paciente,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.filter, "paciente", $$v)
+                                      },
+                                      expression: "filter.paciente"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c("v-row", [
+                            _c(
+                              "fieldset",
+                              [
+                                _c(
+                                  "legend",
+                                  {
+                                    staticStyle: {
+                                      "font-size": "11px !important"
+                                    }
+                                  },
+                                  [
+                                    _vm._v(
+                                      "\n                  Fechas de movimiento\n                "
+                                    )
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "v-row",
+                                  [
+                                    _c(
+                                      "v-col",
+                                      { staticClass: "px-1 py-1 my-1" },
+                                      [
+                                        _c("v-text-field", {
+                                          attrs: {
+                                            dense: "",
+                                            "hide-details": "",
+                                            disabled: _vm.search.filtrar_cpt,
+                                            type: "datetime",
+                                            placeholder: "día/mes/año hora:min",
+                                            label: "Fecha Inicio"
+                                          },
+                                          model: {
+                                            value:
+                                              _vm.search.fecha_movim_inicio,
+                                            callback: function($$v) {
+                                              _vm.$set(
+                                                _vm.search,
+                                                "fecha_movim_inicio",
+                                                $$v
+                                              )
+                                            },
+                                            expression:
+                                              "search.fecha_movim_inicio"
+                                          }
+                                        })
+                                      ],
+                                      1
+                                    ),
+                                    _vm._v(" "),
+                                    _c(
+                                      "v-col",
+                                      { staticClass: "px-1 py-1 my-1" },
+                                      [
+                                        _c("v-text-field", {
+                                          attrs: {
+                                            dense: "",
+                                            "hide-details": "",
+                                            type: "datetime",
+                                            disabled: _vm.search.filtrar_cpt,
+                                            placeholder: "día/mes/año hora:min",
+                                            label: "Fecha Fin"
+                                          },
+                                          model: {
+                                            value: _vm.search.fecha_movim_fin,
+                                            callback: function($$v) {
+                                              _vm.$set(
+                                                _vm.search,
+                                                "fecha_movim_fin",
+                                                $$v
+                                              )
+                                            },
+                                            expression: "search.fecha_movim_fin"
+                                          }
+                                        })
+                                      ],
+                                      1
+                                    ),
+                                    _vm._v(" "),
+                                    _c(
+                                      "v-col",
+                                      { staticClass: "text-right" },
+                                      [
+                                        _c(
+                                          "v-btn",
+                                          {
+                                            attrs: {
+                                              small: "",
+                                              color: "primary"
+                                            },
+                                            on: {
+                                              click: function($event) {
+                                                return _vm.searchFactOrdenServicio()
+                                              }
+                                            }
+                                          },
+                                          [
+                                            _vm._v(
+                                              "\n                      BUSCAR\n                    "
+                                            )
+                                          ]
+                                        )
+                                      ],
+                                      1
+                                    )
+                                  ],
+                                  1
+                                )
                               ],
                               1
                             )
-                          ],
-                          1
-                        ),
-                        _vm._v(" "),
-                        _c("v-row", [
-                          _c(
-                            "fieldset",
-                            [
-                              _c(
-                                "legend",
-                                {
-                                  staticStyle: {
-                                    "font-size": "11px !important"
-                                  }
-                                },
-                                [
-                                  _vm._v(
-                                    "\n                  Fechas de movimiento\n                "
-                                  )
-                                ]
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-row",
-                                [
-                                  _c(
-                                    "v-col",
-                                    { staticClass: "px-1 py-1 my-1" },
-                                    [
-                                      _c("v-text-field", {
-                                        directives: [
-                                          {
-                                            name: "mask",
-                                            rawName: "v-mask",
-                                            value: [
-                                              "##/##/#### ##:##",
-                                              "##/##/#### ##:##"
-                                            ],
-                                            expression:
-                                              "['##/##/#### ##:##', '##/##/#### ##:##']"
-                                          }
-                                        ],
-                                        attrs: {
-                                          dense: "",
-                                          "hide-details": "",
-                                          type: "datetime",
-                                          placeholder: "día/mes/año hora:min",
-                                          label: "Fecha Inicio"
-                                        },
-                                        model: {
-                                          value: _vm.search.fecha_movim_inicio,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.search,
-                                              "fecha_movim_inicio",
-                                              $$v
-                                            )
-                                          },
-                                          expression:
-                                            "search.fecha_movim_inicio"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
-                                    { staticClass: "px-1 py-1 my-1" },
-                                    [
-                                      _c("v-text-field", {
-                                        directives: [
-                                          {
-                                            name: "mask",
-                                            rawName: "v-mask",
-                                            value: [
-                                              "##/##/#### ##:##",
-                                              "##/##/#### ##:##"
-                                            ],
-                                            expression:
-                                              "['##/##/#### ##:##', '##/##/#### ##:##']"
-                                          }
-                                        ],
-                                        attrs: {
-                                          dense: "",
-                                          "hide-details": "",
-                                          type: "datetime",
-                                          placeholder: "día/mes/año hora:min",
-                                          label: "Fecha Fin"
-                                        },
-                                        model: {
-                                          value: _vm.search.fecha_movim_fin,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.search,
-                                              "fecha_movim_fin",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "search.fecha_movim_fin"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  )
-                                ],
-                                1
-                              )
-                            ],
-                            1
-                          )
-                        ]),
-                        _vm._v(" "),
-                        _c("v-row", [
-                          _c(
-                            "fieldset",
-                            { staticClass: "mb-1" },
-                            [
-                              _c(
-                                "legend",
-                                {
-                                  staticStyle: {
-                                    "font-size": "11px !important"
-                                  }
-                                },
-                                [
-                                  _c("input", {
-                                    directives: [
-                                      {
-                                        name: "model",
-                                        rawName: "v-model",
-                                        value: _vm.search.filtrar_cpt,
-                                        expression: "search.filtrar_cpt"
-                                      }
-                                    ],
-                                    staticClass: "blue--color",
-                                    attrs: {
-                                      type: "checkbox",
-                                      id: "cbox_cpt",
-                                      value: "first_checkbox"
-                                    },
-                                    domProps: {
-                                      checked: Array.isArray(
-                                        _vm.search.filtrar_cpt
-                                      )
-                                        ? _vm._i(
-                                            _vm.search.filtrar_cpt,
-                                            "first_checkbox"
-                                          ) > -1
-                                        : _vm.search.filtrar_cpt
-                                    },
-                                    on: {
-                                      change: function($event) {
-                                        var $$a = _vm.search.filtrar_cpt,
-                                          $$el = $event.target,
-                                          $$c = $$el.checked ? true : false
-                                        if (Array.isArray($$a)) {
-                                          var $$v = "first_checkbox",
-                                            $$i = _vm._i($$a, $$v)
-                                          if ($$el.checked) {
-                                            $$i < 0 &&
-                                              _vm.$set(
-                                                _vm.search,
-                                                "filtrar_cpt",
-                                                $$a.concat([$$v])
-                                              )
-                                          } else {
-                                            $$i > -1 &&
-                                              _vm.$set(
-                                                _vm.search,
-                                                "filtrar_cpt",
-                                                $$a
-                                                  .slice(0, $$i)
-                                                  .concat($$a.slice($$i + 1))
-                                              )
-                                          }
-                                        } else {
-                                          _vm.$set(
-                                            _vm.search,
-                                            "filtrar_cpt",
-                                            $$c
-                                          )
-                                        }
-                                      }
+                          ]),
+                          _vm._v(" "),
+                          _c("v-row", [
+                            _c(
+                              "fieldset",
+                              { staticClass: "mb-1" },
+                              [
+                                _c(
+                                  "legend",
+                                  {
+                                    staticStyle: {
+                                      "font-size": "11px !important"
                                     }
-                                  }),
-                                  _vm._v(
-                                    "\n                  Filtrar por fechas realizar CPT\n                "
-                                  )
-                                ]
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-row",
-                                [
-                                  _c(
-                                    "v-col",
-                                    {
-                                      staticClass: "px-1 py-1 my-1",
-                                      attrs: { cols: "6" }
-                                    },
-                                    [
-                                      _c("v-text-field", {
-                                        directives: [
-                                          {
-                                            name: "mask",
-                                            rawName: "v-mask",
-                                            value: ["##/##/####", "##/##/####"],
-                                            expression:
-                                              "['##/##/####', '##/##/####']"
-                                          }
-                                        ],
-                                        attrs: {
-                                          dense: "",
-                                          "hide-details": "",
-                                          id: "cpt_inicio",
-                                          disabled: !_vm.search.filtrar_cpt,
-                                          placeholder: "día/mes/año",
-                                          label: "Fecha Inicio",
-                                          type: "datetime"
-                                        },
-                                        model: {
-                                          value: _vm.search.fecha_cpt_inicio,
-                                          callback: function($$v) {
+                                  },
+                                  [
+                                    _c("input", {
+                                      directives: [
+                                        {
+                                          name: "model",
+                                          rawName: "v-model",
+                                          value: _vm.search.filtrar_cpt,
+                                          expression: "search.filtrar_cpt"
+                                        }
+                                      ],
+                                      staticClass: "blue--color",
+                                      attrs: {
+                                        type: "checkbox",
+                                        id: "cbox_cpt",
+                                        value: "first_checkbox"
+                                      },
+                                      domProps: {
+                                        checked: Array.isArray(
+                                          _vm.search.filtrar_cpt
+                                        )
+                                          ? _vm._i(
+                                              _vm.search.filtrar_cpt,
+                                              "first_checkbox"
+                                            ) > -1
+                                          : _vm.search.filtrar_cpt
+                                      },
+                                      on: {
+                                        change: function($event) {
+                                          var $$a = _vm.search.filtrar_cpt,
+                                            $$el = $event.target,
+                                            $$c = $$el.checked ? true : false
+                                          if (Array.isArray($$a)) {
+                                            var $$v = "first_checkbox",
+                                              $$i = _vm._i($$a, $$v)
+                                            if ($$el.checked) {
+                                              $$i < 0 &&
+                                                _vm.$set(
+                                                  _vm.search,
+                                                  "filtrar_cpt",
+                                                  $$a.concat([$$v])
+                                                )
+                                            } else {
+                                              $$i > -1 &&
+                                                _vm.$set(
+                                                  _vm.search,
+                                                  "filtrar_cpt",
+                                                  $$a
+                                                    .slice(0, $$i)
+                                                    .concat($$a.slice($$i + 1))
+                                                )
+                                            }
+                                          } else {
                                             _vm.$set(
                                               _vm.search,
-                                              "fecha_cpt_inicio",
-                                              $$v
+                                              "filtrar_cpt",
+                                              $$c
                                             )
-                                          },
-                                          expression: "search.fecha_cpt_inicio"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
-                                    {
-                                      staticClass: "px-1 py-1 my-1",
-                                      attrs: { cols: "6" }
-                                    },
-                                    [
-                                      _c("v-text-field", {
-                                        directives: [
-                                          {
-                                            name: "mask",
-                                            rawName: "v-mask",
-                                            value: ["##/##/####", "##/##/####"],
-                                            expression:
-                                              "['##/##/####', '##/##/####']"
                                           }
-                                        ],
-                                        attrs: {
-                                          dense: "",
-                                          "hide-details": "",
-                                          "asp-format": "{0:dd-MM-yyyy}",
-                                          id: "cpt_fin",
-                                          disabled: !_vm.search.filtrar_cpt,
-                                          placeholder: "día/mes/año",
-                                          label: "Fecha Fin",
-                                          type: "datetime"
-                                        },
-                                        model: {
-                                          value: _vm.search.fecha_cpt_fin,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.search,
-                                              "fecha_cpt_fin",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "search.fecha_cpt_fin"
                                         }
-                                      })
-                                    ],
-                                    1
-                                  )
-                                ],
-                                1
-                              )
-                            ],
-                            1
-                          )
-                        ])
-                      ],
-                      1
-                    )
-                  ])
+                                      }
+                                    }),
+                                    _vm._v(
+                                      "\n                  Filtrar por fechas realizar CPT\n                "
+                                    )
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "v-row",
+                                  [
+                                    _c(
+                                      "v-col",
+                                      { staticClass: "px-1 py-1 my-1" },
+                                      [
+                                        _c("v-text-field", {
+                                          attrs: {
+                                            dense: "",
+                                            "hide-details": "",
+                                            disabled: !_vm.search.filtrar_cpt,
+                                            placeholder: "día/mes/año",
+                                            label: "Fecha Inicio",
+                                            type: "datetime"
+                                          },
+                                          model: {
+                                            value: _vm.search.fecha_cpt_inicio,
+                                            callback: function($$v) {
+                                              _vm.$set(
+                                                _vm.search,
+                                                "fecha_cpt_inicio",
+                                                $$v
+                                              )
+                                            },
+                                            expression:
+                                              "search.fecha_cpt_inicio"
+                                          }
+                                        })
+                                      ],
+                                      1
+                                    ),
+                                    _vm._v(" "),
+                                    _c(
+                                      "v-col",
+                                      { staticClass: "px-1 py-1 my-1" },
+                                      [
+                                        _c("v-text-field", {
+                                          attrs: {
+                                            dense: "",
+                                            "hide-details": "",
+                                            "asp-format": "{0:dd-MM-yyyy}",
+                                            disabled: !_vm.search.filtrar_cpt,
+                                            placeholder: "día/mes/año",
+                                            label: "Fecha Fin",
+                                            type: "datetime"
+                                          },
+                                          model: {
+                                            value: _vm.search.fecha_cpt_fin,
+                                            callback: function($$v) {
+                                              _vm.$set(
+                                                _vm.search,
+                                                "fecha_cpt_fin",
+                                                $$v
+                                              )
+                                            },
+                                            expression: "search.fecha_cpt_fin"
+                                          }
+                                        })
+                                      ],
+                                      1
+                                    ),
+                                    _vm._v(" "),
+                                    _c(
+                                      "v-col",
+                                      { staticClass: "text-right" },
+                                      [
+                                        _c("v-btn", { attrs: { small: "" } }, [
+                                          _vm._v(" LIMPIAR ")
+                                        ])
+                                      ],
+                                      1
+                                    )
+                                  ],
+                                  1
+                                )
+                              ],
+                              1
+                            )
+                          ])
+                        ],
+                        1
+                      )
+                    ]
+                  )
                 ],
                 1
               ),
               _vm._v(" "),
               _c(
                 "v-col",
-                { attrs: { cols: "4" } },
+                { staticClass: "px-1 pt-1 mt-1", attrs: { cols: "3" } },
                 [
                   _c(
                     "v-card",
                     {
-                      staticStyle: { height: "100%" },
+                      staticStyle: { height: "30vh" },
                       attrs: { elevation: "0" }
                     },
                     [
                       _c("fieldset", [
-                        _c("legend", [_vm._v("BOLETAS PENDIENTES")])
+                        _c("legend", [_vm._v("BOLETAS PENDIENTES")]),
+                        _vm._v(" "),
+                        _c(
+                          "div",
+                          { staticClass: "scroll" },
+                          [
+                            _c("v-simple-table", {
+                              attrs: { dense: "" },
+                              scopedSlots: _vm._u([
+                                {
+                                  key: "default",
+                                  fn: function() {
+                                    return [
+                                      _c("thead", [
+                                        _c("tr", [
+                                          _c("th", [_vm._v("Boleta")]),
+                                          _vm._v(" "),
+                                          _c("th", [_vm._v("Total")]),
+                                          _vm._v(" "),
+                                          _c("th", [_vm._v("Fecha")])
+                                        ])
+                                      ]),
+                                      _vm._v(" "),
+                                      _c(
+                                        "tbody",
+                                        _vm._l(_vm.comprobantes, function(
+                                          comprobante,
+                                          i_c
+                                        ) {
+                                          return _c(
+                                            "tr",
+                                            {
+                                              key: i_c,
+                                              class:
+                                                comprobante.IdComprobantePago ===
+                                                _vm.comprobanteSelected
+                                                  ? "blue--text"
+                                                  : "",
+                                              on: {
+                                                click: function($event) {
+                                                  return _vm.selectComprobante(
+                                                    comprobante
+                                                  )
+                                                }
+                                              }
+                                            },
+                                            [
+                                              _c("td", [
+                                                _vm._v(
+                                                  _vm._s(comprobante.Boleta)
+                                                )
+                                              ]),
+                                              _vm._v(" "),
+                                              _c("td", [
+                                                _vm._v(
+                                                  _vm._s(comprobante.Total)
+                                                )
+                                              ]),
+                                              _vm._v(" "),
+                                              _c("td", [
+                                                _vm._v(
+                                                  _vm._s(
+                                                    _vm.dateTimeFormat(
+                                                      comprobante.FechaCobranza
+                                                    )
+                                                  )
+                                                )
+                                              ])
+                                            ]
+                                          )
+                                        }),
+                                        0
+                                      )
+                                    ]
+                                  },
+                                  proxy: true
+                                }
+                              ])
+                            })
+                          ],
+                          1
+                        )
                       ])
                     ]
                   )
@@ -121486,14 +121761,215 @@ var render = function() {
               )
             ],
             1
-          ),
-          _vm._v(" "),
-          _c("v-row", [
-            _c("fieldset", { staticClass: "mx-4", attrs: { height: "35vh" } }, [
-              _c("legend", [_vm._v("LISTADO DE ORDENES")])
-            ])
-          ]),
-          _vm._v(" "),
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-card-text",
+        [
+          _c(
+            "v-row",
+            [
+              _c(
+                "v-col",
+                { staticClass: "px-1 pt-1 mt-1", attrs: { cols: "12" } },
+                [
+                  _c(
+                    "v-card",
+                    {
+                      staticStyle: { height: "30vh" },
+                      attrs: { elevation: "0" }
+                    },
+                    [
+                      _c(
+                        "fieldset",
+                        { staticClass: "mx-4", attrs: { height: "35vh" } },
+                        [
+                          _c("legend", [_vm._v("LISTADO DE ORDENES")]),
+                          _vm._v(" "),
+                          _c("v-simple-table", {
+                            attrs: { dense: "" },
+                            scopedSlots: _vm._u([
+                              {
+                                key: "default",
+                                fn: function() {
+                                  return [
+                                    _c("thead", [
+                                      _c("tr", [
+                                        _c("th", [_vm._v("N° Movimiento")]),
+                                        _vm._v(" "),
+                                        _c("th", [_vm._v("N° Cuenta")]),
+                                        _vm._v(" "),
+                                        _c("th", [_vm._v("N° H.C.")]),
+                                        _vm._v(" "),
+                                        _c("th", [_vm._v("Paciente")]),
+                                        _vm._v(" "),
+                                        _c("th", [_vm._v("Estado Orden")]),
+                                        _vm._v(" "),
+                                        _c("th", [_vm._v("F.Registro")]),
+                                        _vm._v(" "),
+                                        _c("th", [_vm._v("Ordena Prueba")]),
+                                        _vm._v(" "),
+                                        _c("th", [
+                                          _vm._v("FechaHoraRealizaCPT")
+                                        ]),
+                                        _vm._v(" "),
+                                        _c("th", [_vm._v("FechaNacimiento")]),
+                                        _vm._v(" "),
+                                        _c("th", [_vm._v("IdTipoSexo")])
+                                      ])
+                                    ]),
+                                    _vm._v(" "),
+                                    _c(
+                                      "tbody",
+                                      _vm._l(_vm.factOrdenesServicios, function(
+                                        factOrden,
+                                        i
+                                      ) {
+                                        return _c(
+                                          "tr",
+                                          {
+                                            key: i,
+                                            class:
+                                              factOrden.IdMovimiento ===
+                                              _vm.movimientoSelected
+                                                ? "blue--text"
+                                                : "",
+                                            on: {
+                                              click: function($event) {
+                                                return _vm.selectMovimiento(
+                                                  factOrden
+                                                )
+                                              }
+                                            }
+                                          },
+                                          [
+                                            _c("td", [
+                                              _vm._v(
+                                                _vm._s(factOrden.IdMovimiento)
+                                              )
+                                            ]),
+                                            _vm._v(" "),
+                                            _c("td", [
+                                              _vm._v(
+                                                _vm._s(
+                                                  factOrden.IdCuentaAtencion
+                                                )
+                                              )
+                                            ]),
+                                            _vm._v(" "),
+                                            _c("td", [
+                                              _vm._v(
+                                                _vm._s(
+                                                  factOrden.nroHistoriaClinica
+                                                )
+                                              )
+                                            ]),
+                                            _vm._v(" "),
+                                            _c("td", [
+                                              _vm._v(_vm._s(factOrden.Paciente))
+                                            ]),
+                                            _vm._v(" "),
+                                            _c(
+                                              "td",
+                                              [
+                                                _c("v-chip", {
+                                                  staticClass: "ma-2 py-0 my-0",
+                                                  attrs: {
+                                                    color:
+                                                      factOrden.EstadoOrden ==
+                                                      "Anulado"
+                                                        ? "error"
+                                                        : "",
+                                                    label: "",
+                                                    "x-small": "",
+                                                    dark: "",
+                                                    "text-color": "white"
+                                                  },
+                                                  domProps: {
+                                                    textContent: _vm._s(
+                                                      factOrden.EstadoOrden
+                                                    )
+                                                  }
+                                                })
+                                              ],
+                                              1
+                                            ),
+                                            _vm._v(" "),
+                                            _c("td", [
+                                              _vm._v(
+                                                _vm._s(
+                                                  _vm.dateTimeFormat(
+                                                    factOrden.FechaCreacion
+                                                  )
+                                                )
+                                              )
+                                            ]),
+                                            _vm._v(" "),
+                                            _c("td", [
+                                              _vm._v(
+                                                _vm._s(factOrden.ordenaPrueba)
+                                              )
+                                            ]),
+                                            _vm._v(" "),
+                                            _c("td", [
+                                              _vm._v(
+                                                "\n                      " +
+                                                  _vm._s(
+                                                    _vm.dateTimeFormat(
+                                                      factOrden.FechaHoraRealizaCpt
+                                                    )
+                                                  ) +
+                                                  "\n                    "
+                                              )
+                                            ]),
+                                            _vm._v(" "),
+                                            _c("td", [
+                                              _vm._v(
+                                                _vm._s(
+                                                  _vm.dateTimeFormat(
+                                                    factOrden.FechaNacimiento
+                                                  )
+                                                )
+                                              )
+                                            ]),
+                                            _vm._v(" "),
+                                            _c("td", [
+                                              _vm._v(
+                                                _vm._s(factOrden.idTipoSexo)
+                                              )
+                                            ])
+                                          ]
+                                        )
+                                      }),
+                                      0
+                                    )
+                                  ]
+                                },
+                                proxy: true
+                              }
+                            ])
+                          })
+                        ],
+                        1
+                      )
+                    ]
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-card-text",
+        [
           _c("v-row", [
             _c("fieldset", { staticClass: "mx-4", attrs: { height: "35vh" } }, [
               _c("legend", [_vm._v("DETALLE DE LA ORDEN")])
@@ -126540,7 +127016,7 @@ var render = function() {
                                       ),
                                       [
                                         _vm._v(
-                                          "\n              Acciones disponibles\n              "
+                                          "\n              Acciones\n              "
                                         ),
                                         _c(
                                           "v-icon",
@@ -203145,9 +203621,9 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _Index_vue_vue_type_template_id_5258e445___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Index.vue?vue&type=template&id=5258e445& */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=template&id=5258e445&");
+/* harmony import */ var _Index_vue_vue_type_template_id_5258e445_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Index.vue?vue&type=template&id=5258e445&scoped=true& */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=template&id=5258e445&scoped=true&");
 /* harmony import */ var _Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Index.vue?vue&type=script&lang=js& */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _Index_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Index.vue?vue&type=style&index=0&lang=css& */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&lang=css&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Index_vue_vue_type_style_index_0_id_5258e445_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Index.vue?vue&type=style&index=0&id=5258e445&scoped=true&lang=css& */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&id=5258e445&scoped=true&lang=css&");
 /* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -203159,11 +203635,11 @@ __webpack_require__.r(__webpack_exports__);
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _Index_vue_vue_type_template_id_5258e445___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _Index_vue_vue_type_template_id_5258e445___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _Index_vue_vue_type_template_id_5258e445_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Index_vue_vue_type_template_id_5258e445_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  null,
+  "5258e445",
   null
   
 )
@@ -203189,35 +203665,35 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&lang=css&":
-/*!************************************************************************************************************!*\
-  !*** ./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&lang=css& ***!
-  \************************************************************************************************************/
+/***/ "./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&id=5258e445&scoped=true&lang=css&":
+/*!************************************************************************************************************************************!*\
+  !*** ./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&id=5258e445&scoped=true&lang=css& ***!
+  \************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/style-loader!../../../../../../node_modules/css-loader??ref--6-1!../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=style&index=0&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_style_index_0_id_5258e445_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/style-loader!../../../../../../node_modules/css-loader??ref--6-1!../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=style&index=0&id=5258e445&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=style&index=0&id=5258e445&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_style_index_0_id_5258e445_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_style_index_0_id_5258e445_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_style_index_0_id_5258e445_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_style_index_0_id_5258e445_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
 
 
 /***/ }),
 
-/***/ "./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=template&id=5258e445&":
-/*!**********************************************************************************************************!*\
-  !*** ./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=template&id=5258e445& ***!
-  \**********************************************************************************************************/
+/***/ "./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=template&id=5258e445&scoped=true&":
+/*!**********************************************************************************************************************!*\
+  !*** ./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=template&id=5258e445&scoped=true& ***!
+  \**********************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_5258e445___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=template&id=5258e445& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=template&id=5258e445&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_5258e445___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_5258e445_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=template&id=5258e445&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/Index.vue?vue&type=template&id=5258e445&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_5258e445_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_5258e445___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_5258e445_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

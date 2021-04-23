@@ -32,6 +32,40 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     showModal: {
@@ -50,7 +84,24 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   data: function data() {
-    return {};
+    return {
+      search: {
+        nro_his_cli: "",
+        nro_movim: "",
+        nro_cuenta: "",
+        paciente: ""
+      },
+      orden: {
+        IdMovimiento: null,
+        IdOrden: null,
+        IdPaciente: null,
+        FechaCreacion: null,
+        IdCuentaAtencion: null,
+        nroHistoriaClinica: null,
+        ApellidoPaterno: null,
+        ApellidoMaterno: null
+      }
+    };
   },
   watch: {
     modalState: function modalState(val) {}
@@ -129,7 +180,106 @@ var render = function() {
               _vm._v(" "),
               _c("v-card-text", [
                 _c("fieldset", [
-                  _c("legend", [_vm._v("Datos de cabecera\n\n          ")])
+                  _c(
+                    "legend",
+                    [
+                      _vm._v("\n            Datos de cabecera\n            "),
+                      _c(
+                        "v-row",
+                        [
+                          _c(
+                            "v-col",
+                            { staticClass: "px-1 pt-1 mt-1" },
+                            [
+                              _c("v-text-field", {
+                                attrs: {
+                                  dense: "",
+                                  "hide-details": "",
+                                  label: "N° H.C."
+                                },
+                                model: {
+                                  value: _vm.search.nro_his_cli,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.search, "nro_his_cli", $$v)
+                                  },
+                                  expression: "search.nro_his_cli"
+                                }
+                              })
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "v-col",
+                            { staticClass: "px-1 pt-1 mt-1" },
+                            [
+                              _c("v-text-field", {
+                                attrs: {
+                                  dense: "",
+                                  "hide-details": "",
+                                  label: "N° Movim."
+                                },
+                                model: {
+                                  value: _vm.search.nro_movim,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.search, "nro_movim", $$v)
+                                  },
+                                  expression: "search.nro_movim"
+                                }
+                              })
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "v-col",
+                            { staticClass: "px-1 pt-1 mt-1" },
+                            [
+                              _c("v-text-field", {
+                                attrs: {
+                                  dense: "",
+                                  "hide-details": "",
+                                  label: "N° Cuenta"
+                                },
+                                model: {
+                                  value: _vm.search.nro_cuenta,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.search, "nro_cuenta", $$v)
+                                  },
+                                  expression: "search.nro_cuenta"
+                                }
+                              })
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "v-col",
+                            { staticClass: "px-1 pt-1 mt-1" },
+                            [
+                              _c("v-text-field", {
+                                attrs: {
+                                  dense: "",
+                                  "hide-details": "",
+                                  label: "Paciente"
+                                },
+                                model: {
+                                  value: _vm.search.paciente,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.search, "paciente", $$v)
+                                  },
+                                  expression: "search.paciente"
+                                }
+                              })
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
                 ])
               ]),
               _vm._v(" "),
