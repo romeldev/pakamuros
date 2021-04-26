@@ -5952,6 +5952,188 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -6240,13 +6422,20 @@ __webpack_require__.r(__webpack_exports__);
       },
       entries: [],
       comprobantes: [],
-      movimientoSelected: null,
-      comprobanteSelected: null
+      detalleFacOrden: [],
+      ordenSelected: {},
+      boletaSelected: {},
+      detFactOrdenSelected: {}
     };
   },
   watch: {
     "filter.filtrar_cpt": {
       handler: function handler(val, oldVal) {}
+    },
+    ordenSelected: function ordenSelected(val) {
+      if (val) {
+        this.searchDetalleFactOrden();
+      }
     }
   },
   computed: {
@@ -6345,11 +6534,63 @@ __webpack_require__.r(__webpack_exports__);
         _this3.loading = false;
       });
     },
-    selectMovimiento: function selectMovimiento(element) {
-      this.movimientoSelected = element.IdMovimiento;
+    searchDetalleFactOrden: function searchDetalleFactOrden() {
+      var _this4 = this;
+
+      axios.post("/api/laboratorio/anato-patologica/buscar-detalle-orden", {
+        param: {
+          id_orden: this.ordenSelected.IdOrden,
+          id_movimiento: this.ordenSelected.IdMovimiento
+        }
+      }).then(function (_ref3) {
+        var data = _ref3.data;
+        _this4.detalleFacOrden = data.resultado;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {// console.log(error.request);
+        } else {// console.log("Error", error.message);
+          } // console.log(error.config);
+
+      })["finally"](function () {
+        _this4.loading = false;
+      });
     },
-    selectComprobante: function selectComprobante(element) {
-      this.comprobanteSelected = element.IdComprobantePago;
+    searchBuscaResultadoOrden: function searchBuscaResultadoOrden(element) {
+      var _this5 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                axios.post("/api/laboratorio/anato-patologica/buscar-resultado-orden", {
+                  param: {
+                    id_orden: _this5.ordenSelected.IdOrden,
+                    id_analisis: element.Codigo
+                  }
+                }).then(function (_ref4) {
+                  var data = _ref4.data;
+                  console.log(data); //this.detalleFacOrden = data.resultado;
+                })["catch"](function (error) {
+                  if (error.response) {
+                    if (error.response.status === 401) {}
+                  } else if (error.request) {// console.log(error.request);
+                  } else {// console.log("Error", error.message);
+                    } // console.log(error.config);
+
+                })["finally"](function () {});
+
+              case 1:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    selectOrdenFact: function selectOrdenFact(element) {
+      this.ordenSelected;
     },
     dateTimeFormat: function dateTimeFormat(dateTime) {
       return Moment(dateTime).format("YYYY-MM-DD hh:mm a");
@@ -41825,7 +42066,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\nfieldset[data-v-5258e445] {\n  display: block;\n  -webkit-margin-start: 2px !important;\n          margin-inline-start: 2px !important;\n  -webkit-margin-end: 2px !important;\n          margin-inline-end: 2px !important;\n  -webkit-padding-before: 0.35em !important;\n          padding-block-start: 0.35em !important;\n  -webkit-padding-start: 0.75em !important;\n          padding-inline-start: 0.75em !important;\n  -webkit-padding-end: 0.75em !important;\n          padding-inline-end: 0.75em !important;\n  -webkit-padding-after: 0.625em !important;\n          padding-block-end: 0.625em !important;\n  min-inline-size: -webkit-min-content !important;\n  min-inline-size: -moz-min-content !important;\n  min-inline-size: min-content !important;\n  border-width: 1px !important;\n  border-style: groove !important;\n  border-color: threedface !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n  width: 100%;\n  height: 100%;\n}\nlegend[data-v-5258e445] {\n  font-size: 14px;\n  display: block !important;\n  -webkit-padding-start: 2px !important;\n          padding-inline-start: 2px !important;\n  -webkit-padding-end: 2px !important;\n          padding-inline-end: 2px !important;\n  border-width: initial !important;\n  border-style: none !important;\n  border-color: initial !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n}\ntr > td[data-v-5258e445] {\n  font-size: 11px !important;\n}\ntr > th[data-v-5258e445] {\n  font-size: 11px !important;\n}\ndiv.scroll[data-v-5258e445] {\n  margin: 4px, 4px;\n  padding: 4px;\n  height: 25vh;\n  overflow-x: hidden;\n  overflow-y: auto;\n  text-align: justify;\n}\n", ""]);
+exports.push([module.i, "\nfieldset[data-v-5258e445] {\n  display: block;\n  -webkit-margin-start: 2px !important;\n          margin-inline-start: 2px !important;\n  -webkit-margin-end: 2px !important;\n          margin-inline-end: 2px !important;\n  -webkit-padding-before: 0.35em !important;\n          padding-block-start: 0.35em !important;\n  -webkit-padding-start: 0.75em !important;\n          padding-inline-start: 0.75em !important;\n  -webkit-padding-end: 0.75em !important;\n          padding-inline-end: 0.75em !important;\n  -webkit-padding-after: 0.625em !important;\n          padding-block-end: 0.625em !important;\n  min-inline-size: -webkit-min-content !important;\n  min-inline-size: -moz-min-content !important;\n  min-inline-size: min-content !important;\n  border-width: 1px !important;\n  border-style: groove !important;\n  border-color: threedface !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n  width: 100%;\n  height: 100%;\n}\nlegend[data-v-5258e445] {\n  font-size: 14px;\n  display: block !important;\n  -webkit-padding-start: 2px !important;\n          padding-inline-start: 2px !important;\n  -webkit-padding-end: 2px !important;\n          padding-inline-end: 2px !important;\n  border-width: initial !important;\n  border-style: none !important;\n  border-color: initial !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n}\ntr > td[data-v-5258e445] {\n  font-size: 11px !important;\n}\ntr > th[data-v-5258e445] {\n  font-size: 11px !important;\n}\ndiv.scroll[data-v-5258e445] {\n  margin: 4px, 4px;\n  padding: 4px;\n  height: 20vh;\n  overflow-x: hidden;\n  overflow-y: auto;\n  text-align: justify;\n}\n.input-x-small[data-v-5258e445] {\n  height: 1.5rem !important;\n}\n.table th[data-v-5258e445],\n.table td[data-v-5258e445] {\n  padding: 0rem;\n}\n", ""]);
 
 // exports
 
@@ -121197,6 +121438,7 @@ var render = function() {
     [
       _c(
         "v-card-title",
+        { staticClass: "py-2" },
         [
           _c(
             "v-btn",
@@ -121261,400 +121503,622 @@ var render = function() {
       _vm._v(" "),
       _c(
         "v-card-text",
-        { staticStyle: { height: "31vh", "background-color": "blue" } },
+        { staticClass: "py-1" },
         [
           _c(
             "v-row",
             [
               _c(
                 "v-col",
-                { staticClass: "px-1 pt-1 mt-1", attrs: { cols: "4" } },
+                { staticClass: "pb-0 pt-1", attrs: { cols: "7" } },
                 [
-                  _c(
-                    "v-card",
-                    {
-                      staticStyle: { height: "30vh" },
-                      attrs: { elevation: "0" }
-                    },
-                    [
-                      _c(
-                        "fieldset",
-                        [
-                          _c("legend", [_vm._v("BÚSQUEDA")]),
-                          _vm._v(" "),
+                  _c("v-card", { attrs: { elevation: "0" } }, [
+                    _c(
+                      "fieldset",
+                      [
+                        _c("legend", [_vm._v("BÚSQUEDA")]),
+                        _vm._v(" "),
+                        _c(
+                          "v-row",
+                          [
+                            _c(
+                              "v-col",
+                              { staticClass: "pb-0 pt-1 pl-1 pr-1" },
+                              [
+                                _c("div", { staticClass: "input-group" }, [
+                                  _c(
+                                    "span",
+                                    {
+                                      staticClass:
+                                        "input-group-text input-x-small",
+                                      attrs: { id: "input-date" }
+                                    },
+                                    [_vm._v("N° H.C.:\n                  ")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c("input", {
+                                    directives: [
+                                      {
+                                        name: "model",
+                                        rawName: "v-model",
+                                        value: _vm.filter.nro_his_cli,
+                                        expression: "filter.nro_his_cli"
+                                      }
+                                    ],
+                                    staticClass: "form-control input-x-small",
+                                    attrs: {
+                                      type: "number",
+                                      placeholder: "N° H.C."
+                                    },
+                                    domProps: { value: _vm.filter.nro_his_cli },
+                                    on: {
+                                      input: function($event) {
+                                        if ($event.target.composing) {
+                                          return
+                                        }
+                                        _vm.$set(
+                                          _vm.filter,
+                                          "nro_his_cli",
+                                          $event.target.value
+                                        )
+                                      }
+                                    }
+                                  })
+                                ])
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "v-col",
+                              { staticClass: "pb-0 pt-1 pl-0 pr-1" },
+                              [
+                                _c("div", { staticClass: "input-group" }, [
+                                  _c(
+                                    "span",
+                                    {
+                                      staticClass:
+                                        "input-group-text input-x-small",
+                                      attrs: { id: "input-date" }
+                                    },
+                                    [_vm._v("N° Mov.:\n                  ")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c("input", {
+                                    directives: [
+                                      {
+                                        name: "model",
+                                        rawName: "v-model",
+                                        value: _vm.filter.nro_movim,
+                                        expression: "filter.nro_movim"
+                                      }
+                                    ],
+                                    staticClass: "form-control input-x-small",
+                                    attrs: {
+                                      type: "number",
+                                      placeholder: "Movimiento"
+                                    },
+                                    domProps: { value: _vm.filter.nro_movim },
+                                    on: {
+                                      input: function($event) {
+                                        if ($event.target.composing) {
+                                          return
+                                        }
+                                        _vm.$set(
+                                          _vm.filter,
+                                          "nro_movim",
+                                          $event.target.value
+                                        )
+                                      }
+                                    }
+                                  })
+                                ])
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "v-col",
+                              { staticClass: "pb-0 pt-1 pl-0 pr-1" },
+                              [
+                                _c("div", { staticClass: "input-group" }, [
+                                  _c(
+                                    "span",
+                                    {
+                                      staticClass:
+                                        "input-group-text input-x-small",
+                                      attrs: { id: "input-date" }
+                                    },
+                                    [_vm._v("N° Cuenta:\n                  ")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c("input", {
+                                    directives: [
+                                      {
+                                        name: "model",
+                                        rawName: "v-model",
+                                        value: _vm.filter.nro_cuenta,
+                                        expression: "filter.nro_cuenta"
+                                      }
+                                    ],
+                                    staticClass: "form-control input-x-small",
+                                    attrs: {
+                                      type: "number",
+                                      placeholder: "Cuenta"
+                                    },
+                                    domProps: { value: _vm.filter.nro_cuenta },
+                                    on: {
+                                      input: function($event) {
+                                        if ($event.target.composing) {
+                                          return
+                                        }
+                                        _vm.$set(
+                                          _vm.filter,
+                                          "nro_cuenta",
+                                          $event.target.value
+                                        )
+                                      }
+                                    }
+                                  })
+                                ])
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "v-col",
+                              { staticClass: "pb-0 pt-1 pl-0 pr-1" },
+                              [
+                                _c("div", { staticClass: "input-group" }, [
+                                  _c(
+                                    "span",
+                                    {
+                                      staticClass:
+                                        "input-group-text input-x-small",
+                                      attrs: { id: "input-date" }
+                                    },
+                                    [_vm._v("Paciente:\n                  ")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c("input", {
+                                    directives: [
+                                      {
+                                        name: "model",
+                                        rawName: "v-model",
+                                        value: _vm.filter.paciente,
+                                        expression: "filter.paciente"
+                                      }
+                                    ],
+                                    staticClass: "form-control input-x-small",
+                                    attrs: {
+                                      type: "text",
+                                      placeholder: "Paciente"
+                                    },
+                                    domProps: { value: _vm.filter.paciente },
+                                    on: {
+                                      input: function($event) {
+                                        if ($event.target.composing) {
+                                          return
+                                        }
+                                        _vm.$set(
+                                          _vm.filter,
+                                          "paciente",
+                                          $event.target.value
+                                        )
+                                      }
+                                    }
+                                  })
+                                ])
+                              ]
+                            )
+                          ],
+                          1
+                        ),
+                        _vm._v(" "),
+                        _c("v-row", [
                           _c(
-                            "v-row",
+                            "fieldset",
                             [
                               _c(
-                                "v-col",
-                                { staticClass: "px-1 pt-1 mt-1" },
+                                "legend",
+                                {
+                                  staticStyle: {
+                                    "font-size": "11px !important"
+                                  }
+                                },
                                 [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      dense: "",
-                                      "hide-details": "",
-                                      label: "N° H.C."
-                                    },
-                                    model: {
-                                      value: _vm.filter.nro_his_cli,
-                                      callback: function($$v) {
-                                        _vm.$set(_vm.filter, "nro_his_cli", $$v)
-                                      },
-                                      expression: "filter.nro_his_cli"
-                                    }
-                                  })
-                                ],
-                                1
+                                  _vm._v(
+                                    "\n                  Fechas de movimiento\n                "
+                                  )
+                                ]
                               ),
                               _vm._v(" "),
                               _c(
-                                "v-col",
-                                { staticClass: "px-1 pt-1 mt-1" },
+                                "v-row",
                                 [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      dense: "",
-                                      "hide-details": "",
-                                      label: "N° Movim."
-                                    },
-                                    model: {
-                                      value: _vm.filter.nro_movim,
-                                      callback: function($$v) {
-                                        _vm.$set(_vm.filter, "nro_movim", $$v)
-                                      },
-                                      expression: "filter.nro_movim"
-                                    }
-                                  })
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-col",
-                                { staticClass: "px-1 pt-1 mt-1" },
-                                [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      dense: "",
-                                      "hide-details": "",
-                                      label: "N° Cuenta"
-                                    },
-                                    model: {
-                                      value: _vm.filter.nro_cuenta,
-                                      callback: function($$v) {
-                                        _vm.$set(_vm.filter, "nro_cuenta", $$v)
-                                      },
-                                      expression: "filter.nro_cuenta"
-                                    }
-                                  })
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-col",
-                                { staticClass: "px-1 pt-1 mt-1" },
-                                [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      dense: "",
-                                      "hide-details": "",
-                                      label: "Paciente"
-                                    },
-                                    model: {
-                                      value: _vm.filter.paciente,
-                                      callback: function($$v) {
-                                        _vm.$set(_vm.filter, "paciente", $$v)
-                                      },
-                                      expression: "filter.paciente"
-                                    }
-                                  })
+                                  _c(
+                                    "v-col",
+                                    { staticClass: "pb-0 pt-1 pl-1 pr-1" },
+                                    [
+                                      _c(
+                                        "div",
+                                        { staticClass: "input-group" },
+                                        [
+                                          _c(
+                                            "span",
+                                            {
+                                              staticClass:
+                                                "input-group-text input-x-small",
+                                              attrs: { id: "input-date" }
+                                            },
+                                            [
+                                              _vm._v(
+                                                "Fecha Inicio:\n                      "
+                                              )
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          _c("input", {
+                                            directives: [
+                                              {
+                                                name: "model",
+                                                rawName: "v-model",
+                                                value:
+                                                  _vm.search.fecha_movim_inicio,
+                                                expression:
+                                                  "search.fecha_movim_inicio"
+                                              }
+                                            ],
+                                            staticClass:
+                                              "form-control input-x-small",
+                                            attrs: {
+                                              type: "datetime",
+                                              disabled: _vm.search.filtrar_cpt,
+                                              placeholder:
+                                                "día/mes/año hora:min"
+                                            },
+                                            domProps: {
+                                              value:
+                                                _vm.search.fecha_movim_inicio
+                                            },
+                                            on: {
+                                              input: function($event) {
+                                                if ($event.target.composing) {
+                                                  return
+                                                }
+                                                _vm.$set(
+                                                  _vm.search,
+                                                  "fecha_movim_inicio",
+                                                  $event.target.value
+                                                )
+                                              }
+                                            }
+                                          })
+                                        ]
+                                      )
+                                    ]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { staticClass: "pb-0 pt-1 pl-0 pr-1" },
+                                    [
+                                      _c(
+                                        "div",
+                                        { staticClass: "input-group" },
+                                        [
+                                          _c(
+                                            "span",
+                                            {
+                                              staticClass:
+                                                "input-group-text input-x-small",
+                                              attrs: { id: "input-date" }
+                                            },
+                                            [
+                                              _vm._v(
+                                                "Fecha Fin:\n                      "
+                                              )
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          _c("input", {
+                                            directives: [
+                                              {
+                                                name: "model",
+                                                rawName: "v-model",
+                                                value:
+                                                  _vm.search.fecha_movim_fin,
+                                                expression:
+                                                  "search.fecha_movim_fin"
+                                              }
+                                            ],
+                                            staticClass:
+                                              "form-control input-x-small",
+                                            attrs: {
+                                              type: "datetime",
+                                              disabled: _vm.search.filtrar_cpt,
+                                              placeholder:
+                                                "día/mes/año hora:min"
+                                            },
+                                            domProps: {
+                                              value: _vm.search.fecha_movim_fin
+                                            },
+                                            on: {
+                                              input: function($event) {
+                                                if ($event.target.composing) {
+                                                  return
+                                                }
+                                                _vm.$set(
+                                                  _vm.search,
+                                                  "fecha_movim_fin",
+                                                  $event.target.value
+                                                )
+                                              }
+                                            }
+                                          })
+                                        ]
+                                      )
+                                    ]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { staticClass: "text-right pb-0 pt-1" },
+                                    [
+                                      _c(
+                                        "v-btn",
+                                        {
+                                          attrs: {
+                                            small: "",
+                                            color: "primary"
+                                          },
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.searchFactOrdenServicio()
+                                            }
+                                          }
+                                        },
+                                        [
+                                          _vm._v(
+                                            "\n                      BUSCAR\n                    "
+                                          )
+                                        ]
+                                      )
+                                    ],
+                                    1
+                                  )
                                 ],
                                 1
                               )
                             ],
                             1
-                          ),
-                          _vm._v(" "),
-                          _c("v-row", [
-                            _c(
-                              "fieldset",
-                              [
-                                _c(
-                                  "legend",
-                                  {
-                                    staticStyle: {
-                                      "font-size": "11px !important"
-                                    }
-                                  },
-                                  [
-                                    _vm._v(
-                                      "\n                  Fechas de movimiento\n                "
-                                    )
-                                  ]
-                                ),
-                                _vm._v(" "),
-                                _c(
-                                  "v-row",
-                                  [
-                                    _c(
-                                      "v-col",
-                                      { staticClass: "px-1 py-1 my-1" },
-                                      [
-                                        _c("v-text-field", {
-                                          attrs: {
-                                            dense: "",
-                                            "hide-details": "",
-                                            disabled: _vm.search.filtrar_cpt,
-                                            type: "datetime",
-                                            placeholder: "día/mes/año hora:min",
-                                            label: "Fecha Inicio"
-                                          },
-                                          model: {
-                                            value:
-                                              _vm.search.fecha_movim_inicio,
-                                            callback: function($$v) {
+                          )
+                        ]),
+                        _vm._v(" "),
+                        _c("v-row", [
+                          _c(
+                            "fieldset",
+                            { staticClass: "mb-1" },
+                            [
+                              _c(
+                                "legend",
+                                {
+                                  staticStyle: {
+                                    "font-size": "11px !important"
+                                  }
+                                },
+                                [
+                                  _c("input", {
+                                    directives: [
+                                      {
+                                        name: "model",
+                                        rawName: "v-model",
+                                        value: _vm.search.filtrar_cpt,
+                                        expression: "search.filtrar_cpt"
+                                      }
+                                    ],
+                                    staticClass: "blue--color",
+                                    attrs: {
+                                      type: "checkbox",
+                                      id: "cbox_cpt",
+                                      value: "first_checkbox"
+                                    },
+                                    domProps: {
+                                      checked: Array.isArray(
+                                        _vm.search.filtrar_cpt
+                                      )
+                                        ? _vm._i(
+                                            _vm.search.filtrar_cpt,
+                                            "first_checkbox"
+                                          ) > -1
+                                        : _vm.search.filtrar_cpt
+                                    },
+                                    on: {
+                                      change: function($event) {
+                                        var $$a = _vm.search.filtrar_cpt,
+                                          $$el = $event.target,
+                                          $$c = $$el.checked ? true : false
+                                        if (Array.isArray($$a)) {
+                                          var $$v = "first_checkbox",
+                                            $$i = _vm._i($$a, $$v)
+                                          if ($$el.checked) {
+                                            $$i < 0 &&
                                               _vm.$set(
                                                 _vm.search,
-                                                "fecha_movim_inicio",
-                                                $$v
+                                                "filtrar_cpt",
+                                                $$a.concat([$$v])
                                               )
-                                            },
-                                            expression:
-                                              "search.fecha_movim_inicio"
-                                          }
-                                        })
-                                      ],
-                                      1
-                                    ),
-                                    _vm._v(" "),
-                                    _c(
-                                      "v-col",
-                                      { staticClass: "px-1 py-1 my-1" },
-                                      [
-                                        _c("v-text-field", {
-                                          attrs: {
-                                            dense: "",
-                                            "hide-details": "",
-                                            type: "datetime",
-                                            disabled: _vm.search.filtrar_cpt,
-                                            placeholder: "día/mes/año hora:min",
-                                            label: "Fecha Fin"
-                                          },
-                                          model: {
-                                            value: _vm.search.fecha_movim_fin,
-                                            callback: function($$v) {
-                                              _vm.$set(
-                                                _vm.search,
-                                                "fecha_movim_fin",
-                                                $$v
-                                              )
-                                            },
-                                            expression: "search.fecha_movim_fin"
-                                          }
-                                        })
-                                      ],
-                                      1
-                                    ),
-                                    _vm._v(" "),
-                                    _c(
-                                      "v-col",
-                                      { staticClass: "text-right" },
-                                      [
-                                        _c(
-                                          "v-btn",
-                                          {
-                                            attrs: {
-                                              small: "",
-                                              color: "primary"
-                                            },
-                                            on: {
-                                              click: function($event) {
-                                                return _vm.searchFactOrdenServicio()
-                                              }
-                                            }
-                                          },
-                                          [
-                                            _vm._v(
-                                              "\n                      BUSCAR\n                    "
-                                            )
-                                          ]
-                                        )
-                                      ],
-                                      1
-                                    )
-                                  ],
-                                  1
-                                )
-                              ],
-                              1
-                            )
-                          ]),
-                          _vm._v(" "),
-                          _c("v-row", [
-                            _c(
-                              "fieldset",
-                              { staticClass: "mb-1" },
-                              [
-                                _c(
-                                  "legend",
-                                  {
-                                    staticStyle: {
-                                      "font-size": "11px !important"
-                                    }
-                                  },
-                                  [
-                                    _c("input", {
-                                      directives: [
-                                        {
-                                          name: "model",
-                                          rawName: "v-model",
-                                          value: _vm.search.filtrar_cpt,
-                                          expression: "search.filtrar_cpt"
-                                        }
-                                      ],
-                                      staticClass: "blue--color",
-                                      attrs: {
-                                        type: "checkbox",
-                                        id: "cbox_cpt",
-                                        value: "first_checkbox"
-                                      },
-                                      domProps: {
-                                        checked: Array.isArray(
-                                          _vm.search.filtrar_cpt
-                                        )
-                                          ? _vm._i(
-                                              _vm.search.filtrar_cpt,
-                                              "first_checkbox"
-                                            ) > -1
-                                          : _vm.search.filtrar_cpt
-                                      },
-                                      on: {
-                                        change: function($event) {
-                                          var $$a = _vm.search.filtrar_cpt,
-                                            $$el = $event.target,
-                                            $$c = $$el.checked ? true : false
-                                          if (Array.isArray($$a)) {
-                                            var $$v = "first_checkbox",
-                                              $$i = _vm._i($$a, $$v)
-                                            if ($$el.checked) {
-                                              $$i < 0 &&
-                                                _vm.$set(
-                                                  _vm.search,
-                                                  "filtrar_cpt",
-                                                  $$a.concat([$$v])
-                                                )
-                                            } else {
-                                              $$i > -1 &&
-                                                _vm.$set(
-                                                  _vm.search,
-                                                  "filtrar_cpt",
-                                                  $$a
-                                                    .slice(0, $$i)
-                                                    .concat($$a.slice($$i + 1))
-                                                )
-                                            }
                                           } else {
-                                            _vm.$set(
-                                              _vm.search,
-                                              "filtrar_cpt",
-                                              $$c
-                                            )
+                                            $$i > -1 &&
+                                              _vm.$set(
+                                                _vm.search,
+                                                "filtrar_cpt",
+                                                $$a
+                                                  .slice(0, $$i)
+                                                  .concat($$a.slice($$i + 1))
+                                              )
                                           }
+                                        } else {
+                                          _vm.$set(
+                                            _vm.search,
+                                            "filtrar_cpt",
+                                            $$c
+                                          )
                                         }
                                       }
-                                    }),
-                                    _vm._v(
-                                      "\n                  Filtrar por fechas realizar CPT\n                "
-                                    )
-                                  ]
-                                ),
-                                _vm._v(" "),
-                                _c(
-                                  "v-row",
-                                  [
-                                    _c(
-                                      "v-col",
-                                      { staticClass: "px-1 py-1 my-1" },
-                                      [
-                                        _c("v-text-field", {
-                                          attrs: {
-                                            dense: "",
-                                            "hide-details": "",
-                                            disabled: !_vm.search.filtrar_cpt,
-                                            placeholder: "día/mes/año",
-                                            label: "Fecha Inicio",
-                                            type: "datetime"
-                                          },
-                                          model: {
-                                            value: _vm.search.fecha_cpt_inicio,
-                                            callback: function($$v) {
-                                              _vm.$set(
-                                                _vm.search,
-                                                "fecha_cpt_inicio",
-                                                $$v
-                                              )
+                                    }
+                                  }),
+                                  _vm._v(
+                                    "\n                  Filtrar por fechas realizar CPT\n                "
+                                  )
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-row",
+                                [
+                                  _c(
+                                    "v-col",
+                                    { staticClass: "pb-0 pt-1 pl-1 pr-1" },
+                                    [
+                                      _c(
+                                        "div",
+                                        { staticClass: "input-group" },
+                                        [
+                                          _c(
+                                            "span",
+                                            {
+                                              staticClass:
+                                                "input-group-text input-x-small",
+                                              attrs: { id: "input-date" }
                                             },
-                                            expression:
-                                              "search.fecha_cpt_inicio"
-                                          }
-                                        })
-                                      ],
-                                      1
-                                    ),
-                                    _vm._v(" "),
-                                    _c(
-                                      "v-col",
-                                      { staticClass: "px-1 py-1 my-1" },
-                                      [
-                                        _c("v-text-field", {
-                                          attrs: {
-                                            dense: "",
-                                            "hide-details": "",
-                                            "asp-format": "{0:dd-MM-yyyy}",
-                                            disabled: !_vm.search.filtrar_cpt,
-                                            placeholder: "día/mes/año",
-                                            label: "Fecha Fin",
-                                            type: "datetime"
-                                          },
-                                          model: {
-                                            value: _vm.search.fecha_cpt_fin,
-                                            callback: function($$v) {
-                                              _vm.$set(
-                                                _vm.search,
-                                                "fecha_cpt_fin",
-                                                $$v
+                                            [
+                                              _vm._v(
+                                                "Fecha Inicio:\n                      "
                                               )
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          _c("input", {
+                                            directives: [
+                                              {
+                                                name: "model",
+                                                rawName: "v-model",
+                                                value:
+                                                  _vm.search.fecha_cpt_inicio,
+                                                expression:
+                                                  "search.fecha_cpt_inicio"
+                                              }
+                                            ],
+                                            staticClass:
+                                              "form-control input-x-small",
+                                            attrs: {
+                                              disabled: !_vm.search.filtrar_cpt,
+                                              placeholder: "día/mes/año",
+                                              label: "Fecha Inicio"
                                             },
-                                            expression: "search.fecha_cpt_fin"
-                                          }
-                                        })
-                                      ],
-                                      1
-                                    ),
-                                    _vm._v(" "),
-                                    _c(
-                                      "v-col",
-                                      { staticClass: "text-right" },
-                                      [
-                                        _c("v-btn", { attrs: { small: "" } }, [
-                                          _vm._v(" LIMPIAR ")
-                                        ])
-                                      ],
-                                      1
-                                    )
-                                  ],
-                                  1
-                                )
-                              ],
-                              1
-                            )
-                          ])
-                        ],
-                        1
-                      )
-                    ]
-                  )
+                                            domProps: {
+                                              value: _vm.search.fecha_cpt_inicio
+                                            },
+                                            on: {
+                                              input: function($event) {
+                                                if ($event.target.composing) {
+                                                  return
+                                                }
+                                                _vm.$set(
+                                                  _vm.search,
+                                                  "fecha_cpt_inicio",
+                                                  $event.target.value
+                                                )
+                                              }
+                                            }
+                                          })
+                                        ]
+                                      )
+                                    ]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { staticClass: "pb-1 pt-1 pl-0 pr-1" },
+                                    [
+                                      _c(
+                                        "div",
+                                        { staticClass: "input-group" },
+                                        [
+                                          _c(
+                                            "span",
+                                            {
+                                              staticClass:
+                                                "input-group-text input-x-small",
+                                              attrs: { id: "input-date" }
+                                            },
+                                            [
+                                              _vm._v(
+                                                "Fecha Inicio:\n                      "
+                                              )
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          _c("input", {
+                                            directives: [
+                                              {
+                                                name: "model",
+                                                rawName: "v-model",
+                                                value: _vm.search.fecha_cpt_fin,
+                                                expression:
+                                                  "search.fecha_cpt_fin"
+                                              }
+                                            ],
+                                            staticClass:
+                                              "form-control input-x-small",
+                                            attrs: {
+                                              disabled: !_vm.search.filtrar_cpt,
+                                              placeholder: "día/mes/año",
+                                              label: "Fecha Inicio"
+                                            },
+                                            domProps: {
+                                              value: _vm.search.fecha_cpt_fin
+                                            },
+                                            on: {
+                                              input: function($event) {
+                                                if ($event.target.composing) {
+                                                  return
+                                                }
+                                                _vm.$set(
+                                                  _vm.search,
+                                                  "fecha_cpt_fin",
+                                                  $event.target.value
+                                                )
+                                              }
+                                            }
+                                          })
+                                        ]
+                                      )
+                                    ]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    {
+                                      staticClass:
+                                        "text-right pb-1 pt-1 pl-0 pr-1"
+                                    },
+                                    [
+                                      _c("v-btn", { attrs: { small: "" } }, [
+                                        _vm._v(" LIMPIAR ")
+                                      ])
+                                    ],
+                                    1
+                                  )
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ])
+                      ],
+                      1
+                    )
+                  ])
                 ],
                 1
               ),
@@ -121663,99 +122127,65 @@ var render = function() {
                 "v-col",
                 { staticClass: "px-1 pt-1 mt-1", attrs: { cols: "3" } },
                 [
-                  _c(
-                    "v-card",
-                    {
-                      staticStyle: { height: "30vh" },
-                      attrs: { elevation: "0" }
-                    },
-                    [
-                      _c("fieldset", [
-                        _c("legend", [_vm._v("BOLETAS PENDIENTES")]),
+                  _c("v-card", { attrs: { elevation: "0" } }, [
+                    _c("div", { staticClass: "scroll" }, [
+                      _c("table", { staticClass: "table" }, [
+                        _c("thead", [
+                          _c("tr", [
+                            _c("th", { attrs: { colspan: "3" } }, [
+                              _vm._v("Boletas Pendientes")
+                            ])
+                          ]),
+                          _vm._v(" "),
+                          _c("tr", [
+                            _c("th", [_vm._v("Boleta")]),
+                            _vm._v(" "),
+                            _c("th", [_vm._v("Total")]),
+                            _vm._v(" "),
+                            _c("th", [_vm._v("Fecha")])
+                          ])
+                        ]),
                         _vm._v(" "),
                         _c(
-                          "div",
-                          { staticClass: "scroll" },
-                          [
-                            _c("v-simple-table", {
-                              attrs: { dense: "" },
-                              scopedSlots: _vm._u([
-                                {
-                                  key: "default",
-                                  fn: function() {
-                                    return [
-                                      _c("thead", [
-                                        _c("tr", [
-                                          _c("th", [_vm._v("Boleta")]),
-                                          _vm._v(" "),
-                                          _c("th", [_vm._v("Total")]),
-                                          _vm._v(" "),
-                                          _c("th", [_vm._v("Fecha")])
-                                        ])
-                                      ]),
-                                      _vm._v(" "),
-                                      _c(
-                                        "tbody",
-                                        _vm._l(_vm.comprobantes, function(
-                                          comprobante,
-                                          i_c
-                                        ) {
-                                          return _c(
-                                            "tr",
-                                            {
-                                              key: i_c,
-                                              class:
-                                                comprobante.IdComprobantePago ===
-                                                _vm.comprobanteSelected
-                                                  ? "blue--text"
-                                                  : "",
-                                              on: {
-                                                click: function($event) {
-                                                  return _vm.selectComprobante(
-                                                    comprobante
-                                                  )
-                                                }
-                                              }
-                                            },
-                                            [
-                                              _c("td", [
-                                                _vm._v(
-                                                  _vm._s(comprobante.Boleta)
-                                                )
-                                              ]),
-                                              _vm._v(" "),
-                                              _c("td", [
-                                                _vm._v(
-                                                  _vm._s(comprobante.Total)
-                                                )
-                                              ]),
-                                              _vm._v(" "),
-                                              _c("td", [
-                                                _vm._v(
-                                                  _vm._s(
-                                                    _vm.dateTimeFormat(
-                                                      comprobante.FechaCobranza
-                                                    )
-                                                  )
-                                                )
-                                              ])
-                                            ]
-                                          )
-                                        }),
-                                        0
-                                      )
-                                    ]
-                                  },
-                                  proxy: true
+                          "tbody",
+                          _vm._l(_vm.comprobantes, function(comprobante, i_c) {
+                            return _c(
+                              "tr",
+                              {
+                                key: i_c,
+                                class:
+                                  comprobante.IdComprobantePago ===
+                                  _vm.boletaSelected.IdComprobantePago
+                                    ? "blue--text"
+                                    : "",
+                                on: {
+                                  click: function($event) {
+                                    _vm.boletaSelected = comprobante
+                                  }
                                 }
-                              ])
-                            })
-                          ],
-                          1
+                              },
+                              [
+                                _c("td", [_vm._v(_vm._s(comprobante.Boleta))]),
+                                _vm._v(" "),
+                                _c("td", [_vm._v(_vm._s(comprobante.Total))]),
+                                _vm._v(" "),
+                                _c("td", [
+                                  _vm._v(
+                                    _vm._s(
+                                      _vm.dateTimeFormat(
+                                        comprobante.FechaCobranza
+                                      )
+                                    )
+                                  )
+                                ])
+                              ]
+                            )
+                          }),
+                          0
                         )
                       ])
-                    ]
-                  )
+                    ])
+                  ])
                 ],
                 1
               )
@@ -121768,195 +122198,156 @@ var render = function() {
       _vm._v(" "),
       _c(
         "v-card-text",
+        { staticClass: "py-1" },
         [
           _c(
             "v-row",
             [
               _c(
                 "v-col",
-                { staticClass: "px-1 pt-1 mt-1", attrs: { cols: "12" } },
+                { staticClass: "pt-1 mt-1", attrs: { cols: "12" } },
                 [
-                  _c(
-                    "v-card",
-                    {
-                      staticStyle: { height: "30vh" },
-                      attrs: { elevation: "0" }
-                    },
-                    [
-                      _c(
-                        "fieldset",
-                        { staticClass: "mx-4", attrs: { height: "35vh" } },
-                        [
-                          _c("legend", [_vm._v("LISTADO DE ORDENES")]),
-                          _vm._v(" "),
-                          _c("v-simple-table", {
-                            attrs: { dense: "" },
-                            scopedSlots: _vm._u([
-                              {
-                                key: "default",
-                                fn: function() {
-                                  return [
-                                    _c("thead", [
-                                      _c("tr", [
-                                        _c("th", [_vm._v("N° Movimiento")]),
-                                        _vm._v(" "),
-                                        _c("th", [_vm._v("N° Cuenta")]),
-                                        _vm._v(" "),
-                                        _c("th", [_vm._v("N° H.C.")]),
-                                        _vm._v(" "),
-                                        _c("th", [_vm._v("Paciente")]),
-                                        _vm._v(" "),
-                                        _c("th", [_vm._v("Estado Orden")]),
-                                        _vm._v(" "),
-                                        _c("th", [_vm._v("F.Registro")]),
-                                        _vm._v(" "),
-                                        _c("th", [_vm._v("Ordena Prueba")]),
-                                        _vm._v(" "),
-                                        _c("th", [
-                                          _vm._v("FechaHoraRealizaCPT")
-                                        ]),
-                                        _vm._v(" "),
-                                        _c("th", [_vm._v("FechaNacimiento")]),
-                                        _vm._v(" "),
-                                        _c("th", [_vm._v("IdTipoSexo")])
-                                      ])
-                                    ]),
-                                    _vm._v(" "),
-                                    _c(
-                                      "tbody",
-                                      _vm._l(_vm.factOrdenesServicios, function(
-                                        factOrden,
-                                        i
-                                      ) {
-                                        return _c(
-                                          "tr",
-                                          {
-                                            key: i,
-                                            class:
-                                              factOrden.IdMovimiento ===
-                                              _vm.movimientoSelected
-                                                ? "blue--text"
-                                                : "",
-                                            on: {
-                                              click: function($event) {
-                                                return _vm.selectMovimiento(
-                                                  factOrden
-                                                )
-                                              }
-                                            }
-                                          },
-                                          [
-                                            _c("td", [
-                                              _vm._v(
-                                                _vm._s(factOrden.IdMovimiento)
-                                              )
-                                            ]),
-                                            _vm._v(" "),
-                                            _c("td", [
-                                              _vm._v(
-                                                _vm._s(
-                                                  factOrden.IdCuentaAtencion
-                                                )
-                                              )
-                                            ]),
-                                            _vm._v(" "),
-                                            _c("td", [
-                                              _vm._v(
-                                                _vm._s(
-                                                  factOrden.nroHistoriaClinica
-                                                )
-                                              )
-                                            ]),
-                                            _vm._v(" "),
-                                            _c("td", [
-                                              _vm._v(_vm._s(factOrden.Paciente))
-                                            ]),
-                                            _vm._v(" "),
-                                            _c(
-                                              "td",
-                                              [
-                                                _c("v-chip", {
-                                                  staticClass: "ma-2 py-0 my-0",
-                                                  attrs: {
-                                                    color:
-                                                      factOrden.EstadoOrden ==
-                                                      "Anulado"
-                                                        ? "error"
-                                                        : "",
-                                                    label: "",
-                                                    "x-small": "",
-                                                    dark: "",
-                                                    "text-color": "white"
-                                                  },
-                                                  domProps: {
-                                                    textContent: _vm._s(
-                                                      factOrden.EstadoOrden
-                                                    )
-                                                  }
-                                                })
-                                              ],
-                                              1
-                                            ),
-                                            _vm._v(" "),
-                                            _c("td", [
-                                              _vm._v(
-                                                _vm._s(
-                                                  _vm.dateTimeFormat(
-                                                    factOrden.FechaCreacion
-                                                  )
-                                                )
-                                              )
-                                            ]),
-                                            _vm._v(" "),
-                                            _c("td", [
-                                              _vm._v(
-                                                _vm._s(factOrden.ordenaPrueba)
-                                              )
-                                            ]),
-                                            _vm._v(" "),
-                                            _c("td", [
-                                              _vm._v(
-                                                "\n                      " +
-                                                  _vm._s(
-                                                    _vm.dateTimeFormat(
-                                                      factOrden.FechaHoraRealizaCpt
-                                                    )
-                                                  ) +
-                                                  "\n                    "
-                                              )
-                                            ]),
-                                            _vm._v(" "),
-                                            _c("td", [
-                                              _vm._v(
-                                                _vm._s(
-                                                  _vm.dateTimeFormat(
-                                                    factOrden.FechaNacimiento
-                                                  )
-                                                )
-                                              )
-                                            ]),
-                                            _vm._v(" "),
-                                            _c("td", [
-                                              _vm._v(
-                                                _vm._s(factOrden.idTipoSexo)
-                                              )
-                                            ])
-                                          ]
-                                        )
-                                      }),
-                                      0
-                                    )
-                                  ]
-                                },
-                                proxy: true
-                              }
+                  _c("v-card", { attrs: { elevation: "0" } }, [
+                    _c("fieldset", { attrs: { height: "35vh" } }, [
+                      _c("legend", [_vm._v("LISTADO DE ORDENES")]),
+                      _vm._v(" "),
+                      _c("div", { staticClass: "scroll" }, [
+                        _c("table", { staticClass: "table" }, [
+                          _c("thead", [
+                            _c("tr", [
+                              _c("th", [_vm._v("N° Movimiento")]),
+                              _vm._v(" "),
+                              _c("th", [_vm._v("N° Cuenta")]),
+                              _vm._v(" "),
+                              _c("th", [_vm._v("N° H.C.")]),
+                              _vm._v(" "),
+                              _c("th", [_vm._v("Paciente")]),
+                              _vm._v(" "),
+                              _c("th", [_vm._v("Estado Orden")]),
+                              _vm._v(" "),
+                              _c("th", [_vm._v("F.Registro")]),
+                              _vm._v(" "),
+                              _c("th", [_vm._v("Ordena Prueba")]),
+                              _vm._v(" "),
+                              _c("th", [_vm._v("FechaHoraRealizaCPT")]),
+                              _vm._v(" "),
+                              _c("th", [_vm._v("FechaNacimiento")]),
+                              _vm._v(" "),
+                              _c("th", [_vm._v("IdTipoSexo")])
                             ])
-                          })
-                        ],
-                        1
-                      )
-                    ]
-                  )
+                          ]),
+                          _vm._v(" "),
+                          _c(
+                            "tbody",
+                            _vm._l(_vm.factOrdenesServicios, function(
+                              factOrden,
+                              i
+                            ) {
+                              return _c(
+                                "tr",
+                                {
+                                  key: i,
+                                  class:
+                                    factOrden.IdMovimiento ===
+                                    _vm.ordenSelected.IdMovimiento
+                                      ? "blue--text"
+                                      : "",
+                                  on: {
+                                    click: function($event) {
+                                      _vm.ordenSelected = factOrden
+                                    }
+                                  }
+                                },
+                                [
+                                  _c("td", [
+                                    _vm._v(_vm._s(factOrden.IdMovimiento))
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(_vm._s(factOrden.IdCuentaAtencion))
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(_vm._s(factOrden.nroHistoriaClinica))
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(_vm._s(factOrden.Paciente))
+                                  ]),
+                                  _vm._v(" "),
+                                  _c(
+                                    "td",
+                                    [
+                                      _c("v-chip", {
+                                        staticClass: "ma-2 py-0 my-0",
+                                        attrs: {
+                                          color:
+                                            factOrden.EstadoOrden == "Anulado"
+                                              ? "error"
+                                              : "",
+                                          label: "",
+                                          "x-small": "",
+                                          dark: "",
+                                          "text-color": "white"
+                                        },
+                                        domProps: {
+                                          textContent: _vm._s(
+                                            factOrden.EstadoOrden
+                                          )
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(
+                                      _vm._s(
+                                        _vm.dateTimeFormat(
+                                          factOrden.FechaCreacion
+                                        )
+                                      )
+                                    )
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(_vm._s(factOrden.ordenaPrueba))
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(
+                                      "\n                      " +
+                                        _vm._s(
+                                          _vm.dateTimeFormat(
+                                            factOrden.FechaHoraRealizaCpt
+                                          )
+                                        ) +
+                                        "\n                    "
+                                    )
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(
+                                      _vm._s(
+                                        _vm.dateTimeFormat(
+                                          factOrden.FechaNacimiento
+                                        )
+                                      )
+                                    )
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(_vm._s(factOrden.idTipoSexo))
+                                  ])
+                                ]
+                              )
+                            }),
+                            0
+                          )
+                        ])
+                      ])
+                    ])
+                  ])
                 ],
                 1
               )
@@ -121969,12 +122360,388 @@ var render = function() {
       _vm._v(" "),
       _c(
         "v-card-text",
+        { staticClass: "py-1" },
         [
-          _c("v-row", [
-            _c("fieldset", { staticClass: "mx-4", attrs: { height: "35vh" } }, [
-              _c("legend", [_vm._v("DETALLE DE LA ORDEN")])
-            ])
-          ])
+          _c(
+            "v-row",
+            [
+              _c("v-col", { staticClass: "pt-1 mt-1", attrs: { cols: "12" } }, [
+                _c(
+                  "fieldset",
+                  [
+                    _c("legend", [_vm._v("DETALLE DE LA ORDEN")]),
+                    _vm._v(" "),
+                    _c(
+                      "v-row",
+                      [
+                        _c(
+                          "v-col",
+                          {
+                            staticClass: "pl-1 pr-1 pb-0 pt-1",
+                            attrs: { cols: "auto" }
+                          },
+                          [
+                            _c("div", { staticClass: "input-group" }, [
+                              _c(
+                                "span",
+                                {
+                                  staticClass: "input-group-text input-x-small",
+                                  staticStyle: { width: "150px !important" },
+                                  attrs: { id: "input-date" }
+                                },
+                                [
+                                  _vm._v(
+                                    "Nombre y apellidos:\n                "
+                                  )
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.filter.nro_his_cli,
+                                    expression: "filter.nro_his_cli"
+                                  }
+                                ],
+                                staticClass: "form-control input-x-small",
+                                attrs: {
+                                  type: "text",
+                                  placeholder: "Paciente",
+                                  "aria-label": "Paciente",
+                                  "aria-describedby": "Paciente"
+                                },
+                                domProps: { value: _vm.filter.nro_his_cli },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.filter,
+                                      "nro_his_cli",
+                                      $event.target.value
+                                    )
+                                  }
+                                }
+                              })
+                            ])
+                          ]
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "v-col",
+                          {
+                            staticClass: "pl-0 pr-1 pb-0 pt-1",
+                            attrs: { cols: "auto" }
+                          },
+                          [
+                            _c("div", { staticClass: "input-group" }, [
+                              _c(
+                                "span",
+                                {
+                                  staticClass: "input-group-text input-x-small",
+                                  staticStyle: { width: "150px !important" },
+                                  attrs: { id: "input-date" }
+                                },
+                                [_vm._v("Id Paciente:\n                ")]
+                              ),
+                              _vm._v(" "),
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.filter.nro_movim,
+                                    expression: "filter.nro_movim"
+                                  }
+                                ],
+                                staticClass: "form-control input-x-small",
+                                attrs: {
+                                  type: "number",
+                                  placeholder: "Id Paciente",
+                                  "aria-label": "Paciente",
+                                  "aria-describedby": "Paciente"
+                                },
+                                domProps: { value: _vm.filter.nro_movim },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.filter,
+                                      "nro_movim",
+                                      $event.target.value
+                                    )
+                                  }
+                                }
+                              })
+                            ])
+                          ]
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "v-col",
+                          {
+                            staticClass: "pl-0 pr-1 pb-0 pt-1",
+                            attrs: { cols: "auto" }
+                          },
+                          [
+                            _c("div", { staticClass: "input-group" }, [
+                              _c(
+                                "span",
+                                {
+                                  staticClass: "input-group-text input-x-small",
+                                  staticStyle: { width: "150px !important" },
+                                  attrs: { id: "input-date" }
+                                },
+                                [_vm._v("Historia Clinica:\n                ")]
+                              ),
+                              _vm._v(" "),
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.filter.nro_cuenta,
+                                    expression: "filter.nro_cuenta"
+                                  }
+                                ],
+                                staticClass: "form-control input-x-small",
+                                attrs: {
+                                  type: "number",
+                                  placeholder: "Historia Clinica",
+                                  "aria-label": "Paciente",
+                                  "aria-describedby": "Paciente"
+                                },
+                                domProps: { value: _vm.filter.nro_cuenta },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.filter,
+                                      "nro_cuenta",
+                                      $event.target.value
+                                    )
+                                  }
+                                }
+                              })
+                            ])
+                          ]
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "v-col",
+                          {
+                            staticClass: "pl-0 pr-1 pb-0 pt-1",
+                            attrs: { cols: "auto" }
+                          },
+                          [
+                            _c(
+                              "v-btn",
+                              {
+                                staticClass: "mr-2",
+                                attrs: { color: "primary", "x-small": "" },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.openFormOrden()
+                                  }
+                                }
+                              },
+                              [
+                                _c("v-icon", { attrs: { left: "" } }, [
+                                  _vm._v(" mdi-file-outline ")
+                                ]),
+                                _vm._v("IMPRIMIR")
+                              ],
+                              1
+                            )
+                          ],
+                          1
+                        )
+                      ],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "v-row",
+                      [
+                        _c(
+                          "v-col",
+                          {
+                            staticClass: "pl-1 pr-1 pt-1 pb-0",
+                            attrs: { cols: "auto" }
+                          },
+                          [
+                            _c("label", { staticClass: "mb-0" }, [
+                              _vm._v("Total: S/. ")
+                            ])
+                          ]
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "v-col",
+                          {
+                            staticClass: "pl-1 pr-1 pt-1 pb-0",
+                            attrs: { cols: "auto" }
+                          },
+                          [
+                            _c("label", { staticClass: "mb-0" }, [
+                              _vm._v("Items Registrados: ")
+                            ])
+                          ]
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "v-col",
+                          {
+                            staticClass: "pl-1 pr-1 pt-1 pb-0",
+                            attrs: { cols: "auto" }
+                          },
+                          [
+                            _c("label", { staticClass: "mb-0" }, [
+                              _vm._v("Items Con Resultados: ")
+                            ])
+                          ]
+                        )
+                      ],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "v-row",
+                      [
+                        _c("v-col", { staticClass: "pt-0 mt-0" }, [
+                          _c("div", { staticClass: "scroll" }, [
+                            _c("table", { staticClass: "table" }, [
+                              _c("thead", [
+                                _c("tr", [
+                                  _c("th", { attrs: { width: "5%" } }, [
+                                    _vm._v("Imprime")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("th", { attrs: { width: "5%" } }, [
+                                    _vm._v("N°")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("th", { attrs: { width: "5%" } }, [
+                                    _vm._v("C. Prueba")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("th", [_vm._v("Nombre Prueba")]),
+                                  _vm._v(" "),
+                                  _c("th", { attrs: { width: "5%" } }, [
+                                    _vm._v("Cantidad")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("th", { attrs: { width: "5%" } }, [
+                                    _vm._v("Precio")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("th", { attrs: { width: "5%" } }, [
+                                    _vm._v("Total")
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("th", [_vm._v("Resultado")]),
+                                  _vm._v(" "),
+                                  _c("th", [_vm._v("Resultado Automatico")]),
+                                  _vm._v(" "),
+                                  _c("th", [_vm._v("Obs. Receta")])
+                                ])
+                              ]),
+                              _vm._v(" "),
+                              _c(
+                                "tbody",
+                                _vm._l(_vm.detalleFacOrden, function(
+                                  detFactOrden,
+                                  i_dfo
+                                ) {
+                                  return _c("tr", { key: i_dfo }, [
+                                    _c("td", [
+                                      _c("input", {
+                                        staticClass: "blue--color",
+                                        attrs: {
+                                          type: "checkbox",
+                                          disabled: "",
+                                          checked: ""
+                                        }
+                                      })
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [_vm._v(_vm._s(i_dfo + 1))]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      _vm._v(_vm._s(detFactOrden.Codigo))
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      _vm._v(_vm._s(detFactOrden.Nombre))
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      _vm._v(_vm._s(detFactOrden.Cantidad))
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      _vm._v(_vm._s(detFactOrden.Precio))
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      _vm._v(_vm._s(detFactOrden.Total))
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      _vm._v(
+                                        "\n                        " +
+                                          _vm._s(
+                                            detFactOrden.resultado_items
+                                              .ValorTexto
+                                              ? "SI"
+                                              : "NO"
+                                          ) +
+                                          "\n                      "
+                                      )
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td", [
+                                      _c("input", {
+                                        staticClass: "blue--color",
+                                        attrs: {
+                                          type: "checkbox",
+                                          disabled: ""
+                                        },
+                                        domProps: {
+                                          checked:
+                                            detFactOrden.ResultadoAutomatico ==
+                                            0
+                                              ? false
+                                              : true
+                                        }
+                                      })
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("td")
+                                  ])
+                                }),
+                                0
+                              )
+                            ])
+                          ])
+                        ])
+                      ],
+                      1
+                    )
+                  ],
+                  1
+                )
+              ])
+            ],
+            1
+          )
         ],
         1
       ),

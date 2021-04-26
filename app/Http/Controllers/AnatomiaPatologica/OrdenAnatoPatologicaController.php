@@ -38,7 +38,50 @@ class OrdenAnatoPatologicaController extends Controller
         }
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC FacturacionServicioPagosPorFechasComprobante ?,?", [$FechaInicio, $FechaFin]);
         $resultado = collect($resultado);
-        $resultado = $resultado->where('idPuntoCarga',3);
+        $groups = $resultado->where('idPuntoCarga',3)->groupBy('Boleta');
+        $groupwithcount = $groups->mapWithKeys(function ($group, $key) {
+            return [
+                $key =>
+                    [
+                        'Boleta' => $key, // $key is what we grouped by, it'll be constant by each  group of rows
+                        'Total' => $group->sum('Total'),
+                        'FechaCobranza' => $group[0]->FechaCobranza,
+                        'IdComprobantePago' => $group[0]->IdComprobantePago
+                        //'lost' => $group->where('result', 'lost')->count(),
+                    ]
+            ];
+        });
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $groupwithcount->reverse() ?? []];
+    }
+    public function BuscarDetalleOrdenAnatomiaPato(Request $request)
+    {
+        $search = (object)$request->param;
+        $idOrden = $search->id_orden;
+        $idPuntoCarga = 3;
+        $idMovim = $search->id_movimiento;
+
+        $facturaciones = DB::connection("sqlsrv_sigh")->select("EXEC LabFacturacionServicioDespachoFiltraPorIdOrdenIdPuntoCarga ?,?,?", [$idOrden, $idPuntoCarga,$idMovim]);
+        $facturaciones = collect($facturaciones);
+        $facturaciones =  $facturaciones->map(function($item) {
+            $resultado = DB::connection("sqlsrv_sigh")->select("EXEC PruebaTieneResultado ?,?", [$item->Codigo,$item->idOrden]);
+            $resultado_items = DB::connection("sqlsrv_sigh")->select("EXEC PruebaTieneResultadoItems ?,?", [$item->Codigo,$item->idOrden]);
+            $item = (array)$item;
+            $item['resultado'] = $resultado;
+            $item['resultado_items'] = count($resultado_items) > 0? $resultado_items[0]:[];
+            return $item;
+        });
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $facturaciones ?? []];
+    }
+
+
+
+    public function BuscarPruebaTieneResultado(Request $request)
+    {
+        $search = (object)$request->param;
+        $idAnali = $search->id_analisis;
+        $idOrden = (Integer)$search->id_orden;
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC PruebaTieneResultado ?,?", [$idAnali,$idOrden]);
+        $resultado = collect($resultado);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
 }
