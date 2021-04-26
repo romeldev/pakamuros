@@ -128,3 +128,5 @@ include __DIR__ . '/modules_api/ConfiguracionRoute.php';
 include __DIR__ . '/modules_api/CajaRoute.php';
 include __DIR__ . '/modules_api/ConsultaExternaRoute.php';
 
+include __DIR__ . '/modules_api/AnatomiaPatologicaRoute.php';
+

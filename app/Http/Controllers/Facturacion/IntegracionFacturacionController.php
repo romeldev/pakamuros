@@ -98,7 +98,7 @@ class IntegracionFacturacionController extends Controller
                 }
             }
 
-            if (in_array($objPaciente->IdDocIdentidad, ["1", "4", "7"])) {
+            if (in_array($objPaciente->IdDocIdentidad, ["1", "2", "3"])) { // 1, 4, 7
                 $cliente["apellidos_y_nombres_o_razon_social"] = $objPaciente->nombre_completo;
                 $cliente["codigo_pais"] = "PE";
                 $cliente["ugibeo"] = "60801";
@@ -339,7 +339,7 @@ class IntegracionFacturacionController extends Controller
                 }
             }
 
-            if (in_array($objPaciente->IdDocIdentidad, ["1", "4", "7"])) {
+            if (in_array($objPaciente->IdDocIdentidad, ["1", "2", "3"])) {
                 $cliente["apellidos_y_nombres_o_razon_social"] = $objPaciente->nombre_completo;
                 $cliente["codigo_pais"] = "PE";
                 $cliente["ugibeo"] = "60801";
