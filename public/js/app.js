@@ -122646,11 +122646,17 @@ var render = function() {
                                     _vm._v("Total")
                                   ]),
                                   _vm._v(" "),
-                                  _c("th", [_vm._v("Resultado")]),
+                                  _c("th", { attrs: { width: "5%" } }, [
+                                    _vm._v("Resultado")
+                                  ]),
                                   _vm._v(" "),
-                                  _c("th", [_vm._v("Resultado Automatico")]),
+                                  _c("th", { attrs: { width: "5%" } }, [
+                                    _vm._v("Resultado Automatico")
+                                  ]),
                                   _vm._v(" "),
-                                  _c("th", [_vm._v("Obs. Receta")])
+                                  _c("th", { attrs: { width: "5%" } }, [
+                                    _vm._v("Obs. Receta")
+                                  ])
                                 ])
                               ]),
                               _vm._v(" "),

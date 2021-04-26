@@ -370,13 +370,13 @@
                         <th width="5%">Imprime</th>
                         <th width="5%">N°</th>
                         <th width="5%">C. Prueba</th>
-                        <th>Nombre Prueba</th>
+                        <th >Nombre Prueba</th>
                         <th width="5%">Cantidad</th>
                         <th width="5%">Precio</th>
                         <th width="5%">Total</th>
-                        <th>Resultado</th>
-                        <th>Resultado Automatico</th>
-                        <th>Obs. Receta</th>
+                        <th width="5%">Resultado</th>
+                        <th width="5%">Resultado Automatico</th>
+                        <th width="5%">Obs. Receta</th>
                       </tr>
                     </thead>
                     <tbody>
