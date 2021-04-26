@@ -4,7 +4,7 @@ namespace App\Models\ConsultaExterna;
 
 use Illuminate\Database\Eloquent\Model;
 
-class AtencionCE extends Model
+class AtencionCEView extends Model
 {
     /**
      * Indica si el modelo tiene marcas de tiempo.
@@ -101,6 +101,19 @@ class AtencionCE extends Model
         "IdTipoEdad",
         "TipoEdad",
         "FechaAtencion",
-        "HoraAtencion"
+        "HoraAtencion",
+        "antecedentes",
+        "antecedAlergico",
+        "antecedObstetrico",
+        "antecedQuirurgico",
+        "antecedFamiliar",
+        "antecedPatologico",
+        "madreDNI",
+        "madreApellidoPaterno",
+        "madreApellidoMaterno",
+        "madrePrimerNombre",
+        "madreSegundoNombre",
+        "NroOrdenHijo",
+        "FNacimientoCalculada",
     ];
 }

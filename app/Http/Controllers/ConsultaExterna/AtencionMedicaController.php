@@ -5,7 +5,8 @@ namespace App\Http\Controllers\ConsultaExterna;
 use App\Classes\MPDFClass;
 use App\Http\Controllers\Controller;
 use App\Models\Auditoria;
-use App\Models\ConsultaExterna\AtencionCE;
+use App\Models\ConsultaExterna\AtencionCEView;
+use App\Models\ConsultaExterna\RecetaView;
 use App\Models\Oxigeno\Produccion;
 use Barryvdh\DomPDF\Facade as PDF;
 use Illuminate\Http\Request;
@@ -36,7 +37,8 @@ class AtencionMedicaController extends Controller
                 break;
         }
 
-        $resultados = AtencionCE::whereRaw($condicional)
+        $resultados = AtencionCEView::whereRaw($condicional)
+            ->where('idEstadoAtencion', '!=', 0)
             ->orderBy('IdAtencionMain', 'desc')
             ->paginate($pageSize);
 
@@ -47,21 +49,37 @@ class AtencionMedicaController extends Controller
         }
     }
 
-    public function pdf(AtencionCE $atencion)
+    public function pdf(AtencionCEView $atencion)
     {
-        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
-        $pdf = new MPDFClass(["margin_top" => 50]);
+        $recetasInput  = RecetaView::where('idCuentaAtencion', $atencion->IdAtencionMain)->orderBy('idReceta')->get();
+        $recetasOutput = $recetasInput->groupBy('PuntoCarga');
+        Auditoria::Registrar(Auth::user()->IdEmpleado, $atencion->getTable(), 'Reporte Ate. Médica', $atencion->IdAtencionMain);
+
+        $usuarioGenera = Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass(["margin_top" => 53]);
         $pdf->loadHeaderView('pdf.consulta_externa.atencion_medica.header', compact('atencion'));
-        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $pdf->loadFooterView('pdf.consulta_externa.atencion_medica.footer', compact('atencion', 'usuarioGenera'));
         $pdf->loadView('pdf.consulta_externa.atencion_medica.triaje', compact('atencion', ));
+        $pdf->loadView('pdf.consulta_externa.atencion_medica.antecedentes', compact('atencion', ));
+        $pdf->loadView('pdf.consulta_externa.atencion_medica.antecedente_consulta', compact('atencion', ));
+        $pdf->loadView('pdf.consulta_externa.atencion_medica.motivo_consulta', compact('atencion', ));
+        $pdf->loadView('pdf.consulta_externa.atencion_medica.examen_clinico', compact('atencion', ));
+        $pdf->loadView('pdf.consulta_externa.atencion_medica.diagnosticos', compact('atencion', ));
+        $pdf->loadView('pdf.consulta_externa.atencion_medica.tratamiento', compact('atencion', ));
+        $pdf->loadView('pdf.consulta_externa.atencion_medica.ordenes_medicas', compact('atencion', 'recetasOutput'));
+        $pdf->stream();
+    }
+
+    public function recetaPdf(AtencionCEView $atencion)
+    {
+        $recetasInput  = RecetaView::where('idCuentaAtencion', $atencion->IdAtencionMain)->orderBy('idReceta')->get();
+        $recetasOutput = $recetasInput->groupBy('PuntoCarga');
+        Auditoria::Registrar(Auth::user()->IdEmpleado, $atencion->getTable(), 'Reporte Recetas', $atencion->IdAtencionMain);
+
+        $usuarioGenera = Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass(["margin_top" => 53, "format" => "A5", "title" => "Recetas {$atencion->IdAtencionMain}"]);
+        $pdf->loadHeaderView('pdf.consulta_externa.receta.header', compact('atencion'));
         $pdf->stream();
 
-
-        dd("Hola");
-        $pdf = PDF::loadView('pdf.oxigeno.pdfproduccion', compact('produccion'));
-        $pdf_path = 'GUIA PRODUCCION - LOTE ' . $produccion->lote;
-        Auditoria::Registrar(Auth::user()->IdEmpleado, $produccion->getTable(), 'Descargo', $produccion->id);
-
-        return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($produccion->fecha)) . '.pdf');
     }
 }

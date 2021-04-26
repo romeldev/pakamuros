@@ -27,7 +27,7 @@
 
                 </td>
                 <td width="20%" class="sub-title text-left">
-                    <strong>PLAN: {{ $atencion->TipoFinanciamiento }}</strong>
+                    <strong>PLAN: {{ strtoupper($atencion->TipoFinanciamiento) }}</strong>
                 </td>
             </tr>
         </table>
@@ -78,6 +78,8 @@
             </td>
         </tr>
     </table>
+    <hr>
+
 </body>
 
 </html>

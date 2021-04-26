@@ -1,5 +1,5 @@
 <template>
-    <div class="container">
+    <div class="container-fluid mt-3">
         <v-row>
             <v-col cols="12" class="pb-0">
                 <h4>Atenciones médicas</h4>
@@ -41,7 +41,8 @@
             </v-col>
 
             <v-col cols="2" class="">
-                <v-btn :disabled="searchValue.length===0" color="primary" :loading="loading" @click="buscarAtenciones()" title="Buscar">
+                <v-btn :disabled="searchValue.length===0" color="primary" :loading="loading" @click="buscarAtenciones()"
+                       title="Buscar">
                     <i class="fa fa-search"></i>
                 </v-btn>
 
@@ -52,10 +53,10 @@
             </v-col>
 
             <v-col cols="2">
-<!--                <v-btn depressed color="success" class="float-right text-xs" :loading="loading"-->
-<!--                       @click="registrarMovimientoForm()">-->
-<!--                    <i class="fa fa-plus"></i> &nbsp; Registrar-->
-<!--                </v-btn>-->
+                <!--                <v-btn depressed color="success" class="float-right text-xs" :loading="loading"-->
+                <!--                       @click="registrarMovimientoForm()">-->
+                <!--                    <i class="fa fa-plus"></i> &nbsp; Registrar-->
+                <!--                </v-btn>-->
             </v-col>
         </v-row>
         <!--        Fin: Busqueda    -->
@@ -87,14 +88,29 @@
 
 
                     <template v-slot:item.actions="{ item }">
-                        <v-btn
-                            :loading="loading"
-                            title="Ver"
-                            color="primary" fab x-small dark @click="generarAtencionPdf(item)"
-                            v-if="item.IdEstadoCita == 2"
-                        >
-                            <v-icon>mdi-file-pdf-outline</v-icon>
-                        </v-btn>
+                        <v-menu bottom offset-y v-if="item.IdEstadoCita == 2">
+                            <template v-slot:activator="{ on, attrs }">
+                                <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary" small>
+                                    Acciones
+                                    <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon></v-btn
+                                >
+                            </template>
+                            <v-list dense>
+                                <v-list-item @click="generarAtencionPdf(item)">
+                                    <v-list-item-title class="blue-grey--text">
+                                        <v-icon color="red lighten-1" left dark> mdi-file-pdf-outline </v-icon>
+                                        Atención</v-list-item-title
+                                    >
+                                </v-list-item>
+                                <v-list-item @click="generarRecetaPdf(item)">
+                                    <v-list-item-title class="blue-grey--text">
+                                        <v-icon color="blue-grey" left dark> mdi-note-multiple-outline </v-icon>
+                                        Recetas</v-list-item-title
+                                    >
+                                </v-list-item>
+
+                            </v-list>
+                        </v-menu>
                     </template>
 
 
@@ -159,7 +175,7 @@ export default {
             this.buscarAtenciones();
         },
 
-        inicializar(){
+        inicializar() {
             this.configurarVentanaBusqueda();
         },
         configurarVentanaBusqueda() {
@@ -179,7 +195,7 @@ export default {
                 {text: "Hora (Ate)", value: "HoraEgreso"},
                 {text: "Plan", value: "TipoFinanciamiento"},
                 {text: "Estado", value: "EstadoCita"},
-                {text: "", value: "actions", sortable: false},
+                {text: "Opciones", value: "actions", "width":"7rem", sortable: false},
             ];
             this.opcionesBusqueda = [
                 {id: "n_cuenta", nombre: "N° Cuenta"},
@@ -233,7 +249,13 @@ export default {
                 "_blank"
             );
         },
-        getColor({ EstadoCita }) {
+        generarRecetaPdf(item) {
+            window.open(
+                `/consulta_externa/receta/pdf/${item.IdAtencionMain}`,
+                "_blank"
+            );
+        },
+        getColor({EstadoCita}) {
             switch (EstadoCita) {
                 case "Separada":
                     return "purple lighten-4";
