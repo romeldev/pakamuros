@@ -375,7 +375,7 @@
                         <th width="5%">Precio</th>
                         <th width="5%">Total</th>
                         <th width="5%">Resultado</th>
-                        <th width="5%">Resultado Automatico</th>
+                        <th width="10%">Resultado Automatico</th>
                         <th width="5%">Obs. Receta</th>
                       </tr>
                     </thead>

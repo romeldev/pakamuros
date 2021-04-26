@@ -122650,7 +122650,7 @@ var render = function() {
                                     _vm._v("Resultado")
                                   ]),
                                   _vm._v(" "),
-                                  _c("th", { attrs: { width: "5%" } }, [
+                                  _c("th", { attrs: { width: "10%" } }, [
                                     _vm._v("Resultado Automatico")
                                   ]),
                                   _vm._v(" "),
