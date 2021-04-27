@@ -6475,6 +6475,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
         return estado;
       });
+    },
+    montoTotal: function montoTotal() {
+      return this.detalleFacOrden.reduce(function (a, b) {
+        return a.Total + b.Total;
+      });
     }
   },
   created: function created() {},
@@ -122578,7 +122583,7 @@ var render = function() {
                           },
                           [
                             _c("label", { staticClass: "mb-0" }, [
-                              _vm._v("Total: S/. ")
+                              _c("strong", [_vm._v("Total: S/.")])
                             ])
                           ]
                         ),
@@ -122591,7 +122596,7 @@ var render = function() {
                           },
                           [
                             _c("label", { staticClass: "mb-0" }, [
-                              _vm._v("Items Registrados: ")
+                              _c("strong", [_vm._v("Items Registrados:")])
                             ])
                           ]
                         ),
@@ -122604,7 +122609,7 @@ var render = function() {
                           },
                           [
                             _c("label", { staticClass: "mb-0" }, [
-                              _vm._v("Items Con Resultados: ")
+                              _c("strong", [_vm._v("Items Con Resultados:")])
                             ])
                           ]
                         )

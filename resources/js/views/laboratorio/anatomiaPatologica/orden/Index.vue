@@ -352,13 +352,13 @@
             </v-row>
             <v-row>
               <v-col class="pl-1 pr-1 pt-1 pb-0" cols="auto">
-                <label class="mb-0">Total: S/. </label>
+                <label class="mb-0"><strong>Total: S/.</strong></label>
               </v-col>
               <v-col class="pl-1 pr-1 pt-1 pb-0" cols="auto">
-                <label class="mb-0">Items Registrados: </label>
+                <label class="mb-0"><strong>Items Registrados:</strong></label>
               </v-col>
               <v-col class="pl-1 pr-1 pt-1 pb-0" cols="auto">
-                <label class="mb-0">Items Con Resultados: </label>
+                <label class="mb-0"><strong>Items Con Resultados:</strong></label>
               </v-col>
             </v-row>
             <v-row>
@@ -506,6 +506,9 @@ export default {
         return estado;
       });
     },
+    montoTotal(){
+        return this.detalleFacOrden.reduce((a,b)=>a.Total+b.Total);
+    }
   },
   created() {},
   mounted() {

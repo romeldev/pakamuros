@@ -56,7 +56,7 @@ class PruebaController extends Controller
         ]);
         if ($request['val_ref_det'] != null) {
             $prueba->tiene_val_ref_det = true;
-            $prueba->val_ref_det = json_encode($request['val_ref_det']);
+            $prueba->val_ref_det = $request['val_ref_det'];
             $prueba->save();
         }
 
@@ -82,7 +82,7 @@ class PruebaController extends Controller
         $prueba->MinimoValorReferencial = $request['MinimoValorReferencial'];
         $prueba->MaximoValorReferencial = $request['MaximoValorReferencial'];
         $prueba->TipoCampo = $request['TipoCampo'];
-        $prueba->DatosCombo = json_encode($request['DatosCombo']);
+        $prueba->DatosCombo = $request['DatosCombo'];
         if ($request['val_ref_det'] != NULL && $request['tiene_val_ref_det']) {
             $prueba->tiene_val_ref_det = true;
             $prueba->val_ref_det = $request['val_ref_det'];
