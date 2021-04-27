@@ -482,7 +482,7 @@
                         >Cantidad:
                       </span>
                       <input
-                        type="text"
+                        type="number"
                         class="form-control"
                         v-model="cabecera.estado"
                       />
@@ -500,7 +500,7 @@
                         class="form-control"
                         v-model="cabecera.estado"
                       />
-                      <v-btn x-small fab color="primary">
+                      <v-btn x-small fab color="primary" class="ml-2">
                         <v-icon>mdi-plus</v-icon>
                       </v-btn>
                     </div>
