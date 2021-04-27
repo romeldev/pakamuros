@@ -298,8 +298,10 @@
                     class="form-control input-x-small"
                     placeholder="Paciente"
                     aria-label="Paciente"
+                    style="width: 15rem !important"
+                    disabled
                     aria-describedby="Paciente"
-                    v-model="filter.nro_his_cli"
+                    v-model="ordenSelected.Paciente"
                   />
                 </div>
               </v-col>
@@ -307,7 +309,7 @@
                 <div class="input-group">
                   <span
                     class="input-group-text input-x-small"
-                    style="width: 150px !important"
+                    style="width: 100px !important"
                     id="input-date"
                     >Id Paciente:
                   </span>
@@ -316,8 +318,10 @@
                     class="form-control input-x-small"
                     placeholder="Id Paciente"
                     aria-label="Paciente"
+                    style="width: 100px !important"
                     aria-describedby="Paciente"
-                    v-model="filter.nro_movim"
+                    disabled
+                    v-model="ordenSelected.IdPaciente"
                   />
                 </div>
               </v-col>
@@ -334,8 +338,10 @@
                     class="form-control input-x-small"
                     placeholder="Historia Clinica"
                     aria-label="Paciente"
+                    style="width: 100px !important"
+                    disabled
                     aria-describedby="Paciente"
-                    v-model="filter.nro_cuenta"
+                    v-model="ordenSelected.nroHistoriaClinica"
                   />
                 </div>
               </v-col>
@@ -352,13 +358,22 @@
             </v-row>
             <v-row>
               <v-col class="pl-1 pr-1 pt-1 pb-0" cols="auto">
-                <label class="mb-0"><strong>Total: S/.</strong></label>
+                <label class="mb-0 black--text"
+                  ><strong>Total: </strong>S/.
+                  {{ montosTotalesDetFact.amount }}</label
+                >
               </v-col>
               <v-col class="pl-1 pr-1 pt-1 pb-0" cols="auto">
-                <label class="mb-0"><strong>Items Registrados:</strong></label>
+                <label class="mb-0 black--text"
+                  ><strong>Items Registrados: </strong
+                  >{{ montosTotalesDetFact.registrados }}</label
+                >
               </v-col>
               <v-col class="pl-1 pr-1 pt-1 pb-0" cols="auto">
-                <label class="mb-0"><strong>Items Con Resultados:</strong></label>
+                <label class="mb-0 black--text"
+                  ><strong>Items Con Resultados: </strong
+                  >{{ montosTotalesDetFact.completos }}</label
+                >
               </v-col>
             </v-row>
             <v-row>
@@ -370,13 +385,13 @@
                         <th width="5%">Imprime</th>
                         <th width="5%">N°</th>
                         <th width="5%">C. Prueba</th>
-                        <th >Nombre Prueba</th>
+                        <th>Nombre Prueba</th>
                         <th width="5%">Cantidad</th>
                         <th width="5%">Precio</th>
                         <th width="5%">Total</th>
                         <th width="5%">Resultado</th>
                         <th width="10%">Resultado Automatico</th>
-                        <th width="5%">Obs. Receta</th>
+                        <th width="20%">Obs. Receta</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -384,13 +399,15 @@
                         v-for="(detFactOrden, i_dfo) in detalleFacOrden"
                         :key="i_dfo"
                       >
-                        <td><input
+                        <td>
+                          <input
                             type="checkbox"
                             disabled
                             checked
                             class="blue--color"
-                          /></td>
-                        <td>{{i_dfo + 1}}</td>
+                          />
+                        </td>
+                        <td>{{ i_dfo + 1 }}</td>
                         <td>{{ detFactOrden.Codigo }}</td>
                         <td>{{ detFactOrden.Nombre }}</td>
                         <td>{{ detFactOrden.Cantidad }}</td>
@@ -407,7 +424,11 @@
                           <input
                             type="checkbox"
                             disabled
-                            :checked="detFactOrden.ResultadoAutomatico==0?false:true"
+                            :checked="
+                              detFactOrden.ResultadoAutomatico == 0
+                                ? false
+                                : true
+                            "
                             class="blue--color"
                           />
                         </td>
@@ -425,7 +446,8 @@
     <form-orden
       :showModal.sync="showFormOrden"
       :action.sync="actionFormOrden"
-      :ordenId="ordernId"
+      :ordenSelected="ordenSelected"
+      :boletaSelected="boletaSelected"
       :return.sync="returnFormOrden"
     ></form-orden>
   </v-card>
@@ -439,7 +461,7 @@ export default {
   },
   data: () => ({
     loading: false,
-    showFormOrden: false,
+    showFormOrden: true,
     actionFormOrden: "new",
     returnFormOrden: {},
     ordernId: 0,
@@ -506,9 +528,21 @@ export default {
         return estado;
       });
     },
-    montoTotal(){
-        return this.detalleFacOrden.reduce((a,b)=>a.Total+b.Total);
-    }
+    montosTotalesDetFact() {
+      let amount = 0;
+      let compl = 0;
+      this.detalleFacOrden.forEach((v) => {
+        amount += parseFloat(v.Total);
+        if (v.resultado_items.ValorTexto) {
+          compl++;
+        }
+      });
+      return {
+        amount: amount,
+        registrados: this.detalleFacOrden.length,
+        completos: compl,
+      };
+    },
   },
   created() {},
   mounted() {
@@ -668,10 +702,10 @@ legend {
   border-image: initial !important;
 }
 tr > td {
-  font-size: 11px !important;
+  font-size: 0.7rem !important;
 }
 tr > th {
-  font-size: 11px !important;
+  font-size: 0.7rem !important;
 }
 div.scroll {
   margin: 4px, 4px;
@@ -683,6 +717,7 @@ div.scroll {
 }
 .input-x-small {
   height: 1.5rem !important;
+  font-size: 0.8rem !important;
 }
 .table th,
 .table td {

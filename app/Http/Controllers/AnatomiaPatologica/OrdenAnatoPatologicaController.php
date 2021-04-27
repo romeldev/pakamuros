@@ -84,4 +84,19 @@ class OrdenAnatoPatologicaController extends Controller
         $resultado = collect($resultado);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
+    public function listarPruebas(Request $request)
+    {
+        $search = (object)$request->param;
+        $idPtoCarga = 3;
+        $idTipFinan  = 2;
+        //$idTipFinan  = $search->idTipoFinan;
+        //1->codigo,    2->descripcion
+        $idTipFiltro  = 2;
+        $filtro  = "";
+        //0->solo Insumos,      1->solo CPT,        2->ambos
+        $TipServOfrecido  = 1;
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC FactCatalogoServiciosHospFiltraPorPuntoCargaTipoFinanciamiento ?,?,?,?,?", [$idPtoCarga,$idTipFinan,$idTipFiltro,$filtro,$TipServOfrecido]);
+        $resultado = collect($resultado);
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
 }

@@ -1,50 +1,562 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="modalState" persistent max-width="60vw">
+    <v-dialog v-model="modalState" persistent fullscreen max-width="80vw">
       <v-card>
         <v-card-title class="py-1">
           {{ title }}
         </v-card-title>
         <v-card-text>
-          <fieldset>
-            <legend>
-              Datos de cabecera
-              <v-row>
-                <v-col class="px-1 pt-1 mt-1">
-                  <v-text-field
-                    dense
-                    hide-details
-                    v-model="search.nro_his_cli"
-                    label="N° H.C."
-                  ></v-text-field>
-                </v-col>
-                <v-col class="px-1 pt-1 mt-1">
-                  <v-text-field
-                    dense
-                    hide-details
-                    v-model="search.nro_movim"
-                    label="N° Movim."
-                  ></v-text-field>
-                </v-col>
-                <v-col class="px-1 pt-1 mt-1">
-                  <v-text-field
-                    dense
-                    hide-details
-                    v-model="search.nro_cuenta"
-                    label="N° Cuenta"
-                  ></v-text-field>
-                </v-col>
-                <v-col class="px-1 pt-1 mt-1">
-                  <v-text-field
-                    dense
-                    hide-details
-                    v-model="search.paciente"
-                    label="Paciente"
-                  ></v-text-field>
-                </v-col>
-              </v-row>
-            </legend>
-          </fieldset>
+          <v-row>
+            <v-col cols="9" class="pt-0 px-1">
+              <fieldset>
+                <legend>Datos de cabecera</legend>
+                <v-row>
+                  <v-col class="px-1 pt-1 pb-1 mt-1" cols="3">
+                    <div class="input-group">
+                      <span
+                        class="input-group-text input-x-small"
+                        style="width: 5rem !important"
+                        >N° Movim:
+                      </span>
+                      <input
+                        type="number"
+                        disabled
+                        style="width: 4rem !important"
+                        class="form-control input-x-small"
+                        v-model="cabecera.nro_movim"
+                      />
+                    </div>
+                  </v-col>
+                  <v-col class="px-1 pt-1 pb-1 mt-1" cols="3">
+                    <div class="input-group">
+                      <span
+                        class="input-group-text input-x-small"
+                        style="width: 5rem !important"
+                        >Estado:
+                      </span>
+                      <input
+                        type="text"
+                        disabled
+                        style="width: 6rem !important"
+                        class="form-control input-x-small"
+                        v-model="cabecera.estado"
+                      />
+                    </div>
+                  </v-col>
+                  <v-col class="px-1 pt-1 pb-1 mt-1" cols="3">
+                    <div class="input-group">
+                      <span
+                        class="input-group-text input-x-small"
+                        style="width: 5rem !important"
+                        >Fech.Reg:
+                      </span>
+                      <input
+                        type="datetime"
+                        disabled
+                        class="form-control input-x-small"
+                        v-model="cabecera.fech_reg"
+                      />
+                    </div>
+                  </v-col>
+                  <v-col class="px-1 pt-1 pb-1 mt-1" cols="3">
+                    <div class="input-group">
+                      <span
+                        class="input-group-text input-x-small"
+                        style="width: 5rem !important"
+                        >F. CPT:
+                      </span>
+                      <input
+                        type="datetime"
+                        class="form-control input-x-small"
+                        v-model="cabecera.fech_cpt"
+                      />
+                    </div>
+                  </v-col>
+                </v-row>
+                <v-row>
+                  <v-col cols="12" class="pt-0 px-2">
+                    <fieldset>
+                      <legend
+                        style="
+                          display: flex !important;
+                          justify-content: space-around !important;
+                        "
+                      >
+                        <div class="form-check form-check-inline">
+                          <input
+                            type="radio"
+                            class="form-check-input"
+                            name="procedencia"
+                          />
+                          <label
+                            class="form-check-label"
+                            for="flexCheckDefault"
+                          >
+                            Paciente (Con N° de cuenta)
+                          </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                          <input
+                            type="radio"
+                            class="form-check-input"
+                            name="procedencia"
+                          />
+                          <label
+                            class="form-check-label"
+                            for="flexCheckDefault"
+                          >
+                            Externo (Con Boleta)
+                          </label>
+                        </div>
+                      </legend>
+                      <v-row>
+                        <v-col cols="3" class="py-1 pl-2 pr-0">
+                          <div class="input-group">
+                            <span
+                              class="input-group-text input-x-small"
+                              style="width: 5rem !important"
+                              >N° Cuenta:
+                            </span>
+                            <input
+                              type="number"
+                              class="form-control input-x-small"
+                              v-model="cabecera.estado"
+                            />
+                            <v-btn x-small fab id="btn-x-small">
+                              <v-icon>mdi-magnify</v-icon>
+                            </v-btn>
+                          </div>
+                        </v-col>
+                        <v-col cols="6" class="py-1 pl-1 pr-0">
+                          <div class="input-group">
+                            <input
+                              type="text"
+                              disabled
+                              class="form-control input-x-small"
+                              v-model="cabecera.estado"
+                            />
+                          </div>
+                        </v-col>
+                        <v-col cols="3" class="py-1 pl-2 pr-2">
+                          <div class="input-group">
+                            <span
+                              class="input-group-text input-x-small"
+                              style="width: 5rem !important"
+                              >N° Receta:
+                            </span>
+                            <input
+                              type="number"
+                              class="form-control input-x-small"
+                              v-model="cabecera.estado"
+                            />
+                            <v-btn x-small fab id="btn-x-small">
+                              <v-icon>mdi-magnify</v-icon>
+                            </v-btn>
+                          </div>
+                        </v-col>
+                      </v-row>
+                      <v-row>
+                        <v-col class="py-1 pl-2 pr-0" cols="9">
+                          <div class="input-group">
+                            <span
+                              class="input-group-text input-x-small"
+                              style="width: 5rem !important"
+                              >N° H.C:
+                            </span>
+                            <input
+                              type="number"
+                              disabled
+                              class="form-control input-x-small"
+                              v-model="paciente.nroHistoriaClinica"
+                            />
+                            <select
+                              class="form-select form-control input-x-small"
+                              style="width: 4rem !important"
+                              id="inputGroupSelectPac"
+                              v-model="paciente.tipHistoriaClinica"
+                            >
+                              <option selected>Choose...</option>
+                              <option value="1">One</option>
+                              <option value="2">Two</option>
+                              <option value="3">Three</option>
+                            </select>
+                          </div>
+                        </v-col>
+                        <v-col class="py-1 pl-2 pr-0" cols="3">
+                          <div class="form-check form-check-inline">
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              name="procedencia"
+                            />
+                            <label
+                              class="form-check-label"
+                              for="flexCheckDefault"
+                            >
+                              IAFA NO CUBRE
+                            </label>
+                          </div>
+                        </v-col>
+                      </v-row>
+                      <v-row>
+                        <v-col cols="6" class="py-1 pl-2 pr-2">
+                          <div class="input-group">
+                            <span
+                              class="input-group-text input-x-small"
+                              style="width: 7rem !important"
+                              >Fte.Finan/IAFA:
+                            </span>
+                            <input
+                              type="text"
+                              disabled
+                              class="form-control input-x-small"
+                              v-model="cabecera.estado"
+                            />
+                          </div>
+                        </v-col>
+                        <v-col cols="3" class="py-1 pl-2 pr-2">
+                          <div class="input-group">
+                            <span
+                              class="input-group-text input-x-small"
+                              style="width: 7rem !important"
+                              >N° Cita:
+                            </span>
+                            <input
+                              type="number"
+                              class="form-control input-x-small"
+                              v-model="cabecera.estado"
+                            />
+                          </div>
+                        </v-col>
+                      </v-row>
+                      <v-row>
+                        <v-col cols="6" class="py-1 pl-2 pr-2">
+                          <div class="input-group">
+                            <span
+                              class="input-group-text input-x-small"
+                              style="width: 7rem !important"
+                              >Registra Orden:
+                            </span>
+                            <select
+                              class="form-select form-control input-x-small"
+                              style="width: 4rem !important"
+                              id="inputGroupSelectPac"
+                              v-model="paciente.tipHistoriaClinica"
+                            >
+                              <option selected>Choose...</option>
+                              <option value="1">One</option>
+                              <option value="2">Two</option>
+                              <option value="3">Three</option>
+                            </select>
+                          </div>
+                        </v-col>
+                      </v-row>
+                      <v-row>
+                        <v-col cols="6" class="pt-1 pb-3 pl-2 pr-2">
+                          <div class="input-group">
+                            <span
+                              class="input-group-text input-x-small"
+                              style="width: 7rem !important"
+                              >Medico Solicita:
+                            </span>
+                            <select
+                              class="form-select form-control input-x-small"
+                              style="width: 4rem !important"
+                              id="inputGroupSelectPac"
+                              v-model="paciente.tipHistoriaClinica"
+                            >
+                              <option selected>Choose...</option>
+                              <option value="1">One</option>
+                              <option value="2">Two</option>
+                              <option value="3">Three</option>
+                            </select>
+                          </div>
+                        </v-col>
+                        <v-col cols="3" class="pt-1 pb-3 pl-2 pr-2">
+                          <div class="input-group">
+                            <span
+                              class="input-group-text input-x-small"
+                              style="width: 7rem !important"
+                              >N° Colegiatura:
+                            </span>
+                            <input
+                              type="number"
+                              class="form-control input-x-small"
+                              v-model="cabecera.estado"
+                            />
+                          </div>
+                        </v-col>
+                      </v-row>
+                    </fieldset>
+                  </v-col>
+                </v-row>
+              </fieldset>
+            </v-col>
+            <v-col cols="3" class="pt-0 pb-1 px-1">
+              <fieldset>
+                <legend class="pb-0 mb-0">Datos del paciente</legend>
+                <div class="input-group">
+                  <span class="input-group-text input-x-small">N° H.C: </span>
+                  <input
+                    type="number"
+                    disabled
+                    class="form-control input-x-small"
+                    v-model="paciente.nroHistoriaClinica"
+                  />
+                  <select
+                    class="form-select form-control input-x-small"
+                    style="width: 4rem !important"
+                    id="inputGroupSelectPac"
+                    v-model="paciente.tipHistoriaClinica"
+                  >
+                    <option selected>Choose...</option>
+                    <option value="1">One</option>
+                    <option value="2">Two</option>
+                    <option value="3">Three</option>
+                  </select>
+                </div>
+                <div class="input-group mt-1">
+                  <span
+                    class="input-group-text input-x-small"
+                    style="width: 8rem !important"
+                    >Apellido Paterno:
+                  </span>
+                  <input
+                    type="text"
+                    style="width: 8rem !important"
+                    class="form-control input-x-small"
+                    v-model="paciente.apell_pater"
+                  />
+                </div>
+                <div class="input-group mt-1">
+                  <span
+                    class="input-group-text input-x-small"
+                    style="width: 8rem !important"
+                    >Apellido Materno:
+                  </span>
+                  <input
+                    type="text"
+                    style="width: 8rem !important"
+                    class="form-control input-x-small"
+                    v-model="paciente.apell_mater"
+                  />
+                </div>
+                <div class="input-group mt-1">
+                  <span
+                    class="input-group-text input-x-small"
+                    style="width: 8rem !important"
+                    >Primer Nombre:
+                  </span>
+                  <input
+                    type="text"
+                    style="width: 8rem !important"
+                    class="form-control input-x-small"
+                    v-model="paciente.primer_nom"
+                  />
+                </div>
+                <div class="input-group mt-1">
+                  <span
+                    class="input-group-text input-x-small"
+                    style="width: 8rem !important"
+                    >Segundo Nombre:
+                  </span>
+                  <input
+                    type="text"
+                    style="width: 8rem !important"
+                    class="form-control input-x-small"
+                    v-model="paciente.segundo_nom"
+                  />
+                </div>
+                <div class="input-group mt-1">
+                  <span
+                    class="input-group-text input-x-small"
+                    style="width: 5rem !important"
+                    >Sexo:</span
+                  >
+                  <select
+                    class="form-select form-control input-x-small"
+                    id="inputGroupSelectPac"
+                    v-model="paciente.sexo"
+                  >
+                    <option selected>Seleccione sexo...</option>
+                    <option value="1">Masculino</option>
+                    <option value="2">Femenino</option>
+                  </select>
+                </div>
+                <div class="input-group mt-1">
+                  <span
+                    class="input-group-text input-x-small"
+                    style="width: 5rem !important"
+                    >F.Naciento:
+                  </span>
+                  <input
+                    type="date"
+                    style="width: 3rem !important"
+                    id="pacienteDate"
+                    class="form-control input-x-small"
+                    v-model="paciente.fecha_nac"
+                  />
+                  <input
+                    type="time"
+                    id="pacienteTime"
+                    v-model="paciente.hora_nac"
+                    class="form-control input-x-small"
+                  />
+                </div>
+                <div class="input-group mt-1" style="width: 8rem !important">
+                  <span
+                    class="input-group-text input-x-small"
+                    style="width: 5rem !important"
+                    >Edad:
+                  </span>
+                  <input
+                    type="text"
+                    disabled
+                    class="form-control input-x-small"
+                    v-model="paciente.edad"
+                  />
+                </div>
+              </fieldset>
+            </v-col>
+          </v-row>
+          <v-row>
+            <v-col cols="2" class="pt-0 pb-1 px-1">
+              <div class="input-group">
+                <span
+                  class="input-group-text input-x-small"
+                  style="width: 5rem !important"
+                  >FUM:
+                </span>
+                <input
+                  type="date"
+                  id="pacienteDate"
+                  disabled
+                  class="form-control input-x-small"
+                  v-model="cabecera.fech_reg"
+                />
+              </div>
+            </v-col>
+            <v-col cols="2" class="pt-0 pb-1 px-1">
+              <div class="input-group">
+                <span
+                  class="input-group-text input-x-small"
+                  style="width: 7rem !important"
+                  >EG:
+                </span>
+                <input
+                  type="text"
+                  class="form-control input-x-small"
+                  v-model="cabecera.estado"
+                />
+              </div>
+            </v-col>
+          </v-row>
+          <v-row>
+            <v-col class="pt-0 px-1">
+              <fieldset>
+                <legend>Registro de Pruebas</legend>
+                <v-row>
+                  <v-col cols="3" class="pt-0 px-1">
+                    <div class="input-group">
+                      <v-autocomplete
+                        dense
+                        solo
+                        hide-details
+                        single-line
+                        label="Seleccione prueba"
+                        id="autocomplete"
+                        v-model="pruebaSelected"
+                        :items="pruebas"
+                        item-value="IdProducto"
+                        item-text="Nombre"
+                        clearable
+                      >
+                      </v-autocomplete>
+                    </div>
+                  </v-col>
+                  <v-col cols="2" class="pt-0 px-1">
+                    <div class="input-group">
+                      <span
+                        class="input-group-text"
+                        style="width: 7rem !important"
+                        >Cantidad:
+                      </span>
+                      <input
+                        type="text"
+                        class="form-control"
+                        v-model="cabecera.estado"
+                      />
+                    </div>
+                  </v-col>
+                  <v-col cols="5" class="pt-0 px-1">
+                    <div class="input-group">
+                      <span
+                        class="input-group-text"
+                        style="width: 7rem !important"
+                        >Observación:
+                      </span>
+                      <textarea
+                        rows="1"
+                        class="form-control"
+                        v-model="cabecera.estado"
+                      />
+                      <v-btn x-small fab color="primary">
+                        <v-icon>mdi-plus</v-icon>
+                      </v-btn>
+                    </div>
+                  </v-col>
+                </v-row>
+              </fieldset>
+            </v-col>
+          </v-row>
+          <v-row>
+            <v-col class="pt-0 mt-0">
+              <div class="scroll">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th width="5%">Codigo</th>
+                      <th>Descripción</th>
+                      <th width="5%">Cantidad</th>
+                      <th width="5%">P.U.(S/.)</th>
+                      <th width="5%">Sub Total</th>
+                      <th width="5%">Resultado</th>
+                      <th width="10%">Resultado Automatico</th>
+                      <th width="20%">Obs. Receta</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      v-for="(detFactOrden, i_dfo) in detalleFacOrden"
+                      :key="i_dfo"
+                    >
+                      <td>{{ detFactOrden.Codigo }}</td>
+                      <td>{{ detFactOrden.Nombre }}</td>
+                      <td>{{ detFactOrden.Cantidad }}</td>
+                      <td>{{ detFactOrden.Precio }}</td>
+                      <td>{{ detFactOrden.Total }}</td>
+                      <td>
+                        {{
+                          detFactOrden.resultado_items.ValorTexto ? "SI" : "NO"
+                        }}
+                      </td>
+                      <td>
+                        <input
+                          type="checkbox"
+                          disabled
+                          :checked="
+                            detFactOrden.ResultadoAutomatico == 0 ? false : true
+                          "
+                          class="blue--color"
+                        />
+                      </td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </v-col>
+          </v-row>
         </v-card-text>
         <v-card-actions class="justify-center">
           <v-btn color="primary" @click="save()"> ACEPTAR </v-btn>
@@ -57,29 +569,51 @@
 
 <script>
 export default {
+  name: "FormPatologiaClinica",
   props: {
     showModal: { type: Boolean, default: false },
     action: { type: String },
-    ordenId: { type: Number / String },
+    ordenSelected: { type: Object / Array, default: {} },
+    boletaSelected: { type: Object / Array, default: {} },
     return: { type: Object / Array, default: [] },
   },
   data: () => ({
-      search: {
-      nro_his_cli: "",
+    cabecera: {
       nro_movim: "",
-      nro_cuenta: "",
-      paciente: "",
+      estado: "Registrado",
+      fech_reg: new Date()
+        .toLocaleString("en-GB", { timeZone: "America/Lima" })
+        .substr(0, 10),
+      fech_cpt: `${new Date()
+        .toLocaleString("en-GB", { timeZone: "America/Lima" })
+        .substr(0, 17)
+        .replace(",", "")}`,
     },
-      orden: {
-          IdMovimiento: null,
-          IdOrden: null,
-          IdPaciente: null,
-          FechaCreacion: null,
-          IdCuentaAtencion: null,
-          nroHistoriaClinica: null,
-          ApellidoPaterno: null,
-          ApellidoMaterno: null,
-      }
+    orden: {
+      IdMovimiento: null,
+      IdOrden: null,
+      IdPaciente: null,
+      FechaCreacion: null,
+      IdCuentaAtencion: null,
+      nroHistoriaClinica: null,
+      ApellidoPaterno: null,
+      ApellidoMaterno: null,
+    },
+    paciente: {
+      nroHistoriaClinica: "",
+      tipHistoriaClinica: "",
+      apell_pater: "",
+      apell_mater: "",
+      primer_nom: "",
+      segundo_nom: "",
+      sexo: "Seleccione sexo...",
+      fecha_nac: "",
+      hora_nac: "",
+      edad: "",
+    },
+    detalleFacOrden: [],
+    pruebaSelected: {},
+    pruebas: [],
   }),
   watch: {
     modalState(val) {},
@@ -105,7 +639,38 @@ export default {
     },
   },
   mounted() {},
+  created() {
+      this.getPruebasSelect()
+  },
   methods: {
+    getPruebasSelect() {
+      this.loading = true;
+      axios
+        .post(
+          `/api/laboratorio/anato-patologica/listar-pruebas-select`,
+          {
+            param: this.search,
+          }
+        )
+        .then(({ data }) => {
+          this.pruebas = data.resultado;
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+      this.searchFactOrdenServicioComprobante();
+    },
     save() {},
     close() {
       this.$emit("update:showModal", false);
@@ -114,5 +679,70 @@ export default {
 };
 </script>
 
-<style>
+
+<style scoped>
+fieldset {
+  display: block;
+  margin-inline-start: 2px !important;
+  margin-inline-end: 2px !important;
+  padding-block-start: 0.35em !important;
+  padding-inline-start: 0.75em !important;
+  padding-inline-end: 0.75em !important;
+  padding-block-end: 0.625em !important;
+  min-inline-size: min-content !important;
+  border-width: 1px !important;
+  border-style: groove !important;
+  border-color: threedface !important;
+  border-image: initial !important;
+  width: 100%;
+  height: 100%;
+}
+legend {
+  font-size: 14px;
+  display: block !important;
+  padding-inline-start: 2px !important;
+  padding-inline-end: 2px !important;
+  border-width: initial !important;
+  border-style: none !important;
+  border-color: initial !important;
+  border-image: initial !important;
+}
+tr > td {
+  font-size: 0.7rem !important;
+}
+tr > th {
+  font-size: 0.7rem !important;
+}
+div.scroll {
+  margin: 4px, 4px;
+  padding: 4px;
+  height: 20vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  text-align: justify;
+}
+.input-x-small {
+  height: 1.5rem !important;
+  font-size: 0.8rem !important;
+}
+.table th,
+.table td {
+  padding: 0rem;
+}
+#inputGroupSelectPac {
+  padding: 0;
+}
+#pacienteDate {
+  padding: 0px 1px 0px 1px;
+}
+#pacienteTime {
+  padding: 0px 1px 0px 1px;
+}
+#btn-x-small {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+#autocomplete {
+  height: 1.5rem;
+}
 </style>
