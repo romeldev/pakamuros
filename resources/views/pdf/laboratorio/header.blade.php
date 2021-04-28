@@ -65,7 +65,7 @@
         @if ($recogio)
         <tr>
             <td class="text-left">Entregado a: {{$recogio->apell_nom}}</td>
-            <td class="text-left">Tomo muestra: {{$tomoMuestra}}</td>
+            <td class="text-left">Tomó muestra: {{$tomoMuestra}}</td>
         </tr>
         @endif
     </table>
