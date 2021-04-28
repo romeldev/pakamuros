@@ -392,13 +392,13 @@
                   <input
                     type="date"
                     style="width: 3rem !important"
-                    id="pacienteDate"
+                    id="dateOfPadding"
                     class="form-control input-x-small"
                     v-model="paciente.fecha_nac"
                   />
                   <input
                     type="time"
-                    id="pacienteTime"
+                    id="timeOfPadding"
                     v-model="paciente.hora_nac"
                     class="form-control input-x-small"
                   />
@@ -429,7 +429,7 @@
                 </span>
                 <input
                   type="date"
-                  id="pacienteDate"
+                  id="dateOfPadding"
                   disabled
                   class="form-control input-x-small"
                   v-model="cabecera.fech_reg"
@@ -466,9 +466,10 @@
                         label="Seleccione prueba"
                         id="autocomplete"
                         v-model="pruebaSelected"
-                        :items="pruebas"
+                        :items="pruebasItems"
                         item-value="IdProducto"
                         item-text="Nombre"
+                        return-object
                         clearable
                       >
                       </v-autocomplete>
@@ -483,12 +484,43 @@
                       </span>
                       <input
                         type="number"
+                        min="1"
                         class="form-control"
-                        v-model="cabecera.estado"
+                        v-model="pruebaSelected.Cantidad"
                       />
                     </div>
                   </v-col>
-                  <v-col cols="5" class="pt-0 px-1">
+                  <v-col cols="2" class="pt-0 px-1">
+                    <div class="input-group">
+                      <span
+                        class="input-group-text"
+                        style="width: 7rem !important"
+                        >Precio UNI.:
+                      </span>
+                      <input
+                        type="number"
+                        disabled
+                        class="form-control"
+                        v-model="pruebaSelected.PrecioUnitario"
+                      />
+                    </div>
+                  </v-col>
+                  <v-col cols="2" class="pt-0 px-1">
+                    <div class="input-group">
+                      <span
+                        class="input-group-text"
+                        style="width: 7rem !important"
+                        >Sub-Total:
+                      </span>
+                      <input
+                        type="number"
+                        disabled
+                        class="form-control"
+                        v-model="pruebaSelected.SubTotal"
+                      />
+                    </div>
+                  </v-col>
+                  <v-col cols="3" class="pt-0 px-1">
                     <div class="input-group">
                       <span
                         class="input-group-text"
@@ -498,9 +530,16 @@
                       <textarea
                         rows="1"
                         class="form-control"
-                        v-model="cabecera.estado"
+                        v-model="pruebaSelected.Observacion"
                       />
-                      <v-btn x-small fab color="primary" class="ml-2">
+                      <v-btn
+                        x-small
+                        fab
+                        color="primary"
+                        class="ml-2"
+                        :disabled="!pruebaSelected.IdProducto"
+                        @click="addDetalleFacOrden"
+                      >
                         <v-icon>mdi-plus</v-icon>
                       </v-btn>
                     </div>
@@ -520,9 +559,9 @@
                       <th width="5%">Cantidad</th>
                       <th width="5%">P.U.(S/.)</th>
                       <th width="5%">Sub Total</th>
-                      <th width="5%">Resultado</th>
                       <th width="10%">Resultado Automatico</th>
-                      <th width="20%">Obs. Receta</th>
+                      <th width="25%">Obs. Receta</th>
+                      <th width="3%"></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -533,13 +572,8 @@
                       <td>{{ detFactOrden.Codigo }}</td>
                       <td>{{ detFactOrden.Nombre }}</td>
                       <td>{{ detFactOrden.Cantidad }}</td>
-                      <td>{{ detFactOrden.Precio }}</td>
-                      <td>{{ detFactOrden.Total }}</td>
-                      <td>
-                        {{
-                          detFactOrden.resultado_items.ValorTexto ? "SI" : "NO"
-                        }}
-                      </td>
+                      <td>S/. {{ parseFloat(detFactOrden.PrecioUnitario) }}</td>
+                      <td>S/. {{ detFactOrden.SubTotal }}</td>
                       <td>
                         <input
                           type="checkbox"
@@ -550,7 +584,18 @@
                           class="blue--color"
                         />
                       </td>
-                      <td></td>
+                      <td>{{ detFactOrden.Observacion }}</td>
+                      <td>
+                        <v-btn
+                          x-small
+                          fab
+                          id="btn-x-small"
+                          class="error"
+                          @click="removeDetalleFacOrden(detFactOrden)"
+                        >
+                          <v-icon>mdi-minus</v-icon>
+                        </v-btn>
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -612,8 +657,8 @@ export default {
       edad: "",
     },
     detalleFacOrden: [],
+    entriesPruebas: [],
     pruebaSelected: {},
-    pruebas: [],
   }),
   watch: {
     modalState(val) {},
@@ -637,23 +682,39 @@ export default {
         this.$emit("update:showModal", val);
       },
     },
+    subTotalPrueba() {
+      let price = 0;
+      if (this.pruebaSelected.IdProducto) {
+        price =
+          parseFloat(this.pruebaSelected.Cantidad) *
+          parseFloat(this.pruebaSelected.PrecioUnitario);
+      }
+      return price;
+    },
+    pruebasItems() {
+      return this.entriesPruebas.map((entry) => {
+        const Nombre = `${entry.Codigo}-${entry.Nombre}`;
+        const SubTotal = function (entry) {
+          return parseFloat(entry.Cantidad) * parseFloat(entry.PrecioUnitario);
+        };
+
+        return Object.assign({}, entry, { Nombre, SubTotal });
+      });
+    },
   },
   mounted() {},
   created() {
-      this.getPruebasSelect()
+    this.getPruebasSelect();
   },
   methods: {
     getPruebasSelect() {
       this.loading = true;
       axios
-        .post(
-          `/api/laboratorio/anato-patologica/listar-pruebas-select`,
-          {
-            param: this.search,
-          }
-        )
+        .post(`/api/laboratorio/anato-patologica/listar-pruebas-select`, {
+          param: this.search,
+        })
         .then(({ data }) => {
-          this.pruebas = data.resultado;
+          this.entriesPruebas = data.resultado;
         })
         .catch((error) => {
           if (error.response) {
@@ -669,8 +730,35 @@ export default {
         .finally(() => {
           this.loading = false;
         });
-      this.searchFactOrdenServicioComprobante();
     },
+    addDetalleFacOrden() {
+      let foundIndex = null;
+      foundIndex = this.detalleFacOrden.findIndex(
+        (x) => x.IdProducto === this.pruebaSelected.IdProducto
+      );
+      if (foundIndex === -1 && this.pruebaSelected.IdProducto) {
+        this.pruebaSelected.SubTotal = this.subTotalPrueba;
+        var _temp = {};
+        let { Nombre } = this.pruebaSelected;
+        Nombre = Nombre.split("-");
+        Nombre = Nombre[1];
+        Object.assign(_temp, this.pruebaSelected, { Nombre });
+        this.detalleFacOrden.unshift(_temp);
+      } else {
+        this.$store.dispatch("SWAL_MESSAGE", {
+          message: "Esta prueba ya se encuentra registrada",
+        });
+      }
+      this.pruebaSelected = {};
+    },
+    removeDetalleFacOrden({ IdProducto }) {
+      let foundIndex = null;
+      foundIndex = this.detalleFacOrden.findIndex(
+        (x) => x.IdProducto === IdProducto
+      );
+      this.detalleFacOrden.splice(foundIndex, 1);
+    },
+    clearFormDetalleFacOrden() {},
     save() {},
     close() {
       this.$emit("update:showModal", false);
@@ -732,10 +820,10 @@ div.scroll {
 #inputGroupSelectPac {
   padding: 0;
 }
-#pacienteDate {
+#dateOfPadding {
   padding: 0px 1px 0px 1px;
 }
-#pacienteTime {
+#timeOfPadding {
   padding: 0px 1px 0px 1px;
 }
 #btn-x-small {

@@ -15,7 +15,7 @@ class OrdenAnatoPatologicaController extends Controller
             $FechaInicio = $search->fecha_cpt_inicio;
             $FechaFin = $search->fecha_cpt_inicio;
             $lnUsandoFmovimiento = 0;
-        }else{
+        } else {
             $FechaInicio = $search->fecha_movim_inicio;
             $FechaFin = $search->fecha_movim_fin;
             $lnUsandoFmovimiento = 1;
@@ -32,26 +32,36 @@ class OrdenAnatoPatologicaController extends Controller
         if ($search->filtrar_cpt) {
             $FechaInicio = $search->fecha_cpt_inicio;
             $FechaFin = $search->fecha_cpt_inicio;
-        }else{
+        } else {
             $FechaInicio = $search->fecha_movim_inicio;
             $FechaFin = $search->fecha_movim_fin;
         }
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC FacturacionServicioPagosPorFechasComprobante ?,?", [$FechaInicio, $FechaFin]);
         $resultado = collect($resultado);
-        $groups = $resultado->where('idPuntoCarga',3)->groupBy('Boleta');
+        $groups = $resultado->where('idPuntoCarga',3)->groupBy('Boleta')->reverse();
+        /*
+        $groups = $resultado->groupBy('Boleta')->reverse();
+        $groups = $groups->reject(function ($group) {
+            $state = $group->contains(function ($value, $key) {
+                $query = "select * from FactCatalogoServiciosPtos where idProducto = $value->idProducto and idPuntoCarga = 3";
+                $serv = DB::connection("sqlsrv_sigh")->select($query);
+                return count($serv)==0;
+            });
+            return $state;
+        });*/
         $groupwithcount = $groups->mapWithKeys(function ($group, $key) {
             return [
                 $key =>
-                    [
-                        'Boleta' => $key, // $key is what we grouped by, it'll be constant by each  group of rows
-                        'Total' => $group->sum('Total'),
-                        'FechaCobranza' => $group[0]->FechaCobranza,
-                        'IdComprobantePago' => $group[0]->IdComprobantePago
-                        //'lost' => $group->where('result', 'lost')->count(),
-                    ]
+                [
+                    'Boleta' => $key, // $key is what we grouped by, it'll be constant by each  group of rows
+                    'Total' => $group->sum('Total'),
+                    'FechaCobranza' => $group[0]->FechaCobranza,
+                    'IdComprobantePago' => $group[0]->IdComprobantePago
+                    //'lost' => $group->where('result', 'lost')->count(),
+                ]
             ];
         });
-        return ['status' => 200, 'message' => 'OK', 'resultado' => $groupwithcount->reverse() ?? []];
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $groupwithcount ?? []];
     }
     public function BuscarDetalleOrdenAnatomiaPato(Request $request)
     {
@@ -60,14 +70,14 @@ class OrdenAnatoPatologicaController extends Controller
         $idPuntoCarga = 3;
         $idMovim = $search->id_movimiento;
 
-        $facturaciones = DB::connection("sqlsrv_sigh")->select("EXEC LabFacturacionServicioDespachoFiltraPorIdOrdenIdPuntoCarga ?,?,?", [$idOrden, $idPuntoCarga,$idMovim]);
+        $facturaciones = DB::connection("sqlsrv_sigh")->select("EXEC LabFacturacionServicioDespachoFiltraPorIdOrdenIdPuntoCarga ?,?,?", [$idOrden, $idPuntoCarga, $idMovim]);
         $facturaciones = collect($facturaciones);
-        $facturaciones =  $facturaciones->map(function($item) {
-            $resultado = DB::connection("sqlsrv_sigh")->select("EXEC PruebaTieneResultado ?,?", [$item->Codigo,$item->idOrden]);
-            $resultado_items = DB::connection("sqlsrv_sigh")->select("EXEC PruebaTieneResultadoItems ?,?", [$item->Codigo,$item->idOrden]);
+        $facturaciones =  $facturaciones->map(function ($item) {
+            $resultado = DB::connection("sqlsrv_sigh")->select("EXEC PruebaTieneResultado ?,?", [$item->Codigo, $item->idOrden]);
+            $resultado_items = DB::connection("sqlsrv_sigh")->select("EXEC PruebaTieneResultadoItems ?,?", [$item->Codigo, $item->idOrden]);
             $item = (array)$item;
             $item['resultado'] = $resultado;
-            $item['resultado_items'] = count($resultado_items) > 0? $resultado_items[0]:[];
+            $item['resultado_items'] = count($resultado_items) > 0 ? $resultado_items[0] : [];
             return $item;
         });
         return ['status' => 200, 'message' => 'OK', 'resultado' => $facturaciones ?? []];
@@ -79,8 +89,8 @@ class OrdenAnatoPatologicaController extends Controller
     {
         $search = (object)$request->param;
         $idAnali = $search->id_analisis;
-        $idOrden = (Integer)$search->id_orden;
-        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC PruebaTieneResultado ?,?", [$idAnali,$idOrden]);
+        $idOrden = (int)$search->id_orden;
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC PruebaTieneResultado ?,?", [$idAnali, $idOrden]);
         $resultado = collect($resultado);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
@@ -95,8 +105,16 @@ class OrdenAnatoPatologicaController extends Controller
         $filtro  = "";
         //0->solo Insumos,      1->solo CPT,        2->ambos
         $TipServOfrecido  = 1;
-        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC FactCatalogoServiciosHospFiltraPorPuntoCargaTipoFinanciamiento ?,?,?,?,?", [$idPtoCarga,$idTipFinan,$idTipFiltro,$filtro,$TipServOfrecido]);
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC FactCatalogoServiciosHospFiltraPorPuntoCargaTipoFinanciamiento ?,?,?,?,?", [$idPtoCarga, $idTipFinan, $idTipFiltro, $filtro, $TipServOfrecido]);
         $resultado = collect($resultado);
+        $resultado = $resultado->map(function ($item) {
+            $item = (array)$item;
+            $item['Cantidad'] = 1;
+            $item['SubTotal'] = 1;
+            $item['Observacion'] = "";
+            $item['ResultadoAutomatico'] = 0;
+            return $item;
+        });
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
 }

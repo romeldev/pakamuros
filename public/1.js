@@ -578,6 +578,51 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   name: "FormPatologiaClinica",
   props: {
@@ -636,8 +681,8 @@ __webpack_require__.r(__webpack_exports__);
         edad: ""
       },
       detalleFacOrden: [],
-      pruebaSelected: {},
-      pruebas: []
+      entriesPruebas: [],
+      pruebaSelected: {}
     };
   },
   watch: {
@@ -663,6 +708,29 @@ __webpack_require__.r(__webpack_exports__);
       set: function set(val) {
         this.$emit("update:showModal", val);
       }
+    },
+    subTotalPrueba: function subTotalPrueba() {
+      var price = 0;
+
+      if (this.pruebaSelected.IdProducto) {
+        price = parseFloat(this.pruebaSelected.Cantidad) * parseFloat(this.pruebaSelected.PrecioUnitario);
+      }
+
+      return price;
+    },
+    pruebasItems: function pruebasItems() {
+      return this.entriesPruebas.map(function (entry) {
+        var Nombre = "".concat(entry.Codigo, "-").concat(entry.Nombre);
+
+        var SubTotal = function SubTotal(entry) {
+          return parseFloat(entry.Cantidad) * parseFloat(entry.PrecioUnitario);
+        };
+
+        return Object.assign({}, entry, {
+          Nombre: Nombre,
+          SubTotal: SubTotal
+        });
+      });
     }
   },
   mounted: function mounted() {},
@@ -678,7 +746,7 @@ __webpack_require__.r(__webpack_exports__);
         param: this.search
       }).then(function (_ref) {
         var data = _ref.data;
-        _this.pruebas = data.resultado;
+        _this.entriesPruebas = data.resultado;
       })["catch"](function (error) {
         if (error.response) {
           if (error.response.status === 401) {}
@@ -689,8 +757,42 @@ __webpack_require__.r(__webpack_exports__);
       })["finally"](function () {
         _this.loading = false;
       });
-      this.searchFactOrdenServicioComprobante();
     },
+    addDetalleFacOrden: function addDetalleFacOrden() {
+      var _this2 = this;
+
+      var foundIndex = null;
+      foundIndex = this.detalleFacOrden.findIndex(function (x) {
+        return x.IdProducto === _this2.pruebaSelected.IdProducto;
+      });
+
+      if (foundIndex === -1 && this.pruebaSelected.IdProducto) {
+        this.pruebaSelected.SubTotal = this.subTotalPrueba;
+        var _temp = {};
+        var Nombre = this.pruebaSelected.Nombre;
+        Nombre = Nombre.split("-");
+        Nombre = Nombre[1];
+        Object.assign(_temp, this.pruebaSelected, {
+          Nombre: Nombre
+        });
+        this.detalleFacOrden.unshift(_temp);
+      } else {
+        this.$store.dispatch("SWAL_MESSAGE", {
+          message: "Esta prueba ya se encuentra registrada"
+        });
+      }
+
+      this.pruebaSelected = {};
+    },
+    removeDetalleFacOrden: function removeDetalleFacOrden(_ref2) {
+      var IdProducto = _ref2.IdProducto;
+      var foundIndex = null;
+      foundIndex = this.detalleFacOrden.findIndex(function (x) {
+        return x.IdProducto === IdProducto;
+      });
+      this.detalleFacOrden.splice(foundIndex, 1);
+    },
+    clearFormDetalleFacOrden: function clearFormDetalleFacOrden() {},
     save: function save() {},
     close: function close() {
       this.$emit("update:showModal", false);
@@ -712,7 +814,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\nfieldset[data-v-0009de4e] {\n  display: block;\n  -webkit-margin-start: 2px !important;\n          margin-inline-start: 2px !important;\n  -webkit-margin-end: 2px !important;\n          margin-inline-end: 2px !important;\n  -webkit-padding-before: 0.35em !important;\n          padding-block-start: 0.35em !important;\n  -webkit-padding-start: 0.75em !important;\n          padding-inline-start: 0.75em !important;\n  -webkit-padding-end: 0.75em !important;\n          padding-inline-end: 0.75em !important;\n  -webkit-padding-after: 0.625em !important;\n          padding-block-end: 0.625em !important;\n  min-inline-size: -webkit-min-content !important;\n  min-inline-size: -moz-min-content !important;\n  min-inline-size: min-content !important;\n  border-width: 1px !important;\n  border-style: groove !important;\n  border-color: threedface !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n  width: 100%;\n  height: 100%;\n}\nlegend[data-v-0009de4e] {\n  font-size: 14px;\n  display: block !important;\n  -webkit-padding-start: 2px !important;\n          padding-inline-start: 2px !important;\n  -webkit-padding-end: 2px !important;\n          padding-inline-end: 2px !important;\n  border-width: initial !important;\n  border-style: none !important;\n  border-color: initial !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n}\ntr > td[data-v-0009de4e] {\n  font-size: 0.7rem !important;\n}\ntr > th[data-v-0009de4e] {\n  font-size: 0.7rem !important;\n}\ndiv.scroll[data-v-0009de4e] {\n  margin: 4px, 4px;\n  padding: 4px;\n  height: 20vh;\n  overflow-x: hidden;\n  overflow-y: auto;\n  text-align: justify;\n}\n.input-x-small[data-v-0009de4e] {\n  height: 1.5rem !important;\n  font-size: 0.8rem !important;\n}\n.table th[data-v-0009de4e],\n.table td[data-v-0009de4e] {\n  padding: 0rem;\n}\n#inputGroupSelectPac[data-v-0009de4e] {\n  padding: 0;\n}\n#pacienteDate[data-v-0009de4e] {\n  padding: 0px 1px 0px 1px;\n}\n#pacienteTime[data-v-0009de4e] {\n  padding: 0px 1px 0px 1px;\n}\n#btn-x-small[data-v-0009de4e] {\n  width: 1.5rem;\n  height: 1.5rem;\n}\n#autocomplete[data-v-0009de4e] {\n  height: 1.5rem;\n}\n", ""]);
+exports.push([module.i, "\nfieldset[data-v-0009de4e] {\n  display: block;\n  -webkit-margin-start: 2px !important;\n          margin-inline-start: 2px !important;\n  -webkit-margin-end: 2px !important;\n          margin-inline-end: 2px !important;\n  -webkit-padding-before: 0.35em !important;\n          padding-block-start: 0.35em !important;\n  -webkit-padding-start: 0.75em !important;\n          padding-inline-start: 0.75em !important;\n  -webkit-padding-end: 0.75em !important;\n          padding-inline-end: 0.75em !important;\n  -webkit-padding-after: 0.625em !important;\n          padding-block-end: 0.625em !important;\n  min-inline-size: -webkit-min-content !important;\n  min-inline-size: -moz-min-content !important;\n  min-inline-size: min-content !important;\n  border-width: 1px !important;\n  border-style: groove !important;\n  border-color: threedface !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n  width: 100%;\n  height: 100%;\n}\nlegend[data-v-0009de4e] {\n  font-size: 14px;\n  display: block !important;\n  -webkit-padding-start: 2px !important;\n          padding-inline-start: 2px !important;\n  -webkit-padding-end: 2px !important;\n          padding-inline-end: 2px !important;\n  border-width: initial !important;\n  border-style: none !important;\n  border-color: initial !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n}\ntr > td[data-v-0009de4e] {\n  font-size: 0.7rem !important;\n}\ntr > th[data-v-0009de4e] {\n  font-size: 0.7rem !important;\n}\ndiv.scroll[data-v-0009de4e] {\n  margin: 4px, 4px;\n  padding: 4px;\n  height: 20vh;\n  overflow-x: hidden;\n  overflow-y: auto;\n  text-align: justify;\n}\n.input-x-small[data-v-0009de4e] {\n  height: 1.5rem !important;\n  font-size: 0.8rem !important;\n}\n.table th[data-v-0009de4e],\n.table td[data-v-0009de4e] {\n  padding: 0rem;\n}\n#inputGroupSelectPac[data-v-0009de4e] {\n  padding: 0;\n}\n#dateOfPadding[data-v-0009de4e] {\n  padding: 0px 1px 0px 1px;\n}\n#timeOfPadding[data-v-0009de4e] {\n  padding: 0px 1px 0px 1px;\n}\n#btn-x-small[data-v-0009de4e] {\n  width: 1.5rem;\n  height: 1.5rem;\n}\n#autocomplete[data-v-0009de4e] {\n  height: 1.5rem;\n}\n", ""]);
 
 // exports
 
@@ -2521,7 +2623,7 @@ var render = function() {
                                 ],
                                 staticClass: "form-control input-x-small",
                                 staticStyle: { width: "3rem !important" },
-                                attrs: { type: "date", id: "pacienteDate" },
+                                attrs: { type: "date", id: "dateOfPadding" },
                                 domProps: { value: _vm.paciente.fecha_nac },
                                 on: {
                                   input: function($event) {
@@ -2547,7 +2649,7 @@ var render = function() {
                                   }
                                 ],
                                 staticClass: "form-control input-x-small",
-                                attrs: { type: "time", id: "pacienteTime" },
+                                attrs: { type: "time", id: "timeOfPadding" },
                                 domProps: { value: _vm.paciente.hora_nac },
                                 on: {
                                   input: function($event) {
@@ -2644,7 +2746,7 @@ var render = function() {
                               staticClass: "form-control input-x-small",
                               attrs: {
                                 type: "date",
-                                id: "pacienteDate",
+                                id: "dateOfPadding",
                                 disabled: ""
                               },
                               domProps: { value: _vm.cabecera.fech_reg },
@@ -2742,9 +2844,10 @@ var render = function() {
                                             "single-line": "",
                                             label: "Seleccione prueba",
                                             id: "autocomplete",
-                                            items: _vm.pruebas,
+                                            items: _vm.pruebasItems,
                                             "item-value": "IdProducto",
                                             "item-text": "Nombre",
+                                            "return-object": "",
                                             clearable: ""
                                           },
                                           model: {
@@ -2789,14 +2892,15 @@ var render = function() {
                                           {
                                             name: "model",
                                             rawName: "v-model",
-                                            value: _vm.cabecera.estado,
-                                            expression: "cabecera.estado"
+                                            value: _vm.pruebaSelected.Cantidad,
+                                            expression:
+                                              "pruebaSelected.Cantidad"
                                           }
                                         ],
                                         staticClass: "form-control",
-                                        attrs: { type: "number" },
+                                        attrs: { type: "number", min: "1" },
                                         domProps: {
-                                          value: _vm.cabecera.estado
+                                          value: _vm.pruebaSelected.Cantidad
                                         },
                                         on: {
                                           input: function($event) {
@@ -2804,8 +2908,8 @@ var render = function() {
                                               return
                                             }
                                             _vm.$set(
-                                              _vm.cabecera,
-                                              "estado",
+                                              _vm.pruebaSelected,
+                                              "Cantidad",
                                               $event.target.value
                                             )
                                           }
@@ -2819,7 +2923,119 @@ var render = function() {
                                   "v-col",
                                   {
                                     staticClass: "pt-0 px-1",
-                                    attrs: { cols: "5" }
+                                    attrs: { cols: "2" }
+                                  },
+                                  [
+                                    _c("div", { staticClass: "input-group" }, [
+                                      _c(
+                                        "span",
+                                        {
+                                          staticClass: "input-group-text",
+                                          staticStyle: {
+                                            width: "7rem !important"
+                                          }
+                                        },
+                                        [
+                                          _vm._v(
+                                            "Precio UNI.:\n                    "
+                                          )
+                                        ]
+                                      ),
+                                      _vm._v(" "),
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value:
+                                              _vm.pruebaSelected.PrecioUnitario,
+                                            expression:
+                                              "pruebaSelected.PrecioUnitario"
+                                          }
+                                        ],
+                                        staticClass: "form-control",
+                                        attrs: { type: "number", disabled: "" },
+                                        domProps: {
+                                          value:
+                                            _vm.pruebaSelected.PrecioUnitario
+                                        },
+                                        on: {
+                                          input: function($event) {
+                                            if ($event.target.composing) {
+                                              return
+                                            }
+                                            _vm.$set(
+                                              _vm.pruebaSelected,
+                                              "PrecioUnitario",
+                                              $event.target.value
+                                            )
+                                          }
+                                        }
+                                      })
+                                    ])
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "v-col",
+                                  {
+                                    staticClass: "pt-0 px-1",
+                                    attrs: { cols: "2" }
+                                  },
+                                  [
+                                    _c("div", { staticClass: "input-group" }, [
+                                      _c(
+                                        "span",
+                                        {
+                                          staticClass: "input-group-text",
+                                          staticStyle: {
+                                            width: "7rem !important"
+                                          }
+                                        },
+                                        [
+                                          _vm._v(
+                                            "Sub-Total:\n                    "
+                                          )
+                                        ]
+                                      ),
+                                      _vm._v(" "),
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value: _vm.pruebaSelected.SubTotal,
+                                            expression:
+                                              "pruebaSelected.SubTotal"
+                                          }
+                                        ],
+                                        staticClass: "form-control",
+                                        attrs: { type: "number", disabled: "" },
+                                        domProps: {
+                                          value: _vm.pruebaSelected.SubTotal
+                                        },
+                                        on: {
+                                          input: function($event) {
+                                            if ($event.target.composing) {
+                                              return
+                                            }
+                                            _vm.$set(
+                                              _vm.pruebaSelected,
+                                              "SubTotal",
+                                              $event.target.value
+                                            )
+                                          }
+                                        }
+                                      })
+                                    ])
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "v-col",
+                                  {
+                                    staticClass: "pt-0 px-1",
+                                    attrs: { cols: "3" }
                                   },
                                   [
                                     _c(
@@ -2846,14 +3062,17 @@ var render = function() {
                                             {
                                               name: "model",
                                               rawName: "v-model",
-                                              value: _vm.cabecera.estado,
-                                              expression: "cabecera.estado"
+                                              value:
+                                                _vm.pruebaSelected.Observacion,
+                                              expression:
+                                                "pruebaSelected.Observacion"
                                             }
                                           ],
                                           staticClass: "form-control",
                                           attrs: { rows: "1" },
                                           domProps: {
-                                            value: _vm.cabecera.estado
+                                            value:
+                                              _vm.pruebaSelected.Observacion
                                           },
                                           on: {
                                             input: function($event) {
@@ -2861,8 +3080,8 @@ var render = function() {
                                                 return
                                               }
                                               _vm.$set(
-                                                _vm.cabecera,
-                                                "estado",
+                                                _vm.pruebaSelected,
+                                                "Observacion",
                                                 $event.target.value
                                               )
                                             }
@@ -2876,7 +3095,12 @@ var render = function() {
                                             attrs: {
                                               "x-small": "",
                                               fab: "",
-                                              color: "primary"
+                                              color: "primary",
+                                              disabled: !_vm.pruebaSelected
+                                                .IdProducto
+                                            },
+                                            on: {
+                                              click: _vm.addDetalleFacOrden
                                             }
                                           },
                                           [_c("v-icon", [_vm._v("mdi-plus")])],
@@ -2924,17 +3148,15 @@ var render = function() {
                                   _vm._v("Sub Total")
                                 ]),
                                 _vm._v(" "),
-                                _c("th", { attrs: { width: "5%" } }, [
-                                  _vm._v("Resultado")
-                                ]),
-                                _vm._v(" "),
                                 _c("th", { attrs: { width: "10%" } }, [
                                   _vm._v("Resultado Automatico")
                                 ]),
                                 _vm._v(" "),
-                                _c("th", { attrs: { width: "20%" } }, [
+                                _c("th", { attrs: { width: "25%" } }, [
                                   _vm._v("Obs. Receta")
-                                ])
+                                ]),
+                                _vm._v(" "),
+                                _c("th", { attrs: { width: "3%" } })
                               ])
                             ]),
                             _vm._v(" "),
@@ -2958,23 +3180,19 @@ var render = function() {
                                   ]),
                                   _vm._v(" "),
                                   _c("td", [
-                                    _vm._v(_vm._s(detFactOrden.Precio))
-                                  ]),
-                                  _vm._v(" "),
-                                  _c("td", [
-                                    _vm._v(_vm._s(detFactOrden.Total))
+                                    _vm._v(
+                                      "S/. " +
+                                        _vm._s(
+                                          parseFloat(
+                                            detFactOrden.PrecioUnitario
+                                          )
+                                        )
+                                    )
                                   ]),
                                   _vm._v(" "),
                                   _c("td", [
                                     _vm._v(
-                                      "\n                      " +
-                                        _vm._s(
-                                          detFactOrden.resultado_items
-                                            .ValorTexto
-                                            ? "SI"
-                                            : "NO"
-                                        ) +
-                                        "\n                    "
+                                      "S/. " + _vm._s(detFactOrden.SubTotal)
                                     )
                                   ]),
                                   _vm._v(" "),
@@ -2991,7 +3209,36 @@ var render = function() {
                                     })
                                   ]),
                                   _vm._v(" "),
-                                  _c("td")
+                                  _c("td", [
+                                    _vm._v(_vm._s(detFactOrden.Observacion))
+                                  ]),
+                                  _vm._v(" "),
+                                  _c(
+                                    "td",
+                                    [
+                                      _c(
+                                        "v-btn",
+                                        {
+                                          staticClass: "error",
+                                          attrs: {
+                                            "x-small": "",
+                                            fab: "",
+                                            id: "btn-x-small"
+                                          },
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.removeDetalleFacOrden(
+                                                detFactOrden
+                                              )
+                                            }
+                                          }
+                                        },
+                                        [_c("v-icon", [_vm._v("mdi-minus")])],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  )
                                 ])
                               }),
                               0

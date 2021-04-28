@@ -640,31 +640,6 @@ export default {
           this.loading = false;
         });
     },
-    async searchBuscaResultadoOrden(element) {
-      axios
-        .post(`/api/laboratorio/anato-patologica/buscar-resultado-orden`, {
-          param: {
-            id_orden: this.ordenSelected.IdOrden,
-            id_analisis: element.Codigo,
-          },
-        })
-        .then(({ data }) => {
-          console.log(data);
-          //this.detalleFacOrden = data.resultado;
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
-            }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        })
-        .finally(() => {});
-    },
     selectOrdenFact(element) {
       this.ordenSelected;
     },
