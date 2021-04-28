@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Laboratorio\OrdenRecogida;
+use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
@@ -183,5 +184,14 @@ class OrdenLaboratorio extends Model
     {
         return OrdenRecogida::where('id_orden',$this->IdOrdenLaboratorio)
         ->orderBy('id', 'desc')->first();
+    }
+    public function tomoMuestra()
+    {
+        $user = User::find($this->IdTomaMuestra);
+        $name = "";
+        if ($user) {
+            $name = $user->ApellidoPaterno." ".$user->ApellidoMaterno." ".$user->Nombres;
+        }
+        return $name;
     }
 }

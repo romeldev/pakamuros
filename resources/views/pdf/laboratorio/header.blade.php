@@ -60,10 +60,12 @@
         </tr>
         @php
             $recogio = $orden->recogidoPor();
+            $tomoMuestra = $orden->tomoMuestra();
         @endphp
         @if ($recogio)
         <tr>
-            <td colspan="4" class="sub-title text-left">ENTREGADO A: {{$recogio->apell_nom}}</td>
+            <td class="text-left">Entregado a: {{$recogio->apell_nom}}</td>
+            <td class="text-left">Tomo muestra: {{$tomoMuestra}}</td>
         </tr>
         @endif
     </table>
