@@ -117,4 +117,24 @@ class OrdenAnatoPatologicaController extends Controller
         });
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
+    public function atencionesSelecionarPorCuenta(Request $request){
+        $search = (object)$request->param;
+        $nroCuenta = $search->nroCuenta;
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC atencionesSelecionarPorCuenta ?", [$nroCuenta]);
+        $resultado = collect($resultado);
+        if (count($resultado)>0) {
+            $resultado = $resultado->map(function ($item) {
+                $servicio = DB::connection("sqlsrv_sigh")->select("EXEC ServiciosSeleccionarPorId ?", [$item->IdServicioIngreso]);
+                $item = (array)$item;
+                $item['servicio'] = count($servicio)>0?$servicio[0]:(Object)[];
+                return $item;
+            });
+        }
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
+    public function listarTiposFinanciamientoFarmacia(){
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC TiposFinanciamientoSoloFarmacia");
+        $resultado = collect($resultado);
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
 }

@@ -120,7 +120,8 @@
                             <input
                               type="number"
                               class="form-control input-x-small"
-                              v-model="cabecera.estado"
+                              v-model="search.nroCuenta"
+                              v-on:keyup.enter="atencionesSelecionarPorCuenta()"
                             />
                             <v-btn x-small fab id="btn-x-small">
                               <v-icon>mdi-magnify</v-icon>
@@ -133,7 +134,7 @@
                               type="text"
                               disabled
                               class="form-control input-x-small"
-                              v-model="cabecera.estado"
+                              v-model="atencion.detalles"
                             />
                           </div>
                         </v-col>
@@ -160,25 +161,30 @@
                           <div class="input-group">
                             <span
                               class="input-group-text input-x-small"
-                              style="width: 5rem !important"
-                              >N° H.C:
+                              style="width: 7rem !important"
+                              >Procedencia:
                             </span>
                             <input
-                              type="number"
+                              type="text"
                               disabled
+                              style="width: 7rem !important"
                               class="form-control input-x-small"
-                              v-model="paciente.nroHistoriaClinica"
+                              v-model="atencion.servicio.Nombre"
                             />
                             <select
                               class="form-select form-control input-x-small"
                               style="width: 4rem !important"
                               id="inputGroupSelectPac"
-                              v-model="paciente.tipHistoriaClinica"
+                              v-model="atencion.IdFormaPago"
                             >
-                              <option selected>Choose...</option>
-                              <option value="1">One</option>
-                              <option value="2">Two</option>
-                              <option value="3">Three</option>
+                              <option
+                                v-for="(tipFinFarm, i_tff) in entriesTipFinFarm"
+                                :key="i_tff"
+                                disabled
+                                :value="tipFinFarm.IdTipoFinanciamiento"
+                              >
+                                {{ tipFinFarm.Descripcion }}
+                              </option>
                             </select>
                           </div>
                         </v-col>
@@ -188,6 +194,7 @@
                               type="checkbox"
                               class="form-check-input"
                               name="procedencia"
+                              v-model="chkOpciones.IAFANoCubre"
                             />
                             <label
                               class="form-check-label"
@@ -210,7 +217,7 @@
                               type="text"
                               disabled
                               class="form-control input-x-small"
-                              v-model="cabecera.estado"
+                              v-model="atencion.dFuenteFinanciamiento"
                             />
                           </div>
                         </v-col>
@@ -301,13 +308,13 @@
                     type="number"
                     disabled
                     class="form-control input-x-small"
-                    v-model="paciente.nroHistoriaClinica"
+                    v-model="datosPaciente.nroHistoriaClinica"
                   />
                   <select
                     class="form-select form-control input-x-small"
                     style="width: 4rem !important"
                     id="inputGroupSelectPac"
-                    v-model="paciente.tipHistoriaClinica"
+                    v-model="datosPaciente.tipHistoriaClinica"
                   >
                     <option selected>Choose...</option>
                     <option value="1">One</option>
@@ -325,7 +332,7 @@
                     type="text"
                     style="width: 8rem !important"
                     class="form-control input-x-small"
-                    v-model="paciente.apell_pater"
+                    v-model="datosPaciente.apell_pater"
                   />
                 </div>
                 <div class="input-group mt-1">
@@ -338,7 +345,7 @@
                     type="text"
                     style="width: 8rem !important"
                     class="form-control input-x-small"
-                    v-model="paciente.apell_mater"
+                    v-model="datosPaciente.apell_mater"
                   />
                 </div>
                 <div class="input-group mt-1">
@@ -351,7 +358,7 @@
                     type="text"
                     style="width: 8rem !important"
                     class="form-control input-x-small"
-                    v-model="paciente.primer_nom"
+                    v-model="datosPaciente.primer_nom"
                   />
                 </div>
                 <div class="input-group mt-1">
@@ -364,7 +371,7 @@
                     type="text"
                     style="width: 8rem !important"
                     class="form-control input-x-small"
-                    v-model="paciente.segundo_nom"
+                    v-model="datosPaciente.segundo_nom"
                   />
                 </div>
                 <div class="input-group mt-1">
@@ -376,7 +383,7 @@
                   <select
                     class="form-select form-control input-x-small"
                     id="inputGroupSelectPac"
-                    v-model="paciente.sexo"
+                    v-model="datosPaciente.sexo"
                   >
                     <option selected>Seleccione sexo...</option>
                     <option value="1">Masculino</option>
@@ -394,12 +401,12 @@
                     style="width: 3rem !important"
                     id="dateOfPadding"
                     class="form-control input-x-small"
-                    v-model="paciente.fecha_nac"
+                    v-model="datosPaciente.fecha_nac"
                   />
                   <input
                     type="time"
                     id="timeOfPadding"
-                    v-model="paciente.hora_nac"
+                    v-model="datosPaciente.hora_nac"
                     class="form-control input-x-small"
                   />
                 </div>
@@ -413,7 +420,7 @@
                     type="text"
                     disabled
                     class="form-control input-x-small"
-                    v-model="paciente.edad"
+                    v-model="datosPaciente.edad"
                   />
                 </div>
               </fieldset>
@@ -516,7 +523,7 @@
                         type="number"
                         disabled
                         class="form-control"
-                        v-model="pruebaSelected.SubTotal"
+                        v-model="subTotalPrueba"
                       />
                     </div>
                   </v-col>
@@ -644,6 +651,18 @@ export default {
       ApellidoPaterno: null,
       ApellidoMaterno: null,
     },
+    datosPaciente: {
+      nroHistoriaClinica: "",
+      tipHistoriaClinica: "",
+      apell_pater: "",
+      apell_mater: "",
+      primer_nom: "",
+      segundo_nom: "",
+      sexo: "Seleccione sexo...",
+      fecha_nac: "",
+      hora_nac: "",
+      edad: "",
+    },
     paciente: {
       nroHistoriaClinica: "",
       tipHistoriaClinica: "",
@@ -658,7 +677,19 @@ export default {
     },
     detalleFacOrden: [],
     entriesPruebas: [],
+    entriesTipFinFarm: [],
+    entriesAtencion: {
+      IdFormaPago: "",
+      servicio: {},
+      dFuenteFinanciamiento: ""
+    },
     pruebaSelected: {},
+    search: {
+      nroCuenta: "",
+    },
+    chkOpciones:{
+     IAFANoCubre: false,
+    },
   }),
   watch: {
     modalState(val) {},
@@ -694,17 +725,35 @@ export default {
     pruebasItems() {
       return this.entriesPruebas.map((entry) => {
         const Nombre = `${entry.Codigo}-${entry.Nombre}`;
-        const SubTotal = function (entry) {
-          return parseFloat(entry.Cantidad) * parseFloat(entry.PrecioUnitario);
-        };
-
-        return Object.assign({}, entry, { Nombre, SubTotal });
+        return Object.assign({}, entry, { Nombre });
       });
+    },
+    atencion() {
+      let detalles = ``;
+      let {
+        FechaIngreso = "",
+        dTipoServicio = "",
+        estadoCta = "",
+        IdFormaPago =""
+      } = this.entriesAtencion;
+      console.log(this.entriesAtencion);
+      FechaIngreso =
+        FechaIngreso.length > 9
+          ? new Date(FechaIngreso)
+              .toLocaleString("en-GB", { timeZone: "America/Lima" })
+              .substr(0, 10)
+          : "";
+      if (FechaIngreso.length > 9) {
+        detalles = `F.Ing: ${FechaIngreso} - ${dTipoServicio} - (Est: ${estadoCta})`;
+      }
+      IdFormaPago = this.chkOpciones.IAFANoCubre?1:IdFormaPago;
+      return Object.assign({}, this.entriesAtencion, { detalles,IdFormaPago });
     },
   },
   mounted() {},
   created() {
     this.getPruebasSelect();
+    this.getTiposFinanciamientoFarmacia();
   },
   methods: {
     getPruebasSelect() {
@@ -715,6 +764,60 @@ export default {
         })
         .then(({ data }) => {
           this.entriesPruebas = data.resultado;
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    getTiposFinanciamientoFarmacia() {
+      this.loading = true;
+      axios
+        .post(
+          `/api/laboratorio/anato-patologica/listar-tipos-financiamiento-farmacia`
+        )
+        .then(({ data }) => {
+          this.entriesTipFinFarm = data.resultado;
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    atencionesSelecionarPorCuenta() {
+      this.loading = true;
+      axios
+        .post(
+          `/api/laboratorio/anato-patologica/atenciones-selecionar-por-cuenta`,
+          {
+            param: this.search,
+          }
+        )
+        .then(({ data }) => {
+          if (data.resultado.length > 0) {
+            this.entriesAtencion = data.resultado[0];
+            //Object.assign(this.entriesAtencion, data.resultado[0]);
+          }
         })
         .catch((error) => {
           if (error.response) {
