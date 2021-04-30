@@ -136,7 +136,6 @@
             outlined
             x-small
             dark
-            @click="cambiarEstadoImpresion(item)"
             :text-color="getColorImpresion(item)"
           >
             {{

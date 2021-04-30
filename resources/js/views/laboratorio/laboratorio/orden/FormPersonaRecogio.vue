@@ -313,6 +313,7 @@ export default {
               icon: "success",
               title: data.message,
             });
+            this.cambiarEstadoImpresion();
             window.open(
               `/laboratorio/orden/resultado/exportar/${this.ordenId}`,
               "_blank"
@@ -332,6 +333,31 @@ export default {
             this.close();
           }
           // console.log(error.config);
+        });
+    },
+    cambiarEstadoImpresion() {
+      this.loading = true;
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      axios
+        .post(`/api/laboratorio/orden/estado/impreso`, {
+          IdOrdenLaboratorio: this.ordenId,
+          IdEmpleado: id,
+        })
+        .then(({ data }) => {
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
         });
     },
     close() {
