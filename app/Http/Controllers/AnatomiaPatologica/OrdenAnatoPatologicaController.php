@@ -125,8 +125,10 @@ class OrdenAnatoPatologicaController extends Controller
         if (count($resultado)>0) {
             $resultado = $resultado->map(function ($item) {
                 $servicio = DB::connection("sqlsrv_sigh")->select("EXEC ServiciosSeleccionarPorId ?", [$item->IdServicioIngreso]);
+                $medico_detalles = DB::connection("sqlsrv_sigh")->select("EXEC MedicosXidEmpleado ?", [$item->IdEmpleado]);
                 $item = (array)$item;
                 $item['servicio'] = count($servicio)>0?$servicio[0]:(Object)[];
+                $item['medico_detalles'] = count($medico_detalles)>0?$medico_detalles[0]:(Object)[];
                 return $item;
             });
         }
@@ -134,6 +136,17 @@ class OrdenAnatoPatologicaController extends Controller
     }
     public function listarTiposFinanciamientoFarmacia(){
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC TiposFinanciamientoSoloFarmacia");
+        $resultado = collect($resultado);
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
+    public function listarRegistranOrden(){
+        $where = 'dbo.EmpleadosCargos.idCargo =11';
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC EmpleadosDeImagen ?",[$where]);
+        $resultado = collect($resultado);
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
+    public function listarMedicoSolicita(){
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC LabSeleccionaMedicos");
         $resultado = collect($resultado);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }

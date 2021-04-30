@@ -630,6 +630,17 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   name: "FormPatologiaClinica",
   props: {
@@ -673,7 +684,9 @@ __webpack_require__.r(__webpack_exports__);
         IdCuentaAtencion: null,
         nroHistoriaClinica: null,
         ApellidoPaterno: null,
-        ApellidoMaterno: null
+        ApellidoMaterno: null,
+        regOrden: null,
+        IdMedicoIngreso: null
       },
       datosPaciente: {
         nroHistoriaClinica: "",
@@ -702,10 +715,14 @@ __webpack_require__.r(__webpack_exports__);
       detalleFacOrden: [],
       entriesPruebas: [],
       entriesTipFinFarm: [],
+      entriesMedicosSolicita: [],
+      entriesRegistranOrden: [],
       entriesAtencion: {
         IdFormaPago: "",
         servicio: {},
-        dFuenteFinanciamiento: ""
+        dFuenteFinanciamiento: "",
+        IdMedicoIngreso: "",
+        medico_detalles: ""
       },
       pruebaSelected: {},
       search: {
@@ -767,8 +784,9 @@ __webpack_require__.r(__webpack_exports__);
           _this$entriesAtencion4 = _this$entriesAtencion.estadoCta,
           estadoCta = _this$entriesAtencion4 === void 0 ? "" : _this$entriesAtencion4,
           _this$entriesAtencion5 = _this$entriesAtencion.IdFormaPago,
-          IdFormaPago = _this$entriesAtencion5 === void 0 ? "" : _this$entriesAtencion5;
-      console.log(this.entriesAtencion);
+          IdFormaPago = _this$entriesAtencion5 === void 0 ? "" : _this$entriesAtencion5,
+          _this$entriesAtencion6 = _this$entriesAtencion.IdEmpleado,
+          IdEmpleado = _this$entriesAtencion6 === void 0 ? "" : _this$entriesAtencion6;
       FechaIngreso = FechaIngreso.length > 9 ? new Date(FechaIngreso).toLocaleString("en-GB", {
         timeZone: "America/Lima"
       }).substr(0, 10) : "";
@@ -777,6 +795,7 @@ __webpack_require__.r(__webpack_exports__);
         detalles = "F.Ing: ".concat(FechaIngreso, " - ").concat(dTipoServicio, " - (Est: ").concat(estadoCta, ")");
       }
 
+      this.orden.IdMedicoIngreso = IdEmpleado;
       IdFormaPago = this.chkOpciones.IAFANoCubre ? 1 : IdFormaPago;
       return Object.assign({}, this.entriesAtencion, {
         detalles: detalles,
@@ -788,6 +807,8 @@ __webpack_require__.r(__webpack_exports__);
   created: function created() {
     this.getPruebasSelect();
     this.getTiposFinanciamientoFarmacia();
+    this.getRegistranOrden();
+    this.getMedicosSolita();
   },
   methods: {
     getPruebasSelect: function getPruebasSelect() {
@@ -828,18 +849,13 @@ __webpack_require__.r(__webpack_exports__);
         _this2.loading = false;
       });
     },
-    atencionesSelecionarPorCuenta: function atencionesSelecionarPorCuenta() {
+    getRegistranOrden: function getRegistranOrden() {
       var _this3 = this;
 
       this.loading = true;
-      axios.post("/api/laboratorio/anato-patologica/atenciones-selecionar-por-cuenta", {
-        param: this.search
-      }).then(function (_ref3) {
+      axios.post("/api/laboratorio/anato-patologica/listar-registran-orden").then(function (_ref3) {
         var data = _ref3.data;
-
-        if (data.resultado.length > 0) {
-          _this3.entriesAtencion = data.resultado[0]; //Object.assign(this.entriesAtencion, data.resultado[0]);
-        }
+        _this3.entriesRegistranOrden = data.resultado;
       })["catch"](function (error) {
         if (error.response) {
           if (error.response.status === 401) {}
@@ -851,12 +867,53 @@ __webpack_require__.r(__webpack_exports__);
         _this3.loading = false;
       });
     },
-    addDetalleFacOrden: function addDetalleFacOrden() {
+    getMedicosSolita: function getMedicosSolita() {
       var _this4 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/listar-medico-solicita").then(function (_ref4) {
+        var data = _ref4.data;
+        _this4.entriesMedicosSolicita = data.resultado;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {// console.log(error.request);
+        } else {// console.log("Error", error.message);
+          } // console.log(error.config);
+
+      })["finally"](function () {
+        _this4.loading = false;
+      });
+    },
+    atencionesSelecionarPorCuenta: function atencionesSelecionarPorCuenta() {
+      var _this5 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/atenciones-selecionar-por-cuenta", {
+        param: this.search
+      }).then(function (_ref5) {
+        var data = _ref5.data;
+
+        if (data.resultado.length > 0) {
+          _this5.entriesAtencion = data.resultado[0]; //Object.assign(this.entriesAtencion, data.resultado[0]);
+        }
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {// console.log(error.request);
+        } else {// console.log("Error", error.message);
+          } // console.log(error.config);
+
+      })["finally"](function () {
+        _this5.loading = false;
+      });
+    },
+    addDetalleFacOrden: function addDetalleFacOrden() {
+      var _this6 = this;
 
       var foundIndex = null;
       foundIndex = this.detalleFacOrden.findIndex(function (x) {
-        return x.IdProducto === _this4.pruebaSelected.IdProducto;
+        return x.IdProducto === _this6.pruebaSelected.IdProducto;
       });
 
       if (foundIndex === -1 && this.pruebaSelected.IdProducto) {
@@ -877,8 +934,8 @@ __webpack_require__.r(__webpack_exports__);
 
       this.pruebaSelected = {};
     },
-    removeDetalleFacOrden: function removeDetalleFacOrden(_ref4) {
-      var IdProducto = _ref4.IdProducto;
+    removeDetalleFacOrden: function removeDetalleFacOrden(_ref6) {
+      var IdProducto = _ref6.IdProducto;
       var foundIndex = null;
       foundIndex = this.detalleFacOrden.findIndex(function (x) {
         return x.IdProducto === IdProducto;
@@ -2133,10 +2190,10 @@ var render = function() {
                                                               rawName:
                                                                 "v-model",
                                                               value:
-                                                                _vm.paciente
-                                                                  .tipHistoriaClinica,
+                                                                _vm.orden
+                                                                  .regOrden,
                                                               expression:
-                                                                "paciente.tipHistoriaClinica"
+                                                                "orden.regOrden"
                                                             }
                                                           ],
                                                           staticClass:
@@ -2172,8 +2229,8 @@ var render = function() {
                                                                   return val
                                                                 })
                                                               _vm.$set(
-                                                                _vm.paciente,
-                                                                "tipHistoriaClinica",
+                                                                _vm.orden,
+                                                                "regOrden",
                                                                 $event.target
                                                                   .multiple
                                                                   ? $$selectedVal
@@ -2182,51 +2239,34 @@ var render = function() {
                                                             }
                                                           }
                                                         },
-                                                        [
-                                                          _c(
-                                                            "option",
-                                                            {
-                                                              attrs: {
-                                                                selected: ""
-                                                              }
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "Choose..."
-                                                              )
-                                                            ]
-                                                          ),
-                                                          _vm._v(" "),
-                                                          _c(
-                                                            "option",
-                                                            {
-                                                              attrs: {
-                                                                value: "1"
-                                                              }
-                                                            },
-                                                            [_vm._v("One")]
-                                                          ),
-                                                          _vm._v(" "),
-                                                          _c(
-                                                            "option",
-                                                            {
-                                                              attrs: {
-                                                                value: "2"
-                                                              }
-                                                            },
-                                                            [_vm._v("Two")]
-                                                          ),
-                                                          _vm._v(" "),
-                                                          _c(
-                                                            "option",
-                                                            {
-                                                              attrs: {
-                                                                value: "3"
-                                                              }
-                                                            },
-                                                            [_vm._v("Three")]
-                                                          )
-                                                        ]
+                                                        _vm._l(
+                                                          _vm.entriesRegistranOrden,
+                                                          function(
+                                                            regOrden,
+                                                            i_ro
+                                                          ) {
+                                                            return _c(
+                                                              "option",
+                                                              {
+                                                                key: i_ro,
+                                                                domProps: {
+                                                                  value:
+                                                                    regOrden.IdEmpleado
+                                                                }
+                                                              },
+                                                              [
+                                                                _vm._v(
+                                                                  "\n                              " +
+                                                                    _vm._s(
+                                                                      regOrden.ApNom
+                                                                    ) +
+                                                                    "\n                            "
+                                                                )
+                                                              ]
+                                                            )
+                                                          }
+                                                        ),
+                                                        0
                                                       )
                                                     ]
                                                   )
@@ -2279,10 +2319,10 @@ var render = function() {
                                                               rawName:
                                                                 "v-model",
                                                               value:
-                                                                _vm.paciente
-                                                                  .tipHistoriaClinica,
+                                                                _vm.atencion
+                                                                  .IdEmpleado,
                                                               expression:
-                                                                "paciente.tipHistoriaClinica"
+                                                                "atencion.IdEmpleado"
                                                             }
                                                           ],
                                                           staticClass:
@@ -2318,8 +2358,8 @@ var render = function() {
                                                                   return val
                                                                 })
                                                               _vm.$set(
-                                                                _vm.paciente,
-                                                                "tipHistoriaClinica",
+                                                                _vm.atencion,
+                                                                "IdEmpleado",
                                                                 $event.target
                                                                   .multiple
                                                                   ? $$selectedVal
@@ -2328,51 +2368,34 @@ var render = function() {
                                                             }
                                                           }
                                                         },
-                                                        [
-                                                          _c(
-                                                            "option",
-                                                            {
-                                                              attrs: {
-                                                                selected: ""
-                                                              }
-                                                            },
-                                                            [
-                                                              _vm._v(
-                                                                "Choose..."
-                                                              )
-                                                            ]
-                                                          ),
-                                                          _vm._v(" "),
-                                                          _c(
-                                                            "option",
-                                                            {
-                                                              attrs: {
-                                                                value: "1"
-                                                              }
-                                                            },
-                                                            [_vm._v("One")]
-                                                          ),
-                                                          _vm._v(" "),
-                                                          _c(
-                                                            "option",
-                                                            {
-                                                              attrs: {
-                                                                value: "2"
-                                                              }
-                                                            },
-                                                            [_vm._v("Two")]
-                                                          ),
-                                                          _vm._v(" "),
-                                                          _c(
-                                                            "option",
-                                                            {
-                                                              attrs: {
-                                                                value: "3"
-                                                              }
-                                                            },
-                                                            [_vm._v("Three")]
-                                                          )
-                                                        ]
+                                                        _vm._l(
+                                                          _vm.entriesMedicosSolicita,
+                                                          function(
+                                                            medSolic,
+                                                            i_ms
+                                                          ) {
+                                                            return _c(
+                                                              "option",
+                                                              {
+                                                                key: i_ms,
+                                                                domProps: {
+                                                                  value:
+                                                                    medSolic.idEmpleado
+                                                                }
+                                                              },
+                                                              [
+                                                                _vm._v(
+                                                                  "\n                              " +
+                                                                    _vm._s(
+                                                                      medSolic.ApNom
+                                                                    ) +
+                                                                    "\n                            "
+                                                                )
+                                                              ]
+                                                            )
+                                                          }
+                                                        ),
+                                                        0
                                                       )
                                                     ]
                                                   )
@@ -2416,20 +2439,24 @@ var render = function() {
                                                             name: "model",
                                                             rawName: "v-model",
                                                             value:
-                                                              _vm.cabecera
-                                                                .estado,
+                                                              _vm.atencion
+                                                                .medico_detalles
+                                                                .Colegiatura,
                                                             expression:
-                                                              "cabecera.estado"
+                                                              "atencion.medico_detalles.Colegiatura"
                                                           }
                                                         ],
                                                         staticClass:
                                                           "form-control input-x-small",
                                                         attrs: {
-                                                          type: "number"
+                                                          type: "text",
+                                                          disabled: ""
                                                         },
                                                         domProps: {
                                                           value:
-                                                            _vm.cabecera.estado
+                                                            _vm.atencion
+                                                              .medico_detalles
+                                                              .Colegiatura
                                                         },
                                                         on: {
                                                           input: function(
@@ -2442,8 +2469,9 @@ var render = function() {
                                                               return
                                                             }
                                                             _vm.$set(
-                                                              _vm.cabecera,
-                                                              "estado",
+                                                              _vm.atencion
+                                                                .medico_detalles,
+                                                              "Colegiatura",
                                                               $event.target
                                                                 .value
                                                             )

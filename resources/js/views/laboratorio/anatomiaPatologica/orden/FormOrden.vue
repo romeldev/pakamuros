@@ -248,12 +248,17 @@
                               class="form-select form-control input-x-small"
                               style="width: 4rem !important"
                               id="inputGroupSelectPac"
-                              v-model="paciente.tipHistoriaClinica"
+                              v-model="orden.regOrden"
                             >
-                              <option selected>Choose...</option>
-                              <option value="1">One</option>
-                              <option value="2">Two</option>
-                              <option value="3">Three</option>
+                              <option
+                                v-for="(
+                                  regOrden, i_ro
+                                ) in entriesRegistranOrden"
+                                :key="i_ro"
+                                :value="regOrden.IdEmpleado"
+                              >
+                                {{ regOrden.ApNom }}
+                              </option>
                             </select>
                           </div>
                         </v-col>
@@ -270,12 +275,17 @@
                               class="form-select form-control input-x-small"
                               style="width: 4rem !important"
                               id="inputGroupSelectPac"
-                              v-model="paciente.tipHistoriaClinica"
+                              v-model="atencion.IdEmpleado"
                             >
-                              <option selected>Choose...</option>
-                              <option value="1">One</option>
-                              <option value="2">Two</option>
-                              <option value="3">Three</option>
+                              <option
+                                v-for="(
+                                  medSolic, i_ms
+                                ) in entriesMedicosSolicita"
+                                :key="i_ms"
+                                :value="medSolic.idEmpleado"
+                              >
+                                {{ medSolic.ApNom }}
+                              </option>
                             </select>
                           </div>
                         </v-col>
@@ -287,9 +297,10 @@
                               >N° Colegiatura:
                             </span>
                             <input
-                              type="number"
+                              type="text"
+                              disabled
                               class="form-control input-x-small"
-                              v-model="cabecera.estado"
+                              v-model="atencion.medico_detalles.Colegiatura"
                             />
                           </div>
                         </v-col>
@@ -650,6 +661,8 @@ export default {
       nroHistoriaClinica: null,
       ApellidoPaterno: null,
       ApellidoMaterno: null,
+      regOrden: null,
+      IdMedicoIngreso: null,
     },
     datosPaciente: {
       nroHistoriaClinica: "",
@@ -678,17 +691,21 @@ export default {
     detalleFacOrden: [],
     entriesPruebas: [],
     entriesTipFinFarm: [],
+    entriesMedicosSolicita: [],
+    entriesRegistranOrden: [],
     entriesAtencion: {
       IdFormaPago: "",
       servicio: {},
-      dFuenteFinanciamiento: ""
+      dFuenteFinanciamiento: "",
+      IdMedicoIngreso: "",
+      medico_detalles: "",
     },
     pruebaSelected: {},
     search: {
       nroCuenta: "",
     },
-    chkOpciones:{
-     IAFANoCubre: false,
+    chkOpciones: {
+      IAFANoCubre: false,
     },
   }),
   watch: {
@@ -734,9 +751,9 @@ export default {
         FechaIngreso = "",
         dTipoServicio = "",
         estadoCta = "",
-        IdFormaPago =""
+        IdFormaPago = "",
+        IdEmpleado =""
       } = this.entriesAtencion;
-      console.log(this.entriesAtencion);
       FechaIngreso =
         FechaIngreso.length > 9
           ? new Date(FechaIngreso)
@@ -746,14 +763,17 @@ export default {
       if (FechaIngreso.length > 9) {
         detalles = `F.Ing: ${FechaIngreso} - ${dTipoServicio} - (Est: ${estadoCta})`;
       }
-      IdFormaPago = this.chkOpciones.IAFANoCubre?1:IdFormaPago;
-      return Object.assign({}, this.entriesAtencion, { detalles,IdFormaPago });
+      this.orden.IdMedicoIngreso = IdEmpleado;
+      IdFormaPago = this.chkOpciones.IAFANoCubre ? 1 : IdFormaPago;
+      return Object.assign({}, this.entriesAtencion, { detalles, IdFormaPago });
     },
   },
   mounted() {},
   created() {
     this.getPruebasSelect();
     this.getTiposFinanciamientoFarmacia();
+    this.getRegistranOrden();
+    this.getMedicosSolita();
   },
   methods: {
     getPruebasSelect() {
@@ -788,6 +808,50 @@ export default {
         )
         .then(({ data }) => {
           this.entriesTipFinFarm = data.resultado;
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    getRegistranOrden() {
+      this.loading = true;
+      axios
+        .post(`/api/laboratorio/anato-patologica/listar-registran-orden`)
+        .then(({ data }) => {
+          this.entriesRegistranOrden = data.resultado;
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    getMedicosSolita() {
+      this.loading = true;
+      axios
+        .post(`/api/laboratorio/anato-patologica/listar-medico-solicita`)
+        .then(({ data }) => {
+          this.entriesMedicosSolicita = data.resultado;
         })
         .catch((error) => {
           if (error.response) {
