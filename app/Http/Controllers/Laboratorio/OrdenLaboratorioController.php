@@ -500,6 +500,7 @@ class OrdenLaboratorioController extends Controller
         }
         $ordenes = "";
         $ordenes = OrdenLaboratorio::whereRaw("upper(" . $tipoBusqueda . ") like upper('%' +'" . $paramBusqueda . "' + '%')" . $estadoQuery)
+            ->withCount('customviews')
             ->orderBy('FechaCreacion', 'desc')
             ->paginate($pagesize);
         if (!$ordenes->isEmpty()) {
@@ -531,6 +532,7 @@ class OrdenLaboratorioController extends Controller
         $condition = $condition . "ApellidosNombres = '$ApellidosNombres'";
 
         $resultado = OrdenLaboratorio::whereRaw("OrdenesLaboratorio.FechaCreacion >= DATEADD(day, -1, GETDATE()) AND (" . $condition . ")")
+            ->withCount('customviews')
             ->orderBy('FechaCreacion', 'desc')
             ->get();
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
@@ -576,7 +578,7 @@ class OrdenLaboratorioController extends Controller
             return Session::flash('error', $e->getMessage());
         }
         Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Actualizo', $request->IdOrdenLaboratorio, 'Actualizo estado de impresion');
-        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "ActualizoImpresion", $request->IdEmpleado,false));
+        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "ActualizoImpresion", $request->IdEmpleado, false));
         return ['status' => 200, 'message' => 'OK', 'respuesta' => 'Actualizado'];
     }
     public function editarExamenes(Request $request)
@@ -744,7 +746,7 @@ class OrdenLaboratorioController extends Controller
                     Auditoria::Registrar($idEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba'], $resultado);
                 } else if ($temp_prueba->Resultado != $resultado) {
                     $acccion = 'Editar';
-                    if ($examen->IdEmpleadoValido!==NULL) {
+                    if ($examen->IdEmpleadoValido !== NULL) {
                         $acccion = 'Corregir';
                     }
                     Auditoria::Registrar($idEmpleado, 'Pruebas', $acccion, $prueba['IdPrueba'], $resultado);
@@ -754,6 +756,6 @@ class OrdenLaboratorioController extends Controller
                 $temp_prueba->save();
             }
         }
-       // Auditoria::Registrar($idEmpleado, 'OrdenesLaboratorio', 'Resultado', $examen->IdOrdenLaboratorio);
+        // Auditoria::Registrar($idEmpleado, 'OrdenesLaboratorio', 'Resultado', $examen->IdOrdenLaboratorio);
     }
 }
