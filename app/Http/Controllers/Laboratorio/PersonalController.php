@@ -40,8 +40,8 @@ class PersonalController extends Controller
         //$personal = Personal::select('IdPersonal',DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' '+ Nombres AS ApellidosNombres"))->get();
 
         $personal = User::select('Empleados.IdEmpleado', DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' '+ Nombres AS ApellidosNombres"))
-            ->join('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
-            ->join('Roles', 'UsuariosRoles.IdRol', '=', 'Roles.IdRol')
+            ->leftJoin('UsuariosRoles', 'Empleados.IdEmpleado', '=', 'UsuariosRoles.IdEmpleado')
+            ->leftJoin('Roles', 'UsuariosRoles.IdRol', '=', 'Roles.IdRol')
             //->where("Roles.Nombre","Anatomía Patológica")
             ->orderBy("ApellidosNombres")
             ->get();
