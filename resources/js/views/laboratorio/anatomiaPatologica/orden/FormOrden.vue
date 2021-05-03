@@ -87,6 +87,8 @@
                             type="radio"
                             class="form-check-input"
                             name="procedencia"
+                            v-model="tab"
+                            value="1"
                           />
                           <label
                             class="form-check-label"
@@ -100,6 +102,8 @@
                             type="radio"
                             class="form-check-input"
                             name="procedencia"
+                            v-model="tab"
+                            value="0"
                           />
                           <label
                             class="form-check-label"
@@ -109,133 +113,187 @@
                           </label>
                         </div>
                       </legend>
-                      <v-row>
-                        <v-col cols="3" class="py-1 pl-2 pr-0">
-                          <div class="input-group">
-                            <span
-                              class="input-group-text input-x-small"
-                              style="width: 5rem !important"
-                              >N° Cuenta:
-                            </span>
-                            <input
-                              type="number"
-                              class="form-control input-x-small"
-                              v-model="search.nroCuenta"
-                              v-on:keyup.enter="atencionesSelecionarPorCuenta()"
-                            />
-                            <v-btn x-small fab id="btn-x-small">
-                              <v-icon>mdi-magnify</v-icon>
-                            </v-btn>
-                          </div>
-                        </v-col>
-                        <v-col cols="6" class="py-1 pl-1 pr-0">
-                          <div class="input-group">
-                            <input
-                              type="text"
-                              disabled
-                              class="form-control input-x-small"
-                              v-model="atencion.detalles"
-                            />
-                          </div>
-                        </v-col>
-                        <v-col cols="3" class="py-1 pl-2 pr-2">
-                          <div class="input-group">
-                            <span
-                              class="input-group-text input-x-small"
-                              style="width: 5rem !important"
-                              >N° Receta:
-                            </span>
-                            <input
-                              type="number"
-                              class="form-control input-x-small"
-                              v-model="cabecera.estado"
-                            />
-                            <v-btn x-small fab id="btn-x-small">
-                              <v-icon>mdi-magnify</v-icon>
-                            </v-btn>
-                          </div>
+                      <v-row v-if="tab == '1'">
+                        <v-col class="mb-1 pb-1" cols="12">
+                          <v-row>
+                            <v-col cols="3" class="py-1 pl-2 pr-0">
+                              <div class="input-group">
+                                <span
+                                  class="input-group-text input-x-small"
+                                  style="width: 5rem !important"
+                                  >N° Cuenta:
+                                </span>
+                                <input
+                                  type="number"
+                                  class="form-control input-x-small"
+                                  v-model="search.nroCuenta"
+                                  v-on:keyup.enter="
+                                    atencionesSelecionarPorCuenta()
+                                  "
+                                />
+                                <v-btn x-small fab id="btn-x-small">
+                                  <v-icon>mdi-magnify</v-icon>
+                                </v-btn>
+                              </div>
+                            </v-col>
+                            <v-col cols="6" class="py-1 pl-1 pr-0">
+                              <div class="input-group">
+                                <input
+                                  type="text"
+                                  disabled
+                                  class="form-control input-x-small"
+                                  v-model="atencion.detalles"
+                                />
+                              </div>
+                            </v-col>
+                            <v-col cols="3" class="py-1 pl-2 pr-2">
+                              <div class="input-group">
+                                <span
+                                  class="input-group-text input-x-small"
+                                  style="width: 5rem !important"
+                                  >N° Receta:
+                                </span>
+                                <input
+                                  type="number"
+                                  class="form-control input-x-small"
+                                  v-model="cabecera.estado"
+                                />
+                                <v-btn x-small fab id="btn-x-small">
+                                  <v-icon>mdi-magnify</v-icon>
+                                </v-btn>
+                              </div>
+                            </v-col>
+                          </v-row>
+                          <v-row>
+                            <v-col class="py-1 pl-2 pr-0" cols="9">
+                              <div class="input-group">
+                                <span
+                                  class="input-group-text input-x-small"
+                                  style="width: 7rem !important"
+                                  >Procedencia:
+                                </span>
+                                <input
+                                  type="text"
+                                  disabled
+                                  style="width: 7rem !important"
+                                  class="form-control input-x-small"
+                                  v-model="atencion.servicio.Nombre"
+                                />
+                                <select
+                                  class="form-select form-control input-x-small"
+                                  style="width: 4rem !important"
+                                  id="inputGroupSelectPac"
+                                  v-model="atencion.IdFormaPago"
+                                >
+                                  <option
+                                    v-for="(
+                                      tipFinFarm, i_tff
+                                    ) in entriesTipFinFarm"
+                                    :key="i_tff"
+                                    disabled
+                                    :value="tipFinFarm.IdTipoFinanciamiento"
+                                  >
+                                    {{ tipFinFarm.Descripcion }}
+                                  </option>
+                                </select>
+                              </div>
+                            </v-col>
+                            <v-col class="py-1 pl-2 pr-0" cols="3">
+                              <div class="form-check form-check-inline">
+                                <input
+                                  type="checkbox"
+                                  class="form-check-input"
+                                  name="procedencia"
+                                  v-model="chkOpciones.IAFANoCubre"
+                                />
+                                <label
+                                  class="form-check-label"
+                                  for="flexCheckDefault"
+                                >
+                                  IAFA NO CUBRE
+                                </label>
+                              </div>
+                            </v-col>
+                          </v-row>
+                          <v-row>
+                            <v-col cols="6" class="py-1 pl-2 pr-2">
+                              <div class="input-group">
+                                <span
+                                  class="input-group-text input-x-small"
+                                  style="width: 7rem !important"
+                                  >Fte.Finan/IAFA:
+                                </span>
+                                <input
+                                  type="text"
+                                  disabled
+                                  class="form-control input-x-small"
+                                  v-model="atencion.dFuenteFinanciamiento"
+                                />
+                              </div>
+                            </v-col>
+                            <v-col cols="3" class="py-1 pl-2 pr-2">
+                              <div class="input-group">
+                                <span
+                                  class="input-group-text input-x-small"
+                                  style="width: 7rem !important"
+                                  >N° Cita:
+                                </span>
+                                <input
+                                  type="number"
+                                  class="form-control input-x-small"
+                                  v-model="cabecera.estado"
+                                />
+                              </div>
+                            </v-col>
+                          </v-row>
                         </v-col>
                       </v-row>
-                      <v-row>
-                        <v-col class="py-1 pl-2 pr-0" cols="9">
-                          <div class="input-group">
-                            <span
-                              class="input-group-text input-x-small"
-                              style="width: 7rem !important"
-                              >Procedencia:
-                            </span>
-                            <input
-                              type="text"
-                              disabled
-                              style="width: 7rem !important"
-                              class="form-control input-x-small"
-                              v-model="atencion.servicio.Nombre"
-                            />
-                            <select
-                              class="form-select form-control input-x-small"
-                              style="width: 4rem !important"
-                              id="inputGroupSelectPac"
-                              v-model="atencion.IdFormaPago"
-                            >
-                              <option
-                                v-for="(tipFinFarm, i_tff) in entriesTipFinFarm"
-                                :key="i_tff"
-                                disabled
-                                :value="tipFinFarm.IdTipoFinanciamiento"
-                              >
-                                {{ tipFinFarm.Descripcion }}
-                              </option>
-                            </select>
-                          </div>
-                        </v-col>
-                        <v-col class="py-1 pl-2 pr-0" cols="3">
-                          <div class="form-check form-check-inline">
-                            <input
-                              type="checkbox"
-                              class="form-check-input"
-                              name="procedencia"
-                              v-model="chkOpciones.IAFANoCubre"
-                            />
-                            <label
-                              class="form-check-label"
-                              for="flexCheckDefault"
-                            >
-                              IAFA NO CUBRE
-                            </label>
-                          </div>
+                      <v-row v-if="tab == '0'">
+                        <v-col class="mb-1 pb-1" cols="12">
+                          <v-row>
+                            <v-col cols="4" class="py-1 pl-2 pr-0">
+                              <div class="input-group">
+                                <span
+                                  class="input-group-text input-x-small"
+                                  style="width: 5rem !important"
+                                  >N° Boleta:
+                                </span>
+                                <input
+                                  type="text"
+                                  class="form-control input-x-small"
+                                  v-model="search.correlativo"
+                                />
+                                <input
+                                  type="number"
+                                  class="form-control input-x-small"
+                                  v-model="search.numeroBoleta"
+                                  style="width: 3rem !important"
+                                  v-on:keyup.enter="
+                                    atencionesSelecionarPorCuenta()
+                                  "
+                                />
+                              </div>
+                            </v-col>
+                            <v-col cols="5" class="py-1 pl-1 pr-0"> </v-col>
+                            <v-col cols="3" class="py-1 pl-2 pr-2">
+                              <div class="input-group">
+                                <span
+                                  class="input-group-text input-x-small"
+                                  style="width: 5rem !important"
+                                  >N° Orden:
+                                </span>
+                                <input
+                                  type="number"
+                                  class="form-control input-x-small"
+                                  disabled
+                                  v-model="cabecera.estado"
+                                />
+                              </div>
+                            </v-col>
+                          </v-row>
                         </v-col>
                       </v-row>
-                      <v-row>
-                        <v-col cols="6" class="py-1 pl-2 pr-2">
-                          <div class="input-group">
-                            <span
-                              class="input-group-text input-x-small"
-                              style="width: 7rem !important"
-                              >Fte.Finan/IAFA:
-                            </span>
-                            <input
-                              type="text"
-                              disabled
-                              class="form-control input-x-small"
-                              v-model="atencion.dFuenteFinanciamiento"
-                            />
-                          </div>
-                        </v-col>
-                        <v-col cols="3" class="py-1 pl-2 pr-2">
-                          <div class="input-group">
-                            <span
-                              class="input-group-text input-x-small"
-                              style="width: 7rem !important"
-                              >N° Cita:
-                            </span>
-                            <input
-                              type="number"
-                              class="form-control input-x-small"
-                              v-model="cabecera.estado"
-                            />
-                          </div>
-                        </v-col>
-                      </v-row>
+                      <!--Permanente-->
                       <v-row>
                         <v-col cols="6" class="py-1 pl-2 pr-2">
                           <div class="input-group">
@@ -328,8 +386,10 @@
                     v-model="datosPaciente.IdTipoNumeracion"
                   >
                     <option
-                    disabled
-                      v-for="(tipNumHis, i_tnh) in entriesTiposNumeracionHistoria"
+                      disabled
+                      v-for="(
+                        tipNumHis, i_tnh
+                      ) in entriesTiposNumeracionHistoria"
                       :key="i_tnh"
                       :value="tipNumHis.IdTipoNumeracion"
                     >
@@ -644,6 +704,7 @@ export default {
     return: { type: Object / Array, default: [] },
   },
   data: () => ({
+    tab: "1",
     cabecera: {
       nro_movim: "",
       estado: "Registrado",
@@ -707,9 +768,12 @@ export default {
     pruebaSelected: {},
     search: {
       nroCuenta: "",
+      correlativo: "",
+      numeroBoleta: "",
     },
     chkOpciones: {
       IAFANoCubre: false,
+      tieneCuenta: true,
     },
   }),
   watch: {
@@ -775,11 +839,9 @@ export default {
       let { FechaNacimiento = "" } = this.entriesAtencion;
       let HoraNac = FechaNacimiento.substr(11, 16);
       FechaNacimiento = FechaNacimiento.substr(0, 10);
-      let Edad = 0;
       return Object.assign({}, this.entriesAtencion, {
         FechaNacimiento,
         HoraNac,
-        Edad,
       });
     },
   },
@@ -806,11 +868,8 @@ export default {
             if (error.response.status === 401) {
             }
           } else if (error.request) {
-            // console.log(error.request);
           } else {
-            // console.log("Error", error.message);
           }
-          // console.log(error.config);
         })
         .finally(() => {
           this.loading = false;
@@ -830,11 +889,8 @@ export default {
             if (error.response.status === 401) {
             }
           } else if (error.request) {
-            // console.log(error.request);
           } else {
-            // console.log("Error", error.message);
           }
-          // console.log(error.config);
         })
         .finally(() => {
           this.loading = false;
@@ -852,11 +908,8 @@ export default {
             if (error.response.status === 401) {
             }
           } else if (error.request) {
-            // console.log(error.request);
           } else {
-            // console.log("Error", error.message);
           }
-          // console.log(error.config);
         })
         .finally(() => {
           this.loading = false;
@@ -874,11 +927,8 @@ export default {
             if (error.response.status === 401) {
             }
           } else if (error.request) {
-            // console.log(error.request);
           } else {
-            // console.log("Error", error.message);
           }
-          // console.log(error.config);
         })
         .finally(() => {
           this.loading = false;
@@ -898,11 +948,8 @@ export default {
             if (error.response.status === 401) {
             }
           } else if (error.request) {
-            // console.log(error.request);
           } else {
-            // console.log("Error", error.message);
           }
-          // console.log(error.config);
         })
         .finally(() => {
           this.loading = false;
@@ -916,18 +963,14 @@ export default {
         })
         .then(({ data }) => {
           this.entriesPaciente = data.resultado;
-          console.log(this.entriesPaciente);
         })
         .catch((error) => {
           if (error.response) {
             if (error.response.status === 401) {
             }
           } else if (error.request) {
-            // console.log(error.request);
           } else {
-            // console.log("Error", error.message);
           }
-          // console.log(error.config);
         })
         .finally(() => {
           this.loading = false;
@@ -954,11 +997,8 @@ export default {
             if (error.response.status === 401) {
             }
           } else if (error.request) {
-            // console.log(error.request);
           } else {
-            // console.log("Error", error.message);
           }
-          // console.log(error.config);
         })
         .finally(() => {
           this.loading = false;
