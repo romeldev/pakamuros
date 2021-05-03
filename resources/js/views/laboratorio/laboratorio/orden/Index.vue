@@ -225,7 +225,7 @@
                 >
               </v-list-item>
               <v-list-item
-                v-if="item.EstadoImpresion === 'No Impreso'"
+                v-if="false"
                 @click="cambiarEstadoImpresion(item)"
               >
                 <v-list-item-title class="black--text">

@@ -641,6 +641,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   name: "FormPatologiaClinica",
   props: {
@@ -688,7 +691,7 @@ __webpack_require__.r(__webpack_exports__);
         regOrden: null,
         IdMedicoIngreso: null
       },
-      datosPaciente: {
+      datosPacienteOld: {
         nroHistoriaClinica: "",
         tipHistoriaClinica: "",
         apell_pater: "",
@@ -700,23 +703,24 @@ __webpack_require__.r(__webpack_exports__);
         hora_nac: "",
         edad: ""
       },
-      paciente: {
-        nroHistoriaClinica: "",
-        tipHistoriaClinica: "",
-        apell_pater: "",
-        apell_mater: "",
-        primer_nom: "",
-        segundo_nom: "",
-        sexo: "Seleccione sexo...",
-        fecha_nac: "",
-        hora_nac: "",
-        edad: ""
+      entriesPaciente: {
+        NroHistoriaClinica: "",
+        IdTipoNumeracion: "",
+        ApellidoPaterno: "",
+        ApellidoMaterno: "",
+        PrimerNombre: "",
+        SegundoNombre: "",
+        IdTipoSexo: "Seleccione sexo...",
+        FechaNacimiento: "",
+        HoraNac: "",
+        Edad: ""
       },
       detalleFacOrden: [],
       entriesPruebas: [],
       entriesTipFinFarm: [],
       entriesMedicosSolicita: [],
       entriesRegistranOrden: [],
+      entriesTiposNumeracionHistoria: [],
       entriesAtencion: {
         IdFormaPago: "",
         servicio: {},
@@ -801,6 +805,18 @@ __webpack_require__.r(__webpack_exports__);
         detalles: detalles,
         IdFormaPago: IdFormaPago
       });
+    },
+    datosPaciente: function datosPaciente() {
+      var _this$entriesAtencion7 = this.entriesAtencion.FechaNacimiento,
+          FechaNacimiento = _this$entriesAtencion7 === void 0 ? "" : _this$entriesAtencion7;
+      var HoraNac = FechaNacimiento.substr(11, 16);
+      FechaNacimiento = FechaNacimiento.substr(0, 10);
+      var Edad = 0;
+      return Object.assign({}, this.entriesAtencion, {
+        FechaNacimiento: FechaNacimiento,
+        HoraNac: HoraNac,
+        Edad: Edad
+      });
     }
   },
   mounted: function mounted() {},
@@ -809,6 +825,7 @@ __webpack_require__.r(__webpack_exports__);
     this.getTiposFinanciamientoFarmacia();
     this.getRegistranOrden();
     this.getMedicosSolita();
+    this.getTiposNumeracionHistoria();
   },
   methods: {
     getPruebasSelect: function getPruebasSelect() {
@@ -885,18 +902,13 @@ __webpack_require__.r(__webpack_exports__);
         _this4.loading = false;
       });
     },
-    atencionesSelecionarPorCuenta: function atencionesSelecionarPorCuenta() {
+    getTiposNumeracionHistoria: function getTiposNumeracionHistoria() {
       var _this5 = this;
 
       this.loading = true;
-      axios.post("/api/laboratorio/anato-patologica/atenciones-selecionar-por-cuenta", {
-        param: this.search
-      }).then(function (_ref5) {
+      axios.post("/api/laboratorio/anato-patologica/listar-tipos-numeracion-historia").then(function (_ref5) {
         var data = _ref5.data;
-
-        if (data.resultado.length > 0) {
-          _this5.entriesAtencion = data.resultado[0]; //Object.assign(this.entriesAtencion, data.resultado[0]);
-        }
+        _this5.entriesTiposNumeracionHistoria = data.resultado;
       })["catch"](function (error) {
         if (error.response) {
           if (error.response.status === 401) {}
@@ -908,12 +920,61 @@ __webpack_require__.r(__webpack_exports__);
         _this5.loading = false;
       });
     },
-    addDetalleFacOrden: function addDetalleFacOrden() {
+    searcPacientePorId: function searcPacientePorId(idPaciente) {
       var _this6 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/buscar-paciente-por-id", {
+        param: {
+          idPaciente: idPaciente
+        }
+      }).then(function (_ref6) {
+        var data = _ref6.data;
+        _this6.entriesPaciente = data.resultado;
+        console.log(_this6.entriesPaciente);
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {// console.log(error.request);
+        } else {// console.log("Error", error.message);
+          } // console.log(error.config);
+
+      })["finally"](function () {
+        _this6.loading = false;
+      });
+    },
+    atencionesSelecionarPorCuenta: function atencionesSelecionarPorCuenta() {
+      var _this7 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/atenciones-selecionar-por-cuenta", {
+        param: this.search
+      }).then(function (_ref7) {
+        var data = _ref7.data;
+
+        if (data.resultado.length > 0) {
+          _this7.entriesAtencion = data.resultado[0];
+
+          _this7.searcPacientePorId(_this7.entriesAtencion.IdPaciente); //Object.assign(this.entriesAtencion, data.resultado[0]);
+
+        }
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {// console.log(error.request);
+        } else {// console.log("Error", error.message);
+          } // console.log(error.config);
+
+      })["finally"](function () {
+        _this7.loading = false;
+      });
+    },
+    addDetalleFacOrden: function addDetalleFacOrden() {
+      var _this8 = this;
 
       var foundIndex = null;
       foundIndex = this.detalleFacOrden.findIndex(function (x) {
-        return x.IdProducto === _this6.pruebaSelected.IdProducto;
+        return x.IdProducto === _this8.pruebaSelected.IdProducto;
       });
 
       if (foundIndex === -1 && this.pruebaSelected.IdProducto) {
@@ -934,8 +995,8 @@ __webpack_require__.r(__webpack_exports__);
 
       this.pruebaSelected = {};
     },
-    removeDetalleFacOrden: function removeDetalleFacOrden(_ref6) {
-      var IdProducto = _ref6.IdProducto;
+    removeDetalleFacOrden: function removeDetalleFacOrden(_ref8) {
+      var IdProducto = _ref8.IdProducto;
       var foundIndex = null;
       foundIndex = this.detalleFacOrden.findIndex(function (x) {
         return x.IdProducto === IdProducto;
@@ -2522,15 +2583,15 @@ var render = function() {
                                   {
                                     name: "model",
                                     rawName: "v-model",
-                                    value: _vm.datosPaciente.nroHistoriaClinica,
+                                    value: _vm.datosPaciente.NroHistoriaClinica,
                                     expression:
-                                      "datosPaciente.nroHistoriaClinica"
+                                      "datosPaciente.NroHistoriaClinica"
                                   }
                                 ],
                                 staticClass: "form-control input-x-small",
                                 attrs: { type: "number", disabled: "" },
                                 domProps: {
-                                  value: _vm.datosPaciente.nroHistoriaClinica
+                                  value: _vm.datosPaciente.NroHistoriaClinica
                                 },
                                 on: {
                                   input: function($event) {
@@ -2539,7 +2600,7 @@ var render = function() {
                                     }
                                     _vm.$set(
                                       _vm.datosPaciente,
-                                      "nroHistoriaClinica",
+                                      "NroHistoriaClinica",
                                       $event.target.value
                                     )
                                   }
@@ -2553,10 +2614,9 @@ var render = function() {
                                     {
                                       name: "model",
                                       rawName: "v-model",
-                                      value:
-                                        _vm.datosPaciente.tipHistoriaClinica,
+                                      value: _vm.datosPaciente.IdTipoNumeracion,
                                       expression:
-                                        "datosPaciente.tipHistoriaClinica"
+                                        "datosPaciente.IdTipoNumeracion"
                                     }
                                   ],
                                   staticClass:
@@ -2578,7 +2638,7 @@ var render = function() {
                                         })
                                       _vm.$set(
                                         _vm.datosPaciente,
-                                        "tipHistoriaClinica",
+                                        "IdTipoNumeracion",
                                         $event.target.multiple
                                           ? $$selectedVal
                                           : $$selectedVal[0]
@@ -2586,23 +2646,29 @@ var render = function() {
                                     }
                                   }
                                 },
-                                [
-                                  _c("option", { attrs: { selected: "" } }, [
-                                    _vm._v("Choose...")
-                                  ]),
-                                  _vm._v(" "),
-                                  _c("option", { attrs: { value: "1" } }, [
-                                    _vm._v("One")
-                                  ]),
-                                  _vm._v(" "),
-                                  _c("option", { attrs: { value: "2" } }, [
-                                    _vm._v("Two")
-                                  ]),
-                                  _vm._v(" "),
-                                  _c("option", { attrs: { value: "3" } }, [
-                                    _vm._v("Three")
-                                  ])
-                                ]
+                                _vm._l(
+                                  _vm.entriesTiposNumeracionHistoria,
+                                  function(tipNumHis, i_tnh) {
+                                    return _c(
+                                      "option",
+                                      {
+                                        key: i_tnh,
+                                        attrs: { disabled: "" },
+                                        domProps: {
+                                          value: tipNumHis.IdTipoNumeracion
+                                        }
+                                      },
+                                      [
+                                        _vm._v(
+                                          "\n                    " +
+                                            _vm._s(tipNumHis.DescripcionLarga) +
+                                            "\n                  "
+                                        )
+                                      ]
+                                    )
+                                  }
+                                ),
+                                0
                               )
                             ]),
                             _vm._v(" "),
@@ -2621,15 +2687,15 @@ var render = function() {
                                   {
                                     name: "model",
                                     rawName: "v-model",
-                                    value: _vm.datosPaciente.apell_pater,
-                                    expression: "datosPaciente.apell_pater"
+                                    value: _vm.datosPaciente.ApellidoPaterno,
+                                    expression: "datosPaciente.ApellidoPaterno"
                                   }
                                 ],
                                 staticClass: "form-control input-x-small",
                                 staticStyle: { width: "8rem !important" },
                                 attrs: { type: "text" },
                                 domProps: {
-                                  value: _vm.datosPaciente.apell_pater
+                                  value: _vm.datosPaciente.ApellidoPaterno
                                 },
                                 on: {
                                   input: function($event) {
@@ -2638,7 +2704,7 @@ var render = function() {
                                     }
                                     _vm.$set(
                                       _vm.datosPaciente,
-                                      "apell_pater",
+                                      "ApellidoPaterno",
                                       $event.target.value
                                     )
                                   }
@@ -2661,15 +2727,15 @@ var render = function() {
                                   {
                                     name: "model",
                                     rawName: "v-model",
-                                    value: _vm.datosPaciente.apell_mater,
-                                    expression: "datosPaciente.apell_mater"
+                                    value: _vm.datosPaciente.ApellidoMaterno,
+                                    expression: "datosPaciente.ApellidoMaterno"
                                   }
                                 ],
                                 staticClass: "form-control input-x-small",
                                 staticStyle: { width: "8rem !important" },
                                 attrs: { type: "text" },
                                 domProps: {
-                                  value: _vm.datosPaciente.apell_mater
+                                  value: _vm.datosPaciente.ApellidoMaterno
                                 },
                                 on: {
                                   input: function($event) {
@@ -2678,7 +2744,7 @@ var render = function() {
                                     }
                                     _vm.$set(
                                       _vm.datosPaciente,
-                                      "apell_mater",
+                                      "ApellidoMaterno",
                                       $event.target.value
                                     )
                                   }
@@ -2701,15 +2767,15 @@ var render = function() {
                                   {
                                     name: "model",
                                     rawName: "v-model",
-                                    value: _vm.datosPaciente.primer_nom,
-                                    expression: "datosPaciente.primer_nom"
+                                    value: _vm.datosPaciente.PrimerNombre,
+                                    expression: "datosPaciente.PrimerNombre"
                                   }
                                 ],
                                 staticClass: "form-control input-x-small",
                                 staticStyle: { width: "8rem !important" },
                                 attrs: { type: "text" },
                                 domProps: {
-                                  value: _vm.datosPaciente.primer_nom
+                                  value: _vm.datosPaciente.PrimerNombre
                                 },
                                 on: {
                                   input: function($event) {
@@ -2718,7 +2784,7 @@ var render = function() {
                                     }
                                     _vm.$set(
                                       _vm.datosPaciente,
-                                      "primer_nom",
+                                      "PrimerNombre",
                                       $event.target.value
                                     )
                                   }
@@ -2741,15 +2807,15 @@ var render = function() {
                                   {
                                     name: "model",
                                     rawName: "v-model",
-                                    value: _vm.datosPaciente.segundo_nom,
-                                    expression: "datosPaciente.segundo_nom"
+                                    value: _vm.datosPaciente.SegundoNombre,
+                                    expression: "datosPaciente.SegundoNombre"
                                   }
                                 ],
                                 staticClass: "form-control input-x-small",
                                 staticStyle: { width: "8rem !important" },
                                 attrs: { type: "text" },
                                 domProps: {
-                                  value: _vm.datosPaciente.segundo_nom
+                                  value: _vm.datosPaciente.SegundoNombre
                                 },
                                 on: {
                                   input: function($event) {
@@ -2758,7 +2824,7 @@ var render = function() {
                                     }
                                     _vm.$set(
                                       _vm.datosPaciente,
-                                      "segundo_nom",
+                                      "SegundoNombre",
                                       $event.target.value
                                     )
                                   }
@@ -2771,7 +2837,7 @@ var render = function() {
                                 "span",
                                 {
                                   staticClass: "input-group-text input-x-small",
-                                  staticStyle: { width: "5rem !important" }
+                                  staticStyle: { width: "8rem !important" }
                                 },
                                 [_vm._v("Sexo:")]
                               ),
@@ -2783,8 +2849,8 @@ var render = function() {
                                     {
                                       name: "model",
                                       rawName: "v-model",
-                                      value: _vm.datosPaciente.sexo,
-                                      expression: "datosPaciente.sexo"
+                                      value: _vm.datosPaciente.IdTipoSexo,
+                                      expression: "datosPaciente.IdTipoSexo"
                                     }
                                   ],
                                   staticClass:
@@ -2805,7 +2871,7 @@ var render = function() {
                                         })
                                       _vm.$set(
                                         _vm.datosPaciente,
-                                        "sexo",
+                                        "IdTipoSexo",
                                         $event.target.multiple
                                           ? $$selectedVal
                                           : $$selectedVal[0]
@@ -2814,17 +2880,23 @@ var render = function() {
                                   }
                                 },
                                 [
-                                  _c("option", { attrs: { selected: "" } }, [
-                                    _vm._v("Seleccione sexo...")
-                                  ]),
+                                  _c(
+                                    "option",
+                                    { attrs: { disabled: "", selected: "" } },
+                                    [_vm._v("Seleccione sexo...")]
+                                  ),
                                   _vm._v(" "),
-                                  _c("option", { attrs: { value: "1" } }, [
-                                    _vm._v("Masculino")
-                                  ]),
+                                  _c(
+                                    "option",
+                                    { attrs: { disabled: "", value: "1" } },
+                                    [_vm._v("Masculino")]
+                                  ),
                                   _vm._v(" "),
-                                  _c("option", { attrs: { value: "2" } }, [
-                                    _vm._v("Femenino")
-                                  ])
+                                  _c(
+                                    "option",
+                                    { attrs: { disabled: "", value: "2" } },
+                                    [_vm._v("Femenino")]
+                                  )
                                 ]
                               )
                             ]),
@@ -2834,9 +2906,9 @@ var render = function() {
                                 "span",
                                 {
                                   staticClass: "input-group-text input-x-small",
-                                  staticStyle: { width: "5rem !important" }
+                                  staticStyle: { width: "7rem !important" }
                                 },
-                                [_vm._v("F.Naciento:\n                ")]
+                                [_vm._v("F.Nacimiento:\n                ")]
                               ),
                               _vm._v(" "),
                               _c("input", {
@@ -2844,15 +2916,14 @@ var render = function() {
                                   {
                                     name: "model",
                                     rawName: "v-model",
-                                    value: _vm.datosPaciente.fecha_nac,
-                                    expression: "datosPaciente.fecha_nac"
+                                    value: _vm.datosPaciente.FechaNacimiento,
+                                    expression: "datosPaciente.FechaNacimiento"
                                   }
                                 ],
                                 staticClass: "form-control input-x-small",
-                                staticStyle: { width: "3rem !important" },
                                 attrs: { type: "date", id: "dateOfPadding" },
                                 domProps: {
-                                  value: _vm.datosPaciente.fecha_nac
+                                  value: _vm.datosPaciente.FechaNacimiento
                                 },
                                 on: {
                                   input: function($event) {
@@ -2861,7 +2932,7 @@ var render = function() {
                                     }
                                     _vm.$set(
                                       _vm.datosPaciente,
-                                      "fecha_nac",
+                                      "FechaNacimiento",
                                       $event.target.value
                                     )
                                   }
@@ -2873,13 +2944,13 @@ var render = function() {
                                   {
                                     name: "model",
                                     rawName: "v-model",
-                                    value: _vm.datosPaciente.hora_nac,
-                                    expression: "datosPaciente.hora_nac"
+                                    value: _vm.datosPaciente.HoraNac,
+                                    expression: "datosPaciente.HoraNac"
                                   }
                                 ],
                                 staticClass: "form-control input-x-small",
                                 attrs: { type: "time", id: "timeOfPadding" },
-                                domProps: { value: _vm.datosPaciente.hora_nac },
+                                domProps: { value: _vm.datosPaciente.HoraNac },
                                 on: {
                                   input: function($event) {
                                     if ($event.target.composing) {
@@ -2887,7 +2958,7 @@ var render = function() {
                                     }
                                     _vm.$set(
                                       _vm.datosPaciente,
-                                      "hora_nac",
+                                      "HoraNac",
                                       $event.target.value
                                     )
                                   }
@@ -2917,13 +2988,13 @@ var render = function() {
                                     {
                                       name: "model",
                                       rawName: "v-model",
-                                      value: _vm.datosPaciente.edad,
-                                      expression: "datosPaciente.edad"
+                                      value: _vm.datosPaciente.Edad,
+                                      expression: "datosPaciente.Edad"
                                     }
                                   ],
                                   staticClass: "form-control input-x-small",
                                   attrs: { type: "text", disabled: "" },
-                                  domProps: { value: _vm.datosPaciente.edad },
+                                  domProps: { value: _vm.datosPaciente.Edad },
                                   on: {
                                     input: function($event) {
                                       if ($event.target.composing) {
@@ -2931,7 +3002,7 @@ var render = function() {
                                       }
                                       _vm.$set(
                                         _vm.datosPaciente,
-                                        "edad",
+                                        "Edad",
                                         $event.target.value
                                       )
                                     }

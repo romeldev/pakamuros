@@ -319,18 +319,22 @@
                     type="number"
                     disabled
                     class="form-control input-x-small"
-                    v-model="datosPaciente.nroHistoriaClinica"
+                    v-model="datosPaciente.NroHistoriaClinica"
                   />
                   <select
                     class="form-select form-control input-x-small"
                     style="width: 4rem !important"
                     id="inputGroupSelectPac"
-                    v-model="datosPaciente.tipHistoriaClinica"
+                    v-model="datosPaciente.IdTipoNumeracion"
                   >
-                    <option selected>Choose...</option>
-                    <option value="1">One</option>
-                    <option value="2">Two</option>
-                    <option value="3">Three</option>
+                    <option
+                    disabled
+                      v-for="(tipNumHis, i_tnh) in entriesTiposNumeracionHistoria"
+                      :key="i_tnh"
+                      :value="tipNumHis.IdTipoNumeracion"
+                    >
+                      {{ tipNumHis.DescripcionLarga }}
+                    </option>
                   </select>
                 </div>
                 <div class="input-group mt-1">
@@ -343,7 +347,7 @@
                     type="text"
                     style="width: 8rem !important"
                     class="form-control input-x-small"
-                    v-model="datosPaciente.apell_pater"
+                    v-model="datosPaciente.ApellidoPaterno"
                   />
                 </div>
                 <div class="input-group mt-1">
@@ -356,7 +360,7 @@
                     type="text"
                     style="width: 8rem !important"
                     class="form-control input-x-small"
-                    v-model="datosPaciente.apell_mater"
+                    v-model="datosPaciente.ApellidoMaterno"
                   />
                 </div>
                 <div class="input-group mt-1">
@@ -369,7 +373,7 @@
                     type="text"
                     style="width: 8rem !important"
                     class="form-control input-x-small"
-                    v-model="datosPaciente.primer_nom"
+                    v-model="datosPaciente.PrimerNombre"
                   />
                 </div>
                 <div class="input-group mt-1">
@@ -382,42 +386,41 @@
                     type="text"
                     style="width: 8rem !important"
                     class="form-control input-x-small"
-                    v-model="datosPaciente.segundo_nom"
+                    v-model="datosPaciente.SegundoNombre"
                   />
                 </div>
                 <div class="input-group mt-1">
                   <span
                     class="input-group-text input-x-small"
-                    style="width: 5rem !important"
+                    style="width: 8rem !important"
                     >Sexo:</span
                   >
                   <select
                     class="form-select form-control input-x-small"
                     id="inputGroupSelectPac"
-                    v-model="datosPaciente.sexo"
+                    v-model="datosPaciente.IdTipoSexo"
                   >
-                    <option selected>Seleccione sexo...</option>
-                    <option value="1">Masculino</option>
-                    <option value="2">Femenino</option>
+                    <option disabled selected>Seleccione sexo...</option>
+                    <option disabled value="1">Masculino</option>
+                    <option disabled value="2">Femenino</option>
                   </select>
                 </div>
                 <div class="input-group mt-1">
                   <span
                     class="input-group-text input-x-small"
-                    style="width: 5rem !important"
-                    >F.Naciento:
+                    style="width: 7rem !important"
+                    >F.Nacimiento:
                   </span>
                   <input
                     type="date"
-                    style="width: 3rem !important"
                     id="dateOfPadding"
                     class="form-control input-x-small"
-                    v-model="datosPaciente.fecha_nac"
+                    v-model="datosPaciente.FechaNacimiento"
                   />
                   <input
                     type="time"
                     id="timeOfPadding"
-                    v-model="datosPaciente.hora_nac"
+                    v-model="datosPaciente.HoraNac"
                     class="form-control input-x-small"
                   />
                 </div>
@@ -431,7 +434,7 @@
                     type="text"
                     disabled
                     class="form-control input-x-small"
-                    v-model="datosPaciente.edad"
+                    v-model="datosPaciente.Edad"
                   />
                 </div>
               </fieldset>
@@ -664,7 +667,7 @@ export default {
       regOrden: null,
       IdMedicoIngreso: null,
     },
-    datosPaciente: {
+    datosPacienteOld: {
       nroHistoriaClinica: "",
       tipHistoriaClinica: "",
       apell_pater: "",
@@ -676,23 +679,24 @@ export default {
       hora_nac: "",
       edad: "",
     },
-    paciente: {
-      nroHistoriaClinica: "",
-      tipHistoriaClinica: "",
-      apell_pater: "",
-      apell_mater: "",
-      primer_nom: "",
-      segundo_nom: "",
-      sexo: "Seleccione sexo...",
-      fecha_nac: "",
-      hora_nac: "",
-      edad: "",
+    entriesPaciente: {
+      NroHistoriaClinica: "",
+      IdTipoNumeracion: "",
+      ApellidoPaterno: "",
+      ApellidoMaterno: "",
+      PrimerNombre: "",
+      SegundoNombre: "",
+      IdTipoSexo: "Seleccione sexo...",
+      FechaNacimiento: "",
+      HoraNac: "",
+      Edad: "",
     },
     detalleFacOrden: [],
     entriesPruebas: [],
     entriesTipFinFarm: [],
     entriesMedicosSolicita: [],
     entriesRegistranOrden: [],
+    entriesTiposNumeracionHistoria: [],
     entriesAtencion: {
       IdFormaPago: "",
       servicio: {},
@@ -752,7 +756,7 @@ export default {
         dTipoServicio = "",
         estadoCta = "",
         IdFormaPago = "",
-        IdEmpleado =""
+        IdEmpleado = "",
       } = this.entriesAtencion;
       FechaIngreso =
         FechaIngreso.length > 9
@@ -767,6 +771,17 @@ export default {
       IdFormaPago = this.chkOpciones.IAFANoCubre ? 1 : IdFormaPago;
       return Object.assign({}, this.entriesAtencion, { detalles, IdFormaPago });
     },
+    datosPaciente() {
+      let { FechaNacimiento = "" } = this.entriesAtencion;
+      let HoraNac = FechaNacimiento.substr(11, 16);
+      FechaNacimiento = FechaNacimiento.substr(0, 10);
+      let Edad = 0;
+      return Object.assign({}, this.entriesAtencion, {
+        FechaNacimiento,
+        HoraNac,
+        Edad,
+      });
+    },
   },
   mounted() {},
   created() {
@@ -774,6 +789,7 @@ export default {
     this.getTiposFinanciamientoFarmacia();
     this.getRegistranOrden();
     this.getMedicosSolita();
+    this.getTiposNumeracionHistoria();
   },
   methods: {
     getPruebasSelect() {
@@ -868,6 +884,55 @@ export default {
           this.loading = false;
         });
     },
+    getTiposNumeracionHistoria() {
+      this.loading = true;
+      axios
+        .post(
+          `/api/laboratorio/anato-patologica/listar-tipos-numeracion-historia`
+        )
+        .then(({ data }) => {
+          this.entriesTiposNumeracionHistoria = data.resultado;
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    searcPacientePorId(idPaciente) {
+      this.loading = true;
+      axios
+        .post(`/api/laboratorio/anato-patologica/buscar-paciente-por-id`, {
+          param: { idPaciente: idPaciente },
+        })
+        .then(({ data }) => {
+          this.entriesPaciente = data.resultado;
+          console.log(this.entriesPaciente);
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
     atencionesSelecionarPorCuenta() {
       this.loading = true;
       axios
@@ -880,6 +945,7 @@ export default {
         .then(({ data }) => {
           if (data.resultado.length > 0) {
             this.entriesAtencion = data.resultado[0];
+            this.searcPacientePorId(this.entriesAtencion.IdPaciente);
             //Object.assign(this.entriesAtencion, data.resultado[0]);
           }
         })

@@ -94,6 +94,13 @@ class OrdenAnatoPatologicaController extends Controller
         $resultado = collect($resultado);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
+    public function searchPacientePorId(Request $request){
+        $search = (object)$request->param;
+        $idPaciente = $search->idPaciente;
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC PacientesSeleccionarPorId ?",[$idPaciente]);
+        $resultado = collect($resultado);
+        return ['status' => 200, 'message' => 'OK', 'resultado' => count($resultado)>0?$resultado[0]:(Object)[]];
+    }
     public function listarPruebas(Request $request)
     {
         $search = (object)$request->param;
@@ -147,6 +154,11 @@ class OrdenAnatoPatologicaController extends Controller
     }
     public function listarMedicoSolicita(){
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC LabSeleccionaMedicos");
+        $resultado = collect($resultado);
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
+    public function listarTiposNumeracionHistoria(){
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC TiposNumeracionHistoriaSeleccionarTodos");
         $resultado = collect($resultado);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
