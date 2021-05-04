@@ -261,16 +261,14 @@
                                 <input
                                   type="text"
                                   class="form-control input-x-small"
-                                  v-model="search.correlativo"
+                                  v-model="search.serie"
                                 />
                                 <input
                                   type="number"
                                   class="form-control input-x-small"
-                                  v-model="search.numeroBoleta"
+                                  v-model="search.correlativo"
                                   style="width: 3rem !important"
-                                  v-on:keyup.enter="
-                                    atencionesSelecionarPorCuenta()
-                                  "
+                                  v-on:keyup.enter="comprobantePorNroSerie()"
                                 />
                               </div>
                             </v-col>
@@ -728,18 +726,6 @@ export default {
       regOrden: null,
       IdMedicoIngreso: null,
     },
-    datosPacienteOld: {
-      nroHistoriaClinica: "",
-      tipHistoriaClinica: "",
-      apell_pater: "",
-      apell_mater: "",
-      primer_nom: "",
-      segundo_nom: "",
-      sexo: "Seleccione sexo...",
-      fecha_nac: "",
-      hora_nac: "",
-      edad: "",
-    },
     entriesPaciente: {
       NroHistoriaClinica: "",
       IdTipoNumeracion: "",
@@ -765,11 +751,17 @@ export default {
       IdMedicoIngreso: "",
       medico_detalles: "",
     },
+    entriesComprobante: {
+      idOrdenPago: "",
+      RazonSocial: "",
+      IdPaciente: "",
+      IdCuentaAtencion: "",
+    },
     pruebaSelected: {},
     search: {
       nroCuenta: "",
+      serie: "",
       correlativo: "",
-      numeroBoleta: "",
     },
     chkOpciones: {
       IAFANoCubre: false,
@@ -777,7 +769,14 @@ export default {
     },
   }),
   watch: {
-    modalState(val) {},
+    "entriesComprobante.IdCuentaAtencion": {
+      handler: function (val, oldVal){
+        if (val) {
+          this.search.nroCuenta = val;
+          this.atencionesSelecionarPorCuenta();
+        }
+      },
+    },
   },
   computed: {
     title() {
@@ -836,10 +835,10 @@ export default {
       return Object.assign({}, this.entriesAtencion, { detalles, IdFormaPago });
     },
     datosPaciente() {
-      let { FechaNacimiento = "" } = this.entriesAtencion;
+      let { FechaNacimiento = "" } = this.entriesPaciente;
       let HoraNac = FechaNacimiento.substr(11, 16);
       FechaNacimiento = FechaNacimiento.substr(0, 10);
-      return Object.assign({}, this.entriesAtencion, {
+      return Object.assign({}, this.entriesPaciente, {
         FechaNacimiento,
         HoraNac,
       });
@@ -989,6 +988,37 @@ export default {
           if (data.resultado.length > 0) {
             this.entriesAtencion = data.resultado[0];
             this.searcPacientePorId(this.entriesAtencion.IdPaciente);
+            //Object.assign(this.entriesAtencion, data.resultado[0]);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+          } else {
+          }
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    comprobantePorNroSerie() {
+      this.loading = true;
+      axios
+        .post(
+          `/api/laboratorio/anato-patologica/buscar-comprobante-por-nro-serie`,
+          {
+            param: this.search,
+          }
+        )
+        .then(({ data }) => {
+          if (data.resultado.length > 0) {
+            let _val = data.resultado[0];
+            if (_val.IdCuentaAtencion) {
+              console.log(_val);
+              this.entriesComprobante = _val;
+            }
             //Object.assign(this.entriesAtencion, data.resultado[0]);
           }
         })

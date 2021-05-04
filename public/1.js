@@ -702,8 +702,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   name: "FormPatologiaClinica",
   props: {
@@ -752,18 +750,6 @@ __webpack_require__.r(__webpack_exports__);
         regOrden: null,
         IdMedicoIngreso: null
       },
-      datosPacienteOld: {
-        nroHistoriaClinica: "",
-        tipHistoriaClinica: "",
-        apell_pater: "",
-        apell_mater: "",
-        primer_nom: "",
-        segundo_nom: "",
-        sexo: "Seleccione sexo...",
-        fecha_nac: "",
-        hora_nac: "",
-        edad: ""
-      },
       entriesPaciente: {
         NroHistoriaClinica: "",
         IdTipoNumeracion: "",
@@ -789,11 +775,17 @@ __webpack_require__.r(__webpack_exports__);
         IdMedicoIngreso: "",
         medico_detalles: ""
       },
+      entriesComprobante: {
+        idOrdenPago: "",
+        RazonSocial: "",
+        IdPaciente: "",
+        IdCuentaAtencion: ""
+      },
       pruebaSelected: {},
       search: {
         nroCuenta: "",
-        correlativo: "",
-        numeroBoleta: ""
+        serie: "",
+        correlativo: ""
       },
       chkOpciones: {
         IAFANoCubre: false,
@@ -802,7 +794,14 @@ __webpack_require__.r(__webpack_exports__);
     };
   },
   watch: {
-    modalState: function modalState(val) {}
+    "entriesComprobante.IdCuentaAtencion": {
+      handler: function handler(val, oldVal) {
+        if (val) {
+          this.search.nroCuenta = val;
+          this.atencionesSelecionarPorCuenta();
+        }
+      }
+    }
   },
   computed: {
     title: function title() {
@@ -871,11 +870,11 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     datosPaciente: function datosPaciente() {
-      var _this$entriesAtencion7 = this.entriesAtencion.FechaNacimiento,
-          FechaNacimiento = _this$entriesAtencion7 === void 0 ? "" : _this$entriesAtencion7;
+      var _this$entriesPaciente = this.entriesPaciente.FechaNacimiento,
+          FechaNacimiento = _this$entriesPaciente === void 0 ? "" : _this$entriesPaciente;
       var HoraNac = FechaNacimiento.substr(11, 16);
       FechaNacimiento = FechaNacimiento.substr(0, 10);
-      return Object.assign({}, this.entriesAtencion, {
+      return Object.assign({}, this.entriesPaciente, {
         FechaNacimiento: FechaNacimiento,
         HoraNac: HoraNac
       });
@@ -1009,12 +1008,38 @@ __webpack_require__.r(__webpack_exports__);
         _this7.loading = false;
       });
     },
-    addDetalleFacOrden: function addDetalleFacOrden() {
+    comprobantePorNroSerie: function comprobantePorNroSerie() {
       var _this8 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/buscar-comprobante-por-nro-serie", {
+        param: this.search
+      }).then(function (_ref8) {
+        var data = _ref8.data;
+
+        if (data.resultado.length > 0) {
+          var _val = data.resultado[0];
+
+          if (_val.IdCuentaAtencion) {
+            console.log(_val);
+            _this8.entriesComprobante = _val;
+          } //Object.assign(this.entriesAtencion, data.resultado[0]);
+
+        }
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
+      })["finally"](function () {
+        _this8.loading = false;
+      });
+    },
+    addDetalleFacOrden: function addDetalleFacOrden() {
+      var _this9 = this;
 
       var foundIndex = null;
       foundIndex = this.detalleFacOrden.findIndex(function (x) {
-        return x.IdProducto === _this8.pruebaSelected.IdProducto;
+        return x.IdProducto === _this9.pruebaSelected.IdProducto;
       });
 
       if (foundIndex === -1 && this.pruebaSelected.IdProducto) {
@@ -1035,8 +1060,8 @@ __webpack_require__.r(__webpack_exports__);
 
       this.pruebaSelected = {};
     },
-    removeDetalleFacOrden: function removeDetalleFacOrden(_ref8) {
-      var IdProducto = _ref8.IdProducto;
+    removeDetalleFacOrden: function removeDetalleFacOrden(_ref9) {
+      var IdProducto = _ref9.IdProducto;
       var foundIndex = null;
       foundIndex = this.detalleFacOrden.findIndex(function (x) {
         return x.IdProducto === IdProducto;
@@ -2476,9 +2501,9 @@ var render = function() {
                                                                         value:
                                                                           _vm
                                                                             .search
-                                                                            .correlativo,
+                                                                            .serie,
                                                                         expression:
-                                                                          "search.correlativo"
+                                                                          "search.serie"
                                                                       }
                                                                     ],
                                                                     staticClass:
@@ -2491,7 +2516,7 @@ var render = function() {
                                                                       value:
                                                                         _vm
                                                                           .search
-                                                                          .correlativo
+                                                                          .serie
                                                                     },
                                                                     on: {
                                                                       input: function(
@@ -2506,7 +2531,7 @@ var render = function() {
                                                                         }
                                                                         _vm.$set(
                                                                           _vm.search,
-                                                                          "correlativo",
+                                                                          "serie",
                                                                           $event
                                                                             .target
                                                                             .value
@@ -2525,9 +2550,9 @@ var render = function() {
                                                                         value:
                                                                           _vm
                                                                             .search
-                                                                            .numeroBoleta,
+                                                                            .correlativo,
                                                                         expression:
-                                                                          "search.numeroBoleta"
+                                                                          "search.correlativo"
                                                                       }
                                                                     ],
                                                                     staticClass:
@@ -2544,7 +2569,7 @@ var render = function() {
                                                                       value:
                                                                         _vm
                                                                           .search
-                                                                          .numeroBoleta
+                                                                          .correlativo
                                                                     },
                                                                     on: {
                                                                       keyup: function(
@@ -2564,7 +2589,7 @@ var render = function() {
                                                                         ) {
                                                                           return null
                                                                         }
-                                                                        return _vm.atencionesSelecionarPorCuenta()
+                                                                        return _vm.comprobantePorNroSerie()
                                                                       },
                                                                       input: function(
                                                                         $event
@@ -2578,7 +2603,7 @@ var render = function() {
                                                                         }
                                                                         _vm.$set(
                                                                           _vm.search,
-                                                                          "numeroBoleta",
+                                                                          "correlativo",
                                                                           $event
                                                                             .target
                                                                             .value

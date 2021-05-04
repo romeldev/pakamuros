@@ -82,16 +82,12 @@ class OrdenAnatoPatologicaController extends Controller
         });
         return ['status' => 200, 'message' => 'OK', 'resultado' => $facturaciones ?? []];
     }
-
-
-
     public function BuscarPruebaTieneResultado(Request $request)
     {
         $search = (object)$request->param;
         $idAnali = $search->id_analisis;
         $idOrden = (int)$search->id_orden;
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC PruebaTieneResultado ?,?", [$idAnali, $idOrden]);
-        $resultado = collect($resultado);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
     public function searchPacientePorId(Request $request)
@@ -140,8 +136,8 @@ class OrdenAnatoPatologicaController extends Controller
         $resultado = collect($resultado);
         if (count($resultado) > 0) {
             $resultado = $resultado->map(function ($item) {
-                $servicio = DB::connection("sqlsrv_sigh")->select("EXEC ServiciosSeleccionarPorId ?", [$item->IdServicioIngreso]);
-                $medico_detalles = DB::connection("sqlsrv_sigh")->select("EXEC MedicosXidEmpleado ?", [$item->IdEmpleado]);
+                $servicio = $this->ServiciosSeleccionarPorId($item->IdServicioIngreso);
+                $medico_detalles = $this->MedicosXidEmpleado($item->IdEmpleado);
                 $item = (array)$item;
                 $dbDate = \Carbon\Carbon::parse($item['FechaNacimiento']);
                 $diffYears = \Carbon\Carbon::now()->diffInYears($dbDate);
@@ -153,29 +149,41 @@ class OrdenAnatoPatologicaController extends Controller
         }
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
+    public function BuscarComprobantePorNroSerie(Request $request)
+    {
+        $search = (object)$request->param;
+        $serie = $search->serie;
+        $correlativo = $search->correlativo;
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion ?,?", [$serie,$correlativo]);
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
+
     public function listarTiposFinanciamientoFarmacia()
     {
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC TiposFinanciamientoSoloFarmacia");
-        $resultado = collect($resultado);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
     public function listarRegistranOrden()
     {
         $where = 'dbo.EmpleadosCargos.idCargo =11';
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC EmpleadosDeImagen ?", [$where]);
-        $resultado = collect($resultado);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
     public function listarMedicoSolicita()
     {
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC LabSeleccionaMedicos");
-        $resultado = collect($resultado);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
     public function listarTiposNumeracionHistoria()
     {
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC TiposNumeracionHistoriaSeleccionarTodos");
-        $resultado = collect($resultado);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
+    //privates
+    private function ServiciosSeleccionarPorId(Int $id){
+        return DB::connection("sqlsrv_sigh")->select("EXEC ServiciosSeleccionarPorId ?", [$id]);
+    }
+    private function MedicosXidEmpleado(Int $id){
+        return DB::connection("sqlsrv_sigh")->select("EXEC MedicosXidEmpleado ?", [$id]);
     }
 }
