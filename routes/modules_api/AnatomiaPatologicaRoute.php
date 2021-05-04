@@ -4,7 +4,7 @@ Route::group(['prefix' => 'laboratorio/anato-patologica', 'namespace' => 'Anatom
     Route::post('buscar-orden-servicio-fechas-comprobante', 'OrdenAnatoPatologicaController@BuscarOrdenServicioPorFechasComprobante');
     Route::post('buscar-detalle-orden', 'OrdenAnatoPatologicaController@BuscarDetalleOrdenAnatomiaPato');
     Route::post('buscar-resultado-orden', 'OrdenAnatoPatologicaController@BuscarPruebaTieneResultado');
-    Route::post('buscar-comprobante-por-nro-serie', 'OrdenAnatoPatologicaController@BuscarComprobantePorNroSerie');
+    Route::post('buscar-comprobantes-por-nro-serie', 'OrdenAnatoPatologicaController@BuscarComprobantesPorNroSerie');
     Route::post('buscar-paciente-por-id', 'OrdenAnatoPatologicaController@searchPacientePorId');
     Route::post('listar-pruebas-select', 'OrdenAnatoPatologicaController@listarPruebas');
     Route::post('listar-tipos-financiamiento-farmacia', 'OrdenAnatoPatologicaController@listarTiposFinanciamientoFarmacia');

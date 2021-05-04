@@ -149,13 +149,26 @@ class OrdenAnatoPatologicaController extends Controller
         }
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
-    public function BuscarComprobantePorNroSerie(Request $request)
+    public function BuscarComprobantesPorNroSerie(Request $request)
     {
         $search = (object)$request->param;
         $serie = $search->serie;
         $correlativo = $search->correlativo;
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion ?,?", [$serie,$correlativo]);
-        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+        $resultado = collect($resultado);
+        $groups = $resultado->groupBy('idOrdenPago');
+        $groupwithcount = $groups->mapWithKeys(function ($group, $key) {
+            return [
+                [
+                    'idOrdenPago'        => $key, // $key is what we grouped by, it'll be constant by each  group of rows
+                    'IdCuentaAtencion'   => $group[0]->IdCuentaAtencion,
+                    'RazonSocial'        => $group[0]->RazonSocial,
+                    'detalles'           => $group
+                    //'lost' => $group->where('result', 'lost')->count(),
+                ]
+            ];
+        });
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $groupwithcount ?? []];
     }
 
     public function listarTiposFinanciamientoFarmacia()

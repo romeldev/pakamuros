@@ -770,10 +770,16 @@ export default {
   }),
   watch: {
     "entriesComprobante.IdCuentaAtencion": {
-      handler: function (val, oldVal){
+      handler: function (val, oldVal) {
         if (val) {
           this.search.nroCuenta = val;
           this.atencionesSelecionarPorCuenta();
+        } else {
+          let _rs = this.entriesComprobante.RazonSocial.split(" ");
+          this.entriesPaciente.ApellidoPaterno = _rs[0] ? _rs[0] : "";
+          this.entriesPaciente.ApellidoMaterno = _rs[1] ? _rs[1] : "";
+          this.entriesPaciente.PrimerNombre = _rs[2] ? _rs[2] : "";
+          this.entriesPaciente.SegundoNombre = _rs[3] ? _rs[3] : "";
         }
       },
     },
@@ -1007,19 +1013,14 @@ export default {
       this.loading = true;
       axios
         .post(
-          `/api/laboratorio/anato-patologica/buscar-comprobante-por-nro-serie`,
+          `/api/laboratorio/anato-patologica/buscar-comprobantes-por-nro-serie`,
           {
             param: this.search,
           }
         )
         .then(({ data }) => {
           if (data.resultado.length > 0) {
-            let _val = data.resultado[0];
-            if (_val.IdCuentaAtencion) {
-              console.log(_val);
-              this.entriesComprobante = _val;
-            }
-            //Object.assign(this.entriesAtencion, data.resultado[0]);
+            this.entriesComprobante = data.resultado[0];
           }
         })
         .catch((error) => {

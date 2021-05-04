@@ -799,6 +799,13 @@ __webpack_require__.r(__webpack_exports__);
         if (val) {
           this.search.nroCuenta = val;
           this.atencionesSelecionarPorCuenta();
+        } else {
+          var _rs = this.entriesComprobante.RazonSocial.split(" ");
+
+          this.entriesPaciente.ApellidoPaterno = _rs[0] ? _rs[0] : "";
+          this.entriesPaciente.ApellidoMaterno = _rs[1] ? _rs[1] : "";
+          this.entriesPaciente.PrimerNombre = _rs[2] ? _rs[2] : "";
+          this.entriesPaciente.SegundoNombre = _rs[3] ? _rs[3] : "";
         }
       }
     }
@@ -1012,19 +1019,13 @@ __webpack_require__.r(__webpack_exports__);
       var _this8 = this;
 
       this.loading = true;
-      axios.post("/api/laboratorio/anato-patologica/buscar-comprobante-por-nro-serie", {
+      axios.post("/api/laboratorio/anato-patologica/buscar-comprobantes-por-nro-serie", {
         param: this.search
       }).then(function (_ref8) {
         var data = _ref8.data;
 
         if (data.resultado.length > 0) {
-          var _val = data.resultado[0];
-
-          if (_val.IdCuentaAtencion) {
-            console.log(_val);
-            _this8.entriesComprobante = _val;
-          } //Object.assign(this.entriesAtencion, data.resultado[0]);
-
+          _this8.entriesComprobante = data.resultado[0];
         }
       })["catch"](function (error) {
         if (error.response) {
