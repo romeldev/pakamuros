@@ -223,7 +223,7 @@ class Prueba extends Model
         $tienevalRefDet = $this->tiene_val_ref_det;
         $valRefDet = [];
         if ($this->parentvalrefdet) {
-            $valRefDet = $this->parentvalrefdet->val_ref_det;
+          $valRefDet = $this->parentvalrefdet->val_ref_det;
         }
         if ($tieneValRef) {
             if ($result) {
@@ -236,27 +236,25 @@ class Prueba extends Model
             if ($this->checkParentRef()) {
                 if ($result) {
                     if ($tipCampo === "number" && strlen($result) > 0) {
-                        if ($paciente) {
-                            if ($paciente->categoria) {
-                                foreach ($valRefDet as $key => $element) {
-                                    if ($element["id"] === $paciente->categoria) {
-                                        $clss = $this->switchValidarRes(
-                                            $element["tipo"],
-                                            $result,
-                                            $element["min"],
-                                            $element["max"]
-                                        );
-                                        break;
-                                    }
-                                    if ($element["id"] === $paciente->sexo) {
-                                        $clss = $this->switchValidarRes(
-                                            $element["tipo"],
-                                            $result,
-                                            $element["min"],
-                                            $element["max"]
-                                        );
-                                        break;
-                                    }
+                        if (isset($paciente->categoria)) {
+                            foreach ($valRefDet as $key => $element) {
+                                if ($element["id"] === $paciente->categoria) {
+                                    $clss = $this->switchValidarRes(
+                                        $element["tipo"],
+                                        $result,
+                                        $element["min"],
+                                        $element["max"]
+                                    );
+                                    break;
+                                }
+                                if ($element["id"] === $paciente->sexo) {
+                                    $clss = $this->switchValidarRes(
+                                        $element["tipo"],
+                                        $result,
+                                        $element["min"],
+                                        $element["max"]
+                                    );
+                                    break;
                                 }
                             }
                         }
