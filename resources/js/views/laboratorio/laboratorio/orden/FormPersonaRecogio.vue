@@ -110,9 +110,9 @@
                     </th>
                   </tr>
                   <tr>
-                    <th width="60%">Apellidos y Nombres</th>
+                    <th width="55%">Apellidos y Nombres</th>
                     <th width="20%">Tipo</th>
-                    <th width="20%">Fecha impresión</th>
+                    <th width="25%">Fecha impresión</th>
                   </tr>
                 </thead>
                 <tbody>
