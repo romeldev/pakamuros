@@ -110,8 +110,9 @@
                     </th>
                   </tr>
                   <tr>
-                    <th width="70%">Apellidos y Nombres</th>
-                    <th width="30%">Fecha impresión</th>
+                    <th width="60%">Apellidos y Nombres</th>
+                    <th width="20%">Tipo</th>
+                    <th width="20%">Fecha impresión</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -121,10 +122,13 @@
                     class="border-top border-bottom"
                   >
                     <td>
-                      {{ item.apell_nom }}
+                      <div style="font-size: 0.6rem !important;">{{ item.apell_nom }}</div>
                     </td>
                     <td>
-                      {{ item.fecha_creacion }}
+                        <div style="font-size: 0.6rem !important;">{{ item.tipo_persona }}</div>
+                    </td>
+                    <td>
+                      <div style="font-size: 0.6rem !important;">{{ item.fecha_creacion }}</div>
                     </td>
                   </tr>
                 </tbody>

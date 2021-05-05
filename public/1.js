@@ -702,6 +702,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   name: "FormPatologiaClinica",
   props: {
@@ -768,6 +770,7 @@ __webpack_require__.r(__webpack_exports__);
       entriesMedicosSolicita: [],
       entriesRegistranOrden: [],
       entriesTiposNumeracionHistoria: [],
+      entriesRecetas: [],
       entriesAtencion: {
         IdFormaPago: "",
         servicio: {},
@@ -785,11 +788,17 @@ __webpack_require__.r(__webpack_exports__);
       search: {
         nroCuenta: "",
         serie: "",
-        correlativo: ""
+        correlativo: "",
+        nroReceta: ""
       },
       chkOpciones: {
         IAFANoCubre: false,
         tieneCuenta: true
+      },
+      medicoSolitaSelected: {
+        idEmpleado: "",
+        ApNom: "",
+        Colegiatura: ""
       }
     };
   },
@@ -806,6 +815,31 @@ __webpack_require__.r(__webpack_exports__);
           this.entriesPaciente.ApellidoMaterno = _rs[1] ? _rs[1] : "";
           this.entriesPaciente.PrimerNombre = _rs[2] ? _rs[2] : "";
           this.entriesPaciente.SegundoNombre = _rs[3] ? _rs[3] : "";
+        }
+      }
+    },
+    "entriesAtencion.IdPaciente": {
+      handler: function handler(val, oldVal) {
+        if (val) {
+          this.searcPacientePorId(val);
+        }
+      }
+    },
+    "entriesRecetas.idCuentaAtencion": {
+      handler: function handler(val, oldVal) {
+        if (val) {
+          this.search.nroCuenta = val;
+          this.atencionesSelecionarPorCuenta();
+        }
+      }
+    },
+    "atencion.IdEmpleado": {
+      handler: function handler(val, oldVal) {
+        if (val) {
+          var index = this.entriesMedicosSolicita.findIndex(function (element) {
+            return element.idEmpleado == val;
+          });
+          Object.assign(this.medicoSolitaSelected, this.entriesMedicosSolicita[index]);
         }
       }
     }
@@ -1002,10 +1036,7 @@ __webpack_require__.r(__webpack_exports__);
         var data = _ref7.data;
 
         if (data.resultado.length > 0) {
-          _this7.entriesAtencion = data.resultado[0];
-
-          _this7.searcPacientePorId(_this7.entriesAtencion.IdPaciente); //Object.assign(this.entriesAtencion, data.resultado[0]);
-
+          _this7.entriesAtencion = data.resultado[0]; //Object.assign(this.entriesAtencion, data.resultado[0]);
         }
       })["catch"](function (error) {
         if (error.response) {
@@ -1035,12 +1066,32 @@ __webpack_require__.r(__webpack_exports__);
         _this8.loading = false;
       });
     },
-    addDetalleFacOrden: function addDetalleFacOrden() {
+    recetasConCabeceraYdetalleSoloCpt: function recetasConCabeceraYdetalleSoloCpt() {
       var _this9 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/buscar-detalles-recetas", {
+        param: this.search
+      }).then(function (_ref9) {
+        var data = _ref9.data;
+
+        if (data.resultado.length > 0) {
+          _this9.entriesRecetas = data.resultado[0];
+        }
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
+      })["finally"](function () {
+        _this9.loading = false;
+      });
+    },
+    addDetalleFacOrden: function addDetalleFacOrden() {
+      var _this10 = this;
 
       var foundIndex = null;
       foundIndex = this.detalleFacOrden.findIndex(function (x) {
-        return x.IdProducto === _this9.pruebaSelected.IdProducto;
+        return x.IdProducto === _this10.pruebaSelected.IdProducto;
       });
 
       if (foundIndex === -1 && this.pruebaSelected.IdProducto) {
@@ -1061,8 +1112,8 @@ __webpack_require__.r(__webpack_exports__);
 
       this.pruebaSelected = {};
     },
-    removeDetalleFacOrden: function removeDetalleFacOrden(_ref9) {
-      var IdProducto = _ref9.IdProducto;
+    removeDetalleFacOrden: function removeDetalleFacOrden(_ref10) {
+      var IdProducto = _ref10.IdProducto;
       var foundIndex = null;
       foundIndex = this.detalleFacOrden.findIndex(function (x) {
         return x.IdProducto === IdProducto;
@@ -1836,10 +1887,10 @@ var render = function() {
                                                                           "v-model",
                                                                         value:
                                                                           _vm
-                                                                            .cabecera
-                                                                            .estado,
+                                                                            .search
+                                                                            .nroReceta,
                                                                         expression:
-                                                                          "cabecera.estado"
+                                                                          "search.nroReceta"
                                                                       }
                                                                     ],
                                                                     staticClass:
@@ -1851,10 +1902,29 @@ var render = function() {
                                                                     domProps: {
                                                                       value:
                                                                         _vm
-                                                                          .cabecera
-                                                                          .estado
+                                                                          .search
+                                                                          .nroReceta
                                                                     },
                                                                     on: {
+                                                                      keyup: function(
+                                                                        $event
+                                                                      ) {
+                                                                        if (
+                                                                          !$event.type.indexOf(
+                                                                            "key"
+                                                                          ) &&
+                                                                          _vm._k(
+                                                                            $event.keyCode,
+                                                                            "enter",
+                                                                            13,
+                                                                            $event.key,
+                                                                            "Enter"
+                                                                          )
+                                                                        ) {
+                                                                          return null
+                                                                        }
+                                                                        return _vm.recetasConCabeceraYdetalleSoloCpt()
+                                                                      },
                                                                       input: function(
                                                                         $event
                                                                       ) {
@@ -1866,8 +1936,8 @@ var render = function() {
                                                                           return
                                                                         }
                                                                         _vm.$set(
-                                                                          _vm.cabecera,
-                                                                          "estado",
+                                                                          _vm.search,
+                                                                          "nroReceta",
                                                                           $event
                                                                             .target
                                                                             .value
@@ -2382,51 +2452,11 @@ var render = function() {
                                                                   ),
                                                                   _vm._v(" "),
                                                                   _c("input", {
-                                                                    directives: [
-                                                                      {
-                                                                        name:
-                                                                          "model",
-                                                                        rawName:
-                                                                          "v-model",
-                                                                        value:
-                                                                          _vm
-                                                                            .cabecera
-                                                                            .estado,
-                                                                        expression:
-                                                                          "cabecera.estado"
-                                                                      }
-                                                                    ],
                                                                     staticClass:
                                                                       "form-control input-x-small",
                                                                     attrs: {
                                                                       type:
                                                                         "number"
-                                                                    },
-                                                                    domProps: {
-                                                                      value:
-                                                                        _vm
-                                                                          .cabecera
-                                                                          .estado
-                                                                    },
-                                                                    on: {
-                                                                      input: function(
-                                                                        $event
-                                                                      ) {
-                                                                        if (
-                                                                          $event
-                                                                            .target
-                                                                            .composing
-                                                                        ) {
-                                                                          return
-                                                                        }
-                                                                        _vm.$set(
-                                                                          _vm.cabecera,
-                                                                          "estado",
-                                                                          $event
-                                                                            .target
-                                                                            .value
-                                                                        )
-                                                                      }
                                                                     }
                                                                   })
                                                                 ]
@@ -2666,10 +2696,10 @@ var render = function() {
                                                                           "v-model",
                                                                         value:
                                                                           _vm
-                                                                            .cabecera
-                                                                            .estado,
+                                                                            .entriesComprobante
+                                                                            .idOrdenPago,
                                                                         expression:
-                                                                          "cabecera.estado"
+                                                                          "entriesComprobante.idOrdenPago"
                                                                       }
                                                                     ],
                                                                     staticClass:
@@ -2683,8 +2713,8 @@ var render = function() {
                                                                     domProps: {
                                                                       value:
                                                                         _vm
-                                                                          .cabecera
-                                                                          .estado
+                                                                          .entriesComprobante
+                                                                          .idOrdenPago
                                                                     },
                                                                     on: {
                                                                       input: function(
@@ -2698,8 +2728,8 @@ var render = function() {
                                                                           return
                                                                         }
                                                                         _vm.$set(
-                                                                          _vm.cabecera,
-                                                                          "estado",
+                                                                          _vm.entriesComprobante,
+                                                                          "idOrdenPago",
                                                                           $event
                                                                             .target
                                                                             .value
@@ -2893,10 +2923,9 @@ var render = function() {
                                                               rawName:
                                                                 "v-model",
                                                               value:
-                                                                _vm.atencion
-                                                                  .IdEmpleado,
+                                                                _vm.medicoSolitaSelected,
                                                               expression:
-                                                                "atencion.IdEmpleado"
+                                                                "medicoSolitaSelected"
                                                             }
                                                           ],
                                                           staticClass:
@@ -2931,14 +2960,10 @@ var render = function() {
                                                                       : o.value
                                                                   return val
                                                                 })
-                                                              _vm.$set(
-                                                                _vm.atencion,
-                                                                "IdEmpleado",
-                                                                $event.target
-                                                                  .multiple
-                                                                  ? $$selectedVal
-                                                                  : $$selectedVal[0]
-                                                              )
+                                                              _vm.medicoSolitaSelected = $event
+                                                                .target.multiple
+                                                                ? $$selectedVal
+                                                                : $$selectedVal[0]
                                                             }
                                                           }
                                                         },
@@ -2953,8 +2978,7 @@ var render = function() {
                                                               {
                                                                 key: i_ms,
                                                                 domProps: {
-                                                                  value:
-                                                                    medSolic.idEmpleado
+                                                                  value: medSolic
                                                                 }
                                                               },
                                                               [
@@ -3013,11 +3037,11 @@ var render = function() {
                                                             name: "model",
                                                             rawName: "v-model",
                                                             value:
-                                                              _vm.atencion
-                                                                .medico_detalles
+                                                              _vm
+                                                                .medicoSolitaSelected
                                                                 .Colegiatura,
                                                             expression:
-                                                              "atencion.medico_detalles.Colegiatura"
+                                                              "medicoSolitaSelected.Colegiatura"
                                                           }
                                                         ],
                                                         staticClass:
@@ -3028,8 +3052,8 @@ var render = function() {
                                                         },
                                                         domProps: {
                                                           value:
-                                                            _vm.atencion
-                                                              .medico_detalles
+                                                            _vm
+                                                              .medicoSolitaSelected
                                                               .Colegiatura
                                                         },
                                                         on: {
@@ -3043,8 +3067,7 @@ var render = function() {
                                                               return
                                                             }
                                                             _vm.$set(
-                                                              _vm.atencion
-                                                                .medico_detalles,
+                                                              _vm.medicoSolitaSelected,
                                                               "Colegiatura",
                                                               $event.target
                                                                 .value

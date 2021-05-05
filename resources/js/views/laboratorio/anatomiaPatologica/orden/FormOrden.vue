@@ -156,7 +156,10 @@
                                 <input
                                   type="number"
                                   class="form-control input-x-small"
-                                  v-model="cabecera.estado"
+                                  v-model="search.nroReceta"
+                                  v-on:keyup.enter="
+                                    recetasConCabeceraYdetalleSoloCpt()
+                                  "
                                 />
                                 <v-btn x-small fab id="btn-x-small">
                                   <v-icon>mdi-magnify</v-icon>
@@ -241,7 +244,6 @@
                                 <input
                                   type="number"
                                   class="form-control input-x-small"
-                                  v-model="cabecera.estado"
                                 />
                               </div>
                             </v-col>
@@ -284,7 +286,7 @@
                                   type="number"
                                   class="form-control input-x-small"
                                   disabled
-                                  v-model="cabecera.estado"
+                                  v-model="entriesComprobante.idOrdenPago"
                                 />
                               </div>
                             </v-col>
@@ -331,14 +333,14 @@
                               class="form-select form-control input-x-small"
                               style="width: 4rem !important"
                               id="inputGroupSelectPac"
-                              v-model="atencion.IdEmpleado"
+                              v-model="medicoSolitaSelected"
                             >
                               <option
                                 v-for="(
                                   medSolic, i_ms
                                 ) in entriesMedicosSolicita"
                                 :key="i_ms"
-                                :value="medSolic.idEmpleado"
+                                :value="medSolic"
                               >
                                 {{ medSolic.ApNom }}
                               </option>
@@ -356,7 +358,7 @@
                               type="text"
                               disabled
                               class="form-control input-x-small"
-                              v-model="atencion.medico_detalles.Colegiatura"
+                              v-model="medicoSolitaSelected.Colegiatura"
                             />
                           </div>
                         </v-col>
@@ -744,6 +746,7 @@ export default {
     entriesMedicosSolicita: [],
     entriesRegistranOrden: [],
     entriesTiposNumeracionHistoria: [],
+    entriesRecetas: [],
     entriesAtencion: {
       IdFormaPago: "",
       servicio: {},
@@ -762,10 +765,16 @@ export default {
       nroCuenta: "",
       serie: "",
       correlativo: "",
+      nroReceta: "",
     },
     chkOpciones: {
       IAFANoCubre: false,
       tieneCuenta: true,
+    },
+    medicoSolitaSelected: {
+      idEmpleado: "",
+      ApNom: "",
+      Colegiatura: "",
     },
   }),
   watch: {
@@ -780,6 +789,34 @@ export default {
           this.entriesPaciente.ApellidoMaterno = _rs[1] ? _rs[1] : "";
           this.entriesPaciente.PrimerNombre = _rs[2] ? _rs[2] : "";
           this.entriesPaciente.SegundoNombre = _rs[3] ? _rs[3] : "";
+        }
+      },
+    },
+    "entriesAtencion.IdPaciente": {
+      handler: function (val, oldVal) {
+        if (val) {
+          this.searcPacientePorId(val);
+        }
+      },
+    },
+    "entriesRecetas.idCuentaAtencion": {
+      handler: function (val, oldVal) {
+        if (val) {
+          this.search.nroCuenta = val;
+          this.atencionesSelecionarPorCuenta();
+        }
+      },
+    },
+    "atencion.IdEmpleado": {
+      handler: function (val, oldVal) {
+        if (val) {
+          let index = this.entriesMedicosSolicita.findIndex(
+            (element) => element.idEmpleado == val
+          );
+          Object.assign(
+            this.medicoSolitaSelected,
+            this.entriesMedicosSolicita[index]
+          );
         }
       },
     },
@@ -993,7 +1030,6 @@ export default {
         .then(({ data }) => {
           if (data.resultado.length > 0) {
             this.entriesAtencion = data.resultado[0];
-            this.searcPacientePorId(this.entriesAtencion.IdPaciente);
             //Object.assign(this.entriesAtencion, data.resultado[0]);
           }
         })
@@ -1021,6 +1057,29 @@ export default {
         .then(({ data }) => {
           if (data.resultado.length > 0) {
             this.entriesComprobante = data.resultado[0];
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+          } else {
+          }
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    recetasConCabeceraYdetalleSoloCpt() {
+      this.loading = true;
+      axios
+        .post(`/api/laboratorio/anato-patologica/buscar-detalles-recetas`, {
+          param: this.search,
+        })
+        .then(({ data }) => {
+          if (data.resultado.length > 0) {
+            this.entriesRecetas = data.resultado[0];
           }
         })
         .catch((error) => {

@@ -8,6 +8,57 @@ use Illuminate\Support\Facades\DB;
 
 class OrdenAnatoPatologicaController extends Controller
 {
+    public function listarPruebas(Request $request)
+    {
+        $search = (object)$request->param;
+        $idPtoCarga = 3;
+        $idTipFinan  = 2;
+        //$idTipFinan  = $search->idTipoFinan;
+        //1->codigo,    2->descripcion
+        $idTipFiltro  = 2;
+        $filtro  = "";
+        //0->solo Insumos,      1->solo CPT,        2->ambos
+        $TipServOfrecido  = 1;
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC FactCatalogoServiciosHospFiltraPorPuntoCargaTipoFinanciamiento ?,?,?,?,?", [$idPtoCarga, $idTipFinan, $idTipFiltro, $filtro, $TipServOfrecido]);
+        $resultado = collect($resultado);
+        $resultado = $resultado->map(function ($item) {
+            $item = (array)$item;
+            $item['Cantidad'] = 1;
+            $item['SubTotal'] = 1;
+            $item['Observacion'] = "";
+            $item['ResultadoAutomatico'] = 0;
+            return $item;
+        });
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
+    public function listarTiposFinanciamientoFarmacia()
+    {
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC TiposFinanciamientoSoloFarmacia");
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
+    public function listarRegistranOrden()
+    {
+        $where = 'dbo.EmpleadosCargos.idCargo =11';
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC EmpleadosDeImagen ?", [$where]);
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
+    public function listarMedicoSolicita()
+    {
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC LabSeleccionaMedicos");
+        $resultado = collect($resultado);
+        $resultado = $resultado->map(function ($item) {
+            $item = (array)$item;
+            $detalles = DB::connection("sqlsrv_sigh")->select("EXEC MedicosXidEmpleado ?",[ $item['idEmpleado']]);
+            $item['Colegiatura'] = count($detalles)>0?$detalles[0]->Colegiatura:NULL;
+            return $item;
+        });
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
+    public function listarTiposNumeracionHistoria()
+    {
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC TiposNumeracionHistoriaSeleccionarTodos");
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
+    }
     public function BuscarOrdenServicioPorFechas(Request $request)
     {
         $search = (object)$request->param;
@@ -105,29 +156,6 @@ class OrdenAnatoPatologicaController extends Controller
         });
         return ['status' => 200, 'message' => 'OK', 'resultado' => count($resultado) > 0 ? $resultado[0] : (object)[]];
     }
-    public function listarPruebas(Request $request)
-    {
-        $search = (object)$request->param;
-        $idPtoCarga = 3;
-        $idTipFinan  = 2;
-        //$idTipFinan  = $search->idTipoFinan;
-        //1->codigo,    2->descripcion
-        $idTipFiltro  = 2;
-        $filtro  = "";
-        //0->solo Insumos,      1->solo CPT,        2->ambos
-        $TipServOfrecido  = 1;
-        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC FactCatalogoServiciosHospFiltraPorPuntoCargaTipoFinanciamiento ?,?,?,?,?", [$idPtoCarga, $idTipFinan, $idTipFiltro, $filtro, $TipServOfrecido]);
-        $resultado = collect($resultado);
-        $resultado = $resultado->map(function ($item) {
-            $item = (array)$item;
-            $item['Cantidad'] = 1;
-            $item['SubTotal'] = 1;
-            $item['Observacion'] = "";
-            $item['ResultadoAutomatico'] = 0;
-            return $item;
-        });
-        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
-    }
     public function atencionesSelecionarPorCuenta(Request $request)
     {
         $search = (object)$request->param;
@@ -154,7 +182,7 @@ class OrdenAnatoPatologicaController extends Controller
         $search = (object)$request->param;
         $serie = $search->serie;
         $correlativo = $search->correlativo;
-        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion ?,?", [$serie,$correlativo]);
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion ?,?", [$serie, $correlativo]);
         $resultado = collect($resultado);
         $groups = $resultado->groupBy('idOrdenPago');
         $groupwithcount = $groups->mapWithKeys(function ($group, $key) {
@@ -170,33 +198,20 @@ class OrdenAnatoPatologicaController extends Controller
         });
         return ['status' => 200, 'message' => 'OK', 'resultado' => $groupwithcount ?? []];
     }
-
-    public function listarTiposFinanciamientoFarmacia()
+    public function BuscarRecetasConCabeceraYdetalleSoloCpt(Request $request)
     {
-        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC TiposFinanciamientoSoloFarmacia");
-        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
-    }
-    public function listarRegistranOrden()
-    {
-        $where = 'dbo.EmpleadosCargos.idCargo =11';
-        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC EmpleadosDeImagen ?", [$where]);
-        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
-    }
-    public function listarMedicoSolicita()
-    {
-        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC LabSeleccionaMedicos");
-        return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
-    }
-    public function listarTiposNumeracionHistoria()
-    {
-        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC TiposNumeracionHistoriaSeleccionarTodos");
+        $search = (object)$request->param;
+        $nroReceta = $search->nroReceta;
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC RecetasConCabeceraYdetalleSoloCpt ?", [$nroReceta]);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
     //privates
-    private function ServiciosSeleccionarPorId(Int $id){
+    private function ServiciosSeleccionarPorId(Int $id)
+    {
         return DB::connection("sqlsrv_sigh")->select("EXEC ServiciosSeleccionarPorId ?", [$id]);
     }
-    private function MedicosXidEmpleado(Int $id){
+    private function MedicosXidEmpleado(Int $id)
+    {
         return DB::connection("sqlsrv_sigh")->select("EXEC MedicosXidEmpleado ?", [$id]);
     }
 }
