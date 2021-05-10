@@ -3,15 +3,18 @@
 namespace App\Http\Controllers\AnatomiaPatologica;
 
 use App\Http\Controllers\Controller;
+use App\Models\Auditoria;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class OrdenAnatoPatologicaController extends Controller
 {
+    const IdPuntoCarga = 3;
     public function listarPruebas(Request $request)
     {
         $search = (object)$request->param;
-        $idPtoCarga = 3;
+        $idPtoCarga = self::IdPuntoCarga;
         $idTipFinan  = 2;
         //$idTipFinan  = $search->idTipoFinan;
         //1->codigo,    2->descripcion
@@ -48,8 +51,8 @@ class OrdenAnatoPatologicaController extends Controller
         $resultado = collect($resultado);
         $resultado = $resultado->map(function ($item) {
             $item = (array)$item;
-            $detalles = DB::connection("sqlsrv_sigh")->select("EXEC MedicosXidEmpleado ?",[ $item['idEmpleado']]);
-            $item['Colegiatura'] = count($detalles)>0?$detalles[0]->Colegiatura:NULL;
+            $detalles = DB::connection("sqlsrv_sigh")->select("EXEC MedicosXidEmpleado ?", [$item['idEmpleado']]);
+            $item['Colegiatura'] = count($detalles) > 0 ? $detalles[0]->Colegiatura : NULL;
             return $item;
         });
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
@@ -72,7 +75,7 @@ class OrdenAnatoPatologicaController extends Controller
             $lnUsandoFmovimiento = 1;
         }
         //3 = anatomia patologica
-        $idPuntoCarga = 3;
+        $idPuntoCarga = self::IdPuntoCarga;
         $Paciente = "";
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC FactOrdenServicioPorFechasLabPaciente ?,?,?,?,?", [$FechaInicio, $FechaFin, $idPuntoCarga, $Paciente, $lnUsandoFmovimiento]);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
@@ -118,7 +121,7 @@ class OrdenAnatoPatologicaController extends Controller
     {
         $search = (object)$request->param;
         $idOrden = $search->id_orden;
-        $idPuntoCarga = 3;
+        $idPuntoCarga = self::IdPuntoCarga;
         $idMovim = $search->id_movimiento;
 
         $facturaciones = DB::connection("sqlsrv_sigh")->select("EXEC LabFacturacionServicioDespachoFiltraPorIdOrdenIdPuntoCarga ?,?,?", [$idOrden, $idPuntoCarga, $idMovim]);
@@ -205,6 +208,18 @@ class OrdenAnatoPatologicaController extends Controller
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC RecetasConCabeceraYdetalleSoloCpt ?", [$nroReceta]);
         return ['status' => 200, 'message' => 'OK', 'resultado' => $resultado ?? []];
     }
+    public function registrarOrden(Request $request)
+    {
+        $search = (object)$request->param;
+        $MovTipo = 'S';
+        // 1 = Ingresos, 2 = Salida por Deterioro, vencimiento, 3 = Salida por realización de prueba;
+        $IdTipoConcepto = 3;
+        $IdUsuario = $search->IdUsuario;
+        // 0 = Anulado, 1 = Atendido, 2 = Registrado;
+        $IdLabEstado = 2;
+        $nroMov = $this->RegistrarMovimiento($MovTipo, $IdTipoConcepto, $IdUsuario, $IdLabEstado);
+        Auditoria::RegistrarVSIGH($IdUsuario, 'A', $nroMov, 'LabMovimiento', 1312, $request->ip(), '');
+    }
     //privates
     private function ServiciosSeleccionarPorId(Int $id)
     {
@@ -213,5 +228,17 @@ class OrdenAnatoPatologicaController extends Controller
     private function MedicosXidEmpleado(Int $id)
     {
         return DB::connection("sqlsrv_sigh")->select("EXEC MedicosXidEmpleado ?", [$id]);
+    }
+    private function RegistrarMovimiento(String $MovTipo, Int $IdTipoConcepto, Int $IdUsuario, Int $IdLabEstado)
+    {
+        $Fecha = Carbon::now()->format('Y-m-d H:i:s');
+        $id = DB::connection("sqlsrv_sigh")->table('LabMovimiento')->insertGetId(
+            [
+                'MovTipo' => $MovTipo, 'IdTipoConcepto' => $IdTipoConcepto,
+                'IdPuntoCarga' => self::IdPuntoCarga, 'Fecha' =>  $Fecha,
+                'IdUsuario' => $IdUsuario, 'IdLabEstado' => $IdLabEstado
+            ]
+        );
+        return $id;
     }
 }

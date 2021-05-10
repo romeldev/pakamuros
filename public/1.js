@@ -1120,6 +1120,27 @@ __webpack_require__.r(__webpack_exports__);
       });
       this.detalleFacOrden.splice(foundIndex, 1);
     },
+    saveOrden: function saveOrden() {
+      var _this11 = this;
+
+      this.loading = true;
+      var id = this.$store.getters.GET_USER_ID;
+      var param = {
+        param: {
+          IdUsuario: id
+        }
+      };
+      axios.post("/api/laboratorio/anato-patologica/registrar-orden", param).then(function (_ref11) {
+        var data = _ref11.data;
+        console.log(data);
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
+      })["finally"](function () {
+        _this11.loading = false;
+      });
+    },
     clearFormDetalleFacOrden: function clearFormDetalleFacOrden() {},
     save: function save() {},
     close: function close() {
@@ -4093,7 +4114,7 @@ var render = function() {
                       attrs: { color: "primary" },
                       on: {
                         click: function($event) {
-                          return _vm.save()
+                          return _vm.saveOrden()
                         }
                       }
                     },

@@ -685,7 +685,7 @@
           </v-row>
         </v-card-text>
         <v-card-actions class="justify-center">
-          <v-btn color="primary" @click="save()"> ACEPTAR </v-btn>
+          <v-btn color="primary" @click="saveOrden()"> ACEPTAR </v-btn>
           <v-btn color="error" @click="close()"> CANCELAR </v-btn>
         </v-card-actions>
       </v-card>
@@ -1120,6 +1120,27 @@ export default {
         (x) => x.IdProducto === IdProducto
       );
       this.detalleFacOrden.splice(foundIndex, 1);
+    },
+    saveOrden() {
+      this.loading = true;
+      let id = this.$store.getters.GET_USER_ID;
+      let param = { param: { IdUsuario: id } };
+      axios
+        .post(`/api/laboratorio/anato-patologica/registrar-orden`, param)
+        .then(({ data }) => {
+          console.log(data);
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+          } else {
+          }
+        })
+        .finally(() => {
+          this.loading = false;
+        });
     },
     clearFormDetalleFacOrden() {},
     save() {},

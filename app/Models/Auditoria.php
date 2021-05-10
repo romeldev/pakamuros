@@ -61,6 +61,16 @@ class Auditoria extends Model
             throw new UserUnauthorizedException();
         }
     }
+    public static function RegistrarVSIGH(Int $IdEmpleado, String $Accion, Int $IdRegistro, String $Tabla, Int $idListItem, String $ipPC, String $observaciones)
+    {
+        if ($IdEmpleado) {
+            $data = [$IdEmpleado, $Accion, $IdRegistro, $Tabla, $idListItem, $ipPC, $observaciones];
+            //dd($data);
+            DB::connection("sqlsrv_sigh")->statement("EXEC AuditoriaAgregarV ?,?,?,?,?,?,?", $data);
+        } else {
+            throw new UserUnauthorizedException();
+        }
+    }
 }
 
 class UserUnauthorizedException extends UnauthorizedHttpException

@@ -13,4 +13,5 @@ Route::group(['prefix' => 'laboratorio/anato-patologica', 'namespace' => 'Anatom
     Route::post('listar-medico-solicita', 'OrdenAnatoPatologicaController@listarMedicoSolicita');
     Route::post('listar-tipos-numeracion-historia', 'OrdenAnatoPatologicaController@listarTiposNumeracionHistoria');
     Route::post('atenciones-selecionar-por-cuenta', 'OrdenAnatoPatologicaController@atencionesSelecionarPorCuenta');
+    Route::post('registrar-orden', 'OrdenAnatoPatologicaController@registrarOrden');
 });
