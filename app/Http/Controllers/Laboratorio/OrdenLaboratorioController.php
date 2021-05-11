@@ -7,6 +7,7 @@ use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Controller;
 
 use App\Exports\OrdenesLaboratorioExport;
+use App\Exports\ProduccionLaboratorioExport;
 use App\Http\Requests\OrdenLaboratorioStoreRequest;
 use App\Models\Auditoria;
 use App\Models\Examen;
@@ -460,17 +461,15 @@ class OrdenLaboratorioController extends Controller
      */
     public function ExportEXCEL()
     {
-        $ordenesLaboratorio = OrdenLaboratorio::select(
-            'IdOrdenLaboratorio',
-            'TipoReferencia',
-            'CodigoReferencia',
-            'Estado',
-            'FechaCreacion',
-            'IdPaciente',
-            'NroHistoriaClinica',
-            'ApellidosNombres'
-        )->get();
-        return Excel::download(new OrdenesLaboratorioExport($ordenesLaboratorio), 'ordenes-list.xlsx');
+        $data = DB::table("Examenes AS E")
+        ->select(DB::raw("E.Descripcion, COUNT(E.Descripcion) AS Cant, DAY(OL.FechaCreacion) AS Dia"))
+        ->join("OrdenesLaboratorio AS OL","OL.IdOrdenLaboratorio","E.IdOrdenLaboratorio")
+        ->groupByRaw("E.Descripcion, DAY(OL.FechaCreacion)")
+        ->whereRaw("MONTH( OL.FechaCreacion) = 5 AND OL.Estado!='Ingresado' AND IdAreaLaboratorio = 4 AND examen_id IS NULL")->get();
+        $data = collect($data);
+        $data = $data->groupBy(["Descripcion","Dia"]);
+        dd($data);
+        return Excel::download(new ProduccionLaboratorioExport($data,"prueba"), 'produccion.xlsx');
     }
     //Buscar ordenes de laboratorio
     public function buscar(Request $request)
