@@ -64,7 +64,19 @@ class Auditoria extends Model
     public static function RegistrarVSIGH(Int $IdEmpleado, String $Accion, Int $IdRegistro, String $Tabla, Int $idListItem, String $ipPC, String $observaciones)
     {
         if ($IdEmpleado) {
-            $data = [$IdEmpleado, $Accion, $IdRegistro, $Tabla, $idListItem, $ipPC, $observaciones];
+            $macAddr = false;
+            #run the external command, break output into lines
+            $arp = `arp -a $ipPC`;
+            $lines = explode("\n", $arp);
+
+            #look for the output line describing our IP address
+            foreach ($lines as $line) {
+                $cols = preg_split('/\s+/', trim($line));
+                if ($cols[0] == $ipPC) {
+                    $macAddr = $cols[1];
+                }
+            }
+            $data = [$IdEmpleado, $Accion, $IdRegistro, $Tabla, $idListItem,$macAddr !=False?$macAddr:$ipPC, $observaciones];
             //dd($data);
             DB::connection("sqlsrv_sigh")->statement("EXEC AuditoriaAgregarV ?,?,?,?,?,?,?", $data);
         } else {
