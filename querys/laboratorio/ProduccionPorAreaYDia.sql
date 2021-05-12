@@ -1,6 +1,6 @@
 USE [SISJAEN]
 GO
-/****** Object:  StoredProcedure [dbo].[CitasSeleccionarDisponiblesPorMedicoYFecha]    Script Date: 11/05/2021 04:42:01 p. m. ******/
+/****** Object:  StoredProcedure [dbo].[ProduccionLaboratorioPorIdAreaYFecha]    Script Date: 11/05/2021 04:42:01 p. m. ******/
 SET ANSI_NULLS OFF
 GO
 SET QUOTED_IDENTIFIER OFF

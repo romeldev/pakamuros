@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Barryvdh\DomPDF\Facade as PDF;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -461,14 +462,20 @@ class OrdenLaboratorioController extends Controller
      */
     public function ExportEXCEL()
     {
-        $data = DB::table("Examenes AS E")
-        ->select(DB::raw("E.Descripcion, COUNT(E.Descripcion) AS Cant, DAY(OL.FechaCreacion) AS Dia"))
-        ->join("OrdenesLaboratorio AS OL","OL.IdOrdenLaboratorio","E.IdOrdenLaboratorio")
-        ->groupByRaw("E.Descripcion, DAY(OL.FechaCreacion)")
-        ->whereRaw("MONTH( OL.FechaCreacion) = 5 AND OL.Estado!='Ingresado' AND IdAreaLaboratorio = 4 AND examen_id IS NULL")->get();
+        $dt = new Carbon("2021-05-01");
+        $days = $dt->daysInMonth;
+        $month = $dt->month;
+        $year = $dt->year;
+        $data = [];
+        for ($i=1; $i <= $days; $i++) {
+            $new = DB::select("EXEC ProduccionLaboratorioPorIdAreaYFecha ?, ?", [4,  `$year-$month-$i`]);
+            if ($i===1) {
+                $data[$i] = 0;
+            }
+            $data[$i] = $new;
+            //array_push($data,$new);
+        }
         $data = collect($data);
-        $data = $data->groupBy(["Descripcion","Dia"]);
-        dd($data);
         return Excel::download(new ProduccionLaboratorioExport($data,"prueba"), 'produccion.xlsx');
     }
     //Buscar ordenes de laboratorio
