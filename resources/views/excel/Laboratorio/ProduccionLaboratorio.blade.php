@@ -1,22 +1,23 @@
+<!-- Styles -->
+<link href="{{ mix('css/style_pdf_print.css')  }}" rel="stylesheet">
 <table>
-    {{ HTML::style('css/style_pdf_print.css') }}
     <thead>
-        <tr rowspan="31">{{$area}}</tr>
-    <tr>
-        <th>Analisis</th>
-        @foreach ($produccion as $day=>$prod)
-        <th>{{$day}}</th>
-        @endforeach
-    </tr>
+        <tr>
+            <td colspan="31">{{ $area }}</td>
+        </tr>
+        <tr>
+            <th>Analisis</th>
+            @foreach ($produccion as $day => $prod)
+                <th>{{ $day }}</th>
+            @endforeach
+            <th>Total</th>
+        </tr>
     </thead>
     <tbody>
-        <tr>
-            <td>prueba</td>
-        </tr>
-        @foreach ($produccion as $day=>$prod)
-        <tr>
-            <td>{{$day}}</td>
-        </tr>
+        @foreach ($produccion as $day => $prod)
+            <tr>
+                <td>{{ $day }}</td>
+            </tr>
         @endforeach
     </tbody>
 </table>

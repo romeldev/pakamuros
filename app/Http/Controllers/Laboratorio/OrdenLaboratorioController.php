@@ -466,16 +466,41 @@ class OrdenLaboratorioController extends Controller
         $days = $dt->daysInMonth;
         $month = $dt->month;
         $year = $dt->year;
+        $raw = [];
+        $raiz = [];
         $data = [];
-        for ($i=1; $i <= $days; $i++) {
-            $new = DB::select("EXEC ProduccionLaboratorioPorIdAreaYFecha ?, ?", [4,  `$year-$month-$i`]);
-            if ($i===1) {
-                $data[$i] = 0;
+        $data[0][0] = 'ANALISIS';
+        for ($day=1; $day <= $days; $day++) {
+            $new = DB::select("EXEC ProduccionLaboratorioPorIdAreaYFecha ?, ?", [4,  "$year-$month-$day"]);
+            for ($i=0; $i < count($new); $i++) {
+                if ($i==0) {
+                    $raw[0][$day] = $new[$i]->Dia;
+                }
+                if ($day==1) {
+                    $raw[$i+1][0] = $new[$i]->Descripcion;
+                }
+                $raw[$i+1][$day] = $new[$i]->Diario;
+                if ($day==$days) {
+                    $raw[0][$days+1] = "TOTAL";
+                    $raw[$i+1][$days+1] = $new[$i]->Mensual;
+                }
             }
-            $data[$i] = $new;
-            //array_push($data,$new);
+            //array_push($raw,$new);
         }
-        $data = collect($data);
+        //Procesar
+        /*for ($day=0; $day <= $days; $day++) {
+            for ($i=0; $i < count($raw[$day]); $i++) {
+                if ($day===0) {
+                    if ($i==0) {
+                        $data[$i][$day] = 'ANALISIS';
+                    }
+                    $data[$i][$day] = ;
+                }
+                $data[$i][$day] = $raw[$day][$i]->Diario;
+            }
+        }*/
+        $data = collect($raw);
+        dd($raw);
         return Excel::download(new ProduccionLaboratorioExport($data,"prueba"), 'produccion.xlsx');
     }
     //Buscar ordenes de laboratorio

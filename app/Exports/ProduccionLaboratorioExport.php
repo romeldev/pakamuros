@@ -57,6 +57,7 @@ class ProduccionLaboratorioExport implements FromView
                         ]
                     ]
                 );
+
                 $event->sheet->getStyle('A1:C1')->getAlignment()->applyFromArray(
                     array('horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER_CONTINUOUS,)
                 );
