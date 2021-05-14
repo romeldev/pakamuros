@@ -463,11 +463,11 @@ class OrdenLaboratorioController extends Controller
     public function ExportEXCEL()
     {
         $dt = new Carbon("2021-05-01");
-        $days = $dt->daysInMonth;
+        $day = $dt->day;
         $month = $dt->month;
         $year = $dt->year;
+        /*
         $raw = [];
-        $raiz = [];
         $data = [];
         $data[0][0] = 'ANALISIS';
         for ($day=1; $day <= $days; $day++) {
@@ -486,19 +486,8 @@ class OrdenLaboratorioController extends Controller
                 }
             }
             //array_push($raw,$new);
-        }
-        //Procesar
-        /*for ($day=0; $day <= $days; $day++) {
-            for ($i=0; $i < count($raw[$day]); $i++) {
-                if ($day===0) {
-                    if ($i==0) {
-                        $data[$i][$day] = 'ANALISIS';
-                    }
-                    $data[$i][$day] = ;
-                }
-                $data[$i][$day] = $raw[$day][$i]->Diario;
-            }
         }*/
+        $raw = DB::select("EXEC ProduccionLaboratorioPorIdAreaYFecha ?, ?", [4,  "$year-$month-$day"]);
         $data = collect($raw);
         dd($raw);
         return Excel::download(new ProduccionLaboratorioExport($data,"prueba"), 'produccion.xlsx');

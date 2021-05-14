@@ -31,6 +31,7 @@ Route::group(['prefix' => 'laboratorio','namespace' => 'Laboratorio'], function 
     Route::get('orden/resultado/revisar/{orden}', 'OrdenLaboratorioController@visualizarResultadosPDF');
     Route::get('orden/informe', 'OrdenLaboratorioController@ExportExcel')->middleware('auth');
     Route::get('prueba/{orden}', 'OrdenLaboratorioController@prueba');
+    Route::get('reports/orden/inmunologia/custom-reports', 'ReportsController@ReportByInmunologia')->middleware('auth');
 });
 
 // Authentication Routes...
