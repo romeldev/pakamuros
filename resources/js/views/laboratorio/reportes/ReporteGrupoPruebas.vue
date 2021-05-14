@@ -7,13 +7,6 @@
         <form @submit.prevent="generarReporte">
           <fieldset class="mb-1">
             <legend style="font-size: 11px !important">
-              <input
-                type="checkbox"
-                id="cbox_cpt"
-                v-model="parametros.filtrarFechas"
-                value="first_checkbox"
-                class="blue--color"
-              />
               FILTRAR POR SERVICIOS
             </legend>
             <v-row>
@@ -274,8 +267,32 @@ export default {
       },
     },
   },
-  mounted() {},
+  mounted() {
+      this.getServicios();
+  },
   methods: {
+    getServicios() {
+      axios
+        .post(`/api/servicios/listar`)
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.servicios = data.servicios;
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+    },
     generarReporte() {
       let p = this.parametros;
       let query = "?";
