@@ -14,6 +14,9 @@ class ReportsController extends Controller
     {
 
         $condition = "e.IdAreaLaboratorio = 3 ";
+        if ($request->servicioId != "null") {
+            $condition = $condition . "AND ol.IdServicio = $request->servicioId ";
+        }
         if ($request->filtrarFechas == "true") {
             $fechaMenor = $request->fechaMenor;
             $fechaMayor = $request->fechaMayor;
@@ -54,6 +57,7 @@ class ReportsController extends Controller
                 "ol.NroHistoriaClinica",
                 "ol.NroDocumento",
                 "ol.ApellidosNombres",
+                "ol.DescripcionServicio as Servicio",
                 "e.Descripcion AS Examen",
                 "e.IdAreaLaboratorio AS IdArea",
                 "p.Descripcion AS Prueba",

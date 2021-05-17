@@ -17,6 +17,7 @@
                     <th class="border-box" width="7%">N° H.C.</th>
                     <th class="border-box">Apell. y Nomb.</th>
                     <th class="border-box" width="9%">Teléfono</th>
+                    <th class="border-box" width="9%">Servicio</th>
                     <th class="border-box">Examen</th>
                     <th class="border-box">Prueba</th>
                     <th class="border-box">Resultado</th>
@@ -29,6 +30,7 @@
                         <td class="border-box" style="font-size: 10px;">{{ $orden->NroHistoriaClinica }}</td>
                         <td class="border-box" style="font-size: 10px;">{{ $orden->ApellidosNombres}}</td>
                         <td class="border-box" style="font-size: 10px;">{{ $orden->Telefono}}</td>
+                        <td class="border-box" style="font-size: 10px;">{{ $orden->Servicio}}</td>
                         <td class="border-box" style="font-size: 10px;">{{ $orden->Examen}}</td>
                         <td class="border-box" style="font-size: 10px;">{{ $orden->Prueba}}</td>
                         <td class="border-box" style="font-size: 10px;">{{ $orden->Resultado}}</td>

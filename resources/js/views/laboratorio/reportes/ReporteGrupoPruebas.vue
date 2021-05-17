@@ -28,7 +28,7 @@
                         class="form-control"
                         auto-select-first
                         label="Seleccione el servicio"
-                        v-model="servicioId"
+                        v-model="parametros.servicioId"
                         :items="servicios"
                         item-value="IdServicio"
                         item-text="Nombre"
@@ -36,25 +36,6 @@
                       >
                       </v-autocomplete>
                     </div>
-                  </div>
-                </div>
-              </v-col>
-              <v-col cols="auto">
-                <div class="form-group">
-                  <div class="input-group">
-                    <span
-                      class="input-group-text"
-                      style="width: 150px !important"
-                      id="input-date"
-                      >Fecha fin:
-                    </span>
-                    <v-text-field
-                      class="form-control my-0 py-0"
-                      name="txtFecha"
-                      type="date"
-                      :disabled="!parametros.filtrarFechas"
-                      v-model="parametros.fechaMayor"
-                    ></v-text-field>
                   </div>
                 </div>
               </v-col>
@@ -134,13 +115,6 @@
           <v-divider></v-divider>
           <fieldset class="mb-1">
             <legend style="font-size: 11px !important">
-              <input
-                type="checkbox"
-                id="cbox_cpt"
-                v-model="parametros.filtrarFechas"
-                value="first_checkbox"
-                class="blue--color"
-              />
               FILTRAR POR FECHAS
             </legend>
             <v-row>
@@ -227,6 +201,7 @@
 
 <script>
 export default {
+  name: "ReportTestGroup",
   data: () => ({
     loading: false,
     cajas: null,
@@ -252,7 +227,7 @@ export default {
       tipBusSelecOrd: "ApellidosNombres",
       estadoBusSelecOrd: "Todos",
       searchValue: "",
-      filtrarFechas: false,
+      filtrarFechas: true,
       fechaMenor: new Date().toISOString().substr(0, 10),
       fechaMayor: new Date().toISOString().substr(0, 10),
     },
@@ -268,7 +243,7 @@ export default {
     },
   },
   mounted() {
-      this.getServicios();
+    this.getServicios();
   },
   methods: {
     getServicios() {
@@ -297,6 +272,7 @@ export default {
       let p = this.parametros;
       let query = "?";
       query = query + `filtrarFechas=${p.filtrarFechas}&`;
+      query = query + `servicioId=${p.servicioId}&`;
       if (p.filtrarFechas) {
         if (p.fechaMenor === null || p.fechaMayor === null) {
           Toast.fire({
@@ -316,13 +292,13 @@ export default {
       } else {
         query = query + `filtarValue=false&`;
       }
-      if (p.searchValue.length === 0 && !p.filtrarFechas) {
+      /*if (p.searchValue.length === 0 && !p.filtrarFechas) {
         Toast.fire({
           icon: "error",
           title: "Debe ingresar parametros de busqueda",
         });
         return;
-      }
+      }*/
       window.open(
         `/laboratorio/reports/orden/inmunologia/custom-reports/${query}`,
         "_blank"
