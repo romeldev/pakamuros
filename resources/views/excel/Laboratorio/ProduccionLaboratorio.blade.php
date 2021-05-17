@@ -22,5 +22,8 @@
                 @endforeach
             </tr>
         @endforeach
+        <tr>
+            <th colspan="{{count((array) $produccion[0])}}" style="font-weight: bold;text-align: center;">REPORTE GENERADO POR: {{Auth::user()->Nombres }} {{Auth::user()->ApellidoPaterno }} {{Auth::user()->ApellidoMaterno}} - {{\Carbon\Carbon::now()->format('Y-m-d H:i')}}</th>
+        </tr>
     </tbody>
 </table>
