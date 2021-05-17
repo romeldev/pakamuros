@@ -69,7 +69,7 @@
               <template v-slot:activator="{ on, attrs }">
                 <v-list-item v-bind="attrs" v-on="on">
                   <v-list-item-action>
-                    <v-icon light>{{ grupo.icon }}</v-icon>
+                    <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>
                   </v-list-item-action>
                   <v-list-item-title>
                     <div class="text-wrap" style="width: 6rem">
@@ -198,12 +198,14 @@ export default {
           icon: "mdi-file-pdf",
           clave: "ARCHIVO CLINICO",
           title: "Arch.Clin.",
+          color: "red darken-4",
           items: [
             {
               icon: "mdi-file-pdf",
               title: "Citas Solicitadas",
               to: { name: "report-hc-solicitudes" },
               clave: "ID_HCSOLICPORSERV",
+              color: "",
             },
           ],
         },
@@ -211,12 +213,14 @@ export default {
           icon: "mdi-file-pdf",
           clave: "LABORATORIO",
           title: "Laboratorio",
+          color: "",
           items: [
             {
               icon: "mdi-file-pdf",
               title: "Grupos Examenes",
               to: { name: "laboratorio.reportes.grupo.pruebas" },
               clave: "ID_LabTipoAnalisisResultados",
+              color: "",
             },
           ],
         },
