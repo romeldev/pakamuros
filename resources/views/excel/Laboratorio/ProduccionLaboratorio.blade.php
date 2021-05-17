@@ -8,7 +8,7 @@
         <tr>
             <th style="font-weight: bold;">Estado</th>
             <th style="font-weight: bold;">Analisis</th>
-            @for ($i = 1; $i < count( (array)$produccion[0]) -1; $i++)
+            @for ($i = 1; $i < count( (array)$produccion[0]) -2; $i++)
             <th style="font-weight: bold;">{{ $i }}</th>
             @endfor
             <th style="font-weight: bold;">Total</th>
