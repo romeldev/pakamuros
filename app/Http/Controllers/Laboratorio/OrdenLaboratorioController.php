@@ -12,6 +12,7 @@ use App\Http\Requests\OrdenLaboratorioStoreRequest;
 use App\Models\Auditoria;
 use App\Models\Examen;
 use App\Models\ExamenPlantilla;
+use App\Models\Laboratorio\AreaLaboratorio;
 use App\Models\OrdenLaboratorio;
 use App\Models\Prueba;
 use Illuminate\Support\Facades\Session;
@@ -460,9 +461,11 @@ class OrdenLaboratorioController extends Controller
      * @param \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function ExportEXCEL()
+    public function ExportEXCEL(Request $request)
     {
-        $dt = new Carbon("2021-05-01");
+        setlocale(LC_ALL, 'es_ES');
+        $idArea = $request->idArea;
+        $dt = new Carbon($request->fecha."-01");
         $day = $dt->day;
         $month = $dt->month;
         $year = $dt->year;
@@ -487,10 +490,11 @@ class OrdenLaboratorioController extends Controller
             }
             //array_push($raw,$new);
         }*/
-        $raw = DB::select("EXEC ProduccionLaboratorioPorIdAreaYFecha ?, ?", [4,  "$year-$month-$day"]);
+        $raw = DB::select("EXEC ProduccionLaboratorioPorIdAreaYFecha ?, ?", [$idArea,  "$year-$month-$day"]);
         $data = collect($raw);
-        dd($raw);
-        return Excel::download(new ProduccionLaboratorioExport($data,"prueba"), 'produccion.xlsx');
+        $area = AreaLaboratorio::find($idArea);
+        $nombreArea = $area->Nombre;
+        return Excel::download(new ProduccionLaboratorioExport($data, $nombreArea, $dt), "PRODUCCIÓN-$nombreArea-$year-$month.xlsx");
     }
     //Buscar ordenes de laboratorio
     public function buscar(Request $request)

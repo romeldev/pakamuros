@@ -3,20 +3,23 @@
 <table>
     <thead>
         <tr>
-            <td colspan="31">{{ $area }}</td>
+            <th colspan="{{count((array) $produccion[0])}}" style="font-weight: bold;text-align: center;">PRODUCCIÓN DEL ÁREA DEL {{ $area }} MES {{$fecha->month}} DEL AÑO {{$fecha->year}}</th>
         </tr>
         <tr>
-            <th>Analisis</th>
-            @foreach ($produccion as $day => $prod)
-                <th>{{ $day }}</th>
-            @endforeach
-            <th>Total</th>
+            <th style="font-weight: bold;">Estado</th>
+            <th style="font-weight: bold;">Analisis</th>
+            @for ($i = 1; $i < count( (array)$produccion[0]) -1; $i++)
+            <th style="font-weight: bold;">{{ $i }}</th>
+            @endfor
+            <th style="font-weight: bold;">Total</th>
         </tr>
     </thead>
     <tbody>
-        @foreach ($produccion as $day => $prod)
+        @foreach ($produccion as $prod)
             <tr>
-                <td>{{ $day }}</td>
+                @foreach ($prod as $item)
+                    <td>{{$item}}</td>
+                @endforeach
             </tr>
         @endforeach
     </tbody>

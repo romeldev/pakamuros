@@ -32,6 +32,11 @@ export const labRoutes = {
             component: require('../views/laboratorio/reportes/ReporteGrupoPruebas.vue').default
         },
         {
+            path: "/spa/laboratorio/reportes/produccion",
+            name: "laboratorio.reportes.produccion.area",
+            component: require('../views/laboratorio/reportes/ProduccionArea.vue').default
+        },
+        {
             path: "/spa/laboratorio/patologia/orden",
             name: "anatomiaPatologica.orden.index",
             component: require('../views/laboratorio/anatomiaPatologica/orden/Index.vue').default

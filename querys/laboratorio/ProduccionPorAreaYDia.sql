@@ -47,7 +47,7 @@ FROM Calendar
 set @cols = substring(@cols,0,len(@cols))
 
 
-SET @query = 'SELECT Descripcion,'+ @cols +
+SET @query = 'SELECT Estado, Descripcion,'+ @cols +
              ', (SELECT COUNT(e.FechaCreacion) FROM Examenes e where clave_e = EP.IdExamenPlantilla
               AND MONTH(CAST(e.FechaCreacion as date)) = '+CAST(MONTH(@PFecha) as varchar(2))+') AS Total FROM ExamenPlantillas EP
               LEFT JOIN plantilla_plantilla PP ON PP.child_id = EP.IdExamenPlantilla

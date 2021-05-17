@@ -222,6 +222,13 @@ export default {
               clave: "ID_LabTipoAnalisisResultados",
               color: "",
             },
+            {
+              icon: "mdi-file-pdf",
+              title: "Producion por Área",
+              to: { name: "laboratorio.reportes.produccion.area" },
+              clave: "ID_LabTipoAnalisisResultados",
+              color: "",
+            },
           ],
         },
       ],
