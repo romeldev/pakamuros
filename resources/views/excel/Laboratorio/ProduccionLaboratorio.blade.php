@@ -3,7 +3,7 @@
 <table>
     <thead>
         <tr>
-            <th colspan="{{count((array) $produccion[0])}}" style="font-weight: bold;text-align: center;">PRODUCCIÓN DEL ÁREA DEL {{ $area }} MES {{$fecha->month}} DEL AÑO {{$fecha->year}}</th>
+            <th colspan="{{count((array) $produccion[0])}}" style="font-weight: bold;text-align: center;">PRODUCCIÓN DEL ÁREA DE {{ $area }} MES {{$fecha->month}} DEL AÑO {{$fecha->year}}</th>
         </tr>
         <tr>
             <th style="font-weight: bold;">Estado</th>
