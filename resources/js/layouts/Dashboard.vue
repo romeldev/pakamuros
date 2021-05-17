@@ -44,7 +44,14 @@
         </v-menu>
         <v-menu bottom offset-y :value="showReports">
           <template v-slot:activator="{ on, attrs }">
-            <v-btn class="ma-2" v-bind="attrs" v-on="on" @click="showReports=true" text>
+            <v-btn
+              class="ma-2"
+              v-bind="attrs"
+              v-on="on"
+              @click="showReports = true"
+              text
+            >
+              <v-icon left dark>mdi-file-pdf</v-icon>
               REPORTES
               <v-icon right dark>
                 mdi-arrow-down-drop-circle-outline
@@ -52,7 +59,13 @@
             >
           </template>
           <v-list>
-            <v-menu top offset-x v-for="(grupo, i) in ReportGroups" :key="i" open-on-hover>
+            <v-menu
+              top
+              offset-x
+              v-for="(grupo, i) in ReportGroups"
+              :key="i"
+              open-on-hover
+            >
               <template v-slot:activator="{ on, attrs }">
                 <v-list-item v-bind="attrs" v-on="on">
                   <v-list-item-action>
@@ -70,7 +83,7 @@
                   v-for="(item, j) in grupo.items"
                   :key="j"
                   :to="item.to"
-                  @click="showReports=false"
+                  @click="showReports = false"
                   router
                   exact
                   v-if="canReportItem(item.clave)"
@@ -184,7 +197,7 @@ export default {
         {
           icon: "mdi-file-pdf",
           clave: "ARCHIVO CLINICO",
-          title: "Reportes Arch.Clin.",
+          title: "Arch.Clin.",
           items: [
             {
               icon: "mdi-file-pdf",
@@ -197,7 +210,7 @@ export default {
         {
           icon: "mdi-file-pdf",
           clave: "LABORATORIO",
-          title: "Reportes Laboratorio",
+          title: "Laboratorio",
           items: [
             {
               icon: "mdi-file-pdf",
