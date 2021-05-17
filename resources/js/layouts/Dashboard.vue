@@ -42,6 +42,55 @@
             </v-list-item>
           </v-list>
         </v-menu>
+        <v-menu bottom offset-y :value="showReports">
+          <template v-slot:activator="{ on, attrs }">
+            <v-btn class="ma-2" v-bind="attrs" v-on="on" @click="showReports=true" text>
+              REPORTES
+              <v-icon right dark>
+                mdi-arrow-down-drop-circle-outline
+              </v-icon></v-btn
+            >
+          </template>
+          <v-list>
+            <v-menu top offset-x v-for="(grupo, i) in ReportGroups" :key="i" open-on-hover>
+              <template v-slot:activator="{ on, attrs }">
+                <v-list-item v-bind="attrs" v-on="on">
+                  <v-list-item-action>
+                    <v-icon light>{{ grupo.icon }}</v-icon>
+                  </v-list-item-action>
+                  <v-list-item-title>
+                    <div class="text-wrap" style="width: 6rem">
+                      {{ grupo.title }}
+                    </div></v-list-item-title
+                  >
+                </v-list-item>
+              </template>
+              <v-list dense>
+                <v-list-item
+                  v-for="(item, j) in grupo.items"
+                  :key="j"
+                  :to="item.to"
+                  @click="showReports=false"
+                  router
+                  exact
+                  v-if="canReportItem(item.clave)"
+                  class="ml-3"
+                >
+                  <v-list-item-action>
+                    <v-icon>{{ item.icon }}</v-icon>
+                  </v-list-item-action>
+                  <v-list-item-content>
+                    <v-list-item-title>
+                      <div class="text-wrap" style="width: 6rem">
+                        {{ item.title }}
+                      </div>
+                    </v-list-item-title>
+                  </v-list-item-content>
+                </v-list-item>
+              </v-list>
+            </v-menu>
+          </v-list>
+        </v-menu>
       </v-toolbar-title>
       <v-spacer />
       <v-chip
@@ -120,6 +169,7 @@ export default {
     return {
       clipped: false,
       returnPassForm: false,
+      showReports: false,
       showPassForm: false,
       VueEnv: "development",
       LaravelEnv: "local",
@@ -130,6 +180,34 @@ export default {
       right: true,
       rightDrawer: false,
       title: "JOEL TORRES FARRO",
+      ReportGroups: [
+        {
+          icon: "mdi-file-pdf",
+          clave: "ARCHIVO CLINICO",
+          title: "Reportes Arch.Clin.",
+          items: [
+            {
+              icon: "mdi-file-pdf",
+              title: "Citas Solicitadas",
+              to: { name: "report-hc-solicitudes" },
+              clave: "ID_HCSOLICPORSERV",
+            },
+          ],
+        },
+        {
+          icon: "mdi-file-pdf",
+          clave: "LABORATORIO",
+          title: "Reportes Laboratorio",
+          items: [
+            {
+              icon: "mdi-file-pdf",
+              title: "Grupos Examenes",
+              to: { name: "laboratorio.reportes.grupo.pruebas" },
+              clave: "ID_LabTipoAnalisisResultados",
+            },
+          ],
+        },
+      ],
     };
   },
   mounted() {
