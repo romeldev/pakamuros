@@ -312,6 +312,17 @@ export default {
         confirmButtonText: "OK",
       });
     },
+    limpiar() {
+      (this.parametros.filtrarServicio = true),
+        (this.parametros.servicioId = 249),
+        (this.parametros.filtrarPaciente = false),
+        (this.parametros.tipBusSelecOrd = "ApellidosNombres"),
+        (this.parametros.estadoBusSelecOrd = "Todos"),
+        (this.parametros.searchValue = ""),
+        (this.parametros.filtrarFechas = true),
+        (this.parametros.fechaMenor = new Date().toISOString().substr(0, 10)),
+        (this.parametros.fechaMayor = new Date().toISOString().substr(0, 10));
+    },
   },
 };
 </script>

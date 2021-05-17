@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Laboratorio;
 
 use App\Classes\MPDFClass;
 use App\Http\Controllers\Controller;
+use App\Models\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -82,7 +83,7 @@ class ReportsController extends Controller
         $pdf->loadHeaderView('pdf.laboratorio.reports.header');
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $pdf->loadViewHeavy('pdf.laboratorio.reports.laboratorioInmunologia', compact('ordenes'));
-        //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
+        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Reporte_Inmunologia', 0 ,json_encode($request->all()));
 
         return $pdf->stream('reporte de laboratorio por inmunologia.pdf');
     }

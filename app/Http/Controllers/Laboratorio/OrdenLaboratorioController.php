@@ -378,6 +378,7 @@ class OrdenLaboratorioController extends Controller
                 $pdf->loadView('pdf.laboratorio.custom_view.' . $plantilla->custom_view, compact('orden', 'plantilla', 'akey', 'area', 'num'));
             }
         }
+        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Reporte_Personalizado', $orden->IdOrdenLaboratorio,json_encode($request->all()));
         $pdf->getMpdf()->showWatermarkImage = true;
         $pdf->stream();
     }
@@ -441,8 +442,6 @@ class OrdenLaboratorioController extends Controller
         } else {
             return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($user->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
         }
-        //return $pdf->stream(storage_path('app/' . $pdf_path . '/'. Carbon::now()->format('Y-m-d')."- N° ". $orden->IdOrdenLaboratorio . '.pdf'));
-        //return $pdf->download($orden->ApellidosNombres . ' '.date('d-m-Y', strtotime($orden->FechaCreacion)). '.pdf');
     }
 
     /**
@@ -494,6 +493,7 @@ class OrdenLaboratorioController extends Controller
         $data = collect($raw);
         $area = AreaLaboratorio::find($idArea);
         $nombreArea = $area->Nombre;
+        Auditoria::Registrar(Auth::user()->IdEmpleado, 'AreasLaboratorio', 'Genero_Reporte_Produccion', $area->IdAreaLaboratorio,json_encode($request->all()));
         return Excel::download(new ProduccionLaboratorioExport($data, $nombreArea, $dt), "PRODUCCIÓN-$nombreArea-$year-$month.xlsx");
     }
     //Buscar ordenes de laboratorio
