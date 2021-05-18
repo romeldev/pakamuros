@@ -42,7 +42,7 @@ class OrdenLaboratorio extends Model
      */
     protected $connection = 'sqlsrv';
 
-    protected $with = ['areas', 'tipoServicio','customviews'];
+    protected $with = ['areas', 'tipoServicio', 'customviews'];
 
     /**
      * The attributes that should be hidden for arrays.
@@ -114,7 +114,7 @@ class OrdenLaboratorio extends Model
      */
     public function customviews()
     {
-        return $this->hasMany('App\Models\Examen', 'IdOrdenLaboratorio', 'IdOrdenLaboratorio')->CustomView()->without(['subexamenes','empleadoValido','pruebas']);
+        return $this->hasMany('App\Models\Examen', 'IdOrdenLaboratorio', 'IdOrdenLaboratorio')->CustomView()->without(['subexamenes', 'empleadoValido', 'pruebas']);
     }
     /**
      * Las pruebas que pertenecen a una orden de laboratorio.
@@ -160,15 +160,41 @@ class OrdenLaboratorio extends Model
     }
 
     /**
-	 * Remueve un item de producción mensual almacenado en cache
+     * Remueve un item de producción mensual almacenado en cache
      * en base al id_area, año y mes de este
-	 * @param int $id_area
-	 * @param Carbon $fecha
-	 */
-    public static function eliminarCacheProduccionMensual(Int $id_area,Carbon $fecha){
+     * @param int $id_area
+     * @param Carbon $fecha
+     */
+    public static function eliminarCacheProduccionMensual(Int $id_area, Carbon $fecha)
+    {
         $month = $fecha->month;
         $year = $fecha->year;
         Cache::forget("OL.Prod.Mensual.Area.$id_area.$year.$month");
+    }
+    /**
+     * Remueve un item de producción mensual almacenado en cache
+     * en base al id_area, año y mes de este
+     * @param OrdenLaboratorio
+     * @return String $codigoEdicion
+     */
+    public function generarCodigoEdicion()
+    {
+        $raw_audit = DB::table('Auditorias AS aud')->select('aud.IdEmpleado')
+            ->where([['aud.IdReferencial', '=', $this->IdOrdenLaboratorio], ['aud.Tabla', 'OrdenesLaboratorio'], ['aud.Accion', '=', 'Registrar']])->first();
+        $id_empl = $raw_audit->IdEmpleado;
+        $key = "OL.codigo.edicion.$id_empl";
+        $cdg =   Cache::rememberForever($key, function () use ($id_empl) {
+            $usuario = DB::connection("sqlsrv_sigh")->table('Empleados AS emp')
+                ->selectRaw('emp.ApellidoPaterno,emp.ApellidoMaterno,emp.Nombres')
+                ->where("IdEmpleado", $id_empl)->first();
+            $codigo = strtoupper(substr($usuario->ApellidoPaterno, 1, 1));
+            $codigo = $codigo . strtoupper(substr($usuario->ApellidoMaterno, 1, 1));
+            $codigo = $codigo . strtoupper(substr($usuario->Nombres, 1, 1));
+            $codigo = $codigo . "-$id_empl";
+            return $codigo;
+        });
+
+        return $cdg;
     }
 
     public static function procedencias()
@@ -196,15 +222,15 @@ class OrdenLaboratorio extends Model
     }
     public function recogidoPor()
     {
-        return OrdenRecogida::where('id_orden',$this->IdOrdenLaboratorio)
-        ->orderBy('id', 'desc')->first();
+        return OrdenRecogida::where('id_orden', $this->IdOrdenLaboratorio)
+            ->orderBy('id', 'desc')->first();
     }
     public function tomoMuestra()
     {
         $user = User::find($this->IdTomaMuestra);
         $name = "";
         if ($user) {
-            $name = $user->ApellidoPaterno." ".$user->ApellidoMaterno." ".$user->Nombres;
+            $name = $user->ApellidoPaterno . " " . $user->ApellidoMaterno . " " . $user->Nombres;
         }
         return $name;
     }

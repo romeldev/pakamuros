@@ -19,7 +19,7 @@
                     LABORATORIO CLINICO
                 </td>
                 <td width="20%" class="sub-title text-left">
-                    EDICION  N° 01
+                    EDICION  {{$orden->generarCodigoEdicion()}}
                 </td>
             </tr>
             <tr>
