@@ -28,8 +28,8 @@ export const labRoutes = {
         },
         {
             path: "/spa/laboratorio/reportes/grupo-pruebas",
-            name: "laboratorio.reportes.grupo.pruebas",
-            component: require('../views/laboratorio/reportes/ReporteGrupoPruebas.vue').default
+            name: "laboratorio.reportes.resultados.servicio",
+            component: require('../views/laboratorio/reportes/ResultadosServicio.vue').default
         },
         {
             path: "/spa/laboratorio/reportes/produccion",

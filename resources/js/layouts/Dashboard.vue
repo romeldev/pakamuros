@@ -218,7 +218,7 @@ export default {
             {
               icon: "mdi-file-pdf",
               title: "Resultados por Servicios",
-              to: { name: "laboratorio.reportes.grupo.pruebas" },
+              to: { name: "laboratorio.reportes.resultados.servicio" },
               clave: "ID_LabTipoAnalisisResultados",
               color: "",
             },

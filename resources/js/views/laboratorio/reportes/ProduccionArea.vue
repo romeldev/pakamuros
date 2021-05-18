@@ -20,7 +20,7 @@
                       >Área:</span
                     >
                     <div>
-                      <v-autocomplete
+                      <v-select
                         dense
                         solo
                         hide-details
@@ -33,7 +33,7 @@
                         item-value="IdAreaLaboratorio"
                         item-text="Nombre"
                       >
-                      </v-autocomplete>
+                      </v-select>
                     </div>
                   </div>
                 </div>

@@ -6,6 +6,39 @@
         <hr />
         <form @submit.prevent="generarReporte">
           <fieldset class="mb-1">
+            <legend style="font-size: 11px !important">FILTRAR POR ÁREA</legend>
+            <v-row>
+              <v-col cols="auto">
+                <div class="form-group">
+                  <div class="input-group">
+                    <span
+                      class="input-group-text"
+                      id="inputGroup-sizing-default"
+                      style="width: 180px !important"
+                      >Área:</span
+                    >
+                    <div>
+                      <v-select
+                        dense
+                        solo
+                        hide-details
+                        single-line
+                        class="form-control"
+                        auto-select-first
+                        label="Seleccione el area"
+                        v-model="parametros.IdAreaLaboratorio"
+                        :items="areasLaboratorio"
+                        item-value="IdAreaLaboratorio"
+                        item-text="Nombre"
+                      >
+                      </v-select>
+                    </div>
+                  </div>
+                </div>
+              </v-col>
+            </v-row>
+          </fieldset>
+          <fieldset class="mb-1">
             <legend style="font-size: 11px !important">
               FILTRAR POR SERVICIOS
             </legend>
@@ -207,6 +240,7 @@ export default {
     cajas: null,
     reportes: null,
     servicios: [],
+    areasLaboratorio: [],
     tiposBusquedasOrd: [
       { id: "ApellidosNombres", value: "Apell. y Nomb." },
       { id: "NroHistoriaClinica", value: "N° Historia Clinica" },
@@ -221,6 +255,7 @@ export default {
       { id: "Incompleto", value: "Incompletos" },
     ],
     parametros: {
+      IdAreaLaboratorio: "3",
       filtrarServicio: true,
       servicioId: 249,
       filtrarPaciente: false,
@@ -244,6 +279,7 @@ export default {
   },
   mounted() {
     this.getServicios();
+    this.getAreasLaboratorio();
   },
   methods: {
     getServicios() {
@@ -268,11 +304,17 @@ export default {
           // console.log(error.config);
         });
     },
+    getAreasLaboratorio() {
+      axios.post("/api/laboratorio/areas/listar-select").then(({ data }) => {
+        this.areasLaboratorio = data.resultado;
+      });
+    },
     generarReporte() {
       let p = this.parametros;
       let query = "?";
       query = query + `filtrarFechas=${p.filtrarFechas}&`;
       query = query + `servicioId=${p.servicioId}&`;
+      query = query + `id_area=${p.IdAreaLaboratorio}&`;
       if (p.filtrarFechas) {
         if (p.fechaMenor === null || p.fechaMayor === null) {
           Toast.fire({
@@ -300,7 +342,7 @@ export default {
         return;
       }*/
       window.open(
-        `/laboratorio/reports/orden/inmunologia/custom-reports/${query}`,
+        `/laboratorio/reports/orden/resultados/area-servicio/custom-reports/${query}`,
         "_blank"
       );
     },
