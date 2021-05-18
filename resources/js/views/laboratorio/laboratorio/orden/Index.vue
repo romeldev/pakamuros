@@ -778,9 +778,9 @@ export default {
     verificarPermiso(item) {
       let _estado = false;
       if (item.Estado != "Completado") {
-        _estado = false;
-      } else {
         _estado = true;
+      } else {
+        _estado = false;
       }
       if (this.cargos("Respons.Laboratorio")) {
         _estado = true;

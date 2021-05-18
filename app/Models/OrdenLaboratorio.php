@@ -4,8 +4,10 @@ namespace App\Models;
 
 use App\Models\Laboratorio\OrdenRecogida;
 use App\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 
 class OrdenLaboratorio extends Model
 {
@@ -155,6 +157,18 @@ class OrdenLaboratorio extends Model
             'IdServicio',
             'IdTipoServicio' // Local key on tipo servicio table...
         );
+    }
+
+    /**
+	 * Remueve un item de producción mensual almacenado en cache
+     * en base al id_area, año y mes de este
+	 * @param int $id_area
+	 * @param Carbon $fecha
+	 */
+    public static function eliminarCacheProduccionMensual(Int $id_area,Carbon $fecha){
+        $month = $fecha->month;
+        $year = $fecha->year;
+        Cache::forget("OL.Prod.Mensual.Area.$id_area.$year.$month");
     }
 
     public static function procedencias()
