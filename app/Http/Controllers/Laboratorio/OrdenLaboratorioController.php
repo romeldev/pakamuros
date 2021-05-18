@@ -582,6 +582,15 @@ class OrdenLaboratorioController extends Controller
                 $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
                 return $agrupados;
             });
+            $existe_validado = $examenes->reject(function ($group) {
+                $state = $group->contains(function ($value, $key) {
+                    return $value->IdEmpleadoValido === NULL;
+                });
+                return $state;
+            })->count() > 0;
+            if ($existe_validado && !$user->canCargo("Respons.Laboratorio")) {
+                throw new \Exception("No tienes permisos para eliminar ordenes con examenes validados");
+            }
             Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, json_encode(['orden' => $orden->toArray(), 'examenes' => $examenes->toArray()]));
             DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
             DB::delete("delete from Examenes WHERE child = 1 and IdOrdenLaboratorio = '$id'");
