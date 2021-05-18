@@ -15,6 +15,7 @@ use App\Models\ExamenPlantilla;
 use App\Models\Laboratorio\AreaLaboratorio;
 use App\Models\OrdenLaboratorio;
 use App\Models\Prueba;
+use App\User;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -563,10 +564,14 @@ class OrdenLaboratorioController extends Controller
     }
     public function delete(Request $request)
     {
+        $user = User::find($request->IdEmpleado);
         DB::beginTransaction();
         try {
             $id = $request->IdOrdenLaboratorio;
             $orden = OrdenLaboratorio::findOrFail($id);
+            if ($orden->Estado === "Completado" && !$user->canCargo("Respons.Laboratorio")) {
+                throw new \Exception("No tienes permisos para eliminar una orden completada");
+            }
             $key = 'OL.ExamenesPorIdOL.' . $id;
             $examenes =   Cache::remember($key, 180, function () use ($id) {
                 $sinAgrupar = Examen::where('IdOrdenLaboratorio', $id)->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {

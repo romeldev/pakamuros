@@ -7,6 +7,7 @@ use App\Models\Authorization\TipoCargo;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
 class User extends Authenticatable
@@ -97,6 +98,14 @@ class User extends Authenticatable
     public function cargos()
     {
         return $this->belongsToMany(TipoCargo::class, 'EmpleadosCargos', 'idEmpleado', 'idCargo');
+    }
+
+    public function canCargo(String $cargo)
+    {
+        $can = DB::connection("sqlsrv_sigh")->table('TiposCargo AS tc')->selectRaw('tc.*')
+        ->join('EmpleadosCargos AS ec', 'tc.idTipoCargo', '=', 'ec.idCargo')
+        ->where([['ec.idEmpleado', '=', $this->IdEmpleado],['tc.Cargo',$cargo]])->get();
+        return count($can)>0?True:False;
     }
 
     public function scopeBarItems($query)
