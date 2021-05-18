@@ -187,9 +187,9 @@ class OrdenLaboratorio extends Model
             $usuario = DB::connection("sqlsrv_sigh")->table('Empleados AS emp')
                 ->selectRaw('emp.ApellidoPaterno,emp.ApellidoMaterno,emp.Nombres')
                 ->where("IdEmpleado", $id_empl)->first();
-            $codigo = strtoupper(substr($usuario->ApellidoPaterno, 1, 1));
-            $codigo = $codigo . strtoupper(substr($usuario->ApellidoMaterno, 1, 1));
-            $codigo = $codigo . strtoupper(substr($usuario->Nombres, 1, 1));
+            $codigo = strtoupper(substr($usuario->ApellidoPaterno, 0, 1));
+            $codigo = $codigo . strtoupper(substr($usuario->ApellidoMaterno, 0, 1));
+            $codigo = $codigo . strtoupper(substr($usuario->Nombres, 0, 1));
             $codigo = $codigo . "-$id_empl";
             return $codigo;
         });
