@@ -225,6 +225,7 @@
               </v-list-item>
               <v-list-item
                 v-if="can('OrdenesPatologia', 'Modificar')"
+                :disabled="disableModificarExamen(item)"
                 @click="editarExamenes(item)"
               >
                 <v-list-item-title class="blue--text">
@@ -785,6 +786,22 @@ export default {
       }
       if (this.cargos("Respons.Laboratorio")) {
         _estado = true;
+      }
+      /*let id = this.$store.getters.GET_USER_ID;
+      if (id === 738 || id === 4076) {
+        _estado = true;
+      }*/
+      return _estado;
+    },
+    disableModificarExamen(item) {
+      let _estado = false;
+      if (item.EstadoImpresion != "Impreso") {
+        _estado = false;
+      } else {
+        _estado = true;
+      }
+      if (this.cargos("Respons.Laboratorio")) {
+        _estado = false;
       }
       /*let id = this.$store.getters.GET_USER_ID;
       if (id === 738 || id === 4076) {
