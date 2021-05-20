@@ -646,7 +646,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-enter-active[data-v-533aa8e0],\n.v-leave-active[data-v-533aa8e0] {\n    transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0], .v-leave-to[data-v-533aa8e0] /* .fade-leave-active below version 2.1.8 */\n{\n    opacity: 0;\n}\n", ""]);
+exports.push([module.i, "\n.v-enter-active[data-v-533aa8e0],\r\n.v-leave-active[data-v-533aa8e0] {\r\n    transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0], .v-leave-to[data-v-533aa8e0] /* .fade-leave-active below version 2.1.8 */\r\n{\r\n    opacity: 0;\n}\r\n", ""]);
 
 // exports
 
@@ -665,7 +665,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.sin-notificaciones[data-v-5ee70f34]{\n   background-image: linear-gradient(to right, #00b09b, #96c93d)!important;\n}\n.ordenes-pendientes[data-v-5ee70f34]{\n   background-image: radial-gradient(circle, rgba(251,173,63,1) 0%, rgba(252,70,70,1) 100%)!important;\n   color: white!important;\n   font-weight: bold;\n}\n", ""]);
+exports.push([module.i, "\n.sin-notificaciones[data-v-5ee70f34]{\r\n   background-image: linear-gradient(to right, #00b09b, #96c93d)!important;\n}\n.ordenes-pendientes[data-v-5ee70f34]{\r\n   background-image: radial-gradient(circle, rgba(251,173,63,1) 0%, rgba(252,70,70,1) 100%)!important;\r\n   color: white!important;\r\n   font-weight: bold;\n}\r\n", ""]);
 
 // exports
 
@@ -1203,9 +1203,9 @@ var render = function() {
                                     },
                                     [
                                       _vm._v(
-                                        "\n              " +
+                                        "\n                            " +
                                           _vm._s(grupo.title) +
-                                          "\n            "
+                                          "\n                        "
                                       )
                                     ]
                                   )
@@ -1252,9 +1252,9 @@ var render = function() {
                                     },
                                     [
                                       _vm._v(
-                                        "\n              " +
+                                        "\n                            " +
                                           _vm._s(item.title) +
-                                          "\n            "
+                                          "\n                        "
                                       )
                                     ]
                                   )
@@ -1832,6 +1832,32 @@ var configuracionGroup = {
 
 /***/ }),
 
+/***/ "./resources/js/config/groups/groupsLeft/consultaExterna.js":
+/*!******************************************************************!*\
+  !*** ./resources/js/config/groups/groupsLeft/consultaExterna.js ***!
+  \******************************************************************/
+/*! exports provided: consultaExternaGroup */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "consultaExternaGroup", function() { return consultaExternaGroup; });
+var consultaExternaGroup = {
+  icon: "mdi-cash-register",
+  clave: "KX",
+  title: "Consulta Externa",
+  items: [{
+    icon: "mdi-account-tie-outline",
+    title: "Atenciones médicas",
+    to: {
+      name: "atencion_medica"
+    },
+    clave: "AtencionesCE"
+  }]
+};
+
+/***/ }),
+
 /***/ "./resources/js/config/groups/groupsLeft/laboratorio.js":
 /*!**************************************************************!*\
   !*** ./resources/js/config/groups/groupsLeft/laboratorio.js ***!
@@ -2028,8 +2054,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _groupsLeft_sis__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./groupsLeft/sis */ "./resources/js/config/groups/groupsLeft/sis.js");
 /* harmony import */ var _groupsLeft_centroQuirurgico__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./groupsLeft/centroQuirurgico */ "./resources/js/config/groups/groupsLeft/centroQuirurgico.js");
 /* harmony import */ var _groupsLeft_oxigeno__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./groupsLeft/oxigeno */ "./resources/js/config/groups/groupsLeft/oxigeno.js");
-/* harmony import */ var _groupsLeft_mantenimiento__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./groupsLeft/mantenimiento */ "./resources/js/config/groups/groupsLeft/mantenimiento.js");
-/* harmony import */ var _groupsLeft_configuracion__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./groupsLeft/configuracion */ "./resources/js/config/groups/groupsLeft/configuracion.js");
+/* harmony import */ var _groupsLeft_consultaExterna__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./groupsLeft/consultaExterna */ "./resources/js/config/groups/groupsLeft/consultaExterna.js");
+/* harmony import */ var _groupsLeft_mantenimiento__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./groupsLeft/mantenimiento */ "./resources/js/config/groups/groupsLeft/mantenimiento.js");
+/* harmony import */ var _groupsLeft_configuracion__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./groupsLeft/configuracion */ "./resources/js/config/groups/groupsLeft/configuracion.js");
 
 
 
@@ -2037,7 +2064,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-var groupsLeft = [_groupsLeft_laboratorio__WEBPACK_IMPORTED_MODULE_0__["labGroup"], _groupsLeft_caja__WEBPACK_IMPORTED_MODULE_1__["cajaGroup"], _groupsLeft_sis__WEBPACK_IMPORTED_MODULE_2__["sisGroup"], _groupsLeft_centroQuirurgico__WEBPACK_IMPORTED_MODULE_3__["CQGroup"], _groupsLeft_oxigeno__WEBPACK_IMPORTED_MODULE_4__["oxigenoGroup"], _groupsLeft_mantenimiento__WEBPACK_IMPORTED_MODULE_5__["mantenimientoGroup"], _groupsLeft_configuracion__WEBPACK_IMPORTED_MODULE_6__["configuracionGroup"]];
+
+var groupsLeft = [_groupsLeft_laboratorio__WEBPACK_IMPORTED_MODULE_0__["labGroup"], _groupsLeft_caja__WEBPACK_IMPORTED_MODULE_1__["cajaGroup"], _groupsLeft_sis__WEBPACK_IMPORTED_MODULE_2__["sisGroup"], _groupsLeft_centroQuirurgico__WEBPACK_IMPORTED_MODULE_3__["CQGroup"], _groupsLeft_oxigeno__WEBPACK_IMPORTED_MODULE_4__["oxigenoGroup"], _groupsLeft_consultaExterna__WEBPACK_IMPORTED_MODULE_5__["consultaExternaGroup"], _groupsLeft_mantenimiento__WEBPACK_IMPORTED_MODULE_6__["mantenimientoGroup"], _groupsLeft_configuracion__WEBPACK_IMPORTED_MODULE_7__["configuracionGroup"]];
 
 /***/ }),
 

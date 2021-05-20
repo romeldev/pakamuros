@@ -34,7 +34,7 @@
 
             <v-col cols="4" class="py-0" v-if="this.opcionBusquedaSelect === 'hc_paciente'">
                 <v-text-field
-                    type="text"
+                    type="number"
                     v-model="searchValue"
                     label="Ingrese HC Paciente:"
                 />

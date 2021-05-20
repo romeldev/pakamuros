@@ -115,5 +115,7 @@ class AtencionCEView extends Model
         "madreSegundoNombre",
         "NroOrdenHijo",
         "FNacimientoCalculada",
+        "IdSiaSis",
+        "SisCodigo"
     ];
 }
