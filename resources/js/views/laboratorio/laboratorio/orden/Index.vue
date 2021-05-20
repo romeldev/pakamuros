@@ -180,8 +180,8 @@
         </template>
         <template v-slot:item.FechaCreacion="{ item }">
           <span style="font-size: 0.7rem" class="py-0 my-0">{{
-              item.FechaCreacion
-            }}</span>
+            item.FechaCreacion
+          }}</span>
         </template>
         <template v-slot:item.actions="{ item }">
           <v-menu bottom offset-y>
@@ -225,7 +225,6 @@
               </v-list-item>
               <v-list-item
                 v-if="can('OrdenesPatologia', 'Modificar')"
-                :disabled="disableModificarExamen(item)"
                 @click="editarExamenes(item)"
               >
                 <v-list-item-title class="blue--text">
@@ -672,7 +671,16 @@ export default {
       this.estadoBusSelecOrd = "Todos";
       this.searchOrdenes();
     },
-    editarExamenes({ IdOrdenLaboratorio }) {
+    editarExamenes({ IdOrdenLaboratorio, EstadoImpresion }) {
+      if (EstadoImpresion === "Impreso") {
+        if (!this.cargos("Respons.Laboratorio")) {
+          Toast.fire({
+            icon: "warning",
+            title: "No tienes autorizacion para editar examenes impresos",
+          });
+          return true;
+        }
+      }
       this.searchParam = IdOrdenLaboratorio;
       this.showModalEditarExamenes = true;
       this.realizoCambios = false;
@@ -786,22 +794,6 @@ export default {
       }
       if (this.cargos("Respons.Laboratorio")) {
         _estado = true;
-      }
-      /*let id = this.$store.getters.GET_USER_ID;
-      if (id === 738 || id === 4076) {
-        _estado = true;
-      }*/
-      return _estado;
-    },
-    disableModificarExamen(item) {
-      let _estado = false;
-      if (item.EstadoImpresion != "Impreso") {
-        _estado = false;
-      } else {
-        _estado = true;
-      }
-      if (this.cargos("Respons.Laboratorio")) {
-        _estado = false;
       }
       /*let id = this.$store.getters.GET_USER_ID;
       if (id === 738 || id === 4076) {
