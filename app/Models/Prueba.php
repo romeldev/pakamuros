@@ -212,6 +212,7 @@ class Prueba extends Model
     }
     public function validarResultado($paciente)
     {
+
         $clss = "black--text";
         $tieneValRef = $this->TieneValorReferencial;
         $tipValRef = $this->TipoValorReferencial;
@@ -235,7 +236,7 @@ class Prueba extends Model
             if ($this->checkParentRef()) {
                 if ($result) {
                     if ($tipCampo === "number" && strlen($result) > 0) {
-                        if ($paciente->categoria) {
+                        if (isset($paciente->categoria)) {
                             foreach ($valRefDet as $key => $element) {
                                 if ($element["id"] === $paciente->categoria) {
                                     $clss = $this->switchValidarRes(

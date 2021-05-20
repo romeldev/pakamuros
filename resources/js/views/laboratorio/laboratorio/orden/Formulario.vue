@@ -339,7 +339,7 @@
                         :error-messages="errors.IdTomaMuestra"
                         dense
                         filled
-                        label="Toma/Recibe Muestra"
+                        label="Toma Muestra"
                         v-model="ordenLaboratorio.IdTomaMuestra"
                         :items="personal"
                         item-value="IdEmpleado"

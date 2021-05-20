@@ -1,22 +1,375 @@
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[1],{
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=script&lang=js&":
-/*!************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=script&lang=js& ***!
-  \************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
-
-
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -352,456 +705,456 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 /* harmony default export */ __webpack_exports__["default"] = ({
+  name: "FormPatologiaClinica",
   props: {
-    examenes: {
-      type: Object / Array
-    },
-    Paciente: {
-      type: Object / Array
+    showModal: {
+      type: Boolean,
+      "default": false
     },
     action: {
       type: String
+    },
+    ordenSelected: {
+      type: Object / Array,
+      "default": {}
+    },
+    boletaSelected: {
+      type: Object / Array,
+      "default": {}
+    },
+    "return": {
+      type: Object / Array,
+      "default": []
     }
   },
   data: function data() {
     return {
-      loading: true,
-      tiposMuestras: ["SUERO", "PLASMA", "SANGRE TOTAL", "ORINA", "LCR", "LIQUIDO PLEURAL", "LIQUIDO ASCITICO", "HECES", "SECRECION", "ESPUTO", "SEMEN", "RASPADO DE PIEL", "SECRECION FARINGEA", "SECRECION VAGINAL", "SECRECION DE HERIDA"],
-      loadingValidar: false,
-      loadingGuardar: false
+      tab: "1",
+      cabecera: {
+        nro_movim: "",
+        estado: "Registrado",
+        fech_reg: new Date().toLocaleString("en-GB", {
+          timeZone: "America/Lima"
+        }).substr(0, 10),
+        fech_cpt: "".concat(new Date().toLocaleString("en-GB", {
+          timeZone: "America/Lima"
+        }).substr(0, 17).replace(",", ""))
+      },
+      orden: {
+        IdMovimiento: null,
+        IdOrden: null,
+        IdPaciente: null,
+        FechaCreacion: null,
+        IdCuentaAtencion: null,
+        nroHistoriaClinica: null,
+        ApellidoPaterno: null,
+        ApellidoMaterno: null,
+        regOrden: null,
+        IdMedicoIngreso: null
+      },
+      entriesPaciente: {
+        NroHistoriaClinica: "",
+        IdTipoNumeracion: "",
+        ApellidoPaterno: "",
+        ApellidoMaterno: "",
+        PrimerNombre: "",
+        SegundoNombre: "",
+        IdTipoSexo: "Seleccione sexo...",
+        FechaNacimiento: "",
+        HoraNac: "",
+        Edad: ""
+      },
+      detalleFacOrden: [],
+      entriesPruebas: [],
+      entriesTipFinFarm: [],
+      entriesMedicosSolicita: [],
+      entriesRegistranOrden: [],
+      entriesTiposNumeracionHistoria: [],
+      entriesRecetas: [],
+      entriesAtencion: {
+        IdFormaPago: "",
+        servicio: {},
+        dFuenteFinanciamiento: "",
+        IdMedicoIngreso: "",
+        medico_detalles: ""
+      },
+      entriesComprobante: {
+        idOrdenPago: "",
+        RazonSocial: "",
+        IdPaciente: "",
+        IdCuentaAtencion: ""
+      },
+      pruebaSelected: {},
+      search: {
+        nroCuenta: "",
+        serie: "",
+        correlativo: "",
+        nroReceta: ""
+      },
+      chkOpciones: {
+        IAFANoCubre: false,
+        tieneCuenta: true
+      },
+      medicoSolitaSelected: {
+        idEmpleado: "",
+        ApNom: "",
+        Colegiatura: ""
+      }
     };
   },
+  watch: {
+    "entriesComprobante.IdCuentaAtencion": {
+      handler: function handler(val, oldVal) {
+        if (val) {
+          this.search.nroCuenta = val;
+          this.atencionesSelecionarPorCuenta();
+        } else {
+          var _rs = this.entriesComprobante.RazonSocial.split(" ");
+
+          this.entriesPaciente.ApellidoPaterno = _rs[0] ? _rs[0] : "";
+          this.entriesPaciente.ApellidoMaterno = _rs[1] ? _rs[1] : "";
+          this.entriesPaciente.PrimerNombre = _rs[2] ? _rs[2] : "";
+          this.entriesPaciente.SegundoNombre = _rs[3] ? _rs[3] : "";
+        }
+      }
+    },
+    "entriesAtencion.IdPaciente": {
+      handler: function handler(val, oldVal) {
+        if (val) {
+          this.searcPacientePorId(val);
+        }
+      }
+    },
+    "entriesRecetas.idCuentaAtencion": {
+      handler: function handler(val, oldVal) {
+        if (val) {
+          this.search.nroCuenta = val;
+          this.atencionesSelecionarPorCuenta();
+        }
+      }
+    },
+    "atencion.IdEmpleado": {
+      handler: function handler(val, oldVal) {
+        if (val) {
+          var index = this.entriesMedicosSolicita.findIndex(function (element) {
+            return element.idEmpleado == val;
+          });
+          Object.assign(this.medicoSolitaSelected, this.entriesMedicosSolicita[index]);
+        }
+      }
+    }
+  },
+  computed: {
+    title: function title() {
+      switch (this.action) {
+        case "edit":
+          return "Modificar Órdenes Anatomía Patologica";
+
+        case "search":
+          return "Consultar Órdenes Anatomía Patologica";
+
+        default:
+          return "Agregar Órdenes Anatomía Patologica";
+      }
+    },
+    modalState: {
+      get: function get() {
+        return this.showModal;
+      },
+      set: function set(val) {
+        this.$emit("update:showModal", val);
+      }
+    },
+    subTotalPrueba: function subTotalPrueba() {
+      var price = 0;
+
+      if (this.pruebaSelected.IdProducto) {
+        price = parseFloat(this.pruebaSelected.Cantidad) * parseFloat(this.pruebaSelected.PrecioUnitario);
+      }
+
+      return price;
+    },
+    pruebasItems: function pruebasItems() {
+      return this.entriesPruebas.map(function (entry) {
+        var Nombre = "".concat(entry.Codigo, "-").concat(entry.Nombre);
+        return Object.assign({}, entry, {
+          Nombre: Nombre
+        });
+      });
+    },
+    atencion: function atencion() {
+      var detalles = "";
+      var _this$entriesAtencion = this.entriesAtencion,
+          _this$entriesAtencion2 = _this$entriesAtencion.FechaIngreso,
+          FechaIngreso = _this$entriesAtencion2 === void 0 ? "" : _this$entriesAtencion2,
+          _this$entriesAtencion3 = _this$entriesAtencion.dTipoServicio,
+          dTipoServicio = _this$entriesAtencion3 === void 0 ? "" : _this$entriesAtencion3,
+          _this$entriesAtencion4 = _this$entriesAtencion.estadoCta,
+          estadoCta = _this$entriesAtencion4 === void 0 ? "" : _this$entriesAtencion4,
+          _this$entriesAtencion5 = _this$entriesAtencion.IdFormaPago,
+          IdFormaPago = _this$entriesAtencion5 === void 0 ? "" : _this$entriesAtencion5,
+          _this$entriesAtencion6 = _this$entriesAtencion.IdEmpleado,
+          IdEmpleado = _this$entriesAtencion6 === void 0 ? "" : _this$entriesAtencion6;
+      FechaIngreso = FechaIngreso.length > 9 ? new Date(FechaIngreso).toLocaleString("en-GB", {
+        timeZone: "America/Lima"
+      }).substr(0, 10) : "";
+
+      if (FechaIngreso.length > 9) {
+        detalles = "F.Ing: ".concat(FechaIngreso, " - ").concat(dTipoServicio, " - (Est: ").concat(estadoCta, ")");
+      }
+
+      this.orden.IdMedicoIngreso = IdEmpleado;
+      IdFormaPago = this.chkOpciones.IAFANoCubre ? 1 : IdFormaPago;
+      return Object.assign({}, this.entriesAtencion, {
+        detalles: detalles,
+        IdFormaPago: IdFormaPago
+      });
+    },
+    datosPaciente: function datosPaciente() {
+      var _this$entriesPaciente = this.entriesPaciente.FechaNacimiento,
+          FechaNacimiento = _this$entriesPaciente === void 0 ? "" : _this$entriesPaciente;
+      var HoraNac = FechaNacimiento.substr(11, 16);
+      FechaNacimiento = FechaNacimiento.substr(0, 10);
+      return Object.assign({}, this.entriesPaciente, {
+        FechaNacimiento: FechaNacimiento,
+        HoraNac: HoraNac
+      });
+    }
+  },
+  mounted: function mounted() {},
+  created: function created() {
+    this.getPruebasSelect();
+    this.getTiposFinanciamientoFarmacia();
+    this.getRegistranOrden();
+    this.getMedicosSolita();
+    this.getTiposNumeracionHistoria();
+  },
   methods: {
-    saveExamen: function saveExamen(examen) {
+    getPruebasSelect: function getPruebasSelect() {
       var _this = this;
 
-      this.loadingGuardar = true; //Empleado
-
-      var id = this.$store.getters.GET_USER_ID;
-      axios.post("/api/laboratorio/examen/completar", {
-        examen: examen,
-        IdEmpleado: id
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/listar-pruebas-select", {
+        param: this.search
       }).then(function (_ref) {
         var data = _ref.data;
+        _this.entriesPruebas = data.resultado;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
+      })["finally"](function () {
+        _this.loading = false;
+      });
+    },
+    getTiposFinanciamientoFarmacia: function getTiposFinanciamientoFarmacia() {
+      var _this2 = this;
 
-        if (data.status == "200") {
-          Toast.fire({
-            icon: "success",
-            title: data.message
-          });
-          /*
-          window.history.length > 1
-            ? this.$router.go(-1)
-            : this.$router.push({ name: "laboratorio.orden.index" });*/
-        } else {
-          _this.swalMessage(data.message);
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/listar-tipos-financiamiento-farmacia").then(function (_ref2) {
+        var data = _ref2.data;
+        _this2.entriesTipFinFarm = data.resultado;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
+      })["finally"](function () {
+        _this2.loading = false;
+      });
+    },
+    getRegistranOrden: function getRegistranOrden() {
+      var _this3 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/listar-registran-orden").then(function (_ref3) {
+        var data = _ref3.data;
+        _this3.entriesRegistranOrden = data.resultado;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
+      })["finally"](function () {
+        _this3.loading = false;
+      });
+    },
+    getMedicosSolita: function getMedicosSolita() {
+      var _this4 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/listar-medico-solicita").then(function (_ref4) {
+        var data = _ref4.data;
+        _this4.entriesMedicosSolicita = data.resultado;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
+      })["finally"](function () {
+        _this4.loading = false;
+      });
+    },
+    getTiposNumeracionHistoria: function getTiposNumeracionHistoria() {
+      var _this5 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/listar-tipos-numeracion-historia").then(function (_ref5) {
+        var data = _ref5.data;
+        _this5.entriesTiposNumeracionHistoria = data.resultado;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
+      })["finally"](function () {
+        _this5.loading = false;
+      });
+    },
+    searcPacientePorId: function searcPacientePorId(idPaciente) {
+      var _this6 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/buscar-paciente-por-id", {
+        param: {
+          idPaciente: idPaciente
+        }
+      }).then(function (_ref6) {
+        var data = _ref6.data;
+        _this6.entriesPaciente = data.resultado;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
+      })["finally"](function () {
+        _this6.loading = false;
+      });
+    },
+    atencionesSelecionarPorCuenta: function atencionesSelecionarPorCuenta() {
+      var _this7 = this;
+
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/atenciones-selecionar-por-cuenta", {
+        param: this.search
+      }).then(function (_ref7) {
+        var data = _ref7.data;
+
+        if (data.resultado.length > 0) {
+          _this7.entriesAtencion = data.resultado[0]; //Object.assign(this.entriesAtencion, data.resultado[0]);
         }
       })["catch"](function (error) {
         if (error.response) {
-          Toast.fire({
-            icon: "error",
-            title: error.response.data.message
-          });
-
-          if (error.response.status == 422) {
-            //console.log(errors);
-            _this.errors = error.response.data.errors;
-          } else {
-            _this.close();
-          }
-        } else {
-          _this.verificarConexion(error);
-        } // console.log(error.config);
-
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
       })["finally"](function () {
-        _this.loadingGuardar = false;
+        _this7.loading = false;
       });
     },
-    validar: function validar(examen) {
-      var _this2 = this;
+    comprobantePorNroSerie: function comprobantePorNroSerie() {
+      var _this8 = this;
 
-      //Empleado
-      var id = this.$store.getters.GET_USER_ID;
-      Swal.fire({
-        title: "Estas seguro?",
-        text: "Una vez validado no se podran modificar los resultados de este examen!",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Si, validar examen!",
-        cancelButtonText: "Cancelar"
-      }).then(function (result) {
-        if (result.isConfirmed) {
-          _this2.loadingValidar = true;
-          _this2.loadingGuardar = true;
-          axios.post("/api/laboratorio/examen/completar", {
-            examen: examen,
-            IdEmpleado: id
-          }).then(function (_ref2) {
-            var data = _ref2.data;
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/buscar-comprobantes-por-nro-serie", {
+        param: this.search
+      }).then(function (_ref8) {
+        var data = _ref8.data;
 
-            if (data.status == "200") {
-              axios.post("/api/laboratorio/orden/examen/validar/".concat(examen.IdExamen), {
-                IdEmpleado: id
-              }).then(function (_ref3) {
-                var data = _ref3.data;
-
-                if (data.status == "200") {
-                  Toast.fire({
-                    icon: "success",
-                    title: data.message
-                  });
-
-                  _this2.$emit("update:action", "valido");
-                } else {
-                  _this2.swalMessage(data.message);
-                }
-              })["catch"](function (error) {
-                if (error.response) {
-                  Toast.fire({
-                    icon: "error",
-                    title: error.response.data.message
-                  });
-
-                  if (error.response.status == 422) {
-                    //console.log(errors);
-                    _this2.errors = error.response.data.errors;
-                  } else {
-                    _this2.close();
-                  }
-                } else {
-                  _this2.verificarConexion(error);
-                } // console.log(error.config);
-
-              })["finally"](function () {
-                _this2.loadingValidar = false;
-              });
-            } else {
-              _this2.swalMessage(data.message);
-            }
-          })["catch"](function (error) {
-            if (error.response) {
-              Toast.fire({
-                icon: "error",
-                title: error.response.data.message
-              });
-
-              if (error.response.status == 422) {
-                //console.log(errors);
-                _this2.errors = error.response.data.errors;
-              } else {
-                _this2.close();
-              }
-            } else {
-              _this2.verificarConexion(error);
-            } // console.log(error.config);
-
-          })["finally"](function () {
-            _this2.loadingGuardar = false;
-          });
+        if (data.resultado.length > 0) {
+          _this8.entriesComprobante = data.resultado[0];
         }
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
+      })["finally"](function () {
+        _this8.loading = false;
       });
     },
-    saveExamenAsync: function saveExamenAsync(examen) {
-      var _this3 = this;
+    recetasConCabeceraYdetalleSoloCpt: function recetasConCabeceraYdetalleSoloCpt() {
+      var _this9 = this;
 
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-        var _state, id;
+      this.loading = true;
+      axios.post("/api/laboratorio/anato-patologica/buscar-detalles-recetas", {
+        param: this.search
+      }).then(function (_ref9) {
+        var data = _ref9.data;
 
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
-          while (1) {
-            switch (_context.prev = _context.next) {
-              case 0:
-                _state = false;
-                _this3.loadingGuardar = true; //Empleado
-
-                id = _this3.$store.getters.GET_USER_ID;
-                axios.post("/api/laboratorio/examen/completar", {
-                  examen: examen,
-                  IdEmpleado: id,
-                  IdOrdenLaboratorio: _this3.IdOrdenLaboratorio
-                }).then(function (_ref4) {
-                  var data = _ref4.data;
-
-                  if (data.status == "200") {
-                    _state = true;
-                  } else {
-                    _this3.swalMessage(data.message);
-                  }
-                })["catch"](function (error) {
-                  if (error.response) {
-                    Toast.fire({
-                      icon: "error",
-                      title: error.response.data.message
-                    });
-
-                    if (error.response.status == 422) {
-                      //console.log(errors);
-                      _this3.errors = error.response.data.errors;
-                    } else {
-                      _this3.close();
-                    }
-                  } else {
-                    _this3.verificarConexion(error);
-                  } // console.log(error.config);
-
-                })["finally"](function () {
-                  _this3.loadingGuardar = false;
-                  return _state;
-                });
-
-              case 4:
-              case "end":
-                return _context.stop();
-            }
-          }
-        }, _callee);
-      }))();
-    },
-    verificar: function verificar(examen) {
-      var _this4 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-        var id;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
-          while (1) {
-            switch (_context2.prev = _context2.next) {
-              case 0:
-                //Empleado
-                id = _this4.$store.getters.GET_USER_ID;
-                _context2.next = 3;
-                return _this4.saveExamenAsync(examen);
-
-              case 3:
-                _this4.loadingGuardar = true;
-                axios.post("/api/laboratorio/orden/examen/verificar/".concat(examen.IdExamen), {
-                  IdEmpleado: id
-                }).then(function (_ref5) {
-                  var data = _ref5.data;
-
-                  if (data.status == "200") {
-                    Toast.fire({
-                      icon: "success",
-                      title: data.message
-                    });
-
-                    _this4.$emit("update:action", "valido");
-                  } else {
-                    _this4.swalMessage(data.message);
-                  }
-                })["catch"](function (error) {
-                  if (error.response) {
-                    Toast.fire({
-                      icon: "error",
-                      title: error.response.data.message
-                    });
-
-                    if (error.response.status == 422) {
-                      //console.log(errors);
-                      _this4.errors = error.response.data.errors;
-                    } else {
-                      _this4.close();
-                    }
-                  } else {
-                    _this4.verificarConexion(error);
-                  } // console.log(error.config);
-
-                })["finally"](function () {
-                  _this4.loadingValidar = false;
-                });
-
-              case 5:
-              case "end":
-                return _context2.stop();
-            }
-          }
-        }, _callee2);
-      }))();
-    },
-    getValorReferencial: function getValorReferencial(item) {
-      var tipoValorReferencial = item.TipoValorReferencial;
-      var valorRef;
-
-      switch (tipoValorReferencial) {
-        case "rango":
-          valorRef = "".concat(item.MinimoValorReferencial, " A ").concat(item.MaximoValorReferencial);
-          return valorRef;
-          break;
-
-        case "menorQue":
-          valorRef = "< ".concat(item.MaximoValorReferencial);
-          return valorRef;
-          break;
-
-        case "mayorQue":
-          valorRef = "".concat(item.MinimoValorReferencial, " <");
-          return valorRef;
-          break;
-
-        default:
-          return "";
-          break;
-      }
-    },
-    checkInput: function checkInput(item) {
-      var _this5 = this;
-
-      var color = "black--text";
-      var tieneValRef = item.TieneValorReferencial;
-      var tipValRef = item.TipoValorReferencial;
-      var tipCampo = item.TipoCampo;
-      var result = item.Resultado;
-      var min = item.MinimoValorReferencial;
-      var max = item.MaximoValorReferencial;
-      var tienevalRefDet = item.tiene_val_ref_det;
-      var valRefDet = null;
-
-      if (item.parentvalrefdet) {
-        valRefDet = item.parentvalrefdet.val_ref_det;
-      }
-
-      if (tieneValRef) {
-        if (result) {
-          if (tipCampo === "number" && result.length > 0) {
-            color = this.switchInput(tipValRef, result, min, max);
-          }
+        if (data.resultado.length > 0) {
+          _this9.entriesRecetas = data.resultado[0];
         }
-      }
-
-      if (tienevalRefDet) {
-        if (this.checkParentRef(item)) {
-          if (result) {
-            if (tipCampo === "number" && result.length > 0) {
-              if (this.Paciente.categoria) {
-                valRefDet.every(function (element) {
-                  if (element.id === _this5.Paciente.categoria) {
-                    color = _this5.switchInput(element.tipo, result, element.min, element.max);
-                    return false;
-                  }
-
-                  if (element.id === _this5.Paciente.sexo) {
-                    color = _this5.switchInput(element.tipo, result, element.min, element.max);
-                    return false;
-                  }
-
-                  return true;
-                });
-              }
-            }
-          }
-        }
-      }
-
-      return color;
-    },
-    switchInput: function switchInput(tipValRef, result, min, max) {
-      var _cls = "black--text";
-
-      switch (tipValRef) {
-        case "rango":
-          if (parseFloat(result) < parseFloat(min)) {
-            _cls = "indigo--text";
-          }
-
-          if (parseFloat(result) > parseFloat(max)) {
-            _cls = "red--text";
-          }
-
-          break;
-
-        case "menorQue":
-          if (parseFloat(result) >= parseFloat(max)) {
-            _cls = "red--text";
-          }
-
-          break;
-
-        case "mayorQue":
-          if (parseFloat(result) <= parseFloat(min)) {
-            _cls = "indigo--text";
-          }
-
-          break;
-
-        default:
-          _cls = "";
-          break;
-      }
-
-      return _cls;
-    },
-    checkParentRef: function checkParentRef(item) {
-      var _state = false;
-
-      if (item.parentvalrefdet) {
-        if (item.parentvalrefdet.val_ref_det) {
-          _state = true;
-        }
-      }
-
-      return _state;
-    },
-    swalMessage: function swalMessage(message) {
-      var title = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "Advertencia!";
-      var icon = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "warning";
-      Swal.fire({
-        title: title,
-        text: message,
-        icon: icon,
-        confirmButtonText: "Ok"
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
+      })["finally"](function () {
+        _this9.loading = false;
       });
     },
-    deshabilitarInput: function deshabilitarInput(input, examen) {
-      var _state = false;
+    addDetalleFacOrden: function addDetalleFacOrden() {
+      var _this10 = this;
 
-      if (examen.empleado_valido != null) {
-        _state = true;
+      var foundIndex = null;
+      foundIndex = this.detalleFacOrden.findIndex(function (x) {
+        return x.IdProducto === _this10.pruebaSelected.IdProducto;
+      });
+
+      if (foundIndex === -1 && this.pruebaSelected.IdProducto) {
+        this.pruebaSelected.SubTotal = this.subTotalPrueba;
+        var _temp = {};
+        var Nombre = this.pruebaSelected.Nombre;
+        Nombre = Nombre.split("-");
+        Nombre = Nombre[1];
+        Object.assign(_temp, this.pruebaSelected, {
+          Nombre: Nombre
+        });
+        this.detalleFacOrden.unshift(_temp);
       } else {
-        _state = false;
-      }
-
-      if (this.cargos("Respons.Laboratorio")) {
-        _state = false;
-      }
-
-      return _state;
-    },
-    formatearFechaHora: function formatearFechaHora(_ref6) {
-      var FechaValidacion = _ref6.FechaValidacion,
-          HoraValidacion = _ref6.HoraValidacion;
-      return "".concat(FechaValidacion, " ").concat(HoraValidacion.slice(0, 8));
-    },
-    verificarConexion: function verificarConexion(error) {
-      var id = this.$store.getters.GET_USER_ID;
-
-      var _texerror = JSON.stringify(error);
-
-      var _index = _texerror.indexOf("Network Error");
-
-      if (_index !== -1) {
-        this.swalMessage("El sistema no pudo comunicarse con el servidor", "Error de conexion", "error");
-        this.$store.dispatch("STORE_LOG", {
-          accion: "error-conexion",
-          tabla: null,
-          id_referencia: null,
-          detalle: {
-            FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
-            detalles: error
-          },
-          id_empleado: id
+        this.$store.dispatch("SWAL_MESSAGE", {
+          message: "Esta prueba ya se encuentra registrada"
         });
       }
+
+      this.pruebaSelected = {};
+    },
+    removeDetalleFacOrden: function removeDetalleFacOrden(_ref10) {
+      var IdProducto = _ref10.IdProducto;
+      var foundIndex = null;
+      foundIndex = this.detalleFacOrden.findIndex(function (x) {
+        return x.IdProducto === IdProducto;
+      });
+      this.detalleFacOrden.splice(foundIndex, 1);
+    },
+    saveOrden: function saveOrden() {
+      var _this11 = this;
+
+      this.loading = true;
+      var id = this.$store.getters.GET_USER_ID;
+      var param = {
+        param: {
+          IdUsuario: id
+        }
+      };
+      axios.post("/api/laboratorio/anato-patologica/registrar-orden", param).then(function (_ref11) {
+        var data = _ref11.data;
+        console.log(data);
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {} else {}
+      })["finally"](function () {
+        _this11.loading = false;
+      });
+    },
+    clearFormDetalleFacOrden: function clearFormDetalleFacOrden() {},
+    save: function save() {},
+    close: function close() {
+      this.$emit("update:showModal", false);
     }
   }
 });
 
 /***/ }),
 
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=style&index=0&id=18c96816&scoped=true&lang=css&":
-/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=style&index=0&id=18c96816&scoped=true&lang=css& ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=style&index=0&id=0009de4e&scoped=true&lang=css&":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=style&index=0&id=0009de4e&scoped=true&lang=css& ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -810,22 +1163,22 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\ntable > tr > td[data-v-18c96816] {\r\n  display: table-cell;\r\n  vertical-align: top;\n}\r\n", ""]);
+exports.push([module.i, "\nfieldset[data-v-0009de4e] {\n  display: block;\n  -webkit-margin-start: 2px !important;\n          margin-inline-start: 2px !important;\n  -webkit-margin-end: 2px !important;\n          margin-inline-end: 2px !important;\n  -webkit-padding-before: 0.35em !important;\n          padding-block-start: 0.35em !important;\n  -webkit-padding-start: 0.75em !important;\n          padding-inline-start: 0.75em !important;\n  -webkit-padding-end: 0.75em !important;\n          padding-inline-end: 0.75em !important;\n  -webkit-padding-after: 0.625em !important;\n          padding-block-end: 0.625em !important;\n  min-inline-size: -webkit-min-content !important;\n  min-inline-size: -moz-min-content !important;\n  min-inline-size: min-content !important;\n  border-width: 1px !important;\n  border-style: groove !important;\n  border-color: threedface !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n  width: 100%;\n  height: 100%;\n}\nlegend[data-v-0009de4e] {\n  font-size: 14px;\n  display: block !important;\n  -webkit-padding-start: 2px !important;\n          padding-inline-start: 2px !important;\n  -webkit-padding-end: 2px !important;\n          padding-inline-end: 2px !important;\n  border-width: initial !important;\n  border-style: none !important;\n  border-color: initial !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n}\ntr > td[data-v-0009de4e] {\n  font-size: 0.7rem !important;\n}\ntr > th[data-v-0009de4e] {\n  font-size: 0.7rem !important;\n}\ndiv.scroll[data-v-0009de4e] {\n  margin: 4px, 4px;\n  padding: 4px;\n  height: 20vh;\n  overflow-x: hidden;\n  overflow-y: auto;\n  text-align: justify;\n}\n.input-x-small[data-v-0009de4e] {\n  height: 1.5rem !important;\n  font-size: 0.8rem !important;\n}\n.table th[data-v-0009de4e],\n.table td[data-v-0009de4e] {\n  padding: 0rem;\n}\n#inputGroupSelectPac[data-v-0009de4e] {\n  padding: 0;\n}\n#dateOfPadding[data-v-0009de4e] {\n  padding: 0px 1px 0px 1px;\n}\n#timeOfPadding[data-v-0009de4e] {\n  padding: 0px 1px 0px 1px;\n}\n#btn-x-small[data-v-0009de4e] {\n  width: 1.5rem;\n  height: 1.5rem;\n}\n#autocomplete[data-v-0009de4e] {\n  height: 1.5rem;\n}\n", ""]);
 
 // exports
 
 
 /***/ }),
 
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=style&index=0&id=18c96816&scoped=true&lang=css&":
-/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=style&index=0&id=18c96816&scoped=true&lang=css& ***!
-  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=style&index=0&id=0009de4e&scoped=true&lang=css&":
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=style&index=0&id=0009de4e&scoped=true&lang=css& ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 
-var content = __webpack_require__(/*! !../../../../../../node_modules/css-loader??ref--6-1!../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./componente-examenes.vue?vue&type=style&index=0&id=18c96816&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=style&index=0&id=18c96816&scoped=true&lang=css&");
+var content = __webpack_require__(/*! !../../../../../../node_modules/css-loader??ref--6-1!../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormOrden.vue?vue&type=style&index=0&id=0009de4e&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=style&index=0&id=0009de4e&scoped=true&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -847,10 +1200,10 @@ if(false) {}
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=template&id=18c96816&scoped=true&":
-/*!****************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=template&id=18c96816&scoped=true& ***!
-  \****************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=template&id=0009de4e&scoped=true&":
+/*!********************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=template&id=0009de4e&scoped=true& ***!
+  \********************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -863,916 +1216,2931 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-card",
-    { staticClass: "d-flex flex-wrap mt-3", attrs: { flat: "", tile: "" } },
+    "v-row",
+    { attrs: { justify: "center" } },
     [
       _c(
-        "v-row",
-        { attrs: { justify: "center" } },
-        _vm._l(_vm.examenes, function(subexamen, index_s) {
-          return _c(
-            "div",
-            { key: index_s },
+        "v-dialog",
+        {
+          attrs: { persistent: "", fullscreen: "", "max-width": "80vw" },
+          model: {
+            value: _vm.modalState,
+            callback: function($$v) {
+              _vm.modalState = $$v
+            },
+            expression: "modalState"
+          }
+        },
+        [
+          _c(
+            "v-card",
             [
+              _c("v-card-title", { staticClass: "py-1" }, [
+                _vm._v("\n        " + _vm._s(_vm.title) + "\n      ")
+              ]),
+              _vm._v(" "),
               _c(
-                "v-card",
-                {
-                  key: index_s,
-                  staticClass: "mb-4 ml-2",
-                  attrs: {
-                    elevation: "0",
-                    outlined: "",
-                    width:
-                      subexamen.pruebas.divide().length > 1 ? "95vw" : "47vw"
-                  }
-                },
+                "v-card-text",
                 [
-                  _c("v-card-title", [
-                    _vm._v(_vm._s(subexamen.Descripcion) + " ")
-                  ]),
-                  _vm._v(" "),
                   _c(
-                    "v-card-title",
+                    "v-row",
                     [
                       _c(
-                        "v-row",
+                        "v-col",
+                        { staticClass: "pt-0 px-1", attrs: { cols: "9" } },
                         [
-                          _c("v-col", { attrs: { cols: "12" } }, [
+                          _c(
+                            "fieldset",
+                            [
+                              _c("legend", [_vm._v("Datos de cabecera")]),
+                              _vm._v(" "),
+                              _c(
+                                "v-row",
+                                [
+                                  _c(
+                                    "v-col",
+                                    {
+                                      staticClass: "px-1 pt-1 pb-1 mt-1",
+                                      attrs: { cols: "3" }
+                                    },
+                                    [
+                                      _c(
+                                        "div",
+                                        { staticClass: "input-group" },
+                                        [
+                                          _c(
+                                            "span",
+                                            {
+                                              staticClass:
+                                                "input-group-text input-x-small",
+                                              staticStyle: {
+                                                width: "5rem !important"
+                                              }
+                                            },
+                                            [
+                                              _vm._v(
+                                                "N° Movim:\n                    "
+                                              )
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          _c("input", {
+                                            directives: [
+                                              {
+                                                name: "model",
+                                                rawName: "v-model",
+                                                value: _vm.cabecera.nro_movim,
+                                                expression: "cabecera.nro_movim"
+                                              }
+                                            ],
+                                            staticClass:
+                                              "form-control input-x-small",
+                                            staticStyle: {
+                                              width: "4rem !important"
+                                            },
+                                            attrs: {
+                                              type: "number",
+                                              disabled: ""
+                                            },
+                                            domProps: {
+                                              value: _vm.cabecera.nro_movim
+                                            },
+                                            on: {
+                                              input: function($event) {
+                                                if ($event.target.composing) {
+                                                  return
+                                                }
+                                                _vm.$set(
+                                                  _vm.cabecera,
+                                                  "nro_movim",
+                                                  $event.target.value
+                                                )
+                                              }
+                                            }
+                                          })
+                                        ]
+                                      )
+                                    ]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    {
+                                      staticClass: "px-1 pt-1 pb-1 mt-1",
+                                      attrs: { cols: "3" }
+                                    },
+                                    [
+                                      _c(
+                                        "div",
+                                        { staticClass: "input-group" },
+                                        [
+                                          _c(
+                                            "span",
+                                            {
+                                              staticClass:
+                                                "input-group-text input-x-small",
+                                              staticStyle: {
+                                                width: "5rem !important"
+                                              }
+                                            },
+                                            [
+                                              _vm._v(
+                                                "Estado:\n                    "
+                                              )
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          _c("input", {
+                                            directives: [
+                                              {
+                                                name: "model",
+                                                rawName: "v-model",
+                                                value: _vm.cabecera.estado,
+                                                expression: "cabecera.estado"
+                                              }
+                                            ],
+                                            staticClass:
+                                              "form-control input-x-small",
+                                            staticStyle: {
+                                              width: "6rem !important"
+                                            },
+                                            attrs: {
+                                              type: "text",
+                                              disabled: ""
+                                            },
+                                            domProps: {
+                                              value: _vm.cabecera.estado
+                                            },
+                                            on: {
+                                              input: function($event) {
+                                                if ($event.target.composing) {
+                                                  return
+                                                }
+                                                _vm.$set(
+                                                  _vm.cabecera,
+                                                  "estado",
+                                                  $event.target.value
+                                                )
+                                              }
+                                            }
+                                          })
+                                        ]
+                                      )
+                                    ]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    {
+                                      staticClass: "px-1 pt-1 pb-1 mt-1",
+                                      attrs: { cols: "3" }
+                                    },
+                                    [
+                                      _c(
+                                        "div",
+                                        { staticClass: "input-group" },
+                                        [
+                                          _c(
+                                            "span",
+                                            {
+                                              staticClass:
+                                                "input-group-text input-x-small",
+                                              staticStyle: {
+                                                width: "5rem !important"
+                                              }
+                                            },
+                                            [
+                                              _vm._v(
+                                                "Fech.Reg:\n                    "
+                                              )
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          _c("input", {
+                                            directives: [
+                                              {
+                                                name: "model",
+                                                rawName: "v-model",
+                                                value: _vm.cabecera.fech_reg,
+                                                expression: "cabecera.fech_reg"
+                                              }
+                                            ],
+                                            staticClass:
+                                              "form-control input-x-small",
+                                            attrs: {
+                                              type: "datetime",
+                                              disabled: ""
+                                            },
+                                            domProps: {
+                                              value: _vm.cabecera.fech_reg
+                                            },
+                                            on: {
+                                              input: function($event) {
+                                                if ($event.target.composing) {
+                                                  return
+                                                }
+                                                _vm.$set(
+                                                  _vm.cabecera,
+                                                  "fech_reg",
+                                                  $event.target.value
+                                                )
+                                              }
+                                            }
+                                          })
+                                        ]
+                                      )
+                                    ]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    {
+                                      staticClass: "px-1 pt-1 pb-1 mt-1",
+                                      attrs: { cols: "3" }
+                                    },
+                                    [
+                                      _c(
+                                        "div",
+                                        { staticClass: "input-group" },
+                                        [
+                                          _c(
+                                            "span",
+                                            {
+                                              staticClass:
+                                                "input-group-text input-x-small",
+                                              staticStyle: {
+                                                width: "5rem !important"
+                                              }
+                                            },
+                                            [
+                                              _vm._v(
+                                                "F. CPT:\n                    "
+                                              )
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          _c("input", {
+                                            directives: [
+                                              {
+                                                name: "model",
+                                                rawName: "v-model",
+                                                value: _vm.cabecera.fech_cpt,
+                                                expression: "cabecera.fech_cpt"
+                                              }
+                                            ],
+                                            staticClass:
+                                              "form-control input-x-small",
+                                            attrs: { type: "datetime" },
+                                            domProps: {
+                                              value: _vm.cabecera.fech_cpt
+                                            },
+                                            on: {
+                                              input: function($event) {
+                                                if ($event.target.composing) {
+                                                  return
+                                                }
+                                                _vm.$set(
+                                                  _vm.cabecera,
+                                                  "fech_cpt",
+                                                  $event.target.value
+                                                )
+                                              }
+                                            }
+                                          })
+                                        ]
+                                      )
+                                    ]
+                                  )
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-row",
+                                [
+                                  _c(
+                                    "v-col",
+                                    {
+                                      staticClass: "pt-0 px-2",
+                                      attrs: { cols: "12" }
+                                    },
+                                    [
+                                      _c(
+                                        "fieldset",
+                                        [
+                                          _c(
+                                            "legend",
+                                            {
+                                              staticStyle: {
+                                                display: "flex !important",
+                                                "justify-content":
+                                                  "space-around !important"
+                                              }
+                                            },
+                                            [
+                                              _c(
+                                                "div",
+                                                {
+                                                  staticClass:
+                                                    "form-check form-check-inline"
+                                                },
+                                                [
+                                                  _c("input", {
+                                                    directives: [
+                                                      {
+                                                        name: "model",
+                                                        rawName: "v-model",
+                                                        value: _vm.tab,
+                                                        expression: "tab"
+                                                      }
+                                                    ],
+                                                    staticClass:
+                                                      "form-check-input",
+                                                    attrs: {
+                                                      type: "radio",
+                                                      name: "procedencia",
+                                                      value: "1"
+                                                    },
+                                                    domProps: {
+                                                      checked: _vm._q(
+                                                        _vm.tab,
+                                                        "1"
+                                                      )
+                                                    },
+                                                    on: {
+                                                      change: function($event) {
+                                                        _vm.tab = "1"
+                                                      }
+                                                    }
+                                                  }),
+                                                  _vm._v(" "),
+                                                  _c(
+                                                    "label",
+                                                    {
+                                                      staticClass:
+                                                        "form-check-label",
+                                                      attrs: {
+                                                        for: "flexCheckDefault"
+                                                      }
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          Paciente (Con N° de cuenta)\n                        "
+                                                      )
+                                                    ]
+                                                  )
+                                                ]
+                                              ),
+                                              _vm._v(" "),
+                                              _c(
+                                                "div",
+                                                {
+                                                  staticClass:
+                                                    "form-check form-check-inline"
+                                                },
+                                                [
+                                                  _c("input", {
+                                                    directives: [
+                                                      {
+                                                        name: "model",
+                                                        rawName: "v-model",
+                                                        value: _vm.tab,
+                                                        expression: "tab"
+                                                      }
+                                                    ],
+                                                    staticClass:
+                                                      "form-check-input",
+                                                    attrs: {
+                                                      type: "radio",
+                                                      name: "procedencia",
+                                                      value: "0"
+                                                    },
+                                                    domProps: {
+                                                      checked: _vm._q(
+                                                        _vm.tab,
+                                                        "0"
+                                                      )
+                                                    },
+                                                    on: {
+                                                      change: function($event) {
+                                                        _vm.tab = "0"
+                                                      }
+                                                    }
+                                                  }),
+                                                  _vm._v(" "),
+                                                  _c(
+                                                    "label",
+                                                    {
+                                                      staticClass:
+                                                        "form-check-label",
+                                                      attrs: {
+                                                        for: "flexCheckDefault"
+                                                      }
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                          Externo (Con Boleta)\n                        "
+                                                      )
+                                                    ]
+                                                  )
+                                                ]
+                                              )
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          _vm.tab == "1"
+                                            ? _c(
+                                                "v-row",
+                                                [
+                                                  _c(
+                                                    "v-col",
+                                                    {
+                                                      staticClass: "mb-1 pb-1",
+                                                      attrs: { cols: "12" }
+                                                    },
+                                                    [
+                                                      _c(
+                                                        "v-row",
+                                                        [
+                                                          _c(
+                                                            "v-col",
+                                                            {
+                                                              staticClass:
+                                                                "py-1 pl-2 pr-0",
+                                                              attrs: {
+                                                                cols: "3"
+                                                              }
+                                                            },
+                                                            [
+                                                              _c(
+                                                                "div",
+                                                                {
+                                                                  staticClass:
+                                                                    "input-group"
+                                                                },
+                                                                [
+                                                                  _c(
+                                                                    "span",
+                                                                    {
+                                                                      staticClass:
+                                                                        "input-group-text input-x-small",
+                                                                      staticStyle: {
+                                                                        width:
+                                                                          "5rem !important"
+                                                                      }
+                                                                    },
+                                                                    [
+                                                                      _vm._v(
+                                                                        "N° Cuenta:\n                              "
+                                                                      )
+                                                                    ]
+                                                                  ),
+                                                                  _vm._v(" "),
+                                                                  _c("input", {
+                                                                    directives: [
+                                                                      {
+                                                                        name:
+                                                                          "model",
+                                                                        rawName:
+                                                                          "v-model",
+                                                                        value:
+                                                                          _vm
+                                                                            .search
+                                                                            .nroCuenta,
+                                                                        expression:
+                                                                          "search.nroCuenta"
+                                                                      }
+                                                                    ],
+                                                                    staticClass:
+                                                                      "form-control input-x-small",
+                                                                    attrs: {
+                                                                      type:
+                                                                        "number"
+                                                                    },
+                                                                    domProps: {
+                                                                      value:
+                                                                        _vm
+                                                                          .search
+                                                                          .nroCuenta
+                                                                    },
+                                                                    on: {
+                                                                      keyup: function(
+                                                                        $event
+                                                                      ) {
+                                                                        if (
+                                                                          !$event.type.indexOf(
+                                                                            "key"
+                                                                          ) &&
+                                                                          _vm._k(
+                                                                            $event.keyCode,
+                                                                            "enter",
+                                                                            13,
+                                                                            $event.key,
+                                                                            "Enter"
+                                                                          )
+                                                                        ) {
+                                                                          return null
+                                                                        }
+                                                                        return _vm.atencionesSelecionarPorCuenta()
+                                                                      },
+                                                                      input: function(
+                                                                        $event
+                                                                      ) {
+                                                                        if (
+                                                                          $event
+                                                                            .target
+                                                                            .composing
+                                                                        ) {
+                                                                          return
+                                                                        }
+                                                                        _vm.$set(
+                                                                          _vm.search,
+                                                                          "nroCuenta",
+                                                                          $event
+                                                                            .target
+                                                                            .value
+                                                                        )
+                                                                      }
+                                                                    }
+                                                                  }),
+                                                                  _vm._v(" "),
+                                                                  _c(
+                                                                    "v-btn",
+                                                                    {
+                                                                      attrs: {
+                                                                        "x-small":
+                                                                          "",
+                                                                        fab: "",
+                                                                        id:
+                                                                          "btn-x-small"
+                                                                      }
+                                                                    },
+                                                                    [
+                                                                      _c(
+                                                                        "v-icon",
+                                                                        [
+                                                                          _vm._v(
+                                                                            "mdi-magnify"
+                                                                          )
+                                                                        ]
+                                                                      )
+                                                                    ],
+                                                                    1
+                                                                  )
+                                                                ],
+                                                                1
+                                                              )
+                                                            ]
+                                                          ),
+                                                          _vm._v(" "),
+                                                          _c(
+                                                            "v-col",
+                                                            {
+                                                              staticClass:
+                                                                "py-1 pl-1 pr-0",
+                                                              attrs: {
+                                                                cols: "6"
+                                                              }
+                                                            },
+                                                            [
+                                                              _c(
+                                                                "div",
+                                                                {
+                                                                  staticClass:
+                                                                    "input-group"
+                                                                },
+                                                                [
+                                                                  _c("input", {
+                                                                    directives: [
+                                                                      {
+                                                                        name:
+                                                                          "model",
+                                                                        rawName:
+                                                                          "v-model",
+                                                                        value:
+                                                                          _vm
+                                                                            .atencion
+                                                                            .detalles,
+                                                                        expression:
+                                                                          "atencion.detalles"
+                                                                      }
+                                                                    ],
+                                                                    staticClass:
+                                                                      "form-control input-x-small",
+                                                                    attrs: {
+                                                                      type:
+                                                                        "text",
+                                                                      disabled:
+                                                                        ""
+                                                                    },
+                                                                    domProps: {
+                                                                      value:
+                                                                        _vm
+                                                                          .atencion
+                                                                          .detalles
+                                                                    },
+                                                                    on: {
+                                                                      input: function(
+                                                                        $event
+                                                                      ) {
+                                                                        if (
+                                                                          $event
+                                                                            .target
+                                                                            .composing
+                                                                        ) {
+                                                                          return
+                                                                        }
+                                                                        _vm.$set(
+                                                                          _vm.atencion,
+                                                                          "detalles",
+                                                                          $event
+                                                                            .target
+                                                                            .value
+                                                                        )
+                                                                      }
+                                                                    }
+                                                                  })
+                                                                ]
+                                                              )
+                                                            ]
+                                                          ),
+                                                          _vm._v(" "),
+                                                          _c(
+                                                            "v-col",
+                                                            {
+                                                              staticClass:
+                                                                "py-1 pl-2 pr-2",
+                                                              attrs: {
+                                                                cols: "3"
+                                                              }
+                                                            },
+                                                            [
+                                                              _c(
+                                                                "div",
+                                                                {
+                                                                  staticClass:
+                                                                    "input-group"
+                                                                },
+                                                                [
+                                                                  _c(
+                                                                    "span",
+                                                                    {
+                                                                      staticClass:
+                                                                        "input-group-text input-x-small",
+                                                                      staticStyle: {
+                                                                        width:
+                                                                          "5rem !important"
+                                                                      }
+                                                                    },
+                                                                    [
+                                                                      _vm._v(
+                                                                        "N° Receta:\n                              "
+                                                                      )
+                                                                    ]
+                                                                  ),
+                                                                  _vm._v(" "),
+                                                                  _c("input", {
+                                                                    directives: [
+                                                                      {
+                                                                        name:
+                                                                          "model",
+                                                                        rawName:
+                                                                          "v-model",
+                                                                        value:
+                                                                          _vm
+                                                                            .search
+                                                                            .nroReceta,
+                                                                        expression:
+                                                                          "search.nroReceta"
+                                                                      }
+                                                                    ],
+                                                                    staticClass:
+                                                                      "form-control input-x-small",
+                                                                    attrs: {
+                                                                      type:
+                                                                        "number"
+                                                                    },
+                                                                    domProps: {
+                                                                      value:
+                                                                        _vm
+                                                                          .search
+                                                                          .nroReceta
+                                                                    },
+                                                                    on: {
+                                                                      keyup: function(
+                                                                        $event
+                                                                      ) {
+                                                                        if (
+                                                                          !$event.type.indexOf(
+                                                                            "key"
+                                                                          ) &&
+                                                                          _vm._k(
+                                                                            $event.keyCode,
+                                                                            "enter",
+                                                                            13,
+                                                                            $event.key,
+                                                                            "Enter"
+                                                                          )
+                                                                        ) {
+                                                                          return null
+                                                                        }
+                                                                        return _vm.recetasConCabeceraYdetalleSoloCpt()
+                                                                      },
+                                                                      input: function(
+                                                                        $event
+                                                                      ) {
+                                                                        if (
+                                                                          $event
+                                                                            .target
+                                                                            .composing
+                                                                        ) {
+                                                                          return
+                                                                        }
+                                                                        _vm.$set(
+                                                                          _vm.search,
+                                                                          "nroReceta",
+                                                                          $event
+                                                                            .target
+                                                                            .value
+                                                                        )
+                                                                      }
+                                                                    }
+                                                                  }),
+                                                                  _vm._v(" "),
+                                                                  _c(
+                                                                    "v-btn",
+                                                                    {
+                                                                      attrs: {
+                                                                        "x-small":
+                                                                          "",
+                                                                        fab: "",
+                                                                        id:
+                                                                          "btn-x-small"
+                                                                      }
+                                                                    },
+                                                                    [
+                                                                      _c(
+                                                                        "v-icon",
+                                                                        [
+                                                                          _vm._v(
+                                                                            "mdi-magnify"
+                                                                          )
+                                                                        ]
+                                                                      )
+                                                                    ],
+                                                                    1
+                                                                  )
+                                                                ],
+                                                                1
+                                                              )
+                                                            ]
+                                                          )
+                                                        ],
+                                                        1
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c(
+                                                        "v-row",
+                                                        [
+                                                          _c(
+                                                            "v-col",
+                                                            {
+                                                              staticClass:
+                                                                "py-1 pl-2 pr-0",
+                                                              attrs: {
+                                                                cols: "9"
+                                                              }
+                                                            },
+                                                            [
+                                                              _c(
+                                                                "div",
+                                                                {
+                                                                  staticClass:
+                                                                    "input-group"
+                                                                },
+                                                                [
+                                                                  _c(
+                                                                    "span",
+                                                                    {
+                                                                      staticClass:
+                                                                        "input-group-text input-x-small",
+                                                                      staticStyle: {
+                                                                        width:
+                                                                          "7rem !important"
+                                                                      }
+                                                                    },
+                                                                    [
+                                                                      _vm._v(
+                                                                        "Procedencia:\n                              "
+                                                                      )
+                                                                    ]
+                                                                  ),
+                                                                  _vm._v(" "),
+                                                                  _c("input", {
+                                                                    directives: [
+                                                                      {
+                                                                        name:
+                                                                          "model",
+                                                                        rawName:
+                                                                          "v-model",
+                                                                        value:
+                                                                          _vm
+                                                                            .atencion
+                                                                            .servicio
+                                                                            .Nombre,
+                                                                        expression:
+                                                                          "atencion.servicio.Nombre"
+                                                                      }
+                                                                    ],
+                                                                    staticClass:
+                                                                      "form-control input-x-small",
+                                                                    staticStyle: {
+                                                                      width:
+                                                                        "7rem !important"
+                                                                    },
+                                                                    attrs: {
+                                                                      type:
+                                                                        "text",
+                                                                      disabled:
+                                                                        ""
+                                                                    },
+                                                                    domProps: {
+                                                                      value:
+                                                                        _vm
+                                                                          .atencion
+                                                                          .servicio
+                                                                          .Nombre
+                                                                    },
+                                                                    on: {
+                                                                      input: function(
+                                                                        $event
+                                                                      ) {
+                                                                        if (
+                                                                          $event
+                                                                            .target
+                                                                            .composing
+                                                                        ) {
+                                                                          return
+                                                                        }
+                                                                        _vm.$set(
+                                                                          _vm
+                                                                            .atencion
+                                                                            .servicio,
+                                                                          "Nombre",
+                                                                          $event
+                                                                            .target
+                                                                            .value
+                                                                        )
+                                                                      }
+                                                                    }
+                                                                  }),
+                                                                  _vm._v(" "),
+                                                                  _c(
+                                                                    "select",
+                                                                    {
+                                                                      directives: [
+                                                                        {
+                                                                          name:
+                                                                            "model",
+                                                                          rawName:
+                                                                            "v-model",
+                                                                          value:
+                                                                            _vm
+                                                                              .atencion
+                                                                              .IdFormaPago,
+                                                                          expression:
+                                                                            "atencion.IdFormaPago"
+                                                                        }
+                                                                      ],
+                                                                      staticClass:
+                                                                        "form-select form-control input-x-small",
+                                                                      staticStyle: {
+                                                                        width:
+                                                                          "4rem !important"
+                                                                      },
+                                                                      attrs: {
+                                                                        id:
+                                                                          "inputGroupSelectPac"
+                                                                      },
+                                                                      on: {
+                                                                        change: function(
+                                                                          $event
+                                                                        ) {
+                                                                          var $$selectedVal = Array.prototype.filter
+                                                                            .call(
+                                                                              $event
+                                                                                .target
+                                                                                .options,
+                                                                              function(
+                                                                                o
+                                                                              ) {
+                                                                                return o.selected
+                                                                              }
+                                                                            )
+                                                                            .map(
+                                                                              function(
+                                                                                o
+                                                                              ) {
+                                                                                var val =
+                                                                                  "_value" in
+                                                                                  o
+                                                                                    ? o._value
+                                                                                    : o.value
+                                                                                return val
+                                                                              }
+                                                                            )
+                                                                          _vm.$set(
+                                                                            _vm.atencion,
+                                                                            "IdFormaPago",
+                                                                            $event
+                                                                              .target
+                                                                              .multiple
+                                                                              ? $$selectedVal
+                                                                              : $$selectedVal[0]
+                                                                          )
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    _vm._l(
+                                                                      _vm.entriesTipFinFarm,
+                                                                      function(
+                                                                        tipFinFarm,
+                                                                        i_tff
+                                                                      ) {
+                                                                        return _c(
+                                                                          "option",
+                                                                          {
+                                                                            key: i_tff,
+                                                                            attrs: {
+                                                                              disabled:
+                                                                                ""
+                                                                            },
+                                                                            domProps: {
+                                                                              value:
+                                                                                tipFinFarm.IdTipoFinanciamiento
+                                                                            }
+                                                                          },
+                                                                          [
+                                                                            _vm._v(
+                                                                              "\n                                  " +
+                                                                                _vm._s(
+                                                                                  tipFinFarm.Descripcion
+                                                                                ) +
+                                                                                "\n                                "
+                                                                            )
+                                                                          ]
+                                                                        )
+                                                                      }
+                                                                    ),
+                                                                    0
+                                                                  )
+                                                                ]
+                                                              )
+                                                            ]
+                                                          ),
+                                                          _vm._v(" "),
+                                                          _c(
+                                                            "v-col",
+                                                            {
+                                                              staticClass:
+                                                                "py-1 pl-2 pr-0",
+                                                              attrs: {
+                                                                cols: "3"
+                                                              }
+                                                            },
+                                                            [
+                                                              _c(
+                                                                "div",
+                                                                {
+                                                                  staticClass:
+                                                                    "form-check form-check-inline"
+                                                                },
+                                                                [
+                                                                  _c("input", {
+                                                                    directives: [
+                                                                      {
+                                                                        name:
+                                                                          "model",
+                                                                        rawName:
+                                                                          "v-model",
+                                                                        value:
+                                                                          _vm
+                                                                            .chkOpciones
+                                                                            .IAFANoCubre,
+                                                                        expression:
+                                                                          "chkOpciones.IAFANoCubre"
+                                                                      }
+                                                                    ],
+                                                                    staticClass:
+                                                                      "form-check-input",
+                                                                    attrs: {
+                                                                      type:
+                                                                        "checkbox",
+                                                                      name:
+                                                                        "procedencia"
+                                                                    },
+                                                                    domProps: {
+                                                                      checked: Array.isArray(
+                                                                        _vm
+                                                                          .chkOpciones
+                                                                          .IAFANoCubre
+                                                                      )
+                                                                        ? _vm._i(
+                                                                            _vm
+                                                                              .chkOpciones
+                                                                              .IAFANoCubre,
+                                                                            null
+                                                                          ) > -1
+                                                                        : _vm
+                                                                            .chkOpciones
+                                                                            .IAFANoCubre
+                                                                    },
+                                                                    on: {
+                                                                      change: function(
+                                                                        $event
+                                                                      ) {
+                                                                        var $$a =
+                                                                            _vm
+                                                                              .chkOpciones
+                                                                              .IAFANoCubre,
+                                                                          $$el =
+                                                                            $event.target,
+                                                                          $$c = $$el.checked
+                                                                            ? true
+                                                                            : false
+                                                                        if (
+                                                                          Array.isArray(
+                                                                            $$a
+                                                                          )
+                                                                        ) {
+                                                                          var $$v = null,
+                                                                            $$i = _vm._i(
+                                                                              $$a,
+                                                                              $$v
+                                                                            )
+                                                                          if (
+                                                                            $$el.checked
+                                                                          ) {
+                                                                            $$i <
+                                                                              0 &&
+                                                                              _vm.$set(
+                                                                                _vm.chkOpciones,
+                                                                                "IAFANoCubre",
+                                                                                $$a.concat(
+                                                                                  [
+                                                                                    $$v
+                                                                                  ]
+                                                                                )
+                                                                              )
+                                                                          } else {
+                                                                            $$i >
+                                                                              -1 &&
+                                                                              _vm.$set(
+                                                                                _vm.chkOpciones,
+                                                                                "IAFANoCubre",
+                                                                                $$a
+                                                                                  .slice(
+                                                                                    0,
+                                                                                    $$i
+                                                                                  )
+                                                                                  .concat(
+                                                                                    $$a.slice(
+                                                                                      $$i +
+                                                                                        1
+                                                                                    )
+                                                                                  )
+                                                                              )
+                                                                          }
+                                                                        } else {
+                                                                          _vm.$set(
+                                                                            _vm.chkOpciones,
+                                                                            "IAFANoCubre",
+                                                                            $$c
+                                                                          )
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }),
+                                                                  _vm._v(" "),
+                                                                  _c(
+                                                                    "label",
+                                                                    {
+                                                                      staticClass:
+                                                                        "form-check-label",
+                                                                      attrs: {
+                                                                        for:
+                                                                          "flexCheckDefault"
+                                                                      }
+                                                                    },
+                                                                    [
+                                                                      _vm._v(
+                                                                        "\n                                IAFA NO CUBRE\n                              "
+                                                                      )
+                                                                    ]
+                                                                  )
+                                                                ]
+                                                              )
+                                                            ]
+                                                          )
+                                                        ],
+                                                        1
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c(
+                                                        "v-row",
+                                                        [
+                                                          _c(
+                                                            "v-col",
+                                                            {
+                                                              staticClass:
+                                                                "py-1 pl-2 pr-2",
+                                                              attrs: {
+                                                                cols: "6"
+                                                              }
+                                                            },
+                                                            [
+                                                              _c(
+                                                                "div",
+                                                                {
+                                                                  staticClass:
+                                                                    "input-group"
+                                                                },
+                                                                [
+                                                                  _c(
+                                                                    "span",
+                                                                    {
+                                                                      staticClass:
+                                                                        "input-group-text input-x-small",
+                                                                      staticStyle: {
+                                                                        width:
+                                                                          "7rem !important"
+                                                                      }
+                                                                    },
+                                                                    [
+                                                                      _vm._v(
+                                                                        "Fte.Finan/IAFA:\n                              "
+                                                                      )
+                                                                    ]
+                                                                  ),
+                                                                  _vm._v(" "),
+                                                                  _c("input", {
+                                                                    directives: [
+                                                                      {
+                                                                        name:
+                                                                          "model",
+                                                                        rawName:
+                                                                          "v-model",
+                                                                        value:
+                                                                          _vm
+                                                                            .atencion
+                                                                            .dFuenteFinanciamiento,
+                                                                        expression:
+                                                                          "atencion.dFuenteFinanciamiento"
+                                                                      }
+                                                                    ],
+                                                                    staticClass:
+                                                                      "form-control input-x-small",
+                                                                    attrs: {
+                                                                      type:
+                                                                        "text",
+                                                                      disabled:
+                                                                        ""
+                                                                    },
+                                                                    domProps: {
+                                                                      value:
+                                                                        _vm
+                                                                          .atencion
+                                                                          .dFuenteFinanciamiento
+                                                                    },
+                                                                    on: {
+                                                                      input: function(
+                                                                        $event
+                                                                      ) {
+                                                                        if (
+                                                                          $event
+                                                                            .target
+                                                                            .composing
+                                                                        ) {
+                                                                          return
+                                                                        }
+                                                                        _vm.$set(
+                                                                          _vm.atencion,
+                                                                          "dFuenteFinanciamiento",
+                                                                          $event
+                                                                            .target
+                                                                            .value
+                                                                        )
+                                                                      }
+                                                                    }
+                                                                  })
+                                                                ]
+                                                              )
+                                                            ]
+                                                          ),
+                                                          _vm._v(" "),
+                                                          _c(
+                                                            "v-col",
+                                                            {
+                                                              staticClass:
+                                                                "py-1 pl-2 pr-2",
+                                                              attrs: {
+                                                                cols: "3"
+                                                              }
+                                                            },
+                                                            [
+                                                              _c(
+                                                                "div",
+                                                                {
+                                                                  staticClass:
+                                                                    "input-group"
+                                                                },
+                                                                [
+                                                                  _c(
+                                                                    "span",
+                                                                    {
+                                                                      staticClass:
+                                                                        "input-group-text input-x-small",
+                                                                      staticStyle: {
+                                                                        width:
+                                                                          "7rem !important"
+                                                                      }
+                                                                    },
+                                                                    [
+                                                                      _vm._v(
+                                                                        "N° Cita:\n                              "
+                                                                      )
+                                                                    ]
+                                                                  ),
+                                                                  _vm._v(" "),
+                                                                  _c("input", {
+                                                                    staticClass:
+                                                                      "form-control input-x-small",
+                                                                    attrs: {
+                                                                      type:
+                                                                        "number"
+                                                                    }
+                                                                  })
+                                                                ]
+                                                              )
+                                                            ]
+                                                          )
+                                                        ],
+                                                        1
+                                                      )
+                                                    ],
+                                                    1
+                                                  )
+                                                ],
+                                                1
+                                              )
+                                            : _vm._e(),
+                                          _vm._v(" "),
+                                          _vm.tab == "0"
+                                            ? _c(
+                                                "v-row",
+                                                [
+                                                  _c(
+                                                    "v-col",
+                                                    {
+                                                      staticClass: "mb-1 pb-1",
+                                                      attrs: { cols: "12" }
+                                                    },
+                                                    [
+                                                      _c(
+                                                        "v-row",
+                                                        [
+                                                          _c(
+                                                            "v-col",
+                                                            {
+                                                              staticClass:
+                                                                "py-1 pl-2 pr-0",
+                                                              attrs: {
+                                                                cols: "4"
+                                                              }
+                                                            },
+                                                            [
+                                                              _c(
+                                                                "div",
+                                                                {
+                                                                  staticClass:
+                                                                    "input-group"
+                                                                },
+                                                                [
+                                                                  _c(
+                                                                    "span",
+                                                                    {
+                                                                      staticClass:
+                                                                        "input-group-text input-x-small",
+                                                                      staticStyle: {
+                                                                        width:
+                                                                          "5rem !important"
+                                                                      }
+                                                                    },
+                                                                    [
+                                                                      _vm._v(
+                                                                        "N° Boleta:\n                              "
+                                                                      )
+                                                                    ]
+                                                                  ),
+                                                                  _vm._v(" "),
+                                                                  _c("input", {
+                                                                    directives: [
+                                                                      {
+                                                                        name:
+                                                                          "model",
+                                                                        rawName:
+                                                                          "v-model",
+                                                                        value:
+                                                                          _vm
+                                                                            .search
+                                                                            .serie,
+                                                                        expression:
+                                                                          "search.serie"
+                                                                      }
+                                                                    ],
+                                                                    staticClass:
+                                                                      "form-control input-x-small",
+                                                                    attrs: {
+                                                                      type:
+                                                                        "text"
+                                                                    },
+                                                                    domProps: {
+                                                                      value:
+                                                                        _vm
+                                                                          .search
+                                                                          .serie
+                                                                    },
+                                                                    on: {
+                                                                      input: function(
+                                                                        $event
+                                                                      ) {
+                                                                        if (
+                                                                          $event
+                                                                            .target
+                                                                            .composing
+                                                                        ) {
+                                                                          return
+                                                                        }
+                                                                        _vm.$set(
+                                                                          _vm.search,
+                                                                          "serie",
+                                                                          $event
+                                                                            .target
+                                                                            .value
+                                                                        )
+                                                                      }
+                                                                    }
+                                                                  }),
+                                                                  _vm._v(" "),
+                                                                  _c("input", {
+                                                                    directives: [
+                                                                      {
+                                                                        name:
+                                                                          "model",
+                                                                        rawName:
+                                                                          "v-model",
+                                                                        value:
+                                                                          _vm
+                                                                            .search
+                                                                            .correlativo,
+                                                                        expression:
+                                                                          "search.correlativo"
+                                                                      }
+                                                                    ],
+                                                                    staticClass:
+                                                                      "form-control input-x-small",
+                                                                    staticStyle: {
+                                                                      width:
+                                                                        "3rem !important"
+                                                                    },
+                                                                    attrs: {
+                                                                      type:
+                                                                        "number"
+                                                                    },
+                                                                    domProps: {
+                                                                      value:
+                                                                        _vm
+                                                                          .search
+                                                                          .correlativo
+                                                                    },
+                                                                    on: {
+                                                                      keyup: function(
+                                                                        $event
+                                                                      ) {
+                                                                        if (
+                                                                          !$event.type.indexOf(
+                                                                            "key"
+                                                                          ) &&
+                                                                          _vm._k(
+                                                                            $event.keyCode,
+                                                                            "enter",
+                                                                            13,
+                                                                            $event.key,
+                                                                            "Enter"
+                                                                          )
+                                                                        ) {
+                                                                          return null
+                                                                        }
+                                                                        return _vm.comprobantePorNroSerie()
+                                                                      },
+                                                                      input: function(
+                                                                        $event
+                                                                      ) {
+                                                                        if (
+                                                                          $event
+                                                                            .target
+                                                                            .composing
+                                                                        ) {
+                                                                          return
+                                                                        }
+                                                                        _vm.$set(
+                                                                          _vm.search,
+                                                                          "correlativo",
+                                                                          $event
+                                                                            .target
+                                                                            .value
+                                                                        )
+                                                                      }
+                                                                    }
+                                                                  })
+                                                                ]
+                                                              )
+                                                            ]
+                                                          ),
+                                                          _vm._v(" "),
+                                                          _c("v-col", {
+                                                            staticClass:
+                                                              "py-1 pl-1 pr-0",
+                                                            attrs: { cols: "5" }
+                                                          }),
+                                                          _vm._v(" "),
+                                                          _c(
+                                                            "v-col",
+                                                            {
+                                                              staticClass:
+                                                                "py-1 pl-2 pr-2",
+                                                              attrs: {
+                                                                cols: "3"
+                                                              }
+                                                            },
+                                                            [
+                                                              _c(
+                                                                "div",
+                                                                {
+                                                                  staticClass:
+                                                                    "input-group"
+                                                                },
+                                                                [
+                                                                  _c(
+                                                                    "span",
+                                                                    {
+                                                                      staticClass:
+                                                                        "input-group-text input-x-small",
+                                                                      staticStyle: {
+                                                                        width:
+                                                                          "5rem !important"
+                                                                      }
+                                                                    },
+                                                                    [
+                                                                      _vm._v(
+                                                                        "N° Orden:\n                              "
+                                                                      )
+                                                                    ]
+                                                                  ),
+                                                                  _vm._v(" "),
+                                                                  _c("input", {
+                                                                    directives: [
+                                                                      {
+                                                                        name:
+                                                                          "model",
+                                                                        rawName:
+                                                                          "v-model",
+                                                                        value:
+                                                                          _vm
+                                                                            .entriesComprobante
+                                                                            .idOrdenPago,
+                                                                        expression:
+                                                                          "entriesComprobante.idOrdenPago"
+                                                                      }
+                                                                    ],
+                                                                    staticClass:
+                                                                      "form-control input-x-small",
+                                                                    attrs: {
+                                                                      type:
+                                                                        "number",
+                                                                      disabled:
+                                                                        ""
+                                                                    },
+                                                                    domProps: {
+                                                                      value:
+                                                                        _vm
+                                                                          .entriesComprobante
+                                                                          .idOrdenPago
+                                                                    },
+                                                                    on: {
+                                                                      input: function(
+                                                                        $event
+                                                                      ) {
+                                                                        if (
+                                                                          $event
+                                                                            .target
+                                                                            .composing
+                                                                        ) {
+                                                                          return
+                                                                        }
+                                                                        _vm.$set(
+                                                                          _vm.entriesComprobante,
+                                                                          "idOrdenPago",
+                                                                          $event
+                                                                            .target
+                                                                            .value
+                                                                        )
+                                                                      }
+                                                                    }
+                                                                  })
+                                                                ]
+                                                              )
+                                                            ]
+                                                          )
+                                                        ],
+                                                        1
+                                                      )
+                                                    ],
+                                                    1
+                                                  )
+                                                ],
+                                                1
+                                              )
+                                            : _vm._e(),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-row",
+                                            [
+                                              _c(
+                                                "v-col",
+                                                {
+                                                  staticClass: "py-1 pl-2 pr-2",
+                                                  attrs: { cols: "6" }
+                                                },
+                                                [
+                                                  _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "input-group"
+                                                    },
+                                                    [
+                                                      _c(
+                                                        "span",
+                                                        {
+                                                          staticClass:
+                                                            "input-group-text input-x-small",
+                                                          staticStyle: {
+                                                            width:
+                                                              "7rem !important"
+                                                          }
+                                                        },
+                                                        [
+                                                          _vm._v(
+                                                            "Registra Orden:\n                          "
+                                                          )
+                                                        ]
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c(
+                                                        "select",
+                                                        {
+                                                          directives: [
+                                                            {
+                                                              name: "model",
+                                                              rawName:
+                                                                "v-model",
+                                                              value:
+                                                                _vm.orden
+                                                                  .regOrden,
+                                                              expression:
+                                                                "orden.regOrden"
+                                                            }
+                                                          ],
+                                                          staticClass:
+                                                            "form-select form-control input-x-small",
+                                                          staticStyle: {
+                                                            width:
+                                                              "4rem !important"
+                                                          },
+                                                          attrs: {
+                                                            id:
+                                                              "inputGroupSelectPac"
+                                                          },
+                                                          on: {
+                                                            change: function(
+                                                              $event
+                                                            ) {
+                                                              var $$selectedVal = Array.prototype.filter
+                                                                .call(
+                                                                  $event.target
+                                                                    .options,
+                                                                  function(o) {
+                                                                    return o.selected
+                                                                  }
+                                                                )
+                                                                .map(function(
+                                                                  o
+                                                                ) {
+                                                                  var val =
+                                                                    "_value" in
+                                                                    o
+                                                                      ? o._value
+                                                                      : o.value
+                                                                  return val
+                                                                })
+                                                              _vm.$set(
+                                                                _vm.orden,
+                                                                "regOrden",
+                                                                $event.target
+                                                                  .multiple
+                                                                  ? $$selectedVal
+                                                                  : $$selectedVal[0]
+                                                              )
+                                                            }
+                                                          }
+                                                        },
+                                                        _vm._l(
+                                                          _vm.entriesRegistranOrden,
+                                                          function(
+                                                            regOrden,
+                                                            i_ro
+                                                          ) {
+                                                            return _c(
+                                                              "option",
+                                                              {
+                                                                key: i_ro,
+                                                                domProps: {
+                                                                  value:
+                                                                    regOrden.IdEmpleado
+                                                                }
+                                                              },
+                                                              [
+                                                                _vm._v(
+                                                                  "\n                              " +
+                                                                    _vm._s(
+                                                                      regOrden.ApNom
+                                                                    ) +
+                                                                    "\n                            "
+                                                                )
+                                                              ]
+                                                            )
+                                                          }
+                                                        ),
+                                                        0
+                                                      )
+                                                    ]
+                                                  )
+                                                ]
+                                              )
+                                            ],
+                                            1
+                                          ),
+                                          _vm._v(" "),
+                                          _c(
+                                            "v-row",
+                                            [
+                                              _c(
+                                                "v-col",
+                                                {
+                                                  staticClass:
+                                                    "pt-1 pb-3 pl-2 pr-2",
+                                                  attrs: { cols: "6" }
+                                                },
+                                                [
+                                                  _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "input-group"
+                                                    },
+                                                    [
+                                                      _c(
+                                                        "span",
+                                                        {
+                                                          staticClass:
+                                                            "input-group-text input-x-small",
+                                                          staticStyle: {
+                                                            width:
+                                                              "7rem !important"
+                                                          }
+                                                        },
+                                                        [
+                                                          _vm._v(
+                                                            "Medico Solicita:\n                          "
+                                                          )
+                                                        ]
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c(
+                                                        "select",
+                                                        {
+                                                          directives: [
+                                                            {
+                                                              name: "model",
+                                                              rawName:
+                                                                "v-model",
+                                                              value:
+                                                                _vm.medicoSolitaSelected,
+                                                              expression:
+                                                                "medicoSolitaSelected"
+                                                            }
+                                                          ],
+                                                          staticClass:
+                                                            "form-select form-control input-x-small",
+                                                          staticStyle: {
+                                                            width:
+                                                              "4rem !important"
+                                                          },
+                                                          attrs: {
+                                                            id:
+                                                              "inputGroupSelectPac"
+                                                          },
+                                                          on: {
+                                                            change: function(
+                                                              $event
+                                                            ) {
+                                                              var $$selectedVal = Array.prototype.filter
+                                                                .call(
+                                                                  $event.target
+                                                                    .options,
+                                                                  function(o) {
+                                                                    return o.selected
+                                                                  }
+                                                                )
+                                                                .map(function(
+                                                                  o
+                                                                ) {
+                                                                  var val =
+                                                                    "_value" in
+                                                                    o
+                                                                      ? o._value
+                                                                      : o.value
+                                                                  return val
+                                                                })
+                                                              _vm.medicoSolitaSelected = $event
+                                                                .target.multiple
+                                                                ? $$selectedVal
+                                                                : $$selectedVal[0]
+                                                            }
+                                                          }
+                                                        },
+                                                        _vm._l(
+                                                          _vm.entriesMedicosSolicita,
+                                                          function(
+                                                            medSolic,
+                                                            i_ms
+                                                          ) {
+                                                            return _c(
+                                                              "option",
+                                                              {
+                                                                key: i_ms,
+                                                                domProps: {
+                                                                  value: medSolic
+                                                                }
+                                                              },
+                                                              [
+                                                                _vm._v(
+                                                                  "\n                              " +
+                                                                    _vm._s(
+                                                                      medSolic.ApNom
+                                                                    ) +
+                                                                    "\n                            "
+                                                                )
+                                                              ]
+                                                            )
+                                                          }
+                                                        ),
+                                                        0
+                                                      )
+                                                    ]
+                                                  )
+                                                ]
+                                              ),
+                                              _vm._v(" "),
+                                              _c(
+                                                "v-col",
+                                                {
+                                                  staticClass:
+                                                    "pt-1 pb-3 pl-2 pr-2",
+                                                  attrs: { cols: "3" }
+                                                },
+                                                [
+                                                  _c(
+                                                    "div",
+                                                    {
+                                                      staticClass: "input-group"
+                                                    },
+                                                    [
+                                                      _c(
+                                                        "span",
+                                                        {
+                                                          staticClass:
+                                                            "input-group-text input-x-small",
+                                                          staticStyle: {
+                                                            width:
+                                                              "7rem !important"
+                                                          }
+                                                        },
+                                                        [
+                                                          _vm._v(
+                                                            "N° Colegiatura:\n                          "
+                                                          )
+                                                        ]
+                                                      ),
+                                                      _vm._v(" "),
+                                                      _c("input", {
+                                                        directives: [
+                                                          {
+                                                            name: "model",
+                                                            rawName: "v-model",
+                                                            value:
+                                                              _vm
+                                                                .medicoSolitaSelected
+                                                                .Colegiatura,
+                                                            expression:
+                                                              "medicoSolitaSelected.Colegiatura"
+                                                          }
+                                                        ],
+                                                        staticClass:
+                                                          "form-control input-x-small",
+                                                        attrs: {
+                                                          type: "text",
+                                                          disabled: ""
+                                                        },
+                                                        domProps: {
+                                                          value:
+                                                            _vm
+                                                              .medicoSolitaSelected
+                                                              .Colegiatura
+                                                        },
+                                                        on: {
+                                                          input: function(
+                                                            $event
+                                                          ) {
+                                                            if (
+                                                              $event.target
+                                                                .composing
+                                                            ) {
+                                                              return
+                                                            }
+                                                            _vm.$set(
+                                                              _vm.medicoSolitaSelected,
+                                                              "Colegiatura",
+                                                              $event.target
+                                                                .value
+                                                            )
+                                                          }
+                                                        }
+                                                      })
+                                                    ]
+                                                  )
+                                                ]
+                                              )
+                                            ],
+                                            1
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ]
+                                  )
+                                ],
+                                1
+                              )
+                            ],
+                            1
+                          )
+                        ]
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { staticClass: "pt-0 pb-1 px-1", attrs: { cols: "3" } },
+                        [
+                          _c("fieldset", [
+                            _c("legend", { staticClass: "pb-0 mb-0" }, [
+                              _vm._v("Datos del paciente")
+                            ]),
+                            _vm._v(" "),
                             _c("div", { staticClass: "input-group" }, [
                               _c(
                                 "span",
                                 {
-                                  staticClass: "input-group-text",
-                                  staticStyle: { width: "250px !important" },
-                                  attrs: { id: "input-date" }
+                                  staticClass: "input-group-text input-x-small"
                                 },
-                                [
-                                  _vm._v(
-                                    "Fecha de toma de muestra:\n                "
-                                  )
-                                ]
+                                [_vm._v("N° H.C: ")]
+                              ),
+                              _vm._v(" "),
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.datosPaciente.NroHistoriaClinica,
+                                    expression:
+                                      "datosPaciente.NroHistoriaClinica"
+                                  }
+                                ],
+                                staticClass: "form-control input-x-small",
+                                attrs: { type: "number", disabled: "" },
+                                domProps: {
+                                  value: _vm.datosPaciente.NroHistoriaClinica
+                                },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.datosPaciente,
+                                      "NroHistoriaClinica",
+                                      $event.target.value
+                                    )
+                                  }
+                                }
+                              }),
+                              _vm._v(" "),
+                              _c(
+                                "select",
+                                {
+                                  directives: [
+                                    {
+                                      name: "model",
+                                      rawName: "v-model",
+                                      value: _vm.datosPaciente.IdTipoNumeracion,
+                                      expression:
+                                        "datosPaciente.IdTipoNumeracion"
+                                    }
+                                  ],
+                                  staticClass:
+                                    "form-select form-control input-x-small",
+                                  staticStyle: { width: "4rem !important" },
+                                  attrs: { id: "inputGroupSelectPac" },
+                                  on: {
+                                    change: function($event) {
+                                      var $$selectedVal = Array.prototype.filter
+                                        .call($event.target.options, function(
+                                          o
+                                        ) {
+                                          return o.selected
+                                        })
+                                        .map(function(o) {
+                                          var val =
+                                            "_value" in o ? o._value : o.value
+                                          return val
+                                        })
+                                      _vm.$set(
+                                        _vm.datosPaciente,
+                                        "IdTipoNumeracion",
+                                        $event.target.multiple
+                                          ? $$selectedVal
+                                          : $$selectedVal[0]
+                                      )
+                                    }
+                                  }
+                                },
+                                _vm._l(
+                                  _vm.entriesTiposNumeracionHistoria,
+                                  function(tipNumHis, i_tnh) {
+                                    return _c(
+                                      "option",
+                                      {
+                                        key: i_tnh,
+                                        attrs: { disabled: "" },
+                                        domProps: {
+                                          value: tipNumHis.IdTipoNumeracion
+                                        }
+                                      },
+                                      [
+                                        _vm._v(
+                                          "\n                    " +
+                                            _vm._s(tipNumHis.DescripcionLarga) +
+                                            "\n                  "
+                                        )
+                                      ]
+                                    )
+                                  }
+                                ),
+                                0
+                              )
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "input-group mt-1" }, [
+                              _c(
+                                "span",
+                                {
+                                  staticClass: "input-group-text input-x-small",
+                                  staticStyle: { width: "8rem !important" }
+                                },
+                                [_vm._v("Apellido Paterno:\n                ")]
+                              ),
+                              _vm._v(" "),
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.datosPaciente.ApellidoPaterno,
+                                    expression: "datosPaciente.ApellidoPaterno"
+                                  }
+                                ],
+                                staticClass: "form-control input-x-small",
+                                staticStyle: { width: "8rem !important" },
+                                attrs: { type: "text" },
+                                domProps: {
+                                  value: _vm.datosPaciente.ApellidoPaterno
+                                },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.datosPaciente,
+                                      "ApellidoPaterno",
+                                      $event.target.value
+                                    )
+                                  }
+                                }
+                              })
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "input-group mt-1" }, [
+                              _c(
+                                "span",
+                                {
+                                  staticClass: "input-group-text input-x-small",
+                                  staticStyle: { width: "8rem !important" }
+                                },
+                                [_vm._v("Apellido Materno:\n                ")]
+                              ),
+                              _vm._v(" "),
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.datosPaciente.ApellidoMaterno,
+                                    expression: "datosPaciente.ApellidoMaterno"
+                                  }
+                                ],
+                                staticClass: "form-control input-x-small",
+                                staticStyle: { width: "8rem !important" },
+                                attrs: { type: "text" },
+                                domProps: {
+                                  value: _vm.datosPaciente.ApellidoMaterno
+                                },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.datosPaciente,
+                                      "ApellidoMaterno",
+                                      $event.target.value
+                                    )
+                                  }
+                                }
+                              })
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "input-group mt-1" }, [
+                              _c(
+                                "span",
+                                {
+                                  staticClass: "input-group-text input-x-small",
+                                  staticStyle: { width: "8rem !important" }
+                                },
+                                [_vm._v("Primer Nombre:\n                ")]
+                              ),
+                              _vm._v(" "),
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.datosPaciente.PrimerNombre,
+                                    expression: "datosPaciente.PrimerNombre"
+                                  }
+                                ],
+                                staticClass: "form-control input-x-small",
+                                staticStyle: { width: "8rem !important" },
+                                attrs: { type: "text" },
+                                domProps: {
+                                  value: _vm.datosPaciente.PrimerNombre
+                                },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.datosPaciente,
+                                      "PrimerNombre",
+                                      $event.target.value
+                                    )
+                                  }
+                                }
+                              })
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "input-group mt-1" }, [
+                              _c(
+                                "span",
+                                {
+                                  staticClass: "input-group-text input-x-small",
+                                  staticStyle: { width: "8rem !important" }
+                                },
+                                [_vm._v("Segundo Nombre:\n                ")]
+                              ),
+                              _vm._v(" "),
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.datosPaciente.SegundoNombre,
+                                    expression: "datosPaciente.SegundoNombre"
+                                  }
+                                ],
+                                staticClass: "form-control input-x-small",
+                                staticStyle: { width: "8rem !important" },
+                                attrs: { type: "text" },
+                                domProps: {
+                                  value: _vm.datosPaciente.SegundoNombre
+                                },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.datosPaciente,
+                                      "SegundoNombre",
+                                      $event.target.value
+                                    )
+                                  }
+                                }
+                              })
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "input-group mt-1" }, [
+                              _c(
+                                "span",
+                                {
+                                  staticClass: "input-group-text input-x-small",
+                                  staticStyle: { width: "8rem !important" }
+                                },
+                                [_vm._v("Sexo:")]
                               ),
                               _vm._v(" "),
                               _c(
-                                "div",
-                                { staticStyle: { width: "250px !important" } },
-                                [
-                                  _c("v-text-field", {
-                                    staticClass: "form-control my-0 py-0",
-                                    attrs: {
-                                      disabled: _vm.deshabilitarInput(
-                                        subexamen.HoraTomaPrueba,
-                                        subexamen
-                                      ),
-                                      name: "txtFecha",
-                                      type: "date"
-                                    },
-                                    model: {
-                                      value: subexamen.FechaTomaPrueba,
-                                      callback: function($$v) {
-                                        _vm.$set(
-                                          subexamen,
-                                          "FechaTomaPrueba",
-                                          $$v
-                                        )
-                                      },
-                                      expression: "subexamen.FechaTomaPrueba"
+                                "select",
+                                {
+                                  directives: [
+                                    {
+                                      name: "model",
+                                      rawName: "v-model",
+                                      value: _vm.datosPaciente.IdTipoSexo,
+                                      expression: "datosPaciente.IdTipoSexo"
                                     }
-                                  })
-                                ],
-                                1
+                                  ],
+                                  staticClass:
+                                    "form-select form-control input-x-small",
+                                  attrs: { id: "inputGroupSelectPac" },
+                                  on: {
+                                    change: function($event) {
+                                      var $$selectedVal = Array.prototype.filter
+                                        .call($event.target.options, function(
+                                          o
+                                        ) {
+                                          return o.selected
+                                        })
+                                        .map(function(o) {
+                                          var val =
+                                            "_value" in o ? o._value : o.value
+                                          return val
+                                        })
+                                      _vm.$set(
+                                        _vm.datosPaciente,
+                                        "IdTipoSexo",
+                                        $event.target.multiple
+                                          ? $$selectedVal
+                                          : $$selectedVal[0]
+                                      )
+                                    }
+                                  }
+                                },
+                                [
+                                  _c(
+                                    "option",
+                                    { attrs: { disabled: "", selected: "" } },
+                                    [_vm._v("Seleccione sexo...")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "option",
+                                    { attrs: { disabled: "", value: "1" } },
+                                    [_vm._v("Masculino")]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "option",
+                                    { attrs: { disabled: "", value: "2" } },
+                                    [_vm._v("Femenino")]
+                                  )
+                                ]
                               )
-                            ])
-                          ]),
-                          _vm._v(" "),
-                          _c("v-col", { attrs: { cols: "12" } }, [
-                            _c("div", { staticClass: "form-group" }, [
-                              _c("div", { staticClass: "input-group" }, [
+                            ]),
+                            _vm._v(" "),
+                            _c("div", { staticClass: "input-group mt-1" }, [
+                              _c(
+                                "span",
+                                {
+                                  staticClass: "input-group-text input-x-small",
+                                  staticStyle: { width: "7rem !important" }
+                                },
+                                [_vm._v("F.Nacimiento:\n                ")]
+                              ),
+                              _vm._v(" "),
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.datosPaciente.FechaNacimiento,
+                                    expression: "datosPaciente.FechaNacimiento"
+                                  }
+                                ],
+                                staticClass: "form-control input-x-small",
+                                attrs: { type: "date", id: "dateOfPadding" },
+                                domProps: {
+                                  value: _vm.datosPaciente.FechaNacimiento
+                                },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.datosPaciente,
+                                      "FechaNacimiento",
+                                      $event.target.value
+                                    )
+                                  }
+                                }
+                              }),
+                              _vm._v(" "),
+                              _c("input", {
+                                directives: [
+                                  {
+                                    name: "model",
+                                    rawName: "v-model",
+                                    value: _vm.datosPaciente.HoraNac,
+                                    expression: "datosPaciente.HoraNac"
+                                  }
+                                ],
+                                staticClass: "form-control input-x-small",
+                                attrs: { type: "time", id: "timeOfPadding" },
+                                domProps: { value: _vm.datosPaciente.HoraNac },
+                                on: {
+                                  input: function($event) {
+                                    if ($event.target.composing) {
+                                      return
+                                    }
+                                    _vm.$set(
+                                      _vm.datosPaciente,
+                                      "HoraNac",
+                                      $event.target.value
+                                    )
+                                  }
+                                }
+                              })
+                            ]),
+                            _vm._v(" "),
+                            _c(
+                              "div",
+                              {
+                                staticClass: "input-group mt-1",
+                                staticStyle: { width: "8rem !important" }
+                              },
+                              [
                                 _c(
                                   "span",
                                   {
-                                    staticClass: "input-group-text",
-                                    staticStyle: { width: "250px !important" },
-                                    attrs: { id: "input-edad" }
+                                    staticClass:
+                                      "input-group-text input-x-small",
+                                    staticStyle: { width: "5rem !important" }
+                                  },
+                                  [_vm._v("Edad:\n                ")]
+                                ),
+                                _vm._v(" "),
+                                _c("input", {
+                                  directives: [
+                                    {
+                                      name: "model",
+                                      rawName: "v-model",
+                                      value: _vm.datosPaciente.Edad,
+                                      expression: "datosPaciente.Edad"
+                                    }
+                                  ],
+                                  staticClass: "form-control input-x-small",
+                                  attrs: { type: "text", disabled: "" },
+                                  domProps: { value: _vm.datosPaciente.Edad },
+                                  on: {
+                                    input: function($event) {
+                                      if ($event.target.composing) {
+                                        return
+                                      }
+                                      _vm.$set(
+                                        _vm.datosPaciente,
+                                        "Edad",
+                                        $event.target.value
+                                      )
+                                    }
+                                  }
+                                })
+                              ]
+                            )
+                          ])
+                        ]
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-row",
+                    [
+                      _c(
+                        "v-col",
+                        { staticClass: "pt-0 pb-1 px-1", attrs: { cols: "2" } },
+                        [
+                          _c("div", { staticClass: "input-group" }, [
+                            _c(
+                              "span",
+                              {
+                                staticClass: "input-group-text input-x-small",
+                                staticStyle: { width: "5rem !important" }
+                              },
+                              [_vm._v("FUM:\n              ")]
+                            ),
+                            _vm._v(" "),
+                            _c("input", {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: _vm.cabecera.fech_reg,
+                                  expression: "cabecera.fech_reg"
+                                }
+                              ],
+                              staticClass: "form-control input-x-small",
+                              attrs: {
+                                type: "date",
+                                id: "dateOfPadding",
+                                disabled: ""
+                              },
+                              domProps: { value: _vm.cabecera.fech_reg },
+                              on: {
+                                input: function($event) {
+                                  if ($event.target.composing) {
+                                    return
+                                  }
+                                  _vm.$set(
+                                    _vm.cabecera,
+                                    "fech_reg",
+                                    $event.target.value
+                                  )
+                                }
+                              }
+                            })
+                          ])
+                        ]
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { staticClass: "pt-0 pb-1 px-1", attrs: { cols: "2" } },
+                        [
+                          _c("div", { staticClass: "input-group" }, [
+                            _c(
+                              "span",
+                              {
+                                staticClass: "input-group-text input-x-small",
+                                staticStyle: { width: "7rem !important" }
+                              },
+                              [_vm._v("EG:\n              ")]
+                            ),
+                            _vm._v(" "),
+                            _c("input", {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: _vm.cabecera.estado,
+                                  expression: "cabecera.estado"
+                                }
+                              ],
+                              staticClass: "form-control input-x-small",
+                              attrs: { type: "text" },
+                              domProps: { value: _vm.cabecera.estado },
+                              on: {
+                                input: function($event) {
+                                  if ($event.target.composing) {
+                                    return
+                                  }
+                                  _vm.$set(
+                                    _vm.cabecera,
+                                    "estado",
+                                    $event.target.value
+                                  )
+                                }
+                              }
+                            })
+                          ])
+                        ]
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-row",
+                    [
+                      _c("v-col", { staticClass: "pt-0 px-1" }, [
+                        _c(
+                          "fieldset",
+                          [
+                            _c("legend", [_vm._v("Registro de Pruebas")]),
+                            _vm._v(" "),
+                            _c(
+                              "v-row",
+                              [
+                                _c(
+                                  "v-col",
+                                  {
+                                    staticClass: "pt-0 px-1",
+                                    attrs: { cols: "3" }
                                   },
                                   [
-                                    _vm._v(
-                                      "Hora de toma de muestra:\n                  "
+                                    _c(
+                                      "div",
+                                      { staticClass: "input-group" },
+                                      [
+                                        _c("v-autocomplete", {
+                                          attrs: {
+                                            dense: "",
+                                            solo: "",
+                                            "hide-details": "",
+                                            "single-line": "",
+                                            label: "Seleccione prueba",
+                                            id: "autocomplete",
+                                            items: _vm.pruebasItems,
+                                            "item-value": "IdProducto",
+                                            "item-text": "Nombre",
+                                            "return-object": "",
+                                            clearable: ""
+                                          },
+                                          model: {
+                                            value: _vm.pruebaSelected,
+                                            callback: function($$v) {
+                                              _vm.pruebaSelected = $$v
+                                            },
+                                            expression: "pruebaSelected"
+                                          }
+                                        })
+                                      ],
+                                      1
                                     )
                                   ]
                                 ),
                                 _vm._v(" "),
                                 _c(
-                                  "div",
+                                  "v-col",
                                   {
-                                    staticStyle: { width: "250px !important" }
+                                    staticClass: "pt-0 px-1",
+                                    attrs: { cols: "2" }
                                   },
                                   [
-                                    _c("v-text-field", {
-                                      staticClass: "form-control my-0 py-0",
-                                      attrs: {
-                                        type: "time",
-                                        disabled: _vm.deshabilitarInput(
-                                          subexamen.HoraTomaPrueba,
-                                          subexamen
-                                        )
-                                      },
-                                      model: {
-                                        value: subexamen.HoraTomaPrueba,
-                                        callback: function($$v) {
-                                          _vm.$set(
-                                            subexamen,
-                                            "HoraTomaPrueba",
-                                            $$v
-                                          )
+                                    _c("div", { staticClass: "input-group" }, [
+                                      _c(
+                                        "span",
+                                        {
+                                          staticClass: "input-group-text",
+                                          staticStyle: {
+                                            width: "7rem !important"
+                                          }
                                         },
-                                        expression: "subexamen.HoraTomaPrueba"
-                                      }
-                                    })
-                                  ],
-                                  1
-                                )
-                              ])
-                            ])
-                          ])
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "v-row",
-                        [
-                          _c(
-                            "v-col",
-                            { staticClass: "pt-0", attrs: { cols: "12" } },
-                            [
-                              _c("div", { staticClass: "input-group" }, [
-                                _c(
-                                  "span",
-                                  {
-                                    staticClass: "input-group-text",
-                                    staticStyle: { width: "250px !important" },
-                                    attrs: { id: "inputGroup-sizing-default" }
-                                  },
-                                  [_vm._v("Tipo de muestra:")]
+                                        [
+                                          _vm._v(
+                                            "Cantidad:\n                    "
+                                          )
+                                        ]
+                                      ),
+                                      _vm._v(" "),
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value: _vm.pruebaSelected.Cantidad,
+                                            expression:
+                                              "pruebaSelected.Cantidad"
+                                          }
+                                        ],
+                                        staticClass: "form-control",
+                                        attrs: { type: "number", min: "1" },
+                                        domProps: {
+                                          value: _vm.pruebaSelected.Cantidad
+                                        },
+                                        on: {
+                                          input: function($event) {
+                                            if ($event.target.composing) {
+                                              return
+                                            }
+                                            _vm.$set(
+                                              _vm.pruebaSelected,
+                                              "Cantidad",
+                                              $event.target.value
+                                            )
+                                          }
+                                        }
+                                      })
+                                    ])
+                                  ]
                                 ),
                                 _vm._v(" "),
                                 _c(
-                                  "div",
+                                  "v-col",
+                                  {
+                                    staticClass: "pt-0 px-1",
+                                    attrs: { cols: "2" }
+                                  },
                                   [
-                                    _c("v-autocomplete", {
-                                      staticClass: "form-control",
-                                      attrs: {
-                                        dense: "",
-                                        solo: "",
-                                        "hide-details": "",
-                                        "single-line": "",
-                                        disabled: _vm.deshabilitarInput(
-                                          subexamen.TipoMuestra,
-                                          subexamen
-                                        ),
-                                        label: "Seleccione el tipo de muestra",
-                                        items: _vm.tiposMuestras,
-                                        "auto-select-first": ""
-                                      },
-                                      model: {
-                                        value: subexamen.TipoMuestra,
-                                        callback: function($$v) {
-                                          _vm.$set(
-                                            subexamen,
-                                            "TipoMuestra",
-                                            $$v
-                                          )
+                                    _c("div", { staticClass: "input-group" }, [
+                                      _c(
+                                        "span",
+                                        {
+                                          staticClass: "input-group-text",
+                                          staticStyle: {
+                                            width: "7rem !important"
+                                          }
                                         },
-                                        expression: "subexamen.TipoMuestra"
-                                      }
-                                    })
-                                  ],
-                                  1
-                                )
-                              ])
-                            ]
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c("v-card-text", [
-                    _c("table", { attrs: { width: "98%" } }, [
-                      _c(
-                        "tr",
-                        _vm._l(subexamen.pruebas.divide(), function(
-                          col,
-                          index_col
-                        ) {
-                          return _c(
-                            "td",
-                            { key: index_col },
-                            [
-                              _c("v-simple-table", {
-                                scopedSlots: _vm._u(
-                                  [
-                                    {
-                                      key: "default",
-                                      fn: function() {
-                                        return [
-                                          _c("thead", [
-                                            _c("tr", [
-                                              _c(
-                                                "th",
-                                                { staticClass: "text-left" },
-                                                [_vm._v("Descripción")]
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "th",
-                                                { staticClass: "text-left" },
-                                                [_vm._v("Medida")]
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "th",
-                                                { staticClass: "text-left" },
-                                                [_vm._v("Valor Referencial")]
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "th",
-                                                { staticClass: "text-left" },
-                                                [_vm._v("Resultado")]
-                                              )
-                                            ])
-                                          ]),
-                                          _vm._v(" "),
-                                          _c(
-                                            "tbody",
-                                            _vm._l(col, function(
-                                              input,
-                                              index_in
-                                            ) {
-                                              return _c(
-                                                "tr",
-                                                {
-                                                  key: index_in,
-                                                  class: _vm.checkInput(input)
-                                                },
-                                                [
-                                                  _c("td", [
-                                                    _c(
-                                                      "div",
-                                                      {
-                                                        staticClass:
-                                                          "text-wrap",
-                                                        staticStyle: {
-                                                          width: "6rem",
-                                                          "font-size": "0.7rem"
-                                                        }
-                                                      },
-                                                      [
-                                                        _vm._v(
-                                                          "\n                            " +
-                                                            _vm._s(
-                                                              input.Descripcion
-                                                            ) +
-                                                            "\n                          "
-                                                        )
-                                                      ]
-                                                    )
-                                                  ]),
-                                                  _vm._v(" "),
-                                                  _c("td", [
-                                                    _c(
-                                                      "div",
-                                                      {
-                                                        staticStyle: {
-                                                          "font-size": "0.7rem"
-                                                        }
-                                                      },
-                                                      [
-                                                        _vm._v(
-                                                          "\n                            " +
-                                                            _vm._s(
-                                                              input.Medida
-                                                            ) +
-                                                            "\n                          "
-                                                        )
-                                                      ]
-                                                    )
-                                                  ]),
-                                                  _vm._v(" "),
-                                                  _c("td", [
-                                                    _c(
-                                                      "div",
-                                                      {
-                                                        staticStyle: {
-                                                          "font-size": "0.7rem"
-                                                        }
-                                                      },
-                                                      [
-                                                        input.TieneValorReferencial
-                                                          ? _c("div", [
-                                                              _vm._v(
-                                                                "\n                              " +
-                                                                  _vm._s(
-                                                                    _vm.getValorReferencial(
-                                                                      input
-                                                                    )
-                                                                  ) +
-                                                                  "\n                            "
-                                                              )
-                                                            ])
-                                                          : _vm._e(),
-                                                        _vm._v(" "),
-                                                        _vm.checkParentRef(
-                                                          input
-                                                        )
-                                                          ? _c(
-                                                              "ul",
-                                                              {
-                                                                attrs: {
-                                                                  type: "”A”"
-                                                                }
-                                                              },
-                                                              _vm._l(
-                                                                input
-                                                                  .parentvalrefdet
-                                                                  .val_ref_det,
-                                                                function(
-                                                                  vrd,
-                                                                  ivr
-                                                                ) {
-                                                                  return _c(
-                                                                    "li",
-                                                                    {
-                                                                      key: ivr,
-                                                                      domProps: {
-                                                                        textContent: _vm._s(
-                                                                          _vm.formatRefDet(
-                                                                            vrd
-                                                                          )
-                                                                        )
-                                                                      }
-                                                                    }
-                                                                  )
-                                                                }
-                                                              ),
-                                                              0
-                                                            )
-                                                          : _vm._e()
-                                                      ]
-                                                    )
-                                                  ]),
-                                                  _vm._v(" "),
-                                                  _c(
-                                                    "td",
-                                                    [
-                                                      input.TipoCampo ==
-                                                      "number"
-                                                        ? _c("v-text-field", {
-                                                            attrs: {
-                                                              type: "number",
-                                                              disabled: _vm.deshabilitarInput(
-                                                                input.Resultado,
-                                                                subexamen
-                                                              ),
-                                                              rules: [
-                                                                function(
-                                                                  value
-                                                                ) {
-                                                                  return (
-                                                                    !!value ||
-                                                                    "requerido."
-                                                                  )
-                                                                }
-                                                              ]
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                input.Resultado,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  input,
-                                                                  "Resultado",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "input.Resultado"
-                                                            }
-                                                          })
-                                                        : _vm._e(),
-                                                      _vm._v(" "),
-                                                      input.TipoCampo ==
-                                                      "string"
-                                                        ? _c("v-text-field", {
-                                                            attrs: {
-                                                              type: "text",
-                                                              disabled: _vm.deshabilitarInput(
-                                                                input.Resultado,
-                                                                subexamen
-                                                              ),
-                                                              rules: [
-                                                                function(
-                                                                  value
-                                                                ) {
-                                                                  return (
-                                                                    !!value ||
-                                                                    "requerido."
-                                                                  )
-                                                                }
-                                                              ]
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                input.Resultado,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  input,
-                                                                  "Resultado",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "input.Resultado"
-                                                            }
-                                                          })
-                                                        : _vm._e(),
-                                                      _vm._v(" "),
-                                                      input.TipoCampo == "combo"
-                                                        ? _c(
-                                                            "select",
-                                                            {
-                                                              directives: [
-                                                                {
-                                                                  name: "model",
-                                                                  rawName:
-                                                                    "v-model",
-                                                                  value:
-                                                                    input.Resultado,
-                                                                  expression:
-                                                                    "input.Resultado"
-                                                                }
-                                                              ],
-                                                              staticClass:
-                                                                "custom-select",
-                                                              attrs: {
-                                                                disabled: _vm.deshabilitarInput(
-                                                                  input.Resultado,
-                                                                  subexamen
-                                                                )
-                                                              },
-                                                              on: {
-                                                                change: function(
-                                                                  $event
-                                                                ) {
-                                                                  var $$selectedVal = Array.prototype.filter
-                                                                    .call(
-                                                                      $event
-                                                                        .target
-                                                                        .options,
-                                                                      function(
-                                                                        o
-                                                                      ) {
-                                                                        return o.selected
-                                                                      }
-                                                                    )
-                                                                    .map(
-                                                                      function(
-                                                                        o
-                                                                      ) {
-                                                                        var val =
-                                                                          "_value" in
-                                                                          o
-                                                                            ? o._value
-                                                                            : o.value
-                                                                        return val
-                                                                      }
-                                                                    )
-                                                                  _vm.$set(
-                                                                    input,
-                                                                    "Resultado",
-                                                                    $event
-                                                                      .target
-                                                                      .multiple
-                                                                      ? $$selectedVal
-                                                                      : $$selectedVal[0]
-                                                                  )
-                                                                }
-                                                              }
-                                                            },
-                                                            [
-                                                              _c(
-                                                                "option",
-                                                                {
-                                                                  attrs: {
-                                                                    selected:
-                                                                      "",
-                                                                    value: ""
-                                                                  }
-                                                                },
-                                                                [
-                                                                  _vm._v(
-                                                                    "\n                              Seleccione resultado...\n                            "
-                                                                  )
-                                                                ]
-                                                              ),
-                                                              _vm._v(" "),
-                                                              _vm._l(
-                                                                input.DatosCombo,
-                                                                function(
-                                                                  value,
-                                                                  index_val
-                                                                ) {
-                                                                  return _c(
-                                                                    "option",
-                                                                    {
-                                                                      key: index_val
-                                                                    },
-                                                                    [
-                                                                      _vm._v(
-                                                                        "\n                              " +
-                                                                          _vm._s(
-                                                                            value
-                                                                          ) +
-                                                                          "\n                            "
-                                                                      )
-                                                                    ]
-                                                                  )
-                                                                }
-                                                              )
-                                                            ],
-                                                            2
-                                                          )
-                                                        : _vm._e(),
-                                                      _vm._v(" "),
-                                                      input.TipoCampo == "text"
-                                                        ? _c("textarea", {
-                                                            directives: [
-                                                              {
-                                                                name: "model",
-                                                                rawName:
-                                                                  "v-model",
-                                                                value:
-                                                                  input.Resultado,
-                                                                expression:
-                                                                  "input.Resultado"
-                                                              }
-                                                            ],
-                                                            staticClass:
-                                                              "form-control",
-                                                            attrs: {
-                                                              rows: "6",
-                                                              disabled: _vm.deshabilitarInput(
-                                                                input.Resultado,
-                                                                subexamen
-                                                              ),
-                                                              placeholder:
-                                                                "Ingrese resultado",
-                                                              required: ""
-                                                            },
-                                                            domProps: {
-                                                              value:
-                                                                input.Resultado
-                                                            },
-                                                            on: {
-                                                              input: function(
-                                                                $event
-                                                              ) {
-                                                                if (
-                                                                  $event.target
-                                                                    .composing
-                                                                ) {
-                                                                  return
-                                                                }
-                                                                _vm.$set(
-                                                                  input,
-                                                                  "Resultado",
-                                                                  $event.target
-                                                                    .value
-                                                                )
-                                                              }
-                                                            }
-                                                          })
-                                                        : _vm._e()
-                                                    ],
-                                                    1
-                                                  )
-                                                ]
-                                              )
-                                            }),
-                                            0
+                                        [
+                                          _vm._v(
+                                            "Precio UNI.:\n                    "
                                           )
                                         ]
-                                      },
-                                      proxy: true
-                                    }
-                                  ],
-                                  null,
-                                  true
+                                      ),
+                                      _vm._v(" "),
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value:
+                                              _vm.pruebaSelected.PrecioUnitario,
+                                            expression:
+                                              "pruebaSelected.PrecioUnitario"
+                                          }
+                                        ],
+                                        staticClass: "form-control",
+                                        attrs: { type: "number", disabled: "" },
+                                        domProps: {
+                                          value:
+                                            _vm.pruebaSelected.PrecioUnitario
+                                        },
+                                        on: {
+                                          input: function($event) {
+                                            if ($event.target.composing) {
+                                              return
+                                            }
+                                            _vm.$set(
+                                              _vm.pruebaSelected,
+                                              "PrecioUnitario",
+                                              $event.target.value
+                                            )
+                                          }
+                                        }
+                                      })
+                                    ])
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "v-col",
+                                  {
+                                    staticClass: "pt-0 px-1",
+                                    attrs: { cols: "2" }
+                                  },
+                                  [
+                                    _c("div", { staticClass: "input-group" }, [
+                                      _c(
+                                        "span",
+                                        {
+                                          staticClass: "input-group-text",
+                                          staticStyle: {
+                                            width: "7rem !important"
+                                          }
+                                        },
+                                        [
+                                          _vm._v(
+                                            "Sub-Total:\n                    "
+                                          )
+                                        ]
+                                      ),
+                                      _vm._v(" "),
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value: _vm.subTotalPrueba,
+                                            expression: "subTotalPrueba"
+                                          }
+                                        ],
+                                        staticClass: "form-control",
+                                        attrs: { type: "number", disabled: "" },
+                                        domProps: { value: _vm.subTotalPrueba },
+                                        on: {
+                                          input: function($event) {
+                                            if ($event.target.composing) {
+                                              return
+                                            }
+                                            _vm.subTotalPrueba =
+                                              $event.target.value
+                                          }
+                                        }
+                                      })
+                                    ])
+                                  ]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "v-col",
+                                  {
+                                    staticClass: "pt-0 px-1",
+                                    attrs: { cols: "3" }
+                                  },
+                                  [
+                                    _c(
+                                      "div",
+                                      { staticClass: "input-group" },
+                                      [
+                                        _c(
+                                          "span",
+                                          {
+                                            staticClass: "input-group-text",
+                                            staticStyle: {
+                                              width: "7rem !important"
+                                            }
+                                          },
+                                          [
+                                            _vm._v(
+                                              "Observación:\n                    "
+                                            )
+                                          ]
+                                        ),
+                                        _vm._v(" "),
+                                        _c("textarea", {
+                                          directives: [
+                                            {
+                                              name: "model",
+                                              rawName: "v-model",
+                                              value:
+                                                _vm.pruebaSelected.Observacion,
+                                              expression:
+                                                "pruebaSelected.Observacion"
+                                            }
+                                          ],
+                                          staticClass: "form-control",
+                                          attrs: { rows: "1" },
+                                          domProps: {
+                                            value:
+                                              _vm.pruebaSelected.Observacion
+                                          },
+                                          on: {
+                                            input: function($event) {
+                                              if ($event.target.composing) {
+                                                return
+                                              }
+                                              _vm.$set(
+                                                _vm.pruebaSelected,
+                                                "Observacion",
+                                                $event.target.value
+                                              )
+                                            }
+                                          }
+                                        }),
+                                        _vm._v(" "),
+                                        _c(
+                                          "v-btn",
+                                          {
+                                            staticClass: "ml-2",
+                                            attrs: {
+                                              "x-small": "",
+                                              fab: "",
+                                              color: "primary",
+                                              disabled: !_vm.pruebaSelected
+                                                .IdProducto
+                                            },
+                                            on: {
+                                              click: _vm.addDetalleFacOrden
+                                            }
+                                          },
+                                          [_c("v-icon", [_vm._v("mdi-plus")])],
+                                          1
+                                        )
+                                      ],
+                                      1
+                                    )
+                                  ]
                                 )
-                              })
-                            ],
-                            1
-                          )
-                        }),
-                        0
-                      )
-                    ])
-                  ]),
-                  _vm._v(" "),
-                  _c("v-card-actions", [
-                    _c("textarea", {
-                      directives: [
-                        {
-                          name: "model",
-                          rawName: "v-model",
-                          value: subexamen.Comentarios,
-                          expression: "subexamen.Comentarios"
-                        }
-                      ],
-                      staticClass: "form-control",
-                      attrs: {
-                        rows: "4",
-                        disabled: _vm.deshabilitarInput(
-                          subexamen.Comentarios,
-                          subexamen
-                        ),
-                        placeholder: "Comentario"
-                      },
-                      domProps: { value: subexamen.Comentarios },
-                      on: {
-                        input: function($event) {
-                          if ($event.target.composing) {
-                            return
-                          }
-                          _vm.$set(
-                            subexamen,
-                            "Comentarios",
-                            $event.target.value
-                          )
-                        }
-                      }
-                    })
-                  ]),
-                  _vm._v(" "),
-                  _c(
-                    "v-card-actions",
-                    { staticClass: "my-0 py-0" },
-                    [
-                      _c(
-                        "v-chip",
-                        {
-                          staticClass: "ma-2",
-                          attrs: {
-                            color:
-                              subexamen.empleado_valido === null
-                                ? "error"
-                                : "green darken-3",
-                            outlined: "",
-                            label: ""
-                          }
-                        },
-                        [
-                          _c("v-icon", { attrs: { left: "" } }, [
-                            _vm._v(
-                              "\n              " +
-                                _vm._s(
-                                  subexamen.empleado_valido === null
-                                    ? "mdi-close-octagon-outline"
-                                    : "mdi-book-check-outline"
-                                ) +
-                                "\n            "
+                              ],
+                              1
                             )
-                          ]),
-                          _vm._v(
-                            "\n            " +
-                              _vm._s(
-                                subexamen.empleado_valido === null
-                                  ? "Validacion pendiente"
-                                  : "Validado por: " +
-                                      subexamen.empleado_valido
-                                        .ApellidoPaterno +
-                                      " " +
-                                      subexamen.empleado_valido
-                                        .ApellidoMaterno +
-                                      " " +
-                                      subexamen.empleado_valido.Nombres +
-                                      " "
-                              ) +
-                              "\n          "
-                          )
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c("v-spacer"),
-                      _vm._v(" "),
-                      subexamen.empleado_valido === null &&
-                      _vm.verificarInputsExamen(subexamen)
-                        ? _c(
-                            "v-btn",
-                            {
-                              staticClass: "mr-2",
-                              attrs: {
-                                color: "primary",
-                                disabled: _vm.loadingGuardar,
-                                loading: _vm.loadingGuardar
-                              },
-                              on: {
-                                click: function($event) {
-                                  return _vm.saveExamen(subexamen)
-                                }
-                              }
-                            },
-                            [_vm._v("\n            Guardar\n          ")]
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.cargos("Validar resultados (Laboratorio)") &&
-                      subexamen.empleado_valido === null &&
-                      _vm.verificarInputsExamen(subexamen)
-                        ? _c(
-                            "v-btn",
-                            {
-                              staticClass: "white--text mr-2",
-                              attrs: {
-                                color: "success",
-                                outlined: "",
-                                loading: _vm.loadingValidar,
-                                title: "Verifica que el resultado es correcto"
-                              },
-                              on: {
-                                click: function($event) {
-                                  return _vm.validar(subexamen)
-                                }
-                              }
-                            },
-                            [_vm._v("Validar")]
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.cargos("Verificar resultados (Laboratorio)") &&
-                      _vm.verificarInputsExamen(subexamen) &&
-                      subexamen.empleado_verifico === null
-                        ? _c(
-                            "v-btn",
-                            {
-                              staticClass: "white--text mr-2",
-                              attrs: {
-                                color: "primary",
-                                outlined: "",
-                                loading: _vm.loadingValidar,
-                                title: "Verifica que el resultado es correcto"
-                              },
-                              on: {
-                                click: function($event) {
-                                  return _vm.verificar(subexamen)
-                                }
-                              }
-                            },
-                            [_vm._v("Verificar")]
-                          )
-                        : _vm._e()
+                          ],
+                          1
+                        )
+                      ])
                     ],
                     1
                   ),
                   _vm._v(" "),
-                  subexamen.FechaValidacion != null ||
-                  subexamen.FechaVerificacion != null
-                    ? _c(
-                        "v-card-actions",
-                        { staticClass: "my-0 py-0" },
-                        [
-                          subexamen.FechaValidacion != null
-                            ? _c(
-                                "v-chip",
-                                {
-                                  staticClass: "ma-2",
-                                  attrs: {
-                                    color: "green darken-3",
-                                    outlined: "",
-                                    label: ""
-                                  }
-                                },
-                                [
-                                  _vm._v(
-                                    "\n            " +
-                                      _vm._s(
-                                        "Fecha y hora de validación: " +
-                                          _vm.formatearFechaHora(subexamen)
-                                      ) +
-                                      "\n          "
+                  _c(
+                    "v-row",
+                    [
+                      _c("v-col", { staticClass: "pt-0 mt-0" }, [
+                        _c("div", { staticClass: "scroll" }, [
+                          _c("table", { staticClass: "table" }, [
+                            _c("thead", [
+                              _c("tr", [
+                                _c("th", { attrs: { width: "5%" } }, [
+                                  _vm._v("Codigo")
+                                ]),
+                                _vm._v(" "),
+                                _c("th", [_vm._v("Descripción")]),
+                                _vm._v(" "),
+                                _c("th", { attrs: { width: "5%" } }, [
+                                  _vm._v("Cantidad")
+                                ]),
+                                _vm._v(" "),
+                                _c("th", { attrs: { width: "5%" } }, [
+                                  _vm._v("P.U.(S/.)")
+                                ]),
+                                _vm._v(" "),
+                                _c("th", { attrs: { width: "5%" } }, [
+                                  _vm._v("Sub Total")
+                                ]),
+                                _vm._v(" "),
+                                _c("th", { attrs: { width: "10%" } }, [
+                                  _vm._v("Resultado Automatico")
+                                ]),
+                                _vm._v(" "),
+                                _c("th", { attrs: { width: "25%" } }, [
+                                  _vm._v("Obs. Receta")
+                                ]),
+                                _vm._v(" "),
+                                _c("th", { attrs: { width: "3%" } })
+                              ])
+                            ]),
+                            _vm._v(" "),
+                            _c(
+                              "tbody",
+                              _vm._l(_vm.detalleFacOrden, function(
+                                detFactOrden,
+                                i_dfo
+                              ) {
+                                return _c("tr", { key: i_dfo }, [
+                                  _c("td", [
+                                    _vm._v(_vm._s(detFactOrden.Codigo))
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(_vm._s(detFactOrden.Nombre))
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(_vm._s(detFactOrden.Cantidad))
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(
+                                      "S/. " +
+                                        _vm._s(
+                                          parseFloat(
+                                            detFactOrden.PrecioUnitario
+                                          )
+                                        )
+                                    )
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(
+                                      "S/. " + _vm._s(detFactOrden.SubTotal)
+                                    )
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _c("input", {
+                                      staticClass: "blue--color",
+                                      attrs: { type: "checkbox", disabled: "" },
+                                      domProps: {
+                                        checked:
+                                          detFactOrden.ResultadoAutomatico == 0
+                                            ? false
+                                            : true
+                                      }
+                                    })
+                                  ]),
+                                  _vm._v(" "),
+                                  _c("td", [
+                                    _vm._v(_vm._s(detFactOrden.Observacion))
+                                  ]),
+                                  _vm._v(" "),
+                                  _c(
+                                    "td",
+                                    [
+                                      _c(
+                                        "v-btn",
+                                        {
+                                          staticClass: "error",
+                                          attrs: {
+                                            "x-small": "",
+                                            fab: "",
+                                            id: "btn-x-small"
+                                          },
+                                          on: {
+                                            click: function($event) {
+                                              return _vm.removeDetalleFacOrden(
+                                                detFactOrden
+                                              )
+                                            }
+                                          }
+                                        },
+                                        [_c("v-icon", [_vm._v("mdi-minus")])],
+                                        1
+                                      )
+                                    ],
+                                    1
                                   )
-                                ]
-                              )
-                            : _vm._e()
-                        ],
-                        1
-                      )
-                    : _vm._e(),
+                                ])
+                              }),
+                              0
+                            )
+                          ])
+                        ])
+                      ])
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                { staticClass: "justify-center" },
+                [
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { color: "primary" },
+                      on: {
+                        click: function($event) {
+                          return _vm.saveOrden()
+                        }
+                      }
+                    },
+                    [_vm._v(" ACEPTAR ")]
+                  ),
                   _vm._v(" "),
-                  subexamen.FechaVerificacion
-                    ? _c(
-                        "v-card-actions",
-                        { staticClass: "my-0 py-0" },
-                        [
-                          _c(
-                            "v-chip",
-                            {
-                              staticClass: "ma-2",
-                              attrs: {
-                                color:
-                                  subexamen.empleado_verifico === null
-                                    ? "error"
-                                    : "indigo darken-3",
-                                outlined: "",
-                                label: ""
-                              }
-                            },
-                            [
-                              _c("v-icon", { attrs: { left: "" } }, [
-                                _vm._v(
-                                  "\n              " +
-                                    _vm._s(
-                                      subexamen.empleado_verifico === null
-                                        ? "mdi-close-octagon-outline"
-                                        : "mdi-book-check-outline"
-                                    ) +
-                                    "\n            "
-                                )
-                              ]),
-                              _vm._v(
-                                "\n            " +
-                                  _vm._s(
-                                    subexamen.empleado_verifico === null
-                                      ? "Verificacion pendiente"
-                                      : "Verificado por: " +
-                                          subexamen.empleado_verifico
-                                            .ApellidoPaterno +
-                                          " " +
-                                          subexamen.empleado_verifico
-                                            .ApellidoMaterno +
-                                          " " +
-                                          subexamen.empleado_verifico.Nombres +
-                                          " "
-                                  ) +
-                                  "\n          "
-                              )
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      )
-                    : _vm._e(),
-                  _vm._v(" "),
-                  subexamen.FechaVerificacion
-                    ? _c(
-                        "v-card-actions",
-                        { staticClass: "my-0 py-0" },
-                        [
-                          subexamen.FechaVerificacion
-                            ? _c(
-                                "v-chip",
-                                {
-                                  staticClass: "ma-2",
-                                  attrs: {
-                                    color: "indigo darken-3",
-                                    outlined: "",
-                                    label: ""
-                                  }
-                                },
-                                [
-                                  _vm._v(
-                                    "\n            " +
-                                      _vm._s(
-                                        "Fecha y hora de verificacion: " +
-                                          subexamen.FechaVerificacion
-                                      ) +
-                                      "\n          "
-                                  )
-                                ]
-                              )
-                            : _vm._e()
-                        ],
-                        1
-                      )
-                    : _vm._e()
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { color: "error" },
+                      on: {
+                        click: function($event) {
+                          return _vm.close()
+                        }
+                      }
+                    },
+                    [_vm._v(" CANCELAR ")]
+                  )
                 ],
                 1
               )
             ],
             1
           )
-        }),
-        0
+        ],
+        1
       )
     ],
     1
@@ -1785,18 +4153,18 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue":
-/*!***************************************************************************************!*\
-  !*** ./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue ***!
-  \***************************************************************************************/
+/***/ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue":
+/*!*******************************************************************************!*\
+  !*** ./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue ***!
+  \*******************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _componente_examenes_vue_vue_type_template_id_18c96816_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./componente-examenes.vue?vue&type=template&id=18c96816&scoped=true& */ "./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=template&id=18c96816&scoped=true&");
-/* harmony import */ var _componente_examenes_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./componente-examenes.vue?vue&type=script&lang=js& */ "./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _componente_examenes_vue_vue_type_style_index_0_id_18c96816_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./componente-examenes.vue?vue&type=style&index=0&id=18c96816&scoped=true&lang=css& */ "./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=style&index=0&id=18c96816&scoped=true&lang=css&");
+/* harmony import */ var _FormOrden_vue_vue_type_template_id_0009de4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FormOrden.vue?vue&type=template&id=0009de4e&scoped=true& */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=template&id=0009de4e&scoped=true&");
+/* harmony import */ var _FormOrden_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormOrden.vue?vue&type=script&lang=js& */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _FormOrden_vue_vue_type_style_index_0_id_0009de4e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FormOrden.vue?vue&type=style&index=0&id=0009de4e&scoped=true&lang=css& */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=style&index=0&id=0009de4e&scoped=true&lang=css&");
 /* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -1807,66 +4175,66 @@ __webpack_require__.r(__webpack_exports__);
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
-  _componente_examenes_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _componente_examenes_vue_vue_type_template_id_18c96816_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _componente_examenes_vue_vue_type_template_id_18c96816_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _FormOrden_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _FormOrden_vue_vue_type_template_id_0009de4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FormOrden_vue_vue_type_template_id_0009de4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  "18c96816",
+  "0009de4e",
   null
   
 )
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue"
+component.options.__file = "resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=script&lang=js&":
-/*!****************************************************************************************************************!*\
-  !*** ./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=script&lang=js& ***!
-  \****************************************************************************************************************/
+/***/ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************!*\
+  !*** ./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_componente_examenes_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./componente-examenes.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_componente_examenes_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormOrden_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormOrden.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormOrden_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
-/***/ "./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=style&index=0&id=18c96816&scoped=true&lang=css&":
-/*!************************************************************************************************************************************************!*\
-  !*** ./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=style&index=0&id=18c96816&scoped=true&lang=css& ***!
-  \************************************************************************************************************************************************/
+/***/ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=style&index=0&id=0009de4e&scoped=true&lang=css&":
+/*!****************************************************************************************************************************************!*\
+  !*** ./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=style&index=0&id=0009de4e&scoped=true&lang=css& ***!
+  \****************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_componente_examenes_vue_vue_type_style_index_0_id_18c96816_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/style-loader!../../../../../../node_modules/css-loader??ref--6-1!../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./componente-examenes.vue?vue&type=style&index=0&id=18c96816&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=style&index=0&id=18c96816&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_componente_examenes_vue_vue_type_style_index_0_id_18c96816_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_componente_examenes_vue_vue_type_style_index_0_id_18c96816_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_componente_examenes_vue_vue_type_style_index_0_id_18c96816_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_componente_examenes_vue_vue_type_style_index_0_id_18c96816_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormOrden_vue_vue_type_style_index_0_id_0009de4e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/style-loader!../../../../../../node_modules/css-loader??ref--6-1!../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormOrden.vue?vue&type=style&index=0&id=0009de4e&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=style&index=0&id=0009de4e&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormOrden_vue_vue_type_style_index_0_id_0009de4e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormOrden_vue_vue_type_style_index_0_id_0009de4e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormOrden_vue_vue_type_style_index_0_id_0009de4e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormOrden_vue_vue_type_style_index_0_id_0009de4e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
 
 
 /***/ }),
 
-/***/ "./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=template&id=18c96816&scoped=true&":
-/*!**********************************************************************************************************************************!*\
-  !*** ./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=template&id=18c96816&scoped=true& ***!
-  \**********************************************************************************************************************************/
+/***/ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=template&id=0009de4e&scoped=true&":
+/*!**************************************************************************************************************************!*\
+  !*** ./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=template&id=0009de4e&scoped=true& ***!
+  \**************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_componente_examenes_vue_vue_type_template_id_18c96816_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./componente-examenes.vue?vue&type=template&id=18c96816&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue?vue&type=template&id=18c96816&scoped=true&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_componente_examenes_vue_vue_type_template_id_18c96816_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormOrden_vue_vue_type_template_id_0009de4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormOrden.vue?vue&type=template&id=0009de4e&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue?vue&type=template&id=0009de4e&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormOrden_vue_vue_type_template_id_0009de4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_componente_examenes_vue_vue_type_template_id_18c96816_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormOrden_vue_vue_type_template_id_0009de4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

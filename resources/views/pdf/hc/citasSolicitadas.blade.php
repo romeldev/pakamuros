@@ -20,6 +20,7 @@
                     <th class="border-box" width="9%">Teléfono</th>
                     <th class="border-box">Servicio</th>
                     <th class="border-box">Médico</th>
+                    <th class="border-box">F.Financia.</th>
                 </tr>
             </thead>
             <tbody class="border-box">
@@ -32,6 +33,7 @@
                         <td class="border-box" style="font-size: 10px;">{{ $hc->Telefono}}</td>
                         <td class="border-box" style="font-size: 10px;">{{ $hc->Servicio}}</td>
                         <td class="border-box" style="font-size: 10px;">{{ $hc->Doctor}}</td>
+                        <td class="border-box" style="font-size: 10px;">{{ $hc->FuenteFinanciamiento}}</td>
                     </tr>
                 @endforeach
             </tbody>

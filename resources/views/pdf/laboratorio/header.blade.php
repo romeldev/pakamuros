@@ -19,7 +19,7 @@
                     LABORATORIO CLINICO
                 </td>
                 <td width="20%" class="sub-title text-left">
-                    EDICION  N° 01
+                    EDICION  {{$orden->generarCodigoEdicion()}}
                 </td>
             </tr>
             <tr>
@@ -60,10 +60,12 @@
         </tr>
         @php
             $recogio = $orden->recogidoPor();
+            $tomoMuestra = $orden->tomoMuestra();
         @endphp
         @if ($recogio)
         <tr>
-            <td colspan="4" class="sub-title text-left">ENTREGADO A: {{$recogio->apell_nom}}</td>
+            <td class="text-left">Entregado a: {{$recogio->apell_nom}}</td>
+            <td class="text-left">Tomó muestra: {{$tomoMuestra}}</td>
         </tr>
         @endif
     </table>

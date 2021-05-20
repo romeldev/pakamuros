@@ -465,6 +465,7 @@ export default {
     },
     limpiar() {
       this.isSearch = false;
+      this.page = 1;
       this.searchValue = "";
       this.loadItems();
     },

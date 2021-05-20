@@ -110,8 +110,9 @@
                     </th>
                   </tr>
                   <tr>
-                    <th width="70%">Apellidos y Nombres</th>
-                    <th width="30%">Fecha impresión</th>
+                    <th width="55%">Apellidos y Nombres</th>
+                    <th width="20%">Tipo</th>
+                    <th width="25%">Fecha impresión</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -121,10 +122,13 @@
                     class="border-top border-bottom"
                   >
                     <td>
-                      {{ item.apell_nom }}
+                      <div style="font-size: 0.6rem !important;">{{ item.apell_nom }}</div>
                     </td>
                     <td>
-                      {{ item.fecha_creacion }}
+                        <div style="font-size: 0.6rem !important;">{{ item.tipo_persona }}</div>
+                    </td>
+                    <td>
+                      <div style="font-size: 0.6rem !important;">{{ item.fecha_creacion }}</div>
                     </td>
                   </tr>
                 </tbody>
@@ -313,6 +317,7 @@ export default {
               icon: "success",
               title: data.message,
             });
+            this.cambiarEstadoImpresion();
             window.open(
               `/laboratorio/orden/resultado/exportar/${this.ordenId}`,
               "_blank"
@@ -332,6 +337,31 @@ export default {
             this.close();
           }
           // console.log(error.config);
+        });
+    },
+    cambiarEstadoImpresion() {
+      this.loading = true;
+      //Empleado
+      let id = this.$store.getters.GET_USER_ID;
+      axios
+        .post(`/api/laboratorio/orden/estado/impreso`, {
+          IdOrdenLaboratorio: this.ordenId,
+          IdEmpleado: id,
+        })
+        .then(({ data }) => {
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
         });
     },
     close() {

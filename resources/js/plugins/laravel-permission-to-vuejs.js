@@ -97,7 +97,7 @@ export default {
             const report_permissions = store.getters.GET_REPORT_PERMISSIONS;
             var _return = false;
             for (var i = 0; i < report_permissions.length; i++) {
-                if (report_permissions[i].IdMenuReporte === value) {
+                if (report_permissions[i].IdMenuReporte === value.toUpperCase()) {
                     _return = true;
                     break;
                 }

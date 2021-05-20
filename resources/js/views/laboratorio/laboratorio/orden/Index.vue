@@ -96,7 +96,7 @@
           <v-btn
             color="green darken-1"
             dark
-            v-if="can('OrdenesPatologia','Agregar')"
+            v-if="can('OrdenesPatologia', 'Agregar')"
             class="mb-2"
             @click="$router.push({ name: 'laboratorio.orden.registro' })"
           >
@@ -136,7 +136,6 @@
             outlined
             x-small
             dark
-            @click="cambiarEstadoImpresion(item)"
             :text-color="getColorImpresion(item)"
           >
             {{
@@ -179,6 +178,11 @@
             }}</span>
           </div>
         </template>
+        <template v-slot:item.FechaCreacion="{ item }">
+          <span style="font-size: 0.7rem" class="py-0 my-0">{{
+            item.FechaCreacion
+          }}</span>
+        </template>
         <template v-slot:item.actions="{ item }">
           <v-menu bottom offset-y>
             <template v-slot:activator="{ on, attrs }">
@@ -219,16 +223,16 @@
                   Reporte por area</v-list-item-title
                 >
               </v-list-item>
-              <v-list-item v-if="can('OrdenesPatologia','Modificar')" @click="editarExamenes(item)">
+              <v-list-item
+                v-if="can('OrdenesPatologia', 'Modificar')"
+                @click="editarExamenes(item)"
+              >
                 <v-list-item-title class="blue--text">
                   <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
                   Editar examenes</v-list-item-title
                 >
               </v-list-item>
-              <v-list-item
-                v-if="item.EstadoImpresion === 'No Impreso'"
-                @click="cambiarEstadoImpresion(item)"
-              >
+              <v-list-item v-if="false" @click="cambiarEstadoImpresion(item)">
                 <v-list-item-title class="black--text">
                   <v-icon color="black" left dark> mdi-printer-check </v-icon>
                   Marcar como Impreso</v-list-item-title
@@ -387,14 +391,15 @@ export default {
     this.headers = [
       //{ text: "Tip. Referen.", value: "TipoReferencia" },
       //{ text: "Cod. Referen.", value: "CodigoReferencia" },
-      { text: "Estados", value: "Estado", width: "5rem" },
-      { text: "N° Doc.", value: "NroDocumento" },
-      { text: "Apell. y Nomb.", value: "ApellidosNombres" },
-      { text: "Sexo/Edad", value: "Sexo" },
-      { text: "Servicio", value: "DescripcionServicio" },
-      { text: "Areas", value: "areas" },
-      //{ text: "Medic. Tratan.", value: "DescripcionMedicoTratante" },
-      { text: "Fecha", value: "FechaCreacion" },
+      { text: "N° Orden", width: "4rem", value: "IdOrdenLaboratorio" },
+      { text: "Estados", value: "Estado", width: "5rem", sortable: false },
+      { text: "N° Doc.", value: "NroDocumento", sortable: false },
+      { text: "Apell. y Nomb.", value: "ApellidosNombres", sortable: false },
+      { text: "Sexo/Edad", value: "Sexo", sortable: false },
+      { text: "Servicio", value: "DescripcionServicio", sortable: false },
+      { text: "Areas", value: "areas", sortable: false },
+      //{ text: "Medic. Tratan.", value: "DescripcionMedicoTratante", sortable: false },
+      { text: "Fecha", value: "FechaCreacion", sortable: false },
       { text: "Acciones", value: "actions", sortable: false },
     ];
     this.loadItems();
@@ -662,17 +667,27 @@ export default {
     limpiar() {
       this.isSearch = false;
       this.searchValue = "";
+      this.page = 1;
       this.estadoBusSelecOrd = "Todos";
       this.searchOrdenes();
     },
-    editarExamenes({ IdOrdenLaboratorio }) {
+    editarExamenes({ IdOrdenLaboratorio, EstadoImpresion }) {
+      if (EstadoImpresion === "Impreso") {
+        if (!this.cargos("Respons.Laboratorio")) {
+          Toast.fire({
+            icon: "warning",
+            title: "No tienes autorizacion para editar examenes impresos",
+          });
+          return true;
+        }
+      }
       this.searchParam = IdOrdenLaboratorio;
       this.showModalEditarExamenes = true;
       this.realizoCambios = false;
     },
     downloadInformePaciente(item) {
-        this.showFormPersonaRecoge = true;
-        this.idOrdenSelected = item.IdOrdenLaboratorio;
+      this.showFormPersonaRecoge = true;
+      this.idOrdenSelected = item.IdOrdenLaboratorio;
       /*
       window.open(
         `/laboratorio/orden/resultado/exportar/${item.IdOrdenLaboratorio}`,
@@ -773,9 +788,9 @@ export default {
     verificarPermiso(item) {
       let _estado = false;
       if (item.Estado != "Completado") {
-        _estado = false;
-      } else {
         _estado = true;
+      } else {
+        _estado = false;
       }
       if (this.cargos("Respons.Laboratorio")) {
         _estado = true;

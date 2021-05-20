@@ -82,6 +82,19 @@ export default {
           },
         ],
       },
+      {
+        icon: "mdi-file-pdf",
+        clave: "LABORATORIO",
+        title: "Reportes Laboratorio",
+        items: [
+          {
+            icon: "mdi-file-pdf",
+            title: "Grupos Examenes",
+            to: { name: "laboratorio.reportes.grupo.pruebas" },
+            clave: "ID_LabTipoAnalisisResultados",
+          },
+        ],
+      },
     ],
   }),
   computed: {

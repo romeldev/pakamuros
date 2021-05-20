@@ -26,6 +26,14 @@ export const notification = {
         ADD_NOTIFICATION({ commit }, value) {
             commit("SET_ADD_NOTIFICATION", value);
         },
+        SWAL_MESSAGE({ commit }, { message, title = "Advertencia!", icon = "warning" }) {
+            Swal.fire({
+                title: title,
+                text: message,
+                icon: icon,
+                confirmButtonText: "Ok",
+            });
+        },
     },
     mutations: {
         SET_NOTIFICATIONS(state, value) {
