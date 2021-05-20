@@ -667,6 +667,7 @@ export default {
     limpiar() {
       this.isSearch = false;
       this.searchValue = "";
+      this.page = 1;
       this.estadoBusSelecOrd = "Todos";
       this.searchOrdenes();
     },

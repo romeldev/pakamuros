@@ -51,6 +51,7 @@
                 type="month"
                 class="mt-4"
                 min="2021-04"
+                :max="new Date().toISOString().substr(0, 7)"
               ></v-date-picker>
             </v-row>
           </fieldset>
