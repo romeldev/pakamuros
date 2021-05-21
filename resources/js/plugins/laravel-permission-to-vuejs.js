@@ -82,6 +82,12 @@ export default {
             }
             return _return;
         }
+        /**
+        * usa dos parametros.
+        * @param {string} clave clave deL sub-modulo que se quiere validar acción.
+        * @param {string} accion accion que se quiere validar (Agregar,Modificar,Eliminar,Consultar).
+        * @return {boolean} retorna si tienen o no permiso para ejecutar esa acción.
+        */
         Vue.prototype.can = function (clave, accion) {
             const ObPermissions = store.getters.GET_ITEMS;
             var _return = false;

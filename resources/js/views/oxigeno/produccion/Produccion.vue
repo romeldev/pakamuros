@@ -1,12 +1,5 @@
 <template>
     <div class="container">
-        <v-row>
-            <v-col cols="12" class="pb-0">
-                <h4>Producción</h4>
-                <hr>
-            </v-col>
-        </v-row>
-
         <!--        Inicio: Busqueda    -->
         <v-row>
             <v-col cols="4" class="align-items-end">
