@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Oxigeno;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Oxigeno\PrescripcionRequest;
+use App\Models\Oxigeno\Contenedor;
 use App\Models\Oxigeno\Prescripcion;
 use App\Models\Oxigeno\Produccion;
 use Illuminate\Http\Request;
@@ -70,6 +71,31 @@ class PrescripcionController extends Controller
             $nroLotePro = (int) Produccion::max('lote');
             $nroLotePres = (int) Prescripcion::max('lote');
             $maxNroLote = $nroLotePro > $nroLotePres ? $nroLotePro + 1 : $nroLotePres + 1;
+            //LISTO A LAS PRESCRIPCIONES SIN LOTE
+            $prescripciones = Prescripcion::where([["lote", "=", NULL]])->get();
+            $cantidadTotal = $prescripciones->sum('cantidad');
+            // OPTENGO EL CONTENEDOR RED
+            $contenedor = Contenedor::find(1);
+            //REGISTRAR MOVIMIENTO DE INGRESO
+            $requestMovimiento = new Request([
+                'IdEmpleado' => $request->id_empleado,
+                'movimiento' =>
+                [
+                    'id_tipo_movimiento' => 4,
+                    'guia_produccion' => $maxNroLote,
+                    'id_contenedor' => 1,
+                    'cantidad' => $cantidadTotal,
+                    'saldo' => $cantidadTotal,
+                    'mover_origen' => true,
+                    'id_tipo_propietario' => $contenedor->id_tipo_propietario,
+                    'n_iden_propietario' => $contenedor->n_iden_propietario,
+                    'nom_propietario' => $contenedor->nom_propietario,
+                ]
+            ]);
+
+            $movController = new MovimientoController();
+            $movController->storeIngreso($requestMovimiento);
+            //
             DB::table('ox_prescripciones')
                 ->where("lote", "=", NULL)
                 ->update([
