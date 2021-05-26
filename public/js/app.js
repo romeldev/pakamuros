@@ -20679,12 +20679,56 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     clave: {
       type: String,
       required: false,
       "default": "OXPR"
+    }
+  },
+  components: {
+    PrescripcionForm: function PrescripcionForm() {
+      return __webpack_require__.e(/*! import() */ 3).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
     }
   },
   data: function data() {
@@ -20694,14 +20738,63 @@ __webpack_require__.r(__webpack_exports__);
       pageSize: 9,
       pageSizes: [3, 6, 9],
       loading: false,
-      items: [],
+      entriesItems: [],
       headers: [],
       show: {
         productionForm: false
-      }
+      },
+      actionsPrescForm: "NONE"
     };
   },
+  watch: {
+    actionsPrescForm: function actionsPrescForm(val) {
+      if (val === "SUCCESS") {
+        this.loadPrescripciones();
+      }
+    }
+  },
+  mounted: function mounted() {
+    this.loadPrescripciones();
+    this.headers = [{
+      text: "N° Cuenta",
+      value: "id_atencion",
+      sortable: false
+    }, {
+      text: "Lote",
+      value: "lote",
+      sortable: false
+    }, {
+      text: "Paciente",
+      value: "Paciente",
+      sortable: false
+    }, {
+      text: "Consumo",
+      value: "cantidad",
+      sortable: false
+    }, {
+      text: "Apertura",
+      value: "fecha_apertura",
+      sortable: false
+    }, {
+      text: "Cierre",
+      value: "fecha_cierre",
+      sortable: false
+    }, {
+      text: "Estado",
+      value: "estado",
+      sortable: false
+    }, {
+      text: "",
+      value: "actions",
+      sortable: false
+    }];
+  },
   methods: {
+    initialForm: function initialForm() {
+      this.page = 1;
+      this.totalPages = 0;
+      this.entriesItems = [];
+    },
     handlePageChange: function handlePageChange(value) {
       this.page = value;
       this.buscarContenedor();
@@ -20710,6 +20803,52 @@ __webpack_require__.r(__webpack_exports__);
       this.pageSize = size;
       this.page = 1;
       this.buscarContenedor();
+    },
+    loadPrescripciones: function loadPrescripciones() {
+      var _this = this;
+
+      this.loading = true;
+      this.items = [];
+      axios.post("/api/oxigeno/prescripciones/index", {
+        page: this.page,
+        pagesize: this.pageSize
+      }).then(function (_ref) {
+        var data = _ref.data;
+        _this.entriesItems = data.resultado.data;
+        _this.totalPages = data.resultado.last_page;
+      })["finally"](function () {
+        _this.loading = false;
+      });
+    },
+    closeLote: function closeLote() {
+      var _this2 = this;
+
+      this.loading = true;
+      var id = this.$store.getters.GET_USER_ID;
+      axios.post("/api/oxigeno/prescripciones/lote/cerrar", {
+        id_empleado: id
+      }).then(function (_ref2) {
+        var data = _ref2.data;
+
+        if (data.status == "200") {
+          Toast.fire({
+            icon: "success",
+            title: data.message
+          });
+        } else {
+          Toast.fire({
+            icon: "error",
+            title: data.message
+          });
+        }
+      })["finally"](function () {
+        _this2.loading = false;
+      });
+    },
+    openProductionForm: function openProductionForm() {
+      var Action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "CREATE";
+      this.show.productionForm = true;
+      this.actionsPrescForm = Action;
     }
   }
 });
@@ -140358,146 +140497,321 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-card",
+    "div",
+    { staticClass: "container" },
     [
       _c(
-        "v-card-text",
-        { staticClass: "pb-0" },
+        "v-card",
         [
-          _c("v-data-table", {
-            staticClass: "elevation-1",
-            attrs: {
-              headers: _vm.headers,
-              items: _vm.items,
-              loading: _vm.loading,
-              "loading-text": "Cargando...",
-              "disable-pagination": "",
-              "hide-default-footer": true
-            },
-            scopedSlots: _vm._u([
-              {
-                key: "top",
-                fn: function() {
-                  return [
-                    _c(
-                      "v-toolbar",
-                      { attrs: { flat: "" } },
-                      [
-                        _c("v-toolbar-title", [_vm._v("Producción por red")]),
+          _c(
+            "v-card-text",
+            { staticClass: "pb-0" },
+            [
+              _c("v-data-table", {
+                staticClass: "elevation-1",
+                attrs: {
+                  headers: _vm.headers,
+                  items: _vm.entriesItems,
+                  loading: _vm.loading,
+                  "loading-text": "Cargando...",
+                  "disable-pagination": "",
+                  "hide-default-footer": true
+                },
+                scopedSlots: _vm._u([
+                  {
+                    key: "top",
+                    fn: function() {
+                      return [
+                        _c(
+                          "v-toolbar",
+                          { attrs: { flat: "" } },
+                          [
+                            _c("v-toolbar-title", [
+                              _vm._v("Producción por red")
+                            ]),
+                            _vm._v(" "),
+                            _c("v-divider", {
+                              staticClass: "mx-4",
+                              attrs: { inset: "", vertical: "" }
+                            }),
+                            _vm._v(" "),
+                            _c("v-spacer"),
+                            _vm._v(" "),
+                            _vm.can(_vm.clave, "Agregar")
+                              ? _c(
+                                  "v-btn",
+                                  {
+                                    staticClass: "float-right text-xs mx-2",
+                                    attrs: {
+                                      depressed: "",
+                                      color: "primary",
+                                      loading: _vm.loading
+                                    },
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.closeLote()
+                                      }
+                                    }
+                                  },
+                                  [
+                                    _c("i", { staticClass: "fa fa-plus" }),
+                                    _vm._v(
+                                      "   Contabilizar Prod.\n            "
+                                    )
+                                  ]
+                                )
+                              : _vm._e(),
+                            _vm._v(" "),
+                            _vm.can(_vm.clave, "Agregar")
+                              ? _c(
+                                  "v-btn",
+                                  {
+                                    staticClass: "float-right text-xs",
+                                    attrs: {
+                                      depressed: "",
+                                      color: "success",
+                                      loading: _vm.loading
+                                    },
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.openProductionForm()
+                                      }
+                                    }
+                                  },
+                                  [
+                                    _c("i", { staticClass: "fa fa-plus" }),
+                                    _vm._v("   Registrar\n            ")
+                                  ]
+                                )
+                              : _vm._e()
+                          ],
+                          1
+                        ),
                         _vm._v(" "),
-                        _c("v-divider", {
-                          staticClass: "mx-4",
-                          attrs: { inset: "", vertical: "" }
-                        }),
-                        _vm._v(" "),
-                        _c("v-spacer"),
-                        _vm._v(" "),
-                        _vm.can(_vm.clave, "Agregar")
-                          ? _c(
-                              "v-btn",
-                              {
-                                staticClass: "float-right text-xs",
-                                attrs: {
-                                  depressed: "",
-                                  color: "success",
-                                  loading: _vm.loading
-                                },
-                                on: {
-                                  click: function($event) {
-                                    _vm.show.productionForm = true
+                        _c("prescripcion-form", {
+                          attrs: {
+                            dialog: _vm.show.productionForm,
+                            actions: _vm.actionsPrescForm
+                          },
+                          on: {
+                            "update:dialog": function($event) {
+                              return _vm.$set(
+                                _vm.show,
+                                "productionForm",
+                                $event
+                              )
+                            },
+                            "update:actions": function($event) {
+                              _vm.actionsPrescForm = $event
+                            }
+                          }
+                        })
+                      ]
+                    },
+                    proxy: true
+                  },
+                  {
+                    key: "item.cantidad",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c("span", [
+                          _vm._v(_vm._s(item.cantidad + " ") + "m"),
+                          _c("sup", [_vm._v("3")])
+                        ])
+                      ]
+                    }
+                  },
+                  {
+                    key: "item.fecha_apertura",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c("span", [
+                          _vm._v(
+                            _vm._s(
+                              item.fecha_apertura + " " + item.hora_apertura
+                            )
+                          )
+                        ])
+                      ]
+                    }
+                  },
+                  {
+                    key: "item.fecha_cierre",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c("span", [
+                          _vm._v(
+                            _vm._s(
+                              (item.fecha_cierre ? item.fecha_cierre : "") +
+                                " " +
+                                (item.hora_cierre ? item.hora_cierre : "")
+                            )
+                          )
+                        ])
+                      ]
+                    }
+                  },
+                  {
+                    key: "item.actions",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c(
+                          "v-menu",
+                          {
+                            attrs: { bottom: "", "offset-y": "" },
+                            scopedSlots: _vm._u(
+                              [
+                                {
+                                  key: "activator",
+                                  fn: function(ref) {
+                                    var on = ref.on
+                                    var attrs = ref.attrs
+                                    return [
+                                      _c(
+                                        "v-btn",
+                                        _vm._g(
+                                          _vm._b(
+                                            {
+                                              staticClass: "ma-2",
+                                              attrs: { color: "primary" }
+                                            },
+                                            "v-btn",
+                                            attrs,
+                                            false
+                                          ),
+                                          on
+                                        ),
+                                        [
+                                          _vm._v(
+                                            "\n                Acciones\n                "
+                                          ),
+                                          _c(
+                                            "v-icon",
+                                            { attrs: { right: "", dark: "" } },
+                                            [
+                                              _vm._v(
+                                                "\n                  mdi-arrow-down-drop-circle-outline\n                "
+                                              )
+                                            ]
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ]
                                   }
                                 }
-                              },
-                              [
-                                _c("i", { staticClass: "fa fa-plus" }),
-                                _vm._v("   Registrar\n          ")
-                              ]
+                              ],
+                              null,
+                              true
                             )
-                          : _vm._e()
-                      ],
-                      1
-                    )
-                  ]
-                },
-                proxy: true
-              },
-              {
-                key: "item.actions",
-                fn: function(ref) {
-                  var item = ref.item
-                  return [
-                    _c(
-                      "v-btn",
-                      {
-                        attrs: {
-                          loading: _vm.loading,
-                          title: "Ver",
-                          color: "primary",
-                          fab: "",
-                          "x-small": "",
-                          dark: ""
-                        },
-                        on: {
-                          click: function($event) {
-                            return _vm.generarGuiaPdf(item)
-                          }
-                        }
-                      },
-                      [_c("v-icon", [_vm._v("mdi-eye")])],
-                      1
-                    )
-                  ]
-                }
-              }
-            ])
-          }),
-          _vm._v(" "),
-          _c(
-            "v-row",
-            [
-              _c(
-                "v-col",
-                { attrs: { cols: "4", sm: "3" } },
-                [
-                  _c("v-select", {
-                    attrs: {
-                      items: _vm.pageSizes,
-                      label: "Elementos por página"
-                    },
-                    on: { change: _vm.handlePageSizeChange },
-                    model: {
-                      value: _vm.pageSize,
-                      callback: function($$v) {
-                        _vm.pageSize = $$v
-                      },
-                      expression: "pageSize"
+                          },
+                          [
+                            _vm._v(" "),
+                            _c(
+                              "v-list",
+                              { attrs: { dense: "" } },
+                              [
+                                _vm.can(_vm.clave, "Modificar")
+                                  ? _c(
+                                      "v-list-item",
+                                      {
+                                        on: {
+                                          click: function($event) {
+                                            return _vm.editarExamenes(item)
+                                          }
+                                        }
+                                      },
+                                      [
+                                        _c(
+                                          "v-list-item-title",
+                                          { staticClass: "blue--text" },
+                                          [
+                                            _c(
+                                              "v-icon",
+                                              {
+                                                attrs: {
+                                                  color: "blue",
+                                                  left: "",
+                                                  dark: ""
+                                                }
+                                              },
+                                              [_vm._v(" mdi-pencil-outline ")]
+                                            ),
+                                            _vm._v(
+                                              "\n                  Actualizar consumo"
+                                            )
+                                          ],
+                                          1
+                                        )
+                                      ],
+                                      1
+                                    )
+                                  : _vm._e()
+                              ],
+                              1
+                            )
+                          ],
+                          1
+                        )
+                      ]
                     }
-                  })
-                ],
-                1
-              ),
+                  }
+                ])
+              }),
               _vm._v(" "),
               _c(
-                "v-col",
-                { attrs: { cols: "12", sm: "9" } },
+                "v-row",
                 [
-                  _c("v-pagination", {
-                    staticClass: "align-content-end",
-                    attrs: {
-                      length: _vm.totalPages,
-                      "total-visible": "7",
-                      "next-icon": "mdi-menu-right",
-                      "prev-icon": "mdi-menu-left"
-                    },
-                    on: { input: _vm.handlePageChange },
-                    model: {
-                      value: _vm.page,
-                      callback: function($$v) {
-                        _vm.page = $$v
-                      },
-                      expression: "page"
-                    }
-                  })
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "4", sm: "3" } },
+                    [
+                      _c("v-select", {
+                        attrs: {
+                          items: _vm.pageSizes,
+                          label: "Elementos por página"
+                        },
+                        on: { change: _vm.handlePageSizeChange },
+                        model: {
+                          value: _vm.pageSize,
+                          callback: function($$v) {
+                            _vm.pageSize = $$v
+                          },
+                          expression: "pageSize"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12", sm: "9" } },
+                    [
+                      _c("v-pagination", {
+                        staticClass: "align-content-end",
+                        attrs: {
+                          length: _vm.totalPages,
+                          "total-visible": "7",
+                          "next-icon": "mdi-menu-right",
+                          "prev-icon": "mdi-menu-left"
+                        },
+                        on: { input: _vm.handlePageChange },
+                        model: {
+                          value: _vm.page,
+                          callback: function($$v) {
+                            _vm.page = $$v
+                          },
+                          expression: "page"
+                        }
+                      })
+                    ],
+                    1
+                  )
                 ],
                 1
               )
@@ -205329,7 +205643,7 @@ var unauthorizedRoute = {
   path: "/spa/*",
   name: "unauthorized",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 3).then(__webpack_require__.bind(null, /*! ../views/401.vue */ "./resources/js/views/401.vue"));
+    return __webpack_require__.e(/*! import() */ 4).then(__webpack_require__.bind(null, /*! ../views/401.vue */ "./resources/js/views/401.vue"));
   }
 };
 

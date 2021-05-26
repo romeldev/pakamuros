@@ -2,7 +2,6 @@
 
 namespace App\Exports;
 
-use App\Invoice;
 use Illuminate\Support\Collection;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;

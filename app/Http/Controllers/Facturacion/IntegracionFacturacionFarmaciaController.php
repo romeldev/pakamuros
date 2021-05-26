@@ -7,10 +7,8 @@ use App\Models\Caja\CajaGestion;
 use App\Models\Facturacion\Caja;
 use App\Models\Facturacion\CajaComprobantePago;
 use App\Models\Facturacion\Empleado;
-use App\Models\Facturacion\FarmMovimiento;
 use App\Models\Facturacion\Paciente;
 use App\Models\Facturacion\Proveedor;
-use Illuminate\Http\Request;
 
 class IntegracionFacturacionFarmaciaController extends Controller
 {

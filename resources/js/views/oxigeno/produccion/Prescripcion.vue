@@ -1,88 +1,156 @@
 <template>
-  <v-card>
-    <v-card-text class="pb-0">
-      <v-data-table
-        :headers="headers"
-        :items="items"
-        :loading="loading"
-        loading-text="Cargando..."
-        class="elevation-1"
-        disable-pagination
-        :hide-default-footer="true"
-      >
-        <template v-slot:top>
-          <v-toolbar flat>
-            <v-toolbar-title>Producción por red</v-toolbar-title>
-            <v-divider class="mx-4" inset vertical></v-divider>
-            <v-spacer></v-spacer>
-            <v-btn
-              depressed
-              color="success"
-              class="float-right text-xs"
-              v-if="can(clave, 'Agregar')"
-              :loading="loading"
-              @click="show.productionForm = true"
-            >
-              <i class="fa fa-plus"></i> &nbsp; Registrar
-            </v-btn>
-          </v-toolbar>
-        </template>
-        <template v-slot:item.actions="{ item }">
-          <v-btn
-            :loading="loading"
-            title="Ver"
-            color="primary"
-            fab
-            x-small
-            dark
-            @click="generarGuiaPdf(item)"
-          >
-            <v-icon>mdi-eye</v-icon>
-          </v-btn>
-        </template>
-      </v-data-table>
-      <v-row>
-        <v-col cols="4" sm="3">
-          <v-select
-            v-model="pageSize"
-            :items="pageSizes"
-            label="Elementos por página"
-            @change="handlePageSizeChange"
-          ></v-select>
-        </v-col>
+  <div class="container">
+    <v-card>
+      <v-card-text class="pb-0">
+        <v-data-table
+          :headers="headers"
+          :items="entriesItems"
+          :loading="loading"
+          loading-text="Cargando..."
+          class="elevation-1"
+          disable-pagination
+          :hide-default-footer="true"
+        >
+          <template v-slot:top>
+            <v-toolbar flat>
+              <v-toolbar-title>Producción por red</v-toolbar-title>
+              <v-divider class="mx-4" inset vertical></v-divider>
+              <v-spacer></v-spacer>
+              <v-btn
+                depressed
+                color="primary"
+                class="float-right text-xs mx-2"
+                v-if="can(clave, 'Agregar')"
+                :loading="loading"
+                @click="closeLote()"
+              >
+                <i class="fa fa-plus"></i> &nbsp; Contabilizar Prod.
+              </v-btn>
+              <v-btn
+                depressed
+                color="success"
+                class="float-right text-xs"
+                v-if="can(clave, 'Agregar')"
+                :loading="loading"
+                @click="openProductionForm()"
+              >
+                <i class="fa fa-plus"></i> &nbsp; Registrar
+              </v-btn>
+            </v-toolbar>
+            <prescripcion-form
+              :dialog.sync="show.productionForm"
+              :actions.sync="actionsPrescForm"
+            ></prescripcion-form>
+          </template>
+          <template v-slot:item.cantidad="{ item }">
+            <span>{{ `${item.cantidad} ` }}m<sup>3</sup></span>
+          </template>
+          <template v-slot:item.fecha_apertura="{ item }">
+            <span>{{ `${item.fecha_apertura} ${item.hora_apertura}` }}</span>
+          </template>
+          <template v-slot:item.fecha_cierre="{ item }">
+            <span>{{
+              `${item.fecha_cierre ? item.fecha_cierre : ""} ${
+                item.hora_cierre ? item.hora_cierre : ""
+              }`
+            }}</span>
+          </template>
+          <template v-slot:item.actions="{ item }">
+            <v-menu bottom offset-y>
+              <template v-slot:activator="{ on, attrs }">
+                <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary">
+                  Acciones
+                  <v-icon right dark>
+                    mdi-arrow-down-drop-circle-outline
+                  </v-icon></v-btn
+                >
+              </template>
+              <v-list dense>
+                <v-list-item
+                  v-if="can(clave, 'Modificar')"
+                  @click="editarExamenes(item)"
+                >
+                  <v-list-item-title class="blue--text">
+                    <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
+                    Actualizar consumo</v-list-item-title
+                  >
+                </v-list-item>
+              </v-list>
+            </v-menu>
+          </template>
+        </v-data-table>
+        <v-row>
+          <v-col cols="4" sm="3">
+            <v-select
+              v-model="pageSize"
+              :items="pageSizes"
+              label="Elementos por página"
+              @change="handlePageSizeChange"
+            ></v-select>
+          </v-col>
 
-        <v-col cols="12" sm="9">
-          <v-pagination
-            v-model="page"
-            :length="totalPages"
-            total-visible="7"
-            next-icon="mdi-menu-right"
-            prev-icon="mdi-menu-left"
-            @input="handlePageChange"
-            class="align-content-end"
-          ></v-pagination>
-        </v-col>
-      </v-row>
-    </v-card-text>
-  </v-card>
+          <v-col cols="12" sm="9">
+            <v-pagination
+              v-model="page"
+              :length="totalPages"
+              total-visible="7"
+              next-icon="mdi-menu-right"
+              prev-icon="mdi-menu-left"
+              @input="handlePageChange"
+              class="align-content-end"
+            ></v-pagination>
+          </v-col>
+        </v-row>
+      </v-card-text>
+    </v-card>
+  </div>
 </template>
 
 <script>
 export default {
   props: { clave: { type: String, required: false, default: "OXPR" } },
+  components: {
+    PrescripcionForm: () => import("./PrescripcionForm.vue"),
+  },
   data: () => ({
     page: 1,
     totalPages: 0,
     pageSize: 9,
     pageSizes: [3, 6, 9],
     loading: false,
-    items: [],
+    entriesItems: [],
     headers: [],
     show: {
       productionForm: false,
     },
+    actionsPrescForm: "NONE",
   }),
+  watch: {
+    actionsPrescForm(val) {
+      if (val === "SUCCESS") {
+        this.loadPrescripciones();
+      }
+    },
+  },
+  mounted() {
+    this.loadPrescripciones();
+    this.headers = [
+      { text: "N° Cuenta", value: "id_atencion", sortable: false },
+      { text: "Lote", value: "lote", sortable: false },
+      { text: "Paciente", value: "Paciente", sortable: false },
+      { text: "Consumo", value: "cantidad", sortable: false },
+      { text: "Apertura", value: "fecha_apertura", sortable: false },
+      { text: "Cierre", value: "fecha_cierre", sortable: false },
+      { text: "Estado", value: "estado", sortable: false },
+      { text: "", value: "actions", sortable: false },
+    ];
+  },
   methods: {
+    initialForm() {
+      this.page = 1;
+      this.totalPages = 0;
+      this.entriesItems = [];
+    },
     handlePageChange(value) {
       this.page = value;
       this.buscarContenedor();
@@ -91,6 +159,50 @@ export default {
       this.pageSize = size;
       this.page = 1;
       this.buscarContenedor();
+    },
+    loadPrescripciones() {
+      this.loading = true;
+      this.items = [];
+      axios
+        .post("/api/oxigeno/prescripciones/index", {
+          page: this.page,
+          pagesize: this.pageSize,
+        })
+        .then(({ data }) => {
+          this.entriesItems = data.resultado.data;
+          this.totalPages = data.resultado.last_page;
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    closeLote() {
+      this.loading = true;
+      let id = this.$store.getters.GET_USER_ID;
+      axios
+        .post("/api/oxigeno/prescripciones/lote/cerrar", {
+          id_empleado: id,
+        })
+        .then(({ data }) => {
+          if (data.status == "200") {
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+          } else {
+            Toast.fire({
+              icon: "error",
+              title: data.message,
+            });
+          }
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    openProductionForm(Action = "CREATE") {
+      this.show.productionForm = true;
+      this.actionsPrescForm = Action;
     },
   },
 };

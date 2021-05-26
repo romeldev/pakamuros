@@ -54,6 +54,4 @@ class CajaComprobantePago extends Model
     {
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$serie', @NroDocumento='$correlativo';");
     }
-
-
 }

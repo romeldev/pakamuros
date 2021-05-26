@@ -1,64 +1,251 @@
 <template>
-  <v-dialog v-model="dialogState" max-width="85vw">
+  <v-dialog v-model="dialogState" max-width="45rem">
     <v-card>
       <v-card-title>
         <span class="headline">{{ formTitle }}</span>
       </v-card-title>
       <v-card-text>
         <v-row>
-          <v-col cols="auto">
-            <div class="input-group">
-              <span class="input-group-text input-x-small" id="input-date"
-                >Fecha Apertura:
-              </span>
-              <input
-                class="form-control input-x-small"
-                v-model="editedItem.fecha_apertura"
-                placeholder="día/mes/año"
-                label="Fecha Inicio"
-              />
-            </div>
+          <v-col cols="auto" class="py-1 px-1">
+            <v-text-field
+              type="number"
+              min="0"
+              label="N° Cuenta"
+              style="width: 10rem !important"
+              v-model="editedItem.id_atencion"
+              v-on:keyup.enter="buscarAtencion()"
+              append-outer-icon="mdi-magnify"
+              @click:append-outer="dialogoBusquedaPac = true"
+              :error-messages="errors.id_atencion"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="auto" class="py-1 pr-1">
+            <v-text-field
+              type="date"
+              v-model="editedItem.fecha_apertura"
+              placeholder="día/mes/año"
+              label="Fecha apertura"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="auto" class="py-1">
+            <v-text-field
+              style="width: 6rem !important"
+              v-model="editedItem.hora_apertura"
+              type="time"
+              label="Hora apertura"
+              :error-messages="errors.hora_apertura"
+            ></v-text-field>
+          </v-col>
+          <v-col cols="auto" class="py-1">
+            <v-text-field
+              style="width: 10rem !important"
+              type="number"
+              min="0"
+              v-model="editedItem.cantidad"
+              label="Oxigeno en litros"
+              :error-messages="errors.cantidad"
+            ></v-text-field>
           </v-col>
         </v-row>
+        <v-row>
+          <v-col cols="auto" class="py-1 px-1">
+            <v-text-field
+              style="width: 17rem !important"
+              v-bind:value="atencion.ApellidosNombres"
+              label="Paciente"
+              :error-messages="errors.id_paciente"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="auto" class="py-1">
+            <v-text-field
+              v-bind:value="atencion.Servicio"
+              placeholder="Servicio"
+              label="Servicio"
+            ></v-text-field>
+          </v-col>
+        </v-row>
+        <modal-atenciones-red
+          :showModal.sync="dialogoBusquedaPac"
+          :return.sync="atencion"
+        ></modal-atenciones-red>
       </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn color="error" @click="dialogState = false">CANCELAR</v-btn>
+        <v-btn color="primary" @click="save()">GUARDAR</v-btn>
+      </v-card-actions>
     </v-card>
   </v-dialog>
 </template>
 
 <script>
 export default {
-  props: { dialog: { type: Boolean, default: false } },
+  props: {
+    dialog: { type: Boolean, default: false },
+    actions: { type: String, default: "NONE" },
+  },
+  components: {
+    ModalAtencionesRed: () => import("./ModalAtencionesRed"),
+  },
   data: () => ({
+    loading: false,
+    dialogoBusquedaPac: false,
     editedItem: {
-      id_paciente: "",
-      cantidad: 0,
-      lote: "",
+      id_paciente: null,
+      id_atencion: null,
+      cantidad: null,
+      lote: null,
       fecha_apertura: "",
       hora_apertura: "",
+    },
+    atencion: {
+      ApellidosNombres: null,
+      IdAtencion: null,
+      Servicio: null,
     },
     errors: [],
   }),
   computed: {
     formTitle() {
-      return "Formulario Nueva Prescripción";
+      return this.actions === "CREATE"
+        ? "Formulario Nueva Prescripción"
+        : "Formulario Actualizar Prescripción";
     },
     dialogState: {
       get() {
+        if (this.dialog) {
+          this.$emit("update:actions", "NONE");
+          let date = Moment(new Date()).format("YYYY-MM-DD HH:mm");
+          this.editedItem.fecha_apertura = date.substr(0, 10);
+          this.editedItem.hora_apertura = date.substr(11, 17);
+        }
         return this.dialog;
       },
       set(val) {
+        if (val === false) {
+          this.editedItem = {
+            id_paciente: null,
+            id_atencion: null,
+            cantidad: null,
+            lote: null,
+            fecha_apertura: "",
+            hora_apertura: "",
+          };
+          this.atencion = {
+            ApellidosNombres: null,
+            IdAtencion: null,
+            Servicio: null,
+          };
+          this.errors = [];
+        }
         this.$emit("update:dialog", val);
       },
     },
   },
-  mounted() {
-    let id = this.$store.getters.GET_USER_ID;
-    let date = new Date().toLocaleString("en-GB", { timeZone: "America/Lima" });
-    this.editedItem.fecha_apertura = date.substr(0, 10);
-    this.editedItem.hora_apertura = date.substr(11, 17);
+  watch: {
+    "atencion.IdAtencion": {
+      handler: function (val, oldVal) {
+        this.editedItem.id_atencion = val;
+      },
+    },
+    "atencion.IdPaciente": {
+      handler: function (val, oldVal) {
+        console.log();
+        this.editedItem.id_paciente = val;
+      },
+    },
+  },
+  methods: {
+    save() {
+      let id = this.$store.getters.GET_USER_ID;
+      this.editedItem.id_empleado_apertura = id;
+      axios
+        .post("/api/oxigeno/prescripcion/store", this.editedItem)
+        .then(({ data }) => {
+          if (data.status == "200") {
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+            this.$emit("update:actions", "SUCCESS");
+            this.dialogState = false;
+          } else {
+            Toast.fire({
+              icon: "error",
+              title: data.message,
+            });
+          }
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+          if (error.response.status == 422) {
+            //console.log(errors);
+            this.errors = error.response.data.errors;
+          }
+          // console.log(error.config);
+        });
+    },
+    buscarAtencion() {
+      this.loading = true;
+      this.items = [];
+      axios
+        .post("/api/oxigeno/buscar/atenciones-covid", {
+          tipo: "IdAtencion",
+          parametro: this.editedItem.id_atencion,
+          page: 1,
+          pagesize: 6,
+        })
+        .then(({ data }) => {
+          if (data.resultado.data.length > 0) {
+            this.atencion = data.resultado.data[0];
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
   },
 };
 </script>
 
-<style>
+<style scoped>
+.input-x-small {
+  height: 1.5rem !important;
+  width: 10rem !important;
+  font-size: 0.8rem !important;
+}
+.span-x-small {
+  height: 1.5rem !important;
+  width: 7rem !important;
+  font-size: 0.8rem !important;
+}
+.width-input-x-small {
+  width: 10rem !important;
+  font-size: 0.8rem !important;
+}
+.height-input-x-small {
+  height: 1.5rem !important;
+  font-size: 0.8rem !important;
+}
+#btn-x-small {
+  width: 1.5rem;
+  height: 1.5rem;
+}
 </style>
