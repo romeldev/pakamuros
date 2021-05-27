@@ -8,6 +8,7 @@ use App\Models\Oxigeno\Contenedor;
 use App\Models\Oxigeno\Prescripcion;
 use App\Models\Oxigeno\Produccion;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class PrescripcionController extends Controller
@@ -35,6 +36,15 @@ class PrescripcionController extends Controller
             ->paginate($pageSize);
         return ['status' => 200, 'resultado' => $data];
     }
+    public function prescriptoresSelect()
+    {
+        $data = DB::connection('sqlsrv_sigh')->table('Empleados AS emp')
+            ->select('emp.IdEmpleado', DB::raw("emp.ApellidoPaterno + ' ' + emp.ApellidoMaterno + ' ' + COALESCE(emp.Nombres,'') AS ApellidosNombres"),)
+            ->join('EmpleadosCargos AS emp_car', 'emp.IdEmpleado', 'emp_car.idEmpleado')
+            ->where([['emp.esActivo', '=', 1], ['emp_car.idCargo', '=', 2]])
+            ->get();
+        return ['status' => 200, 'resultados' => $data];
+    }
     public function Registrar(Request $request)
     {
         $this->validate($request, PrescripcionRequest::rules(), PrescripcionRequest::message());
@@ -47,10 +57,12 @@ class PrescripcionController extends Controller
         try {
             $request->merge([
                 'id' => (int) $maxId + 1,
+                'receta' => (int) $maxId + 1,
             ]);
             //Habilito la inserción de primary key
             DB::unprepared('SET IDENTITY_INSERT ox_prescripciones ON');
             Prescripcion::create($request->all());
+            DB::unprepared('SET IDENTITY_INSERT ox_prescripciones OFF');
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
@@ -64,7 +76,7 @@ class PrescripcionController extends Controller
         DB::beginTransaction();
         try {
             Prescripcion::max('lote');
-            $dt = \Illuminate\Support\Carbon::now();
+            $dt = Carbon::now();
             $date = $dt->format('Y-m-d');
             $time = $dt->format('H:i');
             $id_emp = $request->id_empleado;
@@ -73,17 +85,20 @@ class PrescripcionController extends Controller
             $maxNroLote = $nroLotePro > $nroLotePres ? $nroLotePro + 1 : $nroLotePres + 1;
             //LISTO A LAS PRESCRIPCIONES SIN LOTE
             $prescripciones = Prescripcion::where([["lote", "=", NULL]])->get();
-            $cantidadTotal = $prescripciones->sum('cantidad');
+            $cantidadTotal = 0;
+            foreach ($prescripciones as $key => $presc) {
+                $cantidadTotal = $cantidadTotal + $this->calcCantidad($presc->cantidad, $presc->carbon_apertura, Carbon::now());
+            }
             // OPTENGO EL CONTENEDOR RED
             $contenedor = Contenedor::find(1);
             //REGISTRAR MOVIMIENTO DE INGRESO
             $requestMovimiento = new Request([
-                'IdEmpleado' => $request->id_empleado,
+                'IdEmpleado' => $id_emp,
                 'movimiento' =>
                 [
                     'id_tipo_movimiento' => 4,
                     'guia_produccion' => $maxNroLote,
-                    'id_contenedor' => 1,
+                    'id_contenedor' => $contenedor->id,
                     'cantidad' => $cantidadTotal,
                     'saldo' => $cantidadTotal,
                     'mover_origen' => true,
@@ -105,11 +120,102 @@ class PrescripcionController extends Controller
                     'hora_cierre'        => $time,
                     'estado'             => 'Cerrado'
                 ]);
+            foreach ($prescripciones as $key => $presc) {
+                $this->replicarPrescripcion($presc);
+                $this->registrarConsumo($presc, $contenedor, $id_emp);
+            }
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
         return ['status' => 200, 'message' => 'Operación realizada con exito'];
+    }
+    private function replicarPrescripcion(Prescripcion $prescripcion)
+    {
+        $maxId =  Prescripcion::max('id');
+        $dt = Carbon::now();
+        $date = $dt->format('Y-m-d');
+        $time = $dt->format('H:i');
+        DB::unprepared('SET IDENTITY_INSERT ox_prescripciones ON');
+        $new_presc = $prescripcion->replicate()->fill([
+            'id'              => (int) $maxId + 1,
+            'fecha_apertura'  => $date,
+            'hora_apertura'   => $time
+        ]);
+
+        $new_presc->save();
+        DB::unprepared('SET IDENTITY_INSERT ox_prescripciones OFF');
+        return $new_presc;
+    }
+    private function registrarConsumo(Prescripcion $prescripcion, Contenedor $contenedor, Int $IdEmpleado)
+    {
+        $consumo = $this->calcCantidad($prescripcion->cantidad, $prescripcion->carbon_apertura, Carbon::now());
+        if ($consumo > 0) {
+            $requestConsumo = new Request([
+                'movimiento' =>
+                [
+                    'id_tipo_movimiento' => 5,
+                    'id_tipo_receta'     => 1,
+                    'comprobante'        => null,
+                    'receta'             => $prescripcion->receta,
+                    'guia_sismed'        => null,
+                    'guia_siga'          => null,
+                    'id_contenedor'      => $contenedor->id,
+                    'cantidad'           => $consumo,
+                    'tipo_destino'       => 'INTERNO',
+                    //SERVICIO ACTUAL
+                    'id_servicio_actual' => 1281,
+                    'fecha'              => null,
+                    'hora'               => null,
+                    'observacion'        => 'CONTROL PRODUCCIÓN N° CUENTA: ' . $prescripcion->id_atencion,
+                    'id_tipo_propietario' => $contenedor->id_tipo_propietario,
+                    'id_carta_garantia'  => null,
+                    //UBICAION ACTUAL
+                    'ubicacion_actual'   => null,
+                    'n_iden_propietario' => $contenedor->n_iden_propietario,
+                    'nom_propietario'    => $contenedor->nom_propietario,
+                    'cod_cie10'          => 'U07.1',
+                    'des_cie10'          => 'COVID-19, Virus Identificado',
+                    'cmp_medico'         => $prescripcion->medico->Colegiatura,
+                    'nom_medico'         => $prescripcion->medico->ApellidosNombres,
+                    'registra_carta'     => false
+                ],
+                'IdEmpleado'             => $IdEmpleado,
+                'id_tipo_movimiento'     => 5,
+                'id_tipo_receta'         => 1,
+                'comprobante'            => null,
+                'receta'                 => $prescripcion->receta,
+                'guia_sismed'            => null,
+                'guia_siga'              => null,
+                'id_contenedor'          => $contenedor->id,
+                'cantidad'               => $consumo,
+                'tipo_destino'       => 'INTERNO',
+                //SERVICIO ACTUAL
+                'id_servicio_actual' => 1281,
+                'fecha'              => null,
+                'hora'               => null,
+                'observacion'        => 'CONTROL PRODUCCIÓN N° CUENTA: ' . $prescripcion->id_atencion,
+                'id_tipo_propietario' => $contenedor->id_tipo_propietario,
+                'id_carta_garantia'  => null,
+                //UBICAION ACTUAL
+                'ubicacion_actual'   => null,
+                'n_iden_propietario' => $contenedor->n_iden_propietario,
+                'nom_propietario'    => $contenedor->nom_propietario,
+                'cod_cie10'          => 'U07.1',
+                'des_cie10'          => 'COVID-19, Virus Identificado',
+                'cmp_medico'         => $prescripcion->medico->Colegiatura,
+                'nom_medico'         => $prescripcion->medico->ApellidosNombres,
+                'registra_carta'     => false
+
+            ]);
+            $movController = new MovimientoController();
+            $movController->storeConsumo($requestConsumo);
+        }
+    }
+    private function calcCantidad(Float $cantidad, Carbon $apertura, Carbon $cierre)
+    {
+        $hours = ((int) $apertura->diffInMinutes($cierre)) / 60;
+        return $hours * $cantidad;
     }
 }

@@ -52,6 +52,7 @@
         <v-row>
           <v-col cols="auto" class="py-1 px-1">
             <v-text-field
+              dense
               style="width: 17rem !important"
               v-bind:value="atencion.ApellidosNombres"
               label="Paciente"
@@ -61,10 +62,29 @@
           </v-col>
           <v-col cols="auto" class="py-1">
             <v-text-field
+              dense
               v-bind:value="atencion.Servicio"
               placeholder="Servicio"
               label="Servicio"
             ></v-text-field>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="6" class="py-1 px-1">
+            <v-autocomplete
+              dense
+              solo
+              hide-details
+              single-line
+              class="form-control"
+              label="Seleccione el prescriptor"
+              v-model="editedItem.id_empleado_prescribe"
+              :items="entriesPrescriptores"
+              item-value="IdEmpleado"
+              item-text="ApellidosNombres"
+              clearable
+            >
+            </v-autocomplete>
           </v-col>
         </v-row>
         <modal-atenciones-red
@@ -95,6 +115,7 @@ export default {
     dialogoBusquedaPac: false,
     editedItem: {
       id_paciente: null,
+      id_empleado_prescribe: null,
       id_atencion: null,
       cantidad: null,
       lote: null,
@@ -106,6 +127,7 @@ export default {
       IdAtencion: null,
       Servicio: null,
     },
+    entriesPrescriptores: [],
     errors: [],
   }),
   computed: {
@@ -158,7 +180,23 @@ export default {
       },
     },
   },
+  mounted() {
+    this.getPrescriptores();
+  },
   methods: {
+    getPrescriptores() {
+      axios
+        .post("/api/oxigeno/prescriptores-select")
+        .then(({ data }) => {
+          this.entriesPrescriptores = data.resultados;
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+        });
+    },
     save() {
       let id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado_apertura = id;

@@ -28,6 +28,7 @@ class PrescripcionRequest extends FormRequest
         return [
             'id'                    => ['nullable'],
             'id_empleado_apertura'  => ['required', 'numeric'],
+            'id_empleado_prescribe' => ['required'],
             'id_empleado_cierre'    => ['nullable'],
             'id_atencion'           => ['required', 'numeric','unique:ox_prescripciones,id_atencion'],
             'id_paciente'           => ['required', 'numeric'],

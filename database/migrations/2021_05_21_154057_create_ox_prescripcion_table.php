@@ -16,6 +16,7 @@ class CreateOxPrescripcionTable extends Migration
         Schema::create('ox_prescripciones', function (Blueprint $table) {
             // Datos generales
             $table->bigIncrements('id');
+            $table->unsignedBigInteger('id_empleado_prescribe');
             $table->unsignedBigInteger('id_empleado_apertura');
             $table->unsignedBigInteger('id_empleado_cierre')->nullable();
             $table->unsignedBigInteger('id_paciente');
@@ -26,6 +27,7 @@ class CreateOxPrescripcionTable extends Migration
             $table->time('hora_apertura');
             $table->date('fecha_cierre')->nullable();
             $table->time('hora_cierre')->nullable();
+            $table->string('receta')->nullable();
             $table->string('estado')->default('Abierto');
         });
     }

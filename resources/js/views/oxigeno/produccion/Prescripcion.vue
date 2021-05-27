@@ -189,6 +189,7 @@ export default {
               icon: "success",
               title: data.message,
             });
+            this.loadPrescripciones();
           } else {
             Toast.fire({
               icon: "error",

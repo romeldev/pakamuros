@@ -92,6 +92,26 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -114,6 +134,7 @@ __webpack_require__.r(__webpack_exports__);
       dialogoBusquedaPac: false,
       editedItem: {
         id_paciente: null,
+        id_empleado_prescribe: null,
         id_atencion: null,
         cantidad: null,
         lote: null,
@@ -125,6 +146,7 @@ __webpack_require__.r(__webpack_exports__);
         IdAtencion: null,
         Servicio: null
       },
+      entriesPrescriptores: [],
       errors: []
     };
   },
@@ -178,14 +200,30 @@ __webpack_require__.r(__webpack_exports__);
       }
     }
   },
+  mounted: function mounted() {
+    this.getPrescriptores();
+  },
   methods: {
-    save: function save() {
+    getPrescriptores: function getPrescriptores() {
       var _this = this;
+
+      axios.post("/api/oxigeno/prescriptores-select").then(function (_ref) {
+        var data = _ref.data;
+        _this.entriesPrescriptores = data.resultados;
+      })["catch"](function (error) {
+        Toast.fire({
+          icon: "error",
+          title: error.response.data.message
+        });
+      });
+    },
+    save: function save() {
+      var _this2 = this;
 
       var id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado_apertura = id;
-      axios.post("/api/oxigeno/prescripcion/store", this.editedItem).then(function (_ref) {
-        var data = _ref.data;
+      axios.post("/api/oxigeno/prescripcion/store", this.editedItem).then(function (_ref2) {
+        var data = _ref2.data;
 
         if (data.status == "200") {
           Toast.fire({
@@ -193,9 +231,9 @@ __webpack_require__.r(__webpack_exports__);
             title: data.message
           });
 
-          _this.$emit("update:actions", "SUCCESS");
+          _this2.$emit("update:actions", "SUCCESS");
 
-          _this.dialogState = false;
+          _this2.dialogState = false;
         } else {
           Toast.fire({
             icon: "error",
@@ -210,13 +248,13 @@ __webpack_require__.r(__webpack_exports__);
 
         if (error.response.status == 422) {
           //console.log(errors);
-          _this.errors = error.response.data.errors;
+          _this2.errors = error.response.data.errors;
         } // console.log(error.config);
 
       });
     },
     buscarAtencion: function buscarAtencion() {
-      var _this2 = this;
+      var _this3 = this;
 
       this.loading = true;
       this.items = [];
@@ -225,11 +263,11 @@ __webpack_require__.r(__webpack_exports__);
         parametro: this.editedItem.id_atencion,
         page: 1,
         pagesize: 6
-      }).then(function (_ref2) {
-        var data = _ref2.data;
+      }).then(function (_ref3) {
+        var data = _ref3.data;
 
         if (data.resultado.data.length > 0) {
-          _this2.atencion = data.resultado.data[0];
+          _this3.atencion = data.resultado.data[0];
         }
       })["catch"](function (error) {
         if (error.response) {
@@ -239,7 +277,7 @@ __webpack_require__.r(__webpack_exports__);
           } // console.log(error.config);
 
       })["finally"](function () {
-        _this2.loading = false;
+        _this3.loading = false;
       });
     }
   }
@@ -466,6 +504,7 @@ var render = function() {
                       _c("v-text-field", {
                         staticStyle: { width: "17rem !important" },
                         attrs: {
+                          dense: "",
                           value: _vm.atencion.ApellidosNombres,
                           label: "Paciente",
                           "error-messages": _vm.errors.id_paciente
@@ -481,9 +520,49 @@ var render = function() {
                     [
                       _c("v-text-field", {
                         attrs: {
+                          dense: "",
                           value: _vm.atencion.Servicio,
                           placeholder: "Servicio",
                           label: "Servicio"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 px-1", attrs: { cols: "6" } },
+                    [
+                      _c("v-autocomplete", {
+                        staticClass: "form-control",
+                        attrs: {
+                          dense: "",
+                          solo: "",
+                          "hide-details": "",
+                          "single-line": "",
+                          label: "Seleccione el prescriptor",
+                          items: _vm.entriesPrescriptores,
+                          "item-value": "IdEmpleado",
+                          "item-text": "ApellidosNombres",
+                          clearable: ""
+                        },
+                        model: {
+                          value: _vm.editedItem.id_empleado_prescribe,
+                          callback: function($$v) {
+                            _vm.$set(
+                              _vm.editedItem,
+                              "id_empleado_prescribe",
+                              $$v
+                            )
+                          },
+                          expression: "editedItem.id_empleado_prescribe"
                         }
                       })
                     ],

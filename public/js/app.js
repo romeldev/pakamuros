@@ -20835,6 +20835,8 @@ __webpack_require__.r(__webpack_exports__);
             icon: "success",
             title: data.message
           });
+
+          _this2.loadPrescripciones();
         } else {
           Toast.fire({
             icon: "error",
