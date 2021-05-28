@@ -20721,8 +20721,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     clave: {
@@ -20768,6 +20766,10 @@ __webpack_require__.r(__webpack_exports__);
     }, {
       text: "Lote",
       value: "lote",
+      sortable: false
+    }, {
+      text: "Receta",
+      value: "receta",
       sortable: false
     }, {
       text: "Paciente",
@@ -140509,343 +140511,326 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "div",
-    { staticClass: "container" },
+    "v-card",
     [
       _c(
-        "v-card",
+        "v-card-text",
+        { staticClass: "pb-0" },
         [
-          _c(
-            "v-card-text",
-            { staticClass: "pb-0" },
-            [
-              _c("v-data-table", {
-                staticClass: "elevation-1",
-                attrs: {
-                  headers: _vm.headers,
-                  items: _vm.entriesItems,
-                  loading: _vm.loading,
-                  "loading-text": "Cargando...",
-                  "disable-pagination": "",
-                  "hide-default-footer": true
-                },
-                scopedSlots: _vm._u([
-                  {
-                    key: "top",
-                    fn: function() {
-                      return [
-                        _c(
-                          "v-toolbar",
-                          { attrs: { flat: "" } },
-                          [
-                            _c("v-toolbar-title", [
-                              _vm._v("Producción por red")
-                            ]),
-                            _vm._v(" "),
-                            _c("v-divider", {
-                              staticClass: "mx-4",
-                              attrs: { inset: "", vertical: "" }
-                            }),
-                            _vm._v(" "),
-                            _c("v-spacer"),
-                            _vm._v(" "),
-                            _vm.can(_vm.clave, "Agregar")
-                              ? _c(
-                                  "v-btn",
-                                  {
-                                    staticClass: "float-right text-xs mx-2",
-                                    attrs: {
-                                      depressed: "",
-                                      color: "primary",
-                                      loading: _vm.loading
-                                    },
-                                    on: {
-                                      click: function($event) {
-                                        return _vm.closeLote()
-                                      }
-                                    }
-                                  },
-                                  [
-                                    _c("i", { staticClass: "fa fa-plus" }),
-                                    _vm._v(
-                                      "   Contabilizar Prod.\n            "
-                                    )
-                                  ]
-                                )
-                              : _vm._e(),
-                            _vm._v(" "),
-                            _vm.can(_vm.clave, "Agregar")
-                              ? _c(
-                                  "v-btn",
-                                  {
-                                    staticClass: "float-right text-xs",
-                                    attrs: {
-                                      depressed: "",
-                                      color: "success",
-                                      loading: _vm.loading
-                                    },
-                                    on: {
-                                      click: function($event) {
-                                        return _vm.openProductionForm()
-                                      }
-                                    }
-                                  },
-                                  [
-                                    _c("i", { staticClass: "fa fa-plus" }),
-                                    _vm._v("   Registrar\n            ")
-                                  ]
-                                )
-                              : _vm._e()
-                          ],
-                          1
-                        ),
+          _c("v-data-table", {
+            staticClass: "elevation-1",
+            attrs: {
+              headers: _vm.headers,
+              items: _vm.entriesItems,
+              loading: _vm.loading,
+              "loading-text": "Cargando...",
+              "disable-pagination": "",
+              "hide-default-footer": true
+            },
+            scopedSlots: _vm._u([
+              {
+                key: "top",
+                fn: function() {
+                  return [
+                    _c(
+                      "v-toolbar",
+                      { attrs: { flat: "" } },
+                      [
+                        _c("v-toolbar-title", [_vm._v("Producción por red")]),
                         _vm._v(" "),
-                        _c("prescripcion-form", {
-                          attrs: {
-                            dialog: _vm.show.productionForm,
-                            actions: _vm.actionsPrescForm,
-                            prescripcion: _vm.PrescSelected
-                          },
-                          on: {
-                            "update:dialog": function($event) {
-                              return _vm.$set(
-                                _vm.show,
-                                "productionForm",
-                                $event
-                              )
-                            },
-                            "update:actions": function($event) {
-                              _vm.actionsPrescForm = $event
-                            },
-                            "update:prescripcion": function($event) {
-                              _vm.PrescSelected = $event
-                            }
-                          }
-                        })
-                      ]
-                    },
-                    proxy: true
-                  },
-                  {
-                    key: "item.cantidad",
-                    fn: function(ref) {
-                      var item = ref.item
-                      return [
-                        _c("span", [
-                          _vm._v(_vm._s(item.cantidad + " ") + "m"),
-                          _c("sup", [_vm._v("3")])
-                        ])
-                      ]
-                    }
-                  },
-                  {
-                    key: "item.estado",
-                    fn: function(ref) {
-                      var item = ref.item
-                      return [
-                        _c(
-                          "v-chip",
-                          {
-                            attrs: {
-                              color: item.estado === "Abierto" ? "green" : "",
-                              "x-small": ""
-                            }
-                          },
-                          [_c("b", [_vm._v(_vm._s(item.estado))])]
-                        )
-                      ]
-                    }
-                  },
-                  {
-                    key: "item.fecha_apertura",
-                    fn: function(ref) {
-                      var item = ref.item
-                      return [
-                        _c("span", [
-                          _vm._v(
-                            _vm._s(
-                              item.fecha_apertura + " " + item.hora_apertura
-                            )
-                          )
-                        ])
-                      ]
-                    }
-                  },
-                  {
-                    key: "item.fecha_cierre",
-                    fn: function(ref) {
-                      var item = ref.item
-                      return [
-                        _c("span", [
-                          _vm._v(
-                            _vm._s(
-                              (item.fecha_cierre ? item.fecha_cierre : "") +
-                                " " +
-                                (item.hora_cierre ? item.hora_cierre : "")
-                            )
-                          )
-                        ])
-                      ]
-                    }
-                  },
-                  {
-                    key: "item.actions",
-                    fn: function(ref) {
-                      var item = ref.item
-                      return [
-                        _c(
-                          "v-menu",
-                          {
-                            attrs: { bottom: "", "offset-y": "" },
-                            scopedSlots: _vm._u(
-                              [
-                                {
-                                  key: "activator",
-                                  fn: function(ref) {
-                                    var on = ref.on
-                                    var attrs = ref.attrs
-                                    return [
-                                      _c(
-                                        "v-btn",
-                                        _vm._g(
-                                          _vm._b(
-                                            {
-                                              staticClass: "ma-2",
-                                              attrs: { color: "primary" }
-                                            },
-                                            "v-btn",
-                                            attrs,
-                                            false
-                                          ),
-                                          on
-                                        ),
-                                        [
-                                          _vm._v(
-                                            "\n                Acciones\n                "
-                                          ),
-                                          _c(
-                                            "v-icon",
-                                            { attrs: { right: "", dark: "" } },
-                                            [
-                                              _vm._v(
-                                                "\n                  mdi-arrow-down-drop-circle-outline\n                "
-                                              )
-                                            ]
-                                          )
-                                        ],
-                                        1
-                                      )
-                                    ]
+                        _c("v-divider", {
+                          staticClass: "mx-4",
+                          attrs: { inset: "", vertical: "" }
+                        }),
+                        _vm._v(" "),
+                        _c("v-spacer"),
+                        _vm._v(" "),
+                        _vm.can(_vm.clave, "Agregar")
+                          ? _c(
+                              "v-btn",
+                              {
+                                staticClass: "float-right text-xs mx-2",
+                                attrs: {
+                                  depressed: "",
+                                  color: "primary",
+                                  loading: _vm.loading
+                                },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.closeLote()
                                   }
                                 }
-                              ],
-                              null,
-                              true
-                            )
-                          },
-                          [
-                            _vm._v(" "),
-                            _c(
-                              "v-list",
-                              { attrs: { dense: "" } },
+                              },
                               [
-                                _vm.can(_vm.clave, "Modificar")
-                                  ? _c(
-                                      "v-list-item",
-                                      {
-                                        on: {
-                                          click: function($event) {
-                                            return _vm.updateConsumo(item)
-                                          }
-                                        }
-                                      },
+                                _c("i", { staticClass: "fa fa-plus" }),
+                                _vm._v("   Contabilizar Prod.\n          ")
+                              ]
+                            )
+                          : _vm._e(),
+                        _vm._v(" "),
+                        _vm.can(_vm.clave, "Agregar")
+                          ? _c(
+                              "v-btn",
+                              {
+                                staticClass: "float-right text-xs",
+                                attrs: {
+                                  depressed: "",
+                                  color: "success",
+                                  loading: _vm.loading
+                                },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.openProductionForm()
+                                  }
+                                }
+                              },
+                              [
+                                _c("i", { staticClass: "fa fa-plus" }),
+                                _vm._v("   Registrar\n          ")
+                              ]
+                            )
+                          : _vm._e()
+                      ],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c("prescripcion-form", {
+                      attrs: {
+                        dialog: _vm.show.productionForm,
+                        actions: _vm.actionsPrescForm,
+                        prescripcion: _vm.PrescSelected
+                      },
+                      on: {
+                        "update:dialog": function($event) {
+                          return _vm.$set(_vm.show, "productionForm", $event)
+                        },
+                        "update:actions": function($event) {
+                          _vm.actionsPrescForm = $event
+                        },
+                        "update:prescripcion": function($event) {
+                          _vm.PrescSelected = $event
+                        }
+                      }
+                    })
+                  ]
+                },
+                proxy: true
+              },
+              {
+                key: "item.cantidad",
+                fn: function(ref) {
+                  var item = ref.item
+                  return [
+                    _c("span", [
+                      _vm._v(_vm._s(item.cantidad + " ") + "m"),
+                      _c("sup", [_vm._v("3")])
+                    ])
+                  ]
+                }
+              },
+              {
+                key: "item.estado",
+                fn: function(ref) {
+                  var item = ref.item
+                  return [
+                    _c(
+                      "v-chip",
+                      {
+                        attrs: {
+                          color: item.estado === "Abierto" ? "green" : "",
+                          "x-small": ""
+                        }
+                      },
+                      [_c("b", [_vm._v(_vm._s(item.estado))])]
+                    )
+                  ]
+                }
+              },
+              {
+                key: "item.fecha_apertura",
+                fn: function(ref) {
+                  var item = ref.item
+                  return [
+                    _c("span", [
+                      _vm._v(
+                        _vm._s(item.fecha_apertura + " " + item.hora_apertura)
+                      )
+                    ])
+                  ]
+                }
+              },
+              {
+                key: "item.fecha_cierre",
+                fn: function(ref) {
+                  var item = ref.item
+                  return [
+                    _c("span", [
+                      _vm._v(
+                        _vm._s(
+                          (item.fecha_cierre ? item.fecha_cierre : "") +
+                            " " +
+                            (item.hora_cierre ? item.hora_cierre : "")
+                        )
+                      )
+                    ])
+                  ]
+                }
+              },
+              {
+                key: "item.actions",
+                fn: function(ref) {
+                  var item = ref.item
+                  return [
+                    _c(
+                      "v-menu",
+                      {
+                        attrs: { bottom: "", "offset-y": "" },
+                        scopedSlots: _vm._u(
+                          [
+                            {
+                              key: "activator",
+                              fn: function(ref) {
+                                var on = ref.on
+                                var attrs = ref.attrs
+                                return [
+                                  _c(
+                                    "v-btn",
+                                    _vm._g(
+                                      _vm._b(
+                                        {
+                                          staticClass: "ma-2",
+                                          attrs: { color: "primary" }
+                                        },
+                                        "v-btn",
+                                        attrs,
+                                        false
+                                      ),
+                                      on
+                                    ),
+                                    [
+                                      _vm._v(
+                                        "\n              Acciones\n              "
+                                      ),
+                                      _c(
+                                        "v-icon",
+                                        { attrs: { right: "", dark: "" } },
+                                        [
+                                          _vm._v(
+                                            "\n                mdi-arrow-down-drop-circle-outline\n              "
+                                          )
+                                        ]
+                                      )
+                                    ],
+                                    1
+                                  )
+                                ]
+                              }
+                            }
+                          ],
+                          null,
+                          true
+                        )
+                      },
+                      [
+                        _vm._v(" "),
+                        _c(
+                          "v-list",
+                          { attrs: { dense: "" } },
+                          [
+                            _vm.can(_vm.clave, "Modificar")
+                              ? _c(
+                                  "v-list-item",
+                                  {
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.updateConsumo(item)
+                                      }
+                                    }
+                                  },
+                                  [
+                                    _c(
+                                      "v-list-item-title",
+                                      { staticClass: "blue--text" },
                                       [
                                         _c(
-                                          "v-list-item-title",
-                                          { staticClass: "blue--text" },
-                                          [
-                                            _c(
-                                              "v-icon",
-                                              {
-                                                attrs: {
-                                                  color: "blue",
-                                                  left: "",
-                                                  dark: ""
-                                                }
-                                              },
-                                              [_vm._v(" mdi-pencil-outline ")]
-                                            ),
-                                            _vm._v(
-                                              "\n                  Actualizar consumo"
-                                            )
-                                          ],
-                                          1
+                                          "v-icon",
+                                          {
+                                            attrs: {
+                                              color: "blue",
+                                              left: "",
+                                              dark: ""
+                                            }
+                                          },
+                                          [_vm._v(" mdi-pencil-outline ")]
+                                        ),
+                                        _vm._v(
+                                          "\n                Actualizar consumo"
                                         )
                                       ],
                                       1
                                     )
-                                  : _vm._e()
-                              ],
-                              1
-                            )
+                                  ],
+                                  1
+                                )
+                              : _vm._e()
                           ],
                           1
                         )
-                      ]
+                      ],
+                      1
+                    )
+                  ]
+                }
+              }
+            ])
+          }),
+          _vm._v(" "),
+          _c(
+            "v-row",
+            [
+              _c(
+                "v-col",
+                { attrs: { cols: "4", sm: "3" } },
+                [
+                  _c("v-select", {
+                    attrs: {
+                      items: _vm.pageSizes,
+                      label: "Elementos por página"
+                    },
+                    on: { change: _vm.handlePageSizeChange },
+                    model: {
+                      value: _vm.pageSize,
+                      callback: function($$v) {
+                        _vm.pageSize = $$v
+                      },
+                      expression: "pageSize"
                     }
-                  }
-                ])
-              }),
+                  })
+                ],
+                1
+              ),
               _vm._v(" "),
               _c(
-                "v-row",
+                "v-col",
+                { attrs: { cols: "12", sm: "9" } },
                 [
-                  _c(
-                    "v-col",
-                    { attrs: { cols: "4", sm: "3" } },
-                    [
-                      _c("v-select", {
-                        attrs: {
-                          items: _vm.pageSizes,
-                          label: "Elementos por página"
-                        },
-                        on: { change: _vm.handlePageSizeChange },
-                        model: {
-                          value: _vm.pageSize,
-                          callback: function($$v) {
-                            _vm.pageSize = $$v
-                          },
-                          expression: "pageSize"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-col",
-                    { attrs: { cols: "12", sm: "9" } },
-                    [
-                      _c("v-pagination", {
-                        staticClass: "align-content-end",
-                        attrs: {
-                          length: _vm.totalPages,
-                          "total-visible": "7",
-                          "next-icon": "mdi-menu-right",
-                          "prev-icon": "mdi-menu-left"
-                        },
-                        on: { input: _vm.handlePageChange },
-                        model: {
-                          value: _vm.page,
-                          callback: function($$v) {
-                            _vm.page = $$v
-                          },
-                          expression: "page"
-                        }
-                      })
-                    ],
-                    1
-                  )
+                  _c("v-pagination", {
+                    staticClass: "align-content-end",
+                    attrs: {
+                      length: _vm.totalPages,
+                      "total-visible": "7",
+                      "next-icon": "mdi-menu-right",
+                      "prev-icon": "mdi-menu-left"
+                    },
+                    on: { input: _vm.handlePageChange },
+                    model: {
+                      value: _vm.page,
+                      callback: function($$v) {
+                        _vm.page = $$v
+                      },
+                      expression: "page"
+                    }
+                  })
                 ],
                 1
               )
