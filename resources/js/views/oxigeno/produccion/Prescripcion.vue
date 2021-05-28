@@ -40,10 +40,16 @@
             <prescripcion-form
               :dialog.sync="show.productionForm"
               :actions.sync="actionsPrescForm"
+              :prescripcion.sync="PrescSelected"
             ></prescripcion-form>
           </template>
           <template v-slot:item.cantidad="{ item }">
             <span>{{ `${item.cantidad} ` }}m<sup>3</sup></span>
+          </template>
+          <template v-slot:item.estado="{ item }">
+            <v-chip :color="item.estado === 'Abierto' ? 'green' : ''" x-small>
+              <b>{{ item.estado }}</b></v-chip
+            >
           </template>
           <template v-slot:item.fecha_apertura="{ item }">
             <span>{{ `${item.fecha_apertura} ${item.hora_apertura}` }}</span>
@@ -68,7 +74,7 @@
               <v-list dense>
                 <v-list-item
                   v-if="can(clave, 'Modificar')"
-                  @click="editarExamenes(item)"
+                  @click="updateConsumo(item)"
                 >
                   <v-list-item-title class="blue--text">
                     <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
@@ -124,6 +130,7 @@ export default {
       productionForm: false,
     },
     actionsPrescForm: "NONE",
+    PrescSelected: null,
   }),
   watch: {
     actionsPrescForm(val) {
@@ -153,12 +160,12 @@ export default {
     },
     handlePageChange(value) {
       this.page = value;
-      this.buscarContenedor();
+      this.loadPrescripciones();
     },
     handlePageSizeChange(size) {
       this.pageSize = size;
       this.page = 1;
-      this.buscarContenedor();
+      this.loadPrescripciones();
     },
     loadPrescripciones() {
       this.loading = true;
@@ -200,6 +207,10 @@ export default {
         .finally(() => {
           this.loading = false;
         });
+    },
+    updateConsumo(item) {
+      this.PrescSelected = item;
+      this.openProductionForm("UPDATE");
     },
     openProductionForm(Action = "CREATE") {
       this.show.productionForm = true;

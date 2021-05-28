@@ -17,6 +17,7 @@
               append-outer-icon="mdi-magnify"
               @click:append-outer="dialogoBusquedaPac = true"
               :error-messages="errors.id_atencion"
+              :disabled="actions === 'UPDATE'"
             >
             </v-text-field>
           </v-col>
@@ -25,7 +26,7 @@
               type="date"
               v-model="editedItem.fecha_apertura"
               placeholder="día/mes/año"
-              label="Fecha apertura"
+              :label="dateLabel"
             >
             </v-text-field>
           </v-col>
@@ -34,7 +35,7 @@
               style="width: 6rem !important"
               v-model="editedItem.hora_apertura"
               type="time"
-              label="Hora apertura"
+              :label="timeLabel"
               :error-messages="errors.hora_apertura"
             ></v-text-field>
           </v-col>
@@ -57,6 +58,7 @@
               v-bind:value="atencion.ApellidosNombres"
               label="Paciente"
               :error-messages="errors.id_paciente"
+              :disabled="actions === 'UPDATE'"
             >
             </v-text-field>
           </v-col>
@@ -66,6 +68,7 @@
               v-bind:value="atencion.Servicio"
               placeholder="Servicio"
               label="Servicio"
+              :disabled="actions === 'UPDATE'"
             ></v-text-field>
           </v-col>
         </v-row>
@@ -74,17 +77,28 @@
             <v-autocomplete
               dense
               solo
-              hide-details
-              single-line
               class="form-control"
               label="Seleccione el prescriptor"
               v-model="editedItem.id_empleado_prescribe"
               :items="entriesPrescriptores"
+              :error-messages="errors.id_empleado_prescribe"
               item-value="IdEmpleado"
               item-text="ApellidosNombres"
               clearable
+              :disabled="actions === 'UPDATE'"
             >
             </v-autocomplete>
+          </v-col>
+          <v-col cols="6" class="py-1 px-1">
+            <v-text-field
+              dense
+              solo
+              label="N° Receta"
+              style="width: 15rem !important"
+              v-model="editedItem.receta"
+              :error-messages="errors.receta"
+            >
+            </v-text-field>
           </v-col>
         </v-row>
         <modal-atenciones-red
@@ -105,7 +119,8 @@
 export default {
   props: {
     dialog: { type: Boolean, default: false },
-    actions: { type: String, default: "NONE" },
+    actions: { type: String, default: "CREATE" },
+    prescripcion: { type: Object },
   },
   components: {
     ModalAtencionesRed: () => import("./ModalAtencionesRed"),
@@ -121,6 +136,7 @@ export default {
       lote: null,
       fecha_apertura: "",
       hora_apertura: "",
+      receta: null,
     },
     atencion: {
       ApellidosNombres: null,
@@ -136,13 +152,24 @@ export default {
         ? "Formulario Nueva Prescripción"
         : "Formulario Actualizar Prescripción";
     },
+    dateLabel() {
+      return this.actions === "UPDATE"
+        ? "Fecha actualización"
+        : "Fecha apertura";
+    },
+    timeLabel() {
+      return this.actions === "UPDATE" ? "Hora actualización" : "Hora apertura";
+    },
     dialogState: {
       get() {
         if (this.dialog) {
-          this.$emit("update:actions", "NONE");
-          let date = Moment(new Date()).format("YYYY-MM-DD HH:mm");
-          this.editedItem.fecha_apertura = date.substr(0, 10);
-          this.editedItem.hora_apertura = date.substr(11, 17);
+          if (this.actions === "UPDATE") {
+            this.editedItem = this.prescripcion;
+            this.editedItem.receta = null;
+            this.editedItem.cantidad = null;
+            this.buscarAtencion();
+          }
+          this.initState();
         }
         return this.dialog;
       },
@@ -184,6 +211,11 @@ export default {
     this.getPrescriptores();
   },
   methods: {
+    initState() {
+      let date = Moment(new Date()).format("YYYY-MM-DD HH:mm");
+      this.editedItem.fecha_apertura = date.substr(0, 10);
+      this.editedItem.hora_apertura = date.substr(11, 17);
+    },
     getPrescriptores() {
       axios
         .post("/api/oxigeno/prescriptores-select")

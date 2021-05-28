@@ -17,12 +17,14 @@ class PrescripcionController extends Controller
     public function index(Request $request)
     {
         $pageSize = $request->pagesize ?? self::nElementosPagina;
-        $condicional = "";
         // $data = DB::table('ox_prescripciones AS pre')
         $data = Prescripcion::select(
+            'ox_prescripciones.id',
             'ox_prescripciones.id_atencion',
+            'ox_prescripciones.id_empleado_prescribe',
             'ox_prescripciones.lote',
             'ox_prescripciones.cantidad',
+            'ox_prescripciones.receta',
             'ox_prescripciones.fecha_apertura',
             'ox_prescripciones.hora_apertura',
             'ox_prescripciones.fecha_cierre',
@@ -47,7 +49,7 @@ class PrescripcionController extends Controller
     }
     public function Registrar(Request $request)
     {
-        $this->validate($request, PrescripcionRequest::rules(), PrescripcionRequest::message());
+        $this->validate($request, PrescripcionRequest::rulesStore(), [], PrescripcionRequest::attributesPrescripcion());
         DB::beginTransaction();
         $maxId =  Prescripcion::max('id');
         $request->request->remove('id_empleado_cierre');
@@ -71,6 +73,32 @@ class PrescripcionController extends Controller
         return ['status' => 200, 'message' => 'Creado con exito'];
     }
 
+    public function actualizar(Request $request)
+    {
+        $this->validate($request, PrescripcionRequest::rules(), PrescripcionRequest::message());
+        DB::beginTransaction();
+        $maxId =  Prescripcion::max('id');
+        $request->request->remove('id_empleado_cierre');
+        $request->request->remove('fecha_cierre');
+        $request->request->remove('hora_cierre');
+        $request->request->remove('lote');
+        try {
+            $request->merge([
+                'id' => (int) $maxId + 1,
+                'receta' => (int) $maxId + 1,
+            ]);
+            //Habilito la inserción de primary key
+            DB::unprepared('SET IDENTITY_INSERT ox_prescripciones ON');
+            Prescripcion::create($request->all());
+            DB::unprepared('SET IDENTITY_INSERT ox_prescripciones OFF');
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollback();
+            return ['status' => 500, 'message' => $th->getMessage()];
+        }
+        return ['status' => 200, 'message' => 'Actualizado con exito'];
+    }
+
     public function cerrarLote(Request $request)
     {
         DB::beginTransaction();
@@ -78,7 +106,7 @@ class PrescripcionController extends Controller
             Prescripcion::max('lote');
             $dt = Carbon::now();
             $date = $dt->format('Y-m-d');
-            $time = $dt->format('H:i');
+            $time = $dt->format('H:i:s');
             $id_emp = $request->id_empleado;
             $nroLotePro = (int) Produccion::max('lote');
             $nroLotePres = (int) Prescripcion::max('lote');
@@ -136,7 +164,7 @@ class PrescripcionController extends Controller
         $maxId =  Prescripcion::max('id');
         $dt = Carbon::now();
         $date = $dt->format('Y-m-d');
-        $time = $dt->format('H:i');
+        $time = $dt->format('H:i:s');
         DB::unprepared('SET IDENTITY_INSERT ox_prescripciones ON');
         $new_presc = $prescripcion->replicate()->fill([
             'id'              => (int) $maxId + 1,

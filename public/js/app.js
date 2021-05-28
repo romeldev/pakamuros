@@ -18384,12 +18384,12 @@ __webpack_require__.r(__webpack_exports__);
     },
     handlePageChange: function handlePageChange(value) {
       this.page = value;
-      this.buscarContenedor();
+      this.buscarMovimiento();
     },
     handlePageSizeChange: function handlePageSizeChange(size) {
       this.pageSize = size;
       this.page = 1;
-      this.buscarContenedor();
+      this.buscarMovimiento();
     },
     swalMessage: function swalMessage(message) {
       var title = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "Advertencia!";
@@ -18470,7 +18470,6 @@ __webpack_require__.r(__webpack_exports__);
         movimiento: 'S'
       }).then(function (_ref) {
         var data = _ref.data;
-        console.log(data);
 
         if (data.message === "OK") {
           _this.items = data.respuesta.data;
@@ -20718,6 +20717,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     clave: {
@@ -20743,7 +20748,8 @@ __webpack_require__.r(__webpack_exports__);
       show: {
         productionForm: false
       },
-      actionsPrescForm: "NONE"
+      actionsPrescForm: "NONE",
+      PrescSelected: null
     };
   },
   watch: {
@@ -20797,12 +20803,12 @@ __webpack_require__.r(__webpack_exports__);
     },
     handlePageChange: function handlePageChange(value) {
       this.page = value;
-      this.buscarContenedor();
+      this.loadPrescripciones();
     },
     handlePageSizeChange: function handlePageSizeChange(size) {
       this.pageSize = size;
       this.page = 1;
-      this.buscarContenedor();
+      this.loadPrescripciones();
     },
     loadPrescripciones: function loadPrescripciones() {
       var _this = this;
@@ -20846,6 +20852,10 @@ __webpack_require__.r(__webpack_exports__);
       })["finally"](function () {
         _this2.loading = false;
       });
+    },
+    updateConsumo: function updateConsumo(item) {
+      this.PrescSelected = item;
+      this.openProductionForm("UPDATE");
     },
     openProductionForm: function openProductionForm() {
       var Action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "CREATE";
@@ -140593,7 +140603,8 @@ var render = function() {
                         _c("prescripcion-form", {
                           attrs: {
                             dialog: _vm.show.productionForm,
-                            actions: _vm.actionsPrescForm
+                            actions: _vm.actionsPrescForm,
+                            prescripcion: _vm.PrescSelected
                           },
                           on: {
                             "update:dialog": function($event) {
@@ -140605,6 +140616,9 @@ var render = function() {
                             },
                             "update:actions": function($event) {
                               _vm.actionsPrescForm = $event
+                            },
+                            "update:prescripcion": function($event) {
+                              _vm.PrescSelected = $event
                             }
                           }
                         })
@@ -140621,6 +140635,24 @@ var render = function() {
                           _vm._v(_vm._s(item.cantidad + " ") + "m"),
                           _c("sup", [_vm._v("3")])
                         ])
+                      ]
+                    }
+                  },
+                  {
+                    key: "item.estado",
+                    fn: function(ref) {
+                      var item = ref.item
+                      return [
+                        _c(
+                          "v-chip",
+                          {
+                            attrs: {
+                              color: item.estado === "Abierto" ? "green" : "",
+                              "x-small": ""
+                            }
+                          },
+                          [_c("b", [_vm._v(_vm._s(item.estado))])]
+                        )
                       ]
                     }
                   },
@@ -140723,7 +140755,7 @@ var render = function() {
                                       {
                                         on: {
                                           click: function($event) {
-                                            return _vm.editarExamenes(item)
+                                            return _vm.updateConsumo(item)
                                           }
                                         }
                                       },

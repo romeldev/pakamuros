@@ -832,12 +832,12 @@ export default {
         },
         handlePageChange(value) {
             this.page = value;
-            this.buscarContenedor();
+            this.buscarMovimiento();
         },
         handlePageSizeChange(size) {
             this.pageSize = size;
             this.page = 1;
-            this.buscarContenedor();
+            this.buscarMovimiento();
         },
         swalMessage(message, title = "Advertencia!", icon = "warning") {
             Swal.fire({
@@ -896,7 +896,6 @@ export default {
                     movimiento: 'S'
                 })
                 .then(({data}) => {
-                    console.log(data);
                     if (data.message === "OK") {
                         this.items = data.respuesta.data;
                         this.totalPages = data.respuesta.last_page;

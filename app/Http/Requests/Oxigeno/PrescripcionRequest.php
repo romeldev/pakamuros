@@ -23,14 +23,15 @@ class PrescripcionRequest extends FormRequest
      *
      * @return array
      */
-    public static function rules()
+    public static function rulesStore()
     {
         return [
             'id'                    => ['nullable'],
             'id_empleado_apertura'  => ['required', 'numeric'],
             'id_empleado_prescribe' => ['required'],
             'id_empleado_cierre'    => ['nullable'],
-            'id_atencion'           => ['required', 'numeric','unique:ox_prescripciones,id_atencion'],
+            'receta'                => ['required'],
+            'id_atencion'           => ['required', 'numeric', 'unique:ox_prescripciones,id_atencion'],
             'id_paciente'           => ['required', 'numeric'],
             'lote'                  => ['nullable'],
             'cantidad'              => ['required', 'numeric'],
@@ -50,12 +51,34 @@ class PrescripcionRequest extends FormRequest
     public static function message()
     {
         return [
-            'id_atencion.required' => "N° de cuenta requerido",
-            'id_atencion.unique' => "N° de cuenta ya registrado",
-            'id_paciente.required' => "Debe seleccionar una atención",
-            'cantidad.required' => "Debe ingresar el oxigeno en L/h",
+            'id_atencion.required'           => "N° de cuenta requerido",
+            'id_empleado_prescribe.required' => "El campo prescriptor es obligatorio",
+            'id_atencion.unique'             => "N° de cuenta ya registrado",
+            'id_paciente.required'           => "Debe seleccionar una atención",
+            'cantidad.required'              => "Debe ingresar el oxigeno en L/h",
         ];
     }
+
+    public static function attributesPrescripcion()
+    {
+        return [
+            'id'                    => 'id',
+            'id_empleado_apertura'  => 'personal registra',
+            'id_empleado_prescribe' => 'prescriptor',
+            'id_empleado_cierre'    => 'personal cierra',
+            'receta'                => 'N° receta',
+            'id_atencion'           => 'N° cuenta',
+            'id_paciente'           => 'paciente',
+            'lote'                  => 'lote',
+            'cantidad'              => 'oxigeno en m3/h',
+            'fecha_apertura'        => 'fecha',
+            'hora_apertura'         => 'hora',
+            'fecha_cierre'          => 'fecha',
+            'hora_cierre'           => 'hora',
+            'estado'                => 'estado',
+        ];
+    }
+
     /**
      * Handle a failed validation attempt.
      *

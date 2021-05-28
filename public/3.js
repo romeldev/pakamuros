@@ -112,6 +112,20 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -120,7 +134,10 @@ __webpack_require__.r(__webpack_exports__);
     },
     actions: {
       type: String,
-      "default": "NONE"
+      "default": "CREATE"
+    },
+    prescripcion: {
+      type: Object
     }
   },
   components: {
@@ -139,7 +156,8 @@ __webpack_require__.r(__webpack_exports__);
         cantidad: null,
         lote: null,
         fecha_apertura: "",
-        hora_apertura: ""
+        hora_apertura: "",
+        receta: null
       },
       atencion: {
         ApellidosNombres: null,
@@ -154,13 +172,23 @@ __webpack_require__.r(__webpack_exports__);
     formTitle: function formTitle() {
       return this.actions === "CREATE" ? "Formulario Nueva Prescripción" : "Formulario Actualizar Prescripción";
     },
+    dateLabel: function dateLabel() {
+      return this.actions === "UPDATE" ? "Fecha actualización" : "Fecha apertura";
+    },
+    timeLabel: function timeLabel() {
+      return this.actions === "UPDATE" ? "Hora actualización" : "Hora apertura";
+    },
     dialogState: {
       get: function get() {
         if (this.dialog) {
-          this.$emit("update:actions", "NONE");
-          var date = Moment(new Date()).format("YYYY-MM-DD HH:mm");
-          this.editedItem.fecha_apertura = date.substr(0, 10);
-          this.editedItem.hora_apertura = date.substr(11, 17);
+          if (this.actions === "UPDATE") {
+            this.editedItem = this.prescripcion;
+            this.editedItem.receta = null;
+            this.editedItem.cantidad = null;
+            this.buscarAtencion();
+          }
+
+          this.initState();
         }
 
         return this.dialog;
@@ -204,6 +232,11 @@ __webpack_require__.r(__webpack_exports__);
     this.getPrescriptores();
   },
   methods: {
+    initState: function initState() {
+      var date = Moment(new Date()).format("YYYY-MM-DD HH:mm");
+      this.editedItem.fecha_apertura = date.substr(0, 10);
+      this.editedItem.hora_apertura = date.substr(11, 17);
+    },
     getPrescriptores: function getPrescriptores() {
       var _this = this;
 
@@ -388,7 +421,8 @@ var render = function() {
                           min: "0",
                           label: "N° Cuenta",
                           "append-outer-icon": "mdi-magnify",
-                          "error-messages": _vm.errors.id_atencion
+                          "error-messages": _vm.errors.id_atencion,
+                          disabled: _vm.actions === "UPDATE"
                         },
                         on: {
                           keyup: function($event) {
@@ -430,7 +464,7 @@ var render = function() {
                         attrs: {
                           type: "date",
                           placeholder: "día/mes/año",
-                          label: "Fecha apertura"
+                          label: _vm.dateLabel
                         },
                         model: {
                           value: _vm.editedItem.fecha_apertura,
@@ -452,7 +486,7 @@ var render = function() {
                         staticStyle: { width: "6rem !important" },
                         attrs: {
                           type: "time",
-                          label: "Hora apertura",
+                          label: _vm.timeLabel,
                           "error-messages": _vm.errors.hora_apertura
                         },
                         model: {
@@ -507,7 +541,8 @@ var render = function() {
                           dense: "",
                           value: _vm.atencion.ApellidosNombres,
                           label: "Paciente",
-                          "error-messages": _vm.errors.id_paciente
+                          "error-messages": _vm.errors.id_paciente,
+                          disabled: _vm.actions === "UPDATE"
                         }
                       })
                     ],
@@ -523,7 +558,8 @@ var render = function() {
                           dense: "",
                           value: _vm.atencion.Servicio,
                           placeholder: "Servicio",
-                          label: "Servicio"
+                          label: "Servicio",
+                          disabled: _vm.actions === "UPDATE"
                         }
                       })
                     ],
@@ -545,13 +581,13 @@ var render = function() {
                         attrs: {
                           dense: "",
                           solo: "",
-                          "hide-details": "",
-                          "single-line": "",
                           label: "Seleccione el prescriptor",
                           items: _vm.entriesPrescriptores,
+                          "error-messages": _vm.errors.id_empleado_prescribe,
                           "item-value": "IdEmpleado",
                           "item-text": "ApellidosNombres",
-                          clearable: ""
+                          clearable: "",
+                          disabled: _vm.actions === "UPDATE"
                         },
                         model: {
                           value: _vm.editedItem.id_empleado_prescribe,
@@ -563,6 +599,30 @@ var render = function() {
                             )
                           },
                           expression: "editedItem.id_empleado_prescribe"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 px-1", attrs: { cols: "6" } },
+                    [
+                      _c("v-text-field", {
+                        staticStyle: { width: "15rem !important" },
+                        attrs: {
+                          dense: "",
+                          solo: "",
+                          label: "N° Receta",
+                          "error-messages": _vm.errors.receta
+                        },
+                        model: {
+                          value: _vm.editedItem.receta,
+                          callback: function($$v) {
+                            _vm.$set(_vm.editedItem, "receta", $$v)
+                          },
+                          expression: "editedItem.receta"
                         }
                       })
                     ],
