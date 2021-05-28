@@ -88,6 +88,7 @@ class OrdenLaboratorio extends Model
         'Estado',
         'EsPrograma',
         'NumeroImpresion',
+        'id_atencion',
     ];
 
     /**
