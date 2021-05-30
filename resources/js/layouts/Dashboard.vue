@@ -231,6 +231,22 @@ export default {
             },
           ],
         },
+
+      {
+          icon: "mdi-file-pdf",
+          clave: "FARMACIA",
+          title: "Farmacia",
+          color: "",
+          items: [
+              {
+                  icon: "mdi-file-pdf",
+                  title: "ICI Diario",
+                  to: { name: "farmacia.reporte.ici_diario" },
+                  clave: "ID_FormatoICI",
+                  color: "",
+              },
+          ],
+      },
       ],
     };
   },
