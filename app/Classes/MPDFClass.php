@@ -216,4 +216,18 @@ class MPDFClass
     {
         return $this->mpdf->Output($filename, 'I');
     }
+
+    /**
+     * Load a Header View and convert to Header HTML
+     *
+     * @param string $view
+     * @param array $data
+     * @param array $mergeData
+     * @return Pdf
+     */
+    public function loadFooterView($view, $data = [], $mergeData = [])
+    {
+        return $this->mpdf->SetHTMLFooter(View::make($view, $data, $mergeData)->render());
+    }
+
 }
