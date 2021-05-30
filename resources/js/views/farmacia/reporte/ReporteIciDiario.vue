@@ -2,7 +2,30 @@
     <div class="container">
         <div class="row">
             <div class="col-12">
-                <h3>Reporte ICI Diario</h3>
+                <v-row>
+                    <v-col cols="12" class="pb-0">
+                        <h4>Reporte: ICI DIARIO</h4>
+                        <hr class="mb-1 pb-1">
+                        <div class="alert alert-info pb-0">
+                            <ul>
+                                <li>
+                                    El reporte se genera de manera automática a la 12:00 AM (00:00 hrs) con información del día anterior.
+                                </li>
+                                <li>
+                                    ICI Diario opera de la misma forma que un ICI mensual. Eso quiere decir que en cuanto anulaciones, solamente podrá realizarse el mismo día de registro de la receta. Si se tuviera que realizar una anulación días posteriores, deberá usarse la opción devolución por paciente o ajuste de inventario respectivamente.
+                                </li>
+                                <li>
+                                    Si hay anulaciones fuera de la fecha, el sistema corregirá y ajustará el saldo inicial con el saldo anterior y tomará las anulaciones como ingresos, marcando el registro como corregido (solo a nivel del reporte ICI Diario).
+                                </li>
+                                <li>
+                                    Información ICI Diario generada desde 24/05/2021.
+                                </li>
+                            </ul>
+
+                        </div>
+
+                    </v-col>
+                </v-row>
                 <hr />
                 <form @submit.prevent="generarReporte">
                     <v-row>
@@ -25,8 +48,9 @@
                             </div>
                         </v-col>
                     </v-row>
+
                     <button type="submit" class="btn btn-block btn-primary text-white">
-                        Generar reporte
+                        <span class="mdi mdi-file-excel"></span> Generar reporte
                     </button>
                 </form>
             </div>
@@ -46,6 +70,9 @@ export default {
         errors: null,
     }),
     watch: {},
+    computed:
+    {
+    },
     mounted() {},
     methods: {
         generarReporte() {
