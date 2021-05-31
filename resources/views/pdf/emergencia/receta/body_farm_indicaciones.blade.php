@@ -50,7 +50,7 @@
     @foreach($detalles as $detalle)
         <tr>
             <td class="font-size-10">
-                {{ $detalle->Nombre }}<br>
+                {{ $detalle->Codigo }} {{ $detalle->Nombre }}<br>
                 <strong>Frecuencia: </strong> {{ $detalle->Frecuencia }}
             </td>
             <td class="text-right font-size-10">{{ $detalle->ViaAdministracion ?? '-' }}</td>

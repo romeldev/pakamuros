@@ -83,7 +83,7 @@
     <tbody>
     @foreach($detalles as $detalle)
         <tr>
-            <td class="font-size-10">{{ $detalle->Nombre }}</td>
+            <td class="font-size-10">{{ $detalle->Codigo }} {{ $detalle->Nombre }}</td>
             <td class="text-right font-size-10">{{ $detalle->CantidadPedida }}</td>
         </tr>
     @endforeach
