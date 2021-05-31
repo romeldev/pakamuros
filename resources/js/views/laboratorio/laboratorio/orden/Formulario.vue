@@ -536,7 +536,7 @@ export default {
       Cama: null,
       Estado: "Ingresado",
       EsPrograma: null,
-      id_atencion: null
+      id_atencion: null,
     },
     ordenLaboratorioOriginal: {
       IdOrdenLaboratorio: "",
@@ -779,6 +779,12 @@ export default {
       }
     },
     save() {
+      if (
+        !this.ordenLaboratorio.EsExterno &&
+        this.ordenLaboratorio.id_atencion === null
+      ) {
+        return this.swalMessage("Debe buscar y seleccionar la atención correspondiente");
+      }
       this.loading.guardar = true;
       //examenes
       let examenes = this.$store.getters.GET_EXAMENES_ORDEN;

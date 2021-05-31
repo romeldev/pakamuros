@@ -33,6 +33,7 @@ class OrdenLaboratorioStoreRequest extends FormRequest
             'Fecha' => ['nullable'],
             //Paciente
             'IdPaciente' => ['required'],
+            'EsExterno' => ['required'],
             'ApellidosNombres' => ['required'],
             'NroHistoriaClinica' => ['required'],
             'NroDocumento' => ['nullable'],
