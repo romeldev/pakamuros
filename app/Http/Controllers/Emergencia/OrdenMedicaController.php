@@ -116,8 +116,10 @@ class OrdenMedicaController extends Controller
             if(strtoupper($tipo) == 'FARMACIA')
             {
                 // RECETA FARMACIA
-
-                $seguro = RecetaView::datosSeguroSIS($atencion->IdSiaSis, $atencion->SisCodigo);
+                $seguro = null;
+                if(!empty($atencion->SisCodigo)) {
+                    $seguro = RecetaView::datosSeguroSIS($atencion->IdSiaSis, $atencion->SisCodigo);
+                }
                 $pdf->loadHeaderView('pdf.emergencia.receta.header_farm', compact('cabecera'));
                 $pdf->loadView('pdf.emergencia.receta.body_farm', compact('cabecera', 'atencion', 'detalles', 'seguro'));
                 $pdf->loadFooterView('pdf.emergencia.receta.footer_farm', compact('cabecera','adicional', 'usuarioGenera'));

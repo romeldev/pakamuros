@@ -113,8 +113,10 @@ class AtencionMedicaController extends Controller
             if(strtoupper($tipo) == 'FARMACIA')
             {
                 // RECETA FARMACIA
-
-                $seguro = RecetaView::datosSeguroSIS($atencion->IdSiaSis, $atencion->SisCodigo);
+                $seguro = null;
+                if(!empty($atencion->SisCodigo)) {
+                    $seguro = RecetaView::datosSeguroSIS($atencion->IdSiaSis, $atencion->SisCodigo);
+                }
                 $pdf->loadHeaderView('pdf.consulta_externa.receta.header_farm', compact('cabecera'));
                 $pdf->loadView('pdf.consulta_externa.receta.body_farm', compact('cabecera', 'atencion', 'detalles', 'seguro'));
                 $pdf->loadFooterView('pdf.consulta_externa.receta.footer_farm', compact('atencion', 'usuarioGenera'));
