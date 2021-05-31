@@ -21537,33 +21537,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     clave: {
@@ -21589,8 +21562,15 @@ __webpack_require__.r(__webpack_exports__);
       show: {
         productionForm: false
       },
+      search: {
+        tipo: "id_atencion",
+        param: "",
+        estadoBusSelec: "Todos"
+      },
       actionsPrescForm: "NONE",
-      PrescSelected: null
+      PrescSelected: null,
+      tiposBusquedasPresc: [],
+      estadosBusquedaPresc: []
     };
   },
   watch: {
@@ -21639,6 +21619,35 @@ __webpack_require__.r(__webpack_exports__);
       value: "actions",
       sortable: false
     }];
+    this.tiposBusquedasPresc = [{
+      id: "id_atencion",
+      value: "N° Cuenta"
+    }, {
+      id: "lote",
+      value: "Lote"
+    }, {
+      id: "ApeNom",
+      value: "Apell. y Nomb."
+    }, {
+      id: "receta",
+      value: "Receta"
+    }];
+    this.estadosBusquedaPresc = [{
+      id: "Todos",
+      value: "Todos"
+    }, {
+      id: "Abierto",
+      value: "Abierto"
+    }, {
+      id: "Cerrado",
+      value: "Cerrado"
+    }, {
+      id: "Finalizado",
+      value: "Finalizado"
+    }, {
+      id: "Baja",
+      value: "Baja"
+    }];
   },
   methods: {
     initialForm: function initialForm() {
@@ -21671,6 +21680,7 @@ __webpack_require__.r(__webpack_exports__);
         _this.loading = false;
       });
     },
+    searchPrescripciones: function searchPrescripciones() {},
     closeLote: function closeLote() {
       var _this2 = this;
 
@@ -142386,7 +142396,7 @@ var render = function() {
                       "v-toolbar",
                       { attrs: { flat: "" } },
                       [
-                        _c("v-toolbar-title", [_vm._v("Producción por red")]),
+                        _c("v-toolbar-title", [_vm._v("Prescripciones")]),
                         _vm._v(" "),
                         _c("v-divider", {
                           staticClass: "mx-4",
@@ -142398,26 +142408,12 @@ var render = function() {
                           [
                             _c(
                               "v-col",
-                              { staticClass: "py-0", attrs: { cols: "9" } },
+                              { staticClass: "py-0", attrs: { cols: "auto" } },
                               [
                                 _c(
                                   "div",
                                   { staticClass: "input-group" },
                                   [
-                                    _c(
-                                      "span",
-                                      {
-                                        staticClass: "input-group-text",
-                                        staticStyle: {
-                                          width: "220px !important"
-                                        },
-                                        attrs: {
-                                          id: "inputGroup-sizing-default"
-                                        }
-                                      },
-                                      [_vm._v("Tipo Busqueda de paciente:")]
-                                    ),
-                                    _vm._v(" "),
                                     _c(
                                       "div",
                                       {
@@ -142434,17 +142430,17 @@ var render = function() {
                                             "hide-details": "",
                                             "single-line": "",
                                             label: "Tip. Busq. Paciente",
-                                            items: _vm.tiposBusquedasOrd,
+                                            items: _vm.tiposBusquedasPresc,
                                             "item-value": "id",
                                             "item-text": "value",
                                             "persistent-hint": ""
                                           },
                                           model: {
-                                            value: _vm.tipBusSelecOrd,
+                                            value: _vm.search.tipo,
                                             callback: function($$v) {
-                                              _vm.tipBusSelecOrd = $$v
+                                              _vm.$set(_vm.search, "tipo", $$v)
                                             },
-                                            expression: "tipBusSelecOrd"
+                                            expression: "search.tipo"
                                           }
                                         })
                                       ],
@@ -142454,7 +142450,7 @@ var render = function() {
                                     _c("v-text-field", {
                                       staticClass: "form-control my-0 py-0",
                                       staticStyle: {
-                                        width: "170px !important"
+                                        width: "18rem !important"
                                       },
                                       attrs: {
                                         label: "Parametro busqueda de paciente",
@@ -142475,15 +142471,17 @@ var render = function() {
                                           ) {
                                             return null
                                           }
-                                          return _vm.searchOrdenes($event)
+                                          return _vm.searchPrescripciones(
+                                            $event
+                                          )
                                         }
                                       },
                                       model: {
-                                        value: _vm.searchValue,
+                                        value: _vm.search.param,
                                         callback: function($$v) {
-                                          _vm.searchValue = $$v
+                                          _vm.$set(_vm.search, "param", $$v)
                                         },
-                                        expression: "searchValue"
+                                        expression: "search.param"
                                       }
                                     }),
                                     _vm._v(" "),
@@ -142496,31 +142494,27 @@ var render = function() {
                                       },
                                       [
                                         _c("v-select", {
-                                          class:
-                                            _vm.estadoBusSelecOrd ===
-                                            "Incompleto"
-                                              ? "form-control error"
-                                              : "form-control",
                                           attrs: {
                                             dense: "",
                                             solo: "",
-                                            dark:
-                                              _vm.estadoBusSelecOrd ===
-                                              "Incompleto",
                                             "hide-details": "",
                                             "single-line": "",
                                             label: "Estados",
-                                            items: _vm.estadosBusquedasOrd,
+                                            items: _vm.estadosBusquedaPresc,
                                             "item-value": "id",
                                             "item-text": "value",
                                             "persistent-hint": ""
                                           },
                                           model: {
-                                            value: _vm.estadoBusSelecOrd,
+                                            value: _vm.search.estadoBusSelec,
                                             callback: function($$v) {
-                                              _vm.estadoBusSelecOrd = $$v
+                                              _vm.$set(
+                                                _vm.search,
+                                                "estadoBusSelec",
+                                                $$v
+                                              )
                                             },
-                                            expression: "estadoBusSelecOrd"
+                                            expression: "search.estadoBusSelec"
                                           }
                                         })
                                       ],
@@ -142531,17 +142525,40 @@ var render = function() {
                                       "v-btn",
                                       {
                                         staticClass:
-                                          "btn btn-outline-secondary",
+                                          "btn btn-outline-secondary form-control",
                                         attrs: {
                                           depressed: "",
                                           color: "primary",
                                           loading: _vm.loading
                                         },
-                                        on: { click: _vm.searchOrdenes }
+                                        on: { click: _vm.searchPrescripciones }
                                       },
                                       [
                                         _vm._v(
                                           "\n                  Buscar\n                "
+                                        )
+                                      ]
+                                    ),
+                                    _vm._v(" "),
+                                    _c(
+                                      "v-btn",
+                                      {
+                                        staticClass:
+                                          "btn btn-outline-secondary mb-2 form-control",
+                                        attrs: {
+                                          depressed: "",
+                                          color: "secundary",
+                                          loading: _vm.loading
+                                        },
+                                        on: {
+                                          click: function($event) {
+                                            return _vm.limpiar()
+                                          }
+                                        }
+                                      },
+                                      [
+                                        _vm._v(
+                                          "\n                  Limpiar\n                "
                                         )
                                       ]
                                     )
@@ -142549,65 +142566,6 @@ var render = function() {
                                   1
                                 )
                               ]
-                            ),
-                            _vm._v(" "),
-                            _c(
-                              "v-col",
-                              {
-                                staticClass:
-                                  "py-0 d-flex justify-space-between",
-                                attrs: { cols: "3", "align-self": "end" }
-                              },
-                              [
-                                _c(
-                                  "v-btn",
-                                  {
-                                    staticClass:
-                                      "btn btn-outline-secondary mb-2",
-                                    attrs: {
-                                      depressed: "",
-                                      color: "secundary",
-                                      loading: _vm.loading
-                                    },
-                                    on: {
-                                      click: function($event) {
-                                        return _vm.limpiar()
-                                      }
-                                    }
-                                  },
-                                  [
-                                    _vm._v(
-                                      "\n                Limpiar\n              "
-                                    )
-                                  ]
-                                ),
-                                _vm._v(" "),
-                                _vm.can("OrdenesPatologia", "Agregar")
-                                  ? _c(
-                                      "v-btn",
-                                      {
-                                        staticClass: "mb-2",
-                                        attrs: {
-                                          color: "green darken-1",
-                                          dark: ""
-                                        },
-                                        on: {
-                                          click: function($event) {
-                                            return _vm.$router.push({
-                                              name: "laboratorio.orden.registro"
-                                            })
-                                          }
-                                        }
-                                      },
-                                      [
-                                        _vm._v(
-                                          "\n                Registrar\n              "
-                                        )
-                                      ]
-                                    )
-                                  : _vm._e()
-                              ],
-                              1
                             )
                           ],
                           1

@@ -126,6 +126,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -163,6 +165,11 @@ __webpack_require__.r(__webpack_exports__);
         ApellidosNombres: null,
         IdAtencion: null,
         Servicio: null
+      },
+      rules: {
+        counter: function counter(value) {
+          return 1 <= value <= 15 || "Min 1 - Max 15";
+        }
       },
       entriesPrescriptores: [],
       errors: []
@@ -330,7 +337,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.input-x-small[data-v-2fda39d5] {\r\n  height: 1.5rem !important;\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-2fda39d5] {\r\n  height: 1.5rem !important;\r\n  width: 7rem !important;\r\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-2fda39d5] {\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-2fda39d5] {\r\n  height: 1.5rem !important;\r\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-2fda39d5] {\r\n  width: 1.5rem;\r\n  height: 1.5rem;\n}\r\n", ""]);
+exports.push([module.i, "\n.input-x-small[data-v-2fda39d5] {\n  height: 1.5rem !important;\n  width: 10rem !important;\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-2fda39d5] {\n  height: 1.5rem !important;\n  width: 7rem !important;\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-2fda39d5] {\n  width: 10rem !important;\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-2fda39d5] {\n  height: 1.5rem !important;\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-2fda39d5] {\n  width: 1.5rem;\n  height: 1.5rem;\n}\n", ""]);
 
 // exports
 
@@ -509,8 +516,10 @@ var render = function() {
                         staticStyle: { width: "10rem !important" },
                         attrs: {
                           type: "number",
-                          min: "0",
-                          label: "Oxigeno en litros",
+                          min: "1",
+                          max: "15",
+                          rules: [_vm.rules.oxigeno],
+                          label: "Oxigeno litros/min.",
                           "error-messages": _vm.errors.cantidad
                         },
                         model: {

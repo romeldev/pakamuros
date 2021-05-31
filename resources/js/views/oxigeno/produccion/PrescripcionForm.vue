@@ -43,9 +43,11 @@
             <v-text-field
               style="width: 10rem !important"
               type="number"
-              min="0"
+              min="1"
+              max="15"
+              :rules="[rules.oxigeno]"
               v-model="editedItem.cantidad"
-              label="Oxigeno en litros"
+              label="Oxigeno litros/min."
               :error-messages="errors.cantidad"
             ></v-text-field>
           </v-col>
@@ -142,6 +144,9 @@ export default {
       ApellidosNombres: null,
       IdAtencion: null,
       Servicio: null,
+    },
+    rules: {
+      counter: (value) => 1 <= value <= 15 || "Min 1 - Max 15",
     },
     entriesPrescriptores: [],
     errors: [],

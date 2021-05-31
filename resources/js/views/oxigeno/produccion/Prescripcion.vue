@@ -12,17 +12,11 @@
       >
         <template v-slot:top>
           <v-toolbar flat>
-            <v-toolbar-title>Producción por red</v-toolbar-title>
+            <v-toolbar-title>Prescripciones</v-toolbar-title>
             <v-divider class="mx-4" inset vertical></v-divider>
             <v-row>
-              <v-col cols="9" class="py-0">
+              <v-col cols="auto" class="py-0">
                 <div class="input-group">
-                  <span
-                    class="input-group-text"
-                    id="inputGroup-sizing-default"
-                    style="width: 220px !important"
-                    >Tipo Busqueda de paciente:</span
-                  >
                   <div style="width: 200px !important">
                     <v-select
                       dense
@@ -31,8 +25,8 @@
                       single-line
                       class="form-control"
                       label="Tip. Busq. Paciente"
-                      v-model="tipBusSelecOrd"
-                      :items="tiposBusquedasOrd"
+                      v-model="search.tipo"
+                      :items="tiposBusquedasPresc"
                       item-value="id"
                       item-text="value"
                       persistent-hint
@@ -40,28 +34,22 @@
                   </div>
                   <v-text-field
                     class="form-control my-0 py-0"
-                    style="width: 170px !important"
-                    v-model="searchValue"
+                    style="width: 18rem !important"
+                    v-model="search.param"
                     label="Parametro busqueda de paciente"
                     single-line
                     hide-details
-                    v-on:keyup.enter="searchOrdenes"
+                    v-on:keyup.enter="searchPrescripciones"
                   ></v-text-field>
                   <div style="width: 130px !important">
                     <v-select
                       dense
                       solo
-                      :dark="estadoBusSelecOrd === 'Incompleto'"
                       hide-details
                       single-line
-                      :class="
-                        estadoBusSelecOrd === 'Incompleto'
-                          ? 'form-control error'
-                          : 'form-control'
-                      "
                       label="Estados"
-                      v-model="estadoBusSelecOrd"
-                      :items="estadosBusquedasOrd"
+                      v-model="search.estadoBusSelec"
+                      :items="estadosBusquedaPresc"
                       item-value="id"
                       item-text="value"
                       persistent-hint
@@ -69,38 +57,23 @@
                   </div>
                   <v-btn
                     depressed
-                    class="btn btn-outline-secondary"
+                    class="btn btn-outline-secondary form-control"
                     color="primary"
                     :loading="loading"
-                    @click="searchOrdenes"
+                    @click="searchPrescripciones"
                   >
                     Buscar
                   </v-btn>
+                  <v-btn
+                    depressed
+                    class="btn btn-outline-secondary mb-2 form-control"
+                    color="secundary"
+                    :loading="loading"
+                    @click="limpiar()"
+                  >
+                    Limpiar
+                  </v-btn>
                 </div>
-              </v-col>
-              <v-col
-                cols="3"
-                class="py-0 d-flex justify-space-between"
-                align-self="end"
-              >
-                <v-btn
-                  depressed
-                  class="btn btn-outline-secondary mb-2"
-                  color="secundary"
-                  :loading="loading"
-                  @click="limpiar()"
-                >
-                  Limpiar
-                </v-btn>
-                <v-btn
-                  color="green darken-1"
-                  dark
-                  v-if="can('OrdenesPatologia', 'Agregar')"
-                  class="mb-2"
-                  @click="$router.push({ name: 'laboratorio.orden.registro' })"
-                >
-                  Registrar
-                </v-btn>
               </v-col>
             </v-row>
             <v-spacer></v-spacer>
@@ -216,8 +189,15 @@ export default {
     show: {
       productionForm: false,
     },
+    search: {
+      tipo: "id_atencion",
+      param: "",
+      estadoBusSelec: "Todos",
+    },
     actionsPrescForm: "NONE",
     PrescSelected: null,
+    tiposBusquedasPresc: [],
+    estadosBusquedaPresc: [],
   }),
   watch: {
     actionsPrescForm(val) {
@@ -238,6 +218,19 @@ export default {
       { text: "Cierre", value: "fecha_cierre", sortable: false },
       { text: "Estado", value: "estado", sortable: false },
       { text: "", value: "actions", sortable: false },
+    ];
+    this.tiposBusquedasPresc = [
+      { id: "id_atencion", value: "N° Cuenta" },
+      { id: "lote", value: "Lote" },
+      { id: "ApeNom", value: "Apell. y Nomb." },
+      { id: "receta", value: "Receta" },
+    ];
+    this.estadosBusquedaPresc = [
+      { id: "Todos",      value: "Todos" },
+      { id: "Abierto",    value: "Abierto" },
+      { id: "Cerrado",    value: "Cerrado" },
+      { id: "Finalizado", value: "Finalizado" },
+      { id: "Baja",        value: "Baja" },
     ];
   },
   methods: {
@@ -271,6 +264,7 @@ export default {
           this.loading = false;
         });
     },
+    searchPrescripciones() {},
     closeLote() {
       this.loading = true;
       let id = this.$store.getters.GET_USER_ID;
