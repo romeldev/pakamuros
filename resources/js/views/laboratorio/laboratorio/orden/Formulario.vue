@@ -637,7 +637,9 @@ export default {
     servicio: {},
     tiposReferencias: [],
     tiposSexo: [],
-    atencion: {},
+    atencion: {
+        IdAtencion: null
+    },
     paramBusAten: "",
     ordenesPrevias: [],
     errors: [],
@@ -779,21 +781,20 @@ export default {
       }
     },
     save() {
+      //examenes
+      let examenes = this.$store.getters.GET_EXAMENES_ORDEN;
+      this.ordenLaboratorio.examenes = examenes;
+      this.ordenLaboratorio.id_atencion = this.atencion.IdAtencion;
+
       if (
         !this.ordenLaboratorio.EsExterno &&
-        this.ordenLaboratorio.IdAtencion === null
+        this.ordenLaboratorio.id_atencion === null
       ) {
         this.step = 1;
         return this.swalMessage(
           "Debe buscar y seleccionar la atención correspondiente"
         );
       }
-      this.loading.guardar = true;
-      //examenes
-      let examenes = this.$store.getters.GET_EXAMENES_ORDEN;
-      this.ordenLaboratorio.examenes = examenes;
-      this.ordenLaboratorio.id_atencion = this.atencion.IdAtencion;
-
       //Paciente
       this.ordenLaboratorio.IdPaciente = this.paciente.IdPaciente;
       this.ordenLaboratorio.ApellidosNombres = this.paciente.ApellidosNombres;
@@ -823,6 +824,7 @@ export default {
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
       this.ordenLaboratorio.IdEmpleado = id;
+      this.loading.guardar = true;
       axios
         .post(`/api/laboratorio/orden/store`, this.ordenLaboratorio)
         .then(({ data }) => {
