@@ -14,6 +14,95 @@
           <v-toolbar flat>
             <v-toolbar-title>Producción por red</v-toolbar-title>
             <v-divider class="mx-4" inset vertical></v-divider>
+            <v-row>
+              <v-col cols="9" class="py-0">
+                <div class="input-group">
+                  <span
+                    class="input-group-text"
+                    id="inputGroup-sizing-default"
+                    style="width: 220px !important"
+                    >Tipo Busqueda de paciente:</span
+                  >
+                  <div style="width: 200px !important">
+                    <v-select
+                      dense
+                      solo
+                      hide-details
+                      single-line
+                      class="form-control"
+                      label="Tip. Busq. Paciente"
+                      v-model="tipBusSelecOrd"
+                      :items="tiposBusquedasOrd"
+                      item-value="id"
+                      item-text="value"
+                      persistent-hint
+                    ></v-select>
+                  </div>
+                  <v-text-field
+                    class="form-control my-0 py-0"
+                    style="width: 170px !important"
+                    v-model="searchValue"
+                    label="Parametro busqueda de paciente"
+                    single-line
+                    hide-details
+                    v-on:keyup.enter="searchOrdenes"
+                  ></v-text-field>
+                  <div style="width: 130px !important">
+                    <v-select
+                      dense
+                      solo
+                      :dark="estadoBusSelecOrd === 'Incompleto'"
+                      hide-details
+                      single-line
+                      :class="
+                        estadoBusSelecOrd === 'Incompleto'
+                          ? 'form-control error'
+                          : 'form-control'
+                      "
+                      label="Estados"
+                      v-model="estadoBusSelecOrd"
+                      :items="estadosBusquedasOrd"
+                      item-value="id"
+                      item-text="value"
+                      persistent-hint
+                    ></v-select>
+                  </div>
+                  <v-btn
+                    depressed
+                    class="btn btn-outline-secondary"
+                    color="primary"
+                    :loading="loading"
+                    @click="searchOrdenes"
+                  >
+                    Buscar
+                  </v-btn>
+                </div>
+              </v-col>
+              <v-col
+                cols="3"
+                class="py-0 d-flex justify-space-between"
+                align-self="end"
+              >
+                <v-btn
+                  depressed
+                  class="btn btn-outline-secondary mb-2"
+                  color="secundary"
+                  :loading="loading"
+                  @click="limpiar()"
+                >
+                  Limpiar
+                </v-btn>
+                <v-btn
+                  color="green darken-1"
+                  dark
+                  v-if="can('OrdenesPatologia', 'Agregar')"
+                  class="mb-2"
+                  @click="$router.push({ name: 'laboratorio.orden.registro' })"
+                >
+                  Registrar
+                </v-btn>
+              </v-col>
+            </v-row>
             <v-spacer></v-spacer>
             <v-btn
               depressed

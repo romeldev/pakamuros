@@ -536,6 +536,7 @@ export default {
       Cama: null,
       Estado: "Ingresado",
       EsPrograma: null,
+      id_atencion: null
     },
     ordenLaboratorioOriginal: {
       IdOrdenLaboratorio: "",
@@ -782,6 +783,7 @@ export default {
       //examenes
       let examenes = this.$store.getters.GET_EXAMENES_ORDEN;
       this.ordenLaboratorio.examenes = examenes;
+      this.ordenLaboratorio.id_atencion = this.atencion.IdAtencion;
 
       //Paciente
       this.ordenLaboratorio.IdPaciente = this.paciente.IdPaciente;

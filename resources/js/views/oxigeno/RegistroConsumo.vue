@@ -125,8 +125,6 @@
                                         <v-icon color="green" left dark> mdi-arrow-left </v-icon>
                                         Retornar a almacén</v-list-item-title>
                                 </v-list-item>
-
-
                             </v-list>
                         </v-menu>
                     </template>
