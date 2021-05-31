@@ -7,6 +7,7 @@ import { oxigenoGroup } from './groupsLeft/oxigeno';
 import { consultaExternaGroup } from './groupsLeft/consultaExterna';
 import { mantenimientoGroup } from './groupsLeft/mantenimiento';
 import { configuracionGroup } from './groupsLeft/configuracion';
+import {emergenciaGroup} from "./groupsLeft/emergencia";
 export const groupsLeft = [
     labGroup,
     cajaGroup,
@@ -14,6 +15,7 @@ export const groupsLeft = [
     CQGroup,
     oxigenoGroup,
     consultaExternaGroup,
+    emergenciaGroup,
     mantenimientoGroup,
     configuracionGroup,
 ];

@@ -52,7 +52,12 @@ class RecetaView extends Model
         "PuntoCarga",
         "DocumentoDespachoMain",
         "Producto",
-        "CantidadPedidad"
+        "CantidadPedidad",
+        "NombreMedicoReceta",
+        "Colegiatura",
+        "Rne",
+        "TipoEmpleado",
+        "SiglaColegiatura"
     ];
 
     public static function recetaCabecera($idReceta)

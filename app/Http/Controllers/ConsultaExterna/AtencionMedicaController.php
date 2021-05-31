@@ -77,6 +77,10 @@ class AtencionMedicaController extends Controller
             ->where('idCuentaAtencion', $atencion->IdAtencionMain)
             ->distinct()->orderBy('idReceta')->get();
 
+        if(count($recetasInput) === 0) {
+            abort(403, "No hay recetas asociadas a la atención");
+        }
+
         $recetasOutput = $recetasInput->groupBy('PuntoCarga');
 
         Auditoria::Registrar(Auth::user()->IdEmpleado, $atencion->getTable(), 'Reporte Recetas', $atencion->IdAtencionMain);
