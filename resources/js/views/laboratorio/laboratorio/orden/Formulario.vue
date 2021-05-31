@@ -781,9 +781,12 @@ export default {
     save() {
       if (
         !this.ordenLaboratorio.EsExterno &&
-        this.ordenLaboratorio.id_atencion === null
+        this.ordenLaboratorio.IdAtencion === null
       ) {
-        return this.swalMessage("Debe buscar y seleccionar la atención correspondiente");
+        this.step = 1;
+        return this.swalMessage(
+          "Debe buscar y seleccionar la atención correspondiente"
+        );
       }
       this.loading.guardar = true;
       //examenes
