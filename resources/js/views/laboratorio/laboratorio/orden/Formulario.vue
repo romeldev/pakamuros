@@ -638,7 +638,7 @@ export default {
     tiposReferencias: [],
     tiposSexo: [],
     atencion: {
-        IdAtencion: null
+      IdAtencion: null,
     },
     paramBusAten: "",
     ordenesPrevias: [],
@@ -786,15 +786,6 @@ export default {
       this.ordenLaboratorio.examenes = examenes;
       this.ordenLaboratorio.id_atencion = this.atencion.IdAtencion;
 
-      if (
-        !this.ordenLaboratorio.EsExterno &&
-        this.ordenLaboratorio.id_atencion === null
-      ) {
-        this.step = 1;
-        return this.swalMessage(
-          "Debe buscar y seleccionar la atención correspondiente"
-        );
-      }
       //Paciente
       this.ordenLaboratorio.IdPaciente = this.paciente.IdPaciente;
       this.ordenLaboratorio.ApellidosNombres = this.paciente.ApellidosNombres;
