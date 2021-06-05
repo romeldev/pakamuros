@@ -42,6 +42,25 @@ class PrescripcionRequest extends FormRequest
             'estado'                => ['nullable'],
         ];
     }
+    public static function rulesUpdate()
+    {
+        return [
+            'id'                    => ['nullable'],
+            'id_empleado_apertura'  => ['required', 'numeric'],
+            'id_empleado_prescribe' => ['required'],
+            'id_empleado_cierre'    => ['nullable'],
+            'receta'                => ['required'],
+            'id_atencion'           => ['required', 'numeric'],
+            'id_paciente'           => ['required', 'numeric'],
+            'lote'                  => ['nullable'],
+            'cantidad'              => ['required', 'numeric'],
+            'fecha_apertura'        => ['required', 'date'],
+            'hora_apertura'         => ['required'],
+            'fecha_cierre'          => ['nullable'],
+            'hora_cierre'           => ['nullable'],
+            'estado'                => ['nullable'],
+        ];
+    }
 
     /**
      * Get the error message for the defined validation rules.
@@ -55,7 +74,7 @@ class PrescripcionRequest extends FormRequest
             'id_empleado_prescribe.required' => "El campo prescriptor es obligatorio",
             'id_atencion.unique'             => "N° de cuenta ya registrado",
             'id_paciente.required'           => "Debe seleccionar una atención",
-            'cantidad.required'              => "Debe ingresar el oxigeno en L/h",
+            'cantidad.required'              => "Debe ingresar el oxigeno en L/m",
         ];
     }
 
@@ -70,7 +89,7 @@ class PrescripcionRequest extends FormRequest
             'id_atencion'           => 'N° cuenta',
             'id_paciente'           => 'paciente',
             'lote'                  => 'lote',
-            'cantidad'              => 'oxigeno en m3/h',
+            'cantidad'              => 'oxigeno en L/min',
             'fecha_apertura'        => 'fecha',
             'hora_apertura'         => 'hora',
             'fecha_cierre'          => 'fecha',

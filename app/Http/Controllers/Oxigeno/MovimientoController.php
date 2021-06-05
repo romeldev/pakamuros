@@ -174,7 +174,7 @@ class MovimientoController extends Controller
         $rules = [
             'cantidad' => "required|gt:0|lte:$cantidadContenedor",
         ];
-        $this->validate($request, $rules, [], MovimientoRequest::attributesMovimiento());
+        $this->validate($request, $rules, MovimientoRequest::messagesMovimiento(), MovimientoRequest::attributesMovimiento());
         try
         {
             DB::beginTransaction();

@@ -127,7 +127,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -156,7 +155,6 @@ __webpack_require__.r(__webpack_exports__);
         id_empleado_prescribe: null,
         id_atencion: null,
         cantidad: null,
-        lote: null,
         fecha_apertura: "",
         hora_apertura: "",
         receta: null
@@ -177,7 +175,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   computed: {
     formTitle: function formTitle() {
-      return this.actions === "CREATE" ? "Formulario Nueva Prescripción" : "Formulario Actualizar Prescripción";
+      return this.actions === "CREATE" ? "Formulario Nueva Prescripción" : "Formulario Actualizar Consumo";
     },
     dateLabel: function dateLabel() {
       return this.actions === "UPDATE" ? "Fecha actualización" : "Fecha apertura";
@@ -206,7 +204,6 @@ __webpack_require__.r(__webpack_exports__);
             id_paciente: null,
             id_atencion: null,
             cantidad: null,
-            lote: null,
             fecha_apertura: "",
             hora_apertura: ""
           };
@@ -262,7 +259,8 @@ __webpack_require__.r(__webpack_exports__);
 
       var id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado_apertura = id;
-      axios.post("/api/oxigeno/prescripcion/store", this.editedItem).then(function (_ref2) {
+      var url_action = this.actions === "UPDATE" ? "/api/oxigeno/prescripcion/update" : "/api/oxigeno/prescripcion/store";
+      axios.post(url_action, this.editedItem).then(function (_ref2) {
         var data = _ref2.data;
 
         if (data.status == "200") {
@@ -519,7 +517,7 @@ var render = function() {
                           min: "1",
                           max: "15",
                           rules: [_vm.rules.oxigeno],
-                          label: "Oxigeno litros/min.",
+                          label: "Oxigeno litros/min",
                           "error-messages": _vm.errors.cantidad
                         },
                         model: {
@@ -595,8 +593,7 @@ var render = function() {
                           "error-messages": _vm.errors.id_empleado_prescribe,
                           "item-value": "IdEmpleado",
                           "item-text": "ApellidosNombres",
-                          clearable: "",
-                          disabled: _vm.actions === "UPDATE"
+                          clearable: ""
                         },
                         model: {
                           value: _vm.editedItem.id_empleado_prescribe,

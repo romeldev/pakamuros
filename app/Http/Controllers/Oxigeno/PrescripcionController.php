@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Oxigeno\PrescripcionRequest;
 use App\Models\Oxigeno\Contenedor;
 use App\Models\Oxigeno\Prescripcion;
+use App\Models\Oxigeno\PrescripcionControlCal;
+use App\Models\Oxigeno\PrescripcionDetalle;
 use App\Models\Oxigeno\Produccion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -14,26 +16,35 @@ use Illuminate\Support\Facades\DB;
 class PrescripcionController extends Controller
 {
     const nElementosPagina = 10;
+    const horaCierre = "09:00";
     public function index(Request $request)
     {
         $pageSize = $request->pagesize ?? self::nElementosPagina;
         // $data = DB::table('ox_prescripciones AS pre')
         $data = Prescripcion::select(
-            'ox_prescripciones.id',
-            'ox_prescripciones.id_atencion',
-            'ox_prescripciones.id_empleado_prescribe',
-            'ox_prescripciones.lote',
-            'ox_prescripciones.cantidad',
-            'ox_prescripciones.receta',
-            'ox_prescripciones.fecha_apertura',
-            'ox_prescripciones.hora_apertura',
-            'ox_prescripciones.fecha_cierre',
-            'ox_prescripciones.hora_cierre',
-            'ox_prescripciones.estado',
+            'v_pres.*',
             DB::raw("pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
                 + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS Paciente"),
+            'est.nombre as estado'
+        )
+            ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'v_pres.id_paciente', 'pac.IdPaciente')
+            ->join('ox_prescripcion_estados AS est', 'v_pres.id_estado', 'est.id')
+            ->orderByRaw("v_pres.fecha_apertura DESC,v_pres.hora_apertura DESC")
+            ->paginate($pageSize);
+        return ['status' => 200, 'resultado' => $data];
+    }
+    public function detallesPrescripcion(Request $request)
+    {
+        $pageSize = $request->pagesize ?? self::nElementosPagina;
+        // $data = DB::table('ox_prescripciones AS pre')
+        $data = PrescripcionDetalle::select(
+            'ox_prescripciones.*',
+            DB::raw("pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
+                + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS Paciente"),
+            'est.nombre as estado'
         )
             ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'ox_prescripciones.id_paciente', 'pac.IdPaciente')
+            ->join('ox_prescripcion_estados AS est', 'ox_prescripciones.id_estado', 'est.id')
             ->orderByRaw("ox_prescripciones.fecha_apertura DESC,ox_prescripciones.hora_apertura DESC")
             ->paginate($pageSize);
         return ['status' => 200, 'resultado' => $data];
@@ -49,21 +60,19 @@ class PrescripcionController extends Controller
     }
     public function Registrar(Request $request)
     {
-        $this->validate($request, PrescripcionRequest::rulesStore(), [], PrescripcionRequest::attributesPrescripcion());
+        $this->validate($request, PrescripcionRequest::rulesStore(), PrescripcionRequest::message(), PrescripcionRequest::attributesPrescripcion());
         DB::beginTransaction();
-        $maxId =  Prescripcion::max('id');
+        $maxId =  PrescripcionDetalle::max('id');
         $request->request->remove('id_empleado_cierre');
         $request->request->remove('fecha_cierre');
         $request->request->remove('hora_cierre');
-        $request->request->remove('lote');
         try {
             $request->merge([
-                'id' => (int) $maxId + 1,
-                'receta' => (int) $maxId + 1,
+                'id' => (int) $maxId + 1
             ]);
             //Habilito la inserción de primary key
             DB::unprepared('SET IDENTITY_INSERT ox_prescripciones ON');
-            Prescripcion::create($request->all());
+            PrescripcionDetalle::create($request->all());
             DB::unprepared('SET IDENTITY_INSERT ox_prescripciones OFF');
             DB::commit();
         } catch (\Throwable $th) {
@@ -75,22 +84,22 @@ class PrescripcionController extends Controller
 
     public function actualizar(Request $request)
     {
-        $this->validate($request, PrescripcionRequest::rules(), PrescripcionRequest::message());
+        $this->validate($request, PrescripcionRequest::rulesUpdate(), PrescripcionRequest::message());
         DB::beginTransaction();
-        $maxId =  Prescripcion::max('id');
-        $request->request->remove('id_empleado_cierre');
-        $request->request->remove('fecha_cierre');
-        $request->request->remove('hora_cierre');
-        $request->request->remove('lote');
         try {
-            $request->merge([
-                'id' => (int) $maxId + 1,
-                'receta' => (int) $maxId + 1,
-            ]);
-            //Habilito la inserción de primary key
-            DB::unprepared('SET IDENTITY_INSERT ox_prescripciones ON');
-            Prescripcion::create($request->all());
-            DB::unprepared('SET IDENTITY_INSERT ox_prescripciones OFF');
+            $prescripcion_old                     = PrescripcionDetalle::find($request->id);
+            $prescripcion                         =  $this->replicarPrescripcion($prescripcion_old);
+            $prescripcion->fecha_apertura         = $request->fecha_apertura;
+            $prescripcion->hora_apertura          = $request->hora_apertura;
+            $prescripcion->receta                 = $request->receta;
+            $prescripcion->cantidad               = $request->cantidad;
+            $prescripcion->id_empleado_prescribe  = $request->id_empleado_prescribe;
+            $prescripcion->id_empleado_apertura   = $request->id_empleado_apertura;
+            $prescripcion->save();
+            $prescripcion_old->id_estado          = 2;
+            $prescripcion_old->fecha_cierre       = $request->fecha_apertura;
+            $prescripcion_old->hora_cierre        = $request->hora_apertura;
+            $prescripcion_old->save();
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
@@ -101,24 +110,29 @@ class PrescripcionController extends Controller
 
     public function cerrarLote(Request $request)
     {
+        $id_emp = $request->id_empleado;
         DB::beginTransaction();
         try {
-            Prescripcion::max('lote');
-            $dt = Carbon::now();
-            $date = $dt->format('Y-m-d');
-            $time = $dt->format('H:i:s');
-            $id_emp = $request->id_empleado;
-            $nroLotePro = (int) Produccion::max('lote');
-            $nroLotePres = (int) Prescripcion::max('lote');
-            $maxNroLote = $nroLotePro > $nroLotePres ? $nroLotePro + 1 : $nroLotePres + 1;
+            $fecha_fin      = Carbon::now();
+            $date           = $fecha_fin->format('Y-m-d');
+            #$time = $fecha_fin->format('H:i:s');
+            $time           = $fecha_fin->format('H:i:s');
+            $nroLotePro     = 1 + (int) Produccion::max('lote');
+            $nroLoteCtrl    = 1 + (int) PrescripcionControlCal::max('lote');
+            $maxNroLote     = $nroLotePro > $nroLoteCtrl ? $nroLotePro : $nroLoteCtrl;
             //LISTO A LAS PRESCRIPCIONES SIN LOTE
-            $prescripciones = Prescripcion::where([["lote", "=", NULL]])->get();
-            $cantidadTotal = 0;
-            foreach ($prescripciones as $key => $presc) {
-                $cantidadTotal = $cantidadTotal + $this->calcCantidad($presc->cantidad, $presc->carbon_apertura, Carbon::now());
-            }
+            $prescripciones = PrescripcionDetalle::whereRaw("id_estado = 1 or id_estado = 2")->get();
+            $prescripciones = $prescripciones->groupBy('id_atencion');
+            $cantidadTotal  = 0;
+
             // OPTENGO EL CONTENEDOR RED
-            $contenedor = Contenedor::find(1);
+            $contenedor     = Contenedor::find(1);
+            foreach ($prescripciones as $key_a => $atencion) {
+                foreach ($atencion as $key_p => $presc) {
+                    $consumo = $this->calcCantidad($presc->cantidad, $presc->carbon_fecha_inicio, $fecha_fin);
+                    $cantidadTotal = $cantidadTotal + $consumo;
+                }
+            }
             //REGISTRAR MOVIMIENTO DE INGRESO
             $requestMovimiento = new Request([
                 'IdEmpleado' => $id_emp,
@@ -138,20 +152,34 @@ class PrescripcionController extends Controller
 
             $movController = new MovimientoController();
             $movController->storeIngreso($requestMovimiento);
-            //
+
+            //REGISTRO EL CONSUMO POR PRESCRIPCIÓN
+            foreach ($prescripciones as $key_a => $atencion) {
+                $consumo = 0;
+                foreach ($atencion as $key_p => $presc) {
+                    $fechaFinal = $fecha_fin;
+                    if ($presc->id_estado === 2) {
+                        $fechaFinal = $presc->carbon_fecha_cierre;
+                    }
+                    $consu_cal = $this->calcCantidad($presc->cantidad, $presc->carbon_fecha_inicio, $fechaFinal);
+                    $this->regControlCalcPorPrescripcion($presc,  $id_emp, $consu_cal, $fechaFinal, $maxNroLote);
+                    $consumo = $consumo + $consu_cal;
+                }
+                $this->regConsumPorPrescripcion($presc, $contenedor, $id_emp, $consumo);
+            }
             DB::table('ox_prescripciones')
-                ->where("lote", "=", NULL)
+                ->whereRaw("id_estado = 1")
                 ->update([
-                    'lote'               => $maxNroLote,
-                    'id_empleado_cierre' => $id_emp,
+                    'fecha_last_cal'       => $date,
+                    'hora_last_cal'        => $time,
+                ]);
+            DB::table('ox_prescripciones')
+                ->whereRaw("id_estado = 2")
+                ->update([
                     'fecha_cierre'       => $date,
                     'hora_cierre'        => $time,
-                    'estado'             => 'Cerrado'
+                    'id_estado'          => 3
                 ]);
-            foreach ($prescripciones as $key => $presc) {
-                $this->replicarPrescripcion($presc);
-                $this->registrarConsumo($presc, $contenedor, $id_emp);
-            }
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
@@ -159,26 +187,22 @@ class PrescripcionController extends Controller
         }
         return ['status' => 200, 'message' => 'Operación realizada con exito'];
     }
-    private function replicarPrescripcion(Prescripcion $prescripcion)
+    private function replicarPrescripcion(PrescripcionDetalle $prescripcion)
     {
-        $maxId =  Prescripcion::max('id');
-        $dt = Carbon::now();
-        $date = $dt->format('Y-m-d');
-        $time = $dt->format('H:i:s');
+        $maxId     =  PrescripcionDetalle::max('id');
         DB::unprepared('SET IDENTITY_INSERT ox_prescripciones ON');
         $new_presc = $prescripcion->replicate()->fill([
             'id'              => (int) $maxId + 1,
-            'fecha_apertura'  => $date,
-            'hora_apertura'   => $time
+            'fecha_last_cal'  => null,
+            'hora_last_cal'   => null
         ]);
 
         $new_presc->save();
         DB::unprepared('SET IDENTITY_INSERT ox_prescripciones OFF');
         return $new_presc;
     }
-    private function registrarConsumo(Prescripcion $prescripcion, Contenedor $contenedor, Int $IdEmpleado)
+    private function regConsumPorPrescripcion(PrescripcionDetalle $prescripcion, Contenedor $contenedor, Int $IdEmpleado, Float $consumo)
     {
-        $consumo = $this->calcCantidad($prescripcion->cantidad, $prescripcion->carbon_apertura, Carbon::now());
         if ($consumo > 0) {
             $requestConsumo = new Request([
                 'movimiento' =>
@@ -241,9 +265,36 @@ class PrescripcionController extends Controller
             $movController->storeConsumo($requestConsumo);
         }
     }
+    private function regControlCalcPorPrescripcion(PrescripcionDetalle $prescripcion, Int $IdEmpleado, Float $consumo, Carbon $cierre, Int $lote)
+    {
+        $controlCalc = new PrescripcionControlCal();
+        $controlCalc->id_atencion = $prescripcion->id_atencion;
+        $controlCalc->id_empleado = $IdEmpleado;
+        $controlCalc->id_prescripcion = $prescripcion->id;
+        $controlCalc->cantidad_unidad = $prescripcion->cantidad / 1000;
+        $controlCalc->cantidad_total = $consumo;
+        $controlCalc->lote = $lote;
+        $controlCalc->fecha_inicial = $prescripcion->carbon_fecha_inicio->format('Y-m-d');
+        $controlCalc->hora_inicial = $prescripcion->carbon_fecha_inicio->format('H:i:s');
+        $controlCalc->fecha_final = $cierre->format('Y-m-d');
+        $controlCalc->hora_final = $cierre->format('H:i:s');
+        $controlCalc->fecha_calculo = Carbon::now()->format('Y-m-d H:i:s');
+        $controlCalc->save();
+    }
     private function calcCantidad(Float $cantidad, Carbon $apertura, Carbon $cierre)
     {
+        //CALCULAR TIEMPO DE USO EN HORAS
         $hours = ((int) $apertura->diffInMinutes($cierre)) / 60;
+        // CONVERTIMOS LITROS A METROS CUBICOS
+        $cantidad = $cantidad / 1000;
+        // OPTENEMOS LA CANTIDAD CONSUMIDA EN UN RANGO DE FECHA EN METROS CUBICOS
         return $hours * $cantidad;
+    }
+    public function calcConsumoDiario()
+    {
+        $request = new Request([
+            'id_empleado' => 738
+        ]);
+        $this->cerrarLote($request);
     }
 }

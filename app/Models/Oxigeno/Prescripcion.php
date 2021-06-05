@@ -8,26 +8,10 @@ use Illuminate\Support\Facades\DB;
 
 class Prescripcion extends Model
 {
-    protected $table = 'ox_prescripciones';
+    protected $table = 'v_ox_prescripciones_generales AS v_pres';
     public $timestamps = false;
     public $incrementing = true;
-    protected $dates = ['fecha_apertura', 'fecha_cierre'];
-    protected $fillable = [
-        'id',
-        'id_empleado_prescribe',
-        'id_empleado_apertura',
-        'id_empleado_cierre',
-        'id_paciente',
-        'id_atencion',
-        'lote',
-        'cantidad',
-        'fecha_apertura',
-        'hora_apertura',
-        'fecha_cierre',
-        'hora_cierre',
-        'receta',
-        'estado',
-    ];
+    protected $dates = ['fecha_apertura', 'fecha_cierre', 'fecha_last_cal'];
     /**
      * The attributes that should be cast to native types.
      *
@@ -36,13 +20,23 @@ class Prescripcion extends Model
     protected $casts = [
         'fecha_apertura' => 'datetime:d-m-Y',
         'fecha_cierre' => 'datetime:d-m-Y',
+        'fecha_last_cal' => 'datetime:d-m-Y',
         'hora_apertura' => 'datetime:h:i A',
         'hora_cierre' => 'datetime:h:i A',
+        'hora_last_cal' => 'datetime:h:i A',
     ];
 
-    public function getCarbonAperturaAttribute()
+    public function getCarbonFechaInicioAttribute()
     {
+        if ($this->fecha_last_cal != null) {
+            return   new Carbon(date('Y-m-d', strtotime($this->fecha_last_cal)) . " " . date('H:i', strtotime($this->hora_last_cal)));
+        }
         return   new Carbon(date('Y-m-d', strtotime($this->fecha_apertura)) . " " . date('H:i', strtotime($this->hora_apertura)));
+    }
+
+    public function getCarbonFechaCierreAttribute()
+    {
+        return   new Carbon(date('Y-m-d', strtotime($this->fecha_cierre)) . " " . date('H:i', strtotime($this->hora_cierre)));
     }
     public function getMedicoAttribute()
     {

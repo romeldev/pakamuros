@@ -105,7 +105,7 @@
           ></prescripcion-form>
         </template>
         <template v-slot:item.cantidad="{ item }">
-          <span>{{ `${item.cantidad} ` }}m<sup>3</sup></span>
+          <span>{{ `${item.cantidad} ` }}L/min</span>
         </template>
         <template v-slot:item.estado="{ item }">
           <v-chip :color="item.estado === 'Abierto' ? 'green' : ''" x-small>
@@ -114,6 +114,13 @@
         </template>
         <template v-slot:item.fecha_apertura="{ item }">
           <span>{{ `${item.fecha_apertura} ${item.hora_apertura}` }}</span>
+        </template>
+        <template v-slot:item.fecha_last_cal="{ item }">
+          <span>{{
+            `${item.fecha_last_cal ? item.fecha_last_cal : ""} ${
+              item.hora_last_cal ? item.hora_last_cal : ""
+            }`
+          }}</span>
         </template>
         <template v-slot:item.fecha_cierre="{ item }">
           <span>{{
@@ -139,7 +146,7 @@
               >
                 <v-list-item-title class="blue--text">
                   <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
-                  Actualizar consumo</v-list-item-title
+                  Actualizar prescripción</v-list-item-title
                 >
               </v-list-item>
             </v-list>
@@ -210,18 +217,17 @@ export default {
     this.loadPrescripciones();
     this.headers = [
       { text: "N° Cuenta", value: "id_atencion", sortable: false },
-      { text: "Lote", value: "lote", sortable: false },
       { text: "Receta", value: "receta", sortable: false },
       { text: "Paciente", value: "Paciente", sortable: false },
       { text: "Consumo", value: "cantidad", sortable: false },
       { text: "Apertura", value: "fecha_apertura", sortable: false },
+      { text: "Ultimo calc.", value: "fecha_last_cal", sortable: false },
       { text: "Cierre", value: "fecha_cierre", sortable: false },
       { text: "Estado", value: "estado", sortable: false },
       { text: "", value: "actions", sortable: false },
     ];
     this.tiposBusquedasPresc = [
       { id: "id_atencion", value: "N° Cuenta" },
-      { id: "lote", value: "Lote" },
       { id: "ApeNom", value: "Apell. y Nomb." },
       { id: "receta", value: "Receta" },
     ];

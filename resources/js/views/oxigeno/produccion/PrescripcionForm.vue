@@ -47,7 +47,7 @@
               max="15"
               :rules="[rules.oxigeno]"
               v-model="editedItem.cantidad"
-              label="Oxigeno litros/min."
+              label="Oxigeno litros/min"
               :error-messages="errors.cantidad"
             ></v-text-field>
           </v-col>
@@ -87,7 +87,6 @@
               item-value="IdEmpleado"
               item-text="ApellidosNombres"
               clearable
-              :disabled="actions === 'UPDATE'"
             >
             </v-autocomplete>
           </v-col>
@@ -135,7 +134,6 @@ export default {
       id_empleado_prescribe: null,
       id_atencion: null,
       cantidad: null,
-      lote: null,
       fecha_apertura: "",
       hora_apertura: "",
       receta: null,
@@ -155,7 +153,7 @@ export default {
     formTitle() {
       return this.actions === "CREATE"
         ? "Formulario Nueva Prescripción"
-        : "Formulario Actualizar Prescripción";
+        : "Formulario Actualizar Consumo";
     },
     dateLabel() {
       return this.actions === "UPDATE"
@@ -184,7 +182,6 @@ export default {
             id_paciente: null,
             id_atencion: null,
             cantidad: null,
-            lote: null,
             fecha_apertura: "",
             hora_apertura: "",
           };
@@ -237,8 +234,12 @@ export default {
     save() {
       let id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado_apertura = id;
+      let url_action =
+        this.actions === "UPDATE"
+          ? "/api/oxigeno/prescripcion/update"
+          : "/api/oxigeno/prescripcion/store";
       axios
-        .post("/api/oxigeno/prescripcion/store", this.editedItem)
+        .post(url_action, this.editedItem)
         .then(({ data }) => {
           if (data.status == "200") {
             Toast.fire({

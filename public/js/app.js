@@ -20038,12 +20038,12 @@ __webpack_require__.r(__webpack_exports__);
     },
     handlePageChange: function handlePageChange(value) {
       this.page = value;
-      this.buscarContenedor();
+      this.buscarMovimiento();
     },
     handlePageSizeChange: function handlePageSizeChange(size) {
       this.pageSize = size;
       this.page = 1;
-      this.buscarContenedor();
+      this.buscarMovimiento();
     },
     swalMessage: function swalMessage(message) {
       var title = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "Advertencia!";
@@ -20117,7 +20117,6 @@ __webpack_require__.r(__webpack_exports__);
         movimiento: 'E'
       }).then(function (_ref) {
         var data = _ref.data;
-        console.log(data);
 
         if (data.message === "OK") {
           _this3.items = data.respuesta.data;
@@ -21537,6 +21536,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     clave: {
@@ -21587,10 +21593,6 @@ __webpack_require__.r(__webpack_exports__);
       value: "id_atencion",
       sortable: false
     }, {
-      text: "Lote",
-      value: "lote",
-      sortable: false
-    }, {
       text: "Receta",
       value: "receta",
       sortable: false
@@ -21605,6 +21607,10 @@ __webpack_require__.r(__webpack_exports__);
     }, {
       text: "Apertura",
       value: "fecha_apertura",
+      sortable: false
+    }, {
+      text: "Ultimo calc.",
+      value: "fecha_last_cal",
       sortable: false
     }, {
       text: "Cierre",
@@ -21622,9 +21628,6 @@ __webpack_require__.r(__webpack_exports__);
     this.tiposBusquedasPresc = [{
       id: "id_atencion",
       value: "N° Cuenta"
-    }, {
-      id: "lote",
-      value: "Lote"
     }, {
       id: "ApeNom",
       value: "Apell. y Nomb."
@@ -142649,10 +142652,7 @@ var render = function() {
                 fn: function(ref) {
                   var item = ref.item
                   return [
-                    _c("span", [
-                      _vm._v(_vm._s(item.cantidad + " ") + "m"),
-                      _c("sup", [_vm._v("3")])
-                    ])
+                    _c("span", [_vm._v(_vm._s(item.cantidad + " ") + "L/min")])
                   ]
                 }
               },
@@ -142682,6 +142682,23 @@ var render = function() {
                     _c("span", [
                       _vm._v(
                         _vm._s(item.fecha_apertura + " " + item.hora_apertura)
+                      )
+                    ])
+                  ]
+                }
+              },
+              {
+                key: "item.fecha_last_cal",
+                fn: function(ref) {
+                  var item = ref.item
+                  return [
+                    _c("span", [
+                      _vm._v(
+                        _vm._s(
+                          (item.fecha_last_cal ? item.fecha_last_cal : "") +
+                            " " +
+                            (item.hora_last_cal ? item.hora_last_cal : "")
+                        )
                       )
                     ])
                   ]
@@ -142792,7 +142809,7 @@ var render = function() {
                                           [_vm._v(" mdi-pencil-outline ")]
                                         ),
                                         _vm._v(
-                                          "\n                Actualizar consumo"
+                                          "\n                Actualizar prescripción"
                                         )
                                       ],
                                       1

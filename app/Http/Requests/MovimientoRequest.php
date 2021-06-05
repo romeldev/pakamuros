@@ -205,4 +205,11 @@ class MovimientoRequest extends FormRequest
             'guia_remision' => "guía de remisión"
         ];
     }
+    public static function messagesMovimiento(){
+        return [
+            'cantidad.required' => 'El campo cantidad es requerido',
+            'cantidad.gt'       => 'El valor ingresado debe ser mayor a 0',
+            'cantidad.lte'      => 'El valor ingresadod ebe ser menor o igual al del contenedor'
+        ];
+    }
 }
