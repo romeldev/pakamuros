@@ -105,7 +105,12 @@
           ></prescripcion-form>
         </template>
         <template v-slot:item.cantidad="{ item }">
-          <span>{{ `${item.cantidad} ` }}L/min</span>
+          <span>{{ `${parseFloat(item.cantidad)} ` }}L/min</span>
+        </template>
+        <template v-slot:item.total="{ item }">
+          <span
+            >{{ `${parseFloat(item.total).toFixed(3)} ` }}m<sup>3</sup></span
+          >
         </template>
         <template v-slot:item.estado="{ item }">
           <v-chip :color="item.estado === 'Abierto' ? 'green' : ''" x-small>
@@ -115,12 +120,8 @@
         <template v-slot:item.fecha_apertura="{ item }">
           <span>{{ `${item.fecha_apertura} ${item.hora_apertura}` }}</span>
         </template>
-        <template v-slot:item.fecha_last_cal="{ item }">
-          <span>{{
-            `${item.fecha_last_cal ? item.fecha_last_cal : ""} ${
-              item.hora_last_cal ? item.hora_last_cal : ""
-            }`
-          }}</span>
+        <template v-slot:item.fecha_calculo="{ item }">
+          <span>{{ `${item.fecha_calculo ? item.fecha_calculo : ""}` }}</span>
         </template>
         <template v-slot:item.fecha_cierre="{ item }">
           <span>{{
@@ -141,12 +142,25 @@
             </template>
             <v-list dense>
               <v-list-item
-                v-if="can(clave, 'Modificar')"
+                v-if="
+                  can(clave, 'Modificar') &&
+                  item.id_estado !== 4 &&
+                  item.id_estado !== 5
+                "
                 @click="updateConsumo(item)"
               >
                 <v-list-item-title class="blue--text">
                   <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
                   Actualizar prescripción</v-list-item-title
+                >
+              </v-list-item>
+              <v-list-item
+                v-if="can(clave, 'Consultar')"
+                @click="viewDetalle(item)"
+              >
+                <v-list-item-title class="blue--text">
+                  <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
+                  Detalles</v-list-item-title
                 >
               </v-list-item>
             </v-list>
@@ -176,6 +190,11 @@
         </v-col>
       </v-row>
     </v-card-text>
+    <prescripcion-detalles
+      :dialog.sync="show.prescripcionDetalles"
+      :actions.sync="actionsPrescForm"
+      :prescripcion="PrescSelected"
+    ></prescripcion-detalles>
   </v-card>
 </template>
 
@@ -184,6 +203,7 @@ export default {
   props: { clave: { type: String, required: false, default: "OXPR" } },
   components: {
     PrescripcionForm: () => import("./PrescripcionForm.vue"),
+    PrescripcionDetalles: () => import("./PrescripcionDetalles.vue"),
   },
   data: () => ({
     page: 1,
@@ -195,6 +215,7 @@ export default {
     headers: [],
     show: {
       productionForm: false,
+      prescripcionDetalles: false,
     },
     search: {
       tipo: "id_atencion",
@@ -217,11 +238,11 @@ export default {
     this.loadPrescripciones();
     this.headers = [
       { text: "N° Cuenta", value: "id_atencion", sortable: false },
-      { text: "Receta", value: "receta", sortable: false },
       { text: "Paciente", value: "Paciente", sortable: false },
-      { text: "Consumo", value: "cantidad", sortable: false },
+      { text: "Flujo Actual", value: "cantidad", sortable: false },
+      { text: "Cons. Actual", value: "total", sortable: false },
       { text: "Apertura", value: "fecha_apertura", sortable: false },
-      { text: "Ultimo calc.", value: "fecha_last_cal", sortable: false },
+      { text: "Ultimo calc.", value: "fecha_calculo", sortable: false },
       { text: "Cierre", value: "fecha_cierre", sortable: false },
       { text: "Estado", value: "estado", sortable: false },
       { text: "", value: "actions", sortable: false },
@@ -232,11 +253,11 @@ export default {
       { id: "receta", value: "Receta" },
     ];
     this.estadosBusquedaPresc = [
-      { id: "Todos",      value: "Todos" },
-      { id: "Abierto",    value: "Abierto" },
-      { id: "Cerrado",    value: "Cerrado" },
+      { id: "Todos", value: "Todos" },
+      { id: "Abierto", value: "Abierto" },
+      { id: "Cerrado", value: "Cerrado" },
       { id: "Finalizado", value: "Finalizado" },
-      { id: "Baja",        value: "Baja" },
+      { id: "Baja", value: "Baja" },
     ];
   },
   methods: {
@@ -295,6 +316,10 @@ export default {
         .finally(() => {
           this.loading = false;
         });
+    },
+    viewDetalle(item) {
+      this.show.prescripcionDetalles = true;
+      this.PrescSelected = item;
     },
     updateConsumo(item) {
       this.PrescSelected = item;

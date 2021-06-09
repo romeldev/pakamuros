@@ -188,8 +188,8 @@ __webpack_require__.r(__webpack_exports__);
         if (this.dialog) {
           if (this.actions === "UPDATE") {
             this.editedItem = this.prescripcion;
-            this.editedItem.receta = null;
-            this.editedItem.cantidad = null;
+            this.editedItem.receta = null; //this.editedItem.cantidad = null;
+
             this.buscarAtencion();
           }
 

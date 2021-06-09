@@ -21543,6 +21543,25 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     clave: {
@@ -21554,6 +21573,9 @@ __webpack_require__.r(__webpack_exports__);
   components: {
     PrescripcionForm: function PrescripcionForm() {
       return __webpack_require__.e(/*! import() */ 3).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
+    },
+    PrescripcionDetalles: function PrescripcionDetalles() {
+      return __webpack_require__.e(/*! import() */ 6).then(__webpack_require__.bind(null, /*! ./PrescripcionDetalles.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue"));
     }
   },
   data: function data() {
@@ -21566,7 +21588,8 @@ __webpack_require__.r(__webpack_exports__);
       entriesItems: [],
       headers: [],
       show: {
-        productionForm: false
+        productionForm: false,
+        prescripcionDetalles: false
       },
       search: {
         tipo: "id_atencion",
@@ -21593,16 +21616,16 @@ __webpack_require__.r(__webpack_exports__);
       value: "id_atencion",
       sortable: false
     }, {
-      text: "Receta",
-      value: "receta",
-      sortable: false
-    }, {
       text: "Paciente",
       value: "Paciente",
       sortable: false
     }, {
-      text: "Consumo",
+      text: "Flujo Actual",
       value: "cantidad",
+      sortable: false
+    }, {
+      text: "Cons. Actual",
+      value: "total",
       sortable: false
     }, {
       text: "Apertura",
@@ -21610,7 +21633,7 @@ __webpack_require__.r(__webpack_exports__);
       sortable: false
     }, {
       text: "Ultimo calc.",
-      value: "fecha_last_cal",
+      value: "fecha_calculo",
       sortable: false
     }, {
       text: "Cierre",
@@ -21710,6 +21733,10 @@ __webpack_require__.r(__webpack_exports__);
       })["finally"](function () {
         _this2.loading = false;
       });
+    },
+    viewDetalle: function viewDetalle(item) {
+      this.show.prescripcionDetalles = true;
+      this.PrescSelected = item;
     },
     updateConsumo: function updateConsumo(item) {
       this.PrescSelected = item;
@@ -142652,7 +142679,23 @@ var render = function() {
                 fn: function(ref) {
                   var item = ref.item
                   return [
-                    _c("span", [_vm._v(_vm._s(item.cantidad + " ") + "L/min")])
+                    _c("span", [
+                      _vm._v(_vm._s(parseFloat(item.cantidad) + " ") + "L/min")
+                    ])
+                  ]
+                }
+              },
+              {
+                key: "item.total",
+                fn: function(ref) {
+                  var item = ref.item
+                  return [
+                    _c("span", [
+                      _vm._v(
+                        _vm._s(parseFloat(item.total).toFixed(3) + " ") + "m"
+                      ),
+                      _c("sup", [_vm._v("3")])
+                    ])
                   ]
                 }
               },
@@ -142688,16 +142731,14 @@ var render = function() {
                 }
               },
               {
-                key: "item.fecha_last_cal",
+                key: "item.fecha_calculo",
                 fn: function(ref) {
                   var item = ref.item
                   return [
                     _c("span", [
                       _vm._v(
                         _vm._s(
-                          (item.fecha_last_cal ? item.fecha_last_cal : "") +
-                            " " +
-                            (item.hora_last_cal ? item.hora_last_cal : "")
+                          "" + (item.fecha_calculo ? item.fecha_calculo : "")
                         )
                       )
                     ])
@@ -142782,7 +142823,9 @@ var render = function() {
                           "v-list",
                           { attrs: { dense: "" } },
                           [
-                            _vm.can(_vm.clave, "Modificar")
+                            _vm.can(_vm.clave, "Modificar") &&
+                            item.id_estado !== 4 &&
+                            item.id_estado !== 5
                               ? _c(
                                   "v-list-item",
                                   {
@@ -142811,6 +142854,41 @@ var render = function() {
                                         _vm._v(
                                           "\n                Actualizar prescripción"
                                         )
+                                      ],
+                                      1
+                                    )
+                                  ],
+                                  1
+                                )
+                              : _vm._e(),
+                            _vm._v(" "),
+                            _vm.can(_vm.clave, "Consultar")
+                              ? _c(
+                                  "v-list-item",
+                                  {
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.viewDetalle(item)
+                                      }
+                                    }
+                                  },
+                                  [
+                                    _c(
+                                      "v-list-item-title",
+                                      { staticClass: "blue--text" },
+                                      [
+                                        _c(
+                                          "v-icon",
+                                          {
+                                            attrs: {
+                                              color: "blue",
+                                              left: "",
+                                              dark: ""
+                                            }
+                                          },
+                                          [_vm._v(" mdi-pencil-outline ")]
+                                        ),
+                                        _vm._v("\n                Detalles")
                                       ],
                                       1
                                     )
@@ -142884,7 +142962,23 @@ var render = function() {
           )
         ],
         1
-      )
+      ),
+      _vm._v(" "),
+      _c("prescripcion-detalles", {
+        attrs: {
+          dialog: _vm.show.prescripcionDetalles,
+          actions: _vm.actionsPrescForm,
+          prescripcion: _vm.PrescSelected
+        },
+        on: {
+          "update:dialog": function($event) {
+            return _vm.$set(_vm.show, "prescripcionDetalles", $event)
+          },
+          "update:actions": function($event) {
+            _vm.actionsPrescForm = $event
+          }
+        }
+      })
     ],
     1
   )

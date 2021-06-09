@@ -6,8 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class PrescripcionControlCal extends Model
 {
+    protected $dateFormat = 'd-m-Y H:i:s';
+    const CREATED_AT = 'fecha_calculo';
+    const UPDATED_AT = null;
     protected $table = 'ox_prescripcion_control_cal';
-    public $timestamps = false;
     public $incrementing = true;
     protected $dates = ['fecha_inicial', 'fecha_final', 'fecha_calculo'];
     protected $fillable = [
@@ -21,8 +23,7 @@ class PrescripcionControlCal extends Model
         'fecha_inicial',
         'hora_inicial',
         'fecha_final',
-        'hora_final',
-        'fecha_calculo'
+        'hora_final'
     ];
     /**
      * The attributes that should be cast to native types.
@@ -30,10 +31,11 @@ class PrescripcionControlCal extends Model
      * @var array
      */
     protected $casts = [
-        'fecha_inicial' => 'datetime:d-m-Y',
+        'fecha_inicial'    => 'datetime:d-m-Y',
         'fecha_final'      => 'datetime:d-m-Y',
-        'hora_inicial'  => 'datetime:h:i A',
-        'hora_final'    => 'datetime:h:i A',
+        'fecha_calculo'    => 'datetime:d-m-Y H:i',
+        'hora_inicial'     => 'datetime:h:i A',
+        'hora_final'       => 'datetime:h:i A',
     ];
 
 }

@@ -47,6 +47,7 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('prescripcion/store', 'PrescripcionController@Registrar');
     Route::post('prescripcion/update', 'PrescripcionController@actualizar');
     Route::post('prescripciones/index', 'PrescripcionController@index');
+    Route::post('prescripciones/detalles', 'PrescripcionController@detallesPrescripcion');
     Route::post('prescripciones/lote/cerrar', 'PrescripcionController@cerrarLote');
 
     //Prescriptores

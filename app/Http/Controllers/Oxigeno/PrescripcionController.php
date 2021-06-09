@@ -36,15 +36,29 @@ class PrescripcionController extends Controller
     public function detallesPrescripcion(Request $request)
     {
         $pageSize = $request->pagesize ?? self::nElementosPagina;
+        $id_atencion = $request->id_atencion;
         // $data = DB::table('ox_prescripciones AS pre')
         $data = PrescripcionDetalle::select(
             'ox_prescripciones.*',
             DB::raw("pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
                 + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS Paciente"),
+            DB::raw(
+                "
+                CASE
+                   WHEN ox_prescripciones.id_estado IN (1)
+	                    THEN
+		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120), GETDATE()) / 60 )* (ox_prescripciones.cantidad / 1000)
+                   ELSE
+		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120),
+			            CONVERT(datetime, CONCAT(ox_prescripciones.fecha_cierre,' ', CONVERT(varchar, ox_prescripciones.hora_cierre,108)), 120)) / 60 )* (ox_prescripciones.cantidad / 1000)
+                END AS total
+                "
+            ),
             'est.nombre as estado'
         )
             ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'ox_prescripciones.id_paciente', 'pac.IdPaciente')
             ->join('ox_prescripcion_estados AS est', 'ox_prescripciones.id_estado', 'est.id')
+            ->whereRaw("ox_prescripciones.id_atencion = $id_atencion")
             ->orderByRaw("ox_prescripciones.fecha_apertura DESC,ox_prescripciones.hora_apertura DESC")
             ->paginate($pageSize);
         return ['status' => 200, 'resultado' => $data];
@@ -176,6 +190,8 @@ class PrescripcionController extends Controller
             DB::table('ox_prescripciones')
                 ->whereRaw("id_estado = 2")
                 ->update([
+                    'fecha_last_cal'       => $date,
+                    'hora_last_cal'        => $time,
                     'fecha_cierre'       => $date,
                     'hora_cierre'        => $time,
                     'id_estado'          => 3
@@ -268,17 +284,18 @@ class PrescripcionController extends Controller
     private function regControlCalcPorPrescripcion(PrescripcionDetalle $prescripcion, Int $IdEmpleado, Float $consumo, Carbon $cierre, Int $lote)
     {
         $controlCalc = new PrescripcionControlCal();
+
         $controlCalc->id_atencion = $prescripcion->id_atencion;
         $controlCalc->id_empleado = $IdEmpleado;
         $controlCalc->id_prescripcion = $prescripcion->id;
-        $controlCalc->cantidad_unidad = $prescripcion->cantidad / 1000;
+        $controlCalc->cantidad_unidad = $this->convertirLitros($prescripcion->cantidad);
         $controlCalc->cantidad_total = $consumo;
         $controlCalc->lote = $lote;
         $controlCalc->fecha_inicial = $prescripcion->carbon_fecha_inicio->format('Y-m-d');
         $controlCalc->hora_inicial = $prescripcion->carbon_fecha_inicio->format('H:i:s');
         $controlCalc->fecha_final = $cierre->format('Y-m-d');
         $controlCalc->hora_final = $cierre->format('H:i:s');
-        $controlCalc->fecha_calculo = Carbon::now()->format('Y-m-d H:i:s');
+        $controlCalc->fecha_calculo = Carbon::now()->format('d-m-Y H:i:s');
         $controlCalc->save();
     }
     private function calcCantidad(Float $cantidad, Carbon $apertura, Carbon $cierre)
@@ -286,9 +303,17 @@ class PrescripcionController extends Controller
         //CALCULAR TIEMPO DE USO EN HORAS
         $hours = ((int) $apertura->diffInMinutes($cierre)) / 60;
         // CONVERTIMOS LITROS A METROS CUBICOS
-        $cantidad = $cantidad / 1000;
+        $cantidad = $this->convertirLitros($cantidad);
         // OPTENEMOS LA CANTIDAD CONSUMIDA EN UN RANGO DE FECHA EN METROS CUBICOS
         return $hours * $cantidad;
+    }
+    /**
+     * @param  Float  $cant
+     * @return Float
+     */
+    public function convertirLitros(Float $cant)
+    {
+        return $cant / 1000;
     }
     public function calcConsumoDiario()
     {

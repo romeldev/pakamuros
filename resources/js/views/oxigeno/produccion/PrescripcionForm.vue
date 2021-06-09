@@ -169,7 +169,7 @@ export default {
           if (this.actions === "UPDATE") {
             this.editedItem = this.prescripcion;
             this.editedItem.receta = null;
-            this.editedItem.cantidad = null;
+            //this.editedItem.cantidad = null;
             this.buscarAtencion();
           }
           this.initState();
