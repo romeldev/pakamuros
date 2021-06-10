@@ -158,9 +158,18 @@
                 v-if="can(clave, 'Consultar')"
                 @click="viewDetalle(item)"
               >
-                <v-list-item-title class="blue--text">
-                  <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
+                <v-list-item-title class="green--text">
+                  <v-icon color="green" left dark> mdi-eye-outline </v-icon>
                   Detalles</v-list-item-title
+                >
+              </v-list-item>
+              <v-list-item
+                v-if="can(clave, 'Consultar')"
+                @click="closePrescripcion(item)"
+              >
+                <v-list-item-title class="deep-purple--text">
+                  <v-icon color="deep-purple" left dark> mdi-close-network </v-icon>
+                  Finalizar</v-list-item-title
                 >
               </v-list-item>
             </v-list>
@@ -298,6 +307,32 @@ export default {
       axios
         .post("/api/oxigeno/prescripciones/lote/cerrar", {
           id_empleado: id,
+        })
+        .then(({ data }) => {
+          if (data.status == "200") {
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+            this.loadPrescripciones();
+          } else {
+            Toast.fire({
+              icon: "error",
+              title: data.message,
+            });
+          }
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    closePrescripcion({id}) {
+      this.loading = true;
+      let id_emp = this.$store.getters.GET_USER_ID;
+      axios
+        .post("/api/oxigeno/prescripcion/cerrar", {
+          id_empleado: id_emp,
+          id_prescripcion: id
         })
         .then(({ data }) => {
           if (data.status == "200") {

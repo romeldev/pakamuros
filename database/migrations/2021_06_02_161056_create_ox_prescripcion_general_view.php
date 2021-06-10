@@ -44,47 +44,38 @@ class CreateOxPrescripcionGeneralView extends Migration
             SELECT upres.*
             FROM ox_prescripciones AS upres
             WHERE  upres.id_estado = 2
-        )
+        ), CALC_PRESCRIPCIONES AS (
+		  SELECT pres.*, CASE WHEN pres.id_estado IN (1)
+	             THEN
+		             (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120), GETDATE()) / 60 )*
+				     (pres.cantidad / 1000)
+                 ELSE
+		            (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
+			         CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120)) / 60 )* (pres.cantidad / 1000)
+                     END AS total,
+		  CASE WHEN pres.id_estado IN (2)
+			   THEN CASE WHEN pres.fecha_last_cal IS NOT NULL THEN
+			            (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_last_cal,' ', CONVERT(varchar, pres.hora_last_cal,108)), 120),
+						 CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120)) / 60 ) * (pres.cantidad / 1000)
+						 ELSE
+						 (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
+						 CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120)) / 60 ) * (pres.cantidad / 1000)
+						 END
+			    ELSE 0
+		END AS to_cal
+
+            FROM ox_prescripciones AS pres
+		)
 
         SELECT lp.id,lp.id_empleado_prescribe, lp.id_atencion, lp.id_paciente, lp.id_estado, fp.fecha_apertura, fp.hora_apertura, lc.fecha_calculo,
-        lp.fecha_cierre, lp.hora_cierre, lp.cantidad,
-        CASE
-            WHEN lp.id_estado IN (3,4,5) THEN
-                ISNULL((SELECT sum(cantidad_total) FROM ox_prescripcion_control_cal where id_atencion = lp.id_atencion), 0)
-            ELSE
-                CASE
-                   WHEN  lc.fecha_calculo IS NOT NULL THEN
-                       ISNULL((SELECT sum(cantidad_total) FROM ox_prescripcion_control_cal where id_atencion = lp.id_atencion), 0) +
-                       ( (DATEDIFF(minute, lc.fecha_calculo, GETDATE()) / 60 ) * (lp.cantidad / 1000))
-                       + (
-                       SUM((ISNULL(upres.cantidad, 0) / 1000) * ((DATEDIFF(minute,
-                       CONVERT(datetime, CONCAT(upres.fecha_apertura,' ', CONVERT(varchar, upres.hora_apertura,108)), 120),
-                       CONVERT(datetime, CONCAT(upres.fecha_cierre,' ', CONVERT(varchar, upres.hora_cierre,108)), 120)) / 60 ))))
-                   ELSE
-                       ISNULL((SELECT sum(cantidad_total) FROM ox_prescripcion_control_cal where id_atencion = lp.id_atencion), 0)
-                       + ((DATEDIFF(minute, CONVERT(datetime, CONCAT(lp.fecha_apertura,' ', CONVERT(varchar, lp.hora_apertura,108)), 120), GETDATE()) / 60 ) * (lp.cantidad / 1000))
-                       + (
-                       SUM((ISNULL(upres.cantidad, 0) / 1000) * ((DATEDIFF(minute,
-                       CONVERT(datetime, CONCAT(upres.fecha_apertura,' ', CONVERT(varchar, upres.hora_apertura,108)), 120),
-                       CONVERT(datetime, CONCAT(upres.fecha_cierre,' ', CONVERT(varchar, upres.hora_cierre,108)), 120)) / 60 ))))
-                END
-        END
-        AS total,
-        CASE
-            WHEN upres.id_estado = 2 THEN
-            SUM((ISNULL(upres.cantidad, 0) / 1000) * ((DATEDIFF(minute,
-                       CONVERT(datetime, CONCAT(upres.fecha_apertura,' ', CONVERT(varchar, upres.hora_apertura,108)), 120),
-                       CONVERT(datetime, CONCAT(upres.fecha_cierre,' ', CONVERT(varchar, upres.hora_cierre,108)), 120)) / 60 )))
-            ELSE
-                0
-        END AS to_cal
+        lp.fecha_cierre, lp.hora_cierre, lp.cantidad, (ISNULL((SELECT SUM(ccp.total) FROM CALC_PRESCRIPCIONES AS ccp WHERE ccp.id_atencion = lp.id_atencion AND  ccp.id_estado NOT IN (5)),0) -
+		ISNULL((SELECT SUM(ccp.total) FROM CALC_PRESCRIPCIONES AS ccp WHERE ccp.id_atencion = lp.id_atencion AND ccp.id_estado  IN (5)),0)) AS total
         FROM LAST_PRESCRIPCION AS lp
         INNER JOIN FIRST_PRESCRIPCION AS fp
         ON lp.id_atencion = fp.id_atencion
         LEFT JOIN LAST_CAL AS lc ON fp.id_atencion = lp.id_atencion
-        LEFT JOIN TO_CALC_PRESCRIPCIONES AS upres ON lp.id_atencion = upres.id_atencion
         GROUP BY lp.id,lp.id_empleado_prescribe, lp.id_atencion, lp.id_paciente, lp.id_estado, lp.cantidad, lc.fecha_calculo, lp.fecha_cierre, lp.fecha_apertura, lp.hora_apertura,
-        lp.hora_cierre, fp.fecha_apertura, fp.hora_apertura, upres.id_estado;
+        lp.hora_cierre, fp.fecha_apertura, fp.hora_apertura, lp.fecha_last_cal,lp.hora_last_cal;
           ");
       }
 

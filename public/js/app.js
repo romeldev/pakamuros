@@ -21562,6 +21562,15 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     clave: {
@@ -21732,6 +21741,35 @@ __webpack_require__.r(__webpack_exports__);
         }
       })["finally"](function () {
         _this2.loading = false;
+      });
+    },
+    closePrescripcion: function closePrescripcion(_ref3) {
+      var _this3 = this;
+
+      var id = _ref3.id;
+      this.loading = true;
+      var id_emp = this.$store.getters.GET_USER_ID;
+      axios.post("/api/oxigeno/prescripcion/cerrar", {
+        id_empleado: id_emp,
+        id_prescripcion: id
+      }).then(function (_ref4) {
+        var data = _ref4.data;
+
+        if (data.status == "200") {
+          Toast.fire({
+            icon: "success",
+            title: data.message
+          });
+
+          _this3.loadPrescripciones();
+        } else {
+          Toast.fire({
+            icon: "error",
+            title: data.message
+          });
+        }
+      })["finally"](function () {
+        _this3.loading = false;
       });
     },
     viewDetalle: function viewDetalle(item) {
@@ -142875,20 +142913,55 @@ var render = function() {
                                   [
                                     _c(
                                       "v-list-item-title",
-                                      { staticClass: "blue--text" },
+                                      { staticClass: "green--text" },
                                       [
                                         _c(
                                           "v-icon",
                                           {
                                             attrs: {
-                                              color: "blue",
+                                              color: "green",
                                               left: "",
                                               dark: ""
                                             }
                                           },
-                                          [_vm._v(" mdi-pencil-outline ")]
+                                          [_vm._v(" mdi-eye-outline ")]
                                         ),
                                         _vm._v("\n                Detalles")
+                                      ],
+                                      1
+                                    )
+                                  ],
+                                  1
+                                )
+                              : _vm._e(),
+                            _vm._v(" "),
+                            _vm.can(_vm.clave, "Consultar")
+                              ? _c(
+                                  "v-list-item",
+                                  {
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.closePrescripcion(item)
+                                      }
+                                    }
+                                  },
+                                  [
+                                    _c(
+                                      "v-list-item-title",
+                                      { staticClass: "deep-purple--text" },
+                                      [
+                                        _c(
+                                          "v-icon",
+                                          {
+                                            attrs: {
+                                              color: "deep-purple",
+                                              left: "",
+                                              dark: ""
+                                            }
+                                          },
+                                          [_vm._v(" mdi-close-network ")]
+                                        ),
+                                        _vm._v("\n                Finalizar")
                                       ],
                                       1
                                     )

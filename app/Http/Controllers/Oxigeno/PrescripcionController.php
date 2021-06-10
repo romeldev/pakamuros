@@ -102,6 +102,9 @@ class PrescripcionController extends Controller
         DB::beginTransaction();
         try {
             $prescripcion_old                     = PrescripcionDetalle::find($request->id);
+            if ($prescripcion_old->id_estado != 1) {
+                throw new \Exception("La prescripcion no se encuentra abierta");
+            }
             $prescripcion                         =  $this->replicarPrescripcion($prescripcion_old);
             $prescripcion->fecha_apertura         = $request->fecha_apertura;
             $prescripcion->hora_apertura          = $request->hora_apertura;
@@ -122,6 +125,30 @@ class PrescripcionController extends Controller
         return ['status' => 200, 'message' => 'Actualizado con exito'];
     }
 
+    public function cerrar(Request $request)
+    {
+        $id_emp = $request->id_empleado;
+        $id_prescripcion = $request->id_prescripcion;
+        DB::beginTransaction();
+        try {
+            $fecha_fin      = Carbon::now();
+            $date           = $fecha_fin->format('Y-m-d');
+            $time           = $fecha_fin->format('H:i:s');
+            $prescripcion_old                     = PrescripcionDetalle::find($id_prescripcion);
+            if ($prescripcion_old->id_estado != 1) {
+                throw new \Exception("La prescripcion no se encuentra abierta");
+            }
+            $prescripcion_old->fecha_cierre = $date;
+            $prescripcion_old->hora_cierre = $time;
+            $prescripcion_old->id_estado = 2;
+            $prescripcion_old->save();
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollback();
+            return ['status' => 500, 'message' => $th->getMessage()];
+        }
+        return ['status' => 200, 'message' => 'Operación realizada con exito'];
+    }
     public function cerrarLote(Request $request)
     {
         $id_emp = $request->id_empleado;
@@ -136,6 +163,9 @@ class PrescripcionController extends Controller
             $maxNroLote     = $nroLotePro > $nroLoteCtrl ? $nroLotePro : $nroLoteCtrl;
             //LISTO A LAS PRESCRIPCIONES SIN LOTE
             $prescripciones = PrescripcionDetalle::whereRaw("id_estado = 1 or id_estado = 2")->get();
+            if (count($prescripciones) === 0) {
+                throw new \Exception("No se encuentran prescripciones abiertas");
+            }
             $prescripciones = $prescripciones->groupBy('id_atencion');
             $cantidadTotal  = 0;
 
