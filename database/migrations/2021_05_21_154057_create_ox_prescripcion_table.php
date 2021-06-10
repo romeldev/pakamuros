@@ -33,6 +33,13 @@ class CreateOxPrescripcionTable extends Migration
 
             $table->foreign('id_estado')->references('id')->on('ox_prescripcion_estados');
         });
+        DB::connection('sqlsrv_sigh')->table('ListBarItems')->insert(
+            ['Texto'       => 'Prescripciones',
+             'Clave'       => 'OXPRESC',
+             'IdListGrupo' => 2004,
+             'Indice' => 7,
+             'KeyIcon' => 'HistoriaClinica']
+        );
     }
 
     /**

@@ -40,16 +40,19 @@
             ></v-text-field>
           </v-col>
           <v-col cols="auto" class="py-1">
-            <v-text-field
+              <v-autocomplete
+              solo
+              class="form-control"
               style="width: 10rem !important"
-              type="number"
-              min="1"
-              max="15"
-              :rules="[rules.oxigeno]"
+              label="Oxigeno L/min"
               v-model="editedItem.cantidad"
-              label="Oxigeno litros/min"
+              :items="entriesFlujoConsumo"
               :error-messages="errors.cantidad"
-            ></v-text-field>
+              item-value="cantidad"
+              item-text="descripcion"
+              clearable
+            >
+            </v-autocomplete>
           </v-col>
         </v-row>
         <v-row>
@@ -147,6 +150,7 @@ export default {
       counter: (value) => 1 <= value <= 15 || "Min 1 - Max 15",
     },
     entriesPrescriptores: [],
+    entriesFlujoConsumo: [],
     errors: [],
   }),
   computed: {
@@ -211,6 +215,7 @@ export default {
   },
   mounted() {
     this.getPrescriptores();
+    this.getFlujoConsumo();
   },
   methods: {
     initState() {
@@ -223,6 +228,19 @@ export default {
         .post("/api/oxigeno/prescriptores-select")
         .then(({ data }) => {
           this.entriesPrescriptores = data.resultados;
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+        });
+    },
+    getFlujoConsumo() {
+      axios
+        .post("/api/oxigeno/flujo-consumo-select")
+        .then(({ data }) => {
+          this.entriesFlujoConsumo = data.resultados;
         })
         .catch((error) => {
           Toast.fire({

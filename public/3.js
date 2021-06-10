@@ -127,6 +127,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -170,6 +173,7 @@ __webpack_require__.r(__webpack_exports__);
         }
       },
       entriesPrescriptores: [],
+      entriesFlujoConsumo: [],
       errors: []
     };
   },
@@ -234,6 +238,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   mounted: function mounted() {
     this.getPrescriptores();
+    this.getFlujoConsumo();
   },
   methods: {
     initState: function initState() {
@@ -254,14 +259,27 @@ __webpack_require__.r(__webpack_exports__);
         });
       });
     },
-    save: function save() {
+    getFlujoConsumo: function getFlujoConsumo() {
       var _this2 = this;
+
+      axios.post("/api/oxigeno/flujo-consumo-select").then(function (_ref2) {
+        var data = _ref2.data;
+        _this2.entriesFlujoConsumo = data.resultados;
+      })["catch"](function (error) {
+        Toast.fire({
+          icon: "error",
+          title: error.response.data.message
+        });
+      });
+    },
+    save: function save() {
+      var _this3 = this;
 
       var id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado_apertura = id;
       var url_action = this.actions === "UPDATE" ? "/api/oxigeno/prescripcion/update" : "/api/oxigeno/prescripcion/store";
-      axios.post(url_action, this.editedItem).then(function (_ref2) {
-        var data = _ref2.data;
+      axios.post(url_action, this.editedItem).then(function (_ref3) {
+        var data = _ref3.data;
 
         if (data.status == "200") {
           Toast.fire({
@@ -269,9 +287,9 @@ __webpack_require__.r(__webpack_exports__);
             title: data.message
           });
 
-          _this2.$emit("update:actions", "SUCCESS");
+          _this3.$emit("update:actions", "SUCCESS");
 
-          _this2.dialogState = false;
+          _this3.dialogState = false;
         } else {
           Toast.fire({
             icon: "error",
@@ -286,13 +304,13 @@ __webpack_require__.r(__webpack_exports__);
 
         if (error.response.status == 422) {
           //console.log(errors);
-          _this2.errors = error.response.data.errors;
+          _this3.errors = error.response.data.errors;
         } // console.log(error.config);
 
       });
     },
     buscarAtencion: function buscarAtencion() {
-      var _this3 = this;
+      var _this4 = this;
 
       this.loading = true;
       this.items = [];
@@ -301,11 +319,11 @@ __webpack_require__.r(__webpack_exports__);
         parametro: this.editedItem.id_atencion,
         page: 1,
         pagesize: 6
-      }).then(function (_ref3) {
-        var data = _ref3.data;
+      }).then(function (_ref4) {
+        var data = _ref4.data;
 
         if (data.resultado.data.length > 0) {
-          _this3.atencion = data.resultado.data[0];
+          _this4.atencion = data.resultado.data[0];
         }
       })["catch"](function (error) {
         if (error.response) {
@@ -315,7 +333,7 @@ __webpack_require__.r(__webpack_exports__);
           } // console.log(error.config);
 
       })["finally"](function () {
-        _this3.loading = false;
+        _this4.loading = false;
       });
     }
   }
@@ -510,15 +528,17 @@ var render = function() {
                     "v-col",
                     { staticClass: "py-1", attrs: { cols: "auto" } },
                     [
-                      _c("v-text-field", {
+                      _c("v-autocomplete", {
+                        staticClass: "form-control",
                         staticStyle: { width: "10rem !important" },
                         attrs: {
-                          type: "number",
-                          min: "1",
-                          max: "15",
-                          rules: [_vm.rules.oxigeno],
-                          label: "Oxigeno litros/min",
-                          "error-messages": _vm.errors.cantidad
+                          solo: "",
+                          label: "Oxigeno L/min",
+                          items: _vm.entriesFlujoConsumo,
+                          "error-messages": _vm.errors.cantidad,
+                          "item-value": "cantidad",
+                          "item-text": "descripcion",
+                          clearable: ""
                         },
                         model: {
                           value: _vm.editedItem.cantidad,

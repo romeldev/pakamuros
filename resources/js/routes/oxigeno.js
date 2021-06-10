@@ -28,7 +28,12 @@ export const oxigenoRoutes = {
         {
             path: "/spa/oxigeno/produccion",
             name: "produccion",
-            component: require('../views/oxigeno/produccion/Index').default,
+            component: require('../views/oxigeno/produccion/Produccion').default,
+        },
+        {
+            path: "/spa/oxigeno/prescripcion",
+            name: "prescripcion",
+            component: require('../views/oxigeno/produccion/Prescripcion').default,
         },
         {
             path: "/spa/oxigeno/reportes",

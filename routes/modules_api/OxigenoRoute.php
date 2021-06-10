@@ -50,6 +50,7 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('prescripciones/index', 'PrescripcionController@index');
     Route::post('prescripciones/detalles', 'PrescripcionController@detallesPrescripcion');
     Route::post('prescripciones/lote/cerrar', 'PrescripcionController@cerrarLote');
+    Route::post('flujo-consumo-select', 'PrescripcionController@flujoConsumoSelect');
 
     //Prescriptores
     Route::post('prescriptores-select', 'PrescripcionController@prescriptoresSelect');

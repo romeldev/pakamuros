@@ -63,6 +63,12 @@ class PrescripcionController extends Controller
             ->paginate($pageSize);
         return ['status' => 200, 'resultado' => $data];
     }
+    public function flujoConsumoSelect()
+    {
+        $resultado = DB::table("ox_flujo_consumo")
+        ->select("ox_flujo_consumo.*",DB::raw("STR(cantidad, 4, 2) + ' ' + unidad_medida AS descripcion"))->get();
+        return ['status' => 200, 'message' => 'OK', 'resultados' => $resultado ?? []];
+    }
     public function prescriptoresSelect()
     {
         $data = DB::connection('sqlsrv_sigh')->table('Empleados AS emp')

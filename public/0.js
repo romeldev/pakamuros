@@ -2481,6 +2481,13 @@ var oxigenoGroup = {
     },
     clave: "OXPR"
   }, {
+    icon: "mdi-shape-circle-plus",
+    title: "Prescripción",
+    to: {
+      name: "prescripcion"
+    },
+    clave: "OXPRESC"
+  }, {
     icon: "mdi-file-pdf",
     title: "Reportes",
     to: {

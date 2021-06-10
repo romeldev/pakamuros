@@ -81,7 +81,7 @@
               depressed
               color="primary"
               class="float-right text-xs mx-2"
-              v-if="can(clave, 'Agregar')"
+              v-if="can(clave, 'Modificar')"
               :loading="loading"
               @click="closeLote()"
             >
@@ -144,8 +144,7 @@
               <v-list-item
                 v-if="
                   can(clave, 'Modificar') &&
-                  item.id_estado !== 4 &&
-                  item.id_estado !== 5
+                  item.id_estado == 1
                 "
                 @click="updateConsumo(item)"
               >
@@ -164,7 +163,8 @@
                 >
               </v-list-item>
               <v-list-item
-                v-if="can(clave, 'Consultar')"
+                v-if="can(clave, 'Modificar') &&
+                  item.id_estado == 1"
                 @click="closePrescripcion(item)"
               >
                 <v-list-item-title class="deep-purple--text">
@@ -206,10 +206,9 @@
     ></prescripcion-detalles>
   </v-card>
 </template>
-
 <script>
 export default {
-  props: { clave: { type: String, required: false, default: "OXPR" } },
+  props: { clave: { type: String, required: false, default: "OXPRESC" } },
   components: {
     PrescripcionForm: () => import("./PrescripcionForm.vue"),
     PrescripcionDetalles: () => import("./PrescripcionDetalles.vue"),
