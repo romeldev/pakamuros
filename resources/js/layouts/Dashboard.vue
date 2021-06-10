@@ -245,6 +245,13 @@ export default {
                   clave: "ID_FormatoICI",
                   color: "",
               },
+              {
+                  icon: "mdi-file-pdf",
+                  title: "ICI/IDI Mensual",
+                  to: { name: "farmacia.reporte.ici_mensual" },
+                  clave: "ID_FormatoICI",
+                  color: "",
+              },
           ],
       },
       ],

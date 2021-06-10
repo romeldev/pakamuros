@@ -92,7 +92,7 @@ class RecetaView extends Model
 
     public static function datosSeguroSIS($idSiaSis, $codigo)
     {
-        $injectQuery = "'where idSiaSis=$idSiaSis and codigo=$codigo'";
+        $injectQuery = "'where idSiaSis=$idSiaSis and codigo=''$codigo'''";
         $responseArray = DB::connection('sqlsrv_sigh_externa')->select("exec SisFiltraPacientesAfiliados $injectQuery",);
         $responseCollect = collect($responseArray)->first() ?? null;
         return $responseCollect;
