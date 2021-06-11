@@ -28,6 +28,8 @@ class ArchivoClinicoController extends Controller
             ->join("Servicios as s", "s.IdServicio", "=", "c.IdServicio")
             ->leftJoin("Medicos as m", "m.IdMedico", "=", "c.IdMedico")
             ->leftJoin("Empleados as e", "e.IdEmpleado", "=", "m.IdEmpleado")
+            ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion","=","at_da.idAtencion")
+            ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen","=","estb.IdEstablecimiento")
             ->select(
                 "c.Fecha",
                 "c.HoraInicio",
@@ -39,6 +41,7 @@ class ArchivoClinicoController extends Controller
                 "p.Telefono",
                 "ff.Descripcion AS FuenteFinanciamiento",
                 "s.Nombre as Servicio",
+                "estb.Nombre as Referencia",
                 DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres  AS Doctor")
             )
             ->orderByRaw("c.Fecha,s.Nombre,c.HoraInicio")
