@@ -9,7 +9,7 @@
             <th style="font-weight: bold;">Estado</th>
             <th style="font-weight: bold;">Analisis</th>
             @for ($i = 1; $i < count( (array)$produccion[0]) -2; $i++)
-            <th style="font-weight: bold;">{{ $i }}</th>
+            <th style="font-weight: bold;">Día {{ $i }}</th>
             @endfor
             <th style="font-weight: bold;">Total</th>
         </tr>
