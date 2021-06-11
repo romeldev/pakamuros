@@ -329,7 +329,7 @@ export default {
       axios
         .post("/api/oxigeno/prescripcion/cerrar", {
           id_empleado: id_emp,
-          id_prescripcion: id
+          id_prescripcion: id,
         })
         .then(({ data }) => {
           if (data.status == "200") {
@@ -348,6 +348,16 @@ export default {
         .finally(() => {
           this.loading = false;
         });
+    },
+    limpiar() {
+      this.page = 1;
+      this.totalPages = 0;
+      Object.assign(this.search, {
+        tipo: "id_atencion",
+        param: "",
+        estadoBusSelec: "0",
+      });
+      this.loadPrescripciones();
     },
     viewDetalle(item) {
       this.show.prescripcionDetalles = true;

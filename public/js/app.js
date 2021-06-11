@@ -21725,6 +21725,16 @@ __webpack_require__.r(__webpack_exports__);
         _this3.loading = false;
       });
     },
+    limpiar: function limpiar() {
+      this.page = 1;
+      this.totalPages = 0;
+      Object.assign(this.search, {
+        tipo: "id_atencion",
+        param: "",
+        estadoBusSelec: "0"
+      });
+      this.loadPrescripciones();
+    },
     viewDetalle: function viewDetalle(item) {
       this.show.prescripcionDetalles = true;
       this.PrescSelected = item;
