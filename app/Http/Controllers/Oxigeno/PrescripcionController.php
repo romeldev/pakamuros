@@ -138,6 +138,7 @@ class PrescripcionController extends Controller
             $prescripcion->save();
             $prescripcion_old->id_estado          = 2;
             $prescripcion_old->fecha_cierre       = $request->fecha_apertura;
+            $prescripcion_old->id_empleado_cierre = $request->id_empleado_apertura;
             $prescripcion_old->hora_cierre        = $request->hora_apertura;
             $prescripcion_old->save();
             DB::commit();
@@ -161,8 +162,9 @@ class PrescripcionController extends Controller
             if ($prescripcion_old->id_estado != 1) {
                 throw new \Exception("La prescripcion no se encuentra abierta");
             }
-            $prescripcion_old->fecha_cierre = $date;
-            $prescripcion_old->hora_cierre = $time;
+            $prescripcion_old->fecha_cierre       = $date;
+            $prescripcion_old->hora_cierre        = $time;
+            $prescripcion_old->id_empleado_cierre = $id_emp;
             $prescripcion_old->id_estado = 2;
             $prescripcion_old->save();
             DB::commit();

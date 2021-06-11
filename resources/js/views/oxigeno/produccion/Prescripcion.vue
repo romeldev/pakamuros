@@ -202,14 +202,20 @@
       :actions.sync="actionsPrescForm"
       :prescripcion="PrescSelected"
     ></prescripcion-detalles>
+    <contabilizar-prod-form
+      :dialog.sync="show.contabilizarProdForm"
+      :actions.sync="actionsPrescForm"
+    ></contabilizar-prod-form>
   </v-card>
 </template>
 <script>
+import ContabilizarProdForm from './ContabilizarProdForm.vue';
 export default {
   props: { clave: { type: String, required: false, default: "OXPRESC" } },
   components: {
     PrescripcionForm: () => import("./PrescripcionForm.vue"),
     PrescripcionDetalles: () => import("./PrescripcionDetalles.vue"),
+    ContabilizarProdForm: () => import("./ContabilizarProdForm.vue"),
   },
   data: () => ({
     page: 1,
@@ -222,6 +228,7 @@ export default {
     show: {
       productionForm: false,
       prescripcionDetalles: false,
+      contabilizarProdForm: true,
     },
     search: {
       tipo: "id_atencion",
