@@ -116,10 +116,15 @@ class OrdenMedicaController extends Controller
             if(strtoupper($tipo) == 'FARMACIA')
             {
                 // RECETA FARMACIA
+                $seguro = null;
+                if(!empty($atencion->SisCodigo)) {
+                    $seguro = RecetaView::datosSeguroSIS($atencion->IdSiaSis, $atencion->SisCodigo);
+                }
 
-                $seguro = RecetaView::datosSeguroSIS($atencion->IdSiaSis, $atencion->SisCodigo);
+                $diagnosticos = RecetaView::recetaDiagnosticos($atencion->IdAtencionMain);
+
                 $pdf->loadHeaderView('pdf.emergencia.receta.header_farm', compact('cabecera'));
-                $pdf->loadView('pdf.emergencia.receta.body_farm', compact('cabecera', 'atencion', 'detalles', 'seguro'));
+                $pdf->loadView('pdf.emergencia.receta.body_farm', compact('cabecera', 'atencion', 'detalles', 'seguro', 'diagnosticos'));
                 $pdf->loadFooterView('pdf.emergencia.receta.footer_farm', compact('cabecera','adicional', 'usuarioGenera'));
 
 
@@ -129,9 +134,10 @@ class OrdenMedicaController extends Controller
 
             } else
             {
+                $diagnosticos = RecetaView::recetaDiagnosticos($atencion->IdAtencionMain);
 
                 $pdf->loadHeaderView('pdf.emergencia.receta.header_servicio', compact('cabecera'));
-                $pdf->loadView('pdf.emergencia.receta.body_servicio', compact('cabecera', 'atencion', 'detalles'));
+                $pdf->loadView('pdf.emergencia.receta.body_servicio', compact('cabecera', 'atencion', 'detalles', 'diagnosticos'));
                 $pdf->loadFooterView('pdf.emergencia.receta.footer_servicio', compact('cabecera','adicional', 'usuarioGenera'));
             }
         }

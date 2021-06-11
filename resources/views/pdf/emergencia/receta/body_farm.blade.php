@@ -66,9 +66,35 @@
     </tr>
     <tr>
         <td colspan="2" class="font-size-11">
-            Diag: {{ explode("¨", $atencion->CitaDiagMed)[0] ?? '-' }}
+            Diagnósticos: {{ explode("¨", $atencion->CitaDiagMed)[0] ?? '-' }}
         </td>
     </tr>
+</table>
+
+{{-- DIAGNOSTICOS --}}
+<table width="100%" class="mt-1">
+    <thead>
+    <tr>
+        <th width="20%" class="font-size-10 text-left border-bottom">TIPO</th>
+        <th width="20%" class="font-size-10 text-left border-bottom">CIE 10</th>
+        <th width="20%" class="font-size-10 text-left border-bottom">DESCRIPCIÓN</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach($diagnosticos as $diagnostico)
+        <tr>
+            <td class="text-left font-size-10">{{ $diagnostico->Tipo }}</td>
+            <td class="text-left font-size-10">{{ $diagnostico->codigoCIE10 }}</td>
+            <td class="text-left font-size-10">{{ $diagnostico->descripcion }}</td>
+        </tr>
+    @endforeach
+
+    <tr>
+        <td class="text-left border-bottom"></td>
+        <td class="text-left border-bottom"></td>
+        <td class="text-left border-bottom"></td>
+    </tr>
+    </tbody>
 </table>
 
 {{-- DETALLE --}}
@@ -83,7 +109,7 @@
     <tbody>
     @foreach($detalles as $detalle)
         <tr>
-            <td class="font-size-10">{{ $detalle->Nombre }}</td>
+            <td class="font-size-10">{{ $detalle->Codigo }} {{ $detalle->Nombre }}</td>
             <td class="text-right font-size-10">{{ $detalle->CantidadPedida }}</td>
         </tr>
     @endforeach

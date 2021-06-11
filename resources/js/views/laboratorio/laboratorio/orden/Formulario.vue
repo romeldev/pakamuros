@@ -536,7 +536,7 @@ export default {
       Cama: null,
       Estado: "Ingresado",
       EsPrograma: null,
-      id_atencion: null
+      id_atencion: null,
     },
     ordenLaboratorioOriginal: {
       IdOrdenLaboratorio: "",
@@ -637,7 +637,9 @@ export default {
     servicio: {},
     tiposReferencias: [],
     tiposSexo: [],
-    atencion: {},
+    atencion: {
+      IdAtencion: null,
+    },
     paramBusAten: "",
     ordenesPrevias: [],
     errors: [],
@@ -779,7 +781,6 @@ export default {
       }
     },
     save() {
-      this.loading.guardar = true;
       //examenes
       let examenes = this.$store.getters.GET_EXAMENES_ORDEN;
       this.ordenLaboratorio.examenes = examenes;
@@ -814,6 +815,7 @@ export default {
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
       this.ordenLaboratorio.IdEmpleado = id;
+      this.loading.guardar = true;
       axios
         .post(`/api/laboratorio/orden/store`, this.ordenLaboratorio)
         .then(({ data }) => {
