@@ -21524,8 +21524,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     clave: {
@@ -21558,7 +21556,7 @@ __webpack_require__.r(__webpack_exports__);
       search: {
         tipo: "id_atencion",
         param: "",
-        estadoBusSelec: "Todos"
+        estadoBusSelec: "0"
       },
       actionsPrescForm: "NONE",
       PrescSelected: null,
@@ -21623,19 +21621,19 @@ __webpack_require__.r(__webpack_exports__);
       value: "Receta"
     }];
     this.estadosBusquedaPresc = [{
-      id: "Todos",
+      id: "0",
       value: "Todos"
     }, {
-      id: "Abierto",
+      id: "1",
       value: "Abierto"
     }, {
-      id: "Cerrado",
+      id: "2",
       value: "Cerrado"
     }, {
-      id: "Finalizado",
+      id: "3",
       value: "Finalizado"
     }, {
-      id: "Baja",
+      id: "4",
       value: "Baja"
     }];
   },
@@ -21661,7 +21659,8 @@ __webpack_require__.r(__webpack_exports__);
       this.items = [];
       axios.post("/api/oxigeno/prescripciones/index", {
         page: this.page,
-        pagesize: this.pageSize
+        pagesize: this.pageSize,
+        search: this.search
       }).then(function (_ref) {
         var data = _ref.data;
         _this.entriesItems = data.resultado.data;
@@ -21670,7 +21669,6 @@ __webpack_require__.r(__webpack_exports__);
         _this.loading = false;
       });
     },
-    searchPrescripciones: function searchPrescripciones() {},
     closeLote: function closeLote() {
       var _this2 = this;
 
@@ -142427,9 +142425,7 @@ var render = function() {
                                           ) {
                                             return null
                                           }
-                                          return _vm.searchPrescripciones(
-                                            $event
-                                          )
+                                          return _vm.loadPrescripciones($event)
                                         }
                                       },
                                       model: {
@@ -142487,7 +142483,7 @@ var render = function() {
                                           color: "primary",
                                           loading: _vm.loading
                                         },
-                                        on: { click: _vm.searchPrescripciones }
+                                        on: { click: _vm.loadPrescripciones }
                                       },
                                       [
                                         _vm._v(
@@ -142847,7 +142843,11 @@ var render = function() {
                                               dark: ""
                                             }
                                           },
-                                          [_vm._v(" mdi-close-network ")]
+                                          [
+                                            _vm._v(
+                                              "\n                  mdi-close-network\n                "
+                                            )
+                                          ]
                                         ),
                                         _vm._v("\n                Finalizar")
                                       ],

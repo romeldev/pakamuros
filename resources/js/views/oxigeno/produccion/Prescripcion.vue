@@ -39,7 +39,7 @@
                     label="Parametro busqueda de paciente"
                     single-line
                     hide-details
-                    v-on:keyup.enter="searchPrescripciones"
+                    v-on:keyup.enter="loadPrescripciones"
                   ></v-text-field>
                   <div style="width: 130px !important">
                     <v-select
@@ -60,7 +60,7 @@
                     class="btn btn-outline-secondary form-control"
                     color="primary"
                     :loading="loading"
-                    @click="searchPrescripciones"
+                    @click="loadPrescripciones"
                   >
                     Buscar
                   </v-btn>
@@ -142,10 +142,7 @@
             </template>
             <v-list dense>
               <v-list-item
-                v-if="
-                  can(clave, 'Modificar') &&
-                  item.id_estado == 1
-                "
+                v-if="can(clave, 'Modificar') && item.id_estado == 1"
                 @click="updateConsumo(item)"
               >
                 <v-list-item-title class="blue--text">
@@ -163,12 +160,13 @@
                 >
               </v-list-item>
               <v-list-item
-                v-if="can(clave, 'Modificar') &&
-                  item.id_estado == 1"
+                v-if="can(clave, 'Modificar') && item.id_estado == 1"
                 @click="closePrescripcion(item)"
               >
                 <v-list-item-title class="deep-purple--text">
-                  <v-icon color="deep-purple" left dark> mdi-close-network </v-icon>
+                  <v-icon color="deep-purple" left dark>
+                    mdi-close-network
+                  </v-icon>
                   Finalizar</v-list-item-title
                 >
               </v-list-item>
@@ -228,7 +226,7 @@ export default {
     search: {
       tipo: "id_atencion",
       param: "",
-      estadoBusSelec: "Todos",
+      estadoBusSelec: "0",
     },
     actionsPrescForm: "NONE",
     PrescSelected: null,
@@ -261,11 +259,11 @@ export default {
       { id: "receta", value: "Receta" },
     ];
     this.estadosBusquedaPresc = [
-      { id: "Todos", value: "Todos" },
-      { id: "Abierto", value: "Abierto" },
-      { id: "Cerrado", value: "Cerrado" },
-      { id: "Finalizado", value: "Finalizado" },
-      { id: "Baja", value: "Baja" },
+      { id: "0", value: "Todos" },
+      { id: "1", value: "Abierto" },
+      { id: "2", value: "Cerrado" },
+      { id: "3", value: "Finalizado" },
+      { id: "4", value: "Baja" },
     ];
   },
   methods: {
@@ -290,6 +288,7 @@ export default {
         .post("/api/oxigeno/prescripciones/index", {
           page: this.page,
           pagesize: this.pageSize,
+          search: this.search,
         })
         .then(({ data }) => {
           this.entriesItems = data.resultado.data;
@@ -299,7 +298,6 @@ export default {
           this.loading = false;
         });
     },
-    searchPrescripciones() {},
     closeLote() {
       this.loading = true;
       let id = this.$store.getters.GET_USER_ID;
@@ -325,7 +323,7 @@ export default {
           this.loading = false;
         });
     },
-    closePrescripcion({id}) {
+    closePrescripcion({ id }) {
       this.loading = true;
       let id_emp = this.$store.getters.GET_USER_ID;
       axios

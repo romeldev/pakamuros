@@ -20,7 +20,23 @@ class PrescripcionController extends Controller
     public function index(Request $request)
     {
         $pageSize = $request->pagesize ?? self::nElementosPagina;
-        // $data = DB::table('ox_prescripciones AS pre')
+        $search = (object) $request->search;
+        $tipo = $search->tipo;
+        $param = $search->param;
+        $estadoBusSelec = $search->estadoBusSelec;
+        $estadoQuery = $estadoBusSelec == 0 ? " " : " and v_pres.id_estado = '$estadoBusSelec'";
+        $rawQuery = "1 = 1";
+
+        if (strlen($param) > 0) {
+            $rawQuery = "$tipo = $param";
+            if ($tipo === "ApeNom") {
+                $rawQuery = "upper(pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' '
+                + COALESCE(pac.PrimerNombre,'')+ ' '
+                 + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'')) like upper('%' +'" . $param . "' + '%')";
+            }
+        }
+        $rawQuery = $rawQuery . $estadoQuery;
+
         $data = Prescripcion::select(
             'v_pres.*',
             DB::raw("pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
@@ -29,6 +45,7 @@ class PrescripcionController extends Controller
         )
             ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'v_pres.id_paciente', 'pac.IdPaciente')
             ->join('ox_prescripcion_estados AS est', 'v_pres.id_estado', 'est.id')
+            ->whereRaw($rawQuery)
             ->orderByRaw("v_pres.fecha_apertura DESC,v_pres.hora_apertura DESC")
             ->paginate($pageSize);
         return ['status' => 200, 'resultado' => $data];
@@ -66,7 +83,7 @@ class PrescripcionController extends Controller
     public function flujoConsumoSelect()
     {
         $resultado = DB::table("ox_flujo_consumo")
-        ->select("ox_flujo_consumo.*",DB::raw("STR(cantidad, 4, 2) + ' ' + unidad_medida AS descripcion"))->get();
+            ->select("ox_flujo_consumo.*", DB::raw("STR(cantidad, 4, 2) + ' ' + unidad_medida AS descripcion"))->get();
         return ['status' => 200, 'message' => 'OK', 'resultados' => $resultado ?? []];
     }
     public function prescriptoresSelect()
