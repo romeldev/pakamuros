@@ -220,7 +220,7 @@ export default {
   data: () => ({
     page: 1,
     totalPages: 0,
-    pageSize: 9,
+    pageSize: 3,
     pageSizes: [3, 6, 9],
     loading: false,
     entriesItems: [],
@@ -278,6 +278,17 @@ export default {
       { id: "3", value: "Finalizado" },
       { id: "4", value: "Baja" },
     ];
+
+    let query = Object.assign({}, this.$route.query);
+    if (Object.keys(query).length > 0) {
+      Object.assign(this.search, query);
+    } else {
+      Object.assign(query, this.search);
+      this.$router.push({ query });
+    }
+    for (var key in this.search) {
+      this.search[key] = null;
+    }
   },
   methods: {
     initialForm() {
@@ -312,7 +323,7 @@ export default {
         });
     },
     closeLote() {
-      this.actionsContProdForm = 'CREATE';
+      this.actionsContProdForm = "CREATE";
       this.show.contabilizarProdForm = true;
     },
     closePrescripcion({ id }) {
