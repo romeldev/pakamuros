@@ -8,6 +8,8 @@ import { consultaExternaGroup } from './groupsLeft/consultaExterna';
 import { mantenimientoGroup } from './groupsLeft/mantenimiento';
 import { configuracionGroup } from './groupsLeft/configuracion';
 import {emergenciaGroup} from "./groupsLeft/emergencia";
+import { soporteGroup } from "./groupsLeft/soporte";
+
 export const groupsLeft = [
     labGroup,
     cajaGroup,
@@ -18,4 +20,5 @@ export const groupsLeft = [
     emergenciaGroup,
     mantenimientoGroup,
     configuracionGroup,
+    soporteGroup,
 ];

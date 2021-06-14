@@ -12,6 +12,7 @@ import { reportRoutes } from './report';
 import { consultaExternaRoutes } from './consultaExterna';
 import { emergenciaRoutes } from './emergencia';
 import { farmaciaRoutes } from './farmacia';
+import { soporteRoutes } from './soporte';
 
 Vue.use(VueRouter);
 
@@ -27,6 +28,7 @@ const routes = [
     consultaExternaRoutes,
     emergenciaRoutes,
     farmaciaRoutes,
+    soporteRoutes,
     //Authorized siempre tiene que ir al final
     unauthorizedRoute,
 ];

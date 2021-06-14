@@ -33,7 +33,7 @@
                                 color="blue"
                                 class="mt-4"
                                 min="2021-05-24"
-                                :max="new Date().toISOString().substr(0, 10)"
+                                :max="maximaFecha"
                             ></v-date-picker>
 
                             <button type="submit" class="btn btn-block btn-primary text-white">
@@ -61,9 +61,24 @@ export default {
     watch: {},
     computed:
     {
+        maximaFecha() {
+            let fecha = new Date();
+            fecha.setDate(fecha.getDate() - 1);
+            return fecha.toISOString().substr(0, 10);
+        }
     },
-    mounted() {},
+    mounted() {
+        this.inicializar();
+    },
     methods: {
+        inicializar()
+        {
+            let fecha = new Date();
+            fecha.setDate(fecha.getDate() -1);
+            this.parametros.fecha = fecha.toISOString().substr(0, 10);
+        },
+
+
         generarReporte() {
             let p = this.parametros;
             let query = "?";

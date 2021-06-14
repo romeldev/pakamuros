@@ -14,9 +14,9 @@
                         <v-btn icon @click.stop="clipped = !clipped">
                             <v-icon>mdi-application</v-icon>
                         </v-btn>-->
-      <v-btn icon @click.stop="fixed = !fixed">
-        <v-icon>mdi-minus</v-icon>
-      </v-btn>
+<!--      <v-btn icon @click.stop="fixed = !fixed" disabled>-->
+<!--        <v-icon>mdi-minus</v-icon>-->
+<!--      </v-btn>-->
       <v-toolbar-title>
         <v-menu bottom offset-y>
           <template v-slot:activator="{ on, attrs }">
@@ -136,9 +136,9 @@
       >
         <v-icon>mdi-refresh</v-icon>
       </v-btn>
-      <v-btn icon @click.stop="rightDrawer = !rightDrawer">
+<!--      <v-btn icon @click.stop="rightDrawer = !rightDrawer">
         <v-icon>mdi-menu</v-icon>
-      </v-btn>
+      </v-btn>-->
     </v-app-bar>
     <v-main>
       <div class="mx-2">
@@ -147,12 +147,12 @@
         </transition>
       </div>
     </v-main>
-    <navegation-drawer-right
+<!--    <navegation-drawer-right
       :right.sync="right"
       :rightDrawer.sync="rightDrawer"
       :showDialog.sync="showPassForm"
       :noAction.sync="noAction"
-    ></navegation-drawer-right>
+    ></navegation-drawer-right>-->
     <!-- <v-footer :absolute="!fixed" app>
                          <span>&copy; {{ new Date().getFullYear() }}</span>
                         </v-footer> -->
@@ -166,8 +166,7 @@
 <script>
 import passwordForm from "../components/DialogPassChange";
 import navegationDrawerLeft from "./NavegationDraweLeft.vue";
-import NavegationDrawerRight from "./NavegationDrawerRight.vue";
-import navegationDrawerRight from "./NavegationDrawerRight.vue";
+// import NavegationDrawerRight from "./NavegationDrawerRight.vue";
 import notifications from "./Notifications.vue";
 
 export default {
@@ -175,7 +174,7 @@ export default {
     passwordForm,
     navegationDrawerLeft,
     notifications,
-    NavegationDrawerRight,
+    // NavegationDrawerRight,
   },
   props: ["user"],
   data() {
