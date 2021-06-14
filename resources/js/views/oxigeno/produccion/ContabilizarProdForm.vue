@@ -10,6 +10,8 @@
             <v-select
               dense
               solo
+              hide-details
+              disabled
               v-model="editedItem.produccion.id_contenedor"
               :error-messages="errors.id_contenedor"
               item-text="descripcion"
@@ -26,6 +28,8 @@
             <v-select
               dense
               solo
+              hide-details
+              disabled
               v-model="editedItem.id_contenedor_red"
               item-text="descripcion"
               item-value="id"
@@ -37,7 +41,7 @@
           </v-col>
         </v-row>
         <v-row>
-          <v-col cols="auto" class="py-1 pr-1">
+          <v-col cols="auto" class="py-2 pr-1">
             <v-text-field
               v-model="editedItem.produccion.registro_sanitario"
               :error-messages="errors.registro_sanitario"
@@ -46,7 +50,7 @@
             >
             </v-text-field>
           </v-col>
-          <v-col cols="auto" class="py-1">
+          <v-col cols="auto" class="py-2">
             <v-text-field
               v-model="editedItem.produccion.responsable_planta"
               :error-messages="errors.responsable_planta"
@@ -54,7 +58,7 @@
               class="my-0 py-0"
             />
           </v-col>
-          <v-col cols="auto" class="py-1">
+          <v-col cols="auto" class="py-2">
             <v-text-field
               v-model="editedItem.produccion.quimico_responsable"
               :error-messages="errors.quimico_responsable"
@@ -62,21 +66,12 @@
               class="my-0 py-0"
             />
           </v-col>
-          <v-col cols="auto" class="py-1">
-            <v-text-field
-              dense
-              v-bind:value="atencion.Servicio"
-              placeholder="Servicio"
-              label="Servicio"
-              :disabled="actions === 'UPDATE'"
-            ></v-text-field>
-          </v-col>
         </v-row>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn color="error" @click="dialogState = false">CANCELAR</v-btn>
-        <v-btn color="primary" @click="save()">GUARDAR</v-btn>
+        <v-btn color="primary" @click="closeLote()">GUARDAR</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -97,11 +92,11 @@ export default {
     editedItem: {
       id_empleado: null,
       contenedores: [],
-      id_contenedor_red: null,
+      id_contenedor_red: 1,
       cantidad: null,
       produccion: {
         id: null,
-        id_contenedor: null,
+        id_contenedor: 1067,
         lote: null,
         fecha: null,
         hora: null,
@@ -113,11 +108,6 @@ export default {
       fecha_apertura: "",
       hora_apertura: "",
       receta: null,
-    },
-    atencion: {
-      ApellidosNombres: null,
-      IdAtencion: null,
-      Servicio: null,
     },
     rules: {
       counter: (value) => 1 <= value <= 15 || "Min 1 - Max 15",
@@ -144,50 +134,44 @@ export default {
     dialogState: {
       get() {
         if (this.dialog) {
-          if (this.actions === "UPDATE") {
-            this.editedItem.receta = null;
-            //this.editedItem.cantidad = null;
-            this.buscarAtencion();
-          }
           this.initState();
         }
         return this.dialog;
       },
       set(val) {
         if (val === false) {
-          this.editedItem = {
-            id_paciente: null,
-            id_atencion: null,
+          (this.editedItem = {
+            id_empleado: null,
+            contenedores: [],
+            id_contenedor_red: 1,
             cantidad: null,
+            produccion: {
+              id: null,
+              id_contenedor: 1067,
+              lote: null,
+              fecha: null,
+              hora: null,
+              responsable_planta: null,
+              quimico_responsable: null,
+              cantidad_llenado: null,
+              estado: null,
+            },
             fecha_apertura: "",
             hora_apertura: "",
-          };
-          this.atencion = {
-            ApellidosNombres: null,
-            IdAtencion: null,
-            Servicio: null,
-          };
-          this.errors = [];
+            receta: null,
+          }),
+            (this.errors = []);
         }
+        this.$emit("update:actions", "SUCCESS");
         this.$emit("update:dialog", val);
       },
     },
   },
-  watch: {
-    "atencion.IdAtencion": {
-      handler: function (val, oldVal) {
-        this.editedItem.id_atencion = val;
-      },
-    },
-    "atencion.IdPaciente": {
-      handler: function (val, oldVal) {
-        console.log();
-        this.editedItem.id_paciente = val;
-      },
-    },
+  watch: {},
+  created() {
+    this.editedItem.id_empleado = this.$store.getters.GET_USER_ID;
   },
   mounted() {
-    this.editedItem.id_empleado = this.$store.getters.GET_USER_ID;
     this.getPrescriptores();
     this.getFlujoConsumo();
     this.getPlantas();
@@ -240,22 +224,16 @@ export default {
           this.entriesContenedores = data;
         });
     },
-    save() {
-      let id = this.$store.getters.GET_USER_ID;
-      this.editedItem.id_empleado_apertura = id;
-      let url_action =
-        this.actions === "UPDATE"
-          ? "/api/oxigeno/prescripcion/update"
-          : "/api/oxigeno/prescripcion/store";
+    closeLote() {
+      this.loading = true;
       axios
-        .post(url_action, this.editedItem)
+        .post("/api/oxigeno/prescripciones/lote/cerrar", this.editedItem)
         .then(({ data }) => {
           if (data.status == "200") {
             Toast.fire({
               icon: "success",
               title: data.message,
             });
-            this.$emit("update:actions", "SUCCESS");
             this.dialogState = false;
           } else {
             Toast.fire({
@@ -263,44 +241,6 @@ export default {
               title: data.message,
             });
           }
-        })
-        .catch((error) => {
-          Toast.fire({
-            icon: "error",
-            title: error.response.data.message,
-          });
-          if (error.response.status == 422) {
-            //console.log(errors);
-            this.errors = error.response.data.errors;
-          }
-          // console.log(error.config);
-        });
-    },
-    buscarAtencion() {
-      this.loading = true;
-      this.items = [];
-      axios
-        .post("/api/oxigeno/buscar/atenciones-covid", {
-          tipo: "IdAtencion",
-          parametro: this.editedItem.id_atencion,
-          page: 1,
-          pagesize: 6,
-        })
-        .then(({ data }) => {
-          if (data.resultado.data.length > 0) {
-            this.atencion = data.resultado.data[0];
-          }
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
-            }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
         })
         .finally(() => {
           this.loading = false;

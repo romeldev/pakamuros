@@ -80,6 +80,7 @@
                     <th class="with-border">TIPO</th>
                     <th class="with-border">SERIE</th>
                     <th class="with-border">CAPACIDAD CONTENEDOR</th>
+                    <th class="with-border">REG. SANITARIO</th>
                     <th class="with-border">CANT. PRODUCIDA (m<sup>3</sup>)</th>
                 </tr>
                 </thead>
@@ -96,6 +97,9 @@
 
                     <td class="with-border">
                         {{ $movimiento->contenedor->capacidad }} m<sup>3</sup>
+                    </td>
+                    <td class="with-border">
+                        {{ $produccion->registro_sanitario }}</sup>
                     </td>
 
                     <td class="with-border">

@@ -330,12 +330,12 @@ export default {
 
         handlePageChange(value) {
             this.page = value;
-            this.buscarContenedor();
+            this.buscarProduccion();
         },
         handlePageSizeChange(size) {
             this.pageSize = size;
             this.page = 1;
-            this.buscarContenedor();
+            this.buscarProduccion();
         },
         swalMessage(message, title = "Advertencia!", icon = "warning") {
             Swal.fire({

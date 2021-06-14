@@ -3,7 +3,7 @@
         <div class="row">
             <div class="col-12">
                 <v-row>
-                    <v-col cols="12" class="pb-0">
+                    <v-col cols="8" class="pb-0">
                         <h4>Reporte: ICI DIARIO</h4>
                         <hr class="mb-1 pb-1">
                         <div class="alert alert-info pb-0">
@@ -25,34 +25,23 @@
                         </div>
 
                     </v-col>
-                </v-row>
-                <hr />
-                <form @submit.prevent="generarReporte">
-                    <v-row>
-                        <v-col cols="auto">
-                            <div class="form-group">
-                                <div class="input-group">
-                  <span
-                      class="input-group-text"
-                      style="width: 150px !important"
-                      id="input-date"
-                  >Fecha consulta:
-                  </span>
-                                    <v-text-field
-                                        class="form-control my-0 py-0"
-                                        name="txtFecha"
-                                        type="date"
-                                        v-model="parametros.fecha"
-                                    ></v-text-field>
-                                </div>
-                            </div>
-                        </v-col>
-                    </v-row>
+                    <v-col cols="4" class="pb-0">
+                        <form @submit.prevent="generarReporte">
+                            <v-date-picker
+                                v-model="parametros.fecha"
+                                full-width
+                                color="blue"
+                                class="mt-4"
+                                min="2021-05-24"
+                                :max="maximaFecha"
+                            ></v-date-picker>
 
-                    <button type="submit" class="btn btn-block btn-primary text-white">
-                        <span class="mdi mdi-file-excel"></span> Generar reporte
-                    </button>
-                </form>
+                            <button type="submit" class="btn btn-block btn-primary text-white">
+                                <span class="mdi mdi-file-excel"></span> Generar reporte
+                            </button>
+                        </form>
+                    </v-col>
+                </v-row>
             </div>
         </div>
     </div>
@@ -72,9 +61,24 @@ export default {
     watch: {},
     computed:
     {
+        maximaFecha() {
+            let fecha = new Date();
+            fecha.setDate(fecha.getDate() - 1);
+            return fecha.toISOString().substr(0, 10);
+        }
     },
-    mounted() {},
+    mounted() {
+        this.inicializar();
+    },
     methods: {
+        inicializar()
+        {
+            let fecha = new Date();
+            fecha.setDate(fecha.getDate() -1);
+            this.parametros.fecha = fecha.toISOString().substr(0, 10);
+        },
+
+
         generarReporte() {
             let p = this.parametros;
             let query = "?";

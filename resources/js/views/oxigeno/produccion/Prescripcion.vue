@@ -204,12 +204,12 @@
     ></prescripcion-detalles>
     <contabilizar-prod-form
       :dialog.sync="show.contabilizarProdForm"
-      :actions.sync="actionsPrescForm"
+      :actions.sync="actionsContProdForm"
     ></contabilizar-prod-form>
   </v-card>
 </template>
 <script>
-import ContabilizarProdForm from './ContabilizarProdForm.vue';
+import ContabilizarProdForm from "./ContabilizarProdForm.vue";
 export default {
   props: { clave: { type: String, required: false, default: "OXPRESC" } },
   components: {
@@ -228,7 +228,7 @@ export default {
     show: {
       productionForm: false,
       prescripcionDetalles: false,
-      contabilizarProdForm: true,
+      contabilizarProdForm: false,
     },
     search: {
       tipo: "id_atencion",
@@ -236,12 +236,18 @@ export default {
       estadoBusSelec: "0",
     },
     actionsPrescForm: "NONE",
+    actionsContProdForm: "CREATE",
     PrescSelected: null,
     tiposBusquedasPresc: [],
     estadosBusquedaPresc: [],
   }),
   watch: {
     actionsPrescForm(val) {
+      if (val === "SUCCESS") {
+        this.loadPrescripciones();
+      }
+    },
+    actionsContProdForm(val) {
       if (val === "SUCCESS") {
         this.loadPrescripciones();
       }
@@ -306,29 +312,8 @@ export default {
         });
     },
     closeLote() {
-      this.loading = true;
-      let id = this.$store.getters.GET_USER_ID;
-      axios
-        .post("/api/oxigeno/prescripciones/lote/cerrar", {
-          id_empleado: id,
-        })
-        .then(({ data }) => {
-          if (data.status == "200") {
-            Toast.fire({
-              icon: "success",
-              title: data.message,
-            });
-            this.loadPrescripciones();
-          } else {
-            Toast.fire({
-              icon: "error",
-              title: data.message,
-            });
-          }
-        })
-        .finally(() => {
-          this.loading = false;
-        });
+      this.actionsContProdForm = 'CREATE';
+      this.show.contabilizarProdForm = true;
     },
     closePrescripcion({ id }) {
       this.loading = true;

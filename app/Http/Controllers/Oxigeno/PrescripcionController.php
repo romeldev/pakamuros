@@ -181,11 +181,11 @@ class PrescripcionController extends Controller
         try {
             $fecha_fin      = Carbon::now();
             $date           = $fecha_fin->format('Y-m-d');
-            #$time = $fecha_fin->format('H:i:s');
             $time           = $fecha_fin->format('H:i:s');
-            $nroLotePro     = 1 + (int) Produccion::max('lote');
+            $maxNroLote     = 1 + (int) Produccion::max('id');
+            /*
             $nroLoteCtrl    = 1 + (int) PrescripcionControlCal::max('lote');
-            $maxNroLote     = $nroLotePro > $nroLoteCtrl ? $nroLotePro : $nroLoteCtrl;
+            $maxNroLote     = $nroLotePro > $nroLoteCtrl ? $nroLotePro : $nroLoteCtrl;*/
             //LISTO A LAS PRESCRIPCIONES SIN LOTE
             $prescripciones = PrescripcionDetalle::whereRaw("id_estado = 1 or id_estado = 2")->get();
             if (count($prescripciones) === 0) {
@@ -202,25 +202,19 @@ class PrescripcionController extends Controller
                     $cantidadTotal = $cantidadTotal + $consumo;
                 }
             }
-            //REGISTRAR MOVIMIENTO DE INGRESO
-            $requestMovimiento = new Request([
-                'IdEmpleado' => $id_emp,
-                'movimiento' =>
-                [
-                    'id_tipo_movimiento' => 4,
-                    'guia_produccion' => $maxNroLote,
-                    'id_contenedor' => $contenedor->id,
-                    'cantidad' => $cantidadTotal,
-                    'saldo' => $cantidadTotal,
-                    'mover_origen' => true,
-                    'id_tipo_propietario' => $contenedor->id_tipo_propietario,
-                    'n_iden_propietario' => $contenedor->n_iden_propietario,
-                    'nom_propietario' => $contenedor->nom_propietario,
-                ]
-            ]);
+            if (round($cantidadTotal, 4) < 0.005) {
+                $show = round($cantidadTotal, 4);
+                throw new \Exception("La producción de oxigeno $show no se pueden registrar");
+            }
 
-            $movController = new MovimientoController();
-            $movController->storeIngreso($requestMovimiento);
+            $request->request->add(['IdEmpleado' => $id_emp]);
+            $produccion = (object) $request->produccion;
+            $produccion->cantidad_llenado = $cantidadTotal;
+            $request->merge([
+                'produccion' => (array) $produccion
+            ]);
+            $newProduction = new ProduccionController();
+            $newProduction->store($request);
 
             //REGISTRO EL CONSUMO POR PRESCRIPCIÓN
             foreach ($prescripciones as $key_a => $atencion) {
@@ -274,7 +268,7 @@ class PrescripcionController extends Controller
     }
     private function regConsumPorPrescripcion(PrescripcionDetalle $prescripcion, Contenedor $contenedor, Int $IdEmpleado, Float $consumo)
     {
-        if ($consumo > 0) {
+        if (round($consumo, 4) > 0) {
             $requestConsumo = new Request([
                 'movimiento' =>
                 [

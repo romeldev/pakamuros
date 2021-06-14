@@ -73,9 +73,9 @@ class CreateOxPrescripcionGeneralView extends Migration
         FROM LAST_PRESCRIPCION AS lp
         INNER JOIN FIRST_PRESCRIPCION AS fp
         ON lp.id_atencion = fp.id_atencion
-        LEFT JOIN LAST_CAL AS lc ON fp.id_atencion = lp.id_atencion
-        GROUP BY lp.id,lp.id_empleado_prescribe, lp.id_atencion, lp.id_paciente, lp.id_estado, lp.cantidad, lc.fecha_calculo, lp.fecha_cierre, lp.fecha_apertura, lp.hora_apertura,
-        lp.hora_cierre, fp.fecha_apertura, fp.hora_apertura, lp.fecha_last_cal,lp.hora_last_cal;
+        LEFT JOIN LAST_CAL AS lc ON lp.id_atencion = lc.id_atencion
+        GROUP BY lp.id,lp.id_empleado_prescribe, lp.id_atencion, lp.id_paciente, lp.id_estado, fp.fecha_apertura, fp.hora_apertura, lc.fecha_calculo,
+		lp.fecha_cierre, lp.hora_cierre, lp.cantidad;
           ");
       }
 
