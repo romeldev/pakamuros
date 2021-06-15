@@ -21948,9 +21948,6 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      page: 1,
-      totalPages: 0,
-      pageSize: 3,
       pageSizes: [3, 6, 9],
       loading: false,
       entriesItems: [],
@@ -21963,7 +21960,10 @@ __webpack_require__.r(__webpack_exports__);
       search: {
         tipo: "id_atencion",
         param: "",
-        estadoBusSelec: "0"
+        estadoBusSelec: "0",
+        page: 1,
+        totalPages: 0,
+        pageSize: 9
       },
       actionsPrescForm: "NONE",
       actionsContProdForm: "CREATE",
@@ -21981,6 +21981,32 @@ __webpack_require__.r(__webpack_exports__);
     actionsContProdForm: function actionsContProdForm(val) {
       if (val === "SUCCESS") {
         this.loadPrescripciones();
+      }
+    }
+  },
+  computed: {
+    page: {
+      get: function get() {
+        return this.search.page;
+      },
+      set: function set(val) {
+        this.search.page = val;
+      }
+    },
+    totalPages: {
+      get: function get() {
+        return this.search.totalPages;
+      },
+      set: function set(val) {
+        this.search.totalPages = val;
+      }
+    },
+    pageSize: {
+      get: function get() {
+        return this.search.pageSize;
+      },
+      set: function set(val) {
+        this.search.pageSize = val;
       }
     }
   },
@@ -22049,20 +22075,7 @@ __webpack_require__.r(__webpack_exports__);
       id: "4",
       value: "Baja"
     }];
-    var query = Object.assign({}, this.$route.query);
-
-    if (Object.keys(query).length > 0) {
-      Object.assign(this.search, query);
-    } else {
-      Object.assign(query, this.search);
-      this.$router.push({
-        query: query
-      });
-    }
-
-    for (var key in this.search) {
-      this.search[key] = null;
-    }
+    this.loadParameters();
   },
   methods: {
     initialForm: function initialForm() {
@@ -22085,13 +22098,15 @@ __webpack_require__.r(__webpack_exports__);
       this.loading = true;
       this.items = [];
       axios.post("/api/oxigeno/prescripciones/index", {
-        page: this.page,
-        pagesize: this.pageSize,
+        page: this.search.page,
+        pagesize: this.search.pageSize,
         search: this.search
       }).then(function (_ref) {
         var data = _ref.data;
         _this.entriesItems = data.resultado.data;
         _this.totalPages = data.resultado.last_page;
+
+        _this.asignParameters(_this.search);
       })["finally"](function () {
         _this.loading = false;
       });
@@ -22151,6 +22166,34 @@ __webpack_require__.r(__webpack_exports__);
       var Action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "CREATE";
       this.show.productionForm = true;
       this.actionsPrescForm = Action;
+    },
+    isInteger: function isInteger(value) {
+      return /^\d+$/.test(value);
+    },
+    loadParameters: function loadParameters() {
+      var _this3 = this;
+
+      var query = Object.assign({}, this.$route.query);
+      var tempKey = {};
+      Object.keys(this.search).forEach(function (key, index) {
+        if (key in query) {
+          _this3.search[key] = _this3.isInteger(query[key]) ? Number(query[key]) : query[key];
+        } else {
+          tempKey[key] = _this3.search[key];
+          Object.assign(query, tempKey);
+
+          _this3.$router.push({
+            query: query
+          });
+        }
+      });
+    },
+    asignParameters: function asignParameters(item) {
+      var query = Object.assign({}, this.$route.query);
+      Object.assign(query, item);
+      this.$router.push({
+        query: query
+      });
     }
   }
 });
