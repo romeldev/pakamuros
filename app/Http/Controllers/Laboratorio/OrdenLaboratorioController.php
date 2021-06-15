@@ -502,7 +502,7 @@ class OrdenLaboratorioController extends Controller
     {
         $paramBusqueda = $request->parametro;
         $tipoBusqueda = $request->tipo;
-        $pagesize = $request->pagesize;
+        $pagesize = $request->pageSize;
         $estado = $request->estado;
         $estadoQuery = "";
         switch ($estado) {

@@ -32,7 +32,7 @@
                 single-line
                 class="form-control"
                 label="Tip. Busq. Paciente"
-                v-model="tipBusSelecOrd"
+                v-model="search.tipo"
                 :items="tiposBusquedasOrd"
                 item-value="id"
                 item-text="value"
@@ -42,7 +42,7 @@
             <v-text-field
               class="form-control my-0 py-0"
               style="width: 170px !important"
-              v-model="searchValue"
+              v-model="search.parametro"
               label="Parametro busqueda de paciente"
               single-line
               hide-details
@@ -52,16 +52,16 @@
               <v-select
                 dense
                 solo
-                :dark="estadoBusSelecOrd === 'Incompleto'"
+                :dark="search.estado === 'Incompleto'"
                 hide-details
                 single-line
                 :class="
-                  estadoBusSelecOrd === 'Incompleto'
+                  search.estado === 'Incompleto'
                     ? 'form-control error'
                     : 'form-control'
                 "
                 label="Estados"
-                v-model="estadoBusSelecOrd"
+                v-model="search.estado"
                 :items="estadosBusquedasOrd"
                 item-value="id"
                 item-text="value"
@@ -252,7 +252,9 @@
           </v-menu>
         </template>
         <template slot="no-data">
-          <v-btn @click="loadItems()" color="primary">Volver a cargar</v-btn>
+          <v-btn @click="searchOrdenes()" color="primary"
+            >Volver a cargar</v-btn
+          >
         </template> </v-data-table
       ><v-row>
         <v-col cols="4" sm="3">
@@ -311,7 +313,6 @@ export default {
     FormPersonaRecogio,
   },
   data: () => ({
-    searchValue: "",
     showModalEditarExamenes: false,
     showFormPersonaRecoge: false,
     realizoCambios: false,
@@ -322,10 +323,7 @@ export default {
     customViews: [],
     searchParam: null,
     idOrdenSelected: null,
-    page: 1,
-    totalPages: 0,
     loading: false,
-    pageSize: 9,
     pageSizes: [3, 6, 9],
     items: [],
     diagnosticSelected: "",
@@ -343,13 +341,19 @@ export default {
       { id: "Completado", value: "Completados" },
       { id: "Incompleto", value: "Incompletos" },
     ],
-    tipBusSelecOrd: "ApellidosNombres",
-    estadoBusSelecOrd: "Todos",
+    search: {
+      page: 1,
+      totalPages: 0,
+      pageSize: 9,
+      tipo: "ApellidosNombres",
+      parametro: "",
+      estado: "Todos",
+    },
   }),
   watch: {
     realizoCambios(val) {
       if (val === true) {
-        this.loadItems();
+        this.searchOrdenes();
       }
     },
     displayEvent(val) {
@@ -378,11 +382,35 @@ export default {
         this.$store.commit("SET_DISPATCH_EVENT", val);
       },
     },
+    page: {
+      get() {
+        return this.search.page;
+      },
+      set(val) {
+        this.search.page = val;
+      },
+    },
+    totalPages: {
+      get() {
+        return this.search.totalPages;
+      },
+      set(val) {
+        this.search.totalPages = val;
+      },
+    },
+    pageSize: {
+      get() {
+        return this.search.pageSize;
+      },
+      set(val) {
+        this.search.pageSize = val;
+      },
+    },
   },
   created() {
     this.$store.dispatch("is", "LA");
     Echo.private("laboratorio").listen(".ordenEvents", (e) => {
-      if (this.searchValue.length < 5) {
+      if (this.search.parametro.length < 5) {
         this.echoAction(e);
       }
     });
@@ -402,7 +430,8 @@ export default {
       { text: "Fecha", value: "FechaCreacion", sortable: false },
       { text: "Acciones", value: "actions", sortable: false },
     ];
-    this.loadItems();
+    this.loadParameters();
+    this.searchOrdenes();
     this.loadImcompleteItems();
   },
   beforeDestroy() {
@@ -420,7 +449,7 @@ export default {
     handlePageChange(value) {
       this.page = value;
       if (!this.isSearch) {
-        this.loadItems();
+        this.searchOrdenes();
       } else {
         this.searchOrdenes();
       }
@@ -429,7 +458,7 @@ export default {
       this.pageSize = size;
       this.page = 1;
       if (!this.isSearch) {
-        this.loadItems();
+        this.searchOrdenes();
       } else {
         this.searchOrdenes();
       }
@@ -496,40 +525,6 @@ export default {
         },
       });
     },
-    loadItems() {
-      this.isSearch = false;
-      this.items = [];
-      this.loading = true;
-      const crsfToken = document
-        .querySelector('meta[name="csrf-token"]')
-        .getAttribute("content");
-      window.axios.defaults.headers.common["X-CSRF-TOKEN"] = crsfToken;
-      axios
-        .post(`/api/laboratorio/orden`, {
-          page: this.page,
-          pagesize: this.pageSize,
-        })
-        .then(({ data }) => {
-          if (data.message == "OK") {
-            this.items = data.ordenes.data;
-            this.totalPages = data.ordenes.last_page;
-          } else {
-            this.swalMessage(data.message);
-          }
-          this.loading = false;
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
-            }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        });
-    },
     loadImcompleteItems() {
       axios
         .post(`/api/laboratorio/orden/incomplete-list`)
@@ -551,17 +546,12 @@ export default {
       this.loading = true;
       this.isSearch = true;
       axios
-        .post(`/api/laboratorio/orden/buscar`, {
-          tipo: this.tipBusSelecOrd,
-          parametro: this.searchValue,
-          estado: this.estadoBusSelecOrd,
-          page: this.page,
-          pagesize: this.pageSize,
-        })
+        .post(`/api/laboratorio/orden/buscar`, this.search)
         .then(({ data }) => {
           if (data.message == "OK") {
             this.items = data.ordenes.data;
             this.totalPages = data.ordenes.last_page;
+            this.asignParameters(this.search);
           } else {
             this.swalMessage(data.message);
           }
@@ -611,7 +601,7 @@ export default {
             })
             .then(({ data }) => {
               if (data.message == "OK") {
-                this.loadItems();
+                this.searchOrdenes();
               } else {
                 this.swalMessage(data.message);
               }
@@ -644,7 +634,7 @@ export default {
         })
         .then(({ data }) => {
           if (data.message == "OK") {
-            this.loadItems();
+            this.searchOrdenes();
           } else {
             this.swalMessage(data.message);
           }
@@ -666,9 +656,9 @@ export default {
     },
     limpiar() {
       this.isSearch = false;
-      this.searchValue = "";
+      this.search.parametro = "";
       this.page = 1;
-      this.estadoBusSelecOrd = "Todos";
+      this.search.estado = "Todos";
       this.searchOrdenes();
     },
     editarExamenes({ IdOrdenLaboratorio, EstadoImpresion }) {
@@ -800,6 +790,30 @@ export default {
         _estado = true;
       }*/
       return _estado;
+    },
+
+    isInteger(value) {
+      return /^\d+$/.test(value);
+    },
+    loadParameters() {
+      let query = Object.assign({}, this.$route.query);
+      let tempKey = {};
+      Object.keys(this.search).forEach((key, index) => {
+        if (key in query) {
+          this.search[key] = this.isInteger(query[key])
+            ? Number(query[key])
+            : query[key];
+        } else {
+          tempKey[key] = this.search[key];
+          Object.assign(query, tempKey);
+          this.$router.push({ query }).catch((error)=>{console.log('load')});
+        }
+      });
+    },
+    asignParameters(item) {
+      let query = Object.assign({}, this.$route.query);
+      Object.assign(query, item);
+      this.$router.push({ query }).catch((error)=>{console.log('asign')});
     },
   },
 };
