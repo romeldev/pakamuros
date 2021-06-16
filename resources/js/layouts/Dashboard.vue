@@ -276,8 +276,10 @@ export default {
           //console.log(error.config);
         })
         .finally(() => {
-          this.$router.replace({'query': null});
-          window.location.reload(true);
+          this.$router.replace({ query: null });
+          window.location.href = window.location.href
+          //window.history.forward(1);
+          // window.location.reload(true);
         });
     },
     logout() {
