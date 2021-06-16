@@ -257,11 +257,12 @@
           >
         </template> </v-data-table
       ><v-row>
-        <v-col cols="4" sm="3">
+        <v-col cols="auto">
           <v-select
             v-model="pageSize"
             :items="pageSizes"
-            label="Items per Page"
+            style="width: 8rem !important"
+            label="Items por pagina"
             @change="handlePageSizeChange"
           ></v-select>
         </v-col>
@@ -324,7 +325,7 @@ export default {
     searchParam: null,
     idOrdenSelected: null,
     loading: false,
-    pageSizes: [3, 6, 9],
+    pageSizes: [3, 6, 9,12,15],
     items: [],
     diagnosticSelected: "",
     headers: [],
@@ -657,6 +658,7 @@ export default {
     limpiar() {
       this.isSearch = false;
       this.search.parametro = "";
+      this.search.tipo = "ApellidosNombres";
       this.page = 1;
       this.search.estado = "Todos";
       this.searchOrdenes();
