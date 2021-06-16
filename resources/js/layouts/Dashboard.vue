@@ -14,9 +14,9 @@
                         <v-btn icon @click.stop="clipped = !clipped">
                             <v-icon>mdi-application</v-icon>
                         </v-btn>-->
-<!--      <v-btn icon @click.stop="fixed = !fixed" disabled>-->
-<!--        <v-icon>mdi-minus</v-icon>-->
-<!--      </v-btn>-->
+      <!--      <v-btn icon @click.stop="fixed = !fixed" disabled>-->
+      <!--        <v-icon>mdi-minus</v-icon>-->
+      <!--      </v-btn>-->
       <v-toolbar-title>
         <v-menu bottom offset-y>
           <template v-slot:activator="{ on, attrs }">
@@ -136,7 +136,7 @@
       >
         <v-icon>mdi-refresh</v-icon>
       </v-btn>
-<!--      <v-btn icon @click.stop="rightDrawer = !rightDrawer">
+      <!--      <v-btn icon @click.stop="rightDrawer = !rightDrawer">
         <v-icon>mdi-menu</v-icon>
       </v-btn>-->
     </v-app-bar>
@@ -147,7 +147,7 @@
         </transition>
       </div>
     </v-main>
-<!--    <navegation-drawer-right
+    <!--    <navegation-drawer-right
       :right.sync="right"
       :rightDrawer.sync="rightDrawer"
       :showDialog.sync="showPassForm"
@@ -231,28 +231,28 @@ export default {
           ],
         },
 
-      {
+        {
           icon: "mdi-file-pdf",
           clave: "FARMACIA",
           title: "Farmacia",
           color: "",
           items: [
-              {
-                  icon: "mdi-file-pdf",
-                  title: "ICI Diario",
-                  to: { name: "farmacia.reporte.ici_diario" },
-                  clave: "ID_FormatoICI",
-                  color: "",
-              },
-              {
-                  icon: "mdi-file-pdf",
-                  title: "ICI/IDI Mensual",
-                  to: { name: "farmacia.reporte.ici_mensual" },
-                  clave: "ID_FormatoICI",
-                  color: "",
-              },
+            {
+              icon: "mdi-file-pdf",
+              title: "ICI Diario",
+              to: { name: "farmacia.reporte.ici_diario" },
+              clave: "ID_FormatoICI",
+              color: "",
+            },
+            {
+              icon: "mdi-file-pdf",
+              title: "ICI/IDI Mensual",
+              to: { name: "farmacia.reporte.ici_mensual" },
+              clave: "ID_FormatoICI",
+              color: "",
+            },
           ],
-      },
+        },
       ],
     };
   },
@@ -276,6 +276,7 @@ export default {
           //console.log(error.config);
         })
         .finally(() => {
+          this.$router.replace({'query': null});
           window.location.reload(true);
         });
     },
