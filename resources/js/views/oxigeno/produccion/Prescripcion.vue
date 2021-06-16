@@ -412,7 +412,7 @@ export default {
     asignParameters(item) {
       let query = Object.assign({}, this.$route.query);
       Object.assign(query, item);
-      this.$router.push({ query });
+      this.$router.push({ query }).catch((error)=>{console.log('asign')});
     },
   },
 };

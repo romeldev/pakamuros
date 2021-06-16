@@ -290,7 +290,7 @@ export default {
       axios
         .post("/logout")
         .then((response) => {
-          location.reload(true);
+          window.location.href = window.location.href
         })
         .catch((error) => {
           console.log(error.config);
