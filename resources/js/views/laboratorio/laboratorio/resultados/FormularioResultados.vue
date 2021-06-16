@@ -5,7 +5,7 @@
     </v-row>
     <v-card v-for="(area, key_a, index_a) in items" :key="index_a">
       <v-card-title class="blue-grey lighten-5 justify-center"
-        >ÁREA: {{ key_a  }}
+        >ÁREA: {{ key_a }}
       </v-card-title>
       <v-card-text class="d-flex flex-wrap mt-3" flat tile>
         <v-row justify="center">
@@ -184,7 +184,9 @@
                                       Seleccione resultado...
                                     </option>
                                     <option
-                                      v-for="(value, index_v) in input.DatosCombo"
+                                      v-for="(
+                                        value, index_v
+                                      ) in input.DatosCombo"
                                       :key="index_v"
                                     >
                                       {{ value }}
@@ -347,7 +349,13 @@
               </v-card>
             </div>
             <div v-if="!examen.child">
-              <v-card class="mb-4" elevation="0" outlined width="98vw" :key="index_e">
+              <v-card
+                class="mb-4"
+                elevation="0"
+                outlined
+                width="98vw"
+                :key="index_e"
+              >
                 <v-card-title class="justify-center red--text"
                   >{{ examen.Descripcion }}
                 </v-card-title>
@@ -501,7 +509,7 @@
       <v-btn
         color="error"
         class="mx-3"
-        @click="$router.push({ name: 'laboratorio.orden.index' })"
+        @click="back()"
         :disabled="loadingGuardar"
         :loading="loadingGuardar"
       >
@@ -534,7 +542,7 @@
 export default {
   props: ["IdOrdenLaboratorio"],
   components: {
-    'ExamsComponent':()=>import('./componente-examenes.vue'),
+    ExamsComponent: () => import("./componente-examenes.vue"),
   },
   data: () => ({
     items: [],
@@ -560,7 +568,13 @@ export default {
     ],
     loadingValidar: false,
     loadingGuardar: false,
+    prevRoute: null,
   }),
+  beforeRouteEnter(to, from, next) {
+    next((vm) => {
+      vm.prevRoute = from;
+    });
+  },
   watch: {
     examsAction(val) {
       if (val === "valido") {
@@ -716,8 +730,7 @@ export default {
       let id = this.$store.getters.GET_USER_ID;
       Swal.fire({
         title: "Estas seguro?",
-        text:
-          "Una vez validado no se podran modificar los resultados de este examen!",
+        text: "Una vez validado no se podran modificar los resultados de este examen!",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#3085d6",
@@ -1041,6 +1054,11 @@ export default {
           id_empleado: id,
         });
       }
+    },
+    back() {
+      this.prevRoute.name === null
+        ? this.$router.push({ name: "laboratorio.orden.index" })
+        : this.$router.go(-1);
     },
   },
 };
