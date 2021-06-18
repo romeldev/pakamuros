@@ -145,6 +145,18 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
         ],
+        'sqlsrv_siga' => [
+            'driver' => 'sqlsrv',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_HOST_SIGA', 'localhost'),
+            'port' => env('DB_PORT_SIGA', '1433'),
+            'database' => env('DB_DATABASE_SIGA', 'forge'),
+            'username' => env('DB_USERNAME_SIGA', 'forge'),
+            'password' => env('DB_PASSWORD_SIGA', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+        ],
 
     ],
 
