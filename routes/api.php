@@ -131,4 +131,5 @@ include __DIR__ . '/modules_api/EmergenciaRoute.php';
 
 include __DIR__ . '/modules_api/AnatomiaPatologicaRoute.php';
 include __DIR__ . '/modules_api/SoporteRoute.php';
+include __DIR__ . '/modules_api/InventarioRoute.php';
 

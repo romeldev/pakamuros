@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateAlmClaseBienTable extends Migration
+class CreateInvUbicacionesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,17 +13,13 @@ class CreateAlmClaseBienTable extends Migration
      */
     public function up()
     {
-        Schema::create('alm_clases_bien', function (Blueprint $table) {
+        Schema::create('inv_ubicaciones', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
-            $table->string('alcance');
-            $table->unsignedBigInteger('id_grupo_bien');
             $table->boolean('estado')->default(true);
-            $table->dateTime('fecha_alta');
-            $table->dateTime('fecha_act');
-            $table->dateTime('fecha_baja');
-
-            $table->foreign('id_grupo_bien')->references('id')->on('alm_grupos_bien');
+            $table->unsignedBigInteger('id_empleado');
+            $table->dateTime('fecha_reg')->nullable();
+            $table->dateTime('fecha_act')->nullable();
         });
     }
 
@@ -34,6 +30,6 @@ class CreateAlmClaseBienTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('alm_clases_bien');
+        Schema::dropIfExists('inv_ubicaciones');
     }
 }

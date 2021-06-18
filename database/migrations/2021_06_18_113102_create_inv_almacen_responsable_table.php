@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateAlmMarcasTable extends Migration
+class CreateInvAlmacenResponsableTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,13 +13,11 @@ class CreateAlmMarcasTable extends Migration
      */
     public function up()
     {
-        Schema::create('alm_marcas', function (Blueprint $table) {
+        Schema::create('inv_almacen_responsable', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre');
-            $table->boolean('estado')->default(true);
-            $table->dateTime('fecha_alta');
-            $table->dateTime('fecha_act');
-            $table->dateTime('fecha_baja');
+            $table->unsignedBigInteger('id_almacen');
+            $table->unsignedBigInteger('id_empleado');
+            $table->foreign('id_almacen')->references('id')->on('inv_almacenes');
         });
     }
 
@@ -30,6 +28,6 @@ class CreateAlmMarcasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('alm_marcas');
+        Schema::dropIfExists('inv_almacen_responsable');
     }
 }
