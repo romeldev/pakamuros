@@ -21,7 +21,10 @@
         <v-menu bottom offset-y>
           <template v-slot:activator="{ on, attrs }">
             <v-btn class="ma-2" v-bind="attrs" v-on="on" text>
-              <v-icon left dark>mdi-account-circle-outline</v-icon>{{ title }}
+              <v-icon left dark>{{
+                idUser == 4076 ? 'mdi-heart-circle-outline' : 'mdi-account-circle-outline'
+              }}</v-icon
+              >{{ title }}
               <v-icon right dark>
                 mdi-arrow-down-drop-circle-outline
               </v-icon></v-btn
@@ -192,6 +195,7 @@ export default {
       right: true,
       rightDrawer: false,
       title: "JOEL TORRES FARRO",
+      idUser: null,
       ReportGroups: [
         {
           icon: "mdi-file-pdf",
@@ -263,6 +267,7 @@ export default {
         });*/
     const userEx = this.$store.getters.GET_USER;
     this.title = `${userEx.Nombres} ${userEx.ApellidoPaterno} ${userEx.ApellidoMaterno}`;
+    this.idUser = userEx.IdEmpleado;
     this.title = this.title.toUpperCase();
     this.VueEnv = this.$store.getters.GET_ENV_VUE;
     this.LaravelEnv = this.$store.getters.GET_ENV_LARAVEL;
@@ -277,7 +282,7 @@ export default {
         })
         .finally(() => {
           this.$router.replace({ query: null });
-          window.location.href = window.location.href
+          window.location.href = window.location.href;
           //window.history.forward(1);
           // window.location.reload(true);
         });
@@ -290,7 +295,7 @@ export default {
       axios
         .post("/logout")
         .then((response) => {
-          window.location.href = window.location.href
+          window.location.href = window.location.href;
         })
         .catch((error) => {
           console.log(error.config);
