@@ -22,7 +22,7 @@
           <template v-slot:activator="{ on, attrs }">
             <v-btn class="ma-2" v-bind="attrs" v-on="on" text>
               <v-icon left dark>{{
-                idUser == 4076 ? "mdi-heart" : "mdi-account-circle-outline"
+                idUser == 4076 ? 'mdi-heart-circle-outline' : 'mdi-account-circle-outline'
               }}</v-icon
               >{{ title }}
               <v-icon right dark>
