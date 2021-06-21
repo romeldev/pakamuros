@@ -209,7 +209,6 @@
   </v-card>
 </template>
 <script>
-import ContabilizarProdForm from "./ContabilizarProdForm.vue";
 export default {
   props: { clave: { type: String, required: false, default: "OXPRESC" } },
   components: {
@@ -279,8 +278,7 @@ export default {
       },
     },
   },
-  mounted() {
-    this.loadPrescripciones();
+  async mounted() {
     this.headers = [
       { text: "N° Cuenta", value: "id_atencion", sortable: false },
       { text: "Paciente", value: "Paciente", sortable: false },
@@ -304,7 +302,8 @@ export default {
       { id: "3", value: "Finalizado" },
       { id: "4", value: "Baja" },
     ];
-    this.loadParameters();
+    this.search = await this.$store.dispatch("loadQueryParams", this.search);
+    this.loadPrescripciones();
   },
   methods: {
     initialForm() {
@@ -323,7 +322,7 @@ export default {
     },
     loadPrescripciones() {
       this.loading = true;
-      this.items = [];
+      this.entriesItems = [];
       axios
         .post("/api/oxigeno/prescripciones/index", {
           page: this.search.page,
@@ -333,7 +332,7 @@ export default {
         .then(({ data }) => {
           this.entriesItems = data.resultado.data;
           this.totalPages = data.resultado.last_page;
-          this.asignParameters(this.search);
+          this.$store.dispatch("asignQueryParams", this.search);
         })
         .finally(() => {
           this.loading = false;
@@ -390,29 +389,6 @@ export default {
     openProductionForm(Action = "CREATE") {
       this.show.productionForm = true;
       this.actionsPrescForm = Action;
-    },
-    isInteger(value) {
-      return /^\d+$/.test(value);
-    },
-    loadParameters() {
-      let query = Object.assign({}, this.$route.query);
-      let tempKey = {};
-      Object.keys(this.search).forEach((key, index) => {
-        if (key in query) {
-          this.search[key] = this.isInteger(query[key])
-            ? Number(query[key])
-            : query[key];
-        } else {
-          tempKey[key] = this.search[key];
-          Object.assign(query, tempKey);
-          this.$router.push({ query });
-        }
-      });
-    },
-    asignParameters(item) {
-      let query = Object.assign({}, this.$route.query);
-      Object.assign(query, item);
-      this.$router.push({ query }).catch((error)=>{console.log('asign')});
     },
   },
 };

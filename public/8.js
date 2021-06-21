@@ -57,75 +57,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -136,11 +67,14 @@ __webpack_require__.r(__webpack_exports__);
       type: String,
       "default": "CREATE"
     },
-    prescripcion: {
+    item: {
       type: Object
     }
   },
-  components: {//ModalAtencionesRed: () => import("./ModalAtencionesRed"),
+  components: {
+    FormUbicacion: function FormUbicacion() {
+      return __webpack_require__.e(/*! import() */ 7).then(__webpack_require__.bind(null, /*! ./FormUbicacion */ "./resources/js/views/inventario/almacen/FormUbicacion.vue"));
+    }
   },
   data: function data() {
     return {
@@ -149,22 +83,28 @@ __webpack_require__.r(__webpack_exports__);
       editedItem: {
         id: null,
         nombre: null,
-        id_estado: null,
+        id_ubicacion: null,
+        ubicacion: null,
         estado: null
+      },
+      showForm: {
+        ubicacion: false
+      },
+      action: {
+        ubicacion: "CREATE"
       },
       rules: {
         counter: function counter(value) {
           return 1 <= value <= 15 || "Min 1 - Max 15";
         }
       },
-      entriesPrescriptores: [],
-      entriesFlujoConsumo: [],
+      entriesUbicaciones: [],
       errors: []
     };
   },
   computed: {
     formTitle: function formTitle() {
-      return this.actions === "CREATE" ? "Formulario Nueva Prescripción" : "Formulario Actualizar Consumo";
+      return this.actions === "CREATE" ? "Formulario Nuevo almacen" : "Formulario Actualizar almacen";
     },
     dateLabel: function dateLabel() {
       return this.actions === "UPDATE" ? "Fecha actualización" : "Fecha apertura";
@@ -176,9 +116,7 @@ __webpack_require__.r(__webpack_exports__);
       get: function get() {
         if (this.dialog) {
           if (this.actions === "UPDATE") {
-            this.editedItem = this.prescripcion;
-            this.editedItem.receta = null;
-            this.buscarAtencion();
+            this.editedItem = this.item;
           }
 
           this.initState();
@@ -202,16 +140,13 @@ __webpack_require__.r(__webpack_exports__);
   },
   watch: {},
   mounted: function mounted() {
-    this.getPrescriptores();
-    this.getFlujoConsumo();
+    this.initState();
   },
   methods: {
     initState: function initState() {
-      var date = Moment(new Date()).format("YYYY-MM-DD HH:mm");
-      this.editedItem.fecha_apertura = date.substr(0, 10);
-      this.editedItem.hora_apertura = date.substr(11, 17);
+      this.getUbicaciones();
     },
-    getPrescriptores: function getPrescriptores() {
+    getUbicaciones: function getUbicaciones() {
       var _this = this;
 
       axios.post("/api/oxigeno/prescriptores-select").then(function (_ref) {
@@ -224,27 +159,14 @@ __webpack_require__.r(__webpack_exports__);
         });
       });
     },
-    getFlujoConsumo: function getFlujoConsumo() {
-      var _this2 = this;
-
-      axios.post("/api/oxigeno/flujo-consumo-select").then(function (_ref2) {
-        var data = _ref2.data;
-        _this2.entriesFlujoConsumo = data.resultados;
-      })["catch"](function (error) {
-        Toast.fire({
-          icon: "error",
-          title: error.response.data.message
-        });
-      });
-    },
     save: function save() {
-      var _this3 = this;
+      var _this2 = this;
 
       var id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado_apertura = id;
       var url_action = this.actions === "UPDATE" ? "/api/oxigeno/prescripcion/update" : "/api/oxigeno/prescripcion/store";
-      axios.post(url_action, this.editedItem).then(function (_ref3) {
-        var data = _ref3.data;
+      axios.post(url_action, this.editedItem).then(function (_ref2) {
+        var data = _ref2.data;
 
         if (data.status == "200") {
           Toast.fire({
@@ -252,9 +174,9 @@ __webpack_require__.r(__webpack_exports__);
             title: data.message
           });
 
-          _this3.$emit("update:actions", "SUCCESS");
+          _this2.$emit("update:actions", "SUCCESS");
 
-          _this3.dialogState = false;
+          _this2.dialogState = false;
         } else {
           Toast.fire({
             icon: "error",
@@ -269,36 +191,9 @@ __webpack_require__.r(__webpack_exports__);
 
         if (error.response.status == 422) {
           //console.log(errors);
-          _this3.errors = error.response.data.errors;
+          _this2.errors = error.response.data.errors;
         } // console.log(error.config);
 
-      });
-    },
-    buscarAtencion: function buscarAtencion() {
-      var _this4 = this;
-
-      this.loading = true;
-      this.items = [];
-      axios.post("/api/oxigeno/buscar/atenciones-covid", {
-        tipo: "IdAtencion",
-        parametro: this.editedItem.id_atencion,
-        page: 1,
-        pagesize: 6
-      }).then(function (_ref4) {
-        var data = _ref4.data;
-
-        if (data.resultado.data.length > 0) {
-          _this4.atencion = data.resultado.data[0];
-        }
-      })["catch"](function (error) {
-        if (error.response) {
-          if (error.response.status === 401) {}
-        } else if (error.request) {// console.log(error.request);
-        } else {// console.log("Error", error.message);
-          } // console.log(error.config);
-
-      })["finally"](function () {
-        _this4.loading = false;
       });
     }
   }
@@ -373,7 +268,7 @@ var render = function() {
   return _c(
     "v-dialog",
     {
-      attrs: { "max-width": "45rem" },
+      attrs: { "max-width": "25vw" },
       model: {
         value: _vm.dialogState,
         callback: function($$v) {
@@ -400,44 +295,20 @@ var render = function() {
                 [
                   _c(
                     "v-col",
-                    { staticClass: "py-1 px-1", attrs: { cols: "auto" } },
+                    { staticClass: "py-1 px-1", attrs: { cols: "12" } },
                     [
                       _c("v-text-field", {
-                        staticStyle: { width: "10rem !important" },
                         attrs: {
-                          type: "number",
-                          min: "0",
-                          label: "N° Cuenta",
-                          "append-outer-icon": "mdi-magnify",
-                          "error-messages": _vm.errors.id_atencion,
+                          label: "Nombre",
+                          "error-messages": _vm.errors.nombre,
                           disabled: _vm.actions === "UPDATE"
                         },
-                        on: {
-                          keyup: function($event) {
-                            if (
-                              !$event.type.indexOf("key") &&
-                              _vm._k(
-                                $event.keyCode,
-                                "enter",
-                                13,
-                                $event.key,
-                                "Enter"
-                              )
-                            ) {
-                              return null
-                            }
-                            return _vm.buscarAtencion()
-                          },
-                          "click:append-outer": function($event) {
-                            _vm.dialogoBusquedaPac = true
-                          }
-                        },
                         model: {
-                          value: _vm.editedItem.id_atencion,
+                          value: _vm.editedItem.nombre,
                           callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "id_atencion", $$v)
+                            _vm.$set(_vm.editedItem, "nombre", $$v)
                           },
-                          expression: "editedItem.id_atencion"
+                          expression: "editedItem.nombre"
                         }
                       })
                     ],
@@ -446,64 +317,23 @@ var render = function() {
                   _vm._v(" "),
                   _c(
                     "v-col",
-                    { staticClass: "py-1 pr-1", attrs: { cols: "auto" } },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          type: "date",
-                          placeholder: "día/mes/año",
-                          label: _vm.dateLabel
-                        },
-                        model: {
-                          value: _vm.editedItem.fecha_apertura,
-                          callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "fecha_apertura", $$v)
-                          },
-                          expression: "editedItem.fecha_apertura"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1", attrs: { cols: "auto" } },
-                    [
-                      _c("v-text-field", {
-                        staticStyle: { width: "6rem !important" },
-                        attrs: {
-                          type: "time",
-                          label: _vm.timeLabel,
-                          "error-messages": _vm.errors.hora_apertura
-                        },
-                        model: {
-                          value: _vm.editedItem.hora_apertura,
-                          callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "hora_apertura", $$v)
-                          },
-                          expression: "editedItem.hora_apertura"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1", attrs: { cols: "auto" } },
+                    { staticClass: "py-1 px-1", attrs: { cols: "12" } },
                     [
                       _c("v-autocomplete", {
-                        staticClass: "form-control",
-                        staticStyle: { width: "10rem !important" },
                         attrs: {
                           solo: "",
-                          label: "Oxigeno L/min",
-                          items: _vm.entriesFlujoConsumo,
+                          label: "Ubicacion",
+                          items: _vm.entriesUbicaciones,
                           "error-messages": _vm.errors.cantidad,
+                          "append-outer-icon": "mdi-map-marker-plus-outline",
                           "item-value": "cantidad",
                           "item-text": "descripcion",
                           clearable: ""
+                        },
+                        on: {
+                          "click:append-outer": function($event) {
+                            _vm.showForm.ubicacion = true
+                          }
                         },
                         model: {
                           value: _vm.editedItem.cantidad,
@@ -511,109 +341,6 @@ var render = function() {
                             _vm.$set(_vm.editedItem, "cantidad", $$v)
                           },
                           expression: "editedItem.cantidad"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-row",
-                [
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1 px-1", attrs: { cols: "auto" } },
-                    [
-                      _c("v-text-field", {
-                        staticStyle: { width: "17rem !important" },
-                        attrs: {
-                          dense: "",
-                          value: _vm.atencion.ApellidosNombres,
-                          label: "Paciente",
-                          "error-messages": _vm.errors.id_paciente,
-                          disabled: _vm.actions === "UPDATE"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1", attrs: { cols: "auto" } },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          dense: "",
-                          value: _vm.atencion.Servicio,
-                          placeholder: "Servicio",
-                          label: "Servicio",
-                          disabled: _vm.actions === "UPDATE"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-row",
-                [
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1 px-1", attrs: { cols: "6" } },
-                    [
-                      _c("v-autocomplete", {
-                        staticClass: "form-control",
-                        attrs: {
-                          dense: "",
-                          solo: "",
-                          label: "Seleccione el prescriptor",
-                          items: _vm.entriesPrescriptores,
-                          "error-messages": _vm.errors.id_empleado_prescribe,
-                          "item-value": "IdEmpleado",
-                          "item-text": "ApellidosNombres",
-                          clearable: ""
-                        },
-                        model: {
-                          value: _vm.editedItem.id_empleado_prescribe,
-                          callback: function($$v) {
-                            _vm.$set(
-                              _vm.editedItem,
-                              "id_empleado_prescribe",
-                              $$v
-                            )
-                          },
-                          expression: "editedItem.id_empleado_prescribe"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1 px-1", attrs: { cols: "6" } },
-                    [
-                      _c("v-text-field", {
-                        staticStyle: { width: "15rem !important" },
-                        attrs: {
-                          dense: "",
-                          solo: "",
-                          label: "N° Receta",
-                          "error-messages": _vm.errors.receta
-                        },
-                        model: {
-                          value: _vm.editedItem.receta,
-                          callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "receta", $$v)
-                          },
-                          expression: "editedItem.receta"
                         }
                       })
                     ],
@@ -658,7 +385,22 @@ var render = function() {
               )
             ],
             1
-          )
+          ),
+          _vm._v(" "),
+          _c("form-ubicacion", {
+            attrs: {
+              dialog: _vm.showForm.ubicacion,
+              actions: _vm.action.ubicacion
+            },
+            on: {
+              "update:dialog": function($event) {
+                return _vm.$set(_vm.showForm, "ubicacion", $event)
+              },
+              "update:actions": function($event) {
+                return _vm.$set(_vm.action, "ubicacion", $event)
+              }
+            }
+          })
         ],
         1
       )

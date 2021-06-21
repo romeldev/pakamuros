@@ -49,15 +49,53 @@ export const auth = {
                 return router.push({ name: "unauthorized" });
             };
         },
+        async loadQueryParams({ commit, dispatch }, newQueryParams) {
+            let query = Object.assign({}, router.history.current.query);
+            let tempKey = {};
+            Object.keys(newQueryParams).forEach((key, index) => {
+                if (key in query) {
+                    newQueryParams[key] = /^\d+$/.test(query[key])
+                        ? Number(query[key])
+                        : query[key];
+
+                } else {
+                    tempKey[key] = newQueryParams[key];
+                    Object.assign(query, tempKey);
+                    router.push({ query });
+                }
+            });
+            return newQueryParams;
+        },
+        asignQueryParams({ commit, dispatch }, newQuery) {
+            let query = Object.assign({}, router.history.current.query);
+            let tempKey = {};
+            Object.keys(newQuery).forEach((key, index) => {
+                if (key in query) {
+                    let tempValue = /^\d+$/.test(query[key])
+                        ? Number(query[key])
+                        : query[key];
+                    if (newQuery[key] != tempValue) {
+                        tempKey[key] = newQuery[key];
+                        Object.assign(query, tempKey);
+                        router.push({ query });
+                    }
+                } else {
+                    tempKey[key] = newQuery[key];
+                    let queryRoot = Object.assign({}, router.history.current.query);
+                    Object.assign(queryRoot, tempKey);
+                    router.push({ queryRoot });
+                }
+            });
+        },
         is({ commit, dispatch }, permission) {
             var grupos = store.getters.GET_GROUPS;
             if (!Array.isArray(grupos)) {
-               return router.push({ name: "unauthorized" });
+                return router.push({ name: "unauthorized" });
             };
             if (grupos.includes(permission)) {
                 return true;
             } else {
-               return router.push({ name: "unauthorized" });
+                return router.push({ name: "unauthorized" });
             };
         },
     },

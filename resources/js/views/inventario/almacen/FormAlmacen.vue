@@ -1,108 +1,34 @@
 <template>
-  <v-dialog v-model="dialogState" max-width="45rem">
+  <v-dialog v-model="dialogState" max-width="25vw">
     <v-card>
       <v-card-title>
         <span class="headline">{{ formTitle }}</span>
       </v-card-title>
       <v-card-text>
         <v-row>
-          <v-col cols="auto" class="py-1 px-1">
+          <v-col cols="12" class="py-1 px-1">
             <v-text-field
-              type="number"
-              min="0"
-              label="N° Cuenta"
-              style="width: 10rem !important"
-              v-model="editedItem.id_atencion"
-              v-on:keyup.enter="buscarAtencion()"
-              append-outer-icon="mdi-magnify"
-              @click:append-outer="dialogoBusquedaPac = true"
-              :error-messages="errors.id_atencion"
+              label="Nombre"
+              v-model="editedItem.nombre"
+              :error-messages="errors.nombre"
               :disabled="actions === 'UPDATE'"
             >
             </v-text-field>
           </v-col>
-          <v-col cols="auto" class="py-1 pr-1">
-            <v-text-field
-              type="date"
-              v-model="editedItem.fecha_apertura"
-              placeholder="día/mes/año"
-              :label="dateLabel"
-            >
-            </v-text-field>
-          </v-col>
-          <v-col cols="auto" class="py-1">
-            <v-text-field
-              style="width: 6rem !important"
-              v-model="editedItem.hora_apertura"
-              type="time"
-              :label="timeLabel"
-              :error-messages="errors.hora_apertura"
-            ></v-text-field>
-          </v-col>
-          <v-col cols="auto" class="py-1">
+          <v-col cols="12" class="py-1 px-1">
             <v-autocomplete
               solo
-              class="form-control"
-              style="width: 10rem !important"
-              label="Oxigeno L/min"
+              label="Ubicacion"
               v-model="editedItem.cantidad"
-              :items="entriesFlujoConsumo"
+              :items="entriesUbicaciones"
               :error-messages="errors.cantidad"
+              append-outer-icon="mdi-map-marker-plus-outline"
+              @click:append-outer="showForm.ubicacion = true"
               item-value="cantidad"
               item-text="descripcion"
               clearable
             >
             </v-autocomplete>
-          </v-col>
-        </v-row>
-        <v-row>
-          <v-col cols="auto" class="py-1 px-1">
-            <v-text-field
-              dense
-              style="width: 17rem !important"
-              v-bind:value="atencion.ApellidosNombres"
-              label="Paciente"
-              :error-messages="errors.id_paciente"
-              :disabled="actions === 'UPDATE'"
-            >
-            </v-text-field>
-          </v-col>
-          <v-col cols="auto" class="py-1">
-            <v-text-field
-              dense
-              v-bind:value="atencion.Servicio"
-              placeholder="Servicio"
-              label="Servicio"
-              :disabled="actions === 'UPDATE'"
-            ></v-text-field>
-          </v-col>
-        </v-row>
-        <v-row>
-          <v-col cols="6" class="py-1 px-1">
-            <v-autocomplete
-              dense
-              solo
-              class="form-control"
-              label="Seleccione el prescriptor"
-              v-model="editedItem.id_empleado_prescribe"
-              :items="entriesPrescriptores"
-              :error-messages="errors.id_empleado_prescribe"
-              item-value="IdEmpleado"
-              item-text="ApellidosNombres"
-              clearable
-            >
-            </v-autocomplete>
-          </v-col>
-          <v-col cols="6" class="py-1 px-1">
-            <v-text-field
-              dense
-              solo
-              label="N° Receta"
-              style="width: 15rem !important"
-              v-model="editedItem.receta"
-              :error-messages="errors.receta"
-            >
-            </v-text-field>
           </v-col>
         </v-row>
       </v-card-text>
@@ -111,6 +37,11 @@
         <v-btn color="error" @click="dialogState = false">CANCELAR</v-btn>
         <v-btn color="primary" @click="save()">GUARDAR</v-btn>
       </v-card-actions>
+      <form-ubicacion
+        :dialog.sync="showForm.ubicacion"
+        :actions.sync="action.ubicacion"
+      >
+      </form-ubicacion>
     </v-card>
   </v-dialog>
 </template>
@@ -120,10 +51,10 @@ export default {
   props: {
     dialog: { type: Boolean, default: false },
     actions: { type: String, default: "CREATE" },
-    prescripcion: { type: Object },
+    item: { type: Object },
   },
   components: {
-    //ModalAtencionesRed: () => import("./ModalAtencionesRed"),
+    FormUbicacion: () => import("./FormUbicacion"),
   },
   data: () => ({
     loading: false,
@@ -131,21 +62,27 @@ export default {
     editedItem: {
       id: null,
       nombre: null,
-      id_estado: null,
+      id_ubicacion: null,
+      ubicacion: null,
       estado: null,
+    },
+    showForm: {
+      ubicacion: false,
+    },
+    action: {
+      ubicacion: "CREATE",
     },
     rules: {
       counter: (value) => 1 <= value <= 15 || "Min 1 - Max 15",
     },
-    entriesPrescriptores: [],
-    entriesFlujoConsumo: [],
+    entriesUbicaciones: [],
     errors: [],
   }),
   computed: {
     formTitle() {
       return this.actions === "CREATE"
-        ? "Formulario Nueva Prescripción"
-        : "Formulario Actualizar Consumo";
+        ? "Formulario Nuevo almacen"
+        : "Formulario Actualizar almacen";
     },
     dateLabel() {
       return this.actions === "UPDATE"
@@ -159,9 +96,7 @@ export default {
       get() {
         if (this.dialog) {
           if (this.actions === "UPDATE") {
-            this.editedItem = this.prescripcion;
-            this.editedItem.receta = null;
-            this.buscarAtencion();
+            this.editedItem = this.item;
           }
           this.initState();
         }
@@ -180,36 +115,19 @@ export default {
       },
     },
   },
-  watch: {
-  },
+  watch: {},
   mounted() {
-    this.getPrescriptores();
-    this.getFlujoConsumo();
+    this.initState();
   },
   methods: {
     initState() {
-      let date = Moment(new Date()).format("YYYY-MM-DD HH:mm");
-      this.editedItem.fecha_apertura = date.substr(0, 10);
-      this.editedItem.hora_apertura = date.substr(11, 17);
+      this.getUbicaciones();
     },
-    getPrescriptores() {
+    getUbicaciones() {
       axios
         .post("/api/oxigeno/prescriptores-select")
         .then(({ data }) => {
           this.entriesPrescriptores = data.resultados;
-        })
-        .catch((error) => {
-          Toast.fire({
-            icon: "error",
-            title: error.response.data.message,
-          });
-        });
-    },
-    getFlujoConsumo() {
-      axios
-        .post("/api/oxigeno/flujo-consumo-select")
-        .then(({ data }) => {
-          this.entriesFlujoConsumo = data.resultados;
         })
         .catch((error) => {
           Toast.fire({
@@ -252,36 +170,6 @@ export default {
             this.errors = error.response.data.errors;
           }
           // console.log(error.config);
-        });
-    },
-    buscarAtencion() {
-      this.loading = true;
-      this.items = [];
-      axios
-        .post("/api/oxigeno/buscar/atenciones-covid", {
-          tipo: "IdAtencion",
-          parametro: this.editedItem.id_atencion,
-          page: 1,
-          pagesize: 6,
-        })
-        .then(({ data }) => {
-          if (data.resultado.data.length > 0) {
-            this.atencion = data.resultado.data[0];
-          }
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
-            }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        })
-        .finally(() => {
-          this.loading = false;
         });
     },
   },
