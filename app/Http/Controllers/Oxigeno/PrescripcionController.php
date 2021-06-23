@@ -64,10 +64,10 @@ class PrescripcionController extends Controller
                 CASE
                    WHEN ox_prescripciones.id_estado IN (1)
 	                    THEN
-		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120), GETDATE()) / 60 )* (ox_prescripciones.cantidad / 1000)
+		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120), GETDATE()))* (ox_prescripciones.cantidad / 1000)
                    ELSE
 		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120),
-			            CONVERT(datetime, CONCAT(ox_prescripciones.fecha_cierre,' ', CONVERT(varchar, ox_prescripciones.hora_cierre,108)), 120)) / 60 )* (ox_prescripciones.cantidad / 1000)
+			            CONVERT(datetime, CONCAT(ox_prescripciones.fecha_cierre,' ', CONVERT(varchar, ox_prescripciones.hora_cierre,108)), 120)))* (ox_prescripciones.cantidad / 1000)
                 END AS total
                 "
             ),
@@ -349,12 +349,12 @@ class PrescripcionController extends Controller
     }
     private function calcCantidad(Float $cantidad, Carbon $apertura, Carbon $cierre)
     {
-        //CALCULAR TIEMPO DE USO EN HORAS
-        $hours = ((int) $apertura->diffInMinutes($cierre)) / 60;
+        //CALCULAR la diferencia de tiempo
+        $timeDiff = ((int) $apertura->diffInMinutes($cierre));
         // CONVERTIMOS LITROS A METROS CUBICOS
         $cantidad = $this->convertirLitros($cantidad);
         // OPTENEMOS LA CANTIDAD CONSUMIDA EN UN RANGO DE FECHA EN METROS CUBICOS
-        return $hours * $cantidad;
+        return $timeDiff * $cantidad;
     }
     /**
      * @param  Float  $cant

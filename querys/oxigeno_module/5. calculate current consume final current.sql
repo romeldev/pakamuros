@@ -31,19 +31,19 @@ WITH LAST_PRESCRIPCION AS(
         ), CALC_PRESCRIPCIONES AS (
 		  SELECT pres.*, CASE WHEN pres.id_estado IN (1)
 	             THEN
-		             (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120), GETDATE()) / 60 )*
+		             (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120), GETDATE())/*END DATEDIFF*/ )*
 				     (pres.cantidad / 1000)
                  ELSE
 		            (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
-			         CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120)) / 60 )* (pres.cantidad / 1000)
+			         CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120))/*END DATEDIFF*/ )* (pres.cantidad / 1000)
                      END AS total,
 		  CASE WHEN pres.id_estado IN (2)
 			   THEN CASE WHEN pres.fecha_last_cal IS NOT NULL THEN
 			            (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_last_cal,' ', CONVERT(varchar, pres.hora_last_cal,108)), 120),
-						 CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120)) / 60 ) * (pres.cantidad / 1000)
+						 CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120))/*END DATEDIFF*/ ) * (pres.cantidad / 1000)
 						 ELSE
 						 (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
-						 CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120)) / 60 ) * (pres.cantidad / 1000)
+						 CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120))/*END DATEDIFF*/ ) * (pres.cantidad / 1000)
 						 END
 			    ELSE 0
 		END AS to_cal
