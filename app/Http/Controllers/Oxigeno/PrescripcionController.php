@@ -9,6 +9,7 @@ use App\Models\Oxigeno\Prescripcion;
 use App\Models\Oxigeno\PrescripcionControlCal;
 use App\Models\Oxigeno\PrescripcionDetalle;
 use App\Models\Oxigeno\Produccion;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -95,6 +96,18 @@ class PrescripcionController extends Controller
             ->orderByRaw('emp.ApellidoPaterno ASC, emp.ApellidoMaterno ASC, emp.Nombres ASC')
             ->get();
         return ['status' => 200, 'resultados' => $data];
+    }
+    /**
+     * Muestre una lista de todo el personal.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function listarAllSelect()
+    {
+        $personal = User::select('Empleados.IdEmpleado', 'DNI', DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' '+ Nombres AS ApellidosNombres"))
+            ->get();
+
+        return ['status' => 200, 'message' => 'OK', 'resultados' => $personal];
     }
     public function Registrar(Request $request)
     {

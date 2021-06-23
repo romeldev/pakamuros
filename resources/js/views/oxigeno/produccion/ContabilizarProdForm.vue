@@ -41,32 +41,43 @@
           </v-col>
         </v-row>
         <v-row>
-          <v-col cols="auto" class="py-2 pr-1">
+          <v-col cols="6" class="py-1 pl-1">
+            <v-autocomplete
+              solo
+              label="Responsable de planta"
+              v-model="editedItem.produccion.responsable_planta"
+              :items="entriesPersonal"
+              :error-messages="errors.responsable_planta"
+              item-value="ApellidosNombres"
+              item-text="ApellidosNombres"
+              clearable
+            >
+            </v-autocomplete>
+          </v-col>
+          <v-col cols="6" class="py-1 pr-1">
+            <v-autocomplete
+              solo
+              label="Químico responsable"
+              v-model="editedItem.produccion.quimico_responsable"
+              :items="entriesPersonal"
+              :error-messages="errors.quimico_responsable"
+              item-value="ApellidosNombres"
+              item-text="ApellidosNombres"
+              clearable
+            >
+            </v-autocomplete>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="4" class="py-2 pr-1">
             <v-text-field
               v-model="editedItem.produccion.registro_sanitario"
               :error-messages="errors.registro_sanitario"
               label="Registro sanitario (Opcional)"
               class="my-0 py-0"
             >
-            </v-text-field>
-          </v-col>
-          <v-col cols="auto" class="py-2">
-            <v-text-field
-              v-model="editedItem.produccion.responsable_planta"
-              :error-messages="errors.responsable_planta"
-              label="Responsable de planta"
-              class="my-0 py-0"
-            />
-          </v-col>
-          <v-col cols="auto" class="py-2">
-            <v-text-field
-              v-model="editedItem.produccion.quimico_responsable"
-              :error-messages="errors.quimico_responsable"
-              label="Químico responsable"
-              class="my-0 py-0"
-            />
-          </v-col>
-        </v-row>
+            </v-text-field> </v-col
+        ></v-row>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -114,6 +125,7 @@ export default {
     },
     entriesContenedores: [],
     entriesPlantas: [],
+    entriesPersonal: [],
     items_detail: [],
     errors: [],
   }),
@@ -173,6 +185,7 @@ export default {
   },
   mounted() {
     this.getPrescriptores();
+    this.getPersonal();
     this.getFlujoConsumo();
     this.getPlantas();
     this.getContenedores();
@@ -182,6 +195,19 @@ export default {
       let date = Moment(new Date()).format("YYYY-MM-DD HH:mm");
       this.editedItem.fecha_apertura = date.substr(0, 10);
       this.editedItem.hora_apertura = date.substr(11, 17);
+    },
+    getPersonal() {
+      axios
+        .post("/api/oxigeno/personal-select")
+        .then(({ data }) => {
+          this.entriesPersonal = data.resultados;
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+        });
     },
     getPrescriptores() {
       axios
