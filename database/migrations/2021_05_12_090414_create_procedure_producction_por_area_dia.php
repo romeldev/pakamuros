@@ -20,7 +20,8 @@ class CreateProcedureProducctionPorAreaDia extends Migration
         AS
         BEGIN
         DECLARE @cols AS NVARCHAR(MAX) ='',
-                @query  AS NVARCHAR(MAX);
+                @query  AS NVARCHAR(MAX),
+				 @estado  AS VARCHAR(8) = 'Activo';
 
         ;WITH Calendar AS(
             SELECT  dateadd(month,datediff(month,0,@PFecha),0) startdate,dateadd(month,datediff(month,0,@PFecha),31) enddate
@@ -44,10 +45,14 @@ class CreateProcedureProducctionPorAreaDia extends Migration
 
 
        SET @query = 'SELECT Estado, Descripcion,'+ @cols +
-                    ', (SELECT COUNT(e.FechaCreacion) FROM Examenes e where clave_e = EP.IdExamenPlantilla
-                     AND MONTH(CAST(e.FechaCreacion as date)) = '+CAST(MONTH(@PFecha) as varchar(2))+') AS Total FROM ExamenPlantillas EP
+                    ', (SELECT COUNT(e.FechaCreacion)
+					 FROM Examenes e where clave_e = EP.IdExamenPlantilla
+                     AND MONTH(CAST(e.FechaCreacion as date)) = '+CAST(MONTH(@PFecha) as varchar(2))+') AS Total
+					 FROM ExamenPlantillas EP
                      LEFT JOIN plantilla_plantilla PP ON PP.child_id = EP.IdExamenPlantilla
-                     WHERE EP.IdAreaLaboratorio = '+CAST(@IdArea AS VARCHAR(2))+' AND PP.child_id IS NULL
+                     WHERE EP.IdAreaLaboratorio = '+CAST(@IdArea AS VARCHAR(2))+' AND
+					 EP.Estado = ''' + @estado +''' AND
+					 PP.child_id IS NULL
                      ORDER BY Descripcion'
 
        execute(@query)
