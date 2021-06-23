@@ -9,6 +9,7 @@ use App\Models\Oxigeno\Prescripcion;
 use App\Models\Oxigeno\PrescripcionControlCal;
 use App\Models\Oxigeno\PrescripcionDetalle;
 use App\Models\Oxigeno\Produccion;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -64,10 +65,10 @@ class PrescripcionController extends Controller
                 CASE
                    WHEN ox_prescripciones.id_estado IN (1)
 	                    THEN
-		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120), GETDATE()) / 60 )* (ox_prescripciones.cantidad / 1000)
+		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120), GETDATE()))* (ox_prescripciones.cantidad / 1000)
                    ELSE
 		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120),
-			            CONVERT(datetime, CONCAT(ox_prescripciones.fecha_cierre,' ', CONVERT(varchar, ox_prescripciones.hora_cierre,108)), 120)) / 60 )* (ox_prescripciones.cantidad / 1000)
+			            CONVERT(datetime, CONCAT(ox_prescripciones.fecha_cierre,' ', CONVERT(varchar, ox_prescripciones.hora_cierre,108)), 120)))* (ox_prescripciones.cantidad / 1000)
                 END AS total
                 "
             ),
@@ -90,10 +91,23 @@ class PrescripcionController extends Controller
     {
         $data = DB::connection('sqlsrv_sigh')->table('Empleados AS emp')
             ->select('emp.IdEmpleado', DB::raw("emp.ApellidoPaterno + ' ' + emp.ApellidoMaterno + ' ' + COALESCE(emp.Nombres,'') AS ApellidosNombres"),)
-            ->join('EmpleadosCargos AS emp_car', 'emp.IdEmpleado', 'emp_car.idEmpleado')
-            ->where([['emp.esActivo', '=', 1], ['emp_car.idCargo', '=', 2]])
+            ->join('Medicos AS med', 'emp.IdEmpleado', 'med.IdEmpleado')
+            ->where([['emp.esActivo', '=', 1]])
+            ->orderByRaw('emp.ApellidoPaterno ASC, emp.ApellidoMaterno ASC, emp.Nombres ASC')
             ->get();
         return ['status' => 200, 'resultados' => $data];
+    }
+    /**
+     * Muestre una lista de todo el personal.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function listarAllSelect()
+    {
+        $personal = User::select('Empleados.IdEmpleado', 'DNI', DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' '+ Nombres AS ApellidosNombres"))
+            ->get();
+
+        return ['status' => 200, 'message' => 'OK', 'resultados' => $personal];
     }
     public function Registrar(Request $request)
     {
@@ -349,12 +363,12 @@ class PrescripcionController extends Controller
     }
     private function calcCantidad(Float $cantidad, Carbon $apertura, Carbon $cierre)
     {
-        //CALCULAR TIEMPO DE USO EN HORAS
-        $hours = ((int) $apertura->diffInMinutes($cierre)) / 60;
+        //CALCULAR la diferencia de tiempo
+        $timeDiff = ((int) $apertura->diffInMinutes($cierre));
         // CONVERTIMOS LITROS A METROS CUBICOS
         $cantidad = $this->convertirLitros($cantidad);
         // OPTENEMOS LA CANTIDAD CONSUMIDA EN UN RANGO DE FECHA EN METROS CUBICOS
-        return $hours * $cantidad;
+        return $timeDiff * $cantidad;
     }
     /**
      * @param  Float  $cant

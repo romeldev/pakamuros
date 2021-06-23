@@ -57,6 +57,9 @@
                     disable-pagination
                     :hide-default-footer="true"
                 >
+                    <template v-slot:item.lote="{ item }">
+                        {{item.lote.padStart(4, 0)}}
+                    </template>
                     <template v-slot:item.actions="{ item }">
                         <v-btn
                             :loading="loading"
