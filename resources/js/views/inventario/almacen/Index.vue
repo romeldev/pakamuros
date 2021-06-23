@@ -24,7 +24,7 @@
                       hide-details
                       single-line
                       class="form-control"
-                      label="Tip. Busq. Paciente"
+                      label="Tip. Busqueda"
                       v-model="search.tipo"
                       :items="searchTipesItems"
                       item-value="id"
@@ -75,8 +75,8 @@
           </v-toolbar>
         </template>
         <template v-slot:item.estado="{ item }">
-          <v-chip :color="item.estado === 'Abierto' ? 'green' : ''" x-small>
-            <b>{{ item.estado }}</b></v-chip
+          <v-chip :color="item.estado ? 'green' : ''" x-small>
+            <b>{{ item.estado ? "Activo" : "Inactivo" }}</b></v-chip
           >
         </template>
         <template v-slot:item.actions="{ item }">
@@ -169,9 +169,13 @@ export default {
       handler: function (val, oldVal) {
         if (val === "SUCCESS") {
           this.loadItems();
+          this.actionForm.almacen = "CREATE";
         }
       },
     },
+  },
+  created() {
+    this.$store.dispatch("checkSubModulosAccess", this.clave);
   },
   async mounted() {
     this.initialForm();
@@ -184,9 +188,8 @@ export default {
       { text: "", value: "actions", sortable: false },
     ];
     this.searchTipesItems = [
-      { id: "id_atencion", value: "N° Cuenta" },
-      { id: "ApeNom", value: "Apell. y Nomb." },
-      { id: "receta", value: "Receta" },
+      { id: "inv_almacenes.nombre", value: "Almacen" },
+      { id: "ui.nombre", value: "Ubicación" },
     ];
     this.search = await this.$store.dispatch("loadQueryParams", this.search);
     this.loadItems();
@@ -206,6 +209,17 @@ export default {
       this.search.page = 1;
       this.loadItems();
     },
+    limpiar() {
+      this.search = {
+        tipo: "",
+        param: "",
+        estadoBusSelec: "0",
+        page: 1,
+        totalPages: 0,
+        pageSize: 9,
+      };
+      this.loadItems();
+    },
     loadItems() {
       //PAGINATED ITEMS OF PRESCRIPCIONES
       this.loading = true;
@@ -218,7 +232,7 @@ export default {
         })
         .then(({ data }) => {
           this.entriesItems = data.resultado.data;
-          this.totalPages = data.resultado.last_page;
+          this.search.totalPages = data.resultado.last_page;
           this.$store.dispatch("asignQueryParams", this.search);
         })
         .finally(() => {

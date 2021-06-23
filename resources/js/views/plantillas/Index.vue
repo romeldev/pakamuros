@@ -24,7 +24,7 @@
                       hide-details
                       single-line
                       class="form-control"
-                      label="Tip. Busq. Paciente"
+                      label="Tip. Busqueda"
                       v-model="search.tipo"
                       :items="searchTipesItems"
                       item-value="id"
@@ -144,9 +144,9 @@ export default {
     headers: [],
     searchTipesItems: [],
     showForm: {
-      productionForm: false,
+      production: false,
       prescripcionDetalles: false,
-      contabilizarProdForm: false,
+      contabilizarProd: false,
     },
     search: {
       tipo: "",
@@ -156,9 +156,17 @@ export default {
       totalPages: 0,
       pageSize: 9,
     },
-    actionForm: {},
+    actionForm: {
+      production: false,
+      prescripcionDetalles: false,
+      contabilizarProd: false,
+    },
     itemSelected: null,
   }),
+  created() {
+      //Verifica si tiene acceso a este submodulo mediante la clave
+    //this.$store.dispatch("checkSubModulosAccess", this.clave);
+  },
   mounted() {
     this.initialForm();
     this.headers = [];
@@ -181,6 +189,9 @@ export default {
       this.search.page = 1;
       this.loadItems();
     },
+    limpiar(){
+        console.log('ingrese funcion limpiar')
+    },
     loadItems() {
       //PAGINATED ITEMS OF PRESCRIPCIONES
       this.loading = true;
@@ -189,7 +200,7 @@ export default {
         .post("/api/ejemplo", this.search)
         .then(({ data }) => {
           this.entriesItems = data.resultado.data;
-          this.totalPages = data.resultado.last_page;
+          this.search.totalPages = data.resultado.last_page;
           //this.$store.dispatch("asignQueryParams", this.search);
         })
         .finally(() => {

@@ -14,11 +14,16 @@ class InvUbicacionController extends Controller
     }
     public function listSelect()
     {
-        $data =  InvUbicacion::where('estado', '=', true)->get();
+        $data =  InvUbicacion::where('estado', '=', true)->orderBy('nombre')
+            ->get();
         return $data;
     }
     public function store(Request $request)
     {
+        $rules = [
+            'nombre'  => ['required', 'string', 'max:255', 'unique:inv_ubicaciones,nombre']
+        ];
+        $this->validate($request, $rules, ['nombre.unique' => 'Esta ubicación ya fue registrada'], []);
         try {
             $maxId =  InvUbicacion::max('id');
             $request->request->remove('id');

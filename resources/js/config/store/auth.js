@@ -98,6 +98,43 @@ export const auth = {
                 return router.push({ name: "unauthorized" });
             };
         },
+        checkSubModulosAccess({ commit, dispatch }, value) {
+            const ObPermissions = store.getters.GET_ITEMS;
+            var permissions = [];
+            for (var i = 0; i < ObPermissions.length; i++) {
+                permissions.push(ObPermissions[i].ClaveItem)
+            }
+            // var jsPermissions = localStorage.getItem("permissions")
+            var _return = false;
+            if (value.trim() === "specialItem") {
+                return true;
+            }
+            if (!Array.isArray(permissions)) {
+                return router.push({ name: "unauthorized" });
+            }
+            if (value.includes('|')) {
+                value.split('|').forEach(function (item) {
+                    if (permissions.includes(item.trim())) {
+                        _return = true;
+                    }
+                });
+            } else if (value.includes('&')) {
+                _return = true;
+                value.split('&').forEach(function (item) {
+                    if (!permissions.includes(item.trim())) {
+                        _return = false;
+                    }
+                });
+            } else {
+                _return = permissions.includes(value.trim());
+            }
+            if (_return) {
+                return _return;
+
+            } else {
+                return router.push({ name: "unauthorized" });
+            }
+        },
     },
     mutations: {
         SET_USER(state, value) {

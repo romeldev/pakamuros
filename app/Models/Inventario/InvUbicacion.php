@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class InvUbicacion extends Model
 {
     protected $dateFormat   = 'd-m-Y H:i:s';
+    public $timestamps = false;
     const CREATED_AT        = 'fecha_reg';
     const UPDATED_AT        = 'fecha_act';
     protected $table        = 'inv_ubicaciones';
@@ -17,6 +18,7 @@ class InvUbicacion extends Model
      * @var array
      */
     protected $fillable = [
+        'id',
         'nombre',
         'id_empleado',
         'estado',

@@ -19,13 +19,13 @@
             <v-autocomplete
               solo
               label="Ubicacion"
-              v-model="editedItem.cantidad"
+              v-model="editedItem.id_ubicacion"
               :items="entriesUbicaciones"
-              :error-messages="errors.cantidad"
+              :error-messages="errors.id_ubicacion"
               append-outer-icon="mdi-map-marker-plus-outline"
-              @click:append-outer="showForm.ubicacion = true"
-              item-value="cantidad"
-              item-text="descripcion"
+              @click:append-outer="openFormUbicacion()"
+              item-value="id"
+              item-text="nombre"
               clearable
             >
             </v-autocomplete>
@@ -64,7 +64,6 @@ export default {
       nombre: null,
       id_ubicacion: null,
       ubicacion: null,
-      estado: null,
     },
     showForm: {
       ubicacion: false,
@@ -115,7 +114,15 @@ export default {
       },
     },
   },
-  watch: {},
+  watch: {
+    "action.ubicacion": {
+      handler: function (val, oldVal) {
+        if (val === "SUCCESS") {
+          this.getUbicaciones();
+        }
+      },
+    },
+  },
   mounted() {
     this.initState();
   },
@@ -123,11 +130,15 @@ export default {
     initState() {
       this.getUbicaciones();
     },
+    openFormUbicacion() {
+      this.showForm.ubicacion = true;
+      this.action.ubicacion = "CREATE";
+    },
     getUbicaciones() {
       axios
-        .post("/api/oxigeno/prescriptores-select")
+        .post("/api/inventario/ubicacion/list-select")
         .then(({ data }) => {
-          this.entriesPrescriptores = data.resultados;
+          this.entriesUbicaciones = data;
         })
         .catch((error) => {
           Toast.fire({
@@ -138,11 +149,11 @@ export default {
     },
     save() {
       let id = this.$store.getters.GET_USER_ID;
-      this.editedItem.id_empleado_apertura = id;
+      this.editedItem.id_empleado = id;
       let url_action =
         this.actions === "UPDATE"
-          ? "/api/oxigeno/prescripcion/update"
-          : "/api/oxigeno/prescripcion/store";
+          ? "/api/inventario/almacen/update"
+          : "/api/inventario/almacen/store";
       axios
         .post(url_action, this.editedItem)
         .then(({ data }) => {

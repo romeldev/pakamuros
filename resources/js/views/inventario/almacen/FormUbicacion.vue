@@ -15,21 +15,6 @@
             >
             </v-text-field>
           </v-col>
-          <v-col cols="12" class="py-1 px-1">
-            <v-autocomplete
-              solo
-              label="Ubicacion"
-              v-model="editedItem.cantidad"
-              :items="entriesUbicaciones"
-              :error-messages="errors.cantidad"
-              append-outer-icon="mdi-map-marker-plus-outline"
-              @click:append-outer="showForm.ubicacion = true"
-              item-value="cantidad"
-              item-text="descripcion"
-              clearable
-            >
-            </v-autocomplete>
-          </v-col>
         </v-row>
       </v-card-text>
       <v-card-actions>
@@ -37,11 +22,6 @@
         <v-btn color="error" @click="dialogState = false">CANCELAR</v-btn>
         <v-btn color="primary" @click="save()">GUARDAR</v-btn>
       </v-card-actions>
-      <form-ubicacion
-        :dialog.sync="showForm.ubicacion"
-        :actions.sync="action.ubicacion"
-      >
-      </form-ubicacion>
     </v-card>
   </v-dialog>
 </template>
@@ -62,35 +42,23 @@ export default {
     editedItem: {
       id: null,
       nombre: null,
-      id_ubicacion: null,
-      ubicacion: null,
-      estado: null,
-    },
-    showForm: {
-      ubicacion: false,
-    },
-    action: {
-      ubicacion: "CREATE",
+      id_empleado: null
     },
     rules: {
       counter: (value) => 1 <= value <= 15 || "Min 1 - Max 15",
     },
-    entriesUbicaciones: [],
     errors: [],
   }),
   computed: {
     formTitle() {
       return this.actions === "CREATE"
-        ? "Formulario Nuevo almacen"
-        : "Formulario Actualizar almacen";
+        ? "Formulario nueva ubicación"
+        : "Formulario actualizar ubicación";
     },
     dateLabel() {
       return this.actions === "UPDATE"
         ? "Fecha actualización"
         : "Fecha apertura";
-    },
-    timeLabel() {
-      return this.actions === "UPDATE" ? "Hora actualización" : "Hora apertura";
     },
     dialogState: {
       get() {
@@ -124,11 +92,12 @@ export default {
     },
     save() {
       let id = this.$store.getters.GET_USER_ID;
-      this.editedItem.id_empleado_apertura = id;
+      this.editedItem.id_empleado = id;
+      this.editedItem.nombre = this.editedItem.nombre.toUpperCase();
       let url_action =
         this.actions === "UPDATE"
-          ? "/api/oxigeno/prescripcion/update"
-          : "/api/oxigeno/prescripcion/store";
+          ? "/api/inventario/ubicacion/update"
+          : "/api/inventario/ubicacion/store";
       axios
         .post(url_action, this.editedItem)
         .then(({ data }) => {
