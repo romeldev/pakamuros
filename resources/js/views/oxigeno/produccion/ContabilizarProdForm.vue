@@ -69,7 +69,7 @@
           </v-col>
         </v-row>
         <v-row>
-          <v-col cols="4" class="py-2 pr-1">
+          <v-col cols="auto" class="py-2 pr-1">
             <v-text-field
               v-model="editedItem.produccion.registro_sanitario"
               :error-messages="errors.registro_sanitario"
