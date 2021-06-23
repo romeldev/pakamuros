@@ -90,8 +90,9 @@ class PrescripcionController extends Controller
     {
         $data = DB::connection('sqlsrv_sigh')->table('Empleados AS emp')
             ->select('emp.IdEmpleado', DB::raw("emp.ApellidoPaterno + ' ' + emp.ApellidoMaterno + ' ' + COALESCE(emp.Nombres,'') AS ApellidosNombres"),)
-            ->join('EmpleadosCargos AS emp_car', 'emp.IdEmpleado', 'emp_car.idEmpleado')
-            ->where([['emp.esActivo', '=', 1], ['emp_car.idCargo', '=', 2]])
+            ->join('Medicos AS med', 'emp.IdEmpleado', 'med.IdEmpleado')
+            ->where([['emp.esActivo', '=', 1]])
+            ->orderByRaw('emp.ApellidoPaterno ASC, emp.ApellidoMaterno ASC, emp.Nombres ASC')
             ->get();
         return ['status' => 200, 'resultados' => $data];
     }
