@@ -127,6 +127,9 @@
         </v-col>
       </v-row>
     </v-card-text>
+    <responsable-form
+    :dialog.sync=""
+    ></responsable-form>
   </v-card>
 </template>
 
@@ -136,7 +139,7 @@ export default {
     clave: { type: String, required: false, default: "INVGENALMRES" },
   },
   components: {
-    //PrescripcionForm: () => import("./PrescripcionForm.vue"),
+    ResponsableForm: () => import("./ResponsableForm.vue"),
   },
   data: () => ({
     pageSizes: [3, 6, 9],
@@ -145,9 +148,7 @@ export default {
     headers: [],
     searchTipesItems: [],
     showForm: {
-      production: false,
-      prescripcionDetalles: false,
-      contabilizarProd: false,
+      responsable: false,
     },
     search: {
       tipo: "",
@@ -165,7 +166,7 @@ export default {
     itemSelected: null,
   }),
   created() {
-      //Verifica si tiene acceso a este submodulo mediante la clave
+    //Verifica si tiene acceso a este submodulo mediante la clave
     this.$store.dispatch("checkSubModulosAccess", this.clave);
   },
   mounted() {
@@ -190,8 +191,8 @@ export default {
       this.search.page = 1;
       this.loadItems();
     },
-    limpiar(){
-        console.log('ingrese funcion limpiar')
+    limpiar() {
+      console.log("ingrese funcion limpiar");
     },
     loadItems() {
       //PAGINATED ITEMS OF PRESCRIPCIONES
