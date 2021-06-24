@@ -2,6 +2,7 @@
   <v-card>
     <v-card-text class="pb-0">
       <v-data-table
+        dense
         :headers="headers"
         :items="entriesItems"
         :loading="loading"

@@ -206,15 +206,22 @@
       :dialog.sync="show.contabilizarProdForm"
       :actions.sync="actionsContProdForm"
     ></contabilizar-prod-form>
+    <finalizar-form
+      :dialog.sync="show.finalizarForm"
+      :actions.sync="actionsFinalizarForm"
+      :item.sync="PrescSelected"
+    ></finalizar-form>
   </v-card>
 </template>
 <script>
+import FinalizarForm from './FinalizarForm.vue';
 export default {
   props: { clave: { type: String, required: false, default: "OXPRESC" } },
   components: {
     PrescripcionForm: () => import("./PrescripcionForm.vue"),
     PrescripcionDetalles: () => import("./PrescripcionDetalles.vue"),
     ContabilizarProdForm: () => import("./ContabilizarProdForm.vue"),
+    FinalizarForm: () => import("./FinalizarForm.vue")
   },
   data: () => ({
     pageSizes: [3, 6, 9],
@@ -225,6 +232,7 @@ export default {
       productionForm: false,
       prescripcionDetalles: false,
       contabilizarProdForm: false,
+      finalizarForm: false,
     },
     search: {
       tipo: "id_atencion",
@@ -236,6 +244,7 @@ export default {
     },
     actionsPrescForm: "NONE",
     actionsContProdForm: "CREATE",
+    actionsFinalizarForm: "CREATE",
     PrescSelected: null,
     tiposBusquedasPresc: [],
     estadosBusquedaPresc: [],
@@ -247,6 +256,11 @@ export default {
       }
     },
     actionsContProdForm(val) {
+      if (val === "SUCCESS") {
+        this.loadPrescripciones();
+      }
+    },
+    actionsFinalizarForm(val) {
       if (val === "SUCCESS") {
         this.loadPrescripciones();
       }
@@ -342,31 +356,9 @@ export default {
       this.actionsContProdForm = "CREATE";
       this.show.contabilizarProdForm = true;
     },
-    closePrescripcion({ id }) {
-      this.loading = true;
-      let id_emp = this.$store.getters.GET_USER_ID;
-      axios
-        .post("/api/oxigeno/prescripcion/cerrar", {
-          id_empleado: id_emp,
-          id_prescripcion: id,
-        })
-        .then(({ data }) => {
-          if (data.status == "200") {
-            Toast.fire({
-              icon: "success",
-              title: data.message,
-            });
-            this.loadPrescripciones();
-          } else {
-            Toast.fire({
-              icon: "error",
-              title: data.message,
-            });
-          }
-        })
-        .finally(() => {
-          this.loading = false;
-        });
+    closePrescripcion(item) {
+        this.PrescSelected = item;
+        this.show.finalizarForm = true;
     },
     limpiar() {
       this.page = 1;

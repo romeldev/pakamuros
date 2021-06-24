@@ -88,6 +88,17 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -133,6 +144,7 @@ __webpack_require__.r(__webpack_exports__);
       },
       entriesContenedores: [],
       entriesPlantas: [],
+      entriesPersonal: [],
       items_detail: [],
       errors: []
     };
@@ -190,6 +202,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   mounted: function mounted() {
     this.getPrescriptores();
+    this.getPersonal();
     this.getFlujoConsumo();
     this.getPlantas();
     this.getContenedores();
@@ -200,12 +213,25 @@ __webpack_require__.r(__webpack_exports__);
       this.editedItem.fecha_apertura = date.substr(0, 10);
       this.editedItem.hora_apertura = date.substr(11, 17);
     },
-    getPrescriptores: function getPrescriptores() {
+    getPersonal: function getPersonal() {
       var _this = this;
 
-      axios.post("/api/oxigeno/prescriptores-select").then(function (_ref) {
+      axios.post("/api/oxigeno/personal-select").then(function (_ref) {
         var data = _ref.data;
-        _this.entriesPrescriptores = data.resultados;
+        _this.entriesPersonal = data.resultados;
+      })["catch"](function (error) {
+        Toast.fire({
+          icon: "error",
+          title: error.response.data.message
+        });
+      });
+    },
+    getPrescriptores: function getPrescriptores() {
+      var _this2 = this;
+
+      axios.post("/api/oxigeno/prescriptores-select").then(function (_ref2) {
+        var data = _ref2.data;
+        _this2.entriesPrescriptores = data.resultados;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",
@@ -214,11 +240,11 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     getFlujoConsumo: function getFlujoConsumo() {
-      var _this2 = this;
+      var _this3 = this;
 
-      axios.post("/api/oxigeno/flujo-consumo-select").then(function (_ref2) {
-        var data = _ref2.data;
-        _this2.entriesFlujoConsumo = data.resultados;
+      axios.post("/api/oxigeno/flujo-consumo-select").then(function (_ref3) {
+        var data = _ref3.data;
+        _this3.entriesFlujoConsumo = data.resultados;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",
@@ -227,38 +253,38 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     getPlantas: function getPlantas() {
-      var _this3 = this;
-
-      axios.post("/api/oxigeno/contenedor/select", {
-        consulta: "IP"
-      }).then(function (_ref3) {
-        var data = _ref3.data;
-        _this3.entriesPlantas = data;
-      });
-    },
-    getContenedores: function getContenedores() {
       var _this4 = this;
 
       axios.post("/api/oxigeno/contenedor/select", {
-        consulta: "IPR"
+        consulta: "IP"
       }).then(function (_ref4) {
         var data = _ref4.data;
-        _this4.entriesContenedores = data;
+        _this4.entriesPlantas = data;
+      });
+    },
+    getContenedores: function getContenedores() {
+      var _this5 = this;
+
+      axios.post("/api/oxigeno/contenedor/select", {
+        consulta: "IPR"
+      }).then(function (_ref5) {
+        var data = _ref5.data;
+        _this5.entriesContenedores = data;
       });
     },
     closeLote: function closeLote() {
-      var _this5 = this;
+      var _this6 = this;
 
       this.loading = true;
-      axios.post("/api/oxigeno/prescripciones/lote/cerrar", this.editedItem).then(function (_ref5) {
-        var data = _ref5.data;
+      axios.post("/api/oxigeno/prescripciones/lote/cerrar", this.editedItem).then(function (_ref6) {
+        var data = _ref6.data;
 
         if (data.status == "200") {
           Toast.fire({
             icon: "success",
             title: data.message
           });
-          _this5.dialogState = false;
+          _this6.dialogState = false;
         } else {
           Toast.fire({
             icon: "error",
@@ -266,7 +292,7 @@ __webpack_require__.r(__webpack_exports__);
           });
         }
       })["finally"](function () {
-        _this5.loading = false;
+        _this6.loading = false;
       });
     }
   }
@@ -441,39 +467,17 @@ var render = function() {
                 [
                   _c(
                     "v-col",
-                    { staticClass: "py-2 pr-1", attrs: { cols: "auto" } },
+                    { staticClass: "py-1 pl-1", attrs: { cols: "6" } },
                     [
-                      _c("v-text-field", {
-                        staticClass: "my-0 py-0",
+                      _c("v-autocomplete", {
                         attrs: {
-                          "error-messages": _vm.errors.registro_sanitario,
-                          label: "Registro sanitario (Opcional)"
-                        },
-                        model: {
-                          value: _vm.editedItem.produccion.registro_sanitario,
-                          callback: function($$v) {
-                            _vm.$set(
-                              _vm.editedItem.produccion,
-                              "registro_sanitario",
-                              $$v
-                            )
-                          },
-                          expression: "editedItem.produccion.registro_sanitario"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-col",
-                    { staticClass: "py-2", attrs: { cols: "auto" } },
-                    [
-                      _c("v-text-field", {
-                        staticClass: "my-0 py-0",
-                        attrs: {
+                          solo: "",
+                          label: "Responsable de planta",
+                          items: _vm.entriesPersonal,
                           "error-messages": _vm.errors.responsable_planta,
-                          label: "Responsable de planta"
+                          "item-value": "ApellidosNombres",
+                          "item-text": "ApellidosNombres",
+                          clearable: ""
                         },
                         model: {
                           value: _vm.editedItem.produccion.responsable_planta,
@@ -493,13 +497,17 @@ var render = function() {
                   _vm._v(" "),
                   _c(
                     "v-col",
-                    { staticClass: "py-2", attrs: { cols: "auto" } },
+                    { staticClass: "py-1 pr-1", attrs: { cols: "6" } },
                     [
-                      _c("v-text-field", {
-                        staticClass: "my-0 py-0",
+                      _c("v-autocomplete", {
                         attrs: {
+                          solo: "",
+                          label: "Químico responsable",
+                          items: _vm.entriesPersonal,
                           "error-messages": _vm.errors.quimico_responsable,
-                          label: "Químico responsable"
+                          "item-value": "ApellidosNombres",
+                          "item-text": "ApellidosNombres",
+                          clearable: ""
                         },
                         model: {
                           value: _vm.editedItem.produccion.quimico_responsable,
@@ -512,6 +520,38 @@ var render = function() {
                           },
                           expression:
                             "editedItem.produccion.quimico_responsable"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "py-2 pr-1", attrs: { cols: "auto" } },
+                    [
+                      _c("v-text-field", {
+                        staticClass: "my-0 py-0",
+                        attrs: {
+                          "error-messages": _vm.errors.registro_sanitario,
+                          label: "Registro sanitario (Opcional)"
+                        },
+                        model: {
+                          value: _vm.editedItem.produccion.registro_sanitario,
+                          callback: function($$v) {
+                            _vm.$set(
+                              _vm.editedItem.produccion,
+                              "registro_sanitario",
+                              $$v
+                            )
+                          },
+                          expression: "editedItem.produccion.registro_sanitario"
                         }
                       })
                     ],

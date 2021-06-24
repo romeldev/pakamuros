@@ -6,8 +6,14 @@ export const inventarioGroup = {
         {
             icon: "mdi-warehouse",
             title: "Almacen",
-            to: { name: "inventario.index" },
+            to: { name: "invent.almacen" },
             clave: "INVGENALM",
+        },
+        {
+            icon: "mdi-account-hard-hat",
+            title: "Responsable Almacen",
+            to: { name: "invent.almacen.responsable" },
+            clave: "INVGENALMRES",
         },
     ],
 };

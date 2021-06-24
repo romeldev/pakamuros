@@ -1936,9 +1936,16 @@ var inventarioGroup = {
     icon: "mdi-warehouse",
     title: "Almacen",
     to: {
-      name: "inventario.index"
+      name: "invent.almacen"
     },
     clave: "INVGENALM"
+  }, {
+    icon: "mdi-account-hard-hat",
+    title: "Responsable Almacen",
+    to: {
+      name: "invent.almacen.responsable"
+    },
+    clave: "INVGENALMRES"
   }]
 };
 

@@ -6,13 +6,13 @@ export const inventarioRoutes = {
     children: [
         {
             path: "/spa/inventario/index",
-            name: "inventario.index",
+            name: "invent.almacen",
             component: require('../views/inventario/almacen/Index.vue').default,
         },
         {
-            path: "/spa/inventario/plantillas",
-            name: "inventario.plantilla",
-            component: require('../views/plantillas/Index.vue').default,
+            path: "/spa/inventario/responsable",
+            name: "invent.almacen.responsable",
+            component: require('../views/inventario/responsable/Index.vue').default,
         },
     ]
 };

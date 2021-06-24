@@ -167,9 +167,16 @@ class PrescripcionController extends Controller
     {
         $id_emp = $request->id_empleado;
         $id_prescripcion = $request->id_prescripcion;
+        $rules = [
+            'id_empleado'      => ['required'],
+            'id_prescripcion'  => ['required'],
+            'fecha_cierre'     => ['required','date'],
+            'hora_cierre'      => ['required','date_format:H:i'],
+        ];
+        $this->validate($request, $rules, [], []);
         DB::beginTransaction();
         try {
-            $fecha_fin      = Carbon::now();
+            $fecha_fin      =  new Carbon("$request->fecha_cierre $request->hora_cierre");
             $date           = $fecha_fin->format('Y-m-d');
             $time           = $fecha_fin->format('H:i:s');
             $prescripcion_old                     = PrescripcionDetalle::find($id_prescripcion);
