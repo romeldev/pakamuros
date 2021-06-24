@@ -133,7 +133,7 @@ export default {
     loading: false,
     dialogoBusquedaPac: false,
     editedItem: {
-      id_paciente: null,
+      id_usuario: null,
       id_empleado_prescribe: null,
       id_atencion: null,
       cantidad: null,
