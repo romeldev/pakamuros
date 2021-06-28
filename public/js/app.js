@@ -6800,7 +6800,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   components: {
     ResponsableForm: function ResponsableForm() {
-      return __webpack_require__.e(/*! import() */ 9).then(__webpack_require__.bind(null, /*! ./ResponsableForm.vue */ "./resources/js/views/inventario/responsable/ResponsableForm.vue"));
+      return __webpack_require__.e(/*! import() */ 3).then(__webpack_require__.bind(null, /*! ./ResponsableForm.vue */ "./resources/js/views/inventario/responsable/ResponsableForm.vue"));
     }
   },
   data: function data() {
@@ -7876,7 +7876,7 @@ __webpack_require__.r(__webpack_exports__);
   name: "patologia",
   components: {
     FormOrden: function FormOrden() {
-      return __webpack_require__.e(/*! import() */ 3).then(__webpack_require__.bind(null, /*! ./FormOrden.vue */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue"));
+      return __webpack_require__.e(/*! import() */ 4).then(__webpack_require__.bind(null, /*! ./FormOrden.vue */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue"));
     }
   },
   data: function data() {
@@ -14185,7 +14185,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   props: ["IdOrdenLaboratorio"],
   components: {
     ExamsComponent: function ExamsComponent() {
-      return __webpack_require__.e(/*! import() */ 4).then(__webpack_require__.bind(null, /*! ./componente-examenes.vue */ "./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue"));
+      return __webpack_require__.e(/*! import() */ 5).then(__webpack_require__.bind(null, /*! ./componente-examenes.vue */ "./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue"));
     }
   },
   data: function data() {
@@ -22462,6 +22462,28 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -22473,16 +22495,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   components: {
     PrescripcionForm: function PrescripcionForm() {
-      return __webpack_require__.e(/*! import() */ 6).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
+      return __webpack_require__.e(/*! import() */ 7).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
     },
     PrescripcionDetalles: function PrescripcionDetalles() {
-      return __webpack_require__.e(/*! import() */ 8).then(__webpack_require__.bind(null, /*! ./PrescripcionDetalles.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue"));
+      return __webpack_require__.e(/*! import() */ 9).then(__webpack_require__.bind(null, /*! ./PrescripcionDetalles.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue"));
     },
     ContabilizarProdForm: function ContabilizarProdForm() {
-      return __webpack_require__.e(/*! import() */ 5).then(__webpack_require__.bind(null, /*! ./ContabilizarProdForm.vue */ "./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue"));
+      return __webpack_require__.e(/*! import() */ 6).then(__webpack_require__.bind(null, /*! ./ContabilizarProdForm.vue */ "./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue"));
     },
     FinalizarForm: function FinalizarForm() {
       return Promise.resolve(/*! import() */).then(__webpack_require__.bind(null, /*! ./FinalizarForm.vue */ "./resources/js/views/oxigeno/produccion/FinalizarForm.vue"));
+    },
+    PrescripcionProductionReport: function PrescripcionProductionReport() {
+      return __webpack_require__.e(/*! import() */ 10).then(__webpack_require__.bind(null, /*! ./PrescripcionProductionReport.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue"));
     }
   },
   data: function data() {
@@ -22495,7 +22520,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         productionForm: false,
         prescripcionDetalles: false,
         contabilizarProdForm: false,
-        finalizarForm: false
+        finalizarForm: false,
+        productionReportForm: false
       },
       search: {
         tipo: "id_atencion",
@@ -22508,6 +22534,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       actionsPrescForm: "NONE",
       actionsContProdForm: "CREATE",
       actionsFinalizarForm: "CREATE",
+      actionsReportForm: "CREATE",
       PrescSelected: null,
       tiposBusquedasPresc: [],
       estadosBusquedaPresc: []
@@ -22707,6 +22734,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var Action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "CREATE";
       this.show.productionForm = true;
       this.actionsPrescForm = Action;
+    },
+    openProductionReport: function openProductionReport() {
+      var Action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "CREATE";
+      this.show.productionReportForm = true;
+      this.actionsReportForm = Action;
+    },
+    reportByPaciente: function reportByPaciente(_ref2) {
+      var id_atencion = _ref2.id_atencion;
+      window.open("/oxigeno/prescripcion/reporte/paciente?id_atencion=".concat(id_atencion), "_blank");
     }
   }
 });
@@ -144784,6 +144820,83 @@ var render = function() {
     "v-card",
     [
       _c(
+        "v-card-title",
+        { staticClass: "justify-end" },
+        [
+          _vm.can(_vm.clave, "Consultar")
+            ? _c(
+                "v-btn",
+                {
+                  staticClass: "float-right text-xs mx-2",
+                  attrs: {
+                    depressed: "",
+                    color: "error",
+                    loading: _vm.loading
+                  },
+                  on: {
+                    click: function($event) {
+                      return _vm.openProductionReport()
+                    }
+                  }
+                },
+                [
+                  _c("v-icon", [_vm._v("mdi-file-pdf")]),
+                  _vm._v("   Reporte Diario\n    ")
+                ],
+                1
+              )
+            : _vm._e(),
+          _vm._v(" "),
+          _vm.can(_vm.clave, "Modificar")
+            ? _c(
+                "v-btn",
+                {
+                  staticClass: "float-right text-xs mx-2",
+                  attrs: {
+                    depressed: "",
+                    color: "primary",
+                    loading: _vm.loading
+                  },
+                  on: {
+                    click: function($event) {
+                      return _vm.closeLote()
+                    }
+                  }
+                },
+                [
+                  _c("i", { staticClass: "fa fa-plus" }),
+                  _vm._v("   Contabilizar Prod.\n    ")
+                ]
+              )
+            : _vm._e(),
+          _vm._v(" "),
+          _vm.can(_vm.clave, "Agregar")
+            ? _c(
+                "v-btn",
+                {
+                  staticClass: "float-right text-xs",
+                  attrs: {
+                    depressed: "",
+                    color: "success",
+                    loading: _vm.loading
+                  },
+                  on: {
+                    click: function($event) {
+                      return _vm.openProductionForm()
+                    }
+                  }
+                },
+                [
+                  _c("i", { staticClass: "fa fa-plus" }),
+                  _vm._v("   Registrar\n    ")
+                ]
+              )
+            : _vm._e()
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
         "v-card-text",
         { staticClass: "pb-0" },
         [
@@ -144979,53 +145092,7 @@ var render = function() {
                           1
                         ),
                         _vm._v(" "),
-                        _c("v-spacer"),
-                        _vm._v(" "),
-                        _vm.can(_vm.clave, "Modificar")
-                          ? _c(
-                              "v-btn",
-                              {
-                                staticClass: "float-right text-xs mx-2",
-                                attrs: {
-                                  depressed: "",
-                                  color: "primary",
-                                  loading: _vm.loading
-                                },
-                                on: {
-                                  click: function($event) {
-                                    return _vm.closeLote()
-                                  }
-                                }
-                              },
-                              [
-                                _c("i", { staticClass: "fa fa-plus" }),
-                                _vm._v("   Contabilizar Prod.\n          ")
-                              ]
-                            )
-                          : _vm._e(),
-                        _vm._v(" "),
-                        _vm.can(_vm.clave, "Agregar")
-                          ? _c(
-                              "v-btn",
-                              {
-                                staticClass: "float-right text-xs",
-                                attrs: {
-                                  depressed: "",
-                                  color: "success",
-                                  loading: _vm.loading
-                                },
-                                on: {
-                                  click: function($event) {
-                                    return _vm.openProductionForm()
-                                  }
-                                }
-                              },
-                              [
-                                _c("i", { staticClass: "fa fa-plus" }),
-                                _vm._v("   Registrar\n          ")
-                              ]
-                            )
-                          : _vm._e()
+                        _c("v-spacer")
                       ],
                       1
                     ),
@@ -145274,6 +145341,39 @@ var render = function() {
                                 )
                               : _vm._e(),
                             _vm._v(" "),
+                            _c(
+                              "v-list-item",
+                              {
+                                on: {
+                                  click: function($event) {
+                                    return _vm.reportByPaciente(item)
+                                  }
+                                }
+                              },
+                              [
+                                _c(
+                                  "v-list-item-title",
+                                  { staticClass: "red--text" },
+                                  [
+                                    _c(
+                                      "v-icon",
+                                      {
+                                        attrs: {
+                                          color: "red",
+                                          left: "",
+                                          dark: ""
+                                        }
+                                      },
+                                      [_vm._v(" mdi-file-pdf ")]
+                                    ),
+                                    _vm._v("\n                Reporte completo")
+                                  ],
+                                  1
+                                )
+                              ],
+                              1
+                            ),
+                            _vm._v(" "),
                             _vm.can(_vm.clave, "Modificar") &&
                             item.id_estado == 1
                               ? _c(
@@ -145427,6 +145527,21 @@ var render = function() {
           },
           "update:item": function($event) {
             _vm.PrescSelected = $event
+          }
+        }
+      }),
+      _vm._v(" "),
+      _c("prescripcion-production-report", {
+        attrs: {
+          dialog: _vm.show.productionReportForm,
+          actions: _vm.actionsReportForm
+        },
+        on: {
+          "update:dialog": function($event) {
+            return _vm.$set(_vm.show, "productionReportForm", $event)
+          },
+          "update:actions": function($event) {
+            _vm.actionsReportForm = $event
           }
         }
       })

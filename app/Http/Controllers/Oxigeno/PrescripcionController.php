@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Oxigeno;
 
+use App\Classes\MPDFClass;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Oxigeno\PrescripcionRequest;
 use App\Models\Oxigeno\Contenedor;
@@ -12,6 +13,7 @@ use App\Models\Oxigeno\Produccion;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class PrescripcionController extends Controller
@@ -170,8 +172,8 @@ class PrescripcionController extends Controller
         $rules = [
             'id_empleado'      => ['required'],
             'id_prescripcion'  => ['required'],
-            'fecha_cierre'     => ['required','date'],
-            'hora_cierre'      => ['required','date_format:H:i'],
+            'fecha_cierre'     => ['required', 'date'],
+            'hora_cierre'      => ['required', 'date_format:H:i'],
         ];
         $this->validate($request, $rules, [], []);
         DB::beginTransaction();
@@ -273,6 +275,76 @@ class PrescripcionController extends Controller
         }
         return ['status' => 200, 'message' => 'Operación realizada con exito'];
     }
+
+    public function reporteProduccionDiaria(Request $request)
+    {
+        $fecha = new Carbon($request->fecha);
+        $resultado = DB::connection("sqlsrv")->select("EXEC Ox_ProduccionOxigenoPorFecha ?", [$fecha]);
+        $resultado = collect($resultado);
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass(
+            [
+                'margin_top'   => 25,
+                'margin_bottom' => 20,
+                'margin_header'        => 5,
+                'margin_footer'        => 5,
+            ]
+        );
+        $title = "REPORTE PRODUCCIÓN DIARIA DE OXIGENO POR PRESCRIPCIONES";
+        $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $pdf->loadViewHeavy('pdf.oxigeno.prescripcionProduccionDiaria', compact('resultado'));
+        //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
+
+        return $pdf->stream(date('Y-m-d', strtotime($fecha))  . '.pdf');
+    }
+    public function reportePaciente(Request $request)
+    {
+        $id_atencion = $request->id_atencion;
+        // $data = DB::table('ox_prescripciones AS pre')
+        $resultado = PrescripcionDetalle::select(
+            'ox_prescripciones.*',
+            DB::raw("pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
+                + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS Paciente"),
+            DB::raw(
+                "
+                CASE
+                   WHEN ox_prescripciones.id_estado IN (1)
+	                    THEN
+		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120), GETDATE()))* (ox_prescripciones.cantidad / 1000)
+                   ELSE
+		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120),
+			            CONVERT(datetime, CONCAT(ox_prescripciones.fecha_cierre,' ', CONVERT(varchar, ox_prescripciones.hora_cierre,108)), 120)))* (ox_prescripciones.cantidad / 1000)
+                END AS total
+                "
+            ),
+            'est.nombre as estado',
+            DB::raw("pac.NroHistoriaClinica"),
+        )
+            ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'ox_prescripciones.id_paciente', 'pac.IdPaciente')
+            ->join('ox_prescripcion_estados AS est', 'ox_prescripciones.id_estado', 'est.id')
+            ->whereRaw("ox_prescripciones.id_atencion = $id_atencion")
+            ->orderByRaw("ox_prescripciones.fecha_apertura DESC,ox_prescripciones.hora_apertura DESC")
+            ->get();
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass(
+            [
+                'margin_top'   => 25,
+                'margin_bottom' => 20,
+                'margin_header'        => 5,
+                'margin_footer'        => 5,
+            ]
+        );
+        $title = "REPORTE CONSUMO OXIGENO DETALLADO POR PACIENTE";
+        $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $pdf->loadViewHeavy('pdf.oxigeno.prescripcionConsumoDetallado', compact('resultado'));
+        //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
+
+        return $pdf->stream($id_atencion  . '.pdf');
+    }
+
+
     private function replicarPrescripcion(PrescripcionDetalle $prescripcion)
     {
         $maxId     =  PrescripcionDetalle::max('id');

@@ -1,5 +1,37 @@
 <template>
   <v-card>
+    <v-card-title class="justify-end">
+      <v-btn
+        depressed
+        color="error"
+        class="float-right text-xs mx-2"
+        v-if="can(clave, 'Consultar')"
+        :loading="loading"
+        @click="openProductionReport()"
+      >
+        <v-icon>mdi-file-pdf</v-icon> &nbsp; Reporte Diario
+      </v-btn>
+      <v-btn
+        depressed
+        color="primary"
+        class="float-right text-xs mx-2"
+        v-if="can(clave, 'Modificar')"
+        :loading="loading"
+        @click="closeLote()"
+      >
+        <i class="fa fa-plus"></i> &nbsp; Contabilizar Prod.
+      </v-btn>
+      <v-btn
+        depressed
+        color="success"
+        class="float-right text-xs"
+        v-if="can(clave, 'Agregar')"
+        :loading="loading"
+        @click="openProductionForm()"
+      >
+        <i class="fa fa-plus"></i> &nbsp; Registrar
+      </v-btn>
+    </v-card-title>
     <v-card-text class="pb-0">
       <v-data-table
         :headers="headers"
@@ -77,26 +109,6 @@
               </v-col>
             </v-row>
             <v-spacer></v-spacer>
-            <v-btn
-              depressed
-              color="primary"
-              class="float-right text-xs mx-2"
-              v-if="can(clave, 'Modificar')"
-              :loading="loading"
-              @click="closeLote()"
-            >
-              <i class="fa fa-plus"></i> &nbsp; Contabilizar Prod.
-            </v-btn>
-            <v-btn
-              depressed
-              color="success"
-              class="float-right text-xs"
-              v-if="can(clave, 'Agregar')"
-              :loading="loading"
-              @click="openProductionForm()"
-            >
-              <i class="fa fa-plus"></i> &nbsp; Registrar
-            </v-btn>
           </v-toolbar>
           <prescripcion-form
             :dialog.sync="show.productionForm"
@@ -159,6 +171,12 @@
                   Detalles</v-list-item-title
                 >
               </v-list-item>
+              <v-list-item @click="reportByPaciente(item)">
+                <v-list-item-title class="red--text">
+                  <v-icon color="red" left dark> mdi-file-pdf </v-icon>
+                  Reporte completo</v-list-item-title
+                >
+              </v-list-item>
               <v-list-item
                 v-if="can(clave, 'Modificar') && item.id_estado == 1"
                 @click="closePrescripcion(item)"
@@ -211,17 +229,23 @@
       :actions.sync="actionsFinalizarForm"
       :item.sync="PrescSelected"
     ></finalizar-form>
+    <prescripcion-production-report
+      :dialog.sync="show.productionReportForm"
+      :actions.sync="actionsReportForm"
+    ></prescripcion-production-report>
   </v-card>
 </template>
 <script>
-import FinalizarForm from './FinalizarForm.vue';
+import FinalizarForm from "./FinalizarForm.vue";
 export default {
   props: { clave: { type: String, required: false, default: "OXPRESC" } },
   components: {
     PrescripcionForm: () => import("./PrescripcionForm.vue"),
     PrescripcionDetalles: () => import("./PrescripcionDetalles.vue"),
     ContabilizarProdForm: () => import("./ContabilizarProdForm.vue"),
-    FinalizarForm: () => import("./FinalizarForm.vue")
+    FinalizarForm: () => import("./FinalizarForm.vue"),
+    PrescripcionProductionReport: () =>
+      import("./PrescripcionProductionReport.vue"),
   },
   data: () => ({
     pageSizes: [3, 6, 9],
@@ -233,6 +257,7 @@ export default {
       prescripcionDetalles: false,
       contabilizarProdForm: false,
       finalizarForm: false,
+      productionReportForm: false,
     },
     search: {
       tipo: "id_atencion",
@@ -245,6 +270,7 @@ export default {
     actionsPrescForm: "NONE",
     actionsContProdForm: "CREATE",
     actionsFinalizarForm: "CREATE",
+    actionsReportForm: "CREATE",
     PrescSelected: null,
     tiposBusquedasPresc: [],
     estadosBusquedaPresc: [],
@@ -357,8 +383,8 @@ export default {
       this.show.contabilizarProdForm = true;
     },
     closePrescripcion(item) {
-        this.PrescSelected = item;
-        this.show.finalizarForm = true;
+      this.PrescSelected = item;
+      this.show.finalizarForm = true;
     },
     limpiar() {
       this.page = 1;
@@ -381,6 +407,16 @@ export default {
     openProductionForm(Action = "CREATE") {
       this.show.productionForm = true;
       this.actionsPrescForm = Action;
+    },
+    openProductionReport(Action = "CREATE") {
+      this.show.productionReportForm = true;
+      this.actionsReportForm = Action;
+    },
+    reportByPaciente({id_atencion}) {
+      window.open(
+        `/oxigeno/prescripcion/reporte/paciente?id_atencion=${id_atencion}`,
+        "_blank"
+      );
     },
   },
 };
