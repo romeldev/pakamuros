@@ -9,6 +9,7 @@
           <v-col cols="12" class="py-1 pr-1">
             <v-text-field
               type="date"
+              :max="max_day"
               v-model="editedItem.fecha"
               :error-messages="errors.fecha"
               placeholder="día/mes/año"
@@ -47,6 +48,11 @@ export default {
       return this.actions === "CREATE"
         ? "Reporte Producción Diaria"
         : "Formulario actualizar ubicación";
+    },
+    max_day() {
+      let d = new Date();
+      d.setDate(d.getDate() - 1);
+      return Moment(d).format("YYYY-MM-DD");
     },
     dialogState: {
       get() {

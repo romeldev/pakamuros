@@ -290,7 +290,7 @@ class PrescripcionController extends Controller
                 'margin_footer'        => 5,
             ]
         );
-        $title = "REPORTE PRODUCCIÓN DIARIA DE OXIGENO POR PRESCRIPCIONES";
+        $title = "REPORTE PRODUCCIÓN DIARIA DE OXIGENO POR PRESCRIPCIONES DIA: $request->fecha";
         $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $pdf->loadViewHeavy('pdf.oxigeno.prescripcionProduccionDiaria', compact('resultado'));
@@ -335,7 +335,7 @@ class PrescripcionController extends Controller
                 'margin_footer'        => 5,
             ]
         );
-        $title = "REPORTE CONSUMO OXIGENO DETALLADO POR PACIENTE";
+        $title = "REPORTE CONSUMO OXIGENO DETALLADO DEL PACIENTE: " . $resultado[0]->Paciente;
         $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $pdf->loadViewHeavy('pdf.oxigeno.prescripcionConsumoDetallado', compact('resultado'));
