@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use SebastianBergmann\Environment\Console;
 
 class PrescripcionController extends Controller
 {
@@ -215,7 +216,7 @@ class PrescripcionController extends Controller
             $nroLoteCtrl    = 1 + (int) PrescripcionControlCal::max('lote');
             $maxNroLote     = $nroLotePro > $nroLoteCtrl ? $nroLotePro : $nroLoteCtrl;*/
             //LISTO A LAS PRESCRIPCIONES SIN LOTE
-            $prescripciones = PrescripcionDetalle::whereRaw("id_estado = 1 or id_estado = 2")->get();
+            $prescripciones = PrescripcionDetalle::whereRaw("id_estado IN (1,2)")->get();
             if (count($prescripciones) === 0) {
                 throw new \Exception("No se encuentran prescripciones abiertas");
             }
@@ -241,8 +242,10 @@ class PrescripcionController extends Controller
             $request->merge([
                 'produccion' => (array) $produccion
             ]);
+            //REGISTRAMOS PRODUCCION TOTAL
             $newProduction = new ProduccionController();
             $newProduction->store($request);
+
 
             //REGISTRO EL CONSUMO POR PRESCRIPCIÓN
             foreach ($prescripciones as $key_a => $atencion) {
@@ -389,7 +392,9 @@ class PrescripcionController extends Controller
     }
     private function regConsumPorPrescripcion(PrescripcionDetalle $prescripcion, Contenedor $contenedor, Int $IdEmpleado, Float $consumo)
     {
-        if (round($consumo, 4) > 0) {
+        if (round($consumo, 3) > 0.5) {
+            //echo round($consumo, 3) ." ". 0.5." - ";
+            $colegiatura = str_replace(' ', '', $prescripcion->medico->Colegiatura);
             $requestConsumo = new Request([
                 'movimiento' =>
                 [
@@ -415,7 +420,7 @@ class PrescripcionController extends Controller
                     'nom_propietario'    => $contenedor->nom_propietario,
                     'cod_cie10'          => 'U07.1',
                     'des_cie10'          => 'COVID-19, Virus Identificado',
-                    'cmp_medico'         => $prescripcion->medico->Colegiatura,
+                    'cmp_medico'         => strlen($colegiatura) > 0 ? $colegiatura : '0000',
                     'nom_medico'         => $prescripcion->medico->ApellidosNombres,
                     'registra_carta'     => false
                 ],
@@ -442,7 +447,7 @@ class PrescripcionController extends Controller
                 'nom_propietario'    => $contenedor->nom_propietario,
                 'cod_cie10'          => 'U07.1',
                 'des_cie10'          => 'COVID-19, Virus Identificado',
-                'cmp_medico'         => $prescripcion->medico->Colegiatura,
+                'cmp_medico'         => strlen($colegiatura) > 0 ? $colegiatura : '0000',
                 'nom_medico'         => $prescripcion->medico->ApellidosNombres,
                 'registra_carta'     => false
 
