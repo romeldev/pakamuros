@@ -132,7 +132,7 @@ export default {
   computed: {
     formTitle() {
       return this.actions === "CREATE"
-        ? "Formulario Nueva Prescripción"
+        ? "Formulario Contabilizar Producción"
         : "Formulario Actualizar Consumo";
     },
     dateLabel() {

@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialogState" max-width="30vw">
+  <v-dialog v-model="dialogState" max-width="350px">
     <v-card>
       <v-card-title>
         <span class="headline">{{ formTitle }}</span>

@@ -141,6 +141,11 @@ class PrescripcionController extends Controller
         DB::beginTransaction();
         try {
             $prescripcion_old                     = PrescripcionDetalle::find($request->id);
+            $date1 = $prescripcion_old->carbon_fecha_inicio;
+            $date2 = new Carbon($request->fecha_apertura . ' ' . $request->hora_apertura);
+            if ($date1->gte($date2)) {
+                throw new \Exception("La fecha y hora de apertura no puede ser menor o igual a la fecha y hora de la ultima prescripción");
+            }
             if ($prescripcion_old->id_estado != 1) {
                 throw new \Exception("La prescripcion no se encuentra abierta");
             }
