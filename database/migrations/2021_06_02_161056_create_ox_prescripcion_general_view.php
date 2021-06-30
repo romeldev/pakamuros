@@ -68,8 +68,7 @@ class CreateOxPrescripcionGeneralView extends Migration
 		)
 
         SELECT lp.id,lp.id_empleado_prescribe, lp.id_atencion, lp.id_paciente, lp.id_estado, fp.fecha_apertura, fp.hora_apertura, lc.fecha_calculo,
-        lp.fecha_cierre, lp.hora_cierre, lp.cantidad, (ISNULL((SELECT SUM(ccp.total) FROM CALC_PRESCRIPCIONES AS ccp WHERE ccp.id_atencion = lp.id_atencion AND  ccp.id_estado NOT IN (5)),0) -
-		ISNULL((SELECT SUM(ccp.total) FROM CALC_PRESCRIPCIONES AS ccp WHERE ccp.id_atencion = lp.id_atencion AND ccp.id_estado  IN (5)),0)) AS total
+        lp.fecha_cierre, lp.hora_cierre, lp.cantidad, (ISNULL((SELECT SUM(ccp.total) FROM CALC_PRESCRIPCIONES AS ccp WHERE ccp.id_atencion = lp.id_atencion AND  ccp.id_estado NOT IN (5)),0)) AS total
         FROM LAST_PRESCRIPCION AS lp
         INNER JOIN FIRST_PRESCRIPCION AS fp
         ON lp.id_atencion = fp.id_atencion

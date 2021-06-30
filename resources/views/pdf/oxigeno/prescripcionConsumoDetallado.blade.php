@@ -34,10 +34,10 @@
                     @endphp
                     <tr class="border-box">
                         <td class="border-box" style="font-size: 10px;">
-                            {{ date('Y-m-d H:m:s', strtotime($prescipcion->fecha_apertura . ' ' . $prescipcion->hora_apertura)) }}
+                            {{ $prescipcion->carbon_fecha_inicio }}
                         </td>
                         <td class="border-box" style="font-size: 10px;">
-                            {{ $prescipcion->fecha_cierre != null ? date('Y-m-d H:m:s', strtotime($prescipcion->fecha_cierre . ' ' . $prescipcion->hora_cierre)): "" }}
+                            {{ $prescipcion->fecha_cierre != null ? $prescipcion->carbon_fecha_cierre: "" }}
                         </td>
                         <td class="border-box" style="font-size: 10px;">{{ $prescipcion->id_atencion }}</td>
                         <td class="border-box" style="font-size: 10px;">{{$prescipcion->NroHistoriaClinica }}</td>

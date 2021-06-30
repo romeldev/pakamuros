@@ -12,7 +12,8 @@ class CreateProcedureOxProduccionPorFecha extends Migration
      * @return void
      */
     public function up()
-    {DB::statement("
+    {
+        DB::statement("
         CREATE procedure [dbo].[Ox_ProduccionOxigenoPorFecha]
         (@DATE date)
         AS
@@ -64,58 +65,74 @@ class CreateProcedureOxProduccionPorFecha extends Migration
                     CONVERT(datetime, CONCAT(presOne.fecha_apertura,' ', CONVERT(varchar, presOne.hora_apertura,108)), 120)
                     > CONVERT(datetime, CONCAT(presTwo.fecha_apertura,' ', CONVERT(varchar, presTwo.hora_apertura,108)), 120))
                     WHERE presTwo.fecha_apertura is null
-             ),CALC_CURRECT_PRESCRIPCION AS(
-               SELECT pres.*,
-                           /*La prescripcion se encuentra abierta*/
-                      CASE WHEN pres.id_estado IN (1)
-                           THEN
-                           (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
-                            CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) /*END DATEDIFF*/)*
-                           (pres.cantidad / 1000)
-                            ELSE /*La fecha y hora de cierre es mayor a la fecha de busqueda*/
-                            CASE WHEN CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120) >
-                                      CONVERT(datetime,CONCAT(@DATE,' ', '23:59:59'),120)
-                                 THEN (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
-                                       CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) /*END DATEDIFF*/)*
-                                      (pres.cantidad / 1000)
-                                  ELSE (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
-                                        CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_cierre,108)), 120)) /*END DATEDIFF*/)*
-                                        (pres.cantidad / 1000)
-                           END
-                      END AS total
-               FROM CURRENT_PRESCRIPCION AS pres
-             ),
-             CALC_PRESCRIPCION AS(
-                SELECT fil_pres.id_atencion, fil_pres.fecha_apertura, fil_pres.id_paciente,
-                     /*no existe prescripciones en el momento*/
-                CASE WHEN current_p.fecha_apertura IS NULL
-                     THEN (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', '00:00:00'), 120),
-                           CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) /*END DATEDIFF*/)*
-                           (last_pp.cantidad / 1000)
-                     /*Existen prescripciones en el momento*/
-                     ELSE
-                          /*Existe una prescripcion previa*/
-                          CASE WHEN last_pp.cantidad IS NOT NULL
-                               THEN (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', '00:00:00'), 120),
-                                     CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, f_current_p.hora_apertura,108)), 120)) /*END DATEDIFF*/)*
-                                     (last_pp.cantidad / 1000)
-                               ELSE 0
-                          END +
-                          SUM(ISNULL(c_c_p_activas.total,0))
-                END AS total, last_pp.cantidad
-                FROM FILTER_PRESCRIPCION AS fil_pres
-                LEFT JOIN LAST_PREVIUS_PRESCRIPCION AS last_pp ON fil_pres.id_atencion = last_pp.id_atencion
-                LEFT JOIN CURRENT_PRESCRIPCION AS current_p ON fil_pres.id_atencion = current_p.id_atencion
-                LEFT JOIN FIRST_CURRENT_PRESCRIPCION AS f_current_p ON fil_pres.id_atencion = f_current_p.id_atencion
-                LEFT JOIN CALC_CURRECT_PRESCRIPCION AS c_c_p_activas ON fil_pres.id_atencion = c_c_p_activas.id_atencion AND c_c_p_activas.id_estado NOT IN (5)
-                GROUP BY fil_pres.id_atencion, fil_pres.fecha_apertura, fil_pres.id_paciente,current_p.fecha_apertura,
-                         last_pp.cantidad, last_pp.fecha_cierre, f_current_p.fecha_apertura, f_current_p.hora_apertura
-              )
-        SELECT pres.*,pac.ApellidoPaterno, pac.ApellidoMaterno, pac.PrimerNombre, pac.NroDocumento, pac.Telefono, pac.NroHistoriaClinica
-        From CALC_PRESCRIPCION AS pres
-        LEFT JOIN SIGH.dbo.Pacientes AS pac ON pres.id_paciente = pac.IdPaciente
-        Order by pac.ApellidoPaterno,pac.ApellidoMaterno,pac.PrimerNombre;
-        END
+                ),CALC_CURRECT_PRESCRIPCION AS(
+                    SELECT pres.*,
+                                /*La prescripcion se encuentra abierta*/
+                           CASE WHEN pres.id_estado IN (1)
+                                          /*LA FECHA DE GENERACION DE REPORTE ES EL DIA ACTUAL*/
+                                THEN CASE WHEN CONVERT(DATE, GETDATE(), 23) = @DATE THEN
+                                          (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
+                                            GETDATE()) /*END DATEDIFF*/)*
+                                          (pres.cantidad / 1000)
+                                          ELSE
+                                          (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
+                                           CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) /*END DATEDIFF*/)*
+                                          (pres.cantidad / 1000)
+                                      END
+                                 ELSE /*La fecha y hora de cierre es mayor a la fecha de busqueda*/
+                                 CASE WHEN CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120) >
+                                           CONVERT(datetime,CONCAT(@DATE,' ', '23:59:59'),120)
+                                      THEN (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
+                                            CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) /*END DATEDIFF*/)*
+                                           (pres.cantidad / 1000)
+                                           /*La fecha de cierre no es mayor a la fecha de busqueda*/
+                                       ELSE (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
+                                             CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_cierre,108)), 120)) /*END DATEDIFF*/)*
+                                             (pres.cantidad / 1000)
+                                END
+                           END AS total
+                    FROM CURRENT_PRESCRIPCION AS pres
+                  ),
+				  CAL_LAST_PREVIOUS_PRESCRIPCION AS (
+				    SELECT lpp.*,
+					            /*La prescripcion se encuentra abierta o no encuentra prescripciones registradas en la fecha de busqueda*/
+                           CASE WHEN lpp.id_estado IN (1) OR fcp.id_atencion IS NULL
+                                          /*LA FECHA DE GENERACION DE REPORTE ES EL DIA ACTUAL*/
+                                THEN CASE WHEN CONVERT(DATE, GETDATE(), 23) = @DATE THEN
+                                          (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, '00:00:00',108)), 120),
+                                            GETDATE()) /*END DATEDIFF*/)*
+                                          (lpp.cantidad / 1000)
+                                          ELSE
+                                          (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, '00:00:00',108)), 120),
+                                           CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) /*END DATEDIFF*/)*
+                                          (lpp.cantidad / 1000)
+                                      END
+							     /*la prescripcion previa no esta abierta o encontro un prescripcion registrada el dia de hoy*/
+                                 ELSE
+                                      (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, '00:00:00',108)), 120),
+                                       CONVERT(datetime, CONCAT(fcp.fecha_apertura,' ', CONVERT(varchar, fcp.hora_apertura,108)), 120)) /*END DATEDIFF*/)*
+                                      (lpp.cantidad / 1000)
+                           END AS total
+					FROM FILTER_PRESCRIPCION AS fp
+					LEFT JOIN  FIRST_CURRENT_PRESCRIPCION AS fcp ON fp.id_atencion = fcp.id_atencion
+					INNER JOIN LAST_PREVIUS_PRESCRIPCION AS lpp ON fp.id_atencion = lpp.id_atencion
+				  ), TOTAL_PRESCRIPTION AS (
+                      SELECT * FROM  CAL_LAST_PREVIOUS_PRESCRIPCION
+			          UNION
+			          SELECT * FROM  CALC_CURRECT_PRESCRIPCION
+				  ),
+                  CALC_PRESCRIPCION AS(
+                     SELECT pres.id_atencion, f_pres.fecha_apertura, pres.id_paciente, SUM(ISNULL(pres.total,0)) AS total
+                     FROM TOTAL_PRESCRIPTION AS pres
+					 INNER JOIN FIRST_PRESCRIPCION AS f_pres ON pres.id_atencion = f_pres.id_atencion
+					 WHERE pres.id_estado NOT IN (5)
+					 GROUP BY pres.id_atencion, f_pres.fecha_apertura, pres.id_paciente
+                   )
+             SELECT pres.*,pac.ApellidoPaterno, pac.ApellidoMaterno, pac.PrimerNombre, pac.NroDocumento, pac.Telefono, pac.NroHistoriaClinica
+             from CALC_PRESCRIPCION AS pres
+		      LEFT JOIN SIGH.dbo.Pacientes AS pac ON pres.id_paciente = pac.IdPaciente
+		     Order by pac.ApellidoPaterno DESC,pac.ApellidoMaterno DESC,pac.PrimerNombre DESC;
+         END
                ");
     }
 

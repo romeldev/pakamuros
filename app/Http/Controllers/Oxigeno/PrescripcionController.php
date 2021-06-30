@@ -292,8 +292,31 @@ class PrescripcionController extends Controller
         );
         $title = "REPORTE PRODUCCIÓN DIARIA DE OXIGENO POR PRESCRIPCIONES DIA: $request->fecha";
         $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
-        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $pdf->loadViewHeavy('pdf.oxigeno.prescripcionProduccionDiaria', compact('resultado'));
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
+
+        return $pdf->stream(date('Y-m-d', strtotime($fecha))  . '.pdf');
+    }
+    public function reporteProduccionDiariaDetallado(Request $request)
+    {
+        $fecha = new Carbon($request->fecha);
+        $resultado = DB::connection("sqlsrv")->select("EXEC Ox_ProduccionOxigenoPorFechaDetallado ?", [$fecha]);
+        $resultado = collect($resultado);
+        $resultado = $resultado->groupBy('id_atencion');
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass(
+            [
+                'margin_top'   => 25,
+                'margin_bottom' => 20,
+                'margin_header'        => 5,
+                'margin_footer'        => 5,
+            ]
+        );
+        $title = "REPORTE DETALLADO PRODUCCIÓN DIARIA DE OXIGENO POR PRESCRIPCIONES DIA: $request->fecha";
+        $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
+        $pdf->loadViewHeavy('pdf.oxigeno.prescripcionProduccionDiariaDetallado', compact('resultado'));
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
 
         return $pdf->stream(date('Y-m-d', strtotime($fecha))  . '.pdf');

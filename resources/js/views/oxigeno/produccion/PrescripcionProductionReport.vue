@@ -6,6 +6,10 @@
       </v-card-title>
       <v-card-text>
         <v-row>
+          <v-col cols="12" class="pt-2 pb-0 pr-1">
+            <input type="checkbox" v-model="editedItem.withDetails" />
+            <label for="vehicle3"> DETALLADO</label>
+          </v-col>
           <v-col cols="12" class="py-1 pr-1">
             <v-text-field
               type="date"
@@ -39,6 +43,7 @@ export default {
     loading: false,
     dialogoBusquedaPac: false,
     editedItem: {
+      withDetails: false,
       fecha: null,
     },
     errors: [],
@@ -50,9 +55,9 @@ export default {
         : "Formulario actualizar ubicación";
     },
     max_day() {
-      let d = new Date();
-      d.setDate(d.getDate() - 1);
-      return Moment(d).format("YYYY-MM-DD");
+      /*let d = new Date();
+      d.setDate(d.getDate() - 1);*/
+      return Moment(new Date()).format("YYYY-MM-DD");
     },
     dialogState: {
       get() {
@@ -82,10 +87,10 @@ export default {
     },
     save() {
       this.loading = true;
-      window.open(
-        `/oxigeno/prescripcion/reporte/fecha?fecha=${this.editedItem.fecha}`,
-        "_blank"
-      );
+      let url = this.editedItem.withDetails
+        ? "/oxigeno/prescripcion/reporte/fecha-detallado"
+        : "/oxigeno/prescripcion/reporte/fecha";
+      window.open(`${url}?fecha=${this.editedItem.fecha}`, "_blank");
       this.dialogState = false;
     },
   },
