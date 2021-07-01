@@ -35,6 +35,7 @@
     <v-card-text class="pb-0">
       <v-data-table
         :headers="headers"
+        dense
         :items="entriesItems"
         :loading="loading"
         loading-text="Cargando..."
@@ -133,7 +134,7 @@
           <span>{{ `${item.fecha_apertura} ${item.hora_apertura}` }}</span>
         </template>
         <template v-slot:item.fecha_calculo="{ item }">
-          <span>{{ `${item.fecha_calculo ? item.fecha_calculo : ""}` }}</span>
+          <span>{{ `${item.fecha_calculo ? item.fecha_calculo.substr(0, 16) : ""}` }}</span>
         </template>
         <template v-slot:item.fecha_cierre="{ item }">
           <span>{{
@@ -142,10 +143,39 @@
             }`
           }}</span>
         </template>
+        <template v-slot:item.elapsed_time="{ item }">
+          <v-btn
+            class="ma-2"
+            v-if="
+              checkSeguimientoState(item)
+                ? can(clave, 'Consultar')
+                : can(clave, 'Modificar') && item.id_estado == 1
+            "
+            :color="checkSeguimientoState(item) ? 'green' : 'warning'"
+            @click="seguimientoEvent(item, checkSeguimientoState(item))"
+            x-small
+            :disabled="item.id_estado != 1"
+          >
+            {{ checkSeguimientoState(item) ? "Visualizar" : "Registrar" }}
+            <v-icon right dark>
+              {{
+                checkSeguimientoState(item)
+                  ? "mdi-eye"
+                  : "mdi-clipboard-plus-outline"
+              }}
+            </v-icon></v-btn
+          >
+        </template>
         <template v-slot:item.actions="{ item }">
           <v-menu bottom offset-y>
             <template v-slot:activator="{ on, attrs }">
-              <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary">
+              <v-btn
+                class="ma-2"
+                v-bind="attrs"
+                v-on="on"
+                color="primary"
+                x-small
+              >
                 Acciones
                 <v-icon right dark>
                   mdi-arrow-down-drop-circle-outline
@@ -328,6 +358,7 @@ export default {
       { text: "Ultimo calc.", value: "fecha_calculo", sortable: false },
       { text: "Cierre", value: "fecha_cierre", sortable: false },
       { text: "Estado", value: "estado", sortable: false },
+      { text: "Seguimientos", value: "elapsed_time", sortable: false },
       { text: "", value: "actions", sortable: false },
     ];
     this.tiposBusquedasPresc = [
@@ -412,11 +443,25 @@ export default {
       this.show.productionReportForm = true;
       this.actionsReportForm = Action;
     },
-    reportByPaciente({id_atencion}) {
+    reportByPaciente({ id_atencion }) {
       window.open(
         `/oxigeno/prescripcion/reporte/paciente?id_atencion=${id_atencion}`,
         "_blank"
       );
+    },
+    checkSeguimientoState({ elapsed_time }) {
+      if (elapsed_time / 60 > 24) {
+        return false;
+      } else {
+        return true;
+      }
+    },
+    seguimientoEvent(item, checkState) {
+      if (checkState) {
+        this.viewDetalle(item);
+      } else {
+        this.updateConsumo(item);
+      }
     },
   },
 };

@@ -77,11 +77,11 @@
     <table class="full-width mb-20">
 
         <tr>
-            <td>
+            <td width="90%">
                 <p class="desc">TOTAL CONSUMIDO:</p>
             </td>
-            <td>
-                <p class="desc">{{ $total }} <b>m<sup>3</sup></b></p>
+            <td width="10%">
+                <p class="desc"><b>{{ $total }} m<sup>3</sup></b></p>
             </td>
         </tr>
 

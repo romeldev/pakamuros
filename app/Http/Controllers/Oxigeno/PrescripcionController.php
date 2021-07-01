@@ -45,7 +45,8 @@ class PrescripcionController extends Controller
             'v_pres.*',
             DB::raw("pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
                 + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS Paciente"),
-            'est.nombre as estado'
+            'est.nombre as estado',
+            'v_pres.elapsed_time_in_min AS elapsed_time'
         )
             ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'v_pres.id_paciente', 'pac.IdPaciente')
             ->join('ox_prescripcion_estados AS est', 'v_pres.id_estado', 'est.id')
@@ -150,7 +151,7 @@ class PrescripcionController extends Controller
             if ($prescripcion_old->id_estado != 1) {
                 throw new \Exception("La prescripcion no se encuentra abierta");
             }
-            $prescripcion                         =  $this->replicarPrescripcion($prescripcion_old);
+            $prescripcion                         = $this->replicarPrescripcion($prescripcion_old);
             $prescripcion->fecha_apertura         = $request->fecha_apertura;
             $prescripcion->hora_apertura          = $request->hora_apertura;
             $prescripcion->receta                 = $request->receta;
@@ -163,6 +164,13 @@ class PrescripcionController extends Controller
             $prescripcion_old->id_empleado_cierre = $request->id_empleado_apertura;
             $prescripcion_old->hora_cierre        = $request->hora_apertura;
             $prescripcion_old->save();
+
+            DB::table('ox_seguimientos_prescripcion')->insert([
+                'id_atencion' => $prescripcion->id_atencion,
+                'id_empleado' => $request->id_empleado_apertura,
+                'fecha_reg'   => Carbon::now()->toDateString(),
+                'hora_reg'   => Carbon::now()->toTimeString()
+            ]);
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();

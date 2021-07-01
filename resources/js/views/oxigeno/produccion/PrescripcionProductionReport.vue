@@ -43,7 +43,7 @@ export default {
     loading: false,
     dialogoBusquedaPac: false,
     editedItem: {
-      withDetails: false,
+      withDetails: true,
       fecha: null,
     },
     errors: [],

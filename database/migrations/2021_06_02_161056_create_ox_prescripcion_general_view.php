@@ -24,6 +24,14 @@ class CreateOxPrescripcionGeneralView extends Migration
             CONVERT(datetime, CONCAT(presOne.fecha_apertura,' ', CONVERT(varchar, presOne.hora_apertura,108)), 120)
             < CONVERT(datetime, CONCAT(presTwo.fecha_apertura,' ', CONVERT(varchar, presTwo.hora_apertura,108)), 120))
             WHERE presTwo.fecha_apertura is null
+        ),LAST_SEGUIMIENTO AS(
+            SELECT segOne.*
+            FROM ox_seguimientos_prescripcion AS segOne
+            LEFT JOIN ox_seguimientos_prescripcion AS segTwo
+            ON (segOne.id_atencion = segTwo.id_atencion AND
+            CONVERT(datetime, CONCAT(segOne.fecha_reg,' ', CONVERT(varchar, segOne.hora_reg,108)), 120)
+            < CONVERT(datetime, CONCAT(segTwo.fecha_reg,' ', CONVERT(varchar, segTwo.hora_reg,108)), 120))
+            WHERE segTwo.fecha_reg is null
         ), FIRST_PRESCRIPCION AS (
             SELECT presOne.*
             FROM ox_prescripciones AS presOne
@@ -68,13 +76,20 @@ class CreateOxPrescripcionGeneralView extends Migration
 		)
 
         SELECT lp.id,lp.id_empleado_prescribe, lp.id_atencion, lp.id_paciente, lp.id_estado, fp.fecha_apertura, fp.hora_apertura, lc.fecha_calculo,
-        lp.fecha_cierre, lp.hora_cierre, lp.cantidad, (ISNULL((SELECT SUM(ccp.total) FROM CALC_PRESCRIPCIONES AS ccp WHERE ccp.id_atencion = lp.id_atencion AND  ccp.id_estado NOT IN (5)),0)) AS total
+        lp.fecha_cierre, lp.hora_cierre, lp.cantidad, (ISNULL((SELECT SUM(ccp.total) FROM CALC_PRESCRIPCIONES AS ccp WHERE ccp.id_atencion = lp.id_atencion AND  ccp.id_estado NOT IN (5)),0)) AS total,
+		CASE WHEN lp.id_estado IN (1) AND ls.fecha_reg IS NOT NULL THEN
+					   (DATEDIFF(minute, CONVERT(datetime, CONCAT(ls.fecha_REG,' ', CONVERT(varchar, ls.hora_reg,108)), 120), GETDATE()))
+                   ELSE
+                       (DATEDIFF(minute, CONVERT(datetime, CONCAT(lp.fecha_apertura,' ', CONVERT(varchar, lp.hora_apertura,108)), 120), GETDATE()))
+         END AS elapsed_time_in_min,
+		ls.fecha_reg AS fecha_last_seg, ls.hora_reg AS hora_last_seg
         FROM LAST_PRESCRIPCION AS lp
         INNER JOIN FIRST_PRESCRIPCION AS fp
         ON lp.id_atencion = fp.id_atencion
         LEFT JOIN LAST_CAL AS lc ON lp.id_atencion = lc.id_atencion
-        GROUP BY lp.id,lp.id_empleado_prescribe, lp.id_atencion, lp.id_paciente, lp.id_estado, fp.fecha_apertura, fp.hora_apertura, lc.fecha_calculo,
-		lp.fecha_cierre, lp.hora_cierre, lp.cantidad;
+		LEFT JOIN LAST_SEGUIMIENTO AS ls on lp.id_atencion = ls.id_atencion
+        GROUP BY lp.id,lp.id_empleado_prescribe, lp.id_atencion, lp.id_paciente, lp.id_estado, fp.fecha_apertura, fp.hora_apertura, lc.fecha_calculo, ls.fecha_reg,ls.hora_reg,
+		lp.fecha_apertura,lp.hora_apertura,lp.fecha_cierre, lp.hora_cierre, lp.cantidad;
           ");
       }
 
