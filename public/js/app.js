@@ -22514,6 +22514,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -144881,7 +144884,8 @@ var render = function() {
                   attrs: {
                     depressed: "",
                     color: "error",
-                    loading: _vm.loading
+                    loading: _vm.loading,
+                    "x-small": ""
                   },
                   on: {
                     click: function($event) {
@@ -144890,10 +144894,9 @@ var render = function() {
                   }
                 },
                 [
-                  _c("v-icon", [_vm._v("mdi-file-pdf")]),
+                  _c("i", { staticClass: "far fa-file-pdf" }),
                   _vm._v("   Reporte Diario\n    ")
-                ],
-                1
+                ]
               )
             : _vm._e(),
           _vm._v(" "),
@@ -144905,6 +144908,7 @@ var render = function() {
                   attrs: {
                     depressed: "",
                     color: "primary",
+                    "x-small": "",
                     loading: _vm.loading
                   },
                   on: {
@@ -144927,6 +144931,7 @@ var render = function() {
                   staticClass: "float-right text-xs",
                   attrs: {
                     depressed: "",
+                    "x-small": "",
                     color: "success",
                     loading: _vm.loading
                   },

@@ -7,13 +7,15 @@
         class="float-right text-xs mx-2"
         v-if="can(clave, 'Consultar')"
         :loading="loading"
+         x-small
         @click="openProductionReport()"
       >
-        <v-icon>mdi-file-pdf</v-icon> &nbsp; Reporte Diario
+        <i class="far fa-file-pdf"></i> &nbsp; Reporte Diario
       </v-btn>
       <v-btn
         depressed
         color="primary"
+         x-small
         class="float-right text-xs mx-2"
         v-if="can(clave, 'Modificar')"
         :loading="loading"
@@ -23,6 +25,7 @@
       </v-btn>
       <v-btn
         depressed
+         x-small
         color="success"
         class="float-right text-xs"
         v-if="can(clave, 'Agregar')"
