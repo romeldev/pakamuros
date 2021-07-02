@@ -19,10 +19,11 @@
                 <thead class="">
                     <tr>
                         <th class="border-top-bottom desc-9 text-left" width="15%">HORA APERT.</th>
-                        <th class="border-top-bottom desc-9 text-left" width="15%">FLUJO</th>
+                        <th class="border-top-bottom desc-9 text-left" width="10%">Cons. Min.</th>
+                        <th class="border-top-bottom desc-9 text-left" width="10%">FLUJO</th>
                         <th class="border-top-bottom desc-9 text-left" width="10%">N° RECETA</th>
                         <th class="border-top-bottom desc-9 text-left" width="30%">PRESCRIPTOR</th>
-                        <th class="border-top-bottom desc-9 text-left" width="20%">ESTADO</th>
+                        <th class="border-top-bottom desc-9 text-left" width="15%">ESTADO</th>
                         <th class="border-top-bottom desc-9 text-left" width="10%">TOTAL</th>
                     </tr>
                 </thead>
@@ -42,6 +43,8 @@
                                 {{ $prescripcion->fecha_apertura . ' ' . substr($prescripcion->hora_apertura, 0, 5) }}
                             </th>
                             <th class="desc-9 text-left font-none">
+                                {{ $prescripcion->elapsed_time_in_min }} min</th>
+                            <th class="desc-9 text-left font-none">
                                 {{ $prescripcion->cantidad }} L/min</th>
                             <th class="desc-9 text-left font-none">
                                 {{ $prescripcion->receta }}
@@ -52,15 +55,15 @@
                                 {{ $prescripcion->estado }}
                             </th>
                             <th class="desc-9 text-left font-none">
-                                {{ number_format($prescripcion->total, 2) }} <b>m<sup>3</sup></b>
+                                {{ number_format($prescripcion->total, 3) }} <b>m<sup>3</sup></b>
                             </th>
                         </tr>
                     @endforeach
                     <tr>
-                        <th class="border-bottom desc-9 text-left" colspan="5"><b>TOTAL</b>
+                        <th class="border-bottom desc-9 text-left" colspan="6"><b>TOTAL</b>
                         </th>
                         <th class="border-bottom desc-9 text-left">
-                            {{ number_format($subtotal, 2) }} <b>m<sup>3</sup></b>
+                            {{ number_format($subtotal, 3) }} <b>m<sup>3</sup></b>
                         </th>
                     </tr>
                 </tbody>

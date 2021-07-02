@@ -76,21 +76,40 @@ class CreateProcedureOxProduccionPorFechaDetallado extends Migration
                                           (pres.cantidad / 1000)
                                           ELSE
                                           (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
-                                           CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) /*END DATEDIFF*/)*
+                                           CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120))  + 1/*END DATEDIFF*/)*
                                           (pres.cantidad / 1000)
                                       END
                                  ELSE /*La fecha y hora de cierre es mayor a la fecha de busqueda*/
                                  CASE WHEN CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120) >
                                            CONVERT(datetime,CONCAT(@DATE,' ', '23:59:59'),120)
                                       THEN (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
-                                            CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) /*END DATEDIFF*/)*
+                                            CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120))  + 1/*END DATEDIFF*/)*
                                            (pres.cantidad / 1000)
                                            /*La fecha de cierre no es mayor a la fecha de busqueda*/
                                        ELSE (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
                                              CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_cierre,108)), 120)) /*END DATEDIFF*/)*
                                              (pres.cantidad / 1000)
                                 END
-                           END AS total
+                           END AS total,
+					       CASE WHEN pres.id_estado IN (1)
+                                          /*LA FECHA DE GENERACION DE REPORTE ES EL DIA ACTUAL*/
+                                THEN CASE WHEN CONVERT(DATE, GETDATE(), 23) = @DATE THEN
+                                          (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
+                                            GETDATE()) /*END DATEDIFF*/)
+                                          ELSE
+                                          (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
+                                           CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120))  + 1 /*END DATEDIFF*/)
+                                      END
+                                 ELSE /*La fecha y hora de cierre es mayor a la fecha de busqueda*/
+                                 CASE WHEN CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120) >
+                                           CONVERT(datetime,CONCAT(@DATE,' ', '23:59:59'),120)
+                                      THEN (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
+                                            CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120))  + 1/*END DATEDIFF*/)
+                                           /*La fecha de cierre no es mayor a la fecha de busqueda*/
+                                       ELSE (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
+                                             CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_cierre,108)), 120)) /*END DATEDIFF*/)
+                                END
+							END AS elapsed_time_in_min
                     FROM CURRENT_PRESCRIPCION AS pres
                   ),
 				  CAL_LAST_PREVIOUS_PRESCRIPCION AS (
@@ -104,7 +123,7 @@ class CreateProcedureOxProduccionPorFechaDetallado extends Migration
                                           (lpp.cantidad / 1000)
                                           ELSE
                                           (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, '00:00:00',108)), 120),
-                                           CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) /*END DATEDIFF*/)*
+                                           CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) + 1 /*END DATEDIFF*/)*
                                           (lpp.cantidad / 1000)
                                       END
 							     /*la prescripcion previa no esta abierta o encontro un prescripcion registrada el dia de hoy*/
@@ -112,7 +131,21 @@ class CreateProcedureOxProduccionPorFechaDetallado extends Migration
                                       (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, '00:00:00',108)), 120),
                                        CONVERT(datetime, CONCAT(fcp.fecha_apertura,' ', CONVERT(varchar, fcp.hora_apertura,108)), 120)) /*END DATEDIFF*/)*
                                       (lpp.cantidad / 1000)
-                           END AS total
+                           END AS total,
+						   CASE WHEN lpp.id_estado IN (1) OR fcp.id_atencion IS NULL
+                                          /*LA FECHA DE GENERACION DE REPORTE ES EL DIA ACTUAL*/
+                                THEN CASE WHEN CONVERT(DATE, GETDATE(), 23) = @DATE THEN
+                                          (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, '00:00:00',108)), 120),
+                                            GETDATE()) /*END DATEDIFF*/)
+                                          ELSE
+                                          (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, '00:00:00',108)), 120),
+                                           CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) + 1 /*END DATEDIFF*/)
+                                      END
+							     /*la prescripcion previa no esta abierta o encontro un prescripcion registrada el dia de hoy*/
+                                 ELSE
+                                      (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, '00:00:00',108)), 120),
+                                       CONVERT(datetime, CONCAT(fcp.fecha_apertura,' ', CONVERT(varchar, fcp.hora_apertura,108)), 120)) /*END DATEDIFF*/)
+                           END AS elapsed_time_in_min
 					FROM FILTER_PRESCRIPCION AS fp
 					LEFT JOIN  FIRST_CURRENT_PRESCRIPCION AS fcp ON fp.id_atencion = fcp.id_atencion
 					INNER JOIN LAST_PREVIUS_PRESCRIPCION AS lpp ON fp.id_atencion = lpp.id_atencion
@@ -131,7 +164,6 @@ class CreateProcedureOxProduccionPorFechaDetallado extends Migration
 		          LEFT JOIN SIGH.dbo.Pacientes AS pac ON tp.id_paciente = pac.IdPaciente
 				  LEFT JOIN SIGH.dbo.Empleados AS emp_pres ON tp.id_empleado_prescribe = emp_pres.IdEmpleado
 				  ORDER BY tp.id_atencion, tp.fecha_apertura ASC, tp.hora_apertura ASC;
-
              END
         ");
     }
