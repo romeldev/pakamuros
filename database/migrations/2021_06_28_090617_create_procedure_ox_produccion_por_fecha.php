@@ -76,14 +76,14 @@ class CreateProcedureOxProduccionPorFecha extends Migration
                                           (pres.cantidad / 1000)
                                           ELSE
                                           (DATEDIFF(minute, CONVERT(datetime, CONCAT(pres.fecha_apertura,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
-                                           CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) /*END DATEDIFF*/)*
+                                           CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) +1 /*END DATEDIFF*/)*
                                           (pres.cantidad / 1000)
                                       END
                                  ELSE /*La fecha y hora de cierre es mayor a la fecha de busqueda*/
                                  CASE WHEN CONVERT(datetime, CONCAT(pres.fecha_cierre,' ', CONVERT(varchar, pres.hora_cierre,108)), 120) >
                                            CONVERT(datetime,CONCAT(@DATE,' ', '23:59:59'),120)
                                       THEN (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
-                                            CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) /*END DATEDIFF*/)*
+                                            CONVERT(datetime, CONCAT(@DATE,' ', '23:59:59'), 120)) +1 /*END DATEDIFF*/)*
                                            (pres.cantidad / 1000)
                                            /*La fecha de cierre no es mayor a la fecha de busqueda*/
                                        ELSE (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, pres.hora_apertura,108)), 120),
