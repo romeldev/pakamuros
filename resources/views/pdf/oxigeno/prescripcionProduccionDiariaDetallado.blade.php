@@ -55,7 +55,7 @@
                                 {{ $prescripcion->estado }}
                             </th>
                             <th class="desc-9 text-left font-none">
-                                {{ number_format($prescripcion->total, 3) }} <b>m<sup>3</sup></b>
+                                {{ round($prescripcion->total, 3)}} <b>m<sup>3</sup></b>
                             </th>
                         </tr>
                     @endforeach
@@ -63,7 +63,7 @@
                         <th class="border-bottom desc-9 text-left" colspan="6"><b>TOTAL</b>
                         </th>
                         <th class="border-bottom desc-9 text-left">
-                            {{ number_format($subtotal, 3) }} <b>m<sup>3</sup></b>
+                            {{ round($subtotal, 3) }} <b>m<sup>3</sup></b>
                         </th>
                     </tr>
                 </tbody>
@@ -84,7 +84,7 @@
                 <p class="desc">TOTAL CONSUMIDO:</p>
             </td>
             <td width="10%">
-                <p class="desc"><b>{{ $total }} m<sup>3</sup></b></p>
+                <p class="desc"><b>{{ round($total, 3) }} m<sup>3</sup></b></p>
             </td>
         </tr>
 
