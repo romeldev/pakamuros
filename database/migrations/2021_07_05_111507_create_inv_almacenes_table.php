@@ -17,12 +17,12 @@ class CreateInvAlmacenesTable extends Migration
             $table->id();
             $table->string('nombre');
             $table->boolean('estado')->default(true);
-            $table->unsignedBigInteger('id_ubicacion');
+            $table->unsignedBigInteger('id_centro_costo');
             $table->unsignedBigInteger('id_empleado');
             $table->dateTime('fecha_reg')->nullable();
             $table->dateTime('fecha_act')->nullable();
 
-            $table->foreign('id_ubicacion')->references('id')->on('inv_ubicaciones');
+            $table->foreign('id_centro_costo')->references('id')->on('inv_centros_costo');
         });
         $id = 2006;
         DB::connection('sqlsrv_sigh')->table('ListBarGrupos')->insertGetId(

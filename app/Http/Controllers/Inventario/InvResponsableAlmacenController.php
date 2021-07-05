@@ -26,4 +26,11 @@ class InvResponsableAlmacenController extends Controller
             ->paginate($pageSize);
         return ['status' => 200, 'resultado' => $data];
     }
+    public function listSelect()
+    {
+        $data =  User::select('Empleados.IdEmpleado', 'DNI', DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' '+ Nombres AS nombre"))
+            ->where('esActivo', '=', true)->orderByRaw('ApellidoPaterno, ApellidoMaterno, Nombres')
+            ->get();
+        return $data;
+    }
 }

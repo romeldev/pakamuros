@@ -1,1 +1,428 @@
-(window.webpackJsonp=window.webpackJsonp||[]).push([[7],{"8yWk":function(e,t,o){"use strict";o.r(t);var a={props:{dialog:{type:Boolean,default:!1},actions:{type:String,required:!1,default:"CREATE"}},components:{},data:function(){return{loading:!1,dialogoBusquedaPac:!1,editedItem:{id_empleado:null,contenedores:[],id_contenedor_red:1,cantidad:null,produccion:{id:null,id_contenedor:1067,lote:null,fecha:null,hora:null,responsable_planta:null,quimico_responsable:null,cantidad_llenado:null,estado:null},fecha_apertura:"",hora_apertura:"",receta:null},rules:{counter:function(e){return 1<=e<=15||"Min 1 - Max 15"}},entriesContenedores:[],entriesPlantas:[],entriesPersonal:[],items_detail:[],errors:[]}},computed:{formTitle:function(){return"CREATE"===this.actions?"Formulario Contabilizar Producción":"Formulario Actualizar Consumo"},dateLabel:function(){return"UPDATE"===this.actions?"Fecha actualización":"Fecha apertura"},timeLabel:function(){return"UPDATE"===this.actions?"Hora actualización":"Hora apertura"},dialogState:{get:function(){return this.dialog&&this.initState(),this.dialog},set:function(e){!1===e&&(this.editedItem={id_empleado:null,contenedores:[],id_contenedor_red:1,cantidad:null,produccion:{id:null,id_contenedor:1067,lote:null,fecha:null,hora:null,responsable_planta:null,quimico_responsable:null,cantidad_llenado:null,estado:null},fecha_apertura:"",hora_apertura:"",receta:null},this.errors=[]),this.$emit("update:actions","SUCCESS"),this.$emit("update:dialog",e)}}},watch:{},created:function(){this.editedItem.id_empleado=this.$store.getters.GET_USER_ID},mounted:function(){this.getPrescriptores(),this.getPersonal(),this.getFlujoConsumo(),this.getPlantas(),this.getContenedores()},methods:{initState:function(){var e=Moment(new Date).format("YYYY-MM-DD HH:mm");this.editedItem.fecha_apertura=e.substr(0,10),this.editedItem.hora_apertura=e.substr(11,17)},getPersonal:function(){var e=this;axios.post("/api/oxigeno/personal-select").then((function(t){var o=t.data;e.entriesPersonal=o.resultados})).catch((function(e){Toast.fire({icon:"error",title:e.response.data.message})}))},getPrescriptores:function(){var e=this;axios.post("/api/oxigeno/prescriptores-select").then((function(t){var o=t.data;e.entriesPrescriptores=o.resultados})).catch((function(e){Toast.fire({icon:"error",title:e.response.data.message})}))},getFlujoConsumo:function(){var e=this;axios.post("/api/oxigeno/flujo-consumo-select").then((function(t){var o=t.data;e.entriesFlujoConsumo=o.resultados})).catch((function(e){Toast.fire({icon:"error",title:e.response.data.message})}))},getPlantas:function(){var e=this;axios.post("/api/oxigeno/contenedor/select",{consulta:"IP"}).then((function(t){var o=t.data;e.entriesPlantas=o}))},getContenedores:function(){var e=this;axios.post("/api/oxigeno/contenedor/select",{consulta:"IPR"}).then((function(t){var o=t.data;e.entriesContenedores=o}))},closeLote:function(){var e=this;this.loading=!0,this.editedItem.id_empleado=this.$store.getters.GET_USER_ID,axios.post("/api/oxigeno/prescripciones/lote/cerrar",this.editedItem).then((function(t){var o=t.data;"200"==o.status?(Toast.fire({icon:"success",title:o.message}),e.dialogState=!1):Toast.fire({icon:"error",title:o.message})})).finally((function(){e.loading=!1}))}}},i=(o("ao/B"),o("KHd+")),s=Object(i.a)(a,(function(){var e=this,t=e.$createElement,o=e._self._c||t;return o("v-dialog",{attrs:{"max-width":"45rem"},model:{value:e.dialogState,callback:function(t){e.dialogState=t},expression:"dialogState"}},[o("v-card",[o("v-card-title",[o("span",{staticClass:"headline"},[e._v(e._s(e.formTitle))])]),e._v(" "),o("v-card-text",[o("v-row",[o("v-col",{staticClass:"py-1 px-1",attrs:{cols:"12"}},[o("v-select",{staticClass:"mt-0 pt-0",attrs:{dense:"",solo:"","hide-details":"",disabled:"","error-messages":e.errors.id_contenedor,"item-text":"descripcion","item-value":"id",items:e.entriesPlantas,label:"Seleccione planta productora"},model:{value:e.editedItem.produccion.id_contenedor,callback:function(t){e.$set(e.editedItem.produccion,"id_contenedor",t)},expression:"editedItem.produccion.id_contenedor"}})],1)],1),e._v(" "),o("v-row",[o("v-col",{staticClass:"py-1 px-1",attrs:{cols:"12"}},[o("v-select",{staticClass:"mt-0 pt-0",attrs:{dense:"",solo:"","hide-details":"",disabled:"","item-text":"descripcion","item-value":"id",items:e.entriesContenedores,label:"Seleccione cilindro/red a re-abastecer:"},model:{value:e.editedItem.id_contenedor_red,callback:function(t){e.$set(e.editedItem,"id_contenedor_red",t)},expression:"editedItem.id_contenedor_red"}})],1)],1),e._v(" "),o("v-row",[o("v-col",{staticClass:"py-1 pl-1",attrs:{cols:"6"}},[o("v-autocomplete",{attrs:{solo:"",label:"Responsable de planta",items:e.entriesPersonal,"error-messages":e.errors.responsable_planta,"item-value":"ApellidosNombres","item-text":"ApellidosNombres",clearable:""},model:{value:e.editedItem.produccion.responsable_planta,callback:function(t){e.$set(e.editedItem.produccion,"responsable_planta",t)},expression:"editedItem.produccion.responsable_planta"}})],1),e._v(" "),o("v-col",{staticClass:"py-1 pr-1",attrs:{cols:"6"}},[o("v-autocomplete",{attrs:{solo:"",label:"Químico responsable",items:e.entriesPersonal,"error-messages":e.errors.quimico_responsable,"item-value":"ApellidosNombres","item-text":"ApellidosNombres",clearable:""},model:{value:e.editedItem.produccion.quimico_responsable,callback:function(t){e.$set(e.editedItem.produccion,"quimico_responsable",t)},expression:"editedItem.produccion.quimico_responsable"}})],1)],1),e._v(" "),o("v-row",[o("v-col",{staticClass:"py-2 pr-1",attrs:{cols:"auto"}},[o("v-text-field",{staticClass:"my-0 py-0",attrs:{"error-messages":e.errors.registro_sanitario,label:"Registro sanitario (Opcional)"},model:{value:e.editedItem.produccion.registro_sanitario,callback:function(t){e.$set(e.editedItem.produccion,"registro_sanitario",t)},expression:"editedItem.produccion.registro_sanitario"}})],1)],1)],1),e._v(" "),o("v-card-actions",[o("v-spacer"),e._v(" "),o("v-btn",{attrs:{color:"error"},on:{click:function(t){e.dialogState=!1}}},[e._v("CANCELAR")]),e._v(" "),o("v-btn",{attrs:{color:"primary"},on:{click:function(t){return e.closeLote()}}},[e._v("GUARDAR")])],1)],1)],1)}),[],!1,null,"4acbbb22",null);t.default=s.exports},"ao/B":function(e,t,o){"use strict";o("p7NA")},p7NA:function(e,t,o){var a=o("w12a");"string"==typeof a&&(a=[[e.i,a,""]]);var i={hmr:!0,transform:void 0,insertInto:void 0};o("aET+")(a,i);a.locals&&(e.exports=a.locals)},w12a:function(e,t,o){(e.exports=o("I1BE")(!1)).push([e.i,".input-x-small[data-v-4acbbb22]{width:10rem!important}.input-x-small[data-v-4acbbb22],.span-x-small[data-v-4acbbb22]{height:1.5rem!important;font-size:.8rem!important}.span-x-small[data-v-4acbbb22]{width:7rem!important}.width-input-x-small[data-v-4acbbb22]{width:10rem!important;font-size:.8rem!important}.height-input-x-small[data-v-4acbbb22]{height:1.5rem!important;font-size:.8rem!important}#btn-x-small[data-v-4acbbb22]{width:1.5rem;height:1.5rem}",""])}}]);
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([[7],{
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    dialog: {
+      type: Boolean,
+      "default": false
+    },
+    actions: {
+      type: String,
+      "default": "CREATE"
+    }
+  },
+  components: {},
+  data: function data() {
+    return {
+      loading: false,
+      dialogoBusquedaPac: false,
+      editedItem: {
+        withDetails: true,
+        fecha: null
+      },
+      errors: []
+    };
+  },
+  computed: {
+    formTitle: function formTitle() {
+      return this.actions === "CREATE" ? "Reporte Producción Diaria" : "Formulario actualizar ubicación";
+    },
+    max_day: function max_day() {
+      /*let d = new Date();
+      d.setDate(d.getDate() - 1);*/
+      return Moment(new Date()).format("YYYY-MM-DD");
+    },
+    dialogState: {
+      get: function get() {
+        if (this.dialog) {
+          this.$emit("update:actions", "CREATE");
+          this.initState();
+        }
+
+        return this.dialog;
+      },
+      set: function set(val) {
+        if (val === false) {
+          this.$emit("update:actions", "SUCCESS");
+          this.errors = [];
+        }
+
+        this.$emit("update:dialog", val);
+      }
+    }
+  },
+  watch: {},
+  mounted: function mounted() {
+    this.initState();
+  },
+  methods: {
+    initState: function initState() {
+      var date = Moment(new Date()).format("YYYY-MM-DD HH:mm");
+      this.editedItem.fecha = date.substr(0, 10);
+    },
+    save: function save() {
+      this.loading = true;
+      var url = this.editedItem.withDetails ? "/oxigeno/prescripcion/reporte/fecha-detallado" : "/oxigeno/prescripcion/reporte/fecha";
+      window.open("".concat(url, "?fecha=").concat(this.editedItem.fecha), "_blank");
+      this.dialogState = false;
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=style&index=0&id=2078d65e&scoped=true&lang=css&":
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=style&index=0&id=2078d65e&scoped=true&lang=css& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.input-x-small[data-v-2078d65e] {\r\n  height: 1.5rem !important;\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-2078d65e] {\r\n  height: 1.5rem !important;\r\n  width: 7rem !important;\r\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-2078d65e] {\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-2078d65e] {\r\n  height: 1.5rem !important;\r\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-2078d65e] {\r\n  width: 1.5rem;\r\n  height: 1.5rem;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=style&index=0&id=2078d65e&scoped=true&lang=css&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=style&index=0&id=2078d65e&scoped=true&lang=css& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionProductionReport.vue?vue&type=style&index=0&id=2078d65e&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=style&index=0&id=2078d65e&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=template&id=2078d65e&scoped=true&":
+/*!*********************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=template&id=2078d65e&scoped=true& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-dialog",
+    {
+      attrs: { "max-width": "350px" },
+      model: {
+        value: _vm.dialogState,
+        callback: function($$v) {
+          _vm.dialogState = $$v
+        },
+        expression: "dialogState"
+      }
+    },
+    [
+      _c(
+        "v-card",
+        [
+          _c("v-card-title", [
+            _c("span", { staticClass: "headline" }, [
+              _vm._v(_vm._s(_vm.formTitle))
+            ])
+          ]),
+          _vm._v(" "),
+          _c(
+            "v-card-text",
+            [
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "pt-2 pb-0 pr-1", attrs: { cols: "12" } },
+                    [
+                      _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _vm.editedItem.withDetails,
+                            expression: "editedItem.withDetails"
+                          }
+                        ],
+                        attrs: { type: "checkbox" },
+                        domProps: {
+                          checked: Array.isArray(_vm.editedItem.withDetails)
+                            ? _vm._i(_vm.editedItem.withDetails, null) > -1
+                            : _vm.editedItem.withDetails
+                        },
+                        on: {
+                          change: function($event) {
+                            var $$a = _vm.editedItem.withDetails,
+                              $$el = $event.target,
+                              $$c = $$el.checked ? true : false
+                            if (Array.isArray($$a)) {
+                              var $$v = null,
+                                $$i = _vm._i($$a, $$v)
+                              if ($$el.checked) {
+                                $$i < 0 &&
+                                  _vm.$set(
+                                    _vm.editedItem,
+                                    "withDetails",
+                                    $$a.concat([$$v])
+                                  )
+                              } else {
+                                $$i > -1 &&
+                                  _vm.$set(
+                                    _vm.editedItem,
+                                    "withDetails",
+                                    $$a.slice(0, $$i).concat($$a.slice($$i + 1))
+                                  )
+                              }
+                            } else {
+                              _vm.$set(_vm.editedItem, "withDetails", $$c)
+                            }
+                          }
+                        }
+                      }),
+                      _vm._v(" "),
+                      _c("label", { attrs: { for: "vehicle3" } }, [
+                        _vm._v(" DETALLADO")
+                      ])
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 pr-1", attrs: { cols: "12" } },
+                    [
+                      _c("v-text-field", {
+                        attrs: {
+                          type: "date",
+                          max: _vm.max_day,
+                          "error-messages": _vm.errors.fecha,
+                          placeholder: "día/mes/año",
+                          label: "Fecha producción"
+                        },
+                        model: {
+                          value: _vm.editedItem.fecha,
+                          callback: function($$v) {
+                            _vm.$set(_vm.editedItem, "fecha", $$v)
+                          },
+                          expression: "editedItem.fecha"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-card-actions",
+            [
+              _c("v-spacer"),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { color: "error" },
+                  on: {
+                    click: function($event) {
+                      _vm.dialogState = false
+                    }
+                  }
+                },
+                [_vm._v("CANCELAR")]
+              ),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { color: "primary" },
+                  on: {
+                    click: function($event) {
+                      return _vm.save()
+                    }
+                  }
+                },
+                [_vm._v("GENERAR REPORTE")]
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue":
+/*!********************************************************************************!*\
+  !*** ./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue ***!
+  \********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _PrescripcionProductionReport_vue_vue_type_template_id_2078d65e_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PrescripcionProductionReport.vue?vue&type=template&id=2078d65e&scoped=true& */ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=template&id=2078d65e&scoped=true&");
+/* harmony import */ var _PrescripcionProductionReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./PrescripcionProductionReport.vue?vue&type=script&lang=js& */ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _PrescripcionProductionReport_vue_vue_type_style_index_0_id_2078d65e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./PrescripcionProductionReport.vue?vue&type=style&index=0&id=2078d65e&scoped=true&lang=css& */ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=style&index=0&id=2078d65e&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _PrescripcionProductionReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _PrescripcionProductionReport_vue_vue_type_template_id_2078d65e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _PrescripcionProductionReport_vue_vue_type_template_id_2078d65e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "2078d65e",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************!*\
+  !*** ./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionProductionReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionProductionReport.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionProductionReport_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=style&index=0&id=2078d65e&scoped=true&lang=css&":
+/*!*****************************************************************************************************************************************!*\
+  !*** ./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=style&index=0&id=2078d65e&scoped=true&lang=css& ***!
+  \*****************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionProductionReport_vue_vue_type_style_index_0_id_2078d65e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/style-loader!../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionProductionReport.vue?vue&type=style&index=0&id=2078d65e&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=style&index=0&id=2078d65e&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionProductionReport_vue_vue_type_style_index_0_id_2078d65e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionProductionReport_vue_vue_type_style_index_0_id_2078d65e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionProductionReport_vue_vue_type_style_index_0_id_2078d65e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionProductionReport_vue_vue_type_style_index_0_id_2078d65e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=template&id=2078d65e&scoped=true&":
+/*!***************************************************************************************************************************!*\
+  !*** ./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=template&id=2078d65e&scoped=true& ***!
+  \***************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionProductionReport_vue_vue_type_template_id_2078d65e_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionProductionReport.vue?vue&type=template&id=2078d65e&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue?vue&type=template&id=2078d65e&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionProductionReport_vue_vue_type_template_id_2078d65e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionProductionReport_vue_vue_type_template_id_2078d65e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ })
+
+}]);

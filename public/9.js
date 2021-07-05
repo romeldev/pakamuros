@@ -1,1 +1,562 @@
-(window.webpackJsonp=window.webpackJsonp||[]).push([[9],{Bv9Y:function(t,e,a){var i=a("S5yB");"string"==typeof i&&(i=[[t.i,i,""]]);var o={hmr:!0,transform:void 0,insertInto:void 0};a("aET+")(i,o);i.locals&&(t.exports=i.locals)},Jx26:function(t,e,a){"use strict";a.r(e);var i={props:{dialog:{type:Boolean,default:!1},actions:{type:String,default:"CREATE"}},components:{},data:function(){return{loading:!1,dialogoBusquedaPac:!1,editedItem:{withDetails:!0,fecha:null},errors:[]}},computed:{formTitle:function(){return"CREATE"===this.actions?"Reporte Producción Diaria":"Formulario actualizar ubicación"},max_day:function(){return Moment(new Date).format("YYYY-MM-DD")},dialogState:{get:function(){return this.dialog&&(this.$emit("update:actions","CREATE"),this.initState()),this.dialog},set:function(t){!1===t&&(this.$emit("update:actions","SUCCESS"),this.errors=[]),this.$emit("update:dialog",t)}}},watch:{},mounted:function(){this.initState()},methods:{initState:function(){var t=Moment(new Date).format("YYYY-MM-DD HH:mm");this.editedItem.fecha=t.substr(0,10)},save:function(){this.loading=!0;var t=this.editedItem.withDetails?"/oxigeno/prescripcion/reporte/fecha-detallado":"/oxigeno/prescripcion/reporte/fecha";window.open("".concat(t,"?fecha=").concat(this.editedItem.fecha),"_blank"),this.dialogState=!1}}},o=(a("vMUJ"),a("KHd+")),r=Object(o.a)(i,(function(){var t=this,e=t.$createElement,a=t._self._c||e;return a("v-dialog",{attrs:{"max-width":"350px"},model:{value:t.dialogState,callback:function(e){t.dialogState=e},expression:"dialogState"}},[a("v-card",[a("v-card-title",[a("span",{staticClass:"headline"},[t._v(t._s(t.formTitle))])]),t._v(" "),a("v-card-text",[a("v-row",[a("v-col",{staticClass:"pt-2 pb-0 pr-1",attrs:{cols:"12"}},[a("input",{directives:[{name:"model",rawName:"v-model",value:t.editedItem.withDetails,expression:"editedItem.withDetails"}],attrs:{type:"checkbox"},domProps:{checked:Array.isArray(t.editedItem.withDetails)?t._i(t.editedItem.withDetails,null)>-1:t.editedItem.withDetails},on:{change:function(e){var a=t.editedItem.withDetails,i=e.target,o=!!i.checked;if(Array.isArray(a)){var r=t._i(a,null);i.checked?r<0&&t.$set(t.editedItem,"withDetails",a.concat([null])):r>-1&&t.$set(t.editedItem,"withDetails",a.slice(0,r).concat(a.slice(r+1)))}else t.$set(t.editedItem,"withDetails",o)}}}),t._v(" "),a("label",{attrs:{for:"vehicle3"}},[t._v(" DETALLADO")])]),t._v(" "),a("v-col",{staticClass:"py-1 pr-1",attrs:{cols:"12"}},[a("v-text-field",{attrs:{type:"date",max:t.max_day,"error-messages":t.errors.fecha,placeholder:"día/mes/año",label:"Fecha producción"},model:{value:t.editedItem.fecha,callback:function(e){t.$set(t.editedItem,"fecha",e)},expression:"editedItem.fecha"}})],1)],1)],1),t._v(" "),a("v-card-actions",[a("v-spacer"),t._v(" "),a("v-btn",{attrs:{color:"error"},on:{click:function(e){t.dialogState=!1}}},[t._v("CANCELAR")]),t._v(" "),a("v-btn",{attrs:{color:"primary"},on:{click:function(e){return t.save()}}},[t._v("GENERAR REPORTE")])],1)],1)],1)}),[],!1,null,"622e2f78",null);e.default=r.exports},S5yB:function(t,e,a){(t.exports=a("I1BE")(!1)).push([t.i,".input-x-small[data-v-622e2f78]{width:10rem!important}.input-x-small[data-v-622e2f78],.span-x-small[data-v-622e2f78]{height:1.5rem!important;font-size:.8rem!important}.span-x-small[data-v-622e2f78]{width:7rem!important}.width-input-x-small[data-v-622e2f78]{width:10rem!important;font-size:.8rem!important}.height-input-x-small[data-v-622e2f78]{height:1.5rem!important;font-size:.8rem!important}#btn-x-small[data-v-622e2f78]{width:1.5rem;height:1.5rem}",""])},vMUJ:function(t,e,a){"use strict";a("Bv9Y")}}]);
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([[9],{
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    dialog: {
+      type: Boolean,
+      "default": false
+    },
+    prescripcion: {
+      type: Object / Array
+    }
+  },
+  data: function data() {
+    return {
+      page: 1,
+      totalPages: 0,
+      loading: false,
+      pageSize: 6,
+      pageSizes: [3, 6, 9],
+      items: [],
+      headers: [],
+      footerProps: [],
+      reglaNull: [],
+      errors: []
+    };
+  },
+  computed: {
+    dialogState: {
+      get: function get() {
+        if (this.dialog) {
+          this.search();
+        }
+
+        return this.dialog;
+      },
+      set: function set(val) {
+        this.$emit("update:dialog", val);
+      }
+    }
+  },
+  watch: {
+    showModal: function showModal(val) {
+      if (val == true) {}
+    }
+  },
+  mounted: function mounted() {
+    // Tabla
+    this.headers = [{
+      text: "N° Cuenta",
+      value: "id_atencion",
+      sortable: false
+    }, {
+      text: "Receta",
+      value: "receta",
+      sortable: false
+    }, {
+      text: "Paciente",
+      value: "Paciente",
+      sortable: false
+    }, {
+      text: "Flujo",
+      value: "cantidad",
+      sortable: false
+    }, {
+      text: "Consumo",
+      value: "total",
+      sortable: false
+    }, {
+      text: "Apertura",
+      value: "fecha_apertura",
+      sortable: false
+    }, {
+      text: "Ultimo calc.",
+      value: "fecha_last_cal",
+      sortable: false
+    }, {
+      text: "Cierre",
+      value: "fecha_cierre",
+      sortable: false
+    }, {
+      text: "Estado",
+      value: "estado",
+      sortable: false
+    }, {
+      text: "",
+      value: "actions",
+      sortable: false
+    }];
+    this.footerProps = {
+      "disable-items-per-page": true
+    };
+  },
+  methods: {
+    initialForm: function initialForm() {
+      this.page = 1;
+      this.totalPages = 0;
+      this.items = [];
+    },
+    search: function search() {
+      var _this = this;
+
+      this.loading = true;
+      this.items = [];
+      axios.post("/api/oxigeno/prescripciones/detalles", {
+        id_atencion: this.prescripcion.id_atencion,
+        page: this.page,
+        pagesize: this.pageSize
+      }).then(function (_ref) {
+        var data = _ref.data;
+        _this.items = data.resultado.data;
+        _this.totalPages = data.resultado.last_page;
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {// console.log(error.request);
+        } else {// console.log("Error", error.message);
+          } // console.log(error.config);
+
+      })["finally"](function () {
+        _this.loading = false;
+      });
+    },
+    handlePageChange: function handlePageChange(value) {
+      this.page = value;
+      this.search();
+    },
+    handlePageSizeChange: function handlePageSizeChange(size) {
+      this.pageSize = size;
+      this.page = 1;
+      this.search();
+    },
+    close: function close() {
+      this.$emit("update:dialog", false);
+      this.initialForm();
+    },
+    swalMessage: function swalMessage(message) {
+      var title = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "Advertencia!";
+      var icon = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "warning";
+      Swal.fire({
+        title: title,
+        text: message,
+        icon: icon,
+        confirmButtonText: "Ok"
+      });
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=template&id=1818a326&":
+/*!*************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=template&id=1818a326& ***!
+  \*************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-row",
+    { attrs: { justify: "center" } },
+    [
+      _c(
+        "v-dialog",
+        {
+          attrs: { persistent: "", "max-width": "80vw" },
+          model: {
+            value: _vm.dialogState,
+            callback: function($$v) {
+              _vm.dialogState = $$v
+            },
+            expression: "dialogState"
+          }
+        },
+        [
+          _c(
+            "v-card",
+            [
+              _c("v-card-title", [
+                _c("h6", [_vm._v("Detalles de prescripción")])
+              ]),
+              _vm._v(" "),
+              _c(
+                "v-card-text",
+                { staticClass: "pb-0" },
+                [
+                  _c("v-data-table", {
+                    staticClass: "elevation-1",
+                    attrs: {
+                      headers: _vm.headers,
+                      items: _vm.items,
+                      loading: _vm.loading,
+                      "loading-text": "Cargando...",
+                      "disable-pagination": "",
+                      "hide-default-footer": true
+                    },
+                    scopedSlots: _vm._u([
+                      {
+                        key: "item.cantidad",
+                        fn: function(ref) {
+                          var item = ref.item
+                          return [
+                            _c("span", [
+                              _vm._v(
+                                _vm._s(parseFloat(item.cantidad) + " ") +
+                                  "L/min"
+                              )
+                            ])
+                          ]
+                        }
+                      },
+                      {
+                        key: "item.total",
+                        fn: function(ref) {
+                          var item = ref.item
+                          return [
+                            _c("span", [
+                              _vm._v(
+                                _vm._s(
+                                  parseFloat(item.total).toFixed(3) + " "
+                                ) + "m"
+                              ),
+                              _c("sup", [_vm._v("3")])
+                            ])
+                          ]
+                        }
+                      },
+                      {
+                        key: "item.estado",
+                        fn: function(ref) {
+                          var item = ref.item
+                          return [
+                            _c(
+                              "v-chip",
+                              {
+                                attrs: {
+                                  color:
+                                    item.estado === "Abierto" ? "green" : "",
+                                  "x-small": ""
+                                }
+                              },
+                              [_c("b", [_vm._v(_vm._s(item.estado))])]
+                            )
+                          ]
+                        }
+                      },
+                      {
+                        key: "item.fecha_apertura",
+                        fn: function(ref) {
+                          var item = ref.item
+                          return [
+                            _c("span", [
+                              _vm._v(
+                                _vm._s(
+                                  item.fecha_apertura + " " + item.hora_apertura
+                                )
+                              )
+                            ])
+                          ]
+                        }
+                      },
+                      {
+                        key: "item.fecha_last_cal",
+                        fn: function(ref) {
+                          var item = ref.item
+                          return [
+                            _c("span", [
+                              _vm._v(
+                                _vm._s(
+                                  (item.fecha_last_cal
+                                    ? item.fecha_last_cal
+                                    : "") +
+                                    " " +
+                                    (item.hora_last_cal
+                                      ? item.hora_last_cal
+                                      : "")
+                                )
+                              )
+                            ])
+                          ]
+                        }
+                      },
+                      {
+                        key: "item.fecha_cierre",
+                        fn: function(ref) {
+                          var item = ref.item
+                          return [
+                            _c("span", [
+                              _vm._v(
+                                _vm._s(
+                                  (item.fecha_cierre ? item.fecha_cierre : "") +
+                                    " " +
+                                    (item.hora_cierre ? item.hora_cierre : "")
+                                )
+                              )
+                            ])
+                          ]
+                        }
+                      }
+                    ])
+                  }),
+                  _vm._v(" "),
+                  _c(
+                    "v-row",
+                    [
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "4", sm: "3" } },
+                        [
+                          _c("v-select", {
+                            attrs: {
+                              items: _vm.pageSizes,
+                              label: "Elementos por página"
+                            },
+                            on: { change: _vm.handlePageSizeChange },
+                            model: {
+                              value: _vm.pageSize,
+                              callback: function($$v) {
+                                _vm.pageSize = $$v
+                              },
+                              expression: "pageSize"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", sm: "9" } },
+                        [
+                          _c("v-pagination", {
+                            staticClass: "align-content-end",
+                            attrs: {
+                              length: _vm.totalPages,
+                              "total-visible": "7",
+                              "next-icon": "mdi-menu-right",
+                              "prev-icon": "mdi-menu-left"
+                            },
+                            on: { input: _vm.handlePageChange },
+                            model: {
+                              value: _vm.page,
+                              callback: function($$v) {
+                                _vm.page = $$v
+                              },
+                              expression: "page"
+                            }
+                          })
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-card-actions",
+                [
+                  _c("v-spacer"),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { color: "blue darken-1", text: "" },
+                      on: {
+                        click: function($event) {
+                          return _vm.close()
+                        }
+                      }
+                    },
+                    [_vm._v(" Cerrar")]
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue":
+/*!************************************************************************!*\
+  !*** ./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue ***!
+  \************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _PrescripcionDetalles_vue_vue_type_template_id_1818a326___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PrescripcionDetalles.vue?vue&type=template&id=1818a326& */ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=template&id=1818a326&");
+/* harmony import */ var _PrescripcionDetalles_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./PrescripcionDetalles.vue?vue&type=script&lang=js& */ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _PrescripcionDetalles_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _PrescripcionDetalles_vue_vue_type_template_id_1818a326___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _PrescripcionDetalles_vue_vue_type_template_id_1818a326___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=script&lang=js&":
+/*!*************************************************************************************************!*\
+  !*** ./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionDetalles_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionDetalles.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionDetalles_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=template&id=1818a326&":
+/*!*******************************************************************************************************!*\
+  !*** ./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=template&id=1818a326& ***!
+  \*******************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionDetalles_vue_vue_type_template_id_1818a326___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionDetalles.vue?vue&type=template&id=1818a326& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=template&id=1818a326&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionDetalles_vue_vue_type_template_id_1818a326___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionDetalles_vue_vue_type_template_id_1818a326___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ })
+
+}]);

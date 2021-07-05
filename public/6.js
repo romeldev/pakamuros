@@ -1,1 +1,816 @@
-(window.webpackJsonp=window.webpackJsonp||[]).push([[6],{Hhh6:function(e,a,t){var r=t("s3Be");"string"==typeof r&&(r=[[e.i,r,""]]);var o={hmr:!0,transform:void 0,insertInto:void 0};t("aET+")(r,o);r.locals&&(e.exports=r.locals)},hlel:function(e,a,t){"use strict";t.r(a);var r=t("o0o1"),o=t.n(r);function i(e,a,t,r,o,i,n){try{var s=e[i](n),l=s.value}catch(e){return void t(e)}s.done?a(l):Promise.resolve(l).then(r,o)}function n(e){return function(){var a=this,t=arguments;return new Promise((function(r,o){var n=e.apply(a,t);function s(e){i(n,r,o,s,l,"next",e)}function l(e){i(n,r,o,s,l,"throw",e)}s(void 0)}))}}var s={props:{examenes:{type:Object/Array},Paciente:{type:Object/Array},action:{type:String}},data:function(){return{loading:!0,tiposMuestras:["SUERO","PLASMA","SANGRE TOTAL","ORINA","LCR","LIQUIDO PLEURAL","LIQUIDO ASCITICO","HECES","SECRECION","ESPUTO","SEMEN","RASPADO DE PIEL","SECRECION FARINGEA","SECRECION VAGINAL","SECRECION DE HERIDA"],loadingValidar:!1,loadingGuardar:!1}},methods:{saveExamen:function(e){var a=this;this.loadingGuardar=!0;var t=this.$store.getters.GET_USER_ID;axios.post("/api/laboratorio/examen/completar",{examen:e,IdEmpleado:t}).then((function(e){var t=e.data;"200"==t.status?Toast.fire({icon:"success",title:t.message}):a.swalMessage(t.message)})).catch((function(e){e.response?(Toast.fire({icon:"error",title:e.response.data.message}),422==e.response.status?a.errors=e.response.data.errors:a.close()):a.verificarConexion(e)})).finally((function(){a.loadingGuardar=!1}))},validar:function(e){var a=this,t=this.$store.getters.GET_USER_ID;Swal.fire({title:"Estas seguro?",text:"Una vez validado no se podran modificar los resultados de este examen!",icon:"warning",showCancelButton:!0,confirmButtonColor:"#3085d6",cancelButtonColor:"#d33",confirmButtonText:"Si, validar examen!",cancelButtonText:"Cancelar"}).then((function(r){r.isConfirmed&&(a.loadingValidar=!0,a.loadingGuardar=!0,axios.post("/api/laboratorio/examen/completar",{examen:e,IdEmpleado:t}).then((function(r){var o=r.data;"200"==o.status?axios.post("/api/laboratorio/orden/examen/validar/".concat(e.IdExamen),{IdEmpleado:t}).then((function(e){var t=e.data;"200"==t.status?(Toast.fire({icon:"success",title:t.message}),a.$emit("update:action","valido")):a.swalMessage(t.message)})).catch((function(e){e.response?(Toast.fire({icon:"error",title:e.response.data.message}),422==e.response.status?a.errors=e.response.data.errors:a.close()):a.verificarConexion(e)})).finally((function(){a.loadingValidar=!1})):a.swalMessage(o.message)})).catch((function(e){e.response?(Toast.fire({icon:"error",title:e.response.data.message}),422==e.response.status?a.errors=e.response.data.errors:a.close()):a.verificarConexion(e)})).finally((function(){a.loadingGuardar=!1})))}))},saveExamenAsync:function(e){var a=this;return n(o.a.mark((function t(){var r,i;return o.a.wrap((function(t){for(;;)switch(t.prev=t.next){case 0:r=!1,a.loadingGuardar=!0,i=a.$store.getters.GET_USER_ID,axios.post("/api/laboratorio/examen/completar",{examen:e,IdEmpleado:i,IdOrdenLaboratorio:a.IdOrdenLaboratorio}).then((function(e){var t=e.data;"200"==t.status?r=!0:a.swalMessage(t.message)})).catch((function(e){e.response?(Toast.fire({icon:"error",title:e.response.data.message}),422==e.response.status?a.errors=e.response.data.errors:a.close()):a.verificarConexion(e)})).finally((function(){return a.loadingGuardar=!1,r}));case 4:case"end":return t.stop()}}),t)})))()},verificar:function(e){var a=this;return n(o.a.mark((function t(){var r;return o.a.wrap((function(t){for(;;)switch(t.prev=t.next){case 0:return r=a.$store.getters.GET_USER_ID,t.next=3,a.saveExamenAsync(e);case 3:a.loadingGuardar=!0,axios.post("/api/laboratorio/orden/examen/verificar/".concat(e.IdExamen),{IdEmpleado:r}).then((function(e){var t=e.data;"200"==t.status?(Toast.fire({icon:"success",title:t.message}),a.$emit("update:action","valido")):a.swalMessage(t.message)})).catch((function(e){e.response?(Toast.fire({icon:"error",title:e.response.data.message}),422==e.response.status?a.errors=e.response.data.errors:a.close()):a.verificarConexion(e)})).finally((function(){a.loadingValidar=!1}));case 5:case"end":return t.stop()}}),t)})))()},getValorReferencial:function(e){switch(e.TipoValorReferencial){case"rango":return"".concat(e.MinimoValorReferencial," A ").concat(e.MaximoValorReferencial);case"menorQue":return"< ".concat(e.MaximoValorReferencial);case"mayorQue":return"".concat(e.MinimoValorReferencial," <");default:return""}},checkInput:function(e){var a=this,t="black--text",r=e.TieneValorReferencial,o=e.TipoValorReferencial,i=e.TipoCampo,n=e.Resultado,s=e.MinimoValorReferencial,l=e.MaximoValorReferencial,c=e.tiene_val_ref_det,d=null;return e.parentvalrefdet&&(d=e.parentvalrefdet.val_ref_det),r&&n&&"number"===i&&n.length>0&&(t=this.switchInput(o,n,s,l)),c&&this.checkParentRef(e)&&n&&"number"===i&&n.length>0&&this.Paciente.categoria&&d.every((function(e){return e.id===a.Paciente.categoria?(t=a.switchInput(e.tipo,n,e.min,e.max),!1):e.id!==a.Paciente.sexo||(t=a.switchInput(e.tipo,n,e.min,e.max),!1)})),t},switchInput:function(e,a,t,r){var o="black--text";switch(e){case"rango":parseFloat(a)<parseFloat(t)&&(o="indigo--text"),parseFloat(a)>parseFloat(r)&&(o="red--text");break;case"menorQue":parseFloat(a)>=parseFloat(r)&&(o="red--text");break;case"mayorQue":parseFloat(a)<=parseFloat(t)&&(o="indigo--text");break;default:o=""}return o},checkParentRef:function(e){var a=!1;return e.parentvalrefdet&&e.parentvalrefdet.val_ref_det&&(a=!0),a},swalMessage:function(e){var a=arguments.length>1&&void 0!==arguments[1]?arguments[1]:"Advertencia!",t=arguments.length>2&&void 0!==arguments[2]?arguments[2]:"warning";Swal.fire({title:a,text:e,icon:t,confirmButtonText:"Ok"})},deshabilitarInput:function(e,a){var t=!1;return t=null!=a.empleado_valido,this.cargos("Respons.Laboratorio")&&(t=!1),t},formatearFechaHora:function(e){var a=e.FechaValidacion,t=e.HoraValidacion;return"".concat(a," ").concat(t.slice(0,8))},verificarConexion:function(e){var a=this.$store.getters.GET_USER_ID;-1!==JSON.stringify(e).indexOf("Network Error")&&(this.swalMessage("El sistema no pudo comunicarse con el servidor","Error de conexion","error"),this.$store.dispatch("STORE_LOG",{accion:"error-conexion",tabla:null,id_referencia:null,detalle:{FechaHoraEvento:Moment().format("Y-M-D HH:mm:ss"),detalles:e},id_empleado:a}))}}},l=(t("kd+l"),t("KHd+")),c=Object(l.a)(s,(function(){var e=this,a=e.$createElement,t=e._self._c||a;return t("v-card",{staticClass:"d-flex flex-wrap mt-3",attrs:{flat:"",tile:""}},[t("v-row",{attrs:{justify:"center"}},e._l(e.examenes,(function(a,r){return t("div",{key:r},[t("v-card",{key:r,staticClass:"mb-4 ml-2",attrs:{elevation:"0",outlined:"",width:a.pruebas.divide().length>1?"95vw":"47vw"}},[t("v-card-title",[e._v(e._s(a.Descripcion)+" ")]),e._v(" "),t("v-card-title",[t("v-row",[t("v-col",{attrs:{cols:"12"}},[t("div",{staticClass:"input-group"},[t("span",{staticClass:"input-group-text",staticStyle:{width:"250px !important"},attrs:{id:"input-date"}},[e._v("Fecha de toma de muestra:\n                ")]),e._v(" "),t("div",{staticStyle:{width:"250px !important"}},[t("v-text-field",{staticClass:"form-control my-0 py-0",attrs:{disabled:e.deshabilitarInput(a.HoraTomaPrueba,a),name:"txtFecha",type:"date"},model:{value:a.FechaTomaPrueba,callback:function(t){e.$set(a,"FechaTomaPrueba",t)},expression:"subexamen.FechaTomaPrueba"}})],1)])]),e._v(" "),t("v-col",{attrs:{cols:"12"}},[t("div",{staticClass:"form-group"},[t("div",{staticClass:"input-group"},[t("span",{staticClass:"input-group-text",staticStyle:{width:"250px !important"},attrs:{id:"input-edad"}},[e._v("Hora de toma de muestra:\n                  ")]),e._v(" "),t("div",{staticStyle:{width:"250px !important"}},[t("v-text-field",{staticClass:"form-control my-0 py-0",attrs:{type:"time",disabled:e.deshabilitarInput(a.HoraTomaPrueba,a)},model:{value:a.HoraTomaPrueba,callback:function(t){e.$set(a,"HoraTomaPrueba",t)},expression:"subexamen.HoraTomaPrueba"}})],1)])])])],1),e._v(" "),t("v-row",[t("v-col",{staticClass:"pt-0",attrs:{cols:"12"}},[t("div",{staticClass:"input-group"},[t("span",{staticClass:"input-group-text",staticStyle:{width:"250px !important"},attrs:{id:"inputGroup-sizing-default"}},[e._v("Tipo de muestra:")]),e._v(" "),t("div",[t("v-autocomplete",{staticClass:"form-control",attrs:{dense:"",solo:"","hide-details":"","single-line":"",disabled:e.deshabilitarInput(a.TipoMuestra,a),label:"Seleccione el tipo de muestra",items:e.tiposMuestras,"auto-select-first":""},model:{value:a.TipoMuestra,callback:function(t){e.$set(a,"TipoMuestra",t)},expression:"subexamen.TipoMuestra"}})],1)])])],1)],1),e._v(" "),t("v-card-text",[t("table",{attrs:{width:"98%"}},[t("tr",e._l(a.pruebas.divide(),(function(r,o){return t("td",{key:o},[t("v-simple-table",{scopedSlots:e._u([{key:"default",fn:function(){return[t("thead",[t("tr",[t("th",{staticClass:"text-left"},[e._v("Descripción")]),e._v(" "),t("th",{staticClass:"text-left"},[e._v("Medida")]),e._v(" "),t("th",{staticClass:"text-left"},[e._v("Valor Referencial")]),e._v(" "),t("th",{staticClass:"text-left"},[e._v("Resultado")])])]),e._v(" "),t("tbody",e._l(r,(function(r,o){return t("tr",{key:o,class:e.checkInput(r)},[t("td",[t("div",{staticClass:"text-wrap",staticStyle:{width:"6rem","font-size":"0.7rem"}},[e._v("\n                            "+e._s(r.Descripcion)+"\n                          ")])]),e._v(" "),t("td",[t("div",{staticStyle:{"font-size":"0.7rem"}},[e._v("\n                            "+e._s(r.Medida)+"\n                          ")])]),e._v(" "),t("td",[t("div",{staticStyle:{"font-size":"0.7rem"}},[r.TieneValorReferencial?t("div",[e._v("\n                              "+e._s(e.getValorReferencial(r))+"\n                            ")]):e._e(),e._v(" "),e.checkParentRef(r)?t("ul",{attrs:{type:"”A”"}},e._l(r.parentvalrefdet.val_ref_det,(function(a,r){return t("li",{key:r,domProps:{textContent:e._s(e.formatRefDet(a))}})})),0):e._e()])]),e._v(" "),t("td",["number"==r.TipoCampo?t("v-text-field",{attrs:{type:"number",disabled:e.deshabilitarInput(r.Resultado,a),rules:[function(e){return!!e||"requerido."}]},model:{value:r.Resultado,callback:function(a){e.$set(r,"Resultado",a)},expression:"input.Resultado"}}):e._e(),e._v(" "),"string"==r.TipoCampo?t("v-text-field",{attrs:{type:"text",disabled:e.deshabilitarInput(r.Resultado,a),rules:[function(e){return!!e||"requerido."}]},model:{value:r.Resultado,callback:function(a){e.$set(r,"Resultado",a)},expression:"input.Resultado"}}):e._e(),e._v(" "),"combo"==r.TipoCampo?t("select",{directives:[{name:"model",rawName:"v-model",value:r.Resultado,expression:"input.Resultado"}],staticClass:"custom-select",attrs:{disabled:e.deshabilitarInput(r.Resultado,a)},on:{change:function(a){var t=Array.prototype.filter.call(a.target.options,(function(e){return e.selected})).map((function(e){return"_value"in e?e._value:e.value}));e.$set(r,"Resultado",a.target.multiple?t:t[0])}}},[t("option",{attrs:{selected:"",value:""}},[e._v("\n                              Seleccione resultado...\n                            ")]),e._v(" "),e._l(r.DatosCombo,(function(a,r){return t("option",{key:r},[e._v("\n                              "+e._s(a)+"\n                            ")])}))],2):e._e(),e._v(" "),"text"==r.TipoCampo?t("textarea",{directives:[{name:"model",rawName:"v-model",value:r.Resultado,expression:"input.Resultado"}],staticClass:"form-control",attrs:{rows:"6",disabled:e.deshabilitarInput(r.Resultado,a),placeholder:"Ingrese resultado",required:""},domProps:{value:r.Resultado},on:{input:function(a){a.target.composing||e.$set(r,"Resultado",a.target.value)}}}):e._e()],1)])})),0)]},proxy:!0}],null,!0)})],1)})),0)])]),e._v(" "),t("v-card-actions",[t("textarea",{directives:[{name:"model",rawName:"v-model",value:a.Comentarios,expression:"subexamen.Comentarios"}],staticClass:"form-control",attrs:{rows:"4",disabled:e.deshabilitarInput(a.Comentarios,a),placeholder:"Comentario"},domProps:{value:a.Comentarios},on:{input:function(t){t.target.composing||e.$set(a,"Comentarios",t.target.value)}}})]),e._v(" "),t("v-card-actions",{staticClass:"my-0 py-0"},[t("v-chip",{staticClass:"ma-2",attrs:{color:null===a.empleado_valido?"error":"green darken-3",outlined:"",label:""}},[t("v-icon",{attrs:{left:""}},[e._v("\n              "+e._s(null===a.empleado_valido?"mdi-close-octagon-outline":"mdi-book-check-outline")+"\n            ")]),e._v("\n            "+e._s(null===a.empleado_valido?"Validacion pendiente":"Validado por: "+a.empleado_valido.ApellidoPaterno+" "+a.empleado_valido.ApellidoMaterno+" "+a.empleado_valido.Nombres+" ")+"\n          ")],1),e._v(" "),t("v-spacer"),e._v(" "),null===a.empleado_valido&&e.verificarInputsExamen(a)?t("v-btn",{staticClass:"mr-2",attrs:{color:"primary",disabled:e.loadingGuardar,loading:e.loadingGuardar},on:{click:function(t){return e.saveExamen(a)}}},[e._v("\n            Guardar\n          ")]):e._e(),e._v(" "),e.cargos("Validar resultados (Laboratorio)")&&null===a.empleado_valido&&e.verificarInputsExamen(a)?t("v-btn",{staticClass:"white--text mr-2",attrs:{color:"success",outlined:"",loading:e.loadingValidar,title:"Verifica que el resultado es correcto"},on:{click:function(t){return e.validar(a)}}},[e._v("Validar")]):e._e(),e._v(" "),e.cargos("Verificar resultados (Laboratorio)")&&e.verificarInputsExamen(a)&&null===a.empleado_verifico?t("v-btn",{staticClass:"white--text mr-2",attrs:{color:"primary",outlined:"",loading:e.loadingValidar,title:"Verifica que el resultado es correcto"},on:{click:function(t){return e.verificar(a)}}},[e._v("Verificar")]):e._e()],1),e._v(" "),null!=a.FechaValidacion||null!=a.FechaVerificacion?t("v-card-actions",{staticClass:"my-0 py-0"},[null!=a.FechaValidacion?t("v-chip",{staticClass:"ma-2",attrs:{color:"green darken-3",outlined:"",label:""}},[e._v("\n            "+e._s("Fecha y hora de validación: "+e.formatearFechaHora(a))+"\n          ")]):e._e()],1):e._e(),e._v(" "),a.FechaVerificacion?t("v-card-actions",{staticClass:"my-0 py-0"},[t("v-chip",{staticClass:"ma-2",attrs:{color:null===a.empleado_verifico?"error":"indigo darken-3",outlined:"",label:""}},[t("v-icon",{attrs:{left:""}},[e._v("\n              "+e._s(null===a.empleado_verifico?"mdi-close-octagon-outline":"mdi-book-check-outline")+"\n            ")]),e._v("\n            "+e._s(null===a.empleado_verifico?"Verificacion pendiente":"Verificado por: "+a.empleado_verifico.ApellidoPaterno+" "+a.empleado_verifico.ApellidoMaterno+" "+a.empleado_verifico.Nombres+" ")+"\n          ")],1)],1):e._e(),e._v(" "),a.FechaVerificacion?t("v-card-actions",{staticClass:"my-0 py-0"},[a.FechaVerificacion?t("v-chip",{staticClass:"ma-2",attrs:{color:"indigo darken-3",outlined:"",label:""}},[e._v("\n            "+e._s("Fecha y hora de verificacion: "+a.FechaVerificacion)+"\n          ")]):e._e()],1):e._e()],1)],1)})),0)],1)}),[],!1,null,"55e42586",null);a.default=c.exports},"kd+l":function(e,a,t){"use strict";t("Hhh6")},s3Be:function(e,a,t){(e.exports=t("I1BE")(!1)).push([e.i,"table>tr>td[data-v-55e42586]{display:table-cell;vertical-align:top}",""])}}]);
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([[6],{
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    dialog: {
+      type: Boolean,
+      "default": false
+    },
+    actions: {
+      type: String,
+      "default": "CREATE"
+    },
+    prescripcion: {
+      type: Object
+    }
+  },
+  components: {
+    ModalAtencionesRed: function ModalAtencionesRed() {
+      return __webpack_require__.e(/*! import() */ 8).then(__webpack_require__.bind(null, /*! ./ModalAtencionesRed */ "./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue"));
+    }
+  },
+  data: function data() {
+    return {
+      loading: false,
+      dialogoBusquedaPac: false,
+      editedItem: {
+        id_paciente: null,
+        id_empleado_prescribe: null,
+        id_atencion: null,
+        cantidad: null,
+        fecha_apertura: "",
+        hora_apertura: "",
+        receta: null
+      },
+      atencion: {
+        ApellidosNombres: null,
+        IdAtencion: null,
+        Servicio: null
+      },
+      rules: {
+        counter: function counter(value) {
+          return 1 <= value <= 15 || "Min 1 - Max 15";
+        }
+      },
+      entriesPrescriptores: [],
+      entriesFlujoConsumo: [],
+      errors: []
+    };
+  },
+  computed: {
+    formTitle: function formTitle() {
+      return this.actions === "CREATE" ? "Formulario Nueva Prescripción" : "Formulario Actualizar Consumo";
+    },
+    dateLabel: function dateLabel() {
+      return this.actions === "UPDATE" ? "Fecha actualización" : "Fecha apertura";
+    },
+    timeLabel: function timeLabel() {
+      return this.actions === "UPDATE" ? "Hora actualización" : "Hora apertura";
+    },
+    dialogState: {
+      get: function get() {
+        if (this.dialog) {
+          if (this.actions === "UPDATE") {
+            this.editedItem = this.prescripcion;
+            this.editedItem.receta = null; //this.editedItem.cantidad = null;
+
+            this.buscarAtencion();
+          }
+
+          this.initState();
+        }
+
+        return this.dialog;
+      },
+      set: function set(val) {
+        if (val === false) {
+          this.editedItem = {
+            id_paciente: null,
+            id_atencion: null,
+            cantidad: null,
+            fecha_apertura: "",
+            hora_apertura: ""
+          };
+          this.atencion = {
+            ApellidosNombres: null,
+            IdAtencion: null,
+            Servicio: null
+          };
+          this.errors = [];
+        }
+
+        this.$emit("update:dialog", val);
+      }
+    }
+  },
+  watch: {
+    "atencion.IdAtencion": {
+      handler: function handler(val, oldVal) {
+        this.editedItem.id_atencion = val;
+      }
+    },
+    "atencion.IdPaciente": {
+      handler: function handler(val, oldVal) {
+        console.log();
+        this.editedItem.id_paciente = val;
+      }
+    }
+  },
+  mounted: function mounted() {
+    this.getPrescriptores();
+    this.getFlujoConsumo();
+  },
+  methods: {
+    initState: function initState() {
+      var date = Moment(new Date()).format("YYYY-MM-DD HH:mm");
+      this.editedItem.fecha_apertura = date.substr(0, 10);
+      this.editedItem.hora_apertura = date.substr(11, 17);
+    },
+    getPrescriptores: function getPrescriptores() {
+      var _this = this;
+
+      axios.post("/api/oxigeno/prescriptores-select").then(function (_ref) {
+        var data = _ref.data;
+        _this.entriesPrescriptores = data.resultados;
+      })["catch"](function (error) {
+        Toast.fire({
+          icon: "error",
+          title: error.response.data.message
+        });
+      });
+    },
+    getFlujoConsumo: function getFlujoConsumo() {
+      var _this2 = this;
+
+      axios.post("/api/oxigeno/flujo-consumo-select").then(function (_ref2) {
+        var data = _ref2.data;
+        _this2.entriesFlujoConsumo = data.resultados;
+      })["catch"](function (error) {
+        Toast.fire({
+          icon: "error",
+          title: error.response.data.message
+        });
+      });
+    },
+    save: function save() {
+      var _this3 = this;
+
+      var id = this.$store.getters.GET_USER_ID;
+      this.editedItem.id_empleado_apertura = id;
+      var url_action = this.actions === "UPDATE" ? "/api/oxigeno/prescripcion/update" : "/api/oxigeno/prescripcion/store";
+      axios.post(url_action, this.editedItem).then(function (_ref3) {
+        var data = _ref3.data;
+
+        if (data.status == "200") {
+          Toast.fire({
+            icon: "success",
+            title: data.message
+          });
+
+          _this3.$emit("update:actions", "SUCCESS");
+
+          _this3.dialogState = false;
+        } else {
+          Toast.fire({
+            icon: "error",
+            title: data.message
+          });
+        }
+      })["catch"](function (error) {
+        Toast.fire({
+          icon: "error",
+          title: error.response.data.message
+        });
+
+        if (error.response.status == 422) {
+          //console.log(errors);
+          _this3.errors = error.response.data.errors;
+        } // console.log(error.config);
+
+      });
+    },
+    buscarAtencion: function buscarAtencion() {
+      var _this4 = this;
+
+      this.loading = true;
+      this.items = [];
+      axios.post("/api/oxigeno/buscar/atenciones-covid", {
+        tipo: "IdAtencion",
+        parametro: this.editedItem.id_atencion,
+        page: 1,
+        pagesize: 6
+      }).then(function (_ref4) {
+        var data = _ref4.data;
+
+        if (data.resultado.data.length > 0) {
+          _this4.atencion = data.resultado.data[0];
+        }
+      })["catch"](function (error) {
+        if (error.response) {
+          if (error.response.status === 401) {}
+        } else if (error.request) {// console.log(error.request);
+        } else {// console.log("Error", error.message);
+          } // console.log(error.config);
+
+      })["finally"](function () {
+        _this4.loading = false;
+      });
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=style&index=0&id=2fda39d5&scoped=true&lang=css&":
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=style&index=0&id=2fda39d5&scoped=true&lang=css& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.input-x-small[data-v-2fda39d5] {\r\n  height: 1.5rem !important;\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-2fda39d5] {\r\n  height: 1.5rem !important;\r\n  width: 7rem !important;\r\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-2fda39d5] {\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-2fda39d5] {\r\n  height: 1.5rem !important;\r\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-2fda39d5] {\r\n  width: 1.5rem;\r\n  height: 1.5rem;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=style&index=0&id=2fda39d5&scoped=true&lang=css&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=style&index=0&id=2fda39d5&scoped=true&lang=css& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionForm.vue?vue&type=style&index=0&id=2fda39d5&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=style&index=0&id=2fda39d5&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true&":
+/*!*********************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true& ***!
+  \*********************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-dialog",
+    {
+      attrs: { "max-width": "45rem" },
+      model: {
+        value: _vm.dialogState,
+        callback: function($$v) {
+          _vm.dialogState = $$v
+        },
+        expression: "dialogState"
+      }
+    },
+    [
+      _c(
+        "v-card",
+        [
+          _c("v-card-title", [
+            _c("span", { staticClass: "headline" }, [
+              _vm._v(_vm._s(_vm.formTitle))
+            ])
+          ]),
+          _vm._v(" "),
+          _c(
+            "v-card-text",
+            [
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 px-1", attrs: { cols: "auto" } },
+                    [
+                      _c("v-text-field", {
+                        staticStyle: { width: "10rem !important" },
+                        attrs: {
+                          type: "number",
+                          min: "0",
+                          label: "N° Cuenta",
+                          "append-outer-icon": "mdi-magnify",
+                          "error-messages": _vm.errors.id_atencion,
+                          disabled: _vm.actions === "UPDATE"
+                        },
+                        on: {
+                          keyup: function($event) {
+                            if (
+                              !$event.type.indexOf("key") &&
+                              _vm._k(
+                                $event.keyCode,
+                                "enter",
+                                13,
+                                $event.key,
+                                "Enter"
+                              )
+                            ) {
+                              return null
+                            }
+                            return _vm.buscarAtencion()
+                          },
+                          "click:append-outer": function($event) {
+                            _vm.dialogoBusquedaPac = true
+                          }
+                        },
+                        model: {
+                          value: _vm.editedItem.id_atencion,
+                          callback: function($$v) {
+                            _vm.$set(_vm.editedItem, "id_atencion", $$v)
+                          },
+                          expression: "editedItem.id_atencion"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 pr-1", attrs: { cols: "auto" } },
+                    [
+                      _c("v-text-field", {
+                        attrs: {
+                          type: "date",
+                          placeholder: "día/mes/año",
+                          label: _vm.dateLabel
+                        },
+                        model: {
+                          value: _vm.editedItem.fecha_apertura,
+                          callback: function($$v) {
+                            _vm.$set(_vm.editedItem, "fecha_apertura", $$v)
+                          },
+                          expression: "editedItem.fecha_apertura"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1", attrs: { cols: "auto" } },
+                    [
+                      _c("v-text-field", {
+                        staticStyle: { width: "6rem !important" },
+                        attrs: {
+                          type: "time",
+                          label: _vm.timeLabel,
+                          "error-messages": _vm.errors.hora_apertura
+                        },
+                        model: {
+                          value: _vm.editedItem.hora_apertura,
+                          callback: function($$v) {
+                            _vm.$set(_vm.editedItem, "hora_apertura", $$v)
+                          },
+                          expression: "editedItem.hora_apertura"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1", attrs: { cols: "auto" } },
+                    [
+                      _c("v-autocomplete", {
+                        staticClass: "form-control",
+                        staticStyle: { width: "10rem !important" },
+                        attrs: {
+                          solo: "",
+                          label: "Oxigeno L/min",
+                          items: _vm.entriesFlujoConsumo,
+                          "error-messages": _vm.errors.cantidad,
+                          "item-value": "cantidad",
+                          "item-text": "descripcion",
+                          clearable: ""
+                        },
+                        model: {
+                          value: _vm.editedItem.cantidad,
+                          callback: function($$v) {
+                            _vm.$set(_vm.editedItem, "cantidad", $$v)
+                          },
+                          expression: "editedItem.cantidad"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 px-1", attrs: { cols: "auto" } },
+                    [
+                      _c("v-text-field", {
+                        staticStyle: { width: "17rem !important" },
+                        attrs: {
+                          dense: "",
+                          value: _vm.atencion.ApellidosNombres,
+                          label: "Paciente",
+                          "error-messages": _vm.errors.id_paciente,
+                          disabled: _vm.actions === "UPDATE"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1", attrs: { cols: "auto" } },
+                    [
+                      _c("v-text-field", {
+                        attrs: {
+                          dense: "",
+                          value: _vm.atencion.Servicio,
+                          placeholder: "Servicio",
+                          label: "Servicio",
+                          disabled: _vm.actions === "UPDATE"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 px-1", attrs: { cols: "6" } },
+                    [
+                      _c("v-autocomplete", {
+                        staticClass: "form-control",
+                        attrs: {
+                          dense: "",
+                          solo: "",
+                          label: "Seleccione el prescriptor",
+                          items: _vm.entriesPrescriptores,
+                          "error-messages": _vm.errors.id_empleado_prescribe,
+                          "item-value": "IdEmpleado",
+                          "item-text": "ApellidosNombres",
+                          clearable: ""
+                        },
+                        model: {
+                          value: _vm.editedItem.id_empleado_prescribe,
+                          callback: function($$v) {
+                            _vm.$set(
+                              _vm.editedItem,
+                              "id_empleado_prescribe",
+                              $$v
+                            )
+                          },
+                          expression: "editedItem.id_empleado_prescribe"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 px-1", attrs: { cols: "6" } },
+                    [
+                      _c("v-text-field", {
+                        staticStyle: { width: "15rem !important" },
+                        attrs: {
+                          dense: "",
+                          solo: "",
+                          label: "N° Receta",
+                          "error-messages": _vm.errors.receta
+                        },
+                        model: {
+                          value: _vm.editedItem.receta,
+                          callback: function($$v) {
+                            _vm.$set(_vm.editedItem, "receta", $$v)
+                          },
+                          expression: "editedItem.receta"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c("modal-atenciones-red", {
+                attrs: {
+                  showModal: _vm.dialogoBusquedaPac,
+                  return: _vm.atencion
+                },
+                on: {
+                  "update:showModal": function($event) {
+                    _vm.dialogoBusquedaPac = $event
+                  },
+                  "update:show-modal": function($event) {
+                    _vm.dialogoBusquedaPac = $event
+                  },
+                  "update:return": function($event) {
+                    _vm.atencion = $event
+                  }
+                }
+              })
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-card-actions",
+            [
+              _c("v-spacer"),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { color: "error" },
+                  on: {
+                    click: function($event) {
+                      _vm.dialogState = false
+                    }
+                  }
+                },
+                [_vm._v("CANCELAR")]
+              ),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { color: "primary" },
+                  on: {
+                    click: function($event) {
+                      return _vm.save()
+                    }
+                  }
+                },
+                [_vm._v("GUARDAR")]
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue":
+/*!********************************************************************!*\
+  !*** ./resources/js/views/oxigeno/produccion/PrescripcionForm.vue ***!
+  \********************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _PrescripcionForm_vue_vue_type_template_id_2fda39d5_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true& */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true&");
+/* harmony import */ var _PrescripcionForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./PrescripcionForm.vue?vue&type=script&lang=js& */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _PrescripcionForm_vue_vue_type_style_index_0_id_2fda39d5_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./PrescripcionForm.vue?vue&type=style&index=0&id=2fda39d5&scoped=true&lang=css& */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=style&index=0&id=2fda39d5&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _PrescripcionForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _PrescripcionForm_vue_vue_type_template_id_2fda39d5_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _PrescripcionForm_vue_vue_type_template_id_2fda39d5_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "2fda39d5",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/views/oxigeno/produccion/PrescripcionForm.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************!*\
+  !*** ./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionForm.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=style&index=0&id=2fda39d5&scoped=true&lang=css&":
+/*!*****************************************************************************************************************************!*\
+  !*** ./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=style&index=0&id=2fda39d5&scoped=true&lang=css& ***!
+  \*****************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_style_index_0_id_2fda39d5_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/style-loader!../../../../../node_modules/css-loader??ref--6-1!../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionForm.vue?vue&type=style&index=0&id=2fda39d5&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=style&index=0&id=2fda39d5&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_style_index_0_id_2fda39d5_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_style_index_0_id_2fda39d5_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_style_index_0_id_2fda39d5_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_style_index_0_id_2fda39d5_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true&":
+/*!***************************************************************************************************************!*\
+  !*** ./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true& ***!
+  \***************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_template_id_2fda39d5_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_template_id_2fda39d5_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_template_id_2fda39d5_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ })
+
+}]);

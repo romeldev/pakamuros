@@ -57,6 +57,52 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -72,32 +118,47 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   components: {
-    FormUbicacion: function FormUbicacion() {
-      return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ./FormUbicacion */ "./resources/js/views/inventario/almacen/FormUbicacion.vue"));
+    FormCentroCosto: function FormCentroCosto() {
+      return __webpack_require__.e(/*! import() */ 10).then(__webpack_require__.bind(null, /*! ./FormCentroCosto */ "./resources/js/views/inventario/almacen/FormCentroCosto.vue"));
     }
   },
   data: function data() {
     return {
-      loading: false,
+      FormCentroCostoloading: false,
       dialogoBusquedaPac: false,
+      loading: false,
       editedItem: {
         id: null,
         nombre: null,
-        id_ubicacion: null,
-        ubicacion: null
+        id_centro_costo: null,
+        centro_costo: null,
+        responsables: null
       },
       showForm: {
-        ubicacion: false
+        centro_costo: false
       },
       action: {
-        ubicacion: "CREATE"
+        centro_costo: "CREATE"
       },
       rules: {
         counter: function counter(value) {
           return 1 <= value <= 15 || "Min 1 - Max 15";
         }
       },
-      entriesUbicaciones: [],
+      RespHeaders: [{
+        text: "Responsables",
+        value: "nombre",
+        sortable: false
+      }, {
+        text: "",
+        value: "actions",
+        sortable: false,
+        width: "15px"
+      }],
+      selectedResp: null,
+      entriesCentroCosto: [],
+      entriesResponsables: [],
+      outputResponsables: [],
       errors: []
     };
   },
@@ -138,10 +199,10 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   watch: {
-    "action.ubicacion": {
+    "action.centro_costo": {
       handler: function handler(val, oldVal) {
         if (val === "SUCCESS") {
-          this.getUbicaciones();
+          this.getCentrosCosto();
         }
       }
     }
@@ -151,18 +212,32 @@ __webpack_require__.r(__webpack_exports__);
   },
   methods: {
     initState: function initState() {
-      this.getUbicaciones();
+      this.getCentrosCosto();
+      this.getResponsables();
     },
-    openFormUbicacion: function openFormUbicacion() {
-      this.showForm.ubicacion = true;
-      this.action.ubicacion = "CREATE";
+    openFormCentroCosto: function openFormCentroCosto() {
+      this.showForm.centro_costo = true;
+      this.action.centro_costo = "CREATE";
     },
-    getUbicaciones: function getUbicaciones() {
+    getCentrosCosto: function getCentrosCosto() {
       var _this = this;
 
-      axios.post("/api/inventario/ubicacion/list-select").then(function (_ref) {
+      axios.post("/api/inventario/centro-costo/list-select").then(function (_ref) {
         var data = _ref.data;
-        _this.entriesUbicaciones = data;
+        _this.entriesCentroCosto = data;
+      })["catch"](function (error) {
+        Toast.fire({
+          icon: "error",
+          title: error.response.data.message
+        });
+      });
+    },
+    getResponsables: function getResponsables() {
+      var _this2 = this;
+
+      axios.post("/api/inventario/responsable/list-select").then(function (_ref2) {
+        var data = _ref2.data;
+        _this2.entriesResponsables = data;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",
@@ -171,13 +246,16 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     save: function save() {
-      var _this2 = this;
+      var _this3 = this;
 
       var id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado = id;
+      this.outputResponsables.forEach(function (element) {
+        _this3.editedItem.responsables = element.IdEmpleado;
+      });
       var url_action = this.actions === "UPDATE" ? "/api/inventario/almacen/update" : "/api/inventario/almacen/store";
-      axios.post(url_action, this.editedItem).then(function (_ref2) {
-        var data = _ref2.data;
+      axios.post(url_action, this.editedItem).then(function (_ref3) {
+        var data = _ref3.data;
 
         if (data.status == "200") {
           Toast.fire({
@@ -185,9 +263,9 @@ __webpack_require__.r(__webpack_exports__);
             title: data.message
           });
 
-          _this2.$emit("update:actions", "SUCCESS");
+          _this3.$emit("update:actions", "SUCCESS");
 
-          _this2.dialogState = false;
+          _this3.dialogState = false;
         } else {
           Toast.fire({
             icon: "error",
@@ -202,10 +280,37 @@ __webpack_require__.r(__webpack_exports__);
 
         if (error.response.status == 422) {
           //console.log(errors);
-          _this2.errors = error.response.data.errors;
+          _this3.errors = error.response.data.errors;
         } // console.log(error.config);
 
       });
+    },
+    addResponsable: function addResponsable() {
+      var _this4 = this;
+
+      if (this.selectedResp != null) {
+        var foundIndex = null;
+        foundIndex = this.outputResponsables.findIndex(function (x) {
+          return x.IdEmpleado === _this4.selectedResp.IdEmpleado;
+        });
+
+        if (foundIndex === -1) {
+          this.outputResponsables.push(this.selectedResp);
+          this.selectedResp = null;
+        } else {
+          window.alert("Responsable ya registrado");
+        }
+      }
+    },
+    removeResponsable: function removeResponsable(item) {
+      var foundIndex = null;
+      foundIndex = this.outputResponsables.findIndex(function (x) {
+        return x.IdEmpleado === item.IdEmpleado;
+      });
+
+      if (foundIndex != -1) {
+        this.outputResponsables.splice(foundIndex, 1);
+      }
     }
   }
 });
@@ -224,7 +329,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.input-x-small[data-v-04164c30] {\r\n  height: 1.5rem !important;\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-04164c30] {\r\n  height: 1.5rem !important;\r\n  width: 7rem !important;\r\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-04164c30] {\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-04164c30] {\r\n  height: 1.5rem !important;\r\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-04164c30] {\r\n  width: 1.5rem;\r\n  height: 1.5rem;\n}\r\n", ""]);
+exports.push([module.i, "\n.input-x-small[data-v-04164c30] {\n  height: 1.5rem !important;\n  width: 10rem !important;\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-04164c30] {\n  height: 1.5rem !important;\n  width: 7rem !important;\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-04164c30] {\n  width: 10rem !important;\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-04164c30] {\n  height: 1.5rem !important;\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-04164c30] {\n  width: 1.5rem;\n  height: 1.5rem;\n}\n", ""]);
 
 // exports
 
@@ -279,7 +384,7 @@ var render = function() {
   return _c(
     "v-dialog",
     {
-      attrs: { "max-width": "25vw" },
+      attrs: { "max-width": "60rem", height: "50rem" },
       model: {
         value: _vm.dialogState,
         callback: function($$v) {
@@ -292,11 +397,57 @@ var render = function() {
       _c(
         "v-card",
         [
-          _c("v-card-title", [
-            _c("span", { staticClass: "headline" }, [
-              _vm._v(_vm._s(_vm.formTitle))
-            ])
-          ]),
+          _c(
+            "v-card-title",
+            [
+              _c(
+                "v-row",
+                [
+                  _c("v-col", { attrs: { cols: "6" } }, [
+                    _c("span", { staticClass: "headline" }, [
+                      _vm._v(_vm._s(_vm.formTitle))
+                    ])
+                  ]),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "6" } },
+                    [
+                      _c("v-autocomplete", {
+                        attrs: {
+                          solo: "",
+                          "single-line": "",
+                          "hide-details": "",
+                          label: "Responsable",
+                          items: _vm.entriesResponsables,
+                          "append-outer-icon": "mdi-plus-circle-outline",
+                          "return-object": "",
+                          "item-value": "IdEmpleado",
+                          "item-text": "nombre",
+                          clearable: ""
+                        },
+                        on: {
+                          "click:append-outer": function($event) {
+                            return _vm.addResponsable()
+                          }
+                        },
+                        model: {
+                          value: _vm.selectedResp,
+                          callback: function($$v) {
+                            _vm.selectedResp = $$v
+                          },
+                          expression: "selectedResp"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          ),
           _vm._v(" "),
           _c(
             "v-card-text",
@@ -306,53 +457,121 @@ var render = function() {
                 [
                   _c(
                     "v-col",
-                    { staticClass: "py-1 px-1", attrs: { cols: "12" } },
+                    { attrs: { cols: "6" } },
                     [
-                      _c("v-text-field", {
-                        attrs: {
-                          label: "Nombre",
-                          "error-messages": _vm.errors.nombre,
-                          disabled: _vm.actions === "UPDATE"
-                        },
-                        model: {
-                          value: _vm.editedItem.nombre,
-                          callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "nombre", $$v)
-                          },
-                          expression: "editedItem.nombre"
-                        }
-                      })
+                      _c(
+                        "v-row",
+                        [
+                          _c(
+                            "v-col",
+                            { staticClass: "py-1 px-1", attrs: { cols: "12" } },
+                            [
+                              _c("v-text-field", {
+                                attrs: {
+                                  label: "Nombre",
+                                  "error-messages": _vm.errors.nombre,
+                                  disabled: _vm.actions === "UPDATE"
+                                },
+                                model: {
+                                  value: _vm.editedItem.nombre,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.editedItem, "nombre", $$v)
+                                  },
+                                  expression: "editedItem.nombre"
+                                }
+                              })
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "v-col",
+                            { staticClass: "py-1 px-1", attrs: { cols: "12" } },
+                            [
+                              _c("v-autocomplete", {
+                                attrs: {
+                                  solo: "",
+                                  label: "Centro costo",
+                                  items: _vm.entriesCentroCosto,
+                                  "error-messages": _vm.errors.id_centro_costo,
+                                  "append-outer-icon":
+                                    "mdi-map-marker-plus-outline",
+                                  "item-value": "id",
+                                  "item-text": "nombre",
+                                  clearable: ""
+                                },
+                                on: {
+                                  "click:append-outer": function($event) {
+                                    return _vm.openFormCentroCosto()
+                                  }
+                                },
+                                model: {
+                                  value: _vm.editedItem.id_centro_costo,
+                                  callback: function($$v) {
+                                    _vm.$set(
+                                      _vm.editedItem,
+                                      "id_centro_costo",
+                                      $$v
+                                    )
+                                  },
+                                  expression: "editedItem.id_centro_costo"
+                                }
+                              })
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
                     ],
                     1
                   ),
                   _vm._v(" "),
                   _c(
                     "v-col",
-                    { staticClass: "py-1 px-1", attrs: { cols: "12" } },
+                    { attrs: { cols: "6" } },
                     [
-                      _c("v-autocomplete", {
+                      _c("v-data-table", {
                         attrs: {
-                          solo: "",
-                          label: "Ubicacion",
-                          items: _vm.entriesUbicaciones,
-                          "error-messages": _vm.errors.id_ubicacion,
-                          "append-outer-icon": "mdi-map-marker-plus-outline",
-                          "item-value": "id",
-                          "item-text": "nombre",
-                          clearable: ""
-                        },
-                        on: {
-                          "click:append-outer": function($event) {
-                            return _vm.openFormUbicacion()
-                          }
-                        },
-                        model: {
-                          value: _vm.editedItem.id_ubicacion,
-                          callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "id_ubicacion", $$v)
+                          dense: "",
+                          headers: _vm.RespHeaders,
+                          items: _vm.outputResponsables,
+                          loading: _vm.loading,
+                          "loading-text": "Cargando...",
+                          "footer-props": {
+                            "items-per-page-options": [5]
                           },
-                          expression: "editedItem.id_ubicacion"
-                        }
+                          "items-per-page": 5
+                        },
+                        scopedSlots: _vm._u([
+                          {
+                            key: "item.actions",
+                            fn: function(ref) {
+                              var item = ref.item
+                              return [
+                                _c(
+                                  "v-btn",
+                                  {
+                                    attrs: { icon: "" },
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.removeResponsable(item)
+                                      }
+                                    }
+                                  },
+                                  [
+                                    _c(
+                                      "v-icon",
+                                      { attrs: { color: "error" } },
+                                      [_vm._v("mdi-minus-circle-outline")]
+                                    )
+                                  ],
+                                  1
+                                )
+                              ]
+                            }
+                          }
+                        ])
                       })
                     ],
                     1
@@ -398,17 +617,17 @@ var render = function() {
             1
           ),
           _vm._v(" "),
-          _c("form-ubicacion", {
+          _c("form-centro-costo", {
             attrs: {
-              dialog: _vm.showForm.ubicacion,
-              actions: _vm.action.ubicacion
+              dialog: _vm.showForm.centro_costo,
+              actions: _vm.action.centro_costo
             },
             on: {
               "update:dialog": function($event) {
-                return _vm.$set(_vm.showForm, "ubicacion", $event)
+                return _vm.$set(_vm.showForm, "centro_costo", $event)
               },
               "update:actions": function($event) {
-                return _vm.$set(_vm.action, "ubicacion", $event)
+                return _vm.$set(_vm.action, "centro_costo", $event)
               }
             }
           })

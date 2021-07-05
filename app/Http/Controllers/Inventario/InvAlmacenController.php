@@ -23,8 +23,8 @@ class InvAlmacenController extends Controller
             $whereRaw = " $tipo = '$param'";
         }
 
-        $data = InvAlmacen::select('inv_almacenes.*', 'ui.nombre as ubicacion')
-            ->join('inv_ubicaciones AS ui', 'inv_almacenes.id_ubicacion', 'ui.id')
+        $data = InvAlmacen::select('inv_almacenes.*', 'ui.nombre as centro_costo')
+            ->join('inv_centros_costo AS ui', 'inv_almacenes.id_centro_costo', 'ui.id')
             ->whereRaw($whereRaw)
             ->orderByRaw("inv_almacenes.nombre DESC")
             ->paginate($pageSize);
@@ -32,20 +32,20 @@ class InvAlmacenController extends Controller
     }
     public function store(Request $request)
     {
-        $id_ubicacion = $request->id_ubicacion;
-        Validator::extend('uniquenameforubication', function ($attribute, $value, $parameters, $validator) use ($id_ubicacion) {
+        $id_centro_costo = $request->id_centro_costo;
+        Validator::extend('uniquenameforubication', function ($attribute, $value, $parameters, $validator) use ($id_centro_costo) {
             $count = DB::table('inv_almacenes')->where('nombre', $value)
-                ->where('id_ubicacion', $id_ubicacion)
+                ->where('id_centro_costo', $id_centro_costo)
                 ->count();
             return $count === 0;
         });
         $rules = [
-            'id_ubicacion'  => ['required'],
-            'nombre'  => ['required', 'string', 'max:255', 'uniquenameforubication:nombre,id_ubicacion']
+            'id_centro_costo'  => ['required'],
+            'nombre'  => ['required', 'string', 'max:255', 'uniquenameforubication:nombre,id_centro_costo']
         ];
         $messages = [
-            'nombre.uniquenameforubication' => 'Este almacen ya fue registrado en esta ubicación',
-            'id_ubicacion.required'         => 'El campo ubicación es requerido'
+            'nombre.uniquenameforubication' => 'Este almacen ya fue registrado en este centro de costo',
+            'id_centro_costo.required'         => 'El campo centro de costo es requerido'
         ];
         $this->validate($request, $rules, $messages, []);
         try {

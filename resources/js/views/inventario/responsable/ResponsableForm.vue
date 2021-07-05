@@ -26,7 +26,7 @@
               type="date"
               v-model="editedItem.fecha_apertura"
               placeholder="día/mes/año"
-              :label="dateLabel"
+              label="dateLabel"
             >
             </v-text-field>
           </v-col>
@@ -35,7 +35,7 @@
               style="width: 6rem !important"
               v-model="editedItem.hora_apertura"
               type="time"
-              :label="timeLabel"
+              label="timeLabel"
               :error-messages="errors.hora_apertura"
             ></v-text-field>
           </v-col>
@@ -46,7 +46,6 @@
               style="width: 10rem !important"
               label="Oxigeno L/min"
               v-model="editedItem.cantidad"
-              :items="entriesFlujoConsumo"
               :error-messages="errors.cantidad"
               item-value="cantidad"
               item-text="descripcion"
@@ -60,7 +59,6 @@
             <v-text-field
               dense
               style="width: 17rem !important"
-              v-bind:value="atencion.ApellidosNombres"
               label="Paciente"
               :error-messages="errors.id_paciente"
               :disabled="actions === 'UPDATE'"
@@ -70,7 +68,6 @@
           <v-col cols="auto" class="py-1">
             <v-text-field
               dense
-              v-bind:value="atencion.Servicio"
               placeholder="Servicio"
               label="Servicio"
               :disabled="actions === 'UPDATE'"
@@ -85,7 +82,6 @@
               class="form-control"
               label="Seleccione el prescriptor"
               v-model="editedItem.id_empleado_prescribe"
-              :items="entriesPrescriptores"
               :error-messages="errors.id_empleado_prescribe"
               item-value="IdEmpleado"
               item-text="ApellidosNombres"
@@ -105,10 +101,6 @@
             </v-text-field>
           </v-col>
         </v-row>
-        <modal-atenciones-red
-          :showModal.sync="dialogoBusquedaPac"
-          :return.sync="atencion"
-        ></modal-atenciones-red>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>

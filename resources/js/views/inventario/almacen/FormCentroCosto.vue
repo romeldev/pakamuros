@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialogState" max-width="25vw">
+  <v-dialog v-model="dialogState" max-width="30rem">
     <v-card>
       <v-card-title>
         <span class="headline">{{ formTitle }}</span>
@@ -34,7 +34,7 @@ export default {
     item: { type: Object },
   },
   components: {
-    FormUbicacion: () => import("./FormUbicacion"),
+    //FormUbicacion: () => import("./FormUbicacion"),
   },
   data: () => ({
     loading: false,
@@ -96,8 +96,8 @@ export default {
       this.editedItem.nombre = this.editedItem.nombre.toUpperCase();
       let url_action =
         this.actions === "UPDATE"
-          ? "/api/inventario/ubicacion/update"
-          : "/api/inventario/ubicacion/store";
+          ? "/api/inventario/centro-costo/update"
+          : "/api/inventario/centro-costo/store";
       axios
         .post(url_action, this.editedItem)
         .then(({ data }) => {
