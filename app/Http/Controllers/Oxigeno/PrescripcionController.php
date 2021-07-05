@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Oxigeno;
 
+use App\Classes\MPDFClass;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Oxigeno\PrescripcionRequest;
 use App\Models\Oxigeno\Contenedor;
@@ -10,9 +11,12 @@ use App\Models\Oxigeno\PrescripcionControlCal;
 use App\Models\Oxigeno\PrescripcionDetalle;
 use App\Models\Oxigeno\Produccion;
 use App\User;
+use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use SebastianBergmann\Environment\Console;
 
 class PrescripcionController extends Controller
 {
@@ -42,7 +46,8 @@ class PrescripcionController extends Controller
             'v_pres.*',
             DB::raw("pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
                 + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS Paciente"),
-            'est.nombre as estado'
+            'est.nombre as estado',
+            'v_pres.elapsed_time_in_min AS elapsed_time'
         )
             ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'v_pres.id_paciente', 'pac.IdPaciente')
             ->join('ox_prescripcion_estados AS est', 'v_pres.id_estado', 'est.id')
@@ -139,10 +144,15 @@ class PrescripcionController extends Controller
         DB::beginTransaction();
         try {
             $prescripcion_old                     = PrescripcionDetalle::find($request->id);
+            $date1 = $prescripcion_old->carbon_fecha_inicio;
+            $date2 = new Carbon($request->fecha_apertura . ' ' . $request->hora_apertura);
+            if ($date1->gte($date2)) {
+                throw new \Exception("La fecha y hora de apertura no puede ser menor o igual a la fecha y hora de la ultima prescripción");
+            }
             if ($prescripcion_old->id_estado != 1) {
                 throw new \Exception("La prescripcion no se encuentra abierta");
             }
-            $prescripcion                         =  $this->replicarPrescripcion($prescripcion_old);
+            $prescripcion                         = $this->replicarPrescripcion($prescripcion_old);
             $prescripcion->fecha_apertura         = $request->fecha_apertura;
             $prescripcion->hora_apertura          = $request->hora_apertura;
             $prescripcion->receta                 = $request->receta;
@@ -155,6 +165,13 @@ class PrescripcionController extends Controller
             $prescripcion_old->id_empleado_cierre = $request->id_empleado_apertura;
             $prescripcion_old->hora_cierre        = $request->hora_apertura;
             $prescripcion_old->save();
+
+            DB::table('ox_seguimientos_prescripcion')->insert([
+                'id_atencion' => $prescripcion->id_atencion,
+                'id_empleado' => $request->id_empleado_apertura,
+                'fecha_reg'   => Carbon::now()->toDateString(),
+                'hora_reg'   => Carbon::now()->toTimeString()
+            ]);
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
@@ -170,8 +187,8 @@ class PrescripcionController extends Controller
         $rules = [
             'id_empleado'      => ['required'],
             'id_prescripcion'  => ['required'],
-            'fecha_cierre'     => ['required','date'],
-            'hora_cierre'      => ['required','date_format:H:i'],
+            'fecha_cierre'     => ['required', 'date'],
+            'hora_cierre'      => ['required', 'date_format:H:i'],
         ];
         $this->validate($request, $rules, [], []);
         DB::beginTransaction();
@@ -208,7 +225,7 @@ class PrescripcionController extends Controller
             $nroLoteCtrl    = 1 + (int) PrescripcionControlCal::max('lote');
             $maxNroLote     = $nroLotePro > $nroLoteCtrl ? $nroLotePro : $nroLoteCtrl;*/
             //LISTO A LAS PRESCRIPCIONES SIN LOTE
-            $prescripciones = PrescripcionDetalle::whereRaw("id_estado = 1 or id_estado = 2")->get();
+            $prescripciones = PrescripcionDetalle::whereRaw("id_estado IN (1,2)")->get();
             if (count($prescripciones) === 0) {
                 throw new \Exception("No se encuentran prescripciones abiertas");
             }
@@ -234,8 +251,10 @@ class PrescripcionController extends Controller
             $request->merge([
                 'produccion' => (array) $produccion
             ]);
+            //REGISTRAMOS PRODUCCION TOTAL
             $newProduction = new ProduccionController();
             $newProduction->store($request);
+
 
             //REGISTRO EL CONSUMO POR PRESCRIPCIÓN
             foreach ($prescripciones as $key_a => $atencion) {
@@ -273,6 +292,172 @@ class PrescripcionController extends Controller
         }
         return ['status' => 200, 'message' => 'Operación realizada con exito'];
     }
+
+    public function reporteProduccionDiaria(Request $request)
+    {
+        $fecha = new Carbon($request->fecha);
+        $resultado = DB::connection("sqlsrv")->select("EXEC Ox_ProduccionOxigenoPorFecha ?", [$fecha]);
+        $resultado = collect($resultado);
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass(
+            [
+                'margin_top'   => 25,
+                'margin_bottom' => 20,
+                'margin_header'        => 5,
+                'margin_footer'        => 5,
+            ]
+        );
+        $title = "REPORTE PRODUCCIÓN DIARIA DE OXIGENO POR PRESCRIPCIONES DIA: $request->fecha";
+        $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
+        $pdf->loadViewHeavy('pdf.oxigeno.prescripcionProduccionDiaria', compact('resultado'));
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
+
+        return $pdf->stream(date('Y-m-d', strtotime($fecha))  . '.pdf');
+    }
+    public function reporteProduccionDiariaDetallado(Request $request)
+    {
+        $fecha = new Carbon($request->fecha);
+        $resultado = DB::connection("sqlsrv")->select("EXEC Ox_ProduccionOxigenoPorFechaDetallado ?", [$fecha]);
+        $resultado = collect($resultado);
+        $resultado = $resultado->groupBy('id_atencion');
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass(
+            [
+                'margin_top'   => 25,
+                'margin_bottom' => 20,
+                'margin_header'        => 5,
+                'margin_footer'        => 5,
+            ]
+        );
+        $title = "REPORTE DETALLADO PRODUCCIÓN DIARIA DE OXIGENO POR PRESCRIPCIONES DIA: $request->fecha";
+        $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
+        $pdf->loadViewHeavy('pdf.oxigeno.prescripcionProduccionDiariaDetallado', compact('resultado'));
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
+
+        return $pdf->stream(date('Y-m-d', strtotime($fecha))  . '.pdf');
+    }
+    public function reportePacienteCurrent(Request $request)
+    {
+        $id_atencion = $request->id_atencion;
+        // $data = DB::table('ox_prescripciones AS pre')
+        $resultado = PrescripcionDetalle::select(
+            'ox_prescripciones.*',
+            DB::raw("pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
+                + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS Paciente"),
+            DB::raw(
+                "
+                CASE
+                   WHEN ox_prescripciones.id_estado IN (1)
+	                    THEN
+		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120), GETDATE()))* (ox_prescripciones.cantidad / 1000)
+                   ELSE
+		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120),
+			            CONVERT(datetime, CONCAT(ox_prescripciones.fecha_cierre,' ', CONVERT(varchar, ox_prescripciones.hora_cierre,108)), 120)))* (ox_prescripciones.cantidad / 1000)
+                END AS total
+                "
+            ),
+            'est.nombre as estado',
+            DB::raw("pac.NroHistoriaClinica"),
+        )
+            ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'ox_prescripciones.id_paciente', 'pac.IdPaciente')
+            ->join('ox_prescripcion_estados AS est', 'ox_prescripciones.id_estado', 'est.id')
+            ->whereRaw("ox_prescripciones.id_atencion = $id_atencion")
+            ->orderByRaw("ox_prescripciones.fecha_apertura DESC,ox_prescripciones.hora_apertura DESC")
+            ->get();
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass(
+            [
+                'margin_top'   => 25,
+                'margin_bottom' => 20,
+                'margin_header'        => 5,
+                'margin_footer'        => 5,
+            ]
+        );
+        $title = "REPORTE CONSUMO OXIGENO DETALLADO DEL PACIENTE: " . $resultado[0]->Paciente;
+        $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $pdf->loadViewHeavy('pdf.oxigeno.prescripcionConsumoDetallado', compact('resultado'));
+        //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
+
+        return $pdf->stream($id_atencion  . '.pdf');
+    }
+    public function reportePaciente(Request $request)
+    {
+        $id_atencion = $request->id_atencion;
+        // $data = DB::table('ox_prescripciones AS pre')
+        $prescripciones = PrescripcionDetalle::select(
+            'ox_prescripciones.*',
+            DB::raw("pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
+                + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS Paciente"),
+            DB::raw(
+                "
+                CASE
+                   WHEN ox_prescripciones.id_estado IN (1)
+	                    THEN
+		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120), GETDATE()))* (ox_prescripciones.cantidad / 1000)
+                   ELSE
+		                (DATEDIFF(minute, CONVERT(datetime, CONCAT(ox_prescripciones.fecha_apertura,' ', CONVERT(varchar, ox_prescripciones.hora_apertura,108)), 120),
+			            CONVERT(datetime, CONCAT(ox_prescripciones.fecha_cierre,' ', CONVERT(varchar, ox_prescripciones.hora_cierre,108)), 120)))* (ox_prescripciones.cantidad / 1000)
+                END AS total
+                "
+            ),
+            'est.nombre as estado',
+            DB::raw("pac.NroHistoriaClinica"),
+        )
+            ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'ox_prescripciones.id_paciente', 'pac.IdPaciente')
+            ->join('ox_prescripcion_estados AS est', 'ox_prescripciones.id_estado', 'est.id')
+            ->whereRaw("ox_prescripciones.id_atencion = $id_atencion")
+            ->orderByRaw("ox_prescripciones.fecha_apertura DESC,ox_prescripciones.hora_apertura DESC")
+            ->get();
+        $first_pres = null;
+        $last_pres = null;
+        if (count($prescripciones) > 1) {
+            $first_pres = $prescripciones->last();
+            $last_pres = $prescripciones->first();
+        } else {
+            $first_pres = $prescripciones->last();
+            $last_pres = $prescripciones->last();
+        }
+        $fecha_cierre = null;
+        if ($last_pres->id_estado == 1) {
+            $fecha_cierre = Carbon::now()->toDateString();
+        } else {
+            $fecha_cierre = $last_pres->fecha_cierre;
+        }
+        $period = CarbonPeriod::create($first_pres->fecha_apertura, $fecha_cierre);
+        $resultado = [];
+        foreach ($period as $date) {
+            $currents = DB::connection("sqlsrv")->select("EXEC Ox_ProduccionOxigenoPorFechaDetallado ?", [$date->format('Y-m-d')]);
+            $currents = collect($currents);
+            $currentsFiltrer = $currents->where('id_atencion', $id_atencion);
+            foreach ($currentsFiltrer as $current) {
+                $current->fecha = $date->format('d-m-Y');
+                array_push($resultado, $current);
+            }
+        }
+        $resultado = collect($resultado);
+        $resultado = $resultado->groupBy('fecha');
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass(
+            [
+                'margin_top'   => 25,
+                'margin_bottom' => 20,
+                'margin_header'        => 5,
+                'margin_footer'        => 5,
+            ]
+        );
+        $title = "REPORTE CONSUMO OXIGENO PACIENTE: ".$prescripciones[0]->Paciente. " N° CUENTA ".$id_atencion;
+        $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $pdf->loadViewHeavy('pdf.oxigeno.prescripcionAtencionDetallada', compact('resultado'));
+        //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
+
+        return $pdf->stream($id_atencion  . '.pdf');
+    }
+
+
     private function replicarPrescripcion(PrescripcionDetalle $prescripcion)
     {
         $maxId     =  PrescripcionDetalle::max('id');
@@ -289,7 +474,9 @@ class PrescripcionController extends Controller
     }
     private function regConsumPorPrescripcion(PrescripcionDetalle $prescripcion, Contenedor $contenedor, Int $IdEmpleado, Float $consumo)
     {
-        if (round($consumo, 4) > 0) {
+        if (round($consumo, 3) > 0.5) {
+            //echo round($consumo, 3) ." ". 0.5." - ";
+            $colegiatura = str_replace(' ', '', $prescripcion->medico->Colegiatura);
             $requestConsumo = new Request([
                 'movimiento' =>
                 [
@@ -315,7 +502,7 @@ class PrescripcionController extends Controller
                     'nom_propietario'    => $contenedor->nom_propietario,
                     'cod_cie10'          => 'U07.1',
                     'des_cie10'          => 'COVID-19, Virus Identificado',
-                    'cmp_medico'         => $prescripcion->medico->Colegiatura,
+                    'cmp_medico'         => strlen($colegiatura) > 0 ? $colegiatura : '0000',
                     'nom_medico'         => $prescripcion->medico->ApellidosNombres,
                     'registra_carta'     => false
                 ],
@@ -342,7 +529,7 @@ class PrescripcionController extends Controller
                 'nom_propietario'    => $contenedor->nom_propietario,
                 'cod_cie10'          => 'U07.1',
                 'des_cie10'          => 'COVID-19, Virus Identificado',
-                'cmp_medico'         => $prescripcion->medico->Colegiatura,
+                'cmp_medico'         => strlen($colegiatura) > 0 ? $colegiatura : '0000',
                 'nom_medico'         => $prescripcion->medico->ApellidosNombres,
                 'registra_carta'     => false
 

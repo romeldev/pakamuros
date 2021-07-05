@@ -128,7 +128,7 @@
       </v-row>
     </v-card-text>
     <responsable-form
-    :dialog.sync=""
+    :dialog.sync="showForm.responsable"
     ></responsable-form>
   </v-card>
 </template>

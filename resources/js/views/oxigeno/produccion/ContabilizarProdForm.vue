@@ -132,7 +132,7 @@ export default {
   computed: {
     formTitle() {
       return this.actions === "CREATE"
-        ? "Formulario Nueva Prescripción"
+        ? "Formulario Contabilizar Producción"
         : "Formulario Actualizar Consumo";
     },
     dateLabel() {
@@ -252,6 +252,7 @@ export default {
     },
     closeLote() {
       this.loading = true;
+      this.editedItem.id_empleado = this.$store.getters.GET_USER_ID;
       axios
         .post("/api/oxigeno/prescripciones/lote/cerrar", this.editedItem)
         .then(({ data }) => {

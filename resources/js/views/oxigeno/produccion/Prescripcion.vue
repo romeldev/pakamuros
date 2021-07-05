@@ -1,8 +1,44 @@
 <template>
   <v-card>
+    <v-card-title class="justify-end">
+      <v-btn
+        depressed
+        color="error"
+        class="float-right text-xs mx-2"
+        v-if="can(clave, 'Consultar')"
+        :loading="loading"
+         x-small
+        @click="openProductionReport()"
+      >
+        <i class="far fa-file-pdf"></i> &nbsp; Reporte Diario
+      </v-btn>
+      <v-btn
+        depressed
+        color="primary"
+         x-small
+        class="float-right text-xs mx-2"
+        v-if="can(clave, 'Modificar')"
+        :loading="loading"
+        @click="closeLote()"
+      >
+        <i class="fa fa-plus"></i> &nbsp; Contabilizar Prod.
+      </v-btn>
+      <v-btn
+        depressed
+         x-small
+        color="success"
+        class="float-right text-xs"
+        v-if="can(clave, 'Agregar')"
+        :loading="loading"
+        @click="openProductionForm()"
+      >
+        <i class="fa fa-plus"></i> &nbsp; Registrar
+      </v-btn>
+    </v-card-title>
     <v-card-text class="pb-0">
       <v-data-table
         :headers="headers"
+        dense
         :items="entriesItems"
         :loading="loading"
         loading-text="Cargando..."
@@ -77,26 +113,6 @@
               </v-col>
             </v-row>
             <v-spacer></v-spacer>
-            <v-btn
-              depressed
-              color="primary"
-              class="float-right text-xs mx-2"
-              v-if="can(clave, 'Modificar')"
-              :loading="loading"
-              @click="closeLote()"
-            >
-              <i class="fa fa-plus"></i> &nbsp; Contabilizar Prod.
-            </v-btn>
-            <v-btn
-              depressed
-              color="success"
-              class="float-right text-xs"
-              v-if="can(clave, 'Agregar')"
-              :loading="loading"
-              @click="openProductionForm()"
-            >
-              <i class="fa fa-plus"></i> &nbsp; Registrar
-            </v-btn>
           </v-toolbar>
           <prescripcion-form
             :dialog.sync="show.productionForm"
@@ -121,7 +137,7 @@
           <span>{{ `${item.fecha_apertura} ${item.hora_apertura}` }}</span>
         </template>
         <template v-slot:item.fecha_calculo="{ item }">
-          <span>{{ `${item.fecha_calculo ? item.fecha_calculo : ""}` }}</span>
+          <span>{{ `${item.fecha_calculo ? item.fecha_calculo.substr(0, 16) : ""}` }}</span>
         </template>
         <template v-slot:item.fecha_cierre="{ item }">
           <span>{{
@@ -130,10 +146,39 @@
             }`
           }}</span>
         </template>
+        <template v-slot:item.elapsed_time="{ item }">
+          <v-btn
+            class="ma-2"
+            v-if="
+              checkSeguimientoState(item)
+                ? can(clave, 'Consultar')
+                : can(clave, 'Modificar') && item.id_estado == 1
+            "
+            :color="checkSeguimientoState(item) ? 'green' : 'warning'"
+            @click="seguimientoEvent(item, checkSeguimientoState(item))"
+            x-small
+            :disabled="item.id_estado != 1"
+          >
+            {{ checkSeguimientoState(item) ? "Visualizar" : "Registrar" }}
+            <v-icon right dark>
+              {{
+                checkSeguimientoState(item)
+                  ? "mdi-eye"
+                  : "mdi-clipboard-plus-outline"
+              }}
+            </v-icon></v-btn
+          >
+        </template>
         <template v-slot:item.actions="{ item }">
           <v-menu bottom offset-y>
             <template v-slot:activator="{ on, attrs }">
-              <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary">
+              <v-btn
+                class="ma-2"
+                v-bind="attrs"
+                v-on="on"
+                color="primary"
+                x-small
+              >
                 Acciones
                 <v-icon right dark>
                   mdi-arrow-down-drop-circle-outline
@@ -157,6 +202,12 @@
                 <v-list-item-title class="green--text">
                   <v-icon color="green" left dark> mdi-eye-outline </v-icon>
                   Detalles</v-list-item-title
+                >
+              </v-list-item>
+              <v-list-item @click="reportByPaciente(item)">
+                <v-list-item-title class="red--text">
+                  <v-icon color="red" left dark> mdi-file-pdf </v-icon>
+                  Reporte completo</v-list-item-title
                 >
               </v-list-item>
               <v-list-item
@@ -211,17 +262,23 @@
       :actions.sync="actionsFinalizarForm"
       :item.sync="PrescSelected"
     ></finalizar-form>
+    <prescripcion-production-report
+      :dialog.sync="show.productionReportForm"
+      :actions.sync="actionsReportForm"
+    ></prescripcion-production-report>
   </v-card>
 </template>
 <script>
-import FinalizarForm from './FinalizarForm.vue';
+import FinalizarForm from "./FinalizarForm.vue";
 export default {
   props: { clave: { type: String, required: false, default: "OXPRESC" } },
   components: {
     PrescripcionForm: () => import("./PrescripcionForm.vue"),
     PrescripcionDetalles: () => import("./PrescripcionDetalles.vue"),
     ContabilizarProdForm: () => import("./ContabilizarProdForm.vue"),
-    FinalizarForm: () => import("./FinalizarForm.vue")
+    FinalizarForm: () => import("./FinalizarForm.vue"),
+    PrescripcionProductionReport: () =>
+      import("./PrescripcionProductionReport.vue"),
   },
   data: () => ({
     pageSizes: [3, 6, 9],
@@ -233,6 +290,7 @@ export default {
       prescripcionDetalles: false,
       contabilizarProdForm: false,
       finalizarForm: false,
+      productionReportForm: false,
     },
     search: {
       tipo: "id_atencion",
@@ -245,6 +303,7 @@ export default {
     actionsPrescForm: "NONE",
     actionsContProdForm: "CREATE",
     actionsFinalizarForm: "CREATE",
+    actionsReportForm: "CREATE",
     PrescSelected: null,
     tiposBusquedasPresc: [],
     estadosBusquedaPresc: [],
@@ -302,6 +361,7 @@ export default {
       { text: "Ultimo calc.", value: "fecha_calculo", sortable: false },
       { text: "Cierre", value: "fecha_cierre", sortable: false },
       { text: "Estado", value: "estado", sortable: false },
+      { text: "Seguimientos", value: "elapsed_time", sortable: false },
       { text: "", value: "actions", sortable: false },
     ];
     this.tiposBusquedasPresc = [
@@ -357,8 +417,8 @@ export default {
       this.show.contabilizarProdForm = true;
     },
     closePrescripcion(item) {
-        this.PrescSelected = item;
-        this.show.finalizarForm = true;
+      this.PrescSelected = item;
+      this.show.finalizarForm = true;
     },
     limpiar() {
       this.page = 1;
@@ -381,6 +441,30 @@ export default {
     openProductionForm(Action = "CREATE") {
       this.show.productionForm = true;
       this.actionsPrescForm = Action;
+    },
+    openProductionReport(Action = "CREATE") {
+      this.show.productionReportForm = true;
+      this.actionsReportForm = Action;
+    },
+    reportByPaciente({ id_atencion }) {
+      window.open(
+        `/oxigeno/prescripcion/reporte/paciente?id_atencion=${id_atencion}`,
+        "_blank"
+      );
+    },
+    checkSeguimientoState({ elapsed_time }) {
+      if (elapsed_time / 60 > 24) {
+        return false;
+      } else {
+        return true;
+      }
+    },
+    seguimientoEvent(item, checkState) {
+      if (checkState) {
+        this.viewDetalle(item);
+      } else {
+        this.updateConsumo(item);
+      }
     },
   },
 };
