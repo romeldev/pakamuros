@@ -1,6 +1,6 @@
 export const soporteGroup = {
     icon: "mdi-tools",
-    clave: "FC",
+    clave: "SO",
     title: "Soporte",
     items: [
         {
