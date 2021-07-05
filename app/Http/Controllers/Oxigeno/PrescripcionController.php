@@ -427,18 +427,18 @@ class PrescripcionController extends Controller
             $fecha_cierre = $last_pres->fecha_cierre;
         }
         $period = CarbonPeriod::create($first_pres->fecha_apertura, $fecha_cierre);
-        dd($first_pres->fecha_apertura, $fecha_cierre);
         $resultado = [];
         foreach ($period as $date) {
             $currents = DB::connection("sqlsrv")->select("EXEC Ox_ProduccionOxigenoPorFechaDetallado ?", [$date->format('Y-m-d')]);
             $currents = collect($currents);
-            $currents = $currents->where('id_atencion', $id_atencion);
-            foreach ($currents as $current) {
-                $current->fecha = $date->format('Y-m-d');
+            $currentsFiltrer = $currents->where('id_atencion', $id_atencion);
+            foreach ($currentsFiltrer as $current) {
+                $current->fecha = $date->format('d-m-Y');
+                array_push($resultado, $current);
             }
-            array_push($resultado, $current);
         }
-        dd($resultado);
+        $resultado = collect($resultado);
+        $resultado = $resultado->groupBy('fecha');
         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
         $pdf = new MPDFClass(
             [
@@ -448,10 +448,10 @@ class PrescripcionController extends Controller
                 'margin_footer'        => 5,
             ]
         );
-        $title = "REPORTE CONSUMO OXIGENO DETALLADO DEL PACIENTE: " . $resultado[0]->Paciente;
+        $title = "REPORTE CONSUMO OXIGENO PACIENTE: ".$prescripciones[0]->Paciente. " N° CUENTA ".$id_atencion;
         $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        $pdf->loadViewHeavy('pdf.oxigeno.prescripcionConsumoDetallado', compact('resultado'));
+        $pdf->loadViewHeavy('pdf.oxigeno.prescripcionAtencionDetallada', compact('resultado'));
         //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
 
         return $pdf->stream($id_atencion  . '.pdf');
