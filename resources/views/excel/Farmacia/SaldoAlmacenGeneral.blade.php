@@ -17,7 +17,7 @@
             <th style="font-weight: bold;">FORMA_FARMACEUTICA</th>
             <th style="font-weight: bold;">STOCK MÍNIMO</th>
             <th style="font-weight: bold;">CANTIDAD</th>
-            <th style="font-weight: bold;">PRECIO PONDERADO</th>
+            <th style="font-weight: bold;">PRECIO</th>
             <th style="font-weight: bold;">TOTAL</th>
             <th style="font-weight: bold;">TIPO SALIDA</th>
         </tr>
