@@ -59,7 +59,7 @@
             <v-data-table
               dense
               :headers="RespHeaders"
-              :items="outputResponsables"
+              :items="editedItem.responsables"
               :loading="loading"
               loading-text="Cargando..."
               :footer-props="{
@@ -103,7 +103,6 @@ export default {
     FormCentroCosto: () => import("./FormCentroCosto"),
   },
   data: () => ({
-
     FormCentroCostoloading: false,
     dialogoBusquedaPac: false,
     loading: false,
@@ -112,7 +111,8 @@ export default {
       nombre: null,
       id_centro_costo: null,
       centro_costo: null,
-      responsables: null
+      responsables: [],
+      id_responsables: [],
     },
     showForm: {
       centro_costo: false,
@@ -139,14 +139,6 @@ export default {
         ? "Formulario Nuevo almacen"
         : "Formulario Actualizar almacen";
     },
-    dateLabel() {
-      return this.actions === "UPDATE"
-        ? "Fecha actualización"
-        : "Fecha apertura";
-    },
-    timeLabel() {
-      return this.actions === "UPDATE" ? "Hora actualización" : "Hora apertura";
-    },
     dialogState: {
       get() {
         if (this.dialog) {
@@ -162,7 +154,9 @@ export default {
           this.editedItem = {
             id: null,
             nombre: null,
-            id_estado: null,
+            id_centro_costo: null,
+            centro_costo: null,
+            responsables: [],
           };
           this.errors = [];
         }
@@ -220,9 +214,11 @@ export default {
     save() {
       let id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado = id;
-      this.outputResponsables.forEach(element => {
-          this.editedItem.responsables = element.IdEmpleado;
+      let resp = [];
+      this.editedItem.responsables.forEach((element) => {
+        resp.push(element.IdEmpleado);
       });
+      this.editedItem.id_responsables = resp;
       let url_action =
         this.actions === "UPDATE"
           ? "/api/inventario/almacen/update"
@@ -259,11 +255,11 @@ export default {
     addResponsable() {
       if (this.selectedResp != null) {
         let foundIndex = null;
-        foundIndex = this.outputResponsables.findIndex(
+        foundIndex = this.editedItem.responsables.findIndex(
           (x) => x.IdEmpleado === this.selectedResp.IdEmpleado
         );
         if (foundIndex === -1) {
-          this.outputResponsables.push(this.selectedResp);
+          this.editedItem.responsables.push(this.selectedResp);
           this.selectedResp = null;
         } else {
           window.alert("Responsable ya registrado");
@@ -272,11 +268,11 @@ export default {
     },
     removeResponsable(item) {
       let foundIndex = null;
-      foundIndex = this.outputResponsables.findIndex(
+      foundIndex = this.editedItem.responsables.findIndex(
         (x) => x.IdEmpleado === item.IdEmpleado
       );
       if (foundIndex != -1) {
-        this.outputResponsables.splice(foundIndex, 1);
+        this.editedItem.responsables.splice(foundIndex, 1);
       }
     },
   },

@@ -132,7 +132,8 @@ __webpack_require__.r(__webpack_exports__);
         nombre: null,
         id_centro_costo: null,
         centro_costo: null,
-        responsables: null
+        responsables: [],
+        id_responsables: []
       },
       showForm: {
         centro_costo: false
@@ -166,12 +167,6 @@ __webpack_require__.r(__webpack_exports__);
     formTitle: function formTitle() {
       return this.actions === "CREATE" ? "Formulario Nuevo almacen" : "Formulario Actualizar almacen";
     },
-    dateLabel: function dateLabel() {
-      return this.actions === "UPDATE" ? "Fecha actualización" : "Fecha apertura";
-    },
-    timeLabel: function timeLabel() {
-      return this.actions === "UPDATE" ? "Hora actualización" : "Hora apertura";
-    },
     dialogState: {
       get: function get() {
         if (this.dialog) {
@@ -189,7 +184,9 @@ __webpack_require__.r(__webpack_exports__);
           this.editedItem = {
             id: null,
             nombre: null,
-            id_estado: null
+            id_centro_costo: null,
+            centro_costo: null,
+            responsables: []
           };
           this.errors = [];
         }
@@ -250,9 +247,11 @@ __webpack_require__.r(__webpack_exports__);
 
       var id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado = id;
-      this.outputResponsables.forEach(function (element) {
-        _this3.editedItem.responsables = element.IdEmpleado;
+      var resp = [];
+      this.editedItem.responsables.forEach(function (element) {
+        resp.push(element.IdEmpleado);
       });
+      this.editedItem.id_responsables = resp;
       var url_action = this.actions === "UPDATE" ? "/api/inventario/almacen/update" : "/api/inventario/almacen/store";
       axios.post(url_action, this.editedItem).then(function (_ref3) {
         var data = _ref3.data;
@@ -290,12 +289,12 @@ __webpack_require__.r(__webpack_exports__);
 
       if (this.selectedResp != null) {
         var foundIndex = null;
-        foundIndex = this.outputResponsables.findIndex(function (x) {
+        foundIndex = this.editedItem.responsables.findIndex(function (x) {
           return x.IdEmpleado === _this4.selectedResp.IdEmpleado;
         });
 
         if (foundIndex === -1) {
-          this.outputResponsables.push(this.selectedResp);
+          this.editedItem.responsables.push(this.selectedResp);
           this.selectedResp = null;
         } else {
           window.alert("Responsable ya registrado");
@@ -304,12 +303,12 @@ __webpack_require__.r(__webpack_exports__);
     },
     removeResponsable: function removeResponsable(item) {
       var foundIndex = null;
-      foundIndex = this.outputResponsables.findIndex(function (x) {
+      foundIndex = this.editedItem.responsables.findIndex(function (x) {
         return x.IdEmpleado === item.IdEmpleado;
       });
 
       if (foundIndex != -1) {
-        this.outputResponsables.splice(foundIndex, 1);
+        this.editedItem.responsables.splice(foundIndex, 1);
       }
     }
   }
@@ -535,7 +534,7 @@ var render = function() {
                         attrs: {
                           dense: "",
                           headers: _vm.RespHeaders,
-                          items: _vm.outputResponsables,
+                          items: _vm.editedItem.responsables,
                           loading: _vm.loading,
                           "loading-text": "Cargando...",
                           "footer-props": {

@@ -52,8 +52,8 @@ export default {
   computed: {
     formTitle() {
       return this.actions === "CREATE"
-        ? "Formulario nueva ubicación"
-        : "Formulario actualizar ubicación";
+        ? "Formulario nuevo centro costo"
+        : "Formulario actualizar centro costo";
     },
     dateLabel() {
       return this.actions === "UPDATE"

@@ -72,7 +72,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   computed: {
     formTitle: function formTitle() {
-      return this.actions === "CREATE" ? "Formulario nueva ubicación" : "Formulario actualizar ubicación";
+      return this.actions === "CREATE" ? "Formulario nuevo centro costo" : "Formulario actualizar centro costo";
     },
     dateLabel: function dateLabel() {
       return this.actions === "UPDATE" ? "Fecha actualización" : "Fecha apertura";

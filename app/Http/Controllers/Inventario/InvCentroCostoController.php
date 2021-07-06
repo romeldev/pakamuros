@@ -21,7 +21,7 @@ class InvCentroCostoController extends Controller
     public function store(Request $request)
     {
         $rules = [
-            'nombre'  => ['required', 'string', 'max:255', 'unique:inv_ubicaciones,nombre']
+            'nombre'  => ['required', 'string', 'max:255', 'unique:inv_centros_costo,nombre']
         ];
         $this->validate($request, $rules, ['nombre.unique' => 'Esta ubicación ya fue registrada'], []);
         try {
@@ -30,9 +30,9 @@ class InvCentroCostoController extends Controller
             $request->merge([
                 'id' => (int) $maxId + 1
             ]);
-            DB::unprepared('SET IDENTITY_INSERT inv_ubicaciones ON');
+            DB::unprepared('SET IDENTITY_INSERT inv_centros_costo ON');
             InvCentroCosto::create($request->all());
-            DB::unprepared('SET IDENTITY_INSERT inv_ubicaciones OFF');
+            DB::unprepared('SET IDENTITY_INSERT inv_centros_costo OFF');
         } catch (\Throwable $th) {
             return ['status' => 500, 'message' => $th->getMessage()];
         }

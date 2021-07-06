@@ -6484,6 +6484,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     clave: {
@@ -6549,8 +6553,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 value: "nombre",
                 sortable: false
               }, {
-                text: "Ubicacion",
-                value: "ubicacion",
+                text: "Centro costo",
+                value: "centro_costo",
                 sortable: false
               }, {
                 text: "Fecha Reg.",
@@ -6638,8 +6642,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         _this2.loading = false;
       });
     },
-    openAlmacenForm: function openAlmacenForm() {
+    openAlmacenForm: function openAlmacenForm(action) {
+      var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
       this.showForm.almacen = true;
+      this.actionForm.almacen = action;
+      this.itemSelected = item;
     }
   }
 });
@@ -125331,6 +125338,37 @@ var render = function() {
     "v-card",
     [
       _c(
+        "v-card-title",
+        { staticClass: "justify-end" },
+        [
+          _vm.can(_vm.clave, "Agregar")
+            ? _c(
+                "v-btn",
+                {
+                  staticClass: "float-right text-xs mr-2",
+                  attrs: {
+                    depressed: "",
+                    color: "primary",
+                    "x-small": "",
+                    loading: _vm.loading
+                  },
+                  on: {
+                    click: function($event) {
+                      return _vm.openAlmacenForm("CREATE")
+                    }
+                  }
+                },
+                [
+                  _c("i", { staticClass: "fa fa-plus" }),
+                  _vm._v("   REGISTRAR\n    ")
+                ]
+              )
+            : _vm._e()
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
         "v-card-text",
         { staticClass: "pb-0" },
         [
@@ -125492,28 +125530,7 @@ var render = function() {
                           1
                         ),
                         _vm._v(" "),
-                        _c("v-spacer"),
-                        _vm._v(" "),
-                        _c(
-                          "v-btn",
-                          {
-                            staticClass: "float-right text-xs mr-2",
-                            attrs: {
-                              depressed: "",
-                              color: "primary",
-                              loading: _vm.loading
-                            },
-                            on: {
-                              click: function($event) {
-                                return _vm.openAlmacenForm()
-                              }
-                            }
-                          },
-                          [
-                            _c("i", { staticClass: "fa fa-plus" }),
-                            _vm._v("   REGISTRAR\n          ")
-                          ]
-                        )
+                        _c("v-spacer")
                       ],
                       1
                     )
@@ -125604,14 +125621,16 @@ var render = function() {
                           "v-list",
                           { attrs: { dense: "" } },
                           [
-                            _vm.can(_vm.clave, "Modificar") &&
-                            item.id_estado == 1
+                            _vm.can(_vm.clave, "Modificar")
                               ? _c(
                                   "v-list-item",
                                   {
                                     on: {
                                       click: function($event) {
-                                        return _vm.accionOne(item)
+                                        return _vm.openAlmacenForm(
+                                          "UPDATE",
+                                          item
+                                        )
                                       }
                                     }
                                   },
@@ -125631,9 +125650,7 @@ var render = function() {
                                           },
                                           [_vm._v(" mdi-pencil-outline ")]
                                         ),
-                                        _vm._v(
-                                          "\n                Primera Acción"
-                                        )
+                                        _vm._v("\n                Editar")
                                       ],
                                       1
                                     )
