@@ -1,6 +1,6 @@
 export const configuracionGroup = {
     icon: "mdi-tools",
-    clave: "FC",
+    clave: "SO",
     title: "Ajustes SGP",
     items: [
         {
