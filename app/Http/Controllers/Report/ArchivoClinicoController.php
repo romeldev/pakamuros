@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Barryvdh\DomPDF\Facade as PDF;
 use App\Classes\MPDFClass;
+use App\Exports\CitasSolicitadasExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ArchivoClinicoController extends Controller
 {
@@ -28,8 +30,8 @@ class ArchivoClinicoController extends Controller
             ->join("Servicios as s", "s.IdServicio", "=", "c.IdServicio")
             ->leftJoin("Medicos as m", "m.IdMedico", "=", "c.IdMedico")
             ->leftJoin("Empleados as e", "e.IdEmpleado", "=", "m.IdEmpleado")
-            ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion","=","at_da.idAtencion")
-            ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen","=","estb.IdEstablecimiento")
+            ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion", "=", "at_da.idAtencion")
+            ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen", "=", "estb.IdEstablecimiento")
             ->select(
                 "c.Fecha",
                 "c.HoraInicio",
@@ -48,21 +50,24 @@ class ArchivoClinicoController extends Controller
             ->whereRaw($condition)
             ->get();
 
-        //ini_set("pcre.backtrack_limit", "1000000");
-        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
-        $pdf = new MPDFClass(
-            [
-                'margin_top'   => 25,
-                'margin_bottom' => 20,
-                'margin_header'        => 5,
-                'margin_footer'        => 5,
-            ]
-        );
-        $pdf->loadHeaderView('pdf.hc.header');
-        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        $pdf->loadViewHeavy('pdf.hc.citasSolicitadas', compact('historias'));
-        //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
 
-        return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+
+        if ($request->formato === 'pdf') {
+            $pdf = new MPDFClass(
+                [
+                    'margin_top'   => 25,
+                    'margin_bottom' => 20,
+                    'margin_header'        => 5,
+                    'margin_footer'        => 5,
+                ]
+            );
+            $pdf->loadHeaderView('pdf.hc.header');
+            $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+            $pdf->loadViewHeavy('pdf.hc.citasSolicitadas', compact('historias'));
+            return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
+        } else {
+            return Excel::download(new CitasSolicitadasExport(collect($historias)), "CITAS-SOLICITADAS.xlsx");
+        }
     }
 }

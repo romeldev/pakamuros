@@ -80,6 +80,32 @@
               </div>
             </v-col>
           </v-row>
+          <v-divider></v-divider>
+          <v-row>
+            <v-col cols="auto">
+              <div class="form-group">
+                <div class="input-group">
+                  <span
+                    class="input-group-text"
+                    style="width: 150px !important"
+                    id="input-date"
+                    >Formato:
+                  </span>
+                  <v-autocomplete
+                    dense
+                    solo
+                    single-line
+                    class="form-control"
+                    v-model="parametros.formato"
+                    :items="entriesFormatos"
+                    item-value="id"
+                    item-text="name"
+                  >
+                  </v-autocomplete>
+                </div>
+              </div>
+            </v-col>
+          </v-row>
           <button type="submit" class="btn btn-block btn-primary text-white">
             Generar reporte
           </button>
@@ -100,7 +126,12 @@ export default {
       tiempoMenor: null,
       fechaMayor: new Date().toISOString().substr(0, 10),
       tiempoMayor: null,
+      formato: 'pdf'
     },
+    entriesFormatos: [
+        {id:'pdf',name:'PDF'},
+        {id:'excel',name:'Excel'},
+    ],
     errors: null,
   }),
   watch: {},
@@ -113,14 +144,12 @@ export default {
         this.toastError("Las fechas son obligatorias");
         return;
       }
-      query = query+`fechaMenor=${p.fechaMenor}&`
-      query = query+`fechaMayor=${p.fechaMayor}&`
-      query = query+`tiempoMenor=${p.tiempoMenor}&`
-      query = query+`tiempoMayor=${p.tiempoMayor}`
-      window.open(
-        `/reports/hc/solicitadas/${query}`,
-        "_blank"
-      );
+      query = query + `formato=${p.formato}&`;
+      query = query + `fechaMenor=${p.fechaMenor}&`;
+      query = query + `fechaMayor=${p.fechaMayor}&`;
+      query = query + `tiempoMenor=${p.tiempoMenor}&`;
+      query = query + `tiempoMayor=${p.tiempoMayor}`;
+      window.open(`/reports/hc/solicitadas/${query}`, "_blank");
     },
     swalMessage(msg, title = "Advertencia!", icon = "warning") {
       Swal.fire({

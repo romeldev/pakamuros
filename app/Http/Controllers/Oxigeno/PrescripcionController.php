@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Oxigeno;
 use App\Classes\MPDFClass;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Oxigeno\PrescripcionRequest;
+use App\Models\Auditoria;
 use App\Models\Oxigeno\Contenedor;
 use App\Models\Oxigeno\Prescripcion;
 use App\Models\Oxigeno\PrescripcionControlCal;
@@ -130,6 +131,7 @@ class PrescripcionController extends Controller
             DB::unprepared('SET IDENTITY_INSERT ox_prescripciones ON');
             PrescripcionDetalle::create($request->all());
             DB::unprepared('SET IDENTITY_INSERT ox_prescripciones OFF');
+            Auditoria::Registrar($request->id_empleado_apertura, 'ox_prescripciones', 'prescripcion_registrar', $request->id);
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
@@ -160,11 +162,13 @@ class PrescripcionController extends Controller
             $prescripcion->id_empleado_prescribe  = $request->id_empleado_prescribe;
             $prescripcion->id_empleado_apertura   = $request->id_empleado_apertura;
             $prescripcion->save();
+            Auditoria::Registrar($request->id_empleado_apertura, 'ox_prescripciones', 'prescripcion_registrar', $prescripcion->id);
             $prescripcion_old->id_estado          = 2;
             $prescripcion_old->fecha_cierre       = $request->fecha_apertura;
             $prescripcion_old->id_empleado_cierre = $request->id_empleado_apertura;
             $prescripcion_old->hora_cierre        = $request->hora_apertura;
             $prescripcion_old->save();
+            Auditoria::Registrar($request->id_empleado_apertura, 'ox_prescripciones', 'prescripcion_actualizar', $prescripcion_old->id);
 
             DB::table('ox_seguimientos_prescripcion')->insert([
                 'id_atencion' => $prescripcion->id_atencion,
@@ -205,6 +209,7 @@ class PrescripcionController extends Controller
             $prescripcion_old->id_empleado_cierre = $id_emp;
             $prescripcion_old->id_estado = 2;
             $prescripcion_old->save();
+            Auditoria::Registrar($id_emp, 'ox_prescripciones', 'prescripcion_cerrar', $prescripcion_old->id);
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
@@ -225,11 +230,11 @@ class PrescripcionController extends Controller
             $nroLoteCtrl    = 1 + (int) PrescripcionControlCal::max('lote');
             $maxNroLote     = $nroLotePro > $nroLoteCtrl ? $nroLotePro : $nroLoteCtrl;*/
             //LISTO A LAS PRESCRIPCIONES SIN LOTE
-            $prescripciones = PrescripcionDetalle::whereRaw("id_estado IN (1,2)")->get();
-            if (count($prescripciones) === 0) {
+            $prescripcionesNotGroup = PrescripcionDetalle::whereRaw("id_estado IN (1,2)")->get();
+            if (count($prescripcionesNotGroup) === 0) {
                 throw new \Exception("No se encuentran prescripciones abiertas");
             }
-            $prescripciones = $prescripciones->groupBy('id_atencion');
+            $prescripciones = $prescripcionesNotGroup->groupBy('id_atencion');
             $cantidadTotal  = 0;
 
             // OPTENGO EL CONTENEDOR RED
@@ -285,6 +290,13 @@ class PrescripcionController extends Controller
                     'hora_cierre'        => $time,
                     'id_estado'          => 3
                 ]);
+            Auditoria::Registrar(
+                $id_emp,
+                'ox_prescripciones',
+                'prescripcion_cerrar_lote',
+                0,
+                "rango id's: " . $prescripcionesNotGroup->first()->id . "-" . $prescripcionesNotGroup->last()->id
+            );
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
@@ -335,7 +347,13 @@ class PrescripcionController extends Controller
         $pdf->loadViewHeavy('pdf.oxigeno.prescripcionProduccionDiariaDetallado', compact('resultado'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
-
+        Auditoria::Registrar(
+            Auth::user()->IdEmpleado,
+            'ox_prescripciones',
+            'prescripcion_generar_reporte_diario',
+            0,
+            'fecha: '.$fecha
+        );
         return $pdf->stream(date('Y-m-d', strtotime($fecha))  . '.pdf');
     }
     public function reportePacienteCurrent(Request $request)
@@ -448,12 +466,18 @@ class PrescripcionController extends Controller
                 'margin_footer'        => 5,
             ]
         );
-        $title = "REPORTE CONSUMO OXIGENO PACIENTE: ".$prescripciones[0]->Paciente. " N° CUENTA ".$id_atencion;
+        $title = "REPORTE CONSUMO OXIGENO PACIENTE: " . $prescripciones[0]->Paciente . " N° CUENTA " . $id_atencion;
         $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $pdf->loadViewHeavy('pdf.oxigeno.prescripcionAtencionDetallada', compact('resultado'));
         //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
-
+        Auditoria::Registrar(
+            Auth::user()->IdEmpleado,
+            'ox_prescripciones',
+            'prescripcion_generar_reporte_paciente',
+            0,
+            'id_atencion: '.$id_atencion
+        );
         return $pdf->stream($id_atencion  . '.pdf');
     }
 
