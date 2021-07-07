@@ -21,7 +21,6 @@ class CreateInvProductosTable extends Migration
             $table->string('CLASE_BIEN', 2);
             $table->string('FAMILIA_BIEN', 4);
             $table->string('ITEM_BIEN', 4);
-            $table->timestamps();
         });
     }
 
