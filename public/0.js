@@ -2114,7 +2114,7 @@ var oxigenoGroup = {
     },
     clave: "OXPR"
   }, {
-    icon: "mdi-shape-circle-plus",
+    icon: "mdi-file-document-edit-outline",
     title: "Prescripción",
     to: {
       name: "prescripcion"
