@@ -7,4 +7,6 @@ Route::group(['namespace' => 'Inventario', 'prefix' => 'inventario'], function (
     Route::post('centro-costo/store', 'InvCentroCostoController@store');
     Route::post('responsable/index', 'InvResponsableAlmacenController@index');
     Route::post('responsable/list-select', 'InvResponsableAlmacenController@listSelect');
+    Route::post('producto/index', 'InvProductoController@index');
+
 });

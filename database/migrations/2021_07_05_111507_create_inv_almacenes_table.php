@@ -19,7 +19,7 @@ class CreateInvAlmacenesTable extends Migration
             $table->boolean('estado')->default(true);
             $table->unsignedBigInteger('id_centro_costo');
             $table->unsignedBigInteger('id_empleado');
-            $table->dateTime('fecha_reg')->nullable();
+            $table->dateTime('fecha_reg',0)->useCurrent();
             $table->dateTime('fecha_act')->nullable();
 
             $table->foreign('id_centro_costo')->references('id')->on('inv_centros_costo');

@@ -119,7 +119,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   components: {
     FormCentroCosto: function FormCentroCosto() {
-      return __webpack_require__.e(/*! import() */ 10).then(__webpack_require__.bind(null, /*! ./FormCentroCosto */ "./resources/js/views/inventario/almacen/FormCentroCosto.vue"));
+      return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ./FormCentroCosto */ "./resources/js/views/inventario/almacen/FormCentroCosto.vue"));
     }
   },
   data: function data() {
@@ -328,7 +328,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.input-x-small[data-v-04164c30] {\n  height: 1.5rem !important;\n  width: 10rem !important;\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-04164c30] {\n  height: 1.5rem !important;\n  width: 7rem !important;\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-04164c30] {\n  width: 10rem !important;\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-04164c30] {\n  height: 1.5rem !important;\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-04164c30] {\n  width: 1.5rem;\n  height: 1.5rem;\n}\n", ""]);
+exports.push([module.i, "\n.input-x-small[data-v-04164c30] {\r\n  height: 1.5rem !important;\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-04164c30] {\r\n  height: 1.5rem !important;\r\n  width: 7rem !important;\r\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-04164c30] {\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-04164c30] {\r\n  height: 1.5rem !important;\r\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-04164c30] {\r\n  width: 1.5rem;\r\n  height: 1.5rem;\n}\r\n", ""]);
 
 // exports
 

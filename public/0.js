@@ -1934,7 +1934,7 @@ var inventarioGroup = {
   title: "Inventario",
   items: [{
     icon: "mdi-warehouse",
-    title: "Almacen",
+    title: "Almacenes",
     to: {
       name: "invent.almacen"
     },
@@ -1944,6 +1944,13 @@ var inventarioGroup = {
     title: "Responsable Almacen",
     to: {
       name: "invent.almacen.responsable"
+    },
+    clave: "INVGENALMRES"
+  }, {
+    icon: "mdi-database-import",
+    title: "Migracion SIGA",
+    to: {
+      name: "invent.migracion"
     },
     clave: "INVGENALMRES"
   }]

@@ -18,7 +18,7 @@ class CreateInvCentrosCostoTable extends Migration
             $table->string('nombre');
             $table->boolean('estado')->default(true);
             $table->unsignedBigInteger('id_empleado');
-            $table->dateTime('fecha_reg')->nullable();
+            $table->dateTime('fecha_reg',0)->useCurrent();
             $table->dateTime('fecha_act')->nullable();
         });
     }
