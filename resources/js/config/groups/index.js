@@ -9,6 +9,7 @@ import { mantenimientoGroup } from './groupsLeft/mantenimiento';
 import { configuracionGroup } from './groupsLeft/configuracion';
 import {emergenciaGroup} from "./groupsLeft/emergencia";
 import { soporteGroup } from "./groupsLeft/soporte";
+import { supervisorGroup } from "./groupsLeft/supervisor";
 import { inventarioGroup } from "./groupsLeft/inventario";
 
 export const groupsLeft = [
@@ -23,4 +24,5 @@ export const groupsLeft = [
     mantenimientoGroup,
     configuracionGroup,
     soporteGroup,
+    supervisorGroup
 ];
