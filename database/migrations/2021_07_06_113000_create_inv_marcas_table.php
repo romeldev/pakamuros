@@ -14,7 +14,8 @@ class CreateInvMarcasTable extends Migration
     public function up()
     {
         Schema::create('inv_marcas', function (Blueprint $table) {
-            $table->id();
+            $table->string('tipo_marca', 1);
+            $table->string('marca', 5);
             $table->string('nombre');
         });
     }

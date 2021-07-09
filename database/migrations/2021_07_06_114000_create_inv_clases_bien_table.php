@@ -14,15 +14,14 @@ class CreateInvClasesBienTable extends Migration
     public function up()
     {
         Schema::create('inv_clases_bien', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('id_grupo');
+            $table->string('tipo_bien', 1);
+            $table->string('grupo_bien', 2);
+            $table->string('clases_bien', 2);
             $table->string('nombre');
             $table->string('alcance');
             $table->dateTime('fecha_alta', 0)->useCurrent();
             $table->dateTime('fecha_act', 0)->useCurrent();
             $table->dateTime('fecha_baja', 0)->useCurrent();
-
-            $table->foreign('id_grupo')->references('id')->on('inv_grupos_bien');
         });
     }
 

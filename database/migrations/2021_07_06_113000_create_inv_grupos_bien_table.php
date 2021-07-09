@@ -15,7 +15,7 @@ class CreateInvGruposBienTable extends Migration
     {
         Schema::create('inv_grupos_bien', function (Blueprint $table) {
             $table->string('tipo_bien', 1);
-            $table->string('id', 2);
+            $table->string('grupo_bien', 2);
             $table->string('nombre');
             $table->string('alcance');
             $table->dateTime('fecha_alta', 0)->useCurrent();

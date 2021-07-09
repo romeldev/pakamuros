@@ -14,8 +14,10 @@ class CreateInvFamiliasBienTable extends Migration
     public function up()
     {
         Schema::create('inv_familias_bien', function (Blueprint $table) {
-            $table->string('id_grupo', 2);
-            $table->string('id_clase', 2);
+            $table->string('tipo_bien', 1);
+            $table->string('grupo_bien', 2);
+            $table->string('clases_bien', 2);
+            $table->string('familia_bien', 4);
             $table->string('nombre');
             $table->string('alcance');
             $table->dateTime('fecha_alta', 0)->useCurrent();
