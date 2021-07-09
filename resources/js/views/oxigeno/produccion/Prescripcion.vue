@@ -7,7 +7,7 @@
         class="float-right text-xs mx-2"
         v-if="can(clave, 'Consultar')"
         :loading="loading"
-         x-small
+        x-small
         @click="openProductionReport()"
       >
         <i class="far fa-file-pdf"></i> &nbsp; Reporte Diario
@@ -15,7 +15,7 @@
       <v-btn
         depressed
         color="primary"
-         x-small
+        x-small
         class="float-right text-xs mx-2"
         v-if="can(clave, 'Modificar')"
         :loading="loading"
@@ -25,7 +25,7 @@
       </v-btn>
       <v-btn
         depressed
-         x-small
+        x-small
         color="success"
         class="float-right text-xs"
         v-if="can(clave, 'Agregar')"
@@ -137,7 +137,9 @@
           <span>{{ `${item.fecha_apertura} ${item.hora_apertura}` }}</span>
         </template>
         <template v-slot:item.fecha_calculo="{ item }">
-          <span>{{ `${item.fecha_calculo ? item.fecha_calculo.substr(0, 16) : ""}` }}</span>
+          <span>{{
+            `${item.fecha_calculo ? item.fecha_calculo.substr(0, 16) : ""}`
+          }}</span>
         </template>
         <template v-slot:item.fecha_cierre="{ item }">
           <span>{{
