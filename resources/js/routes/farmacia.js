@@ -20,5 +20,10 @@ export const farmaciaRoutes = {
             name: "farmacia.reporte.saldo_almacen",
             component: require('../views/farmacia/reporte/ReporteSaldoAlmacen.vue').default,
         },
+        {
+            path: "/spa/farmacia/reporte/consumo_paciente",
+            name: "farmacia.reporte.consumo_paciente",
+            component: require('../views/farmacia/reporte/ReporteConsumoPaciente').default,
+        },
     ]
 };

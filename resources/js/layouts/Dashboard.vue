@@ -267,6 +267,13 @@ export default {
                             clave: "id_saldos",
                             color: "",
                         },
+                        {
+                            icon: "mdi-file-pdf",
+                            title: "Consumo por paciente",
+                            to: {name: "farmacia.reporte.consumo_paciente"},
+                            clave: "ID_ConsumoporNCuenta",
+                            color: "",
+                        },
                     ],
                 },
             ],
