@@ -76,6 +76,12 @@ class IntegracionFacturacionFarmaciaController extends Controller
                         {
                             $cliente["codigo_tipo_documento_identidad"] = "1";
                             $cliente["numero_documento"] = $objComprobante->DNI;
+                            $cliente["apellidos_y_nombres_o_razon_social"] = $objComprobante->RazonSocial;
+                            $cliente["codigo_pais"] = "PE";
+                            $cliente["ugibeo"] = "60801";
+                            $cliente["direccion"] = "-";
+                            $cliente["correo_electronico"] = null;
+                            $cliente["telefono"] = null;
                         }
                         else
                         {
