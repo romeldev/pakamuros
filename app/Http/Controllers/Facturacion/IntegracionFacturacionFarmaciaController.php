@@ -55,7 +55,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
                 case 1:
                     {
                         $cliente["codigo_tipo_documento_identidad"] = "1";
-                        $cliente["numero_documento"] = $objPaciente->NroDocumento;
+                        $cliente["numero_documento"] = $objPaciente->NroDocumento ?? $objComprobante->DNI;
                     }
                     break;
                 case 2:
