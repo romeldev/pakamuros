@@ -70,6 +70,20 @@ class IntegracionFacturacionFarmaciaController extends Controller
                         $cliente["numero_documento"] = $objPaciente->NroDocumento;
                     }
                     break;
+                case null:
+                    {
+                        if ($objComprobante->Total > 700)
+                        {
+                            $cliente["codigo_tipo_documento_identidad"] = "1";
+                            $cliente["numero_documento"] = $objComprobante->DNI;
+                        }
+                        else
+                        {
+                            goto LINEDEFAULT;
+                        }
+                    }
+                    break;
+                LINEDEFAULT:
                 default:
                 {
                     $cliente["codigo_tipo_documento_identidad"] = "0";
