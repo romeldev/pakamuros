@@ -146,6 +146,7 @@ export default {
           this.entriesItems.splice(foundIndex, 1);
         }
       });
+
     //Verifica si tiene acceso a este submodulo mediante la clave
     this.$store.dispatch("checkSubModulosAccess", this.clave);
   },
