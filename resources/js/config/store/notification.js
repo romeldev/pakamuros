@@ -34,7 +34,7 @@ export const notification = {
                 confirmButtonText: "Ok",
             });
         },
-        TOASTR_MESSAGE({ commit }, {message, icon ="info"}) {
+        TOASTR_MESSAGE({ }, {message, icon ="info"}) {
             Toastr.options = {
                 "positionClass": "toast-top-right",
             };

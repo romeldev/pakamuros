@@ -15,12 +15,12 @@
                             <v-row class="mt-0 pt-0">
                                 <v-col cols="12" md="3">
                                     <v-text-field label="N° HC" v-model="paciente.NroHistoriaClinica"
-                                                  readonly></v-text-field>
+                                                  disabled></v-text-field>
                                 </v-col>
 
                                 <v-col cols="12" md="8">
                                     <v-text-field label="Apellidos y nombres del paciente"
-                                                  v-model="paciente.ApellidosNombres" readonly></v-text-field>
+                                                  v-model="paciente.ApellidosNombres" disabled></v-text-field>
                                 </v-col>
 
                                 <v-col cols="12" md="1">
@@ -39,7 +39,7 @@
                         <fieldset class="border pl-2">
                             <legend class="w-auto">
                                 <input type="radio" name="radio_opcion" id="radio_fecha" value="buscar_fecha"
-                                       v-model="parametros.tipo_busqueda">&nbsp;<label for="radio_fecha">Filtrar por
+                                       v-model="tipo_busqueda">&nbsp;<label for="radio_fecha">Filtrar por
                                 fechas</label>
                             </legend>
                             <v-dialog
@@ -105,26 +105,38 @@
                         <fieldset class="border pl-2 pr-2">
                             <legend class="w-auto">
                                 <input type="radio" name="radio_opcion" id="radio_cuenta" value="buscar_cuenta"
-                                       v-model="parametros.tipo_busqueda">&nbsp;<label for="radio_cuenta">Filtrar por N°
+                                       v-model="tipo_busqueda">&nbsp;<label for="radio_cuenta">Filtrar por N°
                                 de cuenta</label>
                             </legend>
                             <v-row class="mt-0 pt-0">
 
-                                <v-col cols="12" lg="5">
+                                <v-col cols="12" lg="3">
                                     <v-text-field label="N° Cuenta" v-model="atencion.IdAtencion"
-                                                  readonly></v-text-field>
+                                                  disabled></v-text-field>
                                 </v-col>
 
-                                <v-col cols="12" lg="5">
+                                <v-col cols="12" lg="3">
                                     <v-text-field label="Plan financiamiento"
                                                   v-model="atencion.fuente_financiamiento.Descripcion"
-                                                  readonly></v-text-field>
+                                                  disabled></v-text-field>
                                 </v-col>
 
-                                <v-col cols="12" lg="2">
-                                    <v-btn block color="dark" @click="seleccionarCuenta">
-                                        <v-icon dark>mdi-folder-search</v-icon>
-                                    </v-btn>
+                                <v-col cols="12" lg="3">
+                                    <v-text-field label="F. Ing." v-model="atencion.FechaIngreso"
+                                                  disabled></v-text-field>
+                                </v-col>
+
+                                <v-col cols="12" lg="3">
+                                    <v-btn-toggle>
+                                        <v-btn color="dark" @click="seleccionarCuenta">
+                                            <v-icon>mdi-folder-search</v-icon>
+                                        </v-btn>
+
+                                        <v-btn color="error" @click="setAtencion">
+                                            <v-icon>mdi-close</v-icon>
+                                        </v-btn>
+                                    </v-btn-toggle>
+
                                 </v-col>
                             </v-row>
                         </fieldset>
@@ -137,11 +149,11 @@
             <v-col cols="12" md="6">
                 <fieldset class="border pl-2">
                     <legend class="w-auto">
-                        <input type="checkbox" v-model="parametros.filtro_ginecologia" id="label_filtro_ginecologia">
+                        <input type="checkbox" v-model="filtro_ginecologia" id="label_filtro_ginecologia">
                         <label for="label_filtro_ginecologia"> &nbsp; Buscar perfil</label>
                     </legend>
 
-                    <v-select :disabled="!parametros.filtro_ginecologia"></v-select>
+                    <v-select :disabled="!filtro_ginecologia"></v-select>
                 </fieldset>
             </v-col>
 
@@ -153,7 +165,7 @@
                     &nbsp; Ver reporte
                 </v-btn>
 
-                <v-btn block color="deep-dark" class="mt-2">
+                <v-btn block color="deep-dark" class="mt-2" @click="generarPdf">
                     <v-icon dark>
                         mdi-file-pdf
                     </v-icon>
@@ -207,6 +219,12 @@ export default {
 
     },
     data: () => ({
+        // Interfaz
+        tipo_busqueda: "buscar_fecha",
+        filtro_ginecologia: false,
+        solicitud_modal_atencion: false,
+
+
         // Paciente
         paciente: {},
         dialogPaciente: false,
@@ -227,10 +245,6 @@ export default {
         loading: false,
         cajas: null,
         reportes: null,
-        parametros: {
-            tipo_busqueda: "buscar_fecha",
-            filtro_ginecologia: false,
-        },
         menu2: false,
         date: null,
         errors: null,
@@ -239,9 +253,26 @@ export default {
 
     }),
     watch: {
+
+        tipo_busqueda: function(val)
+        {
+            if(this.tipo_busqueda === 'buscar_fecha')
+            {
+                this.setAtencion();
+            }
+        },
         paciente: function(val) {
             this.atencion.IdAtencion = null;
             this.atencion.fuente_financiamiento.Descripcion = null;
+        },
+
+        dialogPaciente: function (val)
+        {
+            if(this.solicitud_modal_atencion)
+            {
+                this.solicitud_modal_atencion = false;
+                this.seleccionarCuenta();
+            }
         }
     },
     computed:
@@ -329,6 +360,25 @@ export default {
         },
 
         verReporte() {
+
+            // Validacion de campos antes de ejecutar metodo
+            if(this.tipo_busqueda === 'buscar_fecha' && this.paciente.IdPaciente == null)
+            {
+                this.$store.dispatch("TOASTR_MESSAGE", {message:"Debes indicar el paciente ", icon:"error"});
+                return;
+            }
+
+            if(this.tipo_busqueda === 'buscar_fecha' && (this.fechaInicio == undefined || this.fechaFin == undefined))
+            {
+                this.$store.dispatch("TOASTR_MESSAGE", {message:"Debes indicar las fechas", icon:"error"});
+                return;
+            }
+            if(this.tipo_busqueda === 'buscar_cuenta' && this.atencion.IdAtencion == undefined)
+            {
+                this.$store.dispatch("TOASTR_MESSAGE", {message:"Debes seleccionar una cuenta.", icon:"error"});
+                return;
+            }
+
             axios.post("/api/farmacia/consumo_paciente/componentes", {
                 solicitud: 'listado-consumo',
                 IdPaciente: this.paciente.IdPaciente,
@@ -349,24 +399,43 @@ export default {
 
         seleccionarCuenta() {
             if (this.paciente.IdPaciente == undefined) {
-                alert("Por favor seleccione al paciente primero.");
+                this.solicitud_modal_atencion = true;
                 this.dialogPaciente = true;
                 return;
             }
-            this.parametros.tipo_busqueda = "buscar_cuenta";
+            this.tipo_busqueda = "buscar_cuenta";
             this.dialogAtencion = true;
         },
 
-        generarReporte() {
-            let p = this.parametros;
-            let query = "?";
-            if (p.fecha === null) {
-                this.toastError("Las fechas son obligatorias");
+        generarPdf() {
+
+            // Validacion de campos antes de ejecutar metodo
+            if(this.tipo_busqueda === 'buscar_fecha' && this.paciente.IdPaciente == null)
+            {
+                this.$store.dispatch("TOASTR_MESSAGE", {message:"Debes indicar el paciente ", icon:"error"});
                 return;
             }
-            query = query + `fecha=${p.fecha}`
+
+            if(this.tipo_busqueda === 'buscar_fecha' && (this.fechaInicio == undefined || this.fechaFin == undefined))
+            {
+                this.$store.dispatch("TOASTR_MESSAGE", {message:"Debes indicar las fechas", icon:"error"});
+                return;
+            }
+            if(this.tipo_busqueda === 'buscar_cuenta' && this.atencion.IdAtencion == undefined)
+            {
+                this.$store.dispatch("TOASTR_MESSAGE", {message:"Debes seleccionar una cuenta.", icon:"error"});
+                return;
+            }
+
+            let query = "?";
+            let tempIdAtencion = (this.atencion.IdAtencion == undefined)?0:this.atencion.IdAtencion;
+            query = query + `solicitud=listado-consumo&`;
+            query = query + `IdPaciente=${this.paciente.IdPaciente}&`;
+            query = query + `IdAtencion=${tempIdAtencion}&`;
+            query = query + `FechaInicio=${this.fechaInicio}&`;
+            query = query + `FechaFin=${this.fechaFin}`;
             window.open(
-                `/farmacia/reporte/ici_mensual/${query}`,
+                `/farmacia/reporte/consumo_paciente/${query}`,
                 "_blank"
             );
         },

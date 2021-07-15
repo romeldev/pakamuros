@@ -2,15 +2,18 @@
 
 namespace App\Http\Controllers\Farmacia;
 
+use App\Classes\MPDFClass;
 use App\Exports\IciDiarioExport;
 use App\Exports\IciMensualExport;
 use App\Exports\SaldoAlmacenDetalleExport;
 use App\Exports\SaldoAlmacenGeneralExport;
 use App\Http\Controllers\Controller;
+use App\Models\Facturacion\Paciente;
 use App\Models\Farmacia\IciDiario;
 use App\Models\Farmacia\IciMensual;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -144,10 +147,72 @@ class FarmaciaReporteController extends Controller
         }
     }
 
+    private function relacionMesesPorPaciente($idPaciente, $fechaInicio, $fechaFin)
+    {
+        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_FARMACIA_MESES_POR_PACIENTE ?, ?, ?", [$idPaciente, $fechaInicio, $fechaFin]);
+    }
+
+    private function relacionMesesPorCuenta($idCuenta)
+    {
+        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_FARMACIA_MESES_POR_CUENTA ?", [$idCuenta]);
+    }
+
+    private function reporte_consumo_paciente_data($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin)
+    {
+        // Construir cabecera
+        $cabecera = array();
+        $cabecera[] = ["text" => "CÓDIGO", "value" => "codigo"];
+        $cabecera[] = ["text" => "PRODUCTO", "value" => "denominacion"];
+        $cabecera[] = ["text" => "P.U.", "value" => "precio"];
+        $cabecera[] = ["text" => "CIE10", "value" => "cod_diagnostico"];
+        $cabecera[] = ["text" => "DIAG", "value" => "diagnostico"];
+
+        // Realizar consulta de datos
+        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE ?, ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $idAtencion]);
+
+        // Agregar nuevas columnas a cabecera
+        if (count($respuestas) > 0) {
+            $tempCabecera = array_keys((array)$respuestas[0]);
+
+            // Eliminar columnas ya indicadas previamente
+            $cabeceraInicial = ["codigo", "denominacion", "precio", "cod_diagnostico", "diagnostico"];
+            foreach ($cabeceraInicial as $itemCabecera) {
+                if (($key = array_search($itemCabecera, $tempCabecera)) !== false) {
+                    unset($tempCabecera[$key]);
+                }
+            }
+
+            // Formatear fechas para columnas
+            foreach ($tempCabecera as $itemCabecera) {
+                if (!in_array($itemCabecera, ["cantidad_total", "precio_total"])) {
+                    $fechaCorta = date("d", strtotime($itemCabecera));
+                    foreach ($respuestas as $respuesta) {
+                        $respuesta->$fechaCorta = $respuesta->$itemCabecera;
+                        unset($respuesta->$itemCabecera);
+
+                        // Formatear precios
+                        $respuesta->precio = round($respuesta->precio, 4);
+                        $respuesta->precio_total = round($respuesta->precio_total, 4);
+                    }
+                    $itemCabecera = $fechaCorta;
+                    $cabecera[] = ["text" => $itemCabecera, "value" => $itemCabecera];
+                } else {
+                    $cabecera[] = ["text" => ($itemCabecera == "cantidad_total") ? "CANT. TOT." : "PREC. TOT.", "value" => $itemCabecera];
+                }
+
+            }
+        }
+
+        // Retornar datos
+        return ["cabecera" => $cabecera, "listado" => $respuestas];
+    }
+
     public function reporte_consumo_paciente_componentes(Request $request)
     {
         $solicitud = $request->solicitud;
-        switch ($solicitud) {
+
+        switch ($solicitud)
+        {
             case 'listado-consumo':
                 {
                     // Parametros de consulta
@@ -157,58 +222,7 @@ class FarmaciaReporteController extends Controller
                     $fechaFin = $request->FechaFin;
                     $horaInicio = null;
                     $horaFin = null;
-
-                    // Construir cabecera
-                    $cabecera = array();
-                    $cabecera[] = ["text" => "CÓDIGO", "value" => "codigo"];
-                    $cabecera[] = ["text" => "PRODUCTO", "value" => "denominacion"];
-                    $cabecera[] = ["text" => "P.U.", "value" => "precio"];
-                    $cabecera[] = ["text" => "CIE10", "value" => "cod_diagnostico"];
-                    $cabecera[] = ["text" => "DIAG", "value" => "diagnostico"];
-
-                    // Realizar consulta de datos
-                    $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE ?, ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $idAtencion]);
-
-                    // Agregar nuevas columnas a cabecera
-                    if (count($respuestas) > 0) {
-                        $tempCabecera = array_keys((array)$respuestas[0]);
-
-                        // Eliminar columnas ya indicadas previamente
-                        $cabeceraInicial = ["codigo", "denominacion", "precio", "cod_diagnostico", "diagnostico"];
-                        foreach ($cabeceraInicial as $itemCabecera) {
-                            if (($key = array_search($itemCabecera, $tempCabecera)) !== false) {
-                                unset($tempCabecera[$key]);
-                            }
-                        }
-
-                        // Formatear fechas para columnas
-                        foreach ($tempCabecera as $itemCabecera)
-                        {
-                            if (!in_array($itemCabecera, ["cantidad_total", "precio_total"]))
-                            {
-                                $fechaCorta = date("d-m", strtotime($itemCabecera));
-                                foreach ($respuestas as $respuesta) {
-                                    $respuesta->$fechaCorta = $respuesta->$itemCabecera;
-                                    unset($respuesta->$itemCabecera);
-
-                                    // Formatear precios
-                                    $respuesta->precio = round($respuesta->precio, 4);
-                                    $respuesta->precio_total = round($respuesta->precio_total, 4);
-                                }
-                                $itemCabecera = $fechaCorta;
-                                $cabecera[] = ["text" => $itemCabecera, "value" => $itemCabecera];
-                            }
-                            else
-                            {
-                                $cabecera[] = ["text" => ($itemCabecera=="cantidad_total")?"CANT. TOTAL":"PRECIO TOTAL", "value" => $itemCabecera];
-                            }
-
-                        }
-                    }
-
-                    // Retornar datos
-                    return ["cabecera" => $cabecera, "listado" => $respuestas];
-
+                    return $this->reporte_consumo_paciente_data($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin);
                 }
                 break;
             case 'listado-perfil':
@@ -219,15 +233,82 @@ class FarmaciaReporteController extends Controller
         }
     }
 
+    private function getDatosEncabezadoPdf()
+    {
+        $cabecera = array();
+        $cabecera["nombre_establecimiento"] = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 205")[0]->ValorTexto;
+        $cabecera["ruc"]                    = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 339")[0]->ValorTexto;
+        $cabecera["direccion"]              = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 206")[0]->ValorTexto;
+        $cabecera["usuario"]                = Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        return $cabecera;
+    }
+
+    private function getCabeceraReporteConsumo($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin)
+    {
+        $datosCabeceraReporte = array();
+        $datosCabeceraReporte["filtro"] = ($idAtencion == null or $idAtencion == 0)?"Por paciente, Fecha inicio: $fechaInicio - Fecha fin: $fechaFin":" Por N° de cuenta";
+
+        if ($idAtencion == null or $idAtencion == 0)
+        {
+            $datosCabeceraReporte["paciente"] = PacienteController::descripcionCorta($idPaciente)->descrip_paciente;
+        } else
+        {
+            $peticion = AtencionController::descripcionCorta($idAtencion);
+            $datosCabeceraReporte["paciente"] = $peticion->descrip_paciente.'<br>'.$peticion->descrip_cuenta;
+        }
+
+        return $datosCabeceraReporte;
+    }
+
     public function reporte_consumo_paciente_pdf(Request $request)
     {
-        // Parametros de consulta
+        ini_set("pcre.backtrack_limit", "9999999");
+        // Parametros de solicitud
         $idPaciente = $request->IdPaciente;
-        $idAtencion = $request->IdAtencion;
+        $idAtencion = $request->IdAtencion ?? 0;
         $fechaInicio = $request->FechaInicio;
         $fechaFin = $request->FechaFin;
         $horaInicio = null;
         $horaFin = null;
+
+
+        // Parametros de cabecera de pagina
+        $datosEncabezadoPdf = (object)$this->getDatosEncabezadoPdf();
+
+        // Parametros de cabecera del reporte
+        $datosCabeceraReporte = (object) $this->getCabeceraReporteConsumo($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin);
+
+        // --------------------------------------------------------------------------
+        // INICIALIZAR REPORTE PDF
+        $pdf = new MPDFClass(["margin_top" => 20, "format" => "A4", "title" => "Reporte de consumo por paciente", "orientation" => "landscape"]);
+
+        // AGREGAR PÁGINAS
+        $mesesReporte = ($idAtencion == 0)?$this->relacionMesesPorPaciente($idPaciente, $fechaInicio, $fechaFin):$this->relacionMesesPorCuenta($idAtencion);
+        $pdf->loadHeaderView('pdf.farmacia.header_landscape', compact('datosEncabezadoPdf'));
+
+        foreach ($mesesReporte as $key => $mesReporte)
+        {
+            $mesDescripcion = $mesReporte->descrip_mes.' '.$mesReporte->anio;
+            $listadoConsumo = $this->reporte_consumo_paciente_data($idPaciente, $idAtencion, $mesReporte->fecha_inicio, $horaInicio, $mesReporte->fecha_fin, $horaFin);
+            $datosEncabezadoConsumo = $listadoConsumo["cabecera"];
+            $listadoConsumo = $listadoConsumo["listado"];
+
+            if($key == 0)
+            {
+                $pdf->loadView('pdf.farmacia.consumo_paciente', compact('datosCabeceraReporte', 'datosEncabezadoConsumo', 'listadoConsumo', 'mesDescripcion'));
+            }
+            else
+            {
+                $pdf->addView('pdf.farmacia.consumo_paciente', compact('datosCabeceraReporte', 'datosEncabezadoConsumo', 'listadoConsumo', 'mesDescripcion'), [], true);
+            }
+        }
+
+        $pdf->stream();
+
+        // Generar Pdf de consumo
+//        return view('pdf.farmacia.consumo_paciente', compact('datosCabeceraReporte','datosEncabezadoPdf', 'datosEncabezadoConsumo', 'listadoConsumo'));
+
+
 
     }
 
