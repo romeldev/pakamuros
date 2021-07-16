@@ -35,7 +35,7 @@
                 </v-row>
 
                 <v-row>
-                    <v-col md="6" cols="12">
+                    <v-col md="5" cols="12">
                         <fieldset class="border pl-2">
                             <legend class="w-auto">
                                 <input type="radio" name="radio_opcion" id="radio_fecha" value="buscar_fecha"
@@ -44,7 +44,7 @@
                             </legend>
                             <v-dialog
                                 ref="dialog"
-                                v-model="modal"
+                                v-model="modalSeleccionarFecha"
                                 :return-value.sync="date"
                                 persistent
                                 width="290px"
@@ -84,7 +84,7 @@
                                     <v-btn
                                         text
                                         color="primary"
-                                        @click="modal = false"
+                                        @click="modalSeleccionarFecha = false"
                                     >
                                         Cancelar
                                     </v-btn>
@@ -101,7 +101,7 @@
 
                     </v-col>
 
-                    <v-col md="6" cols="12">
+                    <v-col md="7" cols="12">
                         <fieldset class="border pl-2 pr-2">
                             <legend class="w-auto">
                                 <input type="radio" name="radio_opcion" id="radio_cuenta" value="buscar_cuenta"
@@ -117,7 +117,7 @@
 
                                 <v-col cols="12" lg="3">
                                     <v-text-field label="Plan financiamiento"
-                                                  v-model="atencion.fuente_financiamiento.Descripcion"
+                                                  v-model="atencion.FuenteFinanciamiento"
                                                   disabled></v-text-field>
                                 </v-col>
 
@@ -146,7 +146,7 @@
         </v-row>
 
         <v-row class="mt-0 pt-0">
-            <v-col cols="12" md="6">
+            <v-col cols="12" md="5">
                 <fieldset class="border pl-2">
                     <legend class="w-auto">
                         <input type="checkbox" v-model="filtro_ginecologia" id="label_filtro_ginecologia">
@@ -164,7 +164,7 @@
                 </fieldset>
             </v-col>
 
-            <v-col cols="12" md="6" class="align-self-center">
+            <v-col cols="12" md="7" class="align-self-center">
                 <v-btn block color="primary" @click="verReporte">
                     <v-icon dark>
                         mdi-eye
@@ -294,12 +294,7 @@ export default {
 
         // Otros
         loading: false,
-        cajas: null,
-        reportes: null,
-        menu2: false,
-        date: null,
-        errors: null,
-        modal: false,
+        modalSeleccionarFecha: false,
         dates: [new Date().toISOString().substr(0, 10), new Date().toISOString().substr(0, 10)],
 
     }),
@@ -319,7 +314,7 @@ export default {
 
         dialogPaciente: function (val)
         {
-            if(this.solicitud_modal_atencion)
+            if(val === false && this.solicitud_modal_atencion && this.paciente.IdPaciente != undefined)
             {
                 this.solicitud_modal_atencion = false;
                 this.seleccionarCuenta();
@@ -405,18 +400,11 @@ export default {
                 Edad: null,
                 FechaEgreso: null,
                 FechaIngreso: null,
-                HoraEgreso: null,
-                HoraIngreso: null,
+                FuenteFinanciamiento: null,
                 IdAtencion: null,
-                IdCuentaAtencion: null,
-                IdFuenteFinanciamiento: null,
-                IdMedicoIngreso: null,
-                IdServicioIngreso: null,
-                IdTipoServicio: null,
-                fuente_financiamiento: {
-                    Descripcion: null,
-                    IdFuenteFinanciamiento: null
-                }
+                Medico: null,
+                NroRecetas: null,
+                Servicio: null
             };
         },
 
