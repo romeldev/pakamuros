@@ -324,7 +324,7 @@ class FarmaciaReporteController extends Controller
         }
 
         // Agregar hoja de perfil
-        if(isset($idPerfil))
+        if(!empty($idPerfil))
         {
             $listadoPerfil = $this->reporte_consumo_paciente_perfil($idPaciente, $idAtencion, $fechaInicio, $fechaFin, $idPerfil);
             $pdf->addView('pdf.farmacia.consumo_paciente_perfil', compact( 'datosCabeceraReporte','listadoPerfil'), [], true);
