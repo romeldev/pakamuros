@@ -3,12 +3,8 @@
     <v-dialog v-model="showModal" persistent max-width="70vw">
       <v-card>
         <v-card-title>
-          Atenciones <v-spacer /><span
-            class="red--text"
-            style="font-size: 0.7rem"
-            >*Dar preferencia a la atención con fecha de ingreso más
-            reciente</span
-          ></v-card-title
+          Listado de atenciones <v-spacer />
+        </v-card-title
         >
         <v-card-text class="pb-0">
           <v-data-table
@@ -70,18 +66,18 @@ export default {
   mounted() {
     this.headers = [
       {
-        text: "Id",
+        text: "N. CUENTA",
         align: "start",
         sortable: false,
         value: "IdCuentaAtencion",
       },
-      { text: "Edad", value: "Edad" },
-      { text: "*Fecha Ingreso", value: "FechaIngreso" },
-      { text: "Hora Ingreso", value: "HoraIngreso" },
-      { text: "Fecha Egreso", value: "FechaEgreso" },
-      { text: "Especialidad", value: "IdTipoServicio" },
-      { text: "Servicio", value: "IdServicioIngreso" },
-      { text: "Medico", value: "medico" },
+      { text: "EDAD", value: "Edad" },
+      { text: "FECHA INGRESO", value: "FechaIngreso" },
+      { text: "HORA INGRESO", value: "HoraIngreso" },
+      { text: "FECHA EGRESO", value: "FechaEgreso" },
+      { text: "ESPECIALIDAD", value: "IdTipoServicio" },
+      { text: "SERVICIO", value: "IdServicioIngreso" },
+      { text: "MÉDICO", value: "medico" },
       { text: "", value: "actions", sortable: false },
     ];
   },
@@ -92,7 +88,7 @@ export default {
     search() {
       this.loading = true;
       axios
-        .post(`/api/atenciones/buscar-por-id-paciente`, {
+        .post(`/api/farmacia/atencion/buscar`, {
           parametro: this.searchParam,
         })
         .then(({ data }) => {

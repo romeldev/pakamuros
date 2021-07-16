@@ -34,6 +34,19 @@ export const notification = {
                 confirmButtonText: "Ok",
             });
         },
+        TOASTR_MESSAGE({ }, {message, icon ="info"}) {
+            Toastr.options = {
+                "positionClass": "toast-top-right",
+            };
+
+            switch (icon)
+            {
+                case "error": Toastr.error(message); break;
+                case "success": Toastr.success(message); break;
+                case "warning": Toastr.warning(message); break;
+                case "info": Toastr.info(message); break;
+            }
+        }
     },
     mutations: {
         SET_NOTIFICATIONS(state, value) {
