@@ -19,7 +19,7 @@ class CreateInvAlmacenesTable extends Migration
             $table->boolean('estado')->default(true);
             $table->unsignedBigInteger('id_centro_costo');
             $table->unsignedBigInteger('id_empleado');
-            $table->dateTime('fecha_reg',0)->useCurrent();
+            $table->dateTime('fecha_reg', 0)->useCurrent();
             $table->dateTime('fecha_act')->nullable();
 
             $table->foreign('id_centro_costo')->references('id')->on('inv_centros_costo');
@@ -51,11 +51,19 @@ class CreateInvAlmacenesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('inv_almacenes');
         $id = 2006;
+
+        $item = DB::connection('sqlsrv_sigh')->table('ListBarItems')
+            ->where('Clave', '=', 'INVGENALM')->first();
+
+        DB::connection('sqlsrv_sigh')->table('RolesItems')
+            ->where('IdListItem', '=', $item->IdListItem)->delete();
+
         DB::connection('sqlsrv_sigh')->table('ListBarItems')
             ->where('IdListGrupo', '=', $id)->delete();
         DB::connection('sqlsrv_sigh')->table('ListBarGrupos')
             ->where('IdListGrupo', '=', $id)->delete();
+
+        Schema::dropIfExists('inv_almacenes');
     }
 }

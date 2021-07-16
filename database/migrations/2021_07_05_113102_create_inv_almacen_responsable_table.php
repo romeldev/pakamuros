@@ -38,9 +38,14 @@ class CreateInvAlmacenResponsableTable extends Migration
      */
     public function down()
     {
-        $id = 2006;
+        $item = DB::connection('sqlsrv_sigh')->table('ListBarItems')
+            ->where('Clave', '=', 'INVGENALMRES')->first();
+
+        DB::connection('sqlsrv_sigh')->table('RolesItems')
+            ->where('IdListItem', '=', $item->IdListItem)->delete();
+
         DB::connection('sqlsrv_sigh')->table('ListBarItems')
-        ->where('Clave', '=', 'INVGENALMRES')->delete();
+            ->where('Clave', '=', 'INVGENALMRES')->delete();
         Schema::dropIfExists('inv_almacen_responsable');
     }
 }
