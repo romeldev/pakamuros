@@ -9,6 +9,7 @@ use App\Exports\SaldoAlmacenDetalleExport;
 use App\Exports\SaldoAlmacenGeneralExport;
 use App\Http\Controllers\Controller;
 use App\Models\Facturacion\Paciente;
+use App\Models\Farmacia\FactCatalogoPaquete;
 use App\Models\Farmacia\IciDiario;
 use App\Models\Farmacia\IciMensual;
 use Carbon\Carbon;
@@ -157,7 +158,15 @@ class FarmaciaReporteController extends Controller
         return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_FARMACIA_MESES_POR_CUENTA ?", [$idCuenta]);
     }
 
-    private function reporte_consumo_paciente_data($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin)
+    private function reporte_consumo_paciente_perfil($idPaciente, $idAtencion, $fechaInicio, $fechaFin, $idPerfil)
+    {
+
+        // Realizar consulta de datos
+        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE_PERFIL ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $fechaFin, $idAtencion, $idPerfil]);
+        return $respuestas;
+    }
+
+    private function reporte_consumo_paciente_data($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $tipo = "fechas")
     {
         // Construir cabecera
         $cabecera = array();
@@ -168,7 +177,7 @@ class FarmaciaReporteController extends Controller
         $cabecera[] = ["text" => "DIAG", "value" => "diagnostico"];
 
         // Realizar consulta de datos
-        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE ?, ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $idAtencion]);
+        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE ?, ?, ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $idAtencion, $tipo]);
 
         // Agregar nuevas columnas a cabecera
         if (count($respuestas) > 0) {
@@ -185,7 +194,7 @@ class FarmaciaReporteController extends Controller
             // Formatear fechas para columnas
             foreach ($tempCabecera as $itemCabecera) {
                 if (!in_array($itemCabecera, ["cantidad_total", "precio_total"])) {
-                    $fechaCorta = date("d", strtotime($itemCabecera));
+                    $fechaCorta = ($tipo === "web")?date("d-m-Y", strtotime($itemCabecera)):date("d", strtotime($itemCabecera));
                     foreach ($respuestas as $respuesta) {
                         $respuesta->$fechaCorta = $respuesta->$itemCabecera;
                         unset($respuesta->$itemCabecera);
@@ -213,6 +222,12 @@ class FarmaciaReporteController extends Controller
 
         switch ($solicitud)
         {
+            case 'combo-perfil':
+            {
+                $perfiles = FactCatalogoPaquete::getPerfilesReporteConsumo();
+                return $perfiles;
+            }
+            break;
             case 'listado-consumo':
                 {
                     // Parametros de consulta
@@ -220,14 +235,18 @@ class FarmaciaReporteController extends Controller
                     $idAtencion = $request->IdAtencion;
                     $fechaInicio = $request->FechaInicio;
                     $fechaFin = $request->FechaFin;
-                    $horaInicio = null;
-                    $horaFin = null;
-                    return $this->reporte_consumo_paciente_data($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin);
+                    return $this->reporte_consumo_paciente_data($idPaciente, $idAtencion, $fechaInicio, null, $fechaFin, null, 'web');
                 }
                 break;
             case 'listado-perfil':
                 {
-
+                    // Parametros de consulta
+                    $idPaciente = $request->IdPaciente;
+                    $idAtencion = $request->IdAtencion;
+                    $fechaInicio = $request->FechaInicio;
+                    $fechaFin = $request->FechaFin;
+                    $idPerfil = $request->IdPerfil;
+                    return $this->reporte_consumo_paciente_perfil($idPaciente, $idAtencion, $fechaInicio,  $fechaFin, $idPerfil);
                 }
                 break;
         }
@@ -270,6 +289,7 @@ class FarmaciaReporteController extends Controller
         $fechaFin = $request->FechaFin;
         $horaInicio = null;
         $horaFin = null;
+        $idPerfil = $request->IdPerfil;
 
 
         // Parametros de cabecera de pagina
@@ -301,6 +321,13 @@ class FarmaciaReporteController extends Controller
             {
                 $pdf->addView('pdf.farmacia.consumo_paciente', compact('datosCabeceraReporte', 'datosEncabezadoConsumo', 'listadoConsumo', 'mesDescripcion'), [], true);
             }
+        }
+
+        // Agregar hoja de perfil
+        if(isset($idPerfil))
+        {
+            $listadoPerfil = $this->reporte_consumo_paciente_perfil($idPaciente, $idAtencion, $fechaInicio, $fechaFin, $idPerfil);
+            $pdf->addView('pdf.farmacia.consumo_paciente_perfil', compact( 'datosCabeceraReporte','listadoPerfil'), [], true);
         }
 
         $pdf->stream();

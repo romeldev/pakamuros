@@ -153,7 +153,14 @@
                         <label for="label_filtro_ginecologia"> &nbsp; Buscar perfil</label>
                     </legend>
 
-                    <v-select :disabled="!filtro_ginecologia"></v-select>
+                    <v-select
+                        v-model="comboPerfilSelected"
+                        :items="comboPerfil"
+                        label="Seleccionar perfil"
+                        item-value="idFactPaquete"
+                        item-text="Descripcion"
+                        :disabled="!filtro_ginecologia"
+                    ></v-select>
                 </fieldset>
             </v-col>
 
@@ -173,20 +180,53 @@
                 </v-btn>
             </v-col>
         </v-row>
-
         <v-row>
             <v-col cols="12" class="pb-0">
                 <v-card>
                     <v-card-title>
-                        <h6>Resultados de búsqueda</h6>
+                        <v-text-field
+                            v-model="consumoBuscar"
+                            append-icon="mdi-magnify"
+                            label="Buscar en resultados de búsqueda por: Consumo"
+                            single-line
+                            hide-details
+                        ></v-text-field>
                     </v-card-title>
 
                     <v-data-table
                         dense
+                        :search="consumoBuscar"
                         :sort-by.sync="consumoSortBy"
                         :sort-desc.sync="consumoSortDesc"
                         :headers="cabeceraConsumo"
                         :items="listadoConsumo"
+                        :items-per-page="5"
+                    ></v-data-table>
+                </v-card>
+            </v-col>
+        </v-row>
+
+<!--        Reporte de consumo por perfil -->
+        <v-row v-if="filtro_ginecologia">
+            <v-col cols="12" class="pb-0">
+                <v-card>
+                    <v-card-title>
+                        <v-text-field
+                            v-model="perfilBuscar"
+                            append-icon="mdi-magnify"
+                            label="Buscar en resultados de búsqueda por: Perfil"
+                            single-line
+                            hide-details
+                        ></v-text-field>
+                    </v-card-title>
+
+                    <v-data-table
+                        dense
+                        :search="perfilBuscar"
+                        :sort-by.sync="perfilSortBy"
+                        :sort-desc.sync="perfilSortDesc"
+                        :headers="cabeceraPerfil"
+                        :items="listadoPerfil"
                         :items-per-page="5"
                     ></v-data-table>
                 </v-card>
@@ -224,6 +264,9 @@ export default {
         filtro_ginecologia: false,
         solicitud_modal_atencion: false,
 
+        // Perfil
+        comboPerfilSelected: null,
+        comboPerfil: [],
 
         // Paciente
         paciente: {},
@@ -235,11 +278,19 @@ export default {
         },
         dialogAtencion: false,
 
-        // Tabla resultados
+        // Tabla resultados (consumo)
         consumoSortBy: "cod_diagnostico",
         consumoSortDesc: true,
         listadoConsumo: [],
         cabeceraConsumo: [],
+        consumoBuscar: '',
+
+        // Tabla resultados (perfil)
+        perfilSortBy: "descrip_paquete",
+        perfilSortDesc: true,
+        listadoPerfil: [],
+        cabeceraPerfil: [],
+        perfilBuscar: '',
 
         // Otros
         loading: false,
@@ -273,6 +324,15 @@ export default {
                 this.solicitud_modal_atencion = false;
                 this.seleccionarCuenta();
             }
+        },
+
+        filtro_ginecologia: function(val)
+        {
+            if(!val)
+            {
+                this.comboPerfilSelected = null;
+                this.listadoPerfil = []
+            }
         }
     },
     computed:
@@ -304,8 +364,10 @@ export default {
     methods: {
         inicializar() {
             this.setCabeceraConsumo();
+            this.setCabeceraPerfil();
             this.setPaciente();
             this.setAtencion();
+            this.setComboPerfil();
         },
 
         setCabeceraConsumo()
@@ -316,6 +378,18 @@ export default {
                 {text: "P.U.", value: "precio"},
                 {text: "CIE10", value: "cod_diagnostico"},
                 {text: "DIAG", value: "diagnostico"},
+            ]
+        },
+
+        setCabeceraPerfil()
+        {
+            this.cabeceraPerfil = [
+                {text: "PAQUETE", value: "descrip_paquete"},
+                {text: "CÓDIGO", value: "codigo"},
+                {text: "PRODUCTO", value: "denominacion"},
+                {text: "CANT. PAQUETE", value: "cant_paquete"},
+                {text: "CANT. CONSUMO", value: "cant_consumo"},
+                {text: "DIFERENCIA", value: "cant_diferencia"},
             ]
         },
 
@@ -359,6 +433,50 @@ export default {
             };
         },
 
+        setComboPerfil()
+        {
+            axios.post("/api/farmacia/consumo_paciente/componentes", {
+                solicitud: 'combo-perfil',
+            }).then(({data}) => {
+                this.comboPerfil = data;
+            })
+        },
+
+        getListadoConsumo()
+        {
+            axios.post("/api/farmacia/consumo_paciente/componentes", {
+                solicitud: 'listado-consumo',
+                IdPaciente: this.paciente.IdPaciente,
+                IdAtencion: this.atencion.IdAtencion,
+                FechaInicio: this.fechaInicio,
+                FechaFin: this.fechaFin,
+            }).then(({data}) => {
+                this.cabeceraConsumo = data.cabecera;
+                this.listadoConsumo = data.listado;
+
+                if (data.listado.length === 0)
+                {
+                    this.$store.dispatch("TOASTR_MESSAGE", {message:"No se han encontrado resultados de consumo", icon:"error"});
+                }
+            });
+        },
+
+        getListadoPerfil()
+        {
+
+            if(this.comboPerfilSelected == undefined) { return; }
+            axios.post("/api/farmacia/consumo_paciente/componentes", {
+                solicitud: 'listado-perfil',
+                IdPaciente: this.paciente.IdPaciente,
+                IdAtencion: this.atencion.IdAtencion,
+                FechaInicio: this.fechaInicio,
+                FechaFin: this.fechaFin,
+                IdPerfil: this.comboPerfilSelected
+            }).then(({data}) => {
+                this.listadoPerfil = data;
+            });
+        },
+
         verReporte() {
 
             // Validacion de campos antes de ejecutar metodo
@@ -379,22 +497,12 @@ export default {
                 return;
             }
 
-            axios.post("/api/farmacia/consumo_paciente/componentes", {
-                solicitud: 'listado-consumo',
-                IdPaciente: this.paciente.IdPaciente,
-                IdAtencion: this.atencion.IdAtencion,
-                FechaInicio: this.fechaInicio,
-                FechaFin: this.fechaFin,
-            }).then(({data}) => {
-                this.cabeceraConsumo = data.cabecera;
-                this.listadoConsumo = data.listado;
 
-                if (data.listado.length === 0)
-                {
-                    this.$store.dispatch("TOASTR_MESSAGE", {message:"No se han encontrado resultados", icon:"error"});
-                }
+            this.consumoBuscar = '';
+            this.perfilBuscar = '';
 
-            });
+            this.getListadoConsumo();
+            this.getListadoPerfil();
         },
 
         seleccionarCuenta() {
@@ -433,7 +541,8 @@ export default {
             query = query + `IdPaciente=${this.paciente.IdPaciente}&`;
             query = query + `IdAtencion=${tempIdAtencion}&`;
             query = query + `FechaInicio=${this.fechaInicio}&`;
-            query = query + `FechaFin=${this.fechaFin}`;
+            query = query + `FechaFin=${this.fechaFin}&`;
+            query = query + `IdPerfil=${this.comboPerfilSelected}`;
             window.open(
                 `/farmacia/reporte/consumo_paciente/${query}`,
                 "_blank"

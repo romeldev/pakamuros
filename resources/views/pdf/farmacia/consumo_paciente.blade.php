@@ -72,9 +72,9 @@
                         {{ $row->{$encabezado["value"]} }}
                     </td>
                 @endif
+            @endforeach
                 {{-- Calculo de sumarizacion --}}
                 @php($sumPrecioTotal += $row->precio_total)
-            @endforeach
         </tr>
     @endforeach
     <tr style="background: lightgrey; border: 1px solid #000000">
