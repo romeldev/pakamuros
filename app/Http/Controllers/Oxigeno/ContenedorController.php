@@ -76,6 +76,11 @@ class ContenedorController extends Controller
         }
         return $contenedores;
     }
+    public function selectFromHospitalJaen(Request $request)
+    {
+
+        return $contenedores;
+    }
 
     public function search(Request $request)
     {

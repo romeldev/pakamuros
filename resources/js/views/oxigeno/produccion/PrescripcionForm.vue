@@ -40,9 +40,9 @@
             ></v-text-field>
           </v-col>
           <v-col cols="auto" class="py-1">
-              <v-autocomplete
-              solo
-              class="form-control"
+            <v-autocomplete
+              outlined
+              dense
               style="width: 10rem !important"
               label="Oxigeno L/min"
               v-model="editedItem.cantidad"
@@ -105,6 +105,43 @@
             </v-text-field>
           </v-col>
         </v-row>
+        <v-divider></v-divider>
+        <fieldset class="mb-1">
+          <legend style="font-size: 11px !important">FUENTE DE OXIGENO</legend>
+          <v-row>
+            <v-col cols="auto">
+              <v-select
+                outlined
+                dense
+                style="width: 15rem !important"
+                label="Tipo Fuente"
+                v-model="editedItem.tipo_flujo_contenedor"
+                :items="entriesTiposFlujoContenedor"
+                :error-messages="errors.tipo_flujo_contenedor"
+                item-value="value"
+                item-text="value"
+              >
+              </v-select>
+            </v-col>
+            <v-col cols="auto">
+              <div class="form-group">
+                <div class="input-group">
+                  <span
+                    class="input-group-text"
+                    style="width: 150px !important"
+                    id="input-date"
+                    >Fecha fin:
+                  </span>
+                  <v-text-field
+                    class="form-control my-0 py-0"
+                    name="txtFecha"
+                    type="date"
+                  ></v-text-field>
+                </div>
+              </div>
+            </v-col>
+          </v-row>
+        </fieldset>
         <modal-atenciones-red
           :showModal.sync="dialogoBusquedaPac"
           :return.sync="atencion"
@@ -140,6 +177,7 @@ export default {
       fecha_apertura: "",
       hora_apertura: "",
       receta: null,
+      tipo_flujo_contenedor: "CONSTANTE",
     },
     atencion: {
       ApellidosNombres: null,
@@ -151,6 +189,10 @@ export default {
     },
     entriesPrescriptores: [],
     entriesFlujoConsumo: [],
+    entriesTiposFlujoContenedor: [
+      { value: "CONSTANTE" },
+      { value: "CONSUMIBLE" },
+    ],
     errors: [],
   }),
   computed: {
@@ -341,5 +383,31 @@ export default {
 #btn-x-small {
   width: 1.5rem;
   height: 1.5rem;
+}
+fieldset {
+  display: block;
+  margin-inline-start: 2px !important;
+  margin-inline-end: 2px !important;
+  padding-block-start: 0.35em !important;
+  padding-inline-start: 0.75em !important;
+  padding-inline-end: 0.75em !important;
+  padding-block-end: 0.625em !important;
+  min-inline-size: min-content !important;
+  border-width: 1px !important;
+  border-style: groove !important;
+  border-color: threedface !important;
+  border-image: initial !important;
+  width: 100%;
+  height: 100%;
+}
+legend {
+  font-size: 14px;
+  display: block !important;
+  padding-inline-start: 2px !important;
+  padding-inline-end: 2px !important;
+  border-width: initial !important;
+  border-style: none !important;
+  border-color: initial !important;
+  border-image: initial !important;
 }
 </style>

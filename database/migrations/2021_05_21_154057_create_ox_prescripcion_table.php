@@ -30,15 +30,18 @@ class CreateOxPrescripcionTable extends Migration
             $table->date('fecha_cierre')->nullable();
             $table->time('hora_cierre')->nullable();
             $table->string('receta')->nullable();
+            $table->enum('tipo_flujo_contenedor', ['CONSTANTE', 'CONSUMIBLE'])->default('CONSTANTE');
 
             $table->foreign('id_estado')->references('id')->on('ox_prescripcion_estados');
         });
         DB::connection('sqlsrv_sigh')->table('ListBarItems')->insert(
-            ['Texto'       => 'Prescripciones',
-             'Clave'       => 'OXPRESC',
-             'IdListGrupo' => 2004,
-             'Indice' => 7,
-             'KeyIcon' => 'HistoriaClinica']
+            [
+                'Texto'       => 'Prescripciones',
+                'Clave'       => 'OXPRESC',
+                'IdListGrupo' => 2004,
+                'Indice' => 7,
+                'KeyIcon' => 'HistoriaClinica'
+            ]
         );
     }
 
