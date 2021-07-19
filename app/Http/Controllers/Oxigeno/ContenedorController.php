@@ -75,7 +75,7 @@ class ContenedorController extends Controller
     public function selectFromHospitalJaen(Request $request)
     {
 
-        $contenedores = Contenedor::select('ox_contenedor.id', 'id_tipo_contenedor', 'disponibilidad', 'serie', 'n_iden_propietario', 'tc.descripcion as tipo')
+        $contenedores = Contenedor::select('ox_contenedor.id', 'id_tipo_contenedor', 'disponibilidad', 'capacidad', 'serie', 'n_iden_propietario', 'tc.descripcion as tipo')
             ->join('ox_tipo_contenedor as tc', 'id_tipo_contenedor', 'tc.id')
             ->where([['ox_contenedor.estado', '=', 1], ['n_iden_propietario', '=', '20230089630']])
             ->get();

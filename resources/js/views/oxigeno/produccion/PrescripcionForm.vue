@@ -109,10 +109,11 @@
         <fieldset class="mb-1">
           <legend style="font-size: 11px !important">FUENTE DE OXIGENO</legend>
           <v-row>
-            <v-col cols="auto">
+            <v-col cols="auto" class="py-1 px-1">
               <v-select
                 outlined
                 dense
+                hide-details
                 style="width: 15rem !important"
                 label="Tipo Fuente"
                 v-model="editedItem.tipo_flujo_contenedor"
@@ -123,35 +124,39 @@
               >
               </v-select>
             </v-col>
-            <v-col cols="auto">
+            <v-col cols="auto" class="py-1 px-1">
               <v-autocomplete
                 outlined
                 dense
+                hide-details
                 style="width: 15rem !important"
                 label="Contenedor"
                 v-model="contenedorSelected"
-                :items="contenedoresItems"
+                :items="contenedoresItemsFilter"
                 append-outer-icon="mdi-plus-circle-outline"
-                @click:append-outer="1"
-                item-value="id"
-                item-text="text"
+                @click:append-outer="addContenedores()"
+                return-object
               >
               </v-autocomplete>
             </v-col>
           </v-row>
           <v-row>
-            <v-col cols="12">
+            <v-col cols="12" class="py-1 px-1">
               <v-data-table
                 :headers="headers"
                 no-data-text="No hay contenedores seleccionados"
                 full-width
                 dense
-                :items="listContenedorSelected"
+                :items="editedItem.contenedores"
                 :footer-props="{
                   'items-per-page-options': [5],
                 }"
                 :items-per-page="5"
-              >
+                ><template v-slot:item.actions="{ item }">
+                  <v-btn icon @click="removeContenedor(item)"
+                    ><v-icon color="error">mdi-minus-circle-outline</v-icon>
+                  </v-btn>
+                </template>
               </v-data-table>
             </v-col>
           </v-row>
@@ -192,6 +197,7 @@ export default {
       hora_apertura: "",
       receta: null,
       tipo_flujo_contenedor: "CONSTANTE",
+      contenedores: [],
     },
     atencion: {
       ApellidosNombres: null,
@@ -205,17 +211,22 @@ export default {
     entriesFlujoConsumo: [],
     entriesContenedores: [],
     contenedorSelected: null,
-    listContenedorSelected: [],
     entriesTiposFlujoContenedor: [
       { value: "CONSTANTE" },
       { value: "CONSUMIBLE" },
     ],
     errors: [],
     headers: [
-      { text: "Serie", value: "serie", sortable: false },
-      { text: "Tipo", value: "tipo", sortable: false },
-      { text: "Capacidad", value: "capacidad", sortable: false },
-      { text: "Disponibilidad", value: "disponibilidad", sortable: false },
+      { text: "Serie", value: "serie", sortable: false, width: "22%" },
+      { text: "Tipo", value: "tipo", sortable: false, width: "26%" },
+      { text: "Capacidad", value: "capacidad", sortable: false, width: "20%" },
+      {
+        text: "Disponibilidad",
+        value: "disponibilidad",
+        sortable: false,
+        width: "20%",
+      },
+      { text: "", value: "actions", sortable: false, width: "12%" },
     ],
   }),
   computed: {
@@ -249,10 +260,14 @@ export default {
         if (val === false) {
           this.editedItem = {
             id_paciente: null,
+            id_empleado_prescribe: null,
             id_atencion: null,
             cantidad: null,
             fecha_apertura: "",
             hora_apertura: "",
+            receta: null,
+            tipo_flujo_contenedor: "CONSTANTE",
+            contenedores: [],
           };
           this.atencion = {
             ApellidosNombres: null,
@@ -266,10 +281,26 @@ export default {
     },
     contenedoresItems() {
       return this.entriesContenedores.map((entry) => {
-        if (this.editedItem.tipo_flujo_contenedor === "") {
-        }
         const text = `${entry.serie}-${entry.tipo}`;
         return Object.assign({}, entry, { text });
+      });
+    },
+    contenedoresItemsFilter() {
+      return this.contenedoresItems.filter((entry) => {
+        const { id_tipo_contenedor } = entry;
+        if (
+          this.editedItem.tipo_flujo_contenedor === "CONSUMIBLE" &&
+          id_tipo_contenedor == 1
+        ) {
+          return true;
+        }
+        if (
+          this.editedItem.tipo_flujo_contenedor !== "CONSUMIBLE" &&
+          id_tipo_contenedor != 1
+        ) {
+          return true;
+        }
+        return false;
       });
     },
   },
@@ -281,8 +312,22 @@ export default {
     },
     "atencion.IdPaciente": {
       handler: function (val, oldVal) {
-        console.log();
         this.editedItem.id_paciente = val;
+      },
+    },
+    "editedItem.tipo_flujo_contenedor": {
+      handler: function (val, oldVal) {
+        if (val === "CONSUMIBLE") {
+          var itemsFilter = this.editedItem.contenedores.filter(
+            (item) => (item.id_tipo_contenedor == 1)
+          );
+          this.editedItem.contenedores = itemsFilter;
+        } else {
+          var itemsFilter = this.editedItem.contenedores.filter(
+            (item) => (item.id_tipo_contenedor != 1)
+          );
+          this.editedItem.contenedores = itemsFilter;
+        }
       },
     },
   },
@@ -401,6 +446,31 @@ export default {
         .finally(() => {
           this.loading = false;
         });
+    },
+    addContenedores() {
+      if (this.contenedorSelected != null) {
+        let foundIndex = null;
+        foundIndex = this.editedItem.contenedores.findIndex(
+          (x) => x.id === this.contenedorSelected.id
+        );
+        if (foundIndex === -1) {
+          this.editedItem.contenedores.push(this.contenedorSelected);
+          this.contenedorSelected = null;
+        } else {
+          window.alert("Contendor ya registrado");
+        }
+      } else {
+        window.alert("Seleccione primero un contenedor");
+      }
+    },
+    removeContenedor(item) {
+      let foundIndex = null;
+      foundIndex = this.editedItem.contenedores.findIndex(
+        (x) => x.id === item.id
+      );
+      if (foundIndex != -1) {
+        this.editedItem.contenedores.splice(foundIndex, 1);
+      }
     },
   },
 };
