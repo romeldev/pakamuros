@@ -124,22 +124,28 @@
               </v-select>
             </v-col>
             <v-col cols="auto">
-              <div class="form-group">
-                <div class="input-group">
-                  <span
-                    class="input-group-text"
-                    style="width: 150px !important"
-                    id="input-date"
-                    >Fecha fin:
-                  </span>
-                  <v-text-field
-                    class="form-control my-0 py-0"
-                    name="txtFecha"
-                    type="date"
-                  ></v-text-field>
-                </div>
-              </div>
+              <v-autocomplete
+                outlined
+                dense
+                style="width: 15rem !important"
+                label="Contenedor"
+                v-model="contenedorSelected"
+                :items="contenedoresItems"
+                append-outer-icon="mdi-plus-circle-outline"
+                @click:append-outer="1"
+                item-value="id"
+                item-text="text"
+              >
+              </v-autocomplete>
             </v-col>
+          </v-row>
+          <v-row>
+            <v-data-table
+              :headers="headers"
+              dense
+              :items="listContenedorSelected"
+            >
+            </v-data-table>
           </v-row>
         </fieldset>
         <modal-atenciones-red
@@ -189,11 +195,19 @@ export default {
     },
     entriesPrescriptores: [],
     entriesFlujoConsumo: [],
+    entriesContenedores: [],
+    contenedorSelected: null,
+    listContenedorSelected: [],
     entriesTiposFlujoContenedor: [
       { value: "CONSTANTE" },
       { value: "CONSUMIBLE" },
     ],
     errors: [],
+    headers: [
+        { text: "Serie", value: "serie", sortable: false },
+        { text: "Tipo", value: "tipo", sortable: false },
+        { text: "Disponibilidad", value: "disponibilidad", sortable: false },
+    ],
   }),
   computed: {
     formTitle() {
@@ -241,6 +255,14 @@ export default {
         this.$emit("update:dialog", val);
       },
     },
+    contenedoresItems() {
+      return this.entriesContenedores.map((entry) => {
+        if (this.editedItem.tipo_flujo_contenedor === "") {
+        }
+        const text = `${entry.serie}-${entry.tipo}`;
+        return Object.assign({}, entry, { text });
+      });
+    },
   },
   watch: {
     "atencion.IdAtencion": {
@@ -258,12 +280,26 @@ export default {
   mounted() {
     this.getPrescriptores();
     this.getFlujoConsumo();
+    this.getContenedores();
   },
   methods: {
     initState() {
       let date = Moment(new Date()).format("YYYY-MM-DD HH:mm");
       this.editedItem.fecha_apertura = date.substr(0, 10);
       this.editedItem.hora_apertura = date.substr(11, 17);
+    },
+    getContenedores() {
+      axios
+        .post("/api/oxigeno/contenedor/select-from-hospital")
+        .then(({ data }) => {
+          this.entriesContenedores = data;
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+        });
     },
     getPrescriptores() {
       axios

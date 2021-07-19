@@ -23,8 +23,7 @@ class ContenedorController extends Controller
         $consulta = $request->consulta;
         $contenedores = [];
         switch ($consulta) {
-            case 'S':
-                {
+            case 'S': {
                     $tipoContenedorPlanta = TipoContenedor::where('produccion', 1)->where('estado', 1)->pluck('id');
                     $contenedores = Contenedor::with(['tipo_propietario'])
                         ->where('es_origen', 1)
@@ -33,52 +32,53 @@ class ContenedorController extends Controller
                         ->whereNotIn('id_tipo_contenedor', $tipoContenedorPlanta)->get();
                 }
                 break;
-            case 'I':
-                {
+            case 'I': {
                     $tipoContenedorPlanta = TipoContenedor::where('produccion', 1)->where('estado', 1)->pluck('id');
                     $contenedores = Contenedor::with(['tipo_propietario'])
                         ->where('estado', 1)
-                        ->where('es_origen',1)
+                        ->where('es_origen', 1)
                         ->where('id_tipo_contenedor', '!=', 5)
                         ->whereRaw('disponibilidad < capacidad')
                         ->whereNotIn('id_tipo_contenedor', $tipoContenedorPlanta)->get();
                 }
                 break;
-            case 'IP':
-                {
+            case 'IP': {
                     $tipoContenedorPlanta = TipoContenedor::where('produccion', 1)->where('estado', 1)->pluck('id');
                     $contenedores = Contenedor::with(['tipo_propietario'])->where('estado', 1)->whereIn('id_tipo_contenedor', $tipoContenedorPlanta)->get();
                 }
                 break;
-            case 'IPR':
-                {
-                    $contenedores = Contenedor::with(['tipo_propietario'])->whereRaw('disponibilidad < capacidad')->where('estado', 1)->whereIn('id_tipo_contenedor', [1,5])->get();
+            case 'IPR': {
+                    $contenedores = Contenedor::with(['tipo_propietario'])->whereRaw('disponibilidad < capacidad')->where('estado', 1)->whereIn('id_tipo_contenedor', [1, 5])->get();
                 }
                 break;
-            case 'TRASIEGO-ABASTECIDO':
-                {
+            case 'TRASIEGO-ABASTECIDO': {
                     $contenedores = Contenedor::with(['tipo_propietario'])
                         ->whereRaw('disponibilidad < capacidad')
                         ->where('es_origen', 1)
                         ->where('estado', 1)
                         ->whereIn('id_tipo_contenedor', [1])->get();
-                } break;
-            case 'TRASIEGO-ABASTECEDOR':
-            {
-                $exceptoId = $request->id;
-                $contenedores = Contenedor::with(['tipo_propietario'])
-                    ->whereRaw('disponibilidad > 0')
-                    ->where('es_origen', 1)
-                    ->where('estado', 1)
-                    ->where('id','!=', $exceptoId)
-                    ->whereIn('id_tipo_contenedor', [1])->get();
-            } break;
+                }
+                break;
+            case 'TRASIEGO-ABASTECEDOR': {
+                    $exceptoId = $request->id;
+                    $contenedores = Contenedor::with(['tipo_propietario'])
+                        ->whereRaw('disponibilidad > 0')
+                        ->where('es_origen', 1)
+                        ->where('estado', 1)
+                        ->where('id', '!=', $exceptoId)
+                        ->whereIn('id_tipo_contenedor', [1])->get();
+                }
+                break;
         }
         return $contenedores;
     }
     public function selectFromHospitalJaen(Request $request)
     {
 
+        $contenedores = Contenedor::select('ox_contenedor.id', 'id_tipo_contenedor', 'disponibilidad', 'serie', 'n_iden_propietario', 'tc.descripcion as tipo')
+            ->join('ox_tipo_contenedor as tc', 'id_tipo_contenedor', 'tc.id')
+            ->where([['ox_contenedor.estado', '=', 1], ['n_iden_propietario', '=', '20230089630']])
+            ->get();
         return $contenedores;
     }
 
@@ -91,8 +91,7 @@ class ContenedorController extends Controller
         $condicional = "";
 
         switch ($tipoBusqueda) {
-            case 'serie':
-                {
+            case 'serie': {
                     $condicional = "serie like '%$paramBusqueda%'";
                 };
                 break;
@@ -140,8 +139,7 @@ class ContenedorController extends Controller
                 return ['status' => 500, 'message' => "Seleccione un tipo de contenedor admitido."];
         }
 
-        try
-        {
+        try {
 
             DB::beginTransaction();
             $requestContenedor = $request->contenedor;
@@ -164,8 +162,7 @@ class ContenedorController extends Controller
     public function update(Request $request)
     {
         $request->merge($request->contenedor);
-        switch ((int)$request->id_tipo_contenedor)
-        {
+        switch ((int)$request->id_tipo_contenedor) {
             case 1:
             case 2:
             case 3:
@@ -178,8 +175,7 @@ class ContenedorController extends Controller
                 return ['status' => 500, 'message' => "Seleccione un tipo de contenedor admitido."];
         }
 
-        try
-        {
+        try {
             $request->request->remove('id_tipo_contenedor');
             $request->request->remove('disponibilidad');
             $request->request->remove('id_servicio_actual');
@@ -261,9 +257,7 @@ class ContenedorController extends Controller
 
             DB::commit();
             return ['status' => 200, 'message' => 'Ajuste satisfactorio'];
-        }
-        catch (\Exception $e)
-        {
+        } catch (\Exception $e) {
             DB::rollBack();
             return ['status' => 500, 'message' => $e->getMessage()];
         }

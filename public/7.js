@@ -167,6 +167,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -212,12 +218,28 @@ __webpack_require__.r(__webpack_exports__);
       },
       entriesPrescriptores: [],
       entriesFlujoConsumo: [],
+      entriesContenedores: [],
+      contenedorSelected: null,
+      listContenedorSelected: [],
       entriesTiposFlujoContenedor: [{
         value: "CONSTANTE"
       }, {
         value: "CONSUMIBLE"
       }],
-      errors: []
+      errors: [],
+      headers: [{
+        text: "Serie",
+        value: "serie",
+        sortable: false
+      }, {
+        text: "Tipo",
+        value: "tipo",
+        sortable: false
+      }, {
+        text: "Disponibilidad",
+        value: "disponibilidad",
+        sortable: false
+      }]
     };
   },
   computed: {
@@ -264,6 +286,18 @@ __webpack_require__.r(__webpack_exports__);
 
         this.$emit("update:dialog", val);
       }
+    },
+    contenedoresItems: function contenedoresItems() {
+      var _this = this;
+
+      return this.entriesContenedores.map(function (entry) {
+        if (_this.editedItem.tipo_flujo_contenedor === "") {}
+
+        var text = "".concat(entry.serie, "-").concat(entry.tipo);
+        return Object.assign({}, entry, {
+          text: text
+        });
+      });
     }
   },
   watch: {
@@ -282,6 +316,7 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     this.getPrescriptores();
     this.getFlujoConsumo();
+    this.getContenedores();
   },
   methods: {
     initState: function initState() {
@@ -289,12 +324,25 @@ __webpack_require__.r(__webpack_exports__);
       this.editedItem.fecha_apertura = date.substr(0, 10);
       this.editedItem.hora_apertura = date.substr(11, 17);
     },
-    getPrescriptores: function getPrescriptores() {
-      var _this = this;
+    getContenedores: function getContenedores() {
+      var _this2 = this;
 
-      axios.post("/api/oxigeno/prescriptores-select").then(function (_ref) {
+      axios.post("/api/oxigeno/contenedor/select-from-hospital").then(function (_ref) {
         var data = _ref.data;
-        _this.entriesPrescriptores = data.resultados;
+        _this2.entriesContenedores = data;
+      })["catch"](function (error) {
+        Toast.fire({
+          icon: "error",
+          title: error.response.data.message
+        });
+      });
+    },
+    getPrescriptores: function getPrescriptores() {
+      var _this3 = this;
+
+      axios.post("/api/oxigeno/prescriptores-select").then(function (_ref2) {
+        var data = _ref2.data;
+        _this3.entriesPrescriptores = data.resultados;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",
@@ -303,11 +351,11 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     getFlujoConsumo: function getFlujoConsumo() {
-      var _this2 = this;
+      var _this4 = this;
 
-      axios.post("/api/oxigeno/flujo-consumo-select").then(function (_ref2) {
-        var data = _ref2.data;
-        _this2.entriesFlujoConsumo = data.resultados;
+      axios.post("/api/oxigeno/flujo-consumo-select").then(function (_ref3) {
+        var data = _ref3.data;
+        _this4.entriesFlujoConsumo = data.resultados;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",
@@ -316,13 +364,13 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     save: function save() {
-      var _this3 = this;
+      var _this5 = this;
 
       var id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado_apertura = id;
       var url_action = this.actions === "UPDATE" ? "/api/oxigeno/prescripcion/update" : "/api/oxigeno/prescripcion/store";
-      axios.post(url_action, this.editedItem).then(function (_ref3) {
-        var data = _ref3.data;
+      axios.post(url_action, this.editedItem).then(function (_ref4) {
+        var data = _ref4.data;
 
         if (data.status == "200") {
           Toast.fire({
@@ -330,9 +378,9 @@ __webpack_require__.r(__webpack_exports__);
             title: data.message
           });
 
-          _this3.$emit("update:actions", "SUCCESS");
+          _this5.$emit("update:actions", "SUCCESS");
 
-          _this3.dialogState = false;
+          _this5.dialogState = false;
         } else {
           Toast.fire({
             icon: "error",
@@ -347,13 +395,13 @@ __webpack_require__.r(__webpack_exports__);
 
         if (error.response.status == 422) {
           //console.log(errors);
-          _this3.errors = error.response.data.errors;
+          _this5.errors = error.response.data.errors;
         } // console.log(error.config);
 
       });
     },
     buscarAtencion: function buscarAtencion() {
-      var _this4 = this;
+      var _this6 = this;
 
       this.loading = true;
       this.items = [];
@@ -362,11 +410,11 @@ __webpack_require__.r(__webpack_exports__);
         parametro: this.editedItem.id_atencion,
         page: 1,
         pagesize: 6
-      }).then(function (_ref4) {
-        var data = _ref4.data;
+      }).then(function (_ref5) {
+        var data = _ref5.data;
 
         if (data.resultado.data.length > 0) {
-          _this4.atencion = data.resultado.data[0];
+          _this6.atencion = data.resultado.data[0];
         }
       })["catch"](function (error) {
         if (error.response) {
@@ -376,7 +424,7 @@ __webpack_require__.r(__webpack_exports__);
           } // console.log(error.config);
 
       })["finally"](function () {
-        _this4.loading = false;
+        _this6.loading = false;
       });
     }
   }
@@ -748,31 +796,51 @@ var render = function() {
                         1
                       ),
                       _vm._v(" "),
-                      _c("v-col", { attrs: { cols: "auto" } }, [
-                        _c("div", { staticClass: "form-group" }, [
-                          _c(
-                            "div",
-                            { staticClass: "input-group" },
-                            [
-                              _c(
-                                "span",
-                                {
-                                  staticClass: "input-group-text",
-                                  staticStyle: { width: "150px !important" },
-                                  attrs: { id: "input-date" }
-                                },
-                                [_vm._v("Fecha fin:\n                ")]
-                              ),
-                              _vm._v(" "),
-                              _c("v-text-field", {
-                                staticClass: "form-control my-0 py-0",
-                                attrs: { name: "txtFecha", type: "date" }
-                              })
-                            ],
-                            1
-                          )
-                        ])
-                      ])
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "auto" } },
+                        [
+                          _c("v-autocomplete", {
+                            staticStyle: { width: "15rem !important" },
+                            attrs: {
+                              outlined: "",
+                              dense: "",
+                              label: "Contenedor",
+                              items: _vm.contenedoresItems,
+                              "append-outer-icon": "mdi-plus-circle-outline",
+                              "item-value": "id",
+                              "item-text": "text"
+                            },
+                            on: {
+                              "click:append-outer": function($event) {
+                                1
+                              }
+                            },
+                            model: {
+                              value: _vm.contenedorSelected,
+                              callback: function($$v) {
+                                _vm.contenedorSelected = $$v
+                              },
+                              expression: "contenedorSelected"
+                            }
+                          })
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-row",
+                    [
+                      _c("v-data-table", {
+                        attrs: {
+                          headers: _vm.headers,
+                          dense: "",
+                          items: _vm.listContenedorSelected
+                        }
+                      })
                     ],
                     1
                   )

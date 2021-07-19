@@ -4,6 +4,7 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('tipo_contenedor/select', 'TipoContenedorController@select');
     Route::post('tipo_propietario/select', 'TipoPropietarioController@select');
     Route::post('contenedor/search', 'ContenedorController@search');
+    Route::post('contenedor/select-from-hospital', 'ContenedorController@selectFromHospitalJaen');
     Route::post('contenedor/show', 'ContenedorController@show');
     Route::post('contenedor/store', 'ContenedorController@store');
     Route::post('contenedor/update', 'ContenedorController@update');
