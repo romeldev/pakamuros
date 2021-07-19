@@ -6152,15 +6152,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ["showModal", "searchParam", "return"],
   data: function data() {
     return {
       loading: false,
+      searchText: '',
       items: [],
       headers: []
     };
@@ -6174,35 +6171,33 @@ __webpack_require__.r(__webpack_exports__);
   },
   mounted: function mounted() {
     this.headers = [{
-      text: "N. CUENTA",
+      text: "Cuenta",
       align: "start",
-      sortable: false,
-      value: "IdCuentaAtencion"
+      value: "IdAtencion"
     }, {
-      text: "EDAD",
+      text: "Edad",
       value: "Edad"
     }, {
-      text: "FECHA INGRESO",
+      text: "F. Ingreso",
       value: "FechaIngreso"
     }, {
-      text: "HORA INGRESO",
-      value: "HoraIngreso"
-    }, {
-      text: "FECHA EGRESO",
+      text: "F. Egreso",
       value: "FechaEgreso"
     }, {
-      text: "ESPECIALIDAD",
-      value: "IdTipoServicio"
+      text: "Plan",
+      value: "FuenteFinanciamiento"
     }, {
-      text: "SERVICIO",
-      value: "IdServicioIngreso"
+      text: "Servicio",
+      value: "Servicio"
     }, {
-      text: "MÉDICO",
-      value: "medico"
+      text: "N° Recetas",
+      value: "NroRecetas"
+    }, {
+      text: "Médico",
+      value: "Medico"
     }, {
       text: "",
-      value: "actions",
-      sortable: false
+      value: "actions"
     }];
   },
   methods: {
@@ -6733,6 +6728,46 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -6747,6 +6782,9 @@ __webpack_require__.r(__webpack_exports__);
       tipo_busqueda: "buscar_fecha",
       filtro_ginecologia: false,
       solicitud_modal_atencion: false,
+      // Perfil
+      comboPerfilSelected: null,
+      comboPerfil: [],
       // Paciente
       paciente: {},
       dialogPaciente: false,
@@ -6755,19 +6793,21 @@ __webpack_require__.r(__webpack_exports__);
         fuente_financiamiento: {}
       },
       dialogAtencion: false,
-      // Tabla resultados
+      // Tabla resultados (consumo)
       consumoSortBy: "cod_diagnostico",
       consumoSortDesc: true,
       listadoConsumo: [],
       cabeceraConsumo: [],
+      consumoBuscar: '',
+      // Tabla resultados (perfil)
+      perfilSortBy: "descrip_paquete",
+      perfilSortDesc: true,
+      listadoPerfil: [],
+      cabeceraPerfil: [],
+      perfilBuscar: '',
       // Otros
       loading: false,
-      cajas: null,
-      reportes: null,
-      menu2: false,
-      date: null,
-      errors: null,
-      modal: false,
+      modalSeleccionarFecha: false,
       dates: [new Date().toISOString().substr(0, 10), new Date().toISOString().substr(0, 10)]
     };
   },
@@ -6782,9 +6822,15 @@ __webpack_require__.r(__webpack_exports__);
       this.atencion.fuente_financiamiento.Descripcion = null;
     },
     dialogPaciente: function dialogPaciente(val) {
-      if (this.solicitud_modal_atencion) {
+      if (val === false && this.solicitud_modal_atencion && this.paciente.IdPaciente != undefined) {
         this.solicitud_modal_atencion = false;
         this.seleccionarCuenta();
+      }
+    },
+    filtro_ginecologia: function filtro_ginecologia(val) {
+      if (!val) {
+        this.comboPerfilSelected = null;
+        this.listadoPerfil = [];
       }
     }
   },
@@ -6812,8 +6858,10 @@ __webpack_require__.r(__webpack_exports__);
   methods: {
     inicializar: function inicializar() {
       this.setCabeceraConsumo();
+      this.setCabeceraPerfil();
       this.setPaciente();
       this.setAtencion();
+      this.setComboPerfil();
     },
     setCabeceraConsumo: function setCabeceraConsumo() {
       this.cabeceraConsumo = [{
@@ -6833,6 +6881,27 @@ __webpack_require__.r(__webpack_exports__);
         value: "diagnostico"
       }];
     },
+    setCabeceraPerfil: function setCabeceraPerfil() {
+      this.cabeceraPerfil = [{
+        text: "PAQUETE",
+        value: "descrip_paquete"
+      }, {
+        text: "CÓDIGO",
+        value: "codigo"
+      }, {
+        text: "PRODUCTO",
+        value: "denominacion"
+      }, {
+        text: "CANT. PAQUETE",
+        value: "cant_paquete"
+      }, {
+        text: "CANT. CONSUMO",
+        value: "cant_consumo"
+      }, {
+        text: "DIFERENCIA",
+        value: "cant_diferencia"
+      }];
+    },
     tooglePaciente: function tooglePaciente() {
       this.dialogPaciente = true;
       this.setAtencion();
@@ -6842,18 +6911,11 @@ __webpack_require__.r(__webpack_exports__);
         Edad: null,
         FechaEgreso: null,
         FechaIngreso: null,
-        HoraEgreso: null,
-        HoraIngreso: null,
+        FuenteFinanciamiento: null,
         IdAtencion: null,
-        IdCuentaAtencion: null,
-        IdFuenteFinanciamiento: null,
-        IdMedicoIngreso: null,
-        IdServicioIngreso: null,
-        IdTipoServicio: null,
-        fuente_financiamiento: {
-          Descripcion: null,
-          IdFuenteFinanciamiento: null
-        }
+        Medico: null,
+        NroRecetas: null,
+        Servicio: null
       };
     },
     setPaciente: function setPaciente() {
@@ -6867,9 +6929,58 @@ __webpack_require__.r(__webpack_exports__);
         NroHistoriaClinica: null
       };
     },
-    verReporte: function verReporte() {
+    setComboPerfil: function setComboPerfil() {
       var _this = this;
 
+      axios.post("/api/farmacia/consumo_paciente/componentes", {
+        solicitud: 'combo-perfil'
+      }).then(function (_ref) {
+        var data = _ref.data;
+        _this.comboPerfil = data;
+      });
+    },
+    getListadoConsumo: function getListadoConsumo() {
+      var _this2 = this;
+
+      axios.post("/api/farmacia/consumo_paciente/componentes", {
+        solicitud: 'listado-consumo',
+        IdPaciente: this.paciente.IdPaciente,
+        IdAtencion: this.atencion.IdAtencion,
+        FechaInicio: this.fechaInicio,
+        FechaFin: this.fechaFin
+      }).then(function (_ref2) {
+        var data = _ref2.data;
+        _this2.cabeceraConsumo = data.cabecera;
+        _this2.listadoConsumo = data.listado;
+
+        if (data.listado.length === 0) {
+          _this2.$store.dispatch("TOASTR_MESSAGE", {
+            message: "No se han encontrado resultados de consumo",
+            icon: "error"
+          });
+        }
+      });
+    },
+    getListadoPerfil: function getListadoPerfil() {
+      var _this3 = this;
+
+      if (this.comboPerfilSelected == undefined) {
+        return;
+      }
+
+      axios.post("/api/farmacia/consumo_paciente/componentes", {
+        solicitud: 'listado-perfil',
+        IdPaciente: this.paciente.IdPaciente,
+        IdAtencion: this.atencion.IdAtencion,
+        FechaInicio: this.fechaInicio,
+        FechaFin: this.fechaFin,
+        IdPerfil: this.comboPerfilSelected
+      }).then(function (_ref3) {
+        var data = _ref3.data;
+        _this3.listadoPerfil = data;
+      });
+    },
+    verReporte: function verReporte() {
       // Validacion de campos antes de ejecutar metodo
       if (this.tipo_busqueda === 'buscar_fecha' && this.paciente.IdPaciente == null) {
         this.$store.dispatch("TOASTR_MESSAGE", {
@@ -6895,24 +7006,10 @@ __webpack_require__.r(__webpack_exports__);
         return;
       }
 
-      axios.post("/api/farmacia/consumo_paciente/componentes", {
-        solicitud: 'listado-consumo',
-        IdPaciente: this.paciente.IdPaciente,
-        IdAtencion: this.atencion.IdAtencion,
-        FechaInicio: this.fechaInicio,
-        FechaFin: this.fechaFin
-      }).then(function (_ref) {
-        var data = _ref.data;
-        _this.cabeceraConsumo = data.cabecera;
-        _this.listadoConsumo = data.listado;
-
-        if (data.listado.length === 0) {
-          _this.$store.dispatch("TOASTR_MESSAGE", {
-            message: "No se han encontrado resultados",
-            icon: "error"
-          });
-        }
-      });
+      this.consumoBuscar = '';
+      this.perfilBuscar = '';
+      this.getListadoConsumo();
+      this.getListadoPerfil();
     },
     seleccionarCuenta: function seleccionarCuenta() {
       if (this.paciente.IdPaciente == undefined) {
@@ -6956,7 +7053,8 @@ __webpack_require__.r(__webpack_exports__);
       query = query + "IdPaciente=".concat(this.paciente.IdPaciente, "&");
       query = query + "IdAtencion=".concat(tempIdAtencion, "&");
       query = query + "FechaInicio=".concat(this.fechaInicio, "&");
-      query = query + "FechaFin=".concat(this.fechaFin);
+      query = query + "FechaFin=".concat(this.fechaFin, "&");
+      query = query + "IdPerfil=".concat(this.comboPerfilSelected);
       window.open("/farmacia/reporte/consumo_paciente/".concat(query), "_blank");
     }
   }
@@ -126605,7 +126703,23 @@ var render = function() {
             [
               _c(
                 "v-card-title",
-                [_vm._v("\n        Listado de atenciones "), _c("v-spacer")],
+                [
+                  _vm._v(
+                    "\n                Listado de atenciones\n                "
+                  ),
+                  _c("v-spacer"),
+                  _vm._v(" "),
+                  _c("v-text-field", {
+                    attrs: { label: "Filtrar" },
+                    model: {
+                      value: _vm.searchText,
+                      callback: function($$v) {
+                        _vm.searchText = $$v
+                      },
+                      expression: "searchText"
+                    }
+                  })
+                ],
                 1
               ),
               _vm._v(" "),
@@ -126619,62 +126733,12 @@ var render = function() {
                       headers: _vm.headers,
                       items: _vm.items,
                       loading: _vm.loading,
+                      search: _vm.searchText,
+                      "items-per-page": 5,
                       "sort-desc": "",
                       "loading-text": "Consultando Atenciones..."
                     },
                     scopedSlots: _vm._u([
-                      {
-                        key: "item.IdTipoServicio",
-                        fn: function(ref) {
-                          var item = ref.item
-                          return [
-                            _vm._v(
-                              "\n            " +
-                                _vm._s(
-                                  item.servicio.especialidad
-                                    .departamento_hospital.Nombre
-                                ) +
-                                "\n          "
-                            )
-                          ]
-                        }
-                      },
-                      {
-                        key: "item.IdServicioIngreso",
-                        fn: function(ref) {
-                          var item = ref.item
-                          return [
-                            _vm._v(
-                              "\n            " +
-                                _vm._s(item.servicio.Nombre) +
-                                "\n          "
-                            )
-                          ]
-                        }
-                      },
-                      {
-                        key: "item.medico",
-                        fn: function(ref) {
-                          var item = ref.item
-                          return [
-                            item.medico
-                              ? _c("div", [
-                                  _vm._v(
-                                    "\n              " +
-                                      _vm._s(
-                                        item.medico.empleado.ApellidoPaterno +
-                                          " " +
-                                          item.medico.empleado.ApellidoMaterno +
-                                          " " +
-                                          item.medico.empleado.Nombres
-                                      ) +
-                                      "\n            "
-                                  )
-                                ])
-                              : _vm._e()
-                          ]
-                        }
-                      },
                       {
                         key: "item.actions",
                         fn: function(ref) {
@@ -126722,7 +126786,7 @@ var render = function() {
                         }
                       }
                     },
-                    [_vm._v(" Cerrar ")]
+                    [_vm._v(" Cerrar")]
                   )
                 ],
                 1
@@ -127052,7 +127116,7 @@ var render = function() {
                       [
                         _c("legend", { staticClass: "w-auto" }, [
                           _vm._v(
-                            "\n                            Seleccione al paciente\n                        "
+                            "\n                                Seleccione al paciente\n                            "
                           )
                         ]),
                         _vm._v(" "),
@@ -127139,7 +127203,7 @@ var render = function() {
               _c(
                 "v-row",
                 [
-                  _c("v-col", { attrs: { md: "6", cols: "12" } }, [
+                  _c("v-col", { attrs: { md: "5", cols: "12" } }, [
                     _c(
                       "fieldset",
                       { staticClass: "border pl-2" },
@@ -127172,7 +127236,7 @@ var render = function() {
                           _vm._v(" "),
                           _c("label", { attrs: { for: "radio_fecha" } }, [
                             _vm._v(
-                              "Filtrar por\n                            fechas"
+                              "Filtrar por\n                                fechas"
                             )
                           ])
                         ]),
@@ -127282,11 +127346,11 @@ var render = function() {
                               }
                             ]),
                             model: {
-                              value: _vm.modal,
+                              value: _vm.modalSeleccionarFecha,
                               callback: function($$v) {
-                                _vm.modal = $$v
+                                _vm.modalSeleccionarFecha = $$v
                               },
-                              expression: "modal"
+                              expression: "modalSeleccionarFecha"
                             }
                           },
                           [
@@ -127312,13 +127376,13 @@ var render = function() {
                                     attrs: { text: "", color: "primary" },
                                     on: {
                                       click: function($event) {
-                                        _vm.modal = false
+                                        _vm.modalSeleccionarFecha = false
                                       }
                                     }
                                   },
                                   [
                                     _vm._v(
-                                      "\n                                    Cancelar\n                                "
+                                      "\n                                        Cancelar\n                                    "
                                     )
                                   ]
                                 ),
@@ -127335,7 +127399,7 @@ var render = function() {
                                   },
                                   [
                                     _vm._v(
-                                      "\n                                    OK\n                                "
+                                      "\n                                        OK\n                                    "
                                     )
                                   ]
                                 )
@@ -127350,7 +127414,7 @@ var render = function() {
                     )
                   ]),
                   _vm._v(" "),
-                  _c("v-col", { attrs: { md: "6", cols: "12" } }, [
+                  _c("v-col", { attrs: { md: "7", cols: "12" } }, [
                     _c(
                       "fieldset",
                       { staticClass: "border pl-2 pr-2" },
@@ -127386,7 +127450,7 @@ var render = function() {
                           _vm._v(" "),
                           _c("label", { attrs: { for: "radio_cuenta" } }, [
                             _vm._v(
-                              "Filtrar por N°\n                            de cuenta"
+                              "Filtrar por N°\n                                de cuenta"
                             )
                           ])
                         ]),
@@ -127423,18 +127487,15 @@ var render = function() {
                                     disabled: ""
                                   },
                                   model: {
-                                    value:
-                                      _vm.atencion.fuente_financiamiento
-                                        .Descripcion,
+                                    value: _vm.atencion.FuenteFinanciamiento,
                                     callback: function($$v) {
                                       _vm.$set(
-                                        _vm.atencion.fuente_financiamiento,
-                                        "Descripcion",
+                                        _vm.atencion,
+                                        "FuenteFinanciamiento",
                                         $$v
                                       )
                                     },
-                                    expression:
-                                      "atencion.fuente_financiamiento.Descripcion"
+                                    expression: "atencion.FuenteFinanciamiento"
                                   }
                                 })
                               ],
@@ -127520,7 +127581,7 @@ var render = function() {
         "v-row",
         { staticClass: "mt-0 pt-0" },
         [
-          _c("v-col", { attrs: { cols: "12", md: "6" } }, [
+          _c("v-col", { attrs: { cols: "12", md: "5" } }, [
             _c(
               "fieldset",
               { staticClass: "border pl-2" },
@@ -127570,7 +127631,22 @@ var render = function() {
                   ])
                 ]),
                 _vm._v(" "),
-                _c("v-select", { attrs: { disabled: !_vm.filtro_ginecologia } })
+                _c("v-select", {
+                  attrs: {
+                    items: _vm.comboPerfil,
+                    label: "Seleccionar perfil",
+                    "item-value": "idFactPaquete",
+                    "item-text": "Descripcion",
+                    disabled: !_vm.filtro_ginecologia
+                  },
+                  model: {
+                    value: _vm.comboPerfilSelected,
+                    callback: function($$v) {
+                      _vm.comboPerfilSelected = $$v
+                    },
+                    expression: "comboPerfilSelected"
+                  }
+                })
               ],
               1
             )
@@ -127580,7 +127656,7 @@ var render = function() {
             "v-col",
             {
               staticClass: "align-self-center",
-              attrs: { cols: "12", md: "6" }
+              attrs: { cols: "12", md: "7" }
             },
             [
               _c(
@@ -127591,9 +127667,13 @@ var render = function() {
                 },
                 [
                   _c("v-icon", { attrs: { dark: "" } }, [
-                    _vm._v("\n                    mdi-eye\n                ")
+                    _vm._v(
+                      "\n                        mdi-eye\n                    "
+                    )
                   ]),
-                  _vm._v("\n                  Ver reporte\n            ")
+                  _vm._v(
+                    "\n                      Ver reporte\n                "
+                  )
                 ],
                 1
               ),
@@ -127608,10 +127688,12 @@ var render = function() {
                 [
                   _c("v-icon", { attrs: { dark: "" } }, [
                     _vm._v(
-                      "\n                    mdi-file-pdf\n                "
+                      "\n                        mdi-file-pdf\n                    "
                     )
                   ]),
-                  _vm._v("\n                  Generar PDF\n            ")
+                  _vm._v(
+                    "\n                      Generar PDF\n                "
+                  )
                 ],
                 1
               )
@@ -127632,13 +127714,33 @@ var render = function() {
               _c(
                 "v-card",
                 [
-                  _c("v-card-title", [
-                    _c("h6", [_vm._v("Resultados de búsqueda")])
-                  ]),
+                  _c(
+                    "v-card-title",
+                    [
+                      _c("v-text-field", {
+                        attrs: {
+                          "append-icon": "mdi-magnify",
+                          label:
+                            "Buscar en resultados de búsqueda por: Consumo",
+                          "single-line": "",
+                          "hide-details": ""
+                        },
+                        model: {
+                          value: _vm.consumoBuscar,
+                          callback: function($$v) {
+                            _vm.consumoBuscar = $$v
+                          },
+                          expression: "consumoBuscar"
+                        }
+                      })
+                    ],
+                    1
+                  ),
                   _vm._v(" "),
                   _c("v-data-table", {
                     attrs: {
                       dense: "",
+                      search: _vm.consumoBuscar,
                       "sort-by": _vm.consumoSortBy,
                       "sort-desc": _vm.consumoSortDesc,
                       headers: _vm.cabeceraConsumo,
@@ -127669,6 +127771,76 @@ var render = function() {
         ],
         1
       ),
+      _vm._v(" "),
+      _vm.filtro_ginecologia
+        ? _c(
+            "v-row",
+            [
+              _c(
+                "v-col",
+                { staticClass: "pb-0", attrs: { cols: "12" } },
+                [
+                  _c(
+                    "v-card",
+                    [
+                      _c(
+                        "v-card-title",
+                        [
+                          _c("v-text-field", {
+                            attrs: {
+                              "append-icon": "mdi-magnify",
+                              label:
+                                "Buscar en resultados de búsqueda por: Perfil",
+                              "single-line": "",
+                              "hide-details": ""
+                            },
+                            model: {
+                              value: _vm.perfilBuscar,
+                              callback: function($$v) {
+                                _vm.perfilBuscar = $$v
+                              },
+                              expression: "perfilBuscar"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c("v-data-table", {
+                        attrs: {
+                          dense: "",
+                          search: _vm.perfilBuscar,
+                          "sort-by": _vm.perfilSortBy,
+                          "sort-desc": _vm.perfilSortDesc,
+                          headers: _vm.cabeceraPerfil,
+                          items: _vm.listadoPerfil,
+                          "items-per-page": 5
+                        },
+                        on: {
+                          "update:sortBy": function($event) {
+                            _vm.perfilSortBy = $event
+                          },
+                          "update:sort-by": function($event) {
+                            _vm.perfilSortBy = $event
+                          },
+                          "update:sortDesc": function($event) {
+                            _vm.perfilSortDesc = $event
+                          },
+                          "update:sort-desc": function($event) {
+                            _vm.perfilSortDesc = $event
+                          }
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        : _vm._e(),
       _vm._v(" "),
       _c("modal-paciente", {
         attrs: { showModal: _vm.dialogPaciente, return: _vm.paciente },

@@ -1090,9 +1090,7 @@ var render = function() {
                             1
                           ),
                           _vm._v(" "),
-                          _c("v-list-item-title", [
-                            _vm._v("Cambiar contraseña")
-                          ])
+                          _c("v-list-item-title", [_vm._v("Cambiar clave web")])
                         ],
                         1
                       ),

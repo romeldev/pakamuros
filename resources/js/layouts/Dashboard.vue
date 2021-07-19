@@ -38,7 +38,7 @@
                             <v-list-item-action>
                                 <v-icon light>mdi-shield-lock-outline</v-icon>
                             </v-list-item-action>
-                            <v-list-item-title>Cambiar contraseña</v-list-item-title>
+                            <v-list-item-title>Cambiar clave web</v-list-item-title>
                         </v-list-item>
                         <v-list-item @click="logout">
                             <v-list-item-action>
