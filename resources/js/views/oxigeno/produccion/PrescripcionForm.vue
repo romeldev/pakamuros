@@ -140,12 +140,20 @@
             </v-col>
           </v-row>
           <v-row>
-            <v-data-table
-              :headers="headers"
-              dense
-              :items="listContenedorSelected"
-            >
-            </v-data-table>
+            <v-col cols="12">
+              <v-data-table
+                :headers="headers"
+                no-data-text="No hay contenedores seleccionados"
+                full-width
+                dense
+                :items="listContenedorSelected"
+                :footer-props="{
+                  'items-per-page-options': [5],
+                }"
+                :items-per-page="5"
+              >
+              </v-data-table>
+            </v-col>
           </v-row>
         </fieldset>
         <modal-atenciones-red
@@ -204,9 +212,10 @@ export default {
     ],
     errors: [],
     headers: [
-        { text: "Serie", value: "serie", sortable: false },
-        { text: "Tipo", value: "tipo", sortable: false },
-        { text: "Disponibilidad", value: "disponibilidad", sortable: false },
+      { text: "Serie", value: "serie", sortable: false },
+      { text: "Tipo", value: "tipo", sortable: false },
+      { text: "Capacidad", value: "capacidad", sortable: false },
+      { text: "Disponibilidad", value: "disponibilidad", sortable: false },
     ],
   }),
   computed: {
