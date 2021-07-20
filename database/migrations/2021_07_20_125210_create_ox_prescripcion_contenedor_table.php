@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreatePrescripcionContenedorTable extends Migration
+class CreateOxPrescripcionContenedorTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreatePrescripcionContenedorTable extends Migration
      */
     public function up()
     {
-        Schema::create('prescripcion_contenedor', function (Blueprint $table) {
+        Schema::create('ox_prescripcion_contenedor', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('id_ox_contenedor')->nullable();
             $table->unsignedBigInteger('id_ox_prescripcion')->nullable();
@@ -30,6 +30,6 @@ class CreatePrescripcionContenedorTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('prescripcion_contenedor');
+        Schema::dropIfExists('ox_prescripcion_contenedor');
     }
 }

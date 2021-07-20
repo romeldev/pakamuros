@@ -29,6 +29,7 @@ class PrescripcionDetalle extends Model
         'hora_last_cal',
         'receta',
         'id_estado',
+        'tipo_flujo_contenedor',
     ];
     /**
      * The attributes that should be cast to native types.
@@ -73,6 +74,6 @@ class PrescripcionDetalle extends Model
      */
     public function contenedores()
     {
-        return $this->belongsToMany('App\Models\Oxigeno\Contenedor', "prescripcion_contenedor", "id_ox_prescripcion", "id_ox_contenedor", "id", "id");
+        return $this->belongsToMany('App\Models\Oxigeno\Contenedor', "ox_prescripcion_contenedor", "id_ox_prescripcion", "id_ox_contenedor", "id", "id");
     }
 }

@@ -133,6 +133,7 @@
                 label="Contenedor"
                 v-model="contenedorSelected"
                 :items="contenedoresItemsFilter"
+                :disabled="editedItem.tipo_flujo_contenedor === 'CONSTANTE'"
                 append-outer-icon="mdi-plus-circle-outline"
                 @click:append-outer="addContenedores()"
                 return-object
@@ -144,7 +145,7 @@
             <v-col cols="12" class="py-1 px-1">
               <v-data-table
                 :headers="headers"
-                no-data-text="No hay contenedores seleccionados"
+                no-data-text="No se ha seleccionado ninguna fuente de oxigeno"
                 full-width
                 dense
                 :items="editedItem.contenedores"
@@ -153,7 +154,10 @@
                 }"
                 :items-per-page="5"
                 ><template v-slot:item.actions="{ item }">
-                  <v-btn icon @click="removeContenedor(item)"
+                  <v-btn
+                    icon
+                    @click="removeContenedor(item)"
+                    :disabled="editedItem.tipo_flujo_contenedor === 'CONSTANTE'"
                     ><v-icon color="error">mdi-minus-circle-outline</v-icon>
                   </v-btn>
                 </template>
@@ -216,18 +220,7 @@ export default {
       { value: "CONSUMIBLE" },
     ],
     errors: [],
-    headers: [
-      { text: "Serie", value: "serie", sortable: false, width: "22%" },
-      { text: "Tipo", value: "tipo", sortable: false, width: "26%" },
-      { text: "Capacidad", value: "capacidad", sortable: false, width: "20%" },
-      {
-        text: "Disponibilidad",
-        value: "disponibilidad",
-        sortable: false,
-        width: "20%",
-      },
-      { text: "", value: "actions", sortable: false, width: "12%" },
-    ],
+    headers: [],
   }),
   computed: {
     formTitle() {
@@ -247,10 +240,24 @@ export default {
       get() {
         if (this.dialog) {
           if (this.actions === "UPDATE") {
-            this.editedItem = this.prescripcion;
+            Object.assign(this.editedItem, this.prescripcion);
+            this.editedItem.contenedores = [];
             this.editedItem.receta = null;
             //this.editedItem.cantidad = null;
             this.buscarAtencion();
+          } else {
+            this.editedItem.contenedores = [
+              {
+                id: "1",
+                id_tipo_contenedor: "5",
+                disponibilidad: ".14",
+                capacidad: "100000.00",
+                serie: "R. HOSPITAL 01",
+                n_iden_propietario: "20230089630",
+                tipo: "RED",
+                text: "R. HOSPITAL 01-RED",
+              },
+            ];
           }
           this.initState();
         }
@@ -258,7 +265,7 @@ export default {
       },
       set(val) {
         if (val === false) {
-          this.editedItem = {
+          Object.assign(this.editedItem, {
             id_paciente: null,
             id_empleado_prescribe: null,
             id_atencion: null,
@@ -268,12 +275,12 @@ export default {
             receta: null,
             tipo_flujo_contenedor: "CONSTANTE",
             contenedores: [],
-          };
-          this.atencion = {
+          });
+          Object.assign(this.atencion, {
             ApellidosNombres: null,
             IdAtencion: null,
             Servicio: null,
-          };
+          });
           this.errors = [];
         }
         this.$emit("update:dialog", val);
@@ -317,17 +324,31 @@ export default {
     },
     "editedItem.tipo_flujo_contenedor": {
       handler: function (val, oldVal) {
+        let contenedores = this.editedItem.contenedores;
         if (val === "CONSUMIBLE") {
-          var itemsFilter = this.editedItem.contenedores.filter(
-            (item) => (item.id_tipo_contenedor == 1)
+          contenedores = contenedores.filter(
+            (item) => item.id_tipo_contenedor == 1
           );
-          this.editedItem.contenedores = itemsFilter;
         } else {
-          var itemsFilter = this.editedItem.contenedores.filter(
-            (item) => (item.id_tipo_contenedor != 1)
-          );
-          this.editedItem.contenedores = itemsFilter;
+          contenedores.forEach((element, index) => {
+            if (element.id_tipo_contenedor == 1) {
+              contenedores.splice(index, 1);
+            }
+          });
+          contenedores = [
+            {
+              id: "1",
+              id_tipo_contenedor: "5",
+              disponibilidad: ".14",
+              capacidad: "100000.00",
+              serie: "R. HOSPITAL 01",
+              n_iden_propietario: "20230089630",
+              tipo: "RED",
+              text: "R. HOSPITAL 01-RED",
+            },
+          ];
         }
+        this.editedItem.contenedores = contenedores;
       },
     },
   },
@@ -335,6 +356,18 @@ export default {
     this.getPrescriptores();
     this.getFlujoConsumo();
     this.getContenedores();
+    this.headers = [
+      { text: "Serie", value: "serie", sortable: false, width: "22%" },
+      { text: "Tipo", value: "tipo", sortable: false, width: "26%" },
+      { text: "Capacidad", value: "capacidad", sortable: false, width: "20%" },
+      {
+        text: "Disponibilidad",
+        value: "disponibilidad",
+        sortable: false,
+        width: "20%",
+      },
+      { text: "", value: "actions", sortable: false, width: "12%" },
+    ];
   },
   methods: {
     initState() {
@@ -388,6 +421,11 @@ export default {
       this.editedItem.contenedores.forEach((element) => {
         resp.push(element.id);
       });
+      if (this.editedItem.contenedores.length === 0) {
+        return this.$store.dispatch("SWAL_MESSAGE", {
+          message: "Debes de seleccionar al menos una fuente de oxigeno",
+        });
+      }
       this.editedItem.id_contenedores = resp;
       let url_action =
         this.actions === "UPDATE"

@@ -18,12 +18,13 @@
             <table class="full-width mt-10 mb-10">
                 <thead class="">
                     <tr>
-                        <th class="border-top-bottom desc-9 text-left" width="15%">HORA APERT.</th>
-                        <th class="border-top-bottom desc-9 text-left" width="10%">Cons. Min.</th>
-                        <th class="border-top-bottom desc-9 text-left" width="10%">FLUJO</th>
+                        <th class="border-top-bottom desc-9 text-left" width="11%">HORA APERT.</th>
+                        <th class="border-top-bottom desc-9 text-left" width="8%">Cons. Min.</th>
+                        <th class="border-top-bottom desc-9 text-left" width="8%">FLUJO</th>
                         <th class="border-top-bottom desc-9 text-left" width="10%">N° RECETA</th>
-                        <th class="border-top-bottom desc-9 text-left" width="30%">PRESCRIPTOR</th>
-                        <th class="border-top-bottom desc-9 text-left" width="15%">ESTADO</th>
+                        <th class="border-top-bottom desc-9 text-left" width="25%">PRESCRIPTOR</th>
+                        <th class="border-top-bottom desc-9 text-left" width="6%">ESTADO</th>
+                        <th class="border-top-bottom desc-9 text-left" width="22%">CONTENEDOR</th>
                         <th class="border-top-bottom desc-9 text-left" width="10%">TOTAL</th>
                     </tr>
                 </thead>
@@ -55,12 +56,23 @@
                                 {{ $prescripcion->estado }}
                             </th>
                             <th class="desc-9 text-left font-none">
-                                {{ round($prescripcion->total, 3)}} <b>m<sup>3</sup></b>
+                                <ul>
+                                    @foreach ($prescripcion->contenedores as $contenedor)
+                                        @if ($contenedor->id_tipo_contenedor == 1)
+                                            <li>{{ $contenedor->tipo. ' - ' . $contenedor->capacidad}} m<sup>3</sup> {{ ' - ' . $contenedor->serie }}</li>
+                                        @else
+                                            <li>{{ $contenedor->tipo . '-' . $contenedor->serie }}</li>
+                                        @endif
+                                    @endforeach
+                                </ul>
+                            </th>
+                            <th class="desc-9 text-left font-none">
+                                {{ round($prescripcion->total, 3) }} <b>m<sup>3</sup></b>
                             </th>
                         </tr>
                     @endforeach
                     <tr>
-                        <th class="border-bottom desc-9 text-left" colspan="6"><b>TOTAL</b>
+                        <th class="border-bottom desc-9 text-left" colspan="7"><b>TOTAL</b>
                         </th>
                         <th class="border-bottom desc-9 text-left">
                             {{ round($subtotal, 3) }} <b>m<sup>3</sup></b>

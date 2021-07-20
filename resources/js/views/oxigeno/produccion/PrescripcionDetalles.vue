@@ -30,6 +30,13 @@
                 <b>{{ item.estado }}</b></v-chip
               >
             </template>
+            <template v-slot:item.contenedores="{ item }">
+              <ul>
+                <li v-for="(item, key) in item.contenedores" :key="key">
+                  {{ `${item.tipo} - ${item.serie}` }}
+                </li>
+              </ul>
+            </template>
             <template v-slot:item.fecha_apertura="{ item }">
               <span>{{ `${item.fecha_apertura} ${item.hora_apertura}` }}</span>
             </template>
@@ -128,6 +135,7 @@ export default {
       { text: "Ultimo calc.", value: "fecha_last_cal", sortable: false },
       { text: "Cierre", value: "fecha_cierre", sortable: false },
       { text: "Estado", value: "estado", sortable: false },
+      { text: "Contenedores", value: "contenedores", sortable: false },
       { text: "", value: "actions", sortable: false },
     ];
     this.footerProps = {
