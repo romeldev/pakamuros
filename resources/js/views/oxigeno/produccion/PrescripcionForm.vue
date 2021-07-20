@@ -384,6 +384,11 @@ export default {
     save() {
       let id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado_apertura = id;
+      let resp = [];
+      this.editedItem.contenedores.forEach((element) => {
+        resp.push(element.id);
+      });
+      this.editedItem.id_contenedores = resp;
       let url_action =
         this.actions === "UPDATE"
           ? "/api/oxigeno/prescripcion/update"

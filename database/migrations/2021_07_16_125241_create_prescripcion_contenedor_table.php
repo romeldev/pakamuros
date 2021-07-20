@@ -19,6 +19,7 @@ class CreatePrescripcionContenedorTable extends Migration
             $table->unsignedBigInteger('id_ox_prescripcion')->nullable();
 
             $table->foreign('id_ox_contenedor')->references('id')->on('ox_contenedor');
+            $table->foreign('id_ox_prescripcion')->references('id')->on('ox_prescripciones');
         });
     }
 

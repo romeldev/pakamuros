@@ -68,4 +68,8 @@ class PrescripcionDetalle extends Model
             ->first();
         return $medico ?? ['ApellidosNombres' => null, 'Colegiatura' => null];
     }
+    public function contenedores()
+    {
+        # code...
+    }
 }
