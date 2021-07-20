@@ -79,7 +79,7 @@ class PrescripcionController extends Controller
                 "
             ),
             'est.nombre as estado'
-        )
+        )->with('contenedores')
             ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'ox_prescripciones.id_paciente', 'pac.IdPaciente')
             ->join('ox_prescripcion_estados AS est', 'ox_prescripciones.id_estado', 'est.id')
             ->whereRaw("ox_prescripciones.id_atencion = $id_atencion")
@@ -352,7 +352,7 @@ class PrescripcionController extends Controller
             'ox_prescripciones',
             'prescripcion_generar_reporte_diario',
             0,
-            'fecha: '.$fecha
+            'fecha: ' . $fecha
         );
         return $pdf->stream(date('Y-m-d', strtotime($fecha))  . '.pdf');
     }
@@ -476,7 +476,7 @@ class PrescripcionController extends Controller
             'ox_prescripciones',
             'prescripcion_generar_reporte_paciente',
             0,
-            'id_atencion: '.$id_atencion
+            'id_atencion: ' . $id_atencion
         );
         return $pdf->stream($id_atencion  . '.pdf');
     }

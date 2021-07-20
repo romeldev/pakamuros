@@ -68,8 +68,11 @@ class PrescripcionDetalle extends Model
             ->first();
         return $medico ?? ['ApellidosNombres' => null, 'Colegiatura' => null];
     }
+    /**
+     * The contenedores that belong to the prescripcion.
+     */
     public function contenedores()
     {
-        # code...
+        return $this->belongsToMany('App\Models\Oxigeno\Contenedor', "prescripcion_contenedor", "id_ox_prescripcion", "id_ox_contenedor", "id", "id");
     }
 }
