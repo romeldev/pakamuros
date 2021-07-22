@@ -262,7 +262,7 @@ class FarmaciaReporteController extends Controller
         return $cabecera;
     }
 
-    private function getCabeceraReporteConsumo($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin)
+    private function getCabeceraReporteConsumoDiagnostico($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin)
     {
         $datosCabeceraReporte = array();
         $datosCabeceraReporte["filtro"] = ($idAtencion == null or $idAtencion == 0)?"Por paciente, Fecha inicio: $fechaInicio - Fecha fin: $fechaFin":" Por N° de cuenta";
@@ -296,7 +296,7 @@ class FarmaciaReporteController extends Controller
         $datosEncabezadoPdf = (object)$this->getDatosEncabezadoPdf();
 
         // Parametros de cabecera del reporte
-        $datosCabeceraReporte = (object) $this->getCabeceraReporteConsumo($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin);
+        $datosCabeceraReporte = (object) $this->getCabeceraReporteConsumoDiagnostico($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin);
 
         // --------------------------------------------------------------------------
         // INICIALIZAR REPORTE PDF
@@ -337,6 +337,52 @@ class FarmaciaReporteController extends Controller
 
 
 
+    }
+
+
+    private function getCabeceraReporteConsumoMensual($idAtencion)
+    {
+        $datosCabeceraReporte = array();
+        $datosCabeceraReporte["filtro"] = "Por N° de cuenta";
+        $peticion = AtencionController::descripcionCorta($idAtencion);
+        $datosCabeceraReporte["paciente"] = $peticion->descrip_paciente.'<br>'.$peticion->descrip_cuenta;
+        return $datosCabeceraReporte;
+    }
+
+    public function reporte_consumo_cuenta_componentes (Request $request)
+    {
+
+    }
+
+    private function reporte_consumo_cuenta_mensual_data($mes, $idCuenta)
+    {
+        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE_CONSOLIDADO ", [$mes, $idCuenta]);
+        return $respuestas;
+    }
+
+    public function reporte_consumo_cuenta_mensual_pdf(Request $request)
+    {
+        ini_set("pcre.backtrack_limit", "9999999");
+        // Parametros de solicitud
+        $mes        = $request->mes;
+        $idCuenta   = $request->idCuenta;
+
+        // Parametros de cabecera de pagina
+        $datosEncabezadoPdf = (object)$this->getDatosEncabezadoPdf();
+
+        // Parametros de cabecera del reporte
+        $datosCabeceraReporte = (object) $this->getCabeceraReporteConsumoMensual($idCuenta);
+
+        // --------------------------------------------------------------------------
+        // INICIALIZAR REPORTE PDF
+        $pdf = new MPDFClass(["margin_top" => 20, "format" => "A4", "title" => "Reporte de consumo mensual por paciente", "orientation" => "landscape"]);
+
+        // AGREGAR PÁGINAS
+        $pdf->loadHeaderView('pdf.farmacia.header_landscape', compact('datosEncabezadoPdf'));
+        $datos = $this->reporte_consumo_cuenta_mensual_data($mes, $idCuenta);
+        $pdf->loadView('pdf.farmacia.consumo_paciente_mensual', compact('datosCabeceraReporte', 'datos'));
+
+        $pdf->stream();
     }
 
 }

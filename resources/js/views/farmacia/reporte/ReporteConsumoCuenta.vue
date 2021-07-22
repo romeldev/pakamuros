@@ -2,14 +2,14 @@
     <div class="container">
         <v-row>
             <v-col cols="12">
-                <h4>Reporte: Consumo por paciente (farmacia)</h4>
+                <h4>Reporte: Consumo por cuenta</h4>
                 <hr class="mb-1 pb-1">
 
                 <v-row>
                     <v-col cols="12">
                         <fieldset class="border pl-2 pr-2">
                             <legend class="w-auto">
-                                Seleccione al paciente
+                                Datos asociados a la cuenta
                             </legend>
 
                             <v-row class="mt-0 pt-0">
@@ -252,7 +252,7 @@ import ModalPaciente from "./ModalPaciente";
 import ModalAtencion from "./ModalAtencion";
 
 export default {
-    name: "ReporteConsumoPaciente",
+    name: "ReporteConsumoCuenta",
     components: {
         ModalPaciente,
         ModalAtencion,
