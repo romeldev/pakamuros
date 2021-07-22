@@ -133,7 +133,7 @@
                 label="Contenedor"
                 v-model="contenedorSelected"
                 :items="contenedoresItemsFilter"
-                :disabled="editedItem.tipo_flujo_contenedor === 'CONSTANTE'"
+                :disabled="editedItem.tipo_flujo_contenedor === 'RED'"
                 append-outer-icon="mdi-plus-circle-outline"
                 @click:append-outer="addContenedores()"
                 return-object
@@ -157,7 +157,7 @@
                   <v-btn
                     icon
                     @click="removeContenedor(item)"
-                    :disabled="editedItem.tipo_flujo_contenedor === 'CONSTANTE'"
+                    :disabled="editedItem.tipo_flujo_contenedor === 'RED'"
                     ><v-icon color="error">mdi-minus-circle-outline</v-icon>
                   </v-btn>
                 </template>
@@ -200,7 +200,7 @@ export default {
       fecha_apertura: "",
       hora_apertura: "",
       receta: null,
-      tipo_flujo_contenedor: "CONSTANTE",
+      tipo_flujo_contenedor: "RED",
       contenedores: [],
     },
     atencion: {
@@ -216,8 +216,8 @@ export default {
     entriesContenedores: [],
     contenedorSelected: null,
     entriesTiposFlujoContenedor: [
-      { value: "CONSTANTE" },
-      { value: "CONSUMIBLE" },
+      { value: "RED" },
+      { value: "CILINDRO" },
     ],
     errors: [],
     headers: [],
@@ -273,7 +273,7 @@ export default {
             fecha_apertura: "",
             hora_apertura: "",
             receta: null,
-            tipo_flujo_contenedor: "CONSTANTE",
+            tipo_flujo_contenedor: "RED",
             contenedores: [],
           });
           Object.assign(this.atencion, {
@@ -296,13 +296,13 @@ export default {
       return this.contenedoresItems.filter((entry) => {
         const { id_tipo_contenedor } = entry;
         if (
-          this.editedItem.tipo_flujo_contenedor === "CONSUMIBLE" &&
+          this.editedItem.tipo_flujo_contenedor === "CILINDRO" &&
           id_tipo_contenedor == 1
         ) {
           return true;
         }
         if (
-          this.editedItem.tipo_flujo_contenedor !== "CONSUMIBLE" &&
+          this.editedItem.tipo_flujo_contenedor !== "CILINDRO" &&
           id_tipo_contenedor != 1
         ) {
           return true;
@@ -325,7 +325,7 @@ export default {
     "editedItem.tipo_flujo_contenedor": {
       handler: function (val, oldVal) {
         let contenedores = this.editedItem.contenedores;
-        if (val === "CONSUMIBLE") {
+        if (val === "CILINDRO") {
           contenedores = contenedores.filter(
             (item) => item.id_tipo_contenedor == 1
           );

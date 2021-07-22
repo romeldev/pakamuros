@@ -77,7 +77,7 @@ class ContenedorController extends Controller
         $contenedores = DB::table('ox_contenedor')
             ->select('ox_contenedor.id', 'id_tipo_contenedor', 'disponibilidad', 'capacidad', 'serie', 'n_iden_propietario', 'tc.descripcion as tipo')
             ->join('ox_tipo_contenedor as tc', 'id_tipo_contenedor', 'tc.id')
-            ->where([['ox_contenedor.estado', '=', 1], ['n_iden_propietario', '=', '20230089630']])
+            ->whereRaw("ox_contenedor.estado = 1 AND n_iden_propietario = '20230089630' AND ox_contenedor.id_tipo_contenedor IN (1,5)")
             ->get();
         return $contenedores;
     }

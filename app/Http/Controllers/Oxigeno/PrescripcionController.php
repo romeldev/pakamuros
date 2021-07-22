@@ -341,6 +341,18 @@ class PrescripcionController extends Controller
         $fecha = new Carbon($request->fecha);
         $resultado = DB::connection("sqlsrv")->select("EXEC Ox_ProduccionOxigenoPorFechaDetallado ?", [$fecha]);
         $resultado = collect($resultado);
+        switch ($request->tipo_flujo) {
+            case 1:
+                $resultado = $resultado->where('tipo_flujo_contenedor','=','RED');
+                break;
+            case 2:
+                $resultado = $resultado->where('tipo_flujo_contenedor','=','CILINDRO');
+                break;
+
+            default:
+                # code...
+                break;
+        }
         $resultado = $this->addContenedoresByPrescripcion($resultado);
         $resultado = $resultado->groupBy('id_atencion');
         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;

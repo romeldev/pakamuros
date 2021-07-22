@@ -42,7 +42,7 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('contenedor/ajuste', 'ContenedorController@ajuste');
 
     //Atenciones
-    Route::post('buscar/atenciones-covid', 'AtencionController@buscarAtencionesCovid');
+    Route::post('buscar/atenciones-covid', 'AtencionController@buscarAtencionesOxigeno');
 
     //Prescripciones
     Route::post('prescripcion/store', 'PrescripcionController@Registrar');

@@ -10,6 +10,20 @@
             <input type="checkbox" v-model="editedItem.withDetails" />
             <label for="vehicle3"> DETALLADO</label>
           </v-col>
+          <v-col cols="12" class="pt-2 pb-0 pr-1">
+            <v-select
+              dense
+              outlined
+              hide-details
+              auto-select-first
+              label="Tipo de contenedor"
+              v-model="editedItem.tipo_flujo"
+              :items="tipos_contenedores"
+              item-value="value"
+              item-text="text"
+            >
+            </v-select>
+          </v-col>
           <v-col cols="12" class="py-1 pr-1">
             <v-text-field
               type="date"
@@ -45,7 +59,13 @@ export default {
     editedItem: {
       withDetails: true,
       fecha: null,
+      tipo_flujo: 0
     },
+    tipos_contenedores: [
+      { value: 0, text: "TODOS" },
+      { value: 1, text: "RED" },
+      { value: 2, text: "CILINDRO" },
+    ],
     errors: [],
   }),
   computed: {
@@ -90,7 +110,7 @@ export default {
       let url = this.editedItem.withDetails
         ? "/oxigeno/prescripcion/reporte/fecha-detallado"
         : "/oxigeno/prescripcion/reporte/fecha";
-      window.open(`${url}?fecha=${this.editedItem.fecha}`, "_blank");
+      window.open(`${url}?tipo_flujo=${this.editedItem.tipo_flujo}&fecha=${this.editedItem.fecha}`, "_blank");
       this.dialogState = false;
     },
   },

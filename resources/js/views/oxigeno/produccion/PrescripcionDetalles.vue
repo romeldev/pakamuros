@@ -1,6 +1,6 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="dialogState" persistent max-width="80vw">
+    <v-dialog v-model="dialogState" persistent max-width="100vw">
       <v-card>
         <v-card-title>
           <h6>Detalles de prescripción</h6>
