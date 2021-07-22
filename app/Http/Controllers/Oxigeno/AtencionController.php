@@ -13,7 +13,7 @@ class AtencionController extends Controller
      * @param Illuminate\Http\Request $request
      * @return Illuminate\Support\Collection
      */
-    public function buscarAtencionesCovid(Request $request)
+    public function buscarAtencionesOxigeno(Request $request)
     {
         $tipoBusqueda = $request->tipo;
         $paramBusqueda = $request->parametro;
@@ -36,7 +36,7 @@ class AtencionController extends Controller
                 break;
         }
 
-        $condicional =  $condicional . " and ser.Nombre like '%covid%'";
+        //$condicional =  $condicional . " and ser.Nombre like '%covid%'";
 
         $atenciones = DB::connection("sqlsrv_sigh")->table("Atenciones AS ate")
             ->select(

@@ -155,7 +155,7 @@ class CreateProcedureOxProduccionPorFechaDetallado extends Migration
 			          SELECT * FROM  CALC_CURRECT_PRESCRIPCION
 				  )
 
-				  SELECT tp.*,p_est.nombre AS estado,
+				  SELECT tp.*,p_est.nombre AS estado,serv.Nombre AS servicio,
 				         pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
                                + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS paciente,
 					     emp_pres.ApellidoPaterno + ' ' + emp_pres.ApellidoMaterno + ' ' + COALESCE(emp_pres.Nombres,'') AS prescriptor
@@ -163,6 +163,8 @@ class CreateProcedureOxProduccionPorFechaDetallado extends Migration
 				  INNER JOIN ox_prescripcion_estados AS p_est ON tp.id_estado = p_est.id
 		          LEFT JOIN SIGH.dbo.Pacientes AS pac ON tp.id_paciente = pac.IdPaciente
 				  LEFT JOIN SIGH.dbo.Empleados AS emp_pres ON tp.id_empleado_prescribe = emp_pres.IdEmpleado
+				  LEFT JOIN SIGH.dbo.Atenciones AS ate ON ate.IdAtencion  = tp.id_atencion
+                  LEFT JOIN SIGH.dbo.Servicios AS serv ON ate.IdServicioIngreso  = serv.IdServicio
 				  ORDER BY tp.id_atencion, tp.fecha_apertura ASC, tp.hora_apertura ASC;
              END
         ");

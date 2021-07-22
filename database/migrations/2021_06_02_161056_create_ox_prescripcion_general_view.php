@@ -76,7 +76,8 @@ class CreateOxPrescripcionGeneralView extends Migration
 		)
 
         SELECT lp.id,lp.id_empleado_prescribe, lp.id_atencion, lp.id_paciente, lp.id_estado, fp.fecha_apertura, fp.hora_apertura, lc.fecha_calculo,
-        lp.fecha_cierre, lp.hora_cierre, lp.cantidad, (ISNULL((SELECT SUM(ccp.total) FROM CALC_PRESCRIPCIONES AS ccp WHERE ccp.id_atencion = lp.id_atencion AND  ccp.id_estado NOT IN (5)),0)) AS total,
+        lp.fecha_cierre, lp.hora_cierre, lp.cantidad, lp.tipo_flujo_contenedor,
+		(ISNULL((SELECT SUM(ccp.total) FROM CALC_PRESCRIPCIONES AS ccp WHERE ccp.id_atencion = lp.id_atencion AND  ccp.id_estado NOT IN (5)),0)) AS total,
 		CASE WHEN lp.id_estado IN (1) AND ls.fecha_reg IS NOT NULL THEN
 					   (DATEDIFF(minute, CONVERT(datetime, CONCAT(ls.fecha_REG,' ', CONVERT(varchar, ls.hora_reg,108)), 120), GETDATE()))
                    ELSE
@@ -89,7 +90,7 @@ class CreateOxPrescripcionGeneralView extends Migration
         LEFT JOIN LAST_CAL AS lc ON lp.id_atencion = lc.id_atencion
 		LEFT JOIN LAST_SEGUIMIENTO AS ls on lp.id_atencion = ls.id_atencion
         GROUP BY lp.id,lp.id_empleado_prescribe, lp.id_atencion, lp.id_paciente, lp.id_estado, fp.fecha_apertura, fp.hora_apertura, lc.fecha_calculo, ls.fecha_reg,ls.hora_reg,
-		lp.fecha_apertura,lp.hora_apertura,lp.fecha_cierre, lp.hora_cierre, lp.cantidad;
+		lp.fecha_apertura,lp.hora_apertura,lp.fecha_cierre, lp.hora_cierre, lp.cantidad, lp.tipo_flujo_contenedor;
           ");
       }
 

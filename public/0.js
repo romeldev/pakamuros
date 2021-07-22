@@ -453,6 +453,14 @@ __webpack_require__.r(__webpack_exports__);
           },
           clave: "id_saldos",
           color: ""
+        }, {
+          icon: "mdi-file-pdf",
+          title: "Consumo por paciente",
+          to: {
+            name: "farmacia.reporte.consumo_paciente"
+          },
+          clave: "ID_ConsumoporNCuenta",
+          color: ""
         }]
       }]
     };
@@ -1082,9 +1090,7 @@ var render = function() {
                             1
                           ),
                           _vm._v(" "),
-                          _c("v-list-item-title", [
-                            _vm._v("Cambiar contraseña")
-                          ])
+                          _c("v-list-item-title", [_vm._v("Cambiar clave web")])
                         ],
                         1
                       ),
@@ -2114,7 +2120,7 @@ var oxigenoGroup = {
     },
     clave: "OXPR"
   }, {
-    icon: "mdi-file-document-edit-outline",
+    icon: "mdi-shape-circle-plus",
     title: "Prescripción",
     to: {
       name: "prescripcion"
@@ -2184,6 +2190,32 @@ var soporteGroup = {
 
 /***/ }),
 
+/***/ "./resources/js/config/groups/groupsLeft/supervisor.js":
+/*!*************************************************************!*\
+  !*** ./resources/js/config/groups/groupsLeft/supervisor.js ***!
+  \*************************************************************/
+/*! exports provided: supervisorGroup */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "supervisorGroup", function() { return supervisorGroup; });
+var supervisorGroup = {
+  icon: "mdi-eye-outline",
+  clave: "SG",
+  title: "Supervisor",
+  items: [{
+    icon: "mdi-monitor-eye",
+    title: "Supervisor",
+    to: {
+      name: "supervisor-usuarios"
+    },
+    clave: "Empleado"
+  }]
+};
+
+/***/ }),
+
 /***/ "./resources/js/config/groups/index.js":
 /*!*********************************************!*\
   !*** ./resources/js/config/groups/index.js ***!
@@ -2204,7 +2236,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _groupsLeft_configuracion__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./groupsLeft/configuracion */ "./resources/js/config/groups/groupsLeft/configuracion.js");
 /* harmony import */ var _groupsLeft_emergencia__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./groupsLeft/emergencia */ "./resources/js/config/groups/groupsLeft/emergencia.js");
 /* harmony import */ var _groupsLeft_soporte__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./groupsLeft/soporte */ "./resources/js/config/groups/groupsLeft/soporte.js");
-/* harmony import */ var _groupsLeft_inventario__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./groupsLeft/inventario */ "./resources/js/config/groups/groupsLeft/inventario.js");
+/* harmony import */ var _groupsLeft_supervisor__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./groupsLeft/supervisor */ "./resources/js/config/groups/groupsLeft/supervisor.js");
+/* harmony import */ var _groupsLeft_inventario__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./groupsLeft/inventario */ "./resources/js/config/groups/groupsLeft/inventario.js");
 
 
 
@@ -2216,7 +2249,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-var groupsLeft = [_groupsLeft_laboratorio__WEBPACK_IMPORTED_MODULE_0__["labGroup"], _groupsLeft_caja__WEBPACK_IMPORTED_MODULE_1__["cajaGroup"], _groupsLeft_sis__WEBPACK_IMPORTED_MODULE_2__["sisGroup"], _groupsLeft_centroQuirurgico__WEBPACK_IMPORTED_MODULE_3__["CQGroup"], _groupsLeft_oxigeno__WEBPACK_IMPORTED_MODULE_4__["oxigenoGroup"], _groupsLeft_consultaExterna__WEBPACK_IMPORTED_MODULE_5__["consultaExternaGroup"], _groupsLeft_emergencia__WEBPACK_IMPORTED_MODULE_8__["emergenciaGroup"], _groupsLeft_inventario__WEBPACK_IMPORTED_MODULE_10__["inventarioGroup"], _groupsLeft_mantenimiento__WEBPACK_IMPORTED_MODULE_6__["mantenimientoGroup"], _groupsLeft_configuracion__WEBPACK_IMPORTED_MODULE_7__["configuracionGroup"], _groupsLeft_soporte__WEBPACK_IMPORTED_MODULE_9__["soporteGroup"]];
+
+var groupsLeft = [_groupsLeft_laboratorio__WEBPACK_IMPORTED_MODULE_0__["labGroup"], _groupsLeft_caja__WEBPACK_IMPORTED_MODULE_1__["cajaGroup"], _groupsLeft_sis__WEBPACK_IMPORTED_MODULE_2__["sisGroup"], _groupsLeft_centroQuirurgico__WEBPACK_IMPORTED_MODULE_3__["CQGroup"], _groupsLeft_oxigeno__WEBPACK_IMPORTED_MODULE_4__["oxigenoGroup"], _groupsLeft_consultaExterna__WEBPACK_IMPORTED_MODULE_5__["consultaExternaGroup"], _groupsLeft_emergencia__WEBPACK_IMPORTED_MODULE_8__["emergenciaGroup"], _groupsLeft_inventario__WEBPACK_IMPORTED_MODULE_11__["inventarioGroup"], _groupsLeft_mantenimiento__WEBPACK_IMPORTED_MODULE_6__["mantenimientoGroup"], _groupsLeft_configuracion__WEBPACK_IMPORTED_MODULE_7__["configuracionGroup"], _groupsLeft_soporte__WEBPACK_IMPORTED_MODULE_9__["soporteGroup"], _groupsLeft_supervisor__WEBPACK_IMPORTED_MODULE_10__["supervisorGroup"]];
 
 /***/ }),
 

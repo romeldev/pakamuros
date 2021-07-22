@@ -76,11 +76,18 @@ class User extends Authenticatable
 
     public function datos()
     {
+        $lastAuditRec = DB::table('Auditorias')->select('FechaCreacion')
+            ->whereRaw("Accion = 'Logeo' AND  IdEmpleado = $this->IdEmpleado")
+            ->orderBy('IdAuditoria', 'desc')
+            ->first();
         return [
-            'IdEmpleado' => $this->IdEmpleado,
-            'Usuario' => $this->Usuario,
+            'IdEmpleado'      => $this->IdEmpleado,
+            'Usuario'         => $this->Usuario,
             'ApellidoPaterno' => $this->ApellidoPaterno,
-            'Nombres' => $this->Nombres,
+            'ApellidoMaterno' => $this->ApellidoMaterno,
+            'DNI'             => $this->DNI,
+            'Nombres'         => $this->Nombres,
+            'fecha'           => $lastAuditRec->FechaCreacion
         ];
     }
 
@@ -103,9 +110,9 @@ class User extends Authenticatable
     public function canCargo(String $cargo)
     {
         $can = DB::connection("sqlsrv_sigh")->table('TiposCargo AS tc')->selectRaw('tc.*')
-        ->join('EmpleadosCargos AS ec', 'tc.idTipoCargo', '=', 'ec.idCargo')
-        ->where([['ec.idEmpleado', '=', $this->IdEmpleado],['tc.Cargo',$cargo]])->get();
-        return count($can)>0?True:False;
+            ->join('EmpleadosCargos AS ec', 'tc.idTipoCargo', '=', 'ec.idCargo')
+            ->where([['ec.idEmpleado', '=', $this->IdEmpleado], ['tc.Cargo', $cargo]])->get();
+        return count($can) > 0 ? True : False;
     }
 
     public function scopeBarItems($query)

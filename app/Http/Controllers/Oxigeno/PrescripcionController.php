@@ -17,6 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Collection;
 use SebastianBergmann\Environment\Console;
 
 class PrescripcionController extends Controller
@@ -49,7 +50,10 @@ class PrescripcionController extends Controller
                 + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS Paciente"),
             'est.nombre as estado',
             'v_pres.elapsed_time_in_min AS elapsed_time'
-        )
+        )->with(['contenedores' => function ($query) {
+            $query->select('ox_contenedor.id', 'id_tipo_contenedor', 'disponibilidad', 'capacidad', 'serie', 'n_iden_propietario', 'tc.descripcion as tipo')
+                ->join('ox_tipo_contenedor as tc', 'id_tipo_contenedor', 'tc.id');
+        }])
             ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'v_pres.id_paciente', 'pac.IdPaciente')
             ->join('ox_prescripcion_estados AS est', 'v_pres.id_estado', 'est.id')
             ->whereRaw($rawQuery)
@@ -79,7 +83,10 @@ class PrescripcionController extends Controller
                 "
             ),
             'est.nombre as estado'
-        )
+        )->with(['contenedores' => function ($query) {
+            $query->select('ox_contenedor.id', 'id_tipo_contenedor', 'disponibilidad', 'capacidad', 'serie', 'n_iden_propietario', 'tc.descripcion as tipo')
+                ->join('ox_tipo_contenedor as tc', 'id_tipo_contenedor', 'tc.id');
+        }])
             ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'ox_prescripciones.id_paciente', 'pac.IdPaciente')
             ->join('ox_prescripcion_estados AS est', 'ox_prescripciones.id_estado', 'est.id')
             ->whereRaw("ox_prescripciones.id_atencion = $id_atencion")
@@ -129,7 +136,8 @@ class PrescripcionController extends Controller
             ]);
             //Habilito la inserción de primary key
             DB::unprepared('SET IDENTITY_INSERT ox_prescripciones ON');
-            PrescripcionDetalle::create($request->all());
+            $prescrip = PrescripcionDetalle::create($request->all());
+            $prescrip->contenedores()->attach($request['id_contenedores']);
             DB::unprepared('SET IDENTITY_INSERT ox_prescripciones OFF');
             Auditoria::Registrar($request->id_empleado_apertura, 'ox_prescripciones', 'prescripcion_registrar', $request->id);
             DB::commit();
@@ -162,6 +170,7 @@ class PrescripcionController extends Controller
             $prescripcion->id_empleado_prescribe  = $request->id_empleado_prescribe;
             $prescripcion->id_empleado_apertura   = $request->id_empleado_apertura;
             $prescripcion->save();
+            $prescripcion->contenedores()->attach($request['id_contenedores']);
             Auditoria::Registrar($request->id_empleado_apertura, 'ox_prescripciones', 'prescripcion_registrar', $prescripcion->id);
             $prescripcion_old->id_estado          = 2;
             $prescripcion_old->fecha_cierre       = $request->fecha_apertura;
@@ -332,6 +341,19 @@ class PrescripcionController extends Controller
         $fecha = new Carbon($request->fecha);
         $resultado = DB::connection("sqlsrv")->select("EXEC Ox_ProduccionOxigenoPorFechaDetallado ?", [$fecha]);
         $resultado = collect($resultado);
+        switch ($request->tipo_flujo) {
+            case 1:
+                $resultado = $resultado->where('tipo_flujo_contenedor','=','RED');
+                break;
+            case 2:
+                $resultado = $resultado->where('tipo_flujo_contenedor','=','CILINDRO');
+                break;
+
+            default:
+                # code...
+                break;
+        }
+        $resultado = $this->addContenedoresByPrescripcion($resultado);
         $resultado = $resultado->groupBy('id_atencion');
         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
         $pdf = new MPDFClass(
@@ -352,7 +374,7 @@ class PrescripcionController extends Controller
             'ox_prescripciones',
             'prescripcion_generar_reporte_diario',
             0,
-            'fecha: '.$fecha
+            'fecha: ' . $fecha
         );
         return $pdf->stream(date('Y-m-d', strtotime($fecha))  . '.pdf');
     }
@@ -456,6 +478,7 @@ class PrescripcionController extends Controller
             }
         }
         $resultado = collect($resultado);
+        $resultado = $this->addContenedoresByPrescripcion($resultado);
         $resultado = $resultado->groupBy('fecha');
         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
         $pdf = new MPDFClass(
@@ -476,7 +499,7 @@ class PrescripcionController extends Controller
             'ox_prescripciones',
             'prescripcion_generar_reporte_paciente',
             0,
-            'id_atencion: '.$id_atencion
+            'id_atencion: ' . $id_atencion
         );
         return $pdf->stream($id_atencion  . '.pdf');
     }
@@ -595,6 +618,25 @@ class PrescripcionController extends Controller
     public function convertirLitros(Float $cant)
     {
         return $cant / 1000;
+    }
+    /**
+     * @param  Collection  prescripciones
+     * @return Collection  prescripciones
+     */
+    public function addContenedoresByPrescripcion($prescripciones)
+    {
+        return $prescripciones->map(function ($item) {
+            $item = (array)$item;
+            $contenedores = DB::table('ox_contenedor')
+                ->select('ox_contenedor.id', 'id_tipo_contenedor', 'disponibilidad', 'capacidad', 'serie', 'n_iden_propietario', 'tc.descripcion as tipo')
+                ->join('ox_prescripcion_contenedor as pc', 'ox_contenedor.id', 'pc.id_ox_contenedor')
+                ->join('ox_tipo_contenedor as tc', 'id_tipo_contenedor', 'tc.id')
+                ->where([['pc.id_ox_prescripcion', '=', $item['id']]])
+                ->get();
+            $item['contenedores'] = $contenedores;
+            $item = (object)$item;
+            return $item;
+        });
     }
     public function calcConsumoDiario()
     {

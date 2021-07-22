@@ -359,6 +359,7 @@ export default {
       { text: "Paciente", value: "Paciente", sortable: false },
       { text: "Flujo Actual", value: "cantidad", sortable: false },
       { text: "Cons. Actual", value: "total", sortable: false },
+      { text: "Tipo", value: "tipo_flujo_contenedor", sortable: false },
       { text: "Apertura", value: "fecha_apertura", sortable: false },
       { text: "Ultimo calc.", value: "fecha_calculo", sortable: false },
       { text: "Cierre", value: "fecha_cierre", sortable: false },

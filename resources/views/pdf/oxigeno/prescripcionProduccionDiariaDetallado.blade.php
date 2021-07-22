@@ -18,13 +18,15 @@
             <table class="full-width mt-10 mb-10">
                 <thead class="">
                     <tr>
-                        <th class="border-top-bottom desc-9 text-left" width="15%">HORA APERT.</th>
-                        <th class="border-top-bottom desc-9 text-left" width="10%">Cons. Min.</th>
-                        <th class="border-top-bottom desc-9 text-left" width="10%">FLUJO</th>
-                        <th class="border-top-bottom desc-9 text-left" width="10%">N° RECETA</th>
-                        <th class="border-top-bottom desc-9 text-left" width="30%">PRESCRIPTOR</th>
-                        <th class="border-top-bottom desc-9 text-left" width="15%">ESTADO</th>
-                        <th class="border-top-bottom desc-9 text-left" width="10%">TOTAL</th>
+                        <th class="border-top-bottom desc-9 text-left" width="8%">Servicio</th>
+                        <th class="border-top-bottom desc-9 text-left" width="11%">HORA APERT.</th>
+                        <th class="border-top-bottom desc-9 text-left" width="8%">Cons. Min.</th>
+                        <th class="border-top-bottom desc-9 text-left" width="8%">FLUJO</th>
+                        <th class="border-top-bottom desc-9 text-left" width="8%">N° RECETA</th>
+                        <th class="border-top-bottom desc-9 text-left" width="20%">PRESCRIPTOR</th>
+                        <th class="border-top-bottom desc-9 text-left" width="6%">ESTADO</th>
+                        <th class="border-top-bottom desc-9 text-left" width="22%">CONTENEDOR</th>
+                        <th class="border-top-bottom desc-9 text-left" width="9%">TOTAL</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -39,28 +41,42 @@
                             }
                         @endphp
                         <tr>
-                            <th class="desc-9 text-left font-none">
+                            <th class="desc-9 text-left font-none" style="font-size: 7px;">
+                                {{ $prescripcion->servicio}}
+                            </th>
+                            <th class="desc-9 text-left font-none" style="font-size: 7px;">
                                 {{ $prescripcion->fecha_apertura . ' ' . substr($prescripcion->hora_apertura, 0, 5) }}
                             </th>
-                            <th class="desc-9 text-left font-none">
+                            <th class="desc-9 text-left font-none" style="font-size: 7px;">
                                 {{ $prescripcion->elapsed_time_in_min }} min</th>
-                            <th class="desc-9 text-left font-none">
+                            <th class="desc-9 text-left font-none" style="font-size: 7px;">
                                 {{ $prescripcion->cantidad }} L/min</th>
-                            <th class="desc-9 text-left font-none">
+                            <th class="desc-9 text-left font-none" style="font-size: 7px;">
                                 {{ $prescripcion->receta }}
                             </th>
-                            <th class="desc-9 text-left font-none">
+                            <th class="desc-9 text-left font-none" style="font-size: 7px;">
                                 {{ $prescripcion->prescriptor }}</th>
-                            <th class="desc-9 text-left font-none">
+                            <th class="desc-9 text-left font-none" style="font-size: 7px;">
                                 {{ $prescripcion->estado }}
                             </th>
-                            <th class="desc-9 text-left font-none">
-                                {{ round($prescripcion->total, 3)}} <b>m<sup>3</sup></b>
+                            <th class="desc-9 text-left font-none" style="font-size: 7px;">
+                                <ul>
+                                    @foreach ($prescripcion->contenedores as $contenedor)
+                                        @if ($contenedor->id_tipo_contenedor == 1)
+                                            <li>{{ $contenedor->tipo. ' - ' . $contenedor->capacidad}} m<sup>3</sup> {{ ' - ' . $contenedor->serie }}</li>
+                                        @else
+                                            <li>{{ $contenedor->tipo . '-' . $contenedor->serie }}</li>
+                                        @endif
+                                    @endforeach
+                                </ul>
+                            </th>
+                            <th class="desc-9 text-left font-none" style="font-size: 7px;">
+                                {{ round($prescripcion->total, 3) }} <b>m<sup>3</sup></b>
                             </th>
                         </tr>
                     @endforeach
                     <tr>
-                        <th class="border-bottom desc-9 text-left" colspan="6"><b>TOTAL</b>
+                        <th class="border-bottom desc-9 text-left" colspan="8"><b>TOTAL</b>
                         </th>
                         <th class="border-bottom desc-9 text-left">
                             {{ round($subtotal, 3) }} <b>m<sup>3</sup></b>
@@ -80,10 +96,10 @@
     <table class="full-width mb-20">
 
         <tr>
-            <td width="90%">
+            <td width="91%">
                 <p class="desc">TOTAL CONSUMIDO:</p>
             </td>
-            <td width="10%">
+            <td width="9%">
                 <p class="desc"><b>{{ round($total, 3) }} m<sup>3</sup></b></p>
             </td>
         </tr>
