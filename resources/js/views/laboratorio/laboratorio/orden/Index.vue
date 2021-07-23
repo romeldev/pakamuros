@@ -1,37 +1,15 @@
 <template>
   <v-card>
-    <v-fab-transition>
-      <v-btn
-        fab
-        large
-        absolute
-        v-show="false"
-        dark
-        bottom
-        right
-        class="v-btn--example"
-      >
-        <v-icon>mdi-bell-outline</v-icon>
-      </v-btn>
-    </v-fab-transition>
-    <v-card-title>
+    <v-card-title class="justify-end ">
       <v-row>
-        <v-col cols="9" class="py-0">
+        <v-col cols="auto">
           <div class="input-group">
-            <span
-              class="input-group-text"
-              id="inputGroup-sizing-default"
-              style="width: 220px !important"
-              >Tipo Busqueda de paciente:</span
-            >
             <div style="width: 200px !important">
               <v-select
+                outlined
                 dense
-                solo
                 hide-details
-                single-line
-                class="form-control"
-                label="Tip. Busq. Paciente"
+                label="Tipo Busqueda Paciente"
                 v-model="search.tipo"
                 :items="tiposBusquedasOrd"
                 item-value="id"
@@ -40,27 +18,23 @@
               ></v-select>
             </div>
             <v-text-field
-              class="form-control my-0 py-0"
-              style="width: 170px !important"
+              class="my-0 py-0"
+              style="width: 25rem !important"
               v-model="search.parametro"
               label="Parametro busqueda de paciente"
-              single-line
+              outlined
+              dense
               hide-details
               v-on:keyup.enter="searchOrdenes"
             ></v-text-field>
             <div style="width: 130px !important">
               <v-select
+                outlined
                 dense
-                solo
-                :dark="search.estado === 'Incompleto'"
                 hide-details
-                single-line
-                :class="
-                  search.estado === 'Incompleto'
-                    ? 'form-control error'
-                    : 'form-control'
-                "
-                label="Estados"
+                :dark="search.estado === 'Incompleto'"
+                :class="search.estado === 'Incompleto' ? 'error' : ''"
+                label="Estado Orden"
                 v-model="search.estado"
                 :items="estadosBusquedasOrd"
                 item-value="id"
@@ -77,32 +51,28 @@
             >
               Buscar
             </v-btn>
+            <v-btn
+              depressed
+              class="btn btn-outline-secondary mb-2"
+              color="secundary"
+              :loading="loading"
+              @click="limpiar()"
+            >
+              Limpiar
+            </v-btn>
           </div>
         </v-col>
-        <v-col
-          cols="3"
-          class="py-0 d-flex justify-space-between"
-          align-self="end"
+        <v-spacer></v-spacer>
+        <v-btn
+          depressed
+          color="success"
+          :loading="loading"
+          v-if="can('OrdenesPatologia', 'Agregar')"
+          class="float-right text-xs mr-2"
+          @click="$router.push({ name: 'laboratorio.orden.registro' })"
         >
-          <v-btn
-            depressed
-            class="btn btn-outline-secondary mb-2"
-            color="secundary"
-            :loading="loading"
-            @click="limpiar()"
-          >
-            Limpiar
-          </v-btn>
-          <v-btn
-            color="green darken-1"
-            dark
-            v-if="can('OrdenesPatologia', 'Agregar')"
-            class="mb-2"
-            @click="$router.push({ name: 'laboratorio.orden.registro' })"
-          >
-            Registrar
-          </v-btn>
-        </v-col>
+          <i class="fa fa-plus"></i> &nbsp; REGISTRAR
+        </v-btn>
       </v-row>
     </v-card-title>
     <v-card-text class="pb-0">
@@ -325,7 +295,7 @@ export default {
     searchParam: null,
     idOrdenSelected: null,
     loading: false,
-    pageSizes: [3, 6, 9,12,15],
+    pageSizes: [3, 6, 9, 12, 15],
     items: [],
     diagnosticSelected: "",
     headers: [],
@@ -808,14 +778,18 @@ export default {
         } else {
           tempKey[key] = this.search[key];
           Object.assign(query, tempKey);
-          this.$router.push({ query }).catch((error)=>{console.log('load')});
+          this.$router.push({ query }).catch((error) => {
+            console.log("load");
+          });
         }
       });
     },
     asignParameters(item) {
       let query = Object.assign({}, this.$route.query);
       Object.assign(query, item);
-      this.$router.push({ query }).catch((error)=>{console.log('asign')});
+      this.$router.push({ query }).catch((error) => {
+        console.log("asign");
+      });
     },
   },
 };
