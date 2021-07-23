@@ -1,0 +1,50 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateOxMovimientosContenedorTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('ox_movimientos_contenedor', function (Blueprint $table) {
+            $table->id();
+            $table->bigInteger('nro_grupo');
+            $table->unsignedBigInteger('id_paciente');
+            $table->unsignedBigInteger('id_motivo');
+            $table->unsignedBigInteger('id_servicio_origen');
+            $table->unsignedBigInteger('id_servicio_destino');
+            $table->unsignedBigInteger('id_empleado_registra');
+            $table->unsignedBigInteger('id_empleado_transporta')->nullable();
+            $table->unsignedBigInteger('id_empleado_recibe')->nullable();
+            $table->dateTime('fecha_traslado', 0)->useCurrent();
+            $table->dateTime('fecha_reg', 0)->useCurrent();
+            $table->text('observacion')->nullable();
+        });
+        DB::connection('sqlsrv_sigh')->table('ListBarItems')->insert(
+            [
+                'Texto'       => 'Movimiento de contenedores',
+                'Clave'       => 'OXMC',
+                'IdListGrupo' => 2004,
+                'Indice' => 2,
+                'KeyIcon' => 'HistoriaClinica'
+            ]
+        );
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('ox_movimientos_contenedor');
+    }
+}

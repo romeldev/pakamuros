@@ -40,5 +40,11 @@ export const oxigenoRoutes = {
             name: "reportes",
             component: require('../views/oxigeno/Reporte').default,
         },
+        {
+            path: "/spa/oxigeno/movimiento-contenedor",
+            name: "ox-movimiento-contenedor",
+            component: require('../views/oxigeno/movimiento_contenedor').default,
+            props: { clave: "OXMC" },
+        },
     ]
 };
