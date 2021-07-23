@@ -56,8 +56,11 @@ class CreateInvAlmacenesTable extends Migration
         $item = DB::connection('sqlsrv_sigh')->table('ListBarItems')
             ->where('Clave', '=', 'INVGENALM')->first();
 
-        DB::connection('sqlsrv_sigh')->table('RolesItems')
+        if ($item != null) {
+            DB::connection('sqlsrv_sigh')->table('RolesItems')
             ->where('IdListItem', '=', $item->IdListItem)->delete();
+        }
+
 
         DB::connection('sqlsrv_sigh')->table('ListBarItems')
             ->where('IdListGrupo', '=', $id)->delete();

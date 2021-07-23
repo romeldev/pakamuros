@@ -57,4 +57,9 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('prescriptores-select', 'PrescripcionController@prescriptoresSelect');
     //Personal
     Route::post('personal-select', 'PrescripcionController@listarAllSelect');
+
+    //movimiento contenedores
+    Route::post('movimiento-contenedor', 'MovimientoContenedorController@index');
+    Route::post('movimiento-contenedor/motivos-select', 'MovimientoContenedorController@motivosSelect');
+    Route::post('movimiento-contenedor/servicios-select', 'MovimientoContenedorController@serviciosSelect');
 });

@@ -2092,6 +2092,13 @@ var oxigenoGroup = {
     },
     clave: "OXBC"
   }, {
+    icon: "mdi-clipboard-edit-outline",
+    title: "Movimiento de contenedores",
+    to: {
+      name: "ox-movimiento-contenedor"
+    },
+    clave: "OXMC"
+  }, {
     icon: "mdi-transfer",
     title: "Trasiego",
     to: {

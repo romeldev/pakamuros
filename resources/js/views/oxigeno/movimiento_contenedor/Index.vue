@@ -10,7 +10,7 @@
         color="primary"
         class="float-right text-xs mr-2"
         :loading="loading"
-        @click="openAlmacenForm()"
+        @click="openMovimientoForm()"
       >
         <i class="fa fa-plus"></i> &nbsp; REGISTRAR
       </v-btn>
@@ -21,6 +21,7 @@
         :items="entriesItems"
         :loading="loading"
         loading-text="Cargando..."
+        dense
         class="elevation-1"
         disable-pagination
         :hide-default-footer="true"
@@ -128,6 +129,12 @@
         </v-col>
       </v-row>
     </v-card-text>
+    <movimiento-form
+      :dialog.sync="showForm.movimiento"
+      :action.sync="actionForm.movimiento"
+      :item.sync="itemSelected"
+    >
+    </movimiento-form>
   </v-card>
 </template>
 
@@ -137,7 +144,7 @@ export default {
     clave: { type: String, required: false, default: "CLAVESUBMODULO" },
   },
   components: {
-    //PrescripcionForm: () => import("./PrescripcionForm.vue"),
+    MovimientoForm: () => import("./MovimientoForm.vue"),
   },
   data: () => ({
     pageSizes: [3, 6, 9],
@@ -146,9 +153,7 @@ export default {
     headers: [],
     searchTipesItems: [],
     showForm: {
-      production: false,
-      prescripcionDetalles: false,
-      contabilizarProd: false,
+      movimiento: false,
     },
     search: {
       tipo: "",
@@ -159,9 +164,7 @@ export default {
       pageSize: 9,
     },
     actionForm: {
-      production: false,
-      prescripcionDetalles: false,
-      contabilizarProd: false,
+      movimiento: false,
     },
     itemSelected: null,
   }),
@@ -172,12 +175,22 @@ export default {
   mounted() {
     this.initialForm();
     this.headers = [
-        { text: "Grupo", value: "nro_grupo", sortable: false },
-        { text: "Grupo", value: "nro_grupo", sortable: false },
+      { text: "Grupo", value: "nro_grupo", sortable: false },
+      { text: "Paciente", value: "paciente", sortable: false },
+      { text: "Motivo", value: "motivo", sortable: false },
+      { text: "S. Origen", value: "servicio_origen", sortable: false },
+      { text: "S. Destino", value: "servicio_destino", sortable: false },
+      { text: "Registra", value: "emp_reg", sortable: false },
+      { text: "Registra", value: "emp_reg", sortable: false },
+      { text: "Transporta", value: "emp_transp", sortable: false },
+      { text: "Recibe", value: "emp_recibe", sortable: false },
+      { text: "Fecha Traslado", value: "fecha_traslado", sortable: false },
+      { text: "Fecha Reg.", value: "fecha_reg", sortable: false },
+      { text: "", value: "actions", sortable: false },
     ];
     this.searchTipesItems = [{ value: "TIPO1", text: "Tipo 01" }];
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);
-    //this.loadItems();
+    this.loadItems();
   },
   methods: {
     initialForm() {
@@ -197,12 +210,16 @@ export default {
     limpiar() {
       console.log("ingrese funcion limpiar");
     },
+    openMovimientoForm(action = "CREATE") {
+      this.showForm.movimiento = true;
+      this.actionForm.movimiento = action;
+    },
     loadItems() {
       //PAGINATED ITEMS OF PRESCRIPCIONES
       this.loading = true;
       this.entriesItems = [];
       axios
-        .post("/api/ejemplo", this.search)
+        .post("/api/oxigeno/movimiento-contenedor", this.search)
         .then(({ data }) => {
           this.entriesItems = data.resultado.data;
           this.search.totalPages = data.resultado.last_page;

@@ -15,14 +15,14 @@ class CreateOxMotivosMovimientoContenedorTable extends Migration
     {
         Schema::create('ox_motivos_movimiento_contenedor', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('nombre');
         });
         DB::table('ox_motivos_movimiento_contenedor')->insert([
-            ['name' => 'CONSUMO INTERNO'],
-            ['name' => 'VENTA'],
-            ['name' => 'DONACIÓN'],
-            ['name' => 'TRANSFERENCIA'],
-            ['name' => 'DEVOLUCIÓN AL ALMACEN'],
+            ['nombre' => 'CONSUMO INTERNO'],
+            ['nombre' => 'VENTA'],
+            ['nombre' => 'DONACIÓN'],
+            ['nombre' => 'TRANSFERENCIA'],
+            ['nombre' => 'DEVOLUCIÓN AL ALMACEN'],
         ]);
     }
 
