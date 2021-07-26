@@ -340,38 +340,70 @@ class FarmaciaReporteController extends Controller
     }
 
 
-    private function getCabeceraReporteConsumoMensual($idAtencion)
+    private function getCabeceraReporteConsumoMensual($nroCuenta, $nroMes)
     {
         $datosCabeceraReporte = array();
         $datosCabeceraReporte["filtro"] = "Por N° de cuenta";
-        $peticion = AtencionController::descripcionCorta($idAtencion);
+        $peticion = AtencionController::descripcionCorta($nroCuenta);
         $datosCabeceraReporte["paciente"] = $peticion->descrip_paciente.'<br>'.$peticion->descrip_cuenta;
+
+        $meses = $this->relacionMesesPorCuenta($nroCuenta);
+        foreach ($meses as $row)
+        {
+            if($row->mes === $nroMes)
+            {
+                $datosCabeceraReporte["mes"] = $row->descrip_mes;
+            }
+        }
         return $datosCabeceraReporte;
     }
 
     public function reporte_consumo_cuenta_componentes (Request $request)
     {
-
+        $nroCuenta = $request->nroCuenta;
+        $resultado = DB::connection("sqlsrv_sigh")->select("exec atencionesSelecionarPorCuenta ?", [$nroCuenta]);
+        if(count($resultado) > 0)
+        {
+            $resultado = $resultado[0];
+            $fechaIngreso = ($resultado->FechaIngreso)?(new Carbon($resultado->FechaIngreso))->format('d-m-Y'):'';
+            $fechaEgreso = ($resultado->FechaEgreso)?(new Carbon($resultado->FechaEgreso))->format('d-m-Y'):'';
+            $meses = $this->relacionMesesPorCuenta($nroCuenta);
+            $respuesta = Array();
+            $respuesta["descripcion"] = "F. Ing: $fechaIngreso - F. Egreso: $fechaEgreso - {$resultado->dTipoServicio} - (Estado: {$resultado->estadoCta}) IAFA: {$resultado->dFuenteFinanciamiento}";
+            $respuesta["nroHistoria"] = $resultado->NroHistoriaClinica;
+            $respuesta["nombrePaciente"] = "{$resultado->ApellidoPaterno} {$resultado->ApellidoMaterno} {$resultado->PrimerNombre} {$resultado->SegundoNombre}";
+            $respuesta = collect($respuesta);
+            return ['status' => 200, 'message' => 'OK', 'result' => $respuesta, 'meses' => $meses];
+        }
+        return ['status' => 500, 'message' => 'No se encontró la cuenta', 'result' => Array(), 'meses' => Array()];
     }
 
-    private function reporte_consumo_cuenta_mensual_data($mes, $idCuenta)
+    private function reporte_consumo_cuenta_mensual_data($nroCuenta, $nroMes)
     {
-        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE_CONSOLIDADO ", [$mes, $idCuenta]);
+        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE_CONSOLIDADO ?, ?", [$nroMes, $nroCuenta]);
         return $respuestas;
     }
 
-    public function reporte_consumo_cuenta_mensual_pdf(Request $request)
+    public function reporte_consumo_cuenta_pdf(Request $request)
     {
         ini_set("pcre.backtrack_limit", "9999999");
-        // Parametros de solicitud
-        $mes        = $request->mes;
-        $idCuenta   = $request->idCuenta;
+        $idCuenta = $request->nro_cuenta;
+        $tipo = $request->tipo;
 
+        if($tipo === 'mensual')
+        {
+            $nroMes = $request->mes;
+            $this->reporte_consumo_cuenta_mensual_pdf($idCuenta, $nroMes);
+        }
+    }
+
+    public function reporte_consumo_cuenta_mensual_pdf($nroCuenta, $nroMes)
+    {
         // Parametros de cabecera de pagina
         $datosEncabezadoPdf = (object)$this->getDatosEncabezadoPdf();
 
         // Parametros de cabecera del reporte
-        $datosCabeceraReporte = (object) $this->getCabeceraReporteConsumoMensual($idCuenta);
+        $datosCabeceraReporte = (object) $this->getCabeceraReporteConsumoMensual($nroCuenta, $nroMes);
 
         // --------------------------------------------------------------------------
         // INICIALIZAR REPORTE PDF
@@ -379,8 +411,8 @@ class FarmaciaReporteController extends Controller
 
         // AGREGAR PÁGINAS
         $pdf->loadHeaderView('pdf.farmacia.header_landscape', compact('datosEncabezadoPdf'));
-        $datos = $this->reporte_consumo_cuenta_mensual_data($mes, $idCuenta);
-        $pdf->loadView('pdf.farmacia.consumo_paciente_mensual', compact('datosCabeceraReporte', 'datos'));
+        $datos = $this->reporte_consumo_cuenta_mensual_data($nroCuenta, $nroMes);
+        $pdf->loadView('pdf.farmacia.consumo_cuenta_mensual', compact('datosCabeceraReporte', 'datos'));
 
         $pdf->stream();
     }

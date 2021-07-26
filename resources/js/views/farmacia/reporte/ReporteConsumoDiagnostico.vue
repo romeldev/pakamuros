@@ -296,6 +296,7 @@ export default {
         loading: false,
         modalSeleccionarFecha: false,
         dates: [new Date().toISOString().substr(0, 10), new Date().toISOString().substr(0, 10)],
+        date: null
 
     }),
     watch: {
@@ -309,7 +310,7 @@ export default {
         },
         paciente: function(val) {
             this.atencion.IdAtencion = null;
-            this.atencion.fuente_financiamiento.Descripcion = null;
+            this.atencion.FuenteFinanciamiento = null;
         },
 
         dialogPaciente: function (val)
@@ -360,8 +361,8 @@ export default {
         inicializar() {
             this.setCabeceraConsumo();
             this.setCabeceraPerfil();
-            this.setPaciente();
             this.setAtencion();
+            this.setPaciente();
             this.setComboPerfil();
         },
 
