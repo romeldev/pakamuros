@@ -237,6 +237,13 @@ export default {
                             clave: "ID_LabProduccion",
                             color: "",
                         },
+                        {
+                            icon: "mdi-file-pdf",
+                            title: "Examenes por Paciente",
+                            to: {name: "laboratorio.reportes.examen.paciente"},
+                            clave: "ID_LabProduccion",
+                            color: "",
+                        },
                     ],
                 },
 
