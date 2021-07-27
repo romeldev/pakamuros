@@ -1,0 +1,242 @@
+<template>
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <h3>REPORTE DE EXAMENES POR PACIENTE</h3>
+        <hr />
+        <fieldset class="mb-1">
+          <legend
+            style="
+              display: flex !important;
+              justify-content: space-around !important;
+            "
+          >
+            <div class="form-check form-check-inline">
+              <input
+                type="radio"
+                class="form-check-input"
+                name="procedencia"
+                v-model="parametros.tipo_paciente"
+                value="INTERNO"
+              />
+              <label class="form-check-label" for="flexCheckDefault">
+                Paciente (Con N° de cuenta)
+              </label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                type="radio"
+                class="form-check-input"
+                name="procedencia"
+                v-model="parametros.tipo_paciente"
+                value="EXTERNO"
+              />
+              <label class="form-check-label" for="flexCheckDefault">
+                Externo (Con Boleta)
+              </label>
+            </div>
+          </legend>
+          <v-row v-if="parametros.tipo_paciente === 'INTERNO'" justify="center">
+            <v-col cols="auto" class="py-1">
+              <v-text-field
+                type="number"
+                dense
+                min="0"
+                label="N° Cuenta"
+                style="width: 10rem !important"
+                v-model="parametros.id_atencion"
+                v-on:keyup.enter="buscarAtencion()"
+                append-outer-icon="mdi-magnify"
+                @click:append-outer="show.modalAtencion = true"
+                :error-messages="errors.id_atencion"
+              >
+              </v-text-field>
+            </v-col>
+          </v-row>
+          <v-row justify="space-around">
+            <v-col cols="auto" class="py-1 px-1">
+              <v-text-field
+                dense
+                style="width: 17rem !important"
+                v-bind:value="atencion.ApellidosNombres"
+                label="Paciente"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="auto" class="py-1">
+              <v-text-field
+                dense
+                v-bind:value="atencion.Servicio"
+                placeholder="Servicio"
+                label="Servicio"
+              ></v-text-field>
+            </v-col>
+          </v-row>
+        </fieldset>
+        <v-divider></v-divider>
+
+        <v-row>
+          <v-col cols="6" class="d-flex justify-space-between" align-self="end">
+            <v-btn
+              depressed
+              class="btn btn-outline-secondary mb-2"
+              block
+              color="secundary"
+              :loading="loading"
+              @click="limpiar()"
+            >
+              Limpiar
+            </v-btn>
+          </v-col>
+          <v-col cols="6" class="d-flex justify-space-between" align-self="end">
+            <v-btn
+              depressed
+              class="btn btn-outline-secondary mb-2"
+              block
+              color="primary"
+              type="submit"
+              :loading="loading"
+              @click="generarReporte()"
+            >
+              Generar reporte
+            </v-btn>
+          </v-col>
+        </v-row>
+        <modal-atencion-by-paciente
+          :return.sync="atencion"
+          :showModal.sync="show.modalAtencion"
+        ></modal-atencion-by-paciente>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import ModalAtencionByPaciente from "../../recursosGenerales/ModalAtencionByPaciente.vue";
+export default {
+  name: "ReportExamenesPorPaciente",
+  components: {
+    ModalAtencionByPaciente,
+  },
+  data: () => ({
+    loading: false,
+    parametros: {
+      tipo_paciente: "INTERNO",
+      id_atencion: null,
+    },
+    atencion: {
+      ApellidosNombres: null,
+      IdAtencion: null,
+      Servicio: null,
+    },
+    show: {
+      modalAtencion: false,
+    },
+    errors: [],
+  }),
+  watch: {
+    "atencion.IdAtencion": {
+      handler: function (val, oldVal) {
+        this.parametros.id_atencion = val;
+      },
+    },
+  },
+  mounted() {},
+  methods: {
+    buscarAtencion() {
+      this.loading = true;
+      this.items = [];
+      axios
+        .post("/api/oxigeno/buscar/atenciones-covid", {
+          tipo: "IdAtencion",
+          parametro: this.parametros.id_atencion,
+        })
+        .then(({ data }) => {
+          if (data.resultado.data.length > 0) {
+            this.atencion = data.resultado.data[0];
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    generarReporte() {
+      let p = this.parametros;
+      let query = "?";
+      Object.keys(p).forEach((key, index) => {
+        query = query + `${key}=${p[key]}&`;
+      });
+      if (p.id_atencion === null || p.id_atencion.length === 0) {
+        Toast.fire({
+          icon: "error",
+          title: "Debe ingresar parametros de busqueda",
+        });
+        return;
+      }
+      window.open(
+        `/laboratorio/reports/examenes-by-paciente/${query}`,
+        "_blank"
+      );
+    },
+    swalMessage(msg, title = "Advertencia!", icon = "warning") {
+      Swal.fire({
+        title: title,
+        text: msg,
+        icon: icon,
+        confirmButtonText: "OK",
+      });
+    },
+    limpiar() {
+      this.parametros = {
+        tipo_paciente: "INTERNO",
+        id_atencion: null,
+      };
+      this.atencion = {
+        ApellidosNombres: null,
+        IdAtencion: null,
+        Servicio: null,
+      };
+    },
+  },
+};
+</script>
+
+<style scoped>
+fieldset {
+  display: block;
+  margin-inline-start: 2px !important;
+  margin-inline-end: 2px !important;
+  padding-block-start: 0.35em !important;
+  padding-inline-start: 0.75em !important;
+  padding-inline-end: 0.75em !important;
+  padding-block-end: 0.625em !important;
+  min-inline-size: min-content !important;
+  border-width: 1px !important;
+  border-style: groove !important;
+  border-color: threedface !important;
+  border-image: initial !important;
+  width: 100%;
+}
+legend {
+  font-size: 14px;
+  display: block !important;
+  padding-inline-start: 2px !important;
+  padding-inline-end: 2px !important;
+  border-width: initial !important;
+  border-style: none !important;
+  border-color: initial !important;
+  border-image: initial !important;
+}
+</style>
+
