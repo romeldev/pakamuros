@@ -30,6 +30,7 @@ class ArchivoClinicoController extends Controller
             ->join("Servicios as s", "s.IdServicio", "=", "c.IdServicio")
             ->leftJoin("Medicos as m", "m.IdMedico", "=", "c.IdMedico")
             ->leftJoin("Empleados as e", "e.IdEmpleado", "=", "m.IdEmpleado")
+            ->leftJoin("TiposEdad as te", "at.IdTipoEdad", "=", "te.IdTipoEdad")
             ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion", "=", "at_da.idAtencion")
             ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen", "=", "estb.IdEstablecimiento")
             ->select(
@@ -40,6 +41,8 @@ class ArchivoClinicoController extends Controller
                 "p.ApellidoMaterno",
                 "p.PrimerNombre",
                 "p.SegundoNombre",
+                "p.NroDocumento",
+                DB::raw("CAST(at.Edad as varchar(3)) +' '+te.Descripcion  AS Edad"),
                 "p.Telefono",
                 "ff.Descripcion AS FuenteFinanciamiento",
                 "s.Nombre as Servicio",
@@ -60,6 +63,7 @@ class ArchivoClinicoController extends Controller
                     'margin_bottom' => 20,
                     'margin_header'        => 5,
                     'margin_footer'        => 5,
+                    "orientation" => "landscape"
                 ]
             );
             $pdf->loadHeaderView('pdf.hc.header');
