@@ -269,8 +269,15 @@ export default {
                         },
                         {
                             icon: "mdi-file-pdf",
-                            title: "Consumo por paciente",
-                            to: {name: "farmacia.reporte.consumo_paciente"},
+                            title: "Consumo por pac/diag",
+                            to: {name: "farmacia.reporte.consumo_diagnostico"},
+                            clave: "ID_ConsumoporNCuenta",
+                            color: "",
+                        },
+                        {
+                            icon: "mdi-file-pdf",
+                            title: "Consumo por cuenta",
+                            to: {name: "farmacia.reporte.consumo_cuenta"},
                             clave: "ID_ConsumoporNCuenta",
                             color: "",
                         },

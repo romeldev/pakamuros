@@ -21,9 +21,14 @@ export const farmaciaRoutes = {
             component: require('../views/farmacia/reporte/ReporteSaldoAlmacen.vue').default,
         },
         {
-            path: "/spa/farmacia/reporte/consumo_paciente",
-            name: "farmacia.reporte.consumo_paciente",
-            component: require('../views/farmacia/reporte/ReporteConsumoPaciente').default,
+            path: "/spa/farmacia/reporte/consumo_diagnostico",
+            name: "farmacia.reporte.consumo_diagnostico",
+            component: require('../views/farmacia/reporte/ReporteConsumoDiagnostico').default,
+        },
+        {
+            path: "/spa/farmacia/reporte/consumo_cuenta",
+            name: "farmacia.reporte.consumo_cuenta",
+            component: require('../views/farmacia/reporte/ReporteConsumoCuenta').default,
         },
     ]
 };

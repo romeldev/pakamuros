@@ -5,4 +5,5 @@ Route::group(['prefix' => 'farmacia', 'namespace' => 'Farmacia'], function ()
     Route::get('reporte/ici_mensual', 'FarmaciaReporteController@reporte_ici_mensual');
     Route::get('reporte/saldo_almacen', 'FarmaciaReporteController@reporte_saldo_almacen');
     Route::get('reporte/consumo_paciente', 'FarmaciaReporteController@reporte_consumo_paciente_pdf');
+    Route::get('reporte/consumo_cuenta', 'FarmaciaReporteController@reporte_consumo_cuenta_pdf');
 });
