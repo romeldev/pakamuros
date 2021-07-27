@@ -63,7 +63,7 @@
           </v-col>
           <v-col cols="auto" class="py-1">
             <v-text-field
-            dense
+              dense
               style="width: 6rem !important"
               v-model="editedItem.hora_traslado"
               type="time"
@@ -100,8 +100,62 @@
             </v-text-field>
           </v-col>
         </v-row>
+        <hr />
+        <fieldset
+          class="mb-1"
+          v-if="['1', '2'].some((elem) => elem === editedItem.id_motivo)"
+        >
+          <legend
+            style="
+              display: flex !important;
+              justify-content: space-around !important;
+            "
+          >
+            <div class="form-check form-check-inline">
+              <input
+                type="radio"
+                class="form-check-input"
+                name="procedencia"
+                v-model="editedItem.tipo_paciente"
+                value="INTERNO"
+              />
+              <label class="form-check-label" for="flexCheckDefault">
+                Paciente (Con N° de cuenta)
+              </label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                type="radio"
+                class="form-check-input"
+                name="procedencia"
+                v-model="editedItem.tipo_paciente"
+                value="EXTERNO"
+              />
+              <label class="form-check-label" for="flexCheckDefault">
+                Externo (Con Boleta)
+              </label>
+            </div>
+          </legend>
+          <v-row>
+            <v-col cols="auto" class="py-1 px-1">
+              <v-text-field
+                type="number"
+                min="0"
+                label="N° Cuenta"
+                style="width: 10rem !important"
+                v-model="editedItem.id_atencion"
+                v-on:keyup.enter="buscarAtencion()"
+                append-outer-icon="mdi-magnify"
+                @click:append-outer="dialogoBusquedaPac = true"
+                :error-messages="errors.id_atencion"
+                :disabled="actions === 'UPDATE'"
+              >
+              </v-text-field>
+            </v-col>
+          </v-row>
+        </fieldset>
         <modal-atenciones-red
-          :showModal.sync="dialogoBusquedaPac"
+          :showModal.sync="show.atencionModal"
           :return.sync="atencion"
         ></modal-atenciones-red>
       </v-card-text>
@@ -122,15 +176,20 @@ export default {
     item: { type: Object },
   },
   components: {
-    //ModalAtencionesRed: () => import("./ModalAtencionesRed"),
+    ModalAtencionesRed: () => import("../produccion/ModalAtencionesRed"),
   },
   data: () => ({
     loading: false,
     dialogoBusquedaPac: false,
     editedItem: {
+      id_motivo: "4",
+      is_externo: false,
+      tipo_paciente: "INTERNO",
+      nro_serie: null,
+      nro_documento: null,
+      id_atencion: null,
       id_paciente: null,
       paciente: null,
-      id_motivo: "4",
       id_servicio_origen: null,
       id_servicio_destino: null,
       id_empleado_registra: null,
@@ -144,13 +203,22 @@ export default {
     },
     entriesMotivosMovimiento: [],
     entriesServicios: [],
+    entriesPrescriptores: [],
+    show: {
+      atencionModal: false,
+    },
+    atencion: {
+      ApellidosNombres: null,
+      IdAtencion: null,
+      Servicio: null,
+    },
     errors: [],
   }),
   computed: {
     formTitle() {
       return this.actions === "CREATE"
-        ? "Nueva Prescripción"
-        : "Actualizar Consumo";
+        ? "Nuevo Movimiento"
+        : "Actualizar Movimiento";
     },
     dialogState: {
       get() {
@@ -158,8 +226,6 @@ export default {
           if (this.actions === "UPDATE") {
             this.editedItem = this.item;
             this.editedItem.receta = null;
-            //this.editedItem.cantidad = null;
-            this.buscarAtencion();
           }
           this.initState();
         }
@@ -169,15 +235,15 @@ export default {
         if (val === false) {
           this.editedItem = {
             id_paciente: null,
-            id_atencion: null,
-            cantidad: null,
-            fecha_apertura: "",
-            hora_apertura: "",
-          };
-          this.atencion = {
-            ApellidosNombres: null,
-            IdAtencion: null,
-            Servicio: null,
+            paciente: null,
+            id_motivo: "4",
+            id_servicio_origen: null,
+            id_servicio_destino: null,
+            id_empleado_registra: null,
+            id_empleado_transporta: null,
+            id_empleado_recibe: null,
+            fecha_traslado: null,
+            observacion: null,
           };
           this.errors = [];
         }
@@ -281,27 +347,32 @@ export default {
 };
 </script>
 
+
 <style scoped>
-.input-x-small {
-  height: 1.5rem !important;
-  width: 10rem !important;
-  font-size: 0.8rem !important;
+fieldset {
+  display: block;
+  margin-inline-start: 2px !important;
+  margin-inline-end: 2px !important;
+  padding-block-start: 0.35em !important;
+  padding-inline-start: 0.75em !important;
+  padding-inline-end: 0.75em !important;
+  padding-block-end: 0.625em !important;
+  min-inline-size: min-content !important;
+  border-width: 1px !important;
+  border-style: groove !important;
+  border-color: threedface !important;
+  border-image: initial !important;
+  width: 100%;
+  height: 100%;
 }
-.span-x-small {
-  height: 1.5rem !important;
-  width: 7rem !important;
-  font-size: 0.8rem !important;
-}
-.width-input-x-small {
-  width: 10rem !important;
-  font-size: 0.8rem !important;
-}
-.height-input-x-small {
-  height: 1.5rem !important;
-  font-size: 0.8rem !important;
-}
-#btn-x-small {
-  width: 1.5rem;
-  height: 1.5rem;
+legend {
+  font-size: 14px;
+  display: block !important;
+  padding-inline-start: 2px !important;
+  padding-inline-end: 2px !important;
+  border-width: initial !important;
+  border-style: none !important;
+  border-color: initial !important;
+  border-image: initial !important;
 }
 </style>
