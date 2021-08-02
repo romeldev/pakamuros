@@ -198,11 +198,11 @@ export default {
             ]
 
             this.informationCallCenterData = [
-                {"IdServicio": 25,   "Nombre":	"ECOGRAFÍA GINECO OBSTÉTRICA"},
-                {"IdServicio": 41,   "Nombre":	"ALTO RIESGO OBSTÉTRICO"},
+                // {"IdServicio": 25,   "Nombre":	"ECOGRAFÍA GINECO OBSTÉTRICA"},
+                // {"IdServicio": 41,   "Nombre":	"ALTO RIESGO OBSTÉTRICO"},
                 {"IdServicio": 60,   "Nombre":	"CRECIMIENTO Y DESARROLLO - CRED"},
                 {"IdServicio": 78,   "Nombre":	"INMUNIZACIONES"},
-                {"IdServicio": 95,   "Nombre":	"ECOGRAFÍA OBSTÉTRICA"},
+                // {"IdServicio": 95,   "Nombre":	"ECOGRAFÍA OBSTÉTRICA"},
                 {"IdServicio": 123,  "Nombre":	"CRED2"},
                 {"IdServicio": 132,  "Nombre":	"MEDICINA GRAL I (PROGRAMAS)"},
                 {"IdServicio": 168,  "Nombre":	"OBSTETRICIA PROCED"},
