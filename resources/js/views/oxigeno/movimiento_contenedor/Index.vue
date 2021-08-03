@@ -15,6 +15,55 @@
         <i class="fa fa-plus"></i> &nbsp; REGISTRAR
       </v-btn>
     </v-card-title>
+    <v-card-title class="justify-end">
+      <v-row>
+        <v-col cols="auto" class="py-0">
+          <div class="input-group">
+            <div style="width: 200px !important">
+              <v-select
+                outlined
+                dense
+                hide-details
+                label="Tip. Busqueda"
+                v-model="search.tipo"
+                :items="searchTipesItems"
+                item-value="id"
+                item-text="value"
+                persistent-hint
+              ></v-select>
+            </div>
+            <v-text-field
+              class="my-0 py-0"
+              style="width: 18rem !important"
+              v-model="search.param"
+              label="Parametro busqueda"
+              outlined
+              dense
+              hide-details
+              v-on:keyup.enter="loadItems"
+            ></v-text-field>
+            <v-btn
+              depressed
+              class="btn btn-outline-secondary form-control ml-1"
+              color="primary"
+              :loading="loading"
+              @click="loadItems"
+            >
+              Buscar
+            </v-btn>
+            <v-btn
+              depressed
+              class="btn btn-outline-secondary mb-2 form-control"
+              color="secundary"
+              :loading="loading"
+              @click="limpiar()"
+            >
+              Limpiar
+            </v-btn>
+          </div>
+        </v-col>
+      </v-row>
+    </v-card-title>
     <v-card-text class="pb-0">
       <v-data-table
         :headers="headers"
@@ -22,61 +71,9 @@
         :loading="loading"
         loading-text="Cargando..."
         dense
-        class="elevation-1"
         disable-pagination
         :hide-default-footer="true"
       >
-        <template v-slot:top>
-          <v-toolbar flat>
-            <v-row>
-              <v-col cols="auto" class="py-0">
-                <div class="input-group">
-                  <div style="width: 200px !important">
-                    <v-select
-                      outlined
-                      dense
-                      hide-details
-                      label="Tip. Busqueda"
-                      v-model="search.tipo"
-                      :items="searchTipesItems"
-                      item-value="id"
-                      item-text="value"
-                      persistent-hint
-                    ></v-select>
-                  </div>
-                  <v-text-field
-                    class="my-0 py-0"
-                    style="width: 18rem !important"
-                    v-model="search.param"
-                    label="Parametro busqueda"
-                    outlined
-                    dense
-                    hide-details
-                    v-on:keyup.enter="loadItems"
-                  ></v-text-field>
-                  <v-btn
-                    depressed
-                    class="btn btn-outline-secondary form-control ml-1"
-                    color="primary"
-                    :loading="loading"
-                    @click="loadItems"
-                  >
-                    Buscar
-                  </v-btn>
-                  <v-btn
-                    depressed
-                    class="btn btn-outline-secondary mb-2 form-control"
-                    color="secundary"
-                    :loading="loading"
-                    @click="limpiar()"
-                  >
-                    Limpiar
-                  </v-btn>
-                </div>
-              </v-col>
-            </v-row>
-          </v-toolbar>
-        </template>
         <template v-slot:item.estado="{ item }">
           <v-chip :color="item.estado === 'Abierto' ? 'green' : ''" x-small>
             <b>{{ item.estado }}</b></v-chip
@@ -153,7 +150,7 @@ export default {
     headers: [],
     searchTipesItems: [],
     showForm: {
-      movimiento: false,
+      movimiento: true,
     },
     search: {
       tipo: "",
@@ -164,7 +161,7 @@ export default {
       pageSize: 9,
     },
     actionForm: {
-      movimiento: false,
+      movimiento: true,
     },
     itemSelected: null,
   }),

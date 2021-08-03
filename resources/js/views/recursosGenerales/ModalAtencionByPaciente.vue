@@ -1,6 +1,6 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="showModal" persistent max-width="60rem">
+    <v-dialog v-model="showModal" persistent max-width="70rem">
       <v-card>
         <v-card-title>
           <h6>Buscar paciente</h6>
@@ -111,7 +111,7 @@ export default {
     showModal: { type: Boolean, default: false, required: true },
     urlSearchPac: {
       type: String,
-      default: "/api/oxigeno/buscar/atenciones-covid",
+      default: "/api/oxigeno/buscar/atenciones",
       required: false,
     },
     return: { type: Object / Array, required: true },

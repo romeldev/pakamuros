@@ -245,9 +245,10 @@ export default {
     areasLaboratorio: [],
     tiposBusquedasOrd: [
       { id: "ApellidosNombres", value: "Apell. y Nomb." },
-      { id: "NroHistoriaClinica", value: "N° Historia Clinica" },
+      { id: "ol.NroHistoriaClinica", value: "N° Historia Clinica" },
       { id: "NroDocumento", value: "Doc. Identidad" },
       { id: "IdOrdenLaboratorio", value: "N° Orden Laboratorio" },
+      { id: "id_atencion", value: "N° Cuenta" },
     ],
     estadosBusquedasOrd: [
       { id: "Todos", value: "Todos" },

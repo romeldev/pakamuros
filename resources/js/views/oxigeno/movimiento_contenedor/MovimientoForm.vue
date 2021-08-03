@@ -6,12 +6,13 @@
       </v-card-title>
       <v-card-text>
         <v-row>
-          <v-col cols="auto" class="py-1">
+          <v-col cols="auto" class="py-1 px-1">
             <v-autocomplete
               outlined
               dense
-              style="width: 15rem !important"
+              hide-details
               label="Motivo"
+              style="width: 20rem!important;"
               v-model="editedItem.id_motivo"
               :items="entriesMotivosMovimiento"
               :error-messages="errors.id_motivo"
@@ -20,10 +21,168 @@
             >
             </v-autocomplete>
           </v-col>
+        </v-row>
+        <hr />
+        <!--START Paciente interno externo-->
+        <fieldset
+          class="mb-7"
+          v-if="['1', '2'].some((elem) => elem === editedItem.id_motivo)"
+        >
+          <legend class="l-s-a">
+            <div class="form-check form-check-inline">
+              <input
+                type="radio"
+                class="form-check-input"
+                name="procedencia"
+                v-model="editedItem.tipo_paciente"
+                value="PACIENTE_INTERNO"
+              />
+              <label class="form-check-label" for="flexCheckDefault">
+                Paciente (Con N° de cuenta)
+              </label>
+            </div>
+            <div
+              class="form-check form-check-inline"
+              v-if="'2' === editedItem.id_motivo"
+            >
+              <input
+                type="radio"
+                class="form-check-input"
+                name="procedencia"
+                v-model="editedItem.tipo_paciente"
+                value="PACIENTE_EXTERNO"
+              />
+              <label class="form-check-label" for="flexCheckDefault">
+                Externo (Con Boleta)
+              </label>
+            </div>
+          </legend>
+          <v-row justify="space-around">
+            <v-col
+              cols="auto"
+              class="py-1 px-1"
+              v-if="editedItem.tipo_paciente === 'PACIENTE_INTERNO'"
+            >
+              <v-text-field
+                dense
+                type="number"
+                min="0"
+                label="N° Cuenta"
+                outlined
+                style="width: 10rem !important"
+                v-model="editedItem.id_atencion"
+                v-on:keyup.enter="buscarAtencion()"
+                append-outer-icon="mdi-magnify"
+                @click:append-outer="show.atencionModal = true"
+                :error-messages="errors.id_atencion"
+                :disabled="actions === 'UPDATE'"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col
+              cols="auto"
+              class="py-1 px-1"
+              v-if="editedItem.tipo_paciente === 'PACIENTE_EXTERNO'"
+            >
+              <div class="input-group">
+                <v-text-field
+                  dense
+                  outlined
+                  label="Serie"
+                  style="width: 7rem !important"
+                  v-model="editedItem.serie"
+                  :error-messages="errors.serie"
+                  :disabled="actions === 'UPDATE'"
+                >
+                </v-text-field>
+                <v-text-field
+                  dense
+                  outlined
+                  label="Correlativo"
+                  style="width: 10rem !important"
+                  v-model="editedItem.nro_documento"
+                  v-on:keyup.enter="buscarComprobante()"
+                  append-outer-icon="mdi-magnify"
+                  @click:append-outer="buscarComprobante()"
+                  :error-messages="errors.nro_documento"
+                  :disabled="actions === 'UPDATE'"
+                >
+                </v-text-field>
+              </div>
+            </v-col>
+            <v-col cols="auto" class="py-1 px-1">
+              <v-text-field
+                dense
+                style="width: 17rem !important"
+                v-bind:value="editedItem.cliente"
+                label="Cliente"
+                disabled
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="auto" class="py-1">
+              <v-text-field
+                dense
+                v-bind:value="editedItem.servicio_destino"
+                placeholder="Servicio"
+                label="Servicio"
+                disabled
+              ></v-text-field>
+            </v-col>
+          </v-row>
+        </fieldset>
+        <!--END Paciente interno externo-->
+        <!--START Dependencia externa-->
+        <fieldset class="mb-7" v-if="'3' === editedItem.id_motivo">
+          <legend class="l-s-a">Dependencia Externa</legend>
+          <v-row>
+            <v-col cols="6" class="py-1 px-1">
+              <v-autocomplete
+                dense
+                outlined
+                label="Dependencia externa"
+                v-model="editedItem.id_dependencia"
+                :items="entriesDependencias"
+                :error-messages="errors.id_dependencia"
+                item-value="idAlmacen"
+                item-text="descripcion"
+              >
+              </v-autocomplete>
+            </v-col>
+          </v-row>
+        </fieldset>
+        <!--END Dependencia externa-->
+        <!--START Contenedores-->
+        <fieldset
+          class="mb-7"
+          v-if="['5', '4'].some((element) => element === editedItem.id_motivo)"
+        >
+          <legend class="l-s-a">Contenedor</legend>
+          <v-row>
+            <v-col cols="auto" class="py-1 px-1">
+              <v-autocomplete
+                dense
+                outlined
+                label="Contenedor"
+                v-model="editedItem.id_contenedor"
+                style="width: 20rem!important;"
+                :items="entriesContenedoresItems"
+                item-value="id"
+                @change=""
+                :error-messages="errors.contenedores"
+              >
+              </v-autocomplete>
+            </v-col>
+          </v-row>
+        </fieldset>
+        <!--END Contenedores-->
+
+        <v-row>
           <v-col cols="auto" class="py-1 px-1">
             <v-autocomplete
               outlined
               dense
+              :disabled="'3' === editedItem.id_motivo"
               style="width: 15rem !important"
               label="Serv. Origen"
               v-model="editedItem.id_servicio_origen"
@@ -38,6 +197,7 @@
             <v-autocomplete
               outlined
               dense
+              :disabled="'3' === editedItem.id_motivo"
               style="width: 15rem !important"
               label="Serv. Destino"
               v-model="editedItem.id_servicio_destino"
@@ -48,8 +208,6 @@
             >
             </v-autocomplete>
           </v-col>
-        </v-row>
-        <v-row>
           <v-col cols="auto" class="py-1">
             <v-text-field
               type="date"
@@ -72,92 +230,55 @@
             ></v-text-field>
           </v-col>
         </v-row>
-        <v-row>
-          <v-col cols="6" class="py-1 px-1">
-            <v-autocomplete
-              dense
-              solo
-              class="form-control"
-              label="Seleccione el prescriptor"
-              v-model="editedItem.id_empleado_prescribe"
-              :items="entriesPrescriptores"
-              :error-messages="errors.id_empleado_prescribe"
-              item-value="IdEmpleado"
-              item-text="ApellidosNombres"
-              clearable
-            >
-            </v-autocomplete>
-          </v-col>
-          <v-col cols="6" class="py-1 px-1">
-            <v-text-field
-              dense
-              solo
-              label="N° Receta"
-              style="width: 15rem !important"
-              v-model="editedItem.receta"
-              :error-messages="errors.receta"
-            >
-            </v-text-field>
-          </v-col>
-        </v-row>
         <hr />
         <fieldset
           class="mb-1"
-          v-if="['1', '2'].some((elem) => elem === editedItem.id_motivo)"
+          v-if="
+            ['1', '2', '3'].some((element) => element === editedItem.id_motivo)
+          "
         >
-          <legend
-            style="
-              display: flex !important;
-              justify-content: space-around !important;
-            "
-          >
-            <div class="form-check form-check-inline">
-              <input
-                type="radio"
-                class="form-check-input"
-                name="procedencia"
-                v-model="editedItem.tipo_paciente"
-                value="INTERNO"
-              />
-              <label class="form-check-label" for="flexCheckDefault">
-                Paciente (Con N° de cuenta)
-              </label>
-            </div>
-            <div class="form-check form-check-inline">
-              <input
-                type="radio"
-                class="form-check-input"
-                name="procedencia"
-                v-model="editedItem.tipo_paciente"
-                value="EXTERNO"
-              />
-              <label class="form-check-label" for="flexCheckDefault">
-                Externo (Con Boleta)
-              </label>
-            </div>
-          </legend>
+          <legend>Contenedores</legend>
           <v-row>
             <v-col cols="auto" class="py-1 px-1">
-              <v-text-field
-                type="number"
-                min="0"
-                label="N° Cuenta"
-                style="width: 10rem !important"
-                v-model="editedItem.id_atencion"
-                v-on:keyup.enter="buscarAtencion()"
-                append-outer-icon="mdi-magnify"
-                @click:append-outer="dialogoBusquedaPac = true"
-                :error-messages="errors.id_atencion"
-                :disabled="actions === 'UPDATE'"
+              <v-autocomplete
+                outlined
+                dense
+                hide-details
+                label="Contenedor"
+                :items="entriesContenedoresItems"
+                v-model="contenedorSelected"
+                append-outer-icon="mdi-plus-circle-outline"
+                @click:append-outer="addContenedores()"
+                return-object
               >
-              </v-text-field>
+              </v-autocomplete>
+            </v-col>
+          </v-row>
+          <v-row>
+            <v-col cols="12" class="py-1 px-1">
+              <v-data-table
+                :headers="headers"
+                no-data-text="No se ha seleccionado ninguna fuente de oxigeno"
+                full-width
+                dense
+                :items="editedItem.contenedores"
+                :footer-props="{
+                  'items-per-page-options': [5],
+                }"
+                :items-per-page="5"
+                ><template v-slot:item.actions="{ item }">
+                  <v-btn icon @click="removeContenedor(item)"
+                    ><v-icon color="error">mdi-minus-circle-outline</v-icon>
+                  </v-btn>
+                </template>
+              </v-data-table>
             </v-col>
           </v-row>
         </fieldset>
-        <modal-atenciones-red
+        <modal-atencion-by-paciente
           :showModal.sync="show.atencionModal"
           :return.sync="atencion"
-        ></modal-atenciones-red>
+        ></modal-atencion-by-paciente>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -169,6 +290,7 @@
 </template>
 
 <script>
+import ModalAtencionByPaciente from "../../recursosGenerales/ModalAtencionByPaciente.vue";
 export default {
   props: {
     dialog: { type: Boolean, default: false },
@@ -176,7 +298,7 @@ export default {
     item: { type: Object },
   },
   components: {
-    ModalAtencionesRed: () => import("../produccion/ModalAtencionesRed"),
+    ModalAtencionByPaciente,
   },
   data: () => ({
     loading: false,
@@ -184,18 +306,23 @@ export default {
     editedItem: {
       id_motivo: "4",
       is_externo: false,
-      tipo_paciente: "INTERNO",
-      nro_serie: null,
+      id_contenedor: null,
+      tipo_paciente: "PACIENTE_INTERNO",
+      serie: null,
       nro_documento: null,
       id_atencion: null,
       id_paciente: null,
-      paciente: null,
+      id_dependencia: null,
+      cliente: null,
       id_servicio_origen: null,
       id_servicio_destino: null,
+      servicio_destino: null,
       id_empleado_registra: null,
       id_empleado_transporta: null,
       id_empleado_recibe: null,
       fecha_traslado: null,
+      hora_traslado: null,
+      contenedores: [],
       observacion: null,
     },
     rules: {
@@ -204,6 +331,8 @@ export default {
     entriesMotivosMovimiento: [],
     entriesServicios: [],
     entriesPrescriptores: [],
+    entriesContenedoresItems: [],
+    entriesDependencias: [],
     show: {
       atencionModal: false,
     },
@@ -212,6 +341,12 @@ export default {
       IdAtencion: null,
       Servicio: null,
     },
+    comprobante: {
+      RazonSocial: null,
+      detalles: [],
+    },
+    contenedorSelected: null,
+    headers: [],
     errors: [],
   }),
   computed: {
@@ -233,18 +368,7 @@ export default {
       },
       set(val) {
         if (val === false) {
-          this.editedItem = {
-            id_paciente: null,
-            paciente: null,
-            id_motivo: "4",
-            id_servicio_origen: null,
-            id_servicio_destino: null,
-            id_empleado_registra: null,
-            id_empleado_transporta: null,
-            id_empleado_recibe: null,
-            fecha_traslado: null,
-            observacion: null,
-          };
+          this.clearEditedItem();
           this.errors = [];
         }
         this.$emit("update:dialog", val);
@@ -252,15 +376,57 @@ export default {
     },
   },
   watch: {
+    atencion(val) {
+      this.editedItem.id_atencion = val.IdAtencion;
+      this.editedItem.cliente = val.ApellidosNombres;
+      this.editedItem.servicio_destino = val.Servicio;
+      this.editedItem.id_servicio_destino = val.IdServicio;
+    },
+    "editedItem.id_motivo": {
+      handler: function (val, oldVal) {
+        this.editedItem.id_servicio_destino = null;
+        this.editedItem.id_dependencia = null;
+        if (val === "1" || val === "2" || val === "3") {
+          this.editedItem.id_servicio_origen = "1276";
+          this.editedItem.tipo_paciente = "PACIENTE_INTERNO";
+        }
+        if (val === "3") {
+          this.editedItem.tipo_paciente = "DEPENDENCIA";
+          this.editedItem.id_servicio_destino = "1277";
+        }
+      },
+    },
     "atencion.IdAtencion": {
       handler: function (val, oldVal) {
         this.editedItem.id_atencion = val;
       },
     },
+    "editedItem.tipo_paciente": {
+      handler: function (val, oldVal) {
+        this.clearAtencion();
+        this.clearComprobante();
+      },
+    },
+    "comprobante.RazonSocial": {
+      handler: function (val, oldVal) {
+        this.editedItem.cliente = val;
+      },
+    },
   },
   mounted() {
-    this.getMotivosMovimiento();
-    this.getServicios();
+    this.getFormFilters();
+    this.headers = [
+      { text: "Serie", value: "serie", sortable: false, width: "22%" },
+      { text: "Tipo", value: "tipo", sortable: false, width: "26%" },
+      { text: "Capacidad", value: "capacidad", sortable: false, width: "20%" },
+      {
+        text: "Disponibilidad",
+        value: "disponibilidad",
+        sortable: false,
+        width: "20%",
+      },
+      { text: "", value: "actions", sortable: false, width: "12%" },
+    ];
   },
   methods: {
     initState() {
@@ -268,11 +434,54 @@ export default {
       this.editedItem.fecha_traslado = date.substr(0, 10);
       this.editedItem.hora_traslado = date.substr(11, 17);
     },
-    getMotivosMovimiento() {
+    buscarAtencion() {
+      this.loading = true;
       axios
-        .post("/api/oxigeno/movimiento-contenedor/motivos-select")
+        .post("/api/oxigeno/buscar/atenciones", {
+          tipo: "IdAtencion",
+          parametro: this.editedItem.id_atencion,
+        })
         .then(({ data }) => {
-          this.entriesMotivosMovimiento = data.resultados;
+          if (data.resultado.data.length > 0) {
+            this.atencion = data.resultado.data[0];
+          }
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    buscarComprobante() {
+      this.loading = true;
+      axios
+        .post("/api/oxigeno/buscar/comprobante", {
+          serie: this.editedItem.serie,
+          nro_documento: this.editedItem.nro_documento,
+        })
+        .then(({ data }) => {
+          if (data.resultados.length > 0) {
+            this.comprobante = data.resultados[0];
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            Toast.fire({
+              icon: "error",
+              title: error.response.data.message,
+            });
+          }
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    getFormFilters() {
+      axios
+        .post("/api/oxigeno/movimiento-contenedor/movimiento-form-filters")
+        .then(({ data }) => {
+          this.entriesMotivosMovimiento = data.motivos;
+          this.entriesContenedoresItems = data.contenedores;
+          this.entriesServicios = data.servicios;
+          this.entriesDependencias = data.dependencias;
         })
         .catch((error) => {
           Toast.fire({
@@ -281,20 +490,10 @@ export default {
           });
         });
     },
-    getServicios() {
-      axios
-        .post("/api/oxigeno/movimiento-contenedor/servicios-select")
-        .then(({ data }) => {
-          this.entriesServicios = data.resultados;
-        })
-        .catch((error) => {
-          Toast.fire({
-            icon: "error",
-            title: error.response.data.message,
-          });
-        });
-    },
-    getPrescriptores() {
+    getOriginContenedor() {
+     if (this.editedItem.id_motivo === 4) {
+
+     }
       axios
         .post("/api/oxigeno/prescriptores-select")
         .then(({ data }) => {
@@ -343,6 +542,66 @@ export default {
           // console.log(error.config);
         });
     },
+    clearEditedItem() {
+      this.editedItem = {
+        id_motivo: "4",
+        is_externo: false,
+        tipo_cliente: "PACIENTE_INTERNO",
+        serie: null,
+        nro_documento: null,
+        id_atencion: null,
+        id_paciente: null,
+        cliente: null,
+        id_servicio_origen: null,
+        id_servicio_destino: null,
+        servicio_destino: null,
+        id_empleado_registra: null,
+        id_empleado_transporta: null,
+        id_empleado_recibe: null,
+        fecha_traslado: null,
+        hora_traslado: null,
+        contenedores: [],
+        observacion: null,
+      };
+    },
+    clearAtencion() {
+      Object.assign(this.atencion, {
+        ApellidosNombres: null,
+        IdAtencion: null,
+        Servicio: null,
+      });
+    },
+    clearComprobante() {
+      Object.assign(this.comprobante, {
+        RazonSocial: null,
+        detalles: [],
+      });
+    },
+    addContenedores() {
+      if (this.contenedorSelected != null) {
+        let foundIndex = null;
+        foundIndex = this.editedItem.contenedores.findIndex(
+          (x) => x.id === this.contenedorSelected.id
+        );
+        if (foundIndex === -1) {
+          this.editedItem.contenedores.push(this.contenedorSelected);
+          this.contenedorSelected = null;
+        } else {
+          window.alert("Contendor ya registrado");
+        }
+      } else {
+        window.alert("Seleccione primero un contenedor");
+      }
+    },
+    removeContenedor(item) {
+      let foundIndex = null;
+      foundIndex = this.editedItem.contenedores.findIndex(
+        (x) => x.id === item.id
+      );
+      if (foundIndex != -1) {
+        this.editedItem.contenedores.splice(foundIndex, 1);
+      }
+    },
   },
 };
 </script>
@@ -374,5 +633,9 @@ legend {
   border-style: none !important;
   border-color: initial !important;
   border-image: initial !important;
+}
+.l-s-a {
+  display: flex !important;
+  justify-content: space-around !important;
 }
 </style>

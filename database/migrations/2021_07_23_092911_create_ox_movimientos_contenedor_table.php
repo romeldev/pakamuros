@@ -16,13 +16,15 @@ class CreateOxMovimientosContenedorTable extends Migration
         Schema::create('ox_movimientos_contenedor', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('id_motivo');
+            $table->unsignedBigInteger('id_contenedor');
             $table->bigInteger('nro_grupo');
-            $table->string('tipo_paciente')->nullable();
-            $table->string('nro_serie')->nullable();
+            $table->string('serie')->nullable();
             $table->string('nro_documento')->nullable();
+            $table->string('tipo_cliente')->nullable();
             $table->unsignedBigInteger('id_atencion')->nullable();
             $table->unsignedBigInteger('id_paciente')->nullable();
-            $table->string('paciente')->nullable();
+            $table->unsignedBigInteger('id_dependencia')->nullable();
+            $table->string('cliente')->nullable();
             $table->unsignedBigInteger('id_servicio_origen')->default(1276);
             $table->unsignedBigInteger('id_servicio_destino');
             $table->unsignedBigInteger('id_empleado_registra');

@@ -49,6 +49,7 @@ class AtencionController extends Controller
                 DB::raw("pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
                 + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS ApellidosNombres"),
                 'ser.Nombre AS Servicio',
+                'ser.IdServicio AS IdServicio',
                 'ate.IdAtencion',
                 'est.Descripcion AS Estado',
                 DB::raw('CAST(ate.FechaIngreso as date) AS Fecha')

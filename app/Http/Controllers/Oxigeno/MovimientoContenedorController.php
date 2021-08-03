@@ -51,14 +51,27 @@ class MovimientoContenedorController extends Controller
         MovimientoContenedor::create($request->all());
         return ['status' => 200, 'message' => 'Creado con exito'];
     }
-    public function motivosSelect()
+    public function movimientoFormFilters()
     {
         $motivos = DB::table('ox_motivos_movimiento_contenedor')->get();
-        return ['status' => 200, 'resultados' => $motivos];
-    }
-    public function serviciosSelect()
-    {
-        $motivos = DB::connection('sqlsrv_sigh')->table('Servicios')->selectRaw("IdServicio,Nombre")->get();
-        return ['status' => 200, 'resultados' => $motivos];
+        $servicios = DB::connection('sqlsrv_sigh')->table('Servicios')->selectRaw("IdServicio,Nombre")->get();
+        $dependencias = collect(DB::connection("sqlsrv_sigh")->select("EXEC FarmAlmacenesDevuelveListaDependenciasExternas"));
+        $contenedores = DB::table('ox_contenedor')
+            ->select('ox_contenedor.id', 'id_tipo_contenedor', 'disponibilidad', 'capacidad', 'serie', 'n_iden_propietario', 'tc.descripcion as tipo')
+            ->join('ox_tipo_contenedor as tc', 'id_tipo_contenedor', 'tc.id')
+            ->whereRaw("ox_contenedor.estado = 1 AND n_iden_propietario = '20230089630' AND ox_contenedor.id_tipo_contenedor IN (1)")
+            ->get()->transform(function ($item) {
+                return [
+                    'id'                 => $item->id,
+                    'id_tipo_contenedor' => $item->id_tipo_contenedor,
+                    'disponibilidad'     => $item->disponibilidad,
+                    'capacidad'          => $item->capacidad,
+                    'serie'              => $item->serie,
+                    'n_iden_propietario' => $item->n_iden_propietario,
+                    'tipo'               => $item->tipo,
+                    'text'               => $item->serie . "-" . $item->tipo,
+                ];
+            });
+        return compact('motivos', 'servicios', 'contenedores','dependencias');
     }
 }

@@ -42,7 +42,9 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('contenedor/ajuste', 'ContenedorController@ajuste');
 
     //Atenciones
-    Route::post('buscar/atenciones-covid', 'AtencionController@buscarAtencionesOxigeno');
+    Route::post('buscar/atenciones', 'AtencionController@buscarAtencionesOxigeno');
+    //Comprobantes de pago
+    Route::post('buscar/comprobante', 'ComprobanteController@buscarComprobante');
 
     //Prescripciones
     Route::post('prescripcion/store', 'PrescripcionController@Registrar');
@@ -60,6 +62,5 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
 
     //movimiento contenedores
     Route::post('movimiento-contenedor', 'MovimientoContenedorController@index');
-    Route::post('movimiento-contenedor/motivos-select', 'MovimientoContenedorController@motivosSelect');
-    Route::post('movimiento-contenedor/servicios-select', 'MovimientoContenedorController@serviciosSelect');
+    Route::post('movimiento-contenedor/movimiento-form-filters', 'MovimientoContenedorController@movimientoFormFilters');
 });

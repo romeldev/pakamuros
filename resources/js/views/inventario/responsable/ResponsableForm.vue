@@ -274,7 +274,7 @@ export default {
       this.loading = true;
       this.items = [];
       axios
-        .post("/api/oxigeno/buscar/atenciones-covid", {
+        .post("/api/oxigeno/buscar/atenciones", {
           tipo: "IdAtencion",
           parametro: this.editedItem.id_atencion,
           page: 1,

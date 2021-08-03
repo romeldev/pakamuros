@@ -11,7 +11,7 @@ export const oxigenoGroup = {
         },
         {
             icon: "mdi-swap-horizontal",
-            title: "Movimiento de contenedores",
+            title: "Movimiento contenedores",
             to: { name: "ox-movimiento-contenedor" },
             clave: "OXMC",
         },
