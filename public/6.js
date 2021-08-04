@@ -301,6 +301,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -327,7 +328,7 @@ __webpack_require__.r(__webpack_exports__);
         id_motivo: "4",
         is_externo: false,
         id_contenedor: null,
-        tipo_paciente: "PACIENTE_INTERNO",
+        tipo_cliente: "PACIENTE_INTERNO",
         serie: null,
         nro_documento: null,
         id_atencion: null,
@@ -397,6 +398,20 @@ __webpack_require__.r(__webpack_exports__);
 
         this.$emit("update:dialog", val);
       }
+    },
+    contenedoresItemsFiltered: function contenedoresItemsFiltered() {
+      var _this = this;
+
+      return this.entriesContenedoresItems.filter(function (entry) {
+        var id_servicio_actual = entry.id_servicio_actual;
+        var id_motivo = _this.editedItem.id_motivo;
+
+        if (id_motivo === "4" || id_motivo === "5") {
+          return id_servicio_actual !== "1276";
+        } else {
+          return id_servicio_actual == "1276";
+        }
+      });
     }
   },
   watch: {
@@ -408,17 +423,22 @@ __webpack_require__.r(__webpack_exports__);
     },
     "editedItem.id_motivo": {
       handler: function handler(val, oldVal) {
+        //1276 almacen de oxigeno
         this.editedItem.id_servicio_destino = null;
         this.editedItem.id_dependencia = null;
 
         if (val === "1" || val === "2" || val === "3") {
           this.editedItem.id_servicio_origen = "1276";
-          this.editedItem.tipo_paciente = "PACIENTE_INTERNO";
+          this.editedItem.tipo_cliente = "PACIENTE_INTERNO";
         }
 
         if (val === "3") {
-          this.editedItem.tipo_paciente = "DEPENDENCIA";
+          this.editedItem.tipo_cliente = "DEPENDENCIA";
           this.editedItem.id_servicio_destino = "1277";
+        }
+
+        if (val === "5") {
+          this.editedItem.id_servicio_destino = "1276";
         }
       }
     },
@@ -427,7 +447,7 @@ __webpack_require__.r(__webpack_exports__);
         this.editedItem.id_atencion = val;
       }
     },
-    "editedItem.tipo_paciente": {
+    "editedItem.tipo_cliente": {
       handler: function handler(val, oldVal) {
         this.clearAtencion();
         this.clearComprobante();
@@ -475,7 +495,7 @@ __webpack_require__.r(__webpack_exports__);
       this.editedItem.hora_traslado = date.substr(11, 17);
     },
     buscarAtencion: function buscarAtencion() {
-      var _this = this;
+      var _this2 = this;
 
       this.loading = true;
       axios.post("/api/oxigeno/buscar/atenciones", {
@@ -485,14 +505,14 @@ __webpack_require__.r(__webpack_exports__);
         var data = _ref.data;
 
         if (data.resultado.data.length > 0) {
-          _this.atencion = data.resultado.data[0];
+          _this2.atencion = data.resultado.data[0];
         }
       })["finally"](function () {
-        _this.loading = false;
+        _this2.loading = false;
       });
     },
     buscarComprobante: function buscarComprobante() {
-      var _this2 = this;
+      var _this3 = this;
 
       this.loading = true;
       axios.post("/api/oxigeno/buscar/comprobante", {
@@ -502,7 +522,7 @@ __webpack_require__.r(__webpack_exports__);
         var data = _ref2.data;
 
         if (data.resultados.length > 0) {
-          _this2.comprobante = data.resultados[0];
+          _this3.comprobante = data.resultados[0];
         }
       })["catch"](function (error) {
         if (error.response) {
@@ -512,18 +532,18 @@ __webpack_require__.r(__webpack_exports__);
           });
         }
       })["finally"](function () {
-        _this2.loading = false;
+        _this3.loading = false;
       });
     },
     getFormFilters: function getFormFilters() {
-      var _this3 = this;
+      var _this4 = this;
 
       axios.post("/api/oxigeno/movimiento-contenedor/movimiento-form-filters").then(function (_ref3) {
         var data = _ref3.data;
-        _this3.entriesMotivosMovimiento = data.motivos;
-        _this3.entriesContenedoresItems = data.contenedores;
-        _this3.entriesServicios = data.servicios;
-        _this3.entriesDependencias = data.dependencias;
+        _this4.entriesMotivosMovimiento = data.motivos;
+        _this4.entriesContenedoresItems = data.contenedores;
+        _this4.entriesServicios = data.servicios;
+        _this4.entriesDependencias = data.dependencias;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",
@@ -531,14 +551,12 @@ __webpack_require__.r(__webpack_exports__);
         });
       });
     },
-    getOriginContenedor: function getOriginContenedor() {
-      var _this4 = this;
+    getServicioActualContenedor: function getServicioActualContenedor() {
+      var _this5 = this;
 
-      if (this.editedItem.id_motivo === 4) {}
-
-      axios.post("/api/oxigeno/prescriptores-select").then(function (_ref4) {
+      axios.post("/api/oxigeno/movimiento-contenedor/contenedor/servicio-actual?id_contenedor=".concat(this.editedItem.id_contenedor)).then(function (_ref4) {
         var data = _ref4.data;
-        _this4.entriesPrescriptores = data.resultados;
+        _this5.editedItem.id_servicio_origen = data.current_location;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",
@@ -547,11 +565,25 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     save: function save() {
-      var _this5 = this;
+      var _this6 = this;
 
       var id = this.$store.getters.GET_USER_ID;
-      this.editedItem.id_empleado_apertura = id;
-      var url_action = this.actions === "UPDATE" ? "/api/oxigeno/item/update" : "/api/oxigeno/prescripcion/store";
+      this.editedItem.id_empleado_registra = id;
+      var resp = [];
+
+      if (["1", "2", "3"].some(function (element) {
+        return element === _this6.editedItem.id_motivo;
+      })) {
+        this.editedItem.contenedores.forEach(function (element) {
+          console.log(element);
+          resp.push(element.id);
+        });
+      } else {
+        resp.push(this.editedItem.id_contenedor);
+      }
+
+      this.editedItem.id_contenedores = resp;
+      var url_action = this.actions === "UPDATE" ? "/api/oxigeno/movimiento-contenedor/update" : "/api/oxigeno/movimiento-contenedor/store";
       axios.post(url_action, this.editedItem).then(function (_ref5) {
         var data = _ref5.data;
 
@@ -561,9 +593,9 @@ __webpack_require__.r(__webpack_exports__);
             title: data.message
           });
 
-          _this5.$emit("update:actions", "SUCCESS");
+          _this6.$emit("update:actions", "SUCCESS");
 
-          _this5.dialogState = false;
+          _this6.dialogState = false;
         } else {
           Toast.fire({
             icon: "error",
@@ -578,7 +610,7 @@ __webpack_require__.r(__webpack_exports__);
 
         if (error.response.status == 422) {
           //console.log(errors);
-          _this5.errors = error.response.data.errors;
+          _this6.errors = error.response.data.errors;
         } // console.log(error.config);
 
       });
@@ -619,12 +651,12 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     addContenedores: function addContenedores() {
-      var _this6 = this;
+      var _this7 = this;
 
       if (this.contenedorSelected != null) {
         var foundIndex = null;
         foundIndex = this.editedItem.contenedores.findIndex(function (x) {
-          return x.id === _this6.contenedorSelected.id;
+          return x.id === _this7.contenedorSelected.id;
         });
 
         if (foundIndex === -1) {
@@ -749,7 +781,7 @@ var render = function() {
                     { staticClass: "py-1 px-1", attrs: { cols: "auto" } },
                     [
                       _c("v-autocomplete", {
-                        staticStyle: { width: "20rem!important" },
+                        staticStyle: { width: "20rem !important" },
                         attrs: {
                           outlined: "",
                           dense: "",
@@ -794,8 +826,8 @@ var render = function() {
                                 {
                                   name: "model",
                                   rawName: "v-model",
-                                  value: _vm.editedItem.tipo_paciente,
-                                  expression: "editedItem.tipo_paciente"
+                                  value: _vm.editedItem.tipo_cliente,
+                                  expression: "editedItem.tipo_cliente"
                                 }
                               ],
                               staticClass: "form-check-input",
@@ -806,7 +838,7 @@ var render = function() {
                               },
                               domProps: {
                                 checked: _vm._q(
-                                  _vm.editedItem.tipo_paciente,
+                                  _vm.editedItem.tipo_cliente,
                                   "PACIENTE_INTERNO"
                                 )
                               },
@@ -814,7 +846,7 @@ var render = function() {
                                 change: function($event) {
                                   return _vm.$set(
                                     _vm.editedItem,
-                                    "tipo_paciente",
+                                    "tipo_cliente",
                                     "PACIENTE_INTERNO"
                                   )
                                 }
@@ -846,8 +878,8 @@ var render = function() {
                                     {
                                       name: "model",
                                       rawName: "v-model",
-                                      value: _vm.editedItem.tipo_paciente,
-                                      expression: "editedItem.tipo_paciente"
+                                      value: _vm.editedItem.tipo_cliente,
+                                      expression: "editedItem.tipo_cliente"
                                     }
                                   ],
                                   staticClass: "form-check-input",
@@ -858,7 +890,7 @@ var render = function() {
                                   },
                                   domProps: {
                                     checked: _vm._q(
-                                      _vm.editedItem.tipo_paciente,
+                                      _vm.editedItem.tipo_cliente,
                                       "PACIENTE_EXTERNO"
                                     )
                                   },
@@ -866,7 +898,7 @@ var render = function() {
                                     change: function($event) {
                                       return _vm.$set(
                                         _vm.editedItem,
-                                        "tipo_paciente",
+                                        "tipo_cliente",
                                         "PACIENTE_EXTERNO"
                                       )
                                     }
@@ -894,7 +926,7 @@ var render = function() {
                         "v-row",
                         { attrs: { justify: "space-around" } },
                         [
-                          _vm.editedItem.tipo_paciente === "PACIENTE_INTERNO"
+                          _vm.editedItem.tipo_cliente === "PACIENTE_INTERNO"
                             ? _c(
                                 "v-col",
                                 {
@@ -909,6 +941,7 @@ var render = function() {
                                       type: "number",
                                       min: "0",
                                       label: "N° Cuenta",
+                                      "persistent-hint": "",
                                       outlined: "",
                                       "append-outer-icon": "mdi-magnify",
                                       "error-messages": _vm.errors.id_atencion,
@@ -951,7 +984,7 @@ var render = function() {
                               )
                             : _vm._e(),
                           _vm._v(" "),
-                          _vm.editedItem.tipo_paciente === "PACIENTE_EXTERNO"
+                          _vm.editedItem.tipo_cliente === "PACIENTE_EXTERNO"
                             ? _c(
                                 "v-col",
                                 {
@@ -1156,16 +1189,20 @@ var render = function() {
                             },
                             [
                               _c("v-autocomplete", {
-                                staticStyle: { width: "20rem!important" },
+                                staticStyle: { width: "20rem !important" },
                                 attrs: {
                                   dense: "",
                                   outlined: "",
                                   label: "Contenedor",
-                                  items: _vm.entriesContenedoresItems,
+                                  items: _vm.contenedoresItemsFiltered,
                                   "item-value": "id",
                                   "error-messages": _vm.errors.contenedores
                                 },
-                                on: { change: function($event) {} },
+                                on: {
+                                  change: function($event) {
+                                    return _vm.getServicioActualContenedor()
+                                  }
+                                },
                                 model: {
                                   value: _vm.editedItem.id_contenedor,
                                   callback: function($$v) {
@@ -1326,7 +1363,7 @@ var render = function() {
                                   dense: "",
                                   "hide-details": "",
                                   label: "Contenedor",
-                                  items: _vm.entriesContenedoresItems,
+                                  items: _vm.contenedoresItemsFiltered,
                                   "append-outer-icon":
                                     "mdi-plus-circle-outline",
                                   "return-object": ""

@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Oxigeno;
 
 use App\Http\Controllers\Controller;
 use App\Models\Oxigeno\MovimientoContenedor;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class MovimientoContenedorController extends Controller
 {
     const nElementosPagina = 10;
+    const idServAlmacenOxigeno = "1276";
     public function index(Request $request)
     {
         $pageSize = $request->pagesize ?? self::nElementosPagina;
@@ -31,13 +33,16 @@ class MovimientoContenedorController extends Controller
         $rawQuery = $rawQuery . $estadoQuery;
 
         $data = MovimientoContenedor::selectRaw(
-            "id, nro_grupo,
-            pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
-            + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS paciente, mot.nombre AS motivo,
-            serv_o.Nombre as servicio_origen, serv_d.Nombre as servicio_destino
-            "
+            "ox_movimientos_contenedor.*, mot.nombre AS motivo,
+            serv_o.Nombre as servicio_origen, serv_d.Nombre as servicio_destino," .
+                User::query_select_complete_name('emp_reg', 'emp_reg') . ',' .
+                User::query_select_complete_name('emp_transp', 'emp_transp') . ',' .
+                User::query_select_complete_name('emp_rec', 'emp_rec')
         )
-            ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'ox_movimientos_contenedor.id_paciente', 'pac.IdPaciente')
+            ->leftJoin(DB::raw('SIGH.dbo.Pacientes AS pac'), 'ox_movimientos_contenedor.id_paciente', 'pac.IdPaciente')
+            ->leftJoin(DB::raw('SIGH.dbo.Empleados AS emp_reg'), 'ox_movimientos_contenedor.id_empleado_registra', 'emp_reg.IdEmpleado')
+            ->leftJoin(DB::raw('SIGH.dbo.Empleados AS emp_transp'), 'ox_movimientos_contenedor.id_empleado_transporta', 'emp_transp.IdEmpleado')
+            ->leftJoin(DB::raw('SIGH.dbo.Empleados AS emp_rec'), 'ox_movimientos_contenedor.id_empleado_recibe', 'emp_rec.IdEmpleado')
             ->join(DB::raw('SIGH.dbo.Servicios AS serv_o'), 'ox_movimientos_contenedor.id_servicio_origen', 'serv_o.IdServicio')
             ->join(DB::raw('SIGH.dbo.Servicios AS serv_d'), 'ox_movimientos_contenedor.id_servicio_destino', 'serv_d.IdServicio')
             ->join('ox_motivos_movimiento_contenedor AS mot', 'ox_movimientos_contenedor.id_motivo', 'mot.id')
@@ -48,7 +53,16 @@ class MovimientoContenedorController extends Controller
 
     public function store(Request $request)
     {
-        MovimientoContenedor::create($request->all());
+        $last_mov = DB::table('ox_movimientos_contenedor')->orderBy('id', 'desc')->first();
+        try {
+            DB::beginTransaction();
+            $movimiento = MovimientoContenedor::registrar($request);
+            $movimiento->contenedores()->attach($request['id_contenedores']);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollback();
+            return ['status' => 500, 'message' => $th->getMessage()];
+        }
         return ['status' => 200, 'message' => 'Creado con exito'];
     }
     public function movimientoFormFilters()
@@ -57,13 +71,24 @@ class MovimientoContenedorController extends Controller
         $servicios = DB::connection('sqlsrv_sigh')->table('Servicios')->selectRaw("IdServicio,Nombre")->get();
         $dependencias = collect(DB::connection("sqlsrv_sigh")->select("EXEC FarmAlmacenesDevuelveListaDependenciasExternas"));
         $contenedores = DB::table('ox_contenedor')
-            ->select('ox_contenedor.id', 'id_tipo_contenedor', 'disponibilidad', 'capacidad', 'serie', 'n_iden_propietario', 'tc.descripcion as tipo')
+            ->select(
+                'ox_contenedor.id',
+                'id_tipo_contenedor',
+                'id_servicio_actual',
+                'disponibilidad',
+                'capacidad',
+                'serie',
+                'n_iden_propietario',
+                'tc.descripcion as tipo',
+                DB::raw("serie +'-' + tc.descripcion AS text")
+            )
             ->join('ox_tipo_contenedor as tc', 'id_tipo_contenedor', 'tc.id')
             ->whereRaw("ox_contenedor.estado = 1 AND n_iden_propietario = '20230089630' AND ox_contenedor.id_tipo_contenedor IN (1)")
             ->get()->transform(function ($item) {
                 return [
                     'id'                 => $item->id,
                     'id_tipo_contenedor' => $item->id_tipo_contenedor,
+                    'id_servicio_actual' => $item->id_servicio_actual,
                     'disponibilidad'     => $item->disponibilidad,
                     'capacidad'          => $item->capacidad,
                     'serie'              => $item->serie,
@@ -72,6 +97,14 @@ class MovimientoContenedorController extends Controller
                     'text'               => $item->serie . "-" . $item->tipo,
                 ];
             });
-        return compact('motivos', 'servicios', 'contenedores','dependencias');
+        return compact('motivos', 'servicios', 'contenedores', 'dependencias');
+    }
+    public function servicioAlctualContenedor(Request $request)
+    {
+        $id_contenedor = $request->id_contenedor;
+        $current_location =  DB::table('ox_contenedor')->where('id', '=', $id_contenedor)
+            ->orderBy('id', 'desc')->pluck('id_servicio_actual')->first();
+        $current_location = $current_location ?? self::idServAlmacenOxigeno;
+        return compact('current_location');
     }
 }

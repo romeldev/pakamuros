@@ -68,6 +68,11 @@ class User extends Authenticatable
             throw new UserUnauthorizedException();
         };
     }
+    public static function query_select_complete_name($db_name, $alias)
+    {
+        return "upper($db_name.ApellidoPaterno + ' ' + $db_name.ApellidoMaterno + ' '
+        + $db_name.Nombres) as $alias";
+    }
 
     public function medico()
     {

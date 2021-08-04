@@ -12,7 +12,7 @@
               dense
               hide-details
               label="Motivo"
-              style="width: 20rem!important;"
+              style="width: 20rem !important"
               v-model="editedItem.id_motivo"
               :items="entriesMotivosMovimiento"
               :error-messages="errors.id_motivo"
@@ -34,7 +34,7 @@
                 type="radio"
                 class="form-check-input"
                 name="procedencia"
-                v-model="editedItem.tipo_paciente"
+                v-model="editedItem.tipo_cliente"
                 value="PACIENTE_INTERNO"
               />
               <label class="form-check-label" for="flexCheckDefault">
@@ -49,7 +49,7 @@
                 type="radio"
                 class="form-check-input"
                 name="procedencia"
-                v-model="editedItem.tipo_paciente"
+                v-model="editedItem.tipo_cliente"
                 value="PACIENTE_EXTERNO"
               />
               <label class="form-check-label" for="flexCheckDefault">
@@ -61,13 +61,14 @@
             <v-col
               cols="auto"
               class="py-1 px-1"
-              v-if="editedItem.tipo_paciente === 'PACIENTE_INTERNO'"
+              v-if="editedItem.tipo_cliente === 'PACIENTE_INTERNO'"
             >
               <v-text-field
                 dense
                 type="number"
                 min="0"
                 label="N° Cuenta"
+                persistent-hint
                 outlined
                 style="width: 10rem !important"
                 v-model="editedItem.id_atencion"
@@ -82,7 +83,7 @@
             <v-col
               cols="auto"
               class="py-1 px-1"
-              v-if="editedItem.tipo_paciente === 'PACIENTE_EXTERNO'"
+              v-if="editedItem.tipo_cliente === 'PACIENTE_EXTERNO'"
             >
               <div class="input-group">
                 <v-text-field
@@ -165,10 +166,10 @@
                 outlined
                 label="Contenedor"
                 v-model="editedItem.id_contenedor"
-                style="width: 20rem!important;"
-                :items="entriesContenedoresItems"
+                style="width: 20rem !important"
+                :items="contenedoresItemsFiltered"
                 item-value="id"
-                @change=""
+                @change="getServicioActualContenedor()"
                 :error-messages="errors.contenedores"
               >
               </v-autocomplete>
@@ -245,7 +246,7 @@
                 dense
                 hide-details
                 label="Contenedor"
-                :items="entriesContenedoresItems"
+                :items="contenedoresItemsFiltered"
                 v-model="contenedorSelected"
                 append-outer-icon="mdi-plus-circle-outline"
                 @click:append-outer="addContenedores()"
@@ -307,7 +308,7 @@ export default {
       id_motivo: "4",
       is_externo: false,
       id_contenedor: null,
-      tipo_paciente: "PACIENTE_INTERNO",
+      tipo_cliente: "PACIENTE_INTERNO",
       serie: null,
       nro_documento: null,
       id_atencion: null,
@@ -374,6 +375,17 @@ export default {
         this.$emit("update:dialog", val);
       },
     },
+    contenedoresItemsFiltered() {
+      return this.entriesContenedoresItems.filter((entry) => {
+        let { id_servicio_actual } = entry;
+        let id_motivo = this.editedItem.id_motivo;
+        if (id_motivo === "4" || id_motivo === "5") {
+          return id_servicio_actual !== "1276";
+        } else {
+          return id_servicio_actual == "1276";
+        }
+      });
+    },
   },
   watch: {
     atencion(val) {
@@ -384,15 +396,19 @@ export default {
     },
     "editedItem.id_motivo": {
       handler: function (val, oldVal) {
+        //1276 almacen de oxigeno
         this.editedItem.id_servicio_destino = null;
         this.editedItem.id_dependencia = null;
         if (val === "1" || val === "2" || val === "3") {
           this.editedItem.id_servicio_origen = "1276";
-          this.editedItem.tipo_paciente = "PACIENTE_INTERNO";
+          this.editedItem.tipo_cliente = "PACIENTE_INTERNO";
         }
         if (val === "3") {
-          this.editedItem.tipo_paciente = "DEPENDENCIA";
+          this.editedItem.tipo_cliente = "DEPENDENCIA";
           this.editedItem.id_servicio_destino = "1277";
+        }
+        if (val === "5") {
+          this.editedItem.id_servicio_destino = "1276";
         }
       },
     },
@@ -401,7 +417,7 @@ export default {
         this.editedItem.id_atencion = val;
       },
     },
-    "editedItem.tipo_paciente": {
+    "editedItem.tipo_cliente": {
       handler: function (val, oldVal) {
         this.clearAtencion();
         this.clearComprobante();
@@ -490,14 +506,13 @@ export default {
           });
         });
     },
-    getOriginContenedor() {
-     if (this.editedItem.id_motivo === 4) {
-
-     }
+    getServicioActualContenedor() {
       axios
-        .post("/api/oxigeno/prescriptores-select")
+        .post(
+          `/api/oxigeno/movimiento-contenedor/contenedor/servicio-actual?id_contenedor=${this.editedItem.id_contenedor}`
+        )
         .then(({ data }) => {
-          this.entriesPrescriptores = data.resultados;
+          this.editedItem.id_servicio_origen = data.current_location;
         })
         .catch((error) => {
           Toast.fire({
@@ -508,11 +523,23 @@ export default {
     },
     save() {
       let id = this.$store.getters.GET_USER_ID;
-      this.editedItem.id_empleado_apertura = id;
+      this.editedItem.id_empleado_registra = id;
+      let resp = [];
+      if (
+        ["1", "2", "3"].some((element) => element === this.editedItem.id_motivo)
+      ) {
+        this.editedItem.contenedores.forEach((element) => {
+          console.log(element);
+          resp.push(element.id);
+        });
+      } else {
+        resp.push(this.editedItem.id_contenedor);
+      }
+      this.editedItem.id_contenedores = resp;
       let url_action =
         this.actions === "UPDATE"
-          ? "/api/oxigeno/item/update"
-          : "/api/oxigeno/prescripcion/store";
+          ? "/api/oxigeno/movimiento-contenedor/update"
+          : "/api/oxigeno/movimiento-contenedor/store";
       axios
         .post(url_action, this.editedItem)
         .then(({ data }) => {

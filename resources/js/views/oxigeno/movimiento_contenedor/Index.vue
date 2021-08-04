@@ -27,8 +27,8 @@
                 label="Tip. Busqueda"
                 v-model="search.tipo"
                 :items="searchTipesItems"
-                item-value="id"
-                item-text="value"
+                item-value="value"
+                item-text="text"
                 persistent-hint
               ></v-select>
             </div>
@@ -74,10 +74,13 @@
         disable-pagination
         :hide-default-footer="true"
       >
-        <template v-slot:item.estado="{ item }">
-          <v-chip :color="item.estado === 'Abierto' ? 'green' : ''" x-small>
-            <b>{{ item.estado }}</b></v-chip
+        <template v-slot:item.emp_rec="{ item }">
+          <v-chip color="error" x-small v-if="item.emp_rec === null">
+            <b>NO RECEPCIONADO</b></v-chip
           >
+          <div v-if="item.emp_rec !== null">
+            {{ item.emp_rec }}
+          </div>
         </template>
         <template v-slot:item.actions="{ item }">
           <v-menu bottom offset-y>
@@ -172,20 +175,19 @@ export default {
   mounted() {
     this.initialForm();
     this.headers = [
-      { text: "Grupo", value: "nro_grupo", sortable: false },
-      { text: "Paciente", value: "paciente", sortable: false },
+      { text: "Motivo", value: "motivo", sortable: false },
+      { text: "Cliente", value: "cliente", sortable: false },
       { text: "Motivo", value: "motivo", sortable: false },
       { text: "S. Origen", value: "servicio_origen", sortable: false },
       { text: "S. Destino", value: "servicio_destino", sortable: false },
       { text: "Registra", value: "emp_reg", sortable: false },
-      { text: "Registra", value: "emp_reg", sortable: false },
       { text: "Transporta", value: "emp_transp", sortable: false },
-      { text: "Recibe", value: "emp_recibe", sortable: false },
+      { text: "Recibe", value: "emp_rec", sortable: false },
       { text: "Fecha Traslado", value: "fecha_traslado", sortable: false },
       { text: "Fecha Reg.", value: "fecha_reg", sortable: false },
       { text: "", value: "actions", sortable: false },
     ];
-    this.searchTipesItems = [{ value: "TIPO1", text: "Tipo 01" }];
+    this.searchTipesItems = [{ value: "id_atencion", text: "N° Cuenta" }];
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);
     this.loadItems();
   },

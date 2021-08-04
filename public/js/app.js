@@ -23968,6 +23968,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     clave: {
@@ -24011,12 +24014,12 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     this.initialForm();
     this.headers = [{
-      text: "Grupo",
-      value: "nro_grupo",
+      text: "Motivo",
+      value: "motivo",
       sortable: false
     }, {
-      text: "Paciente",
-      value: "paciente",
+      text: "Cliente",
+      value: "cliente",
       sortable: false
     }, {
       text: "Motivo",
@@ -24035,16 +24038,12 @@ __webpack_require__.r(__webpack_exports__);
       value: "emp_reg",
       sortable: false
     }, {
-      text: "Registra",
-      value: "emp_reg",
-      sortable: false
-    }, {
       text: "Transporta",
       value: "emp_transp",
       sortable: false
     }, {
       text: "Recibe",
-      value: "emp_recibe",
+      value: "emp_rec",
       sortable: false
     }, {
       text: "Fecha Traslado",
@@ -24060,8 +24059,8 @@ __webpack_require__.r(__webpack_exports__);
       sortable: false
     }];
     this.searchTipesItems = [{
-      value: "TIPO1",
-      text: "Tipo 01"
+      value: "id_atencion",
+      text: "N° Cuenta"
     }]; //this.search = await this.$store.dispatch("loadQueryParams", this.search);
 
     this.loadItems();
@@ -150254,8 +150253,8 @@ var render = function() {
                             "hide-details": "",
                             label: "Tip. Busqueda",
                             items: _vm.searchTipesItems,
-                            "item-value": "id",
-                            "item-text": "value",
+                            "item-value": "value",
+                            "item-text": "text",
                             "persistent-hint": ""
                           },
                           model: {
@@ -150365,20 +150364,25 @@ var render = function() {
             },
             scopedSlots: _vm._u([
               {
-                key: "item.estado",
+                key: "item.emp_rec",
                 fn: function(ref) {
                   var item = ref.item
                   return [
-                    _c(
-                      "v-chip",
-                      {
-                        attrs: {
-                          color: item.estado === "Abierto" ? "green" : "",
-                          "x-small": ""
-                        }
-                      },
-                      [_c("b", [_vm._v(_vm._s(item.estado))])]
-                    )
+                    item.emp_rec === null
+                      ? _c(
+                          "v-chip",
+                          { attrs: { color: "error", "x-small": "" } },
+                          [_c("b", [_vm._v("NO RECEPCIONADO")])]
+                        )
+                      : _vm._e(),
+                    _vm._v(" "),
+                    item.emp_rec !== null
+                      ? _c("div", [
+                          _vm._v(
+                            "\n          " + _vm._s(item.emp_rec) + "\n        "
+                          )
+                        ])
+                      : _vm._e()
                   ]
                 }
               },
