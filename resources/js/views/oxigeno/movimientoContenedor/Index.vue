@@ -8,6 +8,7 @@
         depressed
         x-small
         color="primary"
+        v-if="can(clave, 'Agregar')"
         class="float-right text-xs mr-2"
         :loading="loading"
         @click="openMovimientoForm()"
@@ -73,6 +74,7 @@
         dense
         disable-pagination
         :hide-default-footer="true"
+        :item-class="rowClass"
       >
         <template v-slot:item.emp_rec="{ item }">
           <v-chip color="error" x-small v-if="item.emp_rec === null">
@@ -129,22 +131,23 @@
         </v-col>
       </v-row>
     </v-card-text>
-    <movimiento-form
+    <movimiento-contenedor-form
       :dialog.sync="showForm.movimiento"
-      :action.sync="actionForm.movimiento"
+      :action.sync="actionsForm.movimiento"
       :item.sync="itemSelected"
     >
-    </movimiento-form>
+    </movimiento-contenedor-form>
   </v-card>
 </template>
 
 <script>
+import MovimientoContenedorForm from "./MovimientoContenedorForm.vue";
 export default {
   props: {
     clave: { type: String, required: false, default: "CLAVESUBMODULO" },
   },
   components: {
-    MovimientoForm: () => import("./MovimientoForm.vue"),
+    MovimientoContenedorForm,
   },
   data: () => ({
     pageSizes: [3, 6, 9],
@@ -153,7 +156,7 @@ export default {
     headers: [],
     searchTipesItems: [],
     showForm: {
-      movimiento: true,
+      movimiento: false,
     },
     search: {
       tipo: "",
@@ -163,11 +166,21 @@ export default {
       totalPages: 0,
       pageSize: 9,
     },
-    actionForm: {
-      movimiento: true,
+    actionsForm: {
+      movimiento: "CREATE",
     },
     itemSelected: null,
   }),
+  watch: {
+    "actionsForm.movimiento": {
+      handler: function (val, oldVal) {
+        if (val === "SUCCESS") {
+          this.loadItems();
+        }
+      },
+      deep: true,
+    },
+  },
   created() {
     //Verifica si tiene acceso a este submodulo mediante la clave
     //this.$store.dispatch("checkSubModulosAccess", this.clave);
@@ -183,7 +196,7 @@ export default {
       { text: "Registra", value: "emp_reg", sortable: false },
       { text: "Transporta", value: "emp_transp", sortable: false },
       { text: "Recibe", value: "emp_rec", sortable: false },
-      { text: "Fecha Traslado", value: "fecha_traslado", sortable: false },
+      { text: "Fecha Traslado", value: "fecha_hora_traslado", sortable: false },
       { text: "Fecha Reg.", value: "fecha_reg", sortable: false },
       { text: "", value: "actions", sortable: false },
     ];
@@ -192,6 +205,11 @@ export default {
     this.loadItems();
   },
   methods: {
+    rowClass(item) {
+      console.log(item);
+      const rowClass = "my-row-class";
+      return rowClass;
+    },
     initialForm() {
       this.search.page = 1;
       this.search.totalPages = 0;
@@ -211,7 +229,7 @@ export default {
     },
     openMovimientoForm(action = "CREATE") {
       this.showForm.movimiento = true;
-      this.actionForm.movimiento = action;
+      this.actionsForm.movimiento = action;
     },
     loadItems() {
       //PAGINATED ITEMS OF PRESCRIPCIONES
@@ -232,5 +250,11 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
+.v-data-table td {
+  font-size: 12px;
+}
+.v-application > .my-row-class {
+    color: blue;
+}
 </style>

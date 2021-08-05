@@ -76,7 +76,7 @@
                 append-outer-icon="mdi-magnify"
                 @click:append-outer="show.atencionModal = true"
                 :error-messages="errors.id_atencion"
-                :disabled="actions === 'UPDATE'"
+                :disabled="action === 'UPDATE'"
               >
               </v-text-field>
             </v-col>
@@ -93,7 +93,7 @@
                   style="width: 7rem !important"
                   v-model="editedItem.serie"
                   :error-messages="errors.serie"
-                  :disabled="actions === 'UPDATE'"
+                  :disabled="action === 'UPDATE'"
                 >
                 </v-text-field>
                 <v-text-field
@@ -106,7 +106,7 @@
                   append-outer-icon="mdi-magnify"
                   @click:append-outer="buscarComprobante()"
                   :error-messages="errors.nro_documento"
-                  :disabled="actions === 'UPDATE'"
+                  :disabled="action === 'UPDATE'"
                 >
                 </v-text-field>
               </div>
@@ -295,7 +295,7 @@ import ModalAtencionByPaciente from "../../recursosGenerales/ModalAtencionByPaci
 export default {
   props: {
     dialog: { type: Boolean, default: false },
-    actions: { type: String, default: "CREATE" },
+    action: { type: String, required: true},
     item: { type: Object },
   },
   components: {
@@ -352,17 +352,18 @@ export default {
   }),
   computed: {
     formTitle() {
-      return this.actions === "CREATE"
+      return this.action === "CREATE"
         ? "Nuevo Movimiento"
         : "Actualizar Movimiento";
     },
     dialogState: {
       get() {
         if (this.dialog) {
-          if (this.actions === "UPDATE") {
+          if (this.action === "UPDATE") {
             this.editedItem = this.item;
             this.editedItem.receta = null;
           }
+          this.getFormFilters();
           this.initState();
         }
         return this.dialog;
@@ -430,7 +431,6 @@ export default {
     },
   },
   mounted() {
-    this.getFormFilters();
     this.headers = [
       { text: "Serie", value: "serie", sortable: false, width: "22%" },
       { text: "Tipo", value: "tipo", sortable: false, width: "26%" },
@@ -529,7 +529,6 @@ export default {
         ["1", "2", "3"].some((element) => element === this.editedItem.id_motivo)
       ) {
         this.editedItem.contenedores.forEach((element) => {
-          console.log(element);
           resp.push(element.id);
         });
       } else {
@@ -537,18 +536,18 @@ export default {
       }
       this.editedItem.id_contenedores = resp;
       let url_action =
-        this.actions === "UPDATE"
+        this.action === "UPDATE"
           ? "/api/oxigeno/movimiento-contenedor/update"
           : "/api/oxigeno/movimiento-contenedor/store";
       axios
         .post(url_action, this.editedItem)
         .then(({ data }) => {
           if (data.status == "200") {
+            this.$emit("update:action", "SUCCESS");
             Toast.fire({
               icon: "success",
               title: data.message,
             });
-            this.$emit("update:actions", "SUCCESS");
             this.dialogState = false;
           } else {
             Toast.fire({

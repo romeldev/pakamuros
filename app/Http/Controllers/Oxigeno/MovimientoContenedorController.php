@@ -14,7 +14,7 @@ class MovimientoContenedorController extends Controller
     const idServAlmacenOxigeno = "1276";
     public function index(Request $request)
     {
-        $pageSize = $request->pagesize ?? self::nElementosPagina;
+        $pageSize = $request->pageSize ?? self::nElementosPagina;
         $search = (object) $request->all();
         $tipo = $search->tipo;
         $param = $search->param;
@@ -47,6 +47,7 @@ class MovimientoContenedorController extends Controller
             ->join(DB::raw('SIGH.dbo.Servicios AS serv_d'), 'ox_movimientos_contenedor.id_servicio_destino', 'serv_d.IdServicio')
             ->join('ox_motivos_movimiento_contenedor AS mot', 'ox_movimientos_contenedor.id_motivo', 'mot.id')
             ->whereRaw($rawQuery)
+            ->orderBy('ox_movimientos_contenedor.id','desc')
             ->paginate($pageSize);
         return ['status' => 200, 'resultado' => $data];
     }

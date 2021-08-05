@@ -2,6 +2,7 @@
 
 namespace App\Models\Oxigeno;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -12,6 +13,7 @@ class MovimientoContenedor extends Model
     public $timestamps = false;
     public $incrementing = true;
     protected $dates = ['fecha_reg', 'fecha_traslado'];
+    protected $appends = ['fecha_hora_traslado'];
     protected $with = ['contenedores'];
     /**
      * The attributes that should be cast to native types.
@@ -20,7 +22,7 @@ class MovimientoContenedor extends Model
      */
     protected $casts = [
         'fecha_reg' => 'datetime:d-m-Y h:i A',
-        'fecha_traslado' => 'datetime:d-m-Y h:i A',
+        'fecha_traslado' => 'datetime:d-m-Y',
     ];
 
     protected $fillable = [
@@ -42,6 +44,11 @@ class MovimientoContenedor extends Model
         'hora_traslado',
         'observacion',
     ];
+
+    public function getFechaHoraTrasladoAttribute()
+    {
+        return  date('Y-m-d', strtotime($this->fecha_traslado)) . " " . date('h:i A', strtotime($this->hora_traslado));
+    }
 
     public function actualizarServicioContenedor()
     {
