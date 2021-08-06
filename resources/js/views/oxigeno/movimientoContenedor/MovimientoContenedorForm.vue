@@ -5,7 +5,7 @@
         <span class="headline">{{ formTitle }}</span>
       </v-card-title>
       <v-card-text>
-        <v-row>
+        <v-row justify="space-between">
           <v-col cols="auto" class="py-1 px-1">
             <v-autocomplete
               outlined
@@ -18,6 +18,20 @@
               :error-messages="errors.id_motivo"
               item-value="id"
               item-text="nombre"
+            >
+            </v-autocomplete>
+          </v-col>
+          <v-col cols="auto" class="py-1 px-1">
+            <v-autocomplete
+              outlined
+              dense
+              hide-details
+              label="Personal Transporta"
+              style="width: 20rem !important"
+              v-model="editedItem.id_empleado_transporta"
+              :items="entriesEmpleados"
+              :error-messages="errors.id_empleado_transporta"
+              item-value="IdEmpleado"
             >
             </v-autocomplete>
           </v-col>
@@ -350,6 +364,7 @@ export default {
     entriesPrescriptores: [],
     entriesContenedoresItems: [],
     entriesDependencias: [],
+    entriesEmpleados: [],
     show: {
       atencionModal: false,
     },
@@ -542,6 +557,7 @@ export default {
           this.entriesContenedoresItems = data.contenedores;
           this.entriesServicios = data.servicios;
           this.entriesDependencias = data.dependencias;
+          this.entriesEmpleados = data.empleados;
         })
         .catch((error) => {
           Toast.fire({

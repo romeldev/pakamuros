@@ -47,7 +47,7 @@ class MovimientoContenedorController extends Controller
             ->join(DB::raw('SIGH.dbo.Servicios AS serv_d'), 'ox_movimientos_contenedor.id_servicio_destino', 'serv_d.IdServicio')
             ->join('ox_motivos_movimiento_contenedor AS mot', 'ox_movimientos_contenedor.id_motivo', 'mot.id')
             ->whereRaw($rawQuery)
-            ->orderBy('ox_movimientos_contenedor.id','desc')
+            ->orderBy('ox_movimientos_contenedor.id', 'desc')
             ->paginate($pageSize);
         return ['status' => 200, 'resultado' => $data];
     }
@@ -101,7 +101,8 @@ class MovimientoContenedorController extends Controller
                     'text'               => $item->serie . "-" . $item->tipo,
                 ];
             });
-        return compact('motivos', 'servicios', 'contenedores', 'dependencias');
+        $empleados = DB::connection('sqlsrv_sigh')->table('Empleados')->selectRaw("IdEmpleado,ApellidoPaterno+' '+ApellidoMaterno+' '+Nombres as text")->get();
+        return compact('motivos', 'servicios', 'contenedores', 'dependencias', 'empleados');
     }
     public function servicioAlctualContenedor(Request $request)
     {
@@ -110,5 +111,22 @@ class MovimientoContenedorController extends Controller
             ->orderBy('id', 'desc')->pluck('id_servicio_actual')->first();
         $current_location = $current_location ?? self::idServAlmacenOxigeno;
         return compact('current_location');
+    }
+    public function recepcionar(Request $request)
+    {
+        $id_mov          = $request->id;
+        $id_emp          = $request->id_empleado_registra;
+        $id_contenedores = $request->id_contenedores;
+        DB::table('ox_movimiento_contenedor_contenedor')
+            ->where('movimiento_contenedor_id', $id_mov)
+            ->whereIn('contenedor_id', $id_contenedores)
+            ->update([
+                'recepcionado' => true
+            ]);
+        DB::table('ox_movimientos_contenedor')
+            ->where('id', $id_mov)
+            ->update([
+                'id_empleado_recibe' => $id_emp
+            ]);
     }
 }

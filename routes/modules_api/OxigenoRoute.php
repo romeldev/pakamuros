@@ -65,4 +65,5 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('movimiento-contenedor/movimiento-form-filters', 'MovimientoContenedorController@movimientoFormFilters');
     Route::post('movimiento-contenedor/contenedor/servicio-actual', 'MovimientoContenedorController@servicioAlctualContenedor');
     Route::post('movimiento-contenedor/store', 'MovimientoContenedorController@store');
+    Route::post('movimiento-contenedor/recepcionar', 'MovimientoContenedorController@recepcionar');
 });

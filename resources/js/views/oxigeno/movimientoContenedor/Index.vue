@@ -105,6 +105,19 @@
                 >
               </v-list-item>
             </v-list>
+            <v-list dense>
+              <v-list-item
+                v-if="can(clave, 'Modificar')"
+                @click="showContainerDetails(item, 'RECEPCIONAR')"
+              >
+                <v-list-item-title class="primary--text">
+                  <v-icon color="primary" left dark>
+                    mdi-check-circle-outline
+                  </v-icon>
+                  Recepcionar</v-list-item-title
+                >
+              </v-list-item>
+            </v-list>
           </v-menu>
         </template>
       </v-data-table>
@@ -139,6 +152,7 @@
     </movimiento-contenedor-form>
     <movimiento-detalles
       :dialog.sync="showForm.movimientoDetalles"
+      :action.sync="actionsForm.movimientoDetalles"
       :movimiento="itemSelected"
     ></movimiento-detalles>
   </v-card>
@@ -175,6 +189,7 @@ export default {
     },
     actionsForm: {
       movimiento: "CREATE",
+      movimientoDetalles: "WATCH",
     },
     itemSelected: {
       contenedores: [],
@@ -199,7 +214,6 @@ export default {
     this.headers = [
       { text: "Motivo", value: "motivo", sortable: false },
       { text: "Cliente", value: "cliente", sortable: false },
-      { text: "Motivo", value: "motivo", sortable: false },
       { text: "S. Origen", value: "servicio_origen", sortable: false },
       { text: "S. Destino", value: "servicio_destino", sortable: false },
       { text: "Registra", value: "emp_reg", sortable: false },
@@ -254,8 +268,9 @@ export default {
           this.loading = false;
         });
     },
-    showContainerDetails(item) {
+    showContainerDetails(item, action = "WATCH") {
       this.showForm.movimientoDetalles = true;
+      this.actionsForm.movimientoDetalles = action;
       this.itemSelected = item;
     },
   },

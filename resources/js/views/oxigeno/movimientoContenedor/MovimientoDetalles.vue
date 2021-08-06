@@ -16,12 +16,20 @@
               'items-per-page-options': [5],
             }"
             :items-per-page="5"
+            v-model="itemsSelected"
+            :show-select="action === 'RECEPCIONAR'"
           >
           </v-data-table>
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="blue darken-1" text @click="close()"> Cerrar</v-btn>
+          <v-btn
+            color="primary darken-1"
+            v-if="action === 'RECEPCIONAR'"
+            @click="recepcionar()"
+            >RECEPCIONAR</v-btn
+          >
+          <v-btn color="error darken-1" @click="close()">Cerrar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -31,10 +39,17 @@
 export default {
   props: {
     dialog: { type: Boolean, default: false },
+    action: { type: String, default: "WATCH" },
     movimiento: { type: Object / Array },
   },
   data: () => ({
-      headers : []
+    headers: [],
+    itemsSelected: [],
+    editedItem: {
+      id: null,
+      id_contenedores: [],
+      id_empleado_registra: null,
+    },
   }),
   computed: {
     dialogState: {
@@ -48,22 +63,61 @@ export default {
   },
   mounted() {
     // Tabla
-   this.headers = [
+    this.headers = [
       { text: "Serie", value: "serie", sortable: false },
       { text: "Tipo", value: "tipo", sortable: false },
       { text: "Capacidad", value: "capacidad", sortable: false },
       {
         text: "Disponibilidad",
         value: "disponibilidad",
-        sortable: false
+        sortable: false,
       },
-      { text: "Propietario", value: "nom_propietario", sortable: false},
-      { text: "Ubicacion Actual", value: "ubicacion_actual", sortable: false},
+      { text: "Propietario", value: "nom_propietario", sortable: false },
+      { text: "Ubicacion Actual", value: "ubicacion_actual", sortable: false },
     ];
   },
   methods: {
     close() {
       this.$emit("update:dialog", false);
+    },
+    recepcionar() {
+      let id = this.$store.getters.GET_USER_ID;
+      let ctn = [];
+      this.itemsSelected.forEach((element) => {
+        ctn.push(element.id);
+      });
+      this.editedItem.id_empleado_registra = id;
+      this.editedItem.id_contenedores = ctn;
+      this.editedItem.id = this.movimiento.id;
+      let url_action = "/api/oxigeno/movimiento-contenedor/recepcionar";
+      axios
+        .post(url_action, this.editedItem)
+        .then(({ data }) => {
+          if (data.status == "200") {
+            this.$emit("update:action", "SUCCESS");
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+            this.dialogState = false;
+          } else {
+            Toast.fire({
+              icon: "error",
+              title: data.message,
+            });
+          }
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+          if (error.response.status == 422) {
+            //console.log(errors);
+            this.errors = error.response.data.errors;
+          }
+          // console.log(error.config);
+        });
     },
   },
 };

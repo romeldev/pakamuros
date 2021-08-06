@@ -24140,6 +24140,20 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -24194,6 +24208,7 @@ __webpack_require__.r(__webpack_exports__);
       entriesPrescriptores: [],
       entriesContenedoresItems: [],
       entriesDependencias: [],
+      entriesEmpleados: [],
       show: {
         atencionModal: false
       },
@@ -24413,6 +24428,7 @@ __webpack_require__.r(__webpack_exports__);
         _this6.entriesContenedoresItems = data.contenedores;
         _this6.entriesServicios = data.servicios;
         _this6.entriesDependencias = data.dependencias;
+        _this6.entriesEmpleados = data.empleados;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",
@@ -24589,11 +24605,23 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
       type: Boolean,
       "default": false
+    },
+    action: {
+      type: String,
+      "default": "WATCH"
     },
     movimiento: {
       type: Object / Array
@@ -24601,7 +24629,13 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      headers: []
+      headers: [],
+      itemsSelected: [],
+      editedItem: {
+        id: null,
+        id_contenedores: [],
+        id_empleado_registra: null
+      }
     };
   },
   computed: {
@@ -24645,6 +24679,48 @@ __webpack_require__.r(__webpack_exports__);
   methods: {
     close: function close() {
       this.$emit("update:dialog", false);
+    },
+    recepcionar: function recepcionar() {
+      var _this = this;
+
+      var id = this.$store.getters.GET_USER_ID;
+      var ctn = [];
+      this.itemsSelected.forEach(function (element) {
+        ctn.push(element.id);
+      });
+      this.editedItem.id_empleado_registra = id;
+      this.editedItem.id_contenedores = ctn;
+      this.editedItem.id = this.movimiento.id;
+      var url_action = "/api/oxigeno/movimiento-contenedor/recepcionar";
+      axios.post(url_action, this.editedItem).then(function (_ref) {
+        var data = _ref.data;
+
+        if (data.status == "200") {
+          _this.$emit("update:action", "SUCCESS");
+
+          Toast.fire({
+            icon: "success",
+            title: data.message
+          });
+          _this.dialogState = false;
+        } else {
+          Toast.fire({
+            icon: "error",
+            title: data.message
+          });
+        }
+      })["catch"](function (error) {
+        Toast.fire({
+          icon: "error",
+          title: error.response.data.message
+        });
+
+        if (error.response.status == 422) {
+          //console.log(errors);
+          _this.errors = error.response.data.errors;
+        } // console.log(error.config);
+
+      });
     }
   }
 });
@@ -24662,6 +24738,20 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _MovimientoContenedorForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./MovimientoContenedorForm.vue */ "./resources/js/views/oxigeno/movimientoContenedor/MovimientoContenedorForm.vue");
 /* harmony import */ var _MovimientoDetalles_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./MovimientoDetalles.vue */ "./resources/js/views/oxigeno/movimientoContenedor/MovimientoDetalles.vue");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -24842,7 +24932,8 @@ __webpack_require__.r(__webpack_exports__);
         pageSize: 9
       },
       actionsForm: {
-        movimiento: "CREATE"
+        movimiento: "CREATE",
+        movimientoDetalles: "WATCH"
       },
       itemSelected: {
         contenedores: []
@@ -24871,10 +24962,6 @@ __webpack_require__.r(__webpack_exports__);
     }, {
       text: "Cliente",
       value: "cliente",
-      sortable: false
-    }, {
-      text: "Motivo",
-      value: "motivo",
       sortable: false
     }, {
       text: "S. Origen",
@@ -24958,7 +25045,9 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     showContainerDetails: function showContainerDetails(item) {
+      var action = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "WATCH";
       this.showForm.movimientoDetalles = true;
+      this.actionsForm.movimientoDetalles = action;
       this.itemSelected = item;
     }
   }
@@ -48987,7 +49076,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.v-data-table td[data-v-404dc7a4] {\r\n  font-size: 12px;\n}\n.v-application > .my-row-class[data-v-404dc7a4] {\r\n  color: blue;\n}\r\n", ""]);
+exports.push([module.i, "\n.v-data-table td[data-v-404dc7a4] {\n  font-size: 12px;\n}\n.v-application > .my-row-class[data-v-404dc7a4] {\n  color: blue;\n}\n", ""]);
 
 // exports
 
@@ -151357,6 +151446,7 @@ var render = function() {
             [
               _c(
                 "v-row",
+                { attrs: { justify: "space-between" } },
                 [
                   _c(
                     "v-col",
@@ -151380,6 +151470,37 @@ var render = function() {
                             _vm.$set(_vm.editedItem, "id_motivo", $$v)
                           },
                           expression: "editedItem.id_motivo"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 px-1", attrs: { cols: "auto" } },
+                    [
+                      _c("v-autocomplete", {
+                        staticStyle: { width: "20rem !important" },
+                        attrs: {
+                          outlined: "",
+                          dense: "",
+                          "hide-details": "",
+                          label: "Personal Transporta",
+                          items: _vm.entriesEmpleados,
+                          "error-messages": _vm.errors.id_empleado_transporta,
+                          "item-value": "IdEmpleado"
+                        },
+                        model: {
+                          value: _vm.editedItem.id_empleado_transporta,
+                          callback: function($$v) {
+                            _vm.$set(
+                              _vm.editedItem,
+                              "id_empleado_transporta",
+                              $$v
+                            )
+                          },
+                          expression: "editedItem.id_empleado_transporta"
                         }
                       })
                     ],
@@ -152207,7 +152328,15 @@ var render = function() {
                       "footer-props": {
                         "items-per-page-options": [5]
                       },
-                      "items-per-page": 5
+                      "items-per-page": 5,
+                      "show-select": _vm.action === "RECEPCIONAR"
+                    },
+                    model: {
+                      value: _vm.itemsSelected,
+                      callback: function($$v) {
+                        _vm.itemsSelected = $$v
+                      },
+                      expression: "itemsSelected"
                     }
                   })
                 ],
@@ -152219,17 +152348,32 @@ var render = function() {
                 [
                   _c("v-spacer"),
                   _vm._v(" "),
+                  _vm.action === "RECEPCIONAR"
+                    ? _c(
+                        "v-btn",
+                        {
+                          attrs: { color: "primary darken-1" },
+                          on: {
+                            click: function($event) {
+                              return _vm.recepcionar()
+                            }
+                          }
+                        },
+                        [_vm._v("RECEPCIONAR")]
+                      )
+                    : _vm._e(),
+                  _vm._v(" "),
                   _c(
                     "v-btn",
                     {
-                      attrs: { color: "blue darken-1", text: "" },
+                      attrs: { color: "error darken-1" },
                       on: {
                         click: function($event) {
                           return _vm.close()
                         }
                       }
                     },
-                    [_vm._v(" Cerrar")]
+                    [_vm._v("Cerrar")]
                   )
                 ],
                 1
@@ -152565,6 +152709,55 @@ var render = function() {
                               : _vm._e()
                           ],
                           1
+                        ),
+                        _vm._v(" "),
+                        _c(
+                          "v-list",
+                          { attrs: { dense: "" } },
+                          [
+                            _vm.can(_vm.clave, "Modificar")
+                              ? _c(
+                                  "v-list-item",
+                                  {
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.showContainerDetails(
+                                          item,
+                                          "RECEPCIONAR"
+                                        )
+                                      }
+                                    }
+                                  },
+                                  [
+                                    _c(
+                                      "v-list-item-title",
+                                      { staticClass: "primary--text" },
+                                      [
+                                        _c(
+                                          "v-icon",
+                                          {
+                                            attrs: {
+                                              color: "primary",
+                                              left: "",
+                                              dark: ""
+                                            }
+                                          },
+                                          [
+                                            _vm._v(
+                                              "\n                  mdi-check-circle-outline\n                "
+                                            )
+                                          ]
+                                        ),
+                                        _vm._v("\n                Recepcionar")
+                                      ],
+                                      1
+                                    )
+                                  ],
+                                  1
+                                )
+                              : _vm._e()
+                          ],
+                          1
                         )
                       ],
                       1
@@ -152653,11 +152846,15 @@ var render = function() {
       _c("movimiento-detalles", {
         attrs: {
           dialog: _vm.showForm.movimientoDetalles,
+          action: _vm.actionsForm.movimientoDetalles,
           movimiento: _vm.itemSelected
         },
         on: {
           "update:dialog": function($event) {
             return _vm.$set(_vm.showForm, "movimientoDetalles", $event)
+          },
+          "update:action": function($event) {
+            return _vm.$set(_vm.actionsForm, "movimientoDetalles", $event)
           }
         }
       })
