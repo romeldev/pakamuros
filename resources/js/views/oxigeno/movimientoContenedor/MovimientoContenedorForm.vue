@@ -175,12 +175,18 @@
               </v-autocomplete>
             </v-col>
             <v-spacer></v-spacer>
-            <v-col cols="auto" class="py-1 px-1" v-if="detalleContenedorSelected != undefined">
+            <v-col
+              cols="auto"
+              class="py-1 px-1"
+              v-if="detalleContenedorSelected != undefined"
+            >
               <div>
-                Ubi. Actual: <b>{{ detalleContenedorSelected.ubicacion_actual }}</b>
+                Ubi. Actual:
+                <b>{{ detalleContenedorSelected.ubicacion_actual }}</b>
               </div>
               <div>
-                Propietario: <b>{{ detalleContenedorSelected.nom_propietario }}</b>
+                Propietario:
+                <b>{{ detalleContenedorSelected.nom_propietario }}</b>
               </div>
             </v-col>
             <v-spacer></v-spacer>
@@ -399,8 +405,8 @@ export default {
     },
     detalleContenedorSelected() {
       return this.contenedoresItemsFiltered.find((element) => {
-          return this.editedItem.id_contenedor === element.id;
-        });
+        return this.editedItem.id_contenedor === element.id;
+      });
     },
   },
   watch: {
@@ -438,6 +444,16 @@ export default {
       handler: function (val, oldVal) {
         this.clearAtencion();
         this.clearComprobante();
+      },
+    },
+    "editedItem.id_dependencia": {
+      handler: function (val, oldVal) {
+        let dependencia = this.entriesDependencias.find((element) => {
+          return this.editedItem.id_dependencia === element.idAlmacen;
+        });
+        if (dependencia) {
+          this.editedItem.cliente = dependencia.descripcion;
+        }
       },
     },
     "comprobante.RazonSocial": {

@@ -24134,6 +24134,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -24294,6 +24300,19 @@ __webpack_require__.r(__webpack_exports__);
         this.clearComprobante();
       }
     },
+    "editedItem.id_dependencia": {
+      handler: function handler(val, oldVal) {
+        var _this3 = this;
+
+        var dependencia = this.entriesDependencias.find(function (element) {
+          return _this3.editedItem.id_dependencia === element.idAlmacen;
+        });
+
+        if (dependencia) {
+          this.editedItem.cliente = dependencia.descripcion;
+        }
+      }
+    },
     "comprobante.RazonSocial": {
       handler: function handler(val, oldVal) {
         this.editedItem.cliente = val;
@@ -24345,7 +24364,7 @@ __webpack_require__.r(__webpack_exports__);
       this.editedItem.hora_traslado = date.substr(11, 17);
     },
     buscarAtencion: function buscarAtencion() {
-      var _this3 = this;
+      var _this4 = this;
 
       this.loading = true;
       axios.post("/api/oxigeno/buscar/atenciones", {
@@ -24355,14 +24374,14 @@ __webpack_require__.r(__webpack_exports__);
         var data = _ref.data;
 
         if (data.resultado.data.length > 0) {
-          _this3.atencion = data.resultado.data[0];
+          _this4.atencion = data.resultado.data[0];
         }
       })["finally"](function () {
-        _this3.loading = false;
+        _this4.loading = false;
       });
     },
     buscarComprobante: function buscarComprobante() {
-      var _this4 = this;
+      var _this5 = this;
 
       this.loading = true;
       axios.post("/api/oxigeno/buscar/comprobante", {
@@ -24372,7 +24391,7 @@ __webpack_require__.r(__webpack_exports__);
         var data = _ref2.data;
 
         if (data.resultados.length > 0) {
-          _this4.comprobante = data.resultados[0];
+          _this5.comprobante = data.resultados[0];
         }
       })["catch"](function (error) {
         if (error.response) {
@@ -24382,18 +24401,18 @@ __webpack_require__.r(__webpack_exports__);
           });
         }
       })["finally"](function () {
-        _this4.loading = false;
+        _this5.loading = false;
       });
     },
     getFormFilters: function getFormFilters() {
-      var _this5 = this;
+      var _this6 = this;
 
       axios.post("/api/oxigeno/movimiento-contenedor/movimiento-form-filters").then(function (_ref3) {
         var data = _ref3.data;
-        _this5.entriesMotivosMovimiento = data.motivos;
-        _this5.entriesContenedoresItems = data.contenedores;
-        _this5.entriesServicios = data.servicios;
-        _this5.entriesDependencias = data.dependencias;
+        _this6.entriesMotivosMovimiento = data.motivos;
+        _this6.entriesContenedoresItems = data.contenedores;
+        _this6.entriesServicios = data.servicios;
+        _this6.entriesDependencias = data.dependencias;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",
@@ -24402,11 +24421,11 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     getServicioActualContenedor: function getServicioActualContenedor() {
-      var _this6 = this;
+      var _this7 = this;
 
       axios.post("/api/oxigeno/movimiento-contenedor/contenedor/servicio-actual?id_contenedor=".concat(this.editedItem.id_contenedor)).then(function (_ref4) {
         var data = _ref4.data;
-        _this6.editedItem.id_servicio_origen = data.current_location;
+        _this7.editedItem.id_servicio_origen = data.current_location;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",
@@ -24415,14 +24434,14 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     save: function save() {
-      var _this7 = this;
+      var _this8 = this;
 
       var id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado_registra = id;
       var resp = [];
 
       if (["1", "2", "3"].some(function (element) {
-        return element === _this7.editedItem.id_motivo;
+        return element === _this8.editedItem.id_motivo;
       })) {
         this.editedItem.contenedores.forEach(function (element) {
           resp.push(element.id);
@@ -24437,13 +24456,13 @@ __webpack_require__.r(__webpack_exports__);
         var data = _ref5.data;
 
         if (data.status == "200") {
-          _this7.$emit("update:action", "SUCCESS");
+          _this8.$emit("update:action", "SUCCESS");
 
           Toast.fire({
             icon: "success",
             title: data.message
           });
-          _this7.dialogState = false;
+          _this8.dialogState = false;
         } else {
           Toast.fire({
             icon: "error",
@@ -24458,7 +24477,7 @@ __webpack_require__.r(__webpack_exports__);
 
         if (error.response.status == 422) {
           //console.log(errors);
-          _this7.errors = error.response.data.errors;
+          _this8.errors = error.response.data.errors;
         } // console.log(error.config);
 
       });
@@ -24499,12 +24518,12 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     addContenedores: function addContenedores() {
-      var _this8 = this;
+      var _this9 = this;
 
       if (this.contenedorSelected != null) {
         var foundIndex = null;
         foundIndex = this.editedItem.contenedores.findIndex(function (x) {
-          return x.id === _this8.contenedorSelected.id;
+          return x.id === _this9.contenedorSelected.id;
         });
 
         if (foundIndex === -1) {
@@ -48949,7 +48968,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\nfieldset[data-v-2b897334] {\r\n  display: block;\r\n  -webkit-margin-start: 2px !important;\r\n          margin-inline-start: 2px !important;\r\n  -webkit-margin-end: 2px !important;\r\n          margin-inline-end: 2px !important;\r\n  -webkit-padding-before: 0.35em !important;\r\n          padding-block-start: 0.35em !important;\r\n  -webkit-padding-start: 0.75em !important;\r\n          padding-inline-start: 0.75em !important;\r\n  -webkit-padding-end: 0.75em !important;\r\n          padding-inline-end: 0.75em !important;\r\n  -webkit-padding-after: 0.625em !important;\r\n          padding-block-end: 0.625em !important;\r\n  min-inline-size: -webkit-min-content !important;\r\n  min-inline-size: -moz-min-content !important;\r\n  min-inline-size: min-content !important;\r\n  border-width: 1px !important;\r\n  border-style: groove !important;\r\n  border-color: threedface !important;\r\n  -o-border-image: initial !important;\r\n     border-image: initial !important;\r\n  width: 100%;\r\n  height: 100%;\n}\nlegend[data-v-2b897334] {\r\n  font-size: 14px;\r\n  display: block !important;\r\n  -webkit-padding-start: 2px !important;\r\n          padding-inline-start: 2px !important;\r\n  -webkit-padding-end: 2px !important;\r\n          padding-inline-end: 2px !important;\r\n  border-width: initial !important;\r\n  border-style: none !important;\r\n  border-color: initial !important;\r\n  -o-border-image: initial !important;\r\n     border-image: initial !important;\n}\n.l-s-a[data-v-2b897334] {\r\n  display: flex !important;\r\n  justify-content: space-around !important;\n}\r\n", ""]);
+exports.push([module.i, "\nfieldset[data-v-2b897334] {\n  display: block;\n  -webkit-margin-start: 2px !important;\n          margin-inline-start: 2px !important;\n  -webkit-margin-end: 2px !important;\n          margin-inline-end: 2px !important;\n  -webkit-padding-before: 0.35em !important;\n          padding-block-start: 0.35em !important;\n  -webkit-padding-start: 0.75em !important;\n          padding-inline-start: 0.75em !important;\n  -webkit-padding-end: 0.75em !important;\n          padding-inline-end: 0.75em !important;\n  -webkit-padding-after: 0.625em !important;\n          padding-block-end: 0.625em !important;\n  min-inline-size: -webkit-min-content !important;\n  min-inline-size: -moz-min-content !important;\n  min-inline-size: min-content !important;\n  border-width: 1px !important;\n  border-style: groove !important;\n  border-color: threedface !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n  width: 100%;\n  height: 100%;\n}\nlegend[data-v-2b897334] {\n  font-size: 14px;\n  display: block !important;\n  -webkit-padding-start: 2px !important;\n          padding-inline-start: 2px !important;\n  -webkit-padding-end: 2px !important;\n          padding-inline-end: 2px !important;\n  border-width: initial !important;\n  border-style: none !important;\n  border-color: initial !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n}\n.l-s-a[data-v-2b897334] {\n  display: flex !important;\n  justify-content: space-around !important;\n}\n", ""]);
 
 // exports
 
@@ -151793,7 +151812,9 @@ var render = function() {
                                 },
                                 [
                                   _c("div", [
-                                    _vm._v("\n              Ubi. Actual: "),
+                                    _vm._v(
+                                      "\n              Ubi. Actual:\n              "
+                                    ),
                                     _c("b", [
                                       _vm._v(
                                         _vm._s(
@@ -151805,7 +151826,9 @@ var render = function() {
                                   ]),
                                   _vm._v(" "),
                                   _c("div", [
-                                    _vm._v("\n              Propietario: "),
+                                    _vm._v(
+                                      "\n              Propietario:\n              "
+                                    ),
                                     _c("b", [
                                       _vm._v(
                                         _vm._s(
