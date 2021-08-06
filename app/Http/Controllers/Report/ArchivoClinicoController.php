@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Report;
 
+use App\Exports\CitasSolicitadasCallCenterExport;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -36,6 +37,7 @@ class ArchivoClinicoController extends Controller
             ->select(
                 "c.Fecha",
                 "c.HoraInicio",
+                "s.IdServicio",
                 "p.NroHistoriaClinica",
                 "p.ApellidoPaterno",
                 "p.ApellidoMaterno",
@@ -70,8 +72,13 @@ class ArchivoClinicoController extends Controller
             $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
             $pdf->loadViewHeavy('pdf.hc.citasSolicitadas', compact('historias'));
             return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
-        } else {
+        } else if($request->formato === 'excel') {
             return Excel::download(new CitasSolicitadasExport(collect($historias)), "CITAS-SOLICITADAS.xlsx");
+        } else
+        {
+            $idServicios = [60,123,194,257,265,274,1293,1294,1296,1297,1298,1312,1354,1355,1311,1316,1317,1328,240,1295,1299,1300,1301,1313,197,1326,1361,196,1291,168,178,187,248,264,78,195,1356,199,132];
+            $historias = $historias->whereNotIn('IdServicio',  $idServicios);
+            return Excel::download(new CitasSolicitadasCallCenterExport(collect($historias)), "CITAS-SOLICITADAS-CALLCENTER.xlsx");
         }
     }
 }
