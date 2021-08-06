@@ -58,7 +58,6 @@ class MovimientoContenedorController extends Controller
         try {
             DB::beginTransaction();
             $movimiento = MovimientoContenedor::registrar($request);
-            $movimiento->contenedores()->attach($request['id_contenedores']);
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
@@ -77,9 +76,11 @@ class MovimientoContenedorController extends Controller
                 'id_tipo_contenedor',
                 'id_servicio_actual',
                 'disponibilidad',
+                'ubicacion_actual',
                 'capacidad',
                 'serie',
                 'n_iden_propietario',
+                'nom_propietario',
                 'tc.descripcion as tipo',
                 DB::raw("serie +'-' + tc.descripcion AS text")
             )
@@ -94,6 +95,8 @@ class MovimientoContenedorController extends Controller
                     'capacidad'          => $item->capacidad,
                     'serie'              => $item->serie,
                     'n_iden_propietario' => $item->n_iden_propietario,
+                    'nom_propietario'    => $item->nom_propietario,
+                    'ubicacion_actual'   => $item->ubicacion_actual,
                     'tipo'               => $item->tipo,
                     'text'               => $item->serie . "-" . $item->tipo,
                 ];

@@ -174,6 +174,16 @@
               >
               </v-autocomplete>
             </v-col>
+            <v-spacer></v-spacer>
+            <v-col cols="auto" class="py-1 px-1" v-if="detalleContenedorSelected != undefined">
+              <div>
+                Ubi. Actual: <b>{{ detalleContenedorSelected.ubicacion_actual }}</b>
+              </div>
+              <div>
+                Propietario: <b>{{ detalleContenedorSelected.nom_propietario }}</b>
+              </div>
+            </v-col>
+            <v-spacer></v-spacer>
           </v-row>
         </fieldset>
         <!--END Contenedores-->
@@ -184,7 +194,7 @@
               outlined
               dense
               :disabled="'3' === editedItem.id_motivo"
-              style="width: 15rem !important"
+              style="width: 20rem !important"
               label="Serv. Origen"
               v-model="editedItem.id_servicio_origen"
               :items="entriesServicios"
@@ -295,7 +305,7 @@ import ModalAtencionByPaciente from "../../recursosGenerales/ModalAtencionByPaci
 export default {
   props: {
     dialog: { type: Boolean, default: false },
-    action: { type: String, required: true},
+    action: { type: String, required: true },
     item: { type: Object },
   },
   components: {
@@ -387,6 +397,11 @@ export default {
         }
       });
     },
+    detalleContenedorSelected() {
+      return this.contenedoresItemsFiltered.find((element) => {
+          return this.editedItem.id_contenedor === element.id;
+        });
+    },
   },
   watch: {
     atencion(val) {
@@ -398,6 +413,7 @@ export default {
     "editedItem.id_motivo": {
       handler: function (val, oldVal) {
         //1276 almacen de oxigeno
+        this.editedItem.contenedores = [];
         this.editedItem.id_servicio_destino = null;
         this.editedItem.id_dependencia = null;
         if (val === "1" || val === "2" || val === "3") {
@@ -432,16 +448,28 @@ export default {
   },
   mounted() {
     this.headers = [
-      { text: "Serie", value: "serie", sortable: false, width: "22%" },
-      { text: "Tipo", value: "tipo", sortable: false, width: "26%" },
-      { text: "Capacidad", value: "capacidad", sortable: false, width: "20%" },
+      { text: "Serie", value: "serie", sortable: false, width: "15%" },
+      { text: "Tipo", value: "tipo", sortable: false, width: "10%" },
+      { text: "Capacidad", value: "capacidad", sortable: false, width: "10%" },
       {
         text: "Disponibilidad",
         value: "disponibilidad",
         sortable: false,
+        width: "10%",
+      },
+      {
+        text: "Ubi. Actual",
+        value: "ubicacion_actual",
+        sortable: false,
         width: "20%",
       },
-      { text: "", value: "actions", sortable: false, width: "12%" },
+      {
+        text: "Propietario",
+        value: "nom_propietario",
+        sortable: false,
+        width: "28%",
+      },
+      { text: "", value: "actions", sortable: false, width: "7%" },
     ];
   },
   methods: {

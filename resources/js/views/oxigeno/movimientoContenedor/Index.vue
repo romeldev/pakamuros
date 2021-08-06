@@ -96,12 +96,12 @@
             </template>
             <v-list dense>
               <v-list-item
-                v-if="can(clave, 'Modificar') && item.id_estado == 1"
-                @click="accionOne(item)"
+                v-if="can(clave, 'Consultar')"
+                @click="showContainerDetails(item)"
               >
-                <v-list-item-title class="blue--text">
-                  <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
-                  Primera Acción</v-list-item-title
+                <v-list-item-title class="success--text">
+                  <v-icon color="success" left dark> mdi-eye-outline </v-icon>
+                  Detalle contenedores</v-list-item-title
                 >
               </v-list-item>
             </v-list>
@@ -137,17 +137,23 @@
       :item.sync="itemSelected"
     >
     </movimiento-contenedor-form>
+    <movimiento-detalles
+      :dialog.sync="showForm.movimientoDetalles"
+      :movimiento="itemSelected"
+    ></movimiento-detalles>
   </v-card>
 </template>
 
 <script>
 import MovimientoContenedorForm from "./MovimientoContenedorForm.vue";
+import MovimientoDetalles from "./MovimientoDetalles.vue";
 export default {
   props: {
     clave: { type: String, required: false, default: "CLAVESUBMODULO" },
   },
   components: {
     MovimientoContenedorForm,
+    MovimientoDetalles,
   },
   data: () => ({
     pageSizes: [3, 6, 9],
@@ -157,6 +163,7 @@ export default {
     searchTipesItems: [],
     showForm: {
       movimiento: false,
+      movimientoDetalles: false,
     },
     search: {
       tipo: "",
@@ -169,7 +176,9 @@ export default {
     actionsForm: {
       movimiento: "CREATE",
     },
-    itemSelected: null,
+    itemSelected: {
+      contenedores: [],
+    },
   }),
   watch: {
     "actionsForm.movimiento": {
@@ -206,7 +215,6 @@ export default {
   },
   methods: {
     rowClass(item) {
-      console.log(item);
       const rowClass = "my-row-class";
       return rowClass;
     },
@@ -246,6 +254,10 @@ export default {
           this.loading = false;
         });
     },
+    showContainerDetails(item) {
+      this.showForm.movimientoDetalles = true;
+      this.itemSelected = item;
+    },
   },
 };
 </script>
@@ -255,6 +267,6 @@ export default {
   font-size: 12px;
 }
 .v-application > .my-row-class {
-    color: blue;
+  color: blue;
 }
 </style>

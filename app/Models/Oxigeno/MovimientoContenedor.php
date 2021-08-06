@@ -52,10 +52,14 @@ class MovimientoContenedor extends Model
 
     public function actualizarServicioContenedor()
     {
-        return DB::table('ox_contenedor')->where('id', '=', $this->id_contenedor)
+        $servicio = DB::connection('sqlsrv_sigh')->table('Servicios')->selectRaw("IdServicio,Nombre")->where('IdServicio', '=', $this->id_servicio_destino)->first();
+        return DB::table('ox_contenedor')
+            ->join('ox_movimiento_contenedor_contenedor AS ox_mov_cont', 'ox_contenedor.id', 'ox_mov_cont.contenedor_id')
+            ->where('ox_mov_cont.movimiento_contenedor_id', $this->id)
             ->update([
                 'id_servicio_origen' => $this->id_servicio_origen,
                 'id_servicio_actual' => $this->id_servicio_destino,
+                'ubicacion_actual'   => $servicio === null ? '': $servicio->Nombre
             ]);
     }
 
@@ -67,8 +71,9 @@ class MovimientoContenedor extends Model
         ]);
         DB::unprepared('SET IDENTITY_INSERT ox_movimientos_contenedor ON');
         $movimiento = self::create($request->all());
-        $movimiento->actualizarServicioContenedor();
         DB::unprepared('SET IDENTITY_INSERT ox_movimientos_contenedor OFF');
+        $movimiento->contenedores()->attach($request['id_contenedores']);
+        $movimiento->actualizarServicioContenedor();
         return $movimiento;
     }
     /**
@@ -81,6 +86,8 @@ class MovimientoContenedor extends Model
                 'ox_contenedor.id',
                 'id_tipo_contenedor',
                 'id_servicio_actual',
+                'ubicacion_actual',
+                'nom_propietario',
                 'disponibilidad',
                 'capacidad',
                 'serie',
@@ -89,9 +96,5 @@ class MovimientoContenedor extends Model
                 DB::raw("serie +'-'+tc.descripcion as text")
             )
             ->join('ox_tipo_contenedor as tc', 'id_tipo_contenedor', 'tc.id');
-    }
-    public function scopeSelectedView($query)
-    {
-        return $query->select('Examenes.IdExamen', 'Examenes.Descripcion', 'Examenes.custom_view', "Examenes.IdOrdenLaboratorio", "Examenes.clave_e")->where("custom_view", "!=", NULL);
     }
 }
