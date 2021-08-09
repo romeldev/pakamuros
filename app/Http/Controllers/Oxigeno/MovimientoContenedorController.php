@@ -128,5 +128,6 @@ class MovimientoContenedorController extends Controller
             ->update([
                 'id_empleado_recibe' => $id_emp
             ]);
+        return ['status' => 200, 'message' => 'Recepción registrada'];
     }
 }
