@@ -24192,7 +24192,7 @@ __webpack_require__.r(__webpack_exports__);
         servicio_destino: null,
         id_empleado_registra: null,
         id_empleado_transporta: null,
-        id_empleado_recibe: null,
+        id_empleado_recepciona: null,
         fecha_traslado: null,
         hora_traslado: null,
         contenedores: [],
@@ -24513,7 +24513,7 @@ __webpack_require__.r(__webpack_exports__);
         servicio_destino: null,
         id_empleado_registra: null,
         id_empleado_transporta: null,
-        id_empleado_recibe: null,
+        id_empleado_recepciona: null,
         fecha_traslado: null,
         hora_traslado: null,
         contenedores: [],
@@ -24960,6 +24960,14 @@ __webpack_require__.r(__webpack_exports__);
         }
       },
       deep: true
+    },
+    "actionsForm.movimientoDetalles": {
+      handler: function handler(val, oldVal) {
+        if (val === "SUCCESS") {
+          this.loadItems();
+        }
+      },
+      deep: true
     }
   },
   created: function created() {//Verifica si tiene acceso a este submodulo mediante la clave
@@ -24992,7 +25000,7 @@ __webpack_require__.r(__webpack_exports__);
       value: "emp_transp",
       sortable: false
     }, {
-      text: "Recibe",
+      text: "Recepciona",
       value: "emp_rec",
       sortable: false
     }, {
@@ -151911,7 +151919,7 @@ var render = function() {
                                   label: "Contenedor",
                                   items: _vm.contenedoresItemsFiltered,
                                   "item-value": "id",
-                                  "error-messages": _vm.errors.contenedores
+                                  "error-messages": _vm.errors.id_contenedor
                                 },
                                 on: {
                                   change: function($event) {
@@ -152751,7 +152759,7 @@ var render = function() {
                         ),
                         _vm._v(" "),
                         _vm.can(_vm.clave, "Modificar") &&
-                        item.id_empleado_recibe === null
+                        item.id_empleado_recepciona === null
                           ? _c(
                               "v-list",
                               { attrs: { dense: "" } },

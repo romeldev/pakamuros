@@ -107,7 +107,7 @@
             </v-list>
             <v-list
               dense
-              v-if="can(clave, 'Modificar') && item.id_empleado_recibe === null"
+              v-if="can(clave, 'Modificar') && item.id_empleado_recepciona === null"
             >
               <v-list-item @click="showContainerDetails(item, 'RECEPCIONAR')">
                 <v-list-item-title class="primary--text">
@@ -204,6 +204,14 @@ export default {
       },
       deep: true,
     },
+    "actionsForm.movimientoDetalles": {
+      handler: function (val, oldVal) {
+        if (val === "SUCCESS") {
+          this.loadItems();
+        }
+      },
+      deep: true,
+    },
   },
   created() {
     //Verifica si tiene acceso a este submodulo mediante la clave
@@ -218,7 +226,7 @@ export default {
       { text: "S. Destino", value: "servicio_destino", sortable: false },
       { text: "Registra", value: "emp_reg", sortable: false },
       { text: "Transporta", value: "emp_transp", sortable: false },
-      { text: "Recibe", value: "emp_rec", sortable: false },
+      { text: "Recepciona", value: "emp_rec", sortable: false },
       { text: "Fecha Traslado", value: "fecha_hora_traslado", sortable: false },
       { text: "Fecha Reg.", value: "fecha_reg", sortable: false },
       { text: "", value: "actions", sortable: false },

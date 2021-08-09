@@ -184,7 +184,7 @@
                 :items="contenedoresItemsFiltered"
                 item-value="id"
                 @change="getServicioActualContenedor()"
-                :error-messages="errors.contenedores"
+                :error-messages="errors.id_contenedor"
               >
               </v-autocomplete>
             </v-col>
@@ -350,7 +350,7 @@ export default {
       servicio_destino: null,
       id_empleado_registra: null,
       id_empleado_transporta: null,
-      id_empleado_recibe: null,
+      id_empleado_recepciona: null,
       fecha_traslado: null,
       hora_traslado: null,
       contenedores: [],
@@ -643,7 +643,7 @@ export default {
         servicio_destino: null,
         id_empleado_registra: null,
         id_empleado_transporta: null,
-        id_empleado_recibe: null,
+        id_empleado_recepciona: null,
         fecha_traslado: null,
         hora_traslado: null,
         contenedores: [],

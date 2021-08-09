@@ -39,7 +39,7 @@ class MovimientoContenedor extends Model
         'id_servicio_destino',
         'id_empleado_registra',
         'id_empleado_transporta',
-        'id_empleado_recibe',
+        'id_empleado_recepciona',
         'fecha_traslado',
         'hora_traslado',
         'observacion',

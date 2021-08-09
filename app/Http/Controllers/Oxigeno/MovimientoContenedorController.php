@@ -42,7 +42,7 @@ class MovimientoContenedorController extends Controller
             ->leftJoin(DB::raw('SIGH.dbo.Pacientes AS pac'), 'ox_movimientos_contenedor.id_paciente', 'pac.IdPaciente')
             ->leftJoin(DB::raw('SIGH.dbo.Empleados AS emp_reg'), 'ox_movimientos_contenedor.id_empleado_registra', 'emp_reg.IdEmpleado')
             ->leftJoin(DB::raw('SIGH.dbo.Empleados AS emp_transp'), 'ox_movimientos_contenedor.id_empleado_transporta', 'emp_transp.IdEmpleado')
-            ->leftJoin(DB::raw('SIGH.dbo.Empleados AS emp_rec'), 'ox_movimientos_contenedor.id_empleado_recibe', 'emp_rec.IdEmpleado')
+            ->leftJoin(DB::raw('SIGH.dbo.Empleados AS emp_rec'), 'ox_movimientos_contenedor.id_empleado_recepciona', 'emp_rec.IdEmpleado')
             ->join(DB::raw('SIGH.dbo.Servicios AS serv_o'), 'ox_movimientos_contenedor.id_servicio_origen', 'serv_o.IdServicio')
             ->join(DB::raw('SIGH.dbo.Servicios AS serv_d'), 'ox_movimientos_contenedor.id_servicio_destino', 'serv_d.IdServicio')
             ->join('ox_motivos_movimiento_contenedor AS mot', 'ox_movimientos_contenedor.id_motivo', 'mot.id')
@@ -126,7 +126,7 @@ class MovimientoContenedorController extends Controller
         DB::table('ox_movimientos_contenedor')
             ->where('id', $id_mov)
             ->update([
-                'id_empleado_recibe' => $id_emp
+                'id_empleado_recepciona' => $id_emp
             ]);
         return ['status' => 200, 'message' => 'Recepción registrada'];
     }

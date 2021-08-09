@@ -27,7 +27,7 @@ class CreateOxMovimientosContenedorTable extends Migration
             $table->unsignedBigInteger('id_servicio_destino');
             $table->unsignedBigInteger('id_empleado_registra');
             $table->unsignedBigInteger('id_empleado_transporta')->nullable();
-            $table->unsignedBigInteger('id_empleado_recibe')->nullable();
+            $table->unsignedBigInteger('id_empleado_recepciona')->nullable();
             $table->date('fecha_traslado')->useCurrent();
             $table->time('hora_traslado', 0)->useCurrent();
             $table->dateTime('fecha_reg', 0)->useCurrent();
