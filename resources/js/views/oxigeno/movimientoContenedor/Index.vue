@@ -105,11 +105,11 @@
                 >
               </v-list-item>
             </v-list>
-            <v-list dense>
-              <v-list-item
-                v-if="can(clave, 'Modificar')"
-                @click="showContainerDetails(item, 'RECEPCIONAR')"
-              >
+            <v-list
+              dense
+              v-if="can(clave, 'Modificar') && item.id_empleado_recibe === null"
+            >
+              <v-list-item @click="showContainerDetails(item, 'RECEPCIONAR')">
                 <v-list-item-title class="primary--text">
                   <v-icon color="primary" left dark>
                     mdi-check-circle-outline

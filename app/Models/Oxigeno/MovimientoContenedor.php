@@ -95,6 +95,6 @@ class MovimientoContenedor extends Model
                 'tc.descripcion as tipo',
                 DB::raw("serie +'-'+tc.descripcion as text")
             )
-            ->join('ox_tipo_contenedor as tc', 'id_tipo_contenedor', 'tc.id');
+            ->join('ox_tipo_contenedor as tc', 'id_tipo_contenedor', 'tc.id')->withPivot('recepcionado');;
     }
 }

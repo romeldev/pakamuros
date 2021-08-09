@@ -19,6 +19,14 @@
             v-model="itemsSelected"
             :show-select="action === 'RECEPCIONAR'"
           >
+            <template v-slot:item.recepcionado="{ item }">
+              <v-chip color="error" x-small v-if="item.pivot.recepcionado == 0">
+                <b>NO RECEPCIONADO</b>
+              </v-chip>
+              <v-chip color="success" x-small v-if="item.pivot.recepcionado == 1">
+                <b>RECEPCIONADO</b>
+              </v-chip>
+            </template>
           </v-data-table>
         </v-card-text>
         <v-card-actions>
@@ -27,7 +35,7 @@
             color="primary darken-1"
             v-if="action === 'RECEPCIONAR'"
             @click="recepcionar()"
-            >RECEPCIONAR</v-btn
+            >GUARDAR</v-btn
           >
           <v-btn color="error darken-1" @click="close()">Cerrar</v-btn>
         </v-card-actions>
@@ -74,6 +82,7 @@ export default {
       },
       { text: "Propietario", value: "nom_propietario", sortable: false },
       { text: "Ubicacion Actual", value: "ubicacion_actual", sortable: false },
+      { text: "Estado", value: "recepcionado", sortable: false },
     ];
   },
   methods: {

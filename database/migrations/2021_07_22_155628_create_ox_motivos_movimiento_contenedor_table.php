@@ -21,7 +21,7 @@ class CreateOxMotivosMovimientoContenedorTable extends Migration
             ['nombre' => 'CONSUMO INTERNO'],
             ['nombre' => 'VENTA'],
             ['nombre' => 'DONACIÓN'],
-            ['nombre' => 'TRANSFERENCIA'],
+            ['nombre' => 'TRANSFERENCIA INTERNA'],
             ['nombre' => 'DEVOLUCIÓN AL ALMACEN'],
         ]);
     }

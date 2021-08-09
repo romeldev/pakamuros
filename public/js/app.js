@@ -24613,6 +24613,14 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -24673,6 +24681,10 @@ __webpack_require__.r(__webpack_exports__);
     }, {
       text: "Ubicacion Actual",
       value: "ubicacion_actual",
+      sortable: false
+    }, {
+      text: "Estado",
+      value: "recepcionado",
       sortable: false
     }];
   },
@@ -152331,6 +152343,33 @@ var render = function() {
                       "items-per-page": 5,
                       "show-select": _vm.action === "RECEPCIONAR"
                     },
+                    scopedSlots: _vm._u([
+                      {
+                        key: "item.recepcionado",
+                        fn: function(ref) {
+                          var item = ref.item
+                          return [
+                            item.pivot.recepcionado == 0
+                              ? _c(
+                                  "v-chip",
+                                  { attrs: { color: "error", "x-small": "" } },
+                                  [_c("b", [_vm._v("NO RECEPCIONADO")])]
+                                )
+                              : _vm._e(),
+                            _vm._v(" "),
+                            item.pivot.recepcionado == 1
+                              ? _c(
+                                  "v-chip",
+                                  {
+                                    attrs: { color: "success", "x-small": "" }
+                                  },
+                                  [_c("b", [_vm._v("RECEPCIONADO")])]
+                                )
+                              : _vm._e()
+                          ]
+                        }
+                      }
+                    ]),
                     model: {
                       value: _vm.itemsSelected,
                       callback: function($$v) {
@@ -152359,7 +152398,7 @@ var render = function() {
                             }
                           }
                         },
-                        [_vm._v("RECEPCIONAR")]
+                        [_vm._v("GUARDAR")]
                       )
                     : _vm._e(),
                   _vm._v(" "),
@@ -152711,12 +152750,13 @@ var render = function() {
                           1
                         ),
                         _vm._v(" "),
-                        _c(
-                          "v-list",
-                          { attrs: { dense: "" } },
-                          [
-                            _vm.can(_vm.clave, "Modificar")
-                              ? _c(
+                        _vm.can(_vm.clave, "Modificar") &&
+                        item.id_empleado_recibe === null
+                          ? _c(
+                              "v-list",
+                              { attrs: { dense: "" } },
+                              [
+                                _c(
                                   "v-list-item",
                                   {
                                     on: {
@@ -152755,10 +152795,10 @@ var render = function() {
                                   ],
                                   1
                                 )
-                              : _vm._e()
-                          ],
-                          1
-                        )
+                              ],
+                              1
+                            )
+                          : _vm._e()
                       ],
                       1
                     )
