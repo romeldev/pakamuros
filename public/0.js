@@ -355,11 +355,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
-//
 
  // import NavegationDrawerRight from "./NavegationDrawerRight.vue";
 
@@ -483,9 +478,9 @@ __webpack_require__.r(__webpack_exports__);
   },
   mounted: function mounted() {
     /*this.$store.commit("SET_ADD_NOTIFICATION", {
-          cant: 8,
-          message: "Tienes ordenes pendientes",
-        });*/
+              cant: 8,
+              message: "Tienes ordenes pendientes",
+            });*/
     var userEx = this.$store.getters.GET_USER;
     this.title = "".concat(userEx.Nombres, " ").concat(userEx.ApellidoPaterno, " ").concat(userEx.ApellidoMaterno);
     this.idUser = userEx.IdEmpleado;
@@ -704,7 +699,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-enter-active[data-v-533aa8e0],\r\n.v-leave-active[data-v-533aa8e0] {\r\n    transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0], .v-leave-to[data-v-533aa8e0] /* .fade-leave-active below version 2.1.8 */\r\n{\r\n    opacity: 0;\n}\r\n", ""]);
+exports.push([module.i, "\n.v-enter-active[data-v-533aa8e0],\n.v-leave-active[data-v-533aa8e0] {\n  transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0], .v-leave-to[data-v-533aa8e0] /* .fade-leave-active below version 2.1.8 */ {\n  opacity: 0;\n}\n", ""]);
 
 // exports
 
@@ -1060,18 +1055,16 @@ var render = function() {
                                     _vm.idUser == 4076
                                       ? "mdi-heart-circle-outline"
                                       : "mdi-account-circle-outline"
-                                  ) + "\n                        "
+                                  ) + "\n            "
                                 )
                               ]),
                               _vm._v(
-                                "\n                        " +
+                                "\n            " +
                                   _vm._s(_vm.title) +
-                                  "\n                        "
+                                  "\n            "
                               ),
                               _c("v-icon", { attrs: { right: "", dark: "" } }, [
-                                _vm._v(
-                                  "\n                            mdi-arrow-down-drop-circle-outline\n                        "
-                                )
+                                _vm._v(" mdi-arrow-down-drop-circle-outline ")
                               ])
                             ],
                             1
@@ -1170,13 +1163,9 @@ var render = function() {
                               _c("v-icon", { attrs: { left: "", dark: "" } }, [
                                 _vm._v("mdi-file-pdf")
                               ]),
-                              _vm._v(
-                                "\n                        REPORTES\n                        "
-                              ),
+                              _vm._v("\n            REPORTES\n            "),
                               _c("v-icon", { attrs: { right: "", dark: "" } }, [
-                                _vm._v(
-                                  "\n                            mdi-arrow-down-drop-circle-outline\n                        "
-                                )
+                                _vm._v(" mdi-arrow-down-drop-circle-outline ")
                               ])
                             ],
                             1
@@ -1241,9 +1230,9 @@ var render = function() {
                                             },
                                             [
                                               _vm._v(
-                                                "\n                                        " +
+                                                "\n                    " +
                                                   _vm._s(grupo.title) +
-                                                  "\n                                    "
+                                                  "\n                  "
                                               )
                                             ]
                                           )
@@ -1305,9 +1294,9 @@ var render = function() {
                                               },
                                               [
                                                 _vm._v(
-                                                  "\n                                            " +
+                                                  "\n                      " +
                                                     _vm._s(item.title) +
-                                                    "\n                                        "
+                                                    "\n                    "
                                                 )
                                               ]
                                             )
@@ -1350,7 +1339,7 @@ var render = function() {
                   _c("v-icon", { attrs: { left: "" } }, [
                     _vm._v(" mdi-wrench")
                   ]),
-                  _vm._v("\n            Desarrollador VUE\n        ")
+                  _vm._v("\n      Desarrollador VUE\n    ")
                 ],
                 1
               )
@@ -1369,7 +1358,7 @@ var render = function() {
                   _c("v-icon", { attrs: { left: "" } }, [
                     _vm._v(" mdi-wrench")
                   ]),
-                  _vm._v("\n            Desarrollador LARAVEL\n        ")
+                  _vm._v("\n      Desarrollador LARAVEL\n    ")
                 ],
                 1
               )
@@ -2101,12 +2090,12 @@ var oxigenoGroup = {
   clave: "OX",
   title: "Oxígeno",
   items: [{
-    icon: "mdi-clipboard-edit-outline",
-    title: "Bienes contenedores",
+    icon: "mdi-file-document-edit-outline",
+    title: "Prescripción",
     to: {
-      name: "gestion-contenedor"
+      name: "prescripcion"
     },
-    clave: "OXBC"
+    clave: "OXPRESC"
   }, {
     icon: "mdi-swap-horizontal",
     title: "Movimiento contenedores",
@@ -2114,6 +2103,13 @@ var oxigenoGroup = {
       name: "ox-movimiento-contenedor"
     },
     clave: "OXMC"
+  }, {
+    icon: "mdi-clipboard-edit-outline",
+    title: "Bienes contenedores",
+    to: {
+      name: "gestion-contenedor"
+    },
+    clave: "OXBC"
   }, {
     icon: "mdi-transfer",
     title: "Trasiego",
@@ -2142,13 +2138,6 @@ var oxigenoGroup = {
       name: "produccion"
     },
     clave: "OXPR"
-  }, {
-    icon: "mdi-file-document-edit-outline",
-    title: "Prescripción",
-    to: {
-      name: "prescripcion"
-    },
-    clave: "OXPRESC"
   }, {
     icon: "mdi-file-pdf",
     title: "Reportes",

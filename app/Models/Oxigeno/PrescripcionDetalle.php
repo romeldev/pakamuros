@@ -15,6 +15,7 @@ class PrescripcionDetalle extends Model
     protected $dates = ['fecha_apertura', 'fecha_cierre', 'fecha_last_cal'];
     protected $fillable = [
         'id',
+        'tipo_flujo_contenedor',
         'id_empleado_prescribe',
         'id_empleado_apertura',
         'id_empleado_cierre',
@@ -29,7 +30,6 @@ class PrescripcionDetalle extends Model
         'hora_last_cal',
         'receta',
         'id_estado',
-        'tipo_flujo_contenedor',
     ];
     /**
      * The attributes that should be cast to native types.

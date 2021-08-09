@@ -4,16 +4,22 @@ export const oxigenoGroup = {
     title: "Oxígeno",
     items: [
         {
-            icon: "mdi-clipboard-edit-outline",
-            title: "Bienes contenedores",
-            to: { name: "gestion-contenedor" },
-            clave: "OXBC",
+            icon: "mdi-file-document-edit-outline",
+            title: "Prescripción",
+            to: { name: "prescripcion" },
+            clave: "OXPRESC",
         },
         {
             icon: "mdi-swap-horizontal",
             title: "Movimiento contenedores",
             to: { name: "ox-movimiento-contenedor" },
             clave: "OXMC",
+        },
+        {
+            icon: "mdi-clipboard-edit-outline",
+            title: "Bienes contenedores",
+            to: { name: "gestion-contenedor" },
+            clave: "OXBC",
         },
         {
             icon: "mdi-transfer",
@@ -38,12 +44,6 @@ export const oxigenoGroup = {
             title: "Producción",
             to: { name: "produccion" },
             clave: "OXPR",
-        },
-        {
-            icon: "mdi-file-document-edit-outline",
-            title: "Prescripción",
-            to: { name: "prescripcion" },
-            clave: "OXPRESC",
         },
         {
             icon: "mdi-file-pdf",

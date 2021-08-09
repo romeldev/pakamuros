@@ -24,10 +24,12 @@ class MovimientoContenedorController extends Controller
 
         if (strlen($param) > 0) {
             $rawQuery = "$tipo = $param";
-            if ($tipo === "ApeNom") {
-                $rawQuery = "upper(pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' '
-                + COALESCE(pac.PrimerNombre,'')+ ' '
-                 + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'')) like upper('%' +'" . $param . "' + '%')";
+            if ($tipo === "ape_nom") {
+                $rawQuery = "upper(cliente) like upper('%' +'" . $param . "' + '%')";
+            }
+            if ($tipo === 'emp_reg') {
+                $rawQuery = "upper(emp_reg.ApellidoPaterno + ' ' + emp_reg.ApellidoMaterno + ' '
+                + COALESCE(emp_reg.Nombres,'')) like upper('%' +'" . $param . "' + '%')";
             }
         }
         $rawQuery = $rawQuery . $estadoQuery;
@@ -68,7 +70,7 @@ class MovimientoContenedorController extends Controller
     public function movimientoFormFilters()
     {
         $motivos = DB::table('ox_motivos_movimiento_contenedor')->get();
-        $servicios = DB::connection('sqlsrv_sigh')->table('Servicios')->selectRaw("IdServicio,Nombre")->get();
+        $servicios = DB::connection('sqlsrv_sigh')->table('Servicios')->selectRaw("IdServicio,Nombre")->orderBy('Nombre')->get();
         $dependencias = collect(DB::connection("sqlsrv_sigh")->select("EXEC FarmAlmacenesDevuelveListaDependenciasExternas"));
         $contenedores = DB::table('ox_contenedor')
             ->select(

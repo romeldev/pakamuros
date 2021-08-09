@@ -6,6 +6,17 @@
       <v-spacer></v-spacer>
       <v-btn
         depressed
+        color="success"
+        class="float-right text-xs mx-2"
+        v-if="can(clave, 'Consultar')"
+        :loading="loading"
+        x-small
+        :to="{ name: 'ox-reportes-mov-cont' }"
+      >
+        <i class="far fa-file-pdf"></i> &nbsp; Reporte
+      </v-btn>
+      <v-btn
+        depressed
         x-small
         color="primary"
         v-if="can(clave, 'Agregar')"
@@ -107,7 +118,9 @@
             </v-list>
             <v-list
               dense
-              v-if="can(clave, 'Modificar') && item.id_empleado_recepciona === null"
+              v-if="
+                can(clave, 'Modificar') && item.id_empleado_recepciona === null
+              "
             >
               <v-list-item @click="showContainerDetails(item, 'RECEPCIONAR')">
                 <v-list-item-title class="primary--text">
@@ -231,7 +244,10 @@ export default {
       { text: "Fecha Reg.", value: "fecha_reg", sortable: false },
       { text: "", value: "actions", sortable: false },
     ];
-    this.searchTipesItems = [{ value: "id_atencion", text: "N° Cuenta" }];
+    this.searchTipesItems = [
+      { value: "ape_nom", text: "Apellidos y Nombres" },
+      { value: "emp_reg", text: "Registrado por" },
+    ];
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);
     this.loadItems();
   },
@@ -255,7 +271,15 @@ export default {
       this.loadItems();
     },
     limpiar() {
-      console.log("ingrese funcion limpiar");
+      Object.assign(this.search, {
+        tipo: "",
+        param: "",
+        estadoBusSelec: "0",
+        page: 1,
+        totalPages: 0,
+        pageSize: 9,
+      });
+      this.loadItems();
     },
     openMovimientoForm(action = "CREATE") {
       this.showForm.movimiento = true;
