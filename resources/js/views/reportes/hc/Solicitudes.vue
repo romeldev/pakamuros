@@ -211,7 +211,7 @@ export default {
                 {"IdServicio": 194,  "Nombre":	"CRED"},
                 {"IdServicio": 195,  "Nombre":	"INMUNIZACIONES"},
                 {"IdServicio": 196,  "Nombre":	"TBC"},
-                {"IdServicio": 197,  "Nombre":	"VIH TARGA"},
+                // {"IdServicio": 197,  "Nombre":	"VIH TARGA"},
                 {"IdServicio": 199,  "Nombre":	"ZOONOSIS METAXENICA"},
                 {"IdServicio": 240,  "Nombre":	"ADULTO MAYOR 1"},
                 {"IdServicio": 248,  "Nombre":	"TOPICO DE GINECO-OBSTETRICO"},
@@ -234,12 +234,12 @@ export default {
                 {"IdServicio": 1313, "Nombre":	"TAMIZAJE SRQ Y VIOLENCIA (ADULTO MAYOR) 1"},
                 {"IdServicio": 1316, "Nombre":	"TAMIZAJE SALUD MENTAL 2"},
                 {"IdServicio": 1317, "Nombre":	"TAMIZAJE SALUD MENTAL 3"},
-                {"IdServicio": 1326, "Nombre":	"VIH TARGA 2"},
+                // {"IdServicio": 1326, "Nombre":	"VIH TARGA 2"},
                 {"IdServicio": 1328, "Nombre":	"SALUD OCUPACIONAL 1 VIRT"},
                 {"IdServicio": 1354, "Nombre":	"CRED 3 (VIRTUAL)"},
                 {"IdServicio": 1355, "Nombre":	"CRED 4 (VIRTUAL)"},
                 {"IdServicio": 1356, "Nombre":	"INMUNIZACIONES 2 VIRTUAL"},
-                {"IdServicio": 1361, "Nombre":	"INFECTOLOGIA - VIH"},
+                // {"IdServicio": 1361, "Nombre":	"INFECTOLOGIA - VIH"},
             ]
         },
 
