@@ -71,13 +71,12 @@
             >
               <template v-slot:activator="{ on, attrs }">
                 <v-list-item v-bind="attrs" v-on="on">
-                  <v-list-item-action>
-                    <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>
-                  </v-list-item-action>
+<!--                  <v-list-item-action>-->
+<!--                    <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>-->
+<!--                  </v-list-item-action>-->
                   <v-list-item-title>
-                    <div class="text-wrap" style="width: 6rem">
+                      <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>
                       {{ grupo.title }}
-                    </div>
                   </v-list-item-title>
                 </v-list-item>
               </template>
@@ -200,8 +199,8 @@ export default {
         {
           icon: "mdi-file-pdf",
           clave: "ARCHIVO CLINICO",
-          title: "Arch.Clin.",
-          color: "red darken-4",
+          title: "Archivo clínico",
+          color: "",
           items: [
             {
               icon: "mdi-file-pdf",
@@ -285,6 +284,22 @@ export default {
             },
           ],
         },
+
+          {
+              icon: "mdi-file-pdf",
+              clave: "HOSPITALIZACION",
+              title: "Hospitalización",
+              color: "",
+              items: [
+                  {
+                      icon: "mdi-file-pdf",
+                      title: "Relación de camas",
+                      to: { name: "hospitalizacion.reporte.relacion_camas" },
+                      clave: "ID_HCamasH",
+                      color: "",
+                  },
+              ],
+          },
       ],
     };
   },
