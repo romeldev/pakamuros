@@ -18,6 +18,7 @@ class CreateOxMovimientoContenedorContenedorTable extends Migration
             $table->unsignedBigInteger('movimiento_contenedor_id');
             $table->unsignedBigInteger('contenedor_id');
             $table->boolean('recepcionado')->default(false);
+            $table->dateTime('fecha_recepcion', 0)->useCurrent();
             $table->foreign('movimiento_contenedor_id')->references('id')->on('ox_movimientos_contenedor');
             $table->foreign('contenedor_id')->references('id')->on('ox_contenedor');
         });

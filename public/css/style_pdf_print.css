@@ -110,6 +110,9 @@ table {
 .border-bottom {
     border-bottom: thin solid #333;
 }
+.border-bottom-groove {
+    border-bottom: 1px groove #CECECE
+}
 .border-top-bottom {
     border-top: thin solid #333;
     border-bottom: thin solid #333;

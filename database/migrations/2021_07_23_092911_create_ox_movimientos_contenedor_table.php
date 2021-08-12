@@ -18,11 +18,11 @@ class CreateOxMovimientosContenedorTable extends Migration
             $table->unsignedBigInteger('id_motivo');
             $table->string('serie')->nullable();
             $table->string('nro_documento')->nullable();
-            $table->string('tipo_cliente')->nullable();
+            $table->string('tipo_razon_social')->nullable();
             $table->unsignedBigInteger('id_atencion')->nullable();
             $table->unsignedBigInteger('id_paciente')->nullable();
             $table->unsignedBigInteger('id_dependencia')->nullable();
-            $table->string('cliente')->nullable();
+            $table->string('razon_social')->nullable();
             $table->unsignedBigInteger('id_servicio_origen')->default(1276);
             $table->unsignedBigInteger('id_servicio_destino');
             $table->unsignedBigInteger('id_empleado_registra');

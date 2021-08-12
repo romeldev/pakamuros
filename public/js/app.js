@@ -23276,8 +23276,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   name: "ReportTestGroup",
   data: function data() {
@@ -23289,9 +23287,7 @@ __webpack_require__.r(__webpack_exports__);
       parametros: {
         id_servicio_origen: null,
         id_servicio_destino: null,
-        filtrarPaciente: false,
-        cliente: "",
-        filtrarFechas: true,
+        razon_social: null,
         fecha_inicial: new Date().toISOString().substr(0, 10),
         fecha_final: new Date().toISOString().substr(0, 10)
       },
@@ -23332,7 +23328,7 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     generarReporte: function generarReporte() {
-      window.open("/oxigeno/reports/movimientos-contenedores?".concat(QueryString.stringify(this.parametros)), "_blank");
+      window.open("/oxigeno/movimiento-contenedor/report?".concat(QueryString.stringify(this.parametros)), "_blank");
     },
     swalMessage: function swalMessage(msg) {
       var title = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "Advertencia!";
@@ -23345,7 +23341,13 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     limpiar: function limpiar() {
-      this.parametros.filtrarServicio = true, this.parametros.servicioId = 249, this.parametros.filtrarPaciente = false, this.parametros.tipBusSelecOrd = "ApellidosNombres", this.parametros.estadoBusSelecOrd = "Todos", this.parametros.searchValue = "", this.parametros.filtrarFechas = true, this.parametros.fecha_inicial = new Date().toISOString().substr(0, 10), this.parametros.fecha_final = new Date().toISOString().substr(0, 10);
+      Object.assign(this.parametros, {
+        id_servicio_origen: null,
+        id_servicio_destino: null,
+        razon_social: null,
+        fecha_inicial: new Date().toISOString().substr(0, 10),
+        fecha_final: new Date().toISOString().substr(0, 10)
+      });
     }
   }
 });
@@ -24400,13 +24402,13 @@ __webpack_require__.r(__webpack_exports__);
         id_motivo: "4",
         is_externo: false,
         id_contenedor: null,
-        tipo_cliente: "PACIENTE_INTERNO",
+        tipo_razon_social: null,
         serie: null,
         nro_documento: null,
         id_atencion: null,
         id_paciente: null,
         id_dependencia: null,
-        cliente: null,
+        razon_social: null,
         id_servicio_origen: null,
         id_servicio_destino: null,
         servicio_destino: null,
@@ -24498,8 +24500,9 @@ __webpack_require__.r(__webpack_exports__);
   watch: {
     atencion: function atencion(val) {
       this.editedItem.id_atencion = val.IdAtencion;
-      this.editedItem.cliente = val.ApellidosNombres;
+      this.editedItem.razon_social = val.ApellidosNombres;
       this.editedItem.servicio_destino = val.Servicio;
+      this.editedItem.id_paciente = val.IdPaciente;
       this.editedItem.id_servicio_destino = val.IdServicio;
     },
     "editedItem.id_motivo": {
@@ -24511,11 +24514,11 @@ __webpack_require__.r(__webpack_exports__);
 
         if (val === "1" || val === "2" || val === "3") {
           this.editedItem.id_servicio_origen = "1276";
-          this.editedItem.tipo_cliente = "PACIENTE_INTERNO";
+          this.editedItem.tipo_razon_social = "PACIENTE_INTERNO";
         }
 
         if (val === "3") {
-          this.editedItem.tipo_cliente = "DEPENDENCIA";
+          this.editedItem.tipo_razon_social = "DEPENDENCIA";
           this.editedItem.id_servicio_destino = "1277";
         }
 
@@ -24529,7 +24532,7 @@ __webpack_require__.r(__webpack_exports__);
         this.editedItem.id_atencion = val;
       }
     },
-    "editedItem.tipo_cliente": {
+    "editedItem.tipo_razon_social": {
       handler: function handler(val, oldVal) {
         this.clearAtencion();
         this.clearComprobante();
@@ -24543,14 +24546,14 @@ __webpack_require__.r(__webpack_exports__);
           return _this3.editedItem.id_dependencia === element.idAlmacen;
         });
 
-        if (dependencia) {
-          this.editedItem.cliente = dependencia.descripcion;
+        if (dependencia === Object(dependencia)) {
+          this.editedItem.razon_social = dependencia.descripcion;
         }
       }
     },
     "comprobante.RazonSocial": {
       handler: function handler(val, oldVal) {
-        this.editedItem.cliente = val;
+        this.editedItem.razon_social = val;
       }
     }
   },
@@ -24683,7 +24686,9 @@ __webpack_require__.r(__webpack_exports__);
           resp.push(element.id);
         });
       } else {
-        resp.push(this.editedItem.id_contenedor);
+        if (this.editedItem.id_contenedor != null) {
+          resp.push(this.editedItem.id_contenedor);
+        }
       }
 
       this.editedItem.id_contenedores = resp;
@@ -24722,12 +24727,12 @@ __webpack_require__.r(__webpack_exports__);
       this.editedItem = {
         id_motivo: "4",
         is_externo: false,
-        tipo_cliente: "PACIENTE_INTERNO",
+        tipo_razon_social: "PACIENTE_INTERNO",
         serie: null,
         nro_documento: null,
         id_atencion: null,
         id_paciente: null,
-        cliente: null,
+        razon_social: null,
         id_servicio_origen: null,
         id_servicio_destino: null,
         servicio_destino: null,
@@ -25213,8 +25218,8 @@ __webpack_require__.r(__webpack_exports__);
       value: "motivo",
       sortable: false
     }, {
-      text: "Cliente",
-      value: "cliente",
+      text: "Raz. Social",
+      value: "razon_social",
       sortable: false
     }, {
       text: "S. Origen",
@@ -49340,7 +49345,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\nfieldset[data-v-2b897334] {\r\n  display: block;\r\n  -webkit-margin-start: 2px !important;\r\n          margin-inline-start: 2px !important;\r\n  -webkit-margin-end: 2px !important;\r\n          margin-inline-end: 2px !important;\r\n  -webkit-padding-before: 0.35em !important;\r\n          padding-block-start: 0.35em !important;\r\n  -webkit-padding-start: 0.75em !important;\r\n          padding-inline-start: 0.75em !important;\r\n  -webkit-padding-end: 0.75em !important;\r\n          padding-inline-end: 0.75em !important;\r\n  -webkit-padding-after: 0.625em !important;\r\n          padding-block-end: 0.625em !important;\r\n  min-inline-size: -webkit-min-content !important;\r\n  min-inline-size: -moz-min-content !important;\r\n  min-inline-size: min-content !important;\r\n  border-width: 1px !important;\r\n  border-style: groove !important;\r\n  border-color: threedface !important;\r\n  -o-border-image: initial !important;\r\n     border-image: initial !important;\r\n  width: 100%;\r\n  height: 100%;\n}\nlegend[data-v-2b897334] {\r\n  font-size: 14px;\r\n  display: block !important;\r\n  -webkit-padding-start: 2px !important;\r\n          padding-inline-start: 2px !important;\r\n  -webkit-padding-end: 2px !important;\r\n          padding-inline-end: 2px !important;\r\n  border-width: initial !important;\r\n  border-style: none !important;\r\n  border-color: initial !important;\r\n  -o-border-image: initial !important;\r\n     border-image: initial !important;\n}\n.l-s-a[data-v-2b897334] {\r\n  display: flex !important;\r\n  justify-content: space-around !important;\n}\r\n", ""]);
+exports.push([module.i, "\nfieldset[data-v-2b897334] {\n  display: block;\n  -webkit-margin-start: 2px !important;\n          margin-inline-start: 2px !important;\n  -webkit-margin-end: 2px !important;\n          margin-inline-end: 2px !important;\n  -webkit-padding-before: 0.35em !important;\n          padding-block-start: 0.35em !important;\n  -webkit-padding-start: 0.75em !important;\n          padding-inline-start: 0.75em !important;\n  -webkit-padding-end: 0.75em !important;\n          padding-inline-end: 0.75em !important;\n  -webkit-padding-after: 0.625em !important;\n          padding-block-end: 0.625em !important;\n  min-inline-size: -webkit-min-content !important;\n  min-inline-size: -moz-min-content !important;\n  min-inline-size: min-content !important;\n  border-width: 1px !important;\n  border-style: groove !important;\n  border-color: threedface !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n  width: 100%;\n  height: 100%;\n}\nlegend[data-v-2b897334] {\n  font-size: 14px;\n  display: block !important;\n  -webkit-padding-start: 2px !important;\n          padding-inline-start: 2px !important;\n  -webkit-padding-end: 2px !important;\n          padding-inline-end: 2px !important;\n  border-width: initial !important;\n  border-style: none !important;\n  border-color: initial !important;\n  -o-border-image: initial !important;\n     border-image: initial !important;\n}\n.l-s-a[data-v-2b897334] {\n  display: flex !important;\n  justify-content: space-around !important;\n}\n", ""]);
 
 // exports
 
@@ -151271,11 +151276,11 @@ var render = function() {
                             }
                           },
                           model: {
-                            value: _vm.parametros.cliente,
+                            value: _vm.parametros.razon_social,
                             callback: function($$v) {
-                              _vm.$set(_vm.parametros, "cliente", $$v)
+                              _vm.$set(_vm.parametros, "razon_social", $$v)
                             },
-                            expression: "parametros.cliente"
+                            expression: "parametros.razon_social"
                           }
                         })
                       ],
@@ -151314,8 +151319,7 @@ var render = function() {
                             "hide-details": "",
                             name: "txtFecha",
                             label: "Fecha Inicio",
-                            type: "date",
-                            disabled: !_vm.parametros.filtrarFechas
+                            type: "date"
                           },
                           model: {
                             value: _vm.parametros.fecha_inicial,
@@ -151340,8 +151344,7 @@ var render = function() {
                             "hide-details": "",
                             label: "Fecha Fin",
                             name: "txtFecha",
-                            type: "date",
-                            disabled: !_vm.parametros.filtrarFechas
+                            type: "date"
                           },
                           model: {
                             value: _vm.parametros.fecha_final,
@@ -151438,9 +151441,11 @@ var staticRenderFns = [
     var _h = _vm.$createElement
     var _c = _vm._self._c || _h
     return _c("legend", { staticStyle: { "font-size": "11px !important" } }, [
-      _vm._v("\n            FILTRAR POR CLIENTE\n            "),
+      _vm._v("\n            FILTRAR POR RAZON SOCIAL\n            "),
       _c("small", [
-        _vm._v("(PACIENTE INTERNO, PACIENTE EXTERNO O DEPENDENCIA)")
+        _vm._v(
+          "(NOMBRE COMPLETO PACIENTE INTERNO, NOMBRE COMPLETO PACIENTE EXTERNO O DEPENDENCIA)"
+        )
       ])
     ])
   }
@@ -152177,8 +152182,8 @@ var render = function() {
                                 {
                                   name: "model",
                                   rawName: "v-model",
-                                  value: _vm.editedItem.tipo_cliente,
-                                  expression: "editedItem.tipo_cliente"
+                                  value: _vm.editedItem.tipo_razon_social,
+                                  expression: "editedItem.tipo_razon_social"
                                 }
                               ],
                               staticClass: "form-check-input",
@@ -152189,7 +152194,7 @@ var render = function() {
                               },
                               domProps: {
                                 checked: _vm._q(
-                                  _vm.editedItem.tipo_cliente,
+                                  _vm.editedItem.tipo_razon_social,
                                   "PACIENTE_INTERNO"
                                 )
                               },
@@ -152197,7 +152202,7 @@ var render = function() {
                                 change: function($event) {
                                   return _vm.$set(
                                     _vm.editedItem,
-                                    "tipo_cliente",
+                                    "tipo_razon_social",
                                     "PACIENTE_INTERNO"
                                   )
                                 }
@@ -152229,8 +152234,8 @@ var render = function() {
                                     {
                                       name: "model",
                                       rawName: "v-model",
-                                      value: _vm.editedItem.tipo_cliente,
-                                      expression: "editedItem.tipo_cliente"
+                                      value: _vm.editedItem.tipo_razon_social,
+                                      expression: "editedItem.tipo_razon_social"
                                     }
                                   ],
                                   staticClass: "form-check-input",
@@ -152241,7 +152246,7 @@ var render = function() {
                                   },
                                   domProps: {
                                     checked: _vm._q(
-                                      _vm.editedItem.tipo_cliente,
+                                      _vm.editedItem.tipo_razon_social,
                                       "PACIENTE_EXTERNO"
                                     )
                                   },
@@ -152249,7 +152254,7 @@ var render = function() {
                                     change: function($event) {
                                       return _vm.$set(
                                         _vm.editedItem,
-                                        "tipo_cliente",
+                                        "tipo_razon_social",
                                         "PACIENTE_EXTERNO"
                                       )
                                     }
@@ -152277,7 +152282,8 @@ var render = function() {
                         "v-row",
                         { attrs: { justify: "space-around" } },
                         [
-                          _vm.editedItem.tipo_cliente === "PACIENTE_INTERNO"
+                          _vm.editedItem.tipo_razon_social ===
+                          "PACIENTE_INTERNO"
                             ? _c(
                                 "v-col",
                                 {
@@ -152335,7 +152341,8 @@ var render = function() {
                               )
                             : _vm._e(),
                           _vm._v(" "),
-                          _vm.editedItem.tipo_cliente === "PACIENTE_EXTERNO"
+                          _vm.editedItem.tipo_razon_social ===
+                          "PACIENTE_EXTERNO"
                             ? _c(
                                 "v-col",
                                 {
@@ -152436,8 +152443,8 @@ var render = function() {
                                 staticStyle: { width: "17rem !important" },
                                 attrs: {
                                   dense: "",
-                                  value: _vm.editedItem.cliente,
-                                  label: "Cliente",
+                                  value: _vm.editedItem.razon_social,
+                                  label: "razon_social",
                                   disabled: ""
                                 }
                               })
@@ -152547,7 +152554,7 @@ var render = function() {
                                   label: "Contenedor",
                                   items: _vm.contenedoresItemsFiltered,
                                   "item-value": "id",
-                                  "error-messages": _vm.errors.id_contenedor
+                                  "error-messages": _vm.errors.id_contenedores
                                 },
                                 on: {
                                   change: function($event) {
@@ -152755,12 +152762,12 @@ var render = function() {
                                 attrs: {
                                   outlined: "",
                                   dense: "",
-                                  "hide-details": "",
                                   label: "Contenedor",
                                   items: _vm.contenedoresItemsFiltered,
                                   "append-outer-icon":
                                     "mdi-plus-circle-outline",
-                                  "return-object": ""
+                                  "return-object": "",
+                                  "error-messages": _vm.errors.id_contenedores
                                 },
                                 on: {
                                   "click:append-outer": function($event) {

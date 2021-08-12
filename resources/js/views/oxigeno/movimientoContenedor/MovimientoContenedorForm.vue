@@ -48,7 +48,7 @@
                 type="radio"
                 class="form-check-input"
                 name="procedencia"
-                v-model="editedItem.tipo_cliente"
+                v-model="editedItem.tipo_razon_social"
                 value="PACIENTE_INTERNO"
               />
               <label class="form-check-label" for="flexCheckDefault">
@@ -63,7 +63,7 @@
                 type="radio"
                 class="form-check-input"
                 name="procedencia"
-                v-model="editedItem.tipo_cliente"
+                v-model="editedItem.tipo_razon_social"
                 value="PACIENTE_EXTERNO"
               />
               <label class="form-check-label" for="flexCheckDefault">
@@ -75,7 +75,7 @@
             <v-col
               cols="auto"
               class="py-1 px-1"
-              v-if="editedItem.tipo_cliente === 'PACIENTE_INTERNO'"
+              v-if="editedItem.tipo_razon_social === 'PACIENTE_INTERNO'"
             >
               <v-text-field
                 dense
@@ -97,7 +97,7 @@
             <v-col
               cols="auto"
               class="py-1 px-1"
-              v-if="editedItem.tipo_cliente === 'PACIENTE_EXTERNO'"
+              v-if="editedItem.tipo_razon_social === 'PACIENTE_EXTERNO'"
             >
               <div class="input-group">
                 <v-text-field
@@ -129,8 +129,8 @@
               <v-text-field
                 dense
                 style="width: 17rem !important"
-                v-bind:value="editedItem.cliente"
-                label="Cliente"
+                v-bind:value="editedItem.razon_social"
+                label="razon_social"
                 disabled
               >
               </v-text-field>
@@ -184,7 +184,7 @@
                 :items="contenedoresItemsFiltered"
                 item-value="id"
                 @change="getServicioActualContenedor()"
-                :error-messages="errors.id_contenedor"
+                :error-messages="errors.id_contenedores"
               >
               </v-autocomplete>
             </v-col>
@@ -274,13 +274,13 @@
               <v-autocomplete
                 outlined
                 dense
-                hide-details
                 label="Contenedor"
                 :items="contenedoresItemsFiltered"
                 v-model="contenedorSelected"
                 append-outer-icon="mdi-plus-circle-outline"
                 @click:append-outer="addContenedores()"
                 return-object
+                :error-messages="errors.id_contenedores"
               >
               </v-autocomplete>
             </v-col>
@@ -338,13 +338,13 @@ export default {
       id_motivo: "4",
       is_externo: false,
       id_contenedor: null,
-      tipo_cliente: "PACIENTE_INTERNO",
+      tipo_razon_social: null,
       serie: null,
       nro_documento: null,
       id_atencion: null,
       id_paciente: null,
       id_dependencia: null,
-      cliente: null,
+      razon_social: null,
       id_servicio_origen: null,
       id_servicio_destino: null,
       servicio_destino: null,
@@ -427,8 +427,9 @@ export default {
   watch: {
     atencion(val) {
       this.editedItem.id_atencion = val.IdAtencion;
-      this.editedItem.cliente = val.ApellidosNombres;
+      this.editedItem.razon_social = val.ApellidosNombres;
       this.editedItem.servicio_destino = val.Servicio;
+      this.editedItem.id_paciente = val.IdPaciente;
       this.editedItem.id_servicio_destino = val.IdServicio;
     },
     "editedItem.id_motivo": {
@@ -439,10 +440,10 @@ export default {
         this.editedItem.id_dependencia = null;
         if (val === "1" || val === "2" || val === "3") {
           this.editedItem.id_servicio_origen = "1276";
-          this.editedItem.tipo_cliente = "PACIENTE_INTERNO";
+          this.editedItem.tipo_razon_social = "PACIENTE_INTERNO";
         }
         if (val === "3") {
-          this.editedItem.tipo_cliente = "DEPENDENCIA";
+          this.editedItem.tipo_razon_social = "DEPENDENCIA";
           this.editedItem.id_servicio_destino = "1277";
         }
         if (val === "5") {
@@ -455,7 +456,7 @@ export default {
         this.editedItem.id_atencion = val;
       },
     },
-    "editedItem.tipo_cliente": {
+    "editedItem.tipo_razon_social": {
       handler: function (val, oldVal) {
         this.clearAtencion();
         this.clearComprobante();
@@ -466,14 +467,14 @@ export default {
         let dependencia = this.entriesDependencias.find((element) => {
           return this.editedItem.id_dependencia === element.idAlmacen;
         });
-        if (dependencia) {
-          this.editedItem.cliente = dependencia.descripcion;
+        if (dependencia === Object(dependencia)) {
+          this.editedItem.razon_social = dependencia.descripcion;
         }
       },
     },
     "comprobante.RazonSocial": {
       handler: function (val, oldVal) {
-        this.editedItem.cliente = val;
+        this.editedItem.razon_social = val;
       },
     },
   },
@@ -592,7 +593,9 @@ export default {
           resp.push(element.id);
         });
       } else {
-        resp.push(this.editedItem.id_contenedor);
+        if (this.editedItem.id_contenedor != null) {
+          resp.push(this.editedItem.id_contenedor);
+        }
       }
       this.editedItem.id_contenedores = resp;
       let url_action =
@@ -632,12 +635,12 @@ export default {
       this.editedItem = {
         id_motivo: "4",
         is_externo: false,
-        tipo_cliente: "PACIENTE_INTERNO",
+        tipo_razon_social: "PACIENTE_INTERNO",
         serie: null,
         nro_documento: null,
         id_atencion: null,
         id_paciente: null,
-        cliente: null,
+        razon_social: null,
         id_servicio_origen: null,
         id_servicio_destino: null,
         servicio_destino: null,

@@ -44,13 +44,13 @@
           </fieldset>
           <fieldset class="mb-1">
             <legend style="font-size: 11px !important">
-              FILTRAR POR CLIENTE
-              <small>(PACIENTE INTERNO, PACIENTE EXTERNO O DEPENDENCIA)</small>
+              FILTRAR POR RAZON SOCIAL
+              <small>(NOMBRE COMPLETO PACIENTE INTERNO, NOMBRE COMPLETO PACIENTE EXTERNO O DEPENDENCIA)</small>
             </legend>
             <v-row>
               <v-col cols="6">
                 <v-text-field
-                  v-model="parametros.cliente"
+                  v-model="parametros.razon_social"
                   label="Apellido y Nombre"
                   outlined
                   dense
@@ -75,7 +75,6 @@
                   name="txtFecha"
                   label="Fecha Inicio"
                   type="date"
-                  :disabled="!parametros.filtrarFechas"
                   v-model="parametros.fecha_inicial"
                 ></v-text-field>
               </v-col>
@@ -87,7 +86,6 @@
                   label="Fecha Fin"
                   name="txtFecha"
                   type="date"
-                  :disabled="!parametros.filtrarFechas"
                   v-model="parametros.fecha_final"
                 ></v-text-field>
               </v-col>
@@ -146,9 +144,7 @@ export default {
     parametros: {
       id_servicio_origen: null,
       id_servicio_destino: null,
-      filtrarPaciente: false,
-      cliente: "",
-      filtrarFechas: true,
+      razon_social: null,
       fecha_inicial: new Date().toISOString().substr(0, 10),
       fecha_final: new Date().toISOString().substr(0, 10),
     },
@@ -191,7 +187,9 @@ export default {
     },
     generarReporte() {
       window.open(
-        `/oxigeno/reports/movimientos-contenedores?${QueryString.stringify(this.parametros)}`,
+        `/oxigeno/movimiento-contenedor/report?${QueryString.stringify(
+          this.parametros
+        )}`,
         "_blank"
       );
     },
@@ -204,15 +202,13 @@ export default {
       });
     },
     limpiar() {
-      (this.parametros.filtrarServicio = true),
-        (this.parametros.servicioId = 249),
-        (this.parametros.filtrarPaciente = false),
-        (this.parametros.tipBusSelecOrd = "ApellidosNombres"),
-        (this.parametros.estadoBusSelecOrd = "Todos"),
-        (this.parametros.searchValue = ""),
-        (this.parametros.filtrarFechas = true),
-        (this.parametros.fecha_inicial = new Date().toISOString().substr(0, 10)),
-        (this.parametros.fecha_final = new Date().toISOString().substr(0, 10));
+      Object.assign(this.parametros, {
+        id_servicio_origen: null,
+        id_servicio_destino: null,
+        razon_social: null,
+        fecha_inicial: new Date().toISOString().substr(0, 10),
+        fecha_final: new Date().toISOString().substr(0, 10),
+      });
     },
   },
 };

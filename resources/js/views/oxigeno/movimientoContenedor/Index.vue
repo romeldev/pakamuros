@@ -234,7 +234,7 @@ export default {
     this.initialForm();
     this.headers = [
       { text: "Motivo", value: "motivo", sortable: false },
-      { text: "Cliente", value: "cliente", sortable: false },
+      { text: "Raz. Social", value: "razon_social", sortable: false },
       { text: "S. Origen", value: "servicio_origen", sortable: false },
       { text: "S. Destino", value: "servicio_destino", sortable: false },
       { text: "Registra", value: "emp_reg", sortable: false },

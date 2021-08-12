@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Oxigeno;
 
+use App\Classes\MPDFClass;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Oxigeno\MovContRequest;
 use App\Models\Oxigeno\MovimientoContenedor;
 use App\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class MovimientoContenedorController extends Controller
@@ -25,7 +28,7 @@ class MovimientoContenedorController extends Controller
         if (strlen($param) > 0) {
             $rawQuery = "$tipo = $param";
             if ($tipo === "ape_nom") {
-                $rawQuery = "upper(cliente) like upper('%' +'" . $param . "' + '%')";
+                $rawQuery = "upper(razon_social) like upper('%' +'" . $param . "' + '%')";
             }
             if ($tipo === 'emp_reg') {
                 $rawQuery = "upper(emp_reg.ApellidoPaterno + ' ' + emp_reg.ApellidoMaterno + ' '
@@ -54,7 +57,7 @@ class MovimientoContenedorController extends Controller
         return ['status' => 200, 'resultado' => $data];
     }
 
-    public function store(Request $request)
+    public function store(MovContRequest $request)
     {
         $last_mov = DB::table('ox_movimientos_contenedor')->orderBy('id', 'desc')->first();
         try {
@@ -131,5 +134,54 @@ class MovimientoContenedorController extends Controller
                 'id_empleado_recepciona' => $id_emp
             ]);
         return ['status' => 200, 'message' => 'Recepción registrada'];
+    }
+    public function report(Request $request)
+    {
+        $searchParam = $request->all();
+        $start_date = $searchParam['fecha_inicial'];
+        $end_date = $searchParam['fecha_final'];
+        $movimientos = MovimientoContenedor::selectRaw(
+            "ox_movimientos_contenedor.*, mot.nombre AS motivo,
+            serv_o.Nombre as servicio_origen, serv_d.Nombre as servicio_destino," .
+                User::query_select_complete_name('emp_reg', 'emp_reg') . ',' .
+                User::query_select_complete_name('emp_transp', 'emp_transp') . ',' .
+                User::query_select_complete_name('emp_rec', 'emp_rec')
+        )
+            ->leftJoin(DB::raw('SIGH.dbo.Pacientes AS pac'), 'ox_movimientos_contenedor.id_paciente', 'pac.IdPaciente')
+            ->leftJoin(DB::raw('SIGH.dbo.Empleados AS emp_reg'), 'ox_movimientos_contenedor.id_empleado_registra', 'emp_reg.IdEmpleado')
+            ->leftJoin(DB::raw('SIGH.dbo.Empleados AS emp_transp'), 'ox_movimientos_contenedor.id_empleado_transporta', 'emp_transp.IdEmpleado')
+            ->leftJoin(DB::raw('SIGH.dbo.Empleados AS emp_rec'), 'ox_movimientos_contenedor.id_empleado_recepciona', 'emp_rec.IdEmpleado')
+            ->join(DB::raw('SIGH.dbo.Servicios AS serv_o'), 'ox_movimientos_contenedor.id_servicio_origen', 'serv_o.IdServicio')
+            ->join(DB::raw('SIGH.dbo.Servicios AS serv_d'), 'ox_movimientos_contenedor.id_servicio_destino', 'serv_d.IdServicio')
+            ->join('ox_motivos_movimiento_contenedor AS mot', 'ox_movimientos_contenedor.id_motivo', 'mot.id')
+            ->whereBetween('fecha_traslado', [$start_date, $end_date])
+            ->Where(function ($query) use ($searchParam) {
+                foreach (array_keys($searchParam) as $column) {
+                    if ($searchParam[$column] !== null && !strtotime($searchParam[$column])) {
+                        $value     = $searchParam[$column];
+                        $condition = is_numeric($value) ? '=' : 'like';
+                        $value     = is_numeric($value) ? $value : "%{$value}%";
+                        $query->where($column, $condition, $value);
+                    }
+                }
+            })
+            ->orderBy('fecha_traslado', 'desc')
+            ->get();
+        $movimientos = collect($movimientos->toArray());
+        $resultado = $movimientos->groupBy(['fecha_traslado','motivo']);
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $pdf = new MPDFClass(
+            [
+                'margin_top'   => 25,
+                'margin_bottom' => 20,
+                'margin_header'        => 5,
+                'margin_footer'        => 5,
+            ]
+        );
+        $title = "REPORTE MOVIMIENTO CONTENEDORES";
+        $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $pdf->loadViewHeavy('pdf.oxigeno.movimientoContenedor', compact('resultado'));
+        return $pdf->stream('reporte movimiento de oxigeno.pdf');
     }
 }
