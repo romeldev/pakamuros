@@ -24545,8 +24545,10 @@ __webpack_require__.r(__webpack_exports__);
         var dependencia = this.entriesDependencias.find(function (element) {
           return _this3.editedItem.id_dependencia === element.idAlmacen;
         });
+        console.log(dependencia);
 
         if (dependencia === Object(dependencia)) {
+          console.log(dependencia);
           this.editedItem.razon_social = dependencia.descripcion;
         }
       }

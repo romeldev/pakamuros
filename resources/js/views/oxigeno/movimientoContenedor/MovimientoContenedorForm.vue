@@ -467,7 +467,9 @@ export default {
         let dependencia = this.entriesDependencias.find((element) => {
           return this.editedItem.id_dependencia === element.idAlmacen;
         });
+        console.log(dependencia)
         if (dependencia === Object(dependencia)) {
+            console.log(dependencia)
           this.editedItem.razon_social = dependencia.descripcion;
         }
       },
