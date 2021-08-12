@@ -5,12 +5,12 @@
 <table width="100%">
     <tr>
         <td width="100%" class="text-center">
-            <span class="title">RELACIÓN DE CAMAS POR PROPIETARIO (SERVICIO)</span> <br>
+            <span class="title">RELACIÓN DE CAMAS POR SERVICIO PROPIETARIO</span> <br>
         </td>
     </tr>
 </table>
 
-<p class="text-justify">Las camas han sido configuradas de tal manera que pertenencen a un ambiente/servicio determinado. Por necesidad es posible que un paciente de un servicio(ej: traumatología) ocupe cama de otro servicio(ejemplo: Urología). En ese sentido, la cama seguirá mostrándose en el ambiente Traumatología pero en servicio ingreso indicará Úrología</p>
+<p class="text-justify">Las camas han sido configuradas de tal manera que pertenencen a un ambiente/servicio determinado. Por necesidad es posible que un paciente de un servicio(ej: traumatología) ocupe cama de otro servicio(ejemplo: Urología). En ese sentido, la cama seguirá mostrándose en el ambiente Traumatología pero en servicio ingreso indicará Urología.</p>
 
 @php($totalCamasDisponibles   = 0)
 @php($totalCamasOcupadas      = 0)
