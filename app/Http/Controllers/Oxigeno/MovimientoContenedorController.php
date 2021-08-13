@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Oxigeno;
 
 use App\Classes\MPDFClass;
+use App\Exports\Oxigeno\MovimientosContendores;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Oxigeno\MovContRequest;
 use App\Models\Oxigeno\MovimientoContenedor;
 use App\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -140,6 +142,8 @@ class MovimientoContenedorController extends Controller
         $searchParam = $request->all();
         $start_date = $searchParam['fecha_inicial'];
         $end_date = $searchParam['fecha_final'];
+        $formato_doc = $searchParam['formato'];
+        unset($searchParam['formato']);
         $movimientos = MovimientoContenedor::selectRaw(
             "ox_movimientos_contenedor.*, mot.nombre AS motivo,
             serv_o.Nombre as servicio_origen, serv_d.Nombre as servicio_destino," .
@@ -167,21 +171,27 @@ class MovimientoContenedorController extends Controller
             })
             ->orderBy('fecha_traslado', 'desc')
             ->get();
-        $movimientos = collect($movimientos->toArray());
-        $resultado = $movimientos->groupBy(['fecha_traslado','motivo']);
-        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
-        $pdf = new MPDFClass(
-            [
-                'margin_top'   => 25,
-                'margin_bottom' => 20,
-                'margin_header'        => 5,
-                'margin_footer'        => 5,
-            ]
-        );
-        $title = "REPORTE MOVIMIENTO CONTENEDORES";
-        $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
-        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        $pdf->loadViewHeavy('pdf.oxigeno.movimientoContenedor', compact('resultado'));
-        return $pdf->stream('reporte movimiento de oxigeno.pdf');
+        if ($formato_doc === 'pdf') {
+            $movimientos = collect($movimientos->toArray());
+            $resultado = $movimientos->groupBy(['fecha_traslado', 'motivo']);
+            $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+            $pdf = new MPDFClass(
+                [
+                    'margin_top'   => 25,
+                    'margin_bottom' => 20,
+                    'margin_header'        => 5,
+                    'margin_footer'        => 5,
+                ]
+            );
+            $title = "REPORTE MOVIMIENTO CONTENEDORES";
+            $pdf->loadHeaderView('pdf.oxigeno.headerWithoutTitle', compact('title'));
+            $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+            $pdf->loadViewHeavy('pdf.oxigeno.movimientoContenedor', compact('resultado'));
+            return $pdf->stream('reporte movimiento de oxigeno.pdf');
+        } else {
+
+            return (new MovimientosContendores())->records($movimientos)
+                ->download('movimientos de contenedores' . Carbon::now() . '.xlsx');
+        }
     }
 }

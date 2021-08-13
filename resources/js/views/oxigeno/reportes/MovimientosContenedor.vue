@@ -45,7 +45,10 @@
           <fieldset class="mb-1">
             <legend style="font-size: 11px !important">
               FILTRAR POR RAZON SOCIAL
-              <small>(NOMBRE COMPLETO PACIENTE INTERNO, NOMBRE COMPLETO PACIENTE EXTERNO O DEPENDENCIA)</small>
+              <small
+                >(NOMBRE COMPLETO PACIENTE INTERNO, NOMBRE COMPLETO PACIENTE
+                EXTERNO O DEPENDENCIA)</small
+              >
             </legend>
             <v-row>
               <v-col cols="6">
@@ -91,6 +94,32 @@
               </v-col>
             </v-row>
           </fieldset>
+          <v-divider></v-divider>
+          <v-row>
+            <v-col cols="auto">
+              <div class="form-group">
+                <div class="input-group">
+                  <span
+                    class="input-group-text"
+                    style="width: 150px !important"
+                    id="input-date"
+                    >Formato:
+                  </span>
+                  <v-autocomplete
+                    dense
+                    solo
+                    single-line
+                    class="form-control"
+                    v-model="parametros.formato"
+                    :items="entriesFormatos"
+                    item-value="id"
+                    item-text="name"
+                  >
+                  </v-autocomplete>
+                </div>
+              </div>
+            </v-col>
+          </v-row>
 
           <v-row>
             <v-col
@@ -144,10 +173,15 @@ export default {
     parametros: {
       id_servicio_origen: null,
       id_servicio_destino: null,
+      formato: "pdf",
       razon_social: null,
       fecha_inicial: new Date().toISOString().substr(0, 10),
       fecha_final: new Date().toISOString().substr(0, 10),
     },
+    entriesFormatos: [
+      { id: "pdf", name: "PDF" },
+      { id: "excel", name: "Excel" },
+    ],
     errors: [],
   }),
   watch: {

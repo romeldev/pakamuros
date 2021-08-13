@@ -23276,6 +23276,35 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   name: "ReportTestGroup",
   data: function data() {
@@ -23287,10 +23316,18 @@ __webpack_require__.r(__webpack_exports__);
       parametros: {
         id_servicio_origen: null,
         id_servicio_destino: null,
+        formato: "pdf",
         razon_social: null,
         fecha_inicial: new Date().toISOString().substr(0, 10),
         fecha_final: new Date().toISOString().substr(0, 10)
       },
+      entriesFormatos: [{
+        id: "pdf",
+        name: "PDF"
+      }, {
+        id: "excel",
+        name: "Excel"
+      }],
       errors: []
     };
   },
@@ -24545,10 +24582,8 @@ __webpack_require__.r(__webpack_exports__);
         var dependencia = this.entriesDependencias.find(function (element) {
           return _this3.editedItem.id_dependencia === element.idAlmacen;
         });
-        console.log(dependencia);
 
         if (dependencia === Object(dependencia)) {
-          console.log(dependencia);
           this.editedItem.razon_social = dependencia.descripcion;
         }
       }
@@ -151366,6 +151401,54 @@ var render = function() {
               1
             ),
             _vm._v(" "),
+            _c("v-divider"),
+            _vm._v(" "),
+            _c(
+              "v-row",
+              [
+                _c("v-col", { attrs: { cols: "auto" } }, [
+                  _c("div", { staticClass: "form-group" }, [
+                    _c(
+                      "div",
+                      { staticClass: "input-group" },
+                      [
+                        _c(
+                          "span",
+                          {
+                            staticClass: "input-group-text",
+                            staticStyle: { width: "150px !important" },
+                            attrs: { id: "input-date" }
+                          },
+                          [_vm._v("Formato:\n                ")]
+                        ),
+                        _vm._v(" "),
+                        _c("v-autocomplete", {
+                          staticClass: "form-control",
+                          attrs: {
+                            dense: "",
+                            solo: "",
+                            "single-line": "",
+                            items: _vm.entriesFormatos,
+                            "item-value": "id",
+                            "item-text": "name"
+                          },
+                          model: {
+                            value: _vm.parametros.formato,
+                            callback: function($$v) {
+                              _vm.$set(_vm.parametros, "formato", $$v)
+                            },
+                            expression: "parametros.formato"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ])
+                ])
+              ],
+              1
+            ),
+            _vm._v(" "),
             _c(
               "v-row",
               [
@@ -151446,7 +151529,7 @@ var staticRenderFns = [
       _vm._v("\n            FILTRAR POR RAZON SOCIAL\n            "),
       _c("small", [
         _vm._v(
-          "(NOMBRE COMPLETO PACIENTE INTERNO, NOMBRE COMPLETO PACIENTE EXTERNO O DEPENDENCIA)"
+          "(NOMBRE COMPLETO PACIENTE INTERNO, NOMBRE COMPLETO PACIENTE\n              EXTERNO O DEPENDENCIA)"
         )
       ])
     ])
