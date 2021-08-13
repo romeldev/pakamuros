@@ -1,6 +1,6 @@
 <template>
   <v-card>
-    <v-card-title class="justify-end ">
+    <v-card-title class="justify-end">
       <v-row>
         <v-col cols="auto">
           <div class="input-group">
@@ -164,7 +164,10 @@
               >
             </template>
             <v-list>
-              <v-list-item @click="ingresarResultados(item)">
+              <v-list-item
+                @click="ingresarResultados(item)"
+                v-if="can('OrdenesPatologia', 'Modificar')"
+              >
                 <v-list-item-title class="blue-grey--text">
                   <v-icon color="blue-grey" left dark>
                     mdi-beaker-plus-outline
@@ -211,7 +214,7 @@
               <v-list-item
                 @click="eliminar(item)"
                 color="red"
-                v-if="verificarPermiso(item)"
+                v-if="verificarPermiso(item) && can('OrdenesPatologia', 'Eliminar')"
               >
                 <v-list-item-title class="red--text">
                   <v-icon color="red" left dark>mdi-trash-can-outline</v-icon>
@@ -393,6 +396,7 @@ export default {
       { text: "N° Orden", width: "4rem", value: "IdOrdenLaboratorio" },
       { text: "Estados", value: "Estado", width: "5rem", sortable: false },
       { text: "N° Doc.", value: "NroDocumento", sortable: false },
+      { text: "N° H.C.", value: "NroHistoriaClinica", sortable: false },
       { text: "Apell. y Nomb.", value: "ApellidosNombres", sortable: false },
       { text: "Sexo/Edad", value: "Sexo", sortable: false },
       { text: "Servicio", value: "DescripcionServicio", sortable: false },
