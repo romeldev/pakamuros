@@ -87,5 +87,6 @@ include __DIR__.'/modules/CajaRoute.php';
 include __DIR__.'/modules/OxigenoRouteWeb.php';
 include __DIR__.'/modules/ConsultaExternaRouteWeb.php';
 include __DIR__.'/modules/FarmaciaRouteWeb.php';
+include __DIR__.'/modules/HospitalizacionRouteWeb.php';
 include __DIR__.'/modules/EmergenciaRouteWeb.php';
 include __DIR__.'/modules/InventarioRoute.php';
