@@ -12,13 +12,17 @@
 
 <p class="text-justify">Las camas han sido configuradas de tal manera que pertenencen a un ambiente/servicio determinado. Por necesidad es posible que un paciente de un servicio(ej: traumatología) ocupe cama de otro servicio(ejemplo: Urología). En ese sentido, la cama seguirá mostrándose en el ambiente Traumatología pero en servicio ingreso indicará Urología.</p>
 
-@php($totalCamasDisponibles   = 0)
-@php($totalCamasOcupadas      = 0)
+@php($totalCamasFisicasDisponibles    = 0)
+@php($totalCamasFisicasOcupadas       = 0)
+@php($totalCamasVirtualesDisponibles  = 0)
+@php($totalCamasVirtualesOcupadas     = 0)
 
 @foreach($datos as $ambiente => $filas)
     {{-- Definir variable indicadores --}}
-    @php($camasDisponibles    = 0)
-    @php($camasOcupadas       = 0)
+    @php($camasFisicasDisponibles    = 0)
+    @php($camasVirtualesDisponibles    = 0)
+    @php($camasFisicasOcupadas       = 0)
+    @php($camasVirtualesOcupadas       = 0)
 
     <h5><strong>AMBIENTE:</strong> {{$ambiente}}</h5>
 
@@ -41,9 +45,18 @@
         <tbody>
         @foreach($filas as $fila)
             {{-- Mostrar indicadores --}}
-            @php($camasDisponibles += $fila->Estado == "Disponible"?1:0)
-            @php($camasOcupadas += $fila->Estado == "Ocupada"?1:0)
-
+            <?php
+                if($fila->EsVirtual == 0)
+                {
+                    $camasFisicasDisponibles    += $fila->Estado == "Disponible"?1:0;
+                    $camasFisicasOcupadas       += $fila->Estado == "Ocupada"?1:0;
+                }
+                else
+                {
+                    $camasVirtualesDisponibles    += $fila->Estado == "Disponible"?1:0;
+                    $camasVirtualesOcupadas       += $fila->Estado == "Ocupada"?1:0;
+                }
+            ?>
             <tr>
                 <td>{{ $fila->CodCama }}</td>
                 <td>{{ $fila->CodigoFisico }}</td>
@@ -61,17 +74,42 @@
     </table>
 
     {{--Incrementar estadística de totales--}}
-    @php($totalCamasDisponibles   += $camasDisponibles )
-    @php($totalCamasOcupadas      += $camasOcupadas)
-    <p>Camas disponibles: {{ $camasDisponibles }} | Camas ocupadas: {{ $camasOcupadas }} | Total de
-        camas: {{ $camasDisponibles + $camasOcupadas }}</p>
+    @php($totalCamasFisicasDisponibles   += $camasFisicasDisponibles )
+    @php($totalCamasFisicasOcupadas      += $camasFisicasOcupadas)
+    @php($totalCamasVirtualesDisponibles   += $camasVirtualesDisponibles )
+    @php($totalCamasVirtualesOcupadas      += $camasVirtualesOcupadas)
+
+    <p>Camas físicas disponibles: {{ $camasFisicasDisponibles }} | Camas físicas ocupadas: {{ $camasFisicasOcupadas }} | Total de
+        camas: {{ $camasFisicasDisponibles + $camasFisicasOcupadas }}</p>
 @endforeach
 
 {{-- Mostrar estadísticas generales del reporte --}}
-<hr>
-<strong>Estadísticas generales del reporte</strong>
-<p>Camas disponibles: {{ $totalCamasDisponibles }} | Camas ocupadas: {{ $totalCamasOcupadas }} | Total de
-    camas: {{ $totalCamasDisponibles + $totalCamasOcupadas }}</p>
+<table width="100%" class="borde">
+    <thead>
+    <tr>
+        <th colspan="2">Estadísticas generales del reporte</th>
+    </tr>
+    <tr>
+        <th>Indicador</th>
+        <th>Valor</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr>
+        <td>Camas físicas disponibles</td>
+        <td>
+            {{ $totalCamasFisicasDisponibles }}
+        </td>
+    </tr>
+
+    <tr>
+        <td>Camas físicas ocupadas</td>
+        <td>{{ $totalCamasFisicasOcupadas }}</td>
+    </tr>
+    </tbody>
+</table>
+
 </body>
 
 <style>
