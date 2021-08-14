@@ -11,44 +11,64 @@
 <body>
     <watermarkimage src="{{ public_path('img/hosp-svg.jpg') }}" alpha="0.1" size="140,80" />
     <div class="container">
-        <table class="col-12 examen pb-2 border-box table-breaker">
-            <thead class="border-box">
-                <tr class="border-box">
-                    <th class="border-box" width="12%">Fecha</th>
-                    <th class="border-box" width="7%">N° H.C.</th>
-                    <th class="border-box">Apell. y Nomb.</th>
-                    <th class="border-box" width="9%">Teléfono</th>
-                    <th class="border-box" width="9%">Servicio</th>
-                    <th class="border-box">Examen</th>
-                    <th class="border-box">Prueba</th>
-                    <th class="border-box">Resultado</th>
-                </tr>
-            </thead>
-            @if (count($ordenes) > 0)
-                <tbody class="border-box">
-                    @foreach ($ordenes as $orden)
-                        <tr class="border-box">
-                            <td class="border-box" style="font-size: 10px;">
-                                {{ date('Y-m-d H:i', strtotime($orden->FechaCreacion)) }}</td>
-                            <td class="border-box" style="font-size: 10px;">{{ $orden->NroHistoriaClinica }}</td>
-                            <td class="border-box" style="font-size: 10px;">{{ $orden->ApellidosNombres }}</td>
-                            <td class="border-box" style="font-size: 10px;">{{ $orden->Telefono }}</td>
-                            <td class="border-box" style="font-size: 10px;">{{ $orden->Servicio }}</td>
-                            <td class="border-box" style="font-size: 10px;">{{ $orden->Examen }}</td>
-                            <td class="border-box" style="font-size: 10px;">{{ $orden->Prueba }}</td>
-                            <td class="border-box" style="font-size: 10px;">{{ $orden->Resultado }}</td>
-                        </tr>
+        @if ($records->count() > 0)
+            @foreach ($records as $fecha => $servicios)
+                <div class="title">FECHA: {{ $fecha }}</div>
+                @foreach ($servicios as $servicio => $pacientes)
+                    <div class="title">Servicio: {{ $servicio }}</div>
+                    @foreach ($pacientes as $hc => $paciente)
+                        @foreach ($paciente['Examenes'] as $examen => $pruebas)
+                            <table class="full-width mt-10 mb-10 table-breaker">
+                                <thead>
+                                    <tr>
+                                        <th style="border-style: none;" class="left"><strong> H.C.:
+                                            </strong>{{ $hc }}</th>
+                                        <th style="border-style: none;" class="left" colspan="2"><strong>Paciente:
+                                            </strong>{{ $paciente['ApellidosNombres'] }}
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="border-style: none;" class="left"><strong> N° Doc. Ident.:
+                                            </strong>{{ $paciente['NroDocumento'] }}
+                                        </th>
+                                        <th style="border-style: none;" class="left" colspan="2"><strong>Teléfono:
+                                            </strong>{{ $paciente['Telefono'] }}
+                                        </th>
+                                    </tr>
+                                    <tr class="border-box">
+                                        <th class="border-box" width="33%">Examen</th>
+                                        <th class="border-box" width="33%">Prueba</th>
+                                        <th class="border-box" width="34%">Resultado</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="border-box">
+                                    @foreach ($pruebas as $prueba)
+                                        <tr class="border-box">
+                                            <td class="border-box" style="font-size: 10px;">{{ $prueba['Examen'] }}
+                                            </td>
+                                            <td class="border-box" style="font-size: 10px;">{{ $prueba['Prueba'] }}
+                                            </td>
+                                            <td class="border-box" style="font-size: 10px;">
+                                                {{ $prueba['Resultado'] }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+
+                            </table>
+                        @endforeach
                     @endforeach
-                </tbody>
-            @else
+                @endforeach
+            @endforeach
+        @else
+            <table>
                 <tbody class="border-box">
                     <tr class="border-box">
-                        <td class="border-box" style="font-size: 10px;" colspan="8">
+                        <td class="border-box" style="font-size: 10px;" colspan="3">
                             No se encontraron resultados con los parametros de busqueda ingresados</td>
                     </tr>
                 </tbody>
-            @endif
-        </table>
+            </table>
+        @endif
     </div>
 
 </body>
