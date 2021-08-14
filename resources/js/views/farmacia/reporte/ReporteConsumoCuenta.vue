@@ -61,6 +61,20 @@
 
                             <input type="radio" name="radio_opcion" id="radio_mensual" value="mensual" v-model="tipoReporte" disabled> <label for="radio_mensual">Mensual</label>
                             <input type="radio" name="radio_opcion" id="radio_detallado" value="detallado" v-model="tipoReporte" disabled> <label for="radio_detallado">Detallado</label>
+
+                            <div class="d-block">
+                                <input type="checkbox" v-model="incluirOrigen" id="label_filtro_ginecologia">
+                                <label for="label_filtro_ginecologia"> &nbsp; Incluir cuentas relacionadas (Emergencia, si las hubiera)</label>
+                                <v-text-field
+                                    dense
+                                    v-model="nroCuentaRelacionada"
+                                    label="N° de cuenta relacionada"
+                                    disabled
+                                ></v-text-field>
+
+                            </div>
+
+
                             <v-select
                                 dense
                                 outlined
@@ -112,7 +126,9 @@ export default {
     data: () => ({
         // Interfaz
         nroCuenta: '',
+        nroCuentaRelacionada: '',
         tipoReporte: 'mensual',
+        incluirOrigen: true,
         solicitud_modal_atencion: true,
         enableTextFieldNroCuenta: true,
         outputs: {},
@@ -152,14 +168,6 @@ export default {
                 this.buscarCuenta();
             }
         },
-
-        // nroCuenta: function (val)
-        // {
-        //     if (val !== undefined && val.length === 0)
-        //     {
-        //         this.limpiarVista();
-        //     }
-        // }
     },
     computed:
         {
@@ -177,6 +185,7 @@ export default {
         limpiarVista()
         {
             this.nroCuenta = '';
+            this.nroCuentaRelacionada = '';
             this.enableTextFieldNroCuenta = true;
             this.setPaciente();
             this.setAtencion();
@@ -188,8 +197,9 @@ export default {
             this.outputs = {
                 descripcion: '',
                 nroHistoria: '',
-                nombrePaciente: ''
+                nombrePaciente: '',
             }
+            this.nroCuentaRelacionada = '';
             this.comboMensualOpciones = [];
             this.comboMensualSeleccion = null;
         },
@@ -251,7 +261,7 @@ export default {
 
         buscarCuenta()
         {
-            axios.post("/api/farmacia/consumo_cuenta/componentes", {nroCuenta: this.nroCuenta})
+            axios.post("/api/farmacia/reportes/consumo_cuenta/componentes", {nroCuenta: this.nroCuenta})
                 .then(({data}) => {
                     if(data.status === 500) {
                         this.enableTextFieldNroCuenta = true;
@@ -262,6 +272,7 @@ export default {
                         this.enableTextFieldNroCuenta = false;
                         this.outputs                = data.result;
                         this.comboMensualOpciones   = data.meses;
+                        this.nroCuentaRelacionada   = data.nroCuentaRelacionada;
                     }
             })
         },
@@ -289,9 +300,10 @@ export default {
             let query = "?";
             query = query + `tipo=${this.tipoReporte}&`;
             query = query + `nro_cuenta=${this.nroCuenta}&`;
+            query = query + `incluir_origen=${this.incluirOrigen}&`;
             query = query + `mes=${this.comboMensualSeleccion}`;
             window.open(
-                `/farmacia/reporte/consumo_cuenta/${query}`,
+                `/farmacia/reportes/consumo_cuenta/${query}`,
                 "_blank"
             );
         },

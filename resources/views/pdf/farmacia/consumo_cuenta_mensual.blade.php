@@ -6,9 +6,11 @@
     <tr>
         <td width="100%" class="text-center">
             <span class="title">CONSUMO POR CUENTA MENSUAL</span> <br>
-            <span>Filtro: {{ $datosCabeceraReporte->filtro }}</span> <br>
-            <span>Paciente: {!! $datosCabeceraReporte->paciente  !!} </span> <br>
-            <span>Mes: {!! $datosCabeceraReporte->mes  !!} </span> <br>
+            <span>Filtro: {{ $cabecera->filtro }}</span> <br>
+            <span>Paciente: {!! $cabecera->paciente  !!} </span> <br>
+            <span>{!! $cabecera->cuenta  !!} </span> <br>
+            <span>{!! $cabecera->referencia  !!} </span> <br>
+            <span>Mes: {!! $cabecera->mes  !!} </span> <br>
 {{--            <span><strong>MES: {{ $mesDescripcion }}</strong></span>--}}
         </td>
     </tr>

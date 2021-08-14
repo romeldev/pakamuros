@@ -1,5 +1,5 @@
 <html>
-
+@php($headerPage = \App\Http\Controllers\Farmacia\Reportes\HelperController::getDatosEncabezadoPdf())
 <body>
 <header>
     <table width="100%">
@@ -8,9 +8,9 @@
                 <img src="{{ asset('img/hosp-svg.jpg') }}" alt="" style="width: 120px; height: 40px;">
             </td>
             <td width="70%" class="text-center border-bottom">
-                <strong class="title">{{ $datosEncabezadoPdf->nombre_establecimiento }}</strong> <br>
-                <span class="">RUC: {{ $datosEncabezadoPdf->ruc }}</span> <br>
-                <span class="">{{ $datosEncabezadoPdf->direccion }}</span> <br>
+                <strong class="title">{{ $headerPage->nombre_establecimiento }}</strong> <br>
+                <span class="">RUC: {{ $headerPage->ruc }}</span> <br>
+                <span class="">{{ $headerPage->direccion }}</span> <br>
             </td>
             <td width="15%" class="border-bottom mr-0">
                 <span>{{ date('d-m-Y') }}</span> <br>

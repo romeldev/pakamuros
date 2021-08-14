@@ -1,6 +1,5 @@
 <?php
-Route::group(['prefix' => 'farmacia', 'namespace' => 'Farmacia'], function ()
-{
+Route::group(['prefix' => 'farmacia', 'namespace' => 'Farmacia'], function () {
     // Componentes
     Route::post('/atencion/buscar', 'AtencionController@buscarPorPacienteId');
     Route::post('/atencion/descripcion_corta', 'AtencionController@descripcionCorta');
@@ -9,6 +8,12 @@ Route::group(['prefix' => 'farmacia', 'namespace' => 'Farmacia'], function ()
     // Reportes
     Route::post('saldo_almacen/componentes', 'FarmaciaReporteController@reporte_saldo_almacen_componentes');
     Route::post('consumo_paciente/componentes', 'FarmaciaReporteController@reporte_consumo_paciente_componentes');
-    Route::post('consumo_cuenta/componentes', 'FarmaciaReporteController@reporte_consumo_cuenta_componentes');
 
 });
+
+// Peticiones asociadas a reportes
+Route::group(['prefix' => 'farmacia/reportes', 'namespace' => 'Farmacia\Reportes'], function ()
+{
+    Route::post('consumo_cuenta/componentes', 'ConsumoCuentaController@componentes');
+});
+
