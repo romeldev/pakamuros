@@ -21,17 +21,17 @@
                             <table class="full-width mt-10 mb-10 table-breaker">
                                 <thead>
                                     <tr>
-                                        <th style="border-style: none;" class="left"><strong> H.C.:
+                                        <th style="border-style: none;font-weight: normal;" class="left"><strong> H.C.:
                                             </strong>{{ $hc }}</th>
-                                        <th style="border-style: none;" class="left" colspan="2"><strong>Paciente:
+                                        <th style="border-style: none;font-weight: normal;" class="left" colspan="2"><strong>Paciente:
                                             </strong>{{ $paciente['ApellidosNombres'] }}
                                         </th>
                                     </tr>
                                     <tr>
-                                        <th style="border-style: none;" class="left"><strong> N° Doc. Ident.:
+                                        <th style="border-style: none;font-weight: normal;" class="left"><strong> N° Doc. Ident.:
                                             </strong>{{ $paciente['NroDocumento'] }}
                                         </th>
-                                        <th style="border-style: none;" class="left" colspan="2"><strong>Teléfono:
+                                        <th style="border-style: none;font-weight: normal;" class="left" colspan="2"><strong>Teléfono:
                                             </strong>{{ $paciente['Telefono'] }}
                                         </th>
                                     </tr>
