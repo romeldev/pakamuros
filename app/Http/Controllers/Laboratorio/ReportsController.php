@@ -113,7 +113,7 @@ class ReportsController extends Controller
         );
         $pdf->loadHeaderView('pdf.laboratorio.reports.header');
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        $pdf->loadViewHeavy('pdf.laboratorio.reports.laboratorioInmunologia', compact('records'));
+        $pdf->loadView('pdf.laboratorio.reports.laboratorioInmunologia', compact('records'));
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Reporte_Inmunologia', 0, json_encode($request->all()));
 
         return $pdf->stream('reporte de laboratorio por inmunologia.pdf');

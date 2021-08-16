@@ -15,26 +15,29 @@
             @foreach ($records as $fecha => $servicios)
                 <div class="title">FECHA: {{ $fecha }}</div>
                 @foreach ($servicios as $servicio => $pacientes)
-                    <div class="title">Servicio: {{ $servicio }}</div>
+                    <div class="title pb-4">Servicio: {{ $servicio }}</div>
                     @foreach ($pacientes as $hc => $paciente)
+                        <div style="row">
+                            <div class="column">
+                                <strong>Paciente:
+                                </strong>{{ $paciente['ApellidosNombres'] }}
+                            </div>
+                            <div  style="width: 50%;"><strong> H.C.:
+                                </strong>{{ $hc }}
+                            </div>
+                        </div>
+                        <div style="row">
+                            <div class="column">
+                                Doc. Ident.:
+                                </strong>{{ $paciente['NroDocumento'] }}
+                            </div>
+                            <div  style="width: 50%;"><strong> Teléfono:
+                            </strong>{{ $paciente['Telefono'] }}
+                            </div>
+                        </div>
                         @foreach ($paciente['Examenes'] as $examen => $pruebas)
                             <table class="full-width mt-10 mb-10 table-breaker">
                                 <thead>
-                                    <tr>
-                                        <th style="border-style: none;font-weight: normal;" class="left"><strong> H.C.:
-                                            </strong>{{ $hc }}</th>
-                                        <th style="border-style: none;font-weight: normal;" class="left" colspan="2"><strong>Paciente:
-                                            </strong>{{ $paciente['ApellidosNombres'] }}
-                                        </th>
-                                    </tr>
-                                    <tr>
-                                        <th style="border-style: none;font-weight: normal;" class="left"><strong> N° Doc. Ident.:
-                                            </strong>{{ $paciente['NroDocumento'] }}
-                                        </th>
-                                        <th style="border-style: none;font-weight: normal;" class="left" colspan="2"><strong>Teléfono:
-                                            </strong>{{ $paciente['Telefono'] }}
-                                        </th>
-                                    </tr>
                                     <tr class="border-box">
                                         <th class="border-box" width="33%">Examen</th>
                                         <th class="border-box" width="33%">Prueba</th>
