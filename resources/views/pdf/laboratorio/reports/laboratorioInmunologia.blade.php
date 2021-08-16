@@ -22,16 +22,16 @@
                                 <strong>Paciente:
                                 </strong>{{ $paciente['ApellidosNombres'] }}
                             </div>
-                            <div  style="width: 50%;"><strong> H.C.:
+                            <div  class="column"><strong> H.C.:
                                 </strong>{{ $hc }}
                             </div>
                         </div>
                         <div style="row">
-                            <div class="column">
+                            <div class="column"><strong>
                                 Doc. Ident.:
                                 </strong>{{ $paciente['NroDocumento'] }}
                             </div>
-                            <div  style="width: 50%;"><strong> Teléfono:
+                            <div  class="column"><strong> Teléfono:
                             </strong>{{ $paciente['Telefono'] }}
                             </div>
                         </div>
