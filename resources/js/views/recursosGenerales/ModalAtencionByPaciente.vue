@@ -1,6 +1,6 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="showModal" persistent max-width="60rem">
+    <v-dialog v-model="showModal" persistent max-width="80rem">
       <v-card>
         <v-card-title>
           <h6>Buscar paciente</h6>

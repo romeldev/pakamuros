@@ -12,7 +12,7 @@
           <v-tabs-items v-model="tab">
             <v-tab-item>
               <fieldset class="my-3">
-                <legend>BUSCAR POR N° CUENTA</legend>
+                <legend>BUSCAR POR N° CUENTA Y/O NOMBRE DE PACIENTE</legend>
                 <v-row
                   v-if="parametros.tipo_paciente === 'INTERNO'"
                   justify="space-between"
@@ -54,24 +54,6 @@
                   </v-col>
                 </v-row>
               </fieldset>
-              <fieldset class="my-3">
-                <legend>BUSCAR POR APELLIDOS Y NOMBRES</legend>
-                <v-row
-                  v-if="parametros.tipo_paciente === 'INTERNO'"
-                  justify="space-between"
-                >
-                  <v-col cols="auto" class="py-1">
-                    <v-text-field
-                      dense
-                      outlined
-                      style="width: 20rem !important"
-                      v-model="parametros.apellidos_nombres"
-                      label="Paciente"
-                    >
-                    </v-text-field>
-                  </v-col>
-                </v-row>
-              </fieldset>
             </v-tab-item>
           </v-tabs-items>
         </div>
@@ -106,6 +88,7 @@
         </v-row>
         <modal-atencion-by-paciente
           :return.sync="atencion"
+          urlSearchPac="/api/laboratorio/reporte/filtro-examenes-paciente"
           :showModal.sync="show.modalAtencion"
         ></modal-atencion-by-paciente>
       </div>
@@ -135,14 +118,16 @@ export default {
     },
     show: {
       modalAtencion: false,
+      modalPaciente: false,
     },
+    paciente: {},
     errors: [],
+    pacientes: [],
   }),
   watch: {
-    "atencion.IdAtencion": {
-      handler: function (val, oldVal) {
-        this.parametros.id_atencion = val;
-      },
+    atencion(val) {
+      this.parametros.id_atencion = val.IdAtencion;
+      this.parametros.apellidos_nombres = val.ApellidosNombres;
     },
   },
   mounted() {},

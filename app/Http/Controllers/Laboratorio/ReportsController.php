@@ -13,6 +13,48 @@ use Illuminate\Support\Facades\DB;
 
 class ReportsController extends Controller
 {
+    const nElementosPagina = 9;
+    public function filtroExamenesporPaciente(Request $request)
+    {
+        $tipoBusqueda = $request->tipo;
+        $paramBusqueda = $request->parametro;
+        $pageSize = $request->pagesize ?? self::nElementosPagina;
+
+
+        $atenciones = DB::table("OrdenesLaboratorio as ol")
+            ->select(
+                'ol.IdPaciente',
+                'ol.NroHistoriaClinica',
+                'ol.NroDocumento',
+                'ol.ApellidosNombres',
+                'ol.DescripcionServicio AS Servicio',
+                'ol.id_atencion as IdAtencion',
+                DB::raw("'Registrado' as Estado"),
+                DB::raw('CAST(GETDATE() as date) AS Fecha')
+            )
+            ->groupByRaw("ol.IdPaciente,ol.NroHistoriaClinica,ol.NroDocumento,ol.
+            ApellidosNombres,ol.DescripcionServicio,ol.id_atencion")
+            ->orderBy('ol.ApellidosNombres');
+
+        switch ($tipoBusqueda) {
+            case 'ApeNom':
+                $atenciones = $atenciones->where('ApellidosNombres', 'like', "%$paramBusqueda%");
+                break;
+            case 'NroHistoriaClinica':
+                $atenciones = $atenciones->where('NroHistoriaClinica', '=', "$paramBusqueda");
+                break;
+            case 'IdAtencion':
+                $atenciones = $atenciones->where('ol.id_atencion', '=', $paramBusqueda);
+                break;
+            default:
+                $atenciones = $atenciones->where('NroDocumento', '=', $paramBusqueda);
+                break;
+        }
+       // dd($atenciones->);
+        $atenciones = $atenciones->paginate($pageSize);
+
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $atenciones ?? []];
+    }
     public function ResultadosPorAreaServicio(Request $request)
     {
         ini_set("pcre.backtrack_limit", "9999999");
@@ -134,57 +176,6 @@ class ReportsController extends Controller
             ->orderByRaw("Ano,NumMes, NumSemana, NumDia")
             ->get();
         return ['status' => 200, 'msg' => 'OK', 'data' => compact('registradas', 'completadas')];
-    }
-    public function examenesByPacienteOLD(Request $request)
-    {
-        $id_atencion       = $request->id_atencion;
-        $apellidos_nombres = $request->apellidos_nombres;
-        $title = "REPORTE DE EXAMENES DEL PACIENTE";
-
-        $ordenes  = DB::table("OrdenesLaboratorio AS ol")
-            ->select(
-                "ol.IdOrdenLaboratorio",
-                "ol.FechaCreacion",
-                "ol.IdPaciente",
-                "ol.NroHistoriaClinica",
-                "ol.NroDocumento",
-                "ol.ApellidosNombres",
-                "ol.DescripcionServicio as Servicio",
-                "e.Descripcion AS Examen",
-                "e.IdAreaLaboratorio AS IdArea",
-                "al.Nombre AS Area",
-                "p.Descripcion AS Prueba",
-                "p.Resultado AS Resultado",
-                "pac.Telefono"
-            )
-            ->join("Examenes AS e", "e.IdOrdenLaboratorio", "=", "ol.IdOrdenLaboratorio")
-            ->join("AreasLaboratorio AS al", "al.IdAreaLaboratorio", "=", "e.IdAreaLaboratorio")
-            ->join("Pruebas AS p", "e.IdExamen", "=", "p.IdExamen")
-            ->leftJoin(DB::Raw("SIGH.dbo.Pacientes AS pac"), "ol.IdPaciente", "=", DB::Raw("pac.IdPaciente"))
-            ->where('e.examen_id', '=', null);
-        if ($id_atencion != null) {
-            $ordenes = $ordenes->where('ol.id_atencion', '=', $id_atencion);
-        }
-        if ($apellidos_nombres != null) {
-            $title =  $title . "$apellidos_nombres";
-            $ordenes = $ordenes->where('ol.ApellidosNombres', 'like', "%$apellidos_nombres%");
-        }
-        $ordenes = $ordenes->get();
-        $ordenes = collect($ordenes);
-        $ordenes = $ordenes->groupBy(['FechaCreacion'], true);
-        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
-        $pdf = new MPDFClass(
-            [
-                'margin_top'   => 25,
-                'margin_bottom' => 20,
-                'margin_header'        => 5,
-                'margin_footer'        => 5,
-            ]
-        );
-        $pdf->loadHeaderView('pdf.laboratorio.reports.headerWithoutTitle', compact("title"));
-        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        $pdf->loadViewHeavy('pdf.laboratorio.reports.examenesByPaciente', compact('ordenes'));
-        return $pdf->stream('reporte de laboratorio por inmunologia.pdf');
     }
     public function examenesByPaciente(Request $request)
     {
