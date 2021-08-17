@@ -12,7 +12,37 @@
           <v-tabs-items v-model="tab">
             <v-tab-item>
               <fieldset class="my-3">
-                <legend>BUSCAR POR N° CUENTA Y/O NOMBRE DE PACIENTE</legend>
+                <legend
+                  style="
+                    display: flex !important;
+                    justify-content: space-around !important;
+                  "
+                >
+                  <div class="form-check form-check-inline">
+                    <input
+                      type="radio"
+                      class="form-check-input"
+                      name="procedencia"
+                      v-model="parametros.tp_bus"
+                      value="NROCUENTA"
+                    />
+                    <label class="form-check-label" for="flexCheckDefault">
+                      ORDEN POR N° DE CUENTA
+                    </label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      type="radio"
+                      class="form-check-input"
+                      name="procedencia"
+                      v-model="parametros.tp_bus"
+                      value="PACIENTE"
+                    />
+                    <label class="form-check-label" for="flexCheckDefault">
+                      ORDENES POR PACIENTE
+                    </label>
+                  </div>
+                </legend>
                 <v-row
                   v-if="parametros.tipo_paciente === 'INTERNO'"
                   justify="space-between"
@@ -110,6 +140,7 @@ export default {
       tipo_paciente: "INTERNO",
       apellidos_nombres: "",
       id_atencion: null,
+      tp_bus: "NROCUENTA",
     },
     atencion: {
       ApellidosNombres: null,
@@ -128,6 +159,10 @@ export default {
     atencion(val) {
       this.parametros.id_atencion = val.IdAtencion;
       this.parametros.apellidos_nombres = val.ApellidosNombres;
+    },
+    "parametros.tp_bus": {
+      handler: function (val, oldVal) {
+      },
     },
   },
   mounted() {},
@@ -162,6 +197,9 @@ export default {
     },
     generarReporte() {
       let p = this.parametros;
+      if (this.parametros.tp_bus === "PACIENTE") {
+        this.parametros.id_atencion = null;
+      }
       /*let query = "?";
       Object.keys(p).forEach((key, index) => {
         query = query + `${key}=${p[key]}&`;
