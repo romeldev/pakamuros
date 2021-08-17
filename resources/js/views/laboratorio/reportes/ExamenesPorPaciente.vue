@@ -120,7 +120,9 @@
           :return.sync="atencion"
           urlSearchPac="/api/laboratorio/reporte/filtro-examenes-paciente"
           :showModal.sync="show.modalAtencion"
-        ></modal-atencion-by-paciente>
+        >
+        <h6 slot="title">BUSCAR PACIENTES CON ORDENES DE LABORATORIO</h6>
+        </modal-atencion-by-paciente>
       </div>
     </div>
   </div>

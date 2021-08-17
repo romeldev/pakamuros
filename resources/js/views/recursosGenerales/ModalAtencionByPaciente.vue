@@ -3,7 +3,7 @@
     <v-dialog v-model="showModal" persistent max-width="80rem">
       <v-card>
         <v-card-title>
-          <h6>Buscar paciente</h6>
+          <slot name="title"><h6>Buscar paciente</h6></slot>
         </v-card-title>
         <v-card-text class="pb-0">
           <v-row>
@@ -43,7 +43,6 @@
               </v-btn>
             </v-col>
           </v-row>
-
           <v-data-table
             :headers="headers"
             :items="items"
