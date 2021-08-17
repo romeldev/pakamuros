@@ -76,7 +76,7 @@ class ArchivoClinicoController extends Controller
             return Excel::download(new CitasSolicitadasExport(collect($historias)), "CITAS-SOLICITADAS.xlsx");
         } else
         {
-            $idServicios = [60,123,194,257,265,274,1293,1294,1296,1297,1298,1312,1354,1355,1311,1316,1317,1328,240,1295,1299,1300,1301,1313,197,1326,1361,196,1291,168,178,187,248,264,78,195,1356,199,132];
+            $idServicios = [60,123,194,257,265,274,1293,1294,1296,1297,1298,1312,1354,1355,1311,1316,1317,1328,240,1295,1299,1300,1301,1313,196,1291,168,178,187,248,264,78,195,1356,199,132];
             $historias = $historias->whereNotIn('IdServicio',  $idServicios);
             return Excel::download(new CitasSolicitadasCallCenterExport(collect($historias)), "CITAS-SOLICITADAS-CALLCENTER.xlsx");
         }

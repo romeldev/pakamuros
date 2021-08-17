@@ -14,7 +14,7 @@ class ReportsController extends Controller
 {
     public function ResultadosPorAreaServicio(Request $request)
     {
-
+        ini_set("pcre.backtrack_limit", "9999999");
         $condition = "e.IdAreaLaboratorio = $request->id_area ";
         if ($request->servicioId != "null") {
             $condition = $condition . "AND ol.IdServicio = $request->servicioId ";
@@ -49,12 +49,10 @@ class ReportsController extends Controller
             }
         }
         $ordenes = DB::table("OrdenesLaboratorio AS ol")
-            ->join("Examenes AS e", "e.IdOrdenLaboratorio", "=", "ol.IdOrdenLaboratorio")
-            ->join("Pruebas AS p", "e.IdExamen", "=", "p.IdExamen")
-            ->leftJoin(DB::Raw("SIGH.dbo.Pacientes AS pac"), "ol.IdPaciente", "=", DB::Raw("pac.IdPaciente"))
             ->select(
                 "ol.IdOrdenLaboratorio",
                 "ol.FechaCreacion",
+                DB::Raw("CONVERT(DATE, ol.FechaCreacion,105) AS fecha"),
                 "ol.IdPaciente",
                 "ol.NroHistoriaClinica",
                 "ol.NroDocumento",
@@ -66,12 +64,44 @@ class ReportsController extends Controller
                 "p.Resultado AS Resultado",
                 DB::Raw("pac.Telefono")
             )
+            ->join("Examenes AS e", "e.IdOrdenLaboratorio", "=", "ol.IdOrdenLaboratorio")
+            ->join("Pruebas AS p", "e.IdExamen", "=", "p.IdExamen")
+            ->leftJoin(DB::Raw("SIGH.dbo.Pacientes AS pac"), "ol.IdPaciente", "=", DB::Raw("pac.IdPaciente"))
             ->orderByRaw("ol.FechaCreacion,ol.ApellidosNombres,e.Descripcion,p.Descripcion")
             ->whereRaw($condition)
             ->get();
 
         $ordenes = collect($ordenes);
-        //dd($ordenes->toArray());
+        //$records = $ordenes->groupBy(['fecha', 'Servicio','NroHistoriaClinica','Examenes);
+        //dd($records);
+        $records = $ordenes->groupBy(['fecha']);
+        $records = $records->mapWithKeys(function ($servicios, $fecha) {
+            $servicios = collect($servicios)->groupBy('Servicio');
+
+            $servicios = $servicios->mapWithKeys(function ($pacientes, $servicio) {
+                $pacientes = collect($pacientes)->groupBy('NroHistoriaClinica');
+                $pacientes = $pacientes->mapWithKeys(function ($Examenes, $nroHis) {
+                    $record = $Examenes[0];
+                    $Examenes = collect($Examenes)->map(function ($examen) {
+                        return collect($examen)->only(['Examen', 'Prueba', 'Resultado'])->toArray();
+                      })->groupBy('Examen')->toArray();
+                    return [
+                        $nroHis => [
+                            'IdPaciente'       => $record->IdPaciente,
+                            'NroDocumento'     => $record->NroDocumento,
+                            'ApellidosNombres' => $record->ApellidosNombres,
+                            'Telefono'         => $record->Telefono,
+                            'Examenes'         => $Examenes
+                        ]
+                    ];
+                });
+                return [
+                    $servicio => $pacientes
+                ];
+            });
+            return [$fecha => $servicios];
+        });
+        //dd($records->toArray());
         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
         $pdf = new MPDFClass(
             [
@@ -83,7 +113,7 @@ class ReportsController extends Controller
         );
         $pdf->loadHeaderView('pdf.laboratorio.reports.header');
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        $pdf->loadViewHeavy('pdf.laboratorio.reports.laboratorioInmunologia', compact('ordenes'));
+        $pdf->loadView('pdf.laboratorio.reports.laboratorioInmunologia', compact('records'));
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Reporte_Inmunologia', 0, json_encode($request->all()));
 
         return $pdf->stream('reporte de laboratorio por inmunologia.pdf');

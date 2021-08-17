@@ -4,77 +4,79 @@
       <div class="col-12">
         <h3>REPORTE DE EXAMENES POR PACIENTE</h3>
         <hr />
-        <fieldset class="mb-1">
-          <legend
-            style="
-              display: flex !important;
-              justify-content: space-around !important;
-            "
-          >
-            <div class="form-check form-check-inline">
-              <input
-                type="radio"
-                class="form-check-input"
-                name="procedencia"
-                v-model="parametros.tipo_paciente"
-                value="INTERNO"
-              />
-              <label class="form-check-label" for="flexCheckDefault">
-                Paciente (Con N° de cuenta)
-              </label>
-            </div>
-            <div class="form-check form-check-inline">
-              <input
-                type="radio"
-                class="form-check-input"
-                name="procedencia"
-                v-model="parametros.tipo_paciente"
-                value="EXTERNO"
-              />
-              <label class="form-check-label" for="flexCheckDefault">
-                Externo (Con Boleta)
-              </label>
-            </div>
-          </legend>
-          <v-row v-if="parametros.tipo_paciente === 'INTERNO'" justify="center">
-            <v-col cols="auto" class="py-1">
-              <v-text-field
-                type="number"
-                dense
-                min="0"
-                label="N° Cuenta"
-                style="width: 10rem !important"
-                v-model="parametros.id_atencion"
-                v-on:keyup.enter="buscarAtencion()"
-                append-outer-icon="mdi-magnify"
-                @click:append-outer="show.modalAtencion = true"
-                :error-messages="errors.id_atencion"
-              >
-              </v-text-field>
-            </v-col>
-          </v-row>
-          <v-row justify="space-around">
-            <v-col cols="auto" class="py-1 px-1">
-              <v-text-field
-                dense
-                style="width: 17rem !important"
-                v-bind:value="atencion.ApellidosNombres"
-                label="Paciente"
-              >
-              </v-text-field>
-            </v-col>
-            <v-col cols="auto" class="py-1">
-              <v-text-field
-                dense
-                v-bind:value="atencion.Servicio"
-                placeholder="Servicio"
-                label="Servicio"
-              ></v-text-field>
-            </v-col>
-          </v-row>
-        </fieldset>
-        <v-divider></v-divider>
+        <div>
+          <v-tabs fixed-tabs v-model="tab">
+            <v-tab>Paciente (Con N° de cuenta)</v-tab>
+            <v-tab>Paciente (Con Boleta)</v-tab>
+          </v-tabs>
+          <v-tabs-items v-model="tab">
+            <v-tab-item>
+              <fieldset class="my-3">
+                <legend>BUSCAR POR N° CUENTA</legend>
+                <v-row
+                  v-if="parametros.tipo_paciente === 'INTERNO'"
+                  justify="space-between"
+                >
+                  <v-col cols="auto" class="py-1">
+                    <v-text-field
+                      type="number"
+                      dense
+                      min="0"
+                      outlined
+                      label="N° Cuenta"
+                      style="width: 10rem !important"
+                      v-model="parametros.id_atencion"
+                      v-on:keyup.enter="buscarAtencion()"
+                      append-outer-icon="mdi-magnify"
+                      @click:append-outer="show.modalAtencion = true"
+                      :error-messages="errors.id_atencion"
+                    >
+                    </v-text-field>
+                  </v-col>
+                  <v-col cols="auto" class="py-1 px-1">
+                    <v-text-field
+                      dense
+                      disabled
+                      style="width: 17rem !important"
+                      v-bind:value="atencion.ApellidosNombres"
+                      label="Paciente"
+                    >
+                    </v-text-field>
+                  </v-col>
+                  <v-col cols="auto" class="py-1">
+                    <v-text-field
+                      dense
+                      disabled
+                      v-bind:value="atencion.Servicio"
+                      placeholder="Servicio"
+                      label="Servicio"
+                    ></v-text-field>
+                  </v-col>
+                </v-row>
+              </fieldset>
+              <fieldset class="my-3">
+                <legend>BUSCAR POR APELLIDOS Y NOMBRES</legend>
+                <v-row
+                  v-if="parametros.tipo_paciente === 'INTERNO'"
+                  justify="space-between"
+                >
+                  <v-col cols="auto" class="py-1">
+                    <v-text-field
+                      dense
+                      outlined
+                      style="width: 20rem !important"
+                      v-model="parametros.apellidos_nombres"
+                      label="Paciente"
+                    >
+                    </v-text-field>
+                  </v-col>
+                </v-row>
+              </fieldset>
+            </v-tab-item>
+          </v-tabs-items>
+        </div>
 
+        <v-divider></v-divider>
         <v-row>
           <v-col cols="6" class="d-flex justify-space-between" align-self="end">
             <v-btn
@@ -119,9 +121,11 @@ export default {
     ModalAtencionByPaciente,
   },
   data: () => ({
+    tab: 0,
     loading: false,
     parametros: {
       tipo_paciente: "INTERNO",
+      apellidos_nombres: '',
       id_atencion: null,
     },
     atencion: {
@@ -185,7 +189,7 @@ export default {
         return;
       }
       window.open(
-        `/laboratorio/reports/examenes-by-paciente/${query}`,
+        `/laboratorio/reports/examenes-by-paciente${query}`,
         "_blank"
       );
     },
