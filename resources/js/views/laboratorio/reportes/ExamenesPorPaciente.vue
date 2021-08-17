@@ -22,23 +22,25 @@
                     <input
                       type="radio"
                       class="form-check-input"
+                      id="check_nro_cuenta"
                       name="procedencia"
                       v-model="parametros.tp_bus"
                       value="NROCUENTA"
                     />
-                    <label class="form-check-label" for="flexCheckDefault">
+                    <label class="form-check-label" for="check_nro_cuenta">
                       ORDEN POR N° DE CUENTA
                     </label>
                   </div>
                   <div class="form-check form-check-inline">
                     <input
                       type="radio"
+                      id="check_paciente"
                       class="form-check-input"
                       name="procedencia"
                       v-model="parametros.tp_bus"
                       value="PACIENTE"
                     />
-                    <label class="form-check-label" for="flexCheckDefault">
+                    <label class="form-check-label" for="check_paciente">
                       ORDENES POR PACIENTE
                     </label>
                   </div>
