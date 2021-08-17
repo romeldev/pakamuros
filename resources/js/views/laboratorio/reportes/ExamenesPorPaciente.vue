@@ -2,7 +2,7 @@
   <div class="container">
     <div class="row">
       <div class="col-12">
-        <h3>REPORTE DE EXAMENES POR PACIENTE</h3>
+        <h3>REPORTE DE ORDENES POR PACIENTE</h3>
         <hr />
         <div>
           <v-tabs fixed-tabs v-model="tab">
@@ -125,7 +125,7 @@ export default {
     loading: false,
     parametros: {
       tipo_paciente: "INTERNO",
-      apellidos_nombres: '',
+      apellidos_nombres: "",
       id_atencion: null,
     },
     atencion: {
@@ -177,19 +177,24 @@ export default {
     },
     generarReporte() {
       let p = this.parametros;
-      let query = "?";
+      /*let query = "?";
       Object.keys(p).forEach((key, index) => {
         query = query + `${key}=${p[key]}&`;
-      });
+      });*/
       if (p.id_atencion === null || p.id_atencion.length === 0) {
-        Toast.fire({
-          icon: "error",
-          title: "Debe ingresar parametros de busqueda",
-        });
-        return;
+        if (p.apellidos_nombres === null || p.apellidos_nombres.length === 0) {
+          Toast.fire({
+            icon: "error",
+            title: "Debe ingresar parametros de busqueda",
+          });
+          return;
+        }
+      } else {
       }
       window.open(
-        `/laboratorio/reports/examenes-by-paciente${query}`,
+        `/laboratorio/reports/examenes-by-paciente?${QueryString.stringify(
+          this.parametros
+        )}`,
         "_blank"
       );
     },
@@ -202,10 +207,11 @@ export default {
       });
     },
     limpiar() {
-      this.parametros = {
+      Object.assign(this.parametros, {
         tipo_paciente: "INTERNO",
         id_atencion: null,
-      };
+        apellidos_nombres: null,
+      });
       this.atencion = {
         ApellidosNombres: null,
         IdAtencion: null,
