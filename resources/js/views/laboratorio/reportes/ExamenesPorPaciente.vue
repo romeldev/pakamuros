@@ -125,6 +125,15 @@
         </modal-atencion-by-paciente>
       </div>
     </div>
+     <v-alert
+      border="top"
+      colored-border
+      type="info"
+      elevation="2"
+    >
+    LA OPCIÓN <strong>(ORDEN POR N° DE CUENTA)</strong> GENERARA UN REPORTE CON LA ORDEN DE LABORATORIO QUE COINCIDA CON EL NOMBRE DEL PACIENTE Y NUMERO DE CUENTA,
+    MIENTRAS QUE LA OPCIÓN <strong>(ORDENES POR PACIENTE)</strong> GENERARA UN REPORTE CON TODAS LAS ORDENES REGISTRADAS A NOMBRE DE UN PACIENTE
+    </v-alert>
   </div>
 </template>
 
