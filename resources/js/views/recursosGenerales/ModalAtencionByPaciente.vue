@@ -23,7 +23,7 @@
             </v-col>
             <v-col cols="5" class="py-0">
               <v-text-field
-              dense
+                dense
                 ref="paciente_input_buscar"
                 :error-messages="errors.IdPaciente"
                 :rules="reglaNull"
@@ -53,13 +53,14 @@
             :hide-default-footer="true"
           >
             <template v-slot:item.Estado="{ item }">
-              <v-chip
-                label
-                x-small
-                :color="item.Estado === 'Anulado' ? 'error' : ''"
-                v-text="item.Estado"
-              >
-              </v-chip>
+              <slot :estadoItem="item"><v-chip
+                  label
+                  x-small
+                  :color="item.Estado === 'Anulado' ? 'error' : ''"
+                  v-text="item.Estado"
+                >
+                </v-chip
+              ></slot>
             </template>
             <template v-slot:item.actions="{ item }">
               <v-btn
