@@ -25,7 +25,7 @@ class CuentasSinCodigoPrestacionController extends Controller
     public function visualizar()
     {
         $input = base_path() . '/vendor/geekcom/phpjasper/examples/hello_world.jasper';
-        $output = base_path() . '/public';
+        $output = base_path() . '/vendor/geekcom/phpjasper/examples';
         $options = [
             'format' => ['pdf']
         ];
