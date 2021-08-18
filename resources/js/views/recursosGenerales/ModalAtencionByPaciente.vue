@@ -7,7 +7,7 @@
         </v-card-title>
         <v-card-text class="pb-0">
           <v-row>
-            <v-col cols="5" class="py-0">
+            <v-col cols="3" class="py-0">
               <v-select
                 dense
                 outlined
@@ -28,7 +28,7 @@
                 :error-messages="errors.IdPaciente"
                 :rules="reglaNull"
                 v-model="paramBusPac"
-                v-on:keyup.enter="search()"
+                v-on:keyup.enter="search(true)"
               ></v-text-field>
             </v-col>
             <v-col cols="2" class="py-0">
@@ -37,9 +37,14 @@
                 block
                 dark
                 class="align-content-end"
-                @click="search()"
+                @click="search(true)"
               >
                 <span class="fa fa-search"></span>
+              </v-btn>
+            </v-col>
+            <v-col cols="2" class="py-0">
+              <v-btn color="" block class="align-content-end" @click="clean()">
+                LIMPIAR
               </v-btn>
             </v-col>
           </v-row>
@@ -53,7 +58,8 @@
             :hide-default-footer="true"
           >
             <template v-slot:item.Estado="{ item }">
-              <slot :estadoItem="item"><v-chip
+              <slot :estadoItem="item"
+                ><v-chip
                   label
                   x-small
                   :color="item.Estado === 'Anulado' ? 'error' : ''"
@@ -174,7 +180,10 @@ export default {
       this.totalPages = 0;
       this.items = [];
     },
-    search() {
+    search(restart = false) {
+      if (restart == true) {
+        this.page = 1;
+      }
       this.loading = true;
       this.items = [];
       axios
@@ -229,6 +238,11 @@ export default {
         icon: icon,
         confirmButtonText: "Ok",
       });
+    },
+    clean() {
+      this.page = 1;
+      this.paramBusPac = "";
+      this.tipBusSelecPac = { id: "ApeNom", nombre: "Apellidos y Nombres" };
     },
   },
 };

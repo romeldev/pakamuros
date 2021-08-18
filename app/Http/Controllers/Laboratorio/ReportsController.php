@@ -36,12 +36,13 @@ class ReportsController extends Controller
             ApellidosNombres,ol.DescripcionServicio,ol.id_atencion, ol.Estado, ol.FechaCreacion")
             ->orderBy('ol.ApellidosNombres');
 
+
         switch ($tipoBusqueda) {
             case 'ApeNom':
-                $atenciones = $atenciones->where('ApellidosNombres', 'like', "%$paramBusqueda%");
+                $atenciones = $atenciones->where('ol.ApellidosNombres', 'like', "%$paramBusqueda%");
                 break;
             case 'NroHistoriaClinica':
-                $atenciones = $atenciones->where('NroHistoriaClinica', '=', "$paramBusqueda");
+                $atenciones = $atenciones->where('ol.NroHistoriaClinica', '=', "$paramBusqueda");
                 break;
             case 'IdAtencion':
                 $atenciones = $atenciones->where('ol.id_atencion', '=', $paramBusqueda);
