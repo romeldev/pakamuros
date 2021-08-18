@@ -156,11 +156,10 @@
                 dense
                 outlined
                 label="Dependencia externa"
-                v-model="editedItem.id_dependencia"
+                v-model="dependenciaSelected"
                 :items="entriesDependencias"
                 :error-messages="errors.id_dependencia"
-                item-value="idAlmacen"
-                item-text="descripcion"
+                return-object
               >
               </v-autocomplete>
             </v-col>
@@ -378,6 +377,7 @@ export default {
       detalles: [],
     },
     contenedorSelected: null,
+    dependenciaSelected: null,
     headers: [],
     errors: [],
   }),
@@ -462,20 +462,16 @@ export default {
         this.clearComprobante();
       },
     },
-    "editedItem.id_dependencia": {
-      handler: function (val, oldVal) {
-        let dependencia = this.entriesDependencias.find((element) => {
-          return this.editedItem.id_dependencia === element.idAlmacen;
-        });
-        if (dependencia === Object(dependencia)) {
-          this.editedItem.razon_social = dependencia.descripcion;
-        }
-      },
-    },
     "comprobante.RazonSocial": {
       handler: function (val, oldVal) {
         this.editedItem.razon_social = val;
       },
+    },
+    dependenciaSelected(val, oldVal) {
+      if (val !== null) {
+        this.editedItem.id_dependencia = val.idAlmacen;
+        this.editedItem.razon_social = val.descripcion;
+      }
     },
   },
   mounted() {
@@ -635,11 +631,13 @@ export default {
       this.editedItem = {
         id_motivo: "4",
         is_externo: false,
-        tipo_razon_social: "PACIENTE_INTERNO",
+        id_contenedor: null,
+        tipo_razon_social: null,
         serie: null,
         nro_documento: null,
         id_atencion: null,
         id_paciente: null,
+        id_dependencia: null,
         razon_social: null,
         id_servicio_origen: null,
         id_servicio_destino: null,
@@ -652,6 +650,7 @@ export default {
         contenedores: [],
         observacion: null,
       };
+      this.dependenciaSelected = null;
     },
     clearAtencion() {
       Object.assign(this.atencion, {
