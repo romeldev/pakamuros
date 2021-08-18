@@ -123,18 +123,23 @@
           urlSearchPac="/api/laboratorio/reporte/filtro-examenes-paciente"
           :showModal.sync="show.modalAtencion"
         >
-        <h6 slot="title">BUSCAR PACIENTES CON ORDENES DE LABORATORIO</h6>
+          <h6 slot="title">BUSCAR PACIENTES CON ORDENES DE LABORATORIO</h6>
+          <v-chip
+            slot-scope="{ estadoItem }"
+            label
+            x-small
+            :color="estadoItem.Estado === 'Ingresado' ? 'primary' : estadoItem.Estado === 'Procesando' ? 'warning': 'success'"
+            v-text="estadoItem.Estado"
+          >
+          </v-chip>
         </modal-atencion-by-paciente>
       </div>
     </div>
-     <v-alert
-      border="top"
-      colored-border
-      type="info"
-      elevation="2"
-    >
-    LA OPCIÓN <strong>(ORDEN POR N° DE CUENTA)</strong> GENERARA LA ORDEN DE LABORATORIO QUE COINCIDE CON EL NUMERO DE CUENTA Y NOMBRE DEL PACIENTE,
-    MIENTRAS QUE LA OPCIÓN <strong>(ORDENES POR PACIENTE)</strong> GENERARA UN ARCHIVO CON TODAS LAS ORDENES REGISTRADAS A NOMBRE DE DEL PACIENTE
+    <v-alert border="top" colored-border type="info" elevation="2">
+      LA OPCIÓN <strong>(ORDEN POR N° DE CUENTA)</strong> GENERARA LA ORDEN DE
+      LABORATORIO QUE COINCIDE CON EL NUMERO DE CUENTA Y NOMBRE DEL PACIENTE,
+      MIENTRAS QUE LA OPCIÓN <strong>(ORDENES POR PACIENTE)</strong> GENERARA UN
+      ARCHIVO CON TODAS LAS ORDENES REGISTRADAS A NOMBRE DE DEL PACIENTE
     </v-alert>
   </div>
 </template>
@@ -174,8 +179,7 @@ export default {
       this.parametros.apellidos_nombres = val.ApellidosNombres;
     },
     "parametros.tp_bus": {
-      handler: function (val, oldVal) {
-      },
+      handler: function (val, oldVal) {},
     },
   },
   mounted() {},
