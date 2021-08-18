@@ -56,7 +56,7 @@
               <v-chip
                 label
                 x-small
-                :color="item.Estado === 'Registrado' ? '' : 'error'"
+                :color="item.Estado === 'Anulado' ? 'error' : ''"
                 v-text="item.Estado"
               >
               </v-chip>
