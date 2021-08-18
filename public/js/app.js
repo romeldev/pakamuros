@@ -24580,6 +24580,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -153159,7 +153161,9 @@ var render = function() {
                                   label: "Dependencia externa",
                                   items: _vm.entriesDependencias,
                                   "error-messages": _vm.errors.id_dependencia,
-                                  "return-object": ""
+                                  "return-object": "",
+                                  "item-value": "idAlmacen",
+                                  "item-text": "descripcion"
                                 },
                                 model: {
                                   value: _vm.dependenciaSelected,

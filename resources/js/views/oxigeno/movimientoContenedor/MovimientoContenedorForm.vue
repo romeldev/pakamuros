@@ -160,6 +160,8 @@
                 :items="entriesDependencias"
                 :error-messages="errors.id_dependencia"
                 return-object
+                item-value="idAlmacen"
+                item-text="descripcion"
               >
               </v-autocomplete>
             </v-col>
