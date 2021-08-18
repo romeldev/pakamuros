@@ -2,7 +2,7 @@
   <div class="container">
     <div class="row">
       <div class="col-12">
-        <h3>REPORTE DE EXAMENES POR PACIENTE</h3>
+        <h3>REPORTE DE ORDENES POR PACIENTE</h3>
         <hr />
         <div>
           <v-tabs fixed-tabs v-model="tab">
@@ -12,7 +12,39 @@
           <v-tabs-items v-model="tab">
             <v-tab-item>
               <fieldset class="my-3">
-                <legend>BUSCAR POR N° CUENTA</legend>
+                <legend
+                  style="
+                    display: flex !important;
+                    justify-content: space-around !important;
+                  "
+                >
+                  <div class="form-check form-check-inline">
+                    <input
+                      type="radio"
+                      class="form-check-input"
+                      id="check_nro_cuenta"
+                      name="procedencia"
+                      v-model="parametros.tp_bus"
+                      value="NROCUENTA"
+                    />
+                    <label class="form-check-label" for="check_nro_cuenta">
+                      ORDEN POR N° DE CUENTA
+                    </label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      type="radio"
+                      id="check_paciente"
+                      class="form-check-input"
+                      name="procedencia"
+                      v-model="parametros.tp_bus"
+                      value="PACIENTE"
+                    />
+                    <label class="form-check-label" for="check_paciente">
+                      ORDENES POR PACIENTE
+                    </label>
+                  </div>
+                </legend>
                 <v-row
                   v-if="parametros.tipo_paciente === 'INTERNO'"
                   justify="space-between"
@@ -54,24 +86,6 @@
                   </v-col>
                 </v-row>
               </fieldset>
-              <fieldset class="my-3">
-                <legend>BUSCAR POR APELLIDOS Y NOMBRES</legend>
-                <v-row
-                  v-if="parametros.tipo_paciente === 'INTERNO'"
-                  justify="space-between"
-                >
-                  <v-col cols="auto" class="py-1">
-                    <v-text-field
-                      dense
-                      outlined
-                      style="width: 20rem !important"
-                      v-model="parametros.apellidos_nombres"
-                      label="Paciente"
-                    >
-                    </v-text-field>
-                  </v-col>
-                </v-row>
-              </fieldset>
             </v-tab-item>
           </v-tabs-items>
         </div>
@@ -106,10 +120,27 @@
         </v-row>
         <modal-atencion-by-paciente
           :return.sync="atencion"
+          urlSearchPac="/api/laboratorio/reporte/filtro-examenes-paciente"
           :showModal.sync="show.modalAtencion"
-        ></modal-atencion-by-paciente>
+        >
+          <h6 slot="title">BUSCAR PACIENTES CON ORDENES DE LABORATORIO</h6>
+          <v-chip
+            slot-scope="{ estadoItem }"
+            label
+            x-small
+            :color="estadoItem.Estado === 'Ingresado' ? 'primary' : estadoItem.Estado === 'Procesando' ? 'warning': 'success'"
+            v-text="estadoItem.Estado"
+          >
+          </v-chip>
+        </modal-atencion-by-paciente>
       </div>
     </div>
+    <v-alert border="top" colored-border type="info" elevation="2">
+      LA OPCIÓN <strong>(ORDEN POR N° DE CUENTA)</strong> GENERARA LA ORDEN DE
+      LABORATORIO QUE COINCIDE CON EL NUMERO DE CUENTA Y NOMBRE DEL PACIENTE,
+      MIENTRAS QUE LA OPCIÓN <strong>(ORDENES POR PACIENTE)</strong> GENERARA UN
+      ARCHIVO CON TODAS LAS ORDENES REGISTRADAS A NOMBRE DE DEL PACIENTE
+    </v-alert>
   </div>
 </template>
 
@@ -125,8 +156,9 @@ export default {
     loading: false,
     parametros: {
       tipo_paciente: "INTERNO",
-      apellidos_nombres: '',
+      apellidos_nombres: "",
       id_atencion: null,
+      tp_bus: "NROCUENTA",
     },
     atencion: {
       ApellidosNombres: null,
@@ -135,14 +167,19 @@ export default {
     },
     show: {
       modalAtencion: false,
+      modalPaciente: false,
     },
+    paciente: {},
     errors: [],
+    pacientes: [],
   }),
   watch: {
-    "atencion.IdAtencion": {
-      handler: function (val, oldVal) {
-        this.parametros.id_atencion = val;
-      },
+    atencion(val) {
+      this.parametros.id_atencion = val.IdAtencion;
+      this.parametros.apellidos_nombres = val.ApellidosNombres;
+    },
+    "parametros.tp_bus": {
+      handler: function (val, oldVal) {},
     },
   },
   mounted() {},
@@ -177,19 +214,27 @@ export default {
     },
     generarReporte() {
       let p = this.parametros;
-      let query = "?";
+      if (this.parametros.tp_bus === "PACIENTE") {
+        this.parametros.id_atencion = null;
+      }
+      /*let query = "?";
       Object.keys(p).forEach((key, index) => {
         query = query + `${key}=${p[key]}&`;
-      });
+      });*/
       if (p.id_atencion === null || p.id_atencion.length === 0) {
-        Toast.fire({
-          icon: "error",
-          title: "Debe ingresar parametros de busqueda",
-        });
-        return;
+        if (p.apellidos_nombres === null || p.apellidos_nombres.length === 0) {
+          Toast.fire({
+            icon: "error",
+            title: "Debe ingresar parametros de busqueda",
+          });
+          return;
+        }
+      } else {
       }
       window.open(
-        `/laboratorio/reports/examenes-by-paciente${query}`,
+        `/laboratorio/reports/examenes-by-paciente?${QueryString.stringify(
+          this.parametros
+        )}`,
         "_blank"
       );
     },
@@ -202,10 +247,11 @@ export default {
       });
     },
     limpiar() {
-      this.parametros = {
+      Object.assign(this.parametros, {
         tipo_paciente: "INTERNO",
         id_atencion: null,
-      };
+        apellidos_nombres: null,
+      });
       this.atencion = {
         ApellidosNombres: null,
         IdAtencion: null,

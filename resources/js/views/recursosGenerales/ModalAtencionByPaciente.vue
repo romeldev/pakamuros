@@ -1,13 +1,13 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="showModal" persistent max-width="70rem">
+    <v-dialog v-model="showModal" persistent max-width="80rem">
       <v-card>
         <v-card-title>
-          <h6>Buscar paciente</h6>
+          <slot name="title"><h6>Buscar paciente</h6></slot>
         </v-card-title>
         <v-card-text class="pb-0">
           <v-row>
-            <v-col cols="5" class="py-0">
+            <v-col cols="3" class="py-0">
               <v-select
                 dense
                 outlined
@@ -23,12 +23,12 @@
             </v-col>
             <v-col cols="5" class="py-0">
               <v-text-field
-              dense
+                dense
                 ref="paciente_input_buscar"
                 :error-messages="errors.IdPaciente"
                 :rules="reglaNull"
                 v-model="paramBusPac"
-                v-on:keyup.enter="search()"
+                v-on:keyup.enter="search(true)"
               ></v-text-field>
             </v-col>
             <v-col cols="2" class="py-0">
@@ -37,13 +37,17 @@
                 block
                 dark
                 class="align-content-end"
-                @click="search()"
+                @click="search(true)"
               >
                 <span class="fa fa-search"></span>
               </v-btn>
             </v-col>
+            <v-col cols="2" class="py-0">
+              <v-btn color="" block class="align-content-end" @click="clean()">
+                LIMPIAR
+              </v-btn>
+            </v-col>
           </v-row>
-
           <v-data-table
             :headers="headers"
             :items="items"
@@ -54,19 +58,21 @@
             :hide-default-footer="true"
           >
             <template v-slot:item.Estado="{ item }">
-              <v-chip
-                label
-                x-small
-                :color="item.Estado === 'Registrado' ? '' : 'error'"
-                v-text="item.Estado"
-              >
-              </v-chip>
+              <slot :estadoItem="item"
+                ><v-chip
+                  label
+                  x-small
+                  :color="item.Estado === 'Anulado' ? 'error' : ''"
+                  v-text="item.Estado"
+                >
+                </v-chip
+              ></slot>
             </template>
             <template v-slot:item.actions="{ item }">
               <v-btn
                 color="primary"
                 fab
-                :disabled="item.Estado != 'Registrado'"
+                :disabled="item.Estado === 'Anulado'"
                 x-small
                 @click="addItem(item)"
               >
@@ -174,7 +180,10 @@ export default {
       this.totalPages = 0;
       this.items = [];
     },
-    search() {
+    search(restart = false) {
+      if (restart == true) {
+        this.page = 1;
+      }
       this.loading = true;
       this.items = [];
       axios
@@ -229,6 +238,11 @@ export default {
         icon: icon,
         confirmButtonText: "Ok",
       });
+    },
+    clean() {
+      this.page = 1;
+      this.paramBusPac = "";
+      this.tipBusSelecPac = { id: "ApeNom", nombre: "Apellidos y Nombres" };
     },
   },
 };
