@@ -65,7 +65,7 @@
               <v-btn
                 color="primary"
                 fab
-                :disabled="item.Estado != 'Registrado'"
+                :disabled="item.Estado === 'Anulado'"
                 x-small
                 @click="addItem(item)"
               >

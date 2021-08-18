@@ -29,11 +29,11 @@ class ReportsController extends Controller
                 'ol.ApellidosNombres',
                 'ol.DescripcionServicio AS Servicio',
                 'ol.id_atencion as IdAtencion',
-                DB::raw("'Registrado' as Estado"),
-                DB::raw('CAST(GETDATE() as date) AS Fecha')
+                DB::raw("ol.Estado"),
+                DB::raw('CAST(ol.FechaCreacion as date) AS Fecha')
             )
             ->groupByRaw("ol.IdPaciente,ol.NroHistoriaClinica,ol.NroDocumento,ol.
-            ApellidosNombres,ol.DescripcionServicio,ol.id_atencion")
+            ApellidosNombres,ol.DescripcionServicio,ol.id_atencion, ol.Estado, ol.FechaCreacion")
             ->orderBy('ol.ApellidosNombres');
 
         switch ($tipoBusqueda) {
