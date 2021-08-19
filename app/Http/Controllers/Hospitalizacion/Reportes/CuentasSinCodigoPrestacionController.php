@@ -12,9 +12,10 @@ use PHPJasper\PHPJasper;
 
 class CuentasSinCodigoPrestacionController extends Controller
 {
-    public function compilar()
+    public function compilar(Request $request)
     {
-        $input = resource_path() . '/jasper/templates/hospitalizacion_cuentasincodigoprestacion.jrxml';
+        $nombre = $request->name??"hospitalizacion_cuentasincodigoprestacion";
+        $input = resource_path() . "/jasper/templates/{$nombre}.jrxml";
         $jasper = new PHPJasper();
         $jasper->compile($input)->execute();
         return response()->json([
@@ -23,8 +24,9 @@ class CuentasSinCodigoPrestacionController extends Controller
         ]);
     }
 
-    public function pdf()
+    public function pdf(Request $request)
     {
+        $nombre = $request->name??"hospitalizacion_cuentasincodigoprestacion";
         $jasper = new PHPJasper();
 
         try
@@ -34,7 +36,7 @@ class CuentasSinCodigoPrestacionController extends Controller
             $jdbc_url = "jdbc:sqlserver://{$dbConnection["host"]}:{$dbConnection["port"]};databaseName={$dbConnection["database"]}";
             $jdbc_dir = resource_path() . '/jasper/jdbc';
             $uniqueName = uniqid('r_');
-            $input = resource_path() . '/jasper/templates/hospitalizacion_cuentasincodigoprestacion.jasper';
+            $input = resource_path() . "/jasper/templates/{$nombre}.jasper";
             $output = base_path() . "/storage/app/public/output_reports/$uniqueName";
             $options = [
                 'format' => ['pdf'],
