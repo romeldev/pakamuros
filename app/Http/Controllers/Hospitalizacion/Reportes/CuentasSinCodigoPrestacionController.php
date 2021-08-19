@@ -37,7 +37,7 @@ class CuentasSinCodigoPrestacionController extends Controller
             $jdbc_dir = resource_path() . '/jasper/jdbc';
             $uniqueName = uniqid('r_');
             $input = resource_path() . "/jasper/templates/{$nombre}.jasper";
-            $output = base_path() . "/storage/app/public/output_reports/$uniqueName";
+            $output = base_path() . "/vendor/geekcom/phpjasper/examples/$uniqueName";
             $options = [
                 'format' => ['pdf'],
                 'locale' => 'es',
@@ -53,7 +53,7 @@ class CuentasSinCodigoPrestacionController extends Controller
             $jasper->process($input, $output, $options)->execute();
 
             $pathToFile = base_path() .
-                "/storage/app/public/output_reports/$uniqueName.pdf";
+                "/vendor/geekcom/phpjasper/examples/$uniqueName.pdf";
             return response()->file($pathToFile)->deleteFileAfterSend(true);
         }
         catch (\Exception $e)
