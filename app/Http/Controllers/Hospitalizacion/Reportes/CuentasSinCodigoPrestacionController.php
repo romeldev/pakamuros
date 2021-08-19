@@ -14,7 +14,7 @@ class CuentasSinCodigoPrestacionController extends Controller
 {
     public function compilar()
     {
-        $input = base_path() . '/storage/app/public/base_reports/hospitalizacion_cuentasincodigoprestacion.jrxml';
+        $input = resource_path() . '/jasper/templates/hospitalizacion_cuentasincodigoprestacion.jrxml';
         $jasper = new PHPJasper();
         $jasper->compile($input)->execute();
         return response()->json([
