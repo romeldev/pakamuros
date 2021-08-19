@@ -34,7 +34,7 @@ class HelperController extends Controller
             'port' => $dbConnection["port"],
             'jdbc_driver' => 'com.microsoft.sqlserver.jdbc.SQLServerDriver',
             'jdbc_url' => $jdbc_url,
-            'jdbc_dir' => $jdbc_dir
+//            'jdbc_dir' => $jdbc_dir
         ];
         return $arrayConnection;
     }

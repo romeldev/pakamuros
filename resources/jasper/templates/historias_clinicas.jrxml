@@ -4,9 +4,9 @@
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<queryString>
-		<![CDATA[select ApellidoPaterno from dbo.Pacientes]]>
+		<![CDATA[select ApellidoPaterno as apellido_paterno from SIGH.dbo.Pacientes]]>
 	</queryString>
-	<field name="ApellidoPaterno" class="java.lang.String"/>
+	<field name="apellido_paterno" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -28,7 +28,7 @@
 		<band height="20" splitType="Stretch">
 			<textField>
 				<reportElement x="0" y="0" width="100" height="20" uuid="8dba4516-1d54-4dc2-a1a6-918bb2030771"/>
-				<textFieldExpression><![CDATA[$F{ApellidoPaterno}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{apellido_paterno}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

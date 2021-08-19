@@ -16,7 +16,8 @@
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
 	</parameter>
 	<queryString>
-		<![CDATA[EXEC dbo.HGJ_SP_REPORTE_CUENTA_SIN_CODIGO_PRESTACION]]>
+		<![CDATA[USE SIGH;
+EXEC HGJ_SP_REPORTE_CUENTA_SIN_CODIGO_PRESTACION;]]>
 	</queryString>
 	<field name="CuentaAtencion" class="java.lang.Integer"/>
 	<field name="NroHistoriaClinica" class="java.lang.Integer"/>
