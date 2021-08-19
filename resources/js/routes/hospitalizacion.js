@@ -10,5 +10,10 @@ export const hospitalizacionRoutes = {
             name: "hospitalizacion.reporte.relacion_camas",
             component: require('../views/hospitalizacion/reporte/RelacionCamas.vue').default,
         },
+        {
+            path: "/spa/hospitalizacion/reporte/cuentas_sin_codigo_prestacion",
+            name: "hospitalizacion.reporte.cuentas_sin_codigo_prestacion",
+            component: require('../views/hospitalizacion/reporte/CuentasSinCodigoPrestacion.vue').default,
+        },
     ]
 };

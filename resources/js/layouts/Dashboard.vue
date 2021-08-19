@@ -298,6 +298,13 @@ export default {
                       clave: "ID_HCamasH",
                       color: "",
                   },
+                  {
+                      icon: "mdi-file-pdf",
+                      title: "Cuentas sin Cod. Prestación",
+                      to: { name: "hospitalizacion.reporte.cuentas_sin_codigo_prestacion" },
+                      clave: "ID_IngresosHospitalarios",
+                      color: "",
+                  },
               ],
           },
       ],
