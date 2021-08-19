@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="hospitalizacion_cuentasincodigoprestacion" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0500c317-ff72-48c2-90d7-394046fdf675">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="hospitalizacion_cuentasincodigoprestacion" language="groovy" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0500c317-ff72-48c2-90d7-394046fdf675">
 	<property name="ireport.zoom" value="2.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
@@ -13,6 +13,9 @@
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
 	</parameter>
 	<parameter name="cabecera_generado_por" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="cabecera_path_imagen" class="java.lang.String">
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
 	</parameter>
 	<queryString>
@@ -111,28 +114,28 @@
 	<title>
 		<band height="51" splitType="Stretch">
 			<textField>
-				<reportElement x="0" y="0" width="555" height="13" uuid="5c4b0d26-eb1b-4d85-a694-56043a2784c0"/>
+				<reportElement x="87" y="0" width="380" height="13" uuid="5c4b0d26-eb1b-4d85-a694-56043a2784c0"/>
 				<textElement textAlignment="Center">
 					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{cabecera_nombre}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="13" width="555" height="11" uuid="03cc7488-a39b-4fee-bbbf-be18fd8864c1"/>
+				<reportElement x="87" y="13" width="380" height="11" uuid="03cc7488-a39b-4fee-bbbf-be18fd8864c1"/>
 				<textElement textAlignment="Center">
 					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["RUC: "+$P{cabecera_ruc}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="24" width="555" height="11" uuid="ffcdcb7d-496b-43da-84a2-8a346c8b64a9"/>
+				<reportElement x="87" y="24" width="380" height="11" uuid="ffcdcb7d-496b-43da-84a2-8a346c8b64a9"/>
 				<textElement textAlignment="Center">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{cabecera_direccion}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="35" width="555" height="11" uuid="2f31e0ea-93fc-448a-8c3c-8523e2d6c06a"/>
+				<reportElement x="87" y="35" width="380" height="11" uuid="2f31e0ea-93fc-448a-8c3c-8523e2d6c06a"/>
 				<textElement textAlignment="Center">
 					<font size="8"/>
 				</textElement>
@@ -162,6 +165,10 @@
 			<line>
 				<reportElement x="0" y="46" width="555" height="1" uuid="b4c58221-6d41-4477-aedb-fb4451de109b"/>
 			</line>
+			<image hAlign="Center" vAlign="Middle">
+				<reportElement x="0" y="0" width="87" height="46" uuid="cb05c43c-08af-4cef-acaf-2abcd6d9f019"/>
+				<imageExpression><![CDATA[$P{cabecera_path_imagen}]]></imageExpression>
+			</image>
 		</band>
 	</title>
 	<pageHeader>
@@ -178,7 +185,7 @@
 	<detail>
 		<band height="12" splitType="Stretch">
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="38" height="11" uuid="7865a0ea-5658-461c-b756-06633eccb4af"/>
+				<reportElement x="0" y="0" width="38" height="11" forecolor="#0033FF" uuid="7865a0ea-5658-461c-b756-06633eccb4af"/>
 				<textElement>
 					<font size="8"/>
 				</textElement>

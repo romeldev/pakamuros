@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Hospitalizacion\Reportes;
+use App\Classes\JasperHelper;
 use App\Classes\MPDFClass;
 use App\Http\Controllers\Controller;
 
@@ -12,55 +13,32 @@ use PHPJasper\PHPJasper;
 
 class CuentasSinCodigoPrestacionController extends Controller
 {
-    public function compilar(Request $request)
+    private function getCabeceraParams() : array
     {
-        $nombre = $request->name??"hospitalizacion_cuentasincodigoprestacion";
-        $input = resource_path() . "/jasper/templates/{$nombre}.jrxml";
-        $jasper = new PHPJasper();
-        $jasper->compile($input)->execute();
-        return response()->json([
-            'status' => '200',
-            'msj' => 'Reporte fue compilado satisfactoriamente'
-        ]);
+        $cabecera = HelperController::getDatosEncabezadoPdf();
+        return [
+            "cabecera_nombre" => $cabecera->nombre_establecimiento,
+            "cabecera_ruc" => $cabecera->ruc,
+            "cabecera_direccion" => $cabecera->direccion,
+            "cabecera_generado_por" => $cabecera->usuario,
+            "cabecera_path_imagen" => resource_path() . "/jasper/templates/logo.jpg"
+        ];
     }
 
-    public function pdf(Request $request)
+    public function pdf()
     {
-        $nombre = $request->name??"hospitalizacion_cuentasincodigoprestacion";
-        $jasper = new PHPJasper();
+        $jasperObject = new JasperHelper();
 
         try
         {
-            $cabecera = HelperController::getDatosEncabezadoPdf();
-            $dbConnection = (config('database.connections'))["sqlsrv_sigh"];
-            $jdbc_url = "jdbc:sqlserver://{$dbConnection["host"]}:{$dbConnection["port"]};databaseName={$dbConnection["database"]}";
-            $jdbc_dir = resource_path() . '/jasper/jdbc';
-            $uniqueName = uniqid('r_');
-            $input = resource_path() . "/jasper/templates/{$nombre}.jasper";
-            $output = base_path() . "/vendor/geekcom/phpjasper/examples/$uniqueName";
-            $options = [
-                'format' => ['pdf'],
-                'locale' => 'es',
-                'params' => [
-                    "cabecera_nombre" => $cabecera->nombre_establecimiento,
-                    "cabecera_ruc" => $cabecera->ruc,
-                    "cabecera_direccion" => $cabecera->direccion,
-                    "cabecera_generado_por" => $cabecera->usuario,
-                ],
-                'db_connection' => HelperController::getDBConnectionForJasper()
-            ];
-
-            $jasper->process($input, $output, $options)->execute();
-
-            $pathToFile = base_path() .
-                "/vendor/geekcom/phpjasper/examples/$uniqueName.pdf";
-            return response()->file($pathToFile)->deleteFileAfterSend(true);
+            $nombrePlantilla = "hospitalizacion_cuentasincodigoprestacion";
+            $parametros  = $this->getCabeceraParams();
+            $archivoGenerado = $jasperObject->generatePdfWithDB($nombrePlantilla, $parametros);
+            return response()->file($archivoGenerado)->deleteFileAfterSend(true);
         }
         catch (\Exception $e)
         {
-            throw new \Exception("Un error ha ocurrido: ".$jasper->output());
+            throw new \Exception("Ha ocurrido un error: ".$jasperObject->output());
         }
     }
-
-
 }
