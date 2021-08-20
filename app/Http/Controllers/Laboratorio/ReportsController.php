@@ -7,9 +7,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Auditoria;
 use App\Models\Examen;
 use App\Models\OrdenLaboratorio;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ReportsController extends Controller
 {
@@ -51,7 +53,7 @@ class ReportsController extends Controller
                 $atenciones = $atenciones->where('NroDocumento', '=', $paramBusqueda);
                 break;
         }
-       // dd($atenciones->);
+        // dd($atenciones->);
         $atenciones = $atenciones->paginate($pageSize);
 
         return ['status' => 200, 'message' => 'OK', 'resultado' => $atenciones ?? []];
@@ -256,5 +258,19 @@ class ReportsController extends Controller
         }
 
         $pdf->stream();
+    }
+    public function ConsolidadoExamenesPaciente(Request $request)
+    {
+        $IdPaciente        = $request->IdPaciente ?? '0';
+        $apellidos_nombres = $request->apellidos_nombres;
+        $id_atencion       = $request->id_atencion ?? '0';
+        $dt = new Carbon($request->fecha . "-01");
+        $dt = $dt->format('Y-m-d');
+        $raw = DB::select("EXEC ConsolidadoMensualExamenesPorPaciente ?, ?, ?, ?", ["'$IdPaciente'","'$apellidos_nombres'","'$id_atencion'","'$dt'"]);
+        $data = collect($raw);
+        dd($data);
+        return $data;
+        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Consolidado_Paciente', '', json_encode($request->all()));
+        //return Excel::download(new ProduccionLaboratorioExport($data, $nombreArea, $dt), "CONSOLIDADO-MENSUAL-$year-$month.xlsx");
     }
 }

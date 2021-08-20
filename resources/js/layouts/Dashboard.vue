@@ -238,6 +238,13 @@ export default {
               clave: "ID_LabProduccion",
               color: "",
             },
+            {
+              icon: "mdi-file-pdf",
+              title: "Consolidado por Paciente",
+              to: { name: "laboratorio.reportes.consolidado.mensual.paciente" },
+              clave: "ID_LabProduccion",
+              color: "",
+            },
           ],
         },
 
