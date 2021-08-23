@@ -9,9 +9,9 @@ use Illuminate\Contracts\View\View;
 class ConsolidadoMensualPacienteExport implements FromView
 {
     use Exportable;
-    public function records($records)
+    public function data($data)
     {
-        $this->records = $records;
+        $this->data = $data;
         return $this;
     }
     /**
@@ -20,7 +20,7 @@ class ConsolidadoMensualPacienteExport implements FromView
     public function view(): View
     {
         return view('excel.Laboratorio.ConsolidadoMensualPaciente', [
-            'movimientos' => $this->records,
+            'data' => $this->data,
         ]);
     }
 }

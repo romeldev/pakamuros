@@ -59,6 +59,32 @@ class ReportsController extends Controller
 
         return ['status' => 200, 'message' => 'OK', 'resultado' => $atenciones ?? []];
     }
+    public function filtrarMesesPorOrdenesPaciente(Request $request)
+    {
+        $id_atencion       = $request->IdAtencion;
+        $apellidos_nombres = $request->ApellidosNombres;
+        setlocale(LC_ALL, "es_ES");
+        Carbon::setLocale('es');
+
+        $ordenes  = DB::table("OrdenesLaboratorio")->selectRaw("MONTH(FechaCreacion) AS [month], YEAR(FechaCreacion) as [year]");
+        if ($id_atencion != null) {
+            $ordenes = $ordenes->where('id_atencion', '=', $id_atencion);
+        }
+        if ($apellidos_nombres != null) {
+            $ordenes = $ordenes->where('ApellidosNombres', 'like', "%$apellidos_nombres%");
+        }
+        $months = $ordenes->groupByRaw("MONTH(FechaCreacion), YEAR(FechaCreacion)")
+        ->orderByRaw("YEAR(FechaCreacion) DESC ,MONTH(FechaCreacion) DESC")
+            ->get()->transform(function ($row) {
+                $dt = new Carbon("$row->year-$row->month-01");
+                $str_month = strtoupper($dt->monthName);
+                return (object)[
+                    'value' => "$row->year-$row->month",
+                    'text'  => "$str_month-$row->year"
+                ];
+            });
+        return compact('months');
+    }
     public function ResultadosPorAreaServicio(Request $request)
     {
         ini_set("pcre.backtrack_limit", "9999999");
@@ -265,11 +291,21 @@ class ReportsController extends Controller
         $IdPaciente        = $request->IdPaciente ?? '0';
         $apellidos_nombres = $request->apellidos_nombres;
         $id_atencion       = $request->id_atencion ?? '0';
+        setlocale(LC_ALL, "es_ES");
+        Carbon::setLocale('es');
         $dt = new Carbon($request->fecha . "-01");
+        $str_month = $dt->monthName;
         $dt = $dt->format('d-m-Y');
-        $raw = DB::select("SET NOCOUNT ON;EXEC ConsolidadoMensualExamenesPorPaciente ?, ?, ?, ?", ["$IdPaciente","$apellidos_nombres","$id_atencion","$dt"]);
-        $data = collect($raw);
+        $data = collect([]);
+
+        $raw = DB::select("SET NOCOUNT ON;EXEC ConsolidadoMensualExamenesPorPaciente ?, ?, ?, ?", ["$IdPaciente", "$apellidos_nombres", "$id_atencion", "$dt"]);
+        $records = collect($raw);
+        $data->put('records', $records);
+        $data->put('nombre', $apellidos_nombres);
+        $data->put('str_month', strtoupper($str_month));
+        $data->put('id_atencion', $id_atencion);
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Consolidado_Paciente', '', json_encode($request->all()));
-        return Excel::download(new ConsolidadoMensualPacienteExport($data, $nombreArea, $dt), "CONSOLIDADO-MENSUAL-$year-$month.xlsx");
+        return (new ConsolidadoMensualPacienteExport())->data($data)
+            ->download("CONSOLIDADO MENSUAL DEL PACIENTE $apellidos_nombres" . '.xlsx');
     }
 }

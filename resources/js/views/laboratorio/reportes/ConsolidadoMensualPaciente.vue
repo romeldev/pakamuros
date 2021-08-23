@@ -79,22 +79,21 @@
                 ></v-text-field>
               </v-col>
             </v-row>
-          </fieldset>
-          <v-divider></v-divider>
-          <fieldset class="mb-1">
-            <legend style="font-size: 11px !important">FILTRAR POR MES</legend>
-            <v-row justify="center">
-              <v-date-picker
+            <v-row>
+              <v-col cols="12" class="py-5">
+              <v-select
                 v-model="parametros.fecha"
-                full-width
-                color="green lighten-1"
-                type="month"
-                class="mt-4"
-                min="2021-04"
-                :max="new Date().toISOString().substr(0, 7)"
-              ></v-date-picker>
+                :items="enabledMonths"
+                hide-details
+                dense
+                label="SELECCIONE MES DE REPORTE"
+                no-data-text="SELECIONE PRIMERO UN PACIENTE"
+              >
+              </v-select>
+              </v-col>
             </v-row>
           </fieldset>
+          <v-divider></v-divider>
           <v-row justify="center">
             <v-col
               cols="6"
@@ -166,10 +165,11 @@ export default {
       modalPaciente: false,
     },
     atencion: {
-      id_atencion: "",
+      IdAtencion: "",
       ApellidosNombres: "",
       Servicio: "",
     },
+    enabledMonths: [],
     errors: [],
   }),
   watch: {
@@ -177,10 +177,22 @@ export default {
       this.parametros.id_atencion = val.IdAtencion;
       this.parametros.IdPaciente = val.IdPaciente;
       this.parametros.apellidos_nombres = val.ApellidosNombres;
+      this.mesesPorOrdenesPaciente();
     },
   },
   mounted() {},
   methods: {
+    mesesPorOrdenesPaciente() {
+      this.loading = true;
+      axios
+        .post("/api/laboratorio/reporte/meses-ordenes-paciente", this.atencion)
+        .then(({ data }) => {
+          this.enabledMonths = data.months;
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
     buscarAtencion() {
       this.loading = true;
       this.items = [];
@@ -224,7 +236,9 @@ export default {
         }
       }
       window.open(
-        `/laboratorio/reports/consolidado-mensual-by-paciente?${QueryString.stringify(this.parametros)}`,
+        `/laboratorio/reports/consolidado-mensual-by-paciente?${QueryString.stringify(
+          this.parametros
+        )}`,
         "_blank"
       );
     },
