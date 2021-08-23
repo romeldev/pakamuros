@@ -228,10 +228,10 @@ export default {
         this.parametros.id_atencion = null;
       }
       if (p.id_atencion === null || p.id_atencion.length === 0) {
-        if (p.apellidos_nombres === null || p.apellidos_nombres.length === 0 || p.fecha == null) {
+        if (p.apellidos_nombres === null || p.apellidos_nombres.length === 0) {
           Toast.fire({
             icon: "error",
-            title: "Debe ingresar parametros de busqueda",
+            title: "Debe seleccionar un paciente",
           });
           return;
         }
