@@ -51,12 +51,10 @@ class CreateProcedureConsolidadoMensualExamenesPaciente extends Migration
 								as day' +cast(DAY(startdate) as varchar(2)) +','
        FROM Calendar
 
-	   print @cols
-
        set @cols = substring(@cols,0,len(@cols))
 
 
-       SET @query = 'SELECT Estado, Descripcion,
+       SET @query = 'SELECT Descripcion,
 	                 (SELECT COUNT(e.Descripcion)
 					 FROM Examenes e
 					 INNER JOIN OrdenesLaboratorio ol ON e.IdOrdenLaboratorio = ol.IdOrdenLaboratorio
