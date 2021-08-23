@@ -236,6 +236,13 @@ export default {
           return;
         }
       }
+      if (p.fecha == null) {
+          Toast.fire({
+            icon: "error",
+            title: "Debe selecionar el mes a consolidar",
+          });
+          return;
+        }
       window.open(
         `/laboratorio/reports/consolidado-mensual-by-paciente?${QueryString.stringify(
           this.parametros
