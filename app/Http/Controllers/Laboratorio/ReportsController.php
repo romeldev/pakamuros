@@ -265,10 +265,9 @@ class ReportsController extends Controller
         $apellidos_nombres = $request->apellidos_nombres;
         $id_atencion       = $request->id_atencion ?? '0';
         $dt = new Carbon($request->fecha . "-01");
-        $dt = $dt->format('Y-m-d');
-        $raw = DB::select("EXEC ConsolidadoMensualExamenesPorPaciente ?, ?, ?, ?", ["'$IdPaciente'","'$apellidos_nombres'","'$id_atencion'","'$dt'"]);
+        $dt = $dt->format('d-m-Y');
+        $raw = DB::select("SET NOCOUNT ON;EXEC ConsolidadoMensualExamenesPorPaciente ?, ?, ?, ?", ["$IdPaciente","$apellidos_nombres","$id_atencion","$dt"]);
         $data = collect($raw);
-        dd($data);
         return $data;
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Consolidado_Paciente', '', json_encode($request->all()));
         //return Excel::download(new ProduccionLaboratorioExport($data, $nombreArea, $dt), "CONSOLIDADO-MENSUAL-$year-$month.xlsx");
