@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Laboratorio;
 
 use App\Classes\MPDFClass;
+use App\Exports\Laboratorio\ConsolidadoMensualPacienteExport;
 use App\Http\Controllers\Controller;
 use App\Models\Auditoria;
 use App\Models\Examen;
@@ -268,8 +269,7 @@ class ReportsController extends Controller
         $dt = $dt->format('d-m-Y');
         $raw = DB::select("SET NOCOUNT ON;EXEC ConsolidadoMensualExamenesPorPaciente ?, ?, ?, ?", ["$IdPaciente","$apellidos_nombres","$id_atencion","$dt"]);
         $data = collect($raw);
-        return $data;
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Consolidado_Paciente', '', json_encode($request->all()));
-        //return Excel::download(new ProduccionLaboratorioExport($data, $nombreArea, $dt), "CONSOLIDADO-MENSUAL-$year-$month.xlsx");
+        return Excel::download(new ConsolidadoMensualPacienteExport($data, $nombreArea, $dt), "CONSOLIDADO-MENSUAL-$year-$month.xlsx");
     }
 }
