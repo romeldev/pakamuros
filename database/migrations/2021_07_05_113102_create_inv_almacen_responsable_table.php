@@ -47,5 +47,6 @@ class CreateInvAlmacenResponsableTable extends Migration
         DB::connection('sqlsrv_sigh')->table('ListBarItems')
             ->where('Clave', '=', 'INVGENALMRES')->delete();
         Schema::dropIfExists('inv_almacen_responsable');
+        Schema::dropIfExists('inv_almacen_responsable');
     }
 }

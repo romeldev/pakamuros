@@ -85,6 +85,26 @@ class IntegracionFacturacionController extends Controller
                         $cliente["numero_documento"] = $objPaciente->NroDocumento;
                     }
                     break;
+                case null:
+                {
+                    if ($objComprobante->Total > 700)
+                    {
+                        $cliente["codigo_tipo_documento_identidad"] = "1";
+                        $cliente["numero_documento"] = $objComprobante->DNI;
+                        $cliente["apellidos_y_nombres_o_razon_social"] = $objComprobante->RazonSocial;
+                        $cliente["codigo_pais"] = "PE";
+                        $cliente["ugibeo"] = "60801";
+                        $cliente["direccion"] = "-";
+                        $cliente["correo_electronico"] = null;
+                        $cliente["telefono"] = null;
+                    }
+                    else
+                    {
+                        goto LINEDEFAULT;
+                    }
+                }
+                break;
+                LINEDEFAULT:
                 default:
                 {
                     $cliente["codigo_tipo_documento_identidad"] = "0";

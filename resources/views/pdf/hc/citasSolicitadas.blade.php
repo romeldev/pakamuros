@@ -17,6 +17,8 @@
                     <th class="border-box" width="7%">H.Inicio</th>
                     <th class="border-box" width="7%">N° H.C.</th>
                     <th class="border-box">Apell. y Nomb.</th>
+                    <th style="font-weight: bold;">DNI/CE.</th>
+                    <th style="font-weight: bold;">EDAD</th>
                     <th class="border-box" width="9%">Teléfono</th>
                     <th class="border-box">Servicio</th>
                     <th class="border-box">Médico</th>
@@ -31,6 +33,8 @@
                         <td class="border-box" style="font-size: 10px;">{{ $hc->HoraInicio }}</td>
                         <td class="border-box" style="font-size: 10px;">{{ $hc->NroHistoriaClinica }}</td>
                         <td class="border-box" style="font-size: 10px;">{{ $hc->ApellidoPaterno ." ". $hc->ApellidoMaterno." ". $hc->PrimerNombre." ". $hc->SegundoNombre}}</td>
+                        <td class="border-box" style="font-size: 10px;">{{ $hc->NroDocumento }}</td>
+                        <td class="border-box" style="font-size: 10px;">{{ $hc->Edad }}</td>
                         <td class="border-box" style="font-size: 10px;">{{ $hc->Telefono}}</td>
                         <td class="border-box" style="font-size: 10px;">{{ $hc->Servicio}}</td>
                         <td class="border-box" style="font-size: 10px;">{{ $hc->Doctor}}</td>

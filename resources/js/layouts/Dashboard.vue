@@ -9,11 +9,11 @@
     <v-app-bar :clipped-left="clipped" fixed app>
       <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
       <!--<v-btn icon @click.stop="miniVariant = !miniVariant">
-                            <v-icon>mdi-{{ `chevron-${miniVariant ? "right" : "left"}` }}</v-icon>
-                        </v-btn>
-                        <v-btn icon @click.stop="clipped = !clipped">
-                            <v-icon>mdi-application</v-icon>
-                        </v-btn>-->
+                                  <v-icon>mdi-{{ `chevron-${miniVariant ? "right" : "left"}` }}</v-icon>
+                              </v-btn>
+                              <v-btn icon @click.stop="clipped = !clipped">
+                                  <v-icon>mdi-application</v-icon>
+                              </v-btn>-->
       <!--      <v-btn icon @click.stop="fixed = !fixed" disabled>-->
       <!--        <v-icon>mdi-minus</v-icon>-->
       <!--      </v-btn>-->
@@ -21,21 +21,23 @@
         <v-menu bottom offset-y>
           <template v-slot:activator="{ on, attrs }">
             <v-btn class="ma-2" v-bind="attrs" v-on="on" text>
-              <v-icon left dark>{{
-                idUser == 4076 ? 'mdi-heart-circle-outline' : 'mdi-account-circle-outline'
-              }}</v-icon
-              >{{ title }}
-              <v-icon right dark>
-                mdi-arrow-down-drop-circle-outline
-              </v-icon></v-btn
-            >
+              <v-icon left dark
+                >{{
+                  idUser == 4076
+                    ? "mdi-heart-circle-outline"
+                    : "mdi-account-circle-outline"
+                }}
+              </v-icon>
+              {{ title }}
+              <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
+            </v-btn>
           </template>
           <v-list>
             <v-list-item @click="showPassForm = true">
               <v-list-item-action>
                 <v-icon light>mdi-shield-lock-outline</v-icon>
               </v-list-item-action>
-              <v-list-item-title>Cambiar contraseña</v-list-item-title>
+              <v-list-item-title>Cambiar clave web</v-list-item-title>
             </v-list-item>
             <v-list-item @click="logout">
               <v-list-item-action>
@@ -56,10 +58,8 @@
             >
               <v-icon left dark>mdi-file-pdf</v-icon>
               REPORTES
-              <v-icon right dark>
-                mdi-arrow-down-drop-circle-outline
-              </v-icon></v-btn
-            >
+              <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
+            </v-btn>
           </template>
           <v-list>
             <v-menu
@@ -71,14 +71,13 @@
             >
               <template v-slot:activator="{ on, attrs }">
                 <v-list-item v-bind="attrs" v-on="on">
-                  <v-list-item-action>
-                    <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>
-                  </v-list-item-action>
+<!--                  <v-list-item-action>-->
+<!--                    <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>-->
+<!--                  </v-list-item-action>-->
                   <v-list-item-title>
-                    <div class="text-wrap" style="width: 6rem">
+                      <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>
                       {{ grupo.title }}
-                    </div></v-list-item-title
-                  >
+                  </v-list-item-title>
                 </v-list-item>
               </template>
               <v-list dense>
@@ -140,8 +139,8 @@
         <v-icon>mdi-refresh</v-icon>
       </v-btn>
       <!--      <v-btn icon @click.stop="rightDrawer = !rightDrawer">
-        <v-icon>mdi-menu</v-icon>
-      </v-btn>-->
+              <v-icon>mdi-menu</v-icon>
+            </v-btn>-->
     </v-app-bar>
     <v-main>
       <div class="mx-2">
@@ -151,14 +150,14 @@
       </div>
     </v-main>
     <!--    <navegation-drawer-right
-      :right.sync="right"
-      :rightDrawer.sync="rightDrawer"
-      :showDialog.sync="showPassForm"
-      :noAction.sync="noAction"
-    ></navegation-drawer-right>-->
+          :right.sync="right"
+          :rightDrawer.sync="rightDrawer"
+          :showDialog.sync="showPassForm"
+          :noAction.sync="noAction"
+        ></navegation-drawer-right>-->
     <!-- <v-footer :absolute="!fixed" app>
-                         <span>&copy; {{ new Date().getFullYear() }}</span>
-                        </v-footer> -->
+                             <span>&copy; {{ new Date().getFullYear() }}</span>
+                            </v-footer> -->
     <password-form
       :showDialog.sync="showPassForm"
       :return.sync="returnPassForm"
@@ -200,8 +199,8 @@ export default {
         {
           icon: "mdi-file-pdf",
           clave: "ARCHIVO CLINICO",
-          title: "Arch.Clin.",
-          color: "red darken-4",
+          title: "Archivo clínico",
+          color: "",
           items: [
             {
               icon: "mdi-file-pdf",
@@ -232,6 +231,20 @@ export default {
               clave: "ID_LabProduccion",
               color: "",
             },
+            {
+              icon: "mdi-file-pdf",
+              title: "Examenes por Paciente",
+              to: { name: "laboratorio.reportes.examen.paciente" },
+              clave: "ID_LabProduccion",
+              color: "",
+            },
+            {
+              icon: "mdi-file-pdf",
+              title: "Consolidado por Paciente",
+              to: { name: "laboratorio.reportes.consolidado.mensual.paciente" },
+              clave: "ID_LabProduccion",
+              color: "",
+            },
           ],
         },
 
@@ -255,16 +268,60 @@ export default {
               clave: "ID_FormatoICI",
               color: "",
             },
+            {
+              icon: "mdi-file-pdf",
+              title: "Saldos por almacén",
+              to: { name: "farmacia.reporte.saldo_almacen" },
+              clave: "id_saldos",
+              color: "",
+            },
+            {
+              icon: "mdi-file-pdf",
+              title: "Consumo por pac/diag",
+              to: { name: "farmacia.reporte.consumo_diagnostico" },
+              clave: "ID_ConsumoporNCuenta",
+              color: "",
+            },
+            {
+              icon: "mdi-file-pdf",
+              title: "Consumo por cuenta",
+              to: { name: "farmacia.reporte.consumo_cuenta" },
+              clave: "ID_ConsumoporNCuenta",
+              color: "",
+            },
           ],
         },
+
+          {
+              icon: "mdi-file-pdf",
+              clave: "HOSPITALIZACION",
+              title: "Hospitalización",
+              color: "",
+              items: [
+                  {
+                      icon: "mdi-file-pdf",
+                      title: "Relación de camas",
+                      to: { name: "hospitalizacion.reporte.relacion_camas" },
+                      clave: "ID_HCamasH",
+                      color: "",
+                  },
+                  {
+                      icon: "mdi-file-pdf",
+                      title: "Cuentas sin Cod. Prestación",
+                      to: { name: "hospitalizacion.reporte.cuentas_sin_codigo_prestacion" },
+                      clave: "ID_IngresosHospitalarios",
+                      color: "",
+                  },
+              ],
+          },
       ],
     };
   },
   mounted() {
     /*this.$store.commit("SET_ADD_NOTIFICATION", {
-          cant: 8,
-          message: "Tienes ordenes pendientes",
-        });*/
+              cant: 8,
+              message: "Tienes ordenes pendientes",
+            });*/
     const userEx = this.$store.getters.GET_USER;
     this.title = `${userEx.Nombres} ${userEx.ApellidoPaterno} ${userEx.ApellidoMaterno}`;
     this.idUser = userEx.IdEmpleado;

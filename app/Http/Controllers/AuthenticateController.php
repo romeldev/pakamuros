@@ -79,7 +79,8 @@ class AuthenticateController extends Controller
 
         Auth::logoutOtherDevices($request->password, 'password');
 
-        return redirect()->intended(route('spa.index'));
+        //return redirect()->intended(route('spa.index'));
+        return redirect(route('spa.index'));
     }
     /**
      * The user has logged out of the application.

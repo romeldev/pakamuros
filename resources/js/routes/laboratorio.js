@@ -27,16 +27,6 @@ export const labRoutes = {
             props: true
         },
         {
-            path: "/spa/laboratorio/reportes/grupo-pruebas",
-            name: "laboratorio.reportes.resultados.servicio",
-            component: require('../views/laboratorio/reportes/ResultadosServicio.vue').default
-        },
-        {
-            path: "/spa/laboratorio/reportes/produccion",
-            name: "laboratorio.reportes.produccion.area",
-            component: require('../views/laboratorio/reportes/ProduccionArea.vue').default
-        },
-        {
             path: "/spa/laboratorio/patologia/orden",
             name: "anatomiaPatologica.orden.index",
             component: require('../views/laboratorio/anatomiaPatologica/orden/Index.vue').default
@@ -55,6 +45,26 @@ export const labRoutes = {
             path: "/spa/items-plantilla",
             name: "items-plantilla",
             component: require('../views/laboratorio/itemsPlantilla/Index.vue').default,
+        },
+        {
+            path: "/spa/laboratorio/reportes/grupo-pruebas",
+            name: "laboratorio.reportes.resultados.servicio",
+            component: require('../views/laboratorio/reportes/ResultadosServicio.vue').default
+        },
+        {
+            path: "/spa/laboratorio/reportes/produccion",
+            name: "laboratorio.reportes.produccion.area",
+            component: require('../views/laboratorio/reportes/ProduccionArea.vue').default
+        },
+        {
+            path: "/spa/laboratorio/reportes/paciente",
+            name: "laboratorio.reportes.examen.paciente",
+            component: require('../views/laboratorio/reportes/ExamenesPorPaciente.vue').default
+        },
+        {
+            path: "/spa/laboratorio/reportes/consolidado-mensual-paciente",
+            name: "laboratorio.reportes.consolidado.mensual.paciente",
+            component: require('../views/laboratorio/reportes/ConsolidadoMensualPaciente.vue').default
         },
     ]
 };

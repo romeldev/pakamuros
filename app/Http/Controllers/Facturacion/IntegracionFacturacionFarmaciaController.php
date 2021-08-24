@@ -55,7 +55,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
                 case 1:
                     {
                         $cliente["codigo_tipo_documento_identidad"] = "1";
-                        $cliente["numero_documento"] = $objPaciente->NroDocumento;
+                        $cliente["numero_documento"] = $objPaciente->NroDocumento ?? $objComprobante->DNI;
                     }
                     break;
                 case 2:
@@ -70,6 +70,26 @@ class IntegracionFacturacionFarmaciaController extends Controller
                         $cliente["numero_documento"] = $objPaciente->NroDocumento;
                     }
                     break;
+                case null:
+                    {
+                        if ($objComprobante->Total > 700)
+                        {
+                            $cliente["codigo_tipo_documento_identidad"] = "1";
+                            $cliente["numero_documento"] = $objComprobante->DNI;
+                            $cliente["apellidos_y_nombres_o_razon_social"] = $objComprobante->RazonSocial;
+                            $cliente["codigo_pais"] = "PE";
+                            $cliente["ugibeo"] = "60801";
+                            $cliente["direccion"] = "-";
+                            $cliente["correo_electronico"] = null;
+                            $cliente["telefono"] = null;
+                        }
+                        else
+                        {
+                            goto LINEDEFAULT;
+                        }
+                    }
+                    break;
+                LINEDEFAULT:
                 default:
                 {
                     $cliente["codigo_tipo_documento_identidad"] = "0";
@@ -248,6 +268,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
         // Crear serie nota de credito
         $serieNota = $letraComprobante . 'C' . $nroComprobante;
 
+
         // DATOS GENERALES ---------------------------------------------------------------------------------------------
         $comprobanteAPI = array();
         $comprobanteAPI["serie_documento"] = $serieNota;
@@ -281,8 +302,11 @@ class IntegracionFacturacionFarmaciaController extends Controller
             $cliente["direccion"] = $objProveedor->direccion;
             $cliente["correo_electronico"] = $objProveedor->email;
             $cliente["telefono"] = null;
+
         } else if (!empty($objComprobante->IdPaciente)) {
             $objPaciente = Paciente::find($objComprobante->IdPaciente);
+
+
             switch ($objPaciente->IdDocIdentidad) {
                 case 1:
                     {
@@ -324,6 +348,8 @@ class IntegracionFacturacionFarmaciaController extends Controller
                 $cliente["telefono"] = $objPaciente->Telefono;
             }
         } else {
+
+
             if (strlen($objComprobante->DNI ?? '') == 8) {
                 $cliente["codigo_tipo_documento_identidad"] = "1";
                 $cliente["numero_documento"] = $objComprobante->DNI;
@@ -371,7 +397,6 @@ class IntegracionFacturacionFarmaciaController extends Controller
         $totalesRest["total_valor"] = $objComprobante->Total;
         $totalesRest["total_venta"] = $objComprobante->Total;
         $comprobanteAPI["totales"] = $totalesRest;
-
 
         // ITEMS DE CADA PRODUCTO --------------------------------------------------------------------------------------
         $objDetalles = CajaComprobantePago::detalleComprobanteFarmacia($objComprobante->NroSerie, $objComprobante->NroDocumento);

@@ -4,7 +4,6 @@
 </head>
 
 
-
 <body>
 <table class="full-width">
     <tr>
@@ -78,6 +77,13 @@
     <div class="sub-title" style="text-align: left">{{ $keyO }}</div>
     <div>
         @foreach ($origen as $keyT => $tipo)
+
+            @php
+                // Subtotal grupal
+                $subTotalGrupal = 0;
+                $exoneracionGrupal = 0;
+                $totalGrupal = 0;
+            @endphp
             <div class="sub-title" style="text-align: left">----------→ {{ strtoupper($keyT) }}</div>
             <div>
                 @if ($keyT !== 'N.CREDITO')
@@ -96,6 +102,10 @@
                         <tbody>
                         @foreach ($tipo as $comprobante)
                             @php
+                                $subTotalGrupal         += $comprobante->SubTotal;
+                                $exoneracionGrupal      += $comprobante->Exoneraciones;
+                                $totalGrupal            += $comprobante->Total;
+
                                 $subtotal += $comprobante->SubTotal;
                                 $exoneraciones += $comprobante->Exoneraciones;
                                 $total += $comprobante->Total;
@@ -116,6 +126,13 @@
                                 </th>
                             </tr>
                         @endforeach
+                        <tr class="bg bg-grey">
+                            <th colspan="3" class="desc-9 text-right font-none">RESUMEN → &nbsp; &nbsp;</th>
+                            <th class="desc-9 text-left font-none">{{ number_format($subTotalGrupal, 2) }}</th>
+                            <th class="desc-9 text-left font-none">{{ number_format($exoneracionGrupal, 2) }}</th>
+                            <th class="desc-9 text-left font-none">{{ number_format($totalGrupal, 2) }}</th>
+                            <th class="desc-9 text-left font-none"></th>
+                        </tr>
                         </tbody>
                     </table>
                 @else
@@ -163,6 +180,10 @@
     <h4 style="margin: 0px;"><strong>REPORTE DETALLADO POR PRODUCTOS</strong></h4>
     <hr style="margin: 0px;">
     @foreach ($productosColeccion as $clave => $contenido)
+        @php
+            // Subtotal grupal
+            $subTotalGrupal = 0;
+        @endphp
         <div class="sub-title" style="text-align: left">{{ $clave }}</div>
         <table class="full-width mt-10 mb-10">
             <thead class="">
@@ -176,6 +197,7 @@
             </thead>
             <tbody>
             @foreach ($contenido as $contenidoFila)
+                @php($subTotalGrupal += $contenidoFila->Cantidad * $contenidoFila->PrecioUnitario)
                 <tr>
                     <th class="desc-9 text-left font-none">{{ $contenidoFila->Codigo }}</th>
                     <th class="desc-9 text-left font-none">{{ $contenidoFila->NombreProducto }}</th>
@@ -184,6 +206,10 @@
                     <th class="desc-9 text-left font-none">{{ number_format($contenidoFila->Cantidad * $contenidoFila->PrecioUnitario, 2) }}</th>
                 </tr>
             @endforeach
+            <tr class="bg bg-grey">
+                <th colspan="4" class="desc-9 text-right font-none">RESUMEN → &nbsp; &nbsp;</th>
+                <th class="desc-9 text-left font-none">{{ number_format($subTotalGrupal, 2) }}</th>
+            </tr>
             </tbody>
         </table>
     @endforeach

@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers\Report;
 
+use App\Exports\CitasSolicitadasCallCenterExport;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Barryvdh\DomPDF\Facade as PDF;
 use App\Classes\MPDFClass;
+use App\Exports\CitasSolicitadasExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ArchivoClinicoController extends Controller
 {
@@ -28,16 +31,20 @@ class ArchivoClinicoController extends Controller
             ->join("Servicios as s", "s.IdServicio", "=", "c.IdServicio")
             ->leftJoin("Medicos as m", "m.IdMedico", "=", "c.IdMedico")
             ->leftJoin("Empleados as e", "e.IdEmpleado", "=", "m.IdEmpleado")
-            ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion","=","at_da.idAtencion")
-            ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen","=","estb.IdEstablecimiento")
+            ->leftJoin("TiposEdad as te", "at.IdTipoEdad", "=", "te.IdTipoEdad")
+            ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion", "=", "at_da.idAtencion")
+            ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen", "=", "estb.IdEstablecimiento")
             ->select(
                 "c.Fecha",
                 "c.HoraInicio",
+                "s.IdServicio",
                 "p.NroHistoriaClinica",
                 "p.ApellidoPaterno",
                 "p.ApellidoMaterno",
                 "p.PrimerNombre",
                 "p.SegundoNombre",
+                "p.NroDocumento",
+                DB::raw("CAST(at.Edad as varchar(3)) +' '+te.Descripcion  AS Edad"),
                 "p.Telefono",
                 "ff.Descripcion AS FuenteFinanciamiento",
                 "s.Nombre as Servicio",
@@ -48,21 +55,30 @@ class ArchivoClinicoController extends Controller
             ->whereRaw($condition)
             ->get();
 
-        //ini_set("pcre.backtrack_limit", "1000000");
-        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
-        $pdf = new MPDFClass(
-            [
-                'margin_top'   => 25,
-                'margin_bottom' => 20,
-                'margin_header'        => 5,
-                'margin_footer'        => 5,
-            ]
-        );
-        $pdf->loadHeaderView('pdf.hc.header');
-        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        $pdf->loadViewHeavy('pdf.hc.citasSolicitadas', compact('historias'));
-        //$pdf = PDF::loadView('pdf.hc.citasSolicitadas', compact('historias'));
 
-        return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+
+        if ($request->formato === 'pdf') {
+            $pdf = new MPDFClass(
+                [
+                    'margin_top'   => 25,
+                    'margin_bottom' => 20,
+                    'margin_header'        => 5,
+                    'margin_footer'        => 5,
+                    "orientation" => "landscape"
+                ]
+            );
+            $pdf->loadHeaderView('pdf.hc.header');
+            $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+            $pdf->loadViewHeavy('pdf.hc.citasSolicitadas', compact('historias'));
+            return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
+        } else if($request->formato === 'excel') {
+            return Excel::download(new CitasSolicitadasExport(collect($historias)), "CITAS-SOLICITADAS.xlsx");
+        } else
+        {
+            $idServicios = [60,123,194,257,265,274,1293,1294,1296,1297,1298,1312,1354,1355,1311,1316,1317,1328,240,1295,1299,1300,1301,1313,196,1291,168,178,187,248,264,78,195,1356,199,132];
+            $historias = $historias->whereNotIn('IdServicio',  $idServicios);
+            return Excel::download(new CitasSolicitadasCallCenterExport(collect($historias)), "CITAS-SOLICITADAS-CALLCENTER.xlsx");
+        }
     }
 }

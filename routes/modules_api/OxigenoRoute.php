@@ -1,9 +1,11 @@
 <?php
+/*
 Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('marca/select', 'MarcaController@select');
     Route::post('tipo_contenedor/select', 'TipoContenedorController@select');
     Route::post('tipo_propietario/select', 'TipoPropietarioController@select');
     Route::post('contenedor/search', 'ContenedorController@search');
+    Route::post('contenedor/select-from-hospital', 'ContenedorController@selectFromHospitalJaen');
     Route::post('contenedor/show', 'ContenedorController@show');
     Route::post('contenedor/store', 'ContenedorController@store');
     Route::post('contenedor/update', 'ContenedorController@update');
@@ -41,7 +43,9 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('contenedor/ajuste', 'ContenedorController@ajuste');
 
     //Atenciones
-    Route::post('buscar/atenciones-covid', 'AtencionController@buscarAtencionesCovid');
+    Route::post('buscar/atenciones', 'AtencionController@buscarAtencionesOxigeno');
+    //Comprobantes de pago
+    Route::post('buscar/comprobante', 'ComprobanteController@buscarComprobante');
 
     //Prescripciones
     Route::post('prescripcion/store', 'PrescripcionController@Registrar');
@@ -56,4 +60,12 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('prescriptores-select', 'PrescripcionController@prescriptoresSelect');
     //Personal
     Route::post('personal-select', 'PrescripcionController@listarAllSelect');
+
+    //movimiento contenedores
+    Route::post('movimiento-contenedor', 'MovimientoContenedorController@index');
+    Route::post('movimiento-contenedor/movimiento-form-filters', 'MovimientoContenedorController@movimientoFormFilters');
+    Route::post('movimiento-contenedor/contenedor/servicio-actual', 'MovimientoContenedorController@servicioAlctualContenedor');
+    Route::post('movimiento-contenedor/store', 'MovimientoContenedorController@store');
+    Route::post('movimiento-contenedor/recepcionar', 'MovimientoContenedorController@recepcionar');
 });
+*/

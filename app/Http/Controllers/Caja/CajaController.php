@@ -132,6 +132,7 @@ class CajaController extends Controller
         }
         catch (\Exception $e)
         {
+            throw $e;
             return ['status' => 500, 'message' => $e->getMessage()];
         }
     }

@@ -1,5 +1,20 @@
 <template>
   <v-card>
+    <v-card-title class="justify-end py-1 blue-grey lighten-4">
+      <v-toolbar-title>TITULO</v-toolbar-title>
+      <v-divider class="mx-4" inset vertical></v-divider>
+      <v-spacer></v-spacer>
+      <v-btn
+        depressed
+        x-small
+        color="primary"
+        class="float-right text-xs mr-2"
+        :loading="loading"
+        @click="openAlmacenForm()"
+      >
+        <i class="fa fa-plus"></i> &nbsp; REGISTRAR
+      </v-btn>
+    </v-card-title>
     <v-card-text class="pb-0">
       <v-data-table
         :headers="headers"
@@ -12,18 +27,14 @@
       >
         <template v-slot:top>
           <v-toolbar flat>
-            <v-toolbar-title>TITULO</v-toolbar-title>
-            <v-divider class="mx-4" inset vertical></v-divider>
             <v-row>
               <v-col cols="auto" class="py-0">
                 <div class="input-group">
                   <div style="width: 200px !important">
                     <v-select
+                      outlined
                       dense
-                      solo
                       hide-details
-                      single-line
-                      class="form-control"
                       label="Tip. Busqueda"
                       v-model="search.tipo"
                       :items="searchTipesItems"
@@ -33,17 +44,18 @@
                     ></v-select>
                   </div>
                   <v-text-field
-                    class="form-control my-0 py-0"
+                    class="my-0 py-0"
                     style="width: 18rem !important"
                     v-model="search.param"
                     label="Parametro busqueda"
-                    single-line
+                    outlined
+                    dense
                     hide-details
                     v-on:keyup.enter="loadItems"
                   ></v-text-field>
                   <v-btn
                     depressed
-                    class="btn btn-outline-secondary form-control"
+                    class="btn btn-outline-secondary form-control ml-1"
                     color="primary"
                     :loading="loading"
                     @click="loadItems"
@@ -62,16 +74,6 @@
                 </div>
               </v-col>
             </v-row>
-            <v-spacer></v-spacer>
-            <v-btn
-              depressed
-              color="primary"
-              class="float-right text-xs mr-2"
-              :loading="loading"
-              @click="openAlmacenForm()"
-            >
-              <i class="fa fa-plus"></i> &nbsp; REGISTRAR
-            </v-btn>
           </v-toolbar>
         </template>
         <template v-slot:item.estado="{ item }">
@@ -164,13 +166,15 @@ export default {
     itemSelected: null,
   }),
   created() {
-      //Verifica si tiene acceso a este submodulo mediante la clave
+    //Verifica si tiene acceso a este submodulo mediante la clave
     //this.$store.dispatch("checkSubModulosAccess", this.clave);
   },
   mounted() {
     this.initialForm();
     this.headers = [];
-    this.searchTipesItems = [];
+    this.searchTipesItems = [
+        {value: 'prueba',text: 'PRUEBA'}
+    ];
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);
     //this.loadItems();
   },
@@ -189,8 +193,8 @@ export default {
       this.search.page = 1;
       this.loadItems();
     },
-    limpiar(){
-        console.log('ingrese funcion limpiar')
+    limpiar() {
+      console.log("ingrese funcion limpiar");
     },
     loadItems() {
       //PAGINATED ITEMS OF PRESCRIPCIONES

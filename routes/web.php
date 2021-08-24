@@ -32,6 +32,8 @@ Route::group(['prefix' => 'laboratorio','namespace' => 'Laboratorio'], function 
     Route::get('orden/informe/custom-reports', 'OrdenLaboratorioController@ExportExcel')->middleware('auth');
     Route::get('prueba/{orden}', 'OrdenLaboratorioController@prueba');
     Route::get('reports/orden/resultados/area-servicio/custom-reports', 'ReportsController@ResultadosPorAreaServicio')->middleware('auth');
+    Route::get('reports/examenes-by-paciente', 'ReportsController@examenesByPaciente')->middleware('auth');
+    Route::get('reports/consolidado-mensual-by-paciente', 'ReportsController@ConsolidadoExamenesPaciente')->middleware('auth');
 });
 
 // Authentication Routes...
@@ -86,5 +88,6 @@ include __DIR__.'/modules/CajaRoute.php';
 include __DIR__.'/modules/OxigenoRouteWeb.php';
 include __DIR__.'/modules/ConsultaExternaRouteWeb.php';
 include __DIR__.'/modules/FarmaciaRouteWeb.php';
+include __DIR__.'/modules/HospitalizacionRouteWeb.php';
 include __DIR__.'/modules/EmergenciaRouteWeb.php';
 include __DIR__.'/modules/InventarioRoute.php';

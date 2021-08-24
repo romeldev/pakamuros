@@ -44,18 +44,24 @@
             <td width="50%" class="text-left">
                 Apellidos y Nombres: {{ $orden->ApellidosNombres }}
             </td>
-            <td width="50%" class="text-left">
+            <td width="25%" class="text-left">
                 @if ($orden->IdPaciente != 0)
                     Edad: {{ $orden->Edad }}
                 @endif
+            </td>
+            <td width="25%" class="text-left">
+                N° H.C.: {{ $orden->NroHistoriaClinica }}
             </td>
         </tr>
         <tr>
             <td width="50%">
                 Servicio: {{ $orden->DescripcionServicio }}
             </td>
-            <td width="50%">
+            <td width="25%">
                 Sexo: {{ $orden->Sexo }}
+            </td>
+            <td width="25%">
+                N° Cuenta: {{ $orden->id_atencion }}
             </td>
         </tr>
         @php
@@ -65,7 +71,7 @@
         @if ($recogio)
         <tr>
             <td class="text-left">Entregado a: {{$recogio->apell_nom}}</td>
-            <td class="text-left">Tomó muestra: {{$tomoMuestra}}</td>
+            <td class="text-left" colspan="2">Tomó muestra: {{$tomoMuestra}}</td>
         </tr>
         @endif
     </table>

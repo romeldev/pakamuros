@@ -15,6 +15,7 @@ class PrescripcionDetalle extends Model
     protected $dates = ['fecha_apertura', 'fecha_cierre', 'fecha_last_cal'];
     protected $fillable = [
         'id',
+        'tipo_flujo_contenedor',
         'id_empleado_prescribe',
         'id_empleado_apertura',
         'id_empleado_cierre',
@@ -67,5 +68,12 @@ class PrescripcionDetalle extends Model
             ->where([["emp.IdEmpleado", $this->id_empleado_prescribe]])
             ->first();
         return $medico ?? ['ApellidosNombres' => null, 'Colegiatura' => null];
+    }
+    /**
+     * The contenedores that belong to the prescripcion.
+     */
+    public function contenedores()
+    {
+        return $this->belongsToMany('App\Models\Oxigeno\Contenedor', "ox_prescripcion_contenedor", "id_ox_prescripcion", "id_ox_contenedor", "id", "id");
     }
 }
