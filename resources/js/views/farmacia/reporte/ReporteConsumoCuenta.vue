@@ -22,6 +22,135 @@
                     @click:clear="limpiarVista"
                     v-on:keyup.enter="buscarInterfaz"
                 ></v-text-field>
+
+                <fieldset class="border pl-2">
+                    <legend class="w-auto">
+                        <label>Cuentas relacionadas</label>
+                    </legend>
+
+                    <div class="d-block">
+                        <input type="checkbox" v-model="incluirOrigen" id="label_filtro_ginecologia">
+                        <label for="label_filtro_ginecologia"> &nbsp; Desde emergencia, si las hubiera</label>
+                        <v-text-field
+                            dense
+                            v-model="nroCuentaRelacionada"
+                            label="N° de cuenta relacionada"
+                            disabled
+                        ></v-text-field>
+                    </div>
+
+                    <v-select
+                        multiple
+                        chips
+                        class="mr-1"
+                        dense
+                        outlined
+                        v-model="comboAtencionesSeleccion"
+                        :items="comboAtencionesOpciones"
+                        label="Incluir otras cuentas en reporte"
+                        item-value="value"
+                        hint="Seleccione cuentas a incluir, o deje en blanco"
+                        persistent-hint
+                    >
+
+                        <template v-slot:prepend-item>
+                            <v-list-item
+                                ripple
+                                @click="toggle"
+                            >
+                                <v-list-item-action>
+                                    <v-icon :color="comboAtencionesSeleccion.length > 0 ? 'indigo darken-4' : ''">
+                                        {{ icon }}
+                                    </v-icon>
+                                </v-list-item-action>
+                                <v-list-item-content>
+                                    <v-list-item-title>
+                                        Seleccionar todo
+                                    </v-list-item-title>
+                                </v-list-item-content>
+                            </v-list-item>
+                            <v-divider class="mt-2"></v-divider>
+                        </template>
+
+                        <template v-slot:item="{ active, item, attrs, on }">
+                            <v-list-item v-on="on" v-bind="attrs" #default="{ active }">
+                                <v-list-item-action>
+                                    <v-checkbox :input-value="active"></v-checkbox>
+                                </v-list-item-action>
+                                <v-list-item-content>
+                                    <v-list-item-title>
+                                        <v-row no-gutters align="center">
+                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small
+                                            >N°C: {{ item.IdAtencion }}</v-chip>
+                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small
+                                            >F. Ingreso: {{ item.FechaIngreso }}</v-chip>
+                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small
+                                            >FF: {{ item.FuenteFinanciamiento }}</v-chip>
+                                            <v-chip class="mr-1" text-color="black" color="blue-grey lighten-4" small
+                                            >N° Recetas: {{ item.NroRecetas }}</v-chip>
+                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small
+                                            >{{ item.Servicio }}</v-chip>
+                                            <v-spacer></v-spacer>
+                                            <v-chip text-color="white" :color="item.Color" small
+                                            >{{ item.TipoServicio }}</v-chip>
+                                        </v-row>
+                                    </v-list-item-title>
+                                </v-list-item-content>
+                            </v-list-item>
+                        </template>
+
+                        <template v-slot:selection="{ item, index }">
+                            <v-chip v-if="index === 0" class="mt-1">
+                                <span>{{ item.IdAtencion }}</span>
+                            </v-chip>
+                            <span
+                                v-if="index === 1"
+                                class="grey--text text-caption"
+                            >
+                          (+{{ comboAtencionesSeleccion.length - 1 }} cuenta(s))
+                        </span>
+                        </template>
+
+
+                        <template v-slot:append-item>
+                            <v-divider class="mb-2"></v-divider>
+                            <v-list-item disabled>
+                                <v-list-item-avatar color="grey lighten-3">
+                                    <v-icon>
+                                        mdi-alert-circle-outline
+                                    </v-icon>
+                                </v-list-item-avatar>
+
+                                <v-list-item-content v-if="likesAllAtenciones">
+                                    <v-list-item-title>
+                                        Has seleccionado todas las cuentas del paciente
+                                    </v-list-item-title>
+                                </v-list-item-content>
+
+                                <v-list-item-content v-else-if="likesSomeAtenciones">
+                                    <v-list-item-title>
+                                        Atenciones adicionales a incluir
+                                    </v-list-item-title>
+                                    <v-list-item-subtitle>
+                                        {{ comboAtencionesSeleccion.length }}
+                                    </v-list-item-subtitle>
+                                </v-list-item-content>
+
+                                <v-list-item-content v-else>
+                                    <v-list-item-title>
+                                        Si no deseas incluir cuentas...
+                                    </v-list-item-title>
+                                    <v-list-item-subtitle>
+                                        No selecciones ninguna opción en esta lista
+                                    </v-list-item-subtitle>
+                                </v-list-item-content>
+                            </v-list-item>
+                        </template>
+
+                    </v-select>
+
+                </fieldset>
+
             </v-col>
 
             <v-col cols="12" md="8">
@@ -62,19 +191,6 @@
                             <input type="radio" name="radio_opcion" id="radio_mensual" value="mensual" v-model="tipoReporte" disabled> <label for="radio_mensual">Mensual</label>
                             <input type="radio" name="radio_opcion" id="radio_detallado" value="detallado" v-model="tipoReporte" disabled> <label for="radio_detallado">Detallado</label>
 
-                            <div class="d-block">
-                                <input type="checkbox" v-model="incluirOrigen" id="label_filtro_ginecologia">
-                                <label for="label_filtro_ginecologia"> &nbsp; Incluir cuentas relacionadas (Emergencia, si las hubiera)</label>
-                                <v-text-field
-                                    dense
-                                    v-model="nroCuentaRelacionada"
-                                    label="N° de cuenta relacionada"
-                                    disabled
-                                ></v-text-field>
-
-                            </div>
-
-
                             <v-select
                                 dense
                                 outlined
@@ -84,6 +200,7 @@
                                 item-value="mes"
                                 item-text="descrip_mes"
                             ></v-select>
+
                         </fieldset>
                     </v-col>
                 </v-row>
@@ -143,6 +260,10 @@ export default {
             fuente_financiamiento: {}
         },
 
+        // Combo atenciones
+        comboAtencionesOpciones: [],
+        comboAtencionesSeleccion: [],
+
         // Combo mensual
         comboMensualOpciones: [],
         comboMensualSeleccion: null,
@@ -171,15 +292,34 @@ export default {
     },
     computed:
         {
-
+            likesAllAtenciones () {
+                return this.comboAtencionesSeleccion.length === this.comboAtencionesOpciones.length
+            },
+            likesSomeAtenciones () {
+                return this.comboAtencionesSeleccion.length > 0 && !this.likesAllAtenciones
+            },
+            icon () {
+                if (this.likesAllAtenciones) return 'mdi-close-box'
+                if (this.likesSomeAtenciones) return 'mdi-minus-box'
+                return 'mdi-checkbox-blank-outline'
+            },
         },
     mounted() {
         this.inicializar();
     },
     methods: {
-
         inicializar() {
             this.limpiarVista();
+        },
+
+        toggle () {
+            this.$nextTick(() => {
+                if (this.likesAllAtenciones) {
+                    this.comboAtencionesSeleccion = []
+                } else {
+                    this.comboAtencionesSeleccion = this.comboAtencionesOpciones.slice()
+                }
+            })
         },
 
         limpiarVista()
@@ -202,6 +342,8 @@ export default {
             this.nroCuentaRelacionada = '';
             this.comboMensualOpciones = [];
             this.comboMensualSeleccion = null;
+            this.comboAtencionesOpciones = [];
+            this.comboAtencionesSeleccion = [];
         },
 
         setPaciente()
@@ -269,10 +411,11 @@ export default {
                         this.setOutputs();
                     } else
                     {
-                        this.enableTextFieldNroCuenta = false;
-                        this.outputs                = data.result;
-                        this.comboMensualOpciones   = data.meses;
-                        this.nroCuentaRelacionada   = data.nroCuentaRelacionada;
+                        this.enableTextFieldNroCuenta   = false;
+                        this.outputs                    = data.result;
+                        this.comboMensualOpciones       = data.result.meses;
+                        this.nroCuentaRelacionada       = data.result.nroCuentaRelacionada;
+                        this.comboAtencionesOpciones    = data.result.lista_atenciones;
                     }
             })
         },
