@@ -1,4 +1,5 @@
 <?php
+/*
 Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('marca/select', 'MarcaController@select');
     Route::post('tipo_contenedor/select', 'TipoContenedorController@select');
@@ -67,3 +68,4 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function () {
     Route::post('movimiento-contenedor/store', 'MovimientoContenedorController@store');
     Route::post('movimiento-contenedor/recepcionar', 'MovimientoContenedorController@recepcionar');
 });
+*/

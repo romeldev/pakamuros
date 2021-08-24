@@ -1,4 +1,5 @@
 <?php
+/*
 Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function ()
 {
     Route::get('produccion/guia/pdf/{produccion}', 'ProduccionController@export_guia_pdf');
@@ -11,3 +12,4 @@ Route::group(['prefix' => 'oxigeno', 'namespace' => 'Oxigeno'], function ()
     //Movimiento contenedor
     Route::get('movimiento-contenedor/report', 'MovimientoContenedorController@report')->middleware('auth');
 });
+*/
