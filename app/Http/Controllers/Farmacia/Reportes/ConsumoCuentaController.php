@@ -102,14 +102,13 @@ class ConsumoCuentaController extends Controller
 
     /**
      * Devuelve los datos en bruto del consumo de cuenta mensual
-     * @param int $nroCuenta
-     * @param int $nroMes
-     * @param int $nroCuentaRelacionada
+     * @param int $mes
+     * @param string $cuentas
      * @return array
      */
-    private function datos(int $nroCuenta, int $nroMes, int $nroCuentaRelacionada)
+    private function datos(int $mes, string $cuentas)
     {
-        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE_CONSOLIDADO ?, ?, ?", [$nroMes, $nroCuenta, $nroCuentaRelacionada]);
+        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE_CONSOLIDADO ?, ?", [$mes, "$cuentas"]);
         return $respuestas;
     }
 
@@ -126,29 +125,20 @@ class ConsumoCuentaController extends Controller
     {
         // Definicion de datos que se devolveran
         $cabecera = array(
-            "paciente" => "",
-            "cuentas" => "",
-            "referencia" => "",
             "mes" => "",
+            "cuentas" => array(),
         );
 
-        // Obtenidos del $nroCuenta
-        $peticion = AtencionController::descripcionCorta($nroCuenta);
-        $cabecera["paciente"] = $peticion->descrip_paciente;
-        $cabecera["cuenta"] = $peticion->descrip_cuenta;
-
-        // Obtenidos del $nroCuentaRelacionada
-        $peticion = AtencionController::descripcionCorta($nroCuentaRelacionada);
-        $cabecera["referencia"] = $peticion->descrip_cuenta;
+        // Obtenido de la cuenta
+        foreach (explode(",", $cuentas) as $item)
+        {
+            $cabecera["cuentas"][] = AtencionController::descripcionCorta($item);
+        }
 
         // Mes de analisis
-        $meses = $this->relacionMesesPorCuenta($nroCuenta);
+        $meses = $this->relacionMesesPorCuenta($cuentas);
+        $cabecera["mes"] = (collect($meses))->where('mes', $nroMes)->first()->descrip_mes;
 
-        foreach ($meses as $row) {
-            if ($row->mes == $nroMes) {
-                $cabecera["mes"] = $row->descrip_mes;
-            }
-        }
         return (object)$cabecera;
     }
 
@@ -175,14 +165,14 @@ class ConsumoCuentaController extends Controller
         ini_set("pcre.backtrack_limit", "9999999");
 
         // Setear parametros de consulta
-        $nroCuenta = $request->nro_cuenta;
-        $nroCuentaRelacionada = ($request->incluir_origen == "true") ? $this->getNumeroCuentaRelacionada($nroCuenta) : 0;
+        $tipo       = $request->tipo;
+        $cuentas    = $request->cuentas;
+        $mes        = $request->mes;
 
         if ($request->tipo === 'mensual') {
-            $nroMes = $request->mes;
             // Capturar datos de cabecera y detalle (datos)
-            $cabecera = $this->cabeceraReporte($nroCuenta, $nroMes, $nroCuentaRelacionada);
-            $datos = $this->datos($nroCuenta, $nroMes, $nroCuentaRelacionada);
+            $cabecera = $this->cabeceraReporte($mes, $cuentas);
+            $datos = $this->datos($mes, $cuentas);
             $this->construir_pdf($cabecera, $datos);
         }
     }
