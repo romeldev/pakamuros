@@ -82,13 +82,12 @@ class ConsumoCuentaController extends Controller
     /**
      * Devuelve relacion de meses que tienen descarga de medicamento por numero de cuenta
      * @access private
-     * @param int $nroCuenta
-     * @param int $nroCuentaRelacionada
+     * @param string $cuentas
      * @return array
      */
-    private function relacionMesesPorCuenta(int $nroCuenta, int $nroCuentaRelacionada = 0)
+    public function relacionMesesPorCuenta(string $cuentas)
     {
-        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_FARMACIA_MESES_POR_CUENTA ?", [$nroCuenta]);
+        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_FARMACIA_MESES_POR_CUENTA ?", [$cuentas]);
     }
 
     /**
@@ -119,23 +118,19 @@ class ConsumoCuentaController extends Controller
      * Devuelve datos de cabecera del reporte.
      * Los datos son el tipo de filtro, paciente, cuenta, mes de analisis
      *
-     * @param int $nroCuenta
      * @param int $nroMes
-     * @param int $nroCuentaRelacionada
+     * @param string $cuentas
      * @return Object
      */
-    private function cabeceraReporte(int $nroCuenta, int $nroMes, int $nroCuentaRelacionada = 0)
+    private function cabeceraReporte(int $nroMes, string $cuentas)
     {
         // Definicion de datos que se devolveran
         $cabecera = array(
-            "filtro" => "",
             "paciente" => "",
-            "cuenta" => "",
+            "cuentas" => "",
             "referencia" => "",
             "mes" => "",
         );
-
-        $cabecera["filtro"] = "Por N° de cuenta";
 
         // Obtenidos del $nroCuenta
         $peticion = AtencionController::descripcionCorta($nroCuenta);

@@ -6,7 +6,7 @@
     <tr>
         <td width="100%" class="text-center">
             <span class="title">CONSUMO POR CUENTA MENSUAL</span> <br>
-            <span>Filtro: {{ $cabecera->filtro }}</span> <br>
+            <span>Filtro: Por N° de cuenta(s)</span> <br>
             <span>Paciente: {!! $cabecera->paciente  !!} </span> <br>
             <span>{!! $cabecera->cuenta  !!} </span> <br>
             <span>{!! $cabecera->referencia  !!} </span> <br>
