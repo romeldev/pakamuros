@@ -61,5 +61,10 @@ export const labRoutes = {
             name: "laboratorio.reportes.examen.paciente",
             component: require('../views/laboratorio/reportes/ExamenesPorPaciente.vue').default
         },
+        {
+            path: "/spa/laboratorio/reportes/consolidado-mensual-paciente",
+            name: "laboratorio.reportes.consolidado.mensual.paciente",
+            component: require('../views/laboratorio/reportes/ConsolidadoMensualPaciente.vue').default
+        },
     ]
 };

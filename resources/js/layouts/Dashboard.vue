@@ -238,6 +238,13 @@ export default {
               clave: "ID_LabProduccion",
               color: "",
             },
+            {
+              icon: "mdi-file-pdf",
+              title: "Consolidado por Paciente",
+              to: { name: "laboratorio.reportes.consolidado.mensual.paciente" },
+              clave: "ID_LabProduccion",
+              color: "",
+            },
           ],
         },
 
@@ -296,6 +303,13 @@ export default {
                       title: "Relación de camas",
                       to: { name: "hospitalizacion.reporte.relacion_camas" },
                       clave: "ID_HCamasH",
+                      color: "",
+                  },
+                  {
+                      icon: "mdi-file-pdf",
+                      title: "Cuentas sin Cod. Prestación",
+                      to: { name: "hospitalizacion.reporte.cuentas_sin_codigo_prestacion" },
+                      clave: "ID_IngresosHospitalarios",
                       color: "",
                   },
               ],

@@ -19,4 +19,23 @@ class HelperController extends Controller
         $cabecera["usuario"]                = Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
         return (Object) $cabecera;
     }
+
+    public static function getDBConnectionForJasper()
+    {
+        $dbConnection = (config('database.connections'))["sqlsrv_sigh"];
+        $jdbc_url = "jdbc:sqlserver://{$dbConnection["host"]}:{$dbConnection["port"]};databaseName={$dbConnection["database"]}";
+        $jdbc_dir = resource_path() . '/jasper/jdbc';
+        $arrayConnection = [
+            'driver' => "generic",
+            'username' => $dbConnection["username"],
+            'password' => $dbConnection["password"],
+            'host' => $dbConnection["host"],
+            'database' => $dbConnection["database"],
+            'port' => $dbConnection["port"],
+            'jdbc_driver' => 'com.microsoft.sqlserver.jdbc.SQLServerDriver',
+            'jdbc_url' => $jdbc_url,
+//            'jdbc_dir' => $jdbc_dir
+        ];
+        return $arrayConnection;
+    }
 }

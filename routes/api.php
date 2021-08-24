@@ -47,6 +47,7 @@ Route::group(['namespace' => 'Laboratorio'], function () {
         //rEPORTES
         Route::get('reporte/last-eight-week', 'ReportsController@lastEightWeekReport');
         Route::post('reporte/filtro-examenes-paciente', 'ReportsController@filtroExamenesporPaciente');
+        Route::post('reporte/meses-ordenes-paciente', 'ReportsController@filtrarMesesPorOrdenesPaciente');
     });
     //Examenes
     Route::post('examen/listar-por-id-orden', 'ExamenController@listarConPruebasPorIdOrdenLaboratorio');
