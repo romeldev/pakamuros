@@ -21,21 +21,62 @@ class ConsumoCuentaController extends Controller
 
     public function componentes(Request $request)
     {
+        // Buscar datos asociados a la atencion
         $nroCuenta = $request->nroCuenta;
         $resultado = DB::connection("sqlsrv_sigh")->select("exec atencionesSelecionarPorCuenta ?", [$nroCuenta]);
-        if (count($resultado) > 0) {
+
+        // Si se encuentran datos de la cuenta
+        if (count($resultado) > 0)
+        {
             $resultado = $resultado[0];
             $fechaIngreso = ($resultado->FechaIngreso) ? (new Carbon($resultado->FechaIngreso))->format('d-m-Y') : '';
             $fechaEgreso = ($resultado->FechaEgreso) ? (new Carbon($resultado->FechaEgreso))->format('d-m-Y') : '';
             $meses = $this->relacionMesesPorCuenta($nroCuenta);
             $respuesta = array();
-            $respuesta["descripcion"] = "F. Ing: $fechaIngreso - F. Egreso: $fechaEgreso - {$resultado->dTipoServicio} - (Estado: {$resultado->estadoCta}) IAFA: {$resultado->dFuenteFinanciamiento}";
-            $respuesta["nroHistoria"] = $resultado->NroHistoriaClinica;
-            $respuesta["nombrePaciente"] = "{$resultado->ApellidoPaterno} {$resultado->ApellidoMaterno} {$resultado->PrimerNombre} {$resultado->SegundoNombre}";
-            $respuesta = collect($respuesta);
-            return ['status' => 200, 'message' => 'OK', 'result' => $respuesta, 'meses' => $meses, 'nroCuentaRelacionada' => $this->getNumeroCuentaRelacionada($nroCuenta)];
+            $respuesta["descripcion"]           = "F. Ing: $fechaIngreso - F. Egreso: $fechaEgreso - {$resultado->dTipoServicio} - (Estado: {$resultado->estadoCta}) IAFA: {$resultado->dFuenteFinanciamiento}";
+            $respuesta["nroHistoria"]           = $resultado->NroHistoriaClinica;
+            $respuesta["nombrePaciente"]        = "{$resultado->ApellidoPaterno} {$resultado->ApellidoMaterno} {$resultado->PrimerNombre} {$resultado->SegundoNombre}";
+            $respuesta["meses"]                 = $meses;
+            $respuesta["nroCuentaRelacionada"]  = $this->getNumeroCuentaRelacionada($nroCuenta);;
+            $respuesta["lista_atenciones"]      = $this->getListaAtenciones($nroCuenta);
+            $respuesta                          = collect($respuesta);
+            return ['status' => 200, 'message' => 'OK', 'result' => $respuesta];
         }
-        return ['status' => 500, 'message' => 'No se encontró la cuenta', 'result' => array(), 'meses' => array(), 'nroCuentaRelacionada' => ''];
+        return ['status' => 500, 'message' => 'No se encontró la cuenta', 'result' => array()];
+    }
+
+    /**
+     * Lista de atenciones asociadas a una cuenta
+     * @param int $nroCuenta
+     * @param bool $excluirCuentaOrigen
+     * @return array|\Illuminate\Support\Collection
+     */
+    public function getListaAtenciones(int $nroCuenta, bool $excluirCuentaOrigen = true)
+    {
+        $resultado = DB::connection("sqlsrv_sigh")->select("exec atencionesSelecionarPorCuenta ?", [$nroCuenta]);
+        if (count($resultado) > 0)
+        {
+            $resultado = $resultado[0];
+            $idPaciente = $resultado->IdPaciente;
+            $atenciones = collect(DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_ATENCIONES_FARMACIA_PORIDPACIENTE ?", [$idPaciente]))
+                ->transform(function ($item)
+                {
+                    $item->value = $item->IdAtencion;
+                    $item->text = "{$item->IdAtencion}";
+                    return $item;
+                });
+
+            if($excluirCuentaOrigen)
+            {
+                $atenciones = $atenciones->reject(function($item) use ($nroCuenta) {
+                    return $item->IdAtencion == $nroCuenta;
+                });
+                $atenciones = $atenciones->values()->all();
+            }
+
+            return $atenciones;
+        }
+        return array();
     }
 
     /**

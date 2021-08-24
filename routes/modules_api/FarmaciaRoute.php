@@ -15,5 +15,6 @@ Route::group(['prefix' => 'farmacia', 'namespace' => 'Farmacia'], function () {
 Route::group(['prefix' => 'farmacia/reportes', 'namespace' => 'Farmacia\Reportes'], function ()
 {
     Route::post('consumo_cuenta/componentes', 'ConsumoCuentaController@componentes');
+    Route::post('consumo_cuenta/atenciones/{nroCuenta}', 'ConsumoCuentaController@getListaAtenciones');
 });
 
