@@ -14,9 +14,17 @@
         @foreach ($records as $date => $services)
             <div class="title-general">{{ $date }}</div>
             @foreach ($services as $service => $doctors)
-                <div class="sub-title  mt-10">Servicio: {{ $service }}</div>
                 @foreach ($doctors as $doctor => $citations)
-                <div> <strong>Medico: {{$doctor }}</strong></div>
+                 <table class="full-width mt-10 mb-10">
+                     <tr>
+                         <td width="60%">
+                             <strong>SERVICIO: </strong>{{ $service }}
+                         </td>
+                         <td width="40%">
+                             <strong>MEDICO: </strong>{{ $doctor }}
+                         </td>
+                     </tr>
+                 </table>
                     <table class="full-width examen pb-2 border-box table-breaker">
                         <thead class="border-box">
                             <tr class="border-box">
@@ -25,9 +33,10 @@
                                 <th class="border-box" width="26%">Apell. y Nomb.</th>
                                 <th style="font-weight: bold;" width="7%">DNI/CE.</th>
                                 <th style="font-weight: bold;" width="7%">EDAD</th>
-                                <th class="border-box" width="10%">Teléfono</th>
-                                <th class="border-box" width="10%">F.Financia.</th>
-                                <th class="border-box" width="26%">Referen.</th>
+                                <th class="border-box" width="8%">Teléfono</th>
+                                <th class="border-box" width="8%">F.Finan.</th>
+                                <th class="border-box" width="8%">N° Cuenta</th>
+                                <th class="border-box" width="22%">Referencia</th>
                             </tr>
                         </thead>
                         <tbody class="border-box">
@@ -42,6 +51,8 @@
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->Edad }}</td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->Telefono }}</td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->FuenteFinanciamiento }}
+                                    </td>
+                                    <td class="border-box" style="font-size: 10px;">{{ $hc->IdAtencion }}
                                     </td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->Referencia }}</td>
                                 </tr>
