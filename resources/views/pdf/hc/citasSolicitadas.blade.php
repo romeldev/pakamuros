@@ -30,13 +30,13 @@
                             <tr class="border-box">
                                 <th class="border-box" width="7%">H.Inicio</th>
                                 <th class="border-box" width="7%">N° H.C.</th>
-                                <th class="border-box" width="26%">Apell. y Nomb.</th>
+                                <th class="border-box" width="27%">Apell. y Nomb.</th>
                                 <th style="font-weight: bold;" width="7%">DNI/CE.</th>
                                 <th style="font-weight: bold;" width="7%">EDAD</th>
                                 <th class="border-box" width="8%">Teléfono</th>
-                                <th class="border-box" width="8%">F.Finan.</th>
+                                <th class="border-box" width="9%">F.Finan.</th>
                                 <th class="border-box" width="8%">N° Cuenta</th>
-                                <th class="border-box" width="22%">Referencia</th>
+                                <th class="border-box" width="20%">Referencia</th>
                             </tr>
                         </thead>
                         <tbody class="border-box">
