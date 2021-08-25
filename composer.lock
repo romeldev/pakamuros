@@ -276,12 +276,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/mccarlosen/laravel-mpdf.git",
-                "reference": "2e658091a63cab1eeb9d12fceab1c3ec357aa2b8"
+                "reference": "a05c6194458071aeba4ecff40e8f883ddf091de9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mccarlosen/laravel-mpdf/zipball/2e658091a63cab1eeb9d12fceab1c3ec357aa2b8",
-                "reference": "2e658091a63cab1eeb9d12fceab1c3ec357aa2b8",
+                "url": "https://api.github.com/repos/mccarlosen/laravel-mpdf/zipball/a05c6194458071aeba4ecff40e8f883ddf091de9",
+                "reference": "a05c6194458071aeba4ecff40e8f883ddf091de9",
                 "shasum": ""
             },
             "require": {
@@ -318,7 +318,7 @@
                 "issues": "https://github.com/mccarlosen/laravel-mpdf/issues",
                 "source": "https://github.com/mccarlosen/laravel-mpdf/tree/2.1.7"
             },
-            "time": "2021-07-27T15:58:17+00:00"
+            "time": "2021-08-24T18:53:11+00:00"
         },
         {
             "name": "cboden/ratchet",

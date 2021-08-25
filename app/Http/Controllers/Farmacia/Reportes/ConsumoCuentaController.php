@@ -82,13 +82,12 @@ class ConsumoCuentaController extends Controller
     /**
      * Devuelve relacion de meses que tienen descarga de medicamento por numero de cuenta
      * @access private
-     * @param int $nroCuenta
-     * @param int $nroCuentaRelacionada
+     * @param string $cuentas
      * @return array
      */
-    private function relacionMesesPorCuenta(int $nroCuenta, int $nroCuentaRelacionada = 0)
+    public function relacionMesesPorCuenta(string $cuentas)
     {
-        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_FARMACIA_MESES_POR_CUENTA ?", [$nroCuenta]);
+        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_FARMACIA_MESES_POR_CUENTA ?", [$cuentas]);
     }
 
     /**
@@ -103,14 +102,13 @@ class ConsumoCuentaController extends Controller
 
     /**
      * Devuelve los datos en bruto del consumo de cuenta mensual
-     * @param int $nroCuenta
-     * @param int $nroMes
-     * @param int $nroCuentaRelacionada
+     * @param int $mes
+     * @param string $cuentas
      * @return array
      */
-    private function datos(int $nroCuenta, int $nroMes, int $nroCuentaRelacionada)
+    private function datos(int $mes, string $cuentas)
     {
-        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE_CONSOLIDADO ?, ?, ?", [$nroMes, $nroCuenta, $nroCuentaRelacionada]);
+        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE_CONSOLIDADO ?, ?", [$mes, "$cuentas"]);
         return $respuestas;
     }
 
@@ -119,41 +117,28 @@ class ConsumoCuentaController extends Controller
      * Devuelve datos de cabecera del reporte.
      * Los datos son el tipo de filtro, paciente, cuenta, mes de analisis
      *
-     * @param int $nroCuenta
      * @param int $nroMes
-     * @param int $nroCuentaRelacionada
+     * @param string $cuentas
      * @return Object
      */
-    private function cabeceraReporte(int $nroCuenta, int $nroMes, int $nroCuentaRelacionada = 0)
+    private function cabeceraReporte(int $nroMes, string $cuentas)
     {
         // Definicion de datos que se devolveran
         $cabecera = array(
-            "filtro" => "",
-            "paciente" => "",
-            "cuenta" => "",
-            "referencia" => "",
             "mes" => "",
+            "cuentas" => array(),
         );
 
-        $cabecera["filtro"] = "Por N° de cuenta";
-
-        // Obtenidos del $nroCuenta
-        $peticion = AtencionController::descripcionCorta($nroCuenta);
-        $cabecera["paciente"] = $peticion->descrip_paciente;
-        $cabecera["cuenta"] = $peticion->descrip_cuenta;
-
-        // Obtenidos del $nroCuentaRelacionada
-        $peticion = AtencionController::descripcionCorta($nroCuentaRelacionada);
-        $cabecera["referencia"] = $peticion->descrip_cuenta;
+        // Obtenido de la cuenta
+        foreach (explode(",", $cuentas) as $item)
+        {
+            $cabecera["cuentas"][] = AtencionController::descripcionCorta($item);
+        }
 
         // Mes de analisis
-        $meses = $this->relacionMesesPorCuenta($nroCuenta);
+        $meses = $this->relacionMesesPorCuenta($cuentas);
+        $cabecera["mes"] = (collect($meses))->where('mes', $nroMes)->first()->descrip_mes;
 
-        foreach ($meses as $row) {
-            if ($row->mes == $nroMes) {
-                $cabecera["mes"] = $row->descrip_mes;
-            }
-        }
         return (object)$cabecera;
     }
 
@@ -180,14 +165,14 @@ class ConsumoCuentaController extends Controller
         ini_set("pcre.backtrack_limit", "9999999");
 
         // Setear parametros de consulta
-        $nroCuenta = $request->nro_cuenta;
-        $nroCuentaRelacionada = ($request->incluir_origen == "true") ? $this->getNumeroCuentaRelacionada($nroCuenta) : 0;
+        $tipo       = $request->tipo;
+        $cuentas    = $request->cuentas;
+        $mes        = $request->mes;
 
         if ($request->tipo === 'mensual') {
-            $nroMes = $request->mes;
             // Capturar datos de cabecera y detalle (datos)
-            $cabecera = $this->cabeceraReporte($nroCuenta, $nroMes, $nroCuentaRelacionada);
-            $datos = $this->datos($nroCuenta, $nroMes, $nroCuentaRelacionada);
+            $cabecera = $this->cabeceraReporte($mes, $cuentas);
+            $datos = $this->datos($mes, $cuentas);
             $this->construir_pdf($cabecera, $datos);
         }
     }
