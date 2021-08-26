@@ -87,7 +87,7 @@ class JasperHelper
             $output     = base_path() . "/vendor/geekcom/phpjasper/examples/$uniqueName";
             $options = [
                 'format' => ['pdf'],
-                'locale' => 'es',
+                'locale' => 'en',
                 'params' => $params,
                 'db_connection' => $dbConnection ?? self::getDBConnectionForJasper()
             ];

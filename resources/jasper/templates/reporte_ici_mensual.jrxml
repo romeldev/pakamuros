@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporte_ici_mensual" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b6307604-3498-4a58-afe7-fd4d604e8795">
 	<property name="ireport.zoom" value="2.0"/>
-	<property name="ireport.x" value="661"/>
+	<property name="ireport.x" value="414"/>
 	<property name="ireport.y" value="0"/>
 	<parameter name="codigo_pre" class="java.lang.String">
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
@@ -100,6 +100,7 @@ order by nombre_medicamento asc]]>
 	<field name="rec_soat" class="java.lang.Integer"/>
 	<field name="rec_crehos" class="java.lang.Integer"/>
 	<field name="rec_otrcon" class="java.lang.Integer"/>
+	<field name="estado" class="java.lang.Integer"/>
 	<variable name="subtotal_saldo_1" class="java.lang.Double" calculation="Sum">
 		<variableExpression><![CDATA[$F{subtotal_saldo}]]></variableExpression>
 	</variable>
@@ -287,6 +288,11 @@ order by nombre_medicamento asc]]>
 				<reportElement x="657" y="0" width="145" height="35" uuid="07ea14b5-f426-4252-b614-305f7f16dc34"/>
 				<imageExpression><![CDATA[$P{logo_sismed}]]></imageExpression>
 			</image>
+			<textField>
+				<reportElement x="133" y="0" width="464" height="19" forecolor="#CC0033" uuid="b6bd1a00-dea3-455d-ab7c-4dce8df9f101"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{estado}==0?"ESTADO: POR REVISIÓN":""]]></textFieldExpression>
+			</textField>
 		</band>
 	</pageHeader>
 	<columnHeader>

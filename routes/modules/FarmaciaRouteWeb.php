@@ -12,3 +12,10 @@ Route::group(['prefix' => 'farmacia/reportes', 'namespace' => 'Farmacia\Reportes
 {
     Route::get('consumo_cuenta', 'ConsumoCuentaController@pdf');
 });
+
+// Peticiones asociadas a reporte IXI Mensual
+Route::group(['prefix' => 'farmacia/reportes/ixi_mensual', 'namespace' => 'Farmacia\Reportes'], function ()
+{
+    Route::get('excel/{periodo}/{codigo}/{tipsum}', 'IxiMensualController@excel');
+    Route::get('pdf/{periodo}/{codigo}/{tipsum}', 'IxiMensualController@pdf');
+});

@@ -18,3 +18,10 @@ Route::group(['prefix' => 'farmacia/reportes/consumo_cuenta', 'namespace' => 'Fa
     Route::post('atenciones/{nroCuenta}', 'ConsumoCuentaController@getListaAtenciones');
     Route::get('meses/{nroCuenta}', 'ConsumoCuentaController@relacionMesesPorCuenta');
 });
+
+// Peticiones asociadas a reporte: ICI / IDI mensual
+Route::group(['prefix' => 'farmacia/reportes/ixi_mensual', 'namespace' => 'Farmacia\Reportes'], function ()
+{
+    Route::get('componentes', 'IxiMensualController@componentes');
+    Route::get('buscar_por_periodo/{periodo}', 'IxiMensualController@buscarPorPeriodo');
+});
