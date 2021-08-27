@@ -2,6 +2,7 @@
 
 namespace App\Models\Farmacia;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class IciMensualCabecera extends Model
@@ -10,6 +11,8 @@ class IciMensualCabecera extends Model
     protected $table = 'ici_mensual_cabecera';
     public $incrementing = false;
     protected $appends = ["almacen_descripcion"];
+    protected $fillable = ['usuario_autoriza'];
+    public $timestamps = false;
 
     public function getEstadoAttribute($value)
     {
@@ -28,5 +31,4 @@ class IciMensualCabecera extends Model
             ->where('idTipoSuministro', $this->tipsum == 'S' ? '01' : '02')
             ->first()->descripcion;
     }
-
 }

@@ -1,16 +1,20 @@
 <?php
 
 namespace App\Http\Controllers\Farmacia\Reportes;
+
 use App\Classes\JasperHelper;
 use App\Classes\MPDFClass;
 use App\Exports\IciMensualExport;
 use App\Http\Controllers\Controller;
 
 use App\Models\Atencion;
+use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Farmacia\IciMensual;
 use App\Models\Farmacia\IciMensualCabecera;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use PHPJasper\PHPJasper;
@@ -20,13 +24,13 @@ class IxiMensualController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('auth')->except(["componentes", "buscarPorPeriodo"]);
+        $this->middleware('auth')->except(["componentes", "buscarPorPeriodo", "getIndicadores", "autorizar"]);
     }
 
-    public function componentes() : array
+    public function componentes(): array
     {
-        $respuesta              = array();
-        $respuesta["periodos"]  = $this->getPeriodos();
+        $respuesta = array();
+        $respuesta["periodos"] = $this->getPeriodos();
         return $respuesta;
     }
 
@@ -45,16 +49,40 @@ class IxiMensualController extends Controller
         return $periodos;
     }
 
-    private function getCabeceraParams() : array
+    public function getIndicadores(string $periodo, string $codigo, string $tipsum)
     {
-        $cabecera = HelperController::getDatosEncabezadoPdf();
+        $fechaInicial = Carbon::createFromDate(substr($periodo, 0, 4), substr($periodo, -2))->firstOfMonth();
+        $fechaFinal = Carbon::createFromDate(substr($periodo, 0, 4), substr($periodo, -2))->lastOfMonth();
+
+        $records = IciMensual::where('annomes', $periodo)->where('codigo_pre', $codigo)->where('tipsum', $tipsum)->get();
+        $numInconsistencias = $records->sum('inconsistencia');
+        $numInconsistenciasCorregidas = $records->sum('corregido');
+        $numVencidosMesSismed = $records->where('fec_exp', '>=', $fechaInicial)->where('fec_exp', '<=', $fechaFinal)->count();
+        $numVencidosMesDonacion = $records->where('do_fecexp', '>=', $fechaInicial)->where('fec_exp', '<=', $fechaFinal)->count();
+
         return [
-            "cabecera_nombre" => $cabecera->nombre_establecimiento,
-            "cabecera_ruc" => $cabecera->ruc,
-            "cabecera_direccion" => $cabecera->direccion,
-            "cabecera_generado_por" => $cabecera->usuario,
-            "cabecera_path_imagen" => resource_path() . "/jasper/templates/logo.jpg"
+            ["clave" => "Periodo", "valor" => $periodo],
+            ["clave" => "Código", "valor" => $codigo],
+            ["clave" => "Tipo de suministro", "valor" => $tipsum],
+            ["clave" => "Inconsistencias", "valor" => $numInconsistencias],
+            ["clave" => "Inconsistencias corregidas", "valor" => $numInconsistenciasCorregidas],
+            ["clave" => "Vencidos en el mes (SISMED)", "valor" => $numVencidosMesSismed],
+            ["clave" => "Vencidos en el mes (DONACIÓN)", "valor" => $numVencidosMesDonacion]
         ];
+    }
+
+    public function autorizar(string $periodo, string $codigo, string $tipsum)
+    {
+        try {
+            $cabecera = IciMensualCabecera::where('annomes', $periodo)->where('codigo_pre', $codigo)->where('tipsum', $tipsum)->first();
+            $cabecera->usuario_autoriza = Auth::id();
+            $cabecera->fecha_autoriza = Carbon::now();
+            $cabecera->estado = true;
+            $cabecera->save();
+            return ["status" => 200, "mensaje" => "Autorización realizada"];
+        } catch (\Exception $e) {
+            return ["status" => 500, "mensaje" => "No se pudo realizar la autorización, error: {$e->getMessage()}"];
+        }
     }
 
     public function excel(string $periodo, string $codigo, string $tipsum)
@@ -69,24 +97,32 @@ class IxiMensualController extends Controller
 
     public function pdf(string $periodo, string $codigo, string $tipsum)
     {
+        $tipoAlmacen = FarmAlmacen::select("idTipoLocales")->where('codigoSISMED', $codigo)->first()->idTipoLocales;
+        $nombrePlantilla = "";
+
+        switch ($tipoAlmacen) {
+            case 'A':
+                $nombrePlantilla = ($tipsum == "S") ? "reporte_idi_mensual" : "reporte_idi_mensual_donacion";
+                break;
+            case 'F':
+                $nombrePlantilla = ($tipsum == "S") ? "reporte_ici_mensual" : "reporte_ici_mensual_donacion";
+                break;
+        }
+
         $jasperObject = new JasperHelper();
 
-        try
-        {
-            $nombrePlantilla    = "reporte_ici_mensual";
-            $parametros         = [
+        try {
+            $parametros = [
                 "annomes" => $periodo,
                 "codigo_pre" => $codigo,
                 "logo_minsa" => resource_path() . "/jasper/templates/minsa.jpg",
                 "logo_sismed" => resource_path() . "/jasper/templates/sismed.png",
             ];
-            $archivoGenerado    = $jasperObject->generatePdfWithDB($nombrePlantilla, $parametros);
-            $prettyNameFile     =  "reporte_ici_mensual ".date("d.m.Y H_i_s").".pdf";
-            return response()->file($archivoGenerado, ['Content-Disposition' => 'inline; filename="'.$prettyNameFile.'"'])->deleteFileAfterSend(true);
-        }
-        catch (\Exception $e)
-        {
-            throw new \Exception("Ha ocurrido un error: ".$jasperObject->output());
+            $archivoGenerado = $jasperObject->generatePdfWithDB($nombrePlantilla, $parametros);
+            $prettyNameFile = "$nombrePlantilla " . date("d.m.Y H_i_s") . ".pdf";
+            return response()->file($archivoGenerado, ['Content-Disposition' => 'inline; filename="' . $prettyNameFile . '"'])->deleteFileAfterSend(true);
+        } catch (\Exception $e) {
+            throw new \Exception("Ha ocurrido un error: " . $jasperObject->output());
         }
     }
 }

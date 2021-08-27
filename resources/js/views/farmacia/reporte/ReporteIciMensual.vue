@@ -30,7 +30,10 @@
                             :items-per-page="10"
                         >
                             <template v-slot:item.estado="{ item }">
-                                <v-chip small :color="item.estado=='POR REVISIÓN'?'warning':'success'">{{ item.estado }}</v-chip>
+                                <v-chip small :color="item.estado=='POR REVISIÓN'?'warning':'success'">{{
+                                        item.estado
+                                    }}
+                                </v-chip>
                             </template>
 
                             <template v-slot:item.actions="{ item }">
@@ -43,22 +46,27 @@
                                         >
                                     </template>
                                     <v-list>
-                                        <v-list-item @click="aprobacion(comboPeriodoSeleccion, item.codigo_pre, item.tipsum)">
+                                        <v-list-item
+                                            @click="aprobacion(comboPeriodoSeleccion, item.codigo_pre, item.tipsum)"
+                                            v-if="item.estado==='POR REVISIÓN' && responsableFarmacia"
+                                        >
                                             <v-list-item-title class="blue-grey--text">
                                                 <v-icon color="blue-grey" left dark> mdi-check</v-icon>
-                                                Visto bueno (Responsable de farmacia)
+                                                Visto bueno (Jefe de farmacia)
                                             </v-list-item-title
                                             >
                                         </v-list-item>
 
-                                        <v-list-item @click="excel(comboPeriodoSeleccion, item.codigo_pre, item.tipsum)">
+                                        <v-list-item
+                                            @click="excel(comboPeriodoSeleccion, item.codigo_pre, item.tipsum)">
                                             <v-list-item-title class="blue--text">
                                                 <v-icon color="blue" left dark> mdi-file-excel</v-icon>
                                                 Excel
                                             </v-list-item-title>
                                         </v-list-item>
 
-                                        <v-list-item @click="pdf(comboPeriodoSeleccion, item.codigo_pre, item.tipsum)" color="red">
+                                        <v-list-item @click="pdf(comboPeriodoSeleccion, item.codigo_pre, item.tipsum)"
+                                                     color="red">
                                             <v-list-item-title class="red--text">
                                                 <v-icon color="red" left dark>mdi-file-pdf</v-icon>
                                                 Valorizado PDF (A4)
@@ -79,7 +87,8 @@
                 <div class="alert alert-info pb-0">
                     <ul>
                         <li>
-                            Valorizado PDF en estado experimental, aún se está trabajando en formatos de donaciones e IDI mensual.
+                            Valorizado PDF en estado experimental, aún se está trabajando en formatos de donaciones e
+                            IDI mensual.
                         </li>
                         <li>
                             El reporte se genera de manera automática el primer día de cada mes a las 12:00 AM
@@ -112,12 +121,24 @@
                 </div>
             </v-col>
         </v-row>
+        <modal-autorizar-ixi-mensual
+            :showModal.sync="mostrarModalAutorizar"
+            :periodo="comboPeriodoSeleccion"
+            :codigo="codigoSeleccion"
+            :tipsum="tipsumSeleccion"
+        ></modal-autorizar-ixi-mensual>
     </div>
 </template>
 
 <script>
+import ModalAutorizarIxiMensual from "./ModalAutorizarIxiMensual"
+import store from "../../../config/store";
+
 export default {
     name: "ReporteICIMensual",
+    components: {
+        ModalAutorizarIxiMensual
+    },
     data: () => ({
         loading: false,
         cajas: null,
@@ -133,16 +154,35 @@ export default {
 
         // Datatable
         listado: [],
-        cabecera: []
+        cabecera: [],
+
+        // Modal autorizar
+        mostrarModalAutorizar: false,
+        periodoSeleccion: '',
+        codigoSeleccion: '',
+        tipsumSeleccion: ''
+
 
     }),
-    watch: {},
+    watch: {
+        mostrarModalAutorizar: function (val) {
+            if (!val) {
+                this.buscarPorPeriodo();
+            }
+        }
+    },
     computed:
         {
             maximaFecha() {
                 let fecha = new Date();
                 fecha.setMonth(fecha.getMonth() - 1);
                 return fecha.toISOString().substr(0, 7);
+            },
+
+            responsableFarmacia() {
+                const cargos = this.$store.getters.GET_CARGOS;
+                cargos.indexOf("Responsable de Farmacia");
+                return cargos.indexOf("Responsable de Farmacia")>=0;
             }
         },
     mounted() {
@@ -180,8 +220,7 @@ export default {
             });
         },
 
-        buscarPorPeriodo()
-        {
+        buscarPorPeriodo() {
             this.loading = true;
             axios.get(`/api/farmacia/reportes/ixi_mensual/buscar_por_periodo/${this.comboPeriodoSeleccion}`).then(({data}) => {
                 this.listado = data;
@@ -190,19 +229,19 @@ export default {
         },
 
 
-        excel(periodo, codigo, tipsum)
-        {
+        excel(periodo, codigo, tipsum) {
             window.open(`/farmacia/reportes/ixi_mensual/excel/${periodo}/${codigo}/${tipsum}`, "_blank");
         },
 
-        pdf(periodo, codigo, tipsum)
-        {
+        pdf(periodo, codigo, tipsum) {
             window.open(`/farmacia/reportes/ixi_mensual/pdf/${periodo}/${codigo}/${tipsum}`, "_blank");
         },
 
-        aprobacion(periodo, codigo, tipsum)
-        {
-            alert("En desarrollo... ")
+        aprobacion(periodo, codigo, tipsum) {
+            this.periodoSeleccion = periodo;
+            this.codigoSeleccion = codigo;
+            this.tipsumSeleccion = tipsum;
+            this.mostrarModalAutorizar = true;
         },
     },
 };

@@ -24,4 +24,5 @@ Route::group(['prefix' => 'farmacia/reportes/ixi_mensual', 'namespace' => 'Farma
 {
     Route::get('componentes', 'IxiMensualController@componentes');
     Route::get('buscar_por_periodo/{periodo}', 'IxiMensualController@buscarPorPeriodo');
+    Route::get('indicadores/{periodo}/{codigo}/{tipsum}', 'IxiMensualController@getIndicadores');
 });

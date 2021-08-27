@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporte_ici_mensual" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b6307604-3498-4a58-afe7-fd4d604e8795">
 	<property name="ireport.zoom" value="2.0"/>
-	<property name="ireport.x" value="414"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.x" value="79"/>
+	<property name="ireport.y" value="101"/>
 	<parameter name="codigo_pre" class="java.lang.String">
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
 	</parameter>
@@ -1229,8 +1229,8 @@ SUM (G..Q)]]></text>
 					<bottomPen lineWidth="0.25" lineColor="#CCCCCC"/>
 					<rightPen lineWidth="0.25" lineColor="#CCCCCC"/>
 				</box>
-				<textElement>
-					<font size="7"/>
+				<textElement verticalAlignment="Middle">
+					<font size="6"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nombre_medicamento}]]></textFieldExpression>
 			</textField>
@@ -1581,7 +1581,7 @@ SUM (G..Q)]]></text>
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="195" splitType="Stretch">
+		<band height="160" splitType="Stretch">
 			<staticText>
 				<reportElement x="33" y="50" width="224" height="10" uuid="747b1ca2-9733-4463-9c64-06ec46a69be6"/>
 				<box>
