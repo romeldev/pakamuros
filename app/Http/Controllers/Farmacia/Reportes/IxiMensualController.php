@@ -65,7 +65,7 @@ class IxiMensualController extends Controller
             ["clave" => "Código", "valor" => $codigo],
             ["clave" => "Tipo de suministro", "valor" => $tipsum],
             ["clave" => "Inconsistencias", "valor" => $numInconsistencias],
-            ["clave" => "Inconsistencias corregidas", "valor" => $numInconsistenciasCorregidas],
+            ["clave" => "Inconsistencias corregidas y otros (ejemplo: fechas)", "valor" => $numInconsistenciasCorregidas],
             ["clave" => "Vencidos en el mes (SISMED)", "valor" => $numVencidosMesSismed],
             ["clave" => "Vencidos en el mes (DONACIÓN)", "valor" => $numVencidosMesDonacion]
         ];
