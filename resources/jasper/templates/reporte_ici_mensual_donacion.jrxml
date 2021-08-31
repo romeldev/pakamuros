@@ -793,7 +793,7 @@ order by nombre_medicamento asc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{do_con}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField pattern="MM/yyyy" isBlankWhenNull="true">
 				<reportElement x="748" y="0" width="54" height="9" uuid="70b53f4d-06d7-4f55-9995-ead834a4c37b"/>
 				<box leftPadding="2" rightPadding="2">
 					<pen lineWidth="0.25" lineColor="#CCCCCC"/>
