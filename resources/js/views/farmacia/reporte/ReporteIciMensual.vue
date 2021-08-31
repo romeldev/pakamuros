@@ -6,18 +6,15 @@
                 <hr class="mb-1 pb-1">
 
                 <v-row>
-                    <v-col md="10" cols="12" class="mb-0">
+                    <v-col cols="12" class="mb-0">
                         <v-select
                             dense
                             outlined
                             v-model="comboPeriodoSeleccion"
                             :items="comboPeriodoOpciones"
                             label="Seleccione período de análisis"
+                            @change="buscarPorPeriodo"
                         ></v-select>
-                    </v-col>
-
-                    <v-col md="2" cols="12">
-                        <v-btn color="primary" block :loading="loading" @click="buscarPorPeriodo">BUSCAR</v-btn>
                     </v-col>
                 </v-row>
 
