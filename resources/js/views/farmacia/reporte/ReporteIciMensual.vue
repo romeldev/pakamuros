@@ -21,7 +21,15 @@
                     </v-col>
                 </v-row>
 
-                <v-row>
+                <v-row class="mt-0 pt-0">
+                    <v-col cols="12">
+                        <v-btn color="primary" v-if="this.listado.length > 0" @click="excel_all(comboPeriodoSeleccion)">Descargar todo en Excel</v-btn>
+                    </v-col>
+                </v-row>
+
+
+
+                <v-row v-if="mostrarTabla">
                     <v-col cols="12">
                         <v-data-table
                             dense
@@ -47,17 +55,6 @@
                                     </template>
                                     <v-list>
                                         <v-list-item
-                                            @click="aprobacion(comboPeriodoSeleccion, item.codigo_pre, item.tipsum)"
-                                            v-if="item.estado==='POR REVISIÓN' && responsableFarmacia"
-                                        >
-                                            <v-list-item-title class="blue-grey--text">
-                                                <v-icon color="blue-grey" left dark> mdi-check</v-icon>
-                                                Visto bueno (Jefe de farmacia)
-                                            </v-list-item-title
-                                            >
-                                        </v-list-item>
-
-                                        <v-list-item
                                             @click="excel(comboPeriodoSeleccion, item.codigo_pre, item.tipsum)">
                                             <v-list-item-title class="blue--text">
                                                 <v-icon color="blue" left dark> mdi-file-excel</v-icon>
@@ -71,6 +68,17 @@
                                                 <v-icon color="red" left dark>mdi-file-pdf</v-icon>
                                                 Valorizado PDF (A4)
                                             </v-list-item-title>
+                                        </v-list-item>
+
+                                        <v-list-item
+                                            @click="aprobacion(comboPeriodoSeleccion, item.codigo_pre, item.tipsum)"
+                                            v-if="item.estado==='POR REVISIÓN' && responsableFarmacia"
+                                        >
+                                            <v-list-item-title class="blue-grey--text">
+                                                <v-icon color="blue-grey" left dark> mdi-check</v-icon>
+                                                Visto bueno (Jefe de farmacia)
+                                            </v-list-item-title
+                                            >
                                         </v-list-item>
                                     </v-list>
                                 </v-menu>
@@ -183,6 +191,15 @@ export default {
                 const cargos = this.$store.getters.GET_CARGOS;
                 cargos.indexOf("Responsable de Farmacia");
                 return cargos.indexOf("Responsable de Farmacia")>=0;
+            },
+
+            mostrarTabla() {
+                if(this.comboPeriodoSeleccion != undefined)
+                {
+                    let anio = this.comboPeriodoSeleccion.substr(0, 4);
+                    let mes = this.comboPeriodoSeleccion.substr(this.comboPeriodoSeleccion.length - 2);
+                    return !(anio == '2021' && (mes == '05' || mes == '06' || mes == '07'));
+                }
             }
         },
     mounted() {
@@ -228,6 +245,9 @@ export default {
             });
         },
 
+        excel_all(periodo) {
+            window.open(`/farmacia/reportes/ixi_mensual/excel_all/${periodo}`, "_blank");
+        },
 
         excel(periodo, codigo, tipsum) {
             window.open(`/farmacia/reportes/ixi_mensual/excel/${periodo}/${codigo}/${tipsum}`, "_blank");
