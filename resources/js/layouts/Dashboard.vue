@@ -233,6 +233,13 @@ export default {
             },
             {
               icon: "mdi-file-pdf",
+              title: "Producion por Servicio",
+              to: { name: "laboratorio.reportes.produccion.servicio" },
+              clave: "ID_LabProduccion",
+              color: "",
+            },
+            {
+              icon: "mdi-file-pdf",
               title: "Examenes por Paciente",
               to: { name: "laboratorio.reportes.examen.paciente" },
               clave: "ID_LabProduccion",
