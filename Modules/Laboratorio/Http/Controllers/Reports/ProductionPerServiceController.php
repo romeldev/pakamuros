@@ -10,7 +10,7 @@ class ProductionPerServiceController extends Controller
 {
     public function filter(Request $request)
     {
-        # code...
+        dd('paso');
     }
     public function records(Request $request)
     {
