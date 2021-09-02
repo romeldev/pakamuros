@@ -58,7 +58,7 @@ class ProductionPerServiceController extends Controller
         $model = $model->whereBetween(DB::Raw('CONVERT(date, ol.FechaCreacion)'), [$d_start, $d_end]);
         $model = $model->where('ol.Estado', '!=', "'Ingresado'")->whereNull('e.examen_id');
         $model = $model->whereNull('e.examen_id');
-        $model = $model->orderByRaw('ts.Descripcion','s.Nombre', 'e.Descripcion');
+        //$model = $model->orderByRaw('ts.Descripcion','s.Nombre', 'e.Descripcion');
         $model = $model->groupByRaw('ts.Descripcion, s.Nombre, e.Descripcion');
         return $model;
     }
