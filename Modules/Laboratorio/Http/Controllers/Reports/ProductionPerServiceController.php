@@ -2,6 +2,7 @@
 
 namespace Modules\Laboratorio\Http\Controllers\Reports;
 
+use App\Models\Examen;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -49,16 +50,15 @@ class ProductionPerServiceController extends Controller
                 break;
         }
 
-        $model = DB::table('Examenes AS e');
-        $model = $model->selectRaw("ts.Descripcion AS tipo_servicio, s.Nombre AS servicio, e.Descripcion AS examen, COUNT(e.Descripcion) AS cant");
-        $model = $model->join('OrdenesLaboratorio AS ol', 'ol.IdOrdenLaboratorio', '=', 'e.IdOrdenLaboratorio');
+        $model = Examen::whereNull('Examenes.examen_id');
+        $model = $model->selectRaw("ts.Descripcion AS tipo_servicio, s.Nombre AS servicio, Examenes.Descripcion AS examen, COUNT(Examenes.Descripcion) AS cant");
+        $model = $model->join('OrdenesLaboratorio AS ol', 'ol.IdOrdenLaboratorio', '=', 'Examenes.IdOrdenLaboratorio');
         $model = $model->join(DB::Raw('SIGH.dbo.Servicios AS s'), 'ol.IdServicio', '=', DB::Raw('s.IdServicio'));
         $model = $model->join(DB::Raw('SIGH.dbo.TiposServicio AS ts'), DB::Raw('s.IdTipoServicio'), '=', DB::Raw('ts.IdTipoServicio'));
         $model = $model->whereBetween(DB::Raw('CONVERT(date, ol.FechaCreacion)'), [$d_start, $d_end]);
-        $model = $model->where('ol.Estado', '!=', "'Ingresado'")->whereNull('e.examen_id');
-        $model = $model->whereNull('e.examen_id');
-        $model = $model->orderByRaw('ts.Descripcion','s.Nombre', 'e.Descripcion');
-        $model = $model->groupByRaw('ts.Descripcion, s.Nombre, e.Descripcion');
+        $model = $model->where('ol.Estado', '!=', "'Ingresado'")->whereNull('Examenes.examen_id');
+        $model = $model->orderByRaw('ts.Descripcion','s.Nombre', 'Examenes.Descripcion');
+        $model = $model->groupByRaw('ts.Descripcion, s.Nombre, Examenes.Descripcion');
         return $model;
     }
 }
