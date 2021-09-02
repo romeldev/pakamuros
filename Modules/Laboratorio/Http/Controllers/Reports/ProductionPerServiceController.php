@@ -50,16 +50,16 @@ class ProductionPerServiceController extends Controller
                 break;
         }
 
-        $model = DB::table('OrdenesLaboratorio AS ol')
-        ->select(DB::Raw("ts.Descripcion AS tipo_servicio"), DB::Raw("s.Nombre AS servicio"), "e.Descripcion AS examen", DB::Raw("COUNT(e.Descripcion) AS cant"))
-        ->join('Examenes AS e', 'ol.IdOrdenLaboratorio', '=', 'e.IdOrdenLaboratorio')
-        ->join(DB::Raw('SIGH.dbo.Servicios AS s'), 'ol.IdServicio', '=', DB::Raw('s.IdServicio'))
-        ->join(DB::Raw('SIGH.dbo.TiposServicio AS ts'), DB::Raw('s.IdTipoServicio'), '=', DB::Raw('ts.IdTipoServicio'))
-        ->whereBetween(DB::Raw('CONVERT(date, ol.FechaCreacion)'), [$d_start, $d_end])
-        ->where('ol.Estado', '!=', "'Ingresado'")->whereNull('e.examen_id')
-        ->whereNull('e.examen_id')
-        ->groupByRaw('ts.Descripcion, s.Nombre, e.Descripcion')
-        ->orderByRaw('ts.Descripcion','s.Nombre', 'e.Descripcion');
+        $model = DB::table('OrdenesLaboratorio AS ol');
+        $model = $model->selectRaw("ts.Descripcion AS tipo_servicio, s.Nombre AS servicio, e.Descripcion AS examen, COUNT(e.Descripcion) AS cant");
+        $model = $model->join('Examenes AS e', 'ol.IdOrdenLaboratorio', '=', 'e.IdOrdenLaboratorio');
+        $model = $model->join(DB::Raw('SIGH.dbo.Servicios AS s'), 'ol.IdServicio', '=', DB::Raw('s.IdServicio'));
+        $model = $model->join(DB::Raw('SIGH.dbo.TiposServicio AS ts'), DB::Raw('s.IdTipoServicio'), '=', DB::Raw('ts.IdTipoServicio'));
+        $model = $model->whereBetween(DB::Raw('CONVERT(date, ol.FechaCreacion)'), [$d_start, $d_end]);
+        $model = $model->where('ol.Estado', '!=', "'Ingresado'")->whereNull('e.examen_id');
+        $model = $model->whereNull('e.examen_id');
+        $model = $model->orderByRaw('ts.Descripcion','s.Nombre', 'e.Descripcion');
+        $model = $model->groupByRaw('ts.Descripcion, s.Nombre, e.Descripcion');
         return $model;
     }
 }
