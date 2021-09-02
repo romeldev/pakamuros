@@ -50,9 +50,9 @@ class ProductionPerServiceController extends Controller
                 break;
         }
 
-        $model = DB::table('OrdenesLaboratorio AS ol');
+        $model = DB::table('Examenes AS e');
         $model = $model->selectRaw("ts.Descripcion AS tipo_servicio, s.Nombre AS servicio, e.Descripcion AS examen, COUNT(e.Descripcion) AS cant");
-        $model = $model->join('Examenes AS e', 'ol.IdOrdenLaboratorio', '=', 'e.IdOrdenLaboratorio');
+        $model = $model->join('OrdenesLaboratorio AS ol', 'ol.IdOrdenLaboratorio', '=', 'e.IdOrdenLaboratorio');
         $model = $model->join(DB::Raw('SIGH.dbo.Servicios AS s'), 'ol.IdServicio', '=', DB::Raw('s.IdServicio'));
         $model = $model->join(DB::Raw('SIGH.dbo.TiposServicio AS ts'), DB::Raw('s.IdTipoServicio'), '=', DB::Raw('ts.IdTipoServicio'));
         $model = $model->whereBetween(DB::Raw('CONVERT(date, ol.FechaCreacion)'), [$d_start, $d_end]);
