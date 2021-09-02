@@ -7,22 +7,16 @@
                 <div class="card-body">
                     <simple-data-table :applyCustomer="true" :resource="resource">
                         <tr slot="heading">
-                            <th class="">#</th>
-                            <th class="">Promotor</th>
-                            <th class="">Serie-Numero</th>
-                            <th class="">Fecha de Emision</th>
-                            <th class="">Estado</th>
-                            <th class="">Establecimiento</th>
-                            <th class="">Monto</th>
+                            <th class="">Tip. Servicio</th>
+                            <th class="">Servicio</th>
+                            <th class="">Examen</th>
+                            <th class="">Cantidad</th>
                         <tr>
-                        <tr slot-scope="{ index, row }">
-                            <td>{{ index }}</td>
-                            <td>{{ row.promoter.name }}</td>
-                            <td>{{ row.serie_numero }}</td>
-                            <td>{{ row.date_of_issue }}</td>
-                            <td>{{ row.state_type_description }}</td>
-                            <td>{{ row.establishment.description }}</td>
-                            <td>{{ `${row.currency_type.symbol} ${row.total}` }}</td>
+                        <tr slot-scope="{ index, row }" :key="index">
+                            <td>{{ row.tipo_servicio }}</td>
+                            <td>{{ row.servicio }}</td>
+                            <td>{{ row.examen }}</td>
+                            <td>{{ row.cant}}</td>
                         </tr>
 
                     </simple-data-table>

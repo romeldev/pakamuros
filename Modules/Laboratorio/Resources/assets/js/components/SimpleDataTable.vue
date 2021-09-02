@@ -97,7 +97,7 @@
               "
             >
               <v-btn
-                color="danger"
+                color="error"
                 @click.prevent="clickDownload('pdf')"
                 :loading="loading_submit"
                 ><v-icon left> mdi-file-pdf </v-icon>Exportar PDF</v-btn
@@ -128,53 +128,31 @@
                 :index="customIndex(index)"
               ></slot>
             </tbody>
-            <tfoot
-              v-if="
-                resource == 'reports/debts' ||
-                resource == 'reports/purchases' ||
-                resource == 'reports/fixed-asset-purchases'
-              "
-            >
-              <tr>
-                <td :colspan="resource == 'reports/debts' ? 10 : 8"></td>
-                <td><strong>Totales PEN</strong></td>
-                <td>{{ totals.acum_total_exonerated }}</td>
-                <td>{{ totals.acum_total_unaffected }}</td>
-                <td>{{ totals.acum_total_free }}</td>
-
-                <td>{{ totals.acum_total_taxed }}</td>
-                <td>{{ totals.acum_total_igv }}</td>
-                <td>{{ totals.acum_total }}</td>
-              </tr>
-              <tr>
-                <td :colspan="resource == 'reports/debts' ? 10 : 8"></td>
-                <td><strong>Totales USD</strong></td>
-                <td></td>
-                <td></td>
-                <td></td>
-
-                <td>{{ totals.acum_total_taxed_usd }}</td>
-                <td>{{ totals.acum_total_igv_usd }}</td>
-                <td>{{ totals.acum_total_usd }}</td>
-              </tr>
-            </tfoot>
           </table>
           <div>
-            <v-select
-              v-model="pagination.per_page"
-              :items="[3,6,9]"
-              outlined
-              dense
-              hide-details
-              style="width: 8rem !important"
-              label="Items por pagina"
-              @change="handlePageSizeChange"
-            ></v-select>
-            <v-pagination
-              @current-change="getRecords"
-              v-model="pagination.current_page"
-              :length="pagination.total"
-            ></v-pagination>
+            <div style="width='10rem;'">
+              <v-select
+                v-model="pagination.per_page"
+                :items="[3, 6, 9]"
+                outlined
+                dense
+                hide-details
+                :disabled="loading_submit"
+                style="width: 8rem !important"
+                label="Items por pagina"
+                @change="handlePageSizeChange"
+              ></v-select>
+            </div>
+            <div style="width='20rem;'">
+              <v-pagination
+               :disabled="loading_submit"
+                @current-change="getRecords"
+                @input="handlePageChange"
+                v-model="pagination.current_page"
+                :length="pagination.last_page"
+                total-visible="7"
+              ></v-pagination>
+            </div>
           </div>
         </div>
       </div>
@@ -211,7 +189,7 @@ export default {
       records: [],
       headers: headers_token,
       document_types: [],
-      pagination: {},
+      pagination: { per_page: 6 },
       search: {},
       totals: {},
       establishment: null,
@@ -255,6 +233,10 @@ export default {
       this.resource === "reports/debts" ? "customers" : "suppliers";
   },
   methods: {
+    handlePageChange(value) {
+      this.page = value;
+      this.getRecords();
+    },
     handlePageSizeChange(size) {
       this.pagination.per_page = size;
       this.pagination.current_page = 1;
@@ -298,19 +280,11 @@ export default {
     },
     initForm() {
       this.form = {
-        establishment_id: null,
-        person_id: null,
-        type_person: null,
-        document_type_id: null,
         period: "month",
         date_start: moment().format("YYYY-MM-DD"),
         date_end: moment().format("YYYY-MM-DD"),
         month_start: moment().format("YYYY-MM"),
         month_end: moment().format("YYYY-MM"),
-        promoter_id: null,
-        state_type_id: null,
-        include_categories: false,
-        guides: null,
       };
     },
     customIndex(index) {
@@ -328,17 +302,18 @@ export default {
     getRecords() {
       return axios
         .get(`/${this.resource}/records?${this.getQueryParameters()}`)
-        .then((response) => {
-          this.records = response.data.data;
-          this.pagination = response.data.meta;
-          this.pagination.per_page = parseInt(response.data.meta.per_page);
+        .then(({ data }) => {
+          this.records = data.data;
+          this.pagination = data;
+          console.log("paso");
+          this.pagination.per_page = parseInt(data.per_page);
           this.loading_submit = false;
         });
     },
     getQueryParameters() {
       return queryString.stringify({
         page: this.pagination.current_page,
-        limit: this.limit,
+        per_page: this.pagination.per_page,
         ...this.form,
       });
     },
