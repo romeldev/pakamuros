@@ -305,7 +305,6 @@ export default {
         .then(({ data }) => {
           this.records = data.data;
           this.pagination = data;
-          console.log("paso");
           this.pagination.per_page = parseInt(data.per_page);
           this.loading_submit = false;
         });

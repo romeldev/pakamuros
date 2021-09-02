@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 
 class ProductionPerServiceController extends Controller
 {
@@ -17,8 +20,7 @@ class ProductionPerServiceController extends Controller
     public function records(Request $request)
     {
         $records = $this->getRecords($request->all());
-        $values = $records->paginate($request->per_page);
-        return $values;
+        return $this->paginate($records,$request->per_page);
     }
     public function getRecords($request)
     {
@@ -48,17 +50,13 @@ class ProductionPerServiceController extends Controller
                 $d_end   = $date_end;
                 break;
         }
-
-        $model = DB::table('Examenes AS e');
-        $model = $model->selectRaw("ts.Descripcion AS tipo_servicio, s.Nombre AS servicio, e.Descripcion AS examen, COUNT(e.Descripcion) AS cant");
-        $model = $model->join('OrdenesLaboratorio AS ol', 'ol.IdOrdenLaboratorio', '=', 'e.IdOrdenLaboratorio');
-        $model = $model->join(DB::Raw('SIGH.dbo.Servicios AS s'), 'ol.IdServicio', '=', DB::Raw('s.IdServicio'));
-        $model = $model->join(DB::Raw('SIGH.dbo.TiposServicio AS ts'), DB::Raw('s.IdTipoServicio'), '=', DB::Raw('ts.IdTipoServicio'));
-        $model = $model->whereBetween(DB::Raw('CONVERT(date, ol.FechaCreacion)'), [$d_start, $d_end]);
-        $model = $model->where('ol.Estado', '!=', "'Ingresado'")->whereNull('e.examen_id');
-        $model = $model->whereNull('e.examen_id');
-        $model = $model->orderByRaw('ts.Descripcion','s.Nombre', 'e.Descripcion');
-        $model = $model->groupByRaw('ts.Descripcion, s.Nombre, e.Descripcion');
-        return $model;
+        $values = DB::connection("sqlsrv")->select("EXEC lab_produccion_servicio_per_dates ?,?", [$d_start, $d_end]);
+        return $values;
+    }
+    public function paginate($items, $perPage = 15, $page = null, $options = [])
+    {
+        $page = $page ?: (Paginator::resolveCurrentPage() ?: 1);
+        $items = $items instanceof Collection ? $items : Collection::make($items);
+        return new LengthAwarePaginator($items->forPage($page, $perPage), $items->count(), $perPage, $page, $options);
     }
 }
