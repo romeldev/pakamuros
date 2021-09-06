@@ -7,10 +7,10 @@
                 <div class="card-body">
                     <simple-data-table :applyCustomer="true" :resource="resource">
                         <tr slot="heading">
-                            <th class="">Tip. Servicio</th>
-                            <th class="">Servicio</th>
-                            <th class="">Examen</th>
-                            <th class="">Cantidad</th>
+                            <th width="30%">Tip. Servicio</th>
+                            <th width="30%">Servicio</th>
+                            <th width="30%">Examen</th>
+                            <th width="10%">Cantidad</th>
                         <tr>
                         <tr slot-scope="{ index, row }" :key="index">
                             <td>{{ row.tipo_servicio }}</td>

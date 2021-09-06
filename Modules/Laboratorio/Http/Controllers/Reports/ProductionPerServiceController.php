@@ -2,6 +2,8 @@
 
 namespace Modules\Laboratorio\Http\Controllers\Reports;
 
+use App\Classes\MPDFClass;
+use App\Exports\Laboratorio\ProductionPerServiceExport;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -53,6 +55,36 @@ class ProductionPerServiceController extends Controller
         $values = DB::connection("sqlsrv")->select("EXEC lab_produccion_servicio_per_dates ?,?", [$d_start, $d_end]);
         return $values;
     }
+    public function pdf(Request $request)
+    {
+        set_time_limit(1800); // Maximo 30 minutos
+        $reports = $this->getRecords($request->all());
+
+        $pdf = new MPDFClass(
+            [
+                'margin_top'   => 10,
+                'margin_bottom' => 20,
+                'margin_header'        => 5,
+                'margin_footer'        => 5,
+            ]
+        );
+        $user = auth()->user()->Apellidos ." ".auth()->user()->Nombres;
+        $pdf->getMpdf()->SetFooter('Generado el: {DATE d-m-Y h:i A}|' . $user . '|Página {PAGENO} de {nbpg}');
+        $pdf->loadView('tenant.reports.promoters.report_pdf', compact("reports", "company"));
+
+        $filename = 'Reporte_Deudas_Pendientes' . date('YmdHis');
+        return $pdf->stream($filename . '.pdf');
+    }
+
+    public function excel(Request $request)
+    {
+        $records = $this->getRecords($request->all());
+
+        return (new ProductionPerServiceExport)
+            ->records($records)
+            ->download('ProduccionPerService' . Carbon::now() . '.xlsx');
+    }
+
     public function paginate($items, $perPage = 15, $page = null, $options = [])
     {
         $page = $page ?: (Paginator::resolveCurrentPage() ?: 1);

@@ -98,6 +98,7 @@
             >
               <v-btn
                 color="error"
+                v-if="resource !='laboratorio/reports/produccion/servicio'"
                 @click.prevent="clickDownload('pdf')"
                 :loading="loading_submit"
                 ><v-icon left> mdi-file-pdf </v-icon>Exportar PDF</v-btn
