@@ -290,7 +290,7 @@ __webpack_require__.r(__webpack_exports__);
 
       this.loading = true;
       this.items = [];
-      axios.post("/api/oxigeno/buscar/atenciones-covid", {
+      axios.post("/api/oxigeno/buscar/atenciones", {
         tipo: "IdAtencion",
         parametro: this.editedItem.id_atencion,
         page: 1,

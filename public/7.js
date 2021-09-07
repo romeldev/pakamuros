@@ -130,6 +130,66 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -160,7 +220,9 @@ __webpack_require__.r(__webpack_exports__);
         cantidad: null,
         fecha_apertura: "",
         hora_apertura: "",
-        receta: null
+        receta: null,
+        tipo_flujo_contenedor: "RED",
+        contenedores: []
       },
       atencion: {
         ApellidosNombres: null,
@@ -174,7 +236,15 @@ __webpack_require__.r(__webpack_exports__);
       },
       entriesPrescriptores: [],
       entriesFlujoConsumo: [],
-      errors: []
+      entriesContenedores: [],
+      contenedorSelected: null,
+      entriesTiposFlujoContenedor: [{
+        value: "RED"
+      }, {
+        value: "CILINDRO"
+      }],
+      errors: [],
+      headers: []
     };
   },
   computed: {
@@ -191,10 +261,22 @@ __webpack_require__.r(__webpack_exports__);
       get: function get() {
         if (this.dialog) {
           if (this.actions === "UPDATE") {
-            this.editedItem = this.prescripcion;
+            Object.assign(this.editedItem, this.prescripcion);
+            this.editedItem.contenedores = [];
             this.editedItem.receta = null; //this.editedItem.cantidad = null;
 
             this.buscarAtencion();
+          } else {
+            this.editedItem.contenedores = [{
+              id: "1",
+              id_tipo_contenedor: "5",
+              disponibilidad: ".14",
+              capacidad: "100000.00",
+              serie: "R. HOSPITAL 01",
+              n_iden_propietario: "20230089630",
+              tipo: "RED",
+              text: "R. HOSPITAL 01-RED"
+            }];
           }
 
           this.initState();
@@ -204,23 +286,52 @@ __webpack_require__.r(__webpack_exports__);
       },
       set: function set(val) {
         if (val === false) {
-          this.editedItem = {
+          Object.assign(this.editedItem, {
             id_paciente: null,
+            id_empleado_prescribe: null,
             id_atencion: null,
             cantidad: null,
             fecha_apertura: "",
-            hora_apertura: ""
-          };
-          this.atencion = {
+            hora_apertura: "",
+            receta: null,
+            tipo_flujo_contenedor: "RED",
+            contenedores: []
+          });
+          Object.assign(this.atencion, {
             ApellidosNombres: null,
             IdAtencion: null,
             Servicio: null
-          };
+          });
           this.errors = [];
         }
 
         this.$emit("update:dialog", val);
       }
+    },
+    contenedoresItems: function contenedoresItems() {
+      return this.entriesContenedores.map(function (entry) {
+        var text = "".concat(entry.serie, "-").concat(entry.tipo);
+        return Object.assign({}, entry, {
+          text: text
+        });
+      });
+    },
+    contenedoresItemsFilter: function contenedoresItemsFilter() {
+      var _this = this;
+
+      return this.contenedoresItems.filter(function (entry) {
+        var id_tipo_contenedor = entry.id_tipo_contenedor;
+
+        if (_this.editedItem.tipo_flujo_contenedor === "CILINDRO" && id_tipo_contenedor == 1) {
+          return true;
+        }
+
+        if (_this.editedItem.tipo_flujo_contenedor !== "CILINDRO" && id_tipo_contenedor != 1) {
+          return true;
+        }
+
+        return false;
+      });
     }
   },
   watch: {
@@ -231,14 +342,69 @@ __webpack_require__.r(__webpack_exports__);
     },
     "atencion.IdPaciente": {
       handler: function handler(val, oldVal) {
-        console.log();
         this.editedItem.id_paciente = val;
+      }
+    },
+    "editedItem.tipo_flujo_contenedor": {
+      handler: function handler(val, oldVal) {
+        var contenedores = this.editedItem.contenedores;
+
+        if (val === "CILINDRO") {
+          contenedores = contenedores.filter(function (item) {
+            return item.id_tipo_contenedor == 1;
+          });
+        } else {
+          contenedores.forEach(function (element, index) {
+            if (element.id_tipo_contenedor == 1) {
+              contenedores.splice(index, 1);
+            }
+          });
+          contenedores = [{
+            id: "1",
+            id_tipo_contenedor: "5",
+            disponibilidad: ".14",
+            capacidad: "100000.00",
+            serie: "R. HOSPITAL 01",
+            n_iden_propietario: "20230089630",
+            tipo: "RED",
+            text: "R. HOSPITAL 01-RED"
+          }];
+        }
+
+        this.editedItem.contenedores = contenedores;
       }
     }
   },
   mounted: function mounted() {
     this.getPrescriptores();
     this.getFlujoConsumo();
+    this.getContenedores();
+    this.headers = [{
+      text: "Serie",
+      value: "serie",
+      sortable: false,
+      width: "22%"
+    }, {
+      text: "Tipo",
+      value: "tipo",
+      sortable: false,
+      width: "26%"
+    }, {
+      text: "Capacidad",
+      value: "capacidad",
+      sortable: false,
+      width: "20%"
+    }, {
+      text: "Disponibilidad",
+      value: "disponibilidad",
+      sortable: false,
+      width: "20%"
+    }, {
+      text: "",
+      value: "actions",
+      sortable: false,
+      width: "12%"
+    }];
   },
   methods: {
     initState: function initState() {
@@ -246,12 +412,25 @@ __webpack_require__.r(__webpack_exports__);
       this.editedItem.fecha_apertura = date.substr(0, 10);
       this.editedItem.hora_apertura = date.substr(11, 17);
     },
-    getPrescriptores: function getPrescriptores() {
-      var _this = this;
+    getContenedores: function getContenedores() {
+      var _this2 = this;
 
-      axios.post("/api/oxigeno/prescriptores-select").then(function (_ref) {
+      axios.post("/api/oxigeno/contenedor/select-from-hospital").then(function (_ref) {
         var data = _ref.data;
-        _this.entriesPrescriptores = data.resultados;
+        _this2.entriesContenedores = data;
+      })["catch"](function (error) {
+        Toast.fire({
+          icon: "error",
+          title: error.response.data.message
+        });
+      });
+    },
+    getPrescriptores: function getPrescriptores() {
+      var _this3 = this;
+
+      axios.post("/api/oxigeno/prescriptores-select").then(function (_ref2) {
+        var data = _ref2.data;
+        _this3.entriesPrescriptores = data.resultados;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",
@@ -260,11 +439,11 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     getFlujoConsumo: function getFlujoConsumo() {
-      var _this2 = this;
+      var _this4 = this;
 
-      axios.post("/api/oxigeno/flujo-consumo-select").then(function (_ref2) {
-        var data = _ref2.data;
-        _this2.entriesFlujoConsumo = data.resultados;
+      axios.post("/api/oxigeno/flujo-consumo-select").then(function (_ref3) {
+        var data = _ref3.data;
+        _this4.entriesFlujoConsumo = data.resultados;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",
@@ -273,13 +452,25 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     save: function save() {
-      var _this3 = this;
+      var _this5 = this;
 
       var id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado_apertura = id;
+      var resp = [];
+      this.editedItem.contenedores.forEach(function (element) {
+        resp.push(element.id);
+      });
+
+      if (this.editedItem.contenedores.length === 0) {
+        return this.$store.dispatch("SWAL_MESSAGE", {
+          message: "Debes de seleccionar al menos una fuente de oxigeno"
+        });
+      }
+
+      this.editedItem.id_contenedores = resp;
       var url_action = this.actions === "UPDATE" ? "/api/oxigeno/prescripcion/update" : "/api/oxigeno/prescripcion/store";
-      axios.post(url_action, this.editedItem).then(function (_ref3) {
-        var data = _ref3.data;
+      axios.post(url_action, this.editedItem).then(function (_ref4) {
+        var data = _ref4.data;
 
         if (data.status == "200") {
           Toast.fire({
@@ -287,9 +478,9 @@ __webpack_require__.r(__webpack_exports__);
             title: data.message
           });
 
-          _this3.$emit("update:actions", "SUCCESS");
+          _this5.$emit("update:actions", "SUCCESS");
 
-          _this3.dialogState = false;
+          _this5.dialogState = false;
         } else {
           Toast.fire({
             icon: "error",
@@ -304,26 +495,26 @@ __webpack_require__.r(__webpack_exports__);
 
         if (error.response.status == 422) {
           //console.log(errors);
-          _this3.errors = error.response.data.errors;
+          _this5.errors = error.response.data.errors;
         } // console.log(error.config);
 
       });
     },
     buscarAtencion: function buscarAtencion() {
-      var _this4 = this;
+      var _this6 = this;
 
       this.loading = true;
       this.items = [];
-      axios.post("/api/oxigeno/buscar/atenciones-covid", {
+      axios.post("/api/oxigeno/buscar/atenciones", {
         tipo: "IdAtencion",
         parametro: this.editedItem.id_atencion,
         page: 1,
         pagesize: 6
-      }).then(function (_ref4) {
-        var data = _ref4.data;
+      }).then(function (_ref5) {
+        var data = _ref5.data;
 
         if (data.resultado.data.length > 0) {
-          _this4.atencion = data.resultado.data[0];
+          _this6.atencion = data.resultado.data[0];
         }
       })["catch"](function (error) {
         if (error.response) {
@@ -333,8 +524,37 @@ __webpack_require__.r(__webpack_exports__);
           } // console.log(error.config);
 
       })["finally"](function () {
-        _this4.loading = false;
+        _this6.loading = false;
       });
+    },
+    addContenedores: function addContenedores() {
+      var _this7 = this;
+
+      if (this.contenedorSelected != null) {
+        var foundIndex = null;
+        foundIndex = this.editedItem.contenedores.findIndex(function (x) {
+          return x.id === _this7.contenedorSelected.id;
+        });
+
+        if (foundIndex === -1) {
+          this.editedItem.contenedores.push(this.contenedorSelected);
+          this.contenedorSelected = null;
+        } else {
+          window.alert("Contendor ya registrado");
+        }
+      } else {
+        window.alert("Seleccione primero un contenedor");
+      }
+    },
+    removeContenedor: function removeContenedor(item) {
+      var foundIndex = null;
+      foundIndex = this.editedItem.contenedores.findIndex(function (x) {
+        return x.id === item.id;
+      });
+
+      if (foundIndex != -1) {
+        this.editedItem.contenedores.splice(foundIndex, 1);
+      }
     }
   }
 });
@@ -353,7 +573,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\n.input-x-small[data-v-2fda39d5] {\r\n  height: 1.5rem !important;\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-2fda39d5] {\r\n  height: 1.5rem !important;\r\n  width: 7rem !important;\r\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-2fda39d5] {\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-2fda39d5] {\r\n  height: 1.5rem !important;\r\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-2fda39d5] {\r\n  width: 1.5rem;\r\n  height: 1.5rem;\n}\r\n", ""]);
+exports.push([module.i, "\n.input-x-small[data-v-2fda39d5] {\r\n  height: 1.5rem !important;\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-2fda39d5] {\r\n  height: 1.5rem !important;\r\n  width: 7rem !important;\r\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-2fda39d5] {\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-2fda39d5] {\r\n  height: 1.5rem !important;\r\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-2fda39d5] {\r\n  width: 1.5rem;\r\n  height: 1.5rem;\n}\nfieldset[data-v-2fda39d5] {\r\n  display: block;\r\n  -webkit-margin-start: 2px !important;\r\n          margin-inline-start: 2px !important;\r\n  -webkit-margin-end: 2px !important;\r\n          margin-inline-end: 2px !important;\r\n  -webkit-padding-before: 0.35em !important;\r\n          padding-block-start: 0.35em !important;\r\n  -webkit-padding-start: 0.75em !important;\r\n          padding-inline-start: 0.75em !important;\r\n  -webkit-padding-end: 0.75em !important;\r\n          padding-inline-end: 0.75em !important;\r\n  -webkit-padding-after: 0.625em !important;\r\n          padding-block-end: 0.625em !important;\r\n  min-inline-size: -webkit-min-content !important;\r\n  min-inline-size: -moz-min-content !important;\r\n  min-inline-size: min-content !important;\r\n  border-width: 1px !important;\r\n  border-style: groove !important;\r\n  border-color: threedface !important;\r\n  -o-border-image: initial !important;\r\n     border-image: initial !important;\r\n  width: 100%;\r\n  height: 100%;\n}\nlegend[data-v-2fda39d5] {\r\n  font-size: 14px;\r\n  display: block !important;\r\n  -webkit-padding-start: 2px !important;\r\n          padding-inline-start: 2px !important;\r\n  -webkit-padding-end: 2px !important;\r\n          padding-inline-end: 2px !important;\r\n  border-width: initial !important;\r\n  border-style: none !important;\r\n  border-color: initial !important;\r\n  -o-border-image: initial !important;\r\n     border-image: initial !important;\n}\r\n", ""]);
 
 // exports
 
@@ -529,10 +749,10 @@ var render = function() {
                     { staticClass: "py-1", attrs: { cols: "auto" } },
                     [
                       _c("v-autocomplete", {
-                        staticClass: "form-control",
                         staticStyle: { width: "10rem !important" },
                         attrs: {
-                          solo: "",
+                          outlined: "",
+                          dense: "",
                           label: "Oxigeno L/min",
                           items: _vm.entriesFlujoConsumo,
                           "error-messages": _vm.errors.cantidad,
@@ -651,6 +871,156 @@ var render = function() {
                           expression: "editedItem.receta"
                         }
                       })
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c("v-divider"),
+              _vm._v(" "),
+              _c(
+                "fieldset",
+                { staticClass: "mb-1" },
+                [
+                  _c(
+                    "legend",
+                    { staticStyle: { "font-size": "11px !important" } },
+                    [_vm._v("FUENTE DE OXIGENO")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-row",
+                    [
+                      _c(
+                        "v-col",
+                        { staticClass: "py-1 px-1", attrs: { cols: "auto" } },
+                        [
+                          _c("v-select", {
+                            staticStyle: { width: "15rem !important" },
+                            attrs: {
+                              outlined: "",
+                              dense: "",
+                              "hide-details": "",
+                              label: "Tipo Fuente",
+                              items: _vm.entriesTiposFlujoContenedor,
+                              "error-messages":
+                                _vm.errors.tipo_flujo_contenedor,
+                              "item-value": "value",
+                              "item-text": "value"
+                            },
+                            model: {
+                              value: _vm.editedItem.tipo_flujo_contenedor,
+                              callback: function($$v) {
+                                _vm.$set(
+                                  _vm.editedItem,
+                                  "tipo_flujo_contenedor",
+                                  $$v
+                                )
+                              },
+                              expression: "editedItem.tipo_flujo_contenedor"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { staticClass: "py-1 px-1", attrs: { cols: "auto" } },
+                        [
+                          _c("v-autocomplete", {
+                            staticStyle: { width: "15rem !important" },
+                            attrs: {
+                              outlined: "",
+                              dense: "",
+                              "hide-details": "",
+                              label: "Contenedor",
+                              items: _vm.contenedoresItemsFilter,
+                              disabled:
+                                _vm.editedItem.tipo_flujo_contenedor === "RED",
+                              "append-outer-icon": "mdi-plus-circle-outline",
+                              "return-object": ""
+                            },
+                            on: {
+                              "click:append-outer": function($event) {
+                                return _vm.addContenedores()
+                              }
+                            },
+                            model: {
+                              value: _vm.contenedorSelected,
+                              callback: function($$v) {
+                                _vm.contenedorSelected = $$v
+                              },
+                              expression: "contenedorSelected"
+                            }
+                          })
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-row",
+                    [
+                      _c(
+                        "v-col",
+                        { staticClass: "py-1 px-1", attrs: { cols: "12" } },
+                        [
+                          _c("v-data-table", {
+                            attrs: {
+                              headers: _vm.headers,
+                              "no-data-text":
+                                "No se ha seleccionado ninguna fuente de oxigeno",
+                              "full-width": "",
+                              dense: "",
+                              items: _vm.editedItem.contenedores,
+                              "footer-props": {
+                                "items-per-page-options": [5]
+                              },
+                              "items-per-page": 5
+                            },
+                            scopedSlots: _vm._u([
+                              {
+                                key: "item.actions",
+                                fn: function(ref) {
+                                  var item = ref.item
+                                  return [
+                                    _c(
+                                      "v-btn",
+                                      {
+                                        attrs: {
+                                          icon: "",
+                                          disabled:
+                                            _vm.editedItem
+                                              .tipo_flujo_contenedor === "RED"
+                                        },
+                                        on: {
+                                          click: function($event) {
+                                            return _vm.removeContenedor(item)
+                                          }
+                                        }
+                                      },
+                                      [
+                                        _c(
+                                          "v-icon",
+                                          { attrs: { color: "error" } },
+                                          [_vm._v("mdi-minus-circle-outline")]
+                                        )
+                                      ],
+                                      1
+                                    )
+                                  ]
+                                }
+                              }
+                            ])
+                          })
+                        ],
+                        1
+                      )
                     ],
                     1
                   )
