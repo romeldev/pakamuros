@@ -11,10 +11,18 @@ Route::group(['prefix' => 'farmacia', 'namespace' => 'Farmacia'], function () {
 
 });
 
-// Peticiones asociadas a reportes
-Route::group(['prefix' => 'farmacia/reportes', 'namespace' => 'Farmacia\Reportes'], function ()
+// Peticiones asociadas a reporte: consumo por cuenta
+Route::group(['prefix' => 'farmacia/reportes/consumo_cuenta', 'namespace' => 'Farmacia\Reportes'], function ()
 {
-    Route::post('consumo_cuenta/componentes', 'ConsumoCuentaController@componentes');
-    Route::post('consumo_cuenta/atenciones/{nroCuenta}', 'ConsumoCuentaController@getListaAtenciones');
+    Route::post('componentes', 'ConsumoCuentaController@componentes');
+    Route::post('atenciones/{nroCuenta}', 'ConsumoCuentaController@getListaAtenciones');
+    Route::get('meses/{nroCuenta}', 'ConsumoCuentaController@relacionMesesPorCuenta');
 });
 
+// Peticiones asociadas a reporte: ICI / IDI mensual
+Route::group(['prefix' => 'farmacia/reportes/ixi_mensual', 'namespace' => 'Farmacia\Reportes'], function ()
+{
+    Route::get('componentes', 'IxiMensualController@componentes');
+    Route::get('buscar_por_periodo/{periodo}', 'IxiMensualController@buscarPorPeriodo');
+    Route::get('indicadores/{periodo}/{codigo}/{tipsum}', 'IxiMensualController@getIndicadores');
+});

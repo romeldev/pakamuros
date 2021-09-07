@@ -1,4 +1,5 @@
 const mix = require('laravel-mix');
+const path = require('path')
 
 /*
  |--------------------------------------------------------------------------
@@ -10,6 +11,16 @@ const mix = require('laravel-mix');
  | file for the application as well as bundling up all the JS files.
  |
  */
+ mix.webpackConfig({
+    resolve: {
+        modules: [
+            'node_modules'
+        ],
+        alias: {
+            '@viewsModuleLaboratorio' :  path.resolve(__dirname, 'Modules/Laboratorio/Resources/assets/js/views'),
+        }
+    }
+});
 
 mix.js('resources/js/app.js', 'public/js')
     .sass('resources/sass/app.scss', 'public/css')

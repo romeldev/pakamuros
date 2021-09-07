@@ -1,0 +1,1038 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporte_ici_mensual" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b6307604-3498-4a58-afe7-fd4d604e8795">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="616"/>
+	<property name="ireport.y" value="23"/>
+	<parameter name="codigo_pre" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="annomes" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="logo_minsa" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="logo_sismed" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select * from SIGH.dbo.HGJ_VIEW_REPORTE_ICI_MENSUAL
+where codigo_pre = $P{codigo_pre} and tipsum = 'D' and annomes = $P{annomes}
+order by nombre_medicamento asc]]>
+	</queryString>
+	<field name="red" class="java.lang.String"/>
+	<field name="microred" class="java.lang.String"/>
+	<field name="establecimiento" class="java.lang.String"/>
+	<field name="periodo_descrip" class="java.lang.String"/>
+	<field name="codigo_eje" class="java.lang.String"/>
+	<field name="codigo_pre" class="java.lang.String"/>
+	<field name="tipsum" class="java.lang.String"/>
+	<field name="annomes" class="java.lang.String"/>
+	<field name="codigo_med" class="java.lang.String"/>
+	<field name="saldo" class="java.lang.Integer"/>
+	<field name="precio" class="java.lang.Double"/>
+	<field name="ingre" class="java.lang.Integer"/>
+	<field name="reingre" class="java.lang.Integer"/>
+	<field name="venta" class="java.lang.Integer"/>
+	<field name="sis" class="java.lang.Integer"/>
+	<field name="intersan" class="java.lang.Integer"/>
+	<field name="fac_perd" class="java.lang.Integer"/>
+	<field name="defnac" class="java.lang.Integer"/>
+	<field name="exo" class="java.lang.Integer"/>
+	<field name="soat" class="java.lang.Integer"/>
+	<field name="credhosp" class="java.lang.Integer"/>
+	<field name="otr_conv" class="java.lang.Integer"/>
+	<field name="devol" class="java.lang.Integer"/>
+	<field name="vencido" class="java.lang.Integer"/>
+	<field name="merma" class="java.lang.Integer"/>
+	<field name="distri" class="java.lang.Integer"/>
+	<field name="transf" class="java.lang.Integer"/>
+	<field name="ventainst" class="java.lang.Integer"/>
+	<field name="dev_ven" class="java.lang.Integer"/>
+	<field name="dev_merma" class="java.lang.Integer"/>
+	<field name="otras_sal" class="java.lang.Integer"/>
+	<field name="stock_fin" class="java.lang.Integer"/>
+	<field name="stock_fin1" class="java.lang.Integer"/>
+	<field name="req" class="java.lang.Integer"/>
+	<field name="total" class="java.lang.Integer"/>
+	<field name="fec_exp" class="java.sql.Date"/>
+	<field name="do_saldo" class="java.lang.Integer"/>
+	<field name="do_ingre" class="java.lang.Integer"/>
+	<field name="do_con" class="java.lang.Integer"/>
+	<field name="do_otr" class="java.lang.Integer"/>
+	<field name="do_tot" class="java.lang.Integer"/>
+	<field name="do_stk" class="java.lang.Integer"/>
+	<field name="do_fecexp" class="java.sql.Date"/>
+	<field name="fecha" class="java.sql.Date"/>
+	<field name="usuario" class="java.lang.String"/>
+	<field name="indiproc" class="java.lang.String"/>
+	<field name="sit" class="java.lang.String"/>
+	<field name="indisiga" class="java.lang.String"/>
+	<field name="dstkcero" class="java.lang.Integer"/>
+	<field name="mptorepo" class="java.lang.Integer"/>
+	<field name="idproducto" class="java.lang.Integer"/>
+	<field name="inconsistencia" class="java.lang.Integer"/>
+	<field name="corregido" class="java.lang.Integer"/>
+	<field name="obs" class="java.lang.String"/>
+	<field name="nombre_medicamento" class="java.lang.String"/>
+	<field name="subtotal_saldo" class="java.lang.Double"/>
+	<field name="subtotal_ingresos" class="java.lang.Double"/>
+	<field name="subtotal_ventas" class="java.lang.Double"/>
+	<field name="subtotal_sis" class="java.lang.Double"/>
+	<field name="subtotal_intersan" class="java.lang.Double"/>
+	<field name="subtotal_fac_perd" class="java.lang.Double"/>
+	<field name="subtotal_defnac" class="java.lang.Double"/>
+	<field name="subtotal_exo" class="java.lang.Double"/>
+	<field name="subtotal_soat" class="java.lang.Double"/>
+	<field name="subtotal_credhosp" class="java.lang.Double"/>
+	<field name="subtotal_otr_conv" class="java.lang.Double"/>
+	<field name="subtotal_vencido" class="java.lang.Double"/>
+	<field name="subtotal_merma" class="java.lang.Double"/>
+	<field name="subtotal_otras_salidas" class="java.lang.Double"/>
+	<field name="subtotal_stockfin" class="java.lang.Double"/>
+	<field name="forma_farmaceutica" class="java.lang.String"/>
+	<field name="subtotal_distri" class="java.lang.Double"/>
+	<field name="rec_vtas" class="java.lang.Integer"/>
+	<field name="rec_sis" class="java.lang.Double"/>
+	<field name="rec_ints" class="java.lang.Integer"/>
+	<field name="rec_dn" class="java.lang.Integer"/>
+	<field name="rec_exo" class="java.lang.Integer"/>
+	<field name="rec_soat" class="java.lang.Integer"/>
+	<field name="rec_crehos" class="java.lang.Integer"/>
+	<field name="rec_otrcon" class="java.lang.Integer"/>
+	<field name="estado" class="java.lang.Integer"/>
+	<field name="subtotal_reingre" class="java.lang.Double"/>
+	<field name="subtotal_transf" class="java.lang.Double"/>
+	<field name="subtotal_ventainst" class="java.lang.Double"/>
+	<field name="subtotal_do_saldo" class="java.lang.Double"/>
+	<field name="subtotal_do_ingre" class="java.lang.Double"/>
+	<field name="subtotal_do_con" class="java.lang.Double"/>
+	<field name="subtotal_do_otr" class="java.lang.Double"/>
+	<field name="subtotal_do_stk" class="java.lang.Double"/>
+	<variable name="subtotal_saldo_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_saldo}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_ingresos_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_ingresos}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_ventas_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_ventas}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_sis_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_sis}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_intersan_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_intersan}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_fac_perd_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_fac_perd}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_defnac_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_defnac}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_exo_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_exo}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_soat_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_soat}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_credhosp_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_credhosp}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_otr_conv_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_otr_conv}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_vencido_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_vencido}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_merma_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_merma}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_otras_salidas_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_otras_salidas}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_stockfin_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_stockfin}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_distri_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_distri}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_do_ingre_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_do_ingre}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_do_con_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_do_con}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_do_otr_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_do_otr}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_do_stk_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_do_stk}]]></variableExpression>
+	</variable>
+	<variable name="subtotal_do_saldo_1" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal_do_saldo}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="70">
+			<staticText>
+				<reportElement mode="Transparent" x="133" y="19" width="86" height="11" uuid="080f4643-7d1b-43c0-b87a-b47980b031ec"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[RED]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="133" y="30" width="86" height="11" uuid="caceb762-c54e-4677-ace4-f66961255316"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[MICRORED]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="133" y="41" width="86" height="11" uuid="4cbb69ec-f639-4efe-aa09-f410a417a1c0"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[ESTABLECIMIENTO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="657" y="55" width="145" height="11" uuid="4587ee7f-a2d4-43a4-9c41-5db27ec30544"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{periodo_descrip}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="657" y="35" width="145" height="9" uuid="03ce15bc-6d24-4c6e-8fe1-a526874db395"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[INFORME DE CONSUMO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="657" y="44" width="145" height="11" uuid="b12a579f-fdd7-4b1f-bae3-8075323deec0"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DONACIONES]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="219" y="19" width="380" height="11" uuid="85aea68f-8165-40ef-a82f-02723fafc4ed"/>
+				<box leftPadding="2">
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{red}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="219" y="30" width="380" height="11" uuid="f4506e97-74c5-4a16-8d99-536a4bcd5f07"/>
+				<box leftPadding="2">
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{microred}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="219" y="41" width="380" height="11" uuid="267c65c6-408c-46f0-8ab4-c641281521c2"/>
+				<box leftPadding="2">
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{establecimiento}]]></textFieldExpression>
+			</textField>
+			<image scaleImage="RetainShape">
+				<reportElement x="22" y="24" width="100" height="26" uuid="7b6f881a-15d9-4c32-95df-080e112308c3"/>
+				<imageExpression><![CDATA[$P{logo_minsa}]]></imageExpression>
+			</image>
+			<image scaleImage="RetainShape" hAlign="Center" vAlign="Middle">
+				<reportElement x="657" y="0" width="145" height="35" uuid="07ea14b5-f426-4252-b614-305f7f16dc34"/>
+				<imageExpression><![CDATA[$P{logo_sismed}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="133" y="0" width="464" height="19" forecolor="#CC0033" uuid="b6bd1a00-dea3-455d-ab7c-4dce8df9f101"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{estado}==0?"ESTADO: POR REVISIÓN":""]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="63" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Transparent" x="24" y="0" width="390" height="9" uuid="3fa6fd5f-218a-4104-999d-6b9a5d0937a2"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PRODUCTO FARMACEÚTICO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="24" y="9" width="45" height="43" uuid="e6c3e5fc-dc76-4ba6-b778-0b2a3b616bbb"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[CÓDIGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="69" y="9" width="260" height="43" uuid="fb97c7fc-3a7a-423d-b26f-0ad2f07da8ed"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[DESCRIPCIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="329" y="9" width="45" height="43" uuid="f82a594f-3a3f-49be-96a1-ebb01756aa33"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[UNIDAD CONSUMO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="24" y="52" width="45" height="9" uuid="5af8a4e3-a502-48c3-8704-4af13d869ea4"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[A]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="69" y="52" width="260" height="9" uuid="7bb6b258-bd1c-462b-8e3d-1ee077a62440"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[B]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="329" y="52" width="45" height="9" uuid="8269bb07-14ea-478b-951b-827d559e9ba7"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[C]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="418" y="0" width="384" height="9" uuid="815e7b54-42e6-4987-af41-013d02fe4f20"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DONACIONES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="418" y="9" width="55" height="43" uuid="8f324c50-3f91-4def-9765-d0ccb6c258e9"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[SALDO MES ANTERIOR]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="418" y="52" width="55" height="9" uuid="dec79e51-f552-446a-9efa-5b351848caa7"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[E]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="473" y="9" width="55" height="43" uuid="4e26361a-7bc9-4789-b4fa-26c6cfdd8c05"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[INGRESOS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="528" y="18" width="55" height="34" uuid="06f9c2fe-a24f-424f-beaf-180a65d9e5b0"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[CONSUMO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="528" y="9" width="165" height="9" uuid="dd7eecf8-5bde-4a0e-b261-c052823177eb"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SALIDAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="583" y="18" width="55" height="34" uuid="7387ebef-c99f-4a26-92ba-092ac44771c2"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[OTRAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="638" y="18" width="55" height="25" uuid="5492399d-827a-45c5-81a3-d36c0048fec3"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[TOTAL SALIDAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="693" y="9" width="55" height="34" uuid="3421d88a-9a24-4318-a83c-4e15454747c9"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[SALDO DISPONIBLE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="748" y="9" width="54" height="43" uuid="88ff8b4d-99cb-4769-97b4-e5f7239cf1a9"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[FECHA DE EXPIRAC. MÁS PROXIMA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="473" y="52" width="55" height="9" uuid="d5594972-63ae-41e9-9a99-758f33547d84"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[F]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="528" y="52" width="55" height="9" uuid="e3c34704-f157-4422-9a00-ef6dc77a5fbf"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[G]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="583" y="52" width="55" height="9" uuid="35818f60-8091-4a14-a15c-9ee18d3422ee"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[H]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="638" y="52" width="55" height="9" uuid="e72020df-68e1-44eb-9991-8c5a58fcf9da"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[I]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="693" y="43" width="55" height="9" uuid="59e2cd9b-8372-4ab6-afee-cb43791a6d1b"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[UNIDADES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="693" y="52" width="55" height="9" uuid="b8443838-f5fd-4cc5-a121-5acec439da04"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[J]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="748" y="52" width="54" height="9" uuid="1933efca-ad42-4dc6-87f8-e55b6487b5b2"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[K]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="638" y="43" width="55" height="9" uuid="9c3a3eba-5561-421c-b9da-80fa40b82747"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[G + H]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="374" y="9" width="40" height="43" uuid="f36086c2-7d5b-455a-845b-757514e5c66f"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[PRECIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="374" y="52" width="40" height="9" uuid="8aa52021-3fb0-4665-8742-72f7244e99d7"/>
+				<box>
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="0.25"/>
+					<leftPen lineWidth="0.25"/>
+					<bottomPen lineWidth="0.25"/>
+					<rightPen lineWidth="0.25"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[D]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="9" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="24" height="9" uuid="2025fe5a-365f-4293-a140-c95a177b137e"/>
+				<textElement textAlignment="Center">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="24" y="0" width="45" height="9" uuid="a311743d-e544-4265-9104-86a7ab16f127"/>
+				<box leftPadding="2" rightPadding="2">
+					<pen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.25" lineColor="#CCCCCC"/>
+				</box>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigo_med}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="69" y="0" width="260" height="9" uuid="a4de9ce2-8fdb-432c-baba-3fe519bc6eb7"/>
+				<box leftPadding="2" rightPadding="2">
+					<pen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.25" lineColor="#CCCCCC"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombre_medicamento}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="329" y="0" width="45" height="9" uuid="88157b09-3cd9-472c-95fc-fe1762272b8b"/>
+				<box leftPadding="2" rightPadding="2">
+					<pen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.25" lineColor="#CCCCCC"/>
+				</box>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{forma_farmaceutica}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="418" y="0" width="55" height="9" uuid="1c210dee-692c-41d0-aa51-558c3a729310"/>
+				<box leftPadding="2" rightPadding="2">
+					<pen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.25" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{do_saldo}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="473" y="0" width="55" height="9" uuid="df0db8e6-3b90-4d3c-bee7-60bcb49478c0"/>
+				<box leftPadding="2" rightPadding="2">
+					<pen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.25" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{do_ingre}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="528" y="0" width="55" height="9" uuid="c5a38d05-b5bf-486c-b31a-22a4b1874a8d"/>
+				<box leftPadding="2" rightPadding="2">
+					<pen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.25" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{do_con}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="748" y="0" width="54" height="9" uuid="70b53f4d-06d7-4f55-9995-ead834a4c37b"/>
+				<box leftPadding="2" rightPadding="2">
+					<pen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.25" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{do_fecexp}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="638" y="0" width="55" height="9" uuid="92c5294a-dc97-4a2a-b486-eb53edc8ea05"/>
+				<box leftPadding="2" rightPadding="2">
+					<pen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.25" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{do_tot}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="583" y="0" width="55" height="9" uuid="af189e18-7923-440c-8848-71640aa91d2b"/>
+				<box leftPadding="2" rightPadding="2">
+					<pen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.25" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{do_otr}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="693" y="0" width="55" height="9" uuid="9a2675bf-7f9b-4d6d-9a5d-70a8e814b858"/>
+				<box leftPadding="2" rightPadding="2">
+					<pen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.25" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{do_stk}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="374" y="0" width="40" height="9" uuid="4a017530-62a2-44fe-bcbb-1b5b1609030a"/>
+				<box leftPadding="2" rightPadding="2">
+					<pen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<topPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<leftPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<bottomPen lineWidth="0.25" lineColor="#CCCCCC"/>
+					<rightPen lineWidth="0.25" lineColor="#CCCCCC"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{precio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="12" splitType="Stretch">
+			<textField pattern="dd/MM/yyyy h:mm a">
+				<reportElement x="33" y="3" width="76" height="9" uuid="5d4d3c7e-127b-4b4b-b09a-58602bfc280b"/>
+				<box leftPadding="2" rightPadding="2"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="2" y="3" width="31" height="9" uuid="f077075f-9301-404f-b058-71f9145e80e0"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha]]></text>
+			</staticText>
+			<line>
+				<reportElement x="2" y="0" width="800" height="1" uuid="47bcc378-cd15-48cb-955e-d55024fe94f5"/>
+			</line>
+			<textField>
+				<reportElement x="701" y="3" width="80" height="9" uuid="a9ad7a45-aecd-44dd-b6bd-1870275ebdd2"/>
+				<textElement textAlignment="Right">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Pág. "+$V{PAGE_NUMBER}+" de"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="781" y="3" width="21" height="9" uuid="78a19faa-5caa-4c45-ad62-7b2e981917fb"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="132" splitType="Stretch">
+			<staticText>
+				<reportElement x="33" y="50" width="224" height="10" uuid="747b1ca2-9733-4463-9c64-06ec46a69be6"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+				</box>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FIRMA Y SELLO DEL JEFE O DIRECTOR DEL ESTABLECIMIENTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="547" y="50" width="224" height="10" uuid="c13711ec-deb9-41df-8c3f-1a48e09ad255"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+				</box>
+				<textElement>
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FIRMA Y SELLO DEL RESPONSABLE O JEFE DE FARMACIA]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="208" y="91" width="71" height="30" uuid="caf75aa3-b8a5-408f-9b53-8fc13e7b1252"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="279" y="91" width="71" height="30" uuid="3d3eb694-f3fe-4504-8227-c8a6e1a29ed3"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="350" y="91" width="71" height="30" uuid="7a040ba9-2eab-4b64-ba9f-072f2e42ea6d"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="421" y="91" width="71" height="30" uuid="49129843-9f89-4a51-a564-eb3628efd8f5"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="208" y="91" width="71" height="11" uuid="85f6bdfc-644a-4592-a965-c86660c2b210"/>
+				<box leftPadding="3" rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Saldo Ant.]]></text>
+			</staticText>
+			<textField pattern="#,##0.00">
+				<reportElement x="208" y="102" width="71" height="20" uuid="d12611da-7167-4ec7-be2c-e256e6354d65"/>
+				<box leftPadding="3" rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{subtotal_do_saldo_1}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="279" y="91" width="71" height="11" uuid="68fa4a3e-f85a-4323-849f-2fb57b17663f"/>
+				<box leftPadding="3" rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Ingresos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="350" y="91" width="71" height="11" uuid="cd0942c6-8c33-4fb2-8b69-7129b83bedbc"/>
+				<box leftPadding="3" rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Otras salidas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="421" y="91" width="71" height="11" uuid="0fa9cb2a-4c22-48c1-9682-09dcade289ea"/>
+				<box leftPadding="3" rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Consumo]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="492" y="91" width="71" height="30" uuid="76a465c4-4e59-4cfc-b07f-798e6a122fa2"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="492" y="90" width="71" height="11" uuid="99b44707-99b2-4fd4-87c6-a0f004ec10a5"/>
+				<box leftPadding="3" rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Stock Total]]></text>
+			</staticText>
+			<textField pattern="#,##0.00">
+				<reportElement x="279" y="101" width="71" height="20" uuid="56623e60-a733-490e-b522-15c0ae170c80"/>
+				<box leftPadding="3" rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{subtotal_do_ingre_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="350" y="101" width="71" height="20" uuid="c39fccc7-6879-4b33-b104-16f553437889"/>
+				<box leftPadding="3" rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{subtotal_do_otr_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="421" y="101" width="71" height="20" uuid="16fedf46-7e2a-40b5-aa61-93b0420c4fcb"/>
+				<box leftPadding="3" rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{subtotal_do_con_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="492" y="101" width="71" height="21" uuid="b97cea69-8cf4-403d-b724-b7e951728020"/>
+				<box leftPadding="3" rightPadding="3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{subtotal_do_stk_1}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

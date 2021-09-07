@@ -1,70 +1,68 @@
 <?php
 
-Route::group(['prefix' => 'oxigeno'], function () {
-    Route::post('marca/select', 'MarcaController@select');
-    Route::post('tipo_contenedor/select', 'TipoContenedorController@select');
-    Route::post('tipo_propietario/select', 'TipoPropietarioController@select');
-    Route::post('contenedor/search', 'ContenedorController@search');
-    Route::post('contenedor/select-from-hospital', 'ContenedorController@selectFromHospitalJaen');
-    Route::post('contenedor/show', 'ContenedorController@show');
-    Route::post('contenedor/store', 'ContenedorController@store');
-    Route::post('contenedor/update', 'ContenedorController@update');
-    Route::post('contenedor/baja', 'ContenedorController@baja');
+Route::post('oxigeno/marca/select', 'MarcaController@select');
+Route::post('oxigeno/tipo_contenedor/select', 'TipoContenedorController@select');
+Route::post('oxigeno/tipo_propietario/select', 'TipoPropietarioController@select');
+Route::post('oxigeno/contenedor/search', 'ContenedorController@search');
+Route::post('oxigeno/contenedor/select-from-hospital', 'ContenedorController@selectFromHospitalJaen');
+Route::post('oxigeno/contenedor/show', 'ContenedorController@show');
+Route::post('oxigeno/contenedor/store', 'ContenedorController@store');
+Route::post('oxigeno/contenedor/update', 'ContenedorController@update');
+Route::post('oxigeno/contenedor/baja', 'ContenedorController@baja');
 
-    // Servicios
-    Route::post('servicio/select', 'ServicioController@select');
+// Servicios
+Route::post('oxigeno/servicio/select', 'ServicioController@select');
 
-    // Consumo
-    Route::post('contenedor/select', 'ContenedorController@select');
-    Route::post('movimiento/search', 'MovimientoController@search');
-    Route::post('tipo_movimiento/select', 'TipoMovimientoController@select');
-    Route::post('tipo_receta/select', 'TipoRecetaController@select');
-    Route::post('medico/search', 'MedicoController@search');
-    Route::post('carta_garantia/store', 'CartaGarantiaController@store');
-    Route::post('movimiento/consumo/store', 'MovimientoController@storeConsumo');
-    Route::post('movimiento/show', 'MovimientoController@show');
-    Route::post('movimiento/consumo/baja', 'MovimientoController@bajaConsumo');
-    Route::post('movimiento/consumo/devolucion', 'MovimientoController@devolucionConsumo');
-    Route::post('movimiento/consumo/retornar', 'MovimientoController@retornar');
+// Consumo
+Route::post('oxigeno/contenedor/select', 'ContenedorController@select');
+Route::post('oxigeno/movimiento/search', 'MovimientoController@search');
+Route::post('oxigeno/tipo_movimiento/select', 'TipoMovimientoController@select');
+Route::post('oxigeno/tipo_receta/select', 'TipoRecetaController@select');
+Route::post('oxigeno/medico/search', 'MedicoController@search');
+Route::post('oxigeno/carta_garantia/store', 'CartaGarantiaController@store');
+Route::post('oxigeno/movimiento/consumo/store', 'MovimientoController@storeConsumo');
+Route::post('oxigeno/movimiento/show', 'MovimientoController@show');
+Route::post('oxigeno/movimiento/consumo/baja', 'MovimientoController@bajaConsumo');
+Route::post('oxigeno/movimiento/consumo/devolucion', 'MovimientoController@devolucionConsumo');
+Route::post('oxigeno/movimiento/consumo/retornar', 'MovimientoController@retornar');
 
-    // Ingreso
-    Route::post('movimiento/ingreso/store', 'MovimientoController@storeIngreso');
-    Route::post('movimiento/ingreso/baja', 'MovimientoController@bajaIngreso');
+// Ingreso
+Route::post('oxigeno/movimiento/ingreso/store', 'MovimientoController@storeIngreso');
+Route::post('oxigeno/movimiento/ingreso/baja', 'MovimientoController@bajaIngreso');
 
-    // Produccion
-    Route::post('produccion/search', 'ProduccionController@search');
-    Route::post('produccion/store', 'ProduccionController@store');
+// Produccion
+Route::post('oxigeno/produccion/search', 'ProduccionController@search');
+Route::post('oxigeno/produccion/store', 'ProduccionController@store');
 
-    // Trasiego
-    Route::post('trasiego/search', 'TrasiegoController@search');
-    Route::post('trasiego/store', 'TrasiegoController@store');
+// Trasiego
+Route::post('oxigeno/trasiego/search', 'TrasiegoController@search');
+Route::post('oxigeno/trasiego/store', 'TrasiegoController@store');
 
-    // Ajuste
-    Route::post('contenedor/ajuste', 'ContenedorController@ajuste');
+// Ajuste
+Route::post('oxigeno/contenedor/ajuste', 'ContenedorController@ajuste');
 
-    //Atenciones
-    Route::post('buscar/atenciones', 'AtencionController@buscarAtencionesOxigeno');
-    //Comprobantes de pago
-    Route::post('buscar/comprobante', 'ComprobanteController@buscarComprobante');
+//Atenciones
+Route::post('oxigeno/buscar/atenciones', 'AtencionController@buscarAtencionesOxigeno');
+//Comprobantes de pago
+Route::post('oxigeno/buscar/comprobante', 'ComprobanteController@buscarComprobante');
 
-    //Prescripciones
-    Route::post('prescripcion/store', 'PrescripcionController@Registrar');
-    Route::post('prescripcion/update', 'PrescripcionController@actualizar');
-    Route::post('prescripcion/cerrar', 'PrescripcionController@cerrar');
-    Route::post('prescripciones/index', 'PrescripcionController@index');
-    Route::post('prescripciones/detalles', 'PrescripcionController@detallesPrescripcion');
-    Route::post('prescripciones/lote/cerrar', 'PrescripcionController@cerrarLote');
-    Route::post('flujo-consumo-select', 'PrescripcionController@flujoConsumoSelect');
+//Prescripciones
+Route::post('oxigeno/prescripcion/store', 'PrescripcionController@Registrar');
+Route::post('oxigeno/prescripcion/update', 'PrescripcionController@actualizar');
+Route::post('oxigeno/prescripcion/cerrar', 'PrescripcionController@cerrar');
+Route::post('oxigeno/prescripciones/index', 'PrescripcionController@index');
+Route::post('oxigeno/prescripciones/detalles', 'PrescripcionController@detallesPrescripcion');
+Route::post('oxigeno/prescripciones/lote/cerrar', 'PrescripcionController@cerrarLote');
+Route::post('oxigeno/flujo-consumo-select', 'PrescripcionController@flujoConsumoSelect');
 
-    //Prescriptores
-    Route::post('prescriptores-select', 'PrescripcionController@prescriptoresSelect');
-    //Personal
-    Route::post('personal-select', 'PrescripcionController@listarAllSelect');
+//Prescriptores
+Route::post('oxigeno/prescriptores-select', 'PrescripcionController@prescriptoresSelect');
+//Personal
+Route::post('oxigeno/personal-select', 'PrescripcionController@listarAllSelect');
 
-    //movimiento contenedores
-    Route::post('movimiento-contenedor', 'MovimientoContenedorController@index');
-    Route::post('movimiento-contenedor/movimiento-form-filters', 'MovimientoContenedorController@movimientoFormFilters');
-    Route::post('movimiento-contenedor/contenedor/servicio-actual', 'MovimientoContenedorController@servicioAlctualContenedor');
-    Route::post('movimiento-contenedor/store', 'MovimientoContenedorController@store');
-    Route::post('movimiento-contenedor/recepcionar', 'MovimientoContenedorController@recepcionar');
-});
+//movimiento contenedores
+Route::post('oxigeno/movimiento-contenedor', 'MovimientoContenedorController@index');
+Route::post('oxigeno/movimiento-contenedor/movimiento-form-filters', 'MovimientoContenedorController@movimientoFormFilters');
+Route::post('oxigeno/movimiento-contenedor/contenedor/servicio-actual', 'MovimientoContenedorController@servicioAlctualContenedor');
+Route::post('oxigeno/movimiento-contenedor/store', 'MovimientoContenedorController@store');
+Route::post('oxigeno/movimiento-contenedor/recepcionar', 'MovimientoContenedorController@recepcionar');

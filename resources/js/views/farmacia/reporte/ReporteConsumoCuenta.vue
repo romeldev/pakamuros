@@ -29,12 +29,10 @@
                     </legend>
 
                     <div class="d-block">
-                        <input type="checkbox" v-model="incluirOrigen" id="label_filtro_ginecologia">
-                        <label for="label_filtro_ginecologia"> &nbsp; Desde emergencia, si las hubiera</label>
                         <v-text-field
                             dense
                             v-model="nroCuentaRelacionada"
-                            label="N° de cuenta relacionada"
+                            label="N° de cuenta relacionada encontrada (emergencia): "
                             disabled
                         ></v-text-field>
                     </div>
@@ -59,7 +57,7 @@
                                 @click="toggle"
                             >
                                 <v-list-item-action>
-                                    <v-icon :color="comboAtencionesSeleccion.length > 0 ? 'indigo darken-4' : ''">
+                                    <v-icon :color="comboAtencionesSeleccion.length > 0 ? 'primary' : ''">
                                         {{ icon }}
                                     </v-icon>
                                 </v-list-item-action>
@@ -129,7 +127,7 @@
 
                                 <v-list-item-content v-else-if="likesSomeAtenciones">
                                     <v-list-item-title>
-                                        Atenciones adicionales a incluir
+                                        Atenciones adicionales a incluir:
                                     </v-list-item-title>
                                     <v-list-item-subtitle>
                                         {{ comboAtencionesSeleccion.length }}
@@ -138,7 +136,7 @@
 
                                 <v-list-item-content v-else>
                                     <v-list-item-title>
-                                        Si no deseas incluir cuentas...
+                                        Si no deseas incluir cuentas relacionadas...
                                     </v-list-item-title>
                                     <v-list-item-subtitle>
                                         No selecciones ninguna opción en esta lista
@@ -208,7 +206,7 @@
                 <!-- Boton buscar -->
                 <v-row class="mt-0 pt-0">
                     <v-col cols="12">
-                        <v-btn color="primary" @click="generarPdf">Ver reporte</v-btn>
+                        <v-btn color="primary" @click="generarPdf" :loading="loading">Ver reporte</v-btn>
                     </v-col>
                 </v-row>
 
@@ -245,7 +243,6 @@ export default {
         nroCuenta: '',
         nroCuentaRelacionada: '',
         tipoReporte: 'mensual',
-        incluirOrigen: true,
         solicitud_modal_atencion: true,
         enableTextFieldNroCuenta: true,
         outputs: {},
@@ -282,6 +279,23 @@ export default {
             }
         },
 
+        comboAtencionesOpciones: function (val)
+        {
+            if (this.comboAtencionesOpciones.length > 0)
+            {
+                if (this.nroCuentaRelacionada != undefined && this.nroCuentaRelacionada != 0)
+                {
+                    let objeto = this.comboAtencionesOpciones.find(row => row.IdAtencion == this.nroCuentaRelacionada);
+                    this.comboAtencionesSeleccion.push(objeto.IdAtencion);
+                }
+            }
+        },
+
+        comboAtencionesSeleccion: function (val)
+        {
+            this.listarComboMeses();
+        },
+
         atencion: function (val) {
             if (this.atencion.IdAtencion !== null)
             {
@@ -303,6 +317,13 @@ export default {
                 if (this.likesSomeAtenciones) return 'mdi-minus-box'
                 return 'mdi-checkbox-blank-outline'
             },
+
+            cuentasString()
+            {
+                let cuentaString  = (this.comboAtencionesSeleccion.length>0)?this.nroCuenta+",":this.nroCuenta;
+                return `${cuentaString}${this.comboAtencionesSeleccion}`;
+            },
+
         },
     mounted() {
         this.inicializar();
@@ -401,8 +422,22 @@ export default {
             }
         },
 
+        listarComboMeses()
+        {
+            if(this.cuentasString.length>0)
+            {
+                this.loading = true;
+                axios.get("/api/farmacia/reportes/consumo_cuenta/meses/"+this.cuentasString)
+                    .then(({data}) => {
+                        this.comboMensualOpciones = data;
+                        this.loading = false;
+                    });
+            }
+        },
+
         buscarCuenta()
         {
+            this.loading = true;
             axios.post("/api/farmacia/reportes/consumo_cuenta/componentes", {nroCuenta: this.nroCuenta})
                 .then(({data}) => {
                     if(data.status === 500) {
@@ -417,7 +452,8 @@ export default {
                         this.nroCuentaRelacionada       = data.result.nroCuentaRelacionada;
                         this.comboAtencionesOpciones    = data.result.lista_atenciones;
                     }
-            })
+                    this.loading = false;
+                })
         },
 
         generarPdf()
@@ -440,10 +476,11 @@ export default {
                 this.$store.dispatch("TOASTR_MESSAGE", {message:"Debes indicar el mes de análisis ", icon:"error"});
                 return;
             }
+
+            // Concatenar cuentas
             let query = "?";
             query = query + `tipo=${this.tipoReporte}&`;
-            query = query + `nro_cuenta=${this.nroCuenta}&`;
-            query = query + `incluir_origen=${this.incluirOrigen}&`;
+            query = query + `cuentas=${this.cuentasString}&`;
             query = query + `mes=${this.comboMensualSeleccion}`;
             window.open(
                 `/farmacia/reportes/consumo_cuenta/${query}`,

@@ -6,10 +6,11 @@
     <tr>
         <td width="100%" class="text-center">
             <span class="title">CONSUMO POR CUENTA MENSUAL</span> <br>
-            <span>Filtro: {{ $cabecera->filtro }}</span> <br>
-            <span>Paciente: {!! $cabecera->paciente  !!} </span> <br>
-            <span>{!! $cabecera->cuenta  !!} </span> <br>
-            <span>{!! $cabecera->referencia  !!} </span> <br>
+            <span>Filtro: Por N° de cuenta(s)</span> <br>
+            <span>Paciente: {!! $cabecera->cuentas[0]->descrip_paciente  !!} </span> <br>
+            @foreach($cabecera->cuentas as $cuenta)
+                <span>{{ $cuenta->descrip_cuenta }}</span> <br>
+            @endforeach
             <span>Mes: {!! $cabecera->mes  !!} </span> <br>
 {{--            <span><strong>MES: {{ $mesDescripcion }}</strong></span>--}}
         </td>

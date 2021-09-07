@@ -138,6 +138,12 @@
           </v-chip>
         </modal-atencion-by-paciente>
       </div>
+    <v-alert border="top" colored-border type="info" elevation="2">
+      LA OPCIÓN <strong>(ORDEN POR N° DE CUENTA)</strong> GENERARA LA ORDEN DE
+      LABORATORIO QUE COINCIDE CON EL NUMERO DE CUENTA Y NOMBRE DEL PACIENTE,
+      MIENTRAS QUE LA OPCIÓN <strong>(ORDENES POR PACIENTE)</strong> GENERARA UN
+      ARCHIVO CON TODAS LAS ORDENES REGISTRADAS A NOMBRE DE DEL PACIENTE
+    </v-alert>
     </div>
   </div>
 </template>

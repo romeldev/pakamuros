@@ -35,8 +35,9 @@ class ArchivoClinicoController extends Controller
             ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion", "=", "at_da.idAtencion")
             ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen", "=", "estb.IdEstablecimiento")
             ->select(
-                "c.Fecha",
+                DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
                 "c.HoraInicio",
+                "c.IdAtencion",
                 "s.IdServicio",
                 "p.NroHistoriaClinica",
                 "p.ApellidoPaterno",
@@ -65,12 +66,12 @@ class ArchivoClinicoController extends Controller
                     'margin_bottom' => 20,
                     'margin_header'        => 5,
                     'margin_footer'        => 5,
-                    "orientation" => "landscape"
                 ]
             );
             $pdf->loadHeaderView('pdf.hc.header');
+            $records = (collect($historias))->groupBy(['Fecha','Servicio','Doctor']);
             $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-            $pdf->loadViewHeavy('pdf.hc.citasSolicitadas', compact('historias'));
+            $pdf->loadView('pdf.hc.citasSolicitadas', compact('records'));
             return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
         } else if($request->formato === 'excel') {
             return Excel::download(new CitasSolicitadasExport(collect($historias)), "CITAS-SOLICITADAS.xlsx");
