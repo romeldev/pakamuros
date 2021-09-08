@@ -8,13 +8,13 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Classes\Rust\Point;
 use App\Classes\Rust\PointApi;
+use App\Classes\Rust\Preloader;
 
 class TestController extends Controller
 {
     public function test()
     {
-        \FFI::load(__DIR__ . "/points.h");
-        opcache_compile_file(__DIR__ . "/classes.php");
+        $preloader = new Preloader();
 
         $p1 = new Point(3, 4);
         $p2 = new Point(7, 9);
