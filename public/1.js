@@ -73,7 +73,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   components: {
     FormUbicacion: function FormUbicacion() {
-      return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ./FormUbicacion */ "./resources/js/views/inventario/almacen/FormUbicacion.vue"));
+      return __webpack_require__.e(/*! import() */ 11).then(__webpack_require__.bind(null, /*! ./FormUbicacion */ "./resources/js/views/inventario/almacen/FormUbicacion.vue"));
     }
   },
   data: function data() {

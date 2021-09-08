@@ -1,0 +1,14 @@
+/var/www/php-ffi/points-rust/points/target/release/deps/tempfile-90d36e508a71af5f.rmeta: /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/lib.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/dir.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/error.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/file/mod.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/file/imp/mod.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/spooled.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/util.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/file/imp/unix.rs
+
+/var/www/php-ffi/points-rust/points/target/release/deps/libtempfile-90d36e508a71af5f.rlib: /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/lib.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/dir.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/error.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/file/mod.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/file/imp/mod.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/spooled.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/util.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/file/imp/unix.rs
+
+/var/www/php-ffi/points-rust/points/target/release/deps/tempfile-90d36e508a71af5f.d: /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/lib.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/dir.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/error.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/file/mod.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/file/imp/mod.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/spooled.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/util.rs /root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/file/imp/unix.rs
+
+/root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/lib.rs:
+/root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/dir.rs:
+/root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/error.rs:
+/root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/file/mod.rs:
+/root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/file/imp/mod.rs:
+/root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/spooled.rs:
+/root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/util.rs:
+/root/.cargo/registry/src/github.com-1ecc6299db9ec823/tempfile-3.1.0/src/file/imp/unix.rs:

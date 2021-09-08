@@ -1,0 +1,1 @@
+{"rustc":17807758859236181817,"features":"[]","target":1657318743545040121,"profile":835532629594041745,"path":15015615305329669141,"deps":[[8998441029343013780,"serde",false,10589275728703171754]],"local":[{"CheckDepInfo":{"dep_info":"release/.fingerprint/toml-77acde5b97cd669b/dep-lib-toml"}}],"rustflags":[],"metadata":15823223228428447826,"config":0,"compile_kind":0}
