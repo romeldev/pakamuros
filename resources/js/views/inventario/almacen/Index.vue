@@ -1,5 +1,18 @@
 <template>
   <v-card>
+    <v-card-title class="justify-end">
+      <v-btn
+        depressed
+        color="primary"
+        x-small
+        class="float-right text-xs mr-2"
+        v-if="can(clave, 'Agregar')"
+        :loading="loading"
+        @click="openAlmacenForm('CREATE')"
+      >
+        <i class="fa fa-plus"></i> &nbsp; REGISTRAR
+      </v-btn>
+    </v-card-title>
     <v-card-text class="pb-0">
       <v-data-table
         dense
@@ -64,15 +77,6 @@
               </v-col>
             </v-row>
             <v-spacer></v-spacer>
-            <v-btn
-              depressed
-              color="primary"
-              class="float-right text-xs mr-2"
-              :loading="loading"
-              @click="openAlmacenForm()"
-            >
-              <i class="fa fa-plus"></i> &nbsp; REGISTRAR
-            </v-btn>
           </v-toolbar>
         </template>
         <template v-slot:item.estado="{ item }">
@@ -92,12 +96,12 @@
             </template>
             <v-list dense>
               <v-list-item
-                v-if="can(clave, 'Modificar') && item.id_estado == 1"
-                @click="accionOne(item)"
+                v-if="can(clave, 'Modificar')"
+                @click="openAlmacenForm('UPDATE',item)"
               >
                 <v-list-item-title class="blue--text">
                   <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
-                  Primera Acción</v-list-item-title
+                  Editar</v-list-item-title
                 >
               </v-list-item>
             </v-list>
@@ -182,7 +186,7 @@ export default {
     this.initialForm();
     this.headers = [
       { text: "Almacen", value: "nombre", sortable: false },
-      { text: "Ubicacion", value: "ubicacion", sortable: false },
+      { text: "Centro costo", value: "centro_costo", sortable: false },
       { text: "Fecha Reg.", value: "fecha_reg", sortable: false },
       { text: "Fecha Act.", value: "fecha_act", sortable: false },
       { text: "Estado", value: "estado", sortable: false },
@@ -240,8 +244,10 @@ export default {
           this.loading = false;
         });
     },
-    openAlmacenForm() {
+    openAlmacenForm(action, item = null) {
       this.showForm.almacen = true;
+      this.actionForm.almacen = action;
+      this.itemSelected = item;
     },
   },
 };

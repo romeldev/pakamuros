@@ -26,7 +26,7 @@
               type="date"
               v-model="editedItem.fecha_apertura"
               placeholder="día/mes/año"
-              :label="dateLabel"
+              label="dateLabel"
             >
             </v-text-field>
           </v-col>
@@ -35,7 +35,7 @@
               style="width: 6rem !important"
               v-model="editedItem.hora_apertura"
               type="time"
-              :label="timeLabel"
+              label="timeLabel"
               :error-messages="errors.hora_apertura"
             ></v-text-field>
           </v-col>
@@ -46,7 +46,6 @@
               style="width: 10rem !important"
               label="Oxigeno L/min"
               v-model="editedItem.cantidad"
-              :items="entriesFlujoConsumo"
               :error-messages="errors.cantidad"
               item-value="cantidad"
               item-text="descripcion"

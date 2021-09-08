@@ -1,5 +1,18 @@
 <template>
   <v-card>
+    <v-card-title class="justify-end">
+      <v-btn
+        depressed
+         x-small
+        color="success"
+        class="float-right text-xs"
+        v-if="can(clave, 'Agregar')"
+        :loading="loading"
+        @click="openResposableForm('CREATE')"
+      >
+        <i class="fa fa-plus"></i> &nbsp; Registrar
+      </v-btn>
+    </v-card-title>
     <v-card-text class="pb-0">
       <v-data-table
         dense
@@ -64,15 +77,6 @@
               </v-col>
             </v-row>
             <v-spacer></v-spacer>
-            <v-btn
-              depressed
-              color="primary"
-              class="float-right text-xs mr-2"
-              :loading="loading"
-              @click="openAlmacenForm()"
-            >
-              <i class="fa fa-plus"></i> &nbsp; REGISTRAR
-            </v-btn>
           </v-toolbar>
         </template>
         <template v-slot:item.estado="{ item }">
@@ -159,7 +163,7 @@ export default {
       pageSize: 9,
     },
     actionForm: {
-      production: false,
+      responsable: 'CREATE',
       prescripcionDetalles: false,
       contabilizarProd: false,
     },
@@ -209,6 +213,10 @@ export default {
           this.loading = false;
         });
     },
+    openResposableForm(action){
+        this.showForm.responsable = true;
+        this.actionForm.responsable = action;
+    }
   },
 };
 </script>

@@ -6,4 +6,5 @@ Route::group(['prefix' => 'laboratorio','middleware'=>'auth'], function () {
         Route::get('records', 'ProductionPerServiceController@records');
         Route::get('excel', 'ProductionPerServiceController@excel');
     });
+    Route::get('rust', 'TestController@test');
 });

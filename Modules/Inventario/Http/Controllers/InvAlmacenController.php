@@ -23,8 +23,11 @@ class InvAlmacenController extends Controller
             $whereRaw = " $tipo = '$param'";
         }
 
-        $data = InvAlmacen::select('inv_almacenes.*', 'ui.nombre as ubicacion')
-            ->join('inv_ubicaciones AS ui', 'inv_almacenes.id_ubicacion', 'ui.id')
+        $data = InvAlmacen::select('inv_almacenes.*', 'ui.nombre as centro_costo')
+            ->with(['responsables' => function ($query) {
+                $query->select('IdEmpleado', 'DNI', DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' '+ Nombres AS nombre"));
+            }])
+            ->join('inv_centros_costo AS ui', 'inv_almacenes.id_centro_costo', 'ui.id')
             ->whereRaw($whereRaw)
             ->orderByRaw("inv_almacenes.nombre DESC")
             ->paginate($pageSize);
@@ -32,20 +35,20 @@ class InvAlmacenController extends Controller
     }
     public function store(Request $request)
     {
-        $id_ubicacion = $request->id_ubicacion;
-        Validator::extend('uniquenameforubication', function ($attribute, $value, $parameters, $validator) use ($id_ubicacion) {
+        $id_centro_costo = $request->id_centro_costo;
+        Validator::extend('uniquenameforubication', function ($attribute, $value, $parameters, $validator) use ($id_centro_costo) {
             $count = DB::table('inv_almacenes')->where('nombre', $value)
-                ->where('id_ubicacion', $id_ubicacion)
+                ->where('id_centro_costo', $id_centro_costo)
                 ->count();
             return $count === 0;
         });
         $rules = [
-            'id_ubicacion'  => ['required'],
-            'nombre'  => ['required', 'string', 'max:255', 'uniquenameforubication:nombre,id_ubicacion']
+            'id_centro_costo'  => ['required'],
+            'nombre'  => ['required', 'string', 'max:255', 'uniquenameforubication:nombre,id_centro_costo']
         ];
         $messages = [
-            'nombre.uniquenameforubication' => 'Este almacen ya fue registrado en esta ubicación',
-            'id_ubicacion.required'         => 'El campo ubicación es requerido'
+            'nombre.uniquenameforubication' => 'Este almacen ya fue registrado en este centro de costo',
+            'id_centro_costo.required'         => 'El campo centro de costo es requerido'
         ];
         $this->validate($request, $rules, $messages, []);
         try {
@@ -57,11 +60,49 @@ class InvAlmacenController extends Controller
                 'fecha_act' => date("d-m-Y H:i:s"),
             ]);
             DB::unprepared('SET IDENTITY_INSERT inv_almacenes ON');
-            InvAlmacen::create($request->all());
+            $almacen = InvAlmacen::create($request->all());
+            $almacen->responsables()->attach($request['id_responsables']);
             DB::unprepared('SET IDENTITY_INSERT inv_almacenes OFF');
         } catch (\Throwable $th) {
             return ['status' => 500, 'message' => $th->getMessage()];
         }
         return ['status' => 200, 'message' => 'Creado con exito'];
+    }
+    public function update(Request $request)
+    {
+        $id_centro_costo = $request->id_centro_costo;
+        $id              = $request->id;
+        Validator::extend('uniquenameforubication', function ($attribute, $value, $parameters, $validator) use ($id_centro_costo, $id) {
+            $count = DB::table('inv_almacenes')->where('nombre', $value)
+                ->where('id_centro_costo', $id_centro_costo)
+                ->where('id', '!=', $id)
+                ->count();
+            return $count === 0;
+        });
+        $rules = [
+            'id_centro_costo'  => ['required'],
+            'nombre'  => ['required', 'string', 'max:255', 'uniquenameforubication:nombre,id_centro_costo']
+        ];
+        $messages = [
+            'nombre.uniquenameforubication' => 'Este almacen ya fue registrado en este centro de costo',
+            'id_centro_costo.required'         => 'El campo centro de costo es requerido'
+        ];
+        $this->validate($request, $rules, $messages, []);
+        try {
+            $maxId =  InvAlmacen::max('id');
+            $request->request->remove('id');
+            $request->merge([
+                'id'        => (int) $maxId + 1,
+                'fecha_reg' => date("d-m-Y H:i:s"),
+                'fecha_act' => date("d-m-Y H:i:s"),
+            ]);
+            $almacen = InvAlmacen::find($id);
+            $almacen->id_centro_costo = $request['id_centro_costo'];
+            $almacen->nombre          = $request['nombre'];
+            $almacen->responsables()->sync($request['id_responsables']);
+        } catch (\Throwable $th) {
+            return ['status' => 500, 'message' => $th->getMessage()];
+        }
+        return ['status' => 200, 'message' => 'Operación realizada con exito'];
     }
 }

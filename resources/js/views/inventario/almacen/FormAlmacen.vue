@@ -1,34 +1,80 @@
 <template>
-  <v-dialog v-model="dialogState" max-width="25vw">
+  <v-dialog v-model="dialogState" max-width="60rem" height="50rem">
     <v-card>
       <v-card-title>
-        <span class="headline">{{ formTitle }}</span>
-      </v-card-title>
-      <v-card-text>
         <v-row>
-          <v-col cols="12" class="py-1 px-1">
-            <v-text-field
-              label="Nombre"
-              v-model="editedItem.nombre"
-              :error-messages="errors.nombre"
-              :disabled="actions === 'UPDATE'"
-            >
-            </v-text-field>
+          <v-col cols="6">
+            <span class="headline">{{ formTitle }}</span>
           </v-col>
-          <v-col cols="12" class="py-1 px-1">
+          <v-col cols="6">
             <v-autocomplete
               solo
-              label="Ubicacion"
-              v-model="editedItem.id_ubicacion"
-              :items="entriesUbicaciones"
-              :error-messages="errors.id_ubicacion"
-              append-outer-icon="mdi-map-marker-plus-outline"
-              @click:append-outer="openFormUbicacion()"
-              item-value="id"
+              single-line
+              hide-details
+              label="Responsable"
+              v-model="selectedResp"
+              :items="entriesResponsables"
+              append-outer-icon="mdi-plus-circle-outline"
+              @click:append-outer="addResponsable()"
+              return-object
+              item-value="IdEmpleado"
               item-text="nombre"
               clearable
             >
             </v-autocomplete>
+          </v-col>
+        </v-row>
+      </v-card-title>
+      <v-card-text>
+        <v-row>
+          <v-col cols="6">
+            <v-row>
+              <v-col cols="12" class="py-1 px-1">
+                <v-text-field
+                  label="Nombre"
+                  v-model="editedItem.nombre"
+                  :error-messages="errors.nombre"
+                  :disabled="actions === 'UPDATE'"
+                >
+                </v-text-field>
+              </v-col>
+              <v-col cols="12" class="py-1 px-1">
+                <v-autocomplete
+                  solo
+                  label="Centro costo"
+                  v-model="editedItem.id_centro_costo"
+                  :items="entriesCentroCosto"
+                  :error-messages="errors.id_centro_costo"
+                  append-outer-icon="mdi-map-marker-plus-outline"
+                  @click:append-outer="openFormCentroCosto()"
+                  item-value="id"
+                  item-text="nombre"
+                  clearable
+                >
+                </v-autocomplete>
+              </v-col>
+            </v-row>
+          </v-col>
+          <v-col cols="6">
+            <v-data-table
+              dense
+              :headers="RespHeaders"
+              :items="editedItem.responsables"
+              :loading="loading"
+              loading-text="Cargando..."
+              :footer-props="{
+                'items-per-page-options': [5],
+              }"
+              :items-per-page="5"
+            >
+              <template v-slot:item.actions="{ item }">
+                <v-btn icon @click="removeResponsable(item)"
+                  ><v-icon color="error"
+                    >mdi-minus-circle-outline</v-icon
+                  ></v-btn
+                >
+              </template></v-data-table
+            >
           </v-col>
         </v-row>
       </v-card-text>
@@ -37,11 +83,11 @@
         <v-btn color="error" @click="dialogState = false">CANCELAR</v-btn>
         <v-btn color="primary" @click="save()">GUARDAR</v-btn>
       </v-card-actions>
-      <form-ubicacion
-        :dialog.sync="showForm.ubicacion"
-        :actions.sync="action.ubicacion"
+      <form-centro-costo
+        :dialog.sync="showForm.centro_costo"
+        :actions.sync="action.centro_costo"
       >
-      </form-ubicacion>
+      </form-centro-costo>
     </v-card>
   </v-dialog>
 </template>
@@ -54,27 +100,37 @@ export default {
     item: { type: Object },
   },
   components: {
-    FormUbicacion: () => import("./FormUbicacion"),
+    FormCentroCosto: () => import("./FormCentroCosto"),
   },
   data: () => ({
-    loading: false,
+    FormCentroCostoloading: false,
     dialogoBusquedaPac: false,
+    loading: false,
     editedItem: {
       id: null,
       nombre: null,
-      id_ubicacion: null,
-      ubicacion: null,
+      id_centro_costo: null,
+      centro_costo: null,
+      responsables: [],
+      id_responsables: [],
     },
     showForm: {
-      ubicacion: false,
+      centro_costo: false,
     },
     action: {
-      ubicacion: "CREATE",
+      centro_costo: "CREATE",
     },
     rules: {
       counter: (value) => 1 <= value <= 15 || "Min 1 - Max 15",
     },
-    entriesUbicaciones: [],
+    RespHeaders: [
+      { text: "Responsables", value: "nombre", sortable: false },
+      { text: "", value: "actions", sortable: false, width: "15px" },
+    ],
+    selectedResp: null,
+    entriesCentroCosto: [],
+    entriesResponsables: [],
+    outputResponsables: [],
     errors: [],
   }),
   computed: {
@@ -82,14 +138,6 @@ export default {
       return this.actions === "CREATE"
         ? "Formulario Nuevo almacen"
         : "Formulario Actualizar almacen";
-    },
-    dateLabel() {
-      return this.actions === "UPDATE"
-        ? "Fecha actualización"
-        : "Fecha apertura";
-    },
-    timeLabel() {
-      return this.actions === "UPDATE" ? "Hora actualización" : "Hora apertura";
     },
     dialogState: {
       get() {
@@ -106,7 +154,9 @@ export default {
           this.editedItem = {
             id: null,
             nombre: null,
-            id_estado: null,
+            id_centro_costo: null,
+            centro_costo: null,
+            responsables: [],
           };
           this.errors = [];
         }
@@ -115,10 +165,10 @@ export default {
     },
   },
   watch: {
-    "action.ubicacion": {
+    "action.centro_costo": {
       handler: function (val, oldVal) {
         if (val === "SUCCESS") {
-          this.getUbicaciones();
+          this.getCentrosCosto();
         }
       },
     },
@@ -128,17 +178,31 @@ export default {
   },
   methods: {
     initState() {
-      this.getUbicaciones();
+      this.getCentrosCosto();
+      this.getResponsables();
     },
-    openFormUbicacion() {
-      this.showForm.ubicacion = true;
-      this.action.ubicacion = "CREATE";
+    openFormCentroCosto() {
+      this.showForm.centro_costo = true;
+      this.action.centro_costo = "CREATE";
     },
-    getUbicaciones() {
+    getCentrosCosto() {
       axios
-        .post("/api/inventario/ubicacion/list-select")
+        .post("/api/inventario/centro-costo/list-select")
         .then(({ data }) => {
-          this.entriesUbicaciones = data;
+          this.entriesCentroCosto = data;
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+        });
+    },
+    getResponsables() {
+      axios
+        .post("/api/inventario/responsable/list-select")
+        .then(({ data }) => {
+          this.entriesResponsables = data;
         })
         .catch((error) => {
           Toast.fire({
@@ -150,6 +214,11 @@ export default {
     save() {
       let id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado = id;
+      let resp = [];
+      this.editedItem.responsables.forEach((element) => {
+        resp.push(element.IdEmpleado);
+      });
+      this.editedItem.id_responsables = resp;
       let url_action =
         this.actions === "UPDATE"
           ? "/api/inventario/almacen/update"
@@ -182,6 +251,29 @@ export default {
           }
           // console.log(error.config);
         });
+    },
+    addResponsable() {
+      if (this.selectedResp != null) {
+        let foundIndex = null;
+        foundIndex = this.editedItem.responsables.findIndex(
+          (x) => x.IdEmpleado === this.selectedResp.IdEmpleado
+        );
+        if (foundIndex === -1) {
+          this.editedItem.responsables.push(this.selectedResp);
+          this.selectedResp = null;
+        } else {
+          window.alert("Responsable ya registrado");
+        }
+      }
+    },
+    removeResponsable(item) {
+      let foundIndex = null;
+      foundIndex = this.editedItem.responsables.findIndex(
+        (x) => x.IdEmpleado === item.IdEmpleado
+      );
+      if (foundIndex != -1) {
+        this.editedItem.responsables.splice(foundIndex, 1);
+      }
     },
   },
 };

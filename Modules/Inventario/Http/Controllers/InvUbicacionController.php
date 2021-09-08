@@ -3,36 +3,36 @@
 namespace Modules\Inventario\Http\Controllers\Inventario;
 
 use App\Http\Controllers\Controller;
-use App\Models\Inventario\InvUbicacion;
+use App\Models\Inventario\InvCentroCosto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class InvUbicacionController extends Controller
+class InvCentroCostoController extends Controller
 {
     public function index()
     {
     }
     public function listSelect()
     {
-        $data =  InvUbicacion::where('estado', '=', true)->orderBy('nombre')
+        $data =  InvCentroCosto::where('estado', '=', true)->orderBy('nombre')
             ->get();
         return $data;
     }
     public function store(Request $request)
     {
         $rules = [
-            'nombre'  => ['required', 'string', 'max:255', 'unique:inv_ubicaciones,nombre']
+            'nombre'  => ['required', 'string', 'max:255', 'unique:inv_centros_costo,nombre']
         ];
         $this->validate($request, $rules, ['nombre.unique' => 'Esta ubicación ya fue registrada'], []);
         try {
-            $maxId =  InvUbicacion::max('id');
+            $maxId =  InvCentroCosto::max('id');
             $request->request->remove('id');
             $request->merge([
                 'id' => (int) $maxId + 1
             ]);
-            DB::unprepared('SET IDENTITY_INSERT inv_ubicaciones ON');
-            InvUbicacion::create($request->all());
-            DB::unprepared('SET IDENTITY_INSERT inv_ubicaciones OFF');
+            DB::unprepared('SET IDENTITY_INSERT inv_centros_costo ON');
+            InvCentroCosto::create($request->all());
+            DB::unprepared('SET IDENTITY_INSERT inv_centros_costo OFF');
         } catch (\Throwable $th) {
             return ['status' => 500, 'message' => $th->getMessage()];
         }

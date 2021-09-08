@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateInvUbicacionesTable extends Migration
+class CreateInvCentrosCostoTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,12 @@ class CreateInvUbicacionesTable extends Migration
      */
     public function up()
     {
-        Schema::create('inv_ubicaciones', function (Blueprint $table) {
+        Schema::create('inv_centros_costo', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
             $table->boolean('estado')->default(true);
             $table->unsignedBigInteger('id_empleado');
-            $table->dateTime('fecha_reg')->nullable();
+            $table->dateTime('fecha_reg',0)->useCurrent();
             $table->dateTime('fecha_act')->nullable();
         });
     }
@@ -30,6 +30,6 @@ class CreateInvUbicacionesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('inv_ubicaciones');
+        Schema::dropIfExists('inv_centros_costo');
     }
 }
