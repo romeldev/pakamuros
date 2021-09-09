@@ -26,8 +26,6 @@
       >
         <template v-slot:top>
           <v-toolbar flat>
-            <v-toolbar-title>Almacenes</v-toolbar-title>
-            <v-divider class="mx-4" inset vertical></v-divider>
             <v-row>
               <v-col cols="auto" class="py-0">
                 <div class="input-group">
@@ -37,7 +35,7 @@
                       solo
                       hide-details
                       single-line
-                      class="form-control"
+                      outlined
                       label="Tip. Busqueda"
                       v-model="search.tipo"
                       :items="searchTipesItems"
@@ -73,6 +71,17 @@
                   >
                     Limpiar
                   </v-btn>
+                  <v-btn
+                    depressed
+                    color="primary"
+                    x-small
+                    class="float-right text-xs mr-2"
+                    v-if="can(clave, 'Agregar')"
+                    :loading="loading"
+                    @click="openAlmacenForm('CREATE')"
+                  >
+                    <i class="fa fa-plus"></i> &nbsp; REGISTRAR
+                  </v-btn>
                 </div>
               </v-col>
             </v-row>
@@ -97,7 +106,7 @@
             <v-list dense>
               <v-list-item
                 v-if="can(clave, 'Modificar')"
-                @click="openAlmacenForm('UPDATE',item)"
+                @click="openAlmacenForm('UPDATE', item)"
               >
                 <v-list-item-title class="blue--text">
                   <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>

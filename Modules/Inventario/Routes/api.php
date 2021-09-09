@@ -9,5 +9,4 @@ Route::group(['prefix' => 'inventario'], function () {
     Route::post('responsable/index', 'InvResponsableAlmacenController@index');
     Route::post('responsable/list-select', 'InvResponsableAlmacenController@listSelect');
     Route::post('producto/index', 'InvProductoController@index');
-
 });

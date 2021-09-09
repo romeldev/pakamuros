@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Inventario\Http\Controllers\Inventario;
+namespace Modules\Inventario\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Inventario\InvAlmacen;
