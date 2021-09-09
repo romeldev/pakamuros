@@ -14,7 +14,7 @@ class TestController extends Controller
 {
     public function test()
     {
-        $preloader = new Resource();
+        //$preloader = new Resource();
 
         $p1 = new Point(3, 4);
         $p2 = new Point(7, 9);
