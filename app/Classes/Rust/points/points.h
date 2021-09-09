@@ -1,14 +1,9 @@
-#include <cstdarg>
-#include <cstdint>
-#include <cstdlib>
+#define FFI_SCOPE "POINTS"
+#define FFI_LIB "./points/target/release/libpoints.so"
 
 struct Point {
   int8_t x;
   int8_t y;
 };
 
-extern "C" {
-
-double distance(Point p1, Point p2);
-
-} // extern "C"
+double distance(struct Point p1, struct Point p2);
