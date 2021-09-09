@@ -8,13 +8,13 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Classes\Rust\Point;
 use App\Classes\Rust\PointApi;
-use App\Classes\Rust\Preloader;
+use App\Classes\Rust\Resource;
 
 class TestController extends Controller
 {
     public function test()
     {
-        $preloader = new Preloader();
+        $preloader = new Resource();
 
         $p1 = new Point(3, 4);
         $p2 = new Point(7, 9);
