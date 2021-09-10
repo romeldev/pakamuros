@@ -15,5 +15,10 @@ export const hospitalizacionRoutes = {
             name: "hospitalizacion.reporte.cuentas_sin_codigo_prestacion",
             component: require('@viewsModuleHosp/reporte/CuentasSinCodigoPrestacion.vue').default,
         },
+        {
+            path: "/spa/hospitalizacion/reporte/emergencia_hospitalizacion_diaria",
+            name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria",
+            component: require('@viewsModuleHosp/reporte/EmergenciaHospitalizacionDiaria.vue').default,
+        },
     ]
 };
