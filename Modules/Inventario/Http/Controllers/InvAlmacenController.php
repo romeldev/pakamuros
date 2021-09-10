@@ -14,24 +14,8 @@ class InvAlmacenController extends Controller
     public function index(Request $request)
     {
         $pageSize = $request->pagesize ?? self::nElementosPagina;
-        $search = (object) $request->search;
-        $tipo = $search->tipo;
-        $param = $search->param;
-        $whereRaw = "1 = 1";
-
-        if (strlen($param) > 0) {
-            $whereRaw = " $tipo = '$param'";
-        }
-
-        $data = InvAlmacen::select('inv_almacenes.*', 'ui.nombre as centro_costo')
-            ->with(['responsables' => function ($query) {
-                $query->select('IdEmpleado', 'DNI', DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' '+ Nombres AS nombre"));
-            }])
-            ->join('inv_centros_costo AS ui', 'inv_almacenes.id_centro_costo', 'ui.id')
-            ->whereRaw($whereRaw)
-            ->orderByRaw("inv_almacenes.nombre DESC")
-            ->paginate($pageSize);
-        return ['status' => 200, 'resultado' => $data];
+        $records = $this->getRecords($request->search);
+        return ['status' => 200, 'resultado' => $records->paginate($pageSize)];
     }
     public function store(Request $request)
     {
@@ -47,7 +31,7 @@ class InvAlmacenController extends Controller
             'nombre'  => ['required', 'string', 'max:255', 'uniquenameforubication:nombre,id_centro_costo']
         ];
         $messages = [
-            'nombre.uniquenameforubication' => 'Este almacen ya fue registrado en este centro de costo',
+            'nombre.uniquenameforubication' => 'El centro de costo ya tiene registrada esta ubicación',
             'id_centro_costo.required'         => 'El campo centro de costo es requerido'
         ];
         $this->validate($request, $rules, $messages, []);
@@ -104,5 +88,20 @@ class InvAlmacenController extends Controller
             return ['status' => 500, 'message' => $th->getMessage()];
         }
         return ['status' => 200, 'message' => 'Operación realizada con exito'];
+    }
+    private function getRecords($request)
+    {
+        $records = InvAlmacen::select('inv_almacenes.*', 'ui.nombre as centro_costo')
+            ->with(['responsables' => function ($query) {
+                $query->select('IdEmpleado', 'DNI', DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' '+ Nombres AS nombre"));
+            }])
+            ->join('inv_centros_costo AS ui', 'inv_almacenes.id_centro_costo', 'ui.id')
+            ->orderByRaw("inv_almacenes.nombre DESC");
+        if (isset($request['tipo'])) {
+            if (strlen($request['param']) > 0) {
+                $records = $records->where($request['tipo'], '=', $request['param']);
+            }
+        }
+        return $records;
     }
 }

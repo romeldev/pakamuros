@@ -10,16 +10,10 @@ export const inventarioGroup = {
             clave: "INVGENALM",
         },
         {
-            icon: "mdi-account-hard-hat",
-            title: "Responsable Almacen",
-            to: { name: "invent.almacen.responsable" },
-            clave: "INVGENALMRES",
-        },
-        {
             icon: "mdi-database-import",
             title: "Migracion SIGA",
             to: { name: "invent.migracion" },
-            clave: "INVGENALMRES",
+            clave: "INVGENALM",
         },
     ],
 };

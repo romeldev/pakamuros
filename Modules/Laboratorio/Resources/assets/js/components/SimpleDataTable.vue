@@ -107,7 +107,7 @@
                 color="success"
                 @click.prevent="clickDownload('excel')"
                 :loading="loading_submit"
-                ><v-icon left> mdi-microsoft-excel </v-icon>Exportal
+                ><v-icon left> mdi-microsoft-excel </v-icon>Exportar
                 Excel</v-btn
               >
             </template>

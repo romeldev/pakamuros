@@ -15,7 +15,7 @@ import { farmaciaRoutes } from './farmacia';
 import { hospitalizacionRoutes } from './hospitalizacion';
 import { soporteRoutes } from './soporte';
 import { supervisor } from './supervisor';
-import { inventarioRoutes } from './inventario';
+import { inventarioRoutes } from '@moduleInventario/routes';
 
 Vue.use(VueRouter);
 

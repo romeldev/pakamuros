@@ -19,16 +19,6 @@ class CreateInvAlmacenResponsableTable extends Migration
             $table->unsignedBigInteger('id_empleado');
             $table->foreign('id_almacen')->references('id')->on('inv_almacenes');
         });
-        $id = 2006;
-        DB::connection('sqlsrv_sigh')->table('ListBarItems')->insert(
-            [
-                'Texto'       => 'Encargado Almacen',
-                'Clave'       => 'INVGENALMRES',
-                'IdListGrupo' =>  $id,
-                'Indice'      =>  1,
-                'KeyIcon'     => 'HistoriaClinica'
-            ]
-        );
     }
 
     /**
@@ -38,15 +28,6 @@ class CreateInvAlmacenResponsableTable extends Migration
      */
     public function down()
     {
-        $item = DB::connection('sqlsrv_sigh')->table('ListBarItems')
-            ->where('Clave', '=', 'INVGENALMRES')->first();
-
-        DB::connection('sqlsrv_sigh')->table('RolesItems')
-            ->where('IdListItem', '=', $item->IdListItem)->delete();
-
-        DB::connection('sqlsrv_sigh')->table('ListBarItems')
-            ->where('Clave', '=', 'INVGENALMRES')->delete();
-        Schema::dropIfExists('inv_almacen_responsable');
         Schema::dropIfExists('inv_almacen_responsable');
     }
 }

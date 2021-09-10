@@ -18,7 +18,7 @@ const path = require('path')
         ],
         alias: {
             '@viewsModuleLaboratorio' :  path.resolve(__dirname, 'Modules/Laboratorio/Resources/assets/js/views'),
-            '@viewsModuleInventario' :  path.resolve(__dirname, 'Modules/Inventario/Resources/assets/js/views'),
+            '@moduleInventario' :  path.resolve(__dirname, 'Modules/Inventario/Resources/assets/js'),
         }
     }
 });

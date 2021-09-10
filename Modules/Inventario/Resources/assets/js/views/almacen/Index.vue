@@ -1,10 +1,57 @@
 <template>
   <v-card>
     <v-card-title class="justify-end">
+            <v-row>
+              <v-col cols="auto">
+                <div class="input-group">
+                  <div style="width: 200px !important">
+                    <v-select
+                      dense
+                      hide-details
+                      outlined
+                      label="Tip. Busqueda"
+                      v-model="search.tipo"
+                      :items="searchTipesItems"
+                      item-value="id"
+                      item-text="value"
+                      persistent-hint
+                    ></v-select>
+                  </div>
+                  <v-text-field
+                    class="my-0 py-0"
+                    style="width: 18rem !important"
+                    v-model="search.param"
+                    label="Parametro busqueda de almacenes"
+                    dense
+                      outlined
+                    hide-details
+                    v-on:keyup.enter="loadItems"
+                  ></v-text-field>
+                  <v-btn
+                    depressed
+                    class="btn btn-outline-secondary"
+                    color="primary"
+                    :loading="loading"
+                    @click="loadItems"
+                  >
+                    Buscar
+                  </v-btn>
+                  <v-btn
+                    depressed
+                    class="btn btn-outline-secondary mb-2"
+                    color="secundary"
+                    :loading="loading"
+                    @click="limpiar()"
+                  >
+                    Limpiar
+                  </v-btn>
+                </div>
+              </v-col>
+            </v-row>
+            <v-spacer></v-spacer>
       <v-btn
         depressed
-        color="primary"
-        x-small
+        color="success"
         class="float-right text-xs mr-2"
         v-if="can(clave, 'Agregar')"
         :loading="loading"
@@ -24,70 +71,6 @@
         disable-pagination
         :hide-default-footer="true"
       >
-        <template v-slot:top>
-          <v-toolbar flat>
-            <v-row>
-              <v-col cols="auto" class="py-0">
-                <div class="input-group">
-                  <div style="width: 200px !important">
-                    <v-select
-                      dense
-                      solo
-                      hide-details
-                      single-line
-                      outlined
-                      label="Tip. Busqueda"
-                      v-model="search.tipo"
-                      :items="searchTipesItems"
-                      item-value="id"
-                      item-text="value"
-                      persistent-hint
-                    ></v-select>
-                  </div>
-                  <v-text-field
-                    class="form-control my-0 py-0"
-                    style="width: 18rem !important"
-                    v-model="search.param"
-                    label="Parametro busqueda de almacenes"
-                    single-line
-                    hide-details
-                    v-on:keyup.enter="loadItems"
-                  ></v-text-field>
-                  <v-btn
-                    depressed
-                    class="btn btn-outline-secondary form-control"
-                    color="primary"
-                    :loading="loading"
-                    @click="loadItems"
-                  >
-                    Buscar
-                  </v-btn>
-                  <v-btn
-                    depressed
-                    class="btn btn-outline-secondary mb-2 form-control"
-                    color="secundary"
-                    :loading="loading"
-                    @click="limpiar()"
-                  >
-                    Limpiar
-                  </v-btn>
-                  <v-btn
-                    depressed
-                    color="primary"
-                    x-small
-                    class="float-right text-xs mr-2"
-                    v-if="can(clave, 'Agregar')"
-                    :loading="loading"
-                    @click="openAlmacenForm('CREATE')"
-                  >
-                    <i class="fa fa-plus"></i> &nbsp; REGISTRAR
-                  </v-btn>
-                </div>
-              </v-col>
-            </v-row>
-            <v-spacer></v-spacer>
-          </v-toolbar>
-        </template>
         <template v-slot:item.estado="{ item }">
           <v-chip :color="item.estado ? 'green' : ''" x-small>
             <b>{{ item.estado ? "Activo" : "Inactivo" }}</b></v-chip
