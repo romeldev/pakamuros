@@ -34,7 +34,6 @@
 </template>
 
 <script>
-
     import SimpleDataTable from '../../components/SimpleDataTable.vue'
     export default {
         props: ['configuration'],

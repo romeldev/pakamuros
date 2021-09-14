@@ -103,7 +103,7 @@
       <v-row>
         <v-col cols="4" sm="3">
           <v-select
-            v-model="search.pageSize"
+            v-model="search.per_page"
             :items="pageSizes"
             label="Elementos por página"
             @change="handlePageSizeChange"
@@ -154,7 +154,7 @@ export default {
       estadoBusSelec: "0",
       page: 1,
       totalPages: 0,
-      pageSize: 9,
+      per_page: 9,
     },
     actionForm: {
       almacen: "CREATE",
@@ -202,7 +202,7 @@ export default {
       this.loadItems();
     },
     handlePageSizeChange(size) {
-      this.search.pageSize = size;
+      this.search.per_page = size;
       this.search.page = 1;
       this.loadItems();
     },
@@ -213,7 +213,7 @@ export default {
         estadoBusSelec: "0",
         page: 1,
         totalPages: 0,
-        pageSize: 9,
+        per_page: 9,
       };
       this.loadItems();
     },
@@ -222,9 +222,9 @@ export default {
       this.loading = true;
       this.entriesItems = [];
       axios
-        .post("/api/inventario/almacen/index", {
+        .post("/inventario/almacen/records", {
           page: this.search.page,
-          pagesize: this.search.pageSize,
+          per_page: this.search.per_page,
           search: this.search,
         })
         .then(({ data }) => {

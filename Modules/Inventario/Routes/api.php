@@ -1,7 +1,6 @@
 <?php
 
 Route::group(['prefix' => 'inventario'], function () {
-    Route::post('almacen/index', 'InvAlmacenController@index');
     Route::post('almacen/store', 'InvAlmacenController@store');
     Route::post('almacen/update', 'InvAlmacenController@update');
     Route::post('centro-costo/list-select', 'InvCentroCostoController@listSelect');

@@ -11,11 +11,11 @@ use Illuminate\Support\Facades\Validator;
 class InvAlmacenController extends Controller
 {
     const nElementosPagina = 10;
-    public function index(Request $request)
+    public function records(Request $request)
     {
-        $pageSize = $request->pagesize ?? self::nElementosPagina;
+        $per_page = $request->per_page ?? self::nElementosPagina;
         $records = $this->getRecords($request->search);
-        return ['status' => 200, 'resultado' => $records->paginate($pageSize)];
+        return ['status' => 200, 'resultado' => $records->paginate($per_page)];
     }
     public function store(Request $request)
     {
