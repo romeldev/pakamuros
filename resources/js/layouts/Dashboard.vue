@@ -319,6 +319,13 @@ export default {
                       clave: "ID_IngresosHospitalarios",
                       color: "",
                   },
+                  {
+                      icon: "mdi-file-pdf",
+                      title: "Ingresos diarios",
+                      to: { name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria" },
+                      clave: "ID_IngresosHospitalarios",
+                      color: "",
+                  },
               ],
           },
       ],

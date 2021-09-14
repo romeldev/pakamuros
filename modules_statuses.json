@@ -1,5 +1,6 @@
 {
     "Oxigeno": true,
     "Laboratorio": true,
-    "Inventario": true
+    "Inventario": true,
+    "Hospitalizacion": true
 }
