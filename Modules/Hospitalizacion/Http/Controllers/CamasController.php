@@ -6,6 +6,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Hospitalizacion\Entities\Cama;
+use Modules\Hospitalizacion\Entities\TipoServicio;
 
 class CamasController extends Controller
 {
@@ -15,8 +16,16 @@ class CamasController extends Controller
      */
     public function index()
     {
-        return Cama::get();
-        return view('hospitalizacion::index');
+        $response = [
+            "tipoServicioLista" => TipoServicio::getAll(),
+            "serviciosLista"    => TipoServicio::getServiciosOrderByEspecialidad(3)
+        ];
+        return $response;
+    }
+
+    public function listado(int $IdTipoServicio)
+    {
+
     }
 
     /**

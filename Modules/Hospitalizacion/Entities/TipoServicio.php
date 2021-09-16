@@ -16,4 +16,28 @@ class TipoServicio extends Model
         "Abreviatura",
         "Color",
     ];
+
+    public function servicios()
+    {
+        return $this->hasMany(Servicio::class, 'IdTipoServicio', 'IdTipoServicio');
+    }
+
+    public static function getServiciosOrderByEspecialidad(int $IdTipoServicio)
+    {
+        return Servicio::join('Especialidades', 'Especialidades.IdEspecialidad', 'Servicios.IdEspecialidad')
+            ->where('Servicios.IdTipoServicio', $IdTipoServicio)
+            ->orderBy('Especialidades.Nombre')
+            ->get(['Servicios.*', 'Especialidades.Nombre as NombreEspecialidad']);
+    }
+
+    public static function getAll()
+    {
+        return TipoServicio::orderBy('Descripcion')->get()->transform(function ($item)
+        {
+            return [
+                "IdTipoServicio" => $item->IdTipoServicio,
+                "Descripcion" => "{$item->Descripcion} ({$item->IdTipoServicio})",
+            ];
+        });
+    }
 }

@@ -7,12 +7,54 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Servicio extends Model
 {
-    use HasFactory;
+    protected $connection = 'sqlsrv_sigh';
+    protected $table = "Servicios";
+    protected $primaryKey = "IdServicio";
+    public $timestamps = false;
+    public $incrementing = true;
+    protected $fillable = [
+        "Nombre",
+        "IdEspecialidad",
+        "IdTipoServicio",
+        "Codigo",
+        "SVG",
+        "IdProducto",
+        "soloTipoSexo",
+        "maximaEdad",
+        "codigoServicioSEM",
+        "ubicacionSEM",
+        "codigoServicioHIS",
+        "CostoCeroCE",
+        "MinimaEdad",
+        "idEstado",
+        "Triaje",
+        "EsObservacionEmergencia",
+        "UsaModuloNinoSano",
+        "UsaModuloMaterno",
+        "UsaGalenhos",
+        "TipoEdad",
+        "UsaFUA",
+        "codigoServicioSuSalud",
+        "codigoServicioFUA",
+        "FuaTipoAnexo2015",
+        "codigoServicioRenaes",
+        "usaNacimiento",
+        "MaxCuposCitasHoySIS",
+        "MaxCuposCitasAdelantadasSIS",
+        "MaxCuposAdicionales",
+        "emergenciaCorrelativo",
+        "NoUsaMensajeTexto",
+    ];
 
-    protected $fillable = [];
-    
-    protected static function newFactory()
+
+
+    public function especialidad()
     {
-        return \Modules\Hospitalizacion\Database\factories\ServicioFactory::new();
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');
+    }
+
+    public function tipo_servicio()
+    {
+        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio');
     }
 }
