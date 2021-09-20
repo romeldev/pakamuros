@@ -5,7 +5,12 @@ namespace Modules\Hospitalizacion\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Hospitalizacion\Entities\Atencion;
 use Modules\Hospitalizacion\Entities\Cama;
+use Modules\Hospitalizacion\Entities\Empleado;
+use Modules\Hospitalizacion\Entities\Medico;
+use Modules\Hospitalizacion\Entities\Paciente;
+use Modules\Hospitalizacion\Entities\Servicio;
 use Modules\Hospitalizacion\Entities\TipoServicio;
 
 class CamasController extends Controller
@@ -23,9 +28,9 @@ class CamasController extends Controller
         return $response;
     }
 
-    public function listado(int $IdTipoServicio)
+    public function listado(int $IdServicioPropietario)
     {
-
+        return Servicio::find($IdServicioPropietario)->camas;
     }
 
     /**

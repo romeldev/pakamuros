@@ -17,9 +17,9 @@
                 <v-autocomplete
                     dense
                     outlined
-                    v-model="IdServicioPropietario"
+                    v-model="IdServicioPropietarioComputed"
                     :items="serviciosLista"
-                    label="Tipo de servicio"
+                    label="Servicio / Ambiente"
                     item-value="IdServicio"
                     item-text="Nombre"
                 >
@@ -83,6 +83,21 @@ export default {
         this.inicializar();
     },
 
+    computed: {
+        IdServicioPropietarioComputed: {
+            get() {
+                return this.IdServicioPropietario;
+            },
+            set(value) {
+                if(value != null)
+                {
+                    this.getListadoCamas(value);
+                    this.$emit('update:IdServicioPropietario', value);
+                }
+            }
+        }
+    },
+
     methods: {
         inicializar() {
             this.setConfiguracionTabla();
@@ -92,13 +107,14 @@ export default {
         setConfiguracionTabla()
         {
             this.cabeceraTabla = [
-                {text: "Código", value: "CodCama"},
+                {text: "Código", value: "Codigo"},
                 {text: "N° Físico", value: "CodigoFisico"},
-                {text: "Estado", value: "Estado"},
-                {text: "Ape. Paterno", value: "ApellidoPaterno"},
-                {text: "Ape. Materno", value: "ApellidoMaterno"},
-                {text: "1° Nombre", value: "PrimerNombre"},
-                {text: "2° Nombre", value: "SegundoNombre"},
+                {text: "Estado", value: "estado_cama.Descripcion"},
+                {text: "Ape. Paterno", value: "paciente.ApellidoPaterno"},
+                {text: "Ape. Materno", value: "paciente.ApellidoMaterno"},
+                {text: "1° Nombre", value: "paciente.PrimerNombre"},
+                {text: "2° Nombre", value: "paciente.SegundoNombre"},
+                {text: "N° HC", value: "paciente.NroHistoriaClinica"},
                 {text: "Servicio Actual", value: "ServicioActual"},
                 { text: "", value: "actions", sortable: false },
 
@@ -121,6 +137,13 @@ export default {
                 case 'N': return 'Nueva infraestructura'; break;
                 case 'A': return 'Infraestructura antigua'; break;
             }
+        },
+
+        getListadoCamas(IdServicioPropietario) {
+            axios.get(`${this.baseURI}/list/${IdServicioPropietario}`)
+                .then(({ data }) => {
+                    this.listadoTabla = data;
+                })
         }
     },
 }

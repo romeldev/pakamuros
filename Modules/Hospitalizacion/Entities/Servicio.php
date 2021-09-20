@@ -57,4 +57,9 @@ class Servicio extends Model
     {
         return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio');
     }
+
+    public function camas()
+    {
+        return $this->hasMany(Cama::class, 'IdServicioPropietario', 'IdServicio');
+    }
 }

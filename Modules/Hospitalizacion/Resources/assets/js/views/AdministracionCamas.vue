@@ -19,12 +19,12 @@
         </v-row>
 
         <listado-camas-component
-            :id-tipo-servicio           = IdTipoServicio
-            :id-servicio-propietario    = IdServicioPropietario
-            :cama                       = cama
-            :tipo-comportamento         = tipoComportamiento
-            :accion                     = accion
-            :modal-show                 = modalShow
+            :id-tipo-servicio                   = IdTipoServicio
+            :IdServicioPropietario.sync         = IdServicioPropietario
+            :cama                               = cama
+            :tipo-comportamento                 = tipoComportamiento
+            :accion                             = accion
+            :modal-show                         = modalShow
         ></listado-camas-component>
 
     </v-container>
@@ -49,6 +49,10 @@ export default {
         cama: {},
         accion: null
     }),
+
+    methods: {
+
+    }
 
 }
 </script>
