@@ -1,0 +1,387 @@
+<template>
+    <v-row justify="center">
+        <v-dialog v-model="modalShowComputed" persistent max-width="800px">
+            <v-card>
+                <v-card-title>
+                    <h6>{{ accionDescripcion }} CAMA</h6>
+                </v-card-title>
+
+                <v-form ref="form_cama">
+                    <v-card-text class="pb-0">
+                        <v-row>
+                            <v-col cols="4" col-md="12">
+                                <v-select
+                                    dense
+                                    outlined
+                                    v-model="IdTipoServicioComputed"
+                                    :items="tipoServicioLista"
+                                    label="Tipo de servicio"
+                                    item-value="IdTipoServicio"
+                                    item-text="Descripcion"
+                                    :disabled="accionDisabledComputed.IdTipoServicio"
+                                ></v-select>
+
+                                <v-text-field
+                                    dense
+                                    type="text"
+                                    v-model="formularioDatos.Codigo"
+                                    label="Código de cama (sistema)"
+                                    :rules="[reglas.requerido]"
+                                    counter
+                                    maxlength="5"
+                                    autocomplete="false"
+                                    :disabled="accionDisabledComputed.Codigo"
+                                ></v-text-field>
+                                <br>
+                                <v-select
+                                    :rules="[reglas.requerido]"
+                                    dense
+                                    outlined
+                                    v-model="formularioDatos.IdTiposCama"
+                                    :items="tipoCamaLista"
+                                    label="Tipo de cama"
+                                    item-value="IdTipoCama"
+                                    item-text="Descripcion"
+                                    :disabled="accionDisabledComputed.IdTipoCama"
+                                ></v-select>
+
+                                <v-select
+                                    :rules="[reglas.requerido]"
+                                    dense
+                                    outlined
+                                    v-model="formularioDatos.IdEstadoCama"
+                                    :items="estadoCamaLista"
+                                    label="Estado de cama"
+                                    item-value="IdEstadoCama"
+                                    item-text="Descripcion"
+                                    :disabled="accionDisabledComputed.IdEstadoCama"
+                                ></v-select>
+
+                                <v-select
+                                    :rules="[reglas.requerido]"
+                                    dense
+                                    outlined
+                                    v-model="formularioDatos.IdCondicionOcupacion"
+                                    :items="condicionOcupacionLista"
+                                    label="Condición ocupación"
+                                    item-value="IdCondicionOcupacion"
+                                    item-text="Descripcion"
+                                    :disabled="accionDisabledComputed.IdCondicionOcupacion"
+                                ></v-select>
+
+                                <v-checkbox
+                                    label="Cama es virtual"
+                                    v-model="formularioDatos.EsVirtual"
+                                    :disabled="accionDisabledComputed.EsVirtual"
+                                ></v-checkbox>
+
+                            </v-col>
+
+                            <v-col cols="8" col-md="12">
+                                <v-autocomplete
+                                    :rules="[reglas.requerido]"
+                                    dense
+                                    outlined
+                                    v-model="formularioDatos.IdServicioPropietario"
+                                    :items="servicioPropietarioLista"
+                                    label="Servicio Propietario"
+                                    item-value="IdServicio"
+                                    item-text="Nombre"
+                                    :disabled="accionDisabledComputed.IdServicioPropietario"
+                                >
+                                    <template v-slot:item="{ active, item, attrs, on }">
+                                        <v-list-item v-on="on" v-bind="attrs" #default="{ active }">
+                                            <v-list-item-content>
+                                                <v-list-item-title>
+                                                    <v-row no-gutters align="center">
+                                                        <v-chip class="mr-1" text-color="black" color="grey lighten-3"
+                                                                small
+                                                                :title="getTipoAmbiente(item.Codigo)"
+                                                        >{{ item.Codigo }}
+                                                        </v-chip>
+                                                        <v-chip class="mr-1" text-color="black" color="blue lighten-4"
+                                                                small
+                                                        >{{ item.NombreEspecialidad }}
+                                                        </v-chip>
+                                                        <v-spacer></v-spacer>
+                                                        {{ item.Nombre }}
+                                                    </v-row>
+                                                </v-list-item-title>
+                                            </v-list-item-content>
+                                        </v-list-item>
+                                    </template>
+
+                                </v-autocomplete>
+
+                                <v-text-field
+                                    dense
+                                    type="text"
+                                    v-model="formularioDatos.CodigoFisico"
+                                    label="Código de cama (físico)"
+                                    :rules="[reglas.requerido]"
+                                    counter
+                                    maxlength="20"
+                                    autocomplete="false"
+                                    :disabled="accionDisabledComputed.CodigoFisico"
+                                ></v-text-field>
+                                <br>
+                                <v-autocomplete
+                                    :rules="[reglas.requerido]"
+                                    dense
+                                    outlined
+                                    v-model="formularioDatos.IdServicioUbicacionactual"
+                                    :items="servicioActualLista"
+                                    label="Servicio actual"
+                                    item-value="IdServicio"
+                                    item-text="Nombre"
+                                    :disabled="accionDisabledComputed.IdServicioUbicacionactual"
+                                >
+                                    <template v-slot:item="{ active, item, attrs, on }">
+                                        <v-list-item v-on="on" v-bind="attrs" #default="{ active }">
+                                            <v-list-item-content>
+                                                <v-list-item-title>
+                                                    <v-row no-gutters align="center">
+                                                        <v-chip class="mr-1" text-color="black" color="grey lighten-3"
+                                                                small
+                                                                :title="getTipoAmbiente(item.Codigo)"
+                                                        >{{ item.Codigo }}
+                                                        </v-chip>
+                                                        <v-chip class="mr-1" text-color="black" color="blue lighten-4"
+                                                                small
+                                                        >{{ item.NombreEspecialidad }}
+                                                        </v-chip>
+                                                        <v-spacer></v-spacer>
+                                                        {{ item.Nombre }}
+                                                    </v-row>
+                                                </v-list-item-title>
+                                            </v-list-item-content>
+                                        </v-list-item>
+                                    </template>
+
+                                </v-autocomplete>
+
+                                <v-autocomplete
+                                    :rules="[reglas.requerido]"
+                                    dense
+                                    outlined
+                                    v-model="formularioDatos.IdServicioNuevo"
+                                    :items="servicioNuevoLista"
+                                    label="Nuevo servicio"
+                                    item-value="IdServicio"
+                                    item-text="Nombre"
+                                    :disabled="accionDisabledComputed.IdServicioNuevo"
+                                >
+
+                                    <template v-slot:item="{ active, item, attrs, on }">
+                                        <v-list-item v-on="on" v-bind="attrs" #default="{ active }">
+                                            <v-list-item-content>
+                                                <v-list-item-title>
+                                                    <v-row no-gutters align="center">
+                                                        <v-chip class="mr-1" text-color="black" color="grey lighten-3"
+                                                                small
+                                                                :title="getTipoAmbiente(item.Codigo)"
+                                                        >{{ item.Codigo }}
+                                                        </v-chip>
+                                                        <v-chip class="mr-1" text-color="black" color="blue lighten-4"
+                                                                small
+                                                        >{{ item.NombreEspecialidad }}
+                                                        </v-chip>
+                                                        <v-spacer></v-spacer>
+                                                        {{ item.Nombre }}
+                                                    </v-row>
+                                                </v-list-item-title>
+                                            </v-list-item-content>
+                                        </v-list-item>
+                                    </template>
+                                </v-autocomplete>
+
+                                <span>Indique un valor en nuevo servicio cuando la cama sea movilizada físicamente a otro servicio/ambiente</span>
+
+                            </v-col>
+                        </v-row>
+                    </v-card-text>
+                    <v-card-actions>
+                        <v-spacer></v-spacer>
+                        <v-btn color="blue darken-1" text @click="cerrarModal()"> Aceptar</v-btn>
+                        <v-btn color="blue darken-1" text @click="cerrarModal()"> Cerrar</v-btn>
+                    </v-card-actions>
+                </v-form>
+            </v-card>
+        </v-dialog>
+    </v-row>
+</template>
+
+<script>
+export default {
+    props: {
+        IdTipoServicio: {type: String, default: null},
+        IdServicioPropietario: {type: String, default: null},
+        cama: {type: Object},
+        accion: {type: String, default: ''},
+        modalShow: {type: Boolean, default: false}
+    },
+
+    created() {
+        this.getInitialData();
+    },
+
+    data: () => ({
+        // Base URI
+        baseURI: "/api/hospitalizacion/camas",
+
+        // Listas
+        tipoServicioLista: [],
+        servicioPropietarioLista: [],
+        servicioActualLista: [],
+        servicioNuevoLista: [],
+        tipoCamaLista: [],
+        estadoCamaLista: [],
+        condicionOcupacionLista: [],
+
+        // Propiedades del formulario
+        formularioDatos: {
+            IdCama: null,
+            Codigo: null,
+            IdServicioPropietario: null,
+            IdServicioUbicacionactual: null,
+            IdTiposCama: null,
+            IdCondicionOcupacion: null,
+            IdEstadoCama: null,
+            CodigoFisico: null,
+            EsVirtual: null,
+            IdServicioNuevo: null
+        },
+
+        // Reglas del formulario
+        reglas: {
+            requerido: value => !!value || 'Requerido.',
+        },
+
+        // Datos del formulario
+        codigoCama: null,
+
+    }),
+
+    watch: {
+        cama(value) {
+            this.formularioDatos = value;
+            this.formularioDatos.IdServicioNuevo = null;
+        },
+    },
+
+    computed: {
+
+        accionDescripcion() {
+            return this.accion.toUpperCase();
+        },
+
+        IdTipoServicioComputed: {
+            get()
+            {
+                return this.IdTipoServicio;
+            },
+            set()
+            {
+
+            }
+        },
+
+
+        modalShowComputed:
+            {
+                get() {
+                    return this.modalShow;
+                },
+                set(value) {
+                    this.$emit('update:modalShow', value);
+                }
+            },
+
+        accionDisabledComputed: {
+            get() {
+                switch (this.accion) {
+                    case 'registrar': {
+                        return {
+                            IdTipoServicio: true,
+                            Codigo: false,
+                            CodigoFisico: false,
+                            IdTipoCama: false,
+                            IdEstadoCama: false,
+                            IdCondicionOcupacion: false,
+                            IdServicioPropietario: false,
+                            IdServicioUbicacionactual: false,
+                            IdServicioNuevo: true
+                        }
+                    }
+                        break;
+                    case 'consultar':
+                    case 'eliminar': {
+                        return {
+                            IdTipoServicio: true,
+                            Codigo: true,
+                            CodigoFisico: true,
+                            IdTipoCama: true,
+                            IdEstadoCama: true,
+                            IdCondicionOcupacion: true,
+                            IdServicioPropietario: true,
+                            IdServicioUbicacionactual: true,
+                            IdServicioNuevo: true
+                        }
+                    }
+                        break;
+                    default: {
+                        return {
+                            IdTipoServicio: false,
+                            Codigo: false,
+                            CodigoFisico: false,
+                            IdTipoCama: false,
+                            IdEstadoCama: false,
+                            IdCondicionOcupacion: false,
+                            IdServicioPropietario: false,
+                            IdServicioUbicacionactual: false,
+                            IdServicioNuevo: false
+                        }
+                    }
+                }
+            }
+        }
+    },
+
+    methods: {
+        cerrarModal() {
+            this.modalShowComputed = false;
+            // this.$emit('update:cama', {});
+            this.$emit('update:accion', '');
+            this.$refs.form_cama.reset();
+
+        },
+
+        getInitialData() {
+            axios.get(`${this.baseURI}/modal_data`)
+                .then(({data}) => {
+                    this.tipoServicioLista = data.tipoServicioLista
+                    this.servicioPropietarioLista = data.servicioPropietarioLista
+                    this.servicioActualLista = data.servicioActualLista
+                    this.servicioNuevoLista = data.servicioNuevoLista
+                    this.tipoCamaLista = data.tipoCamaLista
+                    this.estadoCamaLista = data.estadoCamaLista
+                    this.condicionOcupacionLista = data.condicionOcupacionLista
+                })
+        },
+
+        getTipoAmbiente(codigo) {
+            switch (codigo.slice(0, 1)) {
+                case 'T':
+                    return 'Temporal';
+                    break;
+                case 'N':
+                    return 'Nueva infraestructura';
+                    break;
+                case 'A':
+                    return 'Infraestructura antigua';
+                    break;
+            }
+        },
+    }
+}
+</script>
