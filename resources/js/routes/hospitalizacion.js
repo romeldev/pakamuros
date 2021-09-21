@@ -1,7 +1,6 @@
 export const hospitalizacionRoutes = {
     path: "/spa",
     name: "homeHospitalizacion",
-    //redirect: "/spa/laboratorio/orden",
     component: () =>
         import("../layouts/Dashboard.vue"),
     children: [
@@ -19,6 +18,11 @@ export const hospitalizacionRoutes = {
             path: "/spa/hospitalizacion/reporte/emergencia_hospitalizacion_diaria",
             name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria",
             component: require('@viewsModuleHosp/reporte/EmergenciaHospitalizacionDiaria.vue').default,
+        },
+        {
+            path: "/spa/hospitalizacion/camas",
+            name: "hospitalizacion.camas",
+            component: require('@viewsModuleHosp/AdministracionCamas.vue').default,
         },
     ]
 };
