@@ -6,10 +6,11 @@
                     <span>Administración de camas</span>
                     <v-btn
                         depressed
-                        color="success"
+                        color="primary"
                         :loading="cargando"
                         v-if="can('CamasHospitalizacion', 'Agregar')"
                         class="float-right text-xs mr-2"
+                        @click="registrar()"
                     >
                         <i class="fa fa-plus"></i> &nbsp; REGISTRAR
                     </v-btn>
@@ -19,23 +20,33 @@
         </v-row>
 
         <listado-camas-component
-            :id-tipo-servicio                   = IdTipoServicio
+            :IdTipoServicio                     = IdTipoServicio
             :IdServicioPropietario.sync         = IdServicioPropietario
-            :cama                               = cama
-            :tipo-comportamento                 = tipoComportamiento
-            :accion                             = accion
-            :modal-show                         = modalShow
+            :cama.sync                          = cama
+            :TipoComportamiento                 = tipoComportamiento
+            :accion.sync                        = accion
+            :modalShow.sync                     = modalShow
         ></listado-camas-component>
+
+        <cama-modal-component
+            :IdTipoServicio                     = IdTipoServicio
+            :IdServicioPropietario              = IdServicioPropietario
+            :cama.sync                          = cama
+            :accion.sync                        = accion
+            :modalShow.sync                     = modalShow
+        ></cama-modal-component>
 
     </v-container>
 </template>
 
 <script>
 import ListadoCamasComponent from '../components/ListadoCamasComponent';
+import CamaModalComponent from "../components/CamaModalComponent";
 
 export default {
     components: {
-        ListadoCamasComponent
+        ListadoCamasComponent,
+        CamaModalComponent
     },
     data: () => ({
         // Interfaz
@@ -47,11 +58,15 @@ export default {
         IdServicioPropietario: null,
         modalShow: false,
         cama: {},
-        accion: null
+        accion: ''
     }),
 
     methods: {
-
+        registrar() {
+            if(!this.IdServicioPropietario) { return alert('Debe seleccionar un servicio para proceder con la acción') }
+            this.accion = 'registrar';
+            this.modalShow = true;
+        }
     }
 
 }

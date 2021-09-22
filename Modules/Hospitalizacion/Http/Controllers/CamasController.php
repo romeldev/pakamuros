@@ -8,9 +8,12 @@ use Illuminate\Routing\Controller;
 use Modules\Hospitalizacion\Entities\Atencion;
 use Modules\Hospitalizacion\Entities\Cama;
 use Modules\Hospitalizacion\Entities\Empleado;
+use Modules\Hospitalizacion\Entities\EstadoCama;
 use Modules\Hospitalizacion\Entities\Medico;
 use Modules\Hospitalizacion\Entities\Paciente;
 use Modules\Hospitalizacion\Entities\Servicio;
+use Modules\Hospitalizacion\Entities\TipoCama;
+use Modules\Hospitalizacion\Entities\TipoCondicionOcupacion;
 use Modules\Hospitalizacion\Entities\TipoServicio;
 
 class CamasController extends Controller
@@ -31,6 +34,21 @@ class CamasController extends Controller
     public function listado(int $IdServicioPropietario)
     {
         return Servicio::find($IdServicioPropietario)->camas;
+    }
+
+    public function modal_data()
+    {
+        $servicios = TipoServicio::getServiciosOrderByEspecialidad(3);
+        $response = [
+            "tipoServicioLista"             => TipoServicio::getAll(),
+            "servicioPropietarioLista"      => $servicios,
+            "servicioActualLista"           => $servicios,
+            "servicioNuevoLista"            => $servicios,
+            "tipoCamaLista"                 => TipoCama::get(),
+            "estadoCamaLista"               => EstadoCama::get(),
+            "condicionOcupacionLista"       => TipoCondicionOcupacion::get(),
+        ];
+        return $response;
     }
 
     /**

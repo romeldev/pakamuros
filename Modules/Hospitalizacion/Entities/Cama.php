@@ -12,7 +12,8 @@ class Cama extends Model
     protected $primaryKey = "IdCama";
     public $timestamps = false;
     public $incrementing = true;
-    protected $with = ['estado_cama', 'paciente', 'estancias_hospitalarias'];
+    protected $with     = ['estado_cama', 'paciente'];
+    protected $appends  = ['servicio_paciente_actual'];
     protected $fillable = [
         "Codigo",
         "IdServicioPropietario",
@@ -40,22 +41,10 @@ class Cama extends Model
 
     public function getServicioPacienteActualAttribute()
     {
-        $atenciones = Atencion::where('IdPaciente', 129160)->pluck('IdAtencion')->toArray();
-
+        $atencion = Atencion::where('IdPaciente', $this->IdPaciente)
+        ->where('IdTipoServicio', 3)
+        ->orderBy('IdAtencion', 'desc')
+        ->first();
+        return ($atencion)?Servicio::find($atencion->IdServicioEgreso)->Nombre:'';
     }
-
-//    public function estancias_hospitalarias()
-//    {
-//        //$atenciones = Atencion::where('IdPaciente', 129160)->pluck('IdAtencion')->toArray();
-//        //return Atencion::where('IdPaciente', $IdPaciente)->pluck('IdAtencion')->toArray();
-//        //$atenciones = Atencion::getNumerosAtencion($this->IdPaciente);
-//
-//        return $this
-//            ->hasMany(AtencionEstanciaHospitalaria::class, 'IdCama', 'IdCama')
-//            ->leftJoin('Camas', 'AtencionesEstanciaHospitalaria.IdCama', 'Camas.IdCama')
-//            ->whereRaw("AtencionesEstanciaHospitalaria.IdAtencion in (select IdAtencion from Atenciones where IdPaciente = Camas.IdPaciente)")
-////            ->whereIn('IdAtencion', $atenciones)
-////            ->whereNull('FechaDesocupacion')
-//            ->orderBy('Secuencia', 'desc');
-//    }
 }

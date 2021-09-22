@@ -28,10 +28,13 @@
                             <v-list-item-content>
                                 <v-list-item-title>
                                     <v-row no-gutters align="center">
-                                        <v-chip class="mr-1" text-color="black" color="grey lighten-3" small :title="getTipoAmbiente(item.Codigo)"
-                                        >{{ item.Codigo }}</v-chip>
+                                        <v-chip class="mr-1" text-color="black" color="grey lighten-3" small
+                                                :title="getTipoAmbiente(item.Codigo)"
+                                        >{{ item.Codigo }}
+                                        </v-chip>
                                         <v-chip class="mr-1" text-color="black" color="blue lighten-4" small
-                                        >{{ item.NombreEspecialidad }}</v-chip>
+                                        >{{ item.NombreEspecialidad }}
+                                        </v-chip>
                                         <v-spacer></v-spacer>
                                         {{ item.Nombre }}
                                     </v-row>
@@ -49,7 +52,20 @@
                     :headers="cabeceraTabla"
                     :items="listadoTabla"
                     :items-per-page="5"
-                ></v-data-table>
+                >
+                    <template v-slot:item.actions="{ item }">
+                        <v-btn color="primary" icon tile x-small @click="consultar(item)">
+                            <v-icon>mdi-eye {{ item.IdCama }}</v-icon>
+                        </v-btn>
+                        <v-btn color="warning" icon tile x-small @click="modificar(item)">
+                            <v-icon>mdi-pencil</v-icon>
+                        </v-btn>
+                        <v-btn color="error" icon tile x-small @click="eliminar(item)">
+                            <v-icon>mdi-close</v-icon>
+                        </v-btn>
+                    </template>
+
+                </v-data-table>
             </v-col>
         </v-row>
     </div>
@@ -60,7 +76,7 @@ export default {
     props: {
         IdTipoServicio: {type: Number, default: null},
         IdServicioPropietario: {type: Number, default: null},
-        tipoComportamento: {type: String, default: 'static'},
+        tipoComportamiento: {type: String, default: 'static'},
         cama: {type: Object},
         accion: {type: String, default: ''},
         modalShow: {type: Boolean, default: false}
@@ -68,7 +84,7 @@ export default {
 
     data: () => ({
         // Base URI
-        baseURI : "/api/hospitalizacion/camas",
+        baseURI: "/api/hospitalizacion/camas",
 
         // Listas
         tipoServicioLista: [],
@@ -89,13 +105,22 @@ export default {
                 return this.IdServicioPropietario;
             },
             set(value) {
-                if(value != null)
-                {
+                if (value != null) {
                     this.getListadoCamas(value);
                     this.$emit('update:IdServicioPropietario', value);
                 }
             }
-        }
+        },
+
+        modalShowComputed:
+            {
+                get() {
+                    return this.modalShow;
+                },
+                set(value) {
+                    this.$emit('update:modalShow', value);
+                }
+            },
     },
 
     methods: {
@@ -104,8 +129,7 @@ export default {
             this.getInitialData();
         },
 
-        setConfiguracionTabla()
-        {
+        setConfiguracionTabla() {
             this.cabeceraTabla = [
                 {text: "Código", value: "Codigo"},
                 {text: "N° Físico", value: "CodigoFisico"},
@@ -115,35 +139,57 @@ export default {
                 {text: "1° Nombre", value: "paciente.PrimerNombre"},
                 {text: "2° Nombre", value: "paciente.SegundoNombre"},
                 {text: "N° HC", value: "paciente.NroHistoriaClinica"},
-                {text: "Servicio Actual", value: "ServicioActual"},
-                { text: "", value: "actions", sortable: false },
+                {text: "Servicio Actual", value: "servicio_paciente_actual"},
+                {text: "", value: "actions", sortable: false},
 
             ];
         },
 
-        getInitialData()
-        {
+        getInitialData() {
             axios.get(`${this.baseURI}/index`)
-                .then(({ data }) => {
+                .then(({data}) => {
                     this.tipoServicioLista = data.tipoServicioLista
-                    this.serviciosLista    = data.serviciosLista
+                    this.serviciosLista = data.serviciosLista
                 })
         },
 
         getTipoAmbiente(codigo) {
-            switch (codigo.slice(0, 1))
-            {
-                case 'T': return 'Temporal'; break;
-                case 'N': return 'Nueva infraestructura'; break;
-                case 'A': return 'Infraestructura antigua'; break;
+            switch (codigo.slice(0, 1)) {
+                case 'T':
+                    return 'Temporal';
+                    break;
+                case 'N':
+                    return 'Nueva infraestructura';
+                    break;
+                case 'A':
+                    return 'Infraestructura antigua';
+                    break;
             }
         },
 
         getListadoCamas(IdServicioPropietario) {
             axios.get(`${this.baseURI}/list/${IdServicioPropietario}`)
-                .then(({ data }) => {
+                .then(({data}) => {
                     this.listadoTabla = data;
                 })
+        },
+
+        consultar(item) {
+            this.$emit('update:cama', item);
+            this.$emit('update:accion', 'consultar');
+            this.modalShowComputed = true;
+        },
+
+        modificar(item) {
+            this.$emit('update:cama', item);
+            this.$emit('update:accion', 'modificar');
+            this.modalShowComputed = true;
+        },
+
+        eliminar(item) {
+            this.$emit('update:cama', item);
+            this.$emit('update:accion', 'eliminar');
+            this.modalShowComputed = true;
         }
     },
 }
