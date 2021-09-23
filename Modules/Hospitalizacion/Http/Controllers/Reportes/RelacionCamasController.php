@@ -35,7 +35,7 @@ class RelacionCamasController extends Controller
         $tipoConsulta = $totalServicios?'T':'S';
 
         // Datos del reporte
-        $cabecera   = HelperController::getDatosEncabezadoPdf();
+        $cabecera   = ReporteHelperController::getDatosEncabezadoPdf();
         $datos      = collect($this->datos($tipoConsulta, $servicioSeleccionado??0));
 
         $datos = $datos->groupBy(['NombreServicio']);

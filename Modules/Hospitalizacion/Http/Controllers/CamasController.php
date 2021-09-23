@@ -2,6 +2,7 @@
 
 namespace Modules\Hospitalizacion\Http\Controllers;
 
+use App\Http\Requests\TrasiegoRequest;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -15,6 +16,7 @@ use Modules\Hospitalizacion\Entities\Servicio;
 use Modules\Hospitalizacion\Entities\TipoCama;
 use Modules\Hospitalizacion\Entities\TipoCondicionOcupacion;
 use Modules\Hospitalizacion\Entities\TipoServicio;
+use Modules\Hospitalizacion\Http\Requests\CamaRequest;
 
 class CamasController extends Controller
 {
@@ -52,22 +54,20 @@ class CamasController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('hospitalizacion::create');
-    }
-
-    /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return Renderable
      */
     public function store(Request $request)
     {
-        //
+        $this->validate($request, CamaRequest::store(), [], CamaRequest::atributos());
+        try
+        {
+
+        } catch (\Exception $e)
+        {
+            return HelperController::response(500, "Ha ocurrido un error", ["error" => $e->getMessage()]);
+        }
     }
 
     /**
@@ -77,7 +77,7 @@ class CamasController extends Controller
      */
     public function show($id)
     {
-        return view('hospitalizacion::show');
+        return Cama::find($id);
     }
 
     /**

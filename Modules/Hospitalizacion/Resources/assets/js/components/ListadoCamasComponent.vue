@@ -77,7 +77,7 @@ export default {
         IdTipoServicio: {type: Number, default: null},
         IdServicioPropietario: {type: Number, default: null},
         tipoComportamiento: {type: String, default: 'static'},
-        cama: {type: Object},
+        IdCama: {type: Number, default: null},
         accion: {type: String, default: ''},
         modalShow: {type: Boolean, default: false}
     },
@@ -175,19 +175,19 @@ export default {
         },
 
         consultar(item) {
-            this.$emit('update:cama', item);
+            this.$emit('update:IdCama', item.IdCama);
             this.$emit('update:accion', 'consultar');
             this.modalShowComputed = true;
         },
 
         modificar(item) {
-            this.$emit('update:cama', item);
+            this.$emit('update:IdCama', item.IdCama);
             this.$emit('update:accion', 'modificar');
             this.modalShowComputed = true;
         },
 
         eliminar(item) {
-            this.$emit('update:cama', item);
+            this.$emit('update:IdCama', item.IdCama);
             this.$emit('update:accion', 'eliminar');
             this.modalShowComputed = true;
         }

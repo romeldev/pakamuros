@@ -8,6 +8,8 @@ Route::group(['prefix' => 'hospitalizacion', 'namespace' => 'Reportes'], functio
 Route::group(['prefix' => 'hospitalizacion/camas'], function ()
 {
     Route::get('/index', 'CamasController@index');
+    Route::get('/show/{id}', 'CamasController@show');
+    Route::post('/store', 'CamasController@store');
     Route::get('/modal_data', 'CamasController@modal_data');
     Route::get('/list/{IdServicioPropietario}', 'CamasController@listado');
 });

@@ -28,6 +28,16 @@ class Cama extends Model
         "EsVirtual"
     ];
 
+    protected $casts = [
+        'IdServicioPropietario'     => 'integer',
+        'IdServicioUbicacionActual' => 'integer',
+        'EsVirtual'                 => 'boolean',
+        'IdCondicionOcupacion'      => 'integer',
+        'IdPaciente'                => 'integer',
+        'IdEstadoCama'              => 'integer',
+        'IdTiposCama'               => 'integer',
+    ];
+
 
     public function estado_cama()
     {

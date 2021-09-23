@@ -10,16 +10,16 @@
                     <v-card-text class="pb-0">
                         <v-row>
                             <v-col cols="4" col-md="12">
-                                <v-select
-                                    dense
-                                    outlined
-                                    v-model="IdTipoServicioComputed"
-                                    :items="tipoServicioLista"
-                                    label="Tipo de servicio"
-                                    item-value="IdTipoServicio"
-                                    item-text="Descripcion"
-                                    :disabled="accionDisabledComputed.IdTipoServicio"
-                                ></v-select>
+<!--                                <v-select-->
+<!--                                    dense-->
+<!--                                    outlined-->
+<!--                                    v-model="IdTipoServicioComputed"-->
+<!--                                    :items="tipoServicioLista"-->
+<!--                                    label="Tipo de servicio"-->
+<!--                                    item-value="IdTipoServicio"-->
+<!--                                    item-text="Descripcion"-->
+<!--                                    :disabled="accionDisabledComputed.IdTipoServicio"-->
+<!--                                ></v-select>-->
 
                                 <v-text-field
                                     dense
@@ -72,6 +72,7 @@
                                 <v-checkbox
                                     label="Cama es virtual"
                                     v-model="formularioDatos.EsVirtual"
+                                    :readonly="accionDisabledComputed.EsVirtual"
                                     :disabled="accionDisabledComputed.EsVirtual"
                                 ></v-checkbox>
 
@@ -129,12 +130,12 @@
                                     :rules="[reglas.requerido]"
                                     dense
                                     outlined
-                                    v-model="formularioDatos.IdServicioUbicacionactual"
+                                    v-model="formularioDatos.IdServicioUbicacionActual"
                                     :items="servicioActualLista"
-                                    label="Servicio actual"
+                                    label="Ubicación actual"
                                     item-value="IdServicio"
                                     item-text="Nombre"
-                                    :disabled="accionDisabledComputed.IdServicioUbicacionactual"
+                                    :disabled="accionDisabledComputed.IdServicioUbicacionActual"
                                 >
                                     <template v-slot:item="{ active, item, attrs, on }">
                                         <v-list-item v-on="on" v-bind="attrs" #default="{ active }">
@@ -161,12 +162,11 @@
                                 </v-autocomplete>
 
                                 <v-autocomplete
-                                    :rules="[reglas.requerido]"
                                     dense
                                     outlined
                                     v-model="formularioDatos.IdServicioNuevo"
                                     :items="servicioNuevoLista"
-                                    label="Nuevo servicio"
+                                    label="Nueva ubicación"
                                     item-value="IdServicio"
                                     item-text="Nombre"
                                     :disabled="accionDisabledComputed.IdServicioNuevo"
@@ -202,7 +202,7 @@
                     </v-card-text>
                     <v-card-actions>
                         <v-spacer></v-spacer>
-                        <v-btn color="blue darken-1" text @click="cerrarModal()"> Aceptar</v-btn>
+                        <v-btn color="blue darken-1" text @click="aceptar()"> Aceptar</v-btn>
                         <v-btn color="blue darken-1" text @click="cerrarModal()"> Cerrar</v-btn>
                     </v-card-actions>
                 </v-form>
@@ -214,9 +214,8 @@
 <script>
 export default {
     props: {
-        IdTipoServicio: {type: String, default: null},
-        IdServicioPropietario: {type: String, default: null},
-        cama: {type: Object},
+        IdServicioPropietario: {type: Number, default: null},
+        IdCama: {type: Number, default: null},
         accion: {type: String, default: ''},
         modalShow: {type: Boolean, default: false}
     },
@@ -243,7 +242,7 @@ export default {
             IdCama: null,
             Codigo: null,
             IdServicioPropietario: null,
-            IdServicioUbicacionactual: null,
+            IdServicioUbicacionActual: null,
             IdTiposCama: null,
             IdCondicionOcupacion: null,
             IdEstadoCama: null,
@@ -263,9 +262,12 @@ export default {
     }),
 
     watch: {
-        cama(value) {
-            this.formularioDatos = value;
-            this.formularioDatos.IdServicioNuevo = null;
+        modalShowComputed(value) {
+            if(value)
+            {
+                this.getCama();
+                this.formularioDatos.IdServicioNuevo = null;
+            }
         },
     },
 
@@ -309,8 +311,9 @@ export default {
                             IdEstadoCama: false,
                             IdCondicionOcupacion: false,
                             IdServicioPropietario: false,
-                            IdServicioUbicacionactual: false,
-                            IdServicioNuevo: true
+                            IdServicioUbicacionActual: false,
+                            IdServicioNuevo: true,
+                            EsVirtual: false
                         }
                     }
                         break;
@@ -324,8 +327,9 @@ export default {
                             IdEstadoCama: true,
                             IdCondicionOcupacion: true,
                             IdServicioPropietario: true,
-                            IdServicioUbicacionactual: true,
-                            IdServicioNuevo: true
+                            IdServicioUbicacionActual: true,
+                            IdServicioNuevo: true,
+                            EsVirtual: true
                         }
                     }
                         break;
@@ -338,8 +342,9 @@ export default {
                             IdEstadoCama: false,
                             IdCondicionOcupacion: false,
                             IdServicioPropietario: false,
-                            IdServicioUbicacionactual: false,
-                            IdServicioNuevo: false
+                            IdServicioUbicacionActual: false,
+                            IdServicioNuevo: false,
+                            EsVirtual: false
                         }
                     }
                 }
@@ -353,7 +358,8 @@ export default {
             // this.$emit('update:cama', {});
             this.$emit('update:accion', '');
             this.$refs.form_cama.reset();
-
+            this.$nextTick(() => {
+            });
         },
 
         getInitialData() {
@@ -369,6 +375,15 @@ export default {
                 })
         },
 
+        getCama() {
+            if (this.IdCama) {
+                axios.get(`${this.baseURI}/show/${this.IdCama}`)
+                .then(({data}) => {
+                    this.formularioDatos = data;
+                });
+            }
+        },
+
         getTipoAmbiente(codigo) {
             switch (codigo.slice(0, 1)) {
                 case 'T':
@@ -382,6 +397,15 @@ export default {
                     break;
             }
         },
+
+        aceptar() {
+            switch (this.accion)
+            {
+                case 'registrar':
+                case 'modificar':
+                case 'eliminar':
+            }
+        }
     }
 }
 </script>

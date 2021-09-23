@@ -22,16 +22,15 @@
         <listado-camas-component
             :IdTipoServicio                     = IdTipoServicio
             :IdServicioPropietario.sync         = IdServicioPropietario
-            :cama.sync                          = cama
+            :IdCama.sync                        = IdCama
             :TipoComportamiento                 = tipoComportamiento
             :accion.sync                        = accion
             :modalShow.sync                     = modalShow
         ></listado-camas-component>
 
         <cama-modal-component
-            :IdTipoServicio                     = IdTipoServicio
             :IdServicioPropietario              = IdServicioPropietario
-            :cama.sync                          = cama
+            :IdCama.sync                        = IdCama
             :accion.sync                        = accion
             :modalShow.sync                     = modalShow
         ></cama-modal-component>
@@ -57,13 +56,13 @@ export default {
         IdTipoServicio: 3,
         IdServicioPropietario: null,
         modalShow: false,
-        cama: {},
+        IdCama: null,
         accion: ''
     }),
 
     methods: {
         registrar() {
-            if(!this.IdServicioPropietario) { return alert('Debe seleccionar un servicio para proceder con la acción') }
+            // if(!this.IdServicioPropietario) { return alert('Debe seleccionar un servicio para proceder con la acción') }
             this.accion = 'registrar';
             this.modalShow = true;
         }

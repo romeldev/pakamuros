@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-class HelperController extends Controller
+class ReporteHelperController extends Controller
 {
     public static function getDatosEncabezadoPdf()
     {
