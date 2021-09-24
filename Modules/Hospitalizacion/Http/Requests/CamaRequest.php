@@ -35,7 +35,7 @@ class CamaRequest extends FormRequest
             "IdServicioPropietario"     => "required",
             "IdServicioUbicacionActual" => "required",
             "IdTiposCama"               => "required",
-            "IdCondicionOcupacion"      => "required",
+            "IdCondicionOcupacion"      => "nullable",
             "IdEstadoCama"              => "required",
             "CodigoFisico"              => "required",
             "EsVirtual"                 => "required",
@@ -48,14 +48,25 @@ class CamaRequest extends FormRequest
     public static function update()
     {
         return [
-
+            "Codigo"                    => 'required',
+            "IdServicioPropietario"     => "required",
+            "IdServicioUbicacionActual" => "required",
+            "IdServicioNuevo"           => "nullable",
+            "IdTiposCama"               => "required",
+            "IdCondicionOcupacion"      => "nullable",
+            "IdEstadoCama"              => "required",
+            "CodigoFisico"              => "required",
+            "EsVirtual"                 => "required",
+            "IdPaciente"                => "nullable",
+            "X"                         => "nullable",
+            "Y"                         => "nullable",
         ];
     }
 
-    public function destroy()
+    public static function destroy()
     {
         return [
-
+            "IdCama"                    => "required"
         ];
     }
 

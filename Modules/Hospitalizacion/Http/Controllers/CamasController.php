@@ -2,16 +2,11 @@
 
 namespace Modules\Hospitalizacion\Http\Controllers;
 
-use App\Http\Requests\TrasiegoRequest;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Hospitalizacion\Entities\Atencion;
+use Illuminate\Validation\ValidationException;
 use Modules\Hospitalizacion\Entities\Cama;
-use Modules\Hospitalizacion\Entities\Empleado;
 use Modules\Hospitalizacion\Entities\EstadoCama;
-use Modules\Hospitalizacion\Entities\Medico;
-use Modules\Hospitalizacion\Entities\Paciente;
 use Modules\Hospitalizacion\Entities\Servicio;
 use Modules\Hospitalizacion\Entities\TipoCama;
 use Modules\Hospitalizacion\Entities\TipoCondicionOcupacion;
@@ -20,10 +15,7 @@ use Modules\Hospitalizacion\Http\Requests\CamaRequest;
 
 class CamasController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
+
     public function index()
     {
         $response = [
@@ -53,61 +45,55 @@ class CamasController extends Controller
         return $response;
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
     public function store(Request $request)
     {
-        $this->validate($request, CamaRequest::store(), [], CamaRequest::atributos());
+        $request->validate(CamaRequest::store(), [], CamaRequest::atributos());
         try
         {
-
+            $cama = Cama::registrar($request->all());
+            return HelperController::response(200, "Registrado satisfactoriamente", ["cama" => $cama]);
         } catch (\Exception $e)
         {
-            return HelperController::response(500, "Ha ocurrido un error", ["error" => $e->getMessage()]);
+            return HelperController::response(500, "Ha ocurrido un error: {$e->getMessage()}", ["error" => $e->getMessage()]);
         }
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
     public function show($id)
     {
         return Cama::find($id);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('hospitalizacion::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
     public function update(Request $request, $id)
     {
-        //
+        $request->validate(CamaRequest::update(), [], CamaRequest::atributos());
+        try
+        {
+            //Validaciones sobre la cama
+            $dbCama = Cama::find($id);
+            if($request->IdEstadoCama != 3 && $dbCama->IdEstadoCama == 3)
+            {
+                throw new \ErrorException("La cama se encuentra ocupada, no puedes cambiar el estado");
+            }
+
+            $cama = Cama::modificar($request->all(), $id);
+            return HelperController::response(200, "Actualización satisfactoria", ["cama" => $cama]);
+
+        } catch (\Exception $e)
+        {
+            return HelperController::response(500, "Ha ocurrido un error: {$e->getMessage()}", ["error" => $e->getMessage()]);
+        }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        //
+        $request->validate(CamaRequest::destroy(), [], CamaRequest::atributos());
+        try
+        {
+            $cama = Cama::baja($id);
+            return HelperController::response(200, "Baja satisfactoria", ["cama" => $cama]);
+        } catch (\Exception $e)
+        {
+            return HelperController::response(500, "Ha ocurrido un error: {$e->getMessage()}", ["error" => $e->getMessage()]);
+        }
     }
 }
