@@ -10,16 +10,16 @@
                     <v-card-text class="pb-0">
                         <v-row>
                             <v-col cols="4" col-md="12">
-                                <v-select
-                                    dense
-                                    outlined
-                                    v-model="IdTipoServicioComputed"
-                                    :items="tipoServicioLista"
-                                    label="Tipo de servicio"
-                                    item-value="IdTipoServicio"
-                                    item-text="Descripcion"
-                                    :disabled="accionDisabledComputed.IdTipoServicio"
-                                ></v-select>
+                                <!--                                <v-select-->
+                                <!--                                    dense-->
+                                <!--                                    outlined-->
+                                <!--                                    v-model="IdTipoServicioComputed"-->
+                                <!--                                    :items="tipoServicioLista"-->
+                                <!--                                    label="Tipo de servicio"-->
+                                <!--                                    item-value="IdTipoServicio"-->
+                                <!--                                    item-text="Descripcion"-->
+                                <!--                                    :disabled="accionDisabledComputed.IdTipoServicio"-->
+                                <!--                                ></v-select>-->
 
                                 <v-text-field
                                     dense
@@ -31,6 +31,7 @@
                                     maxlength="5"
                                     autocomplete="false"
                                     :disabled="accionDisabledComputed.Codigo"
+                                    :error-messages="errores.Codigo"
                                 ></v-text-field>
                                 <br>
                                 <v-select
@@ -43,6 +44,7 @@
                                     item-value="IdTipoCama"
                                     item-text="Descripcion"
                                     :disabled="accionDisabledComputed.IdTipoCama"
+                                    :error-messages="errores.IdTiposCama"
                                 ></v-select>
 
                                 <v-select
@@ -55,6 +57,7 @@
                                     item-value="IdEstadoCama"
                                     item-text="Descripcion"
                                     :disabled="accionDisabledComputed.IdEstadoCama"
+                                    :error-messages="errores.IdEstadoCama"
                                 ></v-select>
 
                                 <v-select
@@ -67,12 +70,15 @@
                                     item-value="IdCondicionOcupacion"
                                     item-text="Descripcion"
                                     :disabled="accionDisabledComputed.IdCondicionOcupacion"
+                                    :error-messages="errores.IdCondicionOcupacion"
                                 ></v-select>
 
                                 <v-checkbox
                                     label="Cama es virtual"
                                     v-model="formularioDatos.EsVirtual"
+                                    :readonly="accionDisabledComputed.EsVirtual"
                                     :disabled="accionDisabledComputed.EsVirtual"
+                                    :error-messages="errores.EsVirtual"
                                 ></v-checkbox>
 
                             </v-col>
@@ -88,6 +94,7 @@
                                     item-value="IdServicio"
                                     item-text="Nombre"
                                     :disabled="accionDisabledComputed.IdServicioPropietario"
+                                    :error-messages="errores.IdServicioPropietario"
                                 >
                                     <template v-slot:item="{ active, item, attrs, on }">
                                         <v-list-item v-on="on" v-bind="attrs" #default="{ active }">
@@ -123,18 +130,20 @@
                                     maxlength="20"
                                     autocomplete="false"
                                     :disabled="accionDisabledComputed.CodigoFisico"
+                                    :error-messages="errores.CodigoFisico"
                                 ></v-text-field>
                                 <br>
                                 <v-autocomplete
                                     :rules="[reglas.requerido]"
                                     dense
                                     outlined
-                                    v-model="formularioDatos.IdServicioUbicacionactual"
+                                    v-model="formularioDatos.IdServicioUbicacionActual"
                                     :items="servicioActualLista"
-                                    label="Servicio actual"
+                                    label="Ubicación actual"
                                     item-value="IdServicio"
                                     item-text="Nombre"
-                                    :disabled="accionDisabledComputed.IdServicioUbicacionactual"
+                                    :disabled="accionDisabledComputed.IdServicioUbicacionActual"
+                                    :error-messages="errores.IdServicioUbicacionActual"
                                 >
                                     <template v-slot:item="{ active, item, attrs, on }">
                                         <v-list-item v-on="on" v-bind="attrs" #default="{ active }">
@@ -161,15 +170,15 @@
                                 </v-autocomplete>
 
                                 <v-autocomplete
-                                    :rules="[reglas.requerido]"
                                     dense
                                     outlined
                                     v-model="formularioDatos.IdServicioNuevo"
                                     :items="servicioNuevoLista"
-                                    label="Nuevo servicio"
+                                    label="Nueva ubicación"
                                     item-value="IdServicio"
                                     item-text="Nombre"
                                     :disabled="accionDisabledComputed.IdServicioNuevo"
+                                    :error-messages="errores.IdServicioNuevo"
                                 >
 
                                     <template v-slot:item="{ active, item, attrs, on }">
@@ -202,7 +211,7 @@
                     </v-card-text>
                     <v-card-actions>
                         <v-spacer></v-spacer>
-                        <v-btn color="blue darken-1" text @click="cerrarModal()"> Aceptar</v-btn>
+                        <v-btn color="blue darken-1" text @click="aceptar()"> Aceptar</v-btn>
                         <v-btn color="blue darken-1" text @click="cerrarModal()"> Cerrar</v-btn>
                     </v-card-actions>
                 </v-form>
@@ -214,9 +223,8 @@
 <script>
 export default {
     props: {
-        IdTipoServicio: {type: String, default: null},
-        IdServicioPropietario: {type: String, default: null},
-        cama: {type: Object},
+        IdServicioPropietario: {type: Number, default: null},
+        IdCama: {type: Number, default: null},
         accion: {type: String, default: ''},
         modalShow: {type: Boolean, default: false}
     },
@@ -243,12 +251,12 @@ export default {
             IdCama: null,
             Codigo: null,
             IdServicioPropietario: null,
-            IdServicioUbicacionactual: null,
+            IdServicioUbicacionActual: null,
             IdTiposCama: null,
             IdCondicionOcupacion: null,
             IdEstadoCama: null,
             CodigoFisico: null,
-            EsVirtual: null,
+            EsVirtual: false,
             IdServicioNuevo: null
         },
 
@@ -256,6 +264,7 @@ export default {
         reglas: {
             requerido: value => !!value || 'Requerido.',
         },
+        errores: [],
 
         // Datos del formulario
         codigoCama: null,
@@ -263,9 +272,11 @@ export default {
     }),
 
     watch: {
-        cama(value) {
-            this.formularioDatos = value;
-            this.formularioDatos.IdServicioNuevo = null;
+        modalShowComputed(value) {
+            if (value) {
+                this.getCama();
+                this.formularioDatos.IdServicioNuevo = null;
+            }
         },
     },
 
@@ -276,12 +287,10 @@ export default {
         },
 
         IdTipoServicioComputed: {
-            get()
-            {
+            get() {
                 return this.IdTipoServicio;
             },
-            set()
-            {
+            set() {
 
             }
         },
@@ -301,19 +310,22 @@ export default {
             get() {
                 switch (this.accion) {
                     case 'registrar': {
+                        this.formularioDatos.IdEstadoCama = 1;
+                        this.formularioDatos.EsVirtual = false;
+
                         return {
                             IdTipoServicio: true,
                             Codigo: false,
                             CodigoFisico: false,
                             IdTipoCama: false,
-                            IdEstadoCama: false,
-                            IdCondicionOcupacion: false,
+                            IdEstadoCama: true,
+                            IdCondicionOcupacion: true,
                             IdServicioPropietario: false,
-                            IdServicioUbicacionactual: false,
-                            IdServicioNuevo: true
+                            IdServicioUbicacionActual: false,
+                            IdServicioNuevo: true,
+                            EsVirtual: false
                         }
                     }
-                        break;
                     case 'consultar':
                     case 'eliminar': {
                         return {
@@ -324,11 +336,25 @@ export default {
                             IdEstadoCama: true,
                             IdCondicionOcupacion: true,
                             IdServicioPropietario: true,
-                            IdServicioUbicacionactual: true,
-                            IdServicioNuevo: true
+                            IdServicioUbicacionActual: true,
+                            IdServicioNuevo: true,
+                            EsVirtual: true
                         }
                     }
-                        break;
+                    case 'modificar': {
+                        return {
+                            IdTipoServicio: false,
+                            Codigo: false,
+                            CodigoFisico: false,
+                            IdTipoCama: false,
+                            IdEstadoCama: false,
+                            IdCondicionOcupacion: true,
+                            IdServicioPropietario: true,
+                            IdServicioUbicacionActual: true,
+                            IdServicioNuevo: false,
+                            EsVirtual: false
+                        }
+                    }
                     default: {
                         return {
                             IdTipoServicio: false,
@@ -338,8 +364,9 @@ export default {
                             IdEstadoCama: false,
                             IdCondicionOcupacion: false,
                             IdServicioPropietario: false,
-                            IdServicioUbicacionactual: false,
-                            IdServicioNuevo: false
+                            IdServicioUbicacionActual: false,
+                            IdServicioNuevo: false,
+                            EsVirtual: false
                         }
                     }
                 }
@@ -349,11 +376,27 @@ export default {
 
     methods: {
         cerrarModal() {
-            this.modalShowComputed = false;
-            // this.$emit('update:cama', {});
+            this.setFormularioDatos();
+            this.$emit('update:IdCama', null);
             this.$emit('update:accion', '');
+            this.modalShowComputed = false;
             this.$refs.form_cama.reset();
+            this.errores = [];
+        },
 
+        setFormularioDatos() {
+            this.formularioDatos = {
+                IdCama: null,
+                Codigo: null,
+                IdServicioPropietario: null,
+                IdServicioUbicacionActual: null,
+                IdTiposCama: null,
+                IdCondicionOcupacion: null,
+                IdEstadoCama: null,
+                CodigoFisico: null,
+                EsVirtual: false,
+                IdServicioNuevo: null
+            }
         },
 
         getInitialData() {
@@ -369,6 +412,16 @@ export default {
                 })
         },
 
+        getCama() {
+            if (this.IdCama) {
+                axios.get(`${this.baseURI}/show/${this.IdCama}`)
+                    .then(({data}) => {
+                        this.formularioDatos = data;
+                        this.formularioDatos.IdServicioNuevo = null;
+                    });
+            }
+        },
+
         getTipoAmbiente(codigo) {
             switch (codigo.slice(0, 1)) {
                 case 'T':
@@ -382,6 +435,63 @@ export default {
                     break;
             }
         },
+
+        aceptar() {
+            let rpta = confirm("¿Está seguro de continuar?");
+            if(!rpta) { return; }
+
+            switch (this.accion) {
+                case 'consultar': {
+                    this.cerrarModal();
+                }
+                    break;
+                case 'registrar': {
+                    axios.post(`${this.baseURI}/store`, this.formularioDatos)
+                        .then(({data}) => {
+                            if (data.status === 500) {
+                                this.$store.dispatch("TOASTR_MESSAGE", {message: data.message, icon: "error"});
+                            } else {
+                                this.$store.dispatch("TOASTR_MESSAGE", {message: data.message, icon: "success"});
+                                this.cerrarModal();
+                            }
+                        })
+                        .catch((error) => {
+                            this.errores = error.response.data.errors;
+                        });
+                }
+                    break;
+                case 'modificar': {
+                    axios.post(`${this.baseURI}/update/${this.IdCama}`, this.formularioDatos)
+                        .then(({data}) => {
+                            if (data.status === 500) {
+                                this.$store.dispatch("TOASTR_MESSAGE", {message: data.message, icon: "error"});
+                            } else {
+                                this.$store.dispatch("TOASTR_MESSAGE", {message: data.message, icon: "success"});
+                                this.cerrarModal();
+                            }
+                        })
+                        .catch((error) => {
+                            this.errores = error.response.data.errors;
+                        });
+                }
+                    break;
+
+                case 'eliminar': {
+                    axios.post(`${this.baseURI}/destroy/${this.IdCama}`, this.formularioDatos)
+                        .then(({data}) => {
+                            if (data.status === 500) {
+                                this.$store.dispatch("TOASTR_MESSAGE", {message: data.message, icon: "error"});
+                            } else {
+                                this.$store.dispatch("TOASTR_MESSAGE", {message: data.message, icon: "success"});
+                                this.cerrarModal();
+                            }
+                        })
+                        .catch((error) => {
+                            this.errores = error.response.data.errors;
+                        });
+                }
+            }
+        }
     }
 }
 </script>

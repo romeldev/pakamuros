@@ -21,7 +21,7 @@ class CuentasSinCodigoPrestacionController extends Controller
 
     private function getCabeceraParams() : array
     {
-        $cabecera = HelperController::getDatosEncabezadoPdf();
+        $cabecera = ReporteHelperController::getDatosEncabezadoPdf();
         return [
             "cabecera_nombre" => $cabecera->nombre_establecimiento,
             "cabecera_ruc" => $cabecera->ruc,
