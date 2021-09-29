@@ -80,6 +80,7 @@ class SisFiliacion extends Model
 
     public static function buscarAsegurados($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
     {
+        set_time_limit(10);
         $servicio = "http://app.sis.gob.pe/edi/RecepcionTrama.asmx?wsdl";
         // Instanciar SOAP
         $oSoapClient                    = new \nusoap_client($servicio, true);
