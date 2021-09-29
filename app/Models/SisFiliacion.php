@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Classes\SOAP\SOAPClass;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
@@ -72,17 +73,17 @@ class SisFiliacion extends Model
             $respuesta = utf8_encode($respuesta["BuscarAseguradosDocIdentResult"]);
             $respuestaArray = explode('|', $respuesta);
             return $respuestaArray;
-        }else{
+        } else {
             return null;
         }
     }
 
-    public static function buscarAsegurados($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
+    public static function buscarAseguradosCurrent($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
     {
         $servicio = "http://app.sis.gob.pe/edi/RecepcionTrama.asmx?wsdl";
         // Instanciar SOAP
         $oSoapClient                    = new \nusoap_client($servicio, true);
-        $parametros                     = Array();
+        $parametros                     = array();
         $parametros["Disa"]             = $disa;
         $parametros["TipoFormato"]      = $tipoFormato;
         $parametros["Contrato"]         = $contrato;
@@ -93,8 +94,30 @@ class SisFiliacion extends Model
         if (count($respuesta) > 0 && strlen($respuesta["BuscarAseguradosResult"]) > 0) {
             $respuesta = utf8_encode($respuesta["BuscarAseguradosResult"]);
             $respuestaArray = explode('|', $respuesta);
-            return ($respuestaArray[0] == "-1")?null:$respuestaArray;
-        }else{
+            return ($respuestaArray[0] == "-1") ? null : $respuestaArray;
+        } else {
+            return null;
+        }
+    }
+    public static function buscarAsegurados($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
+    {
+        $parametros  = (object)[
+            "Disa"         => $disa,
+            "TipoFormato"  => $tipoFormato,
+            "Contrato"     => $contrato,
+            "Correlativo"  => $correlativo,
+            "CodTabla"     => $codTabla
+        ];
+        $sisSOAP = new SOAPClass($parametros);
+        $sisSOAP->createXmlUnsigned();
+        $xml = $sisSOAP->send();
+        $respuesta = $xml->Body->BuscarAseguradosResponse->BuscarAseguradosResult;
+
+        if (count($respuesta) > 0) {
+            $respuesta = utf8_encode($respuesta);
+            $respuestaArray = explode('|', $respuesta);
+            return ($respuestaArray[0] == "-1") ? null : $respuestaArray;
+        } else {
             return null;
         }
     }
