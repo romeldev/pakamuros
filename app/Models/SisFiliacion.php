@@ -78,7 +78,7 @@ class SisFiliacion extends Model
         }
     }
 
-    public static function buscarAseguradosCurrent($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
+    public static function buscarAsegurados($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
     {
         $servicio = "http://app.sis.gob.pe/edi/RecepcionTrama.asmx?wsdl";
         // Instanciar SOAP
@@ -99,7 +99,7 @@ class SisFiliacion extends Model
             return null;
         }
     }
-    public static function buscarAsegurados($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
+    public static function buscarAseguradosOptional($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
     {
         $parametros  = (object)[
             "Disa"         => $disa,
