@@ -1,17 +1,17 @@
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[1],{
 
-/***/ "./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue":
-/*!******************************************************************************!*\
-  !*** ./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue ***!
-  \******************************************************************************/
+/***/ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue":
+/*!***************************************************************************!*\
+  !*** ./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue ***!
+  \***************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _FormAlmacen_vue_vue_type_template_id_fd2f97cc_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FormAlmacen.vue?vue&type=template&id=fd2f97cc&scoped=true& */ "./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=template&id=fd2f97cc&scoped=true&");
-/* harmony import */ var _FormAlmacen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormAlmacen.vue?vue&type=script&lang=js& */ "./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _FormAlmacen_vue_vue_type_style_index_0_id_fd2f97cc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FormAlmacen.vue?vue&type=style&index=0&id=fd2f97cc&scoped=true&lang=css& */ "./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=fd2f97cc&scoped=true&lang=css&");
+/* harmony import */ var _FormAlmacen_vue_vue_type_template_id_2d14b5da_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FormAlmacen.vue?vue&type=template&id=2d14b5da&scoped=true& */ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=template&id=2d14b5da&scoped=true&");
+/* harmony import */ var _FormAlmacen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormAlmacen.vue?vue&type=script&lang=js& */ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _FormAlmacen_vue_vue_type_style_index_0_id_2d14b5da_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FormAlmacen.vue?vue&type=style&index=0&id=2d14b5da&scoped=true&lang=css& */ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=2d14b5da&scoped=true&lang=css&");
 /* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -23,74 +23,74 @@ __webpack_require__.r(__webpack_exports__);
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _FormAlmacen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _FormAlmacen_vue_vue_type_template_id_fd2f97cc_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _FormAlmacen_vue_vue_type_template_id_fd2f97cc_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _FormAlmacen_vue_vue_type_template_id_2d14b5da_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FormAlmacen_vue_vue_type_template_id_2d14b5da_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  "fd2f97cc",
+  "2d14b5da",
   null
   
 )
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue"
+component.options.__file = "Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=script&lang=js&":
-/*!*******************************************************************************************************!*\
-  !*** ./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=script&lang=js& ***!
-  \*******************************************************************************************************/
+/***/ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************!*\
+  !*** ./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormAlmacen.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=script&lang=js&");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormAlmacen.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
-/***/ "./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=fd2f97cc&scoped=true&lang=css&":
-/*!***************************************************************************************************************************************!*\
-  !*** ./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=fd2f97cc&scoped=true&lang=css& ***!
-  \***************************************************************************************************************************************/
+/***/ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=2d14b5da&scoped=true&lang=css&":
+/*!************************************************************************************************************************************!*\
+  !*** ./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=2d14b5da&scoped=true&lang=css& ***!
+  \************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_style_index_0_id_fd2f97cc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormAlmacen.vue?vue&type=style&index=0&id=fd2f97cc&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=fd2f97cc&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_style_index_0_id_fd2f97cc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_style_index_0_id_fd2f97cc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_style_index_0_id_fd2f97cc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_style_index_0_id_fd2f97cc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_style_index_0_id_2d14b5da_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormAlmacen.vue?vue&type=style&index=0&id=2d14b5da&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=2d14b5da&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_style_index_0_id_2d14b5da_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_style_index_0_id_2d14b5da_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_style_index_0_id_2d14b5da_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_style_index_0_id_2d14b5da_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
 
 
 /***/ }),
 
-/***/ "./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=template&id=fd2f97cc&scoped=true&":
-/*!*************************************************************************************************************************!*\
-  !*** ./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=template&id=fd2f97cc&scoped=true& ***!
-  \*************************************************************************************************************************/
+/***/ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=template&id=2d14b5da&scoped=true&":
+/*!**********************************************************************************************************************!*\
+  !*** ./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=template&id=2d14b5da&scoped=true& ***!
+  \**********************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_template_id_fd2f97cc_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormAlmacen.vue?vue&type=template&id=fd2f97cc&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=template&id=fd2f97cc&scoped=true&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_template_id_fd2f97cc_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_template_id_2d14b5da_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormAlmacen.vue?vue&type=template&id=2d14b5da&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=template&id=2d14b5da&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_template_id_2d14b5da_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_template_id_fd2f97cc_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormAlmacen_vue_vue_type_template_id_2d14b5da_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=script&lang=js&":
-/*!***************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=script&lang=js& ***!
-  \***************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -206,7 +206,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   components: {
     FormCentroCosto: function FormCentroCosto() {
-      return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ./FormCentroCosto */ "./Modules/Inventario/Resources/assets/js/views/almacen/FormCentroCosto.vue"));
+      return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ./FormCentroCosto */ "./Modules/Almacen/Resources/assets/js/views/almacen/FormCentroCosto.vue"));
     }
   },
   data: function data() {
@@ -217,10 +217,10 @@ __webpack_require__.r(__webpack_exports__);
       editedItem: {
         id: null,
         nombre: null,
-        id_centro_costo: null,
+        centro_costo_id: null,
         centro_costo: null,
         responsables: [],
-        id_responsables: []
+        responsables_id: []
       },
       showForm: {
         centro_costo: false
@@ -271,7 +271,7 @@ __webpack_require__.r(__webpack_exports__);
           this.editedItem = {
             id: null,
             nombre: null,
-            id_centro_costo: null,
+            centro_costo_id: null,
             centro_costo: null,
             responsables: []
           };
@@ -306,7 +306,7 @@ __webpack_require__.r(__webpack_exports__);
     getCentrosCosto: function getCentrosCosto() {
       var _this = this;
 
-      axios.post("/api/inventario/centro-costo/list-select").then(function (_ref) {
+      axios.post("/api/almacen/centro-costo/list-select").then(function (_ref) {
         var data = _ref.data;
         _this.entriesCentroCosto = data;
       })["catch"](function (error) {
@@ -319,7 +319,7 @@ __webpack_require__.r(__webpack_exports__);
     getResponsables: function getResponsables() {
       var _this2 = this;
 
-      axios.post("/api/inventario/responsable/list-select").then(function (_ref2) {
+      axios.post("/api/almacen/responsable/list-select").then(function (_ref2) {
         var data = _ref2.data;
         _this2.entriesResponsables = data;
       })["catch"](function (error) {
@@ -333,13 +333,13 @@ __webpack_require__.r(__webpack_exports__);
       var _this3 = this;
 
       var id = this.$store.getters.GET_USER_ID;
-      this.editedItem.id_empleado = id;
+      this.editedItem.empleado_id = id;
       var resp = [];
       this.editedItem.responsables.forEach(function (element) {
         resp.push(element.IdEmpleado);
       });
-      this.editedItem.id_responsables = resp;
-      var url_action = this.actions === "UPDATE" ? "/api/inventario/almacen/update" : "/api/inventario/almacen/store";
+      this.editedItem.responsables_id = resp;
+      var url_action = this.actions === "UPDATE" ? "/api/almacen/almacen/update" : "/api/almacen/almacen/store";
       axios.post(url_action, this.editedItem).then(function (_ref3) {
         var data = _ref3.data;
 
@@ -403,10 +403,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=fd2f97cc&scoped=true&lang=css&":
-/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=fd2f97cc&scoped=true&lang=css& ***!
-  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=2d14b5da&scoped=true&lang=css&":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=2d14b5da&scoped=true&lang=css& ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -415,22 +415,22 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.input-x-small[data-v-fd2f97cc] {\r\n  height: 1.5rem !important;\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-fd2f97cc] {\r\n  height: 1.5rem !important;\r\n  width: 7rem !important;\r\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-fd2f97cc] {\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-fd2f97cc] {\r\n  height: 1.5rem !important;\r\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-fd2f97cc] {\r\n  width: 1.5rem;\r\n  height: 1.5rem;\n}\r\n", ""]);
+exports.push([module.i, "\n.input-x-small[data-v-2d14b5da] {\n  height: 1.5rem !important;\n  width: 10rem !important;\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-2d14b5da] {\n  height: 1.5rem !important;\n  width: 7rem !important;\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-2d14b5da] {\n  width: 10rem !important;\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-2d14b5da] {\n  height: 1.5rem !important;\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-2d14b5da] {\n  width: 1.5rem;\n  height: 1.5rem;\n}\n", ""]);
 
 // exports
 
 
 /***/ }),
 
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=fd2f97cc&scoped=true&lang=css&":
-/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=fd2f97cc&scoped=true&lang=css& ***!
-  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=2d14b5da&scoped=true&lang=css&":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=2d14b5da&scoped=true&lang=css& ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 
-var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormAlmacen.vue?vue&type=style&index=0&id=fd2f97cc&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=fd2f97cc&scoped=true&lang=css&");
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormAlmacen.vue?vue&type=style&index=0&id=2d14b5da&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=style&index=0&id=2d14b5da&scoped=true&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -452,10 +452,10 @@ if(false) {}
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=template&id=fd2f97cc&scoped=true&":
-/*!*******************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Inventario/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=template&id=fd2f97cc&scoped=true& ***!
-  \*******************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=template&id=2d14b5da&scoped=true&":
+/*!****************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue?vue&type=template&id=2d14b5da&scoped=true& ***!
+  \****************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -579,7 +579,7 @@ var render = function() {
                                   solo: "",
                                   label: "Centro costo",
                                   items: _vm.entriesCentroCosto,
-                                  "error-messages": _vm.errors.id_centro_costo,
+                                  "error-messages": _vm.errors.centro_costo_id,
                                   "append-outer-icon":
                                     "mdi-map-marker-plus-outline",
                                   "item-value": "id",
@@ -592,15 +592,15 @@ var render = function() {
                                   }
                                 },
                                 model: {
-                                  value: _vm.editedItem.id_centro_costo,
+                                  value: _vm.editedItem.centro_costo_id,
                                   callback: function($$v) {
                                     _vm.$set(
                                       _vm.editedItem,
-                                      "id_centro_costo",
+                                      "centro_costo_id",
                                       $$v
                                     )
                                   },
-                                  expression: "editedItem.id_centro_costo"
+                                  expression: "editedItem.centro_costo_id"
                                 }
                               })
                             ],

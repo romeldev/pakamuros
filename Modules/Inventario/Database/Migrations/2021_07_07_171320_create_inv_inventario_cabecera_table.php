@@ -15,7 +15,12 @@ class CreateInvInventarioCabeceraTable extends Migration
     {
         Schema::create('inv_inventario_cabecera', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('id_producto');
+            $table->unsignedBigInteger('inventario_id');
+            $table->string('TIPO_BIEN');
+            $table->string('GRUPO_BIEN');
+            $table->string('CLASE_BIEN');
+            $table->string('FAMILIA_BIEN');
+            $table->string('ITEM_BIEN');
             $table->integer('cantidad');
             $table->float('precio');
             $table->float('total');
@@ -23,8 +28,6 @@ class CreateInvInventarioCabeceraTable extends Migration
             $table->integer('cantidad_saldo')->default(0);
             $table->integer('cantidad_faltante')->default(0);
             $table->integer('cantidad_sobrante')->default(0);
-
-            $table->foreign('id_producto')->references('id')->on('inv_productos');
         });
     }
 

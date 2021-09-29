@@ -16,6 +16,7 @@ import { hospitalizacionRoutes } from './hospitalizacion';
 import { soporteRoutes } from './soporte';
 import { supervisor } from './supervisor';
 import { inventarioRoutes } from '@moduleInventario/routes';
+import { almacenRoutes } from '@moduleAlmacen/routes';
 
 Vue.use(VueRouter);
 
@@ -35,6 +36,7 @@ const routes = [
     soporteRoutes,
     inventarioRoutes,
     supervisor,
+    almacenRoutes,
     //Authorized siempre tiene que ir al final
     unauthorizedRoute,
 ];

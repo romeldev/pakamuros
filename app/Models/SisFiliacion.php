@@ -51,6 +51,7 @@ class SisFiliacion extends Model
 
     public static function buscarAseguradosDocIdent($tipoDocumento, $nroDocumento)
     {
+        set_time_limit(10);
         $servicio   = "http://app.sis.gob.pe/edi/sisws.asmx?wsdl";
         $usuarioWS  = "sisws";
         $claveWS    = "g525nke54su";

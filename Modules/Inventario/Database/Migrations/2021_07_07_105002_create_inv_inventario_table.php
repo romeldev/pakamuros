@@ -15,16 +15,16 @@ class CreateInvInventarioTable extends Migration
     {
         Schema::create('inv_inventario', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('id_almacen');
+            $table->unsignedBigInteger('almacen_id');
             $table->integer('numero_inventario');
             $table->dateTime('fecha_cierre',0)->useCurrent();
             $table->dateTime('fecha_creacion',0)->useCurrent();
             $table->dateTime('fecha_modificacion',0)->useCurrent();
-            $table->unsignedBigInteger('id_estado_inventario')->default(1);
+            $table->unsignedBigInteger('estado_inventario_id')->default(1);
             $table->unsignedBigInteger('id_empleado');
 
-            $table->foreign('id_almacen')->references('id')->on('inv_almacenes');
-            $table->foreign('id_estado_inventario')->references('id')->on('inv_estados_inventario');
+            $table->foreign('almacen_id')->references('id')->on('inv_almacenes');
+            $table->foreign('estado_inventario_id')->references('id')->on('inv_estados_inventario');
         });
     }
 

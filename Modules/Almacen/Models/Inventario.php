@@ -1,0 +1,46 @@
+<?php
+
+namespace Modules\Almacen\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
+class Inventario extends Model
+{
+    protected $dateFormat   = 'd-m-Y H:i:s';
+    public $timestamps = false;
+    protected $table        = 'alm_inventario';
+
+    /**
+     * Atributos que son asignables en masa.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'id',
+        'almacen_id',
+        'numero_inventario',
+        'fecha_cierre',
+        'fecha_creacion',
+        'fecha_modificacion',
+        'estado_inventario_id',
+        'empleado_id',
+    ];
+
+    protected $casts = [
+        'fecha_cierre'         => 'datetime:d-m-Y H:i:s',
+        'fecha_creacion'       => 'datetime:d-m-Y H:i:s',
+        'fecha_modificacion'   => 'datetime:d-m-Y H:i:s',
+        'almacen_id'           => 'integer',
+        'estado_inventario_id' => 'integer',
+        'empleado_id'          => 'integer',
+    ];
+
+    public function scopeByUserSelect($builder)
+    {
+        $almacenes_id = DB::table('alm_almacen_responsable')
+        ->where('empleado_id','=',Auth::user()->IdEmpleado)->pluck('almacen_id');
+        $builder->whereIn('almacen_id',$almacenes_id);
+    }
+}

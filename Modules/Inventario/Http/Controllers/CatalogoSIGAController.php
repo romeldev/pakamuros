@@ -3,7 +3,8 @@
 namespace Modules\Inventario\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Inventario\CatalogoBienesSIGA;
+use Modules\Inventario\Models\CatalogoBienServicioSIGA;
+//use App\Models\Inventario\CatalogoBienesSIGA;
 use Illuminate\Http\Request;
 
 class CatalogoSIGAController extends Controller
@@ -15,6 +16,6 @@ class CatalogoSIGAController extends Controller
      */
     public function index()
     {
-        return CatalogoBienesSIGA::WHERE('TIPO_BIEN','=','B')->get();
+        return (CatalogoBienServicioSIGA::WhereIsBien()->take(10)->get())->toJson();
     }
 }

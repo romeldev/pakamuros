@@ -11,6 +11,7 @@ import {emergenciaGroup} from "./groupsLeft/emergencia";
 import { soporteGroup } from "./groupsLeft/soporte";
 import { supervisorGroup } from "./groupsLeft/supervisor";
 import { inventarioGroup } from "./groupsLeft/inventario";
+import { almacenGroup } from "./groupsLeft/almacen";
 import { HospitalizacionGroup } from "./groupsLeft/hospitalizacion";
 
 export const groupsLeft = [
@@ -23,6 +24,7 @@ export const groupsLeft = [
     consultaExternaGroup,
     emergenciaGroup,
     inventarioGroup,
+    almacenGroup,
     mantenimientoGroup,
     configuracionGroup,
     soporteGroup,
