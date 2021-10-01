@@ -23,14 +23,14 @@
         {{-- Tabla del reporte de consumo: Cabecera --}}
         <thead>
             <tr>
-                <th style="border: 1px solid #000000; background: lightgrey" width="30px">PRODUCTO</th>
-                <th style="border: 1px solid #000000; background: lightgrey" width="10px">SALDO ANTERIOR</th>
+                <th style="border: 1px solid #000000; background: lightgrey" width="25%">PRODUCTO</th>
+                <th style="border: 1px solid #000000; background: lightgrey" width="8%">SALDO ANTERIOR</th>
                 @for ($i = 5; $i < count((array) $datos[0]); $i++)
-                    <th style="border: 1px solid #000000; background: lightgrey" width="5px">
+                    <th style="border: 1px solid #000000; background: lightgrey" width="2%">
                         {{ str_pad($i - 4, 2, '0', STR_PAD_LEFT) }}
                     </th>
                 @endfor
-                <th style="border: 1px solid #000000; background: lightgrey" width="10px">TOTAL</th>
+                <th style="border: 1px solid #000000; background: lightgrey" width="5%">TOTAL</th>
             </tr>
         </thead>
 
