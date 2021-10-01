@@ -7,7 +7,7 @@ use Modules\Inventario\Models\CentroCosto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class CentroCostoController extends Controller
+class UbicacionController extends Controller
 {
     public function index()
     {
