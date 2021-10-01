@@ -3,6 +3,7 @@
 namespace Modules\Laboratorio\Http\Controllers\Reports;
 
 use App\Classes\MPDFClass;
+use App\Helpers\AtencionesHelper;
 use App\Models\Auditoria;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
@@ -65,7 +66,7 @@ class ConsolidadoMensualController  extends Controller
 
         // Obtenido de la cuenta
         foreach (explode(",", $cuentas) as $item) {
-            $cabecera["cuentas"][] = $item;
+            $cabecera["cuentas"][] = $item == 0 ? 0 : AtencionesHelper::descripcionCorta($item);
         }
 
         //Paciente

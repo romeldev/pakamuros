@@ -10,7 +10,17 @@
                 <span>Filtro: Por N° de cuenta(s)</span> <br>
                 <span>Paciente: {!! $cabecera->paciente !!} </span> <br>
                 @foreach ($cabecera->cuentas as $cuenta)
-                    <span>N° Cuenta: {{ $cuenta == 0 ? 'SN' :  $cuenta}}</span> <br>
+                    @php
+                        $text = $cuenta;
+                        if (is_object($cuenta)) {
+                            $text = $cuenta->descrip_cuenta;
+                        }else{
+                            $text = "N° Cuenta: SN";
+                        }
+                    @endphp
+                    <span>
+                        {{ $text }}</span>
+                    <br>
                 @endforeach
                 <span>Mes: {!! $cabecera->mes !!} </span> <br>
             </td>
