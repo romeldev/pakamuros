@@ -1,6 +1,6 @@
 <?php
 
-namespace App\CoreFacturalo\WS\Client;
+namespace App\Classes\SOAP\WS\Client;
 
 use SoapHeader;
 use SoapVar;
