@@ -30,7 +30,7 @@
                         {{ str_pad($i - 4, 2, '0', STR_PAD_LEFT) }}
                     </th>
                 @endfor
-                <th style="border: 1px solid #000000; background: lightgrey" width="5%">TOTAL</th>
+                <th style="border: 1px solid #000000; background: lightgrey">TOTAL</th>
             </tr>
         </thead>
 
