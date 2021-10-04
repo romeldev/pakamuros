@@ -167,8 +167,7 @@ class AlterProcedureOxProduccionPorFechaDetallado extends Migration
 							     /*SE ENCONTRARON PRESCRIPCIONES REGISTRADAS EN EL DIA DE BUSQUEDA*/
                                  ELSE
                                       (DATEDIFF(minute, CONVERT(datetime, CONCAT(@DATE,' ', CONVERT(varchar, '00:00:00',108)), 120),
-                                       CONVERT(datetime, CONCAT(fcp.fecha_apertura,' ', CONVERT(varchar, fcp.hora_apertura,108)), 120)) /*END DATEDIFF*/)*
-                                      (lpp.cantidad / 1000)
+                                       CONVERT(datetime, CONCAT(fcp.fecha_apertura,' ', CONVERT(varchar, fcp.hora_apertura,108)), 120)) /*END DATEDIFF*/)
                            END AS elapsed_time_in_min
 					FROM FILTER_PRESCRIPCION AS fp
 					LEFT JOIN  FIRST_CURRENT_PRESCRIPCION AS fcp ON fp.id_atencion = fcp.id_atencion
@@ -179,7 +178,11 @@ class AlterProcedureOxProduccionPorFechaDetallado extends Migration
 			          SELECT * FROM  CALC_CURRECT_PRESCRIPCION
 				  )
 
-				  SELECT tp.*,p_est.nombre AS estado,serv.Nombre AS servicio,
+				  SELECT tp.*,CASE WHEN CONVERT(DATE, tp.fecha_apertura, 23) < @DATE THEN @DATE ELSE tp.fecha_apertura END AS new_fecha_apertura,
+				              CASE WHEN CONVERT(DATE, tp.fecha_apertura, 23) < @DATE THEN '00:00:00' ELSE tp.hora_apertura END AS new_hora_apertura,
+							  CASE WHEN CONVERT(DATE, tp.fecha_cierre, 23) > @DATE THEN @DATE ELSE tp.fecha_cierre END AS new_fecha_cierre,
+				              CASE WHEN CONVERT(DATE, tp.fecha_cierre, 23) > @DATE THEN '23:59:59' ELSE tp.hora_cierre END AS new_hora_cierre,
+				         p_est.nombre AS estado,serv.Nombre AS servicio,
 				         pac.ApellidoPaterno + ' ' + pac.ApellidoMaterno + ' ' + COALESCE(pac.PrimerNombre,'')+ ' '
                                + COALESCE(pac.SegundoNombre,'')+ ' ' + COALESCE(pac.TercerNombre,'') AS paciente,
 					     emp_pres.ApellidoPaterno + ' ' + emp_pres.ApellidoMaterno + ' ' + COALESCE(emp_pres.Nombres,'') AS prescriptor

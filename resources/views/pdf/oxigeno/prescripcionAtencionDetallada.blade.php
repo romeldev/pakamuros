@@ -18,11 +18,12 @@
             <table class="full-width mt-10 mb-10">
                 <thead class="">
                     <tr>
-                        <th class="border-top-bottom desc-9 text-left" width="11%">HORA APERT.</th>
-                        <th class="border-top-bottom desc-9 text-left" width="8%">Cons. Min.</th>
-                        <th class="border-top-bottom desc-9 text-left" width="8%">FLUJO</th>
-                        <th class="border-top-bottom desc-9 text-left" width="10%">N° RECETA</th>
-                        <th class="border-top-bottom desc-9 text-left" width="25%">PRESCRIPTOR</th>
+                        <th class="border-top-bottom desc-9 text-left" width="10%">F/H APERT.</th>
+                        <th class="border-top-bottom desc-9 text-left" width="10%">F/H CIERRE</th>
+                        <th class="border-top-bottom desc-9 text-left" width="7%">CONS. MIN.</th>
+                        <th class="border-top-bottom desc-9 text-left" width="4%">FLUJO</th>
+                        <th class="border-top-bottom desc-9 text-left" width="7%">N° RECETA</th>
+                        <th class="border-top-bottom desc-9 text-left" width="22%">PRESCRIPTOR</th>
                         <th class="border-top-bottom desc-9 text-left" width="6%">ESTADO</th>
                         <th class="border-top-bottom desc-9 text-left" width="22%">CONTENEDOR</th>
                         <th class="border-top-bottom desc-9 text-left" width="10%">TOTAL</th>
@@ -41,10 +42,15 @@
                         @endphp
                         <tr>
                             <th class="desc-9 text-left font-none">
-                                {{ $prescripcion->fecha_apertura . ' ' . substr($prescripcion->hora_apertura, 0, 5) }}
+                                {{ $prescripcion->new_fecha_apertura . ' ' . substr($prescripcion->new_hora_apertura, 0, 5) }}
                             </th>
                             <th class="desc-9 text-left font-none">
-                                {{ $prescripcion->elapsed_time_in_min }} min</th>
+                                @if ($prescripcion->new_fecha_cierre != null)
+                                {{ $prescripcion->new_fecha_cierre . ' ' . substr($prescripcion->new_hora_cierre, 0, 5) }}
+                                @endif
+                            </th>
+                            <th class="desc-9 text-left font-none">
+                                {{ round($prescripcion->elapsed_time_in_min, 3) }} min</th>
                             <th class="desc-9 text-left font-none">
                                 {{ $prescripcion->cantidad }} L/min</th>
                             <th class="desc-9 text-left font-none">
@@ -72,7 +78,7 @@
                         </tr>
                     @endforeach
                     <tr>
-                        <th class="border-bottom desc-9 text-left" colspan="7"><b>TOTAL</b>
+                        <th class="border-bottom desc-9 text-left" colspan="8"><b>TOTAL</b>
                         </th>
                         <th class="border-bottom desc-9 text-left">
                             {{ round($subtotal, 3) }} <b>m<sup>3</sup></b>

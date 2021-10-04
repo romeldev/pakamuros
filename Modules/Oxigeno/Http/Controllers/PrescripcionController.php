@@ -358,10 +358,12 @@ class PrescripcionController extends Controller
         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
         $pdf = new MPDFClass(
             [
-                'margin_top'   => 25,
+                'margin_top'    => 25,
                 'margin_bottom' => 20,
-                'margin_header'        => 5,
-                'margin_footer'        => 5,
+                'margin_header' => 5,
+                'margin_footer' => 5,
+                "format"        => "A4",
+                "orientation"   => "landscape"
             ]
         );
         $title = "REPORTE DETALLADO PRODUCCIÓN DIARIA DE OXIGENO POR PRESCRIPCIONES DIA: $request->fecha";
@@ -483,10 +485,12 @@ class PrescripcionController extends Controller
         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
         $pdf = new MPDFClass(
             [
-                'margin_top'   => 25,
-                'margin_bottom' => 20,
-                'margin_header'        => 5,
-                'margin_footer'        => 5,
+                'margin_top'     => 25,
+                'margin_bottom'  => 20,
+                'margin_header'  => 5,
+                'margin_footer'  => 5,
+                "format"         => "A4",
+                "orientation"    => "landscape"
             ]
         );
         $title = "REPORTE CONSUMO OXIGENO PACIENTE: " . $prescripciones[0]->Paciente . " N° CUENTA " . $id_atencion;
