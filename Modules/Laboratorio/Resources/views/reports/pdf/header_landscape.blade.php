@@ -1,5 +1,5 @@
 <html>
-@php($headerPage = \App\Helpers\PDF\Helpers::getDatosEncabezadoPdf())
+@php($headerPage = \App\Helpers\PDFHelper::getDatosEncabezadoPdf())
 <body>
 <header>
     <table width="100%">

@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Helpers\PDF;
+namespace App\Helpers;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-class Helpers
+class PDFHelper
 {
     public static function getDatosEncabezadoPdf()
     {

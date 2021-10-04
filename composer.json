@@ -48,7 +48,7 @@
     },
     "autoload": {
         "files": [
-            "app/Helpers/PDF/Helpers.php",
+            "app/Helpers/PDFHelper.php",
             "app/Helpers/AtencionesHelper.php"
         ],
         "psr-4": {

@@ -14,7 +14,7 @@ class CreateOxPrescripcionGeneralView extends Migration
     public function up()
     {
         DB::connection('sqlsrv')->statement("
-        CREATE VIEW v_ox_prescripciones_generales
+        CREATE  VIEW v_ox_prescripciones_generales
         AS
         WITH LAST_PRESCRIPCION AS(
             SELECT presOne.*
@@ -78,10 +78,11 @@ class CreateOxPrescripcionGeneralView extends Migration
         SELECT lp.id,lp.id_empleado_prescribe, lp.id_atencion, lp.id_paciente, lp.id_estado, fp.fecha_apertura, fp.hora_apertura, lc.fecha_calculo,
         lp.fecha_cierre, lp.hora_cierre, lp.cantidad, lp.tipo_flujo_contenedor,
 		(ISNULL((SELECT SUM(ccp.total) FROM CALC_PRESCRIPCIONES AS ccp WHERE ccp.id_atencion = lp.id_atencion AND  ccp.id_estado NOT IN (5)),0)) AS total,
-		CASE WHEN lp.id_estado IN (1) AND ls.fecha_reg IS NOT NULL THEN
-					   (DATEDIFF(minute, CONVERT(datetime, CONCAT(ls.fecha_REG,' ', CONVERT(varchar, ls.hora_reg,108)), 120), GETDATE()))
+		CASE WHEN lp.id_estado IN (1) AND lp.fecha_cierre IS NULL THEN
+					   (DATEDIFF(minute, CONVERT(datetime, CONCAT(fp.fecha_apertura,' ', CONVERT(varchar, fp.hora_apertura,108)), 120), GETDATE()))
                    ELSE
-                       (DATEDIFF(minute, CONVERT(datetime, CONCAT(lp.fecha_apertura,' ', CONVERT(varchar, lp.hora_apertura,108)), 120), GETDATE()))
+                       (DATEDIFF(minute, CONVERT(datetime, CONCAT(fp.fecha_apertura,' ', CONVERT(varchar, fp.hora_apertura,108)), 120),
+					                     CONVERT(datetime, CONCAT(lp.fecha_cierre,' ', CONVERT(varchar, lp.hora_cierre,108)), 120)))
          END AS elapsed_time_in_min,
 		ls.fecha_reg AS fecha_last_seg, ls.hora_reg AS hora_last_seg
         FROM LAST_PRESCRIPCION AS lp

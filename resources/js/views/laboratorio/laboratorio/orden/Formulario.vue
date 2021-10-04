@@ -81,7 +81,7 @@
                     <v-col cols="4" sm="4" md="2" class="py-0">
                       <v-select
                         dense
-                        filled
+                        outlined
                         label="Tip. Busq. Paciente"
                         v-model="tipBusSelecPac"
                         :items="tiposBusquedasPac"
@@ -94,6 +94,7 @@
                     </v-col>
                     <v-col cols="6" sm="6" md="4" class="py-0">
                       <v-text-field
+                        dense
                         :error-messages="errors.IdPaciente"
                         :rules="reglaNull"
                         v-model="paramBusPac"
@@ -193,7 +194,7 @@
                     <v-col cols="6" sm="3" md="2" class="py-0">
                       <v-select
                         dense
-                        filled
+                        outlined
                         label="Tipo Referencia"
                         :error-messages="errors.TipoReferencia"
                         v-model="ordenLaboratorio.TipoReferencia"
@@ -207,6 +208,7 @@
                     </v-col>
                     <v-col cols="6" sm="3" md="2" class="py-0">
                       <v-text-field
+                        dense
                         :error-messages="errors.CodigoReferencia"
                         :rules="reglaNull"
                         label="Codigo Referencia"
@@ -219,7 +221,7 @@
                         :error-messages="errors.TipoSeguro"
                         tabIndex="-5"
                         dense
-                        filled
+                        outlined
                         v-model="tipoSeguro"
                         :items="fuentesFinanciamiento"
                         item-value="IdFuenteFinanciamiento"
@@ -240,6 +242,7 @@
                       v-show="tipoSeguro.Descripcion == 'SIS'"
                     >
                       <v-text-field
+                        dense
                         :error-messages="errors.CodigoSeguro"
                         :rules="reglaNotNull"
                         label="Codigo Seguro"
@@ -248,6 +251,7 @@
                     </v-col>
                     <v-col cols="6" sm="6" md="2">
                       <v-switch
+                         dense
                         :error-messages="errors.TriajeCOVID"
                         v-model="ordenLaboratorio.TriajeCOVID"
                         inset
@@ -265,7 +269,7 @@
                         :error-messages="errors.IdMedicoTratante"
                         tabIndex="-4"
                         dense
-                        filled
+                        outlined
                         label="Medico Tratante"
                         v-model="medicoTratante"
                         :items="medicos"
@@ -280,7 +284,7 @@
                     <v-col class="py-0" cols="12" sm="6" md="2">
                       <v-select
                         dense
-                        filled
+                        outlined
                         label="Tip. Busq. Diagnostico"
                         v-model="tipBusSelecDiag"
                         :items="tiposBusquedasDiag"
@@ -292,6 +296,7 @@
                     </v-col>
                     <v-col cols="8" sm="6" md="4" class="py-0">
                       <v-text-field
+                         dense
                         :error-messages="errors.CodigoCIE10"
                         :rules="reglaNull"
                         v-model="paramBusDiag"
@@ -338,7 +343,7 @@
                       <v-autocomplete
                         :error-messages="errors.IdTomaMuestra"
                         dense
-                        filled
+                        outlined
                         label="Toma Muestra"
                         v-model="ordenLaboratorio.IdTomaMuestra"
                         :items="personal"
@@ -356,7 +361,7 @@
                       <v-select
                         :error-messages="errors.IdProcedencia"
                         dense
-                        filled
+                        outlined
                         label="Especialidad"
                         v-model="procedencia"
                         :items="procedencias"
@@ -374,7 +379,7 @@
                       <v-autocomplete
                         :error-messages="errors.IdServicio"
                         dense
-                        filled
+                        outlined
                         label="Servicio"
                         tabIndex="-2"
                         v-model="servicio"
@@ -388,6 +393,7 @@
                     </v-col>
                     <v-col class="py-0" cols="2">
                       <v-text-field
+                      dense
                         label="Cama"
                         :error-messages="errors.Cama"
                         v-model="ordenLaboratorio.Cama"
@@ -789,20 +795,25 @@ export default {
       //Paciente
       this.ordenLaboratorio.IdPaciente = this.paciente.IdPaciente;
       this.ordenLaboratorio.ApellidosNombres = this.paciente.ApellidosNombres;
-      this.ordenLaboratorio.NroHistoriaClinica = this.paciente.NroHistoriaClinica;
+      this.ordenLaboratorio.NroHistoriaClinica =
+        this.paciente.NroHistoriaClinica;
       this.ordenLaboratorio.NroDocumento = this.paciente.NroDocumento;
-      this.ordenLaboratorio.DireccionDomicilio = this.paciente.DireccionDomicilio;
+      this.ordenLaboratorio.DireccionDomicilio =
+        this.paciente.DireccionDomicilio;
       this.ordenLaboratorio.Sexo = this.sexoPaciente;
       this.ordenLaboratorio.Edad = this.edadPaciente;
       //Diagnostico
       this.ordenLaboratorio.IdDiagnostico = this.diagnostico.IdDiagnostico;
-      this.ordenLaboratorio.DescripcionDiagnostico = this.diagnostico.Descripcion;
+      this.ordenLaboratorio.DescripcionDiagnostico =
+        this.diagnostico.Descripcion;
       this.ordenLaboratorio.CodigoCIE10 = this.diagnostico.CodigoCIE10;
       //Medico tratante
       this.ordenLaboratorio.IdMedicoTratante = this.medicoTratante.IdMedico;
-      this.ordenLaboratorio.DescripcionMedicoTratante = this.medicoTratante.ApellidosNombres;
+      this.ordenLaboratorio.DescripcionMedicoTratante =
+        this.medicoTratante.ApellidosNombres;
       //Seguro
-      this.ordenLaboratorio.IdTipoSeguro = this.tipoSeguro.IdFuenteFinanciamiento;
+      this.ordenLaboratorio.IdTipoSeguro =
+        this.tipoSeguro.IdFuenteFinanciamiento;
       this.ordenLaboratorio.TipoSeguro = this.tipoSeguro.Descripcion;
       //Procedencia
       if (this.procedencia) {

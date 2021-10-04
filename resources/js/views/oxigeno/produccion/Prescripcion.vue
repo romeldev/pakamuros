@@ -148,6 +148,9 @@
             }`
           }}</span>
         </template>
+        <template v-slot:item.elapsed_time_in_min="{ item }">
+          {{item.elapsed_time_in_min}} min
+        </template>
         <template v-slot:item.elapsed_time="{ item }">
           <v-btn
             class="ma-2"
@@ -358,10 +361,10 @@ export default {
       { text: "N° Cuenta", value: "id_atencion", sortable: false },
       { text: "Paciente", value: "Paciente", sortable: false },
       { text: "Flujo Actual", value: "cantidad", sortable: false },
+      { text: "Tiem. Trans.", value: "elapsed_time_in_min", sortable: false },
       { text: "Cons. Actual", value: "total", sortable: false },
       { text: "Tipo", value: "tipo_flujo_contenedor", sortable: false },
       { text: "Apertura", value: "fecha_apertura", sortable: false },
-      { text: "Ultimo calc.", value: "fecha_calculo", sortable: false },
       { text: "Cierre", value: "fecha_cierre", sortable: false },
       { text: "Estado", value: "estado", sortable: false },
       { text: "Seguimientos", value: "elapsed_time", sortable: false },

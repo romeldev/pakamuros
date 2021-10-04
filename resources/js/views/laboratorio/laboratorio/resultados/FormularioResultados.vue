@@ -542,7 +542,7 @@
 export default {
   props: ["IdOrdenLaboratorio"],
   components: {
-    ExamsComponent: () => import("./componente-examenes.vue"),
+    ExamsComponent: async () => import("./componente-examenes.vue"),
   },
   data: () => ({
     items: [],
