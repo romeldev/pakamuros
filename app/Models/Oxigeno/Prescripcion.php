@@ -21,6 +21,8 @@ class Prescripcion extends Model
         'fecha_apertura' => 'datetime:d-m-Y',
         'fecha_cierre' => 'datetime:d-m-Y',
         'fecha_last_cal' => 'datetime:d-m-Y',
+        'last_date_update' => 'datetime:d-m-Y',
+        'last_time_update' => 'datetime:h:i A',
         'hora_apertura' => 'datetime:h:i A',
         'hora_cierre' => 'datetime:h:i A',
         'hora_last_cal' => 'datetime:h:i A',

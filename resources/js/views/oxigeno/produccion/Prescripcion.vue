@@ -136,6 +136,9 @@
         <template v-slot:item.fecha_apertura="{ item }">
           <span>{{ `${item.fecha_apertura} ${item.hora_apertura}` }}</span>
         </template>
+        <template v-slot:item.last_time_update="{ item }">
+          <span>{{ `${item.last_date_update} ${item.last_time_update}` }}</span>
+        </template>
         <template v-slot:item.fecha_calculo="{ item }">
           <span>{{
             `${item.fecha_calculo ? item.fecha_calculo.substr(0, 16) : ""}`
@@ -365,6 +368,7 @@ export default {
       { text: "Cons. Actual", value: "total", sortable: false },
       { text: "Tipo", value: "tipo_flujo_contenedor", sortable: false },
       { text: "Apertura", value: "fecha_apertura", sortable: false },
+      { text: "Ultim. Actualización", value: "last_time_update", sortable: false },
       { text: "Cierre", value: "fecha_cierre", sortable: false },
       { text: "Estado", value: "estado", sortable: false },
       { text: "Seguimientos", value: "elapsed_time", sortable: false },
