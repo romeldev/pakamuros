@@ -215,10 +215,7 @@ export default {
     entriesFlujoConsumo: [],
     entriesContenedores: [],
     contenedorSelected: null,
-    entriesTiposFlujoContenedor: [
-      { value: "RED" },
-      { value: "CILINDRO" },
-    ],
+    entriesTiposFlujoContenedor: [{ value: "RED" }, { value: "CILINDRO" }],
     errors: [],
     headers: [],
   }),
@@ -241,7 +238,9 @@ export default {
         if (this.dialog) {
           if (this.actions === "UPDATE") {
             Object.assign(this.editedItem, this.prescripcion);
-            this.editedItem.contenedores = [];
+            if (this.editedItem.tipo_flujo_contenedor != "RED") {
+              this.editedItem.contenedores = [];
+            }
             this.editedItem.receta = null;
             //this.editedItem.cantidad = null;
             this.buscarAtencion();
@@ -259,7 +258,7 @@ export default {
               },
             ];
           }
-          this.initState();
+          //this.initState();
         }
         return this.dialog;
       },
