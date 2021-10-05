@@ -30,6 +30,7 @@ class CreateOxPrescripcionTable extends Migration
             $table->date('fecha_cierre')->nullable();
             $table->time('hora_cierre')->nullable();
             $table->string('receta')->nullable();
+            $table->dateTime('fecha_reg',0)->useCurrent();
             $table->enum('tipo_flujo_contenedor', ['RED', 'CILINDRO'])->default('RED');
 
             $table->foreign('id_estado')->references('id')->on('ox_prescripcion_estados');

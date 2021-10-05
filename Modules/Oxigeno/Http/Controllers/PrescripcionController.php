@@ -57,7 +57,7 @@ class PrescripcionController extends Controller
             ->join(DB::raw('SIGH.dbo.Pacientes AS pac'), 'v_pres.id_paciente', 'pac.IdPaciente')
             ->join('ox_prescripcion_estados AS est', 'v_pres.id_estado', 'est.id')
             ->whereRaw($rawQuery)
-            ->orderByRaw("v_pres.fecha_apertura DESC,v_pres.hora_apertura DESC")
+            ->orderByRaw("v_pres.id DESC")
             ->paginate($pageSize);
         return ['status' => 200, 'resultado' => $data];
     }
