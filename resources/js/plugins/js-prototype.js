@@ -75,3 +75,15 @@ Object.defineProperty(Array.prototype, 'divides', {
         return out;
     }
 });
+
+Object.defineProperty(Object.prototype, 'inner_assign', {
+    value: function (needle) {
+        var that = this;
+        Object.keys(that).map(function (key, index) {
+            if (key in needle) {
+                that[key] = needle[key];
+            }
+        });
+        return that;
+    }
+});

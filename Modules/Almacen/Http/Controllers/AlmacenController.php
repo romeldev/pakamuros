@@ -91,11 +91,10 @@ class AlmacenController extends Controller
     }
     private function getRecords($request)
     {
-        $records = Almacen::select('alm_almacenes.*', 'ui.nombre as centro_costo')
+        $records = Almacen::select('alm_almacenes.*')
             ->with(['responsables' => function ($query) {
                 $query->select('IdEmpleado', 'DNI', DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' '+ Nombres AS nombre"));
             }])
-            ->join('alm_centros_costo AS ui', 'alm_almacenes.centro_costo_id', 'ui.id')
             ->orderByRaw("alm_almacenes.nombre DESC");
         if (isset($request['tipo'])) {
             if (strlen($request['param']) > 0) {

@@ -6,44 +6,61 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Almacen\Http\Requests\InventarioRequest;
+use Modules\Almacen\Models\Almacen;
+use Modules\Almacen\Models\EstadoInventario;
 use Modules\Almacen\Models\Inventario;
-use Modules\Almacen\Models\InventarioCabecera;
-use Modules\Almacen\Models\InventarioDetalle;
 
 class InventarioController extends Controller
 {
     const nElementosPagina = 10;
     public function filter()
     {
-        $inventories = Inventario::ByUserSelect()->select('alm_inventario.id as value','alm.nombre as text')
-        ->join('alm_almacenes as alm','alm.id','alm_inventario.almacen_id')
-        ->get()->transform(function ($inventory) {
-            return ['value' => intval($inventory->value),'text' => $inventory->text];
+        $almacenes = Almacen::ByUserSelect()->select('id as value', 'nombre as text','centro_costo_id')->get()->transform(function ($item) {
+            return ['value' => intval($item->value), 'text' => "$item->text - ".$item->centro_costo->nombre];
         });
-        return compact('inventories');
+        return compact('almacenes');
+    }
+    public function formInvMeans()
+    {
+        $almacenes = Almacen::ByUserSelect()->select('id as value', 'nombre as text','centro_costo_id')->get()->transform(function ($item) {
+            return ['value' => intval($item->value), 'text' => "$item->text - ".$item->centro_costo->nombre];
+        });
+        $estados = EstadoInventario::select('id as value', 'nombre as text')->get()->transform(function ($item) {
+            return ['value' => intval($item->value), 'text' => $item->text];
+        });
+        return compact('almacenes', 'estados');
     }
     public function records(Request $request)
     {
         $per_page = $request->per_page ?? self::nElementosPagina;
-        $records = $this->getRecords($request->search);
+        $records = $this->getRecords($request);
         return $records->paginate($per_page);
     }
-    public function store(Request $request)
+    public function store(InventarioRequest $request)
     {
+        $almacen     = Almacen::find($request->almacen_id);
+        $inventarios = $almacen->inventarios;
+        $actives_inv = $inventarios->where('estado_inventario_id', 1);
+        if (count($actives_inv) > 0) {
+            throw new \Exception("El almacen seleccionado tiene un inventario abierto", 1);
+        }
         DB::beginTransaction();
         try {
-            InventarioDetalle::AddNewDetail($request->all());
+            Inventario::create($request->all());
             DB::commit();
-            return ['status' => 500, 'message' => "Migración satisfactoria - DEBUG"];
+            return ['status' => 200, 'message' => "Operación realizada satisfactoriamente"];
         } catch (\Exception $e) {
             DB::rollBack();
             return ['status' => 500, 'message' => $e->getMessage()];
         }
-
     }
     private function getRecords($request)
     {
-        $records = InventarioCabecera::with('bien');
+        $records = Inventario::query();
+        if ($request->almacen_id) {
+            $records->where('almacen_id',$request->almacen_id);
+        }
         return $records;
     }
 }

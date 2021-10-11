@@ -15,15 +15,17 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::post('records', 'AlmacenController@records');
     });
 
-    Route::group(['prefix' => 'inventario','middleware'=>'auth'], function () {
+    Route::group(['prefix' => 'inventarios','middleware'=>'auth'], function () {
         Route::get('filter', 'InventarioController@filter');
+        Route::get('form-inv', 'InventarioController@formInvMeans');
         Route::get('records', 'InventarioController@records');
-        Route::post('detalle/store', 'InventarioController@store');
+        Route::post('store', 'InventarioController@store');
     });
-    Route::group(['prefix' => 'inventario','middleware'=>'auth'], function () {
-        Route::get('filter', 'InventarioController@filter');
-        Route::get('records', 'InventarioController@records');
-        Route::post('detalle/store', 'InventarioController@store');
+    Route::group(['prefix' => 'ingresos','middleware'=>'auth'], function () {
+        Route::get('filter', 'IngresosController@filter');
+        Route::get('form-bien', 'IngresosController@formBienMeans');
+        Route::get('records', 'IngresosController@records');
+        Route::post('detalle/store', 'IngresosController@store');
     });
 });
 

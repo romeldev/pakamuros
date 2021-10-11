@@ -60,7 +60,7 @@ export default {
   data: () => ({
     pageSizes: [3, 6, 9],
     loading: false,
-    resource: "almacen/inventario",
+    resource: "almacen/ingresos",
     entriesItems: [],
     headers: [],
     searchTipesItems: [],

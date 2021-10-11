@@ -26,7 +26,7 @@ class CreateAlmInventarioTable extends Migration
             $table->id();
             $table->unsignedBigInteger('almacen_id');
             $table->integer('numero_inventario');
-            $table->dateTime('fecha_cierre',0)->useCurrent();
+            $table->dateTime('fecha_cierre',0)->nullable();
             $table->dateTime('fecha_creacion',0)->useCurrent();
             $table->dateTime('fecha_modificacion',0)->useCurrent();
             $table->unsignedBigInteger('estado_inventario_id')->default(1);

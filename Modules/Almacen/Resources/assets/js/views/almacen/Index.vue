@@ -76,6 +76,9 @@
             <b>{{ item.estado ? "Activo" : "Inactivo" }}</b></v-chip
           >
         </template>
+        <template v-slot:item.centro_costo="{ item }">
+          {{ item.centro_costo.nombre }}
+        </template>
         <template v-slot:item.actions="{ item }">
           <v-menu bottom offset-y>
             <template v-slot:activator="{ on, attrs }">

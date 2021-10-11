@@ -2,71 +2,66 @@
   <v-dialog v-model="dialogState" max-width="60rem">
     <v-card min-height="35vh">
       <v-card-title>
-        <v-row>
-          <v-col cols="6">
-            <span class="headline">{{ formTitle }}</span>
-          </v-col>
-        </v-row>
+           <span class="headline">{{ formTitle }}</span>
       </v-card-title>
       <v-card-text>
-        <v-row>
-          <v-col cols="6">
+        <div class="row">
+          <div class="col-md-6 col-lg-6">
             <v-row>
               <v-col cols="12">
-                <v-btn-toggle v-model="toggle_exclusive" multiple>
+                <v-btn-toggle multiple>
                   <v-text-field
                     outlined
                     dense
                     hide-details
-                    label="GRUPO"
-                    v-model="bien.GRUPO_BIEN"
+                    class="text-red"
+                    label="N° INVENTARIO"
+                    v-model="inventario.numero_inventario"
+                  >
+                    <template slot="label">
+                      <div class="red--text"><sup>*</sup>N° INVENTARIO</div>
+                    </template>
+                  </v-text-field>
+                  <v-select
+                    outlined
+                    dense
+                    hide-details
+                    label="ESTADO"
+                    :items="entriesEstados"
+                    v-model="inventario.estado_inventario_id"
+                  >
+                  </v-select>
+                  <v-text-field
+                    outlined
+                    dense
+                    hide-details
+                    disabled
+                    label="FECHA REGISTRO"
+                    v-model="inventario.fecha_creacion"
                   >
                   </v-text-field>
-                  <v-text-field
-                    outlined
-                    dense
-                    hide-details
-                    label="CLASE"
-                    v-model="bien.CLASE_BIEN"
-                  >
-                  </v-text-field>
-                  <v-text-field
-                    outlined
-                    dense
-                    hide-details
-                    label="FAMILIA"
-                    v-model="bien.FAMILIA_BIEN"
-                  >
-                  </v-text-field>
-                  <v-text-field
-                    outlined
-                    dense
-                    hide-details
-                    label="BIEN"
-                    v-model="bien.ITEM_BIEN"
-                    v-on:keyup.enter="buscarItem()"
-                    append-outer-icon="mdi-magnify"
-                    @click:append-outer="showForm.itemSearch = true"
-                  >
-                  </v-text-field> </v-btn-toggle
-              ></v-col>
+                </v-btn-toggle>
+              </v-col>
               <v-col cols="12">
                 <v-select
-                  v-model="bien.inventory_id"
-                  :items="entriesInventories"
-                  label="Inventario"
+                  v-model="inventario.almacen_id"
+                  :items="entriesAlmacenes"
                   hide-details
                   dense
                   outlined
-                ></v-select>
+                >
+                  <template slot="label">
+                    <div class="red--text"><sup>*</sup>ALMACEN</div>
+                  </template>
+                </v-select>
               </v-col>
             </v-row>
-          </v-col>
-          <v-col cols="6">
-            <v-data-table
+          </div>
+          <div class="col-md-6 col-lg-6">
+              <v-data-table
               dense
               :headers="RespHeaders"
-              :items="bien.responsables"
+              :items="inventario.responsables"
               :loading="loading"
               loading-text="Cargando..."
               :footer-props="{
@@ -82,8 +77,8 @@
                 >
               </template></v-data-table
             >
-          </v-col>
-        </v-row>
+          </div>
+        </div>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -91,40 +86,29 @@
         <v-btn color="primary" @click="save()">GUARDAR</v-btn>
       </v-card-actions>
     </v-card>
-    <modal-item-search
-      :showModal.sync="showForm.itemSearch"
-      :return.sync="itemSelected"
-    ></modal-item-search>
   </v-dialog>
 </template>
 
 <script>
-import ModalItemSearch from "../../components/ModalItemSearch.vue";
 export default {
   props: {
     dialog: { type: Boolean, default: false },
     actions: { type: String, default: "CREATE" },
     item: { type: Object },
   },
-  components: {
-    ModalItemSearch,
-    //FormCentroCosto: () => import("./FormCentroCosto"),
-  },
+  components: {},
   data: () => ({
-    FormCentroCostoloading: false,
     loading: false,
     toggle_exclusive: undefined,
-    entriesInventories: new Array(),
-    bien: new Form({
+    entriesAlmacenes: new Array(),
+    entriesEstados: new Array(),
+    inventario: new Form({
       nombre: null,
-      TIPO_BIEN: "B",
-      GRUPO_BIEN: null,
-      CLASE_BIEN: null,
-      FAMILIA_BIEN: null,
-      ITEM_BIEN: null,
       centro_costo_id: null,
       centro_costo: null,
       inventory_id: null,
+      estado_inventario_id: 1,
+      fecha_creacion: Moment(new Date()).format("YYYY-MM-DD"),
       responsables: [],
       responsables_id: [],
     }),
@@ -150,10 +134,6 @@ export default {
       FAMILIA_BIEN: null,
       ITEM_BIEN: null,
     },
-    entriesGrupos: [],
-    entriesClases: [],
-    entriesFamilias: [],
-    entriesItems: [],
     errors: [],
   }),
   computed: {
@@ -166,7 +146,7 @@ export default {
       get() {
         if (this.dialog) {
           if (this.actions === "UPDATE") {
-            this.bien = this.item;
+            this.inventario = this.item;
           }
           this.initState();
         }
@@ -174,7 +154,7 @@ export default {
       },
       set(val) {
         if (val === false) {
-          this.bien = {
+          this.inventario = {
             id: null,
             nombre: null,
             centro_costo_id: null,
@@ -197,48 +177,32 @@ export default {
     },
   },
   mounted() {
-    this.initState();
+    this.getAlmacenes();
   },
   methods: {
     initState() {
       //this.getGrupos();
     },
-    openFormCentroCosto() {
-      this.showForm.centro_costo = true;
-      this.action.centro_costo = "CREATE";
-    },
-    buscarItem() {
-      this.showForm.centro_costo = true;
-      this.action.centro_costo = "CREATE";
-    },
-    async getInventarios() {
-      await bien.submit(`/almacen/inventario/filter`).then(({ data }) => {
-        this.entriesInventories = data.inventories;
+    async getAlmacenes() {
+      await axios.get(`/almacen/inventarios/form-inv`).then(({ data }) => {
+        this.entriesAlmacenes = data.almacenes;
+        this.entriesEstados = data.estados;
       });
-    },
-    async getItems() {
-      await axios
-        .get(
-          `/almacen/siga/items/buscar/${this.bien.GRUPO_BIEN}/${this.bien.CLASE_BIEN}/${this.bien.FAMILIA_BIEN}`
-        )
-        .then((response) => {
-          this.entriesItems = response.data.items;
-        });
     },
     save() {
       let id = this.$store.getters.GET_USER_ID;
-      this.bien.empleado_id = id;
+      this.inventario.empleado_id = id;
       let resp = [];
-      this.bien.responsables.forEach((element) => {
+      this.inventario.responsables.forEach((element) => {
         resp.push(element.IdEmpleado);
       });
-      this.bien.responsables_id = resp;
+      this.inventario.responsables_id = resp;
       let url_action =
         this.actions === "UPDATE"
           ? "/almacen/inventario/detalle/update"
           : "/almacen/inventario/detalle/store";
       axios
-        .post(url_action, this.bien)
+        .post(url_action, this.inventario)
         .then(({ data }) => {
           if (data.status == "200") {
             Toast.fire({
@@ -269,11 +233,11 @@ export default {
     addResponsable() {
       if (this.selectedResp != null) {
         let foundIndex = null;
-        foundIndex = this.bien.responsables.findIndex(
+        foundIndex = this.inventario.responsables.findIndex(
           (x) => x.IdEmpleado === this.selectedResp.IdEmpleado
         );
         if (foundIndex === -1) {
-          this.bien.responsables.push(this.selectedResp);
+          this.inventario.responsables.push(this.selectedResp);
           this.selectedResp = null;
         } else {
           window.alert("Responsable ya registrado");
@@ -282,11 +246,11 @@ export default {
     },
     removeResponsable(item) {
       let foundIndex = null;
-      foundIndex = this.bien.responsables.findIndex(
+      foundIndex = this.inventario.responsables.findIndex(
         (x) => x.IdEmpleado === item.IdEmpleado
       );
       if (foundIndex != -1) {
-        this.bien.responsables.splice(foundIndex, 1);
+        this.inventario.responsables.splice(foundIndex, 1);
       }
     },
   },

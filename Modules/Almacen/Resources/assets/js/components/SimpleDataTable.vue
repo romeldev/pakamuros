@@ -28,7 +28,9 @@
           </div>
         </div>
         <div class="row mt-2" v-if="see_more">
-          <div class="col-md-3 col-lg-2">
+          <div
+            class="col-md-3 col-lg-2"
+            v-if="resource != 'almacen/inventarios'">
             <v-select
               v-model="form.period"
               :items="periods"
@@ -40,7 +42,10 @@
             ></v-select>
           </div>
           <template
-            v-if="form.period === 'month' || form.period === 'between_months'"
+            v-if="
+              (form.period === 'month' || form.period === 'between_months') &&
+              resource != 'almacen/inventarios'
+            "
           >
             <div class="col-md-4 col-lg-2">
               <v-text-field
@@ -56,7 +61,12 @@
               ></v-text-field>
             </div>
           </template>
-          <template v-if="form.period === 'between_months'">
+          <template
+            v-if="
+              form.period === 'between_months' &&
+              resource != 'almacen/inventarios'
+            "
+          >
             <div class="col-md-4 col-lg-2">
               <v-text-field
                 v-model="form.month_end"
@@ -88,7 +98,12 @@
               ></v-text-field>
             </div>
           </template>
-          <template v-if="form.period === 'between_dates'">
+          <template
+            v-if="
+              form.period === 'between_dates' &&
+              resource != 'almacen/inventarios'
+            "
+          >
             <div class="col-md-4 col-lg-2">
               <v-text-field
                 v-model="form.date_end"
@@ -103,53 +118,72 @@
               ></v-text-field>
             </div>
           </template>
-           <div class="col-md-3 col-lg-2">
-            <v-select
-              v-model="form.inventory_id"
-              :items="inventories"
-              label="Inventario"
-              hide-details
-              dense
-              outlined
-            ></v-select>
-          </div>
-          <div
-            class="col-lg-7 col-md-7 col-md-7 col-sm-12"
-            style="margin-top: 29px"
-          >
-            <v-btn
-              color="primary"
-              @click.prevent="getRecordsByFilter"
-              :loading="loading_submit"
-              ><v-icon left> mdi-magnify </v-icon>Buscar</v-btn
-            >
+          <template v-if="resource == 'almacen/inventarios'">
+            <div class="col-md-4 col-lg-3">
+              <v-select
+                v-model="form.almacen_id"
+                :items="almacenes"
+                label="Almacen"
+                hide-details
+                dense
+                outlined
+                clearable
+              ></v-select>
+            </div>
+          </template>
+          <template v-if="resource == 'almacen/ingresos'">
+            <div class="col-md-4 col-lg-3">
+              <v-select
+                v-model="form.inventory_id"
+                :items="inventories"
+                label="Inventario"
+                hide-details
+                dense
+                outlined
+                clearable
+              ></v-select>
+            </div>
+          </template>
+          <div class="row">
+            <div class="col-md-12 col-lg-12">
+              <div
+                class="col-lg-7 col-md-7 col-md-7 col-sm-12"
+                style="margin-top: 29px"
+              >
+                <v-btn
+                  color="primary"
+                  @click.prevent="getRecordsByFilter"
+                  :loading="loading_submit"
+                  ><v-icon left> mdi-magnify </v-icon>Buscar</v-btn
+                >
 
-            <template
-              v-if="
-                records.length > 0 &&
-                resource !== 'reports/document-detractions'
-              "
-            >
-              <v-btn
-                color="error"
-                v-if="resource != 'laboratorio/reports/produccion/servicio'"
-                @click.prevent="clickDownload('pdf')"
-                :loading="loading_submit"
-                ><v-icon left> mdi-file-pdf </v-icon>Exportar PDF</v-btn
-              >
-              <v-btn
-                color="success"
-                @click.prevent="clickDownload('excel')"
-                :loading="loading_submit"
-                ><v-icon left> mdi-microsoft-excel </v-icon>Exportar
-                Excel</v-btn
-              >
-            </template>
+                <template
+                  v-if="
+                    records.length > 0 && resource !== 'almacen/inventarios'
+                  "
+                >
+                  <v-btn
+                    color="error"
+                    v-if="resource != 'laboratorio/reports/produccion/servicio'"
+                    @click.prevent="clickDownload('pdf')"
+                    :loading="loading_submit"
+                    ><v-icon left> mdi-file-pdf </v-icon>Exportar PDF</v-btn
+                  >
+                  <v-btn
+                    color="success"
+                    @click.prevent="clickDownload('excel')"
+                    :loading="loading_submit"
+                    ><v-icon left> mdi-microsoft-excel </v-icon>Exportar
+                    Excel</v-btn
+                  >
+                </template>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="col-md-12">
+      <div class="col-md-12 pt-1">
         <div class="table-responsive">
           <table class="table">
             <thead>
@@ -254,6 +288,7 @@ export default {
   async mounted() {
     await axios.get(`/${this.resource}/filter`).then((response) => {
       this.inventories = response.data.inventories;
+      this.almacenes = response.data.almacenes;
     });
 
     await this.getRecords();
@@ -275,30 +310,6 @@ export default {
     clickSeeMore() {
       this.see_more = this.see_more ? false : true;
     },
-    searchRemotePersons(input) {
-      if (input.length > 0) {
-        this.loading_search = true;
-        let parameters = `input=${input}`;
-
-        this.form.type_person =
-          this.resource === "reports/debts" ? "customers" : "suppliers";
-
-        axios
-          .get(
-            `/reports/data-table/persons/${this.form.type_person}?${parameters}`
-          )
-          .then((response) => {
-            this.persons = response.data.persons;
-            this.loading_search = false;
-
-            if (this.persons.length == 0) {
-              this.filterPersons();
-            }
-          });
-      } else {
-        this.filterPersons();
-      }
-    },
     filterPersons() {
       this.persons = this.all_persons;
     },
@@ -315,7 +326,8 @@ export default {
         date_end: moment().format("YYYY-MM-DD"),
         month_start: moment().format("YYYY-MM"),
         month_end: moment().format("YYYY-MM"),
-        inventory_id: null
+        inventory_id: null,
+        almacen_id: null,
       };
     },
     customIndex(index) {

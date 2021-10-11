@@ -47,7 +47,6 @@ class InventarioDetalle extends Model
         $InvDetalle = new InventarioDetalle;
         $InvDetalle->fill($data);
         $InvDetalle->save();
-        dd($InvDetalle);
     }
 
     public function bien()

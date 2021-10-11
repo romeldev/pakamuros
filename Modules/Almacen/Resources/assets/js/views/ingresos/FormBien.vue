@@ -1,18 +1,14 @@
 <template>
   <v-dialog v-model="dialogState" max-width="60rem">
-    <v-card min-height="35vh">
+    <v-card>
       <v-card-title>
-        <v-row>
-          <v-col cols="6">
-            <span class="headline">{{ formTitle }}</span>
-          </v-col>
-        </v-row>
+        <span class="headline">{{ formTitle }}</span>
       </v-card-title>
       <v-card-text>
-        <v-row>
-          <v-col cols="6">
-            <v-row>
-              <v-col cols="12">
+        <div class="row">
+          <div class="col-md-6 col-lg-6">
+            <div class="row">
+              <div class="col-12">
                 <v-btn-toggle v-model="toggle_exclusive" multiple>
                   <v-text-field
                     outlined
@@ -46,11 +42,12 @@
                     v-model="bien.ITEM_BIEN"
                     v-on:keyup.enter="buscarItem()"
                     append-outer-icon="mdi-magnify"
-                    @click:append-outer="showForm.itemSearch = true"
+                    @click:append-outer="openItemSearch()"
                   >
-                  </v-text-field> </v-btn-toggle
-              ></v-col>
-              <v-col cols="12">
+                  </v-text-field>
+                </v-btn-toggle>
+              </div>
+              <div class="col-12">
                 <v-select
                   v-model="bien.inventory_id"
                   :items="entriesInventories"
@@ -59,10 +56,15 @@
                   dense
                   outlined
                 ></v-select>
-              </v-col>
-            </v-row>
-          </v-col>
-          <v-col cols="6">
+              </div>
+              <div class="col-12 text-center">
+                <v-btn color="purple" outlined @click="loadDetails()">
+                  <v-icon left>mdi-magnify-scan</v-icon> CARGAR DETALLE</v-btn
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-6">
             <v-data-table
               dense
               :headers="RespHeaders"
@@ -82,12 +84,12 @@
                 >
               </template></v-data-table
             >
-          </v-col>
-        </v-row>
+          </div>
+        </div>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="error" @click="dialogState = false">CANCELAR</v-btn>
+        <v-btn color="error" @click="closeForm()">CANCELAR</v-btn>
         <v-btn color="primary" @click="save()">GUARDAR</v-btn>
       </v-card-actions>
     </v-card>
@@ -111,6 +113,7 @@ export default {
     //FormCentroCosto: () => import("./FormCentroCosto"),
   },
   data: () => ({
+    url_root: "almacen/ingresos",
     FormCentroCostoloading: false,
     loading: false,
     toggle_exclusive: undefined,
@@ -122,26 +125,17 @@ export default {
       CLASE_BIEN: null,
       FAMILIA_BIEN: null,
       ITEM_BIEN: null,
-      centro_costo_id: null,
-      centro_costo: null,
       inventory_id: null,
       responsables: [],
       responsables_id: [],
     }),
     showForm: {
-      centro_costo: false,
       itemSearch: false,
     },
-    action: {
-      centro_costo: "CREATE",
-    },
+    action: {},
     rules: {
       counter: (value) => 1 <= value <= 15 || "Min 1 - Max 15",
     },
-    RespHeaders: [
-      { text: "Detalles", value: "nombre", sortable: false },
-      { text: "", value: "actions", sortable: false, width: "15px" },
-    ],
     selectedResp: null,
     itemSelected: {
       TIPO_BIEN: "B",
@@ -149,6 +143,7 @@ export default {
       CLASE_BIEN: null,
       FAMILIA_BIEN: null,
       ITEM_BIEN: null,
+      NOMBRE_ITEM: null,
     },
     entriesGrupos: [],
     entriesClases: [],
@@ -162,6 +157,17 @@ export default {
         ? "FORMULARIO NUEVO INGRESO"
         : "Formulario Actualizar almacen";
     },
+    RespHeaders() {
+      let header = [
+        {
+          text: `Detalles:${this.itemSelected.NOMBRE_ITEM}`,
+          value: "nombre",
+          sortable: false,
+        },
+        { text: "", value: "actions", sortable: false, width: "15px" },
+      ];
+      return header;
+    },
     dialogState: {
       get() {
         if (this.dialog) {
@@ -174,13 +180,6 @@ export default {
       },
       set(val) {
         if (val === false) {
-          this.bien = {
-            id: null,
-            nombre: null,
-            centro_costo_id: null,
-            centro_costo: null,
-            responsables: [],
-          };
           this.errors = [];
         }
         this.$emit("update:dialog", val);
@@ -188,12 +187,8 @@ export default {
     },
   },
   watch: {
-    "action.centro_costo": {
-      handler: function (val, oldVal) {
-        if (val === "SUCCESS") {
-          this.getCentrosCosto();
-        }
-      },
+    itemSelected(val) {
+      this.bien.inner_assign(val);
     },
   },
   mounted() {
@@ -201,18 +196,13 @@ export default {
   },
   methods: {
     initState() {
-      //this.getGrupos();
+      this.getResources();
     },
-    openFormCentroCosto() {
-      this.showForm.centro_costo = true;
-      this.action.centro_costo = "CREATE";
+    openItemSearch() {
+      this.showForm.itemSearch = true;
     },
-    buscarItem() {
-      this.showForm.centro_costo = true;
-      this.action.centro_costo = "CREATE";
-    },
-    async getInventarios() {
-      await bien.submit(`/almacen/inventario/filter`).then(({ data }) => {
+    async getResources() {
+      await axios.get(`/${this.url_root}/form-bien`).then(({ data }) => {
         this.entriesInventories = data.inventories;
       });
     },
@@ -225,7 +215,16 @@ export default {
           this.entriesItems = response.data.items;
         });
     },
-    save() {
+    async loadDetails() {
+      await axios
+        .get(
+          `/almacen/siga/items/buscar/${this.bien.GRUPO_BIEN}/${this.bien.CLASE_BIEN}/${this.bien.FAMILIA_BIEN}`
+        )
+        .then((response) => {
+          this.entriesItems = response.data.items;
+        });
+    },
+    save(value) {
       let id = this.$store.getters.GET_USER_ID;
       this.bien.empleado_id = id;
       let resp = [];
@@ -235,8 +234,8 @@ export default {
       this.bien.responsables_id = resp;
       let url_action =
         this.actions === "UPDATE"
-          ? "/almacen/inventario/detalle/update"
-          : "/almacen/inventario/detalle/store";
+          ? `/${this.url_root}/update`
+          : `/${this.url_root}/store`;
       axios
         .post(url_action, this.bien)
         .then(({ data }) => {
@@ -266,6 +265,10 @@ export default {
           // console.log(error.config);
         });
     },
+    closeForm() {
+      this.bien.reset();
+      this.dialogState = false;
+    },
     addResponsable() {
       if (this.selectedResp != null) {
         let foundIndex = null;
@@ -293,27 +296,3 @@ export default {
 };
 </script>
 
-<style scoped>
-.input-x-small {
-  height: 1.5rem !important;
-  width: 10rem !important;
-  font-size: 0.8rem !important;
-}
-.span-x-small {
-  height: 1.5rem !important;
-  width: 7rem !important;
-  font-size: 0.8rem !important;
-}
-.width-input-x-small {
-  width: 10rem !important;
-  font-size: 0.8rem !important;
-}
-.height-input-x-small {
-  height: 1.5rem !important;
-  font-size: 0.8rem !important;
-}
-#btn-x-small {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-</style>

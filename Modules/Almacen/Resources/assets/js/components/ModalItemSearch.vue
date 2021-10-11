@@ -1,5 +1,4 @@
 <template>
-  <v-row justify="center">
     <v-dialog v-model="showModal" persistent max-width="900px">
       <v-card>
         <v-card-title>
@@ -112,7 +111,6 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-  </v-row>
 </template>
 
 <script>
@@ -234,7 +232,9 @@ export default {
       });
     },
     addDiagnostic(item) {
-      this.$emit("update:return", item);
+    let target = Object.assign({},this.return);
+    target.inner_assign(item);
+      this.$emit("update:return", target);
       this.close();
     },
     close() {

@@ -9,8 +9,9 @@ use Illuminate\Support\Facades\DB;
 class Inventario extends Model
 {
     protected $dateFormat   = 'd-m-Y H:i:s';
-    public $timestamps = false;
+    public    $timestamps   = false;
     protected $table        = 'alm_inventario';
+    protected $with         = ['almacen','estado'];
 
     /**
      * Atributos que son asignables en masa.
@@ -42,5 +43,14 @@ class Inventario extends Model
         $almacenes_id = DB::table('alm_almacen_responsable')
         ->where('empleado_id','=',Auth::user()->IdEmpleado)->pluck('almacen_id');
         $builder->whereIn('almacen_id',$almacenes_id);
+    }
+
+    public function almacen()
+    {
+        return $this->belongsTo(Almacen::class);
+    }
+    public function estado()
+    {
+        return $this->belongsTo(EstadoInventario::class,'estado_inventario_id','id');
     }
 }

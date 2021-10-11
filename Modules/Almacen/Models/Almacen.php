@@ -3,12 +3,15 @@
 namespace Modules\Almacen\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class Almacen extends Model
 {
     protected $dateFormat   = 'd-m-Y H:i:s';
-    public $timestamps = false;
+    public    $timestamps   = false;
     protected $table        = 'alm_almacenes';
+    protected $with         = ['centro_costo'];
 
     /**
      * Atributos que son asignables en masa.
@@ -31,6 +34,14 @@ class Almacen extends Model
         'fecha_act'       => 'datetime:d-m-Y H:i:s',
         'centro_costo_id' => 'integer'
     ];
+
+    public function scopeByUserSelect($builder)
+    {
+        $almacenes_id = DB::table('alm_almacen_responsable')
+        ->where('empleado_id','=',Auth::user()->IdEmpleado)->pluck('almacen_id');
+        $builder->whereIn('id',$almacenes_id);
+    }
+
     /**
      * The responsables that belong to the almacen.
      */
@@ -38,5 +49,19 @@ class Almacen extends Model
     {
         $database = $this->getConnection()->getDatabaseName();
         return $this->belongsToMany('App\User', "$database.dbo.alm_almacen_responsable", "almacen_id", "empleado_id", "id", "IdEmpleado");
+    }
+    /**
+     * The inventarios that belong to the almacen.
+     */
+    public function inventarios()
+    {
+        return $this->hasMany(Inventario::class);
+    }
+    /**
+     * The centro de costo that belong to the almacen.
+     */
+    public function centro_costo()
+    {
+        return $this->belongsTo(CentroCosto::class,);
     }
 }

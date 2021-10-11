@@ -11,7 +11,7 @@
         class="float-right text-xs mr-2"
         v-if="can(clave, 'Agregar')"
         :loading="loading"
-        @click="openBienForm('CREATE')"
+        @click="openInvForm('CREATE')"
       >
         <i class="fa fa-plus"></i> &nbsp; REGISTRAR
       </v-btn>
@@ -20,52 +20,62 @@
       <div class="card-body">
         <simple-data-table :applyCustomer="true" :resource="resource">
           <tr slot="heading">
-            <th width="65%" class="py-1">Nombre Producto</th>
-            <th class="py-1" width="10%">Cantidad</th>
-            <th class="py-1" width="10%">Precio</th>
-            <th class="py-1" width="10%">Total</th>
+            <th class="py-1" width="10%">N° Inventario</th>
+            <th class="py-1" width="40%">Almacen</th>
+            <th class="py-1" width="15%">Fecha Apertura</th>
+            <th class="py-1" width="15%">Ultima actualización</th>
+            <th class="py-1" width="15%">Estado</th>
             <th class="py-1" width="5%">Acciones</th>
           </tr>
 
           <tr></tr>
           <tr slot-scope="{ index, row }" :key="index">
-            <td>{{ row.bien.NOMBRE_ITEM }}</td>
-            <td>{{ row.cantidad }}</td>
-            <td>S/. {{ row.precio }}</td>
-            <td>S/. {{ row.total }}</td>
+            <td>{{ row.numero_inventario }}</td>
+            <td>
+              {{
+                `${row.almacen.nombre} - ${row.almacen.centro_costo.nombre} `
+              }}
+            </td>
+            <td>{{ row.fecha_creacion }}</td>
+            <td>{{ row.fecha_modificacion }}</td>
+            <td>
+              <v-chip :color="row.estado.id == 1 ? 'green' : ''" x-small>
+                <b>{{ row.estado.nombre }}</b>
+              </v-chip>
+            </td>
             <td></td>
           </tr>
         </simple-data-table>
       </div>
     </div>
-    <form-bien
-      :dialog.sync="showForm.bien"
-      :actions.sync="actionForm.bien"
+    <form-inv
+      :dialog.sync="showForm.inv"
+      :actions.sync="actionForm.inv"
       :item="itemSelected"
-    ></form-bien>
+    ></form-inv>
   </div>
 </template>
 
 <script>
 import SimpleDataTable from "../../components/SimpleDataTable.vue";
-import FormBien from './FormBien.vue';
+import FormInv from "./FormInv.vue";
 export default {
   props: {
     clave: { type: String, required: false, default: "INVGENALM" },
   },
   components: {
     SimpleDataTable,
-    FormBien,
+    FormInv,
   },
   data: () => ({
     pageSizes: [3, 6, 9],
     loading: false,
-    resource: "almacen/inventario",
+    resource: "almacen/inventarios",
     entriesItems: [],
     headers: [],
     searchTipesItems: [],
     showForm: {
-      bien: false,
+      inv: false,
     },
     search: {
       tipo: "",
@@ -76,16 +86,16 @@ export default {
       pageSize: 9,
     },
     actionForm: {
-      bien: "CREATE",
+      inv: "CREATE",
     },
     itemSelected: null,
   }),
   watch: {
-    "actionForm.bien": {
+    "actionForm.inv": {
       handler: function (val, oldVal) {
         if (val === "SUCCESS") {
           //this.loadItems();
-          this.actionForm.bien = "CREATE";
+          this.actionForm.inv = "CREATE";
         }
       },
     },
@@ -94,12 +104,12 @@ export default {
     this.$store.dispatch("checkSubModulosAccess", this.clave);
   },
   async mounted() {
-   // this.search = await this.$store.dispatch("loadQueryParams", this.search);
+    // this.search = await this.$store.dispatch("loadQueryParams", this.search);
   },
   methods: {
-    openBienForm(action, item = null) {
-      this.showForm.bien = true;
-      this.actionForm.bien = action;
+    openInvForm(action, item = null) {
+      this.showForm.inv = true;
+      this.actionForm.inv = action;
       this.itemSelected = item;
     },
   },
