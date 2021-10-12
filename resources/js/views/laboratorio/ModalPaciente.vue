@@ -1,6 +1,6 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="showModal" persistent max-width="850px">
+    <v-dialog v-model="showModal" persistent width="75rem">
       <v-card>
         <v-card-title>
           Pacientes encontrados en base a :

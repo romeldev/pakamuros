@@ -1,6 +1,6 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="showModal" persistent max-width="70vw">
+    <v-dialog v-model="showModal" persistent width="75rem">
       <v-card>
         <v-card-title>
           Atenciones <v-spacer /><span
@@ -25,17 +25,31 @@
             <template v-slot:item.IdServicioIngreso="{ item }">
               {{ item.servicio.Nombre }}
             </template>
+            <template v-slot:item.FechaIngreso="{ item }">
+              {{ `${item.FechaIngreso} ${item.HoraIngreso}` }}
+            </template>
             <template v-slot:item.medico="{ item }">
               <div v-if="item.medico">
-                {{ `${item.medico.empleado.ApellidoPaterno} ${item.medico.empleado.ApellidoMaterno} ${item.medico.empleado.Nombres}` }}
+                {{
+                  `${item.medico.empleado.ApellidoPaterno} ${item.medico.empleado.ApellidoMaterno} ${item.medico.empleado.Nombres}`
+                }}
               </div>
+            </template>
+            <template v-slot:item.estado_cuenta="{ item }">
+              <v-chip
+                label
+                x-small
+                :color="item.id_estado_cuenta == 1 ? 'success' : 'error'"
+                v-text="item.estado_cuenta"
+              >
+              </v-chip>
             </template>
             <template v-slot:item.actions="{ item }">
               <v-btn
                 color="primary"
                 fab
                 x-small
-                dark
+                :disabled="item.id_estado_cuenta != 1"
                 @click="addAtencion(item)"
               >
                 <v-icon>mdi-plus</v-icon>
@@ -43,6 +57,12 @@
             </template>
           </v-data-table>
         </v-card-text>
+        <v-card-actions>
+          <v-alert prominent text type="warning" class="py-0 my-0">
+            Seleccionar la atencion es un requisito obligatorio en el formulario, Si la atención en cuestion no se encuentra abierta,
+            comunicarse con el area de admision para su apertura correspondiente, brindandole a esta el N° de cuenta a aperturar.
+          </v-alert>
+        </v-card-actions>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="blue darken-1" text @click="close()"> Cerrar </v-btn>
@@ -54,7 +74,7 @@
 
 <script>
 export default {
-  props: ["showModal", "searchParam", "return"],
+  props: ["showModal", "searchParam", "return", "contador"],
   data: () => ({
     loading: false,
     items: [],
@@ -70,18 +90,18 @@ export default {
   mounted() {
     this.headers = [
       {
-        text: "Id",
+        text: "N° Cuenta",
         align: "start",
         sortable: false,
         value: "IdCuentaAtencion",
       },
       { text: "Edad", value: "Edad" },
       { text: "*Fecha Ingreso", value: "FechaIngreso" },
-      { text: "Hora Ingreso", value: "HoraIngreso" },
       { text: "Fecha Egreso", value: "FechaEgreso" },
       { text: "Especialidad", value: "IdTipoServicio" },
       { text: "Servicio", value: "IdServicioIngreso" },
       { text: "Medico", value: "medico" },
+      { text: "Estado", value: "estado_cuenta" },
       { text: "", value: "actions", sortable: false },
     ];
   },
@@ -97,7 +117,9 @@ export default {
         })
         .then(({ data }) => {
           if (data.message == "OK") {
-            if (data.atenciones.length === 1) {
+            let lenght = data.atenciones.length;
+            this.$emit("update:contador", lenght > 0 ? lenght : null);
+            if (lenght === 1) {
               this.$emit("update:return", data.atenciones[0]);
               this.close();
             }

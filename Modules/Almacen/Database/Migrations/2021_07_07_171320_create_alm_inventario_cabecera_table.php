@@ -23,7 +23,6 @@ class CreateAlmInventarioCabeceraTable extends Migration
             $table->integer('cantidad');
             $table->float('precio');
             $table->float('total');
-            $table->string('codigo_registro')->nullable();
             $table->integer('cantidad_saldo')->default(0);
             $table->integer('cantidad_faltante')->default(0);
             $table->integer('cantidad_sobrante')->default(0);

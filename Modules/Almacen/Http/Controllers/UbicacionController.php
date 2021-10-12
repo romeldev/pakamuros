@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 class UbicacionController extends Controller
 {
-    public function index()
+    /*public function index()
     {
     }
     public function listSelect()
@@ -37,5 +37,5 @@ class UbicacionController extends Controller
             return ['status' => 500, 'message' => $th->getMessage()];
         }
         return ['status' => 200, 'message' => 'Creado con exito'];
-    }
+    }*/
 }

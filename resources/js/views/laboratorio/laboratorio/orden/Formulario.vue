@@ -251,7 +251,7 @@
                     </v-col>
                     <v-col cols="6" sm="6" md="2">
                       <v-switch
-                         dense
+                        dense
                         :error-messages="errors.TriajeCOVID"
                         v-model="ordenLaboratorio.TriajeCOVID"
                         inset
@@ -296,7 +296,7 @@
                     </v-col>
                     <v-col cols="8" sm="6" md="4" class="py-0">
                       <v-text-field
-                         dense
+                        dense
                         :error-messages="errors.CodigoCIE10"
                         :rules="reglaNull"
                         v-model="paramBusDiag"
@@ -393,7 +393,7 @@
                     </v-col>
                     <v-col class="py-0" cols="2">
                       <v-text-field
-                      dense
+                        dense
                         label="Cama"
                         :error-messages="errors.Cama"
                         v-model="ordenLaboratorio.Cama"
@@ -409,6 +409,7 @@
                   <modal-atenciones
                     :showModal.sync="dialogoBusquedaAtenc"
                     :searchParam="paciente.IdPaciente"
+                    :contador.sync="contadorAtencionesSync"
                     :return.sync="atencion"
                   ></modal-atenciones>
                   <modal-diagnostico
@@ -647,6 +648,8 @@ export default {
       IdAtencion: null,
     },
     paramBusAten: "",
+    contadorAtencionesSync: 0,
+    contadorAtenciones: 0,
     ordenesPrevias: [],
     errors: [],
   }),
@@ -654,6 +657,11 @@ export default {
     procedencias(val) {
       if (val.length > 0) {
         //this.buscarServicoPorIdProcedencia();
+      }
+    },
+    contadorAtencionesSync(val) {
+      if (val != null) {
+        this.contadorAtenciones = val;
       }
     },
     servicios(val) {
@@ -780,8 +788,14 @@ export default {
   methods: {
     siguiente() {
       if (this.step != 2) {
-        this.step++;
-        this.nuevoFormExamen = false;
+        if (this.contadorAtenciones > 0 && this.atencion.IdAtencion == null) {
+          this.swalMessage(
+            "La atención es un dato obligatorio del paciente, seleccione la atención por favor"
+          );
+        } else {
+          this.step++;
+          this.nuevoFormExamen = false;
+        }
       } else {
         this.save();
       }

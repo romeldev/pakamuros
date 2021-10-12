@@ -30,7 +30,7 @@
         <div class="row mt-2" v-if="see_more">
           <div
             class="col-md-3 col-lg-2"
-            v-if="resource != 'almacen/inventarios'">
+            v-if="filtersAvailable.includes('date')">
             <v-select
               v-model="form.period"
               :items="periods"
@@ -44,7 +44,7 @@
           <template
             v-if="
               (form.period === 'month' || form.period === 'between_months') &&
-              resource != 'almacen/inventarios'
+              filtersAvailable.includes('date')
             "
           >
             <div class="col-md-4 col-lg-2">
@@ -64,7 +64,7 @@
           <template
             v-if="
               form.period === 'between_months' &&
-              resource != 'almacen/inventarios'
+              filtersAvailable.includes('date')
             "
           >
             <div class="col-md-4 col-lg-2">
@@ -101,7 +101,7 @@
           <template
             v-if="
               form.period === 'between_dates' &&
-              resource != 'almacen/inventarios'
+              filtersAvailable.includes('date')
             "
           >
             <div class="col-md-4 col-lg-2">
@@ -118,7 +118,7 @@
               ></v-text-field>
             </div>
           </template>
-          <template v-if="resource == 'almacen/inventarios'">
+          <template v-if="filtersAvailable.includes('almacen')">
             <div class="col-md-4 col-lg-3">
               <v-select
                 v-model="form.almacen_id"
@@ -131,7 +131,7 @@
               ></v-select>
             </div>
           </template>
-          <template v-if="resource == 'almacen/ingresos'">
+          <template v-if="filtersAvailable.includes('inventario')">
             <div class="col-md-4 col-lg-3">
               <v-select
                 v-model="form.inventory_id"
@@ -159,12 +159,11 @@
 
                 <template
                   v-if="
-                    records.length > 0 && resource !== 'almacen/inventarios'
+                    records.length > 0 && filtersAvailable.includes('btns_download')
                   "
                 >
                   <v-btn
                     color="error"
-                    v-if="resource != 'laboratorio/reports/produccion/servicio'"
                     @click.prevent="clickDownload('pdf')"
                     :loading="loading_submit"
                     ><v-icon left> mdi-file-pdf </v-icon>Exportar PDF</v-btn
@@ -240,6 +239,7 @@ export default {
   props: {
     resource: String,
     applyCustomer: { type: Boolean, required: false, default: false },
+    filtersAvailable: { type: Array, required: false, default: () => Array('date','almacen','inventario','btns_download') },
   },
   data() {
     return {

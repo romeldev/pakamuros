@@ -9,6 +9,7 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('familias/{grupo_bien}/{clase_bien}', 'CatalogoSIGAController@familias');
         Route::get('items/records', 'CatalogoSIGAController@records');
         Route::get('items/buscar/{grupo}/{clase}/{familia}', 'CatalogoSIGAController@items');
+        Route::get('item/buscar/{grupo}/{clase}/{familia}/{item}', 'CatalogoSIGAController@buscarItem');
     });
 
     Route::group(['prefix' => 'almacen','middleware'=>'auth'], function () {
@@ -21,11 +22,12 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('records', 'InventarioController@records');
         Route::post('store', 'InventarioController@store');
     });
-    Route::group(['prefix' => 'ingresos','middleware'=>'auth'], function () {
-        Route::get('filter', 'IngresosController@filter');
-        Route::get('form-bien', 'IngresosController@formBienMeans');
-        Route::get('records', 'IngresosController@records');
-        Route::post('detalle/store', 'IngresosController@store');
+    Route::group(['prefix' => 'inventario/cabecera','middleware'=>'auth'], function () {
+        Route::get('filter', 'InventarioCabeceraController@filter');
+        Route::get('form-bien', 'InventarioCabeceraController@formBienMeans');
+        Route::get('records', 'InventarioCabeceraController@records');
+        Route::get('detalle', 'InventarioCabeceraController@detalle');
+        Route::post('detalle/store', 'InventarioCabeceraController@store');
     });
 });
 

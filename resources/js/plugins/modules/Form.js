@@ -1,8 +1,9 @@
 import Vue from 'vue'
 import BaseForm from 'vform'
+import axios from 'axios'
 
 class Form extends BaseForm {
-    constructor(data = {}){
+    constructor(data = {}) {
         super(data)
     }
 
@@ -25,7 +26,7 @@ class Form extends BaseForm {
         this.progress = null
     }
 
-    async req(url, action, config){
+    async req(url, action, config) {
         return this.submit('post', url, config, action);
     }
 
@@ -34,8 +35,8 @@ class Form extends BaseForm {
         const newConfig = config
 
         const data = method === 'get'
-        ? { params: this.data }
-        : this.data();
+            ? { params: this.data }
+            : this.data();
 
         let newUrl = url;
         if (data.id != null && (action === 'edit' || action === 'delete')) {
@@ -47,24 +48,20 @@ class Form extends BaseForm {
             this.startProcessing();
 
             window.axios.request({
-                url: process.env.MIX_BASE_API + this.route(newUrl), method, data, ...newConfig,
+                url: this.route(newUrl), method, data, ...newConfig,
             })
-            .then(response => {
-                this.finishProcessing();
-                resolve(response);
-            })
-            .catch(error => {
-                this.busy = false;
-                this.failProcessing()
-                if (error.response && error.response.status === 422) {
-                    this.errors.set(this.extractErrors(error.response));
-                }
-                if (error.response && error.response.status === 500) {
-                    alert(error.response.data.message)
-                }
-
-                reject(error);
-            });
+                .then(response => {
+                    this.finishProcessing();
+                    resolve(response);
+                })
+                .catch(error => {
+                    this.busy = false;
+                    this.failProcessing()
+                    if (error.response && error.response.status === 422) {
+                        this.errors.set(this.extractErrors(error.response));
+                    }
+                    reject(error);
+                });
         });
     }
 }

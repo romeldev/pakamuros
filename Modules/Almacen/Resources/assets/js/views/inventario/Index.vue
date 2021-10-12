@@ -18,7 +18,12 @@
     </div>
     <div class="card mb-0">
       <div class="card-body">
-        <simple-data-table :applyCustomer="true" :resource="resource">
+        <simple-data-table
+          :applyCustomer="true"
+          :resource="resource"
+          :filtersAvailable="Array('almacen')"
+          ref="childInventarioSimpleDataTable"
+        >
           <tr slot="heading">
             <th class="py-1" width="10%">N° Inventario</th>
             <th class="py-1" width="40%">Almacen</th>
@@ -95,6 +100,7 @@ export default {
       handler: function (val, oldVal) {
         if (val === "SUCCESS") {
           //this.loadItems();
+          this.$refs.childInventarioSimpleDataTable.getRecords();
           this.actionForm.inv = "CREATE";
         }
       },

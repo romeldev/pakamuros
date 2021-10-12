@@ -14,7 +14,7 @@ class AtencionController extends Controller
         $paramBusqueda = $request->parametro;
         $atenciones = Atencion::select(
             "IdAtencion",
-            "IdCuentaAtencion",
+            "Atenciones.IdCuentaAtencion",
             "Edad",
             DB::raw("CONVERT(VARCHAR(10), FechaIngreso, 103) as FechaIngreso"),
             "HoraIngreso",
@@ -23,7 +23,9 @@ class AtencionController extends Controller
             "IdTipoServicio",
             "IdServicioIngreso",
             "IdMedicoIngreso",
-            "IdFuenteFinanciamiento"
+            "IdFuenteFinanciamiento",
+            'estCuen.Descripcion as estado_cuenta',
+            'fca.IdEstado as id_estado_cuenta'
         )->with([
             'servicio' => function ($query) {
                 $query->select('servicios.IdServicio', 'servicios.Nombre', 'servicios.IdEspecialidad', 'servicios.IdTipoServicio');
@@ -40,8 +42,12 @@ class AtencionController extends Controller
             'sisFuaAtencion' => function ($query) {
                 $query->select('idCuentaAtencion', 'FuaDisa','FuaLote','FuaNumero');
             },
-        ])->where("IdPaciente", $paramBusqueda)
-            ->orderBy('IdAtencion', 'desc')
+        ])
+        ->join('FacturacionCuentasAtencion AS fca','fca.IdCuentaAtencion','Atenciones.IdAtencion')
+        ->join('EstadosCuenta AS estCuen','fca.IdEstado','estCuen.IdEstado')
+        ->where("Atenciones.IdPaciente", $paramBusqueda)
+        //->whereRaw("datediff(day,Atenciones.FechaIngreso,getdate())<=30")
+            ->orderBy('Atenciones.IdAtencion', 'desc')
             ->take(4)
             ->get();
 

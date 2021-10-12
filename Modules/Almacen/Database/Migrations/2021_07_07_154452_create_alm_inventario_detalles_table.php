@@ -33,10 +33,11 @@ class CreateAlmInventarioDetallesTable extends Migration
             $table->dateTime('fecha_vencimiento',0)->nullable();
             $table->integer('cantidad');
             $table->float('precio');
-            $table->string('codigo_registro')->nullable();
+            $table->string('codigo_registro')->nullable()->default('SIN REG');
             $table->integer('cantidad_saldo')->default(0);
             $table->integer('cantidad_faltante')->default(0);
             $table->integer('cantidad_sobrante')->default(0);
+            $table->timestamps();
 
             DB::connection('sqlsrv_sigh')->table('ListBarItems')->insert(
                 [

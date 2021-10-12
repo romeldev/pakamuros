@@ -53,4 +53,8 @@ class Inventario extends Model
     {
         return $this->belongsTo(EstadoInventario::class,'estado_inventario_id','id');
     }
+    public function cabecera()
+    {
+        return $this->belongsTo(InventarioCabecera::class);
+    }
 }

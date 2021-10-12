@@ -18,7 +18,12 @@
     </div>
     <div class="card mb-0">
       <div class="card-body">
-        <simple-data-table :applyCustomer="true" :resource="resource">
+        <simple-data-table
+          :applyCustomer="true"
+          :resource="resource"
+          :filtersAvailable="Array('inventario')"
+          ref="childIngresosSimpleDataTable"
+        >
           <tr slot="heading">
             <th width="65%" class="py-1">Nombre Producto</th>
             <th class="py-1" width="10%">Cantidad</th>
@@ -33,7 +38,43 @@
             <td>{{ row.cantidad }}</td>
             <td>S/. {{ row.precio }}</td>
             <td>S/. {{ row.total }}</td>
-            <td></td>
+            <td>
+              <v-menu bottom offset-y>
+                <template v-slot:activator="{ on, attrs }">
+                  <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
+                    Acciones
+                    <v-icon right dark>
+                      mdi-arrow-down-drop-circle-outline
+                    </v-icon></v-btn
+                  >
+                </template>
+                <v-list>
+                  <v-list-item
+                    v-if="can(clave, 'Modificar')"
+                    @click="openBienForm('UPDATE',row)"
+                  >
+                    <v-list-item-title class="blue--text">
+                      <v-icon color="blue" left dark>
+                        mdi-pencil-outline
+                      </v-icon>
+                      Editar</v-list-item-title
+                    >
+                  </v-list-item>
+                  <v-list-item
+                    @click="eliminar(item)"
+                    color="red"
+                    v-if="can(clave, 'Eliminar')"
+                  >
+                    <v-list-item-title class="red--text">
+                      <v-icon color="red" left dark
+                        >mdi-trash-can-outline</v-icon
+                      >
+                      Eliminar</v-list-item-title
+                    >
+                  </v-list-item>
+                </v-list>
+              </v-menu>
+            </td>
           </tr>
         </simple-data-table>
       </div>
@@ -48,7 +89,7 @@
 
 <script>
 import SimpleDataTable from "../../components/SimpleDataTable.vue";
-import FormBien from './FormBien.vue';
+import FormBien from "./FormBien.vue";
 export default {
   props: {
     clave: { type: String, required: false, default: "INVGENALM" },
@@ -60,7 +101,7 @@ export default {
   data: () => ({
     pageSizes: [3, 6, 9],
     loading: false,
-    resource: "almacen/ingresos",
+    resource: "almacen/inventario/cabecera",
     entriesItems: [],
     headers: [],
     searchTipesItems: [],
@@ -85,6 +126,7 @@ export default {
       handler: function (val, oldVal) {
         if (val === "SUCCESS") {
           //this.loadItems();
+          this.$refs.childIngresosSimpleDataTable.getRecords();
           this.actionForm.bien = "CREATE";
         }
       },

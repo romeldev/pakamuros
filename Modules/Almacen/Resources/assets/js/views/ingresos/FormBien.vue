@@ -9,6 +9,16 @@
           <div class="col-md-6 col-lg-6">
             <div class="row">
               <div class="col-12">
+                <v-select
+                  v-model="bien.inventario_id"
+                  :items="entriesInventories"
+                  label="Inventario"
+                  hide-details
+                  dense
+                  outlined
+                ></v-select>
+              </div>
+              <div class="col-12">
                 <v-btn-toggle v-model="toggle_exclusive" multiple>
                   <v-text-field
                     outlined
@@ -16,6 +26,7 @@
                     hide-details
                     label="GRUPO"
                     v-model="bien.GRUPO_BIEN"
+                    :disabled="bien.inventario_id == null"
                   >
                   </v-text-field>
                   <v-text-field
@@ -24,6 +35,7 @@
                     hide-details
                     label="CLASE"
                     v-model="bien.CLASE_BIEN"
+                    :disabled="bien.inventario_id == null"
                   >
                   </v-text-field>
                   <v-text-field
@@ -32,6 +44,7 @@
                     hide-details
                     label="FAMILIA"
                     v-model="bien.FAMILIA_BIEN"
+                    :disabled="bien.inventario_id == null"
                   >
                   </v-text-field>
                   <v-text-field
@@ -40,6 +53,7 @@
                     hide-details
                     label="BIEN"
                     v-model="bien.ITEM_BIEN"
+                    :disabled="bien.inventario_id == null"
                     v-on:keyup.enter="buscarItem()"
                     append-outer-icon="mdi-magnify"
                     @click:append-outer="openItemSearch()"
@@ -48,27 +62,88 @@
                 </v-btn-toggle>
               </div>
               <div class="col-12">
-                <v-select
-                  v-model="bien.inventory_id"
-                  :items="entriesInventories"
-                  label="Inventario"
-                  hide-details
-                  dense
-                  outlined
-                ></v-select>
-              </div>
-              <div class="col-12 text-center">
-                <v-btn color="purple" outlined @click="loadDetails()">
-                  <v-icon left>mdi-magnify-scan</v-icon> CARGAR DETALLE</v-btn
-                >
+                <template>
+                  <fieldset>
+                    <legend
+                      style="
+                        display: flex !important;
+                        justify-content: space-around !important;
+                      "
+                    >
+                      AGREGAR
+                    </legend>
+                    <div class="row">
+                      <div class="py-0 col-md-6 col-lg-4">
+                        <v-text-field
+                          dense
+                          outlined
+                          v-model="bien.codigo_registro"
+                          label="Cod. Regis."
+                        ></v-text-field>
+                      </div>
+                      <div class="py-0 col-md-6 col-lg-4">
+                        <v-text-field
+                          dense
+                          outlined
+                          v-model="bien.lote"
+                          label="Lote"
+                        ></v-text-field>
+                      </div>
+                      <div class="py-0 col-md-6 col-lg-4">
+                        <v-text-field
+                          dense
+                          outlined
+                          v-model="bien.cantidad"
+                          label="Cantidad"
+                        ></v-text-field>
+                      </div>
+                      <div class="py-0 col-md-6 col-lg-6">
+                        <v-text-field
+                          dense
+                          outlined
+                          type="date"
+                          v-model="bien.fecha_vencimiento"
+                          label="Fecha Vencimiento"
+                        ></v-text-field>
+                      </div>
+                      <div class="py-0 col-md-6 col-lg-6">
+                        <v-text-field
+                          dense
+                          outlined
+                          v-model="bien.precio"
+                          label="Precio"
+                        ></v-text-field>
+                      </div>
+                      <div class="py-0 col-12 text-center">
+                        <v-btn color="error" :disabled="disableButtons.removeDetalle">
+                          <v-icon left>mdi-close-octagon-outline</v-icon>
+                          QUITAR
+                        </v-btn>
+                        <v-btn color="warning" :disabled="disableButtons.editDetalle">
+                          <v-icon left>mdi-content-save-edit-outline</v-icon>
+                          MODIFICAR
+                        </v-btn>
+                        <v-btn
+                          color="success"
+                          @click="save()"
+                          :disabled="disableButtons.saveDetalle"
+                        >
+                          <v-icon left>mdi-plus-box-outline</v-icon>
+                          AGREGAR
+                        </v-btn>
+                      </div>
+                    </div>
+                  </fieldset>
+                </template>
               </div>
             </div>
           </div>
           <div class="col-md-6 col-lg-6">
+            <div>{{ `Detalles:${this.itemSelected.NOMBRE_ITEM}` }}</div>
             <v-data-table
               dense
               :headers="RespHeaders"
-              :items="bien.responsables"
+              :items="bien.detalles"
               :loading="loading"
               loading-text="Cargando..."
               :footer-props="{
@@ -77,9 +152,9 @@
               :items-per-page="5"
             >
               <template v-slot:item.actions="{ item }">
-                <v-btn icon @click="removeResponsable(item)"
-                  ><v-icon color="error"
-                    >mdi-minus-circle-outline</v-icon
+                <v-btn icon @click="editDetalle(item)"
+                  ><v-icon color="warning"
+                    >mdi-pencil-circle-outline</v-icon
                   ></v-btn
                 >
               </template></v-data-table
@@ -89,8 +164,7 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="error" @click="closeForm()">CANCELAR</v-btn>
-        <v-btn color="primary" @click="save()">GUARDAR</v-btn>
+        <v-btn color="error" @click="closeForm()">CERRAR</v-btn>
       </v-card-actions>
     </v-card>
     <modal-item-search
@@ -113,29 +187,28 @@ export default {
     //FormCentroCosto: () => import("./FormCentroCosto"),
   },
   data: () => ({
-    url_root: "almacen/ingresos",
-    FormCentroCostoloading: false,
+    url_root: "almacen/inventario/cabecera",
     loading: false,
     toggle_exclusive: undefined,
     entriesInventories: new Array(),
     bien: new Form({
-      nombre: null,
+      inventario_id: null,
       TIPO_BIEN: "B",
       GRUPO_BIEN: null,
       CLASE_BIEN: null,
       FAMILIA_BIEN: null,
       ITEM_BIEN: null,
-      inventory_id: null,
-      responsables: [],
-      responsables_id: [],
+      lote: null,
+      fecha_vencimiento: null,
+      cantidad: null,
+      precio: null,
+      codigo_registro: null,
+      detalles: [],
     }),
     showForm: {
       itemSearch: false,
     },
     action: {},
-    rules: {
-      counter: (value) => 1 <= value <= 15 || "Min 1 - Max 15",
-    },
     selectedResp: null,
     itemSelected: {
       TIPO_BIEN: "B",
@@ -143,12 +216,13 @@ export default {
       CLASE_BIEN: null,
       FAMILIA_BIEN: null,
       ITEM_BIEN: null,
-      NOMBRE_ITEM: null,
+      NOMBRE_ITEM: "",
     },
-    entriesGrupos: [],
-    entriesClases: [],
-    entriesFamilias: [],
-    entriesItems: [],
+    disableButtons: new Form({
+      removeDetalle: true,
+      editDetalle: true,
+      saveDetalle: true,
+    }),
     errors: [],
   }),
   computed: {
@@ -159,11 +233,11 @@ export default {
     },
     RespHeaders() {
       let header = [
-        {
-          text: `Detalles:${this.itemSelected.NOMBRE_ITEM}`,
-          value: "nombre",
-          sortable: false,
-        },
+        { text: `Lote`, value: "lote", sortable: false },
+        { text: `F.Venc.`, value: "fecha_vencimiento", sortable: false },
+        { text: `Cant.`, value: "cantidad", sortable: false },
+        { text: `Precio`, value: "precio", sortable: false },
+        { text: `Total`, value: "total", sortable: false },
         { text: "", value: "actions", sortable: false, width: "15px" },
       ];
       return header;
@@ -172,7 +246,9 @@ export default {
       get() {
         if (this.dialog) {
           if (this.actions === "UPDATE") {
-            this.bien = this.item;
+            this.bien.fill(this.item);
+            this.bien.cantidad = null;
+            this.bien.precio = null;
           }
           this.initState();
         }
@@ -190,6 +266,14 @@ export default {
     itemSelected(val) {
       this.bien.inner_assign(val);
     },
+    "bien.ITEM_BIEN": {
+      handler: function (val, oldVal) {
+          this.disableButtons.saveDetalle = false;
+        if (val != null) {
+          this.loadDetails();
+        }
+      },
+    },
   },
   mounted() {
     this.initState();
@@ -206,38 +290,29 @@ export default {
         this.entriesInventories = data.inventories;
       });
     },
-    async getItems() {
+    async buscarItem() {
       await axios
         .get(
-          `/almacen/siga/items/buscar/${this.bien.GRUPO_BIEN}/${this.bien.CLASE_BIEN}/${this.bien.FAMILIA_BIEN}`
+          `/almacen/siga/items/buscar/${this.bien.GRUPO_BIEN}/${this.bien.CLASE_BIEN}/${this.bien.FAMILIA_BIEN}/${this.bien.ITEM_BIEN}`
         )
-        .then((response) => {
-          this.entriesItems = response.data.items;
+        .then(({ data }) => {
+          this.itemSelected = data.item;
         });
     },
     async loadDetails() {
       await axios
-        .get(
-          `/almacen/siga/items/buscar/${this.bien.GRUPO_BIEN}/${this.bien.CLASE_BIEN}/${this.bien.FAMILIA_BIEN}`
-        )
-        .then((response) => {
-          this.entriesItems = response.data.items;
+        .get(`/${this.url_root}/detalle?${QueryString.stringify(this.bien)}`)
+        .then(({ data }) => {
+          this.bien.detalles = data.detalles;
         });
     },
-    save(value) {
-      let id = this.$store.getters.GET_USER_ID;
-      this.bien.empleado_id = id;
-      let resp = [];
-      this.bien.responsables.forEach((element) => {
-        resp.push(element.IdEmpleado);
-      });
-      this.bien.responsables_id = resp;
+    save() {
       let url_action =
         this.actions === "UPDATE"
-          ? `/${this.url_root}/update`
-          : `/${this.url_root}/store`;
-      axios
-        .post(url_action, this.bien)
+          ? `/${this.url_root}/detalle/update`
+          : `/${this.url_root}/detalle/store`;
+      this.bien
+        .post(url_action)
         .then(({ data }) => {
           if (data.status == "200") {
             Toast.fire({
@@ -245,7 +320,9 @@ export default {
               title: data.message,
             });
             this.$emit("update:actions", "SUCCESS");
-            this.dialogState = false;
+            this.loadDetails();
+            this.bien.reset();
+            this.disableButtons.reset();
           } else {
             Toast.fire({
               icon: "error",
@@ -267,32 +344,46 @@ export default {
     },
     closeForm() {
       this.bien.reset();
+      this.disableButtons.reset();
       this.dialogState = false;
     },
-    addResponsable() {
-      if (this.selectedResp != null) {
-        let foundIndex = null;
-        foundIndex = this.bien.responsables.findIndex(
-          (x) => x.IdEmpleado === this.selectedResp.IdEmpleado
-        );
-        if (foundIndex === -1) {
-          this.bien.responsables.push(this.selectedResp);
-          this.selectedResp = null;
-        } else {
-          window.alert("Responsable ya registrado");
-        }
-      }
-    },
-    removeResponsable(item) {
-      let foundIndex = null;
-      foundIndex = this.bien.responsables.findIndex(
-        (x) => x.IdEmpleado === item.IdEmpleado
-      );
-      if (foundIndex != -1) {
-        this.bien.responsables.splice(foundIndex, 1);
-      }
+    editDetalle(item) {
+      this.bien.lote = item.lote;
+      this.bien.fecha_vencimiento = item.fecha_vencimiento;
+      this.bien.cantidad = item.cantidad;
+      this.bien.precio = item.precio;
+      this.bien.codigo_registro = item.codigo_registro;
+      this.disableButtons.reset();
+      this.disableButtons.editDetalle = false;
+      this.disableButtons.removeDetalle = false;
     },
   },
 };
 </script>
-
+<style scoped>
+fieldset {
+  display: block;
+  margin-inline-start: 2px !important;
+  margin-inline-end: 2px !important;
+  padding-block-start: 0.35em !important;
+  padding-inline-start: 0.75em !important;
+  padding-inline-end: 0.75em !important;
+  padding-block-end: 0.625em !important;
+  min-inline-size: min-content !important;
+  border-width: 1px !important;
+  border-style: groove !important;
+  border-color: threedface !important;
+  border-image: initial !important;
+  width: 100%;
+}
+legend {
+  font-size: 14px;
+  display: block !important;
+  padding-inline-start: 2px !important;
+  padding-inline-end: 2px !important;
+  border-width: initial !important;
+  border-style: none !important;
+  border-color: initial !important;
+  border-image: initial !important;
+}
+</style>

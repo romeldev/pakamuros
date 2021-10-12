@@ -64,6 +64,16 @@ class CatalogoSIGAController extends Controller
         });
         return compact('items');
     }
+    public function buscarItem(String $grupo, String $clase, String $familia, String $item_bien)
+    {
+        $item = CatalogoBienServicio::whereFirst([
+            ['GRUPO_BIEN', $grupo],
+            ['CLASE_BIEN', $clase],
+            ['FAMILIA_BIEN', $familia],
+            ['ITEM_BIEN', $item_bien],
+        ]);
+        return compact('item');
+    }
     public function records(Request $request)
     {
         $records = $this->getRecords($request->all());

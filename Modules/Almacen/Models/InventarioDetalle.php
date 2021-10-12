@@ -9,11 +9,12 @@ use App\Traits\HasCompositePrimaryKey;
 
 class InventarioDetalle extends Model
 {
-    use HasCompositePrimaryKey,Compoships;
+    use HasCompositePrimaryKey, Compoships;
     protected $dateFormat   = 'd-m-Y H:i:s';
-    public    $timestamps   = false;
+    public    $timestamps   = true;
     protected $table        = 'alm_inventario_detalles';
-    protected $primaryKey   = ['inventario_id','TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN','lote','fecha_vencimiento'];
+    protected $appends      = ['total'];
+    protected $primaryKey   = ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN', 'lote', 'fecha_vencimiento'];
 
 
     /**
@@ -42,11 +43,17 @@ class InventarioDetalle extends Model
         'inventario_id'     => 'integer'
     ];
 
-    public static function AddNewDetail(Array $data)
+    public function getTotalAttribute()
+    {
+        return $this->cantidad * $this->precio;
+    }
+
+    public static function AddNewDetail(array $data)
     {
         $InvDetalle = new InventarioDetalle;
         $InvDetalle->fill($data);
         $InvDetalle->save();
+        InventarioCabecera::InventarioDetailAdded($InvDetalle);
     }
 
     public function bien()
