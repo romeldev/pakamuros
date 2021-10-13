@@ -26,7 +26,9 @@
               {{ item.servicio.Nombre }}
             </template>
             <template v-slot:item.FechaIngreso="{ item }">
-              {{ `${item.FechaIngreso} ${item.HoraIngreso}` }}
+              <span style="font-size:0.7rem;">
+                <b>{{ `${item.FechaIngreso} ${item.HoraIngreso}` }}</b>
+              </span>
             </template>
             <template v-slot:item.medico="{ item }">
               <div v-if="item.medico">
@@ -36,12 +38,8 @@
               </div>
             </template>
             <template v-slot:item.tipo_servicio="{ item }">
-              <v-chip
-                label
-                x-small
-                :color="item.tipo_servicio_color"
-              >
-              <b>{{item.tipo_servicio}}</b>
+              <v-chip label x-small :color="item.tipo_servicio_color">
+                <b>{{ item.tipo_servicio }}</b>
               </v-chip>
             </template>
             <template v-slot:item.estado_cuenta="{ item }">
@@ -68,8 +66,10 @@
         </v-card-text>
         <v-card-actions>
           <v-alert prominent text type="warning" class="py-0 my-0">
-            Seleccionar la atencion es un requisito obligatorio en el formulario, Si la atención en cuestion no se encuentra abierta,
-            comunicarse con el area de admision para su apertura correspondiente, brindandole a esta el N° de cuenta a aperturar.
+            Seleccionar la atencion es un requisito obligatorio en el
+            formulario, Si la atención en cuestion no se encuentra abierta,
+            comunicarse con el area de admision para su apertura
+            correspondiente, brindandole a esta el N° de cuenta a aperturar.
           </v-alert>
         </v-card-actions>
         <v-card-actions>
@@ -103,17 +103,42 @@ export default {
         align: "start",
         sortable: false,
         value: "IdCuentaAtencion",
-        width: "5%"
+        width: "5%",
       },
-      { text: "Edad", sortable: false,value: "Edad",  width: "3%" },
-      { text: "*Fecha Ingreso",sortable: false, value: "FechaIngreso",  width: "10%" },
-      { text: "Fecha Egreso",sortable: false, value: "FechaEgreso" ,  width: "11%"},
-      { text: "Especialidad",sortable: false, value: "IdTipoServicio",  width: "15%" },
-      { text: "Servicio", sortable: false,value: "IdServicioIngreso",  width: "10%" },
-      { text: "Tip. Serv.",sortable: false, value: "tipo_servicio",  width: "10%" },
-      { text: "Medico",sortable: false, value: "medico" ,  width: "26%"},
-      { text: "Estado",sortable: false, value: "estado_cuenta",  width: "5%" },
-      { text: "", value: "actions", sortable: false ,  width: "5%"},
+      { text: "Edad", sortable: false, value: "Edad", width: "3%" },
+      {
+        text: "*Fecha Ingreso",
+        sortable: false,
+        value: "FechaIngreso",
+        width: "9%",
+      },
+      {
+        text: "Fecha Egreso",
+        sortable: false,
+        value: "FechaEgreso",
+        width: "7%",
+      },
+      {
+        text: "Especialidad",
+        sortable: false,
+        value: "IdTipoServicio",
+        width: "15%",
+      },
+      {
+        text: "Servicio",
+        sortable: false,
+        value: "IdServicioIngreso",
+        width: "15%",
+      },
+      {
+        text: "Tip. Serv.",
+        sortable: false,
+        value: "tipo_servicio",
+        width: "15%",
+      },
+      { text: "Medico", sortable: false, value: "medico", width: "26%" },
+      { text: "Estado", sortable: false, value: "estado_cuenta", width: "5%" },
+      { text: "", value: "actions", sortable: false, width: "5%" },
     ];
   },
   methods: {
