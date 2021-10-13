@@ -26,7 +26,7 @@
               {{ item.servicio.Nombre }}
             </template>
             <template v-slot:item.FechaIngreso="{ item }">
-              <span style="font-size:0.7rem;">
+              <span style="font-size: 0.7rem">
                 <b>{{ `${item.FechaIngreso} ${item.HoraIngreso}` }}</b>
               </span>
             </template>
@@ -67,9 +67,10 @@
         <v-card-actions>
           <v-alert prominent text type="warning" class="py-0 my-0">
             Seleccionar la atencion es un requisito obligatorio en el
-            formulario, Si la atención en cuestion no se encuentra abierta,
-            comunicarse con el area de admision para su apertura
-            correspondiente, brindandole a esta el N° de cuenta a aperturar.
+            formulario,Si la atención en cuestion no se encuentra aperturada,
+            comunicarse con el area de admision para la regularización
+            correspondiente, brindandole a esta el DNI o N° Historia y la procedencia del paciente
+             a regularizar.
           </v-alert>
         </v-card-actions>
         <v-card-actions>
@@ -131,7 +132,7 @@ export default {
         width: "15%",
       },
       {
-        text: "Tip. Serv.",
+        text: "Procedencia",
         sortable: false,
         value: "tipo_servicio",
         width: "15%",
@@ -197,5 +198,8 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
+td.text-start {
+  padding: 0 16px !important;
+}
 </style>
