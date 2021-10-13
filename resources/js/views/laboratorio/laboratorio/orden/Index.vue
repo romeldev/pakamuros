@@ -126,16 +126,10 @@
           </ul>
         </template>
         <template v-slot:item.DescripcionServicio="{ item }">
-          <v-icon
-            v-if="isEmergencia(item)"
-            color="error"
-            left
-            dark
-            title="Emergencia"
-          >
-            mdi-alert-decagram-outline
-          </v-icon>
-          {{ item.DescripcionServicio }}
+          {{ item.DescripcionServicio }} <br>
+          <v-chip label x-small :color="item.tipo_servicio.Color">
+            <b>{{ item.tipo_servicio.Descripcion }}</b>
+          </v-chip>
         </template>
         <template v-slot:item.areas="{ item }">
           <div
@@ -214,7 +208,9 @@
               <v-list-item
                 @click="eliminar(item)"
                 color="red"
-                v-if="verificarPermiso(item) && can('OrdenesPatologia', 'Eliminar')"
+                v-if="
+                  verificarPermiso(item) && can('OrdenesPatologia', 'Eliminar')
+                "
               >
                 <v-list-item-title class="red--text">
                   <v-icon color="red" left dark>mdi-trash-can-outline</v-icon>
