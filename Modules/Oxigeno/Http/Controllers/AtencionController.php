@@ -51,12 +51,14 @@ class AtencionController extends Controller
                 'ser.Nombre AS Servicio',
                 'ser.IdServicio AS IdServicio',
                 'ate.IdAtencion',
-                'est.Descripcion AS Estado',
+                'estCuen.Descripcion AS Estado',
                 DB::raw('CAST(ate.FechaIngreso as date) AS Fecha')
             )
             ->join("Pacientes AS pac", "ate.IdPaciente", "pac.IdPaciente")
             ->join("Servicios AS ser", "ate.IdServicioIngreso", "ser.IdServicio")
             ->join("EstadosAtencion AS est", "ate.idEstadoAtencion", "est.IdEstadoAtencion")
+            ->join('FacturacionCuentasAtencion AS fca','ate.IdAtencion','fca.IdCuentaAtencion')
+            ->join('EstadosCuenta AS estCuen','fca.IdEstado','estCuen.IdEstado')
             ->orderByDesc("ate.FechaIngreso")
             ->whereRaw($condicional)->paginate($pageSize);
 

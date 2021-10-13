@@ -10,7 +10,7 @@
             <div class="row">
               <div class="col-12">
                 <v-select
-                  v-model="bien.inventario_id"
+                  v-model="detalle.inventario_id"
                   :items="entriesInventories"
                   label="Inventario"
                   hide-details
@@ -25,8 +25,8 @@
                     dense
                     hide-details
                     label="GRUPO"
-                    v-model="bien.GRUPO_BIEN"
-                    :disabled="bien.inventario_id == null"
+                    v-model="detalle.GRUPO_BIEN"
+                    :disabled="detalle.inventario_id == null"
                   >
                   </v-text-field>
                   <v-text-field
@@ -34,8 +34,8 @@
                     dense
                     hide-details
                     label="CLASE"
-                    v-model="bien.CLASE_BIEN"
-                    :disabled="bien.inventario_id == null"
+                    v-model="detalle.CLASE_BIEN"
+                    :disabled="detalle.inventario_id == null"
                   >
                   </v-text-field>
                   <v-text-field
@@ -43,8 +43,8 @@
                     dense
                     hide-details
                     label="FAMILIA"
-                    v-model="bien.FAMILIA_BIEN"
-                    :disabled="bien.inventario_id == null"
+                    v-model="detalle.FAMILIA_BIEN"
+                    :disabled="detalle.inventario_id == null"
                   >
                   </v-text-field>
                   <v-text-field
@@ -52,8 +52,8 @@
                     dense
                     hide-details
                     label="BIEN"
-                    v-model="bien.ITEM_BIEN"
-                    :disabled="bien.inventario_id == null"
+                    v-model="detalle.ITEM_BIEN"
+                    :disabled="detalle.inventario_id == null"
                     v-on:keyup.enter="buscarItem()"
                     append-outer-icon="mdi-magnify"
                     @click:append-outer="openItemSearch()"
@@ -77,7 +77,7 @@
                         <v-text-field
                           dense
                           outlined
-                          v-model="bien.codigo_registro"
+                          v-model="detalle.codigo_registro"
                           label="Cod. Regis."
                         ></v-text-field>
                       </div>
@@ -85,7 +85,7 @@
                         <v-text-field
                           dense
                           outlined
-                          v-model="bien.lote"
+                          v-model="detalle.lote"
                           label="Lote"
                         ></v-text-field>
                       </div>
@@ -93,7 +93,7 @@
                         <v-text-field
                           dense
                           outlined
-                          v-model="bien.cantidad"
+                          v-model="detalle.cantidad"
                           label="Cantidad"
                         ></v-text-field>
                       </div>
@@ -102,7 +102,7 @@
                           dense
                           outlined
                           type="date"
-                          v-model="bien.fecha_vencimiento"
+                          v-model="detalle.fecha_vencimiento"
                           label="Fecha Vencimiento"
                         ></v-text-field>
                       </div>
@@ -110,16 +110,22 @@
                         <v-text-field
                           dense
                           outlined
-                          v-model="bien.precio"
+                          v-model="detalle.precio"
                           label="Precio"
                         ></v-text-field>
                       </div>
                       <div class="py-0 col-12 text-center">
-                        <v-btn color="error" :disabled="disableButtons.removeDetalle">
+                        <v-btn
+                          color="error"
+                          :disabled="disableButtons.removeDetalle"
+                        >
                           <v-icon left>mdi-close-octagon-outline</v-icon>
                           QUITAR
                         </v-btn>
-                        <v-btn color="warning" :disabled="disableButtons.editDetalle">
+                        <v-btn
+                          color="warning"
+                          :disabled="disableButtons.editDetalle"
+                        >
                           <v-icon left>mdi-content-save-edit-outline</v-icon>
                           MODIFICAR
                         </v-btn>
@@ -143,7 +149,7 @@
             <v-data-table
               dense
               :headers="RespHeaders"
-              :items="bien.detalles"
+              :items="detalle.detalles"
               :loading="loading"
               loading-text="Cargando..."
               :footer-props="{
@@ -191,7 +197,7 @@ export default {
     loading: false,
     toggle_exclusive: undefined,
     entriesInventories: new Array(),
-    bien: new Form({
+    detalle: new Form({
       inventario_id: null,
       TIPO_BIEN: "B",
       GRUPO_BIEN: null,
@@ -246,9 +252,9 @@ export default {
       get() {
         if (this.dialog) {
           if (this.actions === "UPDATE") {
-            this.bien.fill(this.item);
-            this.bien.cantidad = null;
-            this.bien.precio = null;
+            this.detalle.inner_assign(this.item);
+            this.detalle.cantidad = null;
+            this.detalle.precio = null;
           }
           this.initState();
         }
@@ -264,11 +270,11 @@ export default {
   },
   watch: {
     itemSelected(val) {
-      this.bien.inner_assign(val);
+      this.detalle.inner_assign(val);
     },
     "bien.ITEM_BIEN": {
       handler: function (val, oldVal) {
-          this.disableButtons.saveDetalle = false;
+        this.disableButtons.saveDetalle = false;
         if (val != null) {
           this.loadDetails();
         }
@@ -293,7 +299,7 @@ export default {
     async buscarItem() {
       await axios
         .get(
-          `/almacen/siga/items/buscar/${this.bien.GRUPO_BIEN}/${this.bien.CLASE_BIEN}/${this.bien.FAMILIA_BIEN}/${this.bien.ITEM_BIEN}`
+          `/almacen/siga/items/buscar/${this.detalle.GRUPO_BIEN}/${this.detalle.CLASE_BIEN}/${this.detalle.FAMILIA_BIEN}/${this.detalle.ITEM_BIEN}`
         )
         .then(({ data }) => {
           this.itemSelected = data.item;
@@ -301,17 +307,14 @@ export default {
     },
     async loadDetails() {
       await axios
-        .get(`/${this.url_root}/detalle?${QueryString.stringify(this.bien)}`)
+        .get(`/${this.url_root}/detalle?${QueryString.stringify(this.detalle)}`)
         .then(({ data }) => {
-          this.bien.detalles = data.detalles;
+          this.detalle.detalles = data.detalles;
         });
     },
     save() {
-      let url_action =
-        this.actions === "UPDATE"
-          ? `/${this.url_root}/detalle/update`
-          : `/${this.url_root}/detalle/store`;
-      this.bien
+      let url_action = `/${this.url_root}/detalle/store`;
+      this.detalle
         .post(url_action)
         .then(({ data }) => {
           if (data.status == "200") {
@@ -321,7 +324,7 @@ export default {
             });
             this.$emit("update:actions", "SUCCESS");
             this.loadDetails();
-            this.bien.reset();
+            this.detalle.reset();
             this.disableButtons.reset();
           } else {
             Toast.fire({
@@ -343,16 +346,16 @@ export default {
         });
     },
     closeForm() {
-      this.bien.reset();
+      this.detalle.reset();
       this.disableButtons.reset();
       this.dialogState = false;
     },
     editDetalle(item) {
-      this.bien.lote = item.lote;
-      this.bien.fecha_vencimiento = item.fecha_vencimiento;
-      this.bien.cantidad = item.cantidad;
-      this.bien.precio = item.precio;
-      this.bien.codigo_registro = item.codigo_registro;
+      this.detalle.lote = item.lote;
+      this.detalle.fecha_vencimiento = item.fecha_vencimiento;
+      this.detalle.cantidad = item.cantidad;
+      this.detalle.precio = item.precio;
+      this.detalle.codigo_registro = item.codigo_registro;
       this.disableButtons.reset();
       this.disableButtons.editDetalle = false;
       this.disableButtons.removeDetalle = false;

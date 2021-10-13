@@ -20,12 +20,14 @@ class AtencionController extends Controller
             "HoraIngreso",
             DB::raw("CONVERT(VARCHAR(10), FechaEgreso, 103) as FechaEgreso"),
             "HoraEgreso",
-            "IdTipoServicio",
+            "Atenciones.IdTipoServicio",
             "IdServicioIngreso",
             "IdMedicoIngreso",
             "IdFuenteFinanciamiento",
             'estCuen.Descripcion as estado_cuenta',
-            'fca.IdEstado as id_estado_cuenta'
+            'fca.IdEstado as id_estado_cuenta',
+            'tip_serv.Descripcion as tipo_servicio',
+            'tip_serv.Color as tipo_servicio_color',
         )->with([
             'servicio' => function ($query) {
                 $query->select('servicios.IdServicio', 'servicios.Nombre', 'servicios.IdEspecialidad', 'servicios.IdTipoServicio');
@@ -45,6 +47,7 @@ class AtencionController extends Controller
         ])
         ->join('FacturacionCuentasAtencion AS fca','fca.IdCuentaAtencion','Atenciones.IdAtencion')
         ->join('EstadosCuenta AS estCuen','fca.IdEstado','estCuen.IdEstado')
+        ->leftJoin('TiposServicio AS tip_serv', 'Atenciones.IdTipoServicio','tip_serv.IdTipoServicio')
         ->where("Atenciones.IdPaciente", $paramBusqueda)
         //->whereRaw("datediff(day,Atenciones.FechaIngreso,getdate())<=30")
             ->orderBy('Atenciones.IdAtencion', 'desc')

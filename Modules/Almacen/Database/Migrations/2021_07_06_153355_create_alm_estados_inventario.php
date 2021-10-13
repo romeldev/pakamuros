@@ -19,7 +19,7 @@ class CreateAlmEstadosInventario extends Migration
         });
         DB::table('alm_estados_inventario')->insert(
             [
-                ['nombre' => 'Registrado'],
+                ['nombre' => 'Abierto'],
                 ['nombre' => 'Cerrado'],
                 ['nombre' => 'Anulado'],
             ]

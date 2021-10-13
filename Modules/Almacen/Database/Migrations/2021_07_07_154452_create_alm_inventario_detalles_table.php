@@ -23,6 +23,7 @@ class CreateAlmInventarioDetallesTable extends Migration
     public function up()
     {
         Schema::create('alm_inventario_detalles', function (Blueprint $table) {
+            $table->id();
             $table->unsignedBigInteger('inventario_id');
             $table->string('TIPO_BIEN');
             $table->string('GRUPO_BIEN');

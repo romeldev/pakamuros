@@ -1,6 +1,6 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="showModal" persistent max-width="70vw">
+    <v-dialog v-model="showModal" persistent width="75rem">
       <v-card>
         <v-card-title>
           <h6>Buscar paciente</h6>
@@ -56,7 +56,7 @@
               <v-chip
                 label
                 x-small
-                :color="item.Estado === 'Registrado' ? '' : 'error'"
+                :color="item.Estado === 'Abierto' ? 'success' : 'error'"
                 v-text="item.Estado"
               >
               </v-chip>
@@ -65,7 +65,7 @@
               <v-btn
                 color="primary"
                 fab
-                :disabled="item.Estado != 'Registrado'"
+                :disabled="item.Estado != 'Abierto'"
                 x-small
                 @click="addItem(item)"
               >

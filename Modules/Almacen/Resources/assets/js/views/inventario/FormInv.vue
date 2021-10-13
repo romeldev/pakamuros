@@ -96,7 +96,7 @@ export default {
       centro_costo: null,
       inventory_id: null,
       estado_inventario_id: 1,
-      fecha_creacion: Moment(new Date()).format("YYYY-MM-DD"),
+      fecha_creacion: Moment(new Date()).format("DD-MM-YYYY HH:MM"),
       responsables: [],
       responsables_id: [],
     }),
@@ -115,8 +115,8 @@ export default {
   computed: {
     formTitle() {
       return this.actions === "CREATE"
-        ? "FORMULARIO NUEVO INGRESO"
-        : "Formulario Actualizar almacen";
+        ? "FORMULARIO NUEVO INVENTARIO"
+        : "FORMULARIO ACTUALIZAR INVENTARIO";
     },
     dialogState: {
       get() {

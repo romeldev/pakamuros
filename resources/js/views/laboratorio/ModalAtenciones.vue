@@ -1,6 +1,6 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="showModal" persistent width="75rem">
+    <v-dialog v-model="showModal" persistent width="90rem">
       <v-card>
         <v-card-title>
           Atenciones <v-spacer /><span
@@ -34,6 +34,15 @@
                   `${item.medico.empleado.ApellidoPaterno} ${item.medico.empleado.ApellidoMaterno} ${item.medico.empleado.Nombres}`
                 }}
               </div>
+            </template>
+            <template v-slot:item.tipo_servicio="{ item }">
+              <v-chip
+                label
+                x-small
+                :color="item.tipo_servicio_color"
+              >
+              <b>{{item.tipo_servicio}}</b>
+              </v-chip>
             </template>
             <template v-slot:item.estado_cuenta="{ item }">
               <v-chip
@@ -100,6 +109,7 @@ export default {
       { text: "Fecha Egreso", value: "FechaEgreso" },
       { text: "Especialidad", value: "IdTipoServicio" },
       { text: "Servicio", value: "IdServicioIngreso" },
+      { text: "Tip. Serv.", value: "tipo_servicio" },
       { text: "Medico", value: "medico" },
       { text: "Estado", value: "estado_cuenta" },
       { text: "", value: "actions", sortable: false },
