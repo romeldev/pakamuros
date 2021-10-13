@@ -57,7 +57,7 @@ class InventarioController extends Controller
     }
     private function getRecords($request)
     {
-        $records = Inventario::query();
+        $records = Inventario::query()->with('almacen');
         if ($request->almacen_id) {
             $records->where('almacen_id',$request->almacen_id);
         }

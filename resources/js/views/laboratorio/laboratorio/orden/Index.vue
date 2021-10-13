@@ -127,7 +127,7 @@
         </template>
         <template v-slot:item.DescripcionServicio="{ item }">
           {{ item.DescripcionServicio }} <br>
-          <v-chip label x-small :color="item.tipo_servicio.Color">
+          <v-chip v-if="item.tipo_servicio != null" label x-small :color="item.tipo_servicio.Color">
             <b>{{ item.tipo_servicio.Descripcion }}</b>
           </v-chip>
         </template>

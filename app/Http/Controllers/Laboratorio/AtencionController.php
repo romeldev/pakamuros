@@ -45,8 +45,8 @@ class AtencionController extends Controller
                 $query->select('idCuentaAtencion', 'FuaDisa','FuaLote','FuaNumero');
             },
         ])
-        ->join('FacturacionCuentasAtencion AS fca','fca.IdCuentaAtencion','Atenciones.IdAtencion')
-        ->join('EstadosCuenta AS estCuen','fca.IdEstado','estCuen.IdEstado')
+        ->leftJoin('FacturacionCuentasAtencion AS fca','Atenciones.IdCuentaAtencion','fca.IdCuentaAtencion')
+        ->leftJoin('EstadosCuenta AS estCuen','fca.IdEstado','estCuen.IdEstado')
         ->leftJoin('TiposServicio AS tip_serv', 'Atenciones.IdTipoServicio','tip_serv.IdTipoServicio')
         ->where("Atenciones.IdPaciente", $paramBusqueda)
         //->whereRaw("datediff(day,Atenciones.FechaIngreso,getdate())<=30")

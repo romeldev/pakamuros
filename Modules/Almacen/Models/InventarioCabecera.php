@@ -6,6 +6,8 @@ use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Almacen\Models\SIGA\CatalogoBienServicio;
 use App\Traits\HasCompositePrimaryKey;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class InventarioCabecera extends Model
 {
@@ -14,6 +16,7 @@ class InventarioCabecera extends Model
     public    $timestamps   = true;
     protected $table        = 'alm_inventario_cabecera';
     protected $primaryKey   = ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'];
+    protected $appends      = ['show_btns'];
 
     /**
      * Atributos que son asignables en masa.
@@ -38,6 +41,18 @@ class InventarioCabecera extends Model
     protected $casts = [
         'inventario_id'           => 'integer'
     ];
+
+    public function getShowBtnsAttribute()
+    {
+        $btns = (object)['edit' => false];
+        if (Auth::check()) {
+            $inventario_ids = DB::table('alm_almacen_responsable AS alm_res')
+                ->join('alm_inventario AS inv', 'alm_res.almacen_id', 'inv.almacen_id')
+                ->where('alm_res.empleado_id', '=', Auth::user()->IdEmpleado)->pluck('inv.id');
+            $btns->edit = in_array($this->inventario_id, $inventario_ids->toArray());
+        }
+        return $btns;
+    }
 
     /**
      * Load a HTML string
@@ -89,5 +104,9 @@ class InventarioCabecera extends Model
             ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
             ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
         );
+    }
+    public function inventario()
+    {
+        return $this->belongsTo(Inventario::class);
     }
 }

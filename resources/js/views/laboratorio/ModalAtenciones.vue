@@ -69,8 +69,8 @@
             Seleccionar la atencion es un requisito obligatorio en el
             formulario,Si la atención en cuestion no se encuentra aperturada,
             comunicarse con el area de admision para la regularización
-            correspondiente, brindandole a esta el DNI o N° Historia y la procedencia del paciente
-             a regularizar.
+            correspondiente, brindandole a esta el DNI o N° Historia y la
+            procedencia del paciente a regularizar.
           </v-alert>
         </v-card-actions>
         <v-card-actions>
@@ -156,10 +156,12 @@ export default {
           if (data.message == "OK") {
             let lenght = data.atenciones.length;
             this.$emit("update:contador", lenght > 0 ? lenght : null);
-            if (lenght === 1) {
-              this.$emit("update:return", data.atenciones[0]);
-              this.close();
-            }
+            /*if (lenght === 1) {
+              if (data.atenciones[0].id_estado_cuenta == 1) {
+                this.$emit("update:return", data.atenciones[0]);
+                this.close();
+              }
+            }*/
             this.items = data.atenciones;
           } else {
             this.swalMessage(data.message);

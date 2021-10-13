@@ -48,7 +48,7 @@ class InventarioCabeceraController extends Controller
     }
     private function getRecords($request)
     {
-        $records = InventarioCabecera::with('bien');
+        $records = InventarioCabecera::with(['bien','inventario']);
         return $records;
     }
 

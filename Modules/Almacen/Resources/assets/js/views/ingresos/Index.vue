@@ -25,7 +25,10 @@
           ref="childIngresosSimpleDataTable"
         >
           <tr slot="heading">
-            <th width="65%" class="py-1">Nombre Producto</th>
+            <th class="py-1" width="5%">N° Inv.</th>
+            <th class="py-1" width="10%">Almancen</th>
+            <th class="py-1" width="10%">Centro Costo</th>
+            <th class="py-1" width="40%">Nombre Producto</th>
             <th class="py-1" width="10%">Cantidad</th>
             <th class="py-1" width="10%">Precio</th>
             <th class="py-1" width="10%">Total</th>
@@ -34,6 +37,9 @@
 
           <tr></tr>
           <tr slot-scope="{ index, row }" :key="index">
+            <td>{{ row.inventario.id }}</td>
+            <td>{{ row.inventario.almacen.nombre }}</td>
+            <td>{{ row.inventario.almacen.centro_costo.nombre }}</td>
             <td>{{ row.bien.NOMBRE_ITEM }}</td>
             <td>{{ row.cantidad }}</td>
             <td>S/. {{ row.precio }}</td>
@@ -50,7 +56,7 @@
                 </template>
                 <v-list>
                   <v-list-item
-                    v-if="can(clave, 'Modificar')"
+                    v-if="can(clave, 'Modificar') && row.show_btns.edit"
                     @click="openBienForm('UPDATE',row)"
                   >
                     <v-list-item-title class="blue--text">
