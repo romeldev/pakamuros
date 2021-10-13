@@ -1,6 +1,6 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="showModal" persistent width="90rem">
+    <v-dialog v-model="showModal" persistent width="100%">
       <v-card>
         <v-card-title>
           Atenciones <v-spacer /><span
@@ -103,16 +103,17 @@ export default {
         align: "start",
         sortable: false,
         value: "IdCuentaAtencion",
+        width: "5%"
       },
-      { text: "Edad", value: "Edad" },
-      { text: "*Fecha Ingreso", value: "FechaIngreso" },
-      { text: "Fecha Egreso", value: "FechaEgreso" },
-      { text: "Especialidad", value: "IdTipoServicio" },
-      { text: "Servicio", value: "IdServicioIngreso" },
-      { text: "Tip. Serv.", value: "tipo_servicio" },
-      { text: "Medico", value: "medico" },
-      { text: "Estado", value: "estado_cuenta" },
-      { text: "", value: "actions", sortable: false },
+      { text: "Edad", sortable: false,value: "Edad",  width: "3%" },
+      { text: "*Fecha Ingreso",sortable: false, value: "FechaIngreso",  width: "10%" },
+      { text: "Fecha Egreso",sortable: false, value: "FechaEgreso" ,  width: "11%"},
+      { text: "Especialidad",sortable: false, value: "IdTipoServicio",  width: "15%" },
+      { text: "Servicio", sortable: false,value: "IdServicioIngreso",  width: "10%" },
+      { text: "Tip. Serv.",sortable: false, value: "tipo_servicio",  width: "10%" },
+      { text: "Medico",sortable: false, value: "medico" ,  width: "26%"},
+      { text: "Estado",sortable: false, value: "estado_cuenta",  width: "5%" },
+      { text: "", value: "actions", sortable: false ,  width: "5%"},
     ];
   },
   methods: {
