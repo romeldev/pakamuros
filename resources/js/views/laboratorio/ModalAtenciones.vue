@@ -68,7 +68,7 @@
           <v-alert prominent text type="warning" class="py-0 my-0">
             Seleccionar la atencion es un requisito obligatorio en el
             formulario,Si la atención en cuestion no se encuentra aperturada, identificar el servicio origen
-            (EMERGENCIA, HOSPITLIZACIÓN, CONSULTA EXTERNA) del paciente
+            <b>(EMERGENCIA, HOSPITLIZACIÓN, CONSULTA EXTERNA)</b> del paciente
             y comunicarse con el admisionista de dicha area para la regularización
             correspondiente, brindandole a este el DNI o N° Historia y la
             procedencia del paciente a regularizar.
