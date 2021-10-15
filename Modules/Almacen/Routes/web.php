@@ -28,6 +28,7 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('records', 'InventarioCabeceraController@records');
         Route::get('detalle', 'InventarioCabeceraController@detalle');
         Route::post('detalle/store', 'InventarioCabeceraController@store');
+        Route::post('detalle/update', 'InventarioCabeceraController@update');
     });
 });
 

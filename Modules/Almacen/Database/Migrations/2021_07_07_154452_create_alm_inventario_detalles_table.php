@@ -34,7 +34,7 @@ class CreateAlmInventarioDetallesTable extends Migration
             $table->dateTime('fecha_vencimiento',0)->nullable();
             $table->integer('cantidad');
             $table->float('precio');
-            $table->string('codigo_registro')->nullable()->default('SIN REG');
+            $table->string('codigo_registro')->nullable();
             $table->integer('cantidad_saldo')->default(0);
             $table->integer('cantidad_faltante')->default(0);
             $table->integer('cantidad_sobrante')->default(0);

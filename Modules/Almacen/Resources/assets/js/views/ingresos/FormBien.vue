@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialogState" max-width="60rem">
+  <v-dialog v-model="dialogState" max-width="70rem">
     <v-card>
       <v-card-title>
         <span class="headline">{{ formTitle }}</span>
@@ -114,7 +114,13 @@
                           label="Precio"
                         ></v-text-field>
                       </div>
-                      <div class="py-0 col-12 text-center">
+                      <div class="py-0 col-md-6 col-lg-6">
+                        <v-btn outlined color="indigo" @click="clearForm()">
+                          <v-icon left>mdi-broom</v-icon>
+                          LIMPIAR
+                        </v-btn>
+                      </div>
+                      <div class="pb-0 pt-2 col-12 text-center">
                         <v-btn
                           color="error"
                           :disabled="disableButtons.removeDetalle"
@@ -124,6 +130,7 @@
                         </v-btn>
                         <v-btn
                           color="warning"
+                          @click="save('UPDATE')"
                           :disabled="disableButtons.editDetalle"
                         >
                           <v-icon left>mdi-content-save-edit-outline</v-icon>
@@ -198,6 +205,7 @@ export default {
     toggle_exclusive: undefined,
     entriesInventories: new Array(),
     detalle: new Form({
+      id: null,
       inventario_id: null,
       TIPO_BIEN: "B",
       GRUPO_BIEN: null,
@@ -216,14 +224,14 @@ export default {
     },
     action: {},
     selectedResp: null,
-    itemSelected: {
+    itemSelected: new Form({
       TIPO_BIEN: "B",
       GRUPO_BIEN: null,
       CLASE_BIEN: null,
       FAMILIA_BIEN: null,
       ITEM_BIEN: null,
       NOMBRE_ITEM: "",
-    },
+    }),
     disableButtons: new Form({
       removeDetalle: true,
       editDetalle: true,
@@ -239,6 +247,7 @@ export default {
     },
     RespHeaders() {
       let header = [
+        { text: `Cod. Reg.`, value: "codigo_registro", sortable: false },
         { text: `Lote`, value: "lote", sortable: false },
         { text: `F.Venc.`, value: "fecha_vencimiento", sortable: false },
         { text: `Cant.`, value: "cantidad", sortable: false },
@@ -252,6 +261,7 @@ export default {
       get() {
         if (this.dialog) {
           if (this.actions === "UPDATE") {
+            this.itemSelected.inner_assign(this.item.bien)
             this.detalle.inner_assign(this.item);
             this.detalle.cantidad = null;
             this.detalle.precio = null;
@@ -272,7 +282,7 @@ export default {
     itemSelected(val) {
       this.detalle.inner_assign(val);
     },
-    "bien.ITEM_BIEN": {
+    "detalle.ITEM_BIEN": {
       handler: function (val, oldVal) {
         this.disableButtons.saveDetalle = false;
         if (val != null) {
@@ -312,8 +322,10 @@ export default {
           this.detalle.detalles = data.detalles;
         });
     },
-    save() {
-      let url_action = `/${this.url_root}/detalle/store`;
+    save(action = "CREATE") {
+      let url_action = `/${this.url_root}/detalle/${
+        action == "CREATE" ? "store" : "update"
+      }`;
       this.detalle
         .post(url_action)
         .then(({ data }) => {
@@ -339,10 +351,8 @@ export default {
             title: error.response.data.message,
           });
           if (error.response.status == 422) {
-            //console.log(errors);
             this.errors = error.response.data.errors;
           }
-          // console.log(error.config);
         });
     },
     closeForm() {
@@ -351,14 +361,16 @@ export default {
       this.dialogState = false;
     },
     editDetalle(item) {
-      this.detalle.lote = item.lote;
-      this.detalle.fecha_vencimiento = item.fecha_vencimiento;
-      this.detalle.cantidad = item.cantidad;
-      this.detalle.precio = item.precio;
-      this.detalle.codigo_registro = item.codigo_registro;
+      this.detalle.inner_assign(item);
       this.disableButtons.reset();
       this.disableButtons.editDetalle = false;
       this.disableButtons.removeDetalle = false;
+      this.disableButtons.saveDetalle = true;
+    },
+    clearForm() {
+      this.disableButtons.reset();
+      this.itemSelected.reset();
+      this.detalle.reset();
     },
   },
 };

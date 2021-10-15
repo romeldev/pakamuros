@@ -31,7 +31,7 @@ class InventarioCabeceraController extends Controller
     public function records(Request $request)
     {
         $per_page = $request->per_page ?? self::nElementosPagina;
-        $records = $this->getRecords($request->search);
+        $records = $this->getRecords($request);
         return $records->paginate($per_page);
     }
     public function store(Request $request)
@@ -46,9 +46,27 @@ class InventarioCabeceraController extends Controller
             return ['status' => 500, 'message' => $e->getMessage()];
         }
     }
+    public function update(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            InventarioDetalle::UpdateDetail($request->all());
+            DB::commit();
+            return ['status' => 200, 'message' => "Operación realizada con exito"];
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ['status' => 500, 'message' => $e->getMessage()];
+        }
+    }
     private function getRecords($request)
     {
-        $records = InventarioCabecera::with(['bien','inventario']);
+        $records = InventarioCabecera::ByUserSelect()->with(['bien','inventario']);
+        if ($request->inventario_id != null) {
+            $records->where('inventario_id',$request->inventario_id);
+        }
+        if ($request->nombre_item != null) {
+            $records->WhereByItemName($request->nombre_item);
+        }
         return $records;
     }
 

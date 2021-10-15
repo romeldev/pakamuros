@@ -134,7 +134,7 @@
           <template v-if="filtersAvailable.includes('inventario')">
             <div class="col-md-4 col-lg-3">
               <v-select
-                v-model="form.inventory_id"
+                v-model="form.inventario_id"
                 :items="inventories"
                 label="Inventario"
                 hide-details
@@ -142,6 +142,18 @@
                 outlined
                 clearable
               ></v-select>
+            </div>
+          </template>
+          <template v-if="filtersAvailable.includes('nombre_item')">
+            <div class="col-md-4 col-lg-3">
+              <v-text-field
+                v-model="form.nombre_item"
+                label="Nombre Item"
+                hide-details
+                dense
+                outlined
+                clearable
+              ></v-text-field>
             </div>
           </template>
           <div class="row">
@@ -239,7 +251,7 @@ export default {
   props: {
     resource: String,
     applyCustomer: { type: Boolean, required: false, default: false },
-    filtersAvailable: { type: Array, required: false, default: () => Array('date','almacen','inventario','btns_download') },
+    filtersAvailable: { type: Array, required: false, default: () => Array('date','almacen','inventario','btns_download','nombre_item') },
   },
   data() {
     return {
@@ -326,7 +338,8 @@ export default {
         date_end: moment().format("YYYY-MM-DD"),
         month_start: moment().format("YYYY-MM"),
         month_end: moment().format("YYYY-MM"),
-        inventory_id: null,
+        inventario_id: null,
+        nombre_item: null,
         almacen_id: null,
       };
     },

@@ -54,11 +54,27 @@ class InventarioCabecera extends Model
         return $btns;
     }
 
+    public function scopeByUserSelect($builder)
+    {
+        $inventario_ids = DB::table('alm_almacen_responsable AS alm_res')
+            ->join('alm_inventario AS inv', 'alm_res.almacen_id', 'inv.almacen_id')
+            ->where('alm_res.empleado_id', '=', Auth::user()->IdEmpleado)->pluck('inv.id');
+        $builder->whereIn('inventario_id', $inventario_ids);
+    }
+    public function scopeWhereByItemName($builder, $item_name)
+    {
+        $keys_concat = CatalogoBienServicio::selectRaw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN) AS keys")->where('NOMBRE_ITEM','like',"%$item_name%")->pluck('keys');
+        $builder->whereIn(DB::raw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN)"),$keys_concat->toArray());
+
+        /*whereHas('bien', function ($q) use ($item_name) {
+            $q->where('NOMBRE_ITEM', 'like', "%$item_name%");
+        });*/
+    }
+
     /**
-     * Load a HTML string
+     * UPDATE INVENTARIOCABECERA WITH NEW DETAIL
      *
      * @param InventarioDetalle $invDetalle
-     * @param String $codigo_registro
      * @return InventarioCabecera
      */
     public static function InventarioDetailAdded(InventarioDetalle $invDetalle)
@@ -89,6 +105,39 @@ class InventarioCabecera extends Model
         $invCab->save();
         return $invCab;
     }
+    /**
+     * UPDATE INVENTARIOCABECERA WITH REMOVED DETAIL
+     *
+     * @param InventarioDetalle $invDetalle
+     * @return InventarioCabecera
+     */
+    public static function InventarioDetailRemoved(InventarioDetalle $invDetalle)
+    {
+        $invCab = InventarioCabecera::firstWhere([
+            ['inventario_id', '=', $invDetalle->inventario_id],
+            ['TIPO_BIEN', '=', $invDetalle->TIPO_BIEN],
+            ['GRUPO_BIEN', '=', $invDetalle->GRUPO_BIEN],
+            ['CLASE_BIEN', '=', $invDetalle->CLASE_BIEN],
+            ['FAMILIA_BIEN', '=', $invDetalle->FAMILIA_BIEN],
+            ['ITEM_BIEN', '=', $invDetalle->ITEM_BIEN]
+        ]);
+
+        $invDetalleTemp = clone $invDetalle;
+        if ($invCab->detalles->count() > 1) {
+            $invDetalle->delete();
+            $lastInvDetalle = $invCab->last_detalle;
+            //UPDATE CABECERA
+            $invCab->cantidad           = $invCab->cantidad - $invDetalleTemp->cantidad;
+            $invCab->precio             = $lastInvDetalle->precio;
+            $invCab->total              = ($invCab->cantidad) * ($lastInvDetalle->precio);
+            $invCab->cantidad_saldo     = $invCab->cantidad_saldo + $invDetalleTemp->cantidad;
+            $invCab->save();
+        } else {
+            $invDetalle->delete();
+            $invCab->delete();
+        }
+        return $invCab;
+    }
     public function bien()
     {
         return $this->belongsTo(
@@ -104,6 +153,14 @@ class InventarioCabecera extends Model
             ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
             ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
         );
+    }
+    public function last_detalle()
+    {
+        return $this->hasOne(
+            InventarioDetalle::class,
+            ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
+            ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
+        )->latest();
     }
     public function inventario()
     {

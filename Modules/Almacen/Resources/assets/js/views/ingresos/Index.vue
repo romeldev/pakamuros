@@ -21,7 +21,7 @@
         <simple-data-table
           :applyCustomer="true"
           :resource="resource"
-          :filtersAvailable="Array('inventario')"
+          :filtersAvailable="Array('inventario','nombre_item')"
           ref="childIngresosSimpleDataTable"
         >
           <tr slot="heading">
