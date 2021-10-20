@@ -98,7 +98,7 @@ class OrdenLaboratorioStoreRequest extends FormRequest
         return [
             'TipoReferencia.required'   => "Debe de selecionar el tipo de referencia",
             'CodigoReferencia.required' => "Debe ingresar el N° de referencia",
-            'CodigoReferencia.checkedformatocodref' => "Formato de N° de boleta incorreto debe ser SERIE-CORELLATIVO Ejemplo:'B002-000004123'",
+            'CodigoReferencia.checkedformatocodref' => "Formato debe ser SERIE-CORRELATIVO Ejemplo:'B002-000004123'",
             'CodigoReferencia.checkedcodref' => "El codigo de referencia no ah sido registrado en caja",
             'IdPaciente.required' => "Debe de ingresar el paciente",
             'IdServicio.required' => "Debe de seleccionar el servicio",
