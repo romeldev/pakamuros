@@ -40,7 +40,7 @@
                   </v-btn-toggle>
                 </div>
                 <div class="col-md-6 col-lg-6">
-                  <v-btn color="primary" @click="searchComprobante()"
+                  <v-btn color="primary" @click="searchComprobante()" :loading="loading_btn"
                     >BUSCAR COMPROBANTE</v-btn
                   >
                 </div>
@@ -193,6 +193,7 @@ export default {
   props: ["showModal", "return"],
   data: () => ({
     tab: null,
+    loading_btn: false,
     paciente: new Form({
       IdPaciente: 0,
       ApellidosNombres: "",
@@ -244,6 +245,7 @@ export default {
       (this.nombre = ""), (this.apePat = ""), (this.apeMat = "");
     },
     searchComprobante() {
+        this.loading_btn = true;
       axios
         .get(
           `/laboratorio/buscar/caja-comprobante?serie=${this.paciente.serie}&nro_doc=${this.paciente.nro_doc}`
@@ -255,6 +257,8 @@ export default {
           } else {
             this.paciente.reset();
           }
+        }).finally(() => {
+          this.loading_btn = false;
         });
     },
     addPaciente() {
