@@ -26,6 +26,8 @@ class LaboratorioController extends Controller
                     'IdPaciente'         => $value->IdPaciente ?? 0,
                     'NroHistoriaClinica' => $value->NroHistoriaClinica ?? 0,
                     'IdCuentaAtencion'   => $value->IdCuentaAtencion,
+                    'serie'              => $value->NroSerie,
+                    'nro_doc'            => $value->NroDocumento,
                     'ApellidosNombres'   => $value->ApellidoPaterno != null ? $full_name : $value->RazonSocial,
                     'detalles'           => $group
                 ]
