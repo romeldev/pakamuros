@@ -120,9 +120,9 @@
                 :loading="loading_btn"
                 loading-text="Cargando..."
                 :footer-props="{
-                  'items-per-page-options': [5],
+                  'items-per-page-options': [10],
                 }"
-                :items-per-page="5"
+                :items-per-page="10"
               ></v-data-table>
             </div>
           </div>
@@ -201,9 +201,7 @@
             <v-card-actions>
               <v-btn color="red darken-1" text @click="close()"> Cerrar </v-btn>
               <v-spacer></v-spacer>
-              <v-btn color="primary" @click="addPaciente()">
-                Guardar
-              </v-btn>
+              <v-btn color="primary" @click="addPaciente()"> Guardar </v-btn>
             </v-card-actions>
           </v-card>
         </v-tab-item>
@@ -285,8 +283,18 @@ export default {
             this.paciente.inner_assign(data.comprobante[0]);
             this.detalles = data.comprobante[0].detalles;
           } else {
-            this.paciente.reset();
+            Toast.fire({
+              icon: "warning",
+              title:
+                "No se encontraron examenes asociados a esta comprobante de pago",
+            });
           }
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
         })
         .finally(() => {
           this.loading_btn = false;
