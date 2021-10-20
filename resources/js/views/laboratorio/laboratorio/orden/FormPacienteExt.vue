@@ -1,73 +1,189 @@
 <template>
   <v-row justify="center">
     <v-dialog v-model="modalState" persistent max-width="700px">
-      <v-card>
-        <v-card-title> Formulario de paciente externo </v-card-title>
-        <v-alert dense outlined type="error">
-            <div style="display: block !important">
-              Este formulario solo debe ser utilizado si es que no se localizo al
-              paciente despues de buscarlo mediante todos los diferentes tipos de busqueda. <br />
-              <strong
-                >Los pacientes ingresados por esta opcion seran monitoreados y
-                verificados.</strong
-              >
-            </div>
-          </v-alert>
-        <v-card-text class="pb-0">
-          <v-row>
-            <v-col cols="12">
-              <v-text-field
-                class="form-control my-0 py-0"
-                label="Nombres"
-                v-model="nombre"
-              ></v-text-field>
-            </v-col>
-            <v-col cols="12">
-              <v-text-field
-                class="form-control my-0 py-0"
-                label="Apellido Paterno"
-                v-model="apePat"
-              ></v-text-field>
-            </v-col>
-            <v-col cols="12">
-              <v-text-field
-                class="form-control my-0 py-0"
-                label="Apellido Materno"
-                v-model="apeMat"
-              ></v-text-field>
-            </v-col>
-            <v-col cols="12">
-              <v-text-field
-                class="form-control my-0 py-0"
-                label="N° Documento (Si no tiene N° de documento ingresar 0)"
-                v-model="paciente.NroDocumento"
-              ></v-text-field>
-            </v-col>
-            <v-col cols="12">
-              <v-text-field
-                class="form-control my-0 py-0"
-                label="N° Historia Clinica (Si no tiene historia ingresar 0)"
-                v-model="paciente.NroHistoriaClinica"
-              ></v-text-field>
-            </v-col>
-            <v-col cols="12">
-              <v-container class="px-0" fluid>
-                <v-switch
-                  v-model="paciente.IdTipoSexo"
-                  :label="`Sexo: ${paciente.IdTipoSexo ? 'Hombre' : 'Mujer'}`"
-                ></v-switch>
-              </v-container>
-            </v-col>
-          </v-row>
-        </v-card-text>
-        <v-card-actions>
-          <v-btn color="red darken-1" text @click="close()"> Cerrar </v-btn>
-          <v-spacer></v-spacer>
-          <v-btn color="blue darken-1" text @click="addPaciente()">
-            Guardar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
+      <v-tabs fixed-tabs background-color="indigo" dark v-model="tab">
+        <v-tab>Particular(Boleta)</v-tab>
+        <v-tab>Otros(Contingencia)</v-tab>
+      </v-tabs>
+      <v-tabs-items v-model="tab">
+        <v-tab-item>
+          <v-card>
+            <v-card-title> Formulario de paciente particular</v-card-title>
+            <v-alert dense outlined type="warning">
+              <div style="display: block !important">
+                Este formulario se utiliza cuando es un paciente particular el
+                cual previamente<br />
+                <strong
+                  >ah realizado en caja el respectivo pago por los examenes a
+                  realizar.</strong
+                >
+              </div>
+            </v-alert>
+            <v-card-text class="pb-0">
+              <div class="row">
+                <div class="col-md-6 col-lg-6">
+                  <v-btn-toggle multiple>
+                    <v-text-field
+                      dense
+                      hide-details
+                      outlined
+                      label="SERIE"
+                      v-model="paciente.serie"
+                    ></v-text-field>
+                    <v-text-field
+                      dense
+                      hide-details
+                      outlined
+                      label="CORRELATIVO"
+                      v-model="paciente.nro_doc"
+                    ></v-text-field>
+                  </v-btn-toggle>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                  <v-btn color="primary" @click="searchComprobante()"
+                    >BUSCAR COMPROBANTE</v-btn
+                  >
+                </div>
+                <div class="col-md-12 py-0">
+                  <v-alert dense outlined type="info">
+                    <div style="display: block !important">
+                      La busqueda del comprobante retorna los datos de la
+                      persona que realizó el pago<br />
+                      <strong
+                        >Si el paciente no realizó el pago, ingrese nuevamente
+                        los datos del paciente.</strong
+                      >
+                    </div>
+                  </v-alert>
+                </div>
+                <div class="col-md-12">
+                  <v-text-field
+                    dense
+                    hide-details
+                    outlined
+                    label="Apellidos y nombres del paciente particular"
+                    v-model="paciente.ApellidosNombres"
+                  ></v-text-field>
+                </div>
+                <div class="col-12">
+                  <v-switch
+                    dense
+                    hide-details
+                    v-model="paciente.IdTipoSexo"
+                    :label="`Sexo: ${paciente.IdTipoSexo ? 'Hombre' : 'Mujer'}`"
+                  ></v-switch>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                  <v-text-field
+                    dense
+                    hide-details
+                    outlined
+                    type="text"
+                    label="N° Documento (Si no tiene N° de documento ingresar 0)"
+                    v-model="paciente.NroDocumento"
+                  ></v-text-field>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                  <v-text-field
+                    dense
+                    outlined
+                    hide-details
+                    label="N° Historia Clinica (Si no tiene historia ingresar 0)"
+                    v-model="paciente.NroHistoriaClinica"
+                  ></v-text-field>
+                </div>
+              </div>
+            </v-card-text>
+            <v-card-actions>
+              <v-btn color="red darken-1" text @click="close()"> Cerrar </v-btn>
+              <v-spacer></v-spacer>
+              <v-btn color="blue darken-1" text @click="addPaciente()">
+                Guardar
+              </v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-tab-item>
+        <v-tab-item>
+          <v-card>
+            <v-card-title> Formulario de paciente externo </v-card-title>
+            <v-alert dense outlined type="error">
+              <div style="display: block !important">
+                Este formulario solo debe ser utilizado si es que no se localizo
+                al paciente despues de buscarlo mediante todos los diferentes
+                tipos de busqueda. <br />
+                <strong
+                  >Los pacientes ingresados por esta opcion seran monitoreados y
+                  verificados.</strong
+                >
+              </div>
+            </v-alert>
+            <v-card-text class="pb-0">
+              <div class="row">
+                <div class="col-md-4 col-lg-4">
+                  <v-text-field
+                    dense
+                    hide-details
+                    outlined
+                    label="Apellido Paterno"
+                    v-model="apePat"
+                  ></v-text-field>
+                </div>
+                <div class="col-md-4 col-lg-4">
+                  <v-text-field
+                    dense
+                    hide-details
+                    outlined
+                    label="Apellido Materno"
+                    v-model="apeMat"
+                  ></v-text-field>
+                </div>
+                <div class="col-md-4 col-lg-4">
+                  <v-text-field
+                    outlined
+                    hide-details
+                    dense
+                    label="Nombres"
+                    v-model="nombre"
+                  ></v-text-field>
+                </div>
+                <div class="col-12">
+                  <v-switch
+                    dense
+                    hide-details
+                    v-model="paciente.IdTipoSexo"
+                    :label="`Sexo: ${paciente.IdTipoSexo ? 'Hombre' : 'Mujer'}`"
+                  ></v-switch>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                  <v-text-field
+                    dense
+                    hide-details
+                    outlined
+                    label="N° Documento (Si no tiene N° de documento ingresar 0)"
+                    v-model="paciente.NroDocumento"
+                  ></v-text-field>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                  <v-text-field
+                    dense
+                    outlined
+                    hide-details
+                    label="N° Historia Clinica (Si no tiene historia ingresar 0)"
+                    v-model="paciente.NroHistoriaClinica"
+                  ></v-text-field>
+                </div>
+              </div>
+            </v-card-text>
+            <v-card-actions>
+              <v-btn color="red darken-1" text @click="close()"> Cerrar </v-btn>
+              <v-spacer></v-spacer>
+              <v-btn color="blue darken-1" text @click="addPaciente()">
+                Guardar
+              </v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-tab-item>
+      </v-tabs-items>
     </v-dialog>
   </v-row>
 </template>
@@ -76,15 +192,19 @@
 export default {
   props: ["showModal", "return"],
   data: () => ({
-    paciente: {
+    tab: null,
+    paciente: new Form({
       IdPaciente: 0,
       ApellidosNombres: "",
-      NroHistoriaClinica: 0,
-      NroDocumento: "",
+      NroHistoriaClinica: "0",
+      NroDocumento: 0,
       DireccionDomicilio: "NN",
-      FechaNacimiento: "1985-07-20 00:00:00.000",
+      FechaNacimiento: new Date().toISOString().substr(0, 10),
       IdTipoSexo: 1,
-    },
+      TipoReferencia: "",
+      serie: null,
+      nro_doc: null,
+    }),
     nombre: "",
     apePat: "",
     apeMat: "",
@@ -95,11 +215,22 @@ export default {
         this.initialForm();
       }
     },
+    tab(val) {
+      if (val == 0) {
+        this.paciente.reset();
+        this.paciente.TipoReferencia = "N° Boleta";
+      } else {
+        this.paciente.reset();
+      }
+    },
   },
   computed: {
     modalState: {
       get() {
         return this.showModal;
+        if (this.showModal) {
+          this.initialForm();
+        }
       },
       set(val) {
         this.$emit("update:showModal", val);
@@ -109,27 +240,32 @@ export default {
   mounted() {},
   methods: {
     initialForm() {
-      this.paciente = {
-        IdPaciente: 0,
-        ApellidosNombres: "",
-        NroHistoriaClinica: 0,
-        NroDocumento: "",
-        DireccionDomicilio: "NN",
-        FechaNacimiento: new Date().toISOString().substr(0, 10),
-        IdTipoSexo: 1,
-      };
+      this.paciente.reset();
       (this.nombre = ""), (this.apePat = ""), (this.apeMat = "");
     },
+    searchComprobante() {
+      axios
+        .get(
+          `/laboratorio/buscar/caja-comprobante?serie=${this.paciente.serie}&nro_doc=${this.paciente.nro_doc}`
+        )
+        .then(({ data }) => {
+          console.log(data);
+          if (data.comprobante.length > 0) {
+            this.paciente.inner_assign(data.comprobante[0]);
+          } else {
+            this.paciente.reset();
+          }
+        });
+    },
     addPaciente() {
-      let _vacios = 0;
-      this.paciente.ApellidosNombres = `${this.apePat.trim()} ${this.apeMat.trim()} ${this.nombre.trim()}`;
-      this.paciente.IdTipoSexo = this.paciente.IdTipoSexo ? 1 : 2;
-      for (var key in this.paciente) {
-        if (this.paciente[key] === "") {
-          _vacios++;
-        }
+      let full_name = `${this.apePat.trim()} ${this.apeMat.trim()} ${this.nombre.trim()}`;
+      if (this.paciente.ApellidosNombres.length < 10) {
+        this.paciente.ApellidosNombres = full_name;
       }
-      if (_vacios > 0) {
+      this.paciente.IdTipoSexo = this.paciente.IdTipoSexo ? 1 : 2;
+      if (this.paciente.ApellidosNombres.length == ''
+      || this.paciente.NroHistoriaClinica.length == ''
+      || this.paciente.NroDocumento.length == '' ) {
         this.swalMessage("Hay campos sin completar", "error");
       } else {
         this.$emit("update:return", this.paciente);
@@ -137,8 +273,7 @@ export default {
       }
     },
     close() {
-      this.$emit("update:showModal", false);
-      this.initialForm();
+      this.modalState = false;
     },
     swalMessage(message, title = "Advertencia!", icon = "warning") {
       Swal.fire({

@@ -5,75 +5,32 @@ namespace Modules\Laboratorio\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 
 class LaboratorioController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    public function BuscarComprobantesPorNroSerie(Request $request)
     {
-        return view('laboratorio::index');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('laboratorio::create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('laboratorio::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('laboratorio::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        $serie = $request->serie;
+        $correlativo = $request->nro_doc;
+        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion ?,?", [$serie, $correlativo]);
+        $resultado = collect($resultado);
+        $groups = $resultado->groupBy('idOrdenPago');
+        $comprobante = $groups->mapWithKeys(function ($group, $key) {
+            $value = $group[0];
+            $full_name = $value->ApellidoPaterno." ".$value->ApellidoPaterno. " ".$value->PrimerNombre;
+            return [
+                [
+                    'idOrdenPago'        => $key, // $key is what we grouped by, it'll be constant by each  group of rows
+                    'NroDocumento'       => strlen($value->DniPaciente)>1 ? $value->DniPaciente:$value->DNI,
+                    'IdPaciente'         => $value->IdPaciente ?? 0,
+                    'NroHistoriaClinica' => $value->NroHistoriaClinica ?? 0,
+                    'IdCuentaAtencion'   => $value->IdCuentaAtencion,
+                    'ApellidosNombres'   => $value->ApellidoPaterno != null ? $full_name : $value->RazonSocial,
+                    'detalles'           => $group
+                ]
+            ];
+        });
+        return compact('comprobante');
     }
 }

@@ -12,4 +12,5 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
 
         Route::get('consolidado-mensual-by-paciente', 'ConsolidadoMensualController@ConsolidadoExamenesPaciente');
     });
+    Route::get('buscar/caja-comprobante', 'LaboratorioController@BuscarComprobantesPorNroSerie');
 });

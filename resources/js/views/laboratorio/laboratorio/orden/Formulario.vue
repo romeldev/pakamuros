@@ -137,7 +137,7 @@
                     </v-col>
                   </v-row>
                   <!-- Seccion Paciente seleccionado-->
-                  <v-row v-show="paciente.NroDocumento != ''">
+                  <v-row v-show="paciente.ApellidosNombres.length > 0">
                     <v-col cols="12" class="py-0">
                       <table class="table table-sm">
                         <thead>
@@ -420,7 +420,7 @@
                   ></modal-diagnostico>
                   <form-paciente-ext
                     :showModal.sync="pacienteExtDialog"
-                    :return.sync="paciente"
+                    :return.sync="pacienteExterno"
                   ></form-paciente-ext>
                   <modal-ordenes-previas
                     :showModal.sync="dialogoBusquedaOrdenesPrevias"
@@ -592,7 +592,8 @@ export default {
     paramBusPac: "",
     cabeceraPac: [],
     pacientes: [],
-    paciente: {
+    pacienteExterno: null,
+    paciente: new Form({
       IdPaciente: "",
       ApellidosNombres: "",
       NroHistoriaClinica: "",
@@ -600,39 +601,21 @@ export default {
       DireccionDomicilio: "",
       FechaNacimiento: "1985-07-20 00:00:00.000",
       IdTipoSexo: 1,
-    },
-    pacienteOriginal: {
-      IdPaciente: "",
-      ApellidosNombres: "",
-      NroHistoriaClinica: "",
-      NroDocumento: "",
-      DireccionDomicilio: "",
-      FechaNacimiento: "1985-07-20 00:00:00.000",
-      IdTipoSexo: 1,
-    },
-    medicoTratante: {
+    }),
+    medicoTratante: new Form({
       IdMedico: "",
       ApellidosNombres: "",
-    },
-    medicoTratanteOriginal: {
-      IdMedico: "",
-      ApellidosNombres: "",
-    },
+    }),
     medicos: [],
     tiposBusquedasDiag: [],
     tipBusSelecDiag: {},
     reglasBusDiag: [(value) => !!value || "Requerido."],
     paramBusDiag: "",
-    diagnostico: {
+    diagnostico: new Form({
       IdDiagnostico: "",
       Descripcion: "",
       CodigoCIE10: "",
-    },
-    diagnosticoOriginal: {
-      IdDiagnostico: "",
-      Descripcion: "",
-      CodigoCIE10: "",
-    },
+    }),
     tipoSeguro: { IdFuenteFinanciamiento: 3, Descripcion: "SIS" },
     tipoSeguroOriginal: { IdFuenteFinanciamiento: 3, Descripcion: "SIS" },
     personal: [],
@@ -676,10 +659,24 @@ export default {
       let idTipoSexo = parseInt(val.IdTipoSexo);
       this.paciente.IdTipoSexo = idTipoSexo;
       this.disabledBtnAten = false;
-      if (val.length != 0) {
+      if (val.length != 0 && !this.ordenLaboratorio.EsExterno) {
         this.dialogoBusquedaAtenc = true;
         this.buscarOrdenesPrevias(this.automaticSearchOrdenPrevias);
       }
+    },
+    "pacienteExterno.ApellidosNombres": {
+      handler: function (val, oldVal) {
+        console.log(val);
+        if (this.ordenLaboratorio.EsExterno && val.length > 5) {
+          this.paciente.inner_assign(this.pacienteExterno);
+          if (this.pacienteExterno.TipoReferencia.length != 0) {
+            this.ordenLaboratorio.TipoReferencia =
+              this.pacienteExterno.TipoReferencia;
+            this.ordenLaboratorio.CodigoReferencia = `${this.pacienteExterno.serie}-${this.pacienteExterno.nro_doc}`;
+          }
+          this.ordenLaboratorio.TipoReferencia;
+        }
+      },
     },
     procedencia(val) {
       if (val === null) {
@@ -849,7 +846,7 @@ export default {
               icon: "success",
               title: data.message,
             });
-            this.limpiarFormulario();
+            this.$router.push({ name: "laboratorio.orden.index" });
           } else {
             if (data.status == "500") {
               this.swalMessage(data.message);
@@ -874,7 +871,7 @@ export default {
               icon: "error",
               title: error.response.data.message,
             });
-            this.limpiarFormulario();
+            //this.limpiarFormulario();
           }
           // console.log(error.config);
         })
@@ -1103,9 +1100,9 @@ export default {
     },
     limpiarFormulario() {
       this.ordenLaboratorio = this.ordenLaboratorioOriginal;
-      this.paciente = this.pacienteOriginal;
-      this.medicoTratante = this.medicoTratanteOriginal;
-      this.diagnostico = this.diagnosticoOriginal;
+      this.paciente.reset();
+      this.medicoTratante.reset();
+      this.diagnostico.reset();
       this.tipoSeguro = this.tipoSeguroOriginal;
       this.procedencia = this.procedenciaOriginal;
       this.step = 1;
