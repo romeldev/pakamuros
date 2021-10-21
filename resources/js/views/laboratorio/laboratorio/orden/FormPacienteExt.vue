@@ -54,9 +54,9 @@
                         <div style="display: block !important">
                           La busqueda del comprobante retorna los datos de la
                           persona que realizó el pago<br />
-                          <strong
-                            >Si el paciente no realizó el pago, ingrese
-                            nuevamente los datos del paciente.</strong
+                          <strong class="red--text"
+                            >Si la busqueda no retorna los datos del paciente, sobreescribirlos con los que
+                            devolvio la busqueda.</strong
                           >
                         </div>
                       </v-alert>
@@ -68,6 +68,7 @@
                         outlined
                         label="Apellidos y nombres del paciente particular"
                         v-model="paciente.ApellidosNombres"
+                        clearable
                       ></v-text-field>
                     </div>
                     <div class="col-md-6 col-lg-6">
@@ -97,6 +98,7 @@
                         outlined
                         type="text"
                         label="N° Documento (Si no tiene N° de documento ingresar 0)"
+                        clearable
                         v-model="paciente.NroDocumento"
                       ></v-text-field>
                     </div>
@@ -106,6 +108,7 @@
                         outlined
                         hide-details
                         label="N° Historia Clinica (Si no tiene historia ingresar 0)"
+                        clearable
                         v-model="paciente.NroHistoriaClinica"
                       ></v-text-field>
                     </div>
