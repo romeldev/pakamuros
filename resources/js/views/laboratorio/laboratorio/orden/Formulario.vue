@@ -768,6 +768,7 @@ export default {
     this.tiposReferencias = [
       { Descripcion: "N° Boleta" },
       { Descripcion: "N° Receta" },
+      { Descripcion: "Otros" },
     ];
     this.tipBusSelecPac = { id: "ApeNom", nombre: "Apellidos y Nombres" };
     this.getMedicos();
