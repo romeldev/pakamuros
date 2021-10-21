@@ -95,9 +95,10 @@ class OrdenLaboratorioStoreRequest extends FormRequest
      */
     public function messages()
     {
+        $tipo_ref = $this->request->get('TipoReferencia');
         return [
             'TipoReferencia.required'   => "Debe de selecionar el tipo de referencia",
-            'CodigoReferencia.required' => "Debe ingresar el N° de referencia",
+            'CodigoReferencia.required' => $tipo_ref == 'N° Boleta' ? "Debe ingresar la serie-correlativo":"Debe ingresar el N° de receta",
             'CodigoReferencia.checkedformatocodref' => "Formato debe ser SERIE-CORRELATIVO Ejemplo:'B002-000004123'",
             'CodigoReferencia.checkedcodref' => "El codigo de referencia no ah sido registrado en caja",
             'IdPaciente.required' => "Debe de ingresar el paciente",

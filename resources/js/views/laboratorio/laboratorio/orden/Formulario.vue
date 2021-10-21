@@ -211,7 +211,7 @@
                         dense
                         :error-messages="errors.CodigoReferencia"
                         :rules="reglaNull"
-                        label="Codigo Referencia"
+                        label="N° Correlativo"
                         v-model="ordenLaboratorio.CodigoReferencia"
                       ></v-text-field>
                     </v-col>

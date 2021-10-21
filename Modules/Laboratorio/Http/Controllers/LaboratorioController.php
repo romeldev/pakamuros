@@ -2,6 +2,8 @@
 
 namespace Modules\Laboratorio\Http\Controllers;
 
+use App\Models\Paciente;
+use Carbon\Carbon;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -19,6 +21,10 @@ class LaboratorioController extends Controller
         $comprobante = $groups->mapWithKeys(function ($group, $key) {
             $value = $group[0];
             $full_name = $value->ApellidoPaterno." ".$value->ApellidoPaterno. " ".$value->PrimerNombre;
+            $fecha = Carbon::now();
+            if ($value->NroHistoriaClinica != null) {
+               $fecha = (Paciente::firstWhere('NroHistoriaClinica',$value->NroHistoriaClinica))->FechaNacimiento;
+            }
             return [
                 [
                     'idOrdenPago'        => $key, // $key is what we grouped by, it'll be constant by each  group of rows
@@ -26,6 +32,7 @@ class LaboratorioController extends Controller
                     'IdPaciente'         => $value->IdPaciente ?? 0,
                     'NroHistoriaClinica' => $value->NroHistoriaClinica ?? 0,
                     'IdCuentaAtencion'   => $value->IdCuentaAtencion,
+                    'FechaNacimiento'   => $fecha,
                     'serie'              => $value->NroSerie,
                     'nro_doc'            => $value->NroDocumento,
                     'ApellidosNombres'   => $value->ApellidoPaterno != null ? $full_name : $value->RazonSocial,
