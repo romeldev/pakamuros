@@ -20,7 +20,7 @@ class LaboratorioController extends Controller
         $groups = $resultado->groupBy('idOrdenPago');
         $comprobante = $groups->mapWithKeys(function ($group, $key) {
             $value = $group[0];
-            $full_name = $value->ApellidoPaterno . " " . $value->ApellidoPaterno . " " . $value->PrimerNombre;
+            $full_name = $value->ApellidoPaterno . " " . $value->ApellidoMaterno . " " . $value->PrimerNombre;
             $fecha = "";
             if ($value->NroHistoriaClinica != null) {
                 $fecha = (Paciente::firstWhere('NroHistoriaClinica', $value->NroHistoriaClinica))->FechaNacimiento;
