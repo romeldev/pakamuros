@@ -20,15 +20,16 @@ class LaboratorioController extends Controller
         $groups = $resultado->groupBy('idOrdenPago');
         $comprobante = $groups->mapWithKeys(function ($group, $key) {
             $value = $group[0];
-            $full_name = $value->ApellidoPaterno." ".$value->ApellidoPaterno. " ".$value->PrimerNombre;
-            $fecha = Carbon::now();
+            $full_name = $value->ApellidoPaterno . " " . $value->ApellidoPaterno . " " . $value->PrimerNombre;
+            $fecha = "";
             if ($value->NroHistoriaClinica != null) {
-               $fecha = (Paciente::firstWhere('NroHistoriaClinica',$value->NroHistoriaClinica))->FechaNacimiento;
+                $fecha = (Paciente::firstWhere('NroHistoriaClinica', $value->NroHistoriaClinica))->FechaNacimiento;
+                $fecha = Carbon::parse($fecha)->format('Y-m-d');
             }
             return [
                 [
                     'idOrdenPago'        => $key, // $key is what we grouped by, it'll be constant by each  group of rows
-                    'NroDocumento'       => strlen($value->DniPaciente)>1 ? $value->DniPaciente:$value->DNI,
+                    'NroDocumento'       => strlen($value->DniPaciente) > 1 ? $value->DniPaciente : $value->DNI,
                     'IdPaciente'         => $value->IdPaciente ?? 0,
                     'NroHistoriaClinica' => $value->NroHistoriaClinica ?? 0,
                     'IdCuentaAtencion'   => $value->IdCuentaAtencion,

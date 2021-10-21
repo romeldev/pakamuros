@@ -70,7 +70,7 @@
                         v-model="paciente.ApellidosNombres"
                       ></v-text-field>
                     </div>
-                    <div class="col-12">
+                    <div class="col-md-6 col-lg-6">
                       <v-switch
                         dense
                         hide-details
@@ -79,6 +79,16 @@
                           paciente.IdTipoSexo ? 'Hombre' : 'Mujer'
                         }`"
                       ></v-switch>
+                    </div>
+                    <div class="col-md-6 col-lg-6">
+                      <v-text-field
+                        outlined
+                        hide-details
+                        dense
+                        type="date"
+                        label="Fecha Nacimiento"
+                        v-model="paciente.FechaNacimiento"
+                      ></v-text-field>
                     </div>
                     <div class="col-md-6 col-lg-6">
                       <v-text-field
@@ -170,13 +180,23 @@
                     v-model="nombre"
                   ></v-text-field>
                 </div>
-                <div class="col-12">
+                <div class="col-md-6 col-lg-6">
                   <v-switch
                     dense
                     hide-details
                     v-model="paciente.IdTipoSexo"
                     :label="`Sexo: ${paciente.IdTipoSexo ? 'Hombre' : 'Mujer'}`"
                   ></v-switch>
+                </div>
+                <div class="col-md-6 col-lg-6">
+                  <v-text-field
+                    outlined
+                    hide-details
+                    dense
+                    type="date"
+                    label="Fecha Nacimiento"
+                    v-model="paciente.FechaNacimiento"
+                  ></v-text-field>
                 </div>
                 <div class="col-md-6 col-lg-6">
                   <v-text-field
@@ -223,7 +243,7 @@ export default {
       NroHistoriaClinica: "0",
       NroDocumento: 0,
       DireccionDomicilio: "NN",
-      FechaNacimiento: new Date().toISOString().substr(0, 10),
+      FechaNacimiento: "",
       IdTipoSexo: 1,
       TipoReferencia: "",
       serie: null,
@@ -309,7 +329,8 @@ export default {
       if (
         this.paciente.ApellidosNombres.length == "" ||
         this.paciente.NroHistoriaClinica.length == "" ||
-        this.paciente.NroDocumento.length == ""
+        this.paciente.NroDocumento.length == "" ||
+        this.paciente.FechaNacimiento.length == ""
       ) {
         this.swalMessage("Hay campos sin completar", "error");
       } else {
