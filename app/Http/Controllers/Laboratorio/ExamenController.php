@@ -6,6 +6,7 @@ use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Auditoria;
 use App\Models\Examen;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
@@ -35,8 +36,9 @@ class ExamenController extends Controller
     {
         try {
             $examen->IdEmpleadoValido = $request->IdEmpleado;
-            $examen->FechaValidacion = date('Y-m-d');
-            $examen->HoraValidacion = date('H:i');
+            $date = Carbon::now();
+            $examen->FechaValidacion = $date->format('Y-m-d');
+            $examen->HoraValidacion = $date->format('H:i');
             $examen->save();
             Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Validar', $examen->IdExamen);
         } catch (\Throwable $th) {
@@ -50,8 +52,9 @@ class ExamenController extends Controller
     public function verificarExamen(Examen $examen,Request $request)
     {
         try {
+            $date = Carbon::now();
             $examen->IdEmpleadoVerifico = $request->IdEmpleado;
-            $examen->FechaVerificacion = date('d-m-Y H:i');
+            $examen->FechaVerificacion = $date;
             $examen->save();
             Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Verificar', $examen->IdExamen);
         } catch (\Throwable $th) {
