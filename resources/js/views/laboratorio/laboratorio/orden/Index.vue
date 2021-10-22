@@ -128,16 +128,15 @@
         <template v-slot:item.DescripcionServicio="{ item }">
             <v-chip
             class="ma-2 py-0 my-0"
-            :color="primary"
+            :color="black"
             label
             outlined
             x-small
-            dark
             :text-color="black"
             v-text="item.DescripcionServicio "
           >
           </v-chip><br>
-          <v-chip v-if="item.tipo_servicio != null" label x-small :color="item.tipo_servicio.Color">
+          <v-chip class="ma-2 py-0 my-0" v-if="item.tipo_servicio != null" label x-small :color="item.tipo_servicio.Color">
             <b>{{ item.tipo_servicio.Descripcion }}</b>
           </v-chip>
         </template>
@@ -160,7 +159,7 @@
         <template v-slot:item.actions="{ item }">
           <v-menu bottom offset-y>
             <template v-slot:activator="{ on, attrs }">
-              <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary">
+              <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary" small>
                 Acciones
                 <v-icon right dark>
                   mdi-arrow-down-drop-circle-outline
