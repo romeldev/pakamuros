@@ -45,10 +45,25 @@ class OrdenLaboratorioStoreRequest extends FormRequest
             $values = DB::connection("sqlsrv_sigh")->select("EXEC CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion ?,?", [$serie, $nro_doc]);
             return count($values) > 0;
         });
+
+        $ref_val = 'nullable';
+        if ($tipo_ref != null) {
+            switch ($tipo_ref) {
+                case 'N° Boleta':
+                    $ref_val = "required|unique:OrdenesLaboratorio|checkedformatocodref:CodigoReferencia|checkedcodref:CodigoReferencia";
+                    break;
+                case 'N° Receta':
+                    $ref_val = 'required|unique:OrdenesLaboratorio|checkedformatocodref:CodigoReferencia';
+                    break;
+                default:
+                    $ref_val = 'required|checkedformatocodref:CodigoReferencia';
+                    break;
+            }
+        }
         return [
             'IdOrdenLaboratorio' => ['nullable'],
             'TipoReferencia' => ['required'],
-            'CodigoReferencia' => $tipo_ref == 'N° Boleta' ? "required|unique:OrdenesLaboratorio|checkedformatocodref:CodigoReferencia,CodigoReferencia|checkedcodref:CodigoReferencia,CodigoReferencia" : 'required',
+            'CodigoReferencia' => $ref_val,
             'Fecha' => ['nullable'],
             //Paciente
             'IdPaciente' => ['required'],
@@ -96,11 +111,27 @@ class OrdenLaboratorioStoreRequest extends FormRequest
     public function messages()
     {
         $tipo_ref = $this->request->get('TipoReferencia');
+        $req_mssg = "";
+        $frmt_mssg = "";
+        switch ($tipo_ref) {
+            case 'N° Boleta':
+                $req_mssg = "Debe ingresar la serie-correlativo de la boleta";
+                $frmt_mssg = "Formato debe ser SERIE-CORRELATIVO Ejemplo:'B002-00000666'";
+                break;
+            case 'N° Receta':
+                $req_mssg = "Debe ingresar la serie-correlativo de la receta";
+                $frmt_mssg = "Formato debe ser SERIE-CORRELATIVO Ejemplo:'001-666'";
+                break;
+            default:
+                $req_mssg = "Debe ingresar TipoSolicitud(3 PRIMERAS LETRAS)-DNIPACIENTE, Ejemp: 'SOLICITUD DE EXAMEN' => 'SOL-12345678'";
+                $frmt_mssg = "Formato debe ser TIPOSOLICITUD-DNIPACIENTE Ejemplo:'SOL-12345678'";
+                break;
+        }
         return [
             'TipoReferencia.required'   => "Debe de selecionar el tipo de referencia",
             'CodigoReferencia.unique' => "Esta boleta ya ah sido registrada",
-            'CodigoReferencia.required' => $tipo_ref == 'N° Boleta' ? "Debe ingresar la serie-correlativo":"Debe ingresar el N° de receta",
-            'CodigoReferencia.checkedformatocodref' => "Formato debe ser SERIE-CORRELATIVO Ejemplo:'B002-000004123'",
+            'CodigoReferencia.required' => $req_mssg,
+            'CodigoReferencia.checkedformatocodref' => $frmt_mssg,
             'CodigoReferencia.checkedcodref' => "El codigo de referencia no ah sido registrado en caja",
             'IdPaciente.required' => "Debe de ingresar el paciente",
             'IdServicio.required' => "Debe de seleccionar el servicio",

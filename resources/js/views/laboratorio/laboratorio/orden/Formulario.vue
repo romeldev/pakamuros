@@ -782,6 +782,7 @@ export default {
       { id: "Descripcion", nombre: "Descripcion" },
     ];
     this.tipBusSelecDiag = { id: "CodigoCIE10", nombre: "Codigo CIE 10" };
+    this.$store.commit('SET_EXAMENES_ORDEN',[]);
   },
   methods: {
     siguiente() {
