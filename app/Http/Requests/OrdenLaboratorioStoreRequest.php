@@ -30,8 +30,15 @@ class OrdenLaboratorioStoreRequest extends FormRequest
         User::Validar($IdEmpleado);
         /**Verificacion de comprobante*/
         $tipo_ref = $this->request->get('TipoReferencia');
-        Validator::extend('checkedformatocodref', function ($attribute, $value, $parameters, $validator) {
+        Validator::extend('checkedformatocodref', function ($attribute, $value, $parameters, $validator)use($tipo_ref) {
             $all_values = explode("-", $value);
+            $serie   = "X666";
+            if (count($all_values) == 2) {
+                $serie   = $all_values[0];
+            }
+            if ($tipo_ref == "N° Receta" && !is_numeric($serie)) {
+                return false;
+            }
             return count($all_values) == 2;
         });
         Validator::extend('checkedcodref', function ($attribute, $value, $parameters, $validator) {
@@ -113,14 +120,17 @@ class OrdenLaboratorioStoreRequest extends FormRequest
         $tipo_ref = $this->request->get('TipoReferencia');
         $req_mssg = "";
         $frmt_mssg = "";
+        $unique_mssg = "";
         switch ($tipo_ref) {
             case 'N° Boleta':
                 $req_mssg = "Debe ingresar la serie-correlativo de la boleta";
                 $frmt_mssg = "Formato debe ser SERIE-CORRELATIVO Ejemplo:'B002-00000666'";
+                $unique_mssg = "Esta boleta ya ah sido registrada";
                 break;
             case 'N° Receta':
                 $req_mssg = "Debe ingresar la serie-correlativo de la receta";
-                $frmt_mssg = "Formato debe ser SERIE-CORRELATIVO Ejemplo:'001-666'";
+                $frmt_mssg = "Formato DE RECETA debe ser SERIE-CORRELATIVO Ejemplo:'001-666'";
+                $unique_mssg = "Esta receta ya ah sido registrada";
                 break;
             default:
                 $req_mssg = "Debe ingresar TipoSolicitud(3 PRIMERAS LETRAS)-DNIPACIENTE, Ejemp: 'SOLICITUD DE EXAMEN' => 'SOL-12345678'";
@@ -129,7 +139,7 @@ class OrdenLaboratorioStoreRequest extends FormRequest
         }
         return [
             'TipoReferencia.required'   => "Debe de selecionar el tipo de referencia",
-            'CodigoReferencia.unique' => "Esta boleta ya ah sido registrada",
+            'CodigoReferencia.unique' => $unique_mssg,
             'CodigoReferencia.required' => $req_mssg,
             'CodigoReferencia.checkedformatocodref' => $frmt_mssg,
             'CodigoReferencia.checkedcodref' => "El codigo de referencia no ah sido registrado en caja",
