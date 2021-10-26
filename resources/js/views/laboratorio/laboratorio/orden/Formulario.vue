@@ -117,7 +117,7 @@
                     <v-col cols="2" sm="2" md="1" class="py-0">
                       <v-checkbox
                         v-model="ordenLaboratorio.EsExterno"
-                        label="PACIENTE PARTICULAR"
+                        label="Paciente Particular"
                         color="primary"
                         hide-details
                       ></v-checkbox>
@@ -130,7 +130,7 @@
                         @click="pacienteExtDialog = true"
                       >
                         <div class="text-wrap" style="width: 8rem">
-                          Paciente Externo
+                          Paciente Particular
                         </div>
                         <v-icon right dark>mdi-account-search</v-icon>
                       </v-btn>
