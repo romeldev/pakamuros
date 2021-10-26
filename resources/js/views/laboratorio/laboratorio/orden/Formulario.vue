@@ -117,7 +117,7 @@
                     <v-col cols="2" sm="2" md="1" class="py-0">
                       <v-checkbox
                         v-model="ordenLaboratorio.EsExterno"
-                        label="Paciente externo"
+                        label="PACIENTE PARTICULAR"
                         color="primary"
                         hide-details
                       ></v-checkbox>
