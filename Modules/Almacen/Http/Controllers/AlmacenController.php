@@ -7,6 +7,7 @@ use Modules\Almacen\Models\Almacen;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Modules\Almacen\Models\CentroCosto;
 
 class AlmacenController extends Controller
 {
@@ -16,6 +17,12 @@ class AlmacenController extends Controller
         $per_page = $request->per_page ?? self::nElementosPagina;
         $records = $this->getRecords($request->search);
         return ['status' => 200, 'resultado' => $records->paginate($per_page)];
+    }
+    public function formMeans()
+    {
+        $centro_costo =  CentroCosto::where('estado', '=', true)->orderBy('nombre')
+            ->get();
+        return compact('centro_costo');
     }
     public function store(Request $request)
     {

@@ -168,7 +168,7 @@ export default {
     "action.centro_costo": {
       handler: function (val, oldVal) {
         if (val === "SUCCESS") {
-          this.getCentrosCosto();
+          this.getFormMeans();
         }
       },
     },
@@ -178,18 +178,18 @@ export default {
   },
   methods: {
     initState() {
-      this.getCentrosCosto();
+      this.getFormMeans();
       this.getResponsables();
     },
     openFormCentroCosto() {
       this.showForm.centro_costo = true;
       this.action.centro_costo = "CREATE";
     },
-    getCentrosCosto() {
+    getFormMeans() {
       axios
-        .post("/api/almacen/centro-costo/list-select")
+        .post("/almacen/almacen/form-alm")
         .then(({ data }) => {
-          this.entriesCentroCosto = data;
+          this.entriesCentroCosto = data.centro_costo;
         })
         .catch((error) => {
           Toast.fire({

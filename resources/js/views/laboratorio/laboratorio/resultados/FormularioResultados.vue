@@ -4,7 +4,7 @@
       <spinner></spinner>
     </v-row>
     <v-card v-for="(area, key_a, index_a) in items" :key="index_a">
-      <v-card-title class="blue-grey lighten-5 justify-center"
+      <v-card-title class="justify-center"
         >ÁREA: {{ key_a }}
       </v-card-title>
       <v-card-text class="d-flex flex-wrap mt-3" flat tile>
@@ -922,7 +922,7 @@ export default {
       }
     },
     checkInput(item) {
-      let color = "black--text";
+      let color = "";
       let tieneValRef = item.TieneValorReferencial;
       let tipValRef = item.TipoValorReferencial;
       let tipCampo = item.TipoCampo;
@@ -975,7 +975,7 @@ export default {
       return color;
     },
     switchInput(tipValRef, result, min, max) {
-      let _cls = "black--text";
+      let _cls = "";
       switch (tipValRef) {
         case "rango":
           if (parseFloat(result) < parseFloat(min)) {

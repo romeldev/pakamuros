@@ -31,10 +31,12 @@ class CreateAlmAlmacenesTable extends Migration
             $table->boolean('estado')->default(true);
             $table->unsignedBigInteger('centro_costo_id');
             $table->unsignedBigInteger('empleado_id');
+            $table->unsignedBigInteger('tipo_almacen_id');
             $table->dateTime('fecha_reg', 0)->useCurrent();
             $table->dateTime('fecha_act')->nullable();
 
             $table->foreign('centro_costo_id')->references('id')->on('alm_centros_costo');
+            $table->foreign('tipo_almacen_id')->references('id')->on('alm_tipos_almacen');
         });
 
         DB::connection('sqlsrv_sigh')->table('ListBarGrupos')->insertGetId(

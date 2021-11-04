@@ -286,7 +286,7 @@ __webpack_require__.r(__webpack_exports__);
     "action.centro_costo": {
       handler: function handler(val, oldVal) {
         if (val === "SUCCESS") {
-          this.getCentrosCosto();
+          this.getFormMeans();
         }
       }
     }
@@ -296,19 +296,19 @@ __webpack_require__.r(__webpack_exports__);
   },
   methods: {
     initState: function initState() {
-      this.getCentrosCosto();
+      this.getFormMeans();
       this.getResponsables();
     },
     openFormCentroCosto: function openFormCentroCosto() {
       this.showForm.centro_costo = true;
       this.action.centro_costo = "CREATE";
     },
-    getCentrosCosto: function getCentrosCosto() {
+    getFormMeans: function getFormMeans() {
       var _this = this;
 
-      axios.post("/api/almacen/centro-costo/list-select").then(function (_ref) {
+      axios.post("/almacen/almacen/form-alm").then(function (_ref) {
         var data = _ref.data;
-        _this.entriesCentroCosto = data;
+        _this.entriesCentroCosto = data.centro_costo;
       })["catch"](function (error) {
         Toast.fire({
           icon: "error",

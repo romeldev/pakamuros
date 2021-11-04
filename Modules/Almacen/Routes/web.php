@@ -14,6 +14,7 @@ Route::group(['prefix' => 'almacen'], function () {
 
     Route::group(['prefix' => 'almacen','middleware'=>'auth'], function () {
         Route::post('records', 'AlmacenController@records');
+        Route::post('form-alm', 'AlmacenController@formMeans');
     });
 
     Route::group(['prefix' => 'inventarios','middleware'=>'auth'], function () {

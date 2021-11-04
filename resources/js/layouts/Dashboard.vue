@@ -71,12 +71,12 @@
             >
               <template v-slot:activator="{ on, attrs }">
                 <v-list-item v-bind="attrs" v-on="on">
-<!--                  <v-list-item-action>-->
-<!--                    <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>-->
-<!--                  </v-list-item-action>-->
+                  <!--                  <v-list-item-action>-->
+                  <!--                    <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>-->
+                  <!--                  </v-list-item-action>-->
                   <v-list-item-title>
-                      <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>
-                      {{ grupo.title }}
+                    <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>
+                    {{ grupo.title }}
                   </v-list-item-title>
                 </v-list-item>
               </template>
@@ -106,6 +106,12 @@
             </v-menu>
           </v-list>
         </v-menu>
+        <v-btn @click="changeTheme()" text :color="darkTheme === true ?'warning':''">
+          <v-icon>
+            {{ darkTheme === true ? "mdi-brightness-5" : "mdi-brightness-3" }}
+          </v-icon>
+          {{themeMessage}}
+        </v-btn>
       </v-toolbar-title>
       <v-spacer />
       <v-chip
@@ -181,6 +187,7 @@ export default {
   props: ["user"],
   data() {
     return {
+      darkTheme: false,
       clipped: false,
       returnPassForm: false,
       showReports: false,
@@ -299,35 +306,39 @@ export default {
           ],
         },
 
-          {
+        {
+          icon: "mdi-file-pdf",
+          clave: "HOSPITALIZACION",
+          title: "Hospitalización",
+          color: "",
+          items: [
+            {
               icon: "mdi-file-pdf",
-              clave: "HOSPITALIZACION",
-              title: "Hospitalización",
+              title: "Relación de camas",
+              to: { name: "hospitalizacion.reporte.relacion_camas" },
+              clave: "ID_HCamasH",
               color: "",
-              items: [
-                  {
-                      icon: "mdi-file-pdf",
-                      title: "Relación de camas",
-                      to: { name: "hospitalizacion.reporte.relacion_camas" },
-                      clave: "ID_HCamasH",
-                      color: "",
-                  },
-                  {
-                      icon: "mdi-file-pdf",
-                      title: "Cuentas sin Cod. Prestación",
-                      to: { name: "hospitalizacion.reporte.cuentas_sin_codigo_prestacion" },
-                      clave: "ID_IngresosHospitalarios",
-                      color: "",
-                  },
-                  {
-                      icon: "mdi-file-pdf",
-                      title: "Ingresos diarios",
-                      to: { name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria" },
-                      clave: "ID_IngresosHospitalarios",
-                      color: "",
-                  },
-              ],
-          },
+            },
+            {
+              icon: "mdi-file-pdf",
+              title: "Cuentas sin Cod. Prestación",
+              to: {
+                name: "hospitalizacion.reporte.cuentas_sin_codigo_prestacion",
+              },
+              clave: "ID_IngresosHospitalarios",
+              color: "",
+            },
+            {
+              icon: "mdi-file-pdf",
+              title: "Ingresos diarios",
+              to: {
+                name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria",
+              },
+              clave: "ID_IngresosHospitalarios",
+              color: "",
+            },
+          ],
+        },
       ],
     };
   },
@@ -343,7 +354,16 @@ export default {
     this.VueEnv = this.$store.getters.GET_ENV_VUE;
     this.LaravelEnv = this.$store.getters.GET_ENV_LARAVEL;
   },
+  computed: {
+    themeMessage() {
+      return this.darkTheme === true ? "MODO DIA" : "MODO NOCHE";
+    },
+  },
   methods: {
+    changeTheme() {
+      this.$vuetify.theme.dark = !this.darkTheme;
+      this.darkTheme = !this.darkTheme;
+    },
     update() {
       axios
         .get("/cache/clear")

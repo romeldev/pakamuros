@@ -604,7 +604,7 @@ export default {
       }
     },
     checkInput(item) {
-      let color = "black--text";
+      let color = "";
       let tieneValRef = item.TieneValorReferencial;
       let tipValRef = item.TipoValorReferencial;
       let tipCampo = item.TipoCampo;
@@ -657,7 +657,7 @@ export default {
       return color;
     },
     switchInput(tipValRef, result, min, max) {
-      let _cls = "black--text";
+      let _cls = "";
       switch (tipValRef) {
         case "rango":
           if (parseFloat(result) < parseFloat(min)) {

@@ -88,13 +88,13 @@
         :hide-default-footer="true"
       >
         <template v-slot:item.Estado="{ item }">
-          <!-- <v-chip class="ma-2" color="amber" small dark text-color="black">Proceso</v-chip>-->
+          <!-- <v-chip class="ma-2" color="amber" small  text-color="black">Proceso</v-chip>-->
           <v-chip
             class="ma-2 py-0 my-0"
             :color="getColor(item)"
             label
             x-small
-            dark
+
             text-color="white"
             v-text="item.Estado"
           >
@@ -105,7 +105,7 @@
             label
             outlined
             x-small
-            dark
+
             :text-color="getColorImpresion(item)"
           >
             {{
@@ -128,11 +128,9 @@
         <template v-slot:item.DescripcionServicio="{ item }">
             <v-chip
             class="ma-2 py-0 my-0"
-            :color="black"
             label
             outlined
             x-small
-            :text-color="black"
             v-text="item.DescripcionServicio "
           >
           </v-chip><br>
@@ -161,7 +159,7 @@
             <template v-slot:activator="{ on, attrs }">
               <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary" small>
                 Acciones
-                <v-icon right dark>
+                <v-icon right >
                   mdi-arrow-down-drop-circle-outline
                 </v-icon></v-btn
               >
@@ -172,7 +170,7 @@
                 v-if="can('OrdenesPatologia', 'Modificar')"
               >
                 <v-list-item-title class="blue-grey--text">
-                  <v-icon color="blue-grey" left dark>
+                  <v-icon color="blue-grey" left >
                     mdi-beaker-plus-outline
                   </v-icon>
                   Ingresar Resultados</v-list-item-title
@@ -180,7 +178,7 @@
               </v-list-item>
               <v-list-item @click="downloadInformePaciente(item)">
                 <v-list-item-title class="green--text">
-                  <v-icon color="green" left dark> mdi-file-pdf </v-icon>
+                  <v-icon color="green" left > mdi-file-pdf </v-icon>
                   Reporte completo</v-list-item-title
                 >
               </v-list-item>
@@ -189,13 +187,13 @@
                 @click="displayReportByCustomViews(item)"
               >
                 <v-list-item-title class="indigo--text">
-                  <v-icon color="indigo" left dark> mdi-file-pdf </v-icon>
+                  <v-icon color="indigo" left > mdi-file-pdf </v-icon>
                   Reporte por plantillas</v-list-item-title
                 >
               </v-list-item>
               <v-list-item @click="displayReportByArea(item)">
                 <v-list-item-title class="teal--text">
-                  <v-icon color="teal" left dark> mdi-file-pdf </v-icon>
+                  <v-icon color="teal" left > mdi-file-pdf </v-icon>
                   Reporte por area</v-list-item-title
                 >
               </v-list-item>
@@ -204,13 +202,13 @@
                 @click="editarExamenes(item)"
               >
                 <v-list-item-title class="blue--text">
-                  <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
+                  <v-icon color="blue" left > mdi-pencil-outline </v-icon>
                   Editar examenes</v-list-item-title
                 >
               </v-list-item>
               <v-list-item v-if="false" @click="cambiarEstadoImpresion(item)">
                 <v-list-item-title class="black--text">
-                  <v-icon color="black" left dark> mdi-printer-check </v-icon>
+                  <v-icon color="black" left > mdi-printer-check </v-icon>
                   Marcar como Impreso</v-list-item-title
                 >
               </v-list-item>
@@ -222,7 +220,7 @@
                 "
               >
                 <v-list-item-title class="red--text">
-                  <v-icon color="red" left dark>mdi-trash-can-outline</v-icon>
+                  <v-icon color="red" left >mdi-trash-can-outline</v-icon>
                   Eliminar</v-list-item-title
                 >
               </v-list-item>
@@ -487,7 +485,7 @@ export default {
     getColorImpresion({ EstadoImpresion }) {
       switch (EstadoImpresion) {
         case "Impreso":
-          return "black";
+          return "";
           break;
         case "No Impreso":
           return "red";
