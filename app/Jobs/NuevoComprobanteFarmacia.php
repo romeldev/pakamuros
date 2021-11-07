@@ -56,5 +56,10 @@ class NuevoComprobanteFarmacia implements ShouldQueue
     {
         echo $exception->getMessage() . "\n";
         NuevoComprobanteFarmacia::dispatch($this->IdComprobantePago)->delay(Carbon::now()->addSeconds(60));
+        try {
+            //code...
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
     }
 }

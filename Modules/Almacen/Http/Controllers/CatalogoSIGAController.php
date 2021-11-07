@@ -5,9 +5,13 @@ namespace Modules\Almacen\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Modules\Almacen\Models\SIGA\CatalogoBienServicio;
+use Modules\Almacen\Models\SIGA\CentroCosto;
 use Modules\Almacen\Models\SIGA\ClaseBien;
 use Modules\Almacen\Models\SIGA\FamiliaBien;
 use Modules\Almacen\Models\SIGA\GrupoBien;
+use Modules\Almacen\Models\SIGA\KardexAlmacen;
+use Modules\Almacen\Models\SIGA\KardexInventario;
+use Modules\Almacen\Models\SIGA\MovimientoAlmacen;
 
 class CatalogoSIGAController extends Controller
 {
@@ -96,5 +100,14 @@ class CatalogoSIGAController extends Controller
             }
         }
         return $model;
+    }
+    public function test()
+    {
+        $mov = MovimientoAlmacen::with('almacen')->take(2)->get()->toArray();
+        $kard = KardexAlmacen::with('almacen','bien')->take(2)->get()->toArray();
+        $kard_invt = KardexInventario::take(2)->get()->toArray();
+        $kard_invt = KardexInventario::take(2)->get()->toArray();
+        $centro = CentroCosto::WhereIsNotChild()->take(5)->get()->toArray();
+        dd( $mov,$kard, $kard_invt,$centro);
     }
 }

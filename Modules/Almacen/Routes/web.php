@@ -10,6 +10,8 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('items/records', 'CatalogoSIGAController@records');
         Route::get('items/buscar/{grupo}/{clase}/{familia}', 'CatalogoSIGAController@items');
         Route::get('item/buscar/{grupo}/{clase}/{familia}/{item}', 'CatalogoSIGAController@buscarItem');
+
+        Route::get('test', 'CatalogoSIGAController@test');
     });
 
     Route::group(['prefix' => 'almacen','middleware'=>'auth'], function () {
