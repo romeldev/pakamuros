@@ -54,7 +54,7 @@ class InventarioCabecera extends Model
         return $btns;
     }
 
-    public function scopeByUserSelect($builder)
+    public function scopeByUserAuth($builder)
     {
         $inventario_ids = DB::table('alm_almacen_responsable AS alm_res')
             ->join('alm_inventarios AS inv', 'alm_res.almacen_id', 'inv.almacen_id')

@@ -40,17 +40,18 @@ class CreateAlmInventarioDetallesTable extends Migration
             $table->integer('cantidad_faltante')->default(0);
             $table->integer('cantidad_sobrante')->default(0);
             $table->timestamps();
-
-            DB::connection('sqlsrv_sigh')->table('ListBarItems')->insert(
-                [
-                    'Texto'       => 'Ingresos',
-                    'Clave'       => $this->sub_mod_key,
-                    'IdListGrupo' => $this->mod_id,
-                    'Indice'      =>  1,
-                    'KeyIcon'     => 'HistoriaClinica'
-                ]
-            );
+            $table->foreign('inventario_id')->references('id')->on('alm_inventarios');
         });
+
+        DB::connection('sqlsrv_sigh')->table('ListBarItems')->insert(
+            [
+                'Texto'       => 'Ingresos',
+                'Clave'       => $this->sub_mod_key,
+                'IdListGrupo' => $this->mod_id,
+                'Indice'      =>  1,
+                'KeyIcon'     => 'HistoriaClinica'
+            ]
+        );
 
     }
 

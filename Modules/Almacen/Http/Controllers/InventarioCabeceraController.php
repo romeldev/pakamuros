@@ -14,7 +14,7 @@ class InventarioCabeceraController extends Controller
     const nElementosPagina = 10;
     public function filter()
     {
-        $inventories = Inventario::ByUserSelect()->select('id', 'numero_inventario', 'almacen_id')
+        $inventories = Inventario::ByUserAuth()->select('id', 'numero_inventario', 'almacen_id')
             ->where('estado_inventario_id', 1)->get()->transform(function ($item) {
                 return ['value' => intval($item->id), 'text' => "N° $item->numero_inventario - " . $item->almacen->nombre . " - " . $item->almacen->centro_costo->nombre];
             });
@@ -22,7 +22,7 @@ class InventarioCabeceraController extends Controller
     }
     public function formBienMeans()
     {
-        $inventories = Inventario::ByUserSelect()->select('id', 'numero_inventario', 'almacen_id')
+        $inventories = Inventario::ByUserAuth()->select('id', 'numero_inventario', 'almacen_id')
             ->where('estado_inventario_id', 1)->get()->transform(function ($item) {
                 return ['value' => intval($item->id), 'text' => "N° $item->numero_inventario - " . $item->almacen->nombre . " - " . $item->almacen->centro_costo->nombre];
             });
@@ -60,7 +60,7 @@ class InventarioCabeceraController extends Controller
     }
     private function getRecords($request)
     {
-        $records = InventarioCabecera::ByUserSelect()->with(['bien','inventario']);
+        $records = InventarioCabecera::ByUserAuth()->with(['bien','inventario']);
         if ($request->inventario_id != null) {
             $records->where('inventario_id',$request->inventario_id);
         }

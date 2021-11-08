@@ -41,6 +41,22 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::post('detalle/store', 'IngresosController@store');
         Route::post('detalle/nullify', 'IngresosController@nullify');
     });
+    Route::group(['prefix' => 'solicitudes','middleware'=>'auth'], function () {
+        Route::get('filter', 'SolicitudController@filter');
+        Route::get('form-sol', 'SolicitudController@formSolMeans');
+        Route::get('records', 'SolicitudController@records');
+        Route::get('detalle', 'SolicitudController@detalle');
+        Route::post('detalle/store', 'SolicitudController@store');
+        Route::post('detalle/nullify', 'SolicitudController@nullify');
+    });
+    Route::group(['prefix' => 'movimientos/ingresos','middleware'=>'auth'], function () {
+        Route::get('filter', 'IngresosController@filter');
+        Route::get('form-bien', 'IngresosController@formBienMeans');
+        Route::get('records', 'IngresosController@records');
+        Route::get('detalle', 'IngresosController@detalle');
+        Route::post('detalle/store', 'IngresosController@store');
+        Route::post('detalle/nullify', 'IngresosController@nullify');
+    });
 });
 
 

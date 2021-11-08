@@ -16,14 +16,14 @@ class InventarioController extends Controller
     const nElementosPagina = 10;
     public function filter()
     {
-        $almacenes = Almacen::ByUserSelect()->select('id as value', 'nombre as text','centro_costo_id')->get()->transform(function ($item) {
+        $almacenes = Almacen::ByUserAuth()->select('id as value', 'nombre as text','centro_costo_id')->get()->transform(function ($item) {
             return ['value' => intval($item->value), 'text' => "$item->text - ".$item->centro_costo->nombre];
         });
         return compact('almacenes');
     }
     public function formInvMeans()
     {
-        $almacenes = Almacen::ByUserSelect()->select('id as value', 'nombre as text','centro_costo_id')->get()->transform(function ($item) {
+        $almacenes = Almacen::ByUserAuth()->select('id as value', 'nombre as text','centro_costo_id')->get()->transform(function ($item) {
             return ['value' => intval($item->value), 'text' => "$item->text - ".$item->centro_costo->nombre];
         });
         $estados = EstadoInventario::select('id as value', 'nombre as text')->get()->transform(function ($item) {

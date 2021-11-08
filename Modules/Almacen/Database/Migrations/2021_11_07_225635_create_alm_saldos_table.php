@@ -15,8 +15,17 @@ class CreateAlmSaldosTable extends Migration
     {
         Schema::create('alm_saldos', function (Blueprint $table) {
             $table->id();
-
+            $table->unsignedBigInteger('inventario_id');
+            $table->string('TIPO_BIEN');
+            $table->string('GRUPO_BIEN');
+            $table->string('CLASE_BIEN');
+            $table->string('FAMILIA_BIEN');
+            $table->string('ITEM_BIEN');
+            $table->integer('cantidad');
+            $table->float('precio');
             $table->timestamps();
+
+            $table->foreign('inventario_id')->references('id')->on('alm_inventarios');
         });
     }
 

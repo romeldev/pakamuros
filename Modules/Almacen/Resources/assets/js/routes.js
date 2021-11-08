@@ -34,5 +34,17 @@ export const almacenRoutes = {
             component: require('./views/movimientos/Index.vue').default,
             props: { clave: "OXPRESC" },
         },
+        {
+            path: "/spa/almacen/solicitudes",
+            name: "alm.solicitudes",
+            component: require('./views/solicitudes/Index.vue').default,
+            props: { clave: "OXPRESC" },
+        },
+        {
+            path: "/spa/almacen/saldos",
+            name: "alm.saldos",
+            component: require('./views/saldos/Index.vue').default,
+            props: { clave: "OXPRESC" },
+        },
     ]
 };

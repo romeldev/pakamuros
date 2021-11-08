@@ -21,6 +21,14 @@ class CreateAlmCentrosCostoTable extends Migration
             $table->dateTime('fecha_reg',0)->useCurrent();
             $table->dateTime('fecha_act')->nullable();
         });
+
+        DB::table('alm_centros_costo')->insert(
+            [
+                'nombre'      => 'NINGUNO',
+                'estado'      => false,
+                'empleado_id' => 738
+            ]
+        );
     }
 
     /**

@@ -37,6 +37,14 @@ class CreateAlmAlmacenesTable extends Migration
             $table->foreign('centro_costo_id')->references('id')->on('alm_centros_costo');
         });
 
+        DB::table('alm_almacenes')->insert(
+            [
+                'nombre'          => 'NINGUNO',
+                'centro_costo_id' => 1,
+                'empleado_id'     => 738
+            ]
+        );
+
         DB::connection('sqlsrv_sigh')->table('ListBarGrupos')->insertGetId(
             [
                 'IdListGrupo' =>  $this->mod_id,

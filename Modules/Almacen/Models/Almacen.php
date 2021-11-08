@@ -35,7 +35,7 @@ class Almacen extends Model
         'centro_costo_id' => 'integer'
     ];
 
-    public function scopeByUserSelect($builder)
+    public function scopeByUserAuth($builder)
     {
         $almacenes_id = DB::table('alm_almacen_responsable')
         ->where('empleado_id','=',Auth::user()->IdEmpleado)->pluck('almacen_id');

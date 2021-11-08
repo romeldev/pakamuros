@@ -19,6 +19,12 @@ class CreateAlmAlmacenResponsableTable extends Migration
             $table->unsignedBigInteger('empleado_id');
             $table->foreign('almacen_id')->references('id')->on('alm_almacenes');
         });
+        DB::table('alm_almacen_responsable')->insert(
+            [
+                'almacen_id'  => 1,
+                'empleado_id' => 738
+            ]
+        );
     }
 
     /**

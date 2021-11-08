@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateAlmTiposSalidasBienTable extends Migration
+class CreateAlmEstadosMovimientoTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,11 +13,16 @@ class CreateAlmTiposSalidasBienTable extends Migration
      */
     public function up()
     {
-        Schema::create('alm_tipos_salidas_bien', function (Blueprint $table) {
+        Schema::create('alm_estados_movimiento', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
-            $table->boolean('estado')->default(true);
         });
+        DB::table('alm_estados_movimiento')->insert(
+            [
+                ['nombre' => 'Registrado'],
+                ['nombre' => 'Anulado'],
+            ]
+        );
     }
 
     /**
@@ -27,6 +32,6 @@ class CreateAlmTiposSalidasBienTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('alm_tipos_salidas_bien');
+        Schema::dropIfExists('alm_estados_movimiento');
     }
 }

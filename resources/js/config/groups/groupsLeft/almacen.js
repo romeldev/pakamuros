@@ -22,6 +22,12 @@ export const almacenGroup = {
             clave: "OXPRESC",
         },
         {
+            icon: "mdi-file-document-outline",
+            title: "Solicitudes",
+            to: { name: "alm.solicitudes" },
+            clave: "OXPRESC",
+        },
+        {
             icon: "mdi-swap-horizontal",
             title: "Movimientos",
             to: { name: "alm.movimientos" },

@@ -3,6 +3,8 @@
 namespace Modules\Almacen\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class CentroCosto extends Model
 {
@@ -23,4 +25,19 @@ class CentroCosto extends Model
         'empleado_id',
         'estado',
     ];
+
+    public function scopeByUserAuth($builder)
+    {
+        $almacenes_id = DB::table('alm_almacen_responsable')
+        ->where('empleado_id','=',Auth::user()->IdEmpleado)->pluck('almacen_id');
+        $centros_costo_id = DB::table('alm_almacenes')->whereIn('id',$almacenes_id)->pluck('centro_costo_id');
+        $builder->whereIn('id',$centros_costo_id);
+    }
+    public function scopeByUserNotAuth($builder)
+    {
+        $almacenes_id = DB::table('alm_almacen_responsable')
+        ->where('empleado_id','=',Auth::user()->IdEmpleado)->pluck('almacen_id');
+        $centros_costo_id = DB::table('alm_almacenes')->whereIn('id',$almacenes_id)->pluck('centro_costo_id');
+        $builder->whereNotIn('id',$centros_costo_id);
+    }
 }

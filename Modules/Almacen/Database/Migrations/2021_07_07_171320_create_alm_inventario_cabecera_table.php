@@ -27,6 +27,8 @@ class CreateAlmInventarioCabeceraTable extends Migration
             $table->integer('cantidad_faltante')->default(0);
             $table->integer('cantidad_sobrante')->default(0);
             $table->timestamps();
+
+            $table->foreign('inventario_id')->references('id')->on('alm_inventarios');
         });
     }
 

@@ -205,7 +205,7 @@ export default {
     //FormCentroCosto: () => import("./FormCentroCosto"),
   },
   data: () => ({
-    url_root: "almacen/inventario/ingresos",
+    url_root: "almacen/movimientos/ingresos",
     loading: false,
     toggle_exclusive: undefined,
     entriesInventories: new Array(),
