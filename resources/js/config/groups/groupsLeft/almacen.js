@@ -1,25 +1,37 @@
 export const almacenGroup = {
     icon: "mdi-floor-plan",
-    clave: "ALM",
+    clave: "OX",
     title: "Almacen",
     items: [
         {
             icon: "mdi-warehouse",
             title: "Almacenes",
             to: { name: "alm.almacen" },
-            clave: "ALMALM",
+            clave: "OXPRESC",
         },
         {
             icon: "mdi-clipboard-edit-outline",
             title: "Inventario",
             to: { name: "alm.inventario" },
-            clave: "ALMINV",
+            clave: "OXPRESC",
         },
         {
             icon: "mdi-home-import-outline",
             title: "Ingresos",
             to: { name: "alm.ingresos" },
-            clave: "ALMING",
+            clave: "OXPRESC",
+        },
+        {
+            icon: "mdi-swap-horizontal",
+            title: "Movimientos",
+            to: { name: "alm.movimientos" },
+            clave: "OXPRESC",
+        },
+        {
+            icon: "mdi-merge",
+            title: "Saldos",
+            to: { name: "alm.saldos" },
+            clave: "OXPRESC",
         },
     ],
 };

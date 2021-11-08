@@ -4,7 +4,7 @@
       class="card-header d-flex justify-space-between"
       style="background-color: #fff"
     >
-      <h3 class="my-0">INGRESOS A ALMACEN</h3>
+      <h3 class="my-0">INGRESOS A ALMACEN DESDE ALMACÉN PRINCIPAL</h3>
       <v-btn
         depressed
         color="success"
@@ -21,7 +21,7 @@
         <simple-data-table
           :applyCustomer="true"
           :resource="resource"
-          :filtersAvailable="Array('inventario','nombre_item')"
+          :filtersAvailable="Array('inventario', 'nombre_item')"
           ref="childIngresosSimpleDataTable"
         >
           <tr slot="heading">
@@ -47,7 +47,13 @@
             <td>
               <v-menu bottom offset-y>
                 <template v-slot:activator="{ on, attrs }">
-                  <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
+                  <v-btn
+                    class="ma-0"
+                    v-bind="attrs"
+                    v-on="on"
+                    color="primary"
+                    x-small
+                  >
                     Acciones
                     <v-icon right dark>
                       mdi-arrow-down-drop-circle-outline
@@ -57,7 +63,7 @@
                 <v-list>
                   <v-list-item
                     v-if="can(clave, 'Modificar') && row.show_btns.edit"
-                    @click="openBienForm('UPDATE',row)"
+                    @click="openBienForm('UPDATE', row)"
                   >
                     <v-list-item-title class="blue--text">
                       <v-icon color="blue" left dark>
@@ -98,16 +104,17 @@ import SimpleDataTable from "../../components/SimpleDataTable.vue";
 import FormBien from "./FormBien.vue";
 export default {
   props: {
-    clave: { type: String, required: false, default: "INVGENALM" },
+    clave: { type: String, required: false, default: "OXPRESC" },
   },
   components: {
     SimpleDataTable,
     FormBien,
   },
   data: () => ({
+    tab: 0,
     pageSizes: [3, 6, 9],
     loading: false,
-    resource: "almacen/inventario/cabecera",
+    resource: "almacen/inventario/ingresos",
     entriesItems: [],
     headers: [],
     searchTipesItems: [],

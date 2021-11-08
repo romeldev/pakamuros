@@ -15,7 +15,7 @@ class IngresosController extends Controller
     public function filter()
     {
         $inventories = Inventario::ByUserSelect()->select('id', 'numero_inventario', 'almacen_id')
-                       ->where('estado_inventario_id', 1)->get()->transform(function ($item) {
+            ->where('estado_inventario_id', 1)->get()->transform(function ($item) {
                 return ['value' => intval($item->id), 'text' => "N° $item->numero_inventario - " . $item->almacen->nombre . " - " . $item->almacen->centro_costo->nombre];
             });
         return compact('inventories');
@@ -23,7 +23,7 @@ class IngresosController extends Controller
     public function formBienMeans()
     {
         $inventories = Inventario::ByUserSelect()->select('id', 'numero_inventario', 'almacen_id')
-                       ->where('estado_inventario_id', 1)->get()->transform(function ($item) {
+            ->where('estado_inventario_id', 1)->get()->transform(function ($item) {
                 return ['value' => intval($item->id), 'text' => "N° $item->numero_inventario - " . $item->almacen->nombre . " - " . $item->almacen->centro_costo->nombre];
             });
         return compact('inventories');
@@ -31,7 +31,7 @@ class IngresosController extends Controller
     public function records(Request $request)
     {
         $per_page = $request->per_page ?? self::nElementosPagina;
-        $records = $this->getRecords($request->search);
+        $records = $this->getRecords($request);
         return $records->paginate($per_page);
     }
     public function store(Request $request)
@@ -40,7 +40,19 @@ class IngresosController extends Controller
         try {
             InventarioDetalle::AddNewDetail($request->all());
             DB::commit();
-            return ['status' => 500, 'message' => "Migración satisfactoria - DEBUG"];
+            return ['status' => 200, 'message' => "Operación realizada con exito"];
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ['status' => 500, 'message' => $e->getMessage()];
+        }
+    }
+    public function nullify(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            InventarioDetalle::NullifyDetail($request->all());
+            DB::commit();
+            return ['status' => 200, 'message' => "Operación realizada con exito"];
         } catch (\Exception $e) {
             DB::rollBack();
             return ['status' => 500, 'message' => $e->getMessage()];
@@ -48,7 +60,26 @@ class IngresosController extends Controller
     }
     private function getRecords($request)
     {
-        $records = InventarioCabecera::with('bien');
+        $records = InventarioCabecera::ByUserSelect()->with(['bien','inventario']);
+        if ($request->inventario_id != null) {
+            $records->where('inventario_id',$request->inventario_id);
+        }
+        if ($request->nombre_item != null) {
+            $records->WhereByItemName($request->nombre_item);
+        }
         return $records;
+    }
+
+    public function detalle(Request $request)
+    {
+        $detalles = InventarioDetalle::Where([
+            ['inventario_id', '=', $request->inventario_id],
+            ['TIPO_BIEN', '=', $request->TIPO_BIEN],
+            ['GRUPO_BIEN', '=', $request->GRUPO_BIEN],
+            ['CLASE_BIEN', '=', $request->CLASE_BIEN],
+            ['FAMILIA_BIEN', '=', $request->FAMILIA_BIEN],
+            ['ITEM_BIEN', '=', $request->ITEM_BIEN]
+        ])->get();
+        return compact('detalles');
     }
 }

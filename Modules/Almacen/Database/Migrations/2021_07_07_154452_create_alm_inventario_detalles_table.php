@@ -31,6 +31,7 @@ class CreateAlmInventarioDetallesTable extends Migration
             $table->string('FAMILIA_BIEN');
             $table->string('ITEM_BIEN');
             $table->string('lote');
+            $table->boolean('estado')->default(true);
             $table->dateTime('fecha_vencimiento',0)->nullable();
             $table->integer('cantidad');
             $table->float('precio');

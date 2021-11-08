@@ -26,7 +26,7 @@ class InventarioRequest extends FormRequest
     {
         $almacen_id = $this->request->get('almacen_id');
         Validator::extend('uniquenumberforalmacen', function ($attribute, $value, $parameters, $validator) use ($almacen_id) {
-            $count = DB::table('alm_inventario')->where('numero_inventario', $value)
+            $count = DB::table('alm_inventarios')->where('numero_inventario', $value)
                 ->where('almacen_id', $almacen_id)
                 ->count();
             return $count === 0;

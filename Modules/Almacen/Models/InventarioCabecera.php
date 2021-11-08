@@ -47,7 +47,7 @@ class InventarioCabecera extends Model
         $btns = (object)['edit' => false];
         if (Auth::check()) {
             $inventario_ids = DB::table('alm_almacen_responsable AS alm_res')
-                ->join('alm_inventario AS inv', 'alm_res.almacen_id', 'inv.almacen_id')
+                ->join('alm_inventarios AS inv', 'alm_res.almacen_id', 'inv.almacen_id')
                 ->where('alm_res.empleado_id', '=', Auth::user()->IdEmpleado)->pluck('inv.id');
             $btns->edit = in_array($this->inventario_id, $inventario_ids->toArray());
         }
@@ -57,7 +57,7 @@ class InventarioCabecera extends Model
     public function scopeByUserSelect($builder)
     {
         $inventario_ids = DB::table('alm_almacen_responsable AS alm_res')
-            ->join('alm_inventario AS inv', 'alm_res.almacen_id', 'inv.almacen_id')
+            ->join('alm_inventarios AS inv', 'alm_res.almacen_id', 'inv.almacen_id')
             ->where('alm_res.empleado_id', '=', Auth::user()->IdEmpleado)->pluck('inv.id');
         $builder->whereIn('inventario_id', $inventario_ids);
     }
@@ -136,6 +136,33 @@ class InventarioCabecera extends Model
             $invDetalle->delete();
             $invCab->delete();
         }
+        return $invCab;
+    }
+    /**
+     * Nullify INVENTARIOCABECERA WITH REMOVED DETAIL
+     *
+     * @param InventarioDetalle $invDetalle
+     * @return InventarioCabecera
+     */
+    public static function InventarioDetailNullify(InventarioDetalle $invDetalle)
+    {
+        $invCab = InventarioCabecera::firstWhere([
+            ['inventario_id', '=', $invDetalle->inventario_id],
+            ['TIPO_BIEN', '=', $invDetalle->TIPO_BIEN],
+            ['GRUPO_BIEN', '=', $invDetalle->GRUPO_BIEN],
+            ['CLASE_BIEN', '=', $invDetalle->CLASE_BIEN],
+            ['FAMILIA_BIEN', '=', $invDetalle->FAMILIA_BIEN],
+            ['ITEM_BIEN', '=', $invDetalle->ITEM_BIEN]
+        ]);
+        $invDetalle->estado = false;
+        $invDetalle->save();
+        $lastInvDetalle = $invCab->last_detalle;
+        //UPDATE CABECERA
+        $invCab->cantidad           = $invCab->cantidad - $invDetalle->cantidad;
+        $invCab->precio             = $lastInvDetalle->precio;
+        $invCab->total              = ($invCab->cantidad) * ($lastInvDetalle->precio);
+        $invCab->cantidad_saldo     = $invCab->cantidad_saldo + $invDetalle->cantidad;
+        $invCab->save();
         return $invCab;
     }
     public function bien()

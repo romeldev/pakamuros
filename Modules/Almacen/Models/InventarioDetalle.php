@@ -39,7 +39,8 @@ class InventarioDetalle extends Model
     ];
 
     protected $casts = [
-        'inventario_id'     => 'integer'
+        'inventario_id'     => 'integer',
+        'estado'            => 'bool',
     ];
 
     public function getTotalAttribute()
@@ -62,6 +63,11 @@ class InventarioDetalle extends Model
         $InvDetalle->fill($data);
         $InvDetalle->save();
         InventarioCabecera::InventarioDetailAdded($InvDetalle);
+    }
+    public static function NullifyDetail(array $data)
+    {
+        $InvDetalle = InventarioDetalle::find($data['id']);
+        InventarioCabecera::InventarioDetailNullify($InvDetalle);
     }
 
     public function bien()

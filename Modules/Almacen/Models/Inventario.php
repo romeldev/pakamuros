@@ -10,7 +10,7 @@ class Inventario extends Model
 {
     protected $dateFormat   = 'd-m-Y H:i:s';
     public    $timestamps   = false;
-    protected $table        = 'alm_inventario';
+    protected $table        = 'alm_inventarios';
     protected $with         = ['almacen','estado'];
 
     /**

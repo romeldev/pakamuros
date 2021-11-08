@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialogState" max-width="70rem">
+  <v-dialog v-model="dialogState" max-width="75rem">
     <v-card>
       <v-card-title>
         <span class="headline">{{ formTitle }}</span>
@@ -123,12 +123,14 @@
                       <div class="pb-0 pt-2 col-12 text-center">
                         <v-btn
                           color="error"
+                          @click="save('NULLIFY')"
                           :disabled="disableButtons.removeDetalle"
                         >
                           <v-icon left>mdi-close-octagon-outline</v-icon>
-                          QUITAR
+                          ANULAR
                         </v-btn>
                         <v-btn
+                          v-if="false"
                           color="warning"
                           @click="save('UPDATE')"
                           :disabled="disableButtons.editDetalle"
@@ -165,13 +167,16 @@
               :items-per-page="5"
             >
               <template v-slot:item.actions="{ item }">
-                <v-btn icon @click="editDetalle(item)"
-                  ><v-icon color="warning"
-                    >mdi-pencil-circle-outline</v-icon
-                  ></v-btn
-                >
-              </template></v-data-table
-            >
+                <v-btn icon @click="editDetalle(item)" :disabled="!item.estado">
+                  <v-icon color="warning">mdi-pencil-circle-outline </v-icon>
+                </v-btn>
+              </template>
+              <template v-slot:item.estado="{ item }">
+                <v-chip :color="item.estado ? 'success':'error'" x-small>
+                    {{item.estado ? 'VIGENTE':'ANULADO'}}
+                </v-chip>
+              </template>
+            </v-data-table>
           </div>
         </div>
       </v-card-text>
@@ -200,7 +205,7 @@ export default {
     //FormCentroCosto: () => import("./FormCentroCosto"),
   },
   data: () => ({
-    url_root: "almacen/inventario/cabecera",
+    url_root: "almacen/inventario/ingresos",
     loading: false,
     toggle_exclusive: undefined,
     entriesInventories: new Array(),
@@ -253,6 +258,7 @@ export default {
         { text: `Cant.`, value: "cantidad", sortable: false },
         { text: `Precio`, value: "precio", sortable: false },
         { text: `Total`, value: "total", sortable: false },
+        { text: `Estado`, value: "estado", sortable: false },
         { text: "", value: "actions", sortable: false, width: "15px" },
       ];
       return header;
@@ -261,7 +267,7 @@ export default {
       get() {
         if (this.dialog) {
           if (this.actions === "UPDATE") {
-            this.itemSelected.inner_assign(this.item.bien)
+            this.itemSelected.inner_assign(this.item.bien);
             this.detalle.inner_assign(this.item);
             this.detalle.cantidad = null;
             this.detalle.precio = null;
@@ -324,7 +330,7 @@ export default {
     },
     save(action = "CREATE") {
       let url_action = `/${this.url_root}/detalle/${
-        action == "CREATE" ? "store" : "update"
+        action == "CREATE" ? "store" : "nullify"
       }`;
       this.detalle
         .post(url_action)

@@ -5,7 +5,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateAlmInventarioTable extends Migration
+class CreateAlmInventariosTable extends Migration
 {
     protected $mod_id;
     protected $sub_mod_key;
@@ -22,7 +22,7 @@ class CreateAlmInventarioTable extends Migration
      */
     public function up()
     {
-        Schema::create('alm_inventario', function (Blueprint $table) {
+        Schema::create('alm_inventarios', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('almacen_id');
             $table->integer('numero_inventario');
@@ -55,6 +55,6 @@ class CreateAlmInventarioTable extends Migration
     public function down()
     {
         SubModulo::deleteSubModulo($this->sub_mod_key);
-        Schema::dropIfExists('alm_inventario');
+        Schema::dropIfExists('alm_inventarios');
     }
 }

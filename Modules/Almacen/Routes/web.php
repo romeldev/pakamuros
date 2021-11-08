@@ -33,6 +33,14 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::post('detalle/store', 'InventarioCabeceraController@store');
         Route::post('detalle/update', 'InventarioCabeceraController@update');
     });
+    Route::group(['prefix' => 'inventario/ingresos','middleware'=>'auth'], function () {
+        Route::get('filter', 'IngresosController@filter');
+        Route::get('form-bien', 'IngresosController@formBienMeans');
+        Route::get('records', 'IngresosController@records');
+        Route::get('detalle', 'IngresosController@detalle');
+        Route::post('detalle/store', 'IngresosController@store');
+        Route::post('detalle/nullify', 'IngresosController@nullify');
+    });
 });
 
 
