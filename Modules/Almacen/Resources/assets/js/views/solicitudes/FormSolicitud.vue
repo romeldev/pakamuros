@@ -88,22 +88,6 @@
                         <v-text-field
                           dense
                           outlined
-                          v-model="detalle.codigo_registro"
-                          label="Cod. Regis."
-                        ></v-text-field>
-                      </div>
-                      <div class="py-0 col-md-6 col-lg-4">
-                        <v-text-field
-                          dense
-                          outlined
-                          v-model="detalle.lote"
-                          label="Lote"
-                        ></v-text-field>
-                      </div>
-                      <div class="py-0 col-md-6 col-lg-4">
-                        <v-text-field
-                          dense
-                          outlined
                           v-model="detalle.cantidad"
                           label="Cantidad"
                         ></v-text-field>
