@@ -21,7 +21,7 @@ class Solicitud extends Model
         'empleado_solicita_id',
         'empleado_responde_id',
         'centro_costo_solicita_id',
-        'centro_costo_responde_id',
+        'centro_costo_solicitado_id',
         'estado_solicitud_id',
         'tipo_solicitud',
         'descripcion_solicitud',

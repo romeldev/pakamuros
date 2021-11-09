@@ -5,6 +5,8 @@ namespace Modules\Almacen\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Models\CentroCosto;
 use Modules\Almacen\Models\EstadoSolicitud;
 use Modules\Almacen\Models\Solicitud;
@@ -58,15 +60,20 @@ class SolicitudController extends Controller
     }
     public function store(Request $request)
     {
-        $almacen     = Almacen::find($request->almacen_id);
-        $inventarios = $almacen->inventarios;
-        $actives_inv = $inventarios->where('estado_inventario_id', 1);
-        if (count($actives_inv) > 0) {
-            throw new \Exception("El almacen seleccionado tiene un inventario abierto", 1);
-        }
         DB::beginTransaction();
         try {
-            Inventario::create($request->all());
+            $maxId =  Solicitud::max('id');
+            $request->request->remove('id');
+            $request->merge([
+                'id'                    => (int) $maxId + 1,
+                'empleado_solicita_id'  => (int) Auth()->user()->IdEmpleado,
+                'tipo_solicitud'  => 'P',
+            ]);
+            DB::unprepared('SET IDENTITY_INSERT alm_solicitudes ON');
+            $solicitud = Solicitud::create($request->all());
+            dd($solicitud);
+            DB::unprepared('SET IDENTITY_INSERT alm_solicitudes OFF');
+
             DB::commit();
             return ['status' => 200, 'message' => "Operación realizada satisfactoriamente"];
         } catch (\Exception $e) {

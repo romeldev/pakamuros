@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialogState" max-width="70rem">
+  <v-dialog v-model="dialogState" max-width="80rem">
     <v-card>
       <v-card-title>
         <span class="headline">{{ formTitle }}</span>
@@ -8,9 +8,21 @@
         <div class="row">
           <div class="col-md-6 col-lg-6">
             <div class="row">
+              <div class="col-12">
+                <v-select
+                  hide-details
+                  dense
+                  outlined
+                  disabled
+                  label="Estado Solicitud"
+                  :items="entriesEstadosSol"
+                  v-model="form.estado_solicitud_id"
+                >
+                </v-select>
+              </div>
               <div class="col-md-6 col-12">
                 <v-select
-                  v-model="detalle.centro_costo_solicita_id"
+                  v-model="form.centro_costo_solicita_id"
                   :items="entriesCentroCostoSol"
                   label="CENTRO COSTO SOLICITANTE"
                   hide-details
@@ -20,57 +32,67 @@
               </div>
               <div class="col-md-6 col-12">
                 <v-select
-                  v-model="detalle.centro_costo_responde_id"
+                  v-model="form.centro_costo_solicitado_id"
                   :items="entriesCentroCostoResp"
                   label="CENTRO COSTO SOLICITADO"
                   hide-details
                   dense
                   outlined
-                  :disabled="detalle.centro_costo_solicita_id == null"
+                  :disabled="form.centro_costo_solicita_id == null"
                 ></v-select>
               </div>
               <div class="col-12">
-                <v-btn-toggle v-model="toggle_exclusive" multiple>
-                  <v-text-field
-                    outlined
-                    dense
-                    hide-details
-                    label="GRUPO"
-                    v-model="detalle.GRUPO_BIEN"
-                    :disabled="detalle.centro_costo_responde_id == null"
+                <fieldset>
+                  <legend
+                    style="
+                      display: flex !important;
+                      justify-content: space-around !important;
+                    "
                   >
-                  </v-text-field>
-                  <v-text-field
-                    outlined
-                    dense
-                    hide-details
-                    label="CLASE"
-                    v-model="detalle.CLASE_BIEN"
-                    :disabled="detalle.centro_costo_responde_id == null"
-                  >
-                  </v-text-field>
-                  <v-text-field
-                    outlined
-                    dense
-                    hide-details
-                    label="FAMILIA"
-                    v-model="detalle.FAMILIA_BIEN"
-                    :disabled="detalle.centro_costo_responde_id == null"
-                  >
-                  </v-text-field>
-                  <v-text-field
-                    outlined
-                    dense
-                    hide-details
-                    label="BIEN"
-                    v-model="detalle.ITEM_BIEN"
-                    :disabled="detalle.centro_costo_responde_id == null"
-                    v-on:keyup.enter="buscarItem()"
-                    append-outer-icon="mdi-magnify"
-                    @click:append-outer="openItemSearch()"
-                  >
-                  </v-text-field>
-                </v-btn-toggle>
+                    BUSQUEDA DE BIEN O PRODUCTO
+                  </legend>
+                  <v-btn-toggle v-model="toggle_exclusive" multiple>
+                    <v-text-field
+                      outlined
+                      dense
+                      hide-details
+                      label="GRUPO"
+                      v-model="itemSearchVal.GRUPO_BIEN"
+                      :disabled="form.centro_costo_solicitado_id == null"
+                    >
+                    </v-text-field>
+                    <v-text-field
+                      outlined
+                      dense
+                      hide-details
+                      label="CLASE"
+                      v-model="itemSearchVal.CLASE_BIEN"
+                      :disabled="form.centro_costo_solicitado_id == null"
+                    >
+                    </v-text-field>
+                    <v-text-field
+                      outlined
+                      dense
+                      hide-details
+                      label="FAMILIA"
+                      v-model="itemSearchVal.FAMILIA_BIEN"
+                      :disabled="form.centro_costo_solicitado_id == null"
+                    >
+                    </v-text-field>
+                    <v-text-field
+                      outlined
+                      dense
+                      hide-details
+                      label="BIEN"
+                      v-model="itemSearchVal.ITEM_BIEN"
+                      :disabled="form.centro_costo_solicitado_id == null"
+                      v-on:keyup.enter="buscarItem()"
+                      append-outer-icon="mdi-magnify"
+                      @click:append-outer="openItemSearch()"
+                    >
+                    </v-text-field>
+                  </v-btn-toggle>
+                </fieldset>
               </div>
               <div class="col-12">
                 <template>
@@ -81,64 +103,24 @@
                         justify-content: space-around !important;
                       "
                     >
-                      AGREGAR
+                      DETALLES
                     </legend>
                     <div class="row">
-                      <div class="py-0 col-md-6 col-lg-4">
-                        <v-text-field
-                          dense
+                      <div class="col-12">
+                        <v-textarea
+                          label="DETALLE DE SOLICITUD"
+                          hide-details
                           outlined
-                          v-model="detalle.cantidad"
-                          label="Cantidad"
-                        ></v-text-field>
+                          v-model="form.descripcion_solicitud"
+                        ></v-textarea>
                       </div>
-                      <div class="py-0 col-md-6 col-lg-6">
-                        <v-text-field
-                          dense
+                      <div class="col-12">
+                        <v-textarea
+                          label="DETALLE DE RESPUESTA"
+                          hide-details
                           outlined
-                          type="date"
-                          v-model="detalle.fecha_vencimiento"
-                          label="Fecha Vencimiento"
-                        ></v-text-field>
-                      </div>
-                      <div class="py-0 col-md-6 col-lg-6">
-                        <v-text-field
-                          dense
-                          outlined
-                          v-model="detalle.precio"
-                          label="Precio"
-                        ></v-text-field>
-                      </div>
-                      <div class="py-0 col-md-6 col-lg-6">
-                        <v-btn outlined color="indigo" @click="clearForm()">
-                          <v-icon left>mdi-broom</v-icon>
-                          LIMPIAR
-                        </v-btn>
-                      </div>
-                      <div class="pb-0 pt-2 col-12 text-center">
-                        <v-btn
-                          color="error"
-                          :disabled="disableButtons.removeDetalle"
-                        >
-                          <v-icon left>mdi-close-octagon-outline</v-icon>
-                          QUITAR
-                        </v-btn>
-                        <v-btn
-                          color="warning"
-                          @click="save('UPDATE')"
-                          :disabled="disableButtons.editDetalle"
-                        >
-                          <v-icon left>mdi-content-save-edit-outline</v-icon>
-                          MODIFICAR
-                        </v-btn>
-                        <v-btn
-                          color="success"
-                          @click="save()"
-                          :disabled="disableButtons.saveDetalle"
-                        >
-                          <v-icon left>mdi-plus-box-outline</v-icon>
-                          AGREGAR
-                        </v-btn>
+                          v-model="form.descripcion_respuesta"
+                        ></v-textarea>
                       </div>
                     </div>
                   </fieldset>
@@ -147,33 +129,51 @@
             </div>
           </div>
           <div class="col-md-6 col-lg-6">
-            <div>{{ `Detalles:${this.itemSelected.NOMBRE_ITEM}` }}</div>
-            <v-data-table
-              dense
-              :headers="RespHeaders"
-              :items="detalle.detalles"
-              :loading="loading"
-              loading-text="Cargando..."
-              :footer-props="{
-                'items-per-page-options': [5],
-              }"
-              :items-per-page="5"
-            >
-              <template v-slot:item.actions="{ item }">
-                <v-btn icon @click="editDetalle(item)"
-                  ><v-icon color="warning"
-                    >mdi-pencil-circle-outline</v-icon
-                  ></v-btn
+            <div class="row">
+              <div class="col-12">
+                <v-data-table
+                  dense
+                  :headers="RespHeaders"
+                  :items="form.detalles"
+                  :loading="loading"
+                  loading-text="Cargando..."
+                  :footer-props="{
+                    'items-per-page-options': [5],
+                  }"
+                  :items-per-page="5"
                 >
-              </template></v-data-table
-            >
+                  <template v-slot:item.ITEM_BIEN="{ item }">
+                    <div>
+                      {{
+                        `${item.GRUPO_BIEN}.${item.CLASE_BIEN}.${item.FAMILIA_BIEN}.${item.ITEM_BIEN}`
+                      }}
+                    </div>
+                  </template>
+                  <template v-slot:item.cantidad_solicitada="{ item }">
+                    <v-text-field
+                      dense
+                      hide-details
+                      outlined
+                      v-model="item.cantidad_solicitada"
+                    ></v-text-field>
+                  </template>
+                  <template v-slot:item.actions="{ item }">
+                    <v-btn icon @click="removeBien(item)">
+                      <v-icon color="warning">
+                        mdi-minus-circle-outline
+                      </v-icon>
+                    </v-btn>
+                  </template>
+                </v-data-table>
+              </div>
+              <div class="col-12 text-right">
+                <v-btn color="error" @click="closeForm()">CERRAR</v-btn>
+                <v-btn color="primary" @click="save()">GUARDAR</v-btn>
+              </div>
+            </div>
           </div>
         </div>
       </v-card-text>
-      <v-card-actions>
-        <v-spacer></v-spacer>
-        <v-btn color="error" @click="closeForm()">CERRAR</v-btn>
-      </v-card-actions>
     </v-card>
     <modal-item-search
       :showModal.sync="showForm.itemSearch"
@@ -201,21 +201,19 @@ export default {
     entriesInventories: new Array(),
     entriesCentroCostoSol: new Array(),
     entriesCentroCostoResp: new Array(),
-    detalle: new Form({
+    entriesEstadosSol: new Array(),
+    form: new Form({
       id: null,
       centro_costo_solicita_id: null,
-      centro_costo_responde_id: null,
-      inventario_id: null,
-      TIPO_BIEN: "B",
-      GRUPO_BIEN: null,
-      CLASE_BIEN: null,
-      FAMILIA_BIEN: null,
-      ITEM_BIEN: null,
-      lote: null,
-      fecha_vencimiento: null,
-      cantidad: null,
-      precio: null,
-      codigo_registro: null,
+      centro_costo_solicitado_id: null,
+      empleado_solicita_id: null,
+      empleado_responde_id: null,
+      estado_solicitud_id: 1,
+      tipo_solicitud: null,
+      descripcion_solicitud: null,
+      descripcion_respuesta: null,
+      fecha_respuesta: null,
+      created_at: null,
       detalles: [],
     }),
     showForm: {
@@ -223,6 +221,14 @@ export default {
     },
     action: {},
     selectedResp: null,
+    itemSearchVal: new Form({
+      TIPO_BIEN: "B",
+      GRUPO_BIEN: null,
+      CLASE_BIEN: null,
+      FAMILIA_BIEN: null,
+      ITEM_BIEN: null,
+      NOMBRE_ITEM: "",
+    }),
     itemSelected: new Form({
       TIPO_BIEN: "B",
       GRUPO_BIEN: null,
@@ -230,6 +236,9 @@ export default {
       FAMILIA_BIEN: null,
       ITEM_BIEN: null,
       NOMBRE_ITEM: "",
+      cantidad_solicitada: 0,
+      cantidad_entregada: 0,
+      precio: 0,
     }),
     disableButtons: new Form({
       removeDetalle: true,
@@ -245,15 +254,27 @@ export default {
         : "Formulario Actualizar almacen";
     },
     RespHeaders() {
+      let is_create = this.actions === "CREATE";
       let header = [
-        { text: `Cod. Reg.`, value: "codigo_registro", sortable: false },
-        { text: `Lote`, value: "lote", sortable: false },
-        { text: `F.Venc.`, value: "fecha_vencimiento", sortable: false },
-        { text: `Cant.`, value: "cantidad", sortable: false },
-        { text: `Precio`, value: "precio", sortable: false },
-        { text: `Total`, value: "total", sortable: false },
+        { text: `Cod. Bien.`, value: "ITEM_BIEN", sortable: false },
+        { text: `Bien`, value: "NOMBRE_ITEM", sortable: false },
+        {
+          text: `${is_create ? "Solicito" : "Solicitado"}`,
+          value: "cantidad_solicitada",
+          sortable: false,
+        },
         { text: "", value: "actions", sortable: false, width: "15px" },
       ];
+      header.splice(3, 0, {
+        text: `Cant.`,
+        value: "cantidad_entregada",
+        sortable: false,
+      });
+      header.splice(4, 0, {
+        text: `Precio`,
+        value: "precio",
+        sortable: false,
+      });
       return header;
     },
     dialogState: {
@@ -261,9 +282,7 @@ export default {
         if (this.dialog) {
           if (this.actions === "UPDATE") {
             this.itemSelected.inner_assign(this.item.bien);
-            this.detalle.inner_assign(this.item);
-            this.detalle.cantidad = null;
-            this.detalle.precio = null;
+            this.form.inner_assign(this.item);
           }
           this.initState();
         }
@@ -278,10 +297,14 @@ export default {
     },
   },
   watch: {
-    itemSelected(val) {
-      this.detalle.inner_assign(val);
+    "itemSelected.NOMBRE_ITEM": {
+      handler: function (val, oldVal) {
+        if (val != null) {
+          this.addBien();
+        }
+      },
     },
-    "detalle.ITEM_BIEN": {
+    "form.ITEM_BIEN": {
       handler: function (val, oldVal) {
         this.disableButtons.saveDetalle = false;
         if (val != null) {
@@ -304,29 +327,30 @@ export default {
         this.entriesInventories = data.inventories;
         this.entriesCentroCostoSol = data.centro_costo_sol;
         this.entriesCentroCostoResp = data.centro_costo_resp;
+        this.entriesEstadosSol = data.estados_sol;
       });
     },
     async buscarItem() {
       await axios
         .get(
-          `/almacen/siga/items/buscar/${this.detalle.GRUPO_BIEN}/${this.detalle.CLASE_BIEN}/${this.detalle.FAMILIA_BIEN}/${this.detalle.ITEM_BIEN}`
+          `/almacen/siga/item/buscar/${this.itemSearchVal.GRUPO_BIEN}/${this.itemSearchVal.CLASE_BIEN}/${this.itemSearchVal.FAMILIA_BIEN}/${this.itemSearchVal.ITEM_BIEN}`
         )
         .then(({ data }) => {
-          this.itemSelected = data.item;
+          this.itemSelected.innerAssignForm(data.item);
         });
     },
     async loadDetails() {
       await axios
         .get(`/${this.url_root}/detalle?${QueryString.stringify(this.detalle)}`)
         .then(({ data }) => {
-          this.detalle.detalles = data.detalles;
+          this.form.detalles = data.detalles;
         });
     },
     save(action = "CREATE") {
-      let url_action = `/${this.url_root}/detalle/${
+      let url_action = `/${this.url_root}/${
         action == "CREATE" ? "store" : "update"
       }`;
-      this.detalle
+      this.form
         .post(url_action)
         .then(({ data }) => {
           if (data.status == "200") {
@@ -336,7 +360,7 @@ export default {
             });
             this.$emit("update:actions", "SUCCESS");
             this.loadDetails();
-            this.detalle.reset();
+            this.form.reset();
             this.disableButtons.reset();
           } else {
             Toast.fire({
@@ -355,22 +379,47 @@ export default {
           }
         });
     },
+    addBien() {
+      let temp_item = { ...this.itemSelected.data() };
+      if (temp_item.ITEM_BIEN != null) {
+        let foundIndex = null;
+        foundIndex = this.form.detalles.findIndex(
+          (x) =>
+            x.TIPO_BIEN === temp_item.TIPO_BIEN &&
+            x.GRUPO_BIEN === temp_item.GRUPO_BIEN &&
+            x.CLASE_BIEN === temp_item.CLASE_BIEN &&
+            x.FAMILIA_BIEN === temp_item.FAMILIA_BIEN &&
+            x.ITEM_BIEN === temp_item.ITEM_BIEN
+        );
+        if (foundIndex === -1) {
+          this.form.detalles.push(temp_item);
+          this.itemSelected.reset();
+          this.itemSearchVal.reset();
+        } else {
+          window.alert("Bien ya registrado");
+        }
+      }
+    },
+    removeBien(item) {
+      let foundIndex = null;
+      foundIndex = this.form.detalles.findIndex(
+        (x) =>
+          x.TIPO_BIEN === item.TIPO_BIEN &&
+          x.GRUPO_BIEN === item.GRUPO_BIEN &&
+          x.CLASE_BIEN === item.CLASE_BIEN &&
+          x.FAMILIA_BIEN === item.FAMILIA_BIEN &&
+          x.ITEM_BIEN === item.ITEM_BIEN
+      );
+      console.log(foundIndex, item);
+      if (foundIndex != -1) {
+        this.form.detalles.splice(foundIndex, 1);
+      }
+    },
     closeForm() {
-      this.detalle.reset();
+      this.form.reset();
+      this.itemSelected.reset();
       this.disableButtons.reset();
       this.dialogState = false;
-    },
-    editDetalle(item) {
-      this.detalle.inner_assign(item);
-      this.disableButtons.reset();
-      this.disableButtons.editDetalle = false;
-      this.disableButtons.removeDetalle = false;
-      this.disableButtons.saveDetalle = true;
-    },
-    clearForm() {
-      this.disableButtons.reset();
-      this.itemSelected.reset();
-      this.detalle.reset();
     },
   },
 };

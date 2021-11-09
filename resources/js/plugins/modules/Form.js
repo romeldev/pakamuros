@@ -25,6 +25,11 @@ class Form extends BaseForm {
         super.clear()
         this.progress = null
     }
+    innerAssignForm(needle) {
+        var that = {...this};
+        that.inner_assign(needle);
+        super.fill(that);
+    }
 
     async req(url, action, config) {
         return this.submit('post', url, config, action);

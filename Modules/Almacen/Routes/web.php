@@ -46,8 +46,8 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('form-sol', 'SolicitudController@formSolMeans');
         Route::get('records', 'SolicitudController@records');
         Route::get('detalle', 'SolicitudController@detalle');
-        Route::post('detalle/store', 'SolicitudController@store');
-        Route::post('detalle/nullify', 'SolicitudController@nullify');
+        Route::post('store', 'SolicitudController@store');
+        Route::post('nullify', 'SolicitudController@nullify');
     });
     Route::group(['prefix' => 'movimientos/ingresos','middleware'=>'auth'], function () {
         Route::get('filter', 'IngresosController@filter');

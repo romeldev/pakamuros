@@ -1,116 +1,118 @@
 <template>
-    <v-dialog v-model="showModal" persistent max-width="900px">
-      <v-card>
-        <v-card-title>
-          <h6>Buscar Item</h6>
-        </v-card-title>
-        <v-card-text class="pb-0">
-          <v-row>
-            <v-col cols="12" class="py-1 px-1">
-              <v-autocomplete
-                outlined
-                dense
-                hide-details
-                clearable
-                label="GRUPO BIEN"
-                @change="getClases()"
-                v-model="searchValues.GRUPO_BIEN"
-                :items="entriesGrupos"
-              >
-              </v-autocomplete>
-            </v-col>
-            <v-col cols="12" class="py-1 px-1">
-              <v-autocomplete
-                outlined
-                dense
-                hide-details
-                clearable
-                @change="getFamilias()"
-                label="CLASE BIEN"
-                v-model="searchValues.CLASE_BIEN"
-                :items="entriesClases"
-              >
-              </v-autocomplete>
-            </v-col>
-            <v-col cols="12" class="py-1 px-1">
-              <v-autocomplete
-                outlined
-                dense
-                hide-details
-                clearable
-                label="FAMILIA BIEN"
-                v-model="searchValues.FAMILIA_BIEN"
-                :items="entriesFamilias"
-              >
-              </v-autocomplete>
-            </v-col>
-            <v-col cols="12" class="py-1 px-1">
-              <v-text-field
-                outlined
-                dense
-                hide-details
-                clearable
-                label="NOMBRE DEL BIEN"
-                v-model="searchValues.NOMBRE_ITEM"
-              >
-              </v-text-field>
-            </v-col>
-            <v-col cols="12" class="py-1 px-1 text-center">
-              <v-btn color="primary" @click="getRecords()">BUSCAR</v-btn>
-            </v-col>
-          </v-row>
-          <v-row>
-            <v-col cols="12">
-              <v-data-table
-                :headers="headers"
-                :items="records"
-                :loading="loading_submit"
-                loading-text="Consultando items..."
-                class="elevation-1"
-                disable-pagination
-                :hide-default-footer="true"
-              >
-                <template v-slot:item.codigo="{ item }">
-                  {{`${item.GRUPO_BIEN}.${item.CLASE_BIEN}.${item.FAMILIA_BIEN}.${item.ITEM_BIEN}`}}
-                </template>
-                <template v-slot:item.unidad_medida="{ item }">
-                  {{`${item.unidad_medida != null ? item.unidad_medida.ABREVIATURA : ''}`}}
-                </template>
-                <template v-slot:item.actions="{ item }">
-                  <v-btn
-                    color="primary"
-                    fab
-                    x-small
-                    dark
-                    @click="addDiagnostic(item)"
-                  >
-                    <v-icon>mdi-plus</v-icon>
-                  </v-btn>
-                </template>
-              </v-data-table>
-            </v-col>
-          </v-row>
-          <v-row>
-            <v-col cols="12">
-              <div style="width='20rem;'">
-                <v-pagination
-                  :disabled="loading_submit"
-                  @current-change="getRecords"
-                  @input="handlePageChange"
-                  v-model="pagination.current_page"
-                  :length="pagination.last_page"
-                  total-visible="7"
-                ></v-pagination>
-              </div>
-            </v-col>
-          </v-row>
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn color="blue darken-1" text @click="close()"> Cerrar</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+  <v-dialog v-model="showModal" persistent max-width="900px">
+    <v-card>
+      <v-card-title>
+        <h6>Buscar Item</h6>
+      </v-card-title>
+      <v-card-text class="pb-0">
+        <v-row>
+          <v-col cols="12" class="py-1 px-1">
+            <v-autocomplete
+              outlined
+              dense
+              hide-details
+              clearable
+              label="GRUPO BIEN"
+              @change="getClases()"
+              v-model="searchValues.GRUPO_BIEN"
+              :items="entriesGrupos"
+            >
+            </v-autocomplete>
+          </v-col>
+          <v-col cols="12" class="py-1 px-1">
+            <v-autocomplete
+              outlined
+              dense
+              hide-details
+              clearable
+              @change="getFamilias()"
+              label="CLASE BIEN"
+              v-model="searchValues.CLASE_BIEN"
+              :items="entriesClases"
+            >
+            </v-autocomplete>
+          </v-col>
+          <v-col cols="12" class="py-1 px-1">
+            <v-autocomplete
+              outlined
+              dense
+              hide-details
+              clearable
+              label="FAMILIA BIEN"
+              v-model="searchValues.FAMILIA_BIEN"
+              :items="entriesFamilias"
+            >
+            </v-autocomplete>
+          </v-col>
+          <v-col cols="12" class="py-1 px-1">
+            <v-text-field
+              outlined
+              dense
+              hide-details
+              clearable
+              label="NOMBRE DEL BIEN"
+              v-model="searchValues.NOMBRE_ITEM"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="12" class="py-1 px-1 text-center">
+            <v-btn color="primary" @click="getRecords()">BUSCAR</v-btn>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="12">
+            <v-data-table
+              :headers="headers"
+              :items="records"
+              :loading="loading_submit"
+              loading-text="Consultando items..."
+              class="elevation-1"
+              disable-pagination
+              :hide-default-footer="true"
+            >
+              <template v-slot:item.codigo="{ item }">
+                {{
+                  `${item.GRUPO_BIEN}.${item.CLASE_BIEN}.${item.FAMILIA_BIEN}.${item.ITEM_BIEN}`
+                }}
+              </template>
+              <template v-slot:item.unidad_medida="{ item }">
+                {{
+                  `${
+                    item.unidad_medida != null
+                      ? item.unidad_medida.ABREVIATURA
+                      : ""
+                  }`
+                }}
+              </template>
+              <template v-slot:item.actions="{ item }">
+                <v-btn color="primary" fab x-small dark @click="addItem(item)">
+                  <v-icon>mdi-plus</v-icon>
+                </v-btn>
+              </template>
+            </v-data-table>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="12">
+            <div style="width='20rem;'">
+              <v-pagination
+                :disabled="loading_submit"
+                @current-change="getRecords"
+                @input="handlePageChange"
+                v-model="pagination.current_page"
+                :length="pagination.last_page"
+                total-visible="7"
+              ></v-pagination>
+            </div>
+          </v-col>
+        </v-row>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn color="blue darken-1" text @click="close()"> Cerrar</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
@@ -166,8 +168,8 @@ export default {
   mounted() {
     // Tabla
     this.headers = [
-      { text: "CODIGO", value: "codigo", sortable: 'false'},
-      { text: "NOMBRE ITEM", value: "NOMBRE_ITEM", sortable: 'false' },
+      { text: "CODIGO", value: "codigo", sortable: "false" },
+      { text: "NOMBRE ITEM", value: "NOMBRE_ITEM", sortable: "false" },
       { text: "UNI. MEDID.", value: "unidad_medida" },
       { text: "", value: "actions", sortable: false },
     ];
@@ -217,7 +219,7 @@ export default {
       this.loading_submit = true;
       await axios
         .get(`/almacen/siga/items/records?${this.getQueryParameters()}`)
-        .then(({data}) => {
+        .then(({ data }) => {
           this.records = data.data;
           this.pagination = data;
           this.pagination.per_page = parseInt(data.per_page);
@@ -231,10 +233,14 @@ export default {
         ...this.searchValues,
       });
     },
-    addDiagnostic(item) {
-    let target = Object.assign({},this.return);
-    target.inner_assign(item);
-      this.$emit("update:return", target);
+    addItem(item) {
+      let target = Object.assign({}, this.return);
+      target.inner_assign(item);
+      if (this.return.constructor.name === "Form") {
+        this.$emit("update:return", new Form(target));
+      } else {
+        this.$emit("update:return", target);
+      }
       this.close();
     },
     close() {

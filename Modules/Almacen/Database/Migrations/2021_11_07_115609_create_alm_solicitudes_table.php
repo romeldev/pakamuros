@@ -16,9 +16,9 @@ class CreateAlmSolicitudesTable extends Migration
         Schema::create('alm_solicitudes', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('empleado_solicita_id');
-            $table->unsignedBigInteger('empleado_responde_id');
+            $table->unsignedBigInteger('empleado_responde_id')->nullable();
             $table->unsignedBigInteger('centro_costo_solicita_id');
-            $table->unsignedBigInteger('centro_costo_responde_id');
+            $table->unsignedBigInteger('centro_costo_solicitado_id');
             $table->unsignedBigInteger('estado_solicitud_id');
             $table->string('tipo_solicitud',1)->default('P');
             $table->text('descripcion_solicitud')->nullable();
@@ -27,7 +27,7 @@ class CreateAlmSolicitudesTable extends Migration
             $table->timestamps();
 
             $table->foreign('centro_costo_solicita_id')->references('id')->on('alm_centros_costo');
-            $table->foreign('centro_costo_responde_id')->references('id')->on('alm_centros_costo');
+            $table->foreign('centro_costo_solicitado_id')->references('id')->on('alm_centros_costo');
             $table->foreign('estado_solicitud_id')->references('id')->on('alm_estados_solicitud');
         });
     }

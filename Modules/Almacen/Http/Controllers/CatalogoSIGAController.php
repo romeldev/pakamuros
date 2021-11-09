@@ -70,12 +70,15 @@ class CatalogoSIGAController extends Controller
     }
     public function buscarItem(String $grupo, String $clase, String $familia, String $item_bien)
     {
-        $item = CatalogoBienServicio::whereFirst([
-            ['GRUPO_BIEN', $grupo],
-            ['CLASE_BIEN', $clase],
-            ['FAMILIA_BIEN', $familia],
-            ['ITEM_BIEN', $item_bien],
+
+        $item = CatalogoBienServicio::find([
+            'B',
+            $grupo,
+            $clase,
+            $familia,
+            $item_bien
         ]);
+        $item = $item ?? (object)[];
         return compact('item');
     }
     public function records(Request $request)
@@ -89,13 +92,13 @@ class CatalogoSIGAController extends Controller
         unset($request['page']);
         unset($request['current_page']);
         unset($request['last_page']);
-        $model = CatalogoBienServicio::OrderBy('NOMBRE_ITEM','ASC');
+        $model = CatalogoBienServicio::OrderBy('NOMBRE_ITEM', 'ASC');
         foreach ($request as $key => $value) {
             if ($value != null) {
                 if ($key == 'NOMBRE_ITEM') {
-                    $model->where($key,'like',"%$value%");
-                }else{
-                    $model->where($key,$value);
+                    $model->where($key, 'like', "%$value%");
+                } else {
+                    $model->where($key, $value);
                 }
             }
         }
@@ -104,10 +107,10 @@ class CatalogoSIGAController extends Controller
     public function test()
     {
         $mov = MovimientoAlmacen::with('almacen')->take(2)->get()->toArray();
-        $kard = KardexAlmacen::with('almacen','bien')->take(2)->get()->toArray();
+        $kard = KardexAlmacen::with('almacen', 'bien')->take(2)->get()->toArray();
         $kard_invt = KardexInventario::take(2)->get()->toArray();
         $kard_invt = KardexInventario::take(2)->get()->toArray();
         $centro = CentroCosto::WhereIsNotChild()->take(5)->get()->toArray();
-        dd( $mov,$kard, $kard_invt,$centro);
+        dd($mov, $kard, $kard_invt, $centro);
     }
 }
