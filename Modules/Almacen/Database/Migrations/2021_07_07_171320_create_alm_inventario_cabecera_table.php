@@ -30,6 +30,12 @@ class CreateAlmInventarioCabeceraTable extends Migration
 
             $table->foreign('inventario_id')->references('id')->on('alm_inventarios');
         });
+
+        DB::connection('sqlsrv')->statement('
+        ALTER TABLE alm_inventario_cabecera
+        ADD CONSTRAINT PK_alm_inventario_cabecera
+        PRIMARY KEY (inventario_id, TIPO_BIEN, GRUPO_BIEN, CLASE_BIEN, FAMILIA_BIEN, ITEM_BIEN)
+        ');
     }
 
     /**

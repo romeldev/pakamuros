@@ -63,8 +63,8 @@ class InventarioCabecera extends Model
     }
     public function scopeWhereByItemName($builder, $item_name)
     {
-        $keys_concat = CatalogoBienServicio::selectRaw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN) AS keys")->where('NOMBRE_ITEM','like',"%$item_name%")->pluck('keys');
-        $builder->whereIn(DB::raw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN)"),$keys_concat->toArray());
+        $keys_concat = CatalogoBienServicio::selectRaw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN) AS keys")->where('NOMBRE_ITEM', 'like', "%$item_name%")->pluck('keys');
+        $builder->whereIn(DB::raw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN)"), $keys_concat->toArray());
 
         /*whereHas('bien', function ($q) use ($item_name) {
             $q->where('NOMBRE_ITEM', 'like', "%$item_name%");
@@ -79,30 +79,36 @@ class InventarioCabecera extends Model
      */
     public static function InventarioDetailAdded(InventarioDetalle $invDetalle)
     {
-        $invCab = null;
-        if (!$invCab = InventarioCabecera::firstWhere([
+        $invCabQuery = InventarioCabecera::where([
             ['inventario_id', '=', $invDetalle->inventario_id],
             ['TIPO_BIEN', '=', $invDetalle->TIPO_BIEN],
             ['GRUPO_BIEN', '=', $invDetalle->GRUPO_BIEN],
             ['CLASE_BIEN', '=', $invDetalle->CLASE_BIEN],
             ['FAMILIA_BIEN', '=', $invDetalle->FAMILIA_BIEN],
             ['ITEM_BIEN', '=', $invDetalle->ITEM_BIEN]
-        ])) {
+        ]);
+        $invCab = null;
+        if (! $invCabQuery->first()) {
             $invCab = new InventarioCabecera;
+            $invCab->inventario_id      = $invDetalle->inventario_id;
+            $invCab->TIPO_BIEN          = $invDetalle->TIPO_BIEN;
+            $invCab->GRUPO_BIEN         = $invDetalle->GRUPO_BIEN;
+            $invCab->CLASE_BIEN         = $invDetalle->CLASE_BIEN;
+            $invCab->FAMILIA_BIEN       = $invDetalle->FAMILIA_BIEN;
+            $invCab->ITEM_BIEN          = $invDetalle->ITEM_BIEN;
+            $invCab->cantidad           = $invDetalle->cantidad;
+            $invCab->precio             = $invDetalle->precio;
+            $invCab->total              = ($invCab->cantidad) * ($invDetalle->precio);
+            $invCab->cantidad_saldo     = $invDetalle->cantidad;
+            $invCab->save();
+        } else {
+            $invCab = $invCabQuery->lockForUpdate()->first();
+            $invCab->cantidad           +=  $invDetalle->cantidad;
+            $invCab->precio             = $invDetalle->precio;
+            $invCab->total              = ($invCab->cantidad) * ($invDetalle->precio);
+            $invCab->cantidad_saldo     +=  $invDetalle->cantidad;
+            $invCab->save();
         }
-        $invCab->inventario_id      = $invDetalle->inventario_id;
-        $invCab->TIPO_BIEN          = $invDetalle->TIPO_BIEN;
-        $invCab->GRUPO_BIEN         = $invDetalle->GRUPO_BIEN;
-        $invCab->CLASE_BIEN         = $invDetalle->CLASE_BIEN;
-        $invCab->FAMILIA_BIEN       = $invDetalle->FAMILIA_BIEN;
-        $invCab->ITEM_BIEN          = $invDetalle->ITEM_BIEN;
-        $invCab->cantidad           = $invCab->cantidad + $invDetalle->cantidad;
-        $invCab->precio             = $invDetalle->precio;
-        $invCab->total              = ($invCab->cantidad) * ($invDetalle->precio);
-        $invCab->cantidad_saldo     = $invCab->cantidad_saldo + $invDetalle->cantidad;
-        //$invCab->cantidad_faltante  = $invDetalle->TIPO_BIEN;
-        //$invCab->cantidad_sobrante  = $invDetalle->TIPO_BIEN;
-        $invCab->save();
         return $invCab;
     }
     /**
@@ -179,7 +185,7 @@ class InventarioCabecera extends Model
             InventarioDetalle::class,
             ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
             ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
-        );
+        )->Ordered();
     }
     public function last_detalle()
     {

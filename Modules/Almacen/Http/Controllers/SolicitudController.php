@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Models\CentroCosto;
 use Modules\Almacen\Models\EstadoSolicitud;
 use Modules\Almacen\Models\Solicitud;
+use Modules\Almacen\Models\SolicitudDetalle;
 
 class SolicitudController extends Controller
 {
@@ -71,6 +72,11 @@ class SolicitudController extends Controller
             ]);
             DB::unprepared('SET IDENTITY_INSERT alm_solicitudes ON');
             $solicitud = Solicitud::create($request->all());
+            foreach ($request['detalles'] as $key => $value) {
+                $value['solicitud_id'] = $solicitud->id;
+                $detail = SolicitudDetalle::create( $value);
+            }
+
             dd($solicitud);
             DB::unprepared('SET IDENTITY_INSERT alm_solicitudes OFF');
 

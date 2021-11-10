@@ -123,7 +123,7 @@
                       <div class="pb-0 pt-2 col-12 text-center">
                         <v-btn
                           color="error"
-                          @click="save('NULLIFY')"
+                          @click="nullify()"
                           :disabled="disableButtons.removeDetalle"
                         >
                           <v-icon left>mdi-close-octagon-outline</v-icon>
@@ -330,8 +330,39 @@ export default {
     },
     save(action = "CREATE") {
       let url_action = `/${this.url_root}/detalle/${
-        action == "CREATE" ? "store" : "nullify"
+        action == "CREATE" ? "store" : "update"
       }`;
+      this.detalle
+        .post(url_action)
+        .then(({ data }) => {
+          if (data.status == "200") {
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+            this.$emit("update:actions", "SUCCESS");
+            this.loadDetails();
+            this.detalle.reset();
+            this.disableButtons.reset();
+          } else {
+            Toast.fire({
+              icon: "error",
+              title: data.message,
+            });
+          }
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+          if (error.response.status == 422) {
+            this.errors = error.response.data.errors;
+          }
+        });
+    },
+    nullify() {
+      let url_action = `/${this.url_root}/detalle/nullify`;
       this.detalle
         .post(url_action)
         .then(({ data }) => {

@@ -48,6 +48,11 @@ class InventarioDetalle extends Model
         return $this->cantidad * $this->precio;
     }
 
+    public function scopeOrdered($query)
+    {
+        return $query->orderBy('id', 'desc');
+    }
+
     public static function AddNewDetail(array $data)
     {
         $InvDetalle = new InventarioDetalle;
