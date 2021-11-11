@@ -1,0 +1,163 @@
+<?php
+
+namespace Modules\Almacen\Models;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Modules\Almacen\Models\SIGA\CatalogoBienServicio;
+use Awobaz\Compoships\Compoships;
+use App\Traits\HasCompositePrimaryKey;
+
+class Saldo extends Model
+{
+    use HasCompositePrimaryKey,  Compoships;
+
+    protected $dateFormat   = 'd-m-Y H:i:s';
+    public $timestamps      = true;
+    protected $table        = 'alm_saldos';
+    protected $primaryKey   = ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'];
+    protected $with         = [];
+    protected $appends      = ['show_btns'];
+
+    /**
+     * Atributos que son asignables en masa.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'inventario_id',
+        'TIPO_BIEN',
+        'GRUPO_BIEN',
+        'CLASE_BIEN',
+        'FAMILIA_BIEN',
+        'ITEM_BIEN',
+        'cantidad',
+        'precio',
+        'total'
+    ];
+
+    protected $casts = [
+        'inventario_id'  => 'integer',
+    ];
+
+    public function getFechaCreacionTextAttribute()
+    {
+        return $this->created_at->format('Y-m-d H:i:s');
+    }
+    public function getShowBtnsAttribute()
+    {
+        $btns = (object)['edit' => false];
+        if (!Auth::check()) {
+            $almacenes_id = DB::table('alm_almacen_responsable')
+                ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
+            $centros_costo_id = DB::table('alm_almacenes')->whereIn('id', $almacenes_id)->pluck('centro_costo_id');
+            $btns->edit = in_array($this->centro_costo_solicita_id, $centros_costo_id->toArray());
+        }
+        return $btns;
+    }
+
+    public function scopeByUserAuth($builder)
+    {
+        $inventario_ids = DB::table('alm_almacen_responsable AS alm_res')
+            ->join('alm_inventarios AS inv', 'alm_res.almacen_id', 'inv.almacen_id')
+            ->where('alm_res.empleado_id', '=', Auth::user()->IdEmpleado)->pluck('inv.id');
+        $builder->whereIn('inventario_id', $inventario_ids);
+    }
+    public function scopeWhereByItemName($builder, $item_name)
+    {
+        $keys_concat = CatalogoBienServicio::selectRaw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN) AS keys")->where('NOMBRE_ITEM', 'like', "%$item_name%")->pluck('keys');
+        $builder->whereIn(DB::raw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN)"), $keys_concat->toArray());
+
+        /*whereHas('bien', function ($q) use ($item_name) {
+            $q->where('NOMBRE_ITEM', 'like', "%$item_name%");
+        });*/
+    }
+
+    /**
+     * INCOME ITEM OR BIEN
+     *
+     * @param int $inventario_id
+     * @param  object  $bienSiga
+     * @param  mixed  $cantidad
+     * @param  mixed  $precio
+     * @return InventarioCabecera
+     */
+    public static function IncomeItem($inventario_id,$bienSiga,$cantidad,$precio = null)
+    {
+        $saldoQuery = Saldo::where([
+            ['inventario_id', '=', $inventario_id],
+            ['TIPO_BIEN', '=', $bienSiga->TIPO_BIEN],
+            ['GRUPO_BIEN', '=', $bienSiga->GRUPO_BIEN],
+            ['CLASE_BIEN', '=', $bienSiga->CLASE_BIEN],
+            ['FAMILIA_BIEN', '=', $bienSiga->FAMILIA_BIEN],
+            ['ITEM_BIEN', '=', $bienSiga->ITEM_BIEN]
+        ]);
+        $saldo = null;
+        if (! $saldoQuery->first()) {
+            $saldo = new Saldo;
+            $saldo->inventario_id      = $inventario_id;
+            $saldo->TIPO_BIEN          = $bienSiga->TIPO_BIEN;
+            $saldo->GRUPO_BIEN         = $bienSiga->GRUPO_BIEN;
+            $saldo->CLASE_BIEN         = $bienSiga->CLASE_BIEN;
+            $saldo->FAMILIA_BIEN       = $bienSiga->FAMILIA_BIEN;
+            $saldo->ITEM_BIEN          = $bienSiga->ITEM_BIEN;
+            $saldo->cantidad           = $cantidad;
+            $saldo->precio             = $precio ?? $saldo->precio;
+            $saldo->total              = ($saldo->cantidad) * ($precio ?? $saldo->precio);
+            $saldo->save();
+        } else {
+            $saldo = $saldoQuery->lockForUpdate()->first();
+            $saldo->cantidad           +=  $cantidad;
+            $saldo->precio             = $precio ?? $saldo->precio;
+            $saldo->total              = ($saldo->cantidad) * ($precio ?? $saldo->precio);
+            $saldo->save();
+        }
+        return $saldo;
+    }
+
+    /**
+     * OUTCOME ITEM OR BIEN
+     *
+     * @param int $inventario_id
+     * @param  \Illuminate\Support\Collection  $bienSiga
+     * @param  mixed  $cantidad
+     * @param  mixed  $precio
+     * @return InventarioCabecera
+     */
+    public static function OutcomeItem($inventario_id,$bienSiga,$cantidad,$precio = null)
+    {
+        $saldo = Saldo::where([
+            ['inventario_id', '=', $inventario_id],
+            ['TIPO_BIEN', '=', $bienSiga->TIPO_BIEN],
+            ['GRUPO_BIEN', '=', $bienSiga->GRUPO_BIEN],
+            ['CLASE_BIEN', '=', $bienSiga->CLASE_BIEN],
+            ['FAMILIA_BIEN', '=', $bienSiga->FAMILIA_BIEN],
+            ['ITEM_BIEN', '=', $bienSiga->ITEM_BIEN]
+        ])->lockForUpdate()->first();
+        //UPDATE CABECERA
+        $saldo->cantidad           = $saldo->cantidad - $cantidad;
+        $saldo->precio             = $precio ?? $saldo->precio;
+        $saldo->total              = ($saldo->cantidad) * ($precio ?? $saldo->precio);
+        $saldo->save();
+        return $saldo;
+    }
+
+    /**
+     * The centro de costo that belong to the almacen.
+     */
+    public function inventario()
+    {
+        return $this->belongsTo(Inventario::class);
+    }
+
+    public function bien()
+    {
+        return $this->belongsTo(
+            CatalogoBienServicio::class,
+            ['TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
+            ['TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
+        );
+    }
+}

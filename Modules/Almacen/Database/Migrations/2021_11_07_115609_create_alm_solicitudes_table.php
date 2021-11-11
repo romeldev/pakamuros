@@ -15,6 +15,7 @@ class CreateAlmSolicitudesTable extends Migration
     {
         Schema::create('alm_solicitudes', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('nro_solicitud_por_centro_costo');
             $table->unsignedBigInteger('empleado_solicita_id');
             $table->unsignedBigInteger('empleado_responde_id')->nullable();
             $table->unsignedBigInteger('centro_costo_solicita_id');

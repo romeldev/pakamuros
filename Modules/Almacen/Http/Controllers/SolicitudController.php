@@ -51,7 +51,7 @@ class SolicitudController extends Controller
             ];
         });
 
-        return compact('centro_costo_sol','centro_costo_resp','estados_sol');
+        return compact('centro_costo_sol', 'centro_costo_resp', 'estados_sol');
     }
     public function records(Request $request)
     {
@@ -59,27 +59,37 @@ class SolicitudController extends Controller
         $records = $this->getRecords($request);
         return $records->paginate($per_page);
     }
+    public function detalle(Request $request)
+    {
+        $id = $request->id;
+        $detalles = SolicitudDetalle::where('solicitud_id', $id)->get();
+        return compact('detalles');
+    }
     public function store(Request $request)
     {
         DB::beginTransaction();
         try {
             $maxId =  Solicitud::max('id');
+            $maxSolNro =  Solicitud::where('centro_costo_solicita_id', $request->centro_costo_solicita_id)
+                ->max('nro_solicitud_por_centro_costo');
             $request->request->remove('id');
             $request->merge([
-                'id'                    => (int) $maxId + 1,
-                'empleado_solicita_id'  => (int) Auth()->user()->IdEmpleado,
-                'tipo_solicitud'  => 'P',
+                'id'                              => (int) $maxId + 1,
+                'empleado_solicita_id'            => (int) Auth()->user()->IdEmpleado,
+                'nro_solicitud_por_centro_costo'  => (int) $maxSolNro + 1,
+                'tipo_solicitud'                  => 'P',
             ]);
             DB::unprepared('SET IDENTITY_INSERT alm_solicitudes ON');
             $solicitud = Solicitud::create($request->all());
-            foreach ($request['detalles'] as $key => $value) {
-                $value['solicitud_id'] = $solicitud->id;
-                $detail = SolicitudDetalle::create( $value);
-            }
-
-            dd($solicitud);
             DB::unprepared('SET IDENTITY_INSERT alm_solicitudes OFF');
-
+            foreach ($request['detalles'] as $key => $value) {
+                $SolDetailMaxId        =  SolicitudDetalle::max('id');
+                $value['id']           = (int) $SolDetailMaxId + 1;
+                $value['solicitud_id'] = $solicitud->id;
+                DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles ON');
+                $detail = SolicitudDetalle::create($value);
+                DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles OFF');
+            }
             DB::commit();
             return ['status' => 200, 'message' => "Operación realizada satisfactoriamente"];
         } catch (\Exception $e) {
@@ -87,11 +97,50 @@ class SolicitudController extends Controller
             return ['status' => 500, 'message' => $e->getMessage()];
         }
     }
+    public function update(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $solicitud = Solicitud::find($request->id);
+            $current_detalles = $solicitud->detalles;
+            $new_detalles      = collect($request->detalles);
+            /* Actualiza y crea nuevos detalles */
+            $new_detalles->contains(function ($value, $key) use ($current_detalles, $solicitud) {
+                $value = (object)$value ;
+                if ($value->id == null) {
+                    $value = (array) $value;
+                    $SolDetailMaxId        =  SolicitudDetalle::max('id');
+                    $value['id']           = (int) $SolDetailMaxId + 1;
+                    $value['solicitud_id'] = $solicitud->id;
+                    DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles ON');
+                    $detail = SolicitudDetalle::create($value);
+                    DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles OFF');
+                }else{
+                    if ($current_detalles->contains('id', $value->id)) {
+                        $current_detail = $current_detalles->firstWhere('id', $value->id);
+                        $current_detail->cantidad_solicitada = $value->cantidad_solicitada;
+                        $current_detail->save();
+                    }
+                }
+            });
+            /**Elimina detalles */
+            $current_detalles->contains(function ($value, $key) use ($new_detalles) {
+                if (!$new_detalles->contains('id', $value->id)) {
+                    $value->delete();
+                }
+            });
+            DB::commit();
+            return ['status' => 200, 'message' => "Operación realizada satisfactoriamente"];
+        } catch (\Throwable $th) {
+            DB::rollback();
+            return ['status' => 500, 'message' => $th->getMessage()];
+        }
+    }
     private function getRecords($request)
     {
         $records = Solicitud::query();
         if ($request->almacen_id) {
-            $records->where('almacen_id',$request->almacen_id);
+            $records->where('almacen_id', $request->almacen_id);
         }
         return $records;
     }

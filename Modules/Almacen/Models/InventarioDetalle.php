@@ -59,6 +59,15 @@ class InventarioDetalle extends Model
         $InvDetalle->fill($data);
         $InvDetalle->save();
         InventarioCabecera::InventarioDetailAdded($InvDetalle);
+        /**INCREMENT SALDO */
+        $bienSiga = (object)[
+            'TIPO_BIEN'    => $InvDetalle->TIPO_BIEN,
+            'GRUPO_BIEN'   => $InvDetalle->GRUPO_BIEN,
+            'CLASE_BIEN'   => $InvDetalle->CLASE_BIEN,
+            'FAMILIA_BIEN' => $InvDetalle->FAMILIA_BIEN,
+            'ITEM_BIEN'    => $InvDetalle->ITEM_BIEN
+        ];
+        Saldo::IncomeItem($InvDetalle->inventario_id,$bienSiga,$data['cantidad'],$data['precio']);
     }
     public static function UpdateDetail(array $data)
     {
@@ -72,7 +81,15 @@ class InventarioDetalle extends Model
     public static function NullifyDetail(array $data)
     {
         $InvDetalle = InventarioDetalle::find($data['id']);
-        InventarioCabecera::InventarioDetailNullify($InvDetalle);
+        /**DECREMENT */
+        InventarioCabecera::InventarioDetailNullify($InvDetalle);$bienSiga = collect([
+            'TIPO_BIEN'    => $InvDetalle->TIPO_BIEN,
+            'GRUPO_BIEN'   => $InvDetalle->GRUPO_BIEN,
+            'CLASE_BIEN'   => $InvDetalle->CLASE_BIEN,
+            'FAMILIA_BIEN' => $InvDetalle->FAMILIA_BIEN,
+            'ITEM_BIEN'    => $InvDetalle->ITEM_BIEN
+        ]);
+        Saldo::OutcomeItem($InvDetalle->inventario_id,$bienSiga,$data['cantidad'],$data['precio']);
     }
 
     public function bien()

@@ -167,7 +167,7 @@ class InventarioCabecera extends Model
         $invCab->cantidad           = $invCab->cantidad - $invDetalle->cantidad;
         $invCab->precio             = $lastInvDetalle->precio;
         $invCab->total              = ($invCab->cantidad) * ($lastInvDetalle->precio);
-        $invCab->cantidad_saldo     = $invCab->cantidad_saldo + $invDetalle->cantidad;
+        $invCab->cantidad_saldo     = $invCab->cantidad_saldo - $invDetalle->cantidad;
         $invCab->save();
         return $invCab;
     }

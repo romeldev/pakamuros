@@ -2,16 +2,18 @@
 
 namespace Modules\Almacen\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class Solicitud extends Model
 {
     protected $dateFormat   = 'd-m-Y H:i:s';
     public $timestamps      = true;
     protected $table        = 'alm_solicitudes';
-    protected $with         = ['centro_costo_solicita','centro_costo_responde'];
-    protected $appends      = ['show_btns'];
+    protected $with         = ['centro_costo_solicita', 'centro_costo_solicitado', 'estado_solicitud'];
+    protected $appends      = ['show_btns', 'fecha_creacion_text', 'fecha_respuesta_text', 'tipo_solicitud_text'];
 
     /**
      * Atributos que son asignables en masa.
@@ -20,6 +22,7 @@ class Solicitud extends Model
      */
     protected $fillable = [
         'id',
+        'nro_solicitud_por_centro_costo',
         'empleado_solicita_id',
         'empleado_responde_id',
         'centro_costo_solicita_id',
@@ -32,17 +35,32 @@ class Solicitud extends Model
     ];
 
     protected $casts = [
-        'fecha_respuesta'       => 'datetime:d-m-Y H:i:s',
+        'fecha_respuesta'            => 'datetime:d-m-Y H:i:s',
+        'centro_costo_solicita_id'   => 'integer',
+        'centro_costo_solicitado_id' => 'integer',
+        'estado_solicitud_id'        => 'integer',
     ];
 
+    public function getFechaCreacionTextAttribute()
+    {
+        return $this->created_at->format('Y-m-d H:i:s');
+    }
+    public function getFechaRespuestaTextAttribute()
+    {
+        return $this->fecha_respuesta;
+    }
+    public function getTipoSolicitudTextAttribute()
+    {
+        return $this->tipo_solicitud === 'P' ? 'PETICION' : 'DEVOLUCION';
+    }
     public function getShowBtnsAttribute()
     {
         $btns = (object)['edit' => false];
-        if (!Auth::check()) {
-            $inventario_ids = DB::table('alm_almacen_responsable AS alm_res')
-                ->join('alm_inventarios AS inv', 'alm_res.almacen_id', 'inv.almacen_id')
-                ->where('alm_res.empleado_id', '=', Auth::user()->IdEmpleado)->pluck('inv.id');
-            $btns->edit = in_array($this->inventario_id, $inventario_ids->toArray());
+        if (Auth::check()) {
+            $almacenes_id = DB::table('alm_almacen_responsable')
+                ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
+            $centros_costo_id = DB::table('alm_almacenes')->whereIn('id', $almacenes_id)->pluck('centro_costo_id');
+            $btns->edit = in_array($this->centro_costo_solicita_id, $centros_costo_id->toArray());
         }
         return $btns;
     }
@@ -52,17 +70,21 @@ class Solicitud extends Model
      */
     public function centro_costo_solicita()
     {
-        return $this->belongsTo(CentroCosto::class,'centro_costo_solicita_id');
+        return $this->belongsTo(CentroCosto::class, 'centro_costo_solicita_id');
     }
     /**
      * The centro de costo that belong to the almacen.
      */
-    public function centro_costo_responde()
+    public function centro_costo_solicitado()
     {
-        return $this->belongsTo(CentroCosto::class,'centro_costo_responde_id');
+        return $this->belongsTo(CentroCosto::class, 'centro_costo_solicitado_id');
     }
     public function estado_solicitud()
     {
-        return $this->hasOne(EstadoSolicitud::class,'estado_solicitud_id');
+        return $this->belongsTo(EstadoSolicitud::class, 'estado_solicitud_id');
+    }
+    public function detalles()
+    {
+        return $this->hasMany(SolicitudDetalle::class);
     }
 }

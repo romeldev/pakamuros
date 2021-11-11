@@ -114,7 +114,7 @@ export default {
     tab: 0,
     pageSizes: [3, 6, 9],
     loading: false,
-    resource: "almacen/inventario/cabecera",
+    resource: "almacen/saldos",
     entriesItems: [],
     headers: [],
     searchTipesItems: [],

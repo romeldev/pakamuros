@@ -22,6 +22,7 @@ class CreateAlmMovimientosTable extends Migration
             $table->unsignedBigInteger('tipo_documento_id');
             $table->unsignedBigInteger('estado_movimiento_id')->default(1);
             $table->unsignedBigInteger('empleado_id');
+            $table->unsignedBigInteger('solicitud_id')->nullable();
             $table->string('TIPO_BIEN');
             $table->string('GRUPO_BIEN');
             $table->string('CLASE_BIEN');

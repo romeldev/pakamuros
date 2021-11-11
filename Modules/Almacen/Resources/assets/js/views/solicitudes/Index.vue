@@ -11,7 +11,7 @@
         class="float-right text-xs mr-2"
         v-if="can(clave, 'Agregar')"
         :loading="loading"
-        @click="openBienForm('CREATE')"
+        @click="openSolicitudForm('CREATE')"
       >
         <i class="fa fa-plus"></i> &nbsp; REGISTRAR
       </v-btn>
@@ -25,25 +25,32 @@
           ref="childIngresosSimpleDataTable"
         >
           <tr slot="heading">
-            <th class="py-1" width="5%">N° Inv.</th>
-            <th class="py-1" width="10%">Almancen</th>
-            <th class="py-1" width="10%">Centro Costo</th>
-            <th class="py-1" width="40%">Nombre Producto</th>
-            <th class="py-1" width="10%">Cantidad</th>
-            <th class="py-1" width="10%">Precio</th>
-            <th class="py-1" width="10%">Total</th>
+            <th class="py-1" width="5%">N°</th>
+            <th class="py-1" width="10%">Estado</th>
+            <th class="py-1" width="10%">Solicitante</th>
+            <th class="py-1" width="10%">Solicitado</th>
+            <th class="py-1" width="10%">T. Solicitud</th>
+            <th class="py-1" width="10%">F. Registro</th>
+            <th class="py-1" width="10%">F. Respuesta</th>
             <th class="py-1" width="5%">Acciones</th>
           </tr>
 
           <tr></tr>
           <tr slot-scope="{ index, row }" :key="index">
-            <td>{{ row.inventario.id }}</td>
-            <td>{{ row.inventario.almacen.nombre }}</td>
-            <td>{{ row.inventario.almacen.centro_costo.nombre }}</td>
-            <td>{{ row.bien.NOMBRE_ITEM }}</td>
-            <td>{{ row.cantidad }}</td>
-            <td>S/. {{ row.precio }}</td>
-            <td>S/. {{ row.total }}</td>
+            <td>{{ row.nro_solicitud_por_centro_costo }}</td>
+            <td>
+              <v-chip small outlined :color="row.estado_solicitud.color">
+                <v-avatar left>
+                  <v-icon>{{row.estado_solicitud.icon}}</v-icon>
+                </v-avatar>
+                {{ row.estado_solicitud.nombre }}
+              </v-chip>
+            </td>
+            <td>{{ row.centro_costo_solicita.nombre }}</td>
+            <td>{{ row.centro_costo_solicitado.nombre }}</td>
+            <td>{{ row.tipo_solicitud_text }}</td>
+            <td>{{ row.fecha_creacion_text }}</td>
+            <td>{{ row.fecha_respuesta_text }}</td>
             <td>
               <v-menu bottom offset-y>
                 <template v-slot:activator="{ on, attrs }">
@@ -63,7 +70,7 @@
                 <v-list>
                   <v-list-item
                     v-if="can(clave, 'Modificar') && row.show_btns.edit"
-                    @click="openBienForm('UPDATE', row)"
+                    @click="openSolicitudForm('UPDATE', row)"
                   >
                     <v-list-item-title class="blue--text">
                       <v-icon color="blue" left dark>
@@ -152,7 +159,7 @@ export default {
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);
   },
   methods: {
-    openBienForm(action, item = null) {
+    openSolicitudForm(action, item = null) {
       this.showForm.bien = true;
       this.actionForm.bien = action;
       this.itemSelected = item;

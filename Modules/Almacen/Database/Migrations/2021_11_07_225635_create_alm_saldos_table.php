@@ -14,7 +14,6 @@ class CreateAlmSaldosTable extends Migration
     public function up()
     {
         Schema::create('alm_saldos', function (Blueprint $table) {
-            $table->id();
             $table->unsignedBigInteger('inventario_id');
             $table->string('TIPO_BIEN');
             $table->string('GRUPO_BIEN');
@@ -23,10 +22,17 @@ class CreateAlmSaldosTable extends Migration
             $table->string('ITEM_BIEN');
             $table->integer('cantidad');
             $table->float('precio');
+            $table->float('total');
             $table->timestamps();
 
             $table->foreign('inventario_id')->references('id')->on('alm_inventarios');
         });
+
+        DB::connection('sqlsrv')->statement('
+        ALTER TABLE alm_saldos
+        ADD CONSTRAINT PK_alm_saldos
+        PRIMARY KEY (inventario_id, TIPO_BIEN, GRUPO_BIEN, CLASE_BIEN, FAMILIA_BIEN, ITEM_BIEN)
+        ');
     }
 
     /**

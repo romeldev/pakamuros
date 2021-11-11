@@ -154,11 +154,16 @@
                       dense
                       hide-details
                       outlined
+                      :disabled="!item.show_btns.edit"
                       v-model="item.cantidad_solicitada"
                     ></v-text-field>
                   </template>
+                  <template v-slot:item.precio="{ item }">
+                    <div>S/.{{item.precio}}</div>
+                  </template>
                   <template v-slot:item.actions="{ item }">
-                    <v-btn icon @click="removeBien(item)">
+                    <v-btn icon @click="removeBien(item)"
+                      :disabled="!item.show_btns.delete">
                       <v-icon color="warning">
                         mdi-minus-circle-outline
                       </v-icon>
@@ -239,6 +244,11 @@ export default {
       cantidad_solicitada: 0,
       cantidad_entregada: 0,
       precio: 0,
+      id: null,
+      show_btns:{
+          edit: true,
+          delete: true
+      }
     }),
     disableButtons: new Form({
       removeDetalle: true,
@@ -266,7 +276,7 @@ export default {
         { text: "", value: "actions", sortable: false, width: "15px" },
       ];
       header.splice(3, 0, {
-        text: `Cant.`,
+        text: `Entregado`,
         value: "cantidad_entregada",
         sortable: false,
       });
@@ -281,8 +291,7 @@ export default {
       get() {
         if (this.dialog) {
           if (this.actions === "UPDATE") {
-            this.itemSelected.inner_assign(this.item.bien);
-            this.form.inner_assign(this.item);
+            this.form.innerAssignForm(this.item);
           }
           this.initState();
         }
@@ -308,6 +317,14 @@ export default {
       handler: function (val, oldVal) {
         this.disableButtons.saveDetalle = false;
         if (val != null) {
+        }
+      },
+    },
+    "form.id": {
+      handler: function (val, oldVal) {
+        //this.disableButtons.saveDetalle = false;
+        if (val != null) {
+            this.loadDetails();
         }
       },
     },
@@ -341,14 +358,14 @@ export default {
     },
     async loadDetails() {
       await axios
-        .get(`/${this.url_root}/detalle?${QueryString.stringify(this.detalle)}`)
+        .get(`/${this.url_root}/detalle?id=${this.form.id}`)
         .then(({ data }) => {
           this.form.detalles = data.detalles;
         });
     },
-    save(action = "CREATE") {
+    save() {
       let url_action = `/${this.url_root}/${
-        action == "CREATE" ? "store" : "update"
+        this.actions == "CREATE" ? "store" : "update"
       }`;
       this.form
         .post(url_action)
@@ -359,7 +376,6 @@ export default {
               title: data.message,
             });
             this.$emit("update:actions", "SUCCESS");
-            this.loadDetails();
             this.form.reset();
             this.disableButtons.reset();
           } else {

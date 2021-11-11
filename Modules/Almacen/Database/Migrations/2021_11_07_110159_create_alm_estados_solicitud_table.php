@@ -16,14 +16,16 @@ class CreateAlmEstadosSolicitudTable extends Migration
         Schema::create('alm_estados_solicitud', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
+            $table->string('color');
+            $table->string('icon');
         });
         DB::table('alm_estados_solicitud')->insert(
             [
-                ['nombre' => 'REGISTRADA'],
-                ['nombre' => 'APROBADA'],
-                ['nombre' => 'COMPLETADA'],
-                ['nombre' => 'RECHAZADA'],
-                ['nombre' => 'CANCELADA'],
+                ['nombre' => 'REGISTRADA', 'color'  => 'primary', 'icon' => 'mdi-pencil-circle-outline'],
+                ['nombre' => 'APROBADA', 'color'  => 'warning', 'icon' => 'mdi-forklift'],
+                ['nombre' => 'COMPLETADA', 'color'  => 'success', 'icon' => 'mdi-check-circle-outline'],
+                ['nombre' => 'RECHAZADA', 'color'  => 'error', 'icon' => 'mdi-alert-decagram-outline'],
+                ['nombre' => 'CANCELADA', 'color'  => '', 'icon' => 'mdi-close-circle-outline'],
             ]
         );
     }

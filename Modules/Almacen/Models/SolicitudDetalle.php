@@ -4,14 +4,18 @@ namespace Modules\Almacen\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
+use Modules\Almacen\Models\SIGA\CatalogoBienServicio;
+use Awobaz\Compoships\Compoships;
 
 class SolicitudDetalle extends Model
 {
+    use Compoships;
+
     protected $dateFormat   = 'd-m-Y H:i:s';
     public $timestamps      = false;
     protected $table        = 'alm_solicitud_detalles';
-    protected $with         = ['centro_costo_solicita', 'centro_costo_responde'];
-    protected $appends      = ['show_btns'];
+   // protected $with         = ['bien'];
+    protected $appends      = ['show_btns','NOMBRE_ITEM'];
 
     /**
      * Atributos que son asignables en masa.
@@ -35,14 +39,23 @@ class SolicitudDetalle extends Model
         'fecha_respuesta'       => 'datetime:d-m-Y H:i:s',
     ];
 
+    public function getNOMBREITEMAttribute()
+    {
+        $bien = CatalogoBienServicio::DefaultSelect()->firstWhere([
+            ['TIPO_BIEN', '=', $this->TIPO_BIEN],
+            ['GRUPO_BIEN', '=', $this->GRUPO_BIEN],
+            ['CLASE_BIEN', '=', $this->CLASE_BIEN],
+            ['FAMILIA_BIEN', '=', $this->FAMILIA_BIEN],
+            ['ITEM_BIEN', '=', $this->ITEM_BIEN]
+        ]);
+        return $bien->NOMBRE_ITEM;
+    }
     public function getShowBtnsAttribute()
     {
-        $btns = (object)['edit' => false];
-        if (!Auth::check()) {
-            $inventario_ids = DB::table('alm_almacen_responsable AS alm_res')
-                ->join('alm_inventarios AS inv', 'alm_res.almacen_id', 'inv.almacen_id')
-                ->where('alm_res.empleado_id', '=', Auth::user()->IdEmpleado)->pluck('inv.id');
-            $btns->edit = in_array($this->inventario_id, $inventario_ids->toArray());
+        $btns = (object)['edit' => false,'delete' => false];
+        if (Auth::check()) {
+            $btns->delete =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id)&&($this->solicitud->estado_solicitud_id == 1);
+            $btns->edit =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id)&&($this->solicitud->estado_solicitud_id == 1);
         }
         return $btns;
     }

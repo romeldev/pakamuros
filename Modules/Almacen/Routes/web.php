@@ -46,8 +46,9 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('form-sol', 'SolicitudController@formSolMeans');
         Route::get('records', 'SolicitudController@records');
         Route::post('store', 'SolicitudController@store');
-       /* Route::get('detalle', 'SolicitudController@detalle');
-        Route::post('nullify', 'SolicitudController@nullify');*/
+        Route::post('update', 'SolicitudController@update');
+        Route::get('detalle', 'SolicitudController@detalle');
+        //Route::post('nullify', 'SolicitudController@nullify');
     });
     Route::group(['prefix' => 'movimientos/ingresos','middleware'=>'auth'], function () {
         Route::get('filter', 'IngresosController@filter');
@@ -56,6 +57,11 @@ Route::group(['prefix' => 'almacen'], function () {
         /*Route::get('detalle', 'IngresosController@detalle');
         Route::post('detalle/store', 'IngresosController@store');
         Route::post('detalle/nullify', 'IngresosController@nullify');*/
+    });
+    Route::group(['prefix' => 'saldos','middleware'=>'auth'], function () {
+        Route::get('filter', 'SaldoController@filter');
+        Route::get('form-bien', 'SaldoController@formBienMeans');
+        Route::get('records', 'SaldoController@records');
     });
 });
 
