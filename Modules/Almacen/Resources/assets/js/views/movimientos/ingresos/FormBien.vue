@@ -15,30 +15,30 @@
                   outlined
                   disabled
                   label="ESTADO MOVIMIENTO"
-                  :items="entriesEstadosSol"
+                  :items="entriesEstadosMov"
                   v-model="form.estado_movimiento_id"
                 >
                 </v-select>
               </div>
-              <div class="col-md-6 col-12">
+              <div class="col-12">
                 <v-select
                   v-model="form.inventario_origen_id"
-                  :items="entriesCentroCostoSol"
+                  :items="entriesInvOrigen"
                   label="INVENTARIO ORIGEN"
                   hide-details
                   dense
                   outlined
                 ></v-select>
               </div>
-              <div class="col-md-6 col-12">
+              <div class="col-12">
                 <v-select
                   v-model="form.inventario_destino_id"
-                  :items="entriesCentroCostoResp"
+                  :items="entriesInvDestino"
                   label="INVENTARIO DESTINO"
                   hide-details
                   dense
                   outlined
-                  :disabled="form.centro_costo_solicita_id == null"
+                  :disabled="form.inventario_origen_id == null"
                 ></v-select>
               </div>
               <div class="col-12">
@@ -58,7 +58,7 @@
                       hide-details
                       label="GRUPO"
                       v-model="itemSearchVal.GRUPO_BIEN"
-                      :disabled="form.centro_costo_solicitado_id == null"
+                      :disabled="form.inventario_destino_id == null"
                     >
                     </v-text-field>
                     <v-text-field
@@ -67,7 +67,7 @@
                       hide-details
                       label="CLASE"
                       v-model="itemSearchVal.CLASE_BIEN"
-                      :disabled="form.centro_costo_solicitado_id == null"
+                      :disabled="form.inventario_destino_id == null"
                     >
                     </v-text-field>
                     <v-text-field
@@ -76,7 +76,7 @@
                       hide-details
                       label="FAMILIA"
                       v-model="itemSearchVal.FAMILIA_BIEN"
-                      :disabled="form.centro_costo_solicitado_id == null"
+                      :disabled="form.inventario_destino_id == null"
                     >
                     </v-text-field>
                     <v-text-field
@@ -85,7 +85,7 @@
                       hide-details
                       label="BIEN"
                       v-model="itemSearchVal.ITEM_BIEN"
-                      :disabled="form.centro_costo_solicitado_id == null"
+                      :disabled="form.inventario_destino_id == null"
                       v-on:keyup.enter="buscarItem()"
                       append-outer-icon="mdi-magnify"
                       @click:append-outer="openItemSearch()"
@@ -206,9 +206,9 @@ export default {
     loading: false,
     toggle_exclusive: undefined,
     entriesInventories: new Array(),
-    entriesCentroCostoSol: new Array(),
-    entriesCentroCostoResp: new Array(),
-    entriesEstadosSol: new Array(),
+    entriesInvOrigen: new Array(),
+    entriesInvDestino: new Array(),
+    entriesEstadosMov: new Array(),
     form: new Form({
       id: null,
       inventario_origen_id: null,
@@ -216,7 +216,7 @@ export default {
       tipo_movimiento: null,
       tipo_concepto_id: null,
       tipo_documento_id: null,
-      estado_movimiento_id: null,
+      estado_movimiento_id: 1,
       empleado_id: null,
       solicitud_id: null,
       TIPO_BIEN: null,
@@ -229,6 +229,7 @@ export default {
       cantidad: null,
       precio: null,
       codigo_documento: null,
+      detalles: []
     }),
     showForm: {
       itemSearch: false,
@@ -351,9 +352,9 @@ export default {
     async getResources() {
       await axios.get(`/${this.url}/form-means`).then(({ data }) => {
         this.entriesInventories = data.inventories;
-        this.entriesCentroCostoSol = data.centro_costo_sol;
-        this.entriesCentroCostoResp = data.centro_costo_resp;
-        this.entriesEstadosSol = data.estados_sol;
+        this.entriesInvOrigen = data.inventario_origen;
+        this.entriesInvDestino = data.inventario_destino;
+        this.entriesEstadosMov = data.estados_mov;
       });
     },
     async buscarItem() {

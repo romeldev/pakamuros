@@ -25,7 +25,7 @@
                   outlined
                   dense
                   hide-details
-                  disabled
+                  :disabled="actions == 'CREATE'"
                   label="FECHA REGISTRO"
                   v-model="inventario.fecha_creacion"
                   :error-messages="errors.fecha_creacion"
@@ -77,6 +77,7 @@
 </template>
 
 <script>
+import ConsolidadoMensualPacienteVue from '../../../../../../../resources/js/views/laboratorio/reportes/ConsolidadoMensualPaciente.vue';
 export default {
   props: {
     dialog: { type: Boolean, default: false },
@@ -96,17 +97,10 @@ export default {
       centro_costo: null,
       inventory_id: null,
       estado_inventario_id: 1,
-      fecha_creacion: Moment(new Date()).format("DD-MM-YYYY HH:MM"),
+      fecha_creacion: Moment(new Date()).format("DD-MM-YYYY HH:mm"),
       responsables: [],
       responsables_id: [],
     }),
-    showForm: {
-      centro_costo: false,
-      itemSearch: false,
-    },
-    action: {
-      centro_costo: "CREATE",
-    },
     rules: {
       counter: (value) => 1 <= value <= 15 || "Min 1 - Max 15",
     },
@@ -130,13 +124,9 @@ export default {
       },
       set(val) {
         if (val === false) {
-          this.inventario = {
-            id: null,
-            nombre: null,
-            centro_costo_id: null,
-            centro_costo: null,
-            responsables: [],
-          };
+          this.inventario.reset();
+          this.inventario.fecha_creacion = Moment(new Date()).format("DD-MM-YYYY HH:mm");
+          console.log(new Date())
           this.errors = [];
         }
         this.$emit("update:dialog", val);
@@ -144,13 +134,7 @@ export default {
     },
   },
   watch: {
-    "action.centro_costo": {
-      handler: function (val, oldVal) {
-        if (val === "SUCCESS") {
-          this.getCentrosCosto();
-        }
-      },
-    },
+
   },
   mounted() {
     this.getAlmacenes();

@@ -21,6 +21,7 @@ class CreateAlmEstadosInventario extends Migration
             [
                 ['nombre' => 'Abierto'],
                 ['nombre' => 'Cerrado'],
+                ['nombre' => 'Oculto'],
                 ['nombre' => 'Anulado'],
             ]
         );

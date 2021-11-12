@@ -21,6 +21,7 @@ class CreateAlmEstadosMovimientoTable extends Migration
             [
                 ['nombre' => 'Registrado'],
                 ['nombre' => 'Anulado'],
+                ['nombre' => 'Oculto'],
             ]
         );
     }

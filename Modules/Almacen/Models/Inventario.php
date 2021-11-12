@@ -48,7 +48,6 @@ class Inventario extends Model
     {
         $almacenes_id = DB::table('alm_almacen_responsable')
         ->where('empleado_id','=',Auth::user()->IdEmpleado)->pluck('almacen_id');
-        dd($almacenes_id);
         $builder->whereNotIn('almacen_id',$almacenes_id);
     }
 

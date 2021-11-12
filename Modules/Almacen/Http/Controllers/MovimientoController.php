@@ -4,6 +4,7 @@ namespace Modules\Almacen\Http\Controllers;
 
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Modules\Almacen\Models\EstadoMovimiento;
 use Modules\Almacen\Models\Inventario;
 use Modules\Almacen\Models\Movimiento;
 
@@ -38,6 +39,12 @@ class MovimientoController extends Controller
                     'text'  => $item->almacen->centro_costo->nombre . "-" . $item->almacen->nombre . "- INVENTARIO N° " . $item->numero_inventario
                 ];
             });
+        $estados_mov = EstadoMovimiento::get()->transform(function ($item) {
+            return [
+                'value' => $item->id,
+                'text'  => $item->nombre
+            ];
+        });
         /*
         $estados_sol =  EstadoSolicitud::orderBy('nombre')->get()->transform(function ($item) {
             return [
@@ -46,7 +53,7 @@ class MovimientoController extends Controller
             ];
         });*/
 
-        return compact('inventario_origen', 'inventario_destino');
+        return compact('inventario_origen', 'inventario_destino','estados_mov');
     }
     public function records(Request $request)
     {
