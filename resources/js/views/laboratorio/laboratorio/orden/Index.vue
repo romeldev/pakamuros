@@ -100,7 +100,7 @@
           >
           </v-chip>
           <v-chip
-            class="ma-2 py-0 my-0"
+            class="ma-2 py-0 my-0 font-weight-bold"
             :color="getColorImpresion(item)"
             label
             outlined
@@ -127,7 +127,7 @@
         </template>
         <template v-slot:item.DescripcionServicio="{ item }">
             <v-chip
-            class="ma-2 py-0 my-0"
+            class="ma-2 py-0 my-0 font-weight-bold"
             label
             outlined
             x-small
@@ -142,7 +142,7 @@
           <div
             v-for="(area, i) in depurarAreas(item.areas)"
             :key="i"
-            class="py-0 my-0"
+            class="py-0 my-0 font-weight-bold"
           >
             <span style="font-size: 0.6rem" class="py-0 my-0">{{
               area.Nombre
@@ -150,7 +150,7 @@
           </div>
         </template>
         <template v-slot:item.FechaCreacion="{ item }">
-          <span style="font-size: 0.7rem" class="py-0 my-0">{{
+          <span style="font-size: 0.7rem" class="py-0 my-0 font-weight-bold">{{
             item.FechaCreacion
           }}</span>
         </template>
