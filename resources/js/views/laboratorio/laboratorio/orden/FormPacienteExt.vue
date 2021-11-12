@@ -115,7 +115,7 @@
                   </div>
                 </v-card-text>
                 <v-card-actions>
-                  <v-btn color="red darken-1" text @click="close()">
+                  <v-btn color="error" text @click="close()">
                     Cerrar
                   </v-btn>
                   <v-spacer></v-spacer>
