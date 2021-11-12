@@ -32,9 +32,14 @@ class OrdenLaboratorioStoreRequest extends FormRequest
         $tipo_ref = $this->request->get('TipoReferencia');
         Validator::extend('checkedformatocodref', function ($attribute, $value, $parameters, $validator)use($tipo_ref) {
             $all_values = explode("-", $value);
-            $serie   = "X666";
+            $serie         = "X666";
+            $correlativo   = "0000";
             if (count($all_values) == 2) {
-                $serie   = $all_values[0];
+                $serie       = $all_values[0];
+                $correlativo = $all_values[1];
+                if (!is_numeric($correlativo)) {
+                    return false;
+                }
             }
             if ($tipo_ref == "N° Receta" && !is_numeric($serie)) {
                 return false;
