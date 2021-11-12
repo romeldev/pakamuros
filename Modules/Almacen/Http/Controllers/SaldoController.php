@@ -4,10 +4,8 @@ namespace Modules\Almacen\Http\Controllers;
 
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Models\Inventario;
 use Modules\Almacen\Models\Saldo;
-use Modules\Almacen\Models\InventarioDetalle;
 
 class SaldoController extends Controller
 {

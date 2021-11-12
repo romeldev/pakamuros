@@ -41,14 +41,7 @@ class SolicitudDetalle extends Model
 
     public function getNOMBREITEMAttribute()
     {
-        $bien = CatalogoBienServicio::DefaultSelect()->firstWhere([
-            ['TIPO_BIEN', '=', $this->TIPO_BIEN],
-            ['GRUPO_BIEN', '=', $this->GRUPO_BIEN],
-            ['CLASE_BIEN', '=', $this->CLASE_BIEN],
-            ['FAMILIA_BIEN', '=', $this->FAMILIA_BIEN],
-            ['ITEM_BIEN', '=', $this->ITEM_BIEN]
-        ]);
-        return $bien->NOMBRE_ITEM;
+        return $this->bien->NOMBRE_ITEM;
     }
     public function getShowBtnsAttribute()
     {

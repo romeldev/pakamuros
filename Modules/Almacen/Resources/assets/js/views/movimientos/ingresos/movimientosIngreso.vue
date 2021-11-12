@@ -95,6 +95,7 @@
         :dialog.sync="showForm.bien"
         :actions.sync="actionForm.bien"
         :item="itemSelected"
+        :url="resource"
       ></form-bien>
     </div>
 </template>

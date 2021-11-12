@@ -44,6 +44,13 @@ class Inventario extends Model
         ->where('empleado_id','=',Auth::user()->IdEmpleado)->pluck('almacen_id');
         $builder->whereIn('almacen_id',$almacenes_id);
     }
+    public function scopeByUserNotAuth($builder)
+    {
+        $almacenes_id = DB::table('alm_almacen_responsable')
+        ->where('empleado_id','=',Auth::user()->IdEmpleado)->pluck('almacen_id');
+        dd($almacenes_id);
+        $builder->whereNotIn('almacen_id',$almacenes_id);
+    }
 
     public function almacen()
     {

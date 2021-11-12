@@ -222,7 +222,7 @@
               </div>
             </v-card-text>
             <v-card-actions>
-              <v-btn color="red darken-1" text @click="close()"> Cerrar </v-btn>
+              <v-btn color="error"  @click="close()"> Cerrar </v-btn>
               <v-spacer></v-spacer>
               <v-btn color="primary" @click="addPaciente()"> Guardar </v-btn>
             </v-card-actions>

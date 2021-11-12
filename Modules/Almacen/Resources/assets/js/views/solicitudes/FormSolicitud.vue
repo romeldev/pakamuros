@@ -261,7 +261,7 @@ export default {
     formTitle() {
       return this.actions === "CREATE"
         ? "FORMULARIO NUEVO SOLICITUD"
-        : "Formulario Actualizar almacen";
+        : "FORMULARIO ACTUALIZAR MOVIMIENTO";
     },
     RespHeaders() {
       let is_create = this.actions === "CREATE";

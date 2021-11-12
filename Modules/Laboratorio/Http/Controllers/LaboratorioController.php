@@ -22,6 +22,7 @@ class LaboratorioController extends Controller
             $value = $group[0];
             $full_name = $value->ApellidoPaterno . " " . $value->ApellidoMaterno . " " . $value->PrimerNombre;
             $fecha = "";
+            $paciente = null;
             if ($value->NroHistoriaClinica != null) {
                 $paciente = Paciente::firstWhere('NroHistoriaClinica', $value->NroHistoriaClinica);
                 $fecha = $paciente->FechaNacimiento;
@@ -36,7 +37,8 @@ class LaboratorioController extends Controller
                     'IdPaciente'         => $value->IdPaciente ?? 0,
                     'NroHistoriaClinica' => $value->NroHistoriaClinica ?? 0,
                     'IdCuentaAtencion'   => $value->IdCuentaAtencion,
-                    'FechaNacimiento'   => $fecha,
+                    'FechaNacimiento'    => $fecha,
+                    'IdTipoSexo'         => $value->NroHistoriaClinica != null ? $paciente->IdTipoSexo : 1,
                     'serie'              => $value->NroSerie,
                     'nro_doc'            => $value->NroDocumento,
                     'ApellidosNombres'   => $value->ApellidoPaterno != null ? $full_name : $value->RazonSocial,
