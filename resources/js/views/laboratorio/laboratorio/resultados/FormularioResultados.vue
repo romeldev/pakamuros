@@ -4,9 +4,7 @@
       <spinner></spinner>
     </v-row>
     <v-card v-for="(area, key_a, index_a) in items" :key="index_a">
-      <v-card-title class="justify-center"
-        >ÁREA: {{ key_a }}
-      </v-card-title>
+      <v-card-title class="justify-center">ÁREA: {{ key_a }} </v-card-title>
       <v-card-text class="d-flex flex-wrap mt-3" flat tile>
         <v-row justify="center">
           <div v-for="(examen, index_e) in area" :key="index_e">
@@ -21,75 +19,59 @@
                 <v-card-title>{{ examen.Descripcion }} </v-card-title>
                 <v-card-title>
                   <v-row>
-                    <v-col cols="12">
-                      <div class="input-group">
-                        <span
-                          class="input-group-text"
-                          style="width: 250px !important"
-                          id="input-date"
-                          >Fecha de toma de muestra:
-                        </span>
-                        <div style="width: 250px !important">
-                          <v-text-field
-                            class="form-control my-0 py-0"
-                            :disabled="
-                              deshabilitarInput(examen.HoraTomaPrueba, examen)
-                            "
-                            name="txtFecha"
-                            type="date"
-                            v-model="examen.FechaTomaPrueba"
-                          ></v-text-field>
-                        </div>
+                    <v-col cols="auto">
+                      <v-text-field
+                        :disabled="
+                          deshabilitarInput(examen.HoraTomaPrueba, examen)
+                        "
+                        name="txtFecha"
+                        label="FECHA DE TOMA DE MUESTRA"
+                        hide-details
+                        dense
+                        outlined
+                        type="date"
+                        v-model="examen.FechaTomaPrueba"
+                        append-outer-icon="mdi-google-downasaur"
+                        @click:append-outer="
+                          () => {
+                            examen.FechaTomaPrueba =
+                              addDateNow();
+                          }
+                        "
+                      ></v-text-field>
+                    </v-col>
+                    <v-col cols="auto">
+                      <div style="width: 15rem">
+                        <v-text-field
+                          type="time"
+                          outlined
+                          hide-details
+                          dense
+                          :disabled="
+                            deshabilitarInput(examen.HoraTomaPrueba, examen)
+                          "
+                          label="HORA DE TOMA DE MUESTRA"
+                          v-model="examen.HoraTomaPrueba"
+                          append-outer-icon="mdi-google-downasaur"
+                          @click:append-outer="examen.HoraTomaPrueba =  addTimeNow()
+                          "
+                        ></v-text-field>
                       </div>
                     </v-col>
-                    <v-col cols="12">
-                      <div class="form-group">
-                        <div class="input-group">
-                          <span
-                            class="input-group-text"
-                            style="width: 250px !important"
-                            id="input-edad"
-                            >Hora de toma de muestra:
-                          </span>
-                          <div style="width: 250px !important">
-                            <v-text-field
-                              type="time"
-                              :disabled="
-                                deshabilitarInput(examen.HoraTomaPrueba, examen)
-                              "
-                              class="form-control my-0 py-0"
-                              v-model="examen.HoraTomaPrueba"
-                            ></v-text-field>
-                          </div>
-                        </div>
-                      </div>
-                    </v-col>
-                    <v-col cols="12" class="pt-0">
-                      <div class="input-group">
-                        <span
-                          class="input-group-text"
-                          id="inputGroup-sizing-default"
-                          style="width: 250px !important"
-                          >Tipo de muestra:</span
-                        >
-                        <div>
-                          <v-autocomplete
-                            dense
-                            solo
-                            hide-details
-                            single-line
-                            :disabled="
-                              deshabilitarInput(examen.TipoMuestra, examen)
-                            "
-                            class="form-control"
-                            label="Seleccione el tipo de muestra"
-                            v-model="examen.TipoMuestra"
-                            :items="tiposMuestras"
-                            auto-select-first
-                          >
-                          </v-autocomplete>
-                        </div>
-                      </div>
+                    <v-col cols="auto">
+                      <v-autocomplete
+                        dense
+                        hide-details
+                        outlined
+                        :disabled="
+                          deshabilitarInput(examen.TipoMuestra, examen)
+                        "
+                        label="TIPO DE MUESTRA"
+                        v-model="examen.TipoMuestra"
+                        :items="tiposMuestras"
+                        auto-select-first
+                      >
+                      </v-autocomplete>
                     </v-col>
                   </v-row>
                 </v-card-title>
@@ -589,6 +571,12 @@ export default {
     this.searchExamenesPorIdOrden();
   },
   methods: {
+    addDateNow() {
+      return Moment(new Date()).format("YYYY-MM-DD");
+    },
+    addTimeNow(temp) {
+      return Moment(new Date()).format("HH:mm");
+    },
     searchExamenesPorIdOrden() {
       this.loading = true;
       axios

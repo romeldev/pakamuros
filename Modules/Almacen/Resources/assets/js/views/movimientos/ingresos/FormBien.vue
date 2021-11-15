@@ -20,6 +20,49 @@
                 >
                 </v-select>
               </div>
+              <div class="col-12 col-md-6">
+                <v-select
+                  hide-details
+                  dense
+                  outlined
+                  label="TIPO MOVIMIENTO"
+                  :items="entriesTiposMov"
+                  v-model="form.tipo_movimiento"
+                >
+                </v-select>
+              </div>
+              <div class="col-12 col-md-6">
+                <v-select
+                  hide-details
+                  dense
+                  outlined
+                  label="CONCEPTO MOVIMIENTO"
+                  :items="entriesConceptoMovFiltered"
+                  v-model="form.tipo_concepto_id"
+                >
+                </v-select>
+              </div>
+              <div class="col-12 col-md-6">
+                <v-select
+                  hide-details
+                  dense
+                  outlined
+                  label="TIPO DOC."
+                  :items="entriesTiposDoc"
+                  v-model="form.tipo_documento_id"
+                >
+                </v-select>
+              </div>
+              <div class="col-12 col-md-6">
+                <v-text-field
+                  outlined
+                  dense
+                  hide-details
+                  label="CODIGO DOC."
+                  v-model="form.codigo_documento"
+                >
+                </v-text-field>
+              </div>
               <div class="col-12">
                 <v-select
                   v-model="form.inventario_origen_id"
@@ -108,18 +151,10 @@
                     <div class="row">
                       <div class="col-12">
                         <v-textarea
-                          label="DETALLE DE SOLICITUD"
+                          label="INGRESE DETALLE DE MOVIMIENTO"
                           hide-details
                           outlined
-                          v-model="form.descripcion_solicitud"
-                        ></v-textarea>
-                      </div>
-                      <div class="col-12">
-                        <v-textarea
-                          label="DETALLE DE RESPUESTA"
-                          hide-details
-                          outlined
-                          v-model="form.descripcion_respuesta"
+                          v-model="form.descripcion"
                         ></v-textarea>
                       </div>
                     </div>
@@ -149,13 +184,14 @@
                       }}
                     </div>
                   </template>
-                  <template v-slot:item.cantidad_solicitada="{ item }">
+                  <template v-slot:item.cantidad="{ item }">
                     <v-text-field
                       dense
                       hide-details
                       outlined
                       :disabled="!item.show_btns.edit"
-                      v-model="item.cantidad_solicitada"
+                      v-model="item.cantidad"
+                      @change="checkedValue(item)"
                     ></v-text-field>
                   </template>
                   <template v-slot:item.precio="{ item }">
@@ -183,15 +219,17 @@
         </div>
       </v-card-text>
     </v-card>
-    <modal-item-search
+    <modal-stock-search
       :showModal.sync="showForm.itemSearch"
       :return.sync="itemSelected"
-    ></modal-item-search>
+      :InventarioId="form.inventario_origen_id"
+      :url="url"
+    ></modal-stock-search>
   </v-dialog>
 </template>
 
 <script>
-import ModalItemSearch from "../../../components/ModalItemSearch.vue";
+import ModalStockSearch from "../../../components/ModalStockSearch.vue";
 export default {
   props: {
     dialog: { type: Boolean, default: false },
@@ -200,36 +238,30 @@ export default {
     url: { type: String },
   },
   components: {
-    ModalItemSearch,
+    ModalStockSearch,
   },
   data: () => ({
     loading: false,
     toggle_exclusive: undefined,
-    entriesInventories: new Array(),
     entriesInvOrigen: new Array(),
     entriesInvDestino: new Array(),
     entriesEstadosMov: new Array(),
+    entriesTiposMov: new Array(),
+    entriesConceptoMov: new Array(),
+    entriesTiposDoc: new Array(),
     form: new Form({
       id: null,
       inventario_origen_id: null,
       inventario_destino_id: null,
-      tipo_movimiento: null,
+      tipo_movimiento: "S",
       tipo_concepto_id: null,
       tipo_documento_id: null,
       estado_movimiento_id: 1,
       empleado_id: null,
       solicitud_id: null,
-      TIPO_BIEN: null,
-      GRUPO_BIEN: null,
-      CLASE_BIEN: null,
-      FAMILIA_BIEN: null,
-      ITEM_BIEN: null,
-      lote: null,
-      fecha_vencimiento: null,
-      cantidad: null,
-      precio: null,
       codigo_documento: null,
-      detalles: []
+      descripcion: null,
+      detalles: [],
     }),
     showForm: {
       itemSearch: false,
@@ -251,8 +283,8 @@ export default {
       FAMILIA_BIEN: null,
       ITEM_BIEN: null,
       NOMBRE_ITEM: "",
-      cantidad_solicitada: 0,
-      cantidad_entregada: 0,
+      cantidad: 0,
+      max_saldo: 0,
       precio: 0,
       id: null,
       show_btns: {
@@ -280,14 +312,14 @@ export default {
         { text: `Bien`, value: "NOMBRE_ITEM", sortable: false },
         {
           text: `${is_create ? "Solicito" : "Solicitado"}`,
-          value: "cantidad_solicitada",
+          value: "cantidad",
           sortable: false,
         },
         { text: "", value: "actions", sortable: false, width: "15px" },
       ];
       header.splice(3, 0, {
-        text: `Entregado`,
-        value: "cantidad_entregada",
+        text: `Stock`,
+        value: "max_saldo",
         sortable: false,
       });
       header.splice(4, 0, {
@@ -296,6 +328,13 @@ export default {
         sortable: false,
       });
       return header;
+    },
+    entriesConceptoMovFiltered() {
+      return this.entriesConceptoMov.filter((item) => {
+        return this.form.tipo_movimiento == "S"
+          ? item.es_salida
+          : item.es_entrada;
+      });
     },
     dialogState: {
       get() {
@@ -338,6 +377,13 @@ export default {
         }
       },
     },
+    "form.tipo_movimiento": {
+      handler: function (val, oldVal) {
+          this.form.tipo_concepto_id = null;
+          this.form.tipo_documento_id = null;
+          this.form.codigo_documento = null;
+      },
+    },
   },
   mounted() {
     this.initState();
@@ -351,10 +397,12 @@ export default {
     },
     async getResources() {
       await axios.get(`/${this.url}/form-means`).then(({ data }) => {
-        this.entriesInventories = data.inventories;
         this.entriesInvOrigen = data.inventario_origen;
         this.entriesInvDestino = data.inventario_destino;
         this.entriesEstadosMov = data.estados_mov;
+        this.entriesTiposMov = data.tipos_mov;
+        this.entriesConceptoMov = data.conceptos_mov;
+        this.entriesTiposDoc = data.tipos_doc;
       });
     },
     async buscarItem() {
@@ -440,6 +488,13 @@ export default {
       if (foundIndex != -1) {
         this.form.detalles.splice(foundIndex, 1);
       }
+    },
+    checkedValue(item){
+        if (this.form.tipo_movimiento == 'S' && item.cantidad > item.max_saldo) {
+            this.$store.dispatch("SWAL_MESSAGE", {
+          message: "La cantidad ingresada excede el stock del inventario origen",
+        });
+        }
     },
     closeForm() {
       this.form.reset();

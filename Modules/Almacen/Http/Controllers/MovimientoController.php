@@ -4,9 +4,13 @@ namespace Modules\Almacen\Http\Controllers;
 
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Models\EstadoMovimiento;
 use Modules\Almacen\Models\Inventario;
 use Modules\Almacen\Models\Movimiento;
+use Modules\Almacen\Models\MovimientoDetalle;
+use Modules\Almacen\Models\TipoConcepto;
+use Modules\Almacen\Models\TipoDocumento;
 
 class MovimientoController extends Controller
 {
@@ -22,7 +26,7 @@ class MovimientoController extends Controller
     public function formMeans()
     {
 
-        $inventario_origen =  Inventario::where('estado_inventario_id', '!=', 3)
+        $inventario_origen =  Inventario::where('estado_inventario_id', '!=', 4)
             ->ByUserAuth()
             ->get()->transform(function ($item) {
                 return [
@@ -31,7 +35,7 @@ class MovimientoController extends Controller
                 ];
             });
 
-        $inventario_destino =  Inventario::where('estado_inventario_id', '!=', 3)
+        $inventario_destino =  Inventario::where('estado_inventario_id', '!=', 4)
             ->ByUserNotAuth()
             ->get()->transform(function ($item) {
                 return [
@@ -45,6 +49,22 @@ class MovimientoController extends Controller
                 'text'  => $item->nombre
             ];
         });
+        $tipos_mov = Movimiento::TiposMovimiento();
+        $conceptos_mov = TipoConcepto::get()->transform(function ($item) {
+            return [
+                'value'       => $item->id,
+                'text'        => $item->nombre,
+                'es_entrada'  => $item->es_entrada,
+                'es_salida'   => $item->es_salida,
+                'text'        => $item->nombre,
+            ];
+        });
+        $tipos_doc = TipoDocumento::get()->transform(function ($item) {
+            return [
+                'value' => $item->id,
+                'text'  => $item->nombre
+            ];
+        });
         /*
         $estados_sol =  EstadoSolicitud::orderBy('nombre')->get()->transform(function ($item) {
             return [
@@ -53,7 +73,7 @@ class MovimientoController extends Controller
             ];
         });*/
 
-        return compact('inventario_origen', 'inventario_destino','estados_mov');
+        return compact('inventario_origen', 'inventario_destino','estados_mov','tipos_mov','conceptos_mov','tipos_doc');
     }
     public function records(Request $request)
     {
@@ -61,6 +81,32 @@ class MovimientoController extends Controller
         $records = $this->getRecords($request);
         return $records->paginate($per_page);
     }
+
+    public function store(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $detalles = $request->detalles;
+            $request->request->remove('detalles');
+            $maxId =  Movimiento::max('id');
+            $request->merge([
+                'id'                        => (int) $maxId + 1,
+                'empleado_id'               => (int) Auth()->user()->IdEmpleado
+            ]);
+            $movimiento = new Movimiento;
+            $movimiento->fill($request->all());
+            $movimiento->save();
+            foreach ($detalles as $key => $detalle) {
+                MovimientoDetalle::AddNewDetail($detalle, $movimiento);
+            }
+            DB::commit();
+            return ['status' => 200, 'message' => "Operación realizada con exito"];
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ['status' => 500, 'message' => $e->getMessage()];
+        }
+    }
+
     private function getRecords($request)
     {
         $records = Movimiento::ByUserAuth()->with(['bien', 'inventario']);

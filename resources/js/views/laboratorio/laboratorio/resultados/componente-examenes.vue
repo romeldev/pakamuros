@@ -12,77 +12,59 @@
           <v-card-title>{{ subexamen.Descripcion }} </v-card-title>
           <v-card-title>
             <v-row>
-              <v-col cols="12">
-                <div class="input-group">
-                  <span
-                    class="input-group-text"
-                    style="width: 250px !important"
-                    id="input-date"
-                    >Fecha de toma de muestra:
-                  </span>
-                  <div style="width: 250px !important">
-                    <v-text-field
-                      class="form-control my-0 py-0"
-                      :disabled="
-                        deshabilitarInput(subexamen.HoraTomaPrueba, subexamen)
-                      "
-                      name="txtFecha"
-                      type="date"
-                      v-model="subexamen.FechaTomaPrueba"
-                    ></v-text-field>
-                  </div>
+              <v-col cols="auto">
+                <v-text-field
+                  :disabled="
+                    deshabilitarInput(subexamen.HoraTomaPrueba, subexamen)
+                  "
+                  name="txtFecha"
+                  label="FECHA DE TOMA DE MUESTRA"
+                  hide-details
+                  dense
+                  outlined
+                  type="date"
+                  v-model="subexamen.FechaTomaPrueba"
+                  append-outer-icon="mdi-google-downasaur"
+                  @click:append-outer="
+                    () => {
+                      subexamen.FechaTomaPrueba = addDateNow();
+                    }
+                  "
+                ></v-text-field>
+              </v-col>
+              <v-col cols="auto">
+                <div style="width: 15rem">
+                  <v-text-field
+                    type="time"
+                    outlined
+                    hide-details
+                    dense
+                    :disabled="
+                      deshabilitarInput(subexamen.HoraTomaPrueba, subexamen)
+                    "
+                    label="HORA DE TOMA DE MUESTRA"
+                    v-model="subexamen.HoraTomaPrueba"
+                    append-outer-icon="mdi-google-downasaur"
+                    @click:append-outer="
+                      subexamen.HoraTomaPrueba = addTimeNow()
+                    "
+                  ></v-text-field>
                 </div>
               </v-col>
-              <v-col cols="12">
-                <div class="form-group">
-                  <div class="input-group">
-                    <span
-                      class="input-group-text"
-                      style="width: 250px !important"
-                      id="input-edad"
-                      >Hora de toma de muestra:
-                    </span>
-                    <div style="width: 250px !important">
-                      <v-text-field
-                        type="time"
-                        :disabled="
-                          deshabilitarInput(subexamen.HoraTomaPrueba, subexamen)
-                        "
-                        class="form-control my-0 py-0"
-                        v-model="subexamen.HoraTomaPrueba"
-                      ></v-text-field>
-                    </div>
-                  </div>
-                </div>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col cols="12" class="pt-0">
-                <div class="input-group">
-                  <span
-                    class="input-group-text"
-                    id="inputGroup-sizing-default"
-                    style="width: 250px !important"
-                    >Tipo de muestra:</span
-                  >
-                  <div>
-                    <v-autocomplete
-                      dense
-                      solo
-                      hide-details
-                      single-line
-                      :disabled="
-                        deshabilitarInput(subexamen.TipoMuestra, subexamen)
-                      "
-                      class="form-control"
-                      label="Seleccione el tipo de muestra"
-                      v-model="subexamen.TipoMuestra"
-                      :items="tiposMuestras"
-                      auto-select-first
-                    >
-                    </v-autocomplete>
-                  </div>
-                </div>
+              <v-col cols="auto">
+                <v-autocomplete
+                  dense
+                  hide-details
+                  outlined
+                  :disabled="
+                    deshabilitarInput(subexamen.TipoMuestra, subexamen)
+                  "
+                  label="TIPO DE MUESTRA"
+                  v-model="subexamen.TipoMuestra"
+                  :items="tiposMuestras"
+                  auto-select-first
+                >
+                </v-autocomplete>
               </v-col>
             </v-row>
           </v-card-title>
@@ -362,6 +344,12 @@ export default {
     loadingGuardar: false,
   }),
   methods: {
+    addDateNow() {
+      return Moment(new Date()).format("YYYY-MM-DD");
+    },
+    addTimeNow(temp) {
+      return Moment(new Date()).format("HH:mm");
+    },
     saveExamen(examen) {
       this.loadingGuardar = true;
       //Empleado
@@ -411,8 +399,7 @@ export default {
       let id = this.$store.getters.GET_USER_ID;
       Swal.fire({
         title: "Estas seguro?",
-        text:
-          "Una vez validado no se podran modificar los resultados de este examen!",
+        text: "Una vez validado no se podran modificar los resultados de este examen!",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#3085d6",

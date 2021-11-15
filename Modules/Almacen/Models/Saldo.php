@@ -19,7 +19,7 @@ class Saldo extends Model
     protected $table        = 'alm_saldos';
     protected $primaryKey   = ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'];
     protected $with         = [];
-    protected $appends      = ['show_btns'];
+    protected $appends      = ['show_btns', 'show_btns_in_select','NOMBRE_ITEM','max_saldo'];
 
     /**
      * Atributos que son asignables en masa.
@@ -46,14 +46,38 @@ class Saldo extends Model
     {
         return $this->created_at->format('Y-m-d H:i:s');
     }
-    public function getShowBtnsAttribute()
+
+    public function getNOMBREITEMAttribute()
     {
-        $btns = (object)['edit' => false];
-        if (!Auth::check()) {
+        return $this->bien->NOMBRE_ITEM;
+    }
+
+    public function getMaxSaldoAttribute()
+    {
+        return $this->cantidad;
+    }
+
+    public function getShowBtnsInSelectAttribute()
+    {
+        $btns = (object)['edit' => false, 'delete' => false];
+        if (Auth::check()) {
             $almacenes_id = DB::table('alm_almacen_responsable')
                 ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
-            $centros_costo_id = DB::table('alm_almacenes')->whereIn('id', $almacenes_id)->pluck('centro_costo_id');
-            $btns->edit = in_array($this->centro_costo_solicita_id, $centros_costo_id->toArray());
+            $inventarios_id = DB::table('alm_inventarios')->whereIn('id', $almacenes_id)->pluck('id');
+            $btns->edit = in_array($this->inventario_id, $inventarios_id->toArray());
+            $btns->delete = in_array($this->inventario_id, $inventarios_id->toArray());
+        }
+        return $btns;
+    }
+    public function getShowBtnsAttribute()
+    {
+        $btns = (object)['edit' => false, 'delete' => false];
+        if (Auth::check()) {
+            $almacenes_id = DB::table('alm_almacen_responsable')
+                ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
+            $inventarios_id = DB::table('alm_inventarios')->whereIn('id', $almacenes_id)->pluck('id');
+            $btns->edit = in_array($this->inventario_id, $inventarios_id->toArray());
+            $btns->delete = in_array($this->inventario_id, $inventarios_id->toArray());
         }
         return $btns;
     }
@@ -69,10 +93,10 @@ class Saldo extends Model
     {
         $keys_concat = CatalogoBienServicio::selectRaw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN) AS keys")->where('NOMBRE_ITEM', 'like', "%$item_name%")->pluck('keys');
         $builder->whereIn(DB::raw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN)"), $keys_concat->toArray());
-
-        /*whereHas('bien', function ($q) use ($item_name) {
-            $q->where('NOMBRE_ITEM', 'like', "%$item_name%");
-        });*/
+    }
+    public function scopeHaveStock($builder)
+    {
+        $builder->where('cantidad', '>', 0);
     }
 
     /**
@@ -84,7 +108,7 @@ class Saldo extends Model
      * @param  mixed  $precio
      * @return InventarioCabecera
      */
-    public static function IncomeItem($inventario_id,$bienSiga,$cantidad,$precio = null)
+    public static function IncomeItem($inventario_id, $bienSiga, $cantidad, $precio = null)
     {
         $saldoQuery = Saldo::where([
             ['inventario_id', '=', $inventario_id],
@@ -95,7 +119,7 @@ class Saldo extends Model
             ['ITEM_BIEN', '=', $bienSiga->ITEM_BIEN]
         ]);
         $saldo = null;
-        if (! $saldoQuery->first()) {
+        if (!$saldoQuery->first()) {
             $saldo = new Saldo;
             $saldo->inventario_id      = $inventario_id;
             $saldo->TIPO_BIEN          = $bienSiga->TIPO_BIEN;
@@ -126,7 +150,7 @@ class Saldo extends Model
      * @param  mixed  $precio
      * @return InventarioCabecera
      */
-    public static function OutcomeItem($inventario_id,$bienSiga,$cantidad,$precio = null)
+    public static function OutcomeItem($inventario_id, $bienSiga, $cantidad, $precio = null)
     {
         $saldo = Saldo::where([
             ['inventario_id', '=', $inventario_id],

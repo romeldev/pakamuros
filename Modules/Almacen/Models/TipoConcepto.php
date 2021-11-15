@@ -8,5 +8,10 @@ class TipoConcepto extends Model
 {
     public $timestamps = false;
     protected $table        = 'alm_tipos_concepto';
+
+    protected $casts = [
+        'es_entrada'  => 'boolean',
+        'es_salida'  => 'boolean'
+    ];
 }
 

@@ -54,6 +54,7 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('filter', 'MovimientoController@filter');
         Route::get('form-means', 'MovimientoController@formMeans');
         Route::get('records', 'MovimientoController@records');
+        Route::post('store', 'MovimientoController@store');
         /*Route::get('detalle', 'IngresosController@detalle');
         Route::post('detalle/store', 'IngresosController@store');
         Route::post('detalle/nullify', 'IngresosController@nullify');*/
@@ -62,6 +63,7 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('filter', 'SaldoController@filter');
         Route::get('form-bien', 'SaldoController@formBienMeans');
         Route::get('records', 'SaldoController@records');
+        Route::get('by-inventario/records', 'SaldoController@saldoByInventarioRecords');
     });
 });
 

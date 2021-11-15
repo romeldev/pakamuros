@@ -15,7 +15,7 @@ class Movimiento extends Model
     protected $dateFormat   = 'd-m-Y H:i:s';
     public $timestamps      = true;
     protected $table        = 'alm_movimientos';
-    // protected $with         = ['bien'];
+    protected $with         = ['estado'];
     protected $appends      = ['show_btns', 'fecha_creacion_text'];
 
     /**
@@ -33,16 +33,8 @@ class Movimiento extends Model
         'estado_movimiento_id',
         'empleado_id',
         'solicitud_id',
-        'TIPO_BIEN',
-        'GRUPO_BIEN',
-        'CLASE_BIEN',
-        'FAMILIA_BIEN',
-        'ITEM_BIEN',
-        'lote',
-        'fecha_vencimiento',
-        'cantidad',
-        'precio',
         'codigo_documento',
+        'descripcion',
     ];
 
     protected $casts = [
@@ -62,18 +54,6 @@ class Movimiento extends Model
             ->where('alm_res.empleado_id', '=', Auth::user()->IdEmpleado)->pluck('inv.id');
 
         $builder->whereIn('inventario_origen_id', $inventario_ids)->orWhereIn('inventario_destino_id', $inventario_ids);
-    }
-
-    public function getNOMBREITEMAttribute()
-    {
-        $bien = CatalogoBienServicio::DefaultSelect()->firstWhere([
-            ['TIPO_BIEN', '=', $this->TIPO_BIEN],
-            ['GRUPO_BIEN', '=', $this->GRUPO_BIEN],
-            ['CLASE_BIEN', '=', $this->CLASE_BIEN],
-            ['FAMILIA_BIEN', '=', $this->FAMILIA_BIEN],
-            ['ITEM_BIEN', '=', $this->ITEM_BIEN]
-        ]);
-        return $bien->NOMBRE_ITEM;
     }
 
     public function getFechaCreacionTextAttribute()
@@ -108,7 +88,7 @@ class Movimiento extends Model
 
     public function tipo_documento()
     {
-        return $this->belongsTo(TipoConcepto::class);
+        return $this->belongsTo(TipoDocumento::class);
     }
 
     public function estado()
@@ -120,18 +100,114 @@ class Movimiento extends Model
     {
         return $this->belongsTo(Solicitud::class);
     }
-
-    public function bien()
+    public function detalles()
     {
-        return $this->belongsTo(
-            CatalogoBienServicio::class,
-            ['TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
-            ['TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
-        );
+        return $this->hasMany(MovimientoDetalle::class);
     }
 
     public static function TiposMovimiento()
     {
         return [['value' => 'E', 'text' => 'ENTRADA'], ['value' => 'S', 'text' => 'SALIDA']];
+    }
+
+    /**
+     * UPDATE MOVIMIENTO WITH NEW DETAIL
+     *
+     * @param MovimientoDetalle $movDetalle
+     * @return Movimiento
+     */
+    public static function MovimientoDetailAdded(MovimientoDetalle $movDetalle)
+    {
+        $movQuery = Movimiento::where([
+            ['inventario_id', '=', $movDetalle->inventario_id],
+            ['TIPO_BIEN', '=', $movDetalle->TIPO_BIEN],
+            ['GRUPO_BIEN', '=', $movDetalle->GRUPO_BIEN],
+            ['CLASE_BIEN', '=', $movDetalle->CLASE_BIEN],
+            ['FAMILIA_BIEN', '=', $movDetalle->FAMILIA_BIEN],
+            ['ITEM_BIEN', '=', $movDetalle->ITEM_BIEN]
+        ]);
+        $mov = null;
+        if (! $movQuery->first()) {
+            $mov = new InventarioCabecera;
+            $mov->inventario_id      = $movDetalle->inventario_id;
+            $mov->TIPO_BIEN          = $movDetalle->TIPO_BIEN;
+            $mov->GRUPO_BIEN         = $movDetalle->GRUPO_BIEN;
+            $mov->CLASE_BIEN         = $movDetalle->CLASE_BIEN;
+            $mov->FAMILIA_BIEN       = $movDetalle->FAMILIA_BIEN;
+            $mov->ITEM_BIEN          = $movDetalle->ITEM_BIEN;
+            $mov->cantidad           = $movDetalle->cantidad;
+            $mov->precio             = $movDetalle->precio;
+            $mov->total              = ($mov->cantidad) * ($movDetalle->precio);
+            $mov->cantidad_saldo     = $movDetalle->cantidad;
+            $mov->save();
+        } else {
+            $mov = $movQuery->lockForUpdate()->first();
+            $mov->cantidad           +=  $movDetalle->cantidad;
+            $mov->precio             = $movDetalle->precio;
+            $mov->total              = ($mov->cantidad) * ($movDetalle->precio);
+            $mov->cantidad_saldo     +=  $movDetalle->cantidad;
+            $mov->save();
+        }
+        return $mov;
+    }
+    /**
+     * UPDATE INVENTARIOCABECERA WITH REMOVED DETAIL
+     *
+     * @param InventarioDetalle $invDetalle
+     * @return InventarioCabecera
+     */
+    public static function InventarioDetailRemoved(InventarioDetalle $invDetalle)
+    {
+        $invCab = InventarioCabecera::firstWhere([
+            ['inventario_id', '=', $invDetalle->inventario_id],
+            ['TIPO_BIEN', '=', $invDetalle->TIPO_BIEN],
+            ['GRUPO_BIEN', '=', $invDetalle->GRUPO_BIEN],
+            ['CLASE_BIEN', '=', $invDetalle->CLASE_BIEN],
+            ['FAMILIA_BIEN', '=', $invDetalle->FAMILIA_BIEN],
+            ['ITEM_BIEN', '=', $invDetalle->ITEM_BIEN]
+        ]);
+
+        $invDetalleTemp = clone $invDetalle;
+        if ($invCab->detalles->count() > 1) {
+            $invDetalle->delete();
+            $lastInvDetalle = $invCab->last_detalle;
+            //UPDATE CABECERA
+            $invCab->cantidad           = $invCab->cantidad - $invDetalleTemp->cantidad;
+            $invCab->precio             = $lastInvDetalle->precio;
+            $invCab->total              = ($invCab->cantidad) * ($lastInvDetalle->precio);
+            $invCab->cantidad_saldo     = $invCab->cantidad_saldo + $invDetalleTemp->cantidad;
+            $invCab->save();
+        } else {
+            $invDetalle->delete();
+            $invCab->delete();
+        }
+        return $invCab;
+    }
+    /**
+     * Nullify INVENTARIOCABECERA WITH REMOVED DETAIL
+     *
+     * @param InventarioDetalle $invDetalle
+     * @return InventarioCabecera
+     */
+    public static function InventarioDetailNullify(InventarioDetalle $invDetalle)
+    {
+        $invCab = InventarioCabecera::firstWhere([
+            ['inventario_id', '=', $invDetalle->inventario_id],
+            ['TIPO_BIEN', '=', $invDetalle->TIPO_BIEN],
+            ['GRUPO_BIEN', '=', $invDetalle->GRUPO_BIEN],
+            ['CLASE_BIEN', '=', $invDetalle->CLASE_BIEN],
+            ['FAMILIA_BIEN', '=', $invDetalle->FAMILIA_BIEN],
+            ['ITEM_BIEN', '=', $invDetalle->ITEM_BIEN]
+        ]);
+        $invDetalle->estado = false;
+        $invDetalle->save();
+        $lastInvDetalle = $invCab->last_detalle;
+        //UPDATE CABECERA
+        $invCab->cantidad           = $invCab->cantidad - $invDetalle->cantidad;
+        $invCab->precio             = $lastInvDetalle->precio;
+        $invCab->total              = ($invCab->cantidad) * ($lastInvDetalle->precio);
+        $invCab->cantidad_saldo     = $invCab->cantidad_saldo - $invDetalle->cantidad;
+        $invCab->save();
+        return $invCab;
     }
 }
