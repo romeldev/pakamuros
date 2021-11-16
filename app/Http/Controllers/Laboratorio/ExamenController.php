@@ -6,9 +6,11 @@ use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Auditoria;
 use App\Models\Examen;
+use App\Models\OrdenLaboratorio;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class ExamenController extends Controller
 {
@@ -25,9 +27,10 @@ class ExamenController extends Controller
             ->get()->groupBy('areaLaboratorio.Nombre');
             return $agrupados;
         });
+        $created_at = DB::table('OrdenesLaboratorio')->where('IdOrdenLaboratorio',$request->IdOrdenLaboratorio)->pluck('FechaCreacion')->first();
 
         if (!$examenes->isEmpty()) {
-            return ['status' => 200, 'message' => 'OK', 'examenes' => $examenes];
+            return ['status' => 200, 'message' => 'OK', 'examenes' => $examenes,'created_at' => $created_at];
         } else {
             return ['status' => 200, 'message' => 'OK', 'examenes' => $examenes];
         }

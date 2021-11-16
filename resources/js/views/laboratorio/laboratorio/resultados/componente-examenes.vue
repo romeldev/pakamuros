@@ -320,6 +320,7 @@ export default {
     examenes: { type: Object / Array },
     Paciente: { type: Object / Array },
     action: { type: String },
+    createdAt: { type: String },
   },
   data: () => ({
     loading: true,
@@ -345,10 +346,10 @@ export default {
   }),
   methods: {
     addDateNow() {
-      return Moment(new Date()).format("YYYY-MM-DD");
+      return Moment(new Date(this.createdAt)).format("YYYY-MM-DD");
     },
     addTimeNow(temp) {
-      return Moment(new Date()).format("HH:mm");
+      return Moment(new Date(this.createdAt)).format("HH:mm");
     },
     saveExamen(examen) {
       this.loadingGuardar = true;

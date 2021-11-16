@@ -346,6 +346,7 @@
                     :examenes.sync="examen.subexamenes"
                     :Paciente.sync="Paciente"
                     :action.sync="examsAction"
+                    :createdAt.sync="created_at"
                   ></exams-component>
                 </v-card-text>
                 <v-card-actions class="mr-8">
@@ -530,6 +531,7 @@ export default {
     items: [],
     loading: true,
     examsAction: "",
+    created_at: null,
     Paciente: "",
     tiposMuestras: [
       "SUERO",
@@ -572,10 +574,10 @@ export default {
   },
   methods: {
     addDateNow() {
-      return Moment(new Date()).format("YYYY-MM-DD");
+      return Moment(new Date(this.created_at)).format("YYYY-MM-DD");
     },
     addTimeNow(temp) {
-      return Moment(new Date()).format("HH:mm");
+      return Moment(new Date(this.created_at)).format("HH:mm");
     },
     searchExamenesPorIdOrden() {
       this.loading = true;
@@ -586,6 +588,7 @@ export default {
         .then(({ data }) => {
           if (data.message == "OK") {
             this.items = data.examenes;
+            this.created_at = data.created_at;
           } else {
             this.swalMessage(data.message);
           }
