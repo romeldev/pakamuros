@@ -504,6 +504,7 @@ class OrdenLaboratorioController extends Controller
         $tipoBusqueda = $request->tipo;
         $pagesize = $request->pageSize;
         $estado = $request->estado;
+        $area_id = $request->area_id;
         $estadoQuery = "";
         switch ($estado) {
             case 'Ingresado':
@@ -526,8 +527,13 @@ class OrdenLaboratorioController extends Controller
         $ordenes = "";
         $ordenes = OrdenLaboratorio::whereRaw("upper(" . $tipoBusqueda . ") like upper('%' +'" . $paramBusqueda . "' + '%')" . $estadoQuery)
             ->withCount('customviews')
-            ->orderBy('FechaCreacion', 'desc')
-            ->paginate($pagesize);
+            ->orderBy('FechaCreacion', 'desc');
+        if ($area_id != null) {
+            $ordenes->whereHas('areas', function ($q) use($area_id) {
+                $q->where('Examenes.IdAreaLaboratorio', '=', $area_id);
+            });
+        }
+        $ordenes = $ordenes->paginate($pagesize);
         if (!$ordenes->isEmpty()) {
             return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes];
         } else {

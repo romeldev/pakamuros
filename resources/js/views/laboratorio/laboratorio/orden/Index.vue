@@ -42,6 +42,20 @@
                 persistent-hint
               ></v-select>
             </div>
+            <div style="width: 10rem !important">
+              <v-select
+                outlined
+                dense
+                hide-details
+                clearable
+                label="AREA"
+                v-model="search.area_id"
+                :items="entriesAreas"
+                item-value="IdAreaLaboratorio"
+                item-text="Nombre"
+                persistent-hint
+              ></v-select>
+            </div>
             <v-btn
               depressed
               class="btn btn-outline-secondary"
@@ -297,6 +311,7 @@ export default {
     reportByCustomView: false,
     isSearch: false,
     areas: [],
+    entriesAreas: new Array(),
     customViews: [],
     searchParam: null,
     idOrdenSelected: null,
@@ -325,6 +340,7 @@ export default {
       tipo: "ApellidosNombres",
       parametro: "",
       estado: "Todos",
+      area_id: null
     },
   }),
   watch: {
@@ -391,6 +407,7 @@ export default {
         this.echoAction(e);
       }
     });
+    this.getAreas();
   },
   mounted() {
     this.headers = [
@@ -423,6 +440,13 @@ export default {
       this.page = 1;
       this.totalPages = 0;
       this.items = [];
+    },
+    async getAreas() {
+      await axios.post(`/api/laboratorio/areas/listar-select`).then(({ data }) => {
+          if (data.status == 200) {
+              this.entriesAreas = data.resultado;
+          }
+      });
     },
     handlePageChange(value) {
       this.page = value;
@@ -638,6 +662,7 @@ export default {
       this.search.tipo = "ApellidosNombres";
       this.page = 1;
       this.search.estado = "Todos";
+      this.search.area_id = null;
       this.searchOrdenes();
     },
     editarExamenes({ IdOrdenLaboratorio, EstadoImpresion }) {
