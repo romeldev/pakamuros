@@ -72,7 +72,8 @@ class Examen extends Model
         'child',
         'prioridad',
         'custom_view',
-        'clave_e'
+        'clave_e',
+        'empleado_id'
     ];
 
     /**

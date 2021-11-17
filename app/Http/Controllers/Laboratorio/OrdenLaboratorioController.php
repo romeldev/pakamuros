@@ -723,7 +723,8 @@ class OrdenLaboratorioController extends Controller
             'child'              => $examen_old['child'],
             'prioridad'          => $examen_old['prioridad'],
             'custom_view'        => $examen_old['custom_view'],
-            'clave_e'        => $examen_old['IdExamenPlantilla'],
+            'clave_e'            => $examen_old['IdExamenPlantilla'],
+            'empleado_id'        => $IdEmpleado
         ]);
         //Deshabilito la inserción de primary key
         DB::unprepared('SET IDENTITY_INSERT Examenes OFF');
@@ -749,6 +750,7 @@ class OrdenLaboratorioController extends Controller
             'custom_view'        => $examen_old['custom_view'],
             'clave_e'        => $examen_old['IdExamenPlantilla'],
             'examen_id'        => $Id_padre,
+            'empleado_id'        => $IdEmpleado
         ]);
         //Deshabilito la inserción de primary key
         DB::unprepared('SET IDENTITY_INSERT Examenes OFF');
