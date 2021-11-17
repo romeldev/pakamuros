@@ -28,7 +28,8 @@
             <th class="py-1" width="5%">N° Inv.</th>
             <th class="py-1" width="10%">Almancen</th>
             <th class="py-1" width="10%">Centro Costo</th>
-            <th class="py-1" width="40%">Nombre Producto</th>
+            <th class="py-1" width="30%">Nombre Producto</th>
+            <th class="py-1" width="10%">Unidad Medida</th>
             <th class="py-1" width="10%">Cantidad</th>
             <th class="py-1" width="10%">Precio</th>
             <th class="py-1" width="10%">Total</th>
@@ -41,6 +42,7 @@
             <td>{{ row.inventario.almacen.nombre }}</td>
             <td>{{ row.inventario.almacen.centro_costo.nombre }}</td>
             <td>{{ row.bien.NOMBRE_ITEM }}</td>
+            <td>{{ row.bien.unidad_medida.NOMBRE }}</td>
             <td>{{ row.cantidad }}</td>
             <td>S/. {{ row.precio }}</td>
             <td>S/. {{ row.total }}</td>

@@ -41,6 +41,7 @@ class CreateAlmAlmacenesTable extends Migration
             [
                 'nombre'          => 'NINGUNO',
                 'centro_costo_id' => 1,
+                'estado'          => false,
                 'empleado_id'     => 738
             ]
         );

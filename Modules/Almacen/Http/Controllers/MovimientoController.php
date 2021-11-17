@@ -28,6 +28,7 @@ class MovimientoController extends Controller
 
         $inventario_origen =  Inventario::where('estado_inventario_id', '!=', 4)
             ->ByUserAuth()
+            ->OrIsHidden()
             ->get()->transform(function ($item) {
                 return [
                     'value' => $item->id,
@@ -36,7 +37,7 @@ class MovimientoController extends Controller
             });
 
         $inventario_destino =  Inventario::where('estado_inventario_id', '!=', 4)
-            ->ByUserNotAuth()
+            ->OrIsHidden()
             ->get()->transform(function ($item) {
                 return [
                     'value' => $item->id,
@@ -52,11 +53,12 @@ class MovimientoController extends Controller
         $tipos_mov = Movimiento::TiposMovimiento();
         $conceptos_mov = TipoConcepto::get()->transform(function ($item) {
             return [
-                'value'       => $item->id,
-                'text'        => $item->nombre,
-                'es_entrada'  => $item->es_entrada,
-                'es_salida'   => $item->es_salida,
-                'text'        => $item->nombre,
+                'value'           => $item->id,
+                'text'            => $item->nombre,
+                'es_entrada'      => $item->es_entrada,
+                'es_salida'       => $item->es_salida,
+                'req_solicitud'   => $item->req_solicitud,
+                'text'            => $item->nombre,
             ];
         });
         $tipos_doc = TipoDocumento::get()->transform(function ($item) {
@@ -73,7 +75,7 @@ class MovimientoController extends Controller
             ];
         });*/
 
-        return compact('inventario_origen', 'inventario_destino','estados_mov','tipos_mov','conceptos_mov','tipos_doc');
+        return compact('inventario_origen', 'inventario_destino', 'estados_mov', 'tipos_mov', 'conceptos_mov', 'tipos_doc');
     }
     public function records(Request $request)
     {
@@ -93,10 +95,11 @@ class MovimientoController extends Controller
                 'id'                        => (int) $maxId + 1,
                 'empleado_id'               => (int) Auth()->user()->IdEmpleado
             ]);
-            $movimiento = new Movimiento;
-            $movimiento->fill($request->all());
-            $movimiento->save();
+            DB::unprepared('SET IDENTITY_INSERT alm_movimientos ON');
+            $movimiento = Movimiento::create($request->all());
+            DB::unprepared('SET IDENTITY_INSERT alm_movimientos OFF');
             foreach ($detalles as $key => $detalle) {
+                $detalle['movimiento_id'] = $movimiento->id;
                 MovimientoDetalle::AddNewDetail($detalle, $movimiento);
             }
             DB::commit();
@@ -109,8 +112,11 @@ class MovimientoController extends Controller
 
     private function getRecords($request)
     {
-        $records = Movimiento::ByUserAuth()->with(['bien', 'inventario']);
-        if ($request->inventario_id != null) {
+        $records = Movimiento::ByUserAuth()->with(['detalles', 'inventario_origen', 'inventario_destino']);
+        if ($request->inventario_origen_id != null) {
+            $records->where('inventario_id', $request->inventario_id);
+        }
+        if ($request->inventario_destino_id != null) {
             $records->where('inventario_id', $request->inventario_id);
         }
         if ($request->nombre_item != null) {

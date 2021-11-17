@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class Examen extends Model
 {
-
     /**
      * Indica si el modelo tiene marcas de tiempo.
      *
@@ -46,6 +46,7 @@ class Examen extends Model
     ];
 
     protected $with = ['subexamenes','empleadoValido','empleadoVerifico','pruebas'];
+    protected $appends      = ['fecha_creacion_text'];
 
     protected $orderBy = 'Prioridad';
     protected $orderDirection = 'DESC';
@@ -85,6 +86,11 @@ class Examen extends Model
         'examen_id' => 'integer',
         'FechaVerificacion' => 'datetime:d-m-Y h:i A'
     ];
+
+    public function getFechaCreacionTextAttribute()
+    {
+        return (new Carbon($this->FechaCreacion))->format('Y-m-d H:i:s');
+    }
 
     /**
      * Las pruebas que pertenecen a un examen.

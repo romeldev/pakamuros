@@ -14,6 +14,10 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('test', 'CatalogoSIGAController@test');
     });
 
+    Route::group(['prefix' => 'pecosa','middleware'=>'auth'], function () {
+        Route::get('search', 'PecosaController@search');
+    });
+
     Route::group(['prefix' => 'almacen','middleware'=>'auth'], function () {
         Route::post('records', 'AlmacenController@records');
         Route::post('form-alm', 'AlmacenController@formMeans');
@@ -21,6 +25,7 @@ Route::group(['prefix' => 'almacen'], function () {
 
     Route::group(['prefix' => 'inventarios','middleware'=>'auth'], function () {
         Route::get('filter', 'InventarioController@filter');
+        Route::get('select-all', 'InventarioController@selectAll');
         Route::get('form-inv', 'InventarioController@formInvMeans');
         Route::get('records', 'InventarioController@records');
         Route::post('store', 'InventarioController@store');
@@ -45,12 +50,13 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('filter', 'SolicitudController@filter');
         Route::get('form-sol', 'SolicitudController@formSolMeans');
         Route::get('records', 'SolicitudController@records');
+        Route::get('search', 'SolicitudController@search');
         Route::post('store', 'SolicitudController@store');
         Route::post('update', 'SolicitudController@update');
         Route::get('detalle', 'SolicitudController@detalle');
         //Route::post('nullify', 'SolicitudController@nullify');
     });
-    Route::group(['prefix' => 'movimientos/ingresos','middleware'=>'auth'], function () {
+    Route::group(['prefix' => 'movimientos','middleware'=>'auth'], function () {
         Route::get('filter', 'MovimientoController@filter');
         Route::get('form-means', 'MovimientoController@formMeans');
         Route::get('records', 'MovimientoController@records');

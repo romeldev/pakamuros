@@ -31,7 +31,6 @@ class MovimientoDetalle extends Model
         'CLASE_BIEN',
         'FAMILIA_BIEN',
         'ITEM_BIEN',
-        'lote',
         'fecha_vencimiento',
         'cantidad',
         'precio'
@@ -44,8 +43,7 @@ class MovimientoDetalle extends Model
         'tipo_documento_id'      => 'integer',
         'estado_movimiento_id'   => 'integer',
         'empleado_id'            => 'integer',
-        'solicitud_id'           => 'integer',*/
-    ];
+        'solicitud_id'           => 'integer',*/];
 
     public function getNOMBREITEMAttribute()
     {
@@ -56,8 +54,8 @@ class MovimientoDetalle extends Model
     {
         $btns = (object)['edit' => false, 'delete' => false];
         if (Auth::check()) {
-           // $btns->delete =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
-           //$btns->edit =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
+            // $btns->delete =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
+            //$btns->edit =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
         }
         return $btns;
     }
@@ -88,12 +86,10 @@ class MovimientoDetalle extends Model
      * @param Movimiento $movimiento
      * @return bool
      */
-    public static function AddNewDetail(array $detalleData,Movimiento $movimiento)
+    public static function AddNewDetail(array $detalleData, Movimiento $movimiento)
     {
-        $detalle = new InventarioDetalle;
-        $detalle->fill($detalleData);
-        $detalle->save();
-        InventarioCabecera::InventarioDetailAdded($detalle);
+        unset($detalleData['id']);
+        $detalle = MovimientoDetalle::create($detalleData);
         /**INCREMENT SALDO */
         $bienSiga = (object)[
             'TIPO_BIEN'    => $detalle->TIPO_BIEN,
@@ -102,19 +98,24 @@ class MovimientoDetalle extends Model
             'FAMILIA_BIEN' => $detalle->FAMILIA_BIEN,
             'ITEM_BIEN'    => $detalle->ITEM_BIEN
         ];
-        Saldo::IncomeItem($detalle->inventario_id,$bienSiga,$detalleData['cantidad'],$detalleData['precio']);
+        if ($movimiento->tipo_movimiento === 'S') {
+            Saldo::OutcomeItem($movimiento->inventario_origen_id, $bienSiga, $detalleData['cantidad'], $detalleData['precio']);
+        } else {
+            Saldo::IncomeItem($movimiento->inventario_origen_id, $bienSiga, $detalleData['cantidad'], $detalleData['precio']);
+        }
     }
     public static function NullifyDetail(array $data)
     {
-        $InvDetalle = InventarioDetalle::find($data['id']);
+        $InvDetalle = MovimientoDetalle()::find($data['id']);
         /**DECREMENT */
-        InventarioCabecera::InventarioDetailNullify($InvDetalle);$bienSiga = collect([
+        InventarioCabecera::InventarioDetailNullify($InvDetalle);
+        $bienSiga = collect([
             'TIPO_BIEN'    => $InvDetalle->TIPO_BIEN,
             'GRUPO_BIEN'   => $InvDetalle->GRUPO_BIEN,
             'CLASE_BIEN'   => $InvDetalle->CLASE_BIEN,
             'FAMILIA_BIEN' => $InvDetalle->FAMILIA_BIEN,
             'ITEM_BIEN'    => $InvDetalle->ITEM_BIEN
         ]);
-        Saldo::OutcomeItem($InvDetalle->inventario_id,$bienSiga,$data['cantidad'],$data['precio']);
+        Saldo::OutcomeItem($InvDetalle->inventario_id, $bienSiga, $data['cantidad'], $data['precio']);
     }
 }

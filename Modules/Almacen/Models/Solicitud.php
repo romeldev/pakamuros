@@ -6,9 +6,12 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Awobaz\Compoships\Compoships;
 
 class Solicitud extends Model
 {
+    use Compoships;
+
     protected $dateFormat   = 'd-m-Y H:i:s';
     public $timestamps      = true;
     protected $table        = 'alm_solicitudes';

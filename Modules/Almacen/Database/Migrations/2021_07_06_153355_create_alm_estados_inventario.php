@@ -16,13 +16,15 @@ class CreateAlmEstadosInventario extends Migration
         Schema::create('alm_estados_inventario', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
+            $table->string('color');
+            $table->string('icon');
         });
         DB::table('alm_estados_inventario')->insert(
             [
-                ['nombre' => 'Abierto'],
-                ['nombre' => 'Cerrado'],
-                ['nombre' => 'Oculto'],
-                ['nombre' => 'Anulado'],
+                ['nombre' => 'Abierto','color' =>'success','icon' =>''],
+                ['nombre' => 'Cerrado','color' =>'error','icon' =>''],
+                ['nombre' => 'Oculto','color'  =>'','icon' =>''],
+                ['nombre' => 'Anulado','color' =>'','icon' =>''],
             ]
         );
     }

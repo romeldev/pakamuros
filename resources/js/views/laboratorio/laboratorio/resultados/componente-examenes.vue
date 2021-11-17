@@ -9,7 +9,8 @@
           :key="index_s"
           :width="subexamen.pruebas.divide().length > 1 ? '95vw' : '47vw'"
         >
-          <v-card-title>{{ subexamen.Descripcion }} </v-card-title>
+          <v-card-title>{{ subexamen.Descripcion }}
+          </v-card-title>
           <v-card-title>
             <v-row>
               <v-col cols="auto">

@@ -15,8 +15,8 @@ class Movimiento extends Model
     protected $dateFormat   = 'd-m-Y H:i:s';
     public $timestamps      = true;
     protected $table        = 'alm_movimientos';
-    protected $with         = ['estado'];
-    protected $appends      = ['show_btns', 'fecha_creacion_text'];
+    protected $with         = ['estado','tipo_concepto','tipo_documento','solicitud'];
+    protected $appends      = ['show_btns', 'fecha_creacion_text','origen_text','destino_text','tipo_movimiento_text'];
 
     /**
      * Atributos que son asignables en masa.
@@ -60,13 +60,39 @@ class Movimiento extends Model
     {
         return $this->created_at->format('Y-m-d H:i:s');
     }
+    public function getTipoMovimientoTextAttribute()
+    {
+        return $this->tipo_movimiento === 'S' ? 'SALIDA':'ENTRADA';
+    }
+    public function getOrigenTextAttribute()
+    {
+        if ($this->inventario_origen_id === 1) {
+            return 'SIN INVENTARIO';
+        }else{
+            $inv = $this->inventario_origen;
+            $alm = $inv->almacen;
+            $centro_costo = $alm->centro_costo;
+            return "$centro_costo->nombre - $alm->nombre - INVENTARIO N° $inv->numero_inventario";
+        }
+    }
+    public function getDestinoTextAttribute()
+    {
+        if ($this->inventario_destino_id === 1) {
+            return 'SIN INVENTARIO';
+        }else{
+            $inv = $this->inventario_destino;
+            $alm = $inv->almacen;
+            $centro_costo = $alm->centro_costo;
+            return "$centro_costo->nombre - $alm->nombre - INVENTARIO N° $inv->numero_inventario";
+        }
+    }
 
     public function getShowBtnsAttribute()
     {
         $btns = (object)['edit' => false, 'delete' => false];
         if (Auth::check()) {
-            $btns->delete =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
-            $btns->edit =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
+            //$btns->delete =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
+            // $btns->edit =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
         }
         return $btns;
     }
@@ -93,7 +119,7 @@ class Movimiento extends Model
 
     public function estado()
     {
-        return $this->belongsTo(EstadoMovimiento::class);
+        return $this->belongsTo(EstadoMovimiento::class,'estado_movimiento_id');
     }
 
     public function solicitud()

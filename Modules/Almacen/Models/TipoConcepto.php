@@ -10,8 +10,9 @@ class TipoConcepto extends Model
     protected $table        = 'alm_tipos_concepto';
 
     protected $casts = [
-        'es_entrada'  => 'boolean',
-        'es_salida'  => 'boolean'
+        'es_entrada'     => 'boolean',
+        'es_salida'      => 'boolean',
+        'req_solicitud'  => 'boolean',
     ];
 }
 

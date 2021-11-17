@@ -1,31 +1,121 @@
 <template>
-  <div>
-    <v-tabs fixed-tabs background-color="indigo" dark v-model="tab">
-      <v-tab>INGRESOS</v-tab>
-      <v-tab>SALIDAS</v-tab>
-    </v-tabs>
-    <v-tabs-items v-model="tab">
-      <v-tab-item>
-        <movimientos-ingreso></movimientos-ingreso>
-      </v-tab-item>
-    </v-tabs-items>
-  </div>
+    <div class="card mb-0 pt-2 pt-md-0">
+      <div
+        class="card-header d-flex justify-space-between"
+        style="background-color: #fff"
+      >
+        <h3 class="my-0">MOVIMIENTOS DE INVENTARIO</h3>
+        <v-btn
+          depressed
+          color="success"
+          class="float-right text-xs mr-2"
+          v-if="can(clave, 'Agregar')"
+          :loading="loading"
+          @click="openBienForm('CREATE')"
+        >
+          <i class="fa fa-plus"></i> &nbsp; REGISTRAR
+        </v-btn>
+      </div>
+      <div class="card mb-0">
+        <div class="card-body">
+          <simple-data-table
+            :applyCustomer="true"
+            :resource="resource"
+            :filtersAvailable="Array('inventario', 'nombre_item')"
+            ref="childIngresosSimpleDataTable"
+          >
+            <tr slot="heading">
+              <th class="py-1" width="20%">Origen</th>
+              <th class="py-1" width="20%">Destino</th>
+              <th class="py-1" width="10%">Tipo Mov</th>
+              <th class="py-1" width="15%">Concepto</th>
+              <th class="py-1" width="10%">Documento</th>
+              <th class="py-1" width="10%">Cod. Doc.</th>
+              <th class="py-1" width="10%">Estado</th>
+              <th class="py-1" width="5%">Acciones</th>
+            </tr>
+
+            <tr></tr>
+            <tr slot-scope="{ index, row }" :key="index">
+              <td>{{ row.origen_text }}</td>
+              <td>{{ row.destino_text }}</td>
+              <td>{{ row.tipo_movimiento_text }}</td>
+              <td>{{ row.tipo_concepto.nombre }}</td>
+              <td>{{ row.tipo_documento.nombre }}</td>
+              <td>{{ row.codigo_documento }}</td>
+              <td> <v-chip :color="row.estado.color" small>{{ row.estado.nombre }}</v-chip></td>
+              <td>
+                <v-menu bottom offset-y>
+                  <template v-slot:activator="{ on, attrs }">
+                    <v-btn
+                      class="ma-0"
+                      v-bind="attrs"
+                      v-on="on"
+                      color="primary"
+                      x-small
+                    >
+                      Acciones
+                      <v-icon right dark>
+                        mdi-arrow-down-drop-circle-outline
+                      </v-icon></v-btn
+                    >
+                  </template>
+                  <v-list>
+                    <v-list-item
+                      v-if="can(clave, 'Modificar') && row.show_btns.edit"
+                      @click="openBienForm('UPDATE', row)"
+                    >
+                      <v-list-item-title class="blue--text">
+                        <v-icon color="blue" left dark>
+                          mdi-pencil-outline
+                        </v-icon>
+                        Editar</v-list-item-title
+                      >
+                    </v-list-item>
+                    <v-list-item
+                      @click="eliminar(item)"
+                      color="red"
+                      v-if="can(clave, 'Eliminar')"
+                    >
+                      <v-list-item-title class="red--text">
+                        <v-icon color="red" left dark
+                          >mdi-trash-can-outline</v-icon
+                        >
+                        Eliminar</v-list-item-title
+                      >
+                    </v-list-item>
+                  </v-list>
+                </v-menu>
+              </td>
+            </tr>
+          </simple-data-table>
+        </div>
+      </div>
+      <form-mov
+        :dialog.sync="showForm.bien"
+        :actions.sync="actionForm.bien"
+        :item="itemSelected"
+        :url="resource"
+      ></form-mov>
+    </div>
 </template>
 
 <script>
-import MovimientosIngreso from "./ingresos/movimientosIngreso.vue";
+import SimpleDataTable from "../../components/SimpleDataTable.vue";
+import FormMov from "./FormMov.vue";
 export default {
   props: {
     clave: { type: String, required: false, default: "OXPRESC" },
   },
   components: {
-    MovimientosIngreso,
+    SimpleDataTable,
+    FormMov,
   },
   data: () => ({
     tab: 0,
     pageSizes: [3, 6, 9],
     loading: false,
-    resource: "almacen/inventario/ingresos",
+    resource: "almacen/movimientos",
     entriesItems: [],
     headers: [],
     searchTipesItems: [],

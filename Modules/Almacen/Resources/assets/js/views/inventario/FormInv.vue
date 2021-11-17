@@ -126,7 +126,6 @@ export default {
         if (val === false) {
           this.inventario.reset();
           this.inventario.fecha_creacion = Moment(new Date()).format("DD-MM-YYYY HH:mm");
-          console.log(new Date())
           this.errors = [];
         }
         this.$emit("update:dialog", val);
@@ -137,11 +136,11 @@ export default {
 
   },
   mounted() {
-    this.getAlmacenes();
+    //this.getAlmacenes();
   },
   methods: {
     initState() {
-      //this.getGrupos();
+      this.getAlmacenes();
     },
     async getAlmacenes() {
       await axios.get(`/${this.url_root}/form-inv`).then(({ data }) => {

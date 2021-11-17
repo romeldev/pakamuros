@@ -18,48 +18,46 @@
                   outlined
                 ></v-select>
               </div>
-              <div class="col-12">
-                <v-btn-toggle v-model="toggle_exclusive" multiple>
-                  <v-text-field
-                    outlined
-                    dense
-                    hide-details
-                    label="GRUPO"
-                    v-model="detalle.GRUPO_BIEN"
-                    :disabled="detalle.inventario_id == null"
-                  >
-                  </v-text-field>
-                  <v-text-field
-                    outlined
-                    dense
-                    hide-details
-                    label="CLASE"
-                    v-model="detalle.CLASE_BIEN"
-                    :disabled="detalle.inventario_id == null"
-                  >
-                  </v-text-field>
-                  <v-text-field
-                    outlined
-                    dense
-                    hide-details
-                    label="FAMILIA"
-                    v-model="detalle.FAMILIA_BIEN"
-                    :disabled="detalle.inventario_id == null"
-                  >
-                  </v-text-field>
-                  <v-text-field
-                    outlined
-                    dense
-                    hide-details
-                    label="BIEN"
-                    v-model="detalle.ITEM_BIEN"
-                    :disabled="detalle.inventario_id == null"
-                    v-on:keyup.enter="buscarItem()"
-                    append-outer-icon="mdi-magnify"
-                    @click:append-outer="openItemSearch()"
-                  >
-                  </v-text-field>
-                </v-btn-toggle>
+              <div class="col-12 col-md-6">
+                <v-menu
+                  ref="menu"
+                  :close-on-content-click="false"
+                  v-model="menu"
+                  :nudge-right="40"
+                  transition="scale-transition"
+                  offset-y
+                  min-width="290px"
+                >
+                  <template v-slot:activator="{ on, attrs }">
+                    <v-text-field
+                      v-model="detalle.ano_eje"
+                      label="AÑO EJECUCIÓN"
+                      outlined
+                      hide-details
+                      dense
+                      append-icon="mdi-calendar"
+                      v-bind="attrs"
+                      v-on="on"
+                    ></v-text-field>
+                  </template>
+                  <v-date-picker
+                    ref="picker"
+                    v-model="date"
+                    @input="saveYear"
+                    reactive
+                    no-title
+                    :max="new Date().toISOString().substr(0, 4)"
+                  ></v-date-picker>
+                </v-menu>
+              </div>
+              <div class="col-12 col-md-6">
+                <v-text-field
+                  v-model="detalle.pecosa"
+                  label="PECOSA"
+                  dense
+                  hide-details
+                  outlined
+                ></v-text-field>
               </div>
               <div class="col-12">
                 <template>
@@ -172,8 +170,8 @@
                 </v-btn>
               </template>
               <template v-slot:item.estado="{ item }">
-                <v-chip :color="item.estado ? 'success':'error'" x-small>
-                    {{item.estado ? 'VIGENTE':'ANULADO'}}
+                <v-chip :color="item.estado ? 'success' : 'error'" x-small>
+                  {{ item.estado ? "VIGENTE" : "ANULADO" }}
                 </v-chip>
               </template>
             </v-data-table>
@@ -193,7 +191,7 @@
 </template>
 
 <script>
-import ModalItemSearch from "../../components/ModalItemSearch.vue";
+import ModalItemSearch from "../../components/ModalPecosaSearch.vue";
 export default {
   props: {
     dialog: { type: Boolean, default: false },
@@ -207,6 +205,8 @@ export default {
   data: () => ({
     url_root: "almacen/inventario/ingresos",
     loading: false,
+    date: null,
+    menu: false,
     toggle_exclusive: undefined,
     entriesInventories: new Array(),
     detalle: new Form({
@@ -221,7 +221,8 @@ export default {
       fecha_vencimiento: null,
       cantidad: null,
       precio: null,
-      codigo_registro: null,
+      ano_eje: new Date().toISOString().substr(0, 4),
+      pecosa: null,
       detalles: [],
     }),
     showForm: {
@@ -285,6 +286,9 @@ export default {
     },
   },
   watch: {
+    menu(val) {
+      val && this.$nextTick(() => (this.$refs.picker.activePicker = "YEAR"));
+    },
     itemSelected(val) {
       this.detalle.inner_assign(val);
     },
@@ -301,6 +305,12 @@ export default {
     this.initState();
   },
   methods: {
+    saveYear(date) {
+      this.$refs.menu.save(date);
+      this.$refs.picker.activePicker = "YEAR";
+      this.detalle.ano_eje = date.substr(0, 4);
+      this.menu = false;
+    },
     initState() {
       this.getResources();
     },

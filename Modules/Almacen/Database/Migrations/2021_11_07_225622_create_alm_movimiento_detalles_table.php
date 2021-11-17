@@ -21,7 +21,6 @@ class CreateAlmMovimientoDetallesTable extends Migration
             $table->string('CLASE_BIEN');
             $table->string('FAMILIA_BIEN');
             $table->string('ITEM_BIEN');
-            $table->string('lote');
             $table->dateTime('fecha_vencimiento',0)->nullable();
             $table->integer('cantidad');
             $table->float('precio');

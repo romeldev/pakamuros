@@ -42,6 +42,11 @@ class Almacen extends Model
         $builder->whereIn('id',$almacenes_id);
     }
 
+    public function scopeWhereIsActivo($builder)
+    {
+        $builder->where('estado', true);
+    }
+
     /**
      * The responsables that belong to the almacen.
      */

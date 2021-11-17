@@ -144,13 +144,13 @@ class Saldo extends Model
     /**
      * OUTCOME ITEM OR BIEN
      *
-     * @param int $inventario_id
-     * @param  \Illuminate\Support\Collection  $bienSiga
+     * @param  int $inventario_id
+     * @param  object  $bienSiga
      * @param  mixed  $cantidad
      * @param  mixed  $precio
      * @return InventarioCabecera
      */
-    public static function OutcomeItem($inventario_id, $bienSiga, $cantidad, $precio = null)
+    public static function OutcomeItem(int $inventario_id,object $bienSiga, $cantidad, $precio = null)
     {
         $saldo = Saldo::where([
             ['inventario_id', '=', $inventario_id],
@@ -160,6 +160,9 @@ class Saldo extends Model
             ['FAMILIA_BIEN', '=', $bienSiga->FAMILIA_BIEN],
             ['ITEM_BIEN', '=', $bienSiga->ITEM_BIEN]
         ])->lockForUpdate()->first();
+
+        if ($saldo == null) throw new \Exception("ERROR AL DESCONTAR EN SALDO");
+
         //UPDATE CABECERA
         $saldo->cantidad           = $saldo->cantidad - $cantidad;
         $saldo->precio             = $precio ?? $saldo->precio;

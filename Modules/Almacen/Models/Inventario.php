@@ -50,6 +50,10 @@ class Inventario extends Model
         ->where('empleado_id','=',Auth::user()->IdEmpleado)->pluck('almacen_id');
         $builder->whereNotIn('almacen_id',$almacenes_id);
     }
+    public function scopeOrIsHidden($builder)
+    {
+        $builder->orWhere('estado_inventario_id', 3);
+    }
 
     public function almacen()
     {

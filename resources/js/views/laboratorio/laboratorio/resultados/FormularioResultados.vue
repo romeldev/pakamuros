@@ -16,7 +16,11 @@
                 :key="index_e"
                 :width="examen.pruebas.divide().length > 1 ? '98vw' : '47vw'"
               >
-                <v-card-title>{{ examen.Descripcion }} </v-card-title>
+                <v-card-title>{{ examen.Descripcion }}
+                    <v-chip label small outlined color="primary" class="ml-2">
+                       Fecha y Hora Registro: {{examen.fecha_creacion_text}}
+                    </v-chip>
+                </v-card-title>
                 <v-card-title>
                   <v-row>
                     <v-col cols="auto">
@@ -340,6 +344,9 @@
               >
                 <v-card-title class="justify-center red--text"
                   >{{ examen.Descripcion }}
+                  <v-chip label small outlined color="primary" class="ml-2">
+                       Fecha y Hora Registro: {{examen.fecha_creacion_text}}
+                    </v-chip>
                 </v-card-title>
                 <v-card-text>
                   <exams-component

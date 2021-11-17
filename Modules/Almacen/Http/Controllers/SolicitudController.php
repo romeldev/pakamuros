@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Models\CentroCosto;
 use Modules\Almacen\Models\EstadoSolicitud;
+use Modules\Almacen\Models\Saldo;
 use Modules\Almacen\Models\Solicitud;
 use Modules\Almacen\Models\SolicitudDetalle;
 
@@ -59,6 +60,23 @@ class SolicitudController extends Controller
         $records = $this->getRecords($request);
         return $records->paginate($per_page);
     }
+    public function search(Request $request)
+    {
+        $per_page = $request->per_page ?? self::nElementosPagina;
+        $records = $this->getRecords($request);
+        $records->with('detalles');
+        $data = $records->paginate($per_page);
+        tap($data)->map(function ($solicitud) use ($request) {
+            $tempSol = $solicitud->toArray();
+            $tempSol['detalles'] = $solicitud->detalles->transform(function ($det) use ($request) {
+                $tempDet = $det->toArray();
+                $tempDet['saldo'] = Saldo::find([$request->inventario_id, $det->TIPO_BIEN, $det->GRUPO_BIEN, $det->CLASE_BIEN, $det->FAMILIA_BIEN, $det->ITEM_BIEN]);
+                return $tempDet;
+            });
+            return $tempSol;
+        });
+        return $data;
+    }
     public function detalle(Request $request)
     {
         $id = $request->id;
@@ -106,7 +124,7 @@ class SolicitudController extends Controller
             $new_detalles      = collect($request->detalles);
             /* Actualiza y crea nuevos detalles */
             $new_detalles->contains(function ($value, $key) use ($current_detalles, $solicitud) {
-                $value = (object)$value ;
+                $value = (object)$value;
                 if ($value->id == null) {
                     $value = (array) $value;
                     $SolDetailMaxId        =  SolicitudDetalle::max('id');
@@ -115,7 +133,7 @@ class SolicitudController extends Controller
                     DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles ON');
                     $detail = SolicitudDetalle::create($value);
                     DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles OFF');
-                }else{
+                } else {
                     if ($current_detalles->contains('id', $value->id)) {
                         $current_detail = $current_detalles->firstWhere('id', $value->id);
                         $current_detail->cantidad_solicitada = $value->cantidad_solicitada;
@@ -141,6 +159,13 @@ class SolicitudController extends Controller
         $records = Solicitud::query();
         if ($request->almacen_id) {
             $records->where('almacen_id', $request->almacen_id);
+        }
+        if ($request->inventario_id != null) {
+            $centro_costo_id = DB::table('alm_centros_costo AS cc')
+                ->join('alm_almacenes AS alm', 'alm.centro_costo_id', 'cc.id')
+                ->join('alm_Inventarios AS inv', 'alm.id', 'inv.almacen_id')
+                ->where('inv.id', $request->inventario_id)->pluck('cc.id')->first();
+                $records->where('centro_costo_solicitado_id', $centro_costo_id);
         }
         return $records;
     }

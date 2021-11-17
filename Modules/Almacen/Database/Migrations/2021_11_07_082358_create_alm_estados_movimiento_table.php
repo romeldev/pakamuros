@@ -16,12 +16,14 @@ class CreateAlmEstadosMovimientoTable extends Migration
         Schema::create('alm_estados_movimiento', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
+            $table->string('color');
+            $table->string('icon');
         });
         DB::table('alm_estados_movimiento')->insert(
             [
-                ['nombre' => 'Registrado'],
-                ['nombre' => 'Anulado'],
-                ['nombre' => 'Oculto'],
+                ['nombre' => 'Registrado','color' =>'success','icon' =>''],
+                ['nombre' => 'Anulado','color'    =>'error','icon' =>''],
+                ['nombre' => 'Oculto','color'     =>'success','icon' =>''],
             ]
         );
     }

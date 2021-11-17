@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="showModal" persistent max-width="900px">
+  <v-dialog v-model="showModal" persistent max-width="80rem">
     <v-card>
       <v-card-title>
         <h6>Buscar Item</h6>
