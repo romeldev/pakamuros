@@ -108,7 +108,6 @@
             :color="getColor(item)"
             label
             x-small
-
             text-color="white"
             v-text="item.Estado"
           >
@@ -119,7 +118,6 @@
             label
             outlined
             x-small
-
             :text-color="getColorImpresion(item)"
           >
             {{
@@ -140,15 +138,22 @@
           </ul>
         </template>
         <template v-slot:item.DescripcionServicio="{ item }">
-            <v-chip
+          <v-chip
             class="ma-2 py-0 my-0 font-weight-bold"
             label
             outlined
             x-small
-            v-text="item.DescripcionServicio "
+            v-text="item.DescripcionServicio"
           >
-          </v-chip><br>
-          <v-chip class="ma-2 py-0 my-0" v-if="item.tipo_servicio != null" label x-small :color="item.tipo_servicio.Color">
+          </v-chip
+          ><br />
+          <v-chip
+            class="ma-2 py-0 my-0"
+            v-if="item.tipo_servicio != null"
+            label
+            x-small
+            :color="item.tipo_servicio.Color"
+          >
             <b>{{ item.tipo_servicio.Descripcion }}</b>
           </v-chip>
         </template>
@@ -171,9 +176,15 @@
         <template v-slot:item.actions="{ item }">
           <v-menu bottom offset-y>
             <template v-slot:activator="{ on, attrs }">
-              <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary" small>
+              <v-btn
+                class="ma-2"
+                v-bind="attrs"
+                v-on="on"
+                color="primary"
+                small
+              >
                 Acciones
-                <v-icon right >
+                <v-icon right>
                   mdi-arrow-down-drop-circle-outline
                 </v-icon></v-btn
               >
@@ -184,7 +195,7 @@
                 v-if="can('OrdenesPatologia', 'Modificar')"
               >
                 <v-list-item-title class="blue-grey--text">
-                  <v-icon color="blue-grey" left >
+                  <v-icon color="blue-grey" left>
                     mdi-beaker-plus-outline
                   </v-icon>
                   Ingresar Resultados</v-list-item-title
@@ -192,7 +203,7 @@
               </v-list-item>
               <v-list-item @click="downloadInformePaciente(item)">
                 <v-list-item-title class="green--text">
-                  <v-icon color="green" left > mdi-file-pdf </v-icon>
+                  <v-icon color="green" left> mdi-file-pdf </v-icon>
                   Reporte completo</v-list-item-title
                 >
               </v-list-item>
@@ -201,13 +212,13 @@
                 @click="displayReportByCustomViews(item)"
               >
                 <v-list-item-title class="indigo--text">
-                  <v-icon color="indigo" left > mdi-file-pdf </v-icon>
+                  <v-icon color="indigo" left> mdi-file-pdf </v-icon>
                   Reporte por plantillas</v-list-item-title
                 >
               </v-list-item>
               <v-list-item @click="displayReportByArea(item)">
                 <v-list-item-title class="teal--text">
-                  <v-icon color="teal" left > mdi-file-pdf </v-icon>
+                  <v-icon color="teal" left> mdi-file-pdf </v-icon>
                   Reporte por area</v-list-item-title
                 >
               </v-list-item>
@@ -216,13 +227,13 @@
                 @click="editarExamenes(item)"
               >
                 <v-list-item-title class="blue--text">
-                  <v-icon color="blue" left > mdi-pencil-outline </v-icon>
+                  <v-icon color="blue" left> mdi-pencil-outline </v-icon>
                   Editar examenes</v-list-item-title
                 >
               </v-list-item>
               <v-list-item v-if="false" @click="cambiarEstadoImpresion(item)">
                 <v-list-item-title class="black--text">
-                  <v-icon color="black" left > mdi-printer-check </v-icon>
+                  <v-icon color="black" left> mdi-printer-check </v-icon>
                   Marcar como Impreso</v-list-item-title
                 >
               </v-list-item>
@@ -234,7 +245,7 @@
                 "
               >
                 <v-list-item-title class="red--text">
-                  <v-icon color="red" left >mdi-trash-can-outline</v-icon>
+                  <v-icon color="red" left>mdi-trash-can-outline</v-icon>
                   Eliminar</v-list-item-title
                 >
               </v-list-item>
@@ -340,7 +351,7 @@ export default {
       tipo: "ApellidosNombres",
       parametro: "",
       estado: "Todos",
-      area_id: null
+      area_id: null,
     },
   }),
   watch: {
@@ -442,11 +453,13 @@ export default {
       this.items = [];
     },
     async getAreas() {
-      await axios.post(`/api/laboratorio/areas/listar-select`).then(({ data }) => {
+      await axios
+        .post(`/api/laboratorio/areas/listar-select`)
+        .then(({ data }) => {
           if (data.status == 200) {
-              this.entriesAreas = data.resultado;
+            this.entriesAreas = data.resultado;
           }
-      });
+        });
     },
     handlePageChange(value) {
       this.page = value;
@@ -706,6 +719,14 @@ export default {
     },
     echoAction({ action, orden, message }) {
       let foundIndex = null;
+      if (this.search.area_id != null) {
+        foundIndex = orden.areas.findIndex(
+          (x) => x.IdAreaLaboratorio == this.search.area_id
+        );
+        if (foundIndex < 0) {
+          return false;
+        }
+      }
       message = message.toUpperCase();
       switch (action) {
         case "Registrar":
