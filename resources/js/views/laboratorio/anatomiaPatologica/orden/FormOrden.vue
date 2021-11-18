@@ -653,8 +653,8 @@
                       <td>{{ detFactOrden.Codigo }}</td>
                       <td>{{ detFactOrden.Nombre }}</td>
                       <td>{{ detFactOrden.Cantidad }}</td>
-                      <td>S/. {{ parseFloat(detFactOrden.PrecioUnitario) }}</td>
-                      <td>S/. {{ detFactOrden.SubTotal }}</td>
+                      <td>S/.{{ parseFloat(detFactOrden.PrecioUnitario) }}</td>
+                      <td>S/.{{ detFactOrden.SubTotal }}</td>
                       <td>
                         <input
                           type="checkbox"

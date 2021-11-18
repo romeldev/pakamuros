@@ -15,7 +15,7 @@ Route::group(['prefix' => 'almacen'], function () {
     });
 
     Route::group(['prefix' => 'pecosa','middleware'=>'auth'], function () {
-        Route::get('search', 'PecosaController@search');
+        Route::get('search/{ano_eje}/{pecosa}', 'PecosaController@search');
     });
 
     Route::group(['prefix' => 'almacen','middleware'=>'auth'], function () {
@@ -38,6 +38,7 @@ Route::group(['prefix' => 'almacen'], function () {
         //Route::post('detalle/store', 'InventarioCabeceraController@store');
         //Route::post('detalle/update', 'InventarioCabeceraController@update');
     });
+
     Route::group(['prefix' => 'inventario/ingresos','middleware'=>'auth'], function () {
         Route::get('filter', 'IngresosController@filter');
         Route::get('form-bien', 'IngresosController@formBienMeans');
@@ -46,6 +47,12 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::post('detalle/store', 'IngresosController@store');
         Route::post('detalle/nullify', 'IngresosController@nullify');
     });
+
+    Route::group(['prefix' => 'inventario/productos/ingresos','middleware'=>'auth'], function () {
+        Route::get('filter', 'ProductoIngresadoController@filter');
+        Route::get('records', 'ProductoIngresadoController@records');
+    });
+
     Route::group(['prefix' => 'solicitudes','middleware'=>'auth'], function () {
         Route::get('filter', 'SolicitudController@filter');
         Route::get('form-sol', 'SolicitudController@formSolMeans');

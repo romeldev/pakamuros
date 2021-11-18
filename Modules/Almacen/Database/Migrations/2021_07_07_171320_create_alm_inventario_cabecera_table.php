@@ -20,12 +20,12 @@ class CreateAlmInventarioCabeceraTable extends Migration
             $table->string('CLASE_BIEN');
             $table->string('FAMILIA_BIEN');
             $table->string('ITEM_BIEN');
-            $table->integer('cantidad');
+            $table->float('cantidad');
             $table->float('precio');
             $table->float('total');
-            $table->integer('cantidad_saldo')->default(0);
-            $table->integer('cantidad_faltante')->default(0);
-            $table->integer('cantidad_sobrante')->default(0);
+            $table->float('cantidad_saldo')->default(0);
+            $table->float('cantidad_faltante')->default(0);
+            $table->float('cantidad_sobrante')->default(0);
             $table->timestamps();
 
             $table->foreign('inventario_id')->references('id')->on('alm_inventarios');

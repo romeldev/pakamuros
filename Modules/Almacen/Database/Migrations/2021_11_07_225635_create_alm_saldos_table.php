@@ -20,7 +20,7 @@ class CreateAlmSaldosTable extends Migration
             $table->string('CLASE_BIEN');
             $table->string('FAMILIA_BIEN');
             $table->string('ITEM_BIEN');
-            $table->integer('cantidad');
+            $table->float('cantidad');
             $table->float('precio');
             $table->float('total');
             $table->timestamps();

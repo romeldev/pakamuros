@@ -42,8 +42,8 @@
               <td>{{ row.inventario.almacen.centro_costo.nombre }}</td>
               <td>{{ row.bien.NOMBRE_ITEM }}</td>
               <td>{{ row.cantidad }}</td>
-              <td>S/. {{ row.precio }}</td>
-              <td>S/. {{ row.total }}</td>
+              <td>S/.{{ row.precio }}</td>
+              <td>S/.{{ row.total }}</td>
               <td>
                 <v-menu bottom offset-y>
                   <template v-slot:activator="{ on, attrs }">

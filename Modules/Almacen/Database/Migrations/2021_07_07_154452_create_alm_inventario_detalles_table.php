@@ -25,23 +25,23 @@ class CreateAlmInventarioDetallesTable extends Migration
         Schema::create('alm_inventario_detalles', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('inventario_id');
+            $table->unsignedBigInteger('ingreso_inv_id');
             $table->string('TIPO_BIEN');
             $table->string('GRUPO_BIEN');
             $table->string('CLASE_BIEN');
             $table->string('FAMILIA_BIEN');
             $table->string('ITEM_BIEN');
-            $table->string('lote');
+            $table->string('lote')->nullable();
             $table->boolean('estado')->default(true);
             $table->dateTime('fecha_vencimiento',0)->nullable();
-            $table->integer('cantidad');
+            $table->float('cantidad');
             $table->float('precio');
-            $table->unsignedInteger('ano_eje');
-            $table->string('pecosa');
-            $table->integer('cantidad_saldo')->default(0);
-            $table->integer('cantidad_faltante')->default(0);
-            $table->integer('cantidad_sobrante')->default(0);
+            $table->float('cantidad_saldo')->default(0);
+            $table->float('cantidad_faltante')->default(0);
+            $table->float('cantidad_sobrante')->default(0);
             $table->timestamps();
             $table->foreign('inventario_id')->references('id')->on('alm_inventarios');
+            $table->foreign('ingreso_inv_id')->references('id')->on('alm_ingresos_inv');
         });
 
         DB::connection('sqlsrv_sigh')->table('ListBarItems')->insert(

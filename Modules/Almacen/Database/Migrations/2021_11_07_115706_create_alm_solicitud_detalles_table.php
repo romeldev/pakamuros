@@ -21,8 +21,8 @@ class CreateAlmSolicitudDetallesTable extends Migration
             $table->string('CLASE_BIEN');
             $table->string('FAMILIA_BIEN');
             $table->string('ITEM_BIEN');
-            $table->integer('cantidad_solicitada');
-            $table->integer('cantidad_entregada');
+            $table->float('cantidad_solicitada');
+            $table->float('cantidad_entregada');
             $table->float('precio');
 
             $table->foreign('solicitud_id')->references('id')->on('alm_solicitudes');

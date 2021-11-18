@@ -15,7 +15,8 @@ class DetallePecosa extends Model
     public    $timestamps   = false;
     protected $table        = 'SIG_DETALLE_PECOSA';
     protected $primaryKey   = ['ANO_EJE', 'sec_ejec', 'TIPO_BIEN', 'TIPO_PEDIDO', 'NRO_PEDIDO', 'SECUENCIA', 'SEC_ATENCION'];
-    protected $incrementing = false;
+    protected $with         = ['detalle_pedido'];
+    protected $appends      = [];
     /**
      * The "booted" method of the model.
      *
@@ -23,8 +24,8 @@ class DetallePecosa extends Model
      */
     protected static function booted()
     {
-        static::addGlobalScope('isActivo', function (Builder $builder) {
-            $builder->where('ESTADO', '=', 'A');
+        static::addGlobalScope('sec_ejec', function (Builder $builder) {
+            $builder->where('sec_ejec', 1047);
         });
     }
 

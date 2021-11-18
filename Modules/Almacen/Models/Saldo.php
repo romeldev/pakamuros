@@ -39,7 +39,10 @@ class Saldo extends Model
     ];
 
     protected $casts = [
-        'inventario_id'  => 'integer',
+        'inventario_id'     => 'integer',
+        'cantidad'          => 'float',
+        'precio'            => 'float',
+        'total'             => 'float',
     ];
 
     public function getFechaCreacionTextAttribute()

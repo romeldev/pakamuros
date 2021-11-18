@@ -23,17 +23,15 @@ class InventarioDetalle extends Model
      */
     protected $fillable = [
         'inventario_id',
+        'ingreso_inv_id',
         'TIPO_BIEN',
         'GRUPO_BIEN',
         'CLASE_BIEN',
         'FAMILIA_BIEN',
         'ITEM_BIEN',
         'lote',
-        'fecha_vencimiento',
         'cantidad',
         'precio',
-        'ano_eje',
-        'pecosa',
         'cantidad_saldo',
         'cantidad_faltante',
         'cantidad_sobrante',
@@ -41,6 +39,7 @@ class InventarioDetalle extends Model
 
     protected $casts = [
         'inventario_id'     => 'integer',
+        'precio'            => 'numeric',
         'estado'            => 'bool',
     ];
 

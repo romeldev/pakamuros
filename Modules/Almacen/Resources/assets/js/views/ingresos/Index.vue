@@ -1,165 +1,42 @@
 <template>
-  <div class="card mb-0 pt-2 pt-md-0">
-    <div
-      class="card-header d-flex justify-space-between"
-      style="background-color: #fff"
-    >
-      <h3 class="my-0">INGRESOS A ALMACEN DESDE ALMACÉN PRINCIPAL</h3>
-      <v-btn
-        depressed
-        color="success"
-        class="float-right text-xs mr-2"
-        v-if="can(clave, 'Agregar')"
-        :loading="loading"
-        @click="openBienForm('CREATE')"
-      >
-        <i class="fa fa-plus"></i> &nbsp; REGISTRAR
-      </v-btn>
-    </div>
-    <div class="card mb-0">
-      <div class="card-body">
-        <simple-data-table
-          :applyCustomer="true"
-          :resource="resource"
-          :filtersAvailable="Array('inventario', 'nombre_item')"
-          ref="childIngresosSimpleDataTable"
-        >
-          <tr slot="heading">
-            <th class="py-1" width="5%">N° Inv.</th>
-            <th class="py-1" width="8%">Almancen</th>
-            <th class="py-1" width="10%">Centro Costo</th>
-            <th class="py-1" width="38%">Nombre Producto</th>
-            <th class="py-1" width="10%">Unidad med.</th>
-            <th class="py-1" width="8%">Cantidad</th>
-            <th class="py-1" width="8%">Precio</th>
-            <th class="py-1" width="8%">Total</th>
-            <th class="py-1" width="5%">Acciones</th>
-          </tr>
-
-          <tr></tr>
-          <tr slot-scope="{ index, row }" :key="index">
-            <td>{{ row.inventario.id }}</td>
-            <td>{{ row.inventario.almacen.nombre }}</td>
-            <td>{{ row.inventario.almacen.centro_costo.nombre }}</td>
-            <td>{{ row.bien.NOMBRE_ITEM }}</td>
-            <td>{{ row.bien.unidad_medida.NOMBRE }}</td>
-            <td>{{ row.cantidad }}</td>
-            <td>S/. {{ row.precio }}</td>
-            <td>S/. {{ row.total }}</td>
-            <td>
-              <v-menu bottom offset-y>
-                <template v-slot:activator="{ on, attrs }">
-                  <v-btn
-                    class="ma-0"
-                    v-bind="attrs"
-                    v-on="on"
-                    color="primary"
-                    x-small
-                  >
-                    Acciones
-                    <v-icon right dark>
-                      mdi-arrow-down-drop-circle-outline
-                    </v-icon></v-btn
-                  >
-                </template>
-                <v-list>
-                  <v-list-item
-                    v-if="can(clave, 'Modificar') && row.show_btns.edit"
-                    @click="openBienForm('UPDATE', row)"
-                  >
-                    <v-list-item-title class="blue--text">
-                      <v-icon color="blue" left dark>
-                        mdi-pencil-outline
-                      </v-icon>
-                      Editar</v-list-item-title
-                    >
-                  </v-list-item>
-                  <v-list-item
-                    @click="eliminar(item)"
-                    color="red"
-                    v-if="can(clave, 'Eliminar')"
-                  >
-                    <v-list-item-title class="red--text">
-                      <v-icon color="red" left dark
-                        >mdi-trash-can-outline</v-icon
-                      >
-                      Eliminar</v-list-item-title
-                    >
-                  </v-list-item>
-                </v-list>
-              </v-menu>
-            </td>
-          </tr>
-        </simple-data-table>
-      </div>
-    </div>
-    <form-bien
-      :dialog.sync="showForm.bien"
-      :actions.sync="actionForm.bien"
-      :item="itemSelected"
-    ></form-bien>
+  <div>
+    <v-tabs fixed-tabs background-color="indigo" dark v-model="tab">
+      <v-tab>INGRESOS</v-tab>
+      <v-tab>PRODUCTOS INGRESADOS</v-tab>
+    </v-tabs>
+    <v-tabs-items v-model="tab">
+      <v-tab-item>
+        <ingresos-inventario></ingresos-inventario>
+      </v-tab-item>
+      <v-tab-item>
+        <producto-ingresado></producto-ingresado>
+      </v-tab-item>
+    </v-tabs-items>
   </div>
 </template>
 
 <script>
-import SimpleDataTable from "../../components/SimpleDataTable.vue";
-import FormBien from "./FormBien.vue";
+import IngresosInventario from "./IngresoInventario.vue";
+import ProductoIngresado from "./ProductoIngresado.vue";
 export default {
   props: {
-    clave: { type: String, required: false, default: "OXPRESC" },
+    clave: { type: String, required: false, default: "INVGENALM" },
   },
   components: {
-    SimpleDataTable,
-    FormBien,
+    IngresosInventario,
+    ProductoIngresado,
   },
   data: () => ({
     tab: 0,
-    pageSizes: [3, 6, 9],
-    loading: false,
-    resource: "almacen/inventario/ingresos",
-    entriesItems: [],
-    headers: [],
-    searchTipesItems: [],
-    showForm: {
-      bien: false,
-    },
-    search: {
-      tipo: "",
-      param: "",
-      estadoBusSelec: "0",
-      page: 1,
-      totalPages: 0,
-      pageSize: 9,
-    },
-    actionForm: {
-      bien: "CREATE",
-    },
-    itemSelected: null,
   }),
-  watch: {
-    "actionForm.bien": {
-      handler: function (val, oldVal) {
-        if (val === "SUCCESS") {
-          //this.loadItems();
-          this.$refs.childIngresosSimpleDataTable.getRecords();
-          this.actionForm.bien = "CREATE";
-        }
-      },
-    },
-  },
+  watch: {},
   created() {
-    this.$store.dispatch("checkSubModulosAccess", this.clave);
+    //this.$store.dispatch("checkSubModulosAccess", this.clave);
   },
   async mounted() {
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);
   },
-  methods: {
-    openBienForm(action, item = null) {
-      this.showForm.bien = true;
-      this.actionForm.bien = action;
-      this.itemSelected = item;
-    },
-  },
+  methods: {},
 };
 </script>
 

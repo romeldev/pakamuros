@@ -39,7 +39,9 @@ class InventarioCabecera extends Model
     ];
 
     protected $casts = [
-        'inventario_id'           => 'integer'
+        'inventario_id'     => 'integer',
+        'precio'            => 'float',
+        'total'             => 'float',
     ];
 
     public function getShowBtnsAttribute()
@@ -61,6 +63,7 @@ class InventarioCabecera extends Model
             ->where('alm_res.empleado_id', '=', Auth::user()->IdEmpleado)->pluck('inv.id');
         $builder->whereIn('inventario_id', $inventario_ids);
     }
+
     public function scopeWhereByItemName($builder, $item_name)
     {
         $keys_concat = CatalogoBienServicio::selectRaw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN) AS keys")->where('NOMBRE_ITEM', 'like', "%$item_name%")->pluck('keys');

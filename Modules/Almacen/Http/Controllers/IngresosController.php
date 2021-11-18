@@ -6,6 +6,8 @@ use Illuminate\Routing\Controller;
 use Modules\Almacen\Models\Inventario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\Almacen\Http\Requests\IngresoInvRequest;
+use Modules\Almacen\Models\IngresoInventario;
 use Modules\Almacen\Models\InventarioCabecera;
 use Modules\Almacen\Models\InventarioDetalle;
 
@@ -34,11 +36,24 @@ class IngresosController extends Controller
         $records = $this->getRecords($request);
         return $records->paginate($per_page);
     }
-    public function store(Request $request)
+    public function store(IngresoInvRequest $request)
     {
         DB::beginTransaction();
         try {
-            InventarioDetalle::AddNewDetail($request->all());
+            $maxId =  IngresoInventario::max('id');
+            $request->request->remove('id');
+            $request->merge([
+                'id'           => (int) $maxId + 1,
+                'empleado_id'  => (int) Auth()->user()->IdEmpleado
+            ]);
+            DB::unprepared('SET IDENTITY_INSERT alm_ingresos_inv ON');
+            $ingreso = IngresoInventario::create($request->all());
+            DB::unprepared('SET IDENTITY_INSERT alm_ingresos_inv OFF');
+            foreach ($request->detalles as $key => $detalle) {
+                $detalle['ingreso_inv_id'] = $ingreso->id;
+                $detalle['inventario_id']  = $ingreso->inventario_id;
+                InventarioDetalle::AddNewDetail($detalle);
+            }
             DB::commit();
             return ['status' => 200, 'message' => "Operación realizada con exito"];
         } catch (\Exception $e) {
@@ -60,13 +75,12 @@ class IngresosController extends Controller
     }
     private function getRecords($request)
     {
-        $records = InventarioCabecera::ByUserAuth()->with(['bien','inventario']);
+        $records = IngresoInventario::ByUserAuth();
+
         if ($request->inventario_id != null) {
             $records->where('inventario_id',$request->inventario_id);
         }
-        if ($request->nombre_item != null) {
-            $records->WhereByItemName($request->nombre_item);
-        }
+
         return $records;
     }
 

@@ -20,6 +20,9 @@
                     <v-chip label small outlined color="primary" class="ml-2">
                        Fecha y Hora Registro: {{examen.fecha_creacion_text}}
                     </v-chip>
+                    <v-chip v-if="examen.empleado_abrev != null" label small outlined color="warning" class="ml-2">
+                       {{examen.empleado_abrev}}
+                    </v-chip>
                 </v-card-title>
                 <v-card-title>
                   <v-row>
@@ -346,6 +349,9 @@
                   >{{ examen.Descripcion }}
                   <v-chip label small outlined color="primary" class="ml-2">
                        Fecha y Hora Registro: {{examen.fecha_creacion_text}}
+                    </v-chip>
+                    <v-chip v-if="examen.empleado_abrev != null" label small outlined color="warning" class="ml-2">
+                       {{examen.empleado_abrev}}
                     </v-chip>
                 </v-card-title>
                 <v-card-text>

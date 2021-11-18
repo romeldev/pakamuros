@@ -1,0 +1,165 @@
+<template>
+  <div class="card mb-0 pt-2 pt-md-0">
+    <div
+      class="card-header d-flex justify-space-between"
+      style="background-color: #fff"
+    >
+      <h3 class="my-0">INGRESOS A INVENTARIO DESDE ALMACÉN PRINCIPAL</h3>
+      <v-btn
+        depressed
+        color="success"
+        class="float-right text-xs mr-2"
+        v-if="can(clave, 'Agregar')"
+        :loading="loading"
+        @click="openBienForm('CREATE')"
+      >
+        <i class="fa fa-plus"></i> &nbsp; REGISTRAR
+      </v-btn>
+    </div>
+    <div class="card mb-0">
+      <div class="card-body">
+        <simple-data-table
+          :applyCustomer="true"
+          :resource="resource"
+          :filtersAvailable="Array('inventario')"
+          ref="childIngresosSimpleDataTable"
+        >
+          <tr slot="heading">
+            <th class="py-1" width="5%">N° Inv.</th>
+            <th class="py-1" width="10%">Almancen</th>
+            <th class="py-1" width="10%">Centro Costo</th>
+            <th class="py-1" width="10%">Año Eje.</th>
+            <th class="py-1" width="10%">Pecosa</th>
+            <th class="py-1" width="20%">F. Registro</th>
+            <th class="py-1" width="30%">Registro</th>
+            <th class="py-1" width="5%">Acciones</th>
+          </tr>
+
+          <tr></tr>
+          <tr slot-scope="{ index, row }" :key="index">
+            <td>{{ row.inventario_id }}</td>
+            <td>{{ row.inventario.almacen.nombre }}</td>
+            <td>{{ row.inventario.almacen.centro_costo.nombre }}</td>
+            <td>{{ row.ano_eje }}</td>
+            <td>{{ row.pecosa }}</td>
+            <td>{{ row.fecha_creacion_text }}</td>
+            <td>{{ row.empleado_text }}</td>
+            <td>
+              <v-menu bottom offset-y>
+                <template v-slot:activator="{ on, attrs }">
+                  <v-btn
+                    class="ma-0"
+                    v-bind="attrs"
+                    v-on="on"
+                    color="primary"
+                    x-small
+                  >
+                    Acciones
+                    <v-icon right dark>
+                      mdi-arrow-down-drop-circle-outline
+                    </v-icon></v-btn
+                  >
+                </template>
+                <v-list>
+                  <v-list-item
+                    v-if="row.show_btns.edit"
+                    @click="openBienForm('UPDATE', row)"
+                  >
+                    <v-list-item-title class="blue--text">
+                      <v-icon color="blue" left dark>
+                        mdi-pencil-outline
+                      </v-icon>
+                      Editar</v-list-item-title
+                    >
+                  </v-list-item>
+                  <v-list-item
+                    @click="eliminar(item)"
+                    color="red"
+                    v-if="row.show_btns.delete"
+                  >
+                    <v-list-item-title class="red--text">
+                      <v-icon color="red" left dark
+                        >mdi-trash-can-outline</v-icon
+                      >
+                      Eliminar</v-list-item-title
+                    >
+                  </v-list-item>
+                </v-list>
+              </v-menu>
+            </td>
+          </tr>
+        </simple-data-table>
+      </div>
+    </div>
+    <form-bien
+      :dialog.sync="showForm.bien"
+      :actions.sync="actionForm.bien"
+      :item="itemSelected"
+    ></form-bien>
+  </div>
+</template>
+
+<script>
+import SimpleDataTable from "../../components/SimpleDataTable.vue";
+import FormBien from "./FormBien.vue";
+export default {
+  props: {
+    clave: { type: String, required: false, default: "OXPRESC" },
+  },
+  components: {
+    SimpleDataTable,
+    FormBien,
+  },
+  data: () => ({
+    tab: 0,
+    pageSizes: [3, 6, 9],
+    loading: false,
+    resource: "almacen/inventario/ingresos",
+    entriesItems: [],
+    headers: [],
+    searchTipesItems: [],
+    showForm: {
+      bien: false,
+    },
+    search: {
+      tipo: "",
+      param: "",
+      estadoBusSelec: "0",
+      page: 1,
+      totalPages: 0,
+      pageSize: 9,
+    },
+    actionForm: {
+      bien: "CREATE",
+    },
+    itemSelected: null,
+  }),
+  watch: {
+    "actionForm.bien": {
+      handler: function (val, oldVal) {
+        if (val === "SUCCESS") {
+          //this.loadItems();
+          this.$refs.childIngresosSimpleDataTable.getRecords();
+          this.actionForm.bien = "CREATE";
+        }
+      },
+    },
+  },
+  created() {
+    this.$store.dispatch("checkSubModulosAccess", this.clave);
+  },
+  async mounted() {
+    //this.search = await this.$store.dispatch("loadQueryParams", this.search);
+  },
+  methods: {
+    openBienForm(action, item = null) {
+      this.showForm.bien = true;
+      this.actionForm.bien = action;
+      this.itemSelected = item;
+    },
+  },
+};
+</script>
+
+<style>
+</style>

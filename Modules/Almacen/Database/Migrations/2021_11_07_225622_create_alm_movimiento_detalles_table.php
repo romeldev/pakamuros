@@ -22,7 +22,7 @@ class CreateAlmMovimientoDetallesTable extends Migration
             $table->string('FAMILIA_BIEN');
             $table->string('ITEM_BIEN');
             $table->dateTime('fecha_vencimiento',0)->nullable();
-            $table->integer('cantidad');
+            $table->float('cantidad');
             $table->float('precio');
 
             $table->foreign('movimiento_id')->references('id')->on('alm_movimientos');

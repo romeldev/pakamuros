@@ -15,22 +15,19 @@ class DetallePedido extends Model
     public    $timestamps   = false;
     protected $table        = 'SIG_DETALLE_PEDIDOS';
     protected $primaryKey   = ['ANO_EJE', 'sec_ejec', 'TIPO_BIEN', 'TIPO_PEDIDO', 'NRO_PEDIDO', 'SECUENCIA'];
-    protected $incrementing = false;
-
-    /**
-     * The "booted" method of the model.
-     *
-     * @return void
-     */
-    protected static function booted()
-    {
-        static::addGlobalScope('isActivo', function (Builder $builder) {
-            $builder->where('ESTADO', '=', 'A');
-        });
-    }
+    protected $with         = ['bien'];
 
     public function scopeOrdered($builder)
     {
         $builder->OrderBy('NOMBRE','ASC');
+    }
+
+    public function bien()
+    {
+        return $this->belongsTo(
+            CatalogoBienServicio::class,
+            ['TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
+            ['TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
+        )->DefaultSelect();
     }
 }

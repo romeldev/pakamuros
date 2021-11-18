@@ -26,6 +26,7 @@ class SolicitudController extends Controller
     {
         $centro_costo_sol =  CentroCosto::where('estado', '=', true)
             ->ByUserAuth()
+            ->orWhere('id', 1)
             ->orderBy('nombre')
             ->get()
             ->transform(function ($item) {
@@ -36,7 +37,7 @@ class SolicitudController extends Controller
             });
 
         $centro_costo_resp =  CentroCosto::where('estado', '=', true)
-            ->ByUserNotAuth()
+            ->orWhere('id', 1)
             ->orderBy('nombre')
             ->get()->transform(function ($item) {
                 return [
@@ -165,7 +166,7 @@ class SolicitudController extends Controller
                 ->join('alm_almacenes AS alm', 'alm.centro_costo_id', 'cc.id')
                 ->join('alm_Inventarios AS inv', 'alm.id', 'inv.almacen_id')
                 ->where('inv.id', $request->inventario_id)->pluck('cc.id')->first();
-                $records->where('centro_costo_solicitado_id', $centro_costo_id);
+            $records->where('centro_costo_solicitado_id', $centro_costo_id);
         }
         return $records;
     }

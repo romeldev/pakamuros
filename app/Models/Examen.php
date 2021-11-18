@@ -46,7 +46,7 @@ class Examen extends Model
     ];
 
     protected $with = ['subexamenes','empleadoValido','empleadoVerifico','pruebas'];
-    protected $appends      = ['fecha_creacion_text'];
+    protected $appends      = ['fecha_creacion_text','empleado_abrev'];
 
     protected $orderBy = 'Prioridad';
     protected $orderDirection = 'DESC';
@@ -93,6 +93,11 @@ class Examen extends Model
         return (new Carbon($this->FechaCreacion))->format('Y-m-d H:i:s');
     }
 
+    public function getEmpleadoAbrevAttribute()
+    {
+        return isset($this->empleado->abreviatura) ?  $this->empleado->abreviatura: null;
+    }
+
     /**
      * Las pruebas que pertenecen a un examen.
      */
@@ -112,6 +117,10 @@ class Examen extends Model
     public function empleadoVerifico()
     {
         return $this->belongsTo('App\User','IdEmpleadoVerifico','IdEmpleado');
+    }
+    public function empleado()
+    {
+        return $this->belongsTo('App\User','empleado_id','IdEmpleado');
     }
     /**
      * Get the subexamenes that owns the examen
