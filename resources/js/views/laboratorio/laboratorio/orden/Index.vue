@@ -102,16 +102,14 @@
         :hide-default-footer="true"
       >
         <template v-slot:item.IdOrdenLaboratorio="{ item }">
-          <!-- <v-chip class="ma-2" color="amber" small  text-color="black">Proceso</v-chip>-->
           <v-chip
             class="ma-2 py-0 my-0 font-weight-bold"
-            color="primary"
             outlined
             label
             x-small
             v-text="item.IdOrdenLaboratorio"
           >
-          </v-chip>
+          </v-chip><br>
           <template v-if="item.empleado_abrev">
             <v-chip
               class="ma-2 py-0 my-0 font-weight-bold"
@@ -445,8 +443,6 @@ export default {
   },
   mounted() {
     this.headers = [
-      //{ text: "Tip. Referen.", value: "TipoReferencia" },
-      //{ text: "Cod. Referen.", value: "CodigoReferencia" },
       { text: "N° Orden", width: "4rem", value: "IdOrdenLaboratorio" },
       { text: "Estados", value: "Estado", width: "5rem", sortable: false },
       { text: "N° Doc.", value: "NroDocumento", sortable: false },

@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateAlmSolicitudDetallesTable extends Migration
+class CreateAlmSolicitudDetallesCabTable extends Migration
 {
     /**
      * Run the migrations.
