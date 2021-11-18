@@ -63,10 +63,21 @@ class User extends Authenticatable
     ];
     public function getAbreviaturaAttribute()
     {
-        $codigo = strtoupper(substr($this->ApellidoPaterno, 0, 1));
+        $codigo = "";
+        //NAMES
+        $names =  rtrim(ltrim($this->Nombres));
+        $nameArr = explode(" ", $names);
+        if (count($nameArr) > 1) {
+            $codigo = $codigo . strtoupper(substr($nameArr[0], 0, 1));
+            $codigo = $codigo . strtoupper(substr($nameArr[1], 0, 1));
+        } else {
+            $codigo = $codigo . strtoupper(substr($this->Nombres, 0, 1));
+        }
+
+        $codigo = $codigo . strtoupper(substr($this->ApellidoPaterno, 0, 1));
         $codigo = $codigo . strtoupper(substr($this->ApellidoMaterno, 0, 1));
-        $codigo = $codigo . strtoupper(substr($this->Nombres, 0, 1));
-        return "EDICIÓN: ".$codigo;
+
+        return "EDICIÓN: " . $codigo;
     }
 
     public static function Validar($idEmpleado)
