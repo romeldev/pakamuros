@@ -200,7 +200,7 @@ export default {
     },
     getResponsables() {
       axios
-        .post("/api/almacen/responsable/list-select")
+        .post("/almacen/responsable/list-select")
         .then(({ data }) => {
           this.entriesResponsables = data;
         })
@@ -221,8 +221,8 @@ export default {
       this.editedItem.responsables_id = resp;
       let url_action =
         this.actions === "UPDATE"
-          ? "/api/almacen/almacen/update"
-          : "/api/almacen/almacen/store";
+          ? "/almacen/almacen/update"
+          : "/almacen/almacen/store";
       axios
         .post(url_action, this.editedItem)
         .then(({ data }) => {

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
+use Illuminate\Database\Eloquent\Builder;
 
 class Solicitud extends Model
 {
@@ -25,6 +26,7 @@ class Solicitud extends Model
      */
     protected $fillable = [
         'id',
+        'solicitud_id',
         'nro_solicitud_por_centro_costo',
         'empleado_solicita_id',
         'empleado_responde_id',
@@ -43,6 +45,13 @@ class Solicitud extends Model
         'centro_costo_solicitado_id' => 'integer',
         'estado_solicitud_id'        => 'integer',
     ];
+
+    protected static function booted()
+    {
+        static::addGlobalScope('isbien', function (Builder $builder) {
+            $builder->orderBy('id','desc');
+        });
+    }
 
     public function getFechaCreacionTextAttribute()
     {
@@ -88,6 +97,6 @@ class Solicitud extends Model
     }
     public function detalles()
     {
-        return $this->hasMany(SolicitudDetalle::class);
+        return $this->hasMany(SolicitudDetalleCab::class);
     }
 }

@@ -6,56 +6,33 @@
       </v-card-title>
       <v-card-text class="pb-0">
         <div class="row">
-          <div class="col-12 py-1 px-1">
-            <v-select
-              v-model="searchValues.inventario_id"
-              :items="entriesInv"
-              label="INVENTARIO"
-              disabled
-              hide-details
-              dense
-              outlined
-            ></v-select>
-          </div>
-          <div class="col-12 py-1 px-1">
-            <v-autocomplete
-              outlined
-              dense
-              hide-details
-              clearable
-              label="GRUPO BIEN"
-              @change="getClases()"
-              v-model="searchValues.GRUPO_BIEN"
-              :items="entriesGrupos"
-            >
-            </v-autocomplete>
-          </div>
-          <div class="col-12 py-1 px-1">
-            <v-autocomplete
-              outlined
-              dense
-              hide-details
-              clearable
-              @change="getFamilias()"
-              label="CLASE BIEN"
-              v-model="searchValues.CLASE_BIEN"
-              :items="entriesClases"
-            >
-            </v-autocomplete>
-          </div>
-          <div class="col-12 py-1 px-1">
-            <v-autocomplete
-              outlined
-              dense
-              hide-details
-              clearable
-              label="FAMILIA BIEN"
-              v-model="searchValues.FAMILIA_BIEN"
-              :items="entriesFamilias"
-            >
-            </v-autocomplete>
-          </div>
-          <div class="col-12 py-1 px-1">
+          <template v-if="InventarioId">
+            <div class="col-12 col-md-6 py-1 px-1">
+              <v-select
+                v-model="searchValues.inventario_id"
+                :items="entriesInv"
+                label="INVENTARIO"
+                disabled
+                hide-details
+                dense
+                outlined
+              ></v-select>
+            </div>
+          </template>
+          <template v-if="centroCostoId">
+            <div class="col-12 col-md-6 py-1 px-1">
+              <v-select
+                v-model="searchValues.centro_costo_id"
+                :items="entriesCenCos"
+                label="CENTRO COSTO"
+                disabled
+                hide-details
+                dense
+                outlined
+              ></v-select>
+            </div>
+          </template>
+          <div class="col-12 col-md-6 py-1 px-1">
             <v-text-field
               outlined
               dense
@@ -81,11 +58,6 @@
               disable-pagination
               :hide-default-footer="true"
             >
-              <template v-slot:item.codigo="{ item }">
-                {{
-                  `${item.GRUPO_BIEN}.${item.CLASE_BIEN}.${item.FAMILIA_BIEN}.${item.ITEM_BIEN}`
-                }}
-              </template>
               <template v-slot:item.unidad_medida="{ item }">
                 {{
                   `${
@@ -137,29 +109,25 @@ export default {
     showModal: { type: Boolean, default: false },
     return: { type: Object },
     InventarioId: { type: Number },
+    centroCostoId: { type: Number },
     url: { type: String },
+    //filtersAvailable: { type: Array, required: false, default: () => Array('inventario','centro_costo','nombre_item') },
   },
   data: () => ({
     page: 1,
     totalPages: 0,
     loading_submit: false,
     entriesInv: new Array(),
+    entriesCenCos: new Array(),
     searchValues: new Form({
       inventario_id: null,
-      TIPO_BIEN: "B",
-      GRUPO_BIEN: null,
-      CLASE_BIEN: null,
-      FAMILIA_BIEN: null,
+      centro_costo_id: null,
       NOMBRE_ITEM: null,
     }),
     pagination: { per_page: 6 },
     pageSize: 6,
     pageSizes: [3, 6, 9],
     records: new Array(),
-    entriesGrupos: new Array(),
-    entriesClases: new Array(),
-    entriesFamilias: new Array(),
-    entriesItems: new Array(),
     headers: new Array(),
     footerProps: new Array(),
     reglaNull: new Array(),
@@ -183,32 +151,18 @@ export default {
       if (val == true) {
         this.searchValues.reset();
         this.searchValues.inventario_id = this.InventarioId;
+        this.searchValues.centro_costo_id = this.centroCostoId;
         this.getRecords();
       }
-    },
-    "searchValues.GRUPO_BIEN": {
-      handler: function (val, oldVal) {
-        Object.assign(this.searchValues, { CLASE_BIEN: null });
-      },
-    },
-    "searchValues.CLASE_BIEN": {
-      handler: function (val, oldVal) {
-        Object.assign(this.searchValues, { FAMILIA_BIEN: null });
-      },
-    },
-    "searchValues.FAMILIA_BIEN": {
-      handler: function (val, oldVal) {
-        Object.assign(this.searchValues, { ITEM_BIEN: null });
-      },
     },
   },
   mounted() {
     // Tabla
     this.headers = [
-      { text: "CODIGO", value: "codigo", sortable: "false" },
+      { text: "Inventario", value: "inventario_text", sortable: "false" },
       { text: "NOMBRE ITEM", value: "NOMBRE_ITEM", sortable: "false" },
       { text: "UNI. MEDID.", value: "unidad_medida" },
-      { text: "Saldo", value: "cantidad" },
+      { text: "Stock", value: "cantidad" },
       { text: "Precio", value: "precio" },
       { text: "", value: "actions", sortable: false },
     ];
@@ -216,13 +170,15 @@ export default {
     this.footerProps = {
       "disable-items-per-page": true,
     };
-    this.getGrupos();
     this.getResources();
   },
   methods: {
     async getResources() {
-      await axios.get(`/${this.url}/form-means`).then(({ data }) => {
-        this.entriesInv = data.inventario_origen;
+      await axios.get(`/almacen/inventarios/select-all`).then(({ data }) => {
+        this.entriesInv = data.inventarios;
+      });
+      await axios.get(`/almacen/centro-costo/select-all`).then(({ data }) => {
+        this.entriesCenCos = data.centros_costo;
       });
     },
     initialForm() {
@@ -239,32 +195,11 @@ export default {
       this.pagination.current_page = 1;
       this.getRecords();
     },
-    async getGrupos() {
-      await axios.get(`/almacen/siga/grupos`).then((response) => {
-        this.entriesGrupos = response.data.grupos;
-      });
-    },
-    async getClases() {
-      await axios
-        .get(`/almacen/siga/clases/${this.searchValues.GRUPO_BIEN}`)
-        .then((response) => {
-          this.entriesClases = response.data.clases;
-        });
-    },
-    async getFamilias() {
-      await axios
-        .get(
-          `/almacen/siga/familias/${this.searchValues.GRUPO_BIEN}/${this.searchValues.CLASE_BIEN}`
-        )
-        .then((response) => {
-          this.entriesFamilias = response.data.familias;
-        });
-    },
     async getRecords() {
       this.loading_submit = true;
       await axios
         .get(
-          `/almacen/saldos/by-inventario/records?${this.getQueryParameters()}`
+          `/almacen/saldos/search/records?${this.getQueryParameters()}`
         )
         .then(({ data }) => {
           this.records = data.data;

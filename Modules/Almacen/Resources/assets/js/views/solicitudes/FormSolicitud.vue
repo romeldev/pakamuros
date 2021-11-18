@@ -159,11 +159,14 @@
                     ></v-text-field>
                   </template>
                   <template v-slot:item.precio="{ item }">
-                    <div>S/.{{item.precio}}</div>
+                    <div>S/.{{ item.precio }}</div>
                   </template>
                   <template v-slot:item.actions="{ item }">
-                    <v-btn icon @click="removeBien(item)"
-                      :disabled="!item.show_btns.delete">
+                    <v-btn
+                      icon
+                      @click="removeBien(item)"
+                      :disabled="!item.show_btns.delete"
+                    >
                       <v-icon color="warning">
                         mdi-minus-circle-outline
                       </v-icon>
@@ -180,15 +183,17 @@
         </div>
       </v-card-text>
     </v-card>
-    <modal-item-search
+    <modal-stock-search
       :showModal.sync="showForm.itemSearch"
       :return.sync="itemSelected"
-    ></modal-item-search>
+      :centroCostoId.sync="form.centro_costo_solicitado_id"
+      :url="url_root"
+    ></modal-stock-search>
   </v-dialog>
 </template>
 
 <script>
-import ModalItemSearch from "../../components/ModalItemSearch.vue";
+import ModalStockSearch from "../../components/ModalStockSearch.vue";
 export default {
   props: {
     dialog: { type: Boolean, default: false },
@@ -196,7 +201,7 @@ export default {
     item: { type: Object },
   },
   components: {
-    ModalItemSearch,
+    ModalStockSearch,
     //FormCentroCosto: () => import("./FormCentroCosto"),
   },
   data: () => ({
@@ -245,10 +250,10 @@ export default {
       cantidad_entregada: 0,
       precio: 0,
       id: null,
-      show_btns:{
-          edit: true,
-          delete: true
-      }
+      show_btns: {
+        edit: true,
+        delete: true,
+      },
     }),
     disableButtons: new Form({
       removeDetalle: true,
@@ -261,7 +266,7 @@ export default {
     formTitle() {
       return this.actions === "CREATE"
         ? "FORMULARIO NUEVO SOLICITUD"
-        : "FORMULARIO ACTUALIZAR MOVIMIENTO";
+        : "FORMULARIO ACTUALIZAR SOLICITUD";
     },
     RespHeaders() {
       let is_create = this.actions === "CREATE";
@@ -293,7 +298,7 @@ export default {
           if (this.actions === "UPDATE") {
             this.form.innerAssignForm(this.item);
           }
-          this.initState();
+          //this.getResources();
         }
         return this.dialog;
       },
@@ -313,29 +318,23 @@ export default {
         }
       },
     },
-    "form.ITEM_BIEN": {
+    "form.centro_costo_solicitado_id": {
       handler: function (val, oldVal) {
-        this.disableButtons.saveDetalle = false;
-        if (val != null) {
-        }
+        this.form.detalles = [];
       },
     },
     "form.id": {
       handler: function (val, oldVal) {
-        //this.disableButtons.saveDetalle = false;
         if (val != null) {
-            this.loadDetails();
+          this.loadDetails();
         }
       },
     },
   },
   mounted() {
-    this.initState();
+    this.getResources();
   },
   methods: {
-    initState() {
-      this.getResources();
-    },
     openItemSearch() {
       this.showForm.itemSearch = true;
     },
@@ -357,11 +356,13 @@ export default {
         });
     },
     async loadDetails() {
+      this.loading = true;
       await axios
         .get(`/${this.url_root}/detalle?id=${this.form.id}`)
         .then(({ data }) => {
           this.form.detalles = data.detalles;
         });
+      this.loading = false;
     },
     save() {
       let url_action = `/${this.url_root}/${

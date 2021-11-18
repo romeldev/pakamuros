@@ -45,30 +45,24 @@ class SaldoController extends Controller
         return $records;
     }
 
-    public function saldoByInventarioRecords(Request $request)
+    public function saldoSearchRecords(Request $request)
     {
         $per_page = $request->per_page ?? self::nElementosPagina;
-        $records = $this->getSaldoByInventarioRecords($request);
+        $records = $this->getSaldoSearchRecords($request);
         return $records->paginate($per_page);
     }
 
-    public function getSaldoByInventarioRecords(Request $request)
+    public function getSaldoSearchRecords(Request $request)
     {
-        $records =  Saldo::with(['bien' => function ($query) {
+        $records =  Saldo::with(['inventario','bien' => function ($query) {
             return $query->defaultSelect();
-        }])->HaveStock()->where('inventario_id', $request->inventario_id);
+        }])->HaveStock();
 
-        if ($request->TIPO_BIEN != null) {
-            $records->where('TIPO_BIEN', $request->TIPO_BIEN);
+        if ($request->inventario_id != null) {
+            $records->where('inventario_id', $request->inventario_id);
         }
-        if ($request->GRUPO_BIEN != null) {
-            $records->where('GRUPO_BIEN', $request->GRUPO_BIEN);
-        }
-        if ($request->CLASE_BIEN != null) {
-            $records->where('CLASE_BIEN', $request->CLASE_BIEN);
-        }
-        if ($request->FAMILIA_BIEN != null) {
-            $records->where('FAMILIA_BIEN', $request->FAMILIA_BIEN);
+        if ($request->centro_costo_id != null) {
+            $records->WhereCentroCostoId($request->centro_costo_id);
         }
         if ($request->NOMBRE_ITEM != null) {
             $records->WhereByItemName($request->NOMBRE_ITEM);

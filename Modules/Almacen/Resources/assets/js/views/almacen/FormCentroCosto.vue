@@ -96,8 +96,8 @@ export default {
       this.editedItem.nombre = this.editedItem.nombre.toUpperCase();
       let url_action =
         this.actions === "UPDATE"
-          ? "/api/almacen/centro-costo/update"
-          : "/api/almacen/centro-costo/store";
+          ? "/almacen/centro-costo/update"
+          : "/almacen/centro-costo/store";
       axios
         .post(url_action, this.editedItem)
         .then(({ data }) => {

@@ -15,17 +15,14 @@ class CreateAlmSolicitudDetallesTable extends Migration
     {
         Schema::create('alm_solicitud_detalles', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('solicitud_id');
-            $table->string('TIPO_BIEN');
-            $table->string('GRUPO_BIEN');
-            $table->string('CLASE_BIEN');
-            $table->string('FAMILIA_BIEN');
-            $table->string('ITEM_BIEN');
-            $table->float('cantidad_solicitada');
+            $table->unsignedBigInteger('solicitud_detalle_id');
+            $table->float('cantidad');
             $table->float('cantidad_entregada');
             $table->float('precio');
+            $table->timestamps();
 
-            $table->foreign('solicitud_id')->references('id')->on('alm_solicitudes');
+
+            $table->foreign('solicitud_detalle_id')->references('id')->on('alm_solicitud_detalles_cab');
         });
     }
 

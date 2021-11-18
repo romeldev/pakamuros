@@ -11,7 +11,7 @@ use Modules\Almacen\Models\CentroCosto;
 use Modules\Almacen\Models\EstadoSolicitud;
 use Modules\Almacen\Models\Saldo;
 use Modules\Almacen\Models\Solicitud;
-use Modules\Almacen\Models\SolicitudDetalle;
+use Modules\Almacen\Models\SolicitudDetalleCab;
 
 class SolicitudController extends Controller
 {
@@ -81,7 +81,7 @@ class SolicitudController extends Controller
     public function detalle(Request $request)
     {
         $id = $request->id;
-        $detalles = SolicitudDetalle::where('solicitud_id', $id)->get();
+        $detalles = SolicitudDetalleCab::where('solicitud_id', $id)->get();
         return compact('detalles');
     }
     public function store(Request $request)
@@ -102,11 +102,11 @@ class SolicitudController extends Controller
             $solicitud = Solicitud::create($request->all());
             DB::unprepared('SET IDENTITY_INSERT alm_solicitudes OFF');
             foreach ($request['detalles'] as $key => $value) {
-                $SolDetailMaxId        =  SolicitudDetalle::max('id');
+                $SolDetailMaxId        =  SolicitudDetalleCab::max('id');
                 $value['id']           = (int) $SolDetailMaxId + 1;
                 $value['solicitud_id'] = $solicitud->id;
                 DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles ON');
-                $detail = SolicitudDetalle::create($value);
+                $detail = SolicitudDetalleCab::create($value);
                 DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles OFF');
             }
             DB::commit();
@@ -128,11 +128,11 @@ class SolicitudController extends Controller
                 $value = (object)$value;
                 if ($value->id == null) {
                     $value = (array) $value;
-                    $SolDetailMaxId        =  SolicitudDetalle::max('id');
+                    $SolDetailMaxId        =  SolicitudDetalleCab::max('id');
                     $value['id']           = (int) $SolDetailMaxId + 1;
                     $value['solicitud_id'] = $solicitud->id;
                     DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles ON');
-                    $detail = SolicitudDetalle::create($value);
+                    $detail = SolicitudDetalleCab::create($value);
                     DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles OFF');
                 } else {
                     if ($current_detalles->contains('id', $value->id)) {

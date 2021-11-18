@@ -319,7 +319,7 @@ __webpack_require__.r(__webpack_exports__);
     getResponsables: function getResponsables() {
       var _this2 = this;
 
-      axios.post("/api/almacen/responsable/list-select").then(function (_ref2) {
+      axios.post("/almacen/responsable/list-select").then(function (_ref2) {
         var data = _ref2.data;
         _this2.entriesResponsables = data;
       })["catch"](function (error) {
@@ -339,7 +339,7 @@ __webpack_require__.r(__webpack_exports__);
         resp.push(element.IdEmpleado);
       });
       this.editedItem.responsables_id = resp;
-      var url_action = this.actions === "UPDATE" ? "/api/almacen/almacen/update" : "/api/almacen/almacen/store";
+      var url_action = this.actions === "UPDATE" ? "/almacen/almacen/update" : "/almacen/almacen/store";
       axios.post(url_action, this.editedItem).then(function (_ref3) {
         var data = _ref3.data;
 

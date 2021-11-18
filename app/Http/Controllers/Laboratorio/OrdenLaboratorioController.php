@@ -65,14 +65,15 @@ class OrdenLaboratorioController extends Controller
         try {
             DB::beginTransaction();
             $maxIdOrden =  OrdenLaboratorio::max('IdOrdenLaboratorio');
+            $IdEmpleado = $request->IdEmpleado;
             $request->merge([
                 'IdOrdenLaboratorio' => (int) $maxIdOrden + 1,
+                'empleado_id'        => $IdEmpleado,
             ]);
             //Habilito la inserción de primary key
             DB::unprepared('SET IDENTITY_INSERT OrdenesLaboratorio ON');
             $orden = OrdenLaboratorio::create($request->all());
             $IdOrdenLaboratorio = $orden->IdOrdenLaboratorio;
-            $IdEmpleado = $request->IdEmpleado;
             //Deshabilito la inserción de primary key
             DB::unprepared('SET IDENTITY_INSERT OrdenesLaboratorio OFF');
             foreach ($request->examenes as $key => $value) {
@@ -465,27 +466,6 @@ class OrdenLaboratorioController extends Controller
         $day = $dt->day;
         $month = $dt->month;
         $year = $dt->year;
-        /*
-        $raw = [];
-        $data = [];
-        $data[0][0] = 'ANALISIS';
-        for ($day=1; $day <= $days; $day++) {
-            $new = DB::select("EXEC ProduccionLaboratorioPorIdAreaYFecha ?, ?", [4,  "$year-$month-$day"]);
-            for ($i=0; $i < count($new); $i++) {
-                if ($i==0) {
-                    $raw[0][$day] = $new[$i]->Dia;
-                }
-                if ($day==1) {
-                    $raw[$i+1][0] = $new[$i]->Descripcion;
-                }
-                $raw[$i+1][$day] = $new[$i]->Diario;
-                if ($day==$days) {
-                    $raw[0][$days+1] = "TOTAL";
-                    $raw[$i+1][$days+1] = $new[$i]->Mensual;
-                }
-            }
-            //array_push($raw,$new);
-        }*/
         $key = "OL.Prod.Mensual.Area.$idArea.$year.$month";
         $data =   Cache::rememberForever($key, function () use ($idArea, $year, $month, $day) {
             $raw = DB::select("EXEC ProduccionLaboratorioPorIdAreaYFecha ?, ?", [$idArea,  "$year-$month-$day"]);

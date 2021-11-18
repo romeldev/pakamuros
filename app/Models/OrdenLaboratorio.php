@@ -11,45 +11,14 @@ use Illuminate\Support\Facades\Cache;
 
 class OrdenLaboratorio extends Model
 {
-    /**
-     * Indica si el modelo tiene marcas de tiempo.
-     *
-     * @var bool
-     */
 
-    public $timestamps = false;
-
-    /**
-     * Tabla asociada con el modelo.
-     *
-     * @var string
-     */
-
-    protected $table = 'OrdenesLaboratorio';
-
-    /**
-     * PrimaryKey asociada con la tabla.
-     *
-     * @var string
-     */
-
+    public $timestamps    = false;
+    protected $table      = 'OrdenesLaboratorio';
     protected $primaryKey = 'IdOrdenLaboratorio';
-
-    /**
-     * Nombre de conexion del modelo.
-     *
-     * @var string
-     */
     protected $connection = 'sqlsrv';
-
-    protected $with = ['areas', 'tipoServicio', 'customviews'];
-
-    /**
-     * The attributes that should be hidden for arrays.
-     *
-     * @var array
-     */
-    protected $hidden = ['laravel_through_key'];
+    protected $with       = ['areas', 'tipoServicio', 'customviews'];
+    protected $appends    = ['empleado_abrev'];
+    protected $hidden     = ['laravel_through_key'];
 
     /**
      * Atributos que son asignables en masa.
@@ -89,6 +58,7 @@ class OrdenLaboratorio extends Model
         'EsPrograma',
         'NumeroImpresion',
         'id_atencion',
+        'empleado_id',
     ];
 
     /**
@@ -102,6 +72,12 @@ class OrdenLaboratorio extends Model
         'NumeroImpresion' => 'Integer',
         'FechaCreacion' => 'datetime:d-m-Y h:i A'
     ];
+
+
+    public function getEmpleadoAbrevAttribute()
+    {
+        return isset($this->empleado->abreviatura) ?  $this->empleado->abreviatura: null;
+    }
 
     /**
      * Los examenes que pertenecen a una orden de laboratorio.
@@ -185,14 +161,8 @@ class OrdenLaboratorio extends Model
         $id_empl = $raw_audit->IdEmpleado;
         $key = "OL.codigo.edicion.$id_empl";
         $cdg =   Cache::rememberForever($key, function () use ($id_empl) {
-            $usuario = DB::connection("sqlsrv_sigh")->table('Empleados AS emp')
-                ->selectRaw('emp.ApellidoPaterno,emp.ApellidoMaterno,emp.Nombres')
-                ->where("IdEmpleado", $id_empl)->first();
-            $codigo = strtoupper(substr($usuario->ApellidoPaterno, 0, 1));
-            $codigo = $codigo . strtoupper(substr($usuario->ApellidoMaterno, 0, 1));
-            $codigo = $codigo . strtoupper(substr($usuario->Nombres, 0, 1));
-            $codigo = $codigo . "-$id_empl";
-            return $codigo;
+            $emp = User::find($id_empl);
+            return $emp->abreviatura_formal."-".$emp->IdEmpleado;
         });
 
         return $cdg;
@@ -226,12 +196,18 @@ class OrdenLaboratorio extends Model
         return OrdenRecogida::where('id_orden', $this->IdOrdenLaboratorio)
             ->orderBy('id', 'desc')->first();
     }
+
+    public function empleado()
+    {
+        return $this->belongsTo('App\User','empleado_id','IdEmpleado');
+    }
+
     public function tomoMuestra()
     {
         $user = User::find($this->IdTomaMuestra);
         $name = "";
         if ($user) {
-            $name = $user->ApellidoPaterno . " " . $user->ApellidoMaterno . " " . $user->Nombres;
+            $name = $user->full_name;
         }
         return $name;
     }

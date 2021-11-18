@@ -95,7 +95,7 @@ class Examen extends Model
 
     public function getEmpleadoAbrevAttribute()
     {
-        return isset($this->empleado->abreviatura) ?  $this->empleado->abreviatura: null;
+        return isset($this->empleado->abreviatura) ?  "EDICIÓN: ".$this->empleado->abreviatura: null;
     }
 
     /**

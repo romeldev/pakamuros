@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Modules\Almacen\Models\SIGA\CatalogoBienServicio;
 use Awobaz\Compoships\Compoships;
 
-class SolicitudDetalle extends Model
+class SolicitudDetalleCab extends Model
 {
     use Compoships;
 
@@ -36,7 +36,8 @@ class SolicitudDetalle extends Model
     ];
 
     protected $casts = [
-        'fecha_respuesta'       => 'datetime:d-m-Y H:i:s',
+        'fecha_respuesta' => 'datetime:d-m-Y H:i:s',
+        'precio'          => 'float'
     ];
 
     public function getNOMBREITEMAttribute()

@@ -101,6 +101,29 @@
         :item-class="isEmergencia"
         :hide-default-footer="true"
       >
+        <template v-slot:item.IdOrdenLaboratorio="{ item }">
+          <!-- <v-chip class="ma-2" color="amber" small  text-color="black">Proceso</v-chip>-->
+          <v-chip
+            class="ma-2 py-0 my-0 font-weight-bold"
+            color="primary"
+            outlined
+            label
+            x-small
+            v-text="item.IdOrdenLaboratorio"
+          >
+          </v-chip>
+          <template v-if="item.empleado_abrev">
+            <v-chip
+              class="ma-2 py-0 my-0 font-weight-bold"
+              color="warning"
+              label
+              outlined
+              x-small
+              v-text="item.empleado_abrev"
+            >
+            </v-chip>
+          </template>
+        </template>
         <template v-slot:item.Estado="{ item }">
           <!-- <v-chip class="ma-2" color="amber" small  text-color="black">Proceso</v-chip>-->
           <v-chip

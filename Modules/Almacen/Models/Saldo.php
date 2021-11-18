@@ -19,7 +19,7 @@ class Saldo extends Model
     protected $table        = 'alm_saldos';
     protected $primaryKey   = ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'];
     protected $with         = [];
-    protected $appends      = ['show_btns', 'show_btns_in_select','NOMBRE_ITEM','max_saldo'];
+    protected $appends      = ['show_btns', 'show_btns_in_select', 'NOMBRE_ITEM', 'max_saldo','inventario_text'];
 
     /**
      * Atributos que son asignables en masa.
@@ -53,6 +53,12 @@ class Saldo extends Model
     public function getNOMBREITEMAttribute()
     {
         return $this->bien->NOMBRE_ITEM;
+    }
+
+    public function getInventarioTextAttribute()
+    {
+        $inv = $this->inventario;
+        return $inv->almacen->centro_costo->nombre." ".$inv->almacen->nombre." INV.N°.".$inv->numero_inventario;
     }
 
     public function getMaxSaldoAttribute()
@@ -96,6 +102,14 @@ class Saldo extends Model
     {
         $keys_concat = CatalogoBienServicio::selectRaw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN) AS keys")->where('NOMBRE_ITEM', 'like', "%$item_name%")->pluck('keys');
         $builder->whereIn(DB::raw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN)"), $keys_concat->toArray());
+    }
+    public function scopeWhereCentroCostoId($builder, $id)
+    {
+        $keys_inv = DB::table('alm_almacenes AS alm')
+            ->join('alm_inventarios AS inv', 'alm.id', 'inv.almacen_id')
+            ->where('alm.centro_costo_id', $id)
+            ->pluck('inv.id');
+        $builder->whereIn('inventario_id', $keys_inv);
     }
     public function scopeHaveStock($builder)
     {
@@ -153,7 +167,7 @@ class Saldo extends Model
      * @param  mixed  $precio
      * @return InventarioCabecera
      */
-    public static function OutcomeItem(int $inventario_id,object $bienSiga, $cantidad, $precio = null)
+    public static function OutcomeItem(int $inventario_id, object $bienSiga, $cantidad, $precio = null)
     {
         $saldo = Saldo::where([
             ['inventario_id', '=', $inventario_id],

@@ -453,6 +453,11 @@ export default {
         this.form.inventario_destino_id = null;
       },
     },
+    "form.inventario_origen_id": {
+      handler: function (val, oldVal) {
+        this.form.detalles = [];
+      },
+    },
     "solicitudSelected.id": {
       handler: function (val, oldVal) {
         this.form.solicitud_id = val;

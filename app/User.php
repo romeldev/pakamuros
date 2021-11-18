@@ -14,39 +14,11 @@ class User extends Authenticatable
 {
     use Notifiable;
 
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-
     public $timestamps = false;
-
     protected $remember_token = 'claveVWeb';
-
     protected $hidden = ['pivot'];
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-
     protected $table = 'Empleados';
-
-    /**
-     * The primary key associated with the table.
-     *
-     * @var string
-     */
-
     protected $primaryKey = 'IdEmpleado';
-
-    /**
-     * The connection name for the model.
-     *
-     * @var string
-     */
     protected $connection = 'sqlsrv_sigh';
 
     /**
@@ -61,6 +33,31 @@ class User extends Authenticatable
         'Eliminar' => 'boolean',
         'Consultar' => 'boolean',
     ];
+
+    public function getFullNameAttribute()
+    {
+        return $this->ApellidoPaterno. " ".$this->ApellidoMaterno." ".rtrim(ltrim($this->Nombres));;
+    }
+
+    public function getAbreviaturaFormalAttribute()
+    {
+        $codigo = "";
+
+        $codigo = $codigo . strtoupper(substr($this->ApellidoPaterno, 0, 1));
+        $codigo = $codigo . strtoupper(substr($this->ApellidoMaterno, 0, 1));
+        //NAMES
+        $names =  rtrim(ltrim($this->Nombres));
+        $nameArr = explode(" ", $names);
+        if (count($nameArr) > 1) {
+            $codigo = $codigo . strtoupper(substr($nameArr[0], 0, 1));
+            $codigo = $codigo . strtoupper(substr($nameArr[1], 0, 1));
+        } else {
+            $codigo = $codigo . strtoupper(substr($this->Nombres, 0, 1));
+        }
+
+        return $codigo;
+    }
+
     public function getAbreviaturaAttribute()
     {
         $codigo = "";
@@ -77,7 +74,7 @@ class User extends Authenticatable
         $codigo = $codigo . strtoupper(substr($this->ApellidoPaterno, 0, 1));
         $codigo = $codigo . strtoupper(substr($this->ApellidoMaterno, 0, 1));
 
-        return "EDICIÓN: " . $codigo;
+        return $codigo;
     }
 
     public static function Validar($idEmpleado)

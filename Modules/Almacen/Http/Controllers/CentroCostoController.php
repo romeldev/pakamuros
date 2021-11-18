@@ -12,6 +12,18 @@ class CentroCostoController extends Controller
     public function index()
     {
     }
+    public function selectAll()
+    {
+        $centros_costo = CentroCosto::where('estado', true)
+            ->orWhere('id', 1)
+            ->get()->transform(function ($item) {
+                return [
+                    'value' => $item->id,
+                    'text'  => $item->nombre
+                ];
+            });
+        return compact('centros_costo');
+    }
     public function listSelect()
     {
         $data =  CentroCosto::where('estado', '=', true)->orderBy('nombre')

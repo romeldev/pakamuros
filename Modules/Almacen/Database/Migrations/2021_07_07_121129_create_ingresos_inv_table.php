@@ -22,6 +22,11 @@ class CreateIngresosInvTable extends Migration
 
             $table->timestamps();
         });
+
+        DB::connection('sqlsrv')->statement('
+        ALTER TABLE alm_ingresos_inv
+        ADD CONSTRAINT uc_ingresos_inv UNIQUE (ano_eje, pecosa)
+        ');
     }
 
     /**

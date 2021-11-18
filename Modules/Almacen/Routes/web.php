@@ -14,6 +14,17 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('test', 'CatalogoSIGAController@test');
     });
 
+    Route::group(['prefix' => 'responsable','middleware'=>'auth'], function () {
+        Route::post('index', 'ResponsableAlmacenController@index');
+        Route::post('list-select', 'ResponsableAlmacenController@listSelect');
+    });
+
+    Route::group(['prefix' => 'centro-costo','middleware'=>'auth'], function () {
+        Route::post('list-select', 'CentroCostoController@listSelect');
+        Route::post('store', 'CentroCostoController@store');
+        Route::get('select-all', 'CentroCostoController@selectAll');
+    });
+
     Route::group(['prefix' => 'pecosa','middleware'=>'auth'], function () {
         Route::get('search/{ano_eje}/{pecosa}', 'PecosaController@search');
     });
@@ -21,6 +32,8 @@ Route::group(['prefix' => 'almacen'], function () {
     Route::group(['prefix' => 'almacen','middleware'=>'auth'], function () {
         Route::post('records', 'AlmacenController@records');
         Route::post('form-alm', 'AlmacenController@formMeans');
+        Route::post('store', 'AlmacenController@store');
+        Route::post('update', 'AlmacenController@update');
     });
 
     Route::group(['prefix' => 'inventarios','middleware'=>'auth'], function () {
@@ -76,7 +89,7 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('filter', 'SaldoController@filter');
         Route::get('form-bien', 'SaldoController@formBienMeans');
         Route::get('records', 'SaldoController@records');
-        Route::get('by-inventario/records', 'SaldoController@saldoByInventarioRecords');
+        Route::get('search/records', 'SaldoController@saldoSearchRecords');
     });
 });
 
