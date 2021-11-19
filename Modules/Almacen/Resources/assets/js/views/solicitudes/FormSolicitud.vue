@@ -8,29 +8,39 @@
         <div class="row">
           <div class="col-md-6 col-lg-6">
             <div class="row">
-              <div class="col-md-6 col-12">
+              <div class="col-md-4 col-12">
                 <v-select
                   hide-details
                   dense
                   outlined
                   disabled
-                  label="Estado"
+                  label="ESTADO"
                   :items="entriesEstadosSol"
                   v-model="form.estado_solicitud_id"
                 >
                 </v-select>
               </div>
-              <div class="col-md-6 col-12">
+              <div class="col-md-4 col-12">
                 <v-select
                   hide-details
                   dense
                   outlined
                   disabled
-                  label="Tipo"
+                  label="TIPO"
                   :items="entriesTiposSol"
                   v-model="form.tipo_solicitud_id"
                 >
                 </v-select>
+              </div>
+              <div class="col-md-4 col-12">
+                <v-text-field
+                  hide-details
+                  dense
+                  outlined
+                  label="N° REFERENCIA"
+                  v-model="form.nro_referencia"
+                >
+                </v-text-field>
               </div>
               <div class="col-md-6 col-12">
                 <v-select
@@ -84,16 +94,15 @@
                           v-model="form.descripcion_solicitud"
                         ></v-textarea>
                       </div>
-                      <template v-if="actions != 'create'">
-                        <div class="col-12">
-                          <v-textarea
-                            label="DETALLE DE RESPUESTA"
-                            hide-details
-                            outlined
-                            v-model="form.descripcion_respuesta"
-                          ></v-textarea>
-                        </div>
-                      </template>
+                      <div class="col-12">
+                        <v-textarea
+                          label="DETALLE DE RESPUESTA"
+                          hide-details
+                          outlined
+                          disabled
+                          v-model="form.descripcion_respuesta"
+                        ></v-textarea>
+                      </div>
                     </div>
                   </fieldset>
                 </template>
@@ -225,8 +234,8 @@ export default {
   computed: {
     formTitle() {
       return this.actions === "CREATE"
-        ? "FORMULARIO NUEVO SOLICITUD"
-        : "FORMULARIO ACTUALIZAR SOLICITUD";
+        ? "FORMULARIO RESPUESTA SOLICITUD"
+        : "FORMULARIO ACTUALIZAR RESPUESTA SOLICITUD";
     },
     RespHeaders() {
       let is_create = this.actions === "CREATE";

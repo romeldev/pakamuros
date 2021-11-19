@@ -39,7 +39,7 @@
           <tr slot-scope="{ index, row }" :key="index">
             <td>{{ row.nro_solicitud_por_centro_costo }}</td>
             <td>
-              <v-chip small outlined :color="row.estado_solicitud.color">
+              <v-chip small outlined label :color="row.estado_solicitud.color">
                 <v-avatar left>
                   <v-icon>{{row.estado_solicitud.icon}}</v-icon>
                 </v-avatar>
@@ -80,6 +80,17 @@
                     >
                   </v-list-item>
                   <v-list-item
+                    v-if="can(clave, 'Modificar') && row.show_btns.answer"
+                    @click="openAnswerForm('CREATE', row)"
+                  >
+                    <v-list-item-title class="warning--text">
+                      <v-icon color="warning" left dark>
+                        mdi-share-all-outline
+                      </v-icon>
+                      Responder</v-list-item-title
+                    >
+                  </v-list-item>
+                  <v-list-item
                     @click="eliminar(item)"
                     color="red"
                     v-if="can(clave, 'Eliminar')"
@@ -103,12 +114,18 @@
       :actions.sync="actionForm.bien"
       :item="itemSelected"
     ></form-solicitud>
+    <form-answer
+      :dialog.sync="showForm.answer"
+      :actions.sync="actionForm.answer"
+      :item="itemSelected"
+    ></form-answer>
   </div>
 </template>
 
 <script>
 import SimpleDataTable from "../../components/SimpleDataTable.vue";
 import FormSolicitud from "./FormSolicitud.vue";
+import FormAnswer from "./FormAnswer.vue";
 export default {
   props: {
     clave: { type: String, required: false, default: "OXPRESC" },
@@ -116,6 +133,7 @@ export default {
   components: {
     SimpleDataTable,
     FormSolicitud,
+    FormAnswer,
   },
   data: () => ({
     tab: 0,
@@ -127,6 +145,7 @@ export default {
     searchTipesItems: [],
     showForm: {
       bien: false,
+      answer: false,
     },
     search: {
       tipo: "",
@@ -138,6 +157,7 @@ export default {
     },
     actionForm: {
       bien: "CREATE",
+      answer: "CREATE",
     },
     itemSelected: null,
   }),
@@ -162,6 +182,11 @@ export default {
     openSolicitudForm(action, item = null) {
       this.showForm.bien = true;
       this.actionForm.bien = action;
+      this.itemSelected = item;
+    },
+    openAnswerForm(action, item = null) {
+      this.showForm.answer = true;
+      this.actionForm.answer = action;
       this.itemSelected = item;
     },
   },

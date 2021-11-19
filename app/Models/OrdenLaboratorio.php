@@ -168,13 +168,11 @@ class OrdenLaboratorio extends Model
 
         return $cdg;
     }
+    /** * @return User */
     public function getCreationUser(): User
     {
-        $user = User::join(DB::raw('SISJAEN.dbo.Auditorias AS aud'), function (JoinClause $join) {
-            $join->on('aud.IdEmpleado', '=', 'Empleados.IdEmpleado')
-                ->on('aud.Tabla', '=', DB::raw("'OrdenesLaboratorio'"))
-                ->on('aud.Accion', '=', DB::raw("'Registrar'"));
-        })->firstWhere('aud.IdReferencial', $this->IdOrdenLaboratorio);
+        $user = User::WhereInAuditoria('OrdenesLaboratorio', 'Registrar')
+        ->firstWhere('aud.IdReferencial', $this->IdOrdenLaboratorio);
         return $user;
     }
 
@@ -192,13 +190,12 @@ class OrdenLaboratorio extends Model
             ->where([['Auditorias.IdReferencial', '=', $IdOrdenLaboratorio], ['Auditorias.Accion', '=', 'Resultado']])->first();
     }
 
+    /** * @return User|null */
     public function getCompleteUser()
     {
-        return User::select('Empleados.*', 'aud.IdAuditoria')->join(DB::raw('SISJAEN.dbo.Auditorias AS aud'), function (JoinClause $join) {
-            $join->on('aud.IdEmpleado', '=', 'Empleados.IdEmpleado')
-                ->on('aud.Tabla', '=', DB::raw("'OrdenesLaboratorio'"))
-                ->on('aud.Accion', '=', DB::raw("'Resultado'"));
-        })->orderBy('aud.IdAuditoria', 'desc')->firstWhere('aud.IdReferencial', $this->IdOrdenLaboratorio);
+        return User::select('Empleados.*', 'aud.IdAuditoria')->WhereInAuditoria('OrdenesLaboratorio', 'Resultado')
+            ->orderBy('aud.IdAuditoria', 'desc')
+            ->firstWhere('aud.IdReferencial', $this->IdOrdenLaboratorio);
     }
 
     public function recogidoPor()

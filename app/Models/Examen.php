@@ -2,57 +2,24 @@
 
 namespace App\Models;
 
+use App\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class Examen extends Model
 {
-    /**
-     * Indica si el modelo tiene marcas de tiempo.
-     *
-     * @var bool
-     */
-
     public $timestamps = false;
-
-    /**
-     * Tabla asociada con el modelo.
-     *
-     * @var string
-     */
-
     protected $table = 'Examenes';
-
-    /**
-     * PrimaryKey asociada con la tabla.
-     *
-     * @var string
-     */
-
     protected $primaryKey = 'IdExamen';
-
-    /**
-     * Nombre de conexion del modelo.
-     *
-     * @var string
-     */
     protected $connection = 'sqlsrv';
-
-    /**
-     * Atributos que no se ocultaran
-     */
-    protected $hidden = [
-        'pivot',
-    ];
-
-    protected $with = ['subexamenes','empleadoValido','empleadoVerifico','pruebas'];
-    protected $appends      = ['fecha_creacion_text','empleado_abrev'];
-
+    protected $hidden = ['pivot'];
+    protected $with = ['subexamenes', 'empleadoValido', 'empleadoVerifico', 'pruebas'];
+    protected $appends      = ['fecha_creacion_text', 'empleado_abrev'];
     protected $orderBy = 'Prioridad';
     protected $orderDirection = 'DESC';
 
 
-     /**
+    /**
      * Atributos que son asignables en masa.
      *
      * @var array
@@ -95,7 +62,13 @@ class Examen extends Model
 
     public function getEmpleadoAbrevAttribute()
     {
-        return isset($this->empleado->abreviatura) ?  "EDICIÓN: ".$this->empleado->abreviatura: null;
+        $user = $this->empleado;
+        if (isset($user->abreviatura)) {
+            return $user->abreviatura;
+        } else {
+            $user = User::WhereInAuditoria('Examenes', 'Registrar')->firstWhere('IdReferencial', $this->IdExamen);
+            return isset($user->abreviatura) ? $user->abreviatura : null;
+        }
     }
 
     /**
@@ -108,25 +81,26 @@ class Examen extends Model
 
     public function areaLaboratorio()
     {
-        return $this->belongsTo('App\Models\Laboratorio\AreaLaboratorio','IdAreaLaboratorio','IdAreaLaboratorio');
+        return $this->belongsTo('App\Models\Laboratorio\AreaLaboratorio', 'IdAreaLaboratorio', 'IdAreaLaboratorio');
     }
     public function empleadoValido()
     {
-        return $this->belongsTo('App\User','IdEmpleadoValido','IdEmpleado');
+        return $this->belongsTo('App\User', 'IdEmpleadoValido', 'IdEmpleado');
     }
     public function empleadoVerifico()
     {
-        return $this->belongsTo('App\User','IdEmpleadoVerifico','IdEmpleado');
+        return $this->belongsTo('App\User', 'IdEmpleadoVerifico', 'IdEmpleado');
     }
     public function empleado()
     {
-        return $this->belongsTo('App\User','empleado_id','IdEmpleado');
+        return $this->belongsTo('App\User', 'empleado_id', 'IdEmpleado');
     }
     /**
      * Get the subexamenes that owns the examen
      */
-    public function subexamenes(){
-        return $this->hasMany('App\Models\Examen','examen_id','IdExamen')->Orderede();
+    public function subexamenes()
+    {
+        return $this->hasMany('App\Models\Examen', 'examen_id', 'IdExamen')->Orderede();
     }
     public function scopeOrderede($query)
     {
@@ -143,7 +117,7 @@ class Examen extends Model
     }
     public function scopeCustomView($query)
     {
-        return $query->select('Examenes.IdExamen','Examenes.Descripcion','Examenes.custom_view',"Examenes.IdOrdenLaboratorio","Examenes.clave_e")->where("custom_view", "!=",NULL);
+        return $query->select('Examenes.IdExamen', 'Examenes.Descripcion', 'Examenes.custom_view', "Examenes.IdOrdenLaboratorio", "Examenes.clave_e")->where("custom_view", "!=", NULL);
     }
 
     public function scopeGetCustomView($query)

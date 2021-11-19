@@ -45,6 +45,7 @@ class Solicitud extends Model
         'centro_costo_solicita_id'   => 'integer',
         'centro_costo_solicitado_id' => 'integer',
         'estado_solicitud_id'        => 'integer',
+        'tipo_solicitud_id'          => 'integer',
     ];
 
     protected static function booted()
@@ -68,12 +69,13 @@ class Solicitud extends Model
     }
     public function getShowBtnsAttribute()
     {
-        $btns = (object)['edit' => false];
+        $btns = (object)['edit' => false,'answer' => false];
         if (Auth::check()) {
             $almacenes_id = DB::table('alm_almacen_responsable')
                 ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
             $centros_costo_id = DB::table('alm_almacenes')->whereIn('id', $almacenes_id)->pluck('centro_costo_id');
             $btns->edit = in_array($this->centro_costo_solicita_id, $centros_costo_id->toArray());
+            $btns->answer = in_array($this->centro_costo_solicitado_id, $centros_costo_id->toArray());
         }
         return $btns;
     }

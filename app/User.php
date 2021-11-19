@@ -6,6 +6,7 @@ use App\Models\Authorization\Rol;
 use App\Models\Authorization\TipoCargo;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Query\JoinClause;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
@@ -36,7 +37,7 @@ class User extends Authenticatable
 
     public function getFullNameAttribute()
     {
-        return strtoupper($this->ApellidoPaterno. " ".$this->ApellidoMaterno." ".rtrim(ltrim($this->Nombres)));
+        return strtoupper($this->ApellidoPaterno . " " . $this->ApellidoMaterno . " " . rtrim(ltrim($this->Nombres)));
     }
 
     public function getAbreviaturaFormalAttribute()
@@ -175,6 +176,21 @@ class User extends Authenticatable
             ListBarReporte.id_MenuReporte')
             ->orderBy('ListBarReporte.MODULO')
             ->where([['Empleados.IdEmpleado', '=', $this->IdEmpleado], ['RolesReportes.TieneAcceso', '1']]);
+    }
+
+    /** Condicional para buscar usuario registrados en tabla auditoria
+     *
+     * @param string $table
+     * @param string $action
+     *
+     */
+    public function scopeWhereInAuditoria($query, $table, $action)
+    {
+        return $query->join(DB::raw('SISJAEN.dbo.Auditorias AS aud'), function (JoinClause $join) use ($table, $action) {
+            $join->on('aud.IdEmpleado', '=', 'Empleados.IdEmpleado')
+                ->on('aud.Tabla', '=', DB::raw("'" . $table . "'"))
+                ->on('aud.Accion', '=', DB::raw("'" . $action . "'"));
+        });
     }
 }
 
