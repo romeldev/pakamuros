@@ -36,7 +36,7 @@ class User extends Authenticatable
 
     public function getFullNameAttribute()
     {
-        return $this->ApellidoPaterno. " ".$this->ApellidoMaterno." ".rtrim(ltrim($this->Nombres));;
+        return strtoupper($this->ApellidoPaterno. " ".$this->ApellidoMaterno." ".rtrim(ltrim($this->Nombres)));
     }
 
     public function getAbreviaturaFormalAttribute()

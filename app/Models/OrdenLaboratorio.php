@@ -183,16 +183,6 @@ class OrdenLaboratorio extends Model
         return OrdenLaboratorio::select('DescripcionProcedencia')->where('Estado', 'Completado')->groupBy('DescripcionProcedencia')->get();
     }
 
-    /**
-     * Asignamos la edad.
-     *
-     * @param  string  $value
-     * @return void
-     */
-    /* public function setEdadAttribute($value)
-    {
-        $this->attributes['Edad'] = (int) filter_var($value, FILTER_SANITIZE_NUMBER_INT);
-    }*/
     public static function completadoPor($IdOrdenLaboratorio)
     {
         return OrdenLaboratorio::selectRaw('SIGH.dbo.Empleados.ApellidoPaterno,SIGH.dbo.Empleados.ApellidoMaterno,SIGH.dbo.Empleados.Nombres,Auditorias.FechaCreacion,OrdenesLaboratorio.IdOrdenLaboratorio')
@@ -201,6 +191,16 @@ class OrdenLaboratorio extends Model
             ->orderBy('Auditorias.IdAuditoria', 'desc')
             ->where([['Auditorias.IdReferencial', '=', $IdOrdenLaboratorio], ['Auditorias.Accion', '=', 'Resultado']])->first();
     }
+
+    public function getCompleteUser()
+    {
+        return User::select('Empleados.*', 'aud.IdAuditoria')->join(DB::raw('SISJAEN.dbo.Auditorias AS aud'), function (JoinClause $join) {
+            $join->on('aud.IdEmpleado', '=', 'Empleados.IdEmpleado')
+                ->on('aud.Tabla', '=', DB::raw("'OrdenesLaboratorio'"))
+                ->on('aud.Accion', '=', DB::raw("'Resultado'"));
+        })->orderBy('aud.IdAuditoria', 'desc')->firstWhere('aud.IdReferencial', $this->IdOrdenLaboratorio);
+    }
+
     public function recogidoPor()
     {
         return OrdenRecogida::where('id_orden', $this->IdOrdenLaboratorio)
@@ -215,10 +215,6 @@ class OrdenLaboratorio extends Model
     public function tomoMuestra()
     {
         $user = User::find($this->IdTomaMuestra);
-        $name = "";
-        if ($user) {
-            $name = $user->full_name;
-        }
-        return $name;
+        return isset($user->full_name) ? $user->full_name : '';
     }
 }

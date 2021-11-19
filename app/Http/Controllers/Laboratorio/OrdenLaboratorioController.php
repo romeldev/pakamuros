@@ -393,14 +393,12 @@ class OrdenLaboratorioController extends Controller
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }])->get()->groupBy('areaLaboratorio.Nombre');
 
-
-        $user = OrdenLaboratorio::completadoPor($orden->IdOrdenLaboratorio);
+        $user = $orden->getCompleteUser();
         $pdf = new MPDFClass();
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
-        if ($user != null) {
-            $usuarioGenera = "Generado por: " . $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno;
-            $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
-        }
+
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}| COMPLETADO POR: ' . (isset($user->full_name) ? $user->full_name : '' ). '|Página {PAGENO} de {nbpg}');
+
         $cantSinPlantilla = count($items);
         $pageBreaker = true;
         if ($cantSinPlantilla > 0) {
@@ -509,7 +507,7 @@ class OrdenLaboratorioController extends Controller
             ->withCount('customviews')
             ->orderBy('FechaCreacion', 'desc');
         if ($area_id != null) {
-            $ordenes->whereHas('areas', function ($q) use($area_id) {
+            $ordenes->whereHas('areas', function ($q) use ($area_id) {
                 $q->where('Examenes.IdAreaLaboratorio', '=', $area_id);
             });
         }
