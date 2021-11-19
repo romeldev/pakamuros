@@ -2,7 +2,7 @@
   <v-dialog v-model="showModal" persistent max-width="80rem">
     <v-card>
       <v-card-title>
-        <h6>Buscar Item</h6>
+        <h6>BUSCAR STOCK DE ITEM</h6>
       </v-card-title>
       <v-card-text class="pb-0">
         <div class="row">

@@ -12,6 +12,7 @@ use Modules\Almacen\Models\EstadoSolicitud;
 use Modules\Almacen\Models\Saldo;
 use Modules\Almacen\Models\Solicitud;
 use Modules\Almacen\Models\SolicitudDetalleCab;
+use Modules\Almacen\Models\TipoSolicitud;
 
 class SolicitudController extends Controller
 {
@@ -52,8 +53,14 @@ class SolicitudController extends Controller
                 'text'  => $item->nombre
             ];
         });
+        $tipos_sol =  TipoSolicitud::orderBy('nombre')->get()->transform(function ($item) {
+            return [
+                'value' => $item->id,
+                'text'  => $item->nombre
+            ];
+        });
 
-        return compact('centro_costo_sol', 'centro_costo_resp', 'estados_sol');
+        return compact('centro_costo_sol', 'centro_costo_resp', 'estados_sol', 'tipos_sol');
     }
     public function records(Request $request)
     {
@@ -105,9 +112,9 @@ class SolicitudController extends Controller
                 $SolDetailMaxId        =  SolicitudDetalleCab::max('id');
                 $value['id']           = (int) $SolDetailMaxId + 1;
                 $value['solicitud_id'] = $solicitud->id;
-                DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles ON');
+                DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles_cab ON');
                 $detail = SolicitudDetalleCab::create($value);
-                DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles OFF');
+                DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles_cab OFF');
             }
             DB::commit();
             return ['status' => 200, 'message' => "Operación realizada satisfactoriamente"];

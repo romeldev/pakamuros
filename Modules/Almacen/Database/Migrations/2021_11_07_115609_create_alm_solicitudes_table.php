@@ -22,7 +22,8 @@ class CreateAlmSolicitudesTable extends Migration
             $table->unsignedBigInteger('centro_costo_solicita_id');
             $table->unsignedBigInteger('centro_costo_solicitado_id');
             $table->unsignedBigInteger('estado_solicitud_id');
-            $table->string('tipo_solicitud',1)->default('P');
+            $table->unsignedBigInteger('tipo_solicitud_id');
+            $table->string('nro_referencia')->nullable();
             $table->text('descripcion_solicitud')->nullable();
             $table->text('descripcion_respuesta')->nullable();
             $table->dateTime('fecha_respuesta')->nullable();
@@ -31,6 +32,7 @@ class CreateAlmSolicitudesTable extends Migration
             $table->foreign('centro_costo_solicita_id')->references('id')->on('alm_centros_costo');
             $table->foreign('centro_costo_solicitado_id')->references('id')->on('alm_centros_costo');
             $table->foreign('estado_solicitud_id')->references('id')->on('alm_estados_solicitud');
+            $table->foreign('tipo_solicitud_id')->references('id')->on('alm_tipos_solicitud');
         });
     }
 

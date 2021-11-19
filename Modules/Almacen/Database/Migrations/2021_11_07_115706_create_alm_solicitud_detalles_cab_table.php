@@ -38,6 +38,6 @@ class CreateAlmSolicitudDetallesCabTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('alm_solicitud_detalles');
+        Schema::dropIfExists('alm_solicitud_detalles_cab');
     }
 }

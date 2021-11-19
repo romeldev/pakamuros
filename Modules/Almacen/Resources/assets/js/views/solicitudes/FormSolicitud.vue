@@ -8,15 +8,27 @@
         <div class="row">
           <div class="col-md-6 col-lg-6">
             <div class="row">
-              <div class="col-12">
+              <div class="col-md-6 col-12">
                 <v-select
                   hide-details
                   dense
                   outlined
                   disabled
-                  label="Estado Solicitud"
+                  label="Estado"
                   :items="entriesEstadosSol"
                   v-model="form.estado_solicitud_id"
+                >
+                </v-select>
+              </div>
+              <div class="col-md-6 col-12">
+                <v-select
+                  hide-details
+                  dense
+                  outlined
+                  disabled
+                  label="Tipo"
+                  :items="entriesTiposSol"
+                  v-model="form.tipo_solicitud_id"
                 >
                 </v-select>
               </div>
@@ -42,57 +54,15 @@
                 ></v-select>
               </div>
               <div class="col-12">
-                <fieldset>
-                  <legend
-                    style="
-                      display: flex !important;
-                      justify-content: space-around !important;
-                    "
-                  >
-                    BUSQUEDA DE BIEN O PRODUCTO
-                  </legend>
-                  <v-btn-toggle v-model="toggle_exclusive" multiple>
-                    <v-text-field
-                      outlined
-                      dense
-                      hide-details
-                      label="GRUPO"
-                      v-model="itemSearchVal.GRUPO_BIEN"
-                      :disabled="form.centro_costo_solicitado_id == null"
-                    >
-                    </v-text-field>
-                    <v-text-field
-                      outlined
-                      dense
-                      hide-details
-                      label="CLASE"
-                      v-model="itemSearchVal.CLASE_BIEN"
-                      :disabled="form.centro_costo_solicitado_id == null"
-                    >
-                    </v-text-field>
-                    <v-text-field
-                      outlined
-                      dense
-                      hide-details
-                      label="FAMILIA"
-                      v-model="itemSearchVal.FAMILIA_BIEN"
-                      :disabled="form.centro_costo_solicitado_id == null"
-                    >
-                    </v-text-field>
-                    <v-text-field
-                      outlined
-                      dense
-                      hide-details
-                      label="BIEN"
-                      v-model="itemSearchVal.ITEM_BIEN"
-                      :disabled="form.centro_costo_solicitado_id == null"
-                      v-on:keyup.enter="buscarItem()"
-                      append-outer-icon="mdi-magnify"
-                      @click:append-outer="openItemSearch()"
-                    >
-                    </v-text-field>
-                  </v-btn-toggle>
-                </fieldset>
+                <v-btn
+                  @click="openItemSearch()"
+                  block
+                  color="primary"
+                  :disabled="form.centro_costo_solicitado_id == null"
+                >
+                  <v-icon left> mdi-magnify </v-icon>
+                  BUSCAR STOCK DISPONIBLE
+                </v-btn>
               </div>
               <div class="col-12">
                 <template>
@@ -114,14 +84,16 @@
                           v-model="form.descripcion_solicitud"
                         ></v-textarea>
                       </div>
-                      <div class="col-12">
-                        <v-textarea
-                          label="DETALLE DE RESPUESTA"
-                          hide-details
-                          outlined
-                          v-model="form.descripcion_respuesta"
-                        ></v-textarea>
-                      </div>
+                      <template v-if="actions != 'create'">
+                        <div class="col-12">
+                          <v-textarea
+                            label="DETALLE DE RESPUESTA"
+                            hide-details
+                            outlined
+                            v-model="form.descripcion_respuesta"
+                          ></v-textarea>
+                        </div>
+                      </template>
                     </div>
                   </fieldset>
                 </template>
@@ -142,13 +114,6 @@
                   }"
                   :items-per-page="5"
                 >
-                  <template v-slot:item.ITEM_BIEN="{ item }">
-                    <div>
-                      {{
-                        `${item.GRUPO_BIEN}.${item.CLASE_BIEN}.${item.FAMILIA_BIEN}.${item.ITEM_BIEN}`
-                      }}
-                    </div>
-                  </template>
                   <template v-slot:item.cantidad_solicitada="{ item }">
                     <v-text-field
                       dense
@@ -212,6 +177,7 @@ export default {
     entriesCentroCostoSol: new Array(),
     entriesCentroCostoResp: new Array(),
     entriesEstadosSol: new Array(),
+    entriesTiposSol: new Array(),
     form: new Form({
       id: null,
       centro_costo_solicita_id: null,
@@ -219,7 +185,8 @@ export default {
       empleado_solicita_id: null,
       empleado_responde_id: null,
       estado_solicitud_id: 1,
-      tipo_solicitud: null,
+      tipo_solicitud_id: 1,
+      nro_referencia: null,
       descripcion_solicitud: null,
       descripcion_respuesta: null,
       fecha_respuesta: null,
@@ -231,14 +198,6 @@ export default {
     },
     action: {},
     selectedResp: null,
-    itemSearchVal: new Form({
-      TIPO_BIEN: "B",
-      GRUPO_BIEN: null,
-      CLASE_BIEN: null,
-      FAMILIA_BIEN: null,
-      ITEM_BIEN: null,
-      NOMBRE_ITEM: "",
-    }),
     itemSelected: new Form({
       TIPO_BIEN: "B",
       GRUPO_BIEN: null,
@@ -248,6 +207,7 @@ export default {
       NOMBRE_ITEM: "",
       cantidad_solicitada: 0,
       cantidad_entregada: 0,
+      max_saldo: 0,
       precio: 0,
       id: null,
       show_btns: {
@@ -271,8 +231,8 @@ export default {
     RespHeaders() {
       let is_create = this.actions === "CREATE";
       let header = [
-        { text: `Cod. Bien.`, value: "ITEM_BIEN", sortable: false },
         { text: `Bien`, value: "NOMBRE_ITEM", sortable: false },
+        { text: `Stock`, value: "max_saldo", sortable: false },
         {
           text: `${is_create ? "Solicito" : "Solicitado"}`,
           value: "cantidad_solicitada",
@@ -344,16 +304,8 @@ export default {
         this.entriesCentroCostoSol = data.centro_costo_sol;
         this.entriesCentroCostoResp = data.centro_costo_resp;
         this.entriesEstadosSol = data.estados_sol;
+        this.entriesTiposSol = data.tipos_sol;
       });
-    },
-    async buscarItem() {
-      await axios
-        .get(
-          `/almacen/siga/item/buscar/${this.itemSearchVal.GRUPO_BIEN}/${this.itemSearchVal.CLASE_BIEN}/${this.itemSearchVal.FAMILIA_BIEN}/${this.itemSearchVal.ITEM_BIEN}`
-        )
-        .then(({ data }) => {
-          this.itemSelected.innerAssignForm(data.item);
-        });
     },
     async loadDetails() {
       this.loading = true;
@@ -411,7 +363,6 @@ export default {
         if (foundIndex === -1) {
           this.form.detalles.push(temp_item);
           this.itemSelected.reset();
-          this.itemSearchVal.reset();
         } else {
           window.alert("Bien ya registrado");
         }

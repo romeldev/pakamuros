@@ -33,7 +33,8 @@ class Solicitud extends Model
         'centro_costo_solicita_id',
         'centro_costo_solicitado_id',
         'estado_solicitud_id',
-        'tipo_solicitud',
+        'tipo_solicitud_id',
+        'nro_referencia',
         'descripcion_solicitud',
         'descripcion_respuesta',
         'fecha_respuesta',
@@ -63,7 +64,7 @@ class Solicitud extends Model
     }
     public function getTipoSolicitudTextAttribute()
     {
-        return $this->tipo_solicitud === 'P' ? 'PETICION' : 'DEVOLUCION';
+        return $this->tipo_solicitud->nombre;
     }
     public function getShowBtnsAttribute()
     {
@@ -91,10 +92,17 @@ class Solicitud extends Model
     {
         return $this->belongsTo(CentroCosto::class, 'centro_costo_solicitado_id');
     }
+
+    public function tipo_solicitud()
+    {
+        return $this->belongsTo(TipoSolicitud::class, 'tipo_solicitud_id');
+    }
+
     public function estado_solicitud()
     {
         return $this->belongsTo(EstadoSolicitud::class, 'estado_solicitud_id');
     }
+
     public function detalles()
     {
         return $this->hasMany(SolicitudDetalleCab::class);

@@ -21,12 +21,12 @@ class CreateAlmEstadosSolicitudTable extends Migration
         });
         DB::table('alm_estados_solicitud')->insert(
             [
-                ['nombre' => 'PENDIENTE', 'color'  => 'primary', 'icon' => 'mdi-pencil-circle-outline'],
-                ['nombre' => 'APROBADA', 'color'  => 'warning', 'icon' => 'mdi-forklift'],
-                ['nombre' => 'ENTREGADA', 'color'  => 'warning', 'icon' => 'mdi-forklift'],
-                ['nombre' => 'COMPLETADA', 'color'  => 'success', 'icon' => 'mdi-check-circle-outline'],
-                ['nombre' => 'RECHAZADA', 'color'  => 'error', 'icon' => 'mdi-alert-decagram-outline'],
-                ['nombre' => 'CANCELADA', 'color'  => '', 'icon' => 'mdi-close-circle-outline'],
+                ['nombre' => 'PENDIENTE', 'color'  => 'primary', 'icon' => 'mdi-clipboard-edit-outline'],
+                ['nombre' => 'APROBADA', 'color'  => 'warning', 'icon' => 'mdi-clipboard-check-outline'],
+                ['nombre' => 'COMPLETADA', 'color'  => 'success', 'icon' => 'mdi-clipboard-check-multiple-outline'],
+                ['nombre' => 'RECHAZADA', 'color'  => 'error', 'icon' => 'mdi-clipboard-alert-outline'],
+                ['nombre' => 'DEFINITIVA', 'color'  => 'warning', 'icon' => 'mdi-clipboard-check-multiple'],
+                ['nombre' => 'CANCELADA', 'color'  => '', 'icon' => 'mdi-clipboard-outline'],
             ]
         );
     }

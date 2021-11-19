@@ -49,9 +49,9 @@ class OrdenLaboratorioController extends Controller
      */
     public function incompleteList()
     {
-        $ordenes = OrdenLaboratorio::without('areas', 'tipoServicio')->select(DB::raw("COUNT(OrdenesLaboratorio.IdOrdenLaboratorio) AS CANT"))
+        $ordenes = OrdenLaboratorio::without('areas', 'tipoServicio')->select('IdOrdenLaboratorio')
             ->whereRaw("OrdenesLaboratorio.FechaCreacion >= DATEADD(WEEK, -1, GETDATE()) AND OrdenesLaboratorio.Estado != 'Completado'")
-            ->first();
+            ->count();
         return ['status' => 200, 'message' => 'OK', 'ordenes' => $ordenes ?? ['CANT' => "0"]];
     }
     /**

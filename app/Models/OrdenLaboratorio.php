@@ -6,6 +6,7 @@ use App\Models\Laboratorio\OrdenRecogida;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
 
@@ -76,7 +77,7 @@ class OrdenLaboratorio extends Model
 
     public function getEmpleadoAbrevAttribute()
     {
-        return isset($this->empleado->abreviatura) ?  $this->empleado->abreviatura: null;
+        return isset($this->empleado->abreviatura) ?  $this->empleado->abreviatura : ($this->getCreationUser())->abreviatura;
     }
 
     /**
@@ -149,8 +150,8 @@ class OrdenLaboratorio extends Model
         Cache::forget("OL.Prod.Mensual.Area.$id_area.$year.$month");
     }
     /**
-     * Remueve un item de producción mensual almacenado en cache
-     * en base al id_area, año y mes de este
+     * Genera el codigo de edicion a mostrar en las ordenes impresas
+     * en base al usuario que registro la orden
      * @param OrdenLaboratorio
      * @return String $codigoEdicion
      */
@@ -162,10 +163,19 @@ class OrdenLaboratorio extends Model
         $key = "OL.codigo.edicion.$id_empl";
         $cdg =   Cache::rememberForever($key, function () use ($id_empl) {
             $emp = User::find($id_empl);
-            return $emp->abreviatura_formal."-".$emp->IdEmpleado;
+            return $emp->abreviatura_formal . "-" . $emp->IdEmpleado;
         });
 
         return $cdg;
+    }
+    public function getCreationUser(): User
+    {
+        $user = User::join(DB::raw('SISJAEN.dbo.Auditorias AS aud'), function (JoinClause $join) {
+            $join->on('aud.IdEmpleado', '=', 'Empleados.IdEmpleado')
+                ->on('aud.Tabla', '=', DB::raw("'OrdenesLaboratorio'"))
+                ->on('aud.Accion', '=', DB::raw("'Registrar'"));
+        })->firstWhere('aud.IdReferencial', $this->IdOrdenLaboratorio);
+        return $user;
     }
 
     public static function procedencias()
@@ -199,7 +209,7 @@ class OrdenLaboratorio extends Model
 
     public function empleado()
     {
-        return $this->belongsTo('App\User','empleado_id','IdEmpleado');
+        return $this->belongsTo('App\User', 'empleado_id', 'IdEmpleado');
     }
 
     public function tomoMuestra()
