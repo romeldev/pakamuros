@@ -1,4 +1,16 @@
 /**
+ * Define the sum method in the prototype of an array
+ * that returns a sum value by parameter from all items.
+ *
+ * @param paramName {String} parameter by which I want to sum
+ */
+Object.defineProperty(Array.prototype, 'sum', {
+    value: function (paramName) {
+        var that = this;
+        return that.reduce((a, b) => a + parseFloat(b[paramName]), 0);
+    }
+});
+/**
  * Define the chunk method in the prototype of an array
  * that returns an array with arrays of the given size.
  *

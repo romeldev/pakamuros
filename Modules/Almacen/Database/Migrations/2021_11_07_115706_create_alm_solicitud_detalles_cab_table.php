@@ -22,7 +22,7 @@ class CreateAlmSolicitudDetallesCabTable extends Migration
             $table->string('FAMILIA_BIEN');
             $table->string('ITEM_BIEN');
             $table->float('cantidad_solicitada');
-            $table->float('cantidad_entregada');
+            $table->float('cantidad_atendida');
             $table->float('cantidad_faltante')->default(0);
             $table->float('cantidad_sobrante')->default(0);
             $table->float('precio');

@@ -88,7 +88,20 @@ class SolicitudController extends Controller
     public function detalle(Request $request)
     {
         $id = $request->id;
-        $detalles = SolicitudDetalleCab::where('solicitud_id', $id)->get();
+        $detalles = SolicitudDetalleCab::where('solicitud_id', $id)->get()->transform(function ($item) use ($request) {
+            $tempDet = $item->toArray();
+            if (isset($request->inventario_id)) {
+                $tempDet['max_saldo'] = Saldo::where([
+                    ['TIPO_BIEN', $item->TIPO_BIEN],
+                    ['GRUPO_BIEN', $item->GRUPO_BIEN],
+                    ['CLASE_BIEN', $item->CLASE_BIEN],
+                    ['FAMILIA_BIEN', $item->FAMILIA_BIEN],
+                    ['ITEM_BIEN', $item->ITEM_BIEN],
+                    ['inventario_id', $request->inventario_id]
+                ])->sum('cantidad');
+            }
+            return $tempDet;
+        });
         return compact('detalles');
     }
     public function store(Request $request)

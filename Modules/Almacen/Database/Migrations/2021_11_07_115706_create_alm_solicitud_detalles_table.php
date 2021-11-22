@@ -16,8 +16,7 @@ class CreateAlmSolicitudDetallesTable extends Migration
         Schema::create('alm_solicitud_detalles', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('solicitud_detalle_id');
-            $table->float('cantidad');
-            $table->float('cantidad_entregada');
+            $table->float('cantidad_atendida');
             $table->float('precio');
             $table->timestamps();
 

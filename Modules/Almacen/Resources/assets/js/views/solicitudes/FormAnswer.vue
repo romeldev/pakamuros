@@ -119,10 +119,25 @@
                   <template v-slot:item.actions="{ item }">
                     <v-btn
                       icon
+                      @click="checkAtion(item)"
+                      :disabled="!item.show_btns.delete"
+                    >
+                      <v-icon color="success">
+                        {{
+                          `${
+                            item.cantidad_solicitada == item.cantidad_atendida
+                              ? "mdi-checkbox-marked-outline"
+                              : "mdi-checkbox-blank-outline"
+                          }`
+                        }}
+                      </v-icon>
+                    </v-btn>
+                    <v-btn
+                      icon
                       @click="openAnswerForm(item)"
                       :disabled="!item.show_btns.delete"
                     >
-                      <v-icon color="primary"> mdi-plus-circle-outline </v-icon>
+                      <v-icon color="primary"> mdi-clipboard-list-outline </v-icon>
                     </v-btn>
                   </template>
                 </v-data-table>
@@ -138,7 +153,7 @@
     </v-card>
     <form-cant-atendida
       :showModal.sync="showForm.answer"
-      :return="itemSelected"
+      :valueReturn.sync="itemSelected"
     ></form-cant-atendida>
   </v-dialog>
 </template>
@@ -189,7 +204,9 @@ export default {
       ITEM_BIEN: null,
       NOMBRE_ITEM: "",
       cantidad_solicitada: 0,
-      cantidad_entregada: 0,
+      cantidad_atendida: 0,
+      cantidad_sobrante: 0,
+      cantidad_faltante: 0,
       max_saldo: 0,
       precio: 0,
       id: null,
@@ -217,15 +234,15 @@ export default {
         { text: `Bien`, value: "NOMBRE_ITEM", sortable: false },
         { text: `Stock`, value: "max_saldo", sortable: false },
         {
-          text: 'Solicitado',
+          text: "Solicitado",
           value: "cantidad_solicitada",
           sortable: false,
         },
-        { text: "", value: "actions", sortable: false, width: "15px" },
+        { text: "", value: "actions", sortable: false, width: "7rem" },
       ];
       header.splice(3, 0, {
         text: `Atendido`,
-        value: "cantidad_entregada",
+        value: "cantidad_atendida",
         sortable: false,
       });
       header.splice(4, 0, {
@@ -264,6 +281,16 @@ export default {
         }
       },
     },
+    "itemSelected.cantidad_atendida": {
+      handler: function (val, oldVal) {
+        if (this.itemSelected.id != null) {
+          let item = this.form.detalles.find(
+            (element) => element.id == this.itemSelected.id
+          );
+          item.cantidad_atendida = this.itemSelected.cantidad_atendida;
+        }
+      },
+    },
   },
   mounted() {
     this.getResources();
@@ -271,7 +298,14 @@ export default {
   methods: {
     openAnswerForm(item) {
       this.showForm.answer = true;
-      this.itemSelected.innerAssignForm(new Form(item));
+      this.itemSelected.innerAssignForm(item);
+    },
+    checkAtion(item) {
+      if (item.cantidad_atendida != item.cantidad_solicitada) {
+        item.cantidad_atendida = item.cantidad_solicitada;
+      } else {
+          item.cantidad_atendida = item.detalles.sum("cantidad_atendida");
+      }
     },
     async getResources() {
       await axios.get(`/${this.url_root}/form-sol`).then(({ data }) => {
@@ -353,7 +387,6 @@ export default {
           x.FAMILIA_BIEN === item.FAMILIA_BIEN &&
           x.ITEM_BIEN === item.ITEM_BIEN
       );
-      console.log(foundIndex, item);
       if (foundIndex != -1) {
         this.form.detalles.splice(foundIndex, 1);
       }

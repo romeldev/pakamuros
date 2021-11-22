@@ -168,6 +168,7 @@ class OrdenLaboratorio extends Model
 
         return $cdg;
     }
+
     /** * @return User */
     public function getCreationUser(): User
     {

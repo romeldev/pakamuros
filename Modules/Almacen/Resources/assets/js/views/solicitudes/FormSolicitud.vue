@@ -215,7 +215,7 @@ export default {
       ITEM_BIEN: null,
       NOMBRE_ITEM: "",
       cantidad_solicitada: 0,
-      cantidad_entregada: 0,
+      cantidad_atendida: 0,
       max_saldo: 0,
       precio: 0,
       id: null,
@@ -251,7 +251,7 @@ export default {
       ];
       header.splice(3, 0, {
         text: `Entregado`,
-        value: "cantidad_entregada",
+        value: "cantidad_atendida",
         sortable: false,
       });
       header.splice(4, 0, {

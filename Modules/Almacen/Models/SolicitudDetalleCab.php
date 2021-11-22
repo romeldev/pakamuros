@@ -14,7 +14,8 @@ class SolicitudDetalleCab extends Model
     protected $dateFormat   = 'd-m-Y H:i:s';
     public $timestamps      = false;
     protected $table        = 'alm_solicitud_detalles_cab';
-    protected $appends      = ['show_btns','NOMBRE_ITEM'];
+    protected $appends      = ['show_btns', 'NOMBRE_ITEM', 'max_saldo'];
+    protected $with         = ['detalles'];
 
     /**
      * Atributos que son asignables en masa.
@@ -30,25 +31,49 @@ class SolicitudDetalleCab extends Model
         'FAMILIA_BIEN',
         'ITEM_BIEN',
         'cantidad_solicitada',
-        'cantidad_entregada',
+        'cantidad_atendida',
+        'cantidad_faltante',
+        'cantidad_sobrante',
         'precio',
     ];
 
     protected $casts = [
-        'fecha_respuesta' => 'datetime:d-m-Y H:i:s',
-        'precio'          => 'float'
+        'fecha_respuesta'      => 'datetime:d-m-Y H:i:s',
+        'precio'               => 'float',
+        'cantidad_solicitada'  => 'float',
+        'cantidad_atendida'    => 'float',
+        'cantidad_faltante'    => 'float',
+        'cantidad_sobrante'    => 'float',
+        'precio'               => 'float'
     ];
 
     public function getNOMBREITEMAttribute()
     {
         return $this->bien->NOMBRE_ITEM;
     }
+
+    public function getMaxSaldoAttribute()
+    {
+        $saldo = Saldo::where([
+            ['TIPO_BIEN', $this->TIPO_BIEN],
+            ['GRUPO_BIEN', $this->GRUPO_BIEN],
+            ['CLASE_BIEN', $this->CLASE_BIEN],
+            ['FAMILIA_BIEN', $this->FAMILIA_BIEN],
+            ['ITEM_BIEN', $this->ITEM_BIEN]
+        ]);
+
+        $cc_id = $this->solicitud->centro_costo_solicitado->id;
+        $inv_id = Inventario::WhereCentroCosto($cc_id)->pluck('id');
+        $saldo->whereIn('inventario_id', $inv_id);
+        return floatval($saldo->sum('cantidad'));
+    }
+
     public function getShowBtnsAttribute()
     {
-        $btns = (object)['edit' => false,'delete' => false];
+        $btns = (object)['edit' => false, 'delete' => false];
         if (Auth::check()) {
-            $btns->delete =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id)&&($this->solicitud->estado_solicitud_id == 1);
-            $btns->edit =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id)&&($this->solicitud->estado_solicitud_id == 1);
+            $btns->delete =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
+            $btns->edit =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
         }
         return $btns;
     }
@@ -68,5 +93,10 @@ class SolicitudDetalleCab extends Model
             ['TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
             ['TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
         );
+    }
+
+    public function detalles()
+    {
+        return $this->hasMany(SolicitudDetalle::class, 'solicitud_detalle_id');
     }
 }

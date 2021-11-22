@@ -40,4 +40,9 @@ class CentroCosto extends Model
         $centros_costo_id = DB::table('alm_almacenes')->whereIn('id',$almacenes_id)->pluck('centro_costo_id');
         $builder->whereNotIn('id',$centros_costo_id);
     }
+
+    public function almacenes()
+    {
+        return $this->hasMany(CentroCosto::class,'centro_costo_id');
+    }
 }
