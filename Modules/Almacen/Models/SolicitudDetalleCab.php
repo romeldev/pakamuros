@@ -70,10 +70,12 @@ class SolicitudDetalleCab extends Model
 
     public function getShowBtnsAttribute()
     {
-        $btns = (object)['edit' => false, 'delete' => false];
+        $btns = (object)['edit' => false, 'answer' => true, 'delete' => false];
+        $is_resp_inv_req = is_null($this->solicitud->inventario_requerido) ? true : $this->solicitud->inventario_requerido->responsables_id->contains(Auth()->user()->IdEmpleado);
         if (Auth::check()) {
-            $btns->delete =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
-            $btns->edit =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
+            $btns->delete =  $this->solicitud->inventario_requiere->responsables_id->contains(Auth()->user()->IdEmpleado) && ($this->solicitud->estado_solicitud_id == 1);
+            $btns->edit   =  $this->solicitud->inventario_requiere->responsables_id->contains(Auth()->user()->IdEmpleado) && ($this->solicitud->estado_solicitud_id == 1);
+            $btns->answer =  $is_resp_inv_req  && ($this->cantidad_solicitada > $this->cantidad_atendida);
         }
         return $btns;
     }

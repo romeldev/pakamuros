@@ -24,6 +24,7 @@ class ExamenController extends Controller
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }])->withCount('pruebas')
             ->orderBy('prioridad','DESC')
+            ->orderBy('IdExamen','ASC')
             ->get()->groupBy('areaLaboratorio.Nombre');
             return $agrupados;
         });

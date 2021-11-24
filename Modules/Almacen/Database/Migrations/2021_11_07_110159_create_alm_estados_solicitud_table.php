@@ -18,15 +18,16 @@ class CreateAlmEstadosSolicitudTable extends Migration
             $table->string('nombre');
             $table->string('color');
             $table->string('icon');
+            $table->boolean('is_option')->default(false);
         });
         DB::table('alm_estados_solicitud')->insert(
             [
-                ['nombre' => 'PENDIENTE', 'color'  => 'primary', 'icon' => 'mdi-clipboard-edit-outline'],
-                ['nombre' => 'APROBADA', 'color'  => 'warning', 'icon' => 'mdi-clipboard-check-outline'],
-                ['nombre' => 'COMPLETADA', 'color'  => 'success', 'icon' => 'mdi-clipboard-check-multiple-outline'],
-                ['nombre' => 'RECHAZADA', 'color'  => 'error', 'icon' => 'mdi-clipboard-alert-outline'],
-                ['nombre' => 'DEFINITIVA', 'color'  => 'warning', 'icon' => 'mdi-clipboard-check-multiple'],
-                ['nombre' => 'CANCELADA', 'color'  => '', 'icon' => 'mdi-clipboard-outline'],
+                ['nombre' => 'PENDIENTE', 'color'  => 'primary', 'icon' => 'mdi-clipboard-edit-outline','is_option'=> false],
+                ['nombre' => 'APROBADA', 'color'  => 'warning', 'icon' => 'mdi-clipboard-check-outline','is_option'=> false],
+                ['nombre' => 'COMPLETADA', 'color'  => 'success', 'icon' => 'mdi-clipboard-check-multiple-outline','is_option'=> false],
+                ['nombre' => 'RECHAZADA', 'color'  => 'error', 'icon' => 'mdi-clipboard-alert-outline','is_option'=> true],
+                ['nombre' => 'DEFINITIVA', 'color'  => 'warning', 'icon' => 'mdi-clipboard-check-multiple','is_option'=> true],
+                ['nombre' => 'CANCELADA', 'color'  => '', 'icon' => 'mdi-clipboard-outline','is_option'=> false],
             ]
         );
     }

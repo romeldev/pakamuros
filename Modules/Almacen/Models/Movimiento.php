@@ -15,8 +15,8 @@ class Movimiento extends Model
     protected $dateFormat   = 'd-m-Y H:i:s';
     public $timestamps      = true;
     protected $table        = 'alm_movimientos';
-    protected $with         = ['estado','tipo_concepto','tipo_documento','solicitud'];
-    protected $appends      = ['show_btns', 'fecha_creacion_text','origen_text','destino_text','tipo_movimiento_text'];
+    protected $with         = ['estado', 'tipo_concepto', 'tipo_documento', 'solicitud'];
+    protected $appends      = ['show_btns', 'fecha_creacion_text', 'origen_text', 'destino_text', 'tipo_movimiento_text'];
 
     /**
      * Atributos que son asignables en masa.
@@ -62,13 +62,13 @@ class Movimiento extends Model
     }
     public function getTipoMovimientoTextAttribute()
     {
-        return $this->tipo_movimiento === 'S' ? 'SALIDA':'ENTRADA';
+        return $this->tipo_movimiento === 'S' ? 'SALIDA' : 'ENTRADA';
     }
     public function getOrigenTextAttribute()
     {
         if ($this->inventario_origen_id === 1) {
             return 'SIN INVENTARIO';
-        }else{
+        } else {
             $inv = $this->inventario_origen;
             $alm = $inv->almacen;
             $centro_costo = $alm->centro_costo;
@@ -79,7 +79,7 @@ class Movimiento extends Model
     {
         if ($this->inventario_destino_id === 1) {
             return 'SIN INVENTARIO';
-        }else{
+        } else {
             $inv = $this->inventario_destino;
             $alm = $inv->almacen;
             $centro_costo = $alm->centro_costo;
@@ -119,7 +119,7 @@ class Movimiento extends Model
 
     public function estado()
     {
-        return $this->belongsTo(EstadoMovimiento::class,'estado_movimiento_id');
+        return $this->belongsTo(EstadoMovimiento::class, 'estado_movimiento_id');
     }
 
     public function solicitud()
@@ -137,6 +137,23 @@ class Movimiento extends Model
     }
 
     /**
+     * ADD NEW MOVIMIENTO WITH DETAILS
+     *
+     * @param  array $data
+     * @return Movimiento
+     */
+    public static function AddNewMovimiento(array $data)
+    {
+        DB::unprepared('SET IDENTITY_INSERT alm_movimientos ON');
+        $movimiento = Movimiento::create($data);
+        DB::unprepared('SET IDENTITY_INSERT alm_movimientos OFF');
+        foreach ($data['detalles'] as $key => $detalle) {
+            $detalle['movimiento_id'] = $movimiento->id;
+            MovimientoDetalle::AddNewDetail($detalle, $movimiento);
+        }
+        return $movimiento;
+    }
+    /**
      * UPDATE MOVIMIENTO WITH NEW DETAIL
      *
      * @param MovimientoDetalle $movDetalle
@@ -153,7 +170,7 @@ class Movimiento extends Model
             ['ITEM_BIEN', '=', $movDetalle->ITEM_BIEN]
         ]);
         $mov = null;
-        if (! $movQuery->first()) {
+        if (!$movQuery->first()) {
             $mov = new InventarioCabecera;
             $mov->inventario_id      = $movDetalle->inventario_id;
             $mov->TIPO_BIEN          = $movDetalle->TIPO_BIEN;

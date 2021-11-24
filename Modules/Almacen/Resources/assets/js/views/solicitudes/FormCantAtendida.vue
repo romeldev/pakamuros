@@ -99,10 +99,11 @@
                   <template v-slot:item.precio="{ item }">
                     S/.{{ item.precio }}
                   </template>
-                  <template v-slot:item.actions="{ index }">
+                  <template v-slot:item.actions="{ item, index }">
                     <v-btn
                       color="error"
                       fab
+                      v-if="isNull(item.id)"
                       x-small
                       dark
                       @click="removeItem(index)"
@@ -183,11 +184,6 @@ export default {
     },
     dialogState: {
       get() {
-        if (this.showModal) {
-          this.form.innerAssignForm(this.valueReturn);
-          this.detalle.solicitud_detalle_id = this.form.id;
-          this.detalle.precio = this.form.precio;
-        }
         return this.showModal;
       },
       set(val) {
@@ -199,10 +195,15 @@ export default {
     },
   },
   watch: {
+    showModal(val) {
+      if (val) {
+        this.form.innerAssignForm(this.valueReturn);
+        this.detalle.solicitud_detalle_id = this.form.id;
+        this.detalle.precio = this.form.precio;
+      }
+    },
     "form.cantidad_atendida": {
-      handler(val, oldVal) {
-        console.log(val);
-      },
+      handler(val, oldVal) {},
     },
   },
   mounted() {
@@ -268,6 +269,8 @@ export default {
     removeItem(index) {
       if (index != -1) {
         this.form.detalles.splice(index, 1);
+        this.form.cantidad_atendida = this.totalAtendido;
+        this.$emit("update:valueReturn", this.form);
       }
     },
     close() {

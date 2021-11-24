@@ -104,18 +104,4 @@ class MovimientoDetalle extends Model
             Saldo::IncomeItem($movimiento->inventario_origen_id, $bienSiga, $detalleData['cantidad'], $detalleData['precio']);
         }
     }
-    public static function NullifyDetail(array $data)
-    {
-        $InvDetalle = MovimientoDetalle()::find($data['id']);
-        /**DECREMENT */
-        InventarioCabecera::InventarioDetailNullify($InvDetalle);
-        $bienSiga = collect([
-            'TIPO_BIEN'    => $InvDetalle->TIPO_BIEN,
-            'GRUPO_BIEN'   => $InvDetalle->GRUPO_BIEN,
-            'CLASE_BIEN'   => $InvDetalle->CLASE_BIEN,
-            'FAMILIA_BIEN' => $InvDetalle->FAMILIA_BIEN,
-            'ITEM_BIEN'    => $InvDetalle->ITEM_BIEN
-        ]);
-        Saldo::OutcomeItem($InvDetalle->inventario_id, $bienSiga, $data['cantidad'], $data['precio']);
-    }
 }

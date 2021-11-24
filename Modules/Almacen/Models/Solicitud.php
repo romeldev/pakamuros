@@ -30,8 +30,10 @@ class Solicitud extends Model
         'nro_solicitud_por_centro_costo',
         'empleado_solicita_id',
         'empleado_responde_id',
-        'centro_costo_solicita_id',
-        'centro_costo_solicitado_id',
+        'centro_costo_requiere_id',
+        'centro_costo_requerido_id',
+        'inventario_requiere_id',
+        'inventario_requerido_id',
         'estado_solicitud_id',
         'tipo_solicitud_id',
         'nro_referencia',
@@ -41,9 +43,11 @@ class Solicitud extends Model
     ];
 
     protected $casts = [
-        'fecha_respuesta'            => 'datetime:d-m-Y H:i:s',
-        'centro_costo_solicita_id'   => 'integer',
-        'centro_costo_solicitado_id' => 'integer',
+        'empleado_responde_id'       => 'integer',
+        'centro_costo_requiere_id'   => 'integer',
+        'centro_costo_requerido_id'  => 'integer',
+        'inventario_requiere_id'     => 'integer',
+        'inventario_requerido_id'    => 'integer',
         'estado_solicitud_id'        => 'integer',
         'tipo_solicitud_id'          => 'integer',
     ];
@@ -51,7 +55,7 @@ class Solicitud extends Model
     protected static function booted()
     {
         static::addGlobalScope('isbien', function (Builder $builder) {
-            $builder->orderBy('id','desc');
+            $builder->orderBy('id', 'desc');
         });
     }
 
@@ -69,13 +73,16 @@ class Solicitud extends Model
     }
     public function getShowBtnsAttribute()
     {
-        $btns = (object)['edit' => false,'answer' => false];
+        $btns = (object)['edit' => false, 'answer' => false, 'editAnswer' => false, 'delete' => false];
         if (Auth::check()) {
             $almacenes_id = DB::table('alm_almacen_responsable')
                 ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
+            $is_empleado_resp = is_null($this->empleado_responde_id) ? true : ($this->empleado_responde_id == Auth::user()->IdEmpleado);
             $centros_costo_id = DB::table('alm_almacenes')->whereIn('id', $almacenes_id)->pluck('centro_costo_id');
-            $btns->edit = in_array($this->centro_costo_solicita_id, $centros_costo_id->toArray());
-            $btns->answer = in_array($this->centro_costo_solicitado_id, $centros_costo_id->toArray());
+            $btns->edit       = in_array($this->centro_costo_requiere_id, $centros_costo_id->toArray()) && $this->estado_solicitud_id == 1;
+            $btns->delete     = in_array($this->centro_costo_requiere_id, $centros_costo_id->toArray()) && $this->estado_solicitud_id == 1;
+            $btns->answer     = in_array($this->centro_costo_requerido_id, $centros_costo_id->toArray());
+            $btns->editAnswer = in_array($this->centro_costo_requerido_id, $centros_costo_id->toArray()) && $is_empleado_resp;
         }
         return $btns;
     }
@@ -85,14 +92,24 @@ class Solicitud extends Model
      */
     public function centro_costo_solicita()
     {
-        return $this->belongsTo(CentroCosto::class, 'centro_costo_solicita_id');
+        return $this->belongsTo(CentroCosto::class, 'centro_costo_requiere_id');
     }
     /**
      * The centro de costo that belong to the almacen.
      */
     public function centro_costo_solicitado()
     {
-        return $this->belongsTo(CentroCosto::class, 'centro_costo_solicitado_id');
+        return $this->belongsTo(CentroCosto::class, 'centro_costo_requerido_id');
+    }
+
+    public function inventario_requiere()
+    {
+        return $this->belongsTo(Inventario::class, 'inventario_requiere_id');
+    }
+
+    public function inventario_requerido()
+    {
+        return $this->belongsTo(Inventario::class, 'inventario_requerido_id');
     }
 
     public function tipo_solicitud()
@@ -108,5 +125,42 @@ class Solicitud extends Model
     public function detalles()
     {
         return $this->hasMany(SolicitudDetalleCab::class);
+    }
+
+    /**
+     * ADD RESPUESTA TO SOLICITUD
+     *
+     * @param  array $data
+     * @return Solicitud
+     */
+    public function AddRespuesta(array $data)
+    {
+        $this->estado_solicitud_id     = $data['estado_solicitud_id'];
+        $this->nro_referencia          = $data['nro_referencia'];
+        $this->descripcion_respuesta   = $data['descripcion_respuesta'];
+        $this->inventario_requerido_id = $data['inventario_requerido_id'];
+        $this->empleado_responde_id    = (int) Auth()->user()->IdEmpleado;
+        $this->fecha_respuesta         = Carbon::now()->format('d-m-Y H:i:s');
+        $this->save();
+        foreach ($data['detalles'] as $key => $valueCab) {
+            $detailCab = SolicitudDetalleCab::findOrFail($valueCab['id']);
+            $detailCab->cantidad_atendida = $valueCab['cantidad_atendida'];
+            $detailCab->save();
+            if (count($valueCab['detalles']) > 0) {
+                foreach ($valueCab['detalles'] as $key => $value) {
+                    if (is_null($value['id'])) {
+                        $detail = SolicitudDetalle::AddNewDetalle($value);
+                    }
+                }
+            } else {
+                if ($detailCab->cantidad_solicitada == $detailCab->cantidad_atendida) {
+                    $detail = SolicitudDetalle::AddNewDetalle([
+                        'solicitud_detalle_id' => $detailCab->id,
+                        'cantidad_atendida'    => $detailCab->cantidad_atendida,
+                        'precio'               => $detailCab->precio,
+                    ]);
+                }
+            }
+        }
     }
 }

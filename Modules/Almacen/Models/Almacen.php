@@ -5,6 +5,7 @@ namespace Modules\Almacen\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Collection;
 
 class Almacen extends Model
 {
@@ -45,6 +46,13 @@ class Almacen extends Model
     public function scopeWhereIsActivo($builder)
     {
         $builder->where('estado', true);
+    }
+
+    public function getResponsablesIdAttribute() : Collection
+    {
+        $users_id = DB::table('alm_almacen_responsable')
+        ->where('almacen_id',$this->id)->pluck('empleado_id');
+        return $users_id;
     }
 
     /**

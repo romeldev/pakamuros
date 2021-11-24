@@ -44,8 +44,8 @@
               </div>
               <div class="col-md-6 col-12">
                 <v-select
-                  v-model="form.centro_costo_solicita_id"
-                  :items="entriesCentroCostoSol"
+                  v-model="form.inventario_requiere_id"
+                  :items="entriesInventories"
                   label="CENTRO COSTO SOLICITANTE"
                   hide-details
                   dense
@@ -54,13 +54,13 @@
               </div>
               <div class="col-md-6 col-12">
                 <v-select
-                  v-model="form.centro_costo_solicitado_id"
+                  v-model="form.centro_costo_requerido_id"
                   :items="entriesCentroCostoResp"
                   label="CENTRO COSTO SOLICITADO"
                   hide-details
                   dense
                   outlined
-                  :disabled="form.centro_costo_solicita_id == null"
+                  :disabled="form.inventario_requiere_id == null"
                 ></v-select>
               </div>
               <div class="col-12">
@@ -68,7 +68,7 @@
                   @click="openItemSearch()"
                   block
                   color="primary"
-                  :disabled="form.centro_costo_solicitado_id == null"
+                  :disabled="form.centro_costo_requerido_id == null"
                 >
                   <v-icon left> mdi-magnify </v-icon>
                   BUSCAR STOCK DISPONIBLE
@@ -150,7 +150,7 @@
               </div>
               <div class="col-12 text-right">
                 <v-btn color="error" @click="closeForm()">CERRAR</v-btn>
-                <v-btn color="primary" @click="save()">GUARDAR</v-btn>
+                <v-btn color="primary" @click="save()" :disabled="!form.show_btns.edit">GUARDAR</v-btn>
               </div>
             </div>
           </div>
@@ -160,7 +160,7 @@
     <modal-stock-search
       :showModal.sync="showForm.itemSearch"
       :return.sync="itemSelected"
-      :centroCostoId.sync="form.centro_costo_solicitado_id"
+      :centroCostoId.sync="form.centro_costo_requerido_id"
       :url="url_root"
     ></modal-stock-search>
   </v-dialog>
@@ -189,8 +189,10 @@ export default {
     entriesTiposSol: new Array(),
     form: new Form({
       id: null,
-      centro_costo_solicita_id: null,
-      centro_costo_solicitado_id: null,
+      centro_costo_requiere_id: null,
+      centro_costo_requerido_id: null,
+      inventario_requiere_id: null,
+      inventario_requerido_id: null,
       empleado_solicita_id: null,
       empleado_responde_id: null,
       estado_solicitud_id: 1,
@@ -201,6 +203,10 @@ export default {
       fecha_respuesta: null,
       created_at: null,
       detalles: [],
+      show_btns: {
+        edit: true,
+        delete: true,
+      },
     }),
     showForm: {
       itemSearch: false,
@@ -234,8 +240,8 @@ export default {
   computed: {
     formTitle() {
       return this.actions === "CREATE"
-        ? "FORMULARIO RESPUESTA SOLICITUD"
-        : "FORMULARIO ACTUALIZAR RESPUESTA SOLICITUD";
+        ? "FORMULARIO NUEVA SOLICITUD"
+        : "FORMULARIO ACTUALIZAR SOLICITUD";
     },
     RespHeaders() {
       let is_create = this.actions === "CREATE";
@@ -287,7 +293,7 @@ export default {
         }
       },
     },
-    "form.centro_costo_solicitado_id": {
+    "form.centro_costo_requerido_id": {
       handler: function (val, oldVal) {
         this.form.detalles = [];
       },

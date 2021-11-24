@@ -23,6 +23,9 @@ Vue.use(LaravelPermissionToVueJS)
 //support ordenes prototype
 import OrdenesPrototype from './plugins/ordenes-prototype'
 Vue.use(OrdenesPrototype)
+//support ordenes prototype
+import Utilities from './plugins/utilities'
+Vue.use(Utilities)
 //support js prototype
 import JSPrototype from './plugins/js-prototype'
 Vue.use(JSPrototype)

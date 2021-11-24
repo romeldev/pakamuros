@@ -95,13 +95,7 @@ class MovimientoController extends Controller
                 'id'                        => (int) $maxId + 1,
                 'empleado_id'               => (int) Auth()->user()->IdEmpleado
             ]);
-            DB::unprepared('SET IDENTITY_INSERT alm_movimientos ON');
-            $movimiento = Movimiento::create($request->all());
-            DB::unprepared('SET IDENTITY_INSERT alm_movimientos OFF');
-            foreach ($detalles as $key => $detalle) {
-                $detalle['movimiento_id'] = $movimiento->id;
-                MovimientoDetalle::AddNewDetail($detalle, $movimiento);
-            }
+            Movimiento::AddNewMovimiento($request->all());
             DB::commit();
             return ['status' => 200, 'message' => "Operación realizada con exito"];
         } catch (\Exception $e) {

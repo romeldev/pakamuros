@@ -13,11 +13,22 @@
                   hide-details
                   dense
                   outlined
-                  disabled
                   label="ESTADO"
                   :items="entriesEstadosSol"
                   v-model="form.estado_solicitud_id"
                 >
+                  <template v-slot:item="{ item, attrs, on }">
+                    <v-list-item
+                      v-on="on"
+                      v-bind="attrs"
+                      dense
+                      :disabled="!item.is_option"
+                    >
+                      <v-list-item-content>
+                        <v-list-item-title> {{ item.text }}</v-list-item-title>
+                      </v-list-item-content>
+                    </v-list-item>
+                  </template>
                 </v-select>
               </div>
               <div class="col-md-4 col-12">
@@ -44,7 +55,7 @@
               </div>
               <div class="col-md-6 col-12">
                 <v-select
-                  v-model="form.centro_costo_solicita_id"
+                  v-model="form.centro_costo_requiere_id"
                   :items="entriesCentroCostoSol"
                   label="CENTRO COSTO SOLICITANTE"
                   hide-details
@@ -55,7 +66,7 @@
               </div>
               <div class="col-md-6 col-12">
                 <v-select
-                  v-model="form.centro_costo_solicitado_id"
+                  v-model="form.centro_costo_requerido_id"
                   :items="entriesCentroCostoResp"
                   label="CENTRO COSTO SOLICITADO"
                   hide-details
@@ -63,6 +74,21 @@
                   outlined
                   disabled
                 ></v-select>
+              </div>
+              <div class="col-12">
+                <v-select
+                  v-model="form.inventario_requerido_id"
+                  :items="entriesInvFiltred"
+                  hide-details
+                  dense
+                  outlined
+                >
+                  <template slot="label">
+                    <div class="red--text">
+                      <sup>*</sup>INVENTARIO DE DESCARGO
+                    </div>
+                  </template>
+                </v-select>
               </div>
               <div class="col-12">
                 <template>
@@ -80,6 +106,7 @@
                         <v-textarea
                           label="DETALLE DE SOLICITUD"
                           hide-details
+                          rows="2"
                           outlined
                           disabled
                           v-model="form.descripcion_solicitud"
@@ -89,6 +116,7 @@
                         <v-textarea
                           label="DETALLE DE RESPUESTA"
                           hide-details
+                          rows="2"
                           outlined
                           v-model="form.descripcion_respuesta"
                         ></v-textarea>
@@ -120,7 +148,6 @@
                     <v-btn
                       icon
                       @click="checkAtion(item)"
-                      :disabled="!item.show_btns.delete"
                     >
                       <v-icon color="success">
                         {{
@@ -135,16 +162,24 @@
                     <v-btn
                       icon
                       @click="openAnswerForm(item)"
-                      :disabled="!item.show_btns.delete"
+                      :disabled="
+                        !item.show_btns.answer || item.detalles.length == 0
+                      "
                     >
-                      <v-icon color="primary"> mdi-clipboard-list-outline </v-icon>
+                      <v-icon color="primary">
+                        mdi-clipboard-list-outline
+                      </v-icon>
                     </v-btn>
                   </template>
                 </v-data-table>
               </div>
               <div class="col-12 text-right">
-                <v-btn color="error" @click="closeForm()">CERRAR</v-btn>
-                <v-btn color="primary" @click="save()">GUARDAR</v-btn>
+                <v-btn
+                  color="error"
+                  @click="closeForm()"
+                  >CERRAR</v-btn
+                >
+                <v-btn color="primary" @click="save()" :disabled="!form.show_btns.editAnswer">GUARDAR</v-btn>
               </div>
             </div>
           </div>
@@ -169,6 +204,7 @@ export default {
   components: { FormCantAtendida },
   data: () => ({
     url_root: "almacen/solicitudes",
+    lock: false,
     loading: false,
     toggle_exclusive: undefined,
     entriesInventories: new Array(),
@@ -178,8 +214,10 @@ export default {
     entriesTiposSol: new Array(),
     form: new Form({
       id: null,
-      centro_costo_solicita_id: null,
-      centro_costo_solicitado_id: null,
+      centro_costo_requiere_id: null,
+      centro_costo_requerido_id: null,
+      inventario_requiere_id: null,
+      inventario_requerido_id: null,
       empleado_solicita_id: null,
       empleado_responde_id: null,
       estado_solicitud_id: 1,
@@ -190,6 +228,10 @@ export default {
       fecha_respuesta: null,
       created_at: null,
       detalles: [],
+      show_btns: {
+        edit: true,
+        editAnswer: true,
+      },
     }),
     showForm: {
       answer: false,
@@ -210,6 +252,7 @@ export default {
       max_saldo: 0,
       precio: 0,
       id: null,
+      detalles: [],
       show_btns: {
         edit: true,
         delete: true,
@@ -225,11 +268,18 @@ export default {
   computed: {
     formTitle() {
       return this.actions === "CREATE"
-        ? "FORMULARIO NUEVO SOLICITUD"
-        : "FORMULARIO ACTUALIZAR SOLICITUD";
+        ? "FORMULARIO RESPONDER SOLICITUD"
+        : "FORMULARIO ACTUALIZAR RESPUESTA SOLICITUD";
+    },
+    is_create() {
+      return this.actions === "CREATE";
+    },
+    entriesInvFiltred() {
+      return this.entriesInventories.filter((element) => {
+        return element.centro_coste_id == this.form.centro_costo_requerido_id;
+      });
     },
     RespHeaders() {
-      let is_create = this.actions === "CREATE";
       let header = [
         { text: `Bien`, value: "NOMBRE_ITEM", sortable: false },
         { text: `Stock`, value: "max_saldo", sortable: false },
@@ -254,10 +304,6 @@ export default {
     },
     dialogState: {
       get() {
-        if (this.dialog) {
-          this.form.innerAssignForm(this.item);
-          this.form.nro_referencia = null;
-        }
         return this.dialog;
       },
       set(val) {
@@ -269,12 +315,26 @@ export default {
     },
   },
   watch: {
-    "form.centro_costo_solicitado_id": {
+    dialog(val) {
+      if (val) {
+        this.form.innerAssignForm(this.item);
+        this.form.nro_referencia = null;
+        this.form.estado_solicitud_id = 2;
+      }
+    },
+    "form.centro_costo_requerido_id": {
       handler: function (val, oldVal) {
         this.form.detalles = [];
       },
     },
     "form.id": {
+      handler: function (val, oldVal) {
+        if (val != null) {
+          this.loadDetails();
+        }
+      },
+    },
+    "form.inventario_requerido_id": {
       handler: function (val, oldVal) {
         if (val != null) {
           this.loadDetails();
@@ -288,6 +348,7 @@ export default {
             (element) => element.id == this.itemSelected.id
           );
           item.cantidad_atendida = this.itemSelected.cantidad_atendida;
+          item.detalles = this.itemSelected.detalles;
         }
       },
     },
@@ -301,10 +362,13 @@ export default {
       this.itemSelected.innerAssignForm(item);
     },
     checkAtion(item) {
-      if (item.cantidad_atendida != item.cantidad_solicitada) {
+      if (
+        item.cantidad_atendida != item.cantidad_solicitada &&
+        item.detalles.length == 0
+      ) {
         item.cantidad_atendida = item.cantidad_solicitada;
       } else {
-          item.cantidad_atendida = item.detalles.sum("cantidad_atendida");
+        item.cantidad_atendida = item.detalles.sum("cantidad_atendida");
       }
     },
     async getResources() {
@@ -316,18 +380,22 @@ export default {
         this.entriesTiposSol = data.tipos_sol;
       });
     },
-    async loadDetails() {
+    async loadDetails(inv_id = null) {
       this.loading = true;
       await axios
-        .get(`/${this.url_root}/detalle?id=${this.form.id}`)
+        .get(
+          `/${this.url_root}/detalle?id=${this.form.id}${
+            inv_id ? "&inventario_requerido_id=" + inv_id : ""
+          }`
+        )
         .then(({ data }) => {
           this.form.detalles = data.detalles;
         });
       this.loading = false;
     },
     save() {
-      let url_action = `/${this.url_root}/${
-        this.actions == "CREATE" ? "store" : "update"
+      let url_action = `/${this.url_root}/respuesta/${
+        this.is_create ? "store" : "update"
       }`;
       this.form
         .post(url_action)

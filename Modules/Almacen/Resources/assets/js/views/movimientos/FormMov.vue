@@ -321,8 +321,8 @@ export default {
     solicitudSelected: new Form({
       id: null,
       nro_solicitud_por_centro_costo: null,
-      centro_costo_solicita_id: null,
-      centro_costo_solicitado_id: null,
+      centro_costo_requiere_id: null,
+      centro_costo_requerido_id: null,
       estado_solicitud_id: null,
       tipo_solicitud: null,
       detalles: new Array()

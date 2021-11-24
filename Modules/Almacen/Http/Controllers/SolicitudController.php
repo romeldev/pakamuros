@@ -9,10 +9,12 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Models\CentroCosto;
 use Modules\Almacen\Models\EstadoSolicitud;
+use Modules\Almacen\Models\Inventario;
 use Modules\Almacen\Models\Saldo;
 use Modules\Almacen\Models\Solicitud;
 use Modules\Almacen\Models\SolicitudDetalleCab;
 use Modules\Almacen\Models\TipoSolicitud;
+use SebastianBergmann\Environment\Console;
 
 class SolicitudController extends Controller
 {
@@ -49,10 +51,20 @@ class SolicitudController extends Controller
 
         $estados_sol =  EstadoSolicitud::orderBy('nombre')->get()->transform(function ($item) {
             return [
-                'value' => $item->id,
-                'text'  => $item->nombre
+                'value'      => $item->id,
+                'text'       => $item->nombre,
+                'is_option'  => $item->id == 2 ? true : $item->is_option,
             ];
         });
+        $inventories =  Inventario::ByUserAuth()->where('estado_inventario_id', '!=', 3)
+            ->orderBy('numero_inventario')
+            ->get()->transform(function ($item) {
+                return [
+                    'value'             => $item->id,
+                    'text'              => $item->full_name,
+                    'centro_coste_id'   => $item->almacen->centro_costo->id
+                ];
+            });
         $tipos_sol =  TipoSolicitud::orderBy('nombre')->get()->transform(function ($item) {
             return [
                 'value' => $item->id,
@@ -60,7 +72,7 @@ class SolicitudController extends Controller
             ];
         });
 
-        return compact('centro_costo_sol', 'centro_costo_resp', 'estados_sol', 'tipos_sol');
+        return compact('centro_costo_sol', 'centro_costo_resp', 'estados_sol', 'tipos_sol', 'inventories');
     }
     public function records(Request $request)
     {
@@ -88,7 +100,7 @@ class SolicitudController extends Controller
     public function detalle(Request $request)
     {
         $id = $request->id;
-        $detalles = SolicitudDetalleCab::where('solicitud_id', $id)->get()->transform(function ($item) use ($request) {
+        $detalles = SolicitudDetalleCab::with('detalles')->where('solicitud_id', $id)->get()->transform(function ($item) use ($request) {
             $tempDet = $item->toArray();
             if (isset($request->inventario_id)) {
                 $tempDet['max_saldo'] = Saldo::where([
@@ -109,14 +121,16 @@ class SolicitudController extends Controller
         DB::beginTransaction();
         try {
             $maxId =  Solicitud::max('id');
-            $maxSolNro =  Solicitud::where('centro_costo_solicita_id', $request->centro_costo_solicita_id)
+            $maxSolNro =  Solicitud::where('centro_costo_requiere_id', $request->centro_costo_requiere_id)
                 ->max('nro_solicitud_por_centro_costo');
             $request->request->remove('id');
+            $invReq = Inventario::find($request->inventario_requiere_id);
             $request->merge([
                 'id'                              => (int) $maxId + 1,
                 'empleado_solicita_id'            => (int) Auth()->user()->IdEmpleado,
                 'nro_solicitud_por_centro_costo'  => (int) $maxSolNro + 1,
                 'tipo_solicitud'                  => 'P',
+                'centro_costo_requiere_id'        => $invReq->almacen->centro_costo->id,
             ]);
             DB::unprepared('SET IDENTITY_INSERT alm_solicitudes ON');
             $solicitud = Solicitud::create($request->all());
@@ -129,6 +143,20 @@ class SolicitudController extends Controller
                 $detail = SolicitudDetalleCab::create($value);
                 DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles_cab OFF');
             }
+            DB::commit();
+            return ['status' => 200, 'message' => "Operación realizada satisfactoriamente"];
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ['status' => 500, 'message' => $e->getMessage()];
+        }
+    }
+    public function respuestaStore(Request $request)
+    {
+        DB::beginTransaction();
+        $data = $request->all();
+        try {
+            $solicitud = Solicitud::find($data['id']);
+            $solicitud->AddRespuesta($data);
             DB::commit();
             return ['status' => 200, 'message' => "Operación realizada satisfactoriamente"];
         } catch (\Exception $e) {
@@ -186,7 +214,7 @@ class SolicitudController extends Controller
                 ->join('alm_almacenes AS alm', 'alm.centro_costo_id', 'cc.id')
                 ->join('alm_Inventarios AS inv', 'alm.id', 'inv.almacen_id')
                 ->where('inv.id', $request->inventario_id)->pluck('cc.id')->first();
-            $records->where('centro_costo_solicitado_id', $centro_costo_id);
+            $records->where('centro_costo_requerido_id', $centro_costo_id);
         }
         return $records;
     }

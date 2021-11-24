@@ -3,6 +3,7 @@
 namespace Modules\Almacen\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -11,7 +12,8 @@ class Inventario extends Model
     protected $dateFormat   = 'd-m-Y H:i:s';
     public    $timestamps   = false;
     protected $table        = 'alm_inventarios';
-    protected $with         = ['almacen','estado'];
+    protected $with         = ['almacen', 'estado'];
+    protected $appends      = ['full_name'];
 
     /**
      * Atributos que son asignables en masa.
@@ -41,14 +43,14 @@ class Inventario extends Model
     public function scopeByUserAuth($builder)
     {
         $almacenes_id = DB::table('alm_almacen_responsable')
-        ->where('empleado_id','=',Auth::user()->IdEmpleado)->pluck('almacen_id');
-        $builder->whereIn('almacen_id',$almacenes_id);
+            ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
+        $builder->whereIn('almacen_id', $almacenes_id);
     }
     public function scopeByUserNotAuth($builder)
     {
         $almacenes_id = DB::table('alm_almacen_responsable')
-        ->where('empleado_id','=',Auth::user()->IdEmpleado)->pluck('almacen_id');
-        $builder->whereNotIn('almacen_id',$almacenes_id);
+            ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
+        $builder->whereNotIn('almacen_id', $almacenes_id);
     }
 
     public function scopeOrIsHidden($builder)
@@ -58,8 +60,18 @@ class Inventario extends Model
     public function scopeWhereCentroCosto($builder, $id)
     {
         $almacenes_id = DB::table('alm_almacenes')
-        ->where('centro_costo_id',$id)->pluck('id');
-        $builder->whereIn('almacen_id',$almacenes_id);
+            ->where('centro_costo_id', $id)->pluck('id');
+        $builder->whereIn('almacen_id', $almacenes_id);
+    }
+
+    public function getResponsablesIdAttribute() : Collection
+    {
+        return $this->almacen->responsables_id;
+    }
+
+    public function getFullNameAttribute()
+    {
+        return $this->almacen->centro_costo->nombre  . " - " . $this->almacen->nombre . " - " .  "INV N°" . $this->numero_inventario;
     }
 
     public function almacen()
@@ -68,7 +80,7 @@ class Inventario extends Model
     }
     public function estado()
     {
-        return $this->belongsTo(EstadoInventario::class,'estado_inventario_id','id');
+        return $this->belongsTo(EstadoInventario::class, 'estado_inventario_id', 'id');
     }
     public function cabecera()
     {
