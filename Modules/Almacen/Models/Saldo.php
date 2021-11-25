@@ -71,11 +71,9 @@ class Saldo extends Model
     {
         $btns = (object)['edit' => false, 'delete' => false];
         if (Auth::check()) {
-            $almacenes_id = DB::table('alm_almacen_responsable')
-                ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
-            $inventarios_id = DB::table('alm_inventarios')->whereIn('id', $almacenes_id)->pluck('id');
-            $btns->edit = in_array($this->inventario_id, $inventarios_id->toArray());
-            $btns->delete = in_array($this->inventario_id, $inventarios_id->toArray());
+            //$inventarios_id = Inventario::ByUserAuth()->pluck('id');
+            $btns->edit = true;//$inventarios_id->contains($this->inventario_id);
+            $btns->delete = true;//$inventarios_id->contains($this->inventario_id);
         }
         return $btns;
     }
@@ -83,21 +81,17 @@ class Saldo extends Model
     {
         $btns = (object)['edit' => false, 'delete' => false];
         if (Auth::check()) {
-            $almacenes_id = DB::table('alm_almacen_responsable')
-                ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
-            $inventarios_id = DB::table('alm_inventarios')->whereIn('id', $almacenes_id)->pluck('id');
-            $btns->edit = in_array($this->inventario_id, $inventarios_id->toArray());
-            $btns->delete = in_array($this->inventario_id, $inventarios_id->toArray());
+            $inventarios_id = Inventario::ByUserAuth()->pluck('id');
+            $btns->edit = $inventarios_id->contains($this->inventario_id);
+            $btns->delete = $inventarios_id->contains($this->inventario_id);
         }
         return $btns;
     }
 
     public function scopeByUserAuth($builder)
     {
-        $inventario_ids = DB::table('alm_almacen_responsable AS alm_res')
-            ->join('alm_inventarios AS inv', 'alm_res.almacen_id', 'inv.almacen_id')
-            ->where('alm_res.empleado_id', '=', Auth::user()->IdEmpleado)->pluck('inv.id');
-        $builder->whereIn('inventario_id', $inventario_ids);
+        $inventarios_id = Inventario::ByUserAuth()->pluck('id');
+        $builder->whereIn('inventario_id', $inventarios_id);
     }
     public function scopeWhereByItemName($builder, $item_name)
     {

@@ -171,6 +171,15 @@ export default {
         }
       },
     },
+    "actionForm.answer": {
+      handler: function (val, oldVal) {
+        if (val === "SUCCESS") {
+          //this.loadItems();
+          this.$refs.childIngresosSimpleDataTable.getRecords();
+          this.actionForm.bien = "CREATE";
+        }
+      },
+    },
   },
   created() {
     this.$store.dispatch("checkSubModulosAccess", this.clave);

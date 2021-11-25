@@ -77,8 +77,7 @@ class Solicitud extends Model
     {
         $btns = (object)['edit' => false, 'answer' => false, 'editAnswer' => false, 'delete' => false];
         if (Auth::check()) {
-            $almacenes_id = DB::table('alm_almacen_responsable')
-                ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
+            $almacenes_id = Almacen::ByUserAuth()->pluck('id');
             $is_empleado_resp = is_null($this->empleado_responde_id) ? true : ($this->empleado_responde_id == Auth::user()->IdEmpleado);
             $centros_costo_id = DB::table('alm_almacenes')->whereIn('id', $almacenes_id)->pluck('centro_costo_id');
             $btns->edit       = in_array($this->centro_costo_requiere_id, $centros_costo_id->toArray()) && $this->estado_solicitud_id == 1;

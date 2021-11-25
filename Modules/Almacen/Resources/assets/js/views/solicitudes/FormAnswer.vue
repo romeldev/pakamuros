@@ -50,11 +50,9 @@
                   v-model="form.nro_referencia"
                   :hide-details="!form.errors.has('nro_referencia')"
                   :error-messages="form.errors.getAll('nro_referencia')"
-                  >
+                >
                   <template slot="label">
-                    <div class="red--text">
-                      <sup>*</sup>N° REFERENCIA
-                    </div>
+                    <div class="red--text"><sup>*</sup>N° REFERENCIA</div>
                   </template>
                 </v-text-field>
               </div>
@@ -168,9 +166,7 @@
                     <v-btn
                       icon
                       @click="openAnswerForm(item)"
-                      :disabled="
-                        !item.show_btns.answer
-                      "
+                      :disabled="!item.show_btns.answer"
                     >
                       <v-icon color="primary">
                         mdi-clipboard-list-outline
@@ -183,6 +179,7 @@
                 <v-btn color="error" @click="closeForm()">CERRAR</v-btn>
                 <v-btn
                   color="primary"
+                  :loading="this.form.busy"
                   @click="save()"
                   :disabled="!form.show_btns.editAnswer"
                   >GUARDAR</v-btn
@@ -412,6 +409,7 @@ export default {
               title: data.message,
             });
             this.$emit("update:actions", "SUCCESS");
+            this.dialogState = false;
             this.form.reset();
             this.disableButtons.reset();
           } else {

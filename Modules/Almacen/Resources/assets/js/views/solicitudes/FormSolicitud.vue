@@ -37,6 +37,7 @@
                   hide-details
                   dense
                   outlined
+                  disabled
                   label="N° REFERENCIA"
                   v-model="form.nro_referencia"
                 >
@@ -150,7 +151,13 @@
               </div>
               <div class="col-12 text-right">
                 <v-btn color="error" @click="closeForm()">CERRAR</v-btn>
-                <v-btn color="primary" @click="save()" :disabled="!form.show_btns.edit">GUARDAR</v-btn>
+                <v-btn
+                  color="primary"
+                  @click="save()"
+                  :loading="this.form.busy"
+                  :disabled="!form.show_btns.edit"
+                  >GUARDAR</v-btn
+                >
               </div>
             </div>
           </div>
