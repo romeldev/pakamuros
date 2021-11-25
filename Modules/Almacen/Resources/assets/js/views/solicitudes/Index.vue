@@ -93,13 +93,13 @@
                   <v-list-item
                     @click="eliminar(item)"
                     color="red"
-                    v-if="can(clave, 'Eliminar')"
+                    v-if="can(clave, 'Eliminar') && row.show_btns.delete"
                   >
                     <v-list-item-title class="red--text">
                       <v-icon color="red" left dark
-                        >mdi-trash-can-outline</v-icon
+                        >mdi-close-box-multiple-outline</v-icon
                       >
-                      Eliminar</v-list-item-title
+                      Anular</v-list-item-title
                     >
                   </v-list-item>
                 </v-list>

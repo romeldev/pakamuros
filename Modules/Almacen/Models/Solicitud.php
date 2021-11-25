@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Builder;
+use Modules\Almacen\Helpers\MovimientoNeedle;
+use Modules\Almacen\Helpers\SIGAPK;
 
 class Solicitud extends Model
 {
@@ -142,14 +144,23 @@ class Solicitud extends Model
         $this->empleado_responde_id    = (int) Auth()->user()->IdEmpleado;
         $this->fecha_respuesta         = Carbon::now()->format('d-m-Y H:i:s');
         $this->save();
+
+        $movNeedle = $this->generateMovNeedle();
+
         foreach ($data['detalles'] as $key => $valueCab) {
             $detailCab = SolicitudDetalleCab::findOrFail($valueCab['id']);
             $detailCab->cantidad_atendida = $valueCab['cantidad_atendida'];
             $detailCab->save();
+            $sigaPK = (new SIGAPK($detailCab->toArray()))->toArray();
             if (count($valueCab['detalles']) > 0) {
                 foreach ($valueCab['detalles'] as $key => $value) {
                     if (is_null($value['id'])) {
                         $detail = SolicitudDetalle::AddNewDetalle($value);
+                        $to_merge = [
+                            'cantidad' => $detail->cantidad_atendida,
+                            'precio'   => $detail->precio,
+                        ];
+                        $movNeedle->addDetalle(array_merge($sigaPK, $to_merge));
                     }
                 }
             } else {
@@ -159,8 +170,33 @@ class Solicitud extends Model
                         'cantidad_atendida'    => $detailCab->cantidad_atendida,
                         'precio'               => $detailCab->precio,
                     ]);
+                    $to_merge = [
+                        'cantidad' => $detail->cantidad_atendida,
+                        'precio'   => $detail->precio,
+                    ];
+                    $movNeedle->addDetalle(array_merge($sigaPK, $to_merge));
                 }
             }
         }
+
+        Movimiento::AddNewMovimiento($movNeedle);
+    }
+
+    public function generateMovNeedle()
+    {
+        return  new MovimientoNeedle(
+            [
+                'inventario_origen_id'   => $this->inventario_requerido_id,
+                'inventario_destino_id'  => $this->inventario_requiere_id,
+                'tipo_movimiento'        => 'S',
+                'tipo_concepto_id'       => 2,
+                'tipo_documento_id'      => 2,
+                'estado_movimiento_id'   => 1,
+                'empleado_id'            => (int) Auth()->user()->IdEmpleado,
+                'solicitud_id'           => $this->id,
+                'codigo_documento'       => $this->nro_referencia,
+                'descripcion'            => $this->descripcion_respuesta,
+            ]
+        );
     }
 }

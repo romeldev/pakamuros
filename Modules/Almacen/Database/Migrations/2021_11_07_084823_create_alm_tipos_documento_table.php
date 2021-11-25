@@ -21,6 +21,7 @@ class CreateAlmTiposDocumentoTable extends Migration
         DB::table('alm_tipos_documento')->insert(
             [
                 ['nombre' => 'NINGUNO'],
+                ['nombre' => 'REFERENCIA'],
                 ['nombre' => 'PECOSA'],
                 ['nombre' => 'BOLETA'],
                 ['nombre' => 'FACTURA'],

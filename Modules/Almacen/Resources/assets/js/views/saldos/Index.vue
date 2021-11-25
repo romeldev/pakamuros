@@ -7,20 +7,20 @@
     </v-tabs>
     <v-tabs-items v-model="tab">
       <v-tab-item>
-          <ingresos-almacen></ingresos-almacen>
+          <saldos-almacen></saldos-almacen>
       </v-tab-item>
     </v-tabs-items>
   </div>
 </template>
 
 <script>
-import IngresosAlmacen from './IngresosAlmacen.vue';
+import SaldosAlmacen from './Saldos.vue';
 export default {
   props: {
     clave: { type: String, required: false, default: "INVGENALM" },
   },
   components: {
-    IngresosAlmacen,
+    SaldosAlmacen,
   },
   data: () => ({
     tab: 0,

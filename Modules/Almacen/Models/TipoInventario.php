@@ -4,7 +4,7 @@ namespace Modules\Almacen\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Producto extends Model
+class TipoInventario extends Model
 {
     public $timestamps = false;
     protected $table        = 'alm_tipos_invntario';

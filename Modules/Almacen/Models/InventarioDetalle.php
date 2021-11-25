@@ -6,6 +6,7 @@ use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Almacen\Models\SIGA\CatalogoBienServicio;
 use App\Traits\HasCompositePrimaryKey;
+use Modules\Almacen\Helpers\SIGAPK;
 
 class InventarioDetalle extends Model
 {
@@ -60,13 +61,7 @@ class InventarioDetalle extends Model
         $InvDetalle->save();
         InventarioCabecera::InventarioDetailAdded($InvDetalle);
         /**INCREMENT SALDO */
-        $bienSiga = (object)[
-            'TIPO_BIEN'    => $InvDetalle->TIPO_BIEN,
-            'GRUPO_BIEN'   => $InvDetalle->GRUPO_BIEN,
-            'CLASE_BIEN'   => $InvDetalle->CLASE_BIEN,
-            'FAMILIA_BIEN' => $InvDetalle->FAMILIA_BIEN,
-            'ITEM_BIEN'    => $InvDetalle->ITEM_BIEN
-        ];
+        $bienSiga = new SIGAPK($InvDetalle->toArray());
         Saldo::IncomeItem($InvDetalle->inventario_id,$bienSiga,$data['cantidad'],$data['precio']);
     }
     public static function UpdateDetail(array $data)
@@ -82,13 +77,8 @@ class InventarioDetalle extends Model
     {
         $InvDetalle = InventarioDetalle::find($data['id']);
         /**DECREMENT */
-        InventarioCabecera::InventarioDetailNullify($InvDetalle);$bienSiga = collect([
-            'TIPO_BIEN'    => $InvDetalle->TIPO_BIEN,
-            'GRUPO_BIEN'   => $InvDetalle->GRUPO_BIEN,
-            'CLASE_BIEN'   => $InvDetalle->CLASE_BIEN,
-            'FAMILIA_BIEN' => $InvDetalle->FAMILIA_BIEN,
-            'ITEM_BIEN'    => $InvDetalle->ITEM_BIEN
-        ]);
+        InventarioCabecera::InventarioDetailNullify($InvDetalle);
+        $bienSiga = new SIGAPK($InvDetalle->toArray());
         Saldo::OutcomeItem($InvDetalle->inventario_id,$bienSiga,$data['cantidad'],$data['precio']);
     }
 

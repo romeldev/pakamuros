@@ -4,9 +4,9 @@ namespace Modules\Almacen\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
-use Modules\Almacen\Models\SIGA\CatalogoBienServicio;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Support\Facades\DB;
+use Modules\Almacen\Helpers\MovimientoNeedle;
 
 class Movimiento extends Model
 {
@@ -139,16 +139,18 @@ class Movimiento extends Model
     /**
      * ADD NEW MOVIMIENTO WITH DETAILS
      *
-     * @param  array $data
+     * @param  MovimientoNeedle $data
      * @return Movimiento
      */
-    public static function AddNewMovimiento(array $data)
+    public static function AddNewMovimiento(MovimientoNeedle $data)
     {
+        $maxId =  Movimiento::max('id');
+        $data->id = (int) $maxId + 1;
         DB::unprepared('SET IDENTITY_INSERT alm_movimientos ON');
-        $movimiento = Movimiento::create($data);
+        $movimiento = Movimiento::create($data->toArray());
         DB::unprepared('SET IDENTITY_INSERT alm_movimientos OFF');
-        foreach ($data['detalles'] as $key => $detalle) {
-            $detalle['movimiento_id'] = $movimiento->id;
+        foreach ($data->detalles as $key => $detalle) {
+            $detalle->movimiento_id = $movimiento->id;
             MovimientoDetalle::AddNewDetail($detalle, $movimiento);
         }
         return $movimiento;

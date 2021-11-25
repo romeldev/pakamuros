@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Models\SIGA\CatalogoBienServicio;
 use Awobaz\Compoships\Compoships;
 use App\Traits\HasCompositePrimaryKey;
+use Modules\Almacen\Helpers\SIGAPK;
 
 class Saldo extends Model
 {
@@ -19,7 +20,7 @@ class Saldo extends Model
     protected $table        = 'alm_saldos';
     protected $primaryKey   = ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'];
     protected $with         = [];
-    protected $appends      = ['show_btns', 'show_btns_in_select', 'NOMBRE_ITEM', 'max_saldo','inventario_text'];
+    protected $appends      = ['show_btns', 'show_btns_in_select', 'NOMBRE_ITEM', 'max_saldo', 'inventario_text'];
 
     /**
      * Atributos que son asignables en masa.
@@ -58,7 +59,7 @@ class Saldo extends Model
     public function getInventarioTextAttribute()
     {
         $inv = $this->inventario;
-        return $inv->almacen->centro_costo->nombre." ".$inv->almacen->nombre." INV.N°.".$inv->numero_inventario;
+        return $inv->almacen->centro_costo->nombre . " " . $inv->almacen->nombre . " INV.N°." . $inv->numero_inventario;
     }
 
     public function getMaxSaldoAttribute()
@@ -120,32 +121,32 @@ class Saldo extends Model
      * INCOME ITEM OR BIEN
      *
      * @param int $inventario_id
-     * @param  object  $bienSiga
-     * @param  mixed  $cantidad
+     * @param  SIGAPK  $sigaPK
+     * @param  float  $cantidad
      * @param  mixed  $precio
      * @return InventarioCabecera
      */
-    public static function IncomeItem($inventario_id, $bienSiga, $cantidad, $precio = null)
+    public static function IncomeItem($inventario_id, SIGAPK $sigaPK, $cantidad, $precio = null)
     {
         $saldoQuery = Saldo::where([
             ['inventario_id', '=', $inventario_id],
-            ['TIPO_BIEN', '=', $bienSiga->TIPO_BIEN],
-            ['GRUPO_BIEN', '=', $bienSiga->GRUPO_BIEN],
-            ['CLASE_BIEN', '=', $bienSiga->CLASE_BIEN],
-            ['FAMILIA_BIEN', '=', $bienSiga->FAMILIA_BIEN],
-            ['ITEM_BIEN', '=', $bienSiga->ITEM_BIEN]
+            ['TIPO_BIEN', '=', $sigaPK->TIPO_BIEN],
+            ['GRUPO_BIEN', '=', $sigaPK->GRUPO_BIEN],
+            ['CLASE_BIEN', '=', $sigaPK->CLASE_BIEN],
+            ['FAMILIA_BIEN', '=', $sigaPK->FAMILIA_BIEN],
+            ['ITEM_BIEN', '=', $sigaPK->ITEM_BIEN]
         ]);
         $saldo = null;
         if (!$saldoQuery->first()) {
             $saldo = new Saldo;
             $saldo->inventario_id      = $inventario_id;
-            $saldo->TIPO_BIEN          = $bienSiga->TIPO_BIEN;
-            $saldo->GRUPO_BIEN         = $bienSiga->GRUPO_BIEN;
-            $saldo->CLASE_BIEN         = $bienSiga->CLASE_BIEN;
-            $saldo->FAMILIA_BIEN       = $bienSiga->FAMILIA_BIEN;
-            $saldo->ITEM_BIEN          = $bienSiga->ITEM_BIEN;
+            $saldo->TIPO_BIEN          = $sigaPK->TIPO_BIEN;
+            $saldo->GRUPO_BIEN         = $sigaPK->GRUPO_BIEN;
+            $saldo->CLASE_BIEN         = $sigaPK->CLASE_BIEN;
+            $saldo->FAMILIA_BIEN       = $sigaPK->FAMILIA_BIEN;
+            $saldo->ITEM_BIEN          = $sigaPK->ITEM_BIEN;
             $saldo->cantidad           = $cantidad;
-            $saldo->precio             = $precio ?? $saldo->precio;
+            $saldo->precio             = $precio;
             $saldo->total              = ($saldo->cantidad) * ($precio ?? $saldo->precio);
             $saldo->save();
         } else {
@@ -162,23 +163,24 @@ class Saldo extends Model
      * OUTCOME ITEM OR BIEN
      *
      * @param  int $inventario_id
-     * @param  object  $bienSiga
-     * @param  mixed  $cantidad
-     * @param  mixed  $precio
+     * @param  SIGAPK  $sigaPK
+     * @param  float  $cantidad
+     * @param  float  $precio
      * @return InventarioCabecera
      */
-    public static function OutcomeItem(int $inventario_id, object $bienSiga, $cantidad, $precio = null)
+    public static function OutcomeItem(int $inventario_id, SIGAPK $sigaPK, float $cantidad, $precio = null)
     {
         $saldo = Saldo::where([
             ['inventario_id', '=', $inventario_id],
-            ['TIPO_BIEN', '=', $bienSiga->TIPO_BIEN],
-            ['GRUPO_BIEN', '=', $bienSiga->GRUPO_BIEN],
-            ['CLASE_BIEN', '=', $bienSiga->CLASE_BIEN],
-            ['FAMILIA_BIEN', '=', $bienSiga->FAMILIA_BIEN],
-            ['ITEM_BIEN', '=', $bienSiga->ITEM_BIEN]
+            ['TIPO_BIEN', '=', $sigaPK->TIPO_BIEN],
+            ['GRUPO_BIEN', '=', $sigaPK->GRUPO_BIEN],
+            ['CLASE_BIEN', '=', $sigaPK->CLASE_BIEN],
+            ['FAMILIA_BIEN', '=', $sigaPK->FAMILIA_BIEN],
+            ['ITEM_BIEN', '=', $sigaPK->ITEM_BIEN]
         ])->lockForUpdate()->first();
 
         if ($saldo == null) throw new \Exception("ERROR AL DESCONTAR EN SALDO");
+        if ($saldo->cantidad < $cantidad) throw new \Exception("SALDO INSUFICIENTE");
 
         //UPDATE CABECERA
         $saldo->cantidad           = $saldo->cantidad - $cantidad;

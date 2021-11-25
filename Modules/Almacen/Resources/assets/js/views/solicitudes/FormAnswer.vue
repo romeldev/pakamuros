@@ -45,12 +45,17 @@
               </div>
               <div class="col-md-4 col-12">
                 <v-text-field
-                  hide-details
                   dense
                   outlined
-                  label="N° REFERENCIA"
                   v-model="form.nro_referencia"
-                >
+                  :hide-details="!form.errors.has('nro_referencia')"
+                  :error-messages="form.errors.getAll('nro_referencia')"
+                  >
+                  <template slot="label">
+                    <div class="red--text">
+                      <sup>*</sup>N° REFERENCIA
+                    </div>
+                  </template>
                 </v-text-field>
               </div>
               <div class="col-md-6 col-12">
@@ -79,13 +84,17 @@
                 <v-select
                   v-model="form.inventario_requerido_id"
                   :items="entriesInvFiltred"
-                  hide-details
+                  :hide-details="!form.errors.has('inventario_requerido_id')"
                   dense
                   outlined
+                  :disabled="!isNull(form.inventario_requerido_id)"
+                  :error-messages="
+                    form.errors.getAll('inventario_requerido_id')
+                  "
                 >
                   <template slot="label">
                     <div class="red--text">
-                      <sup>*</sup>INVENTARIO DE DESCARGO
+                      <sup>*</sup>INVENTARIO QUE DESCARGA
                     </div>
                   </template>
                 </v-select>
@@ -145,10 +154,7 @@
                     <div>S/.{{ item.precio }}</div>
                   </template>
                   <template v-slot:item.actions="{ item }">
-                    <v-btn
-                      icon
-                      @click="checkAtion(item)"
-                    >
+                    <v-btn icon @click="checkAtion(item)">
                       <v-icon color="success">
                         {{
                           `${
@@ -163,7 +169,7 @@
                       icon
                       @click="openAnswerForm(item)"
                       :disabled="
-                        !item.show_btns.answer || item.detalles.length == 0
+                        !item.show_btns.answer
                       "
                     >
                       <v-icon color="primary">
@@ -174,12 +180,13 @@
                 </v-data-table>
               </div>
               <div class="col-12 text-right">
+                <v-btn color="error" @click="closeForm()">CERRAR</v-btn>
                 <v-btn
-                  color="error"
-                  @click="closeForm()"
-                  >CERRAR</v-btn
+                  color="primary"
+                  @click="save()"
+                  :disabled="!form.show_btns.editAnswer"
+                  >GUARDAR</v-btn
                 >
-                <v-btn color="primary" @click="save()" :disabled="!form.show_btns.editAnswer">GUARDAR</v-btn>
               </div>
             </div>
           </div>
@@ -318,7 +325,6 @@ export default {
     dialog(val) {
       if (val) {
         this.form.innerAssignForm(this.item);
-        this.form.nro_referencia = null;
         this.form.estado_solicitud_id = 2;
       }
     },

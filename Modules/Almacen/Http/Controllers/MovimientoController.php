@@ -5,6 +5,7 @@ namespace Modules\Almacen\Http\Controllers;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\Almacen\Helpers\MovimientoNeedle;
 use Modules\Almacen\Models\EstadoMovimiento;
 use Modules\Almacen\Models\Inventario;
 use Modules\Almacen\Models\Movimiento;
@@ -88,14 +89,8 @@ class MovimientoController extends Controller
     {
         DB::beginTransaction();
         try {
-            $detalles = $request->detalles;
-            $request->request->remove('detalles');
-            $maxId =  Movimiento::max('id');
-            $request->merge([
-                'id'                        => (int) $maxId + 1,
-                'empleado_id'               => (int) Auth()->user()->IdEmpleado
-            ]);
-            Movimiento::AddNewMovimiento($request->all());
+            $request->merge(['empleado_id'  => (int) Auth()->user()->IdEmpleado]);
+            Movimiento::AddNewMovimiento(new MovimientoNeedle($request->all()));
             DB::commit();
             return ['status' => 200, 'message' => "Operación realizada con exito"];
         } catch (\Exception $e) {

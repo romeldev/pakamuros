@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Auth;
 use Modules\Almacen\Models\SIGA\CatalogoBienServicio;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Support\Facades\DB;
+use Modules\Almacen\Helpers\MovimientoDetalleNeedle;
+use Modules\Almacen\Helpers\SIGAPK;
 
 class MovimientoDetalle extends Model
 {
@@ -82,26 +84,22 @@ class MovimientoDetalle extends Model
     /**
      * UPDATE INVENTARIOCABECERA WITH NEW DETAIL
      *
-     * @param array $detalle
+     * @param MovimientoDetalleNeedle $detalle
      * @param Movimiento $movimiento
-     * @return bool
+     * @return MovimientoDetalle
      */
-    public static function AddNewDetail(array $detalleData, Movimiento $movimiento)
+    public static function AddNewDetail(MovimientoDetalleNeedle $detalleData, Movimiento $movimiento)
     {
-        unset($detalleData['id']);
-        $detalle = MovimientoDetalle::create($detalleData);
+        unset($detalleData->id);
+        $detalle = MovimientoDetalle::create($detalleData->toArray());
         /**INCREMENT SALDO */
-        $bienSiga = (object)[
-            'TIPO_BIEN'    => $detalle->TIPO_BIEN,
-            'GRUPO_BIEN'   => $detalle->GRUPO_BIEN,
-            'CLASE_BIEN'   => $detalle->CLASE_BIEN,
-            'FAMILIA_BIEN' => $detalle->FAMILIA_BIEN,
-            'ITEM_BIEN'    => $detalle->ITEM_BIEN
-        ];
+        $bienSiga = new SIGAPK($detalle->toArray());
+
         if ($movimiento->tipo_movimiento === 'S') {
-            Saldo::OutcomeItem($movimiento->inventario_origen_id, $bienSiga, $detalleData['cantidad'], $detalleData['precio']);
+            Saldo::OutcomeItem($movimiento->inventario_origen_id, $bienSiga, $detalleData->cantidad, $detalleData->precio);
         } else {
-            Saldo::IncomeItem($movimiento->inventario_origen_id, $bienSiga, $detalleData['cantidad'], $detalleData['precio']);
+            Saldo::IncomeItem($movimiento->inventario_origen_id, $bienSiga, $detalleData->cantidad, $detalleData->precio);
         }
+        return $detalle;
     }
 }

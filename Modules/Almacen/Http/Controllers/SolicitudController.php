@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Modules\Almacen\Http\Requests\SolicitudRespRequest;
 use Modules\Almacen\Models\CentroCosto;
 use Modules\Almacen\Models\EstadoSolicitud;
 use Modules\Almacen\Models\Inventario;
@@ -150,7 +151,7 @@ class SolicitudController extends Controller
             return ['status' => 500, 'message' => $e->getMessage()];
         }
     }
-    public function respuestaStore(Request $request)
+    public function respuestaStore(SolicitudRespRequest $request)
     {
         DB::beginTransaction();
         $data = $request->all();

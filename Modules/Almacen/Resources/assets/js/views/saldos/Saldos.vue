@@ -4,7 +4,7 @@
       class="card-header d-flex justify-space-between"
       style="background-color: #fff"
     >
-      <h3 class="my-0">INGRESOS A ALMACEN DESDE ALMACEN PRINCIPAL</h3>
+      <h3 class="my-0">SALDOS DISPONIBLES</h3>
       <v-btn
         depressed
         color="success"
@@ -38,7 +38,7 @@
 
           <tr></tr>
           <tr slot-scope="{ index, row }" :key="index">
-            <td>{{ row.inventario.id }}</td>
+            <td>{{ row.inventario.numero_inventario }}</td>
             <td>{{ row.inventario.almacen.nombre }}</td>
             <td>{{ row.inventario.almacen.centro_costo.nombre }}</td>
             <td>{{ row.bien.NOMBRE_ITEM }}</td>
