@@ -46,7 +46,6 @@ class IngresosController extends Controller
                 'id'           => (int) $maxId + 1,
                 'empleado_id'  => (int) Auth()->user()->IdEmpleado
             ]);
-            dd($request);
             DB::unprepared('SET IDENTITY_INSERT alm_ingresos_inv ON');
             $ingreso = IngresoInventario::create($request->all());
             DB::unprepared('SET IDENTITY_INSERT alm_ingresos_inv OFF');

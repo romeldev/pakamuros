@@ -126,7 +126,7 @@ class Saldo extends Model
      * @param  mixed  $precio
      * @return InventarioCabecera
      */
-    public static function IncomeItem($inventario_id, SIGAPK $sigaPK, $cantidad, $precio = null)
+    public static function IncomeItem($inventario_id, SIGAPK $sigaPK,float $cantidad, $precio = null)
     {
         $saldoQuery = Saldo::where([
             ['inventario_id', '=', $inventario_id],
