@@ -12,6 +12,7 @@ class EstadoSolicitud extends Model
 
 
     protected $casts = [
-        'is_option'  => 'boolean'
+        'is_option'     => 'boolean',
+        'is_discharge'  => 'boolean',
     ];
 }

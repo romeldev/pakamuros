@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Http\Requests\SolicitudRespRequest;
+use Modules\Almacen\Http\Requests\SolicitudStoreRequest;
 use Modules\Almacen\Models\CentroCosto;
 use Modules\Almacen\Models\EstadoSolicitud;
 use Modules\Almacen\Models\Inventario;
@@ -117,7 +118,7 @@ class SolicitudController extends Controller
         });
         return compact('detalles');
     }
-    public function store(Request $request)
+    public function store(SolicitudStoreRequest $request)
     {
         DB::beginTransaction();
         try {
@@ -165,6 +166,20 @@ class SolicitudController extends Controller
             return ['status' => 500, 'message' => $e->getMessage()];
         }
     }
+    public function respuestaUpdate(SolicitudRespRequest $request)
+    {
+        DB::beginTransaction();
+        $data = $request->all();
+        try {
+            $solicitud = Solicitud::find($data['id']);
+            $solicitud->UpdateRespuesta($data);
+            DB::commit();
+            return ['status' => 200, 'message' => "Operación realizada satisfactoriamente"];
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ['status' => 500, 'message' => $e->getMessage()];
+        }
+    }
     public function update(Request $request)
     {
         DB::beginTransaction();
@@ -180,9 +195,9 @@ class SolicitudController extends Controller
                     $SolDetailMaxId        =  SolicitudDetalleCab::max('id');
                     $value['id']           = (int) $SolDetailMaxId + 1;
                     $value['solicitud_id'] = $solicitud->id;
-                    DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles ON');
+                    DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles_cab ON');
                     $detail = SolicitudDetalleCab::create($value);
-                    DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles OFF');
+                    DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles_cab OFF');
                 } else {
                     if ($current_detalles->contains('id', $value->id)) {
                         $current_detail = $current_detalles->firstWhere('id', $value->id);

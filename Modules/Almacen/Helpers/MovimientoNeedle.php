@@ -29,7 +29,7 @@ class MovimientoNeedle extends Needle
             'tipo_documento_id'     => $this->required($data, 'tipo_documento_id'),
             'estado_movimiento_id'  => $this->required($data, 'estado_movimiento_id'),
             'empleado_id'           => $this->required($data, 'empleado_id'),
-            'solicitud_id'          => in_array($data['tipo_documento_id'], [2,3]) ? $this->required($data, 'solicitud_id') : null,
+            'solicitud_id'          => in_array($data['tipo_documento_id'], [2, 3]) ? $this->required($data, 'solicitud_id') : null,
             'codigo_documento'      => $data['tipo_documento_id'] != 1 ? $this->required($data, 'codigo_documento') : null,
             'empleado_id'           => $this->required($data, 'empleado_id'),
             'descripcion'           => $data['descripcion'],
@@ -52,5 +52,14 @@ class MovimientoNeedle extends Needle
     public function addDetalle($detalle)
     {
         $this->resource['detalles'][] = (new MovimientoDetalleNeedle($detalle));
+    }
+
+    public function invertir()
+    {
+        $origen = $this->inventario_origen_id;
+        $destino = $this->inventario_destino_id;
+        $this->resource['inventario_origen_id']  = $destino;
+        $this->resource['inventario_destino_id'] = $origen;
+        $this->resource['tipo_movimiento']       = $this->resource['tipo_movimiento'] == 'S' ? 'E' : 'S';
     }
 }

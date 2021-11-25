@@ -65,7 +65,7 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="success" @click="save()" :loading="loading">
+        <v-btn color="success" @click="save()" :loading="loading" :disabled="detalle.detalles.length == 0">
           <v-icon left>mdi-plus-box-outline</v-icon>
           GUARDAR
         </v-btn>

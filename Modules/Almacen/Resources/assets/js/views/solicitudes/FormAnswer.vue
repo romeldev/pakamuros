@@ -13,6 +13,7 @@
                   hide-details
                   dense
                   outlined
+                  :disabled="!is_create"
                   label="ESTADO"
                   :items="entriesEstadosSol"
                   v-model="form.estado_solicitud_id"
@@ -47,6 +48,7 @@
                 <v-text-field
                   dense
                   outlined
+                  :disabled="!is_create"
                   v-model="form.nro_referencia"
                   :hide-details="!form.errors.has('nro_referencia')"
                   :error-messages="form.errors.getAll('nro_referencia')"
@@ -85,7 +87,7 @@
                   :hide-details="!form.errors.has('inventario_requerido_id')"
                   dense
                   outlined
-                  :disabled="!isNull(form.inventario_requerido_id)"
+                  :disabled="!is_create"
                   :error-messages="
                     form.errors.getAll('inventario_requerido_id')
                   "
@@ -166,7 +168,7 @@
                     <v-btn
                       icon
                       @click="openAnswerForm(item)"
-                      :disabled="!item.show_btns.answer"
+                      :disabled="is_create ? !form.show_btns.answer : !form.show_btns.editAnswer"
                     >
                       <v-icon color="primary">
                         mdi-clipboard-list-outline
@@ -181,7 +183,7 @@
                   color="primary"
                   :loading="this.form.busy"
                   @click="save()"
-                  :disabled="!form.show_btns.editAnswer"
+                  :disabled="is_create ? !form.show_btns.answer : !form.show_btns.editAnswer"
                   >GUARDAR</v-btn
                 >
               </div>
@@ -234,6 +236,7 @@ export default {
       detalles: [],
       show_btns: {
         edit: true,
+        answer: true,
         editAnswer: true,
       },
     }),
@@ -428,40 +431,6 @@ export default {
             this.errors = error.response.data.errors;
           }
         });
-    },
-    addBien() {
-      let temp_item = { ...this.itemSelected.data() };
-      if (temp_item.ITEM_BIEN != null) {
-        let foundIndex = null;
-        foundIndex = this.form.detalles.findIndex(
-          (x) =>
-            x.TIPO_BIEN === temp_item.TIPO_BIEN &&
-            x.GRUPO_BIEN === temp_item.GRUPO_BIEN &&
-            x.CLASE_BIEN === temp_item.CLASE_BIEN &&
-            x.FAMILIA_BIEN === temp_item.FAMILIA_BIEN &&
-            x.ITEM_BIEN === temp_item.ITEM_BIEN
-        );
-        if (foundIndex === -1) {
-          this.form.detalles.push(temp_item);
-          this.itemSelected.reset();
-        } else {
-          window.alert("Bien ya registrado");
-        }
-      }
-    },
-    removeBien(item) {
-      let foundIndex = null;
-      foundIndex = this.form.detalles.findIndex(
-        (x) =>
-          x.TIPO_BIEN === item.TIPO_BIEN &&
-          x.GRUPO_BIEN === item.GRUPO_BIEN &&
-          x.CLASE_BIEN === item.CLASE_BIEN &&
-          x.FAMILIA_BIEN === item.FAMILIA_BIEN &&
-          x.ITEM_BIEN === item.ITEM_BIEN
-      );
-      if (foundIndex != -1) {
-        this.form.detalles.splice(foundIndex, 1);
-      }
     },
     closeForm() {
       this.form.reset();

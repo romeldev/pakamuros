@@ -94,11 +94,10 @@ class MovimientoDetalle extends Model
         $detalle = MovimientoDetalle::create($detalleData->toArray());
         /**INCREMENT SALDO */
         $bienSiga = new SIGAPK($detalle->toArray());
-
         if ($movimiento->tipo_movimiento === 'S') {
             Saldo::OutcomeItem($movimiento->inventario_origen_id, $bienSiga, $detalleData->cantidad, $detalleData->precio);
         } else {
-            Saldo::IncomeItem($movimiento->inventario_origen_id, $bienSiga, $detalleData->cantidad, $detalleData->precio);
+            Saldo::IncomeItem($movimiento->inventario_destino_id, $bienSiga, $detalleData->cantidad, $detalleData->precio);
         }
         return $detalle;
     }

@@ -101,7 +101,9 @@ class MovimientoController extends Controller
 
     private function getRecords($request)
     {
-        $records = Movimiento::ByUserAuth()->with(['detalles', 'inventario_origen', 'inventario_destino']);
+        $records = Movimiento::ByUserAuth()
+        ->with(['detalles', 'inventario_origen', 'inventario_destino'])
+        ->orderBy('id','desc');
         if ($request->inventario_origen_id != null) {
             $records->where('inventario_id', $request->inventario_id);
         }

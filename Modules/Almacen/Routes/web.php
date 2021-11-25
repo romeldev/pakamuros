@@ -74,6 +74,7 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::post('store', 'SolicitudController@store');
         Route::post('update', 'SolicitudController@update');
         Route::post('respuesta/store', 'SolicitudController@respuestaStore');
+        Route::post('respuesta/update', 'SolicitudController@respuestaUpdate');
         Route::get('detalle', 'SolicitudController@detalle');
         //Route::post('nullify', 'SolicitudController@nullify');
     });

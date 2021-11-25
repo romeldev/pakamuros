@@ -8,7 +8,7 @@
         <div class="row">
           <div class="col-md-6 col-lg-6">
             <div class="row">
-              <div class="col-md-4 col-12">
+              <div class="col-md-6 col-12">
                 <v-select
                   hide-details
                   dense
@@ -20,7 +20,7 @@
                 >
                 </v-select>
               </div>
-              <div class="col-md-4 col-12">
+              <div class="col-md-6 col-12">
                 <v-select
                   hide-details
                   dense
@@ -32,17 +32,19 @@
                 >
                 </v-select>
               </div>
-              <div class="col-md-4 col-12">
-                <v-text-field
-                  hide-details
-                  dense
-                  outlined
-                  disabled
-                  label="N° REFERENCIA"
-                  v-model="form.nro_referencia"
-                >
-                </v-text-field>
-              </div>
+              <template v-if="false">
+                <div class="col-md-4 col-12">
+                  <v-text-field
+                    hide-details
+                    dense
+                    outlined
+                    disabled
+                    label="N° REFERENCIA"
+                    v-model="form.nro_referencia"
+                  >
+                  </v-text-field>
+                </div>
+              </template>
               <div class="col-md-6 col-12">
                 <v-select
                   v-model="form.inventario_requiere_id"
@@ -353,6 +355,7 @@ export default {
             this.$emit("update:actions", "SUCCESS");
             this.form.reset();
             this.disableButtons.reset();
+            this.dialogState = false;
           } else {
             Toast.fire({
               icon: "error",

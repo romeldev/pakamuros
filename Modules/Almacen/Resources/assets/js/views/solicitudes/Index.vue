@@ -21,7 +21,7 @@
         <simple-data-table
           :applyCustomer="true"
           :resource="resource"
-          :filtersAvailable="Array('inventario', 'nombre_item')"
+          :filtersAvailable="Array('inventario')"
           ref="childIngresosSimpleDataTable"
         >
           <tr slot="heading">
@@ -85,9 +85,30 @@
                   >
                     <v-list-item-title class="warning--text">
                       <v-icon color="warning" left dark>
-                        mdi-share-all-outline
+                        mdi-share
                       </v-icon>
                       Responder</v-list-item-title
+                    >
+                  </v-list-item>
+                  <v-list-item
+                    v-if="can(clave, 'Modificar') && row.show_btns.editAnswer"
+                    @click="openAnswerForm('UPDATE', row)"
+                  >
+                    <v-list-item-title class="warning--text">
+                      <v-icon color="warning" left dark>
+                        mdi-share-all-outline
+                      </v-icon>
+                      Editar Respuesta</v-list-item-title
+                    >
+                  </v-list-item>
+                  <v-list-item
+                    @click="openViewForm(row)"
+                  >
+                    <v-list-item-title class="success--text">
+                      <v-icon color="success" left dark>
+                        mdi-eye-outline
+                      </v-icon>
+                      Ver Detalles</v-list-item-title
                     >
                   </v-list-item>
                   <v-list-item
@@ -119,6 +140,11 @@
       :actions.sync="actionForm.answer"
       :item="itemSelected"
     ></form-answer>
+    <form-view
+      :dialog.sync="showForm.view"
+      :actions.sync="actionForm.view"
+      :item="itemSelected"
+    ></form-view>
   </div>
 </template>
 
@@ -126,6 +152,7 @@
 import SimpleDataTable from "../../components/SimpleDataTable.vue";
 import FormSolicitud from "./FormSolicitud.vue";
 import FormAnswer from "./FormAnswer.vue";
+import FormView from "./FormView.vue";
 export default {
   props: {
     clave: { type: String, required: false, default: "OXPRESC" },
@@ -134,6 +161,7 @@ export default {
     SimpleDataTable,
     FormSolicitud,
     FormAnswer,
+    FormView,
   },
   data: () => ({
     tab: 0,
@@ -146,6 +174,7 @@ export default {
     showForm: {
       bien: false,
       answer: false,
+      view: false,
     },
     search: {
       tipo: "",
@@ -196,6 +225,10 @@ export default {
     openAnswerForm(action, item = null) {
       this.showForm.answer = true;
       this.actionForm.answer = action;
+      this.itemSelected = item;
+    },
+    openViewForm(item = null) {
+      this.showForm.view = true;
       this.itemSelected = item;
     },
   },

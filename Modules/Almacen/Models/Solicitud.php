@@ -77,13 +77,16 @@ class Solicitud extends Model
     {
         $btns = (object)['edit' => false, 'answer' => false, 'editAnswer' => false, 'delete' => false];
         if (Auth::check()) {
-            $almacenes_id = Almacen::ByUserAuth()->pluck('id');
-            $is_empleado_resp = is_null($this->empleado_responde_id) ? true : ($this->empleado_responde_id == Auth::user()->IdEmpleado);
-            $centros_costo_id = DB::table('alm_almacenes')->whereIn('id', $almacenes_id)->pluck('centro_costo_id');
-            $btns->edit       = in_array($this->centro_costo_requiere_id, $centros_costo_id->toArray()) && $this->estado_solicitud_id == 1;
-            $btns->delete     = in_array($this->centro_costo_requiere_id, $centros_costo_id->toArray()) && $this->estado_solicitud_id == 1;
-            $btns->answer     = in_array($this->centro_costo_requerido_id, $centros_costo_id->toArray());
-            $btns->editAnswer = in_array($this->centro_costo_requerido_id, $centros_costo_id->toArray()) && $is_empleado_resp;
+            $centros_costo_id     = CentroCosto::ByUserAuth()->pluck('id');
+            $is_empleado_resp     = is_null($this->empleado_responde_id) ? false : ($this->empleado_responde_id == Auth::user()->IdEmpleado);
+            $is_resp_cc_requiere  = $centros_costo_id->contains($this->centro_costo_requiere_id);
+            $is_resp_cc_requerido = $centros_costo_id->contains($this->centro_costo_requerido_id);
+            $is_pendiente         = $this->estado_solicitud_id == 1;
+
+            $btns->edit       = $is_resp_cc_requiere && $is_pendiente;
+            $btns->delete     = $is_resp_cc_requiere && $is_pendiente;
+            $btns->answer     = $is_resp_cc_requerido && $is_pendiente;
+            $btns->editAnswer = $is_resp_cc_requerido && $is_empleado_resp && $this->estado_solicitud->is_discharge;
         }
         return $btns;
     }
@@ -144,9 +147,34 @@ class Solicitud extends Model
         $this->fecha_respuesta         = Carbon::now()->format('d-m-Y H:i:s');
         $this->save();
 
-        $movNeedle = $this->generateMovNeedle();
+        if ($this->estado_solicitud->is_discharge) {
+            $movNeedle = $this->addRespuestaDetails($data['detalles']);
+        }
 
-        foreach ($data['detalles'] as $key => $valueCab) {
+        return $this;
+    }
+    /**
+     * UPDATE RESPUESTA TO SOLICITUD
+     *
+     * @param  array $data
+     * @return Solicitud
+     */
+    public function UpdateRespuesta(array $data)
+    {
+        $this->descripcion_respuesta   = $data['descripcion_respuesta'];
+        $this->save();
+
+        if ($this->estado_solicitud->is_discharge) {
+            $movNeedle = $this->addRespuestaDetails($data['detalles']);
+        }
+
+        return $this;
+    }
+
+    private function addRespuestaDetails(array $detalles): MovimientoNeedle
+    {
+        $movNeedle = $this->generateMovNeedle();
+        foreach ($detalles as $key => $valueCab) {
             $detailCab = SolicitudDetalleCab::findOrFail($valueCab['id']);
             $detailCab->cantidad_atendida = $valueCab['cantidad_atendida'];
             $detailCab->save();
@@ -177,11 +205,16 @@ class Solicitud extends Model
                 }
             }
         }
-
+        //MOVIMIENTO DE SALIDA
         Movimiento::AddNewMovimiento($movNeedle);
+        //MOVIMIENTO DE ENTRADA
+        $movNeedle->tipo_movimiento = 'E';
+        Movimiento::AddNewMovimiento($movNeedle);
+
+        return $movNeedle;
     }
 
-    public function generateMovNeedle()
+    private function generateMovNeedle()
     {
         return  new MovimientoNeedle(
             [

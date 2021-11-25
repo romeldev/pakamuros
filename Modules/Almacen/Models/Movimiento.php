@@ -72,7 +72,7 @@ class Movimiento extends Model
             $inv = $this->inventario_origen;
             $alm = $inv->almacen;
             $centro_costo = $alm->centro_costo;
-            return "$centro_costo->nombre - $alm->nombre - INVENTARIO N° $inv->numero_inventario";
+            return "$centro_costo->nombre - $alm->nombre - INVENTARIO.N°.$inv->numero_inventario";
         }
     }
     public function getDestinoTextAttribute()
@@ -83,7 +83,7 @@ class Movimiento extends Model
             $inv = $this->inventario_destino;
             $alm = $inv->almacen;
             $centro_costo = $alm->centro_costo;
-            return "$centro_costo->nombre - $alm->nombre - INVENTARIO N° $inv->numero_inventario";
+            return "$centro_costo->nombre - $alm->nombre - INVENTARIO.N°.$inv->numero_inventario";
         }
     }
 
@@ -155,86 +155,14 @@ class Movimiento extends Model
         }
         return $movimiento;
     }
-    /**
-     * UPDATE MOVIMIENTO WITH NEW DETAIL
-     *
-     * @param MovimientoDetalle $movDetalle
-     * @return Movimiento
-     */
-    public static function MovimientoDetailAdded(MovimientoDetalle $movDetalle)
-    {
-        $movQuery = Movimiento::where([
-            ['inventario_id', '=', $movDetalle->inventario_id],
-            ['TIPO_BIEN', '=', $movDetalle->TIPO_BIEN],
-            ['GRUPO_BIEN', '=', $movDetalle->GRUPO_BIEN],
-            ['CLASE_BIEN', '=', $movDetalle->CLASE_BIEN],
-            ['FAMILIA_BIEN', '=', $movDetalle->FAMILIA_BIEN],
-            ['ITEM_BIEN', '=', $movDetalle->ITEM_BIEN]
-        ]);
-        $mov = null;
-        if (!$movQuery->first()) {
-            $mov = new InventarioCabecera;
-            $mov->inventario_id      = $movDetalle->inventario_id;
-            $mov->TIPO_BIEN          = $movDetalle->TIPO_BIEN;
-            $mov->GRUPO_BIEN         = $movDetalle->GRUPO_BIEN;
-            $mov->CLASE_BIEN         = $movDetalle->CLASE_BIEN;
-            $mov->FAMILIA_BIEN       = $movDetalle->FAMILIA_BIEN;
-            $mov->ITEM_BIEN          = $movDetalle->ITEM_BIEN;
-            $mov->cantidad           = $movDetalle->cantidad;
-            $mov->precio             = $movDetalle->precio;
-            $mov->total              = ($mov->cantidad) * ($movDetalle->precio);
-            $mov->cantidad_saldo     = $movDetalle->cantidad;
-            $mov->save();
-        } else {
-            $mov = $movQuery->lockForUpdate()->first();
-            $mov->cantidad           +=  $movDetalle->cantidad;
-            $mov->precio             = $movDetalle->precio;
-            $mov->total              = ($mov->cantidad) * ($movDetalle->precio);
-            $mov->cantidad_saldo     +=  $movDetalle->cantidad;
-            $mov->save();
-        }
-        return $mov;
-    }
-    /**
-     * UPDATE INVENTARIOCABECERA WITH REMOVED DETAIL
-     *
-     * @param InventarioDetalle $invDetalle
-     * @return InventarioCabecera
-     */
-    public static function InventarioDetailRemoved(InventarioDetalle $invDetalle)
-    {
-        $invCab = InventarioCabecera::firstWhere([
-            ['inventario_id', '=', $invDetalle->inventario_id],
-            ['TIPO_BIEN', '=', $invDetalle->TIPO_BIEN],
-            ['GRUPO_BIEN', '=', $invDetalle->GRUPO_BIEN],
-            ['CLASE_BIEN', '=', $invDetalle->CLASE_BIEN],
-            ['FAMILIA_BIEN', '=', $invDetalle->FAMILIA_BIEN],
-            ['ITEM_BIEN', '=', $invDetalle->ITEM_BIEN]
-        ]);
 
-        $invDetalleTemp = clone $invDetalle;
-        if ($invCab->detalles->count() > 1) {
-            $invDetalle->delete();
-            $lastInvDetalle = $invCab->last_detalle;
-            //UPDATE CABECERA
-            $invCab->cantidad           = $invCab->cantidad - $invDetalleTemp->cantidad;
-            $invCab->precio             = $lastInvDetalle->precio;
-            $invCab->total              = ($invCab->cantidad) * ($lastInvDetalle->precio);
-            $invCab->cantidad_saldo     = $invCab->cantidad_saldo + $invDetalleTemp->cantidad;
-            $invCab->save();
-        } else {
-            $invDetalle->delete();
-            $invCab->delete();
-        }
-        return $invCab;
-    }
     /**
      * Nullify INVENTARIOCABECERA WITH REMOVED DETAIL
      *
      * @param InventarioDetalle $invDetalle
      * @return InventarioCabecera
      */
-    public static function InventarioDetailNullify(InventarioDetalle $invDetalle)
+    public function Nullify(InventarioDetalle $invDetalle)
     {
         $invCab = InventarioCabecera::firstWhere([
             ['inventario_id', '=', $invDetalle->inventario_id],
