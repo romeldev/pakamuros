@@ -147,7 +147,8 @@ class Solicitud extends Model
         $this->fecha_respuesta         = Carbon::now()->format('d-m-Y H:i:s');
         $this->save();
 
-        if ($this->estado_solicitud->is_discharge) {
+        $state_input = EstadoSolicitud::find($data['estado_solicitud_id']);
+        if ($state_input->is_discharge) {
             $movNeedle = $this->addRespuestaDetails($data['detalles']);
         }
 
@@ -164,7 +165,8 @@ class Solicitud extends Model
         $this->descripcion_respuesta   = $data['descripcion_respuesta'];
         $this->save();
 
-        if ($this->estado_solicitud->is_discharge) {
+        $state_input = EstadoSolicitud::find($data['estado_solicitud_id']);
+        if ($state_input->is_discharge) {
             $movNeedle = $this->addRespuestaDetails($data['detalles']);
         }
 
