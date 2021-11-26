@@ -108,7 +108,7 @@ class User extends Authenticatable
             'ApellidoMaterno' => $this->ApellidoMaterno,
             'DNI'             => $this->DNI,
             'Nombres'         => $this->Nombres,
-            'fecha'           => $lastAuditRec->FechaCreacion
+            'fecha'           => $lastAuditRec->FechaCreacion ?? null
         ];
     }
 
