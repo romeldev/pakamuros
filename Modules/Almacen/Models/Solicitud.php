@@ -75,7 +75,13 @@ class Solicitud extends Model
     }
     public function getShowBtnsAttribute()
     {
-        $btns = (object)['edit' => false, 'answer' => false, 'editAnswer' => false, 'delete' => false];
+        $btns = (object)[
+            'edit' => false,
+            'answer' => false,
+            'editAnswer' => false,
+            'delete' => false,
+            'return' => false,
+        ];
         if (Auth::check()) {
             $centros_costo_id     = CentroCosto::ByUserAuth()->pluck('id');
             $is_empleado_resp     = is_null($this->empleado_responde_id) ? false : ($this->empleado_responde_id == Auth::user()->IdEmpleado);
@@ -87,6 +93,7 @@ class Solicitud extends Model
             $btns->delete     = $is_resp_cc_requiere && $is_pendiente;
             $btns->answer     = $is_resp_cc_requerido && $is_pendiente;
             $btns->editAnswer = $is_resp_cc_requerido && $is_empleado_resp && $this->estado_solicitud->is_discharge;
+            $btns->return     = $is_resp_cc_requerido && $is_empleado_resp && $this->estado_solicitud->is_discharge;
         }
         return $btns;
     }

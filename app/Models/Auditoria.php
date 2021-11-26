@@ -14,22 +14,31 @@ class Auditoria extends Model
     protected $primaryKey = 'IdAuditoria';
     protected $connection = 'sqlsrv';
 
+    protected $fillable = [
+        'IdAuditoria',
+        'IdEmpleado',
+        'Tabla',
+        'Accion',
+        'IdReferencial',
+        'Detalle',
+    ];
+
     public static function Registrar($idEmpleado, $tabla, $accion, $idReferencial, $detalle = null)
     {
         if ($idEmpleado) {
             //Habilito la inserción de primary key
             $maxAudId = Auditoria::max('IdAuditoria');
             DB::unprepared('SET IDENTITY_INSERT Auditorias ON');
-            DB::table('Auditorias')->insert(
-                [
-                    'IdAuditoria'    => (int) $maxAudId + 1,
-                    'IdEmpleado'     => $idEmpleado,
-                    'Tabla'          => $tabla,
-                    'Accion'         => $accion,
-                    'IdReferencial'  => $idReferencial,
-                    'Detalle'        => $detalle
-                ]
-            );
+            $audi = Auditoria::create([
+                'IdAuditoria'    => (int) $maxAudId + 1,
+                'IdEmpleado'     => $idEmpleado,
+                'Tabla'          => $tabla,
+                'Accion'         => $accion,
+                'IdReferencial'  => $idReferencial,
+                'Detalle'        => $detalle
+            ]);
+
+            $audi->save();
             //Deshabilito la inserción de primary key
             DB::unprepared('SET IDENTITY_INSERT Auditorias OFF');
         } else {
@@ -51,7 +60,7 @@ class Auditoria extends Model
                     $macAddr = $cols[1];
                 }
             }
-            $data = [$IdEmpleado, $Accion, $IdRegistro, $Tabla, $idListItem,$macAddr !=False?$macAddr:$ipPC, $observaciones];
+            $data = [$IdEmpleado, $Accion, $IdRegistro, $Tabla, $idListItem, $macAddr != False ? $macAddr : $ipPC, $observaciones];
             //dd($data);
             DB::connection("sqlsrv_sigh")->statement("EXEC AuditoriaAgregarV ?,?,?,?,?,?,?", $data);
         } else {

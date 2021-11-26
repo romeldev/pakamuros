@@ -41,7 +41,7 @@
             <td>
               <v-chip small outlined label :color="row.estado_solicitud.color">
                 <v-avatar left>
-                  <v-icon>{{row.estado_solicitud.icon}}</v-icon>
+                  <v-icon>{{ row.estado_solicitud.icon }}</v-icon>
                 </v-avatar>
                 {{ row.estado_solicitud.nombre }}
               </v-chip>
@@ -84,9 +84,7 @@
                     @click="openAnswerForm('CREATE', row)"
                   >
                     <v-list-item-title class="warning--text">
-                      <v-icon color="warning" left dark>
-                        mdi-share
-                      </v-icon>
+                      <v-icon color="warning" left dark> mdi-share </v-icon>
                       Responder</v-list-item-title
                     >
                   </v-list-item>
@@ -102,8 +100,17 @@
                     >
                   </v-list-item>
                   <v-list-item
-                    @click="openViewForm(row)"
+                    v-if="can(clave, 'Modificar') && row.show_btns.editAnswer"
+                    @click="requestReturn(row)"
                   >
+                    <v-list-item-title class="primary--text">
+                      <v-icon color="primary" left dark>
+                        mdi-share-circle
+                      </v-icon>
+                      Solicitar Devolución</v-list-item-title
+                    >
+                  </v-list-item>
+                  <v-list-item @click="openViewForm(row)">
                     <v-list-item-title class="success--text">
                       <v-icon color="success" left dark>
                         mdi-eye-outline
@@ -231,6 +238,44 @@ export default {
       this.showForm.view = true;
       this.itemSelected = item;
     },
+    requestReturn(item) {
+      let url_action = `/almacen/solicitudes/store`;
+      let new_data = this.genReqReturnData(item)
+      console.log(new_data)
+      let temp = new Form(new_data);
+      temp
+        .post(url_action)
+        .then(({ data }) => {
+          if (data.status == "200") {
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+          } else {
+            Toast.fire({
+              icon: "error",
+              title: data.message,
+            });
+          }
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+        });
+    },
+    genReqReturnData(data){
+        return {
+            'solicitud_id' : data.id,
+            'centro_costo_requiere_id': data.centro_costo_requerido_id,
+            'centro_costo_requerido_id': data.centro_costo_requiere_id,
+            'inventario_requiere_id': data.inventario_requerido_id,
+            'estado_solicitud_id': 1,
+            'tipo_solicitud_id': 2,
+            'detalles': []
+        }
+    }
   },
 };
 </script>
