@@ -397,7 +397,7 @@ class OrdenLaboratorioController extends Controller
         $pdf = new MPDFClass();
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
 
-        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}| COMPLETADO POR: ' . (isset($user->full_name) ? $user->full_name : '' ). '|Página {PAGENO} de {nbpg}');
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}| COMPLETADO POR: ' . (isset($user->full_name) ? $user->full_name : '') . '|Página {PAGENO} de {nbpg}');
 
         $cantSinPlantilla = count($items);
         $pageBreaker = true;
@@ -577,6 +577,16 @@ class OrdenLaboratorioController extends Controller
             if ($existe_validado && !$user->canCargo("Respons.Laboratorio")) {
                 throw new \Exception("No tienes permisos para eliminar ordenes con examenes validados");
             }
+            $examenes = $examenes->transform(function ($val_area) {
+                $val_area = $val_area->transform(function ($val_exam) {
+                    $val_exam->subexamenes->transform(function ($val) {
+                        return $val->setRelation('empleado', null)->setRelation('area_laboratorio', null);
+                    });
+                    return $val_exam->setRelation('empleado', null)->setRelation('area_laboratorio', null);
+                });
+                return $val_area;
+            });
+
             Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, json_encode(['orden' => $orden->toArray(), 'examenes' => $examenes->toArray()]));
             DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
             DB::delete("delete from Examenes WHERE child = 1 and IdOrdenLaboratorio = '$id'");
@@ -637,6 +647,7 @@ class OrdenLaboratorioController extends Controller
                     if ($examenReg->examen_id === null) {
                         array_push($examenesRemoved, $examenRedDes);
                         if ($examenReg->child) {
+                            $examenReg = $examenReg->setRelation('empleado', null);
                             Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg->toArray()));
                             DB::delete("delete from Pruebas where IdExamen = '$examenReg->IdExamen'");
                             DB::delete("delete from Examenes WHERE IdExamen = '$examenReg->IdExamen'");
@@ -645,6 +656,12 @@ class OrdenLaboratorioController extends Controller
                             foreach ($subExamenes as $key => $subexamen) {
                                 DB::delete("delete from Pruebas where IdExamen = '$subexamen->IdExamen'");
                             }
+                            $examenReg->subexamenes->transform(function ($item) {
+                                return $item->setRelation('empleado', null);
+                            });
+
+                            $examenReg = $examenReg->setRelation('empleado', null);
+
                             DB::delete("delete from Examenes WHERE child = '1' and examen_id = '$examenReg->IdExamen'");
                             DB::delete("delete from Examenes WHERE child = '0' and IdExamen = '$examenReg->IdExamen'");
                             Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg->toArray()));
@@ -656,7 +673,7 @@ class OrdenLaboratorioController extends Controller
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
-            return ['status' => 200, 'message' => $th->getMessage()];
+            throw new Exception($th->getMessage(), 1);
         }
         Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'EditarExamenes', $orden->IdOrdenLaboratorio);
         $message = ['added' => $examenesAdded, 'removed' => $examenesRemoved];
@@ -711,7 +728,7 @@ class OrdenLaboratorioController extends Controller
         foreach ($subexamenes as $key => $examen_old) {
             $this->clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $examen->IdExamen);
         }
-        Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen);
+        Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen, json_encode(['clave_e' => $examen->clave_e]));
     }
     private function clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $Id_padre = NULL)
     {
@@ -751,7 +768,7 @@ class OrdenLaboratorioController extends Controller
         }
         //Deshabilito la inserción de primary key
         DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
-        Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen);
+        Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen, json_encode(['clave_e' => $examen->clave_e]));
     }
     private function saveExamen($value, Examen $examen, $idEmpleado)
     {

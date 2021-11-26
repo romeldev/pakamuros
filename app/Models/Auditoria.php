@@ -9,52 +9,27 @@ use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 
 class Auditoria extends Model
 {
-    /**
-     * Indica si el modelo tiene marcas de tiempo.
-     *
-     * @var bool
-     */
-
     public $timestamps = false;
-
-    /**
-     * Tabla asociada con el modelo.
-     *
-     * @var string
-     */
-
     protected $table = 'Auditorias';
-
-    /**
-     * PrimaryKey asociada con la tabla.
-     *
-     * @var string
-     */
-
     protected $primaryKey = 'IdAuditoria';
-
-    /**
-     * Nombre de conexion del modelo.
-     *
-     * @var string
-     */
     protected $connection = 'sqlsrv';
 
     public static function Registrar($idEmpleado, $tabla, $accion, $idReferencial, $detalle = null)
     {
         if ($idEmpleado) {
             //Habilito la inserción de primary key
-            DB::unprepared('SET IDENTITY_INSERT Auditorias ON');
             $maxAudId = Auditoria::max('IdAuditoria');
-            $auditoria = new Auditoria();
-            $auditoria->IdAuditoria = (int) $maxAudId + 1;
-            $auditoria->IdEmpleado = $idEmpleado;
-            $auditoria->Tabla = $tabla;
-            $auditoria->Accion = $accion;
-            $auditoria->IdReferencial = $idReferencial;
-            $auditoria->Detalle = $detalle;
-
-            $auditoria->save();
+            DB::unprepared('SET IDENTITY_INSERT Auditorias ON');
+            DB::table('Auditorias')->insert(
+                [
+                    'IdAuditoria'    => (int) $maxAudId + 1,
+                    'IdEmpleado'     => $idEmpleado,
+                    'Tabla'          => $tabla,
+                    'Accion'         => $accion,
+                    'IdReferencial'  => $idReferencial,
+                    'Detalle'        => $detalle
+                ]
+            );
             //Deshabilito la inserción de primary key
             DB::unprepared('SET IDENTITY_INSERT Auditorias OFF');
         } else {
