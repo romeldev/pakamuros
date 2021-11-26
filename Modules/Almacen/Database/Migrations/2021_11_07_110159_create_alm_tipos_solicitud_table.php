@@ -21,7 +21,7 @@ class CreateAlmTiposSolicitudTable extends Migration
         });
         DB::table('alm_tipos_solicitud')->insert(
             [
-                ['nombre' => 'REQUERIMIENTO', 'color'  => 'primary', 'icon' => 'mdi-clipboard-edit-outline'],
+                ['nombre' => 'REQUERIMIENTO', 'color'  => 'primary', 'icon' => 'mdi-clipboard-arrow-down-outline'],
                 ['nombre' => 'DEVOLUCIÓN', 'color'  => 'warning', 'icon' => 'mdi-clipboard-alert-outline'],
             ]
         );

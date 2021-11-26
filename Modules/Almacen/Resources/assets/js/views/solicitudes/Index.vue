@@ -48,7 +48,14 @@
             </td>
             <td>{{ row.centro_costo_solicita.nombre }}</td>
             <td>{{ row.centro_costo_solicitado.nombre }}</td>
-            <td>{{ row.tipo_solicitud_text }}</td>
+            <td>
+              <v-chip small outlined label :color="row.tipo_solicitud.color">
+                <v-avatar left>
+                  <v-icon>{{ row.tipo_solicitud.icon }}</v-icon>
+                </v-avatar>
+                {{ row.tipo_solicitud.nombre }}
+              </v-chip>
+            </td>
             <td>{{ row.fecha_creacion_text }}</td>
             <td>{{ row.fecha_respuesta_text }}</td>
             <td>
@@ -100,7 +107,7 @@
                     >
                   </v-list-item>
                   <v-list-item
-                    v-if="can(clave, 'Modificar') && row.show_btns.editAnswer"
+                    v-if="can(clave, 'Modificar') && row.show_btns.return"
                     @click="requestReturn(row)"
                   >
                     <v-list-item-title class="primary--text">
@@ -202,7 +209,7 @@ export default {
       handler: function (val, oldVal) {
         if (val === "SUCCESS") {
           //this.loadItems();
-          this.$refs.childIngresosSimpleDataTable.getRecords();
+          this.refreshRecords();
           this.actionForm.bien = "CREATE";
         }
       },
@@ -211,7 +218,7 @@ export default {
       handler: function (val, oldVal) {
         if (val === "SUCCESS") {
           //this.loadItems();
-          this.$refs.childIngresosSimpleDataTable.getRecords();
+          this.refreshRecords();
           this.actionForm.bien = "CREATE";
         }
       },
@@ -224,6 +231,9 @@ export default {
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);
   },
   methods: {
+    refreshRecords() {
+      this.$refs.childIngresosSimpleDataTable.getRecords();
+    },
     openSolicitudForm(action, item = null) {
       this.showForm.bien = true;
       this.actionForm.bien = action;
@@ -240,13 +250,13 @@ export default {
     },
     requestReturn(item) {
       let url_action = `/almacen/solicitudes/store`;
-      let new_data = this.genReqReturnData(item)
-      console.log(new_data)
+      let new_data = this.genReqReturnData(item);
       let temp = new Form(new_data);
       temp
         .post(url_action)
         .then(({ data }) => {
           if (data.status == "200") {
+            this.refreshRecords();
             Toast.fire({
               icon: "success",
               title: data.message,
@@ -265,17 +275,17 @@ export default {
           });
         });
     },
-    genReqReturnData(data){
-        return {
-            'solicitud_id' : data.id,
-            'centro_costo_requiere_id': data.centro_costo_requerido_id,
-            'centro_costo_requerido_id': data.centro_costo_requiere_id,
-            'inventario_requiere_id': data.inventario_requerido_id,
-            'estado_solicitud_id': 1,
-            'tipo_solicitud_id': 2,
-            'detalles': []
-        }
-    }
+    genReqReturnData(data) {
+      return {
+        solicitud_id: data.id,
+        centro_costo_requiere_id: data.centro_costo_requerido_id,
+        centro_costo_requerido_id: data.centro_costo_requiere_id,
+        inventario_requiere_id: data.inventario_requerido_id,
+        estado_solicitud_id: 1,
+        tipo_solicitud_id: 2,
+        detalles: [],
+      };
+    },
   },
 };
 </script>

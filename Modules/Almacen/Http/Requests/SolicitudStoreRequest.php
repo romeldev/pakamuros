@@ -26,7 +26,8 @@ class SolicitudStoreRequest extends FormRequest
         $is_req = $this->request->get('tipo_solicitud_id') == 1;
         $estado_sol = EstadoSolicitud::find($estado_sol_id);
         return [
-            'id'                        => $is_req == 1 ?'nullable':'required',
+            'id'                        => 'nullable',
+            'solicitud_id'              => $is_req == 1 ?'nullable':'required',
             'centro_costo_requiere_id'  => 'nullable',
             'centro_costo_requerido_id' => 'required',
             'inventario_requiere_id'    => 'required',

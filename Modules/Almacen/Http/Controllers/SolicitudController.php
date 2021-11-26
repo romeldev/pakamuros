@@ -123,6 +123,14 @@ class SolicitudController extends Controller
         DB::beginTransaction();
         try {
             $maxId =  Solicitud::max('id');
+            $detalles = [];
+            $is_devolucion = $request->tipo_solicitud_id == 2;
+            if ($is_devolucion) {
+                $detalles = $this->detalle(new Request(['id' => $request->solicitud_id]));
+                $detalles = $detalles['detalles']->toArray();
+            } else {
+                $detalles = $request['detalles'];
+            }
             $maxSolNro =  Solicitud::where('centro_costo_requiere_id', $request->centro_costo_requiere_id)
                 ->max('nro_solicitud_por_centro_costo');
             $request->request->remove('id');
@@ -137,10 +145,14 @@ class SolicitudController extends Controller
             DB::unprepared('SET IDENTITY_INSERT alm_solicitudes ON');
             $solicitud = Solicitud::create($request->all());
             DB::unprepared('SET IDENTITY_INSERT alm_solicitudes OFF');
-            foreach ($request['detalles'] as $key => $value) {
+            foreach ($detalles as $key => $value) {
                 $SolDetailMaxId        =  SolicitudDetalleCab::max('id');
                 $value['id']           = (int) $SolDetailMaxId + 1;
                 $value['solicitud_id'] = $solicitud->id;
+                if ($is_devolucion) {
+                    $value['cantidad_solicitada']  = $value['cantidad_atendida'];
+                    $value['cantidad_atendida'] = 0;
+                }
                 DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles_cab ON');
                 $detail = SolicitudDetalleCab::create($value);
                 DB::unprepared('SET IDENTITY_INSERT alm_solicitud_detalles_cab OFF');

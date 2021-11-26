@@ -88,12 +88,14 @@ class Solicitud extends Model
             $is_resp_cc_requiere  = $centros_costo_id->contains($this->centro_costo_requiere_id);
             $is_resp_cc_requerido = $centros_costo_id->contains($this->centro_costo_requerido_id);
             $is_pendiente         = $this->estado_solicitud_id == 1;
+            $is_devolucion        = $this->estado_solicitud_id == 1;
+            $have_sol_dev         = $this->tipo_solicitud_id == 1 ? isset($this->solicitud_devolucion) : false;
 
             $btns->edit       = $is_resp_cc_requiere && $is_pendiente;
             $btns->delete     = $is_resp_cc_requiere && $is_pendiente;
             $btns->answer     = $is_resp_cc_requerido && $is_pendiente;
-            $btns->editAnswer = $is_resp_cc_requerido && $is_empleado_resp && $this->estado_solicitud->is_discharge;
-            $btns->return     = $is_resp_cc_requerido && $is_empleado_resp && $this->estado_solicitud->is_discharge;
+            $btns->editAnswer = $is_resp_cc_requerido && $is_empleado_resp && $this->estado_solicitud->is_discharge && !$have_sol_dev;
+            $btns->return     = $is_resp_cc_requerido && $is_empleado_resp && $this->estado_solicitud->is_discharge && !$have_sol_dev;
         }
         return $btns;
     }
@@ -136,6 +138,10 @@ class Solicitud extends Model
     public function detalles()
     {
         return $this->hasMany(SolicitudDetalleCab::class);
+    }
+    public function solicitud_devolucion()
+    {
+        return $this->HasOne(Solicitud::class,'solicitud_id');
     }
 
     /**
