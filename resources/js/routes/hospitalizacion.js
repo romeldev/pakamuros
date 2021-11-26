@@ -24,5 +24,10 @@ export const hospitalizacionRoutes = {
             name: "hospitalizacion.camas",
             component: require('@viewsModuleHosp/AdministracionCamas.vue').default,
         },
+        {
+            path: "/spa/hospitalizacion/enfermeria",
+            name: "hospitalizacion.enfermeria",
+            component: require('@viewsModuleHosp/EnfermeriaHospitalizacion.vue').default,
+        },
     ]
 };

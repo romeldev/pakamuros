@@ -3,7 +3,8 @@
         <v-row>
             <v-col cols="12">
                 <h4>
-                    <span>Administración de camas</span>
+                    <v-chip color="grey lighten-2" label><span class="text-h5">HOSPITALIZACIÓN</span></v-chip>
+                    <v-chip color="blue blue-lighten-5" label><span class="text-white"><v-icon>mdi-bed</v-icon> Administración de camas</span></v-chip>
                     <v-btn
                         depressed
                         color="primary"
@@ -12,7 +13,7 @@
                         class="float-right text-xs mr-2"
                         @click="registrar()"
                     >
-                        <i class="fa fa-plus"></i> &nbsp; REGISTRAR
+                        <i class="fa fa-plus"></i> &nbsp; NUEVO INGRESO
                     </v-btn>
                 </h4>
                 <hr>

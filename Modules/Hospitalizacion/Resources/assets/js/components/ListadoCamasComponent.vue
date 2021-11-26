@@ -61,15 +61,15 @@
                     </template>
 
                     <template v-slot:item.actions="{ item }">
-                        <v-btn color="primary" icon tile x-small @click="consultar(item)">
-                            <v-icon>mdi-eye {{ item.IdCama }}</v-icon>
-                        </v-btn>
-                        <v-btn color="warning" icon tile x-small @click="modificar(item)" v-if="item.Estado">
-                            <v-icon>mdi-pencil</v-icon>
-                        </v-btn>
-                        <v-btn color="error" icon tile x-small @click="eliminar(item)" v-if="item.Estado">
-                            <v-icon>mdi-close</v-icon>
-                        </v-btn>
+                            <v-btn v-i color="primary" icon tile x-small @click="consultar(item)">
+                                <v-icon>mdi-eye {{ item.IdCama }}</v-icon>
+                            </v-btn>
+                            <v-btn color="warning" icon tile x-small @click="modificar(item)" v-if="item.Estado">
+                                <v-icon>mdi-pencil</v-icon>
+                            </v-btn>
+                            <v-btn color="error" icon tile x-small @click="eliminar(item)" v-if="item.Estado">
+                                <v-icon>mdi-close</v-icon>
+                            </v-btn>
                     </template>
 
                 </v-data-table>
@@ -159,7 +159,6 @@ export default {
                 {text: "N° HC", value: "paciente.NroHistoriaClinica"},
                 {text: "Servicio Actual", value: "servicio_paciente_actual"},
                 {text: "", value: "actions", sortable: false},
-
             ];
         },
 
