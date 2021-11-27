@@ -577,17 +577,11 @@ class OrdenLaboratorioController extends Controller
             if ($existe_validado && !$user->canCargo("Respons.Laboratorio")) {
                 throw new \Exception("No tienes permisos para eliminar ordenes con examenes validados");
             }
-            $examenes = $examenes->transform(function ($val_area) {
-                $val_area = $val_area->transform(function ($val_exam) {
-                    $val_exam->subexamenes->transform(function ($val) {
-                        return $val->setRelation('empleado', null)->setRelation('area_laboratorio', null);
-                    });
-                    return $val_exam->setRelation('empleado', null)->setRelation('area_laboratorio', null);
-                });
-                return $val_area;
-            });
 
-            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, json_encode(['orden' => $orden->toArray(), 'examenes' => $examenes->toArray()]));
+            $examenes = Examen::generateToAuditoriaFromCache($examenes);
+
+            $js_detalles = json_encode(['orden' => $orden->toArray(), 'examenes' => $examenes]);
+            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, $js_detalles);
             DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
             DB::delete("delete from Examenes WHERE child = 1 and IdOrdenLaboratorio = '$id'");
             DB::delete("delete from Examenes WHERE child = 0 and IdOrdenLaboratorio = '$id'");

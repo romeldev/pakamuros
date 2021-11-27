@@ -1,6 +1,5 @@
 <?php
-
-namespace Modules\Almacen\Helpers;
+namespace App\Helpers;
 
 class Needle
 {

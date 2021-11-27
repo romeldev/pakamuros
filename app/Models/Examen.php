@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Helpers\UtilityHelper;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
@@ -123,5 +124,36 @@ class Examen extends Model
     public function scopeGetCustomView($query)
     {
         return $this->scopeCustomView($query)->get();
+    }
+
+    public function delete()
+    {
+        // delete all related subexamenes
+        $this->pruebas()->delete();
+        // delete all related subexamenes
+        $this->subexamenes()->delete();
+
+        // delete the examen
+        return parent::delete();
+    }
+
+    public static function generateToAuditoriaFromCache($examenes)
+    {
+        $examenes = $examenes->toArray();
+
+        foreach ($examenes as $key_area => $area) {
+            foreach ($area as $key_exam => $examen) {
+                $examenes[$key_area][$key_exam] = UtilityHelper::removeNullFromArray($examen);
+                unset($examenes[ $key_area][$key_exam]['empleado']);
+                unset($examenes[ $key_area][$key_exam]['area_laboratorio']);
+                foreach ($examen['subexamenes'] as $key_sub_exam => $sub_examen) {
+                    $examenes[ $key_area][$key_exam][$key_sub_exam] = UtilityHelper::removeNullFromArray($sub_examen);
+                    unset($examenes[ $key_area][$key_exam]['subexamenes'][$key_sub_exam]['empleado']);
+                    unset($examenes[ $key_area][$key_exam]['subexamenes'][$key_sub_exam]['area_laboratorio']);
+                }
+            }
+        }
+
+        return $examenes;
     }
 }

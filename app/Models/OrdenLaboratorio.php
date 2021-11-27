@@ -137,6 +137,16 @@ class OrdenLaboratorio extends Model
         );
     }
 
+    public function empleado()
+    {
+        return $this->belongsTo('App\User', 'empleado_id', 'IdEmpleado');
+    }
+
+    public static function procedencias()
+    {
+        return OrdenLaboratorio::select('DescripcionProcedencia')->where('Estado', 'Completado')->groupBy('DescripcionProcedencia')->get();
+    }
+
     /**
      * Remueve un item de producción mensual almacenado en cache
      * en base al id_area, año y mes de este
@@ -177,11 +187,6 @@ class OrdenLaboratorio extends Model
         return $user;
     }
 
-    public static function procedencias()
-    {
-        return OrdenLaboratorio::select('DescripcionProcedencia')->where('Estado', 'Completado')->groupBy('DescripcionProcedencia')->get();
-    }
-
     public static function completadoPor($IdOrdenLaboratorio)
     {
         return OrdenLaboratorio::selectRaw('SIGH.dbo.Empleados.ApellidoPaterno,SIGH.dbo.Empleados.ApellidoMaterno,SIGH.dbo.Empleados.Nombres,Auditorias.FechaCreacion,OrdenesLaboratorio.IdOrdenLaboratorio')
@@ -205,14 +210,17 @@ class OrdenLaboratorio extends Model
             ->orderBy('id', 'desc')->first();
     }
 
-    public function empleado()
-    {
-        return $this->belongsTo('App\User', 'empleado_id', 'IdEmpleado');
-    }
-
     public function tomoMuestra()
     {
         $user = User::find($this->IdTomaMuestra);
         return isset($user->full_name) ? $user->full_name : '';
+    }
+    public function delete()
+    {
+        // delete all related examns
+        $this->examenes()->delete();
+
+        // delete the OrderLaboratorio
+        return parent::delete();
     }
 }

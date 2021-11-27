@@ -2,7 +2,7 @@
 
 namespace Modules\Almacen\Helpers;
 
-use Modules\Almacen\Helpers\Needle;
+use App\Helpers\Needle;
 
 class MovimientoDetalleNeedle extends Needle
 {
