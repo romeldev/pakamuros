@@ -147,9 +147,14 @@ class Examen extends Model
                 unset($examenes[ $key_area][$key_exam]['empleado']);
                 unset($examenes[ $key_area][$key_exam]['area_laboratorio']);
                 foreach ($examen['subexamenes'] as $key_sub_exam => $sub_examen) {
-                    $examenes[ $key_area][$key_exam][$key_sub_exam] = UtilityHelper::removeNullFromArray($sub_examen);
+                    $examenes[ $key_area][$key_exam]['subexamenes'][$key_sub_exam] = UtilityHelper::removeNullFromArray($sub_examen);
                     unset($examenes[ $key_area][$key_exam]['subexamenes'][$key_sub_exam]['empleado']);
                     unset($examenes[ $key_area][$key_exam]['subexamenes'][$key_sub_exam]['area_laboratorio']);
+                }
+                foreach ($examen['pruebas'] as $key_prueb => $prueba) {
+                    $examenes[ $key_area][$key_exam]['pruebas'][$key_prueb] = UtilityHelper::removeNullFromArray($prueba);
+                    unset($examenes[ $key_area][$key_exam]['pruebas'][$key_prueb]['parentvalrefdet']);
+                    unset($examenes[ $key_area][$key_exam]['pruebas'][$key_prueb]['DatosCombo']);
                 }
             }
         }
