@@ -29,7 +29,7 @@ class Auditoria extends Model
             //Habilito la inserción de primary key
             $maxAudId = Auditoria::max('IdAuditoria');
             DB::unprepared('SET IDENTITY_INSERT Auditorias ON');
-            $audi = Auditoria::create([
+            DB::table('Auditorias')->insert([
                 'IdAuditoria'    => (int) $maxAudId + 1,
                 'IdEmpleado'     => $idEmpleado,
                 'Tabla'          => $tabla,
@@ -37,8 +37,6 @@ class Auditoria extends Model
                 'IdReferencial'  => $idReferencial,
                 'Detalle'        => $detalle
             ]);
-
-            $audi->save();
             //Deshabilito la inserción de primary key
             DB::unprepared('SET IDENTITY_INSERT Auditorias OFF');
         } else {

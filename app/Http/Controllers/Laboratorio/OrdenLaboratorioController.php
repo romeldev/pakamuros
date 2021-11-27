@@ -549,10 +549,10 @@ class OrdenLaboratorioController extends Controller
     public function delete(Request $request)
     {
         $user = User::find($request->IdEmpleado);
+        $id = $request->IdOrdenLaboratorio;
+        $orden = OrdenLaboratorio::findOrFail($id);
         DB::beginTransaction();
         try {
-            $id = $request->IdOrdenLaboratorio;
-            $orden = OrdenLaboratorio::findOrFail($id);
             if ($orden->Estado === "Completado" && !$user->canCargo("Respons.Laboratorio")) {
                 throw new \Exception("No tienes permisos para eliminar una orden completada");
             }
@@ -593,11 +593,11 @@ class OrdenLaboratorioController extends Controller
             DB::delete("delete from Examenes WHERE child = 0 and IdOrdenLaboratorio = '$id'");
             DB::delete("delete from OrdenesLaboratorio WHERE IdOrdenLaboratorio = '$id'");
             Cache::forget('OL.ExamenesPorIdOL.' . $id);
-            DB::commit();
         } catch (\Exception $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
+        DB::commit();
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
         event(new OrdenEvent((int)$orden->IdOrdenLaboratorio, "Eliminar", $request->IdEmpleado, true, $orden));
         return ['status' => 200, 'message' => 'OK'];
@@ -617,15 +617,15 @@ class OrdenLaboratorioController extends Controller
     }
     public function editarExamenes(Request $request)
     {
+        $orden = OrdenLaboratorio::find($request->IdOrdenLaboratorio);
+        $examenes = $orden->examenes->sortBy('child');
+        $examenesReg = $examenes->pluck('Descripcion');
+        $examenesRegArray = $examenesReg->toArray();
+        $examenesNew = $request->examenes;
+        $examenesAdded = [];
+        $examenesRemoved = [];
         DB::beginTransaction();
         try {
-            $orden = OrdenLaboratorio::find($request->IdOrdenLaboratorio);
-            $examenes = $orden->examenes->sortBy('child');
-            $examenesReg = $examenes->pluck('Descripcion');
-            $examenesRegArray = $examenesReg->toArray();
-            $examenesNew = $request->examenes;
-            $examenesAdded = [];
-            $examenesRemoved = [];
             //Agrega nuevos examenes a una orden
             foreach ($examenesNew as $key => $value) {
                 //Se esta agregando un nuevo examen a la orden
@@ -662,20 +662,20 @@ class OrdenLaboratorioController extends Controller
 
                             $examenReg = $examenReg->setRelation('empleado', null);
 
+                            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg->toArray()));
                             DB::delete("delete from Examenes WHERE child = '1' and examen_id = '$examenReg->IdExamen'");
                             DB::delete("delete from Examenes WHERE child = '0' and IdExamen = '$examenReg->IdExamen'");
-                            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg->toArray()));
                         }
                     }
                 }
             }
             $this->verificarEstado($request->IdOrdenLaboratorio, $request->IdEmpleado);
-            DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
             throw new Exception($th->getMessage(), 1);
         }
         Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'EditarExamenes', $orden->IdOrdenLaboratorio);
+        DB::commit();
         $message = ['added' => $examenesAdded, 'removed' => $examenesRemoved];
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
         event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "EditarExamenes", $request->IdEmpleado, true, $message));
