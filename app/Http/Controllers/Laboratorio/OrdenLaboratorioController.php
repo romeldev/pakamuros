@@ -193,11 +193,7 @@ class OrdenLaboratorioController extends Controller
             return $agrupados;
         });
 
-        //dd($items->toArray());
-
         $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
-
-        //dd($items->toArray());
 
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio, json_encode(['orden' => $orden->toArray(), 'examenes' => $items->toArray()]));
@@ -636,13 +632,11 @@ class OrdenLaboratorioController extends Controller
             foreach ($examenes as $key => $examenReg) {
                 $examenRedDes = $examenReg['Descripcion'];
                 if (!in_array($examenRedDes, $examenesNewArray)) {
-                    //$examen_s = $examenReg->load('pruebas');
-                    // dd($examenReg);
                     if ($examenReg->examen_id === null) {
                         array_push($examenesRemoved, $examenRedDes);
                         if ($examenReg->child) {
-                            $examenReg = $examenReg->setRelation('empleado', null);
-                            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg->toArray()));
+                            $examenReg_temp = Examen::generateToAuditoriaExamen($examenReg->toArray());
+                            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg_temp));
                             DB::delete("delete from Pruebas where IdExamen = '$examenReg->IdExamen'");
                             DB::delete("delete from Examenes WHERE IdExamen = '$examenReg->IdExamen'");
                         } else {
@@ -650,13 +644,13 @@ class OrdenLaboratorioController extends Controller
                             foreach ($subExamenes as $key => $subexamen) {
                                 DB::delete("delete from Pruebas where IdExamen = '$subexamen->IdExamen'");
                             }
-                            $examenReg->subexamenes->transform(function ($item) {
-                                return $item->setRelation('empleado', null);
+                            $examenReg_temp = $examenReg->subexamenes->transform(function ($item) {
+                                return Examen::generateToAuditoriaExamen($item->toArray());
                             });
 
-                            $examenReg = $examenReg->setRelation('empleado', null);
+                            $examenReg_temp = Examen::generateToAuditoriaExamen($examenReg->toArray());
 
-                            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg->toArray()));
+                            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg_temp));
                             DB::delete("delete from Examenes WHERE child = '1' and examen_id = '$examenReg->IdExamen'");
                             DB::delete("delete from Examenes WHERE child = '0' and IdExamen = '$examenReg->IdExamen'");
                         }
