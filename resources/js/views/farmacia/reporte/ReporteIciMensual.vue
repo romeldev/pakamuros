@@ -92,10 +92,6 @@
                 <div class="alert alert-info pb-0">
                     <ul>
                         <li>
-                            Valorizado PDF en estado experimental, aún se está trabajando en formatos de donaciones e
-                            IDI mensual.
-                        </li>
-                        <li>
                             El reporte se genera de manera automática el primer día de cada mes a las 12:00 AM
                             (00:00 hrs).
                         </li>

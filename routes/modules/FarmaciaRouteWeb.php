@@ -20,4 +20,11 @@ Route::group(['prefix' => 'farmacia/reportes/ixi_mensual', 'namespace' => 'Farma
     Route::get('excel/{periodo}/{codigo}/{tipsum}', 'IxiMensualController@excel');
     Route::get('pdf/{periodo}/{codigo}/{tipsum}', 'IxiMensualController@pdf');
     Route::post('autorizar/{periodo}/{codigo}/{tipsum}', 'IxiMensualController@autorizar');
+
+});
+
+// Request associated to 'Reporte consumo total por mes farmacia'
+Route::group(['prefix' => 'farmacia/reportes/consumo_total_mes_farmacia', 'namespace' => 'Farmacia\Reportes'], function ()
+{
+    Route::get('download/{mes}/{anio}', 'ReporteConsumoMensualizadoFarmaciaController@download');
 });

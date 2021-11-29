@@ -30,5 +30,10 @@ export const farmaciaRoutes = {
             name: "farmacia.reporte.consumo_cuenta",
             component: require('../views/farmacia/reporte/ReporteConsumoCuenta').default,
         },
+        {
+            path: "/spa/farmacia/reporte/consumo_total_mensualizado",
+            name: "farmacia.reporte.consumo_total_mensualizado",
+            component: require('../views/farmacia/reporte/ReporteConsumoTotalMes').default,
+        },
     ]
 };

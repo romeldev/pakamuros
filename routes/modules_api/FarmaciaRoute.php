@@ -26,3 +26,9 @@ Route::group(['prefix' => 'farmacia/reportes/ixi_mensual', 'namespace' => 'Farma
     Route::get('buscar_por_periodo/{periodo}', 'IxiMensualController@buscarPorPeriodo');
     Route::get('indicadores/{periodo}/{codigo}/{tipsum}', 'IxiMensualController@getIndicadores');
 });
+
+// Request associated to 'Reporte consumo total por mes farmacia'
+Route::group(['prefix' => 'farmacia/reportes/consumo_total_mes_farmacia', 'namespace' => 'Farmacia\Reportes'], function ()
+{
+    Route::get('components', 'ReporteConsumoMensualizadoFarmaciaController@components');
+});

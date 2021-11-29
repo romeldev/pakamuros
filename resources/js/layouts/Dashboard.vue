@@ -303,6 +303,13 @@ export default {
               clave: "ID_ConsumoporNCuenta",
               color: "",
             },
+              {
+                  icon: "mdi-file-pdf",
+                  title: "Consumo de farmacias",
+                  to: { name: "farmacia.reporte.consumo_total_mensualizado" },
+                  clave: "id_saldos",
+                  color: "",
+              },
           ],
         },
 
