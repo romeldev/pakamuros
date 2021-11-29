@@ -578,9 +578,9 @@ class OrdenLaboratorioController extends Controller
                 throw new \Exception("No tienes permisos para eliminar ordenes con examenes validados");
             }
 
-            $examenes = Examen::generateToAuditoriaFromCache($examenes);
+            $examenes_temp = Examen::generateToAuditoriaFromCache($examenes);
 
-            $js_detalles = json_encode(['orden' => $orden->toArray(), 'examenes' => $examenes]);
+            $js_detalles = json_encode(['orden' => $orden->toArray(), 'examenes' => $examenes_temp]);
             Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, $js_detalles);
             DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
             DB::delete("delete from Examenes WHERE child = 1 and IdOrdenLaboratorio = '$id'");
