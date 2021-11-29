@@ -67,7 +67,7 @@ class Solicitud extends Model
     }
     public function getFechaRespuestaTextAttribute()
     {
-        return $this->fecha_respuesta;
+        return substr($this->fecha_respuesta,0,19);
     }
     public function getTipoSolicitudTextAttribute()
     {

@@ -154,7 +154,11 @@
                     <div>S/.{{ item.precio }}</div>
                   </template>
                   <template v-slot:item.actions="{ item }">
-                    <v-btn icon @click="checkAtion(item)">
+                    <v-btn
+                      icon
+                      @click="checkAtion(item)"
+                      :disabled="isNull(form.inventario_requerido_id)"
+                    >
                       <v-icon color="success">
                         {{
                           `${
@@ -168,7 +172,12 @@
                     <v-btn
                       icon
                       @click="openAnswerForm(item)"
-                      :disabled="is_create ? !form.show_btns.answer : !form.show_btns.editAnswer"
+                      :disabled="
+                        (is_create
+                          ? !form.show_btns.answer
+                          : !form.show_btns.editAnswer) ||
+                          isNull(form.inventario_requerido_id)
+                      "
                     >
                       <v-icon color="primary">
                         mdi-clipboard-list-outline
@@ -183,7 +192,11 @@
                   color="primary"
                   :loading="this.form.busy"
                   @click="save()"
-                  :disabled="is_create ? !form.show_btns.answer : !form.show_btns.editAnswer"
+                  :disabled="
+                    is_create
+                      ? !form.show_btns.answer
+                      : !form.show_btns.editAnswer
+                  "
                   >GUARDAR</v-btn
                 >
               </div>

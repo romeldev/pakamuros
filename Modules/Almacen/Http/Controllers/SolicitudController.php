@@ -126,21 +126,25 @@ class SolicitudController extends Controller
             $detalles = [];
             $is_devolucion = $request->tipo_solicitud_id == 2;
             if ($is_devolucion) {
+                if (isset(Solicitud::find($request->solicitud_id)->solicitud_devolucion)) {
+                    throw new \Exception("YA TIENE UNA SOLICITUD DE DEVOLUCIÓN REGISTRADA");
+                }
                 $detalles = $this->detalle(new Request(['id' => $request->solicitud_id]));
                 $detalles = $detalles['detalles']->toArray();
             } else {
                 $detalles = $request['detalles'];
             }
-            $maxSolNro =  Solicitud::where('centro_costo_requiere_id', $request->centro_costo_requiere_id)
-                ->max('nro_solicitud_por_centro_costo');
             $request->request->remove('id');
             $invReq = Inventario::find($request->inventario_requiere_id);
+            $cc_requiere_id = $invReq->almacen->centro_costo->id;
+            $maxSolNro =  Solicitud::where('centro_costo_requiere_id', $cc_requiere_id)
+                ->max('nro_solicitud_por_centro_costo');
             $request->merge([
                 'id'                              => (int) $maxId + 1,
                 'empleado_solicita_id'            => (int) Auth()->user()->IdEmpleado,
                 'nro_solicitud_por_centro_costo'  => (int) $maxSolNro + 1,
                 'tipo_solicitud'                  => 'P',
-                'centro_costo_requiere_id'        => $invReq->almacen->centro_costo->id,
+                'centro_costo_requiere_id'        => $cc_requiere_id,
             ]);
             DB::unprepared('SET IDENTITY_INSERT alm_solicitudes ON');
             $solicitud = Solicitud::create($request->all());
