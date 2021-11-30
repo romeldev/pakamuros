@@ -111,6 +111,7 @@ export default {
     InventarioId: { type: Number },
     centroCostoId: { type: Number },
     url: { type: String },
+    onlyWithStock: {type: Boolean, default: true }
     //filtersAvailable: { type: Array, required: false, default: () => Array('inventario','centro_costo','nombre_item') },
   },
   data: () => ({
@@ -122,6 +123,7 @@ export default {
     searchValues: new Form({
       inventario_id: null,
       centro_costo_id: null,
+      only_with_stock: true,
       NOMBRE_ITEM: null,
     }),
     pagination: { per_page: 6 },
@@ -152,6 +154,7 @@ export default {
         this.searchValues.reset();
         this.searchValues.inventario_id = this.InventarioId;
         this.searchValues.centro_costo_id = this.centroCostoId;
+        this.searchValues.only_with_stock = this.onlyWithStock;
         this.getRecords();
       }
     },
@@ -197,6 +200,7 @@ export default {
     },
     async getRecords() {
       this.loading_submit = true;
+      this.records = [];
       await axios
         .get(
           `/almacen/saldos/search/records?${this.getQueryParameters()}`

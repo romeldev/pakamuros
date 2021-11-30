@@ -101,4 +101,20 @@ class MovimientoDetalle extends Model
         }
         return $detalle;
     }
+
+    /**
+     * @return bool
+     */
+    public function NullifyDetail()
+    {
+        $movimiento = $this->movimiento;
+        /**INCREMENT SALDO */
+        $bienSiga = new SIGAPK($this->toArray());
+        if ($movimiento->tipo_movimiento === 'S') {
+            Saldo::IncomeItem($movimiento->inventario_origen_id, $bienSiga, $this->cantidad, $this->precio);
+        } else {
+            Saldo::OutcomeItem($movimiento->inventario_destino_id, $bienSiga, $this->cantidad, $this->precio);
+        }
+        return true;
+    }
 }

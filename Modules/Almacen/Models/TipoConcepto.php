@@ -14,5 +14,10 @@ class TipoConcepto extends Model
         'es_salida'      => 'boolean',
         'req_solicitud'  => 'boolean',
     ];
+
+    public function scopeNotReqSolicitud($query)
+    {
+        return $query->where('req_solicitud',false);
+    }
 }
 

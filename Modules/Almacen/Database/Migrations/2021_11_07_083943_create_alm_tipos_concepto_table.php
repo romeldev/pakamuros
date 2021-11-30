@@ -26,7 +26,8 @@ class CreateAlmTiposConceptoTable extends Migration
                 ['nombre' => 'Caja Chica', 'es_entrada' => true, 'es_salida' => false, 'req_solicitud' => false],
                 ['nombre' => 'Prestamo entre almacenes', 'es_entrada' => true, 'es_salida' => true, 'req_solicitud' => true],
                 ['nombre' => 'Devolución entre almacenes', 'es_entrada' => true, 'es_salida' => true, 'req_solicitud' => true],
-                ['nombre' => 'Consumo', 'es_entrada' => true, 'es_salida' => true, 'req_solicitud' => false],
+                ['nombre' => 'Consumo', 'es_entrada' => false, 'es_salida' => true, 'req_solicitud' => false],
+                ['nombre' => 'Devolución', 'es_entrada' => true, 'es_salida' => false, 'req_solicitud' => false],
                 ['nombre' => 'Ajuste de inventario', 'es_entrada' => true, 'es_salida' => true, 'req_solicitud' => false],
             ]
         );

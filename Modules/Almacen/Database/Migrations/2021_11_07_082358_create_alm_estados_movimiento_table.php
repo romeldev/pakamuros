@@ -23,7 +23,7 @@ class CreateAlmEstadosMovimientoTable extends Migration
             [
                 ['nombre' => 'Registrado','color' =>'success','icon' =>''],
                 ['nombre' => 'Anulado','color'    =>'error','icon' =>''],
-                ['nombre' => 'Oculto','color'     =>'success','icon' =>''],
+                ['nombre' => 'Oculto','color'     =>'','icon' =>'mdi-eye-off-outline'],
             ]
         );
     }

@@ -88,14 +88,16 @@ class Solicitud extends Model
             $is_resp_cc_requiere  = $centros_costo_id->contains($this->centro_costo_requiere_id);
             $is_resp_cc_requerido = $centros_costo_id->contains($this->centro_costo_requerido_id);
             $is_pendiente         = $this->estado_solicitud_id == 1;
-            $is_devolucion        = $this->estado_solicitud_id == 1;
+            $is_definitivo        = $this->estado_solicitud_id == 5;
+            $is_devolucion        = $this->tipo_solicitud_id   == 2;
+            $is_discharge         =  $this->estado_solicitud->is_discharge;
             $have_sol_dev         = $this->tipo_solicitud_id == 1 ? isset($this->solicitud_devolucion) : false;
 
             $btns->edit       = $is_resp_cc_requiere && $is_pendiente;
             $btns->delete     = $is_resp_cc_requiere && $is_pendiente;
             $btns->answer     = $is_resp_cc_requerido && $is_pendiente;
-            $btns->editAnswer = $is_resp_cc_requerido && $is_empleado_resp && $this->estado_solicitud->is_discharge && !$have_sol_dev;
-            $btns->return     = $is_resp_cc_requerido && $is_empleado_resp && $this->estado_solicitud->is_discharge && !$have_sol_dev;
+            $btns->editAnswer = $is_resp_cc_requerido && $is_empleado_resp && $is_discharge && !$have_sol_dev && !$is_definitivo;
+            $btns->return     = !$is_devolucion && $is_resp_cc_requerido && $is_empleado_resp && $is_discharge && !$have_sol_dev && !$is_definitivo;
         }
         return $btns;
     }
@@ -141,7 +143,11 @@ class Solicitud extends Model
     }
     public function solicitud_devolucion()
     {
-        return $this->HasOne(Solicitud::class,'solicitud_id');
+        return $this->hasOne(Solicitud::class,'solicitud_id');
+    }
+    public function solicitud_requerimiento()
+    {
+        return $this->belongsTo(Solicitud::class,'solicitud_id');
     }
 
     /**
@@ -188,11 +194,13 @@ class Solicitud extends Model
 
     private function addRespuestaDetails(array $detalles): MovimientoNeedle
     {
+        $count_completed = 0;
         $movNeedle = $this->generateMovNeedle();
         foreach ($detalles as $key => $valueCab) {
             $detailCab = SolicitudDetalleCab::findOrFail($valueCab['id']);
             $detailCab->cantidad_atendida = $valueCab['cantidad_atendida'];
             $detailCab->save();
+            $count_completed +=  $detailCab->cantidad_atendida == $detailCab->cantidad_solicitada ? 1: 0;
             $sigaPK = (new SIGAPK($detailCab->toArray()))->toArray();
             if (count($valueCab['detalles']) > 0) {
                 foreach ($valueCab['detalles'] as $key => $value) {
@@ -220,6 +228,13 @@ class Solicitud extends Model
                 }
             }
         }
+        $is_competed = $count_completed == count($detalles);
+        if ($is_competed && $this->tipo_solicitud_id == 2) {
+            $this->estado_solicitud_id = 3;
+            $this->solicitud_requerimiento->estado_solicitud_id = 3;
+            $this->solicitud_requerimiento->save();
+            $this->save();
+        }
         //MOVIMIENTO DE SALIDA
         Movimiento::AddNewMovimiento($movNeedle);
         //MOVIMIENTO DE ENTRADA
@@ -236,7 +251,7 @@ class Solicitud extends Model
                 'inventario_origen_id'   => $this->inventario_requerido_id,
                 'inventario_destino_id'  => $this->inventario_requiere_id,
                 'tipo_movimiento'        => 'S',
-                'tipo_concepto_id'       => 2,
+                'tipo_concepto_id'       => $this->tipo_solicitud_id == 2 ? 3 :2,
                 'tipo_documento_id'      => 2,
                 'estado_movimiento_id'   => 1,
                 'empleado_id'            => (int) Auth()->user()->IdEmpleado,

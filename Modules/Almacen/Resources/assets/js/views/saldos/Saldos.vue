@@ -5,16 +5,6 @@
       style="background-color: #fff"
     >
       <h3 class="my-0">SALDOS DISPONIBLES</h3>
-      <v-btn
-        depressed
-        color="success"
-        class="float-right text-xs mr-2"
-        v-if="can(clave, 'Agregar')"
-        :loading="loading"
-        @click="openBienForm('CREATE')"
-      >
-        <i class="fa fa-plus"></i> &nbsp; REGISTRAR
-      </v-btn>
     </div>
     <div class="card mb-0">
       <div class="card-body">
@@ -28,12 +18,11 @@
             <th class="py-1" width="5%">N° Inv.</th>
             <th class="py-1" width="10%">Almancen</th>
             <th class="py-1" width="10%">Centro Costo</th>
-            <th class="py-1" width="30%">Nombre Producto</th>
+            <th class="py-1" width="35%">Nombre Producto</th>
             <th class="py-1" width="10%">Unidad Medida</th>
             <th class="py-1" width="10%">Cantidad</th>
             <th class="py-1" width="10%">Precio</th>
             <th class="py-1" width="10%">Total</th>
-            <th class="py-1" width="5%">Acciones</th>
           </tr>
 
           <tr></tr>
@@ -46,49 +35,6 @@
             <td>{{ row.cantidad }}</td>
             <td>S/.{{ row.precio }}</td>
             <td>S/.{{ row.total }}</td>
-            <td>
-              <v-menu bottom offset-y>
-                <template v-slot:activator="{ on, attrs }">
-                  <v-btn
-                    class="ma-0"
-                    v-bind="attrs"
-                    v-on="on"
-                    color="primary"
-                    x-small
-                  >
-                    Acciones
-                    <v-icon right dark>
-                      mdi-arrow-down-drop-circle-outline
-                    </v-icon></v-btn
-                  >
-                </template>
-                <v-list>
-                  <v-list-item
-                    v-if="can(clave, 'Modificar') && row.show_btns.edit"
-                    @click="openBienForm('UPDATE', row)"
-                  >
-                    <v-list-item-title class="blue--text">
-                      <v-icon color="blue" left dark>
-                        mdi-pencil-outline
-                      </v-icon>
-                      Editar</v-list-item-title
-                    >
-                  </v-list-item>
-                  <v-list-item
-                    @click="eliminar(item)"
-                    color="red"
-                    v-if="can(clave, 'Eliminar')"
-                  >
-                    <v-list-item-title class="red--text">
-                      <v-icon color="red" left dark
-                        >mdi-trash-can-outline</v-icon
-                      >
-                      Eliminar</v-list-item-title
-                    >
-                  </v-list-item>
-                </v-list>
-              </v-menu>
-            </td>
           </tr>
         </simple-data-table>
       </div>
@@ -154,11 +100,6 @@ export default {
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);
   },
   methods: {
-    openBienForm(action, item = null) {
-      this.showForm.bien = true;
-      this.actionForm.bien = action;
-      this.itemSelected = item;
-    },
   },
 };
 </script>

@@ -6,6 +6,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Helpers\MovimientoNeedle;
+use Modules\Almacen\Http\Requests\MovStoreRequest;
 use Modules\Almacen\Models\EstadoMovimiento;
 use Modules\Almacen\Models\Inventario;
 use Modules\Almacen\Models\Movimiento;
@@ -52,7 +53,7 @@ class MovimientoController extends Controller
             ];
         });
         $tipos_mov = Movimiento::TiposMovimiento();
-        $conceptos_mov = TipoConcepto::get()->transform(function ($item) {
+        $conceptos_mov = TipoConcepto::NotReqSolicitud()->get()->transform(function ($item) {
             return [
                 'value'           => $item->id,
                 'text'            => $item->nombre,
@@ -68,14 +69,6 @@ class MovimientoController extends Controller
                 'text'  => $item->nombre
             ];
         });
-        /*
-        $estados_sol =  EstadoSolicitud::orderBy('nombre')->get()->transform(function ($item) {
-            return [
-                'value' => $item->id,
-                'text'  => $item->nombre
-            ];
-        });*/
-
         return compact('inventario_origen', 'inventario_destino', 'estados_mov', 'tipos_mov', 'conceptos_mov', 'tipos_doc');
     }
     public function records(Request $request)
@@ -85,7 +78,7 @@ class MovimientoController extends Controller
         return $records->paginate($per_page);
     }
 
-    public function store(Request $request)
+    public function store(MovStoreRequest $request)
     {
         DB::beginTransaction();
         try {
@@ -97,6 +90,21 @@ class MovimientoController extends Controller
             DB::rollBack();
             return ['status' => 500, 'message' => $e->getMessage()];
         }
+    }
+
+    public function nullify(MovStoreRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $usuario_id = (int) Auth()->user()->IdEmpleado;
+            $mov = Movimiento::find($request->id);
+            $mov->Nullify();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ['status' => 500, 'message' => $e->getMessage()];
+        }
+        DB::commit();
+        return ['status' => 200, 'message' => "Operación realizada con exito"];
     }
 
     private function getRecords($request)

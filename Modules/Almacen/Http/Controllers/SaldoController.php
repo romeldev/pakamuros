@@ -56,7 +56,13 @@ class SaldoController extends Controller
     {
         $records =  Saldo::with(['inventario','bien' => function ($query) {
             return $query->defaultSelect();
-        }])->HaveStock();
+        }]);
+
+        $only_with_stock = strtolower($request->only_with_stock) == 'true';
+
+        if ($only_with_stock) {
+            $records->HaveStock();
+        }
 
         if ($request->inventario_id != null) {
             $records->where('inventario_id', $request->inventario_id);

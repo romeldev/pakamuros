@@ -34,8 +34,6 @@
             <th class="py-1" width="10%">F. Respuesta</th>
             <th class="py-1" width="5%">Acciones</th>
           </tr>
-
-          <tr></tr>
           <tr slot-scope="{ index, row }" :key="index">
             <td>{{ row.nro_solicitud_por_centro_costo }}</td>
             <td>
@@ -49,12 +47,12 @@
             <td>{{ row.centro_costo_solicita.nombre }}</td>
             <td>{{ row.centro_costo_solicitado.nombre }}</td>
             <td>
-              <v-chip small outlined label :color="row.tipo_solicitud.color">
-                <v-avatar left>
+              <v-btn small text :color="row.tipo_solicitud.color" class="px-0">
+                {{ row.tipo_solicitud.nombre }}
+                <v-avatar right>
                   <v-icon>{{ row.tipo_solicitud.icon }}</v-icon>
                 </v-avatar>
-                {{ row.tipo_solicitud.nombre }}
-              </v-chip>
+              </v-btn>
             </td>
             <td>{{ row.fecha_creacion_text }}</td>
             <td>{{ row.fecha_respuesta_text }}</td>
@@ -126,7 +124,7 @@
                     >
                   </v-list-item>
                   <v-list-item
-                    @click="eliminar(item)"
+                    @click="anular(row)"
                     color="red"
                     v-if="can(clave, 'Eliminar') && row.show_btns.delete"
                   >
@@ -285,6 +283,32 @@ export default {
         tipo_solicitud_id: 2,
         detalles: [],
       };
+    },
+    anular(item) {
+      let url_action = `/almacen/solicitudes/nullify`;
+      let temp = new Form(item);
+      temp
+        .post(url_action)
+        .then(({ data }) => {
+          if (data.status == "200") {
+            this.refreshRecords();
+            Toast.fire({
+              icon: "success",
+              title: data.message,
+            });
+          } else {
+            Toast.fire({
+              icon: "error",
+              title: data.message,
+            });
+          }
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+        });
     },
   },
 };

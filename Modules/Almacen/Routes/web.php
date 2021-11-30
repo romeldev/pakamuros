@@ -73,6 +73,7 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('search', 'SolicitudController@search');
         Route::post('store', 'SolicitudController@store');
         Route::post('update', 'SolicitudController@update');
+        Route::post('nullify', 'SolicitudController@nullify');
         Route::post('respuesta/store', 'SolicitudController@respuestaStore');
         Route::post('respuesta/update', 'SolicitudController@respuestaUpdate');
         Route::get('detalle', 'SolicitudController@detalle');
@@ -83,6 +84,7 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('form-means', 'MovimientoController@formMeans');
         Route::get('records', 'MovimientoController@records');
         Route::post('store', 'MovimientoController@store');
+        Route::post('nullify', 'MovimientoController@nullify');
         /*Route::get('detalle', 'IngresosController@detalle');
         Route::post('detalle/store', 'IngresosController@store');
         Route::post('detalle/nullify', 'IngresosController@nullify');*/

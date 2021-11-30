@@ -22,35 +22,38 @@
               </div>
               <div class="col-12 col-md-6">
                 <v-select
-                  hide-details
                   dense
                   outlined
                   label="TIPO MOVIMIENTO"
                   :items="entriesTiposMov"
                   v-model="form.tipo_movimiento"
+                  :hide-details="!form.errors.has('tipo_movimiento')"
+                  :error-messages="form.errors.getAll('tipo_movimiento')"
                 >
                 </v-select>
               </div>
               <div class="col-12 col-md-6">
                 <v-select
-                  hide-details
                   dense
                   outlined
                   label="CONCEPTO MOVIMIENTO"
                   :items="entriesConceptoMovFiltered"
                   v-model="form.tipo_concepto_id"
                   auto
+                  :hide-details="!form.errors.has('tipo_concepto_id')"
+                  :error-messages="form.errors.getAll('tipo_concepto_id')"
                 >
                 </v-select>
               </div>
               <div class="col-12 col-md-6">
                 <v-select
-                  hide-details
                   dense
                   outlined
                   label="TIPO DOC."
                   :items="entriesTiposDoc"
                   v-model="form.tipo_documento_id"
+                  :hide-details="!form.errors.has('tipo_documento_id')"
+                  :error-messages="form.errors.getAll('tipo_documento_id')"
                 >
                 </v-select>
               </div>
@@ -58,100 +61,53 @@
                 <v-text-field
                   outlined
                   dense
-                  hide-details
                   label="CODIGO DOC."
                   v-model="form.codigo_documento"
+                  :hide-details="!form.errors.has('codigo_documento')"
+                  :error-messages="form.errors.getAll('codigo_documento')"
                 >
                 </v-text-field>
               </div>
-              <div class="col-12">
-                <v-select
-                  v-model="form.inventario_origen_id"
-                  :items="entriesInvOrigenFiltered"
-                  label="INVENTARIO ORIGEN"
-                  hide-details
-                  dense
-                  outlined
-                ></v-select>
-              </div>
-              <div class="col-12">
-                <v-select
-                  v-model="form.inventario_destino_id"
-                  :items="entriesInvDestinoFiltered"
-                  label="INVENTARIO DESTINO"
-                  hide-details
-                  dense
-                  outlined
-                  :disabled="form.inventario_origen_id == null"
-                ></v-select>
-              </div>
-              <template v-if="reqSolicitud">
+              <template v-if="isSalida">
                 <div class="col-12">
-                  <v-text-field
-                    hide-details
+                  <v-select
+                    v-model="form.inventario_origen_id"
+                    :items="entriesInvOrigenFiltered"
+                    label="INVENTARIO ORIGEN"
                     dense
                     outlined
-                    label="SOLICITUD"
-                    v-bind:value="solicitudText"
-                    append-outer-icon="mdi-magnify"
-                    @click:append-outer="openSolicitudSearch()"
-                  >
-                  </v-text-field>
+                    :disabled="form.detalles.length > 0"
+                    :hide-details="!form.errors.has('inventario_origen_id')"
+                    :error-messages="form.errors.getAll('inventario_origen_id')"
+                  ></v-select>
                 </div>
               </template>
-              <template v-if="!reqSolicitud">
+              <template v-if="!isSalida">
                 <div class="col-12">
-                  <fieldset>
-                    <legend
-                      style="
-                        display: flex !important;
-                        justify-content: space-around !important;
-                      "
-                    >
-                      BUSQUEDA DE BIEN O PRODUCTO
-                    </legend>
-                    <v-btn-toggle v-model="toggle_exclusive" multiple>
-                      <v-text-field
-                        outlined
-                        dense
-                        hide-details
-                        label="GRUPO"
-                        v-model="itemSearchVal.GRUPO_BIEN"
-                        :disabled="form.inventario_destino_id == null"
-                      >
-                      </v-text-field>
-                      <v-text-field
-                        outlined
-                        dense
-                        hide-details
-                        label="CLASE"
-                        v-model="itemSearchVal.CLASE_BIEN"
-                        :disabled="form.inventario_destino_id == null"
-                      >
-                      </v-text-field>
-                      <v-text-field
-                        outlined
-                        dense
-                        hide-details
-                        label="FAMILIA"
-                        v-model="itemSearchVal.FAMILIA_BIEN"
-                        :disabled="form.inventario_destino_id == null"
-                      >
-                      </v-text-field>
-                      <v-text-field
-                        outlined
-                        dense
-                        hide-details
-                        label="BIEN"
-                        v-model="itemSearchVal.ITEM_BIEN"
-                        :disabled="form.inventario_destino_id == null"
-                        v-on:keyup.enter="buscarItem()"
-                        append-outer-icon="mdi-magnify"
-                        @click:append-outer="openItemSearch()"
-                      >
-                      </v-text-field>
-                    </v-btn-toggle>
-                  </fieldset>
+                  <v-select
+                    v-model="form.inventario_destino_id"
+                    :items="entriesInvDestinoFiltered"
+                    label="INVENTARIO DESTINO"
+                    dense
+                    outlined
+                    :hide-details="!form.errors.has('inventario_destino_id')"
+                    :error-messages="
+                      form.errors.getAll('inventario_destino_id')
+                    "
+                  ></v-select>
+                </div>
+              </template>
+              <template>
+                <div class="col-12">
+                  <v-btn
+                    @click="openItemSearch()"
+                    block
+                    color="primary"
+                    :disabled="isSalida ? isNull(form.inventario_origen_id) : isNull(form.inventario_destino_id)"
+                  >
+                    <v-icon left> mdi-magnify </v-icon>
+                    BUSCAR STOCK DISPONIBLE
+                  </v-btn>
                 </div>
               </template>
               <div class="col-12">
@@ -194,13 +150,6 @@
                   }"
                   :items-per-page="5"
                 >
-                  <template v-slot:item.ITEM_BIEN="{ item }">
-                    <div>
-                      {{
-                        `${item.GRUPO_BIEN}.${item.CLASE_BIEN}.${item.FAMILIA_BIEN}.${item.ITEM_BIEN}`
-                      }}
-                    </div>
-                  </template>
                   <template v-slot:item.cantidad="{ item }">
                     <v-text-field
                       dense
@@ -239,8 +188,9 @@
     <modal-stock-search
       :showModal.sync="showForm.itemSearch"
       :return.sync="itemSelected"
-      :InventarioId="form.inventario_origen_id"
+      :InventarioId="isSalida ? form.inventario_origen_id : form.inventario_destino_id"
       :url="url"
+      :onlyWithStock="isSalida"
     ></modal-stock-search>
     <modal-solicitud-search
       :showModal.sync="showForm.solicitudSearch"
@@ -277,7 +227,7 @@ export default {
     form: new Form({
       id: null,
       inventario_origen_id: null,
-      inventario_destino_id: null,
+      inventario_destino_id: 1,
       tipo_movimiento: "S",
       tipo_concepto_id: null,
       tipo_documento_id: null,
@@ -325,7 +275,7 @@ export default {
       centro_costo_requerido_id: null,
       estado_solicitud_id: null,
       tipo_solicitud: null,
-      detalles: new Array()
+      detalles: new Array(),
     }),
     disableButtons: new Form({
       removeDetalle: true,
@@ -349,6 +299,9 @@ export default {
       }
       return false;
     },
+    isSalida() {
+      return this.form.tipo_movimiento == "S";
+    },
     solicitudText() {
       return this.form.solicitud_id == null
         ? ""
@@ -357,25 +310,24 @@ export default {
     RespHeaders() {
       let is_create = this.actions === "CREATE";
       let header = [
-        { text: `Cod. Bien.`, value: "ITEM_BIEN", sortable: false },
         { text: `Bien`, value: "NOMBRE_ITEM", sortable: false },
         {
           text: `${is_create ? "Solicito" : "Solicitado"}`,
-          value: "cantidad_solicitada",
+          value: "cantidad",
+          sortable: false,
+        },
+        {
+          text: `Stock`,
+          value: "max_saldo",
+          sortable: false,
+        },
+        {
+          text: `Precio`,
+          value: "precio",
           sortable: false,
         },
         { text: "", value: "actions", sortable: false, width: "15px" },
       ];
-      header.splice(3, 0, {
-        text: `Stock`,
-        value: "max_saldo",
-        sortable: false,
-      });
-      header.splice(4, 0, {
-        text: `Precio`,
-        value: "precio",
-        sortable: false,
-      });
       return header;
     },
     entriesConceptoMovFiltered() {
@@ -387,16 +339,12 @@ export default {
     },
     entriesInvOrigenFiltered() {
       return this.entriesInvOrigen.filter((item) => {
-        return this.reqSolicitud
-          ? item.value != 1
-          : true;
+        return this.isSalida ? item.value != 1 : true;
       });
     },
     entriesInvDestinoFiltered() {
       return this.entriesInvDestino.filter((item) => {
-        return this.reqSolicitud
-          ? item.value != 1
-          : true;
+        return !this.isSalida ? item.value != 1 : true;
       });
     },
     dialogState: {
@@ -443,14 +391,21 @@ export default {
     "form.tipo_movimiento": {
       handler: function (val, oldVal) {
         this.form.tipo_concepto_id = null;
+        if (val == "S") {
+          this.form.inventario_origen_id = null;
+          this.form.inventario_destino_id = 1;
+        } else {
+          this.form.inventario_origen_id = 1;
+          this.form.inventario_destino_id = null;
+        }
       },
     },
     "form.tipo_concepto_id": {
       handler: function (val, oldVal) {
         this.form.tipo_documento_id = null;
         this.form.codigo_documento = null;
-        this.form.inventario_origen_id = null;
-        this.form.inventario_destino_id = null;
+        //this.form.inventario_origen_id = null;
+        //this.form.inventario_destino_id = null;
       },
     },
     "form.inventario_origen_id": {
@@ -567,7 +522,6 @@ export default {
           x.FAMILIA_BIEN === item.FAMILIA_BIEN &&
           x.ITEM_BIEN === item.ITEM_BIEN
       );
-      console.log(foundIndex, item);
       if (foundIndex != -1) {
         this.form.detalles.splice(foundIndex, 1);
       }

@@ -159,28 +159,15 @@ class Movimiento extends Model
     /**
      * Nullify INVENTARIOCABECERA WITH REMOVED DETAIL
      *
-     * @param InventarioDetalle $invDetalle
      * @return InventarioCabecera
      */
-    public function Nullify(InventarioDetalle $invDetalle)
+    public function Nullify()
     {
-        $invCab = InventarioCabecera::firstWhere([
-            ['inventario_id', '=', $invDetalle->inventario_id],
-            ['TIPO_BIEN', '=', $invDetalle->TIPO_BIEN],
-            ['GRUPO_BIEN', '=', $invDetalle->GRUPO_BIEN],
-            ['CLASE_BIEN', '=', $invDetalle->CLASE_BIEN],
-            ['FAMILIA_BIEN', '=', $invDetalle->FAMILIA_BIEN],
-            ['ITEM_BIEN', '=', $invDetalle->ITEM_BIEN]
-        ]);
-        $invDetalle->estado = false;
-        $invDetalle->save();
-        $lastInvDetalle = $invCab->last_detalle;
-        //UPDATE CABECERA
-        $invCab->cantidad           = $invCab->cantidad - $invDetalle->cantidad;
-        $invCab->precio             = $lastInvDetalle->precio;
-        $invCab->total              = ($invCab->cantidad) * ($lastInvDetalle->precio);
-        $invCab->cantidad_saldo     = $invCab->cantidad_saldo - $invDetalle->cantidad;
-        $invCab->save();
-        return $invCab;
+        $this->estado_movimiento_id = 2;
+        $this->save();
+
+        foreach ($this->detalles as $key => $detalle) {
+            $detalle->NullifyDetail();
+        }
     }
 }
