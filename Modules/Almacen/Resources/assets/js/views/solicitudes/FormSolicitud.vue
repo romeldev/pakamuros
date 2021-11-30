@@ -374,7 +374,6 @@ export default {
         });
     },
     addBien() {
-        console.log(this.itemSelected);
       let temp_item = { ...this.itemSelected.data() };
       if (temp_item.ITEM_BIEN != null) {
         let foundIndex = null;

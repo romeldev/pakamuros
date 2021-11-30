@@ -23,17 +23,8 @@
           :resource="resource"
           :filtersAvailable="Array('inventario')"
           ref="childIngresosSimpleDataTable"
+          :headersTable="headers"
         >
-          <tr slot="heading">
-            <th class="py-1" width="5%">N°</th>
-            <th class="py-1" width="10%">Estado</th>
-            <th class="py-1" width="10%">Solicitante</th>
-            <th class="py-1" width="10%">Solicitado</th>
-            <th class="py-1" width="10%">T. Solicitud</th>
-            <th class="py-1" width="10%">F. Registro</th>
-            <th class="py-1" width="10%">F. Respuesta</th>
-            <th class="py-1" width="5%">Acciones</th>
-          </tr>
           <tr slot-scope="{ index, row }" :key="index">
             <td>{{ row.nro_solicitud_por_centro_costo }}</td>
             <td>
@@ -161,7 +152,7 @@
 </template>
 
 <script>
-import SimpleDataTable from "../../components/SimpleDataTable.vue";
+import SimpleDataTable from "../../components/SimpleDataTableBeta.vue";
 import FormSolicitud from "./FormSolicitud.vue";
 import FormAnswer from "./FormAnswer.vue";
 import FormView from "./FormView.vue";
@@ -224,6 +215,16 @@ export default {
   },
   created() {
     this.$store.dispatch("checkSubModulosAccess", this.clave);
+    this.headers = [
+      { text: `N°`, value: "nro_solicitud_por_centro_costo", sortable: false },
+      { text: `Estado`, value: "estado_solicitud", sortable: false },
+      {text: "Solicitante", value: "centro_costo_solicita", sortable: false},
+      {text: "Solicitado", value: "centro_costo_solicitado", sortable: false},
+      {text: "T. Solicitud", value: "tipo_solicitud", sortable: false},
+      {text: "F. Registro", value: "fecha_creacion_text", sortable: false},
+      {text: "F. Respuesta", value: "fecha_respuesta_text", sortable: false},
+      { text: "", value: "actions", sortable: false, width: "7rem" },
+    ];
   },
   async mounted() {
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);

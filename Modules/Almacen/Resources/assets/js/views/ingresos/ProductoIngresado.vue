@@ -27,7 +27,7 @@
 
           <tr></tr>
           <tr slot-scope="{ index, row }" :key="index">
-            <td>{{ row.inventario.id }}</td>
+            <td>{{ row.inventario.numero_inventario }}</td>
             <td>{{ row.inventario.almacen.nombre }}</td>
             <td>{{ row.inventario.almacen.centro_costo.nombre }}</td>
             <td>{{ row.bien.NOMBRE_ITEM }}</td>
