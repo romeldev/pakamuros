@@ -64,13 +64,16 @@ class Inventario extends Model
         $builder->whereIn('almacen_id', $almacenes_id);
     }
 
-    public function getResponsablesIdAttribute() : Collection
+    public function getResponsablesIdAttribute(): Collection
     {
         return $this->almacen->responsables_id;
     }
 
     public function getFullNameAttribute()
     {
+        if ($this->id == 1) {
+            return 'SIN INVENTARIO';
+        }
         return $this->almacen->centro_costo->nombre  . " - " . $this->almacen->nombre . " - " .  "INV N°" . $this->numero_inventario;
     }
 

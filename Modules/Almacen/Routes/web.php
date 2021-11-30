@@ -85,8 +85,8 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('records', 'MovimientoController@records');
         Route::post('store', 'MovimientoController@store');
         Route::post('nullify', 'MovimientoController@nullify');
-        /*Route::get('detalle', 'IngresosController@detalle');
-        Route::post('detalle/store', 'IngresosController@store');
+        Route::get('detalle/{movimiento}', 'MovimientoController@detalle');
+        /*Route::post('detalle/store', 'IngresosController@store');
         Route::post('detalle/nullify', 'IngresosController@nullify');*/
     });
     Route::group(['prefix' => 'saldos','middleware'=>'auth'], function () {

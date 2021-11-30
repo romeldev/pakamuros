@@ -19,11 +19,25 @@ class MovimientoController extends Controller
     const nElementosPagina = 10;
     public function filter()
     {
-        $inventories = Inventario::ByUserAuth()->select('id', 'numero_inventario', 'almacen_id')
-            ->where('estado_inventario_id', 1)->get()->transform(function ($item) {
-                return ['value' => intval($item->id), 'text' => "N° $item->numero_inventario - " . $item->almacen->nombre . " - " . $item->almacen->centro_costo->nombre];
+        $inventario_origen =  Inventario::where('estado_inventario_id', '!=', 4)
+            ->ByUserAuth()
+            ->OrIsHidden()
+            ->get()->transform(function ($item) {
+                return [
+                    'value' => $item->id,
+                    'text'  => $item->full_name
+                ];
             });
-        return compact('inventories');
+
+        $inventario_destino =  Inventario::where('estado_inventario_id', '!=', 4)
+            ->OrIsHidden()
+            ->get()->transform(function ($item) {
+                return [
+                    'value' => $item->id,
+                    'text'  => $item->full_name
+                ];
+            });
+        return compact('inventario_origen','inventario_destino');
     }
     public function formMeans()
     {
@@ -34,7 +48,7 @@ class MovimientoController extends Controller
             ->get()->transform(function ($item) {
                 return [
                     'value' => $item->id,
-                    'text'  => $item->almacen->centro_costo->nombre . "-" . $item->almacen->nombre . "-INVENTARIO N° " . $item->numero_inventario
+                    'text'  => $item->full_name
                 ];
             });
 
@@ -43,7 +57,7 @@ class MovimientoController extends Controller
             ->get()->transform(function ($item) {
                 return [
                     'value' => $item->id,
-                    'text'  => $item->almacen->centro_costo->nombre . "-" . $item->almacen->nombre . "- INVENTARIO N° " . $item->numero_inventario
+                    'text'  => $item->full_name
                 ];
             });
         $estados_mov = EstadoMovimiento::get()->transform(function ($item) {
@@ -107,16 +121,22 @@ class MovimientoController extends Controller
         return ['status' => 200, 'message' => "Operación realizada con exito"];
     }
 
+    public function detalle(Movimiento $movimiento)
+    {
+        $detalles = $movimiento->detalles;
+        return compact('detalles');
+    }
+
     private function getRecords($request)
     {
         $records = Movimiento::ByUserAuth()
-        ->with(['detalles', 'inventario_origen', 'inventario_destino'])
-        ->orderBy('id','desc');
+            ->with(['detalles', 'inventario_origen', 'inventario_destino'])
+            ->orderBy('id', 'desc');
         if ($request->inventario_origen_id != null) {
-            $records->where('inventario_id', $request->inventario_id);
+            $records->where('inventario_origen_id', $request->inventario_origen_id);
         }
         if ($request->inventario_destino_id != null) {
-            $records->where('inventario_id', $request->inventario_id);
+            $records->where('inventario_destino_id', $request->inventario_destino_id);
         }
         if ($request->nombre_item != null) {
             $records->WhereByItemName($request->nombre_item);

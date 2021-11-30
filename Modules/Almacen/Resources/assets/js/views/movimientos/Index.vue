@@ -21,7 +21,7 @@
         <simple-data-table
           :applyCustomer="true"
           :resource="resource"
-          :filtersAvailable="Array('inventario')"
+          :filtersAvailable="Array('invOrigen','invDestino','movTipo')"
           ref="childIngresosSimpleDataTable"
         >
           <tr slot="heading">
@@ -76,10 +76,18 @@
                       Editar</v-list-item-title
                     >
                   </v-list-item>
+                   <v-list-item @click="openDetallesModal(row)">
+                    <v-list-item-title class="success--text">
+                      <v-icon color="success" left dark>
+                        mdi-eye-outline
+                      </v-icon>
+                      Ver Detalles</v-list-item-title
+                    >
+                  </v-list-item>
                   <v-list-item
                     @click="anular(row)"
                     color="red"
-                    v-if="can(clave, 'Eliminar') /*&& row.show_btns.delete*/"
+                    v-if="can(clave, 'Eliminar') && row.show_btns.delete"
                   >
                     <v-list-item-title class="red--text">
                       <v-icon color="red" left dark
@@ -101,12 +109,18 @@
       :item="itemSelected"
       :url="resource"
     ></form-mov>
+    <modal-watch-mov
+      :showModal.sync="showForm.detalles"
+      :item="itemSelected"
+      :url="resource"
+    ></modal-watch-mov>
   </div>
 </template>
 
 <script>
 import SimpleDataTable from "../../components/SimpleDataTable.vue";
 import FormMov from "./FormMov.vue";
+import ModalWatchMov from "./ModalWatchMov.vue";
 export default {
   props: {
     clave: { type: String, required: false, default: "OXPRESC" },
@@ -114,6 +128,7 @@ export default {
   components: {
     SimpleDataTable,
     FormMov,
+    ModalWatchMov,
   },
   data: () => ({
     tab: 0,
@@ -125,6 +140,7 @@ export default {
     searchTipesItems: [],
     showForm: {
       bien: false,
+      detalles: false,
     },
     search: {
       tipo: "",
@@ -137,7 +153,9 @@ export default {
     actionForm: {
       bien: "CREATE",
     },
-    itemSelected: null,
+    itemSelected: {
+      id: null,
+    },
   }),
   watch: {
     "actionForm.bien": {
@@ -161,9 +179,13 @@ export default {
       this.$refs.childIngresosSimpleDataTable.getRecords();
     },
     openBienForm(action, item = null) {
-      this.showForm.bien = true;
       this.actionForm.bien = action;
       this.itemSelected = item;
+      this.showForm.bien = true;
+    },
+    openDetallesModal(item) {
+      this.itemSelected = item;
+      this.showForm.detalles = true;
     },
     anular(item) {
       let url_action = `/${this.resource}/nullify`;

@@ -131,6 +131,32 @@
               ></v-select>
             </div>
           </template>
+          <template v-if="filtersAvailable.includes('invOrigen')">
+            <div class="col-md-4 col-lg-3">
+              <v-select
+                v-model="form.inventario_origen_id"
+                :items="inventario_origen"
+                label="Inventario Origen"
+                hide-details
+                dense
+                outlined
+                clearable
+              ></v-select>
+            </div>
+          </template>
+          <template v-if="filtersAvailable.includes('invDestino')">
+            <div class="col-md-4 col-lg-3">
+              <v-select
+                v-model="form.inventario_destino_id"
+                :items="inventario_destino"
+                label="Inventario Origen"
+                hide-details
+                dense
+                outlined
+                clearable
+              ></v-select>
+            </div>
+          </template>
           <template v-if="filtersAvailable.includes('inventario')">
             <div class="col-md-4 col-lg-3">
               <v-select
@@ -290,6 +316,8 @@ export default {
         },
       },
       inventories: [],
+      inventario_origen: new Array(),
+      inventario_destino: new Array(),
     };
   },
   computed: {},
@@ -301,6 +329,8 @@ export default {
     await axios.get(`/${this.resource}/filter`).then((response) => {
       this.inventories = response.data.inventories;
       this.almacenes = response.data.almacenes;
+      this.inventario_origen = response.data.inventario_origen;
+      this.inventario_destino = response.data.inventario_destino;
     });
 
     await this.getRecords();
@@ -341,6 +371,8 @@ export default {
         inventario_id: null,
         nombre_item: null,
         almacen_id: null,
+        inventario_origen_id: null,
+        inventario_destino_id: null,
       };
     },
     customIndex(index) {

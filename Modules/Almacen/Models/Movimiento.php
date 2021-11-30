@@ -91,7 +91,8 @@ class Movimiento extends Model
     {
         $btns = (object)['edit' => false, 'delete' => false];
         if (Auth::check()) {
-            //$btns->delete =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
+            $is_nullify = $this->estado_movimiento_id = 2;
+            $btns->delete =  (Auth()->user()->IdEmpleado == $this->empleado_id) && (is_null($this->solicitud_id)) && !$is_nullify;
             // $btns->edit =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
         }
         return $btns;
