@@ -227,11 +227,7 @@ export default {
         target.show_btns = target.show_btns_in_select;
         delete target.show_btns_in_select;
       }
-      if (this.return.constructor.name === "Form") {
-        this.$emit("update:return", new Form(target));
-      } else {
-        this.$emit("update:return", target);
-      }
+      this.$emit("update:return", new Form(target));
       this.close();
     },
     close() {
