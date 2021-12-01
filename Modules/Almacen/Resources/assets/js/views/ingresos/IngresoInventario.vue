@@ -21,30 +21,17 @@
         <simple-data-table
           :applyCustomer="true"
           :resource="resource"
+          :headersTable="headers"
           :filtersAvailable="Array('inventario')"
           ref="childIngresosSimpleDataTable"
         >
-          <tr slot="heading">
-            <th class="py-1" width="5%">N° Inv.</th>
-            <th class="py-1" width="10%">Almancen</th>
-            <th class="py-1" width="10%">Centro Costo</th>
-            <th class="py-1" width="10%">Año Eje.</th>
-            <th class="py-1" width="10%">Pecosa</th>
-            <th class="py-1" width="20%">F. Registro</th>
-            <th class="py-1" width="30%">Registro</th>
-            <th class="py-1" width="5%">Acciones</th>
-          </tr>
-
-          <tr></tr>
-          <tr slot-scope="{ index, row }" :key="index">
-            <td>{{ row.inventario_id }}</td>
-            <td>{{ row.inventario.almacen.nombre }}</td>
-            <td>{{ row.inventario.almacen.centro_costo.nombre }}</td>
-            <td>{{ row.ano_eje }}</td>
-            <td>{{ row.pecosa }}</td>
-            <td>{{ row.fecha_creacion_text }}</td>
-            <td>{{ row.empleado_text }}</td>
-            <td>
+          <template slot="inventario" slot-scope="{ item }">
+            <div>{{ item.inventario.almacen.nombre }}</div>
+          </template>
+          <template slot="centro_costo" slot-scope="{ item }">
+            <div>{{ item.inventario.almacen.centro_costo.nombre}}</div>
+          </template>
+          <template slot="actions" slot-scope="{ item }">
               <v-menu bottom offset-y>
                 <template v-slot:activator="{ on, attrs }">
                   <v-btn
@@ -62,8 +49,8 @@
                 </template>
                 <v-list>
                   <v-list-item
-                    v-if="row.show_btns.edit"
-                    @click="openBienForm('UPDATE', row)"
+                    v-if="item.show_btns.edit"
+                    @click="openBienForm('UPDATE', item)"
                   >
                     <v-list-item-title class="blue--text">
                       <v-icon color="blue" left dark>
@@ -75,7 +62,7 @@
                   <v-list-item
                     @click="eliminar(item)"
                     color="red"
-                    v-if="row.show_btns.delete"
+                    v-if="item.show_btns.delete"
                   >
                     <v-list-item-title class="red--text">
                       <v-icon color="red" left dark
@@ -86,8 +73,7 @@
                   </v-list-item>
                 </v-list>
               </v-menu>
-            </td>
-          </tr>
+          </template>
         </simple-data-table>
       </div>
     </div>
@@ -100,7 +86,7 @@
 </template>
 
 <script>
-import SimpleDataTable from "../../components/SimpleDataTable.vue";
+import SimpleDataTable from "../../components/SimpleDataTableBeta.vue";
 import FormBien from "./FormBien.vue";
 export default {
   props: {
@@ -146,7 +132,17 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch("checkSubModulosAccess", this.clave);
+    //this.$store.dispatch("checkSubModulosAccess", this.clave);
+    this.headers = [
+      { text: `N° Inv.`, value: "inventario_id", sortable: false },
+      { text: `Almancen`, value: "inventario", sortable: false },
+      { text: "Centro Costo", value: "centro_costo", sortable: false },
+      { text: "Año Eje", value: "ano_eje", sortable: false },
+      { text: "Pecosa", value: "pecosa", sortable: false },
+      { text: "F. Registro", value: "fecha_creacion_text", sortable: false },
+      { text: "Registro", value: "empleado_text", sortable: false },
+      { text: "", value: "actions", sortable: false, width: "7rem" },
+    ];
   },
   async mounted() {
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);

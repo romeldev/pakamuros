@@ -4,38 +4,40 @@
       class="card-header d-flex justify-space-between"
       style="background-color: #fff"
     >
-      <h3 class="my-0">PRODUCTOS INGRESADOS A INVENTARIO DESDE ALMACÉN PRINCIPAL</h3>
+      <h3 class="my-0">
+        PRODUCTOS INGRESADOS A INVENTARIO DESDE ALMACÉN PRINCIPAL
+      </h3>
     </div>
     <div class="card mb-0">
       <div class="card-body">
         <simple-data-table
           :applyCustomer="true"
           :resource="resource"
+          :headersTable="headers"
           :filtersAvailable="Array('inventario', 'nombre_item')"
           ref="childIngresosSimpleDataTable"
         >
-          <tr slot="heading">
-            <th class="py-1" width="5%">N° Inv.</th>
-            <th class="py-1" width="8%">Almancen</th>
-            <th class="py-1" width="10%">Centro Costo</th>
-            <th class="py-1" width="38%">Nombre Producto</th>
-            <th class="py-1" width="10%">Unidad med.</th>
-            <th class="py-1" width="9%">Cantidad</th>
-            <th class="py-1" width="10%">Precio</th>
-            <th class="py-1" width="10%">Total</th>
-          </tr>
-
-          <tr></tr>
-          <tr slot-scope="{ index, row }" :key="index">
-            <td>{{ row.inventario.numero_inventario }}</td>
-            <td>{{ row.inventario.almacen.nombre }}</td>
-            <td>{{ row.inventario.almacen.centro_costo.nombre }}</td>
-            <td>{{ row.bien.NOMBRE_ITEM }}</td>
-            <td>{{ row.bien.unidad_medida.NOMBRE }}</td>
-            <td>{{ row.cantidad }}</td>
-            <td>S/.{{ row.precio }}</td>
-            <td>S/.{{ row.total }}</td>
-          </tr>
+          <template slot="inventario_id" slot-scope="{ item }">
+            <div>{{ item.inventario.numero_inventario }}</div>
+          </template>
+          <template slot="almacen" slot-scope="{ item }">
+            <div>{{ item.inventario.almacen.nombre }}</div>
+          </template>
+          <template slot="centro_costo" slot-scope="{ item }">
+            <div>{{ item.inventario.almacen.centro_costo.nombre }}</div>
+          </template>
+          <template slot="bien" slot-scope="{ item }">
+            <div>{{ item.bien.NOMBRE_ITEM }}</div>
+          </template>
+          <template slot="unidad_medida" slot-scope="{ item }">
+            <div>{{ item.bien.unidad_medida.NOMBRE }}</div>
+          </template>
+          <template slot="precio" slot-scope="{ item }">
+            <div>S/.{{ item.precio }}</div>
+          </template>
+          <template slot="total" slot-scope="{ item }">
+            <div>S/.{{ item.total }}</div>
+          </template>
         </simple-data-table>
       </div>
     </div>
@@ -48,7 +50,7 @@
 </template>
 
 <script>
-import SimpleDataTable from "../../components/SimpleDataTable.vue";
+import SimpleDataTable from "../../components/SimpleDataTableBeta.vue";
 import FormBien from "./FormBien.vue";
 export default {
   props: {
@@ -94,7 +96,17 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch("checkSubModulosAccess", this.clave);
+    //this.$store.dispatch("checkSubModulosAccess", this.clave);
+    this.headers = [
+      { text: `N° Inv.`, value: "inventario_id", sortable: false },
+      { text: `Almancen`, value: "almacen", sortable: false },
+      { text: "Centro Costo", value: "centro_costo", sortable: false },
+      { text: "Nombre Producto", value: "bien", sortable: false },
+      { text: "Unidad med.", value: "unidad_medida", sortable: false },
+      { text: "Cantidad", value: "cantidad", sortable: false },
+      { text: "Precio", value: "precio", sortable: false },
+      { text: "Total", value: "total", sortable: false, width: "7rem" },
+    ];
   },
   async mounted() {
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);

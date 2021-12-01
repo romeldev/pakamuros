@@ -21,85 +21,69 @@
         <simple-data-table
           :applyCustomer="true"
           :resource="resource"
-          :filtersAvailable="Array('invOrigen','invDestino','movTipo')"
+          :headersTable="headers"
+          :filtersAvailable="Array('invOrigen', 'invDestino', 'movTipo')"
           ref="childIngresosSimpleDataTable"
         >
-          <tr slot="heading">
-            <th class="py-1" width="25%">Origen</th>
-            <th class="py-1" width="25%">Destino</th>
-            <th class="py-1" width="5%">Tipo Mov</th>
-            <th class="py-1" width="15%">Concepto</th>
-            <th class="py-1" width="5%">Documento</th>
-            <th class="py-1" width="10%">Cod. Doc.</th>
-            <th class="py-1" width="10%">Estado</th>
-            <th class="py-1" width="5%">Acciones</th>
-          </tr>
-
-          <tr></tr>
-          <tr slot-scope="{ index, row }" :key="index">
-            <td>{{ row.origen_text }}</td>
-            <td>{{ row.destino_text }}</td>
-            <td>{{ row.tipo_movimiento_text }}</td>
-            <td>{{ row.tipo_concepto.nombre }}</td>
-            <td>{{ row.tipo_documento.nombre }}</td>
-            <td>{{ row.codigo_documento }}</td>
-            <td>
-              <v-chip label outlined :color="row.estado.color" small>{{
-                row.estado.nombre
-              }}</v-chip>
-            </td>
-            <td>
-              <v-menu bottom offset-y>
-                <template v-slot:activator="{ on, attrs }">
-                  <v-btn
-                    class="ma-0"
-                    v-bind="attrs"
-                    v-on="on"
-                    color="primary"
-                    x-small
+          <template slot="tipo_concepto" slot-scope="{ item }">
+            {{ item.tipo_concepto.nombre }}
+          </template>
+          <template slot="tipo_documento" slot-scope="{ item }">
+            {{ item.tipo_documento.nombre }}
+          </template>
+          <template slot="estado" slot-scope="{ item }">
+            <v-chip label outlined :color="item.estado.color" small>{{
+              item.estado.nombre
+            }}</v-chip>
+          </template>
+          <template slot="actions" slot-scope="{ item }">
+            <v-menu bottom offset-y>
+              <template v-slot:activator="{ on, attrs }">
+                <v-btn
+                  class="ma-0"
+                  v-bind="attrs"
+                  v-on="on"
+                  color="primary"
+                  x-small
+                  :loading="loading"
+                >
+                  Acciones
+                  <v-icon right dark>
+                    mdi-arrow-down-drop-circle-outline
+                  </v-icon></v-btn
+                >
+              </template>
+              <v-list>
+                <v-list-item
+                  v-if="can(clave, 'Modificar') && item.show_btns.edit"
+                  @click="openBienForm('UPDATE', item)"
+                >
+                  <v-list-item-title class="blue--text">
+                    <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
+                    Editar</v-list-item-title
                   >
-                    Acciones
-                    <v-icon right dark>
-                      mdi-arrow-down-drop-circle-outline
-                    </v-icon></v-btn
+                </v-list-item>
+                <v-list-item @click="openDetallesModal(item)">
+                  <v-list-item-title class="success--text">
+                    <v-icon color="success" left dark> mdi-eye-outline </v-icon>
+                    Ver Detalles</v-list-item-title
                   >
-                </template>
-                <v-list>
-                  <v-list-item
-                    v-if="can(clave, 'Modificar') && row.show_btns.edit"
-                    @click="openBienForm('UPDATE', row)"
-                  >
-                    <v-list-item-title class="blue--text">
-                      <v-icon color="blue" left dark>
-                        mdi-pencil-outline
-                      </v-icon>
-                      Editar</v-list-item-title
+                </v-list-item>
+                <v-list-item
+                  @click="anular(item)"
+                  color="red"
+                  v-if="can(clave, 'Eliminar') && item.show_btns.delete"
+                >
+                  <v-list-item-title class="red--text">
+                    <v-icon color="red" left dark
+                      >mdi-close-box-multiple-outline</v-icon
                     >
-                  </v-list-item>
-                   <v-list-item @click="openDetallesModal(row)">
-                    <v-list-item-title class="success--text">
-                      <v-icon color="success" left dark>
-                        mdi-eye-outline
-                      </v-icon>
-                      Ver Detalles</v-list-item-title
-                    >
-                  </v-list-item>
-                  <v-list-item
-                    @click="anular(row)"
-                    color="red"
-                    v-if="can(clave, 'Eliminar') && row.show_btns.delete"
+                    Anular</v-list-item-title
                   >
-                    <v-list-item-title class="red--text">
-                      <v-icon color="red" left dark
-                        >mdi-close-box-multiple-outline</v-icon
-                      >
-                      Anular</v-list-item-title
-                    >
-                  </v-list-item>
-                </v-list>
-              </v-menu>
-            </td>
-          </tr>
+                </v-list-item>
+              </v-list>
+            </v-menu>
+          </template>
         </simple-data-table>
       </div>
     </div>
@@ -118,7 +102,7 @@
 </template>
 
 <script>
-import SimpleDataTable from "../../components/SimpleDataTable.vue";
+import SimpleDataTable from "../../components/SimpleDataTableBeta.vue";
 import FormMov from "./FormMov.vue";
 import ModalWatchMov from "./ModalWatchMov.vue";
 export default {
@@ -169,7 +153,17 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch("checkSubModulosAccess", this.clave);
+    //this.$store.dispatch("checkSubModulosAccess", this.clave);
+    this.headers = [
+      { text: `Origen`, value: "origen_text", sortable: false },
+      { text: `Destino`, value: "destino_text", sortable: false },
+      { text: "Tipo Mov", value: "tipo_movimiento_text", sortable: false },
+      { text: "Concepto", value: "tipo_concepto", sortable: false },
+      { text: "Documento", value: "tipo_documento", sortable: false },
+      { text: "Cod. Doc.", value: "codigo_documento", sortable: false },
+      { text: "Estado", value: "estado", sortable: false },
+      { text: "", value: "actions", sortable: false, width: "7rem" },
+    ];
   },
   async mounted() {
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);
@@ -190,6 +184,7 @@ export default {
     anular(item) {
       let url_action = `/${this.resource}/nullify`;
       let temp = new Form(item);
+      this.loading = true;
       temp
         .post(url_action)
         .then(({ data }) => {
@@ -211,6 +206,9 @@ export default {
             icon: "error",
             title: error.response.data.message,
           });
+        })
+        .finally(() => {
+          this.loading = false;
         });
     },
   },

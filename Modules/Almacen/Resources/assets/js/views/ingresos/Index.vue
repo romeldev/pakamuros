@@ -32,6 +32,7 @@ export default {
   watch: {},
   created() {
     //this.$store.dispatch("checkSubModulosAccess", this.clave);
+
   },
   async mounted() {
     //this.search = await this.$store.dispatch("loadQueryParams", this.search);

@@ -233,10 +233,11 @@
           disable-pagination
           :hide-default-footer="true"
         >
-        <template v-slot:item="{ item }">
-        </template>
+          <template v-for="head in headersTable" v-slot:[`item.${head.value}`]="{ item }">
+              <slot :name="head.value" :item="item">{{item[head.value]}}</slot>
+          </template>
         </v-data-table>
-        <div>
+        <div class="mt-3">
           <div style="width='10rem;'">
             <v-select
               v-model="pagination.per_page"
@@ -350,6 +351,10 @@ export default {
       this.resource === "reports/debts" ? "customers" : "suppliers";
   },
   methods: {
+    gomycell(head) {
+      console.log(`item.${head.value}`);
+      return `item.${head.value}`;
+    },
     handlePageChange(value) {
       this.page = value;
       this.getRecords();

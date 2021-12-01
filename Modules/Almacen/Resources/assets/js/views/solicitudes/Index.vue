@@ -25,111 +25,109 @@
           ref="childIngresosSimpleDataTable"
           :headersTable="headers"
         >
-          <tr slot-scope="{ index, row }" :key="index">
-            <td>{{ row.nro_solicitud_por_centro_costo }}</td>
-            <td>
-              <v-chip small outlined label :color="row.estado_solicitud.color">
-                <v-avatar left>
-                  <v-icon>{{ row.estado_solicitud.icon }}</v-icon>
-                </v-avatar>
-                {{ row.estado_solicitud.nombre }}
-              </v-chip>
-            </td>
-            <td>{{ row.centro_costo_solicita.nombre }}</td>
-            <td>{{ row.centro_costo_solicitado.nombre }}</td>
-            <td>
-              <v-btn small text :color="row.tipo_solicitud.color" class="px-0">
-                {{ row.tipo_solicitud.nombre }}
-                <v-avatar right>
-                  <v-icon>{{ row.tipo_solicitud.icon }}</v-icon>
-                </v-avatar>
-              </v-btn>
-            </td>
-            <td>{{ row.fecha_creacion_text }}</td>
-            <td>{{ row.fecha_respuesta_text }}</td>
-            <td>
-              <v-menu bottom offset-y>
-                <template v-slot:activator="{ on, attrs }">
-                  <v-btn
-                    class="ma-0"
-                    v-bind="attrs"
-                    v-on="on"
-                    color="primary"
-                    x-small
+          <template slot="nro_solicitud_por_centro_costo" slot-scope="{ item }">
+            <div>{{ item.nro_solicitud_por_centro_costo }}</div>
+          </template>
+          <template slot="estado_solicitud" slot-scope="{ item }">
+            <v-chip small outlined label :color="item.estado_solicitud.color">
+              <v-avatar left>
+                <v-icon>{{ item.estado_solicitud.icon }}</v-icon>
+              </v-avatar>
+              {{ item.estado_solicitud.nombre }}
+            </v-chip>
+          </template>
+          <template slot="centro_costo_solicita" slot-scope="{ item }">
+            <div>{{ item.centro_costo_solicita.nombre }}</div>
+          </template>
+          <template slot="centro_costo_solicitado" slot-scope="{ item }">
+            <div>{{ item.centro_costo_solicitado.nombre }}</div>
+          </template>
+          <template slot="tipo_solicitud" slot-scope="{ item }">
+            <v-btn small text :color="item.tipo_solicitud.color" class="px-0">
+              {{ item.tipo_solicitud.nombre }}
+              <v-avatar right>
+                <v-icon>{{ item.tipo_solicitud.icon }}</v-icon>
+              </v-avatar>
+            </v-btn>
+          </template>
+          <template slot="actions" slot-scope="{ item }">
+            <v-menu bottom offset-y>
+              <template v-slot:activator="{ on, attrs }">
+                <v-btn
+                  class="ma-0"
+                  v-bind="attrs"
+                  v-on="on"
+                  color="primary"
+                  x-small
+                >
+                  Acciones
+                  <v-icon right dark>
+                    mdi-arrow-down-drop-circle-outline
+                  </v-icon></v-btn
+                >
+              </template>
+              <v-list>
+                <v-list-item
+                  v-if="can(clave, 'Modificar') && item.show_btns.edit"
+                  @click="openSolicitudForm('UPDATE', item)"
+                >
+                  <v-list-item-title class="blue--text">
+                    <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
+                    Editar</v-list-item-title
                   >
-                    Acciones
-                    <v-icon right dark>
-                      mdi-arrow-down-drop-circle-outline
-                    </v-icon></v-btn
+                </v-list-item>
+                <v-list-item
+                  v-if="can(clave, 'Modificar') && item.show_btns.answer"
+                  @click="openAnswerForm('CREATE', item)"
+                >
+                  <v-list-item-title class="warning--text">
+                    <v-icon color="warning" left dark> mdi-share </v-icon>
+                    Responder</v-list-item-title
                   >
-                </template>
-                <v-list>
-                  <v-list-item
-                    v-if="can(clave, 'Modificar') && row.show_btns.edit"
-                    @click="openSolicitudForm('UPDATE', row)"
+                </v-list-item>
+                <v-list-item
+                  v-if="can(clave, 'Modificar') && item.show_btns.editAnswer"
+                  @click="openAnswerForm('UPDATE', item)"
+                >
+                  <v-list-item-title class="warning--text">
+                    <v-icon color="warning" left dark>
+                      mdi-share-all-outline
+                    </v-icon>
+                    Editar Respuesta</v-list-item-title
                   >
-                    <v-list-item-title class="blue--text">
-                      <v-icon color="blue" left dark>
-                        mdi-pencil-outline
-                      </v-icon>
-                      Editar</v-list-item-title
+                </v-list-item>
+                <v-list-item
+                  v-if="can(clave, 'Modificar') && item.show_btns.return"
+                  @click="requestReturn(item)"
+                >
+                  <v-list-item-title class="primary--text">
+                    <v-icon color="primary" left dark>
+                      mdi-share-circle
+                    </v-icon>
+                    Solicitar Devolución</v-list-item-title
+                  >
+                </v-list-item>
+                <v-list-item @click="openViewForm(item)">
+                  <v-list-item-title class="success--text">
+                    <v-icon color="success" left dark> mdi-eye-outline </v-icon>
+                    Ver Detalles</v-list-item-title
+                  >
+                </v-list-item>
+                <v-list-item
+                  @click="anular(item)"
+                  color="red"
+                  v-if="can(clave, 'Eliminar') && item.show_btns.delete"
+                >
+                  <v-list-item-title class="red--text">
+                    <v-icon color="red" left dark
+                      >mdi-close-box-multiple-outline</v-icon
                     >
-                  </v-list-item>
-                  <v-list-item
-                    v-if="can(clave, 'Modificar') && row.show_btns.answer"
-                    @click="openAnswerForm('CREATE', row)"
+                    Anular</v-list-item-title
                   >
-                    <v-list-item-title class="warning--text">
-                      <v-icon color="warning" left dark> mdi-share </v-icon>
-                      Responder</v-list-item-title
-                    >
-                  </v-list-item>
-                  <v-list-item
-                    v-if="can(clave, 'Modificar') && row.show_btns.editAnswer"
-                    @click="openAnswerForm('UPDATE', row)"
-                  >
-                    <v-list-item-title class="warning--text">
-                      <v-icon color="warning" left dark>
-                        mdi-share-all-outline
-                      </v-icon>
-                      Editar Respuesta</v-list-item-title
-                    >
-                  </v-list-item>
-                  <v-list-item
-                    v-if="can(clave, 'Modificar') && row.show_btns.return"
-                    @click="requestReturn(row)"
-                  >
-                    <v-list-item-title class="primary--text">
-                      <v-icon color="primary" left dark>
-                        mdi-share-circle
-                      </v-icon>
-                      Solicitar Devolución</v-list-item-title
-                    >
-                  </v-list-item>
-                  <v-list-item @click="openViewForm(row)">
-                    <v-list-item-title class="success--text">
-                      <v-icon color="success" left dark>
-                        mdi-eye-outline
-                      </v-icon>
-                      Ver Detalles</v-list-item-title
-                    >
-                  </v-list-item>
-                  <v-list-item
-                    @click="anular(row)"
-                    color="red"
-                    v-if="can(clave, 'Eliminar') && row.show_btns.delete"
-                  >
-                    <v-list-item-title class="red--text">
-                      <v-icon color="red" left dark
-                        >mdi-close-box-multiple-outline</v-icon
-                      >
-                      Anular</v-list-item-title
-                    >
-                  </v-list-item>
-                </v-list>
-              </v-menu>
-            </td>
-          </tr>
+                </v-list-item>
+              </v-list>
+            </v-menu>
+          </template>
         </simple-data-table>
       </div>
     </div>
@@ -218,11 +216,11 @@ export default {
     this.headers = [
       { text: `N°`, value: "nro_solicitud_por_centro_costo", sortable: false },
       { text: `Estado`, value: "estado_solicitud", sortable: false },
-      {text: "Solicitante", value: "centro_costo_solicita", sortable: false},
-      {text: "Solicitado", value: "centro_costo_solicitado", sortable: false},
-      {text: "T. Solicitud", value: "tipo_solicitud", sortable: false},
-      {text: "F. Registro", value: "fecha_creacion_text", sortable: false},
-      {text: "F. Respuesta", value: "fecha_respuesta_text", sortable: false},
+      { text: "Solicitante", value: "centro_costo_solicita", sortable: false },
+      { text: "Solicitado", value: "centro_costo_solicitado", sortable: false },
+      { text: "T. Solicitud", value: "tipo_solicitud", sortable: false },
+      { text: "F. Registro", value: "fecha_creacion_text", sortable: false },
+      { text: "F. Respuesta", value: "fecha_respuesta_text", sortable: false },
       { text: "", value: "actions", sortable: false, width: "7rem" },
     ];
   },
