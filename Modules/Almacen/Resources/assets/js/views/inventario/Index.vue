@@ -22,34 +22,17 @@
           :applyCustomer="true"
           :resource="resource"
           :filtersAvailable="Array('almacen')"
+          :headersTable="headers"
           ref="childInventarioSimpleDataTable"
         >
-          <tr slot="heading">
-            <th class="py-1" width="10%">N° Inventario</th>
-            <th class="py-1" width="40%">Almacen</th>
-            <th class="py-1" width="15%">Fecha Apertura</th>
-            <th class="py-1" width="15%">Ultima actualización</th>
-            <th class="py-1" width="15%">Estado</th>
-            <th class="py-1" width="5%">Acciones</th>
-          </tr>
-
-          <tr></tr>
-          <tr slot-scope="{ index, row }" :key="index">
-            <td>{{ row.numero_inventario }}</td>
-            <td>
-              {{
-                `${row.almacen.nombre} - ${row.almacen.centro_costo.nombre} `
-              }}
-            </td>
-            <td>{{ row.fecha_creacion }}</td>
-            <td>{{ row.fecha_modificacion }}</td>
-            <td>
-              <v-chip :color="row.estado.id == 1 ? 'green' : ''" x-small>
-                <b>{{ row.estado.nombre }}</b>
+        <template slot="almacen" slot-scope="{ item }">
+            {{`${item.almacen.nombre} - ${item.almacen.centro_costo.nombre} `}}
+        </template>
+        <template slot="estado" slot-scope="{ item }">
+            <v-chip :color="item.estado.id == 1 ? 'success' : ''" x-small>
+                <b>{{ item.estado.nombre }}</b>
               </v-chip>
-            </td>
-            <td></td>
-          </tr>
+        </template>
         </simple-data-table>
       </div>
     </div>
@@ -62,7 +45,7 @@
 </template>
 
 <script>
-import SimpleDataTable from "../../components/SimpleDataTable.vue";
+import SimpleDataTable from "../../components/SimpleDataTableBeta.vue";
 import FormInv from "./FormInv.vue";
 export default {
   props: {
@@ -107,7 +90,15 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch("checkSubModulosAccess", this.clave);
+    //this.$store.dispatch("checkSubModulosAccess", this.clave);
+    this.headers = [
+      { text: "N° Inventario", value: "numero_inventario", sortable: false },
+      { text: "Almacen", value: "almacen", sortable: false },
+      { text: "Fecha Apertura", value: "fecha_creacion", sortable: false },
+      { text: "Ultima actualización", value: "fecha_modificacion", sortable: false },
+      { text: "Estado", value: "estado", sortable: false },
+      { text: "", value: "actions", sortable: false },
+    ];
   },
   async mounted() {
     // this.search = await this.$store.dispatch("loadQueryParams", this.search);
