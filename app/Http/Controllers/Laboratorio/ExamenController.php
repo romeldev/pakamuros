@@ -44,7 +44,7 @@ class ExamenController extends Controller
             $examen->FechaValidacion = $date->format('Y-m-d');
             $examen->HoraValidacion = $date->format('H:i');
             $examen->save();
-            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Validar', $examen->IdExamen);
+            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Validar', $examen->IdExamen,json_encode(['clave_e' => $examen->clave_e]));
         } catch (\Throwable $th) {
             return ['status' => 500, 'message' => $th->getMessage()];
         }
@@ -60,7 +60,7 @@ class ExamenController extends Controller
             $examen->IdEmpleadoVerifico = $request->IdEmpleado;
             $examen->FechaVerificacion = $date;
             $examen->save();
-            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Verificar', $examen->IdExamen);
+            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Verificar', $examen->IdExamen,json_encode(['clave_e' => $examen->clave_e]));
         } catch (\Throwable $th) {
             return ['status' => 500, 'message' => $th->getMessage()];
         }
