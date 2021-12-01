@@ -1,82 +1,80 @@
 <template>
   <v-dialog v-model="dialogState" max-width="60rem" height="50rem">
     <v-card>
-      <v-card-title>
-        <v-row>
-          <v-col cols="6">
-            <span class="headline">{{ formTitle }}</span>
-          </v-col>
-          <v-col cols="6">
-            <v-autocomplete
-              solo
-              single-line
-              hide-details
-              label="Responsable"
-              v-model="selectedResp"
-              :items="entriesResponsables"
-              append-outer-icon="mdi-plus-circle-outline"
-              @click:append-outer="addResponsable()"
-              return-object
-              item-value="IdEmpleado"
-              item-text="nombre"
-              clearable
-            >
-            </v-autocomplete>
-          </v-col>
-        </v-row>
-      </v-card-title>
-      <v-card-text>
-        <v-row>
-          <v-col cols="6">
-            <v-row>
-              <v-col cols="12" class="py-1 px-1">
-                <v-text-field
-                  label="Nombre"
-                  v-model="editedItem.nombre"
-                  :error-messages="errors.nombre"
-                  :disabled="actions === 'UPDATE'"
-                >
-                </v-text-field>
-              </v-col>
-              <v-col cols="12" class="py-1 px-1">
+      <v-card-text class="mt-3">
+        <div class="row">
+          <div class="col-12 col-md-6">
+              <div class="col-12">
+                  <span class="headline">{{ formTitle }}</span>
+              </div>
+            <div class="col-12">
+              <v-text-field
+                label="Nombre"
+                v-model="editedItem.nombre"
+                :error-messages="errors.nombre"
+                :disabled="actions === 'UPDATE'"
+              >
+              </v-text-field>
+            </div>
+            <div class="col-12">
+              <v-autocomplete
+                solo
+                label="Centro costo"
+                v-model="editedItem.centro_costo_id"
+                :items="entriesCentroCosto"
+                :error-messages="errors.centro_costo_id"
+                append-outer-icon="mdi-map-marker-plus-outline"
+                @click:append-outer="openFormCentroCosto()"
+                item-value="id"
+                item-text="nombre"
+                clearable
+              >
+              </v-autocomplete>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="row">
+              <div class="col-12">
                 <v-autocomplete
                   solo
-                  label="Centro costo"
-                  v-model="editedItem.centro_costo_id"
-                  :items="entriesCentroCosto"
-                  :error-messages="errors.centro_costo_id"
-                  append-outer-icon="mdi-map-marker-plus-outline"
-                  @click:append-outer="openFormCentroCosto()"
-                  item-value="id"
+                  single-line
+                  hide-details
+                  label="Responsable"
+                  v-model="selectedResp"
+                  :items="entriesResponsables"
+                  append-outer-icon="mdi-plus-circle-outline"
+                  @click:append-outer="addResponsable()"
+                  return-object
+                  item-value="IdEmpleado"
                   item-text="nombre"
                   clearable
                 >
                 </v-autocomplete>
-              </v-col>
-            </v-row>
-          </v-col>
-          <v-col cols="6">
-            <v-data-table
-              dense
-              :headers="RespHeaders"
-              :items="editedItem.responsables"
-              :loading="loading"
-              loading-text="Cargando..."
-              :footer-props="{
-                'items-per-page-options': [5],
-              }"
-              :items-per-page="5"
-            >
-              <template v-slot:item.actions="{ item }">
-                <v-btn icon @click="removeResponsable(item)"
-                  ><v-icon color="error"
-                    >mdi-minus-circle-outline</v-icon
-                  ></v-btn
+              </div>
+              <div class="col-12">
+                <v-data-table
+                  dense
+                  :headers="RespHeaders"
+                  :items="editedItem.responsables"
+                  :loading="loading"
+                  loading-text="Cargando..."
+                  :footer-props="{
+                    'items-per-page-options': [5],
+                  }"
+                  :items-per-page="5"
                 >
-              </template></v-data-table
-            >
-          </v-col>
-        </v-row>
+                  <template v-slot:item.actions="{ item }">
+                    <v-btn icon @click="removeResponsable(item)"
+                      ><v-icon color="error"
+                        >mdi-minus-circle-outline</v-icon
+                      ></v-btn
+                    >
+                  </template></v-data-table
+                >
+              </div>
+            </div>
+          </div>
+        </div>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>

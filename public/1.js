@@ -188,8 +188,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -483,21 +481,75 @@ var render = function() {
       _c(
         "v-card",
         [
-          _c(
-            "v-card-title",
-            [
-              _c(
-                "v-row",
-                [
-                  _c("v-col", { attrs: { cols: "6" } }, [
-                    _c("span", { staticClass: "headline" }, [
-                      _vm._v(_vm._s(_vm.formTitle))
-                    ])
-                  ]),
-                  _vm._v(" "),
+          _c("v-card-text", { staticClass: "mt-3" }, [
+            _c("div", { staticClass: "row" }, [
+              _c("div", { staticClass: "col-12 col-md-6" }, [
+                _c("div", { staticClass: "col-12" }, [
+                  _c("span", { staticClass: "headline" }, [
+                    _vm._v(_vm._s(_vm.formTitle))
+                  ])
+                ]),
+                _vm._v(" "),
+                _c(
+                  "div",
+                  { staticClass: "col-12" },
+                  [
+                    _c("v-text-field", {
+                      attrs: {
+                        label: "Nombre",
+                        "error-messages": _vm.errors.nombre,
+                        disabled: _vm.actions === "UPDATE"
+                      },
+                      model: {
+                        value: _vm.editedItem.nombre,
+                        callback: function($$v) {
+                          _vm.$set(_vm.editedItem, "nombre", $$v)
+                        },
+                        expression: "editedItem.nombre"
+                      }
+                    })
+                  ],
+                  1
+                ),
+                _vm._v(" "),
+                _c(
+                  "div",
+                  { staticClass: "col-12" },
+                  [
+                    _c("v-autocomplete", {
+                      attrs: {
+                        solo: "",
+                        label: "Centro costo",
+                        items: _vm.entriesCentroCosto,
+                        "error-messages": _vm.errors.centro_costo_id,
+                        "append-outer-icon": "mdi-map-marker-plus-outline",
+                        "item-value": "id",
+                        "item-text": "nombre",
+                        clearable: ""
+                      },
+                      on: {
+                        "click:append-outer": function($event) {
+                          return _vm.openFormCentroCosto()
+                        }
+                      },
+                      model: {
+                        value: _vm.editedItem.centro_costo_id,
+                        callback: function($$v) {
+                          _vm.$set(_vm.editedItem, "centro_costo_id", $$v)
+                        },
+                        expression: "editedItem.centro_costo_id"
+                      }
+                    })
+                  ],
+                  1
+                )
+              ]),
+              _vm._v(" "),
+              _c("div", { staticClass: "col-12 col-md-6" }, [
+                _c("div", { staticClass: "row" }, [
                   _c(
-                    "v-col",
-                    { attrs: { cols: "6" } },
+                    "div",
+                    { staticClass: "col-12" },
                     [
                       _c("v-autocomplete", {
                         attrs: {
@@ -527,95 +579,11 @@ var render = function() {
                       })
                     ],
                     1
-                  )
-                ],
-                1
-              )
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-card-text",
-            [
-              _c(
-                "v-row",
-                [
-                  _c(
-                    "v-col",
-                    { attrs: { cols: "6" } },
-                    [
-                      _c(
-                        "v-row",
-                        [
-                          _c(
-                            "v-col",
-                            { staticClass: "py-1 px-1", attrs: { cols: "12" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  label: "Nombre",
-                                  "error-messages": _vm.errors.nombre,
-                                  disabled: _vm.actions === "UPDATE"
-                                },
-                                model: {
-                                  value: _vm.editedItem.nombre,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.editedItem, "nombre", $$v)
-                                  },
-                                  expression: "editedItem.nombre"
-                                }
-                              })
-                            ],
-                            1
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "v-col",
-                            { staticClass: "py-1 px-1", attrs: { cols: "12" } },
-                            [
-                              _c("v-autocomplete", {
-                                attrs: {
-                                  solo: "",
-                                  label: "Centro costo",
-                                  items: _vm.entriesCentroCosto,
-                                  "error-messages": _vm.errors.centro_costo_id,
-                                  "append-outer-icon":
-                                    "mdi-map-marker-plus-outline",
-                                  "item-value": "id",
-                                  "item-text": "nombre",
-                                  clearable: ""
-                                },
-                                on: {
-                                  "click:append-outer": function($event) {
-                                    return _vm.openFormCentroCosto()
-                                  }
-                                },
-                                model: {
-                                  value: _vm.editedItem.centro_costo_id,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.editedItem,
-                                      "centro_costo_id",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "editedItem.centro_costo_id"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        ],
-                        1
-                      )
-                    ],
-                    1
                   ),
                   _vm._v(" "),
                   _c(
-                    "v-col",
-                    { attrs: { cols: "6" } },
+                    "div",
+                    { staticClass: "col-12" },
                     [
                       _c("v-data-table", {
                         attrs: {
@@ -662,12 +630,10 @@ var render = function() {
                     ],
                     1
                   )
-                ],
-                1
-              )
-            ],
-            1
-          ),
+                ])
+              ])
+            ])
+          ]),
           _vm._v(" "),
           _c(
             "v-card-actions",
