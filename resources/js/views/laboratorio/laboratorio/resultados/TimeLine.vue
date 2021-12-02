@@ -15,16 +15,16 @@
               large
             >
               <template v-slot:icon>
-                <span>{{ item.abreviatura }}</span>
+                <span><b>  {{ item.abreviatura }}</b> </span>
               </template>
               <v-row justify="space-between">
                 <v-col cols="7">
                   <v-chip :color="item.color" label small>
-                    {{item.Accion}}
+                   <b>{{item.Accion}}</b>
                   </v-chip>
-                  {{item.Descripcion}}
+                 <b> {{item.Descripcion}} </b>
                 </v-col>
-                <v-col class="text-right" cols="5"> {{item.FechaCreacion}} </v-col>
+                <v-col class="text-right" cols="5"><b> {{item.FechaCreacion}} </b> </v-col>
               </v-row>
             </v-timeline-item>
           </v-timeline>
