@@ -64,6 +64,11 @@ class Auditoria extends Model
         $user = User::find($this->IdEmpleado);
         return $user->abreviatura;
     }
+    public function getFullNameUserAttribute()
+    {
+        $user = User::find($this->IdEmpleado);
+        return $user->full_name;
+    }
     public function getFechaCreacionTextAttribute()
     {
         $date = date_create($this->FechaCreacion);

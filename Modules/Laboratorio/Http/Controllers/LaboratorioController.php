@@ -72,7 +72,7 @@ class LaboratorioController extends Controller
             ->union($delete)
             ->orderBy('IdAuditoria', 'DESC')
             ->get();
-        $data->append('abreviatura')->append('color');
+        $data->append('abreviatura')->append('color')->append('full_name_user');
         $data = $data->map(function ($item) {
             $descripcion = '';
             if ($item->Accion == 'Eliminar') {
@@ -90,6 +90,7 @@ class LaboratorioController extends Controller
                 'color'          => $item->color,
                 'IdReferencial'  => $item->IdReferencial,
                 'FechaCreacion'  => $item->fecha_creacion_text,
+                'full_name_user' => $item->full_name_user,
                 'Detalle'        => '',
                 'Descripcion'    => $descripcion,
             ];

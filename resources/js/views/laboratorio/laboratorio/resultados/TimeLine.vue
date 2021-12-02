@@ -13,18 +13,23 @@
               :key="key"
               :color="item.color"
               large
+              :title="item.full_name_user"
             >
               <template v-slot:icon>
-                <span><b>  {{ item.abreviatura }}</b> </span>
+                <span
+                  ><b> {{ item.abreviatura }}</b>
+                </span>
               </template>
               <v-row justify="space-between">
                 <v-col cols="7">
                   <v-chip :color="item.color" label small>
-                   <b>{{item.Accion}}</b>
+                    <b>{{ item.Accion }}</b>
                   </v-chip>
-                 <b> {{item.Descripcion}} </b>
+                  <b> {{ item.Descripcion }} </b>
                 </v-col>
-                <v-col class="text-right" cols="5"><b> {{item.FechaCreacion}} </b> </v-col>
+                <v-col class="text-right" cols="5"
+                  ><b> {{ item.FechaCreacion }} </b>
+                </v-col>
               </v-row>
             </v-timeline-item>
           </v-timeline>
