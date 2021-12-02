@@ -1,505 +1,569 @@
 <template>
   <div>
+    <div class="col-md-12 col-lg-12 col-xl-12">
+      <div class="row">
+        <div class="col-lg-8 col-md-8 py-1">
+          <div class="form-group my-0">
+            <label class="control-label font-custom"
+              ><strong>LINEA DE TIEMPO</strong></label
+            >
+            <template v-if="!see_more">
+              <a
+                class="control-label font-weight-bold text-info font-custom"
+                href="#"
+                @click="clickSeeMore"
+                ><strong> [+ Visualizar]</strong></a
+              >
+            </template>
+            <template v-else>
+              <a
+                class="control-label font-weight-bold text-info font-custom"
+                href="#"
+                @click="clickSeeMore"
+                ><strong> [- Ocultar]</strong></a
+              >
+            </template>
+          </div>
+        </div>
+      </div>
+    </div>
     <v-row v-if="loading" justify="center">
       <spinner></spinner>
     </v-row>
-    <v-card v-for="(area, key_a, index_a) in items" :key="index_a">
-      <v-card-title class="justify-center">ÁREA: {{ key_a }} </v-card-title>
-      <v-card-text class="d-flex flex-wrap mt-3" flat tile>
-        <v-row justify="center">
-          <div v-for="(examen, index_e) in area" :key="index_e">
-            <div v-if="examen.child">
-              <v-card
-                class="mb-4 ml-2"
-                elevation="0"
-                outlined
-                :key="index_e"
-                :width="examen.pruebas.divide().length > 1 ? '98vw' : '47vw'"
-              >
-                <v-card-title>{{ examen.Descripcion }}
+    <div class="col-12">
+      <v-card v-for="(area, key_a, index_a) in items" :key="index_a">
+        <v-card-title class="justify-center">ÁREA: {{ key_a }} </v-card-title>
+        <v-card-text class="d-flex flex-wrap mt-3" flat tile>
+          <v-row justify="center">
+            <div v-for="(examen, index_e) in area" :key="index_e">
+              <div v-if="examen.child">
+                <v-card
+                  class="mb-4 ml-2"
+                  elevation="0"
+                  outlined
+                  :key="index_e"
+                  :width="examen.pruebas.divide().length > 1 ? '98vw' : '47vw'"
+                >
+                  <v-card-title
+                    >{{ examen.Descripcion }}
                     <v-chip label small outlined color="primary" class="ml-2">
-                       Fecha y Hora Registro: {{examen.fecha_creacion_text}}
+                      Fecha y Hora Registro: {{ examen.fecha_creacion_text }}
                     </v-chip>
-                    <v-chip v-if="examen.empleado_abrev != null" label small outlined color="warning" class="ml-2">
-                       {{examen.empleado_abrev}}
+                    <v-chip
+                      v-if="examen.empleado_abrev != null"
+                      label
+                      small
+                      outlined
+                      color="warning"
+                      class="ml-2"
+                    >
+                      {{ examen.empleado_abrev }}
                     </v-chip>
-                </v-card-title>
-                <v-card-title>
-                  <v-row>
-                    <v-col cols="auto">
-                      <v-text-field
-                        :disabled="
-                          deshabilitarInput(examen.HoraTomaPrueba, examen)
-                        "
-                        name="txtFecha"
-                        label="FECHA DE TOMA DE MUESTRA"
-                        hide-details
-                        dense
-                        outlined
-                        type="date"
-                        v-model="examen.FechaTomaPrueba"
-                        append-outer-icon="mdi-google-downasaur"
-                        @click:append-outer="
-                          () => {
-                            examen.FechaTomaPrueba =
-                              addDateNow();
-                          }
-                        "
-                      ></v-text-field>
-                    </v-col>
-                    <v-col cols="auto">
-                      <div style="width: 15rem">
+                  </v-card-title>
+                  <v-card-title>
+                    <v-row>
+                      <v-col cols="auto">
                         <v-text-field
-                          type="time"
-                          outlined
-                          hide-details
-                          dense
                           :disabled="
                             deshabilitarInput(examen.HoraTomaPrueba, examen)
                           "
-                          label="HORA DE TOMA DE MUESTRA"
-                          v-model="examen.HoraTomaPrueba"
+                          name="txtFecha"
+                          label="FECHA DE TOMA DE MUESTRA"
+                          hide-details
+                          dense
+                          outlined
+                          type="date"
+                          v-model="examen.FechaTomaPrueba"
                           append-outer-icon="mdi-google-downasaur"
-                          @click:append-outer="examen.HoraTomaPrueba =  addTimeNow()
+                          @click:append-outer="
+                            () => {
+                              examen.FechaTomaPrueba = addDateNow();
+                            }
                           "
                         ></v-text-field>
-                      </div>
-                    </v-col>
-                    <v-col cols="auto">
-                      <v-autocomplete
-                        dense
-                        hide-details
-                        outlined
-                        :disabled="
-                          deshabilitarInput(examen.TipoMuestra, examen)
-                        "
-                        label="TIPO DE MUESTRA"
-                        v-model="examen.TipoMuestra"
-                        :items="tiposMuestras"
-                        auto-select-first
-                      >
-                      </v-autocomplete>
-                    </v-col>
-                  </v-row>
-                </v-card-title>
-                <v-card-text>
-                  <table width="98%">
-                    <tr>
-                      <td
-                        v-for="(col, index_col) in examen.pruebas.divide()"
-                        :key="index_col"
-                      >
-                        <v-simple-table>
-                          <template v-slot:default>
-                            <thead>
-                              <tr>
-                                <th width="12%" class="text-left">
-                                  Descripción
-                                </th>
-                                <th width="12%" class="text-left">Medida</th>
-                                <th width="12%" class="text-left">
-                                  Valor Referencial
-                                </th>
-                                <th width="14%" class="text-left">Resultado</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr
-                                v-for="(input, index_i) in col"
-                                :key="index_i"
-                                :class="checkInput(input)"
-                              >
-                                <td>
-                                  <div
-                                    class="text-wrap"
-                                    style="width: 6rem; font-size: 0.7rem"
-                                  >
-                                    {{ input.Descripcion }}
-                                  </div>
-                                </td>
-                                <td>
-                                  <div style="font-size: 0.7rem">
-                                    {{ input.Medida }}
-                                  </div>
-                                </td>
-                                <td>
-                                  <div style="font-size: 0.7rem">
-                                    <div v-if="input.TieneValorReferencial">
-                                      {{ getValorReferencial(input) }}
-                                    </div>
-                                    <ul type="”A”" v-if="checkParentRef(input)">
-                                      <li
-                                        v-for="(vrd, i) in input.parentvalrefdet
-                                          .val_ref_det"
-                                        :key="i"
-                                        v-text="formatRefDet(vrd)"
-                                      />
-                                    </ul>
-                                  </div>
-                                </td>
-                                <td>
-                                  <v-text-field
-                                    v-if="input.TipoCampo == 'number'"
-                                    type="number"
-                                    :disabled="
-                                      deshabilitarInput(input.Resultado, examen)
-                                    "
-                                    v-model="input.Resultado"
-                                    :rules="[
-                                      (value) => !!value || 'requerido.',
-                                    ]"
-                                  ></v-text-field>
-                                  <v-text-field
-                                    v-if="input.TipoCampo == 'string'"
-                                    type="text"
-                                    :disabled="
-                                      deshabilitarInput(input.Resultado, examen)
-                                    "
-                                    v-model="input.Resultado"
-                                    :rules="[
-                                      (value) => !!value || 'requerido.',
-                                    ]"
-                                  ></v-text-field>
-
-                                  <select
-                                    v-if="input.TipoCampo == 'combo'"
-                                    class="custom-select"
-                                    :disabled="
-                                      deshabilitarInput(input.Resultado, examen)
-                                    "
-                                    v-model="input.Resultado"
-                                  >
-                                    <option selected value="">
-                                      Seleccione resultado...
-                                    </option>
-                                    <option
-                                      v-for="(
-                                        value, index_v
-                                      ) in input.DatosCombo"
-                                      :key="index_v"
+                      </v-col>
+                      <v-col cols="auto">
+                        <div style="width: 15rem">
+                          <v-text-field
+                            type="time"
+                            outlined
+                            hide-details
+                            dense
+                            :disabled="
+                              deshabilitarInput(examen.HoraTomaPrueba, examen)
+                            "
+                            label="HORA DE TOMA DE MUESTRA"
+                            v-model="examen.HoraTomaPrueba"
+                            append-outer-icon="mdi-google-downasaur"
+                            @click:append-outer="
+                              examen.HoraTomaPrueba = addTimeNow()
+                            "
+                          ></v-text-field>
+                        </div>
+                      </v-col>
+                      <v-col cols="auto">
+                        <v-autocomplete
+                          dense
+                          hide-details
+                          outlined
+                          :disabled="
+                            deshabilitarInput(examen.TipoMuestra, examen)
+                          "
+                          label="TIPO DE MUESTRA"
+                          v-model="examen.TipoMuestra"
+                          :items="tiposMuestras"
+                          auto-select-first
+                        >
+                        </v-autocomplete>
+                      </v-col>
+                    </v-row>
+                  </v-card-title>
+                  <v-card-text>
+                    <table width="98%">
+                      <tr>
+                        <td
+                          v-for="(col, index_col) in examen.pruebas.divide()"
+                          :key="index_col"
+                        >
+                          <v-simple-table>
+                            <template v-slot:default>
+                              <thead>
+                                <tr>
+                                  <th width="12%" class="text-left">
+                                    Descripción
+                                  </th>
+                                  <th width="12%" class="text-left">Medida</th>
+                                  <th width="12%" class="text-left">
+                                    Valor Referencial
+                                  </th>
+                                  <th width="14%" class="text-left">
+                                    Resultado
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr
+                                  v-for="(input, index_i) in col"
+                                  :key="index_i"
+                                  :class="checkInput(input)"
+                                >
+                                  <td>
+                                    <div
+                                      class="text-wrap"
+                                      style="width: 6rem; font-size: 0.7rem"
                                     >
-                                      {{ value }}
-                                    </option>
-                                  </select>
-                                  <textarea
-                                    class="form-control"
-                                    rows="6"
-                                    :disabled="
-                                      deshabilitarInput(input.Resultado, examen)
-                                    "
-                                    v-model="input.Resultado"
-                                    v-if="input.TipoCampo == 'text'"
-                                    placeholder="Ingrese resultado"
-                                    required
-                                  ></textarea>
-                                </td>
-                              </tr>
-                            </tbody>
-                          </template>
-                        </v-simple-table>
-                      </td>
-                    </tr>
-                  </table>
-                </v-card-text>
-                <v-card-actions>
-                  <textarea
-                    class="form-control"
-                    rows="4"
-                    :disabled="deshabilitarInput(examen.Comentarios, examen)"
-                    v-model="examen.Comentarios"
-                    placeholder="Comentario"
-                  ></textarea>
-                </v-card-actions>
-                <v-card-actions class="my-0 py-0">
-                  <v-chip
-                    class="ma-2"
-                    :color="
-                      examen.empleado_valido === null
-                        ? 'error'
-                        : 'green darken-3'
-                    "
-                    outlined
-                    label
-                  >
-                    <v-icon left>
+                                      {{ input.Descripcion }}
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div style="font-size: 0.7rem">
+                                      {{ input.Medida }}
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <div style="font-size: 0.7rem">
+                                      <div v-if="input.TieneValorReferencial">
+                                        {{ getValorReferencial(input) }}
+                                      </div>
+                                      <ul
+                                        type="”A”"
+                                        v-if="checkParentRef(input)"
+                                      >
+                                        <li
+                                          v-for="(vrd, i) in input
+                                            .parentvalrefdet.val_ref_det"
+                                          :key="i"
+                                          v-text="formatRefDet(vrd)"
+                                        />
+                                      </ul>
+                                    </div>
+                                  </td>
+                                  <td>
+                                    <v-text-field
+                                      v-if="input.TipoCampo == 'number'"
+                                      type="number"
+                                      :disabled="
+                                        deshabilitarInput(
+                                          input.Resultado,
+                                          examen
+                                        )
+                                      "
+                                      v-model="input.Resultado"
+                                      :rules="[
+                                        (value) => !!value || 'requerido.',
+                                      ]"
+                                    ></v-text-field>
+                                    <v-text-field
+                                      v-if="input.TipoCampo == 'string'"
+                                      type="text"
+                                      :disabled="
+                                        deshabilitarInput(
+                                          input.Resultado,
+                                          examen
+                                        )
+                                      "
+                                      v-model="input.Resultado"
+                                      :rules="[
+                                        (value) => !!value || 'requerido.',
+                                      ]"
+                                    ></v-text-field>
+
+                                    <select
+                                      v-if="input.TipoCampo == 'combo'"
+                                      class="custom-select"
+                                      :disabled="
+                                        deshabilitarInput(
+                                          input.Resultado,
+                                          examen
+                                        )
+                                      "
+                                      v-model="input.Resultado"
+                                    >
+                                      <option selected value="">
+                                        Seleccione resultado...
+                                      </option>
+                                      <option
+                                        v-for="(
+                                          value, index_v
+                                        ) in input.DatosCombo"
+                                        :key="index_v"
+                                      >
+                                        {{ value }}
+                                      </option>
+                                    </select>
+                                    <textarea
+                                      class="form-control"
+                                      rows="6"
+                                      :disabled="
+                                        deshabilitarInput(
+                                          input.Resultado,
+                                          examen
+                                        )
+                                      "
+                                      v-model="input.Resultado"
+                                      v-if="input.TipoCampo == 'text'"
+                                      placeholder="Ingrese resultado"
+                                      required
+                                    ></textarea>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </template>
+                          </v-simple-table>
+                        </td>
+                      </tr>
+                    </table>
+                  </v-card-text>
+                  <v-card-actions>
+                    <textarea
+                      class="form-control"
+                      rows="4"
+                      :disabled="deshabilitarInput(examen.Comentarios, examen)"
+                      v-model="examen.Comentarios"
+                      placeholder="Comentario"
+                    ></textarea>
+                  </v-card-actions>
+                  <v-card-actions class="my-0 py-0">
+                    <v-chip
+                      class="ma-2"
+                      :color="
+                        examen.empleado_valido === null
+                          ? 'error'
+                          : 'green darken-3'
+                      "
+                      outlined
+                      label
+                    >
+                      <v-icon left>
+                        {{
+                          examen.empleado_valido === null
+                            ? "mdi-close-octagon-outline"
+                            : "mdi-book-check-outline"
+                        }}
+                      </v-icon>
                       {{
                         examen.empleado_valido === null
-                          ? "mdi-close-octagon-outline"
-                          : "mdi-book-check-outline"
+                          ? "Validacion pendiente"
+                          : `Validado por: ${examen.empleado_valido.ApellidoPaterno} ${examen.empleado_valido.ApellidoMaterno} ${examen.empleado_valido.Nombres} `
                       }}
-                    </v-icon>
-                    {{
-                      examen.empleado_valido === null
-                        ? "Validacion pendiente"
-                        : `Validado por: ${examen.empleado_valido.ApellidoPaterno} ${examen.empleado_valido.ApellidoMaterno} ${examen.empleado_valido.Nombres} `
-                    }}
-                  </v-chip>
-                  <v-spacer />
-                  <v-btn
-                    v-if="
-                      examen.empleado_valido === null &&
-                      verificarInputsExamen(examen)
-                    "
-                    color="primary"
-                    @click="saveExamen(examen)"
-                    :disabled="loadingGuardar"
-                    :loading="loadingGuardar"
-                  >
-                    Guardar
-                  </v-btn>
-                  <v-btn
-                    v-if="
-                      cargos('Validar resultados (Laboratorio)') &&
-                      examen.empleado_valido === null &&
-                      verificarInputsExamen(examen)
-                    "
-                    color="success"
-                    outlined
-                    :loading="loadingValidar"
-                    @click="validar(examen)"
-                    class="white--text"
-                    title="Verifica que el resultado es correcto"
-                    >Validar</v-btn
-                  >
-                  <v-btn
-                    v-if="
-                      cargos('Verificar resultados (Laboratorio)') &&
-                      examen.empleado_verifico === null &&
-                      verificarInputsExamen(examen)
-                    "
-                    color="primary"
-                    outlined
-                    :loading="loadingValidar"
-                    @click="verificar(examen)"
-                    class="white--text"
-                    title="Verifica que el resultado es correcto"
-                    >Verificar</v-btn
-                  >
-                </v-card-actions>
-                <v-card-actions v-if="examen.FechaValidacion" class="my-0 py-0">
-                  <v-chip
-                    color="green darken-3"
-                    outlined
-                    label
-                    class="ma-2"
+                    </v-chip>
+                    <v-spacer />
+                    <v-btn
+                      v-if="
+                        examen.empleado_valido === null &&
+                        verificarInputsExamen(examen)
+                      "
+                      color="primary"
+                      @click="saveExamen(examen)"
+                      :disabled="loadingGuardar"
+                      :loading="loadingGuardar"
+                    >
+                      Guardar
+                    </v-btn>
+                    <v-btn
+                      v-if="
+                        cargos('Validar resultados (Laboratorio)') &&
+                        examen.empleado_valido === null &&
+                        verificarInputsExamen(examen)
+                      "
+                      color="success"
+                      outlined
+                      :loading="loadingValidar"
+                      @click="validar(examen)"
+                      class="white--text"
+                      title="Verifica que el resultado es correcto"
+                      >Validar</v-btn
+                    >
+                    <v-btn
+                      v-if="
+                        cargos('Verificar resultados (Laboratorio)') &&
+                        examen.empleado_verifico === null &&
+                        verificarInputsExamen(examen)
+                      "
+                      color="primary"
+                      outlined
+                      :loading="loadingValidar"
+                      @click="verificar(examen)"
+                      class="white--text"
+                      title="Verifica que el resultado es correcto"
+                      >Verificar</v-btn
+                    >
+                  </v-card-actions>
+                  <v-card-actions
                     v-if="examen.FechaValidacion"
+                    class="my-0 py-0"
                   >
-                    {{
-                      `Fecha y hora de validación: ${formatearFechaHora(
-                        examen
-                      )}`
-                    }}
-                  </v-chip>
-                </v-card-actions>
-                <v-card-actions
-                  v-if="examen.FechaVerificacion"
-                  class="my-0 py-0"
-                >
-                  <v-chip
-                    class="ma-2"
-                    :color="
-                      examen.empleado_verifico === null
-                        ? 'error'
-                        : 'indigo darken-3'
-                    "
-                    outlined
-                    label
+                    <v-chip
+                      color="green darken-3"
+                      outlined
+                      label
+                      class="ma-2"
+                      v-if="examen.FechaValidacion"
+                    >
+                      {{
+                        `Fecha y hora de validación: ${formatearFechaHora(
+                          examen
+                        )}`
+                      }}
+                    </v-chip>
+                  </v-card-actions>
+                  <v-card-actions
+                    v-if="examen.FechaVerificacion"
+                    class="my-0 py-0"
                   >
-                    <v-icon left>
+                    <v-chip
+                      class="ma-2"
+                      :color="
+                        examen.empleado_verifico === null
+                          ? 'error'
+                          : 'indigo darken-3'
+                      "
+                      outlined
+                      label
+                    >
+                      <v-icon left>
+                        {{
+                          examen.empleado_verifico === null
+                            ? "mdi-close-octagon-outline"
+                            : "mdi-book-check-outline"
+                        }}
+                      </v-icon>
                       {{
                         examen.empleado_verifico === null
-                          ? "mdi-close-octagon-outline"
-                          : "mdi-book-check-outline"
+                          ? "Verificacion pendiente"
+                          : `Verificado por: ${examen.empleado_verifico.ApellidoPaterno} ${examen.empleado_verifico.ApellidoMaterno} ${examen.empleado_verifico.Nombres} `
                       }}
-                    </v-icon>
-                    {{
-                      examen.empleado_verifico === null
-                        ? "Verificacion pendiente"
-                        : `Verificado por: ${examen.empleado_verifico.ApellidoPaterno} ${examen.empleado_verifico.ApellidoMaterno} ${examen.empleado_verifico.Nombres} `
-                    }}
-                  </v-chip>
-                </v-card-actions>
-                <v-card-actions
-                  v-if="examen.FechaVerificacion"
-                  class="my-0 py-0"
-                >
-                  <v-chip
-                    color="indigo darken-3"
-                    outlined
-                    label
-                    class="ma-2"
+                    </v-chip>
+                  </v-card-actions>
+                  <v-card-actions
                     v-if="examen.FechaVerificacion"
+                    class="my-0 py-0"
                   >
-                    {{
-                      `Fecha y hora de verificacion: ${examen.FechaVerificacion}`
-                    }}
-                  </v-chip>
-                </v-card-actions>
-              </v-card>
-            </div>
-            <div v-if="!examen.child">
-              <v-card
-                class="mb-4"
-                elevation="0"
-                outlined
-                width="98vw"
-                :key="index_e"
-              >
-                <v-card-title class="justify-center red--text"
-                  >{{ examen.Descripcion }}
-                  <v-chip label small outlined color="primary" class="ml-2">
-                       Fecha y Hora Registro: {{examen.fecha_creacion_text}}
+                    <v-chip
+                      color="indigo darken-3"
+                      outlined
+                      label
+                      class="ma-2"
+                      v-if="examen.FechaVerificacion"
+                    >
+                      {{
+                        `Fecha y hora de verificacion: ${examen.FechaVerificacion}`
+                      }}
                     </v-chip>
-                    <v-chip v-if="examen.empleado_abrev != null" label small outlined color="warning" class="ml-2">
-                       {{examen.empleado_abrev}}
+                  </v-card-actions>
+                </v-card>
+              </div>
+              <div v-if="!examen.child">
+                <v-card
+                  class="mb-4"
+                  elevation="0"
+                  outlined
+                  width="98vw"
+                  :key="index_e"
+                >
+                  <v-card-title class="justify-center red--text"
+                    >{{ examen.Descripcion }}
+                    <v-chip label small outlined color="primary" class="ml-2">
+                      Fecha y Hora Registro: {{ examen.fecha_creacion_text }}
                     </v-chip>
-                </v-card-title>
-                <v-card-text>
-                  <exams-component
-                    :examenes.sync="examen.subexamenes"
-                    :Paciente.sync="Paciente"
-                    :action.sync="examsAction"
-                    :createdAt.sync="created_at"
-                  ></exams-component>
-                </v-card-text>
-                <v-card-actions class="mr-8">
-                  <textarea
-                    class="form-control"
-                    rows="4"
-                    :disabled="deshabilitarInput(examen.Comentarios, examen)"
-                    v-model="examen.Comentarios"
-                    placeholder="Comentario"
-                  ></textarea>
-                </v-card-actions>
-                <v-card-actions class="my-0 py-0 mr-8">
-                  <v-chip
-                    class="ma-2"
-                    :color="
-                      examen.empleado_valido === null
-                        ? 'error'
-                        : 'green darken-3'
-                    "
-                    outlined
-                    label
-                  >
-                    <v-icon left>
+                    <v-chip
+                      v-if="examen.empleado_abrev != null"
+                      label
+                      small
+                      outlined
+                      color="warning"
+                      class="ml-2"
+                    >
+                      {{ examen.empleado_abrev }}
+                    </v-chip>
+                  </v-card-title>
+                  <v-card-text>
+                    <exams-component
+                      :examenes.sync="examen.subexamenes"
+                      :Paciente.sync="Paciente"
+                      :action.sync="examsAction"
+                      :createdAt.sync="created_at"
+                    ></exams-component>
+                  </v-card-text>
+                  <v-card-actions class="mr-8">
+                    <textarea
+                      class="form-control"
+                      rows="4"
+                      :disabled="deshabilitarInput(examen.Comentarios, examen)"
+                      v-model="examen.Comentarios"
+                      placeholder="Comentario"
+                    ></textarea>
+                  </v-card-actions>
+                  <v-card-actions class="my-0 py-0 mr-8">
+                    <v-chip
+                      class="ma-2"
+                      :color="
+                        examen.empleado_valido === null
+                          ? 'error'
+                          : 'green darken-3'
+                      "
+                      outlined
+                      label
+                    >
+                      <v-icon left>
+                        {{
+                          examen.empleado_valido === null
+                            ? "mdi-close-octagon-outline"
+                            : "mdi-book-check-outline"
+                        }}
+                      </v-icon>
                       {{
                         examen.empleado_valido === null
-                          ? "mdi-close-octagon-outline"
-                          : "mdi-book-check-outline"
+                          ? "Validacion pendiente"
+                          : `Validado por: ${examen.empleado_valido.ApellidoPaterno} ${examen.empleado_valido.ApellidoMaterno} ${examen.empleado_valido.Nombres} `
                       }}
-                    </v-icon>
-                    {{
-                      examen.empleado_valido === null
-                        ? "Validacion pendiente"
-                        : `Validado por: ${examen.empleado_valido.ApellidoPaterno} ${examen.empleado_valido.ApellidoMaterno} ${examen.empleado_valido.Nombres} `
-                    }}
-                  </v-chip>
-                  <v-spacer />
-                  <v-btn
-                    v-if="examen.empleado_valido === null"
-                    color="primary"
-                    @click="saveExamen(examen)"
-                    :disabled="loadingGuardar"
-                    :loading="loadingGuardar"
-                  >
-                    Guardar
-                  </v-btn>
-                  <v-btn
-                    v-if="
-                      cargos('Validar resultados (Laboratorio)') &&
-                      examen.empleado_valido === null
-                    "
-                    color="success"
-                    outlined
-                    :loading="loadingValidar"
-                    @click="validar(examen)"
-                    class="white--text"
-                    title="Verifica que el resultado es correcto"
-                    >Validar</v-btn
-                  >
-                  <v-btn
-                    v-if="
-                      examen.empleado_verifico === null &&
-                      cargos('Verificar resultados (Laboratorio)')
-                    "
-                    color="primary"
-                    outlined
-                    :loading="loadingValidar"
-                    @click="verificar(examen)"
-                    class="white--text"
-                    title="Verifica que el resultado es correcto"
-                    >Verificar</v-btn
-                  >
-                </v-card-actions>
-                <v-card-actions
-                  v-if="examen.FechaValidacion != null"
-                  class="my-0 py-0"
-                >
-                  <v-chip
-                    color="green darken-3"
-                    outlined
-                    label
-                    class="ma-2"
+                    </v-chip>
+                    <v-spacer />
+                    <v-btn
+                      v-if="examen.empleado_valido === null"
+                      color="primary"
+                      @click="saveExamen(examen)"
+                      :disabled="loadingGuardar"
+                      :loading="loadingGuardar"
+                    >
+                      Guardar
+                    </v-btn>
+                    <v-btn
+                      v-if="
+                        cargos('Validar resultados (Laboratorio)') &&
+                        examen.empleado_valido === null
+                      "
+                      color="success"
+                      outlined
+                      :loading="loadingValidar"
+                      @click="validar(examen)"
+                      class="white--text"
+                      title="Verifica que el resultado es correcto"
+                      >Validar</v-btn
+                    >
+                    <v-btn
+                      v-if="
+                        examen.empleado_verifico === null &&
+                        cargos('Verificar resultados (Laboratorio)')
+                      "
+                      color="primary"
+                      outlined
+                      :loading="loadingValidar"
+                      @click="verificar(examen)"
+                      class="white--text"
+                      title="Verifica que el resultado es correcto"
+                      >Verificar</v-btn
+                    >
+                  </v-card-actions>
+                  <v-card-actions
                     v-if="examen.FechaValidacion != null"
+                    class="my-0 py-0"
                   >
-                    {{
-                      `Fecha y hora de validación: ${formatearFechaHora(
-                        examen
-                      )}`
-                    }}
-                  </v-chip>
-                </v-card-actions>
-                <v-card-actions
-                  v-if="examen.FechaVerificacion"
-                  class="my-0 py-0"
-                >
-                  <v-chip
-                    class="ma-2"
-                    :color="
-                      examen.empleado_verifico === null
-                        ? 'error'
-                        : 'indigo darken-3'
-                    "
-                    outlined
-                    label
+                    <v-chip
+                      color="green darken-3"
+                      outlined
+                      label
+                      class="ma-2"
+                      v-if="examen.FechaValidacion != null"
+                    >
+                      {{
+                        `Fecha y hora de validación: ${formatearFechaHora(
+                          examen
+                        )}`
+                      }}
+                    </v-chip>
+                  </v-card-actions>
+                  <v-card-actions
+                    v-if="examen.FechaVerificacion"
+                    class="my-0 py-0"
                   >
-                    <v-icon left>
+                    <v-chip
+                      class="ma-2"
+                      :color="
+                        examen.empleado_verifico === null
+                          ? 'error'
+                          : 'indigo darken-3'
+                      "
+                      outlined
+                      label
+                    >
+                      <v-icon left>
+                        {{
+                          examen.empleado_verifico === null
+                            ? "mdi-close-octagon-outline"
+                            : "mdi-book-check-outline"
+                        }}
+                      </v-icon>
                       {{
                         examen.empleado_verifico === null
-                          ? "mdi-close-octagon-outline"
-                          : "mdi-book-check-outline"
+                          ? "Verificacion pendiente"
+                          : `Verificado por: ${examen.empleado_verifico.ApellidoPaterno} ${examen.empleado_verifico.ApellidoMaterno} ${examen.empleado_verifico.Nombres} `
                       }}
-                    </v-icon>
-                    {{
-                      examen.empleado_verifico === null
-                        ? "Verificacion pendiente"
-                        : `Verificado por: ${examen.empleado_verifico.ApellidoPaterno} ${examen.empleado_verifico.ApellidoMaterno} ${examen.empleado_verifico.Nombres} `
-                    }}
-                  </v-chip>
-                </v-card-actions>
-                <v-card-actions
-                  v-if="examen.FechaVerificacion"
-                  class="my-0 py-0"
-                >
-                  <v-chip
-                    color="indigo darken-3"
-                    outlined
-                    label
-                    class="ma-2"
+                    </v-chip>
+                  </v-card-actions>
+                  <v-card-actions
                     v-if="examen.FechaVerificacion"
+                    class="my-0 py-0"
                   >
-                    {{
-                      `Fecha y hora de verificacion: ${examen.FechaVerificacion}`
-                    }}
-                  </v-chip>
-                </v-card-actions>
-              </v-card>
+                    <v-chip
+                      color="indigo darken-3"
+                      outlined
+                      label
+                      class="ma-2"
+                      v-if="examen.FechaVerificacion"
+                    >
+                      {{
+                        `Fecha y hora de verificacion: ${examen.FechaVerificacion}`
+                      }}
+                    </v-chip>
+                  </v-card-actions>
+                </v-card>
+              </div>
             </div>
-          </div>
-        </v-row>
-      </v-card-text>
-    </v-card>
+          </v-row>
+        </v-card-text>
+      </v-card>
+    </div>
 
     <v-footer app class="text--accent-3" style="height: 3rem">
       <v-btn
@@ -530,18 +594,22 @@
         Guardar
       </v-btn>
     </v-footer>
+    <time-line :showModal.sync="see_more" :id="IdOrdenLaboratorio"></time-line>
   </div>
 </template>
 
 <script>
 //import ExamsComponent from "./componente-examenes.vue";
+import TimeLine from "./TimeLine.vue";
 export default {
   props: ["IdOrdenLaboratorio"],
   components: {
     ExamsComponent: async () => import("./componente-examenes.vue"),
+    TimeLine
   },
   data: () => ({
     items: [],
+    see_more: false,
     loading: true,
     examsAction: "",
     created_at: null,
@@ -586,6 +654,9 @@ export default {
     this.searchExamenesPorIdOrden();
   },
   methods: {
+    clickSeeMore() {
+      this.see_more = this.see_more ? false : true;
+    },
     addDateNow() {
       return Moment(new Date(this.created_at)).format("YYYY-MM-DD");
     },

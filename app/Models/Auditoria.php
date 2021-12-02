@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\User;
 use Exception;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -13,6 +14,7 @@ class Auditoria extends Model
     protected $table = 'Auditorias';
     protected $primaryKey = 'IdAuditoria';
     protected $connection = 'sqlsrv';
+    protected $appends       = ['fecha_creacion_text'];
 
     protected $fillable = [
         'IdAuditoria',
@@ -22,6 +24,62 @@ class Auditoria extends Model
         'IdReferencial',
         'Detalle',
     ];
+
+    protected $casts = [
+        'FechaCreacion' => 'datetime:d-m-Y H:i:s',
+    ];
+
+
+    public function getAbreviaturaFormalAttribute()
+    {
+        $user = User::find($this->IdEmpleado);
+        return $user->abreviatura_formal;
+    }
+
+    public function getColorAttribute()
+    {
+        $color = '';
+        switch ($this->Accion) {
+            case 'Eliminar':
+                $color = 'error';
+                break;
+            case 'Registrar':
+                $color = 'primary';
+                break;
+            case 'Validar':
+                $color = 'success';
+                break;
+            default:
+                $color = '';
+                if (str_contains(strtolower($this->Accion),'edit')) {
+                    $color = 'warning';
+                }
+                break;
+        }
+        return $color;
+    }
+
+    public function getAbreviaturaAttribute()
+    {
+        $user = User::find($this->IdEmpleado);
+        return $user->abreviatura;
+    }
+    public function getFechaCreacionTextAttribute()
+    {
+        $date = date_create($this->FechaCreacion);
+
+        return date_format($date, "Y-m-d H:i:s");
+    }
+
+    public function scopeWhereTablaAndAccion($query, $tabla, $accion)
+    {
+        return $query->where([['Tabla', '=', $tabla], ['Accion', '=', $accion]]);
+    }
+
+    public function scopeOrWhereTablaAndAccion($query, $tabla, $accion)
+    {
+        return $query->orWhere([['Tabla', '=', $tabla], ['Accion', '=', $accion]]);
+    }
 
     public static function Registrar($idEmpleado, $tabla, $accion, $idReferencial, $detalle = null)
     {
@@ -64,6 +122,10 @@ class Auditoria extends Model
         } else {
             throw new UserUnauthorizedException();
         }
+    }
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'IdEmpleado');
     }
 }
 

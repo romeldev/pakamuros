@@ -3,191 +3,203 @@
     <v-row v-if="loading" justify="center">
       <spinner></spinner>
     </v-row>
-    <v-card v-for="(area, index) in items" :key="index">
-      <v-card-title class="blue-grey lighten-5 justify-center"
-        >ÁREA: {{ index }}
-      </v-card-title>
-      <v-card class="d-flex flex-wrap mt-3" flat tile>
+    <v-card v-for="(area, key_a, index_a) in items" :key="index_a">
+      <v-card-title class="justify-center">ÁREA: {{ key_a }} </v-card-title>
+      <v-card-text class="d-flex flex-wrap mt-3" flat tile>
         <v-row justify="center">
-          <div v-for="(examen, index) in area" :key="index">
+          <div v-for="(examen, index_e) in area" :key="index_e">
             <div v-if="examen.child">
-              <v-card class="mb-4 ml-2" elevation="0" outlined width="46vw">
-                <v-card-title>{{ examen.Descripcion }} </v-card-title>
+              <v-card
+                class="mb-4 ml-2"
+                elevation="0"
+                outlined
+                :key="index_e"
+                :width="examen.pruebas.divide().length > 1 ? '98vw' : '47vw'"
+              >
+                <v-card-title>{{ examen.Descripcion }}
+                    <v-chip label small outlined color="primary" class="ml-2">
+                       Fecha y Hora Registro: {{examen.fecha_creacion_text}}
+                    </v-chip>
+                    <v-chip v-if="examen.empleado_abrev != null" label small outlined color="warning" class="ml-2">
+                       {{examen.empleado_abrev}}
+                    </v-chip>
+                </v-card-title>
                 <v-card-title>
                   <v-row>
-                    <v-col cols="12">
-                      <div class="input-group">
-                        <span
-                          class="input-group-text"
-                          style="width: 250px !important"
-                          id="input-date"
-                          >Fecha de toma de muestra:
-                        </span>
-                        <div style="width: 250px !important">
-                          <v-text-field
-                            class="form-control my-0 py-0"
-                            :disabled="
-                              deshabilitarInput(examen.HoraTomaPrueba, examen)
-                            "
-                            name="txtFecha"
-                            type="date"
-                            v-model="examen.FechaTomaPrueba"
-                          ></v-text-field>
-                        </div>
+                    <v-col cols="auto">
+                      <v-text-field
+                        :disabled="
+                          deshabilitarInput(examen.HoraTomaPrueba, examen)
+                        "
+                        name="txtFecha"
+                        label="FECHA DE TOMA DE MUESTRA"
+                        hide-details
+                        dense
+                        outlined
+                        type="date"
+                        v-model="examen.FechaTomaPrueba"
+                        append-outer-icon="mdi-google-downasaur"
+                        @click:append-outer="
+                          () => {
+                            examen.FechaTomaPrueba =
+                              addDateNow();
+                          }
+                        "
+                      ></v-text-field>
+                    </v-col>
+                    <v-col cols="auto">
+                      <div style="width: 15rem">
+                        <v-text-field
+                          type="time"
+                          outlined
+                          hide-details
+                          dense
+                          :disabled="
+                            deshabilitarInput(examen.HoraTomaPrueba, examen)
+                          "
+                          label="HORA DE TOMA DE MUESTRA"
+                          v-model="examen.HoraTomaPrueba"
+                          append-outer-icon="mdi-google-downasaur"
+                          @click:append-outer="examen.HoraTomaPrueba =  addTimeNow()
+                          "
+                        ></v-text-field>
                       </div>
                     </v-col>
-                    <v-col cols="12">
-                      <div class="form-group">
-                        <div class="input-group">
-                          <span
-                            class="input-group-text"
-                            style="width: 250px !important"
-                            id="input-edad"
-                            >Hora de toma de muestra:
-                          </span>
-                          <div style="width: 250px !important">
-                            <v-text-field
-                              type="time"
-                              :disabled="
-                                deshabilitarInput(examen.HoraTomaPrueba, examen)
-                              "
-                              class="form-control my-0 py-0"
-                              v-model="examen.HoraTomaPrueba"
-                            ></v-text-field>
-                          </div>
-                        </div>
-                      </div>
-                    </v-col>
-                  </v-row>
-                  <v-row>
-                    <v-col cols="12" class="pt-0">
-                      <div class="input-group">
-                        <span
-                          class="input-group-text"
-                          id="inputGroup-sizing-default"
-                          style="width: 250px !important"
-                          >Tipo de muestra:</span
-                        >
-                        <div>
-                          <v-autocomplete
-                            dense
-                            solo
-                            hide-details
-                            single-line
-                            :disabled="
-                              deshabilitarInput(examen.TipoMuestra, examen)
-                            "
-                            class="form-control"
-                            label="Seleccione el tipo de muestra"
-                            v-model="examen.TipoMuestra"
-                            :items="tiposMuestras"
-                            auto-select-first
-                          >
-                          </v-autocomplete>
-                        </div>
-                      </div>
+                    <v-col cols="auto">
+                      <v-autocomplete
+                        dense
+                        hide-details
+                        outlined
+                        :disabled="
+                          deshabilitarInput(examen.TipoMuestra, examen)
+                        "
+                        label="TIPO DE MUESTRA"
+                        v-model="examen.TipoMuestra"
+                        :items="tiposMuestras"
+                        auto-select-first
+                      >
+                      </v-autocomplete>
                     </v-col>
                   </v-row>
                 </v-card-title>
                 <v-card-text>
-                  <v-simple-table>
-                    <template v-slot:default>
-                      <thead>
-                        <tr>
-                          <th class="text-left">Descripción</th>
-                          <th class="text-left">Medida</th>
-                          <th class="text-left">Valor Referencial</th>
-                          <th class="text-left">Resultado</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr
-                          v-for="(input, index) in examen.pruebas"
-                          :key="index"
-                          :class="checkInput(input)"
-                        >
-                          <td>
-                            <div
-                              class="text-wrap"
-                              style="width: 6rem; font-size: 0.7rem"
-                            >
-                              {{ input.Descripcion }}
-                            </div>
-                          </td>
-                          <td>
-                            <div style="font-size: 0.7rem">
-                              {{ input.Medida }}
-                            </div>
-                          </td>
-                          <td>
-                            <div style="font-size: 0.7rem">
-                              <div v-if="input.TieneValorReferencial">
-                                {{ getValorReferencial(input) }}
-                              </div>
-                              <ul type="”A”" v-if="checkParentRef(input)">
-                                <li
-                                  v-for="(vrd, i) in input.parentvalrefdet
-                                    .val_ref_det"
-                                  :key="i"
-                                  v-text="formatRefDet(vrd)"
-                                />
-                              </ul>
-                            </div>
-                          </td>
-                          <td>
-                            <v-text-field
-                              v-if="input.TipoCampo == 'number'"
-                              type="number"
-                              :disabled="
-                                deshabilitarInput(input.Resultado, examen)
-                              "
-                              v-model="input.Resultado"
-                              :rules="[(value) => !!value || 'requerido.']"
-                            ></v-text-field>
-                            <v-text-field
-                              v-if="input.TipoCampo == 'string'"
-                              type="text"
-                              :disabled="
-                                deshabilitarInput(input.Resultado, examen)
-                              "
-                              v-model="input.Resultado"
-                              :rules="[(value) => !!value || 'requerido.']"
-                            ></v-text-field>
-
-                            <select
-                              v-if="input.TipoCampo == 'combo'"
-                              class="custom-select"
-                              :disabled="
-                                deshabilitarInput(input.Resultado, examen)
-                              "
-                              v-model="input.Resultado"
-                            >
-                              <option selected value="">
-                                Seleccione resultado...
-                              </option>
-                              <option
-                                v-for="(value, index) in input.DatosCombo"
-                                :key="index"
+                  <table width="98%">
+                    <tr>
+                      <td
+                        v-for="(col, index_col) in examen.pruebas.divide()"
+                        :key="index_col"
+                      >
+                        <v-simple-table>
+                          <template v-slot:default>
+                            <thead>
+                              <tr>
+                                <th width="12%" class="text-left">
+                                  Descripción
+                                </th>
+                                <th width="12%" class="text-left">Medida</th>
+                                <th width="12%" class="text-left">
+                                  Valor Referencial
+                                </th>
+                                <th width="14%" class="text-left">Resultado</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr
+                                v-for="(input, index_i) in col"
+                                :key="index_i"
+                                :class="checkInput(input)"
                               >
-                                {{ value }}
-                              </option>
-                            </select>
-                            <textarea
-                              class="form-control"
-                              rows="6"
-                              :disabled="
-                                deshabilitarInput(input.Resultado, examen)
-                              "
-                              v-model="input.Resultado"
-                              v-if="input.TipoCampo == 'text'"
-                              placeholder="Ingrese resultado"
-                              required
-                            ></textarea>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </template>
-                  </v-simple-table>
+                                <td>
+                                  <div
+                                    class="text-wrap"
+                                    style="width: 6rem; font-size: 0.7rem"
+                                  >
+                                    {{ input.Descripcion }}
+                                  </div>
+                                </td>
+                                <td>
+                                  <div style="font-size: 0.7rem">
+                                    {{ input.Medida }}
+                                  </div>
+                                </td>
+                                <td>
+                                  <div style="font-size: 0.7rem">
+                                    <div v-if="input.TieneValorReferencial">
+                                      {{ getValorReferencial(input) }}
+                                    </div>
+                                    <ul type="”A”" v-if="checkParentRef(input)">
+                                      <li
+                                        v-for="(vrd, i) in input.parentvalrefdet
+                                          .val_ref_det"
+                                        :key="i"
+                                        v-text="formatRefDet(vrd)"
+                                      />
+                                    </ul>
+                                  </div>
+                                </td>
+                                <td>
+                                  <v-text-field
+                                    v-if="input.TipoCampo == 'number'"
+                                    type="number"
+                                    :disabled="
+                                      deshabilitarInput(input.Resultado, examen)
+                                    "
+                                    v-model="input.Resultado"
+                                    :rules="[
+                                      (value) => !!value || 'requerido.',
+                                    ]"
+                                  ></v-text-field>
+                                  <v-text-field
+                                    v-if="input.TipoCampo == 'string'"
+                                    type="text"
+                                    :disabled="
+                                      deshabilitarInput(input.Resultado, examen)
+                                    "
+                                    v-model="input.Resultado"
+                                    :rules="[
+                                      (value) => !!value || 'requerido.',
+                                    ]"
+                                  ></v-text-field>
+
+                                  <select
+                                    v-if="input.TipoCampo == 'combo'"
+                                    class="custom-select"
+                                    :disabled="
+                                      deshabilitarInput(input.Resultado, examen)
+                                    "
+                                    v-model="input.Resultado"
+                                  >
+                                    <option selected value="">
+                                      Seleccione resultado...
+                                    </option>
+                                    <option
+                                      v-for="(
+                                        value, index_v
+                                      ) in input.DatosCombo"
+                                      :key="index_v"
+                                    >
+                                      {{ value }}
+                                    </option>
+                                  </select>
+                                  <textarea
+                                    class="form-control"
+                                    rows="6"
+                                    :disabled="
+                                      deshabilitarInput(input.Resultado, examen)
+                                    "
+                                    v-model="input.Resultado"
+                                    v-if="input.TipoCampo == 'text'"
+                                    placeholder="Ingrese resultado"
+                                    required
+                                  ></textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </template>
+                        </v-simple-table>
+                      </td>
+                    </tr>
+                  </table>
                 </v-card-text>
                 <v-card-actions>
                   <textarea
@@ -326,15 +338,28 @@
               </v-card>
             </div>
             <div v-if="!examen.child">
-              <v-card class="mb-4" elevation="0" outlined width="98vw">
+              <v-card
+                class="mb-4"
+                elevation="0"
+                outlined
+                width="98vw"
+                :key="index_e"
+              >
                 <v-card-title class="justify-center red--text"
                   >{{ examen.Descripcion }}
+                  <v-chip label small outlined color="primary" class="ml-2">
+                       Fecha y Hora Registro: {{examen.fecha_creacion_text}}
+                    </v-chip>
+                    <v-chip v-if="examen.empleado_abrev != null" label small outlined color="warning" class="ml-2">
+                       {{examen.empleado_abrev}}
+                    </v-chip>
                 </v-card-title>
                 <v-card-text>
                   <exams-component
                     :examenes.sync="examen.subexamenes"
                     :Paciente.sync="Paciente"
                     :action.sync="examsAction"
+                    :createdAt.sync="created_at"
                   ></exams-component>
                 </v-card-text>
                 <v-card-actions class="mr-8">
@@ -473,14 +498,14 @@
             </div>
           </div>
         </v-row>
-      </v-card>
+      </v-card-text>
     </v-card>
 
     <v-footer app class="text--accent-3" style="height: 3rem">
       <v-btn
         color="error"
         class="mx-3"
-        @click="$router.push({ name: 'laboratorio.orden.index' })"
+        @click="back()"
         :disabled="loadingGuardar"
         :loading="loadingGuardar"
       >
@@ -509,16 +534,17 @@
 </template>
 
 <script>
-import ExamsComponent from "./componente-examenes.vue";
+//import ExamsComponent from "./componente-examenes.vue";
 export default {
   props: ["IdOrdenLaboratorio"],
   components: {
-    ExamsComponent,
+    ExamsComponent: async () => import("./componente-examenes.vue"),
   },
   data: () => ({
     items: [],
     loading: true,
     examsAction: "",
+    created_at: null,
     Paciente: "",
     tiposMuestras: [
       "SUERO",
@@ -539,7 +565,13 @@ export default {
     ],
     loadingValidar: false,
     loadingGuardar: false,
+    prevRoute: null,
   }),
+  beforeRouteEnter(to, from, next) {
+    next((vm) => {
+      vm.prevRoute = from;
+    });
+  },
   watch: {
     examsAction(val) {
       if (val === "valido") {
@@ -554,6 +586,12 @@ export default {
     this.searchExamenesPorIdOrden();
   },
   methods: {
+    addDateNow() {
+      return Moment(new Date(this.created_at)).format("YYYY-MM-DD");
+    },
+    addTimeNow(temp) {
+      return Moment(new Date(this.created_at)).format("HH:mm");
+    },
     searchExamenesPorIdOrden() {
       this.loading = true;
       axios
@@ -563,13 +601,14 @@ export default {
         .then(({ data }) => {
           if (data.message == "OK") {
             this.items = data.examenes;
+            this.created_at = data.created_at;
           } else {
             this.swalMessage(data.message);
           }
+          this.loading = false;
         })
         .catch((error) => {
           if (error.response) {
-            this.swalMessage(error.response);
             if (error.response.status === 401) {
             }
           } else if (error.request) {
@@ -579,9 +618,6 @@ export default {
             // console.log("Error", error.message);
           }
           // console.log(error.config);
-        })
-        .finally(() => {
-          this.loading = false;
         });
     },
     searchPacParam() {
@@ -606,16 +642,6 @@ export default {
       this.loadingGuardar = true;
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
-      this.$store.dispatch("STORE_LOG", {
-        accion: "click-guardar-resultados-orden",
-        tabla: "OrdenesLaboratorio",
-        id_referencia: this.IdOrdenLaboratorio,
-        detalle: {
-          FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
-          detalles: this.items,
-        },
-        id_empleado: id,
-      });
       axios
         .post("/api/laboratorio/orden/completar", {
           examenes: this.items,
@@ -662,16 +688,6 @@ export default {
       this.loadingGuardar = true;
       //Empleado
       let id = this.$store.getters.GET_USER_ID;
-      this.$store.dispatch("STORE_LOG", {
-        accion: "click-guardar-resultados-examen",
-        tabla: "Examenes",
-        id_referencia: examen.IdExamen,
-        detalle: {
-          FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
-          detalles: examen,
-        },
-        id_empleado: id,
-      });
       axios
         .post("/api/laboratorio/examen/completar", {
           examen: examen,
@@ -718,8 +734,7 @@ export default {
       let id = this.$store.getters.GET_USER_ID;
       Swal.fire({
         title: "Estas seguro?",
-        text:
-          "Una vez validado no se podran modificar los resultados de este examen!",
+        text: "Una vez validado no se podran modificar los resultados de este examen!",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#3085d6",
@@ -911,7 +926,7 @@ export default {
       }
     },
     checkInput(item) {
-      let color = "black--text";
+      let color = "";
       let tieneValRef = item.TieneValorReferencial;
       let tipValRef = item.TipoValorReferencial;
       let tipCampo = item.TipoCampo;
@@ -964,7 +979,7 @@ export default {
       return color;
     },
     switchInput(tipValRef, result, min, max) {
-      let _cls = "black--text";
+      let _cls = "";
       switch (tipValRef) {
         case "rango":
           if (parseFloat(result) < parseFloat(min)) {
@@ -1044,8 +1059,18 @@ export default {
         });
       }
     },
+    back() {
+      this.prevRoute.name === null
+        ? this.$router.push({ name: "laboratorio.orden.index" })
+        : this.$router.go(-1);
+    },
   },
 };
 </script>
 
-<style></style>
+<style scoped>
+table > tr > td {
+  display: table-cell;
+  vertical-align: top;
+}
+</style>

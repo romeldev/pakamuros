@@ -601,7 +601,7 @@ class OrdenLaboratorioController extends Controller
         } catch (\Throwable $e) {
             return Session::flash('error', $e->getMessage());
         }
-        Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Actualizo', $request->IdOrdenLaboratorio, 'Actualizo estado de impresion');
+        Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Actualizar', $request->IdOrdenLaboratorio, 'Actualizo estado de impresion');
         event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "ActualizoImpresion", $request->IdEmpleado, false));
         return ['status' => 200, 'message' => 'OK', 'respuesta' => 'Actualizado'];
     }
@@ -768,6 +768,9 @@ class OrdenLaboratorioController extends Controller
         $dt = new Carbon($examen->FechaCreacion);
         OrdenLaboratorio::eliminarCacheProduccionMensual($examen->IdAreaLaboratorio, $dt);
         $pruebas = $value['pruebas'];
+        $ingreso_resul_count = 0;
+        $edito_resul_count = 0;
+        $corrigio_resul_val_count = 0;
         foreach ($pruebas as $key => $prueba) {
             $resultado = $prueba['Resultado'];
             if (strlen($resultado) === 0) {
@@ -776,10 +779,14 @@ class OrdenLaboratorioController extends Controller
             $temp_prueba = Prueba::find($prueba['IdPrueba']);
             if ($resultado !== NULL) {
                 if ($temp_prueba->Resultado === NULL) {
+                    $ingreso_resul_count += 1;
                     Auditoria::Registrar($idEmpleado, 'Pruebas', 'Resultado', $prueba['IdPrueba'], $resultado);
                 } else if ($temp_prueba->Resultado != $resultado) {
                     $acccion = 'Editar';
+                    $edito_resul_count += 1;
                     if ($examen->IdEmpleadoValido !== NULL) {
+                        $edito_resul_count -= 1;
+                        $corrigio_resul_val_count += 1;
                         $acccion = 'Corregir';
                     }
                     Auditoria::Registrar($idEmpleado, 'Pruebas', $acccion, $prueba['IdPrueba'], $resultado);
@@ -788,6 +795,16 @@ class OrdenLaboratorioController extends Controller
                 $temp_prueba->Metodo = $prueba['Metodo'];
                 $temp_prueba->save();
             }
+        }
+
+        if ($ingreso_resul_count > 0) {
+            Auditoria::Registrar($idEmpleado, 'Examenes', 'INGRESO RESUL.', $examen->IdExamen, json_encode(['clave_e' => $examen->clave_e]));
+        }
+        if ($edito_resul_count > 0) {
+            Auditoria::Registrar($idEmpleado, 'Examenes', 'EDITO RESUL.', $examen->IdExamen, json_encode(['clave_e' => $examen->clave_e]));
+        }
+        if ($corrigio_resul_val_count > 0) {
+            Auditoria::Registrar($idEmpleado, 'Examenes', 'EDITO RESUL. VAL.', $examen->IdExamen, json_encode(['clave_e' => $examen->clave_e]));
         }
         // Auditoria::Registrar($idEmpleado, 'OrdenesLaboratorio', 'Resultado', $examen->IdOrdenLaboratorio);
     }

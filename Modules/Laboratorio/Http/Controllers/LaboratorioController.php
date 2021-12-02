@@ -2,9 +2,11 @@
 
 namespace Modules\Laboratorio\Http\Controllers;
 
+use App\Models\Auditoria;
 use App\Models\Paciente;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -47,5 +49,51 @@ class LaboratorioController extends Controller
             ];
         });
         return compact('comprobante');
+    }
+    public function ActivityInOrden(Request $request)
+    {
+        $id = $request->id;
+        $json_search = json_encode(['IdOrdenLaboratorio' => $id]);
+        $json_search = str_replace(['{', '}'], '', $json_search);
+        $examenes_id = DB::table('Examenes')->where('IdOrdenLaboratorio', $id)->pluck('IdExamen');
+
+        $delete = Auditoria::selectRaw("Auditorias.* , '' AS Descripcion")
+            ->Where(function ($query) use ($json_search, $id) {
+                $query->where('Auditorias.Tabla', 'Examenes')
+                    ->where('Accion', 'Eliminar')
+                    ->where('Auditorias.Detalle', 'like', '%' . $json_search . '%');
+            });
+
+        $data = Auditoria::select('Auditorias.*', 'exam.Descripcion')
+            ->join('Examenes AS exam', function (JoinClause $join) {
+                $join->on('Auditorias.IdReferencial', '=', 'exam.IdExamen')
+                    ->on('Auditorias.Tabla', '=', DB::raw("'" . 'Examenes' . "'"));
+            })->whereIn('IdReferencial', $examenes_id)
+            ->union($delete)
+            ->orderBy('IdAuditoria', 'DESC')
+            ->get();
+        $data->append('abreviatura')->append('color');
+        $data = $data->map(function ($item) {
+            $descripcion = '';
+            if ($item->Accion == 'Eliminar') {
+                $json_dec = json_decode($item->Detalle);
+                $descripcion =  isset($json_dec->Descripcion) ? $json_dec->Descripcion : 'ERROR';
+            } else {
+                $descripcion = $item->Descripcion;
+            }
+            return [
+                'IdAuditoria'    => $item->IdAuditoria,
+                'IdEmpleado'     => $item->IdEmpleado,
+                'Tabla'          => $item->Tabla,
+                'Accion'         => $item->Accion,
+                'abreviatura'    => $item->abreviatura,
+                'color'          => $item->color,
+                'IdReferencial'  => $item->IdReferencial,
+                'FechaCreacion'  => $item->fecha_creacion_text,
+                'Detalle'        => '',
+                'Descripcion'    => $descripcion,
+            ];
+        });
+        return compact('data');
     }
 }
