@@ -605,7 +605,7 @@ export default {
   props: ["IdOrdenLaboratorio"],
   components: {
     ExamsComponent: async () => import("./componente-examenes.vue"),
-    TimeLine
+    TimeLine,
   },
   data: () => ({
     items: [],
@@ -1133,7 +1133,12 @@ export default {
     back() {
       this.prevRoute.name === null
         ? this.$router.push({ name: "laboratorio.orden.index" })
-        : this.$router.go(-1);
+        : this.$router.back();
+      if (this.$route.name == "laboratorio.orden.resultados") {
+        this.prevRoute.name === null
+          ? this.$router.push({ name: "laboratorio.orden.index" })
+          : this.$router.back();
+      }
     },
   },
 };
