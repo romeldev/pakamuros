@@ -55,43 +55,52 @@ class LaboratorioController extends Controller
     {
         $id = $request->id;
         $orden = DB::table('OrdenesLaboratorio')->where('IdOrdenLaboratorio', $id)->first();
+        $created_date = Carbon::parse($orden->FechaCreacion)->subSeconds(5);
         $json_search = json_encode(['IdOrdenLaboratorio' => $id]);
         $json_search = str_replace(['{', '}'], '', $json_search);
         $examenes_id = DB::table('Examenes')->where('IdOrdenLaboratorio', $id)->pluck('IdExamen');
 
 
-        $create_delete = Auditoria::selectRaw("Auditorias.* , 'C_D' AS Descripcion")
+        $create_delete = Auditoria::selectRaw("Auditorias.* , 'C_D' AS Descripcion, 'one' AS pass")
             ->where('Tabla', 'Examenes')
             ->where('Accion', 'Registrar')
             ->where('Detalle', 'like', '%' . $json_search . '%')
             ->whereNotIn('IdReferencial', $examenes_id);
 
 
-        $delete = Auditoria::selectRaw("Auditorias.* , 'D' AS Descripcion")
-            ->Where(function ($query) use ($json_search, $id) {
+        $delete = Auditoria::selectRaw("Auditorias.* , 'D' AS Descripcion, 'two' AS pass")
+            ->Where(function ($query) use ($json_search, $orden) {
                 $query->where('Auditorias.Tabla', 'Examenes')
                     ->where('Accion', 'Eliminar')
-                    ->where('Auditorias.Detalle', 'like', '%' . $json_search . '%');
+                    ->where('Auditorias.Detalle', 'like', '%' . $json_search . '%')
+                    ->whereRaw("Auditorias.FechaCreacion >= DATEADD(MINUTE, -1, '$orden->FechaCreacion') ");
             });
 
-        $data = Auditoria::select('Auditorias.*', 'exam.Descripcion')
+        $data = Auditoria::select('Auditorias.*', 'exam.Descripcion', DB::raw("'three' AS pass"))
             ->join('Examenes AS exam', function (JoinClause $join) {
                 $join->on('Auditorias.Tabla', '=', DB::raw("'" . 'Examenes' . "'"))
                     ->on('Auditorias.IdReferencial', '=', 'exam.IdExamen');
-            })->whereIn('IdReferencial', $examenes_id)
+            })
+            //->whereDate('Auditorias.FechaCreacion', '>=', DB::raw("DATEADD(MINUTE, -1, '$orden->FechaCreacion')"))
+            //->whereRaw("Auditorias.FechaCreacion >= $created_date'")
+            ->whereIn('IdReferencial', $examenes_id)
             ->union($delete)
             ->union($create_delete)
             ->orderBy('IdAuditoria', 'DESC')
             ->get();
 
         $data->append('abreviatura')->append('color')->append('full_name_user');
+        $data = $data->filter(function ($item) use($created_date) {
+            return $item->FechaCreacion >= $created_date;
+        })->values();
+
         $data = $data->map(function ($item) {
             $descripcion = '';
             if ($item->Accion == 'Eliminar') {
                 $json_dec = json_decode($item->Detalle);
                 $descripcion =  isset($json_dec->Descripcion) ? $json_dec->Descripcion : '';
             } else {
-                if ($descripcion == 'C_D') {
+                if ($item->Descripcion == 'C_D') {
                     $json_dec = json_decode($item->Detalle);
                     $descripcion =  ExamenPlantilla::find($json_dec->clave_e)->Descripcion;
                 } else {
@@ -110,6 +119,7 @@ class LaboratorioController extends Controller
                 'full_name_user' => $item->full_name_user,
                 'Detalle'        => '',
                 'Descripcion'    => $descripcion,
+                'pass'           => $item->pass,
             ];
         });
         return compact('data');
