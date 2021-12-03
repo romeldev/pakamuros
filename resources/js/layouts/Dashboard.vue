@@ -17,6 +17,9 @@
       <!--      <v-btn icon @click.stop="fixed = !fixed" disabled>-->
       <!--        <v-icon>mdi-minus</v-icon>-->
       <!--      </v-btn>-->
+      <v-btn icon @click="$router.push('home')">
+      <v-icon>mdi-home</v-icon>
+      </v-btn>
       <v-toolbar-title>
         <v-menu bottom offset-y>
           <template v-slot:activator="{ on, attrs }">

@@ -30,6 +30,14 @@ Vue.use(Utilities)
 import JSPrototype from './plugins/js-prototype'
 Vue.use(JSPrototype)
 
+//INFINITY LOADING
+import InfiniteLoading from 'vue-infinite-loading';
+Vue.use(InfiniteLoading, {
+    slots: {
+        noMore: 'NO SE ENCUNTRAN MÁS REGISTROS', // you can pass a string value
+    },
+});
+
 store.commit('SET_ENV_VUE', process.env.NODE_ENV);
 
 const app = new Vue({

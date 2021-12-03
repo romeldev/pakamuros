@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -35,5 +36,27 @@ class HomeController extends Controller
     public function welcome()
     {
         return view('welcome');
+    }
+    public function activity(Request $request)
+    {
+        $data = Auditoria::selectRaw("Auditorias.*")
+        ->where('IdEmpleado',Auth()->user()->IdEmpleado)
+        //->whereRaw("Auditorias.FechaCreacion >= DATEADD(DAY, -3, GETDATE())")
+        ->orderBy('Auditorias.IdAuditoria','DESC')
+        ->paginate($request->per_page);
+        $data->append('color');
+
+        tap($data)->transform(function ($item) {
+            $tempItem = $item->toArray();
+            $detalle = $item->detalle;
+            if ($item->Tabla == 'Examenes' || $item->Tabla == 'OrdenesLaboratorio'|| $item->Tabla == 'Pruebas') {
+                $detalle = '';
+            }
+            $tempItem['Detalle'] = $detalle;
+            $tempItem['FechaCreacion'] = $item->fecha_creacion_text;
+            return $tempItem;
+        });
+
+        return compact('data');
     }
 }
