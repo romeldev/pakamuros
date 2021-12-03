@@ -3,6 +3,7 @@
 namespace Modules\Laboratorio\Http\Controllers;
 
 use App\Models\Auditoria;
+use App\Models\ExamenPlantilla;
 use App\Models\Paciente;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Renderable;
@@ -53,11 +54,20 @@ class LaboratorioController extends Controller
     public function ActivityInOrden(Request $request)
     {
         $id = $request->id;
+        $orden = DB::table('OrdenesLaboratorio')->where('IdOrdenLaboratorio', $id)->first();
         $json_search = json_encode(['IdOrdenLaboratorio' => $id]);
         $json_search = str_replace(['{', '}'], '', $json_search);
         $examenes_id = DB::table('Examenes')->where('IdOrdenLaboratorio', $id)->pluck('IdExamen');
 
-        $delete = Auditoria::selectRaw("Auditorias.* , '' AS Descripcion")
+
+        $create_delete = Auditoria::selectRaw("Auditorias.* , 'C_D' AS Descripcion")
+            ->where('Tabla', 'Examenes')
+            ->where('Accion', 'Registrar')
+            ->where('Detalle', 'like', '%' . $json_search . '%')
+            ->whereNotIn('IdReferencial', $examenes_id);
+
+
+        $delete = Auditoria::selectRaw("Auditorias.* , 'D' AS Descripcion")
             ->Where(function ($query) use ($json_search, $id) {
                 $query->where('Auditorias.Tabla', 'Examenes')
                     ->where('Accion', 'Eliminar')
@@ -66,20 +76,27 @@ class LaboratorioController extends Controller
 
         $data = Auditoria::select('Auditorias.*', 'exam.Descripcion')
             ->join('Examenes AS exam', function (JoinClause $join) {
-                $join->on('Auditorias.IdReferencial', '=', 'exam.IdExamen')
-                    ->on('Auditorias.Tabla', '=', DB::raw("'" . 'Examenes' . "'"));
+                $join->on('Auditorias.Tabla', '=', DB::raw("'" . 'Examenes' . "'"))
+                    ->on('Auditorias.IdReferencial', '=', 'exam.IdExamen');
             })->whereIn('IdReferencial', $examenes_id)
             ->union($delete)
+            ->union($create_delete)
             ->orderBy('IdAuditoria', 'DESC')
             ->get();
+
         $data->append('abreviatura')->append('color')->append('full_name_user');
         $data = $data->map(function ($item) {
             $descripcion = '';
             if ($item->Accion == 'Eliminar') {
                 $json_dec = json_decode($item->Detalle);
-                $descripcion =  isset($json_dec->Descripcion) ? $json_dec->Descripcion : 'ERROR';
+                $descripcion =  isset($json_dec->Descripcion) ? $json_dec->Descripcion : '';
             } else {
-                $descripcion = $item->Descripcion;
+                if ($descripcion == 'C_D') {
+                    $json_dec = json_decode($item->Detalle);
+                    $descripcion =  ExamenPlantilla::find($json_dec->clave_e)->Descripcion;
+                } else {
+                    $descripcion = $item->Descripcion;
+                }
             }
             return [
                 'IdAuditoria'    => $item->IdAuditoria,
