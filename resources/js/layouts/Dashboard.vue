@@ -17,7 +17,7 @@
       <!--      <v-btn icon @click.stop="fixed = !fixed" disabled>-->
       <!--        <v-icon>mdi-minus</v-icon>-->
       <!--      </v-btn>-->
-      <v-btn icon @click="$router.push('home')">
+      <v-btn icon @click="$router.push({ name: 'home.logs' })">
       <v-icon>mdi-home</v-icon>
       </v-btn>
       <v-toolbar-title>
