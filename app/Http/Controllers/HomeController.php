@@ -50,9 +50,8 @@ class HomeController extends Controller
             $tempItem = $item->toArray();
             $detalle = $item->detalle;
             if ($item->Tabla == 'Examenes' || $item->Tabla == 'OrdenesLaboratorio'|| $item->Tabla == 'Pruebas') {
-                $detalle = '';
+                $tempItem['Detalle'] = '';
             }
-            $tempItem['Detalle'] = $detalle;
             $tempItem['FechaCreacion'] = $item->fecha_creacion_text;
             return $tempItem;
         });
