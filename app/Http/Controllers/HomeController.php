@@ -38,8 +38,9 @@ class HomeController extends Controller
     }
     public function activity(Request $request)
     {
+        $user_id = Auth()->user()->IdEmpleado;
         $data = Auditoria::selectRaw("Auditorias.*")
-            ->where('IdEmpleado', Auth()->user()->IdEmpleado)
+            ->where('IdEmpleado', $user_id)
             ->where('Accion', '!=', 'WATCH-LOG')
             //->whereRaw("Auditorias.FechaCreacion >= DATEADD(DAY, -3, GETDATE())")
             ->orderBy('Auditorias.IdAuditoria', 'DESC')
@@ -56,8 +57,8 @@ class HomeController extends Controller
             return $tempItem;
         });
 
-
-        Auditoria::Registrar(Auth()->user()->IdEmpleado, 'Empleados', 'WATCH-LOG', Auth()->user()->IdEmpleado,"PAGINA $request->page");
+        $detalles = json_encode(['page' => $request->page]);
+        Auditoria::Registrar($user_id, 'Empleados', 'WATCH-LOG', $user_id,$detalles);
 
         return compact('data');
     }
