@@ -42,6 +42,12 @@
               </v-list-item-action>
               <v-list-item-title>Cambiar clave web</v-list-item-title>
             </v-list-item>
+            <v-list-item @click="$router.push({ name: 'home.logs' })">
+              <v-list-item-action>
+                <v-icon light>mdi-fingerprint</v-icon>
+              </v-list-item-action>
+              <v-list-item-title>Registro de actividades</v-list-item-title>
+            </v-list-item>
             <v-list-item @click="logout">
               <v-list-item-action>
                 <v-icon light>mdi-power-standby</v-icon>
