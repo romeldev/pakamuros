@@ -44,24 +44,34 @@ class Inventario extends Model
     {
         $almacenes_id = DB::table('alm_almacen_responsable')
             ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
-        $builder->whereIn('almacen_id', $almacenes_id);
+        return $builder->whereIn('almacen_id', $almacenes_id);
     }
+
     public function scopeByUserNotAuth($builder)
     {
         $almacenes_id = DB::table('alm_almacen_responsable')
             ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
-        $builder->whereNotIn('almacen_id', $almacenes_id);
+        return $builder->whereNotIn('almacen_id', $almacenes_id);
+    }
+    public function scopeDisplaySelect($builder)
+    {
+        return  $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->id,
+                'text'  => $item->full_name
+            ];
+        });
     }
 
     public function scopeOrIsHidden($builder)
     {
-        $builder->orWhere('estado_inventario_id', 3);
+        return $builder->orWhere('estado_inventario_id', 3);
     }
     public function scopeWhereCentroCosto($builder, $id)
     {
         $almacenes_id = DB::table('alm_almacenes')
             ->where('centro_costo_id', $id)->pluck('id');
-        $builder->whereIn('almacen_id', $almacenes_id);
+        return $builder->whereIn('almacen_id', $almacenes_id);
     }
 
     public function getResponsablesIdAttribute(): Collection

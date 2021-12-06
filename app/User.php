@@ -35,6 +35,16 @@ class User extends Authenticatable
         'Consultar' => 'boolean',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEmpleado,
+                'text'  => $item->full_name
+            ];
+        });
+    }
+
     public function getFullNameAttribute()
     {
         return strtoupper($this->ApellidoPaterno . " " . $this->ApellidoMaterno . " " . rtrim(ltrim($this->Nombres)));

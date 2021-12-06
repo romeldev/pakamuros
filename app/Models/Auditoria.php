@@ -43,6 +43,9 @@ class Auditoria extends Model
             case 'Eliminar':
                 $color = 'error';
                 break;
+            case 'CambioPassword':
+                $color = 'error';
+                break;
             case 'Registrar':
                 $color = 'primary';
                 break;
@@ -50,9 +53,11 @@ class Auditoria extends Model
                 $color = 'success';
                 break;
             default:
-                $color = '';
                 if (str_contains(strtolower($this->Accion),'edit')) {
                     $color = 'warning';
+                }
+                if (str_contains(strtolower($this->Accion),'gener')) {
+                    $color = 'deep-purple';
                 }
                 break;
         }

@@ -2,6 +2,7 @@
 
 namespace Modules\Almacen\Http\Controllers;
 
+use App\User;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -22,22 +23,12 @@ class MovimientoController extends Controller
         $inventario_origen =  Inventario::where('estado_inventario_id', '!=', 4)
             ->ByUserAuth()
             ->OrIsHidden()
-            ->get()->transform(function ($item) {
-                return [
-                    'value' => $item->id,
-                    'text'  => $item->full_name
-                ];
-            });
+            ->DisplaySelect();
 
         $inventario_destino =  Inventario::where('estado_inventario_id', '!=', 4)
             ->OrIsHidden()
-            ->get()->transform(function ($item) {
-                return [
-                    'value' => $item->id,
-                    'text'  => $item->full_name
-                ];
-            });
-        return compact('inventario_origen','inventario_destino');
+            ->DisplaySelect();
+        return compact('inventario_origen', 'inventario_destino');
     }
     public function formMeans()
     {
@@ -45,45 +36,19 @@ class MovimientoController extends Controller
         $inventario_origen =  Inventario::where('estado_inventario_id', '!=', 4)
             ->ByUserAuth()
             ->OrIsHidden()
-            ->get()->transform(function ($item) {
-                return [
-                    'value' => $item->id,
-                    'text'  => $item->full_name
-                ];
-            });
+            ->DisplaySelect();
 
         $inventario_destino =  Inventario::where('estado_inventario_id', '!=', 4)
             ->OrIsHidden()
-            ->get()->transform(function ($item) {
-                return [
-                    'value' => $item->id,
-                    'text'  => $item->full_name
-                ];
-            });
-        $estados_mov = EstadoMovimiento::get()->transform(function ($item) {
-            return [
-                'value' => $item->id,
-                'text'  => $item->nombre
-            ];
-        });
+            ->DisplaySelect();
+        $estados_mov = EstadoMovimiento::DisplaySelect();
         $tipos_mov = Movimiento::TiposMovimiento();
-        $conceptos_mov = TipoConcepto::NotReqSolicitud()->get()->transform(function ($item) {
-            return [
-                'value'           => $item->id,
-                'text'            => $item->nombre,
-                'es_entrada'      => $item->es_entrada,
-                'es_salida'       => $item->es_salida,
-                'req_solicitud'   => $item->req_solicitud,
-                'text'            => $item->nombre,
-            ];
-        });
-        $tipos_doc = TipoDocumento::get()->transform(function ($item) {
-            return [
-                'value' => $item->id,
-                'text'  => $item->nombre
-            ];
-        });
-        return compact('inventario_origen', 'inventario_destino', 'estados_mov', 'tipos_mov', 'conceptos_mov', 'tipos_doc');
+        $conceptos_mov = TipoConcepto::NotReqSolicitud()->DisplaySelect();
+        $responsables =  User::orderBy('ApellidoPaterno')
+            ->DisplaySelect();
+        $tipos_doc = TipoDocumento::DisplaySelect();
+
+        return compact('inventario_origen', 'inventario_destino', 'estados_mov', 'tipos_mov', 'conceptos_mov', 'tipos_doc', 'responsables');
     }
     public function records(Request $request)
     {

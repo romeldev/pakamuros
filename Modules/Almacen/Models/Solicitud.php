@@ -32,6 +32,7 @@ class Solicitud extends Model
         'nro_solicitud_por_centro_costo',
         'empleado_solicita_id',
         'empleado_responde_id',
+        'empleado_responsable_id', //empleado responsable de recepcionar los productos que salen
         'centro_costo_requiere_id',
         'centro_costo_requerido_id',
         'inventario_requiere_id',
@@ -145,9 +146,25 @@ class Solicitud extends Model
     {
         return $this->hasOne(Solicitud::class,'solicitud_id');
     }
+
     public function solicitud_requerimiento()
     {
         return $this->belongsTo(Solicitud::class,'solicitud_id');
+    }
+
+    public function empleado_solicita()
+    {
+        return $this->belongsTo('App\User','empleado_solicita_id','IdEmpleado');
+    }
+
+    public function empleado_responde()
+    {
+        return $this->belongsTo('App\User','empleado_responde_id','IdEmpleado');
+    }
+
+    public function empleado_responsable()
+    {
+        return $this->belongsTo('App\User','empleado_responsable_id','IdEmpleado');
     }
 
     /**
@@ -182,6 +199,7 @@ class Solicitud extends Model
     public function UpdateRespuesta(array $data)
     {
         $this->descripcion_respuesta   = $data['descripcion_respuesta'];
+        $this->empleado_responsable_id   = $data['empleado_responsable_id'];
         $this->save();
 
         $state_input = EstadoSolicitud::find($data['estado_solicitud_id']);
@@ -255,6 +273,7 @@ class Solicitud extends Model
                 'tipo_documento_id'      => 2,
                 'estado_movimiento_id'   => 1,
                 'empleado_id'            => (int) Auth()->user()->IdEmpleado,
+                'empleado_responsable_id'=> $this->empleado_responsable_id,
                 'solicitud_id'           => $this->id,
                 'codigo_documento'       => $this->nro_referencia,
                 'descripcion'            => $this->descripcion_respuesta,

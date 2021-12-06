@@ -31,6 +31,7 @@ class Movimiento extends Model
         'tipo_concepto_id',
         'tipo_documento_id',
         'estado_movimiento_id',
+        'empleado_responsable_id',
         'empleado_id',
         'solicitud_id',
         'codigo_documento',
@@ -44,6 +45,7 @@ class Movimiento extends Model
         'tipo_documento_id'      => 'integer',
         'estado_movimiento_id'   => 'integer',
         'empleado_id'            => 'integer',
+        'empleado_responsable_id'=> 'integer',
         'solicitud_id'           => 'integer',
     ];
 
@@ -130,6 +132,16 @@ class Movimiento extends Model
     public function detalles()
     {
         return $this->hasMany(MovimientoDetalle::class);
+    }
+
+    public function empleado()
+    {
+        return $this->belongsTo('App\User','empleado_id','IdEmpleado');
+    }
+
+    public function empleado_responsable()
+    {
+        return $this->belongsTo('App\User','empleado_responsable_id','IdEmpleado');
     }
 
     public static function TiposMovimiento()

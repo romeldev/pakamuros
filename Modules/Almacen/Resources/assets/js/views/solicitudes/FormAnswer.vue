@@ -100,6 +100,21 @@
                 </v-select>
               </div>
               <div class="col-12">
+                <v-autocomplete
+                  outlined
+                  dense
+                  :hide-details="!form.errors.has('empleado_responsable_id')"
+                  label="RESPONSABLE DE RECEPCIONAR LOS BIENES"
+                  v-model="form.empleado_responsable_id"
+                  :items="entriesResponsables"
+                  :error-messages="
+                    form.errors.getAll('inventario_requerido_id')
+                  "
+                  clearable
+                >
+                </v-autocomplete>
+              </div>
+              <div class="col-12">
                 <template>
                   <fieldset>
                     <legend
@@ -176,7 +191,7 @@
                         (is_create
                           ? !form.show_btns.answer
                           : !form.show_btns.editAnswer) ||
-                          isNull(form.inventario_requerido_id)
+                        isNull(form.inventario_requerido_id)
                       "
                     >
                       <v-icon color="primary">
@@ -231,6 +246,7 @@ export default {
     entriesCentroCostoResp: new Array(),
     entriesEstadosSol: new Array(),
     entriesTiposSol: new Array(),
+    entriesResponsables: new Array(),
     form: new Form({
       id: null,
       centro_costo_requiere_id: null,
@@ -239,6 +255,7 @@ export default {
       inventario_requerido_id: null,
       empleado_solicita_id: null,
       empleado_responde_id: null,
+      empleado_responsable_id: null,
       estado_solicitud_id: 1,
       tipo_solicitud_id: 1,
       nro_referencia: null,
@@ -397,6 +414,7 @@ export default {
         this.entriesCentroCostoResp = data.centro_costo_resp;
         this.entriesEstadosSol = data.estados_sol;
         this.entriesTiposSol = data.tipos_sol;
+        this.entriesResponsables = data.responsables;
       });
     },
     async loadDetails(inv_id = null) {

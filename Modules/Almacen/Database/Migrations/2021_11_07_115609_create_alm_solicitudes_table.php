@@ -19,6 +19,7 @@ class CreateAlmSolicitudesTable extends Migration
             $table->unsignedBigInteger('nro_solicitud_por_centro_costo');
             $table->unsignedBigInteger('empleado_solicita_id');
             $table->unsignedBigInteger('empleado_responde_id')->nullable();
+            $table->unsignedBigInteger('empleado_responsable_id')->nullable();
             $table->unsignedBigInteger('inventario_requiere_id');
             $table->unsignedBigInteger('inventario_requerido_id')->nullable();
             $table->unsignedBigInteger('centro_costo_requiere_id');

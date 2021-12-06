@@ -97,13 +97,34 @@
                   ></v-select>
                 </div>
               </template>
+              <template v-if="isSalida">
+              <div class="col-12">
+                <v-autocomplete
+                  outlined
+                  dense
+                  :hide-details="!form.errors.has('empleado_responsable_id')"
+                  label="RESPONSABLE DE RECEPCIONAR LOS BIENES"
+                  v-model="form.empleado_responsable_id"
+                  :items="entriesResponsables"
+                  :error-messages="
+                    form.errors.getAll('inventario_requerido_id')
+                  "
+                  clearable
+                >
+                </v-autocomplete>
+              </div>
+              </template>
               <template>
                 <div class="col-12">
                   <v-btn
                     @click="openItemSearch()"
                     block
                     color="primary"
-                    :disabled="isSalida ? isNull(form.inventario_origen_id) : isNull(form.inventario_destino_id)"
+                    :disabled="
+                      isSalida
+                        ? isNull(form.inventario_origen_id)
+                        : isNull(form.inventario_destino_id)
+                    "
                   >
                     <v-icon left> mdi-magnify </v-icon>
                     BUSCAR STOCK DISPONIBLE
@@ -188,7 +209,9 @@
     <modal-stock-search
       :showModal.sync="showForm.itemSearch"
       :return.sync="itemSelected"
-      :InventarioId="isSalida ? form.inventario_origen_id : form.inventario_destino_id"
+      :InventarioId="
+        isSalida ? form.inventario_origen_id : form.inventario_destino_id
+      "
       :url="url"
       :onlyWithStock="isSalida"
     ></modal-stock-search>
@@ -224,6 +247,7 @@ export default {
     entriesTiposMov: new Array(),
     entriesConceptoMov: new Array(),
     entriesTiposDoc: new Array(),
+    entriesResponsables: new Array(),
     form: new Form({
       id: null,
       inventario_origen_id: null,
@@ -233,6 +257,7 @@ export default {
       tipo_documento_id: null,
       estado_movimiento_id: 1,
       empleado_id: null,
+      empleado_responsable_id: null,
       solicitud_id: null,
       codigo_documento: null,
       descripcion: null,
@@ -391,6 +416,7 @@ export default {
     "form.tipo_movimiento": {
       handler: function (val, oldVal) {
         this.form.tipo_concepto_id = null;
+        this.form.empleado_responsable_id = null;
         if (val == "S") {
           this.form.inventario_origen_id = null;
           this.form.inventario_destino_id = 1;
@@ -441,6 +467,7 @@ export default {
         this.entriesTiposMov = data.tipos_mov;
         this.entriesConceptoMov = data.conceptos_mov;
         this.entriesTiposDoc = data.tipos_doc;
+        this.entriesResponsables = data.responsables;
       });
     },
     async buscarItem() {

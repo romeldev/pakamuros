@@ -22,6 +22,7 @@ class CreateAlmMovimientosTable extends Migration
             $table->unsignedBigInteger('tipo_documento_id');
             $table->unsignedBigInteger('estado_movimiento_id')->default(1);
             $table->unsignedBigInteger('empleado_id');
+            $table->unsignedBigInteger('empleado_responsable_id')->nullable();
             $table->unsignedBigInteger('solicitud_id')->nullable();
             $table->text('descripcion')->nullable();
             $table->string('codigo_documento')->nullable();

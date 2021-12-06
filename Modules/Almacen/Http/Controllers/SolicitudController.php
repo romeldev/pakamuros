@@ -2,6 +2,7 @@
 
 namespace Modules\Almacen\Http\Controllers;
 
+use App\User;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -40,6 +41,14 @@ class SolicitudController extends Controller
                     'text'  => $item->nombre
                 ];
             });
+        $responsables =  User::orderBy('ApellidoPaterno')
+            ->get()
+            ->transform(function ($item) {
+                return [
+                    'value' => $item->IdEmpleado,
+                    'text'  => $item->full_name
+                ];
+            });
 
         $centro_costo_resp =  CentroCosto::where('estado', '=', true)
             ->orWhere('id', 1)
@@ -74,7 +83,7 @@ class SolicitudController extends Controller
             ];
         });
 
-        return compact('centro_costo_sol', 'centro_costo_resp', 'estados_sol', 'tipos_sol', 'inventories');
+        return compact('centro_costo_sol', 'centro_costo_resp', 'estados_sol', 'tipos_sol', 'inventories','responsables');
     }
     public function records(Request $request)
     {

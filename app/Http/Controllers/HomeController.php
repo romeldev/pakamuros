@@ -16,7 +16,6 @@ class HomeController extends Controller
     public function __construct()
     {
         $this->middleware('auth')->except('welcome');
-
     }
 
     /**
@@ -40,21 +39,25 @@ class HomeController extends Controller
     public function activity(Request $request)
     {
         $data = Auditoria::selectRaw("Auditorias.*")
-        ->where('IdEmpleado',Auth()->user()->IdEmpleado)
-        //->whereRaw("Auditorias.FechaCreacion >= DATEADD(DAY, -3, GETDATE())")
-        ->orderBy('Auditorias.IdAuditoria','DESC')
-        ->paginate($request->per_page);
+            ->where('IdEmpleado', Auth()->user()->IdEmpleado)
+            ->where('Accion', '!=', 'WATCH-LOG')
+            //->whereRaw("Auditorias.FechaCreacion >= DATEADD(DAY, -3, GETDATE())")
+            ->orderBy('Auditorias.IdAuditoria', 'DESC')
+            ->paginate($request->per_page);
         $data->append('color');
 
         tap($data)->transform(function ($item) {
             $tempItem = $item->toArray();
             $detalle = $item->detalle;
-            if ($item->Tabla == 'Examenes' || $item->Tabla == 'OrdenesLaboratorio'|| $item->Tabla == 'Pruebas') {
+            if ($item->Tabla == 'Examenes' || $item->Tabla == 'OrdenesLaboratorio' || $item->Tabla == 'Pruebas') {
                 $tempItem['Detalle'] = '';
             }
             $tempItem['FechaCreacion'] = $item->fecha_creacion_text;
             return $tempItem;
         });
+
+
+        Auditoria::Registrar(Auth()->user()->IdEmpleado, 'Empleados', 'WATCH-LOG', Auth()->user()->IdEmpleado,"PAGINA $request->page");
 
         return compact('data');
     }
