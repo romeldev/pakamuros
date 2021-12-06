@@ -10,7 +10,6 @@
             <template v-if="!see_more">
               <a
                 class="control-label font-weight-bold text-info font-custom"
-                href="#"
                 @click="clickSeeMore"
                 ><strong> [+ Visualizar]</strong></a
               >
@@ -18,7 +17,6 @@
             <template v-else>
               <a
                 class="control-label font-weight-bold text-info font-custom"
-                href="#"
                 @click="clickSeeMore"
                 ><strong> [- Ocultar]</strong></a
               >
@@ -594,7 +592,7 @@
         Guardar
       </v-btn>
     </v-footer>
-    <time-line :showModal.sync="see_more" :id="IdOrdenLaboratorio"></time-line>
+   <time-line :showModal.sync="see_more" :idOrden="IdOrdenLaboratorio"></time-line>
   </div>
 </template>
 
@@ -1134,11 +1132,6 @@ export default {
       this.prevRoute.name === null
         ? this.$router.push({ name: "laboratorio.orden.index" })
         : this.$router.back();
-      if (this.$route.name == "laboratorio.orden.resultados") {
-        this.prevRoute.name === null
-          ? this.$router.push({ name: "laboratorio.orden.index" })
-          : this.$router.back();
-      }
     },
   },
 };

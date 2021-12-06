@@ -53,7 +53,7 @@ class LaboratorioController extends Controller
     }
     public function ActivityInOrden(Request $request)
     {
-        $id = $request->id;
+        $id = $request->idOrden;
         $orden = DB::table('OrdenesLaboratorio')->where('IdOrdenLaboratorio', $id)->first();
         $created_date = Carbon::parse($orden->FechaCreacion)->subSeconds(5);
         $json_search = json_encode(['IdOrdenLaboratorio' => $id]);

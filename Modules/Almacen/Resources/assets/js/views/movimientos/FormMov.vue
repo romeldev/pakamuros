@@ -107,7 +107,7 @@
                   v-model="form.empleado_responsable_id"
                   :items="entriesResponsables"
                   :error-messages="
-                    form.errors.getAll('inventario_requerido_id')
+                    form.errors.getAll('empleado_responsable_id')
                   "
                   clearable
                 >

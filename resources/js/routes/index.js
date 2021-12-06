@@ -26,7 +26,8 @@ const routes = [
 
 const router = new VueRouter({
     mode: "history",
-    base: process.env.APP_URL,
+    hash: false,
+    //base: process.env.APP_URL,
     routes
 });
 
