@@ -89,7 +89,7 @@ class SolicitudController extends Controller
     {
         $per_page = $request->per_page ?? self::nElementosPagina;
         $records = $this->getRecords($request);
-        return $records->paginate($per_page);
+        return tap($records->paginate($per_page))->append(['inv_requiere_text','inv_requerido_text','emp_solicita_text','emp_responde_text']);
     }
     public function search(Request $request)
     {

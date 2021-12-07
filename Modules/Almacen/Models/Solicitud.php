@@ -2,6 +2,7 @@
 
 namespace Modules\Almacen\Models;
 
+use App\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
@@ -66,9 +67,28 @@ class Solicitud extends Model
     {
         return $this->created_at->format('Y-m-d H:i:s');
     }
+
+    public function getInvRequiereTextAttribute()
+    {
+        return $this->inventario_requiere->full_name;
+    }
+
+    public function getInvRequeridoTextAttribute()
+    {
+        return isset($this->inventario_requerido->full_name) ? $this->inventario_requerido->full_name : null;
+    }
+
     public function getFechaRespuestaTextAttribute()
     {
         return substr($this->fecha_respuesta,0,19);
+    }
+    public function getEmpSolicitaTextAttribute()
+    {
+        return $this->empleado_solicita->full_name;
+    }
+    public function getEmpRespondeTextAttribute()
+    {
+        return isset($this->empleado_responde->full_name) ? $this->empleado_responde->full_name : null;
     }
     public function getTipoSolicitudTextAttribute()
     {
@@ -154,17 +174,17 @@ class Solicitud extends Model
 
     public function empleado_solicita()
     {
-        return $this->belongsTo('App\User','empleado_solicita_id','IdEmpleado');
+        return $this->belongsTo(User::class,'empleado_solicita_id','IdEmpleado')->DefaultSelect();
     }
 
     public function empleado_responde()
     {
-        return $this->belongsTo('App\User','empleado_responde_id','IdEmpleado');
+        return $this->belongsTo(User::class,'empleado_responde_id','IdEmpleado')->DefaultSelect();
     }
 
     public function empleado_responsable()
     {
-        return $this->belongsTo('App\User','empleado_responsable_id','IdEmpleado');
+        return $this->belongsTo(User::class,'empleado_responsable_id','IdEmpleado')->DefaultSelect();
     }
 
     /**

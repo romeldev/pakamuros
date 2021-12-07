@@ -11,6 +11,14 @@
               <template v-slot:default>
                 <tbody>
                   <tr>
+                    <td class="text-left">Estado</td>
+                    <td>
+                      <v-chip label outlined :color="item.estado.color" small>
+                        {{ item.estado.nombre }}
+                      </v-chip>
+                    </td>
+                  </tr>
+                  <tr>
                     <td class="text-left">Origen</td>
                     <td>{{ item.origen_text }}</td>
                   </tr>
@@ -41,14 +49,6 @@
                   <tr>
                     <td class="text-left">Responsable</td>
                     <td>{{ item.emp_responsable_full_name }}</td>
-                  </tr>
-                  <tr>
-                    <td class="text-left">Estado</td>
-                    <td>
-                      <v-chip label outlined :color="item.estado.color" small>
-                        {{ item.estado.nombre }}
-                      </v-chip>
-                    </td>
                   </tr>
                 </tbody>
               </template>

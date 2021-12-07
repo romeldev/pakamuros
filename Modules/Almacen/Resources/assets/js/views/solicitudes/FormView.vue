@@ -7,130 +7,68 @@
       <v-card-text>
         <div class="row">
           <div class="col-md-6 col-lg-6">
-            <div class="row">
-              <div class="col-md-4 col-12">
-                <v-select
-                  hide-details
-                  dense
-                  outlined
-                  disabled
-                  label="ESTADO"
-                  :items="entriesEstadosSol"
-                  v-model="form.estado_solicitud_id"
-                >
-                  <template v-slot:item="{ item, attrs, on }">
-                    <v-list-item v-on="on" v-bind="attrs" dense disabled>
-                      <v-list-item-content>
-                        <v-list-item-title> {{ item.text }}</v-list-item-title>
-                      </v-list-item-content>
-                    </v-list-item>
-                  </template>
-                </v-select>
-              </div>
-              <div class="col-md-4 col-12">
-                <v-select
-                  hide-details
-                  dense
-                  outlined
-                  disabled
-                  label="TIPO"
-                  :items="entriesTiposSol"
-                  v-model="form.tipo_solicitud_id"
-                >
-                </v-select>
-              </div>
-              <div class="col-md-4 col-12">
-                <v-text-field
-                  dense
-                  outlined
-                  disabled
-                  v-model="form.nro_referencia"
-                  :hide-details="!form.errors.has('nro_referencia')"
-                  :error-messages="form.errors.getAll('nro_referencia')"
-                >
-                  <template slot="label">
-                    <div class="red--text"><sup>*</sup>N° REFERENCIA</div>
-                  </template>
-                </v-text-field>
-              </div>
-              <div class="col-md-6 col-12">
-                <v-select
-                  v-model="form.centro_costo_requiere_id"
-                  :items="entriesCentroCostoSol"
-                  label="CENTRO COSTO SOLICITANTE"
-                  hide-details
-                  dense
-                  outlined
-                  disabled
-                ></v-select>
-              </div>
-              <div class="col-md-6 col-12">
-                <v-select
-                  v-model="form.centro_costo_requerido_id"
-                  :items="entriesCentroCostoResp"
-                  label="CENTRO COSTO SOLICITADO"
-                  hide-details
-                  dense
-                  outlined
-                  disabled
-                ></v-select>
-              </div>
-              <div class="col-12">
-                <v-select
-                  v-model="form.inventario_requerido_id"
-                  :items="entriesInvFiltred"
-                  :hide-details="!form.errors.has('inventario_requerido_id')"
-                  dense
-                  outlined
-                  disabled
-                  :error-messages="
-                    form.errors.getAll('inventario_requerido_id')
-                  "
-                >
-                  <template slot="label">
-                    <div class="red--text">
-                      <sup>*</sup>INVENTARIO QUE DESCARGA
-                    </div>
-                  </template>
-                </v-select>
-              </div>
-              <div class="col-12">
-                <template>
-                  <fieldset>
-                    <legend
-                      style="
-                        display: flex !important;
-                        justify-content: space-around !important;
-                      "
-                    >
-                      DETALLES
-                    </legend>
-                    <div class="row">
-                      <div class="col-12">
-                        <v-textarea
-                          label="DETALLE DE SOLICITUD"
-                          hide-details
-                          rows="2"
-                          outlined
-                          disabled
-                          v-model="form.descripcion_solicitud"
-                        ></v-textarea>
-                      </div>
-                      <div class="col-12">
-                        <v-textarea
-                          label="DETALLE DE RESPUESTA"
-                          hide-details
-                          rows="2"
-                          outlined
-                          disabled
-                          v-model="form.descripcion_respuesta"
-                        ></v-textarea>
-                      </div>
-                    </div>
-                  </fieldset>
-                </template>
-              </div>
-            </div>
+            <v-simple-table>
+              <template v-slot:default>
+                <tbody>
+                  <tr>
+                    <td class="text-left">Estado</td>
+                    <td>
+                      <v-chip
+                        small
+                        outlined
+                        label
+                        :color="item.estado_solicitud.color"
+                      >
+                        <v-avatar left>
+                          <v-icon>{{ item.estado_solicitud.icon }}</v-icon>
+                        </v-avatar>
+                        {{ item.estado_solicitud.nombre }}
+                      </v-chip>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">TIPO</td>
+                    <td>{{ item.tipo_solicitud.nombre }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">N° REFERENCIA</td>
+                    <td>{{ item.nro_referencia }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">CENTRO COSTO SOLICITANTE</td>
+                    <td>{{ item.centro_costo_solicita.nombre }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">CENTRO COSTO SOLICITADO</td>
+                    <td>{{ item.centro_costo_solicitado.nombre }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">INVENTARIO REQUIERE</td>
+                    <td>{{ item.inv_requiere_text }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">INVENTARIO REQUERIDO</td>
+                    <td>{{ item.inv_requerido_text }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">EMPLEADO SOLICITA</td>
+                    <td>{{ item.emp_solicita_text }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">EMPLEADO RESPONDE</td>
+                    <td>{{ item.emp_responde_text }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">DETALLE DE SOLICITUD</td>
+                    <td>{{ item.descripcion_solicitud }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">DETALLE DE RESPUESTA</td>
+                    <td>{{ item.descripcion_respuesta }}</td>
+                  </tr>
+                </tbody>
+              </template>
+            </v-simple-table>
           </div>
           <div class="col-md-6 col-lg-6">
             <div class="row">
