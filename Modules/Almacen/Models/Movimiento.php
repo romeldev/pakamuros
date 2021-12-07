@@ -2,6 +2,7 @@
 
 namespace Modules\Almacen\Models;
 
+use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Awobaz\Compoships\Compoships;
@@ -16,7 +17,7 @@ class Movimiento extends Model
     public $timestamps      = true;
     protected $table        = 'alm_movimientos';
     protected $with         = ['estado', 'tipo_concepto', 'tipo_documento', 'solicitud'];
-    protected $appends      = ['show_btns', 'fecha_creacion_text', 'origen_text', 'destino_text', 'tipo_movimiento_text'];
+    protected $appends      = ['show_btns', 'fecha_creacion_text', 'origen_text', 'destino_text', 'tipo_movimiento_text', 'empleado_full_name', 'emp_responsable_full_name'];
 
     /**
      * Atributos que son asignables en masa.
@@ -45,7 +46,7 @@ class Movimiento extends Model
         'tipo_documento_id'      => 'integer',
         'estado_movimiento_id'   => 'integer',
         'empleado_id'            => 'integer',
-        'empleado_responsable_id'=> 'integer',
+        'empleado_responsable_id' => 'integer',
         'solicitud_id'           => 'integer',
     ];
 
@@ -62,10 +63,22 @@ class Movimiento extends Model
     {
         return $this->created_at->format('Y-m-d H:i:s');
     }
+
+    public function getEmpleadoFullNameAttribute()
+    {
+        return $this->empleado->full_name;
+    }
+
+    public function getEmpResponsableFullNameAttribute()
+    {
+        return isset($this->emp_responsable->full_name) ? $this->emp_responsable->full_name : null;
+    }
+
     public function getTipoMovimientoTextAttribute()
     {
         return $this->tipo_movimiento === 'S' ? 'SALIDA' : 'ENTRADA';
     }
+
     public function getOrigenTextAttribute()
     {
         if ($this->inventario_origen_id === 1) {
@@ -77,6 +90,7 @@ class Movimiento extends Model
             return "$centro_costo->nombre - $alm->nombre - INVENTARIO.N°.$inv->numero_inventario";
         }
     }
+
     public function getDestinoTextAttribute()
     {
         if ($this->inventario_destino_id === 1) {
@@ -136,12 +150,12 @@ class Movimiento extends Model
 
     public function empleado()
     {
-        return $this->belongsTo('App\User','empleado_id','IdEmpleado');
+        return $this->belongsTo(User::class, 'empleado_id', 'IdEmpleado')->DefaultSelect();
     }
 
-    public function empleado_responsable()
+    public function emp_responsable()
     {
-        return $this->belongsTo('App\User','empleado_responsable_id','IdEmpleado');
+        return $this->belongsTo(User::class, 'empleado_responsable_id', 'IdEmpleado')->DefaultSelect();
     }
 
     public static function TiposMovimiento()

@@ -11,6 +11,25 @@ Object.defineProperty(Array.prototype, 'sum', {
     }
 });
 /**
+ * Define the sum method in the prototype of an array
+ * that returns a sum value by parameter from all items.
+ *
+ * @param paramName {String} parameter by which I want to sum
+ */
+Object.defineProperty(Array.prototype, 'groupBy', {
+    value: function (criteria) {
+        var that = this;
+        const newObj = that.reduce(function (acc, currentValue) {
+            if (!acc[currentValue[criteria]]) {
+                acc[currentValue[criteria]] = [];
+            }
+            acc[currentValue[criteria]].push(currentValue);
+            return acc;
+        }, []);
+        return newObj.reverse();
+    }
+});
+/**
  * Define the chunk method in the prototype of an array
  * that returns an array with arrays of the given size.
  *

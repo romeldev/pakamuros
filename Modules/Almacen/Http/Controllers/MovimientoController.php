@@ -106,6 +106,7 @@ class MovimientoController extends Controller
         if ($request->nombre_item != null) {
             $records->WhereByItemName($request->nombre_item);
         }
+
         return $records;
     }
 }

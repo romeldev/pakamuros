@@ -11,7 +11,6 @@
               <template v-if="!see_more">
                 <a
                   class="control-label font-weight-bold text-info font-custom"
-                  href="#"
                   @click="clickSeeMore"
                   ><strong> [+ Ver más]</strong></a
                 >
@@ -19,7 +18,6 @@
               <template v-else>
                 <a
                   class="control-label font-weight-bold text-info font-custom"
-                  href="#"
                   @click="clickSeeMore"
                   ><strong> [- Ver menos]</strong></a
                 >

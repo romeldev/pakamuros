@@ -6,28 +6,44 @@
       </v-card-title>
       <v-card-text class="pb-0">
         <div class="row">
-          <div class="col-12">
+          <div class="col-12 col-md-6">
             <v-simple-table>
               <template v-slot:default>
-                <thead>
-                  <tr>
-                    <th class="text-left">Origen</th>
-                    <th class="text-left">Destino</th>
-                    <th class="text-left">Tip. Mov.</th>
-                    <th class="text-left">Concepto</th>
-                    <th class="text-left">Documento</th>
-                    <th class="text-left">N° Doc.</th>
-                    <th class="text-left">Estado</th>
-                  </tr>
-                </thead>
                 <tbody>
                   <tr>
+                    <td class="text-left">Origen</td>
                     <td>{{ item.origen_text }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">Destino</td>
                     <td>{{ item.destino_text }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">Tip. Mov.</td>
                     <td>{{ item.tipo_movimiento_text }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">Concepto</td>
                     <td>{{ item.tipo_concepto.nombre }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">Documento</td>
                     <td>{{ item.tipo_documento.nombre }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">N° Doc.</td>
                     <td>{{ item.codigo_documento }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">Realizó Ope.</td>
+                    <td>{{ item.empleado_full_name }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">Responsable</td>
+                    <td>{{ item.emp_responsable_full_name }}</td>
+                  </tr>
+                  <tr>
+                    <td class="text-left">Estado</td>
                     <td>
                       <v-chip label outlined :color="item.estado.color" small>
                         {{ item.estado.nombre }}
@@ -38,52 +54,58 @@
               </template>
             </v-simple-table>
           </div>
-        </div>
-        <v-row>
-          <v-col cols="12">
-            <v-data-table
-              :headers="headers"
-              :items="records"
-              :loading="loading_submit"
-              loading-text="Consultando items..."
-              class="elevation-1"
-              disable-pagination
-              :hide-default-footer="true"
-            >
-              <template v-slot:item.unidad_medida="{ item }">
-                {{
-                  `${
-                    item.bien.unidad_medida != null
-                      ? item.bien.unidad_medida.ABREVIATURA
-                      : ""
-                  }`
-                }}
-              </template>
-              <template v-slot:item.precio="{ item }">
-                S/.{{ item.precio }}
-              </template>
-              <template v-slot:item.actions="{ item }">
-                <v-btn color="primary" fab x-small dark @click="addItem(item)">
-                  <v-icon>mdi-plus</v-icon>
-                </v-btn>
-              </template>
-            </v-data-table>
-          </v-col>
-        </v-row>
-        <v-row>
-          <v-col cols="12">
-            <div style="width='20rem;'">
-              <v-pagination
-                :disabled="loading_submit"
-                @current-change="getRecords"
-                @input="handlePageChange"
-                v-model="pagination.current_page"
-                :length="pagination.last_page"
-                total-visible="7"
-              ></v-pagination>
+          <v-col cols="12 col-md-6">
+            <div class="row">
+              <div class="col-12">
+                <v-data-table
+                  :headers="headers"
+                  :items="records"
+                  :loading="loading_submit"
+                  loading-text="Consultando items..."
+                  class="elevation-1"
+                  disable-pagination
+                  :hide-default-footer="true"
+                >
+                  <template v-slot:item.unidad_medida="{ item }">
+                    {{
+                      `${
+                        item.bien.unidad_medida != null
+                          ? item.bien.unidad_medida.ABREVIATURA
+                          : ""
+                      }`
+                    }}
+                  </template>
+                  <template v-slot:item.precio="{ item }">
+                    S/.{{ item.precio }}
+                  </template>
+                  <template v-slot:item.actions="{ item }">
+                    <v-btn
+                      color="primary"
+                      fab
+                      x-small
+                      dark
+                      @click="addItem(item)"
+                    >
+                      <v-icon>mdi-plus</v-icon>
+                    </v-btn>
+                  </template>
+                </v-data-table>
+              </div>
+              <div class="col-12">
+                <div style="width='20rem;'">
+                  <v-pagination
+                    :disabled="loading_submit"
+                    @current-change="getRecords"
+                    @input="handlePageChange"
+                    v-model="pagination.current_page"
+                    :length="pagination.last_page"
+                    total-visible="7"
+                  ></v-pagination>
+                </div>
+              </div>
             </div>
           </v-col>
-        </v-row>
+        </div>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>

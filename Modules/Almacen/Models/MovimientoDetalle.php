@@ -39,13 +39,10 @@ class MovimientoDetalle extends Model
     ];
 
     protected $casts = [
-        /*'inventario_origen_id'   => 'integer',
-        'inventario_destino_id'  => 'integer',
-        'tipo_concepto_id'       => 'integer',
-        'tipo_documento_id'      => 'integer',
-        'estado_movimiento_id'   => 'integer',
-        'empleado_id'            => 'integer',
-        'solicitud_id'           => 'integer',*/];
+        'movimiento_id'   => 'integer',
+        'cantidad'        => 'float',
+        'precio'          => 'float'
+    ];
 
     public function getNOMBREITEMAttribute()
     {

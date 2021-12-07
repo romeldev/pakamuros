@@ -3,8 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Auditoria;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 
 class HomeController extends Controller
 {
@@ -39,17 +43,20 @@ class HomeController extends Controller
     public function activity(Request $request)
     {
         $user_id = Auth()->user()->IdEmpleado;
-        $data = Auditoria::selectRaw("Auditorias.*")
+        $day = Carbon::now()->subDays((int) $request->page - 1);
+
+        $data = Auditoria::selectRaw("Auditorias.*, CAST(FechaCreacion AS date) as fecha")
             ->where('IdEmpleado', $user_id)
             ->where('Accion', '!=', 'WATCH-LOG')
-            //->whereRaw("Auditorias.FechaCreacion >= DATEADD(DAY, -3, GETDATE())")
             ->orderBy('Auditorias.IdAuditoria', 'DESC')
-            ->paginate($request->per_page);
+            ->paginate($request->per_page, 'fecha');
+
+
         $data->append('color');
+
 
         tap($data)->transform(function ($item) {
             $tempItem = $item->toArray();
-            $detalle = $item->detalle;
             if ($item->Tabla == 'Examenes' || $item->Tabla == 'OrdenesLaboratorio' || $item->Tabla == 'Pruebas') {
                 $tempItem['Detalle'] = '';
             }
@@ -58,8 +65,16 @@ class HomeController extends Controller
         });
 
         $detalles = json_encode(['page' => $request->page]);
-        Auditoria::Registrar($user_id, 'Empleados', 'WATCH-LOG', $user_id,$detalles);
+        Auditoria::Registrar($user_id, 'Empleados', 'WATCH-LOG', $user_id, $detalles);
 
         return compact('data');
+    }
+
+
+    public function paginate($items, $perPage = 15, $page = null, $options = [])
+    {
+        $page = $page ?: (Paginator::resolveCurrentPage() ?: 1);
+        $items = $items instanceof Collection ? $items : Collection::make($items);
+        return new LengthAwarePaginator($items->forPage($page, $perPage), $items->count(), $perPage, $page, $options);
     }
 }

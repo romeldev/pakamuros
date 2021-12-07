@@ -45,6 +45,23 @@ class User extends Authenticatable
         });
     }
 
+    public function scopeDefaultSelect($builder)
+    {
+        $builder->select(
+            [
+                'IdEmpleado',
+                'ApellidoPaterno',
+                'ApellidoMaterno',
+                'Nombres',
+                'FechaNacimiento',
+                'Usuario',
+                'esActivo',
+                'loginPC'
+            ]
+        );
+    }
+
+
     public function getFullNameAttribute()
     {
         return strtoupper($this->ApellidoPaterno . " " . $this->ApellidoMaterno . " " . rtrim(ltrim($this->Nombres)));
