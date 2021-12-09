@@ -6,10 +6,10 @@
     </v-tabs>
     <v-tabs-items v-model="tab">
       <v-tab-item>
-        <ingresos-inventario></ingresos-inventario>
+        <ingresos-inventario :clave="clave"></ingresos-inventario>
       </v-tab-item>
       <v-tab-item>
-        <producto-ingresado></producto-ingresado>
+        <producto-ingresado :clave="clave"></producto-ingresado>
       </v-tab-item>
     </v-tabs-items>
   </div>

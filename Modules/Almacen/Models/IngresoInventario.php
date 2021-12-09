@@ -27,6 +27,7 @@ class IngresoInventario extends Model
         'id',
         'inventario_id',
         'ano_eje',
+        'centro_costo',
         'pecosa',
         'empleado_id',
     ];

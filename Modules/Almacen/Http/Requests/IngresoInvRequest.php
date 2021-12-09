@@ -34,6 +34,7 @@ class IngresoInvRequest extends FormRequest
         return [
             'inventario_id' => 'required',
             'ano_eje'       => 'required|numeric',
+            'centro_costo'  => 'required|numeric',
             'pecosa'        => 'required|numeric|uniquepecosaforalmacen:pecosa,pecosa'
         ];
     }

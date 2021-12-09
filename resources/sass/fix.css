@@ -1,0 +1,25 @@
+fieldset {
+    display: block;
+    margin-inline-start: 2px !important;
+    margin-inline-end: 2px !important;
+    padding-block-start: 0.35em !important;
+    padding-inline-start: 0.75em !important;
+    padding-inline-end: 0.75em !important;
+    padding-block-end: 0.625em !important;
+    min-inline-size: min-content !important;
+    border-width: 1px !important;
+    border-style: groove !important;
+    border-color: threedface !important;
+    border-image: initial !important;
+    width: 100%;
+  }
+  legend {
+    font-size: 14px;
+    display: block !important;
+    padding-inline-start: 2px !important;
+    padding-inline-end: 2px !important;
+    border-width: initial !important;
+    border-style: none !important;
+    border-color: initial !important;
+    border-image: initial !important;
+  }

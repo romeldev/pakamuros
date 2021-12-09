@@ -30,4 +30,13 @@ class DetallePedido extends Model
             ['TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
         )->DefaultSelect();
     }
+
+    public function pedido()
+    {
+        return $this->belongsTo(
+            Pedido::class,
+            ['ANO_EJE', 'sec_ejec', 'TIPO_BIEN', 'TIPO_PEDIDO', 'NRO_PEDIDO'],
+            ['ANO_EJE', 'SEC_EJEC', 'TIPO_BIEN', 'TIPO_PEDIDO', 'NRO_PEDIDO']
+        );
+    }
 }

@@ -3,31 +3,33 @@
 namespace Modules\Almacen\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use Modules\Almacen\Models\CentroCosto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\Almacen\Models\SIGA\CentroCosto;
 use Modules\Almacen\Models\SIGA\DetallePecosa;
 
 class PecosaController extends Controller
 {
-    public function search($ano_eje, $pecosa)
+    public function search($ano_eje, $pecosa,$centro_costo)
     {
         $detalles = DetallePecosa::where('NRO_PECOSA', $pecosa)
-            ->where('ANO_EJE', $ano_eje)->get()->transform(function ($item) {
-                $pedido = $item->detalle_pedido;
-                //dd($item->toArray());
+            ->where('ANO_EJE', $ano_eje)
+            ->WhereCentroCostoIs($centro_costo)
+            ->get()->transform(function ($item) {
+                $detalle = $item->detalle_pedido;
                 return [
-                    'ano_eje'       => $pedido->ano_eje,
-                    'pecosa'        => $pedido->pecosa,
-                    'TIPO_BIEN'     => $pedido->TIPO_BIEN,
-                    'GRUPO_BIEN'    => $pedido->GRUPO_BIEN,
-                    'CLASE_BIEN'    => $pedido->CLASE_BIEN,
-                    'FAMILIA_BIEN'  => $pedido->FAMILIA_BIEN,
-                    'ITEM_BIEN'     => $pedido->ITEM_BIEN,
-                    'NOMBRE_BIEN'   => $pedido->bien->NOMBRE_ITEM,
-                    'unidad_medida' => $pedido->bien->unidad_medida->NOMBRE,
-                    'cantidad'      => number_format($item->CANT_ATENDIDA, 2,'.',''),
-                    'cantidad_sol'  => number_format($pedido->CANT_SOLICITADA, 2,'.',''),
+                    'ano_eje'       => $detalle->ano_eje,
+                    'pecosa'        => $detalle->pecosa,
+                    'TIPO_BIEN'     => $detalle->TIPO_BIEN,
+                    'GRUPO_BIEN'    => $detalle->GRUPO_BIEN,
+                    'CLASE_BIEN'    => $detalle->CLASE_BIEN,
+                    'FAMILIA_BIEN'  => $detalle->FAMILIA_BIEN,
+                    'ITEM_BIEN'     => $detalle->ITEM_BIEN,
+                    'NOMBRE_BIEN'   => $detalle->bien->NOMBRE_ITEM,
+                    'CENTRO_COSTO'  => $item->pedido->CENTRO_COSTO,
+                    'unidad_medida' => $detalle->bien->unidad_medida->NOMBRE,
+                    'cantidad'      => number_format($item->CANT_ATENDIDA, 2, '.', ''),
+                    'cantidad_sol'  => number_format($detalle->CANT_SOLICITADA, 2, '.', ''),
                     'lote'          => $item->NRO_LOTE,
                     'nro_pedido'    => $item->NRO_PEDIDO,
                     'precio'        => $item->PRECIO_UNIT
@@ -35,5 +37,16 @@ class PecosaController extends Controller
             });
 
         return compact('detalles');
+    }
+
+    public function centroCostoByYear(Request $request)
+    {
+        $centros_costo = CentroCosto::where('ANO_EJE', $request->year)
+        ->WhereNotHaveChild()
+        ->WhereIsActivo()
+        ->orderBy('NOMBRE_DEPEND')
+        ->DisplaySelect();
+
+        return compact('centros_costo');
     }
 }

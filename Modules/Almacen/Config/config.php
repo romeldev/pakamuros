@@ -6,9 +6,12 @@ return [
         'id_module'     => 2007,
         'key'           => 'ALM',
         'sub_modules_keys'   => [
-            'almacen' => 'ALMALM',
-            'inventario' => 'ALMINV',
-            'ingresos' => 'ALMING',
+            'almacen'      => 'ALMALM',
+            'inventario'   => 'ALMINV',
+            'ingresos'     => 'ALMING',
+            'solicitudes'  => 'ALMSOL',
+            'movimientos'  => 'ALMMOV',
+            'saldos'       => 'ALMSAL',
         ]
     ],
     'pagination' => [

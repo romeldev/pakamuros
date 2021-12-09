@@ -52,7 +52,7 @@ import SimpleDataTable from "../../components/SimpleDataTableBeta.vue";
 import FormBien from "./FormBien.vue";
 export default {
   props: {
-    clave: { type: String, required: false, default: "OXPRESC" },
+    clave: { type: String, required: false, default: "ALMSAL" },
   },
   components: {
     SimpleDataTable,

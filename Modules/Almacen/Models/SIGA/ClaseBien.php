@@ -15,6 +15,7 @@ class ClaseBien extends Model
     public    $timestamps   = false;
     protected $table        = 'clase_bien_serv';
     protected $primaryKey   = ['tipo_bien', 'grupo_bien','clase_bien'];
+
     /**
      * The "booted" method of the model.
      *

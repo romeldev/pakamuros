@@ -1,11 +1,21 @@
 <?php
 
+use App\Models\Configuracion\SubModulo;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
 class CreateAlmMovimientosTable extends Migration
 {
+    protected $mod_id;
+    protected $sub_mod_key;
+
+    public function __construct()
+    {
+        $this->mod_id = config('almacen.sisgalen.id_module');
+        $this->sub_mod_key = config('almacen.sisgalen.sub_modules_keys.movimientos');
+    }
+
     /**
      * Run the migrations.
      *
@@ -34,6 +44,16 @@ class CreateAlmMovimientosTable extends Migration
             $table->foreign('tipo_documento_id')->references('id')->on('alm_tipos_documento');
             $table->foreign('estado_movimiento_id')->references('id')->on('alm_estados_movimiento');
         });
+
+        DB::connection('sqlsrv_sigh')->table('ListBarItems')->insert(
+            [
+                'Texto'       => 'Movimientos',
+                'Clave'       => $this->sub_mod_key,
+                'IdListGrupo' => $this->mod_id,
+                'Indice'      =>  1,
+                'KeyIcon'     => 'HistoriaClinica'
+            ]
+        );
     }
 
     /**
@@ -43,6 +63,7 @@ class CreateAlmMovimientosTable extends Migration
      */
     public function down()
     {
+        SubModulo::deleteSubModulo($this->sub_mod_key);
         Schema::dropIfExists('alm_movimientos');
     }
 }

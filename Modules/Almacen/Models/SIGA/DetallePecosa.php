@@ -29,6 +29,21 @@ class DetallePecosa extends Model
         });
     }
 
+    public function scopeWhereCentroCostoIs($builder, int $centroCosto)
+    {
+        $builder->whereHas('pedido', function ($q) use ($centroCosto) {
+            $q->where('CENTRO_COSTO', $centroCosto);
+        });
+    }
+
+    public function pedido()
+    {
+        return $this->belongsTo(
+            Pedido::class,
+            ['ANO_EJE', 'sec_ejec', 'TIPO_BIEN', 'TIPO_PEDIDO', 'NRO_PEDIDO'],
+            ['ANO_EJE', 'sec_ejec', 'TIPO_BIEN', 'TIPO_PEDIDO', 'NRO_PEDIDO']
+        );
+    }
 
     public function detalle_pedido()
     {

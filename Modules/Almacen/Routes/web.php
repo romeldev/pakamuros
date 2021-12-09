@@ -11,7 +11,7 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('items/buscar/{grupo}/{clase}/{familia}', 'CatalogoSIGAController@items');
         Route::get('item/buscar/{grupo}/{clase}/{familia}/{item}', 'CatalogoSIGAController@buscarItem');
 
-        Route::get('test', 'CatalogoSIGAController@test');
+        Route::get('centro-costo/search-by-year', 'PecosaController@centroCostoByYear');
     });
 
     Route::group(['prefix' => 'responsable','middleware'=>'auth'], function () {
@@ -26,7 +26,7 @@ Route::group(['prefix' => 'almacen'], function () {
     });
 
     Route::group(['prefix' => 'pecosa','middleware'=>'auth'], function () {
-        Route::get('search/{ano_eje}/{pecosa}', 'PecosaController@search');
+        Route::get('search/{ano_eje}/{pecosa}/{centro_costo}', 'PecosaController@search');
     });
 
     Route::group(['prefix' => 'almacen','middleware'=>'auth'], function () {

@@ -7,42 +7,82 @@
       <v-card-text>
         <div class="row">
           <div class="col-md-6 col-lg-6">
-            <div class="row">
-              <div class="col-12">
-                <v-select
-                  v-model="detalle.inventario_id"
-                  :items="entriesInventories"
-                  label="Inventario"
-                  dense
-                  outlined
-                  :hide-details="hideDetails"
-                ></v-select>
-              </div>
-              <div class="col-12 col-md-6">
-                <v-text-field
-                  v-model="detalle.ano_eje"
-                  label="AÑO EJECUCIÓN"
-                  outlined
-                  :error-messages="errors.ano_eje"
-                  dense
-                  append-icon="mdi-calendar"
-                  :hide-details="hideDetails"
-                ></v-text-field>
-              </div>
-              <div class="col-12 col-md-6">
-                <v-text-field
-                  v-model="detalle.pecosa"
-                  label="PECOSA"
-                  dense
-                  outlined
-                  :error-messages="errors.pecosa"
-                  append-outer-icon="mdi-magnify"
-                  v-on:keyup.enter="searchPecosa()"
-                  @click:append-outer="searchPecosa()"
-                  :hide-details="hideDetails"
-                ></v-text-field>
-              </div>
-            </div>
+            <template>
+              <fieldset>
+                <legend
+                  style="
+                    display: flex !important;
+                    justify-content: space-around !important;
+                  "
+                >
+                  BUSQUEDA DE PECOSA
+                </legend>
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <v-text-field
+                      v-model="detalle.ano_eje"
+                      label="AÑO EJECUCIÓN"
+                      outlined
+                      dense
+                      append-icon="mdi-calendar"
+                      :error-messages="detalle.errors.getAll('ano_eje')"
+                      :hide-details="!detalle.errors.has('ano_eje')"
+                      @change="getCentrosCostoByYear()"
+                    ></v-text-field>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <v-autocomplete
+                      v-model="detalle.centro_costo"
+                      :items="centroCostoInventories"
+                      label="CENTRO COSTO"
+                      dense
+                      outlined
+                      :error-messages="detalle.errors.getAll('centro_costo')"
+                      :hide-details="!detalle.errors.has('centro_costo')"
+                    ></v-autocomplete>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <v-text-field
+                      v-model="detalle.pecosa"
+                      label="PECOSA"
+                      dense
+                      outlined
+                      :disabled="isNull(detalle.centro_costo)"
+                      :error-messages="detalle.errors.getAll('pecosa')"
+                      append-outer-icon="mdi-magnify"
+                      v-on:keyup.enter="searchPecosa()"
+                      @click:append-outer="searchPecosa()"
+                      :hide-details="!detalle.errors.has('pecosa')"
+                    ></v-text-field>
+                  </div>
+                </div>
+              </fieldset>
+            </template>
+            <template>
+              <fieldset class="mt-5">
+                <legend
+                  style="
+                    display: flex !important;
+                    justify-content: space-around !important;
+                  "
+                >
+                  INVENTARIO DONDE DESCARGAR
+                </legend>
+                <div class="row">
+                  <div class="col-12">
+                    <v-select
+                      v-model="detalle.inventario_id"
+                      :items="entriesInventories"
+                      label="Inventario"
+                      dense
+                      outlined
+                      :hide-details="!detalle.errors.has('inventario_id')"
+                      :error-messages="detalle.errors.getAll('inventario_id')"
+                    ></v-select>
+                  </div>
+                </div>
+              </fieldset>
+            </template>
           </div>
           <div class="col-md-6 col-lg-6">
             <v-data-table
@@ -65,7 +105,12 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="success" @click="save()" :loading="loading" :disabled="detalle.detalles.length == 0">
+        <v-btn
+          color="success"
+          @click="save()"
+          :loading="loading"
+          :disabled="detalle.detalles.length == 0"
+        >
           <v-icon left>mdi-plus-box-outline</v-icon>
           GUARDAR
         </v-btn>
@@ -95,9 +140,11 @@ export default {
     menu: false,
     toggle_exclusive: undefined,
     entriesInventories: new Array(),
+    centroCostoInventories: new Array(),
     detalle: new Form({
       id: null,
       inventario_id: null,
+      centro_costo: null,
       ano_eje: new Date().toISOString().substr(0, 4),
       pecosa: null,
       detalles: [],
@@ -163,9 +210,15 @@ export default {
     menu(val) {
       val && this.$nextTick(() => (this.$refs.picker.activePicker = "YEAR"));
     },
+    "detalle.pecosa":{
+        handler: function (val, oldVal) {
+            this.detalle.detalles = [];
+        }
+    }
   },
   mounted() {
     this.initState();
+    this.getCentrosCostoByYear();
   },
   methods: {
     saveYear(date) {
@@ -182,6 +235,12 @@ export default {
         this.entriesInventories = data.inventories;
       });
     },
+    async getCentrosCostoByYear() {
+        this.detalle.centro_costo = null;
+      await axios.get(`/almacen/siga/centro-costo/search-by-year?year=${this.detalle.ano_eje}`).then(({ data }) => {
+        this.centroCostoInventories = data.centros_costo;
+      });
+    },
     async searchPecosa() {
       this.loading = true;
       if (this.detalle.pecosa == null) {
@@ -191,9 +250,9 @@ export default {
         });
         return false;
       }
-      await axios
+      await this.detalle
         .get(
-          `/almacen/pecosa/search/${this.detalle.ano_eje}/${this.detalle.pecosa}`
+          `/almacen/pecosa/search/${this.detalle.ano_eje}/${this.detalle.pecosa}/${this.detalle.centro_costo}`
         )
         .then(({ data }) => {
           this.detalle.detalles = data.detalles;
@@ -302,30 +361,3 @@ export default {
   },
 };
 </script>
-<style scoped>
-fieldset {
-  display: block;
-  margin-inline-start: 2px !important;
-  margin-inline-end: 2px !important;
-  padding-block-start: 0.35em !important;
-  padding-inline-start: 0.75em !important;
-  padding-inline-end: 0.75em !important;
-  padding-block-end: 0.625em !important;
-  min-inline-size: min-content !important;
-  border-width: 1px !important;
-  border-style: groove !important;
-  border-color: threedface !important;
-  border-image: initial !important;
-  width: 100%;
-}
-legend {
-  font-size: 14px;
-  display: block !important;
-  padding-inline-start: 2px !important;
-  padding-inline-end: 2px !important;
-  border-width: initial !important;
-  border-style: none !important;
-  border-color: initial !important;
-  border-image: initial !important;
-}
-</style>

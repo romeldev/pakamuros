@@ -26,6 +26,7 @@ Vue.use(OrdenesPrototype)
 //support ordenes prototype
 import Utilities from './plugins/utilities'
 Vue.use(Utilities)
+
 //support js prototype
 import JSPrototype from './plugins/js-prototype'
 Vue.use(JSPrototype)
@@ -34,7 +35,7 @@ Vue.use(JSPrototype)
 import InfiniteLoading from 'vue-infinite-loading';
 Vue.use(InfiniteLoading, {
     slots: {
-        noMore: 'NO SE ENCUNTRAN MÁS REGISTROS', // you can pass a string value
+        noMore: 'NO EXISTEN MÁS REGISTROS', // you can pass a string value
     },
 });
 

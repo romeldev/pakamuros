@@ -11,16 +11,16 @@ const path = require('path')
  | file for the application as well as bundling up all the JS files.
  |
  */
- mix.webpackConfig({
+mix.webpackConfig({
     resolve: {
         modules: [
             'node_modules'
         ],
         alias: {
-            '@viewsModuleLaboratorio' :  path.resolve(__dirname, 'Modules/Laboratorio/Resources/assets/js/views'),
-            '@moduleInventario' :  path.resolve(__dirname, 'Modules/Inventario/Resources/assets/js'),
-            '@viewsModuleHosp' :  path.resolve(__dirname, 'Modules/Hospitalizacion/Resources/assets/js/views'),
-            '@moduleAlmacen' :  path.resolve(__dirname, 'Modules/Almacen/Resources/assets/js'),
+            '@viewsModuleLaboratorio': path.resolve(__dirname, 'Modules/Laboratorio/Resources/assets/js/views'),
+            '@moduleInventario': path.resolve(__dirname, 'Modules/Inventario/Resources/assets/js'),
+            '@viewsModuleHosp': path.resolve(__dirname, 'Modules/Hospitalizacion/Resources/assets/js/views'),
+            '@moduleAlmacen': path.resolve(__dirname, 'Modules/Almacen/Resources/assets/js'),
         }
     }
 });

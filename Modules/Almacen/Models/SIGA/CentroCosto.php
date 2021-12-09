@@ -16,14 +16,48 @@ class CentroCosto extends Model
     protected $table        = 'SIG_CENTRO_COSTO';
     protected $primaryKey   = ['ANO_EJE','SEC_EJEC','CENTRO_COSTO'];
     protected $with = ['all_child_centro_costo'];
+   /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        static::addGlobalScope('inJaen', function (Builder $builder) {
+            $builder->where('SEC_EJEC', '1047');
+        });
+    }
 
     public function scopeWhereIsActivo($builder)
     {
         $builder->where('estado','=','A');
     }
+
     public function scopeWhereIsNotChild($builder)
     {
         $builder->where('CENTRO_PADRE','=','');
+    }
+
+    public function scopeWhereIsChild($builder)
+    {
+        $builder->where('CENTRO_PADRE','!=','');
+    }
+
+    public function scopeWhereNotHaveChild($builder)
+    {
+        $builder->whereHas('child_centro_costo', function($q){
+            $q->havingRaw("count(*) = 0");
+        });
+    }
+
+    public function scopeDisplaySelect($builder)
+    {
+        return  $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->CENTRO_COSTO,
+                'text' => $item->NOMBRE_DEPEND,
+            ];
+        });
     }
 
     public function movimiento_almacen()
