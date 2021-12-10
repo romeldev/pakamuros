@@ -82,7 +82,7 @@
         <template v-slot:item.actions="{ item }">
           <v-menu bottom offset-y>
             <template v-slot:activator="{ on, attrs }">
-              <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary">
+              <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary" small>
                 Acciones
                 <v-icon right dark>
                   mdi-arrow-down-drop-circle-outline
