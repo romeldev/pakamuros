@@ -160,7 +160,7 @@ class User extends Authenticatable
         $can = DB::connection("sqlsrv_sigh")->table('TiposCargo AS tc')->selectRaw('tc.*')
             ->join('EmpleadosCargos AS ec', 'tc.idTipoCargo', '=', 'ec.idCargo')
             ->where([['ec.idEmpleado', '=', $this->IdEmpleado], ['tc.Cargo', $cargo]])->get();
-        return count($can) > 0 ? True : False;
+        return count($can) > 0;
     }
 
     public function scopeBarItems($query)

@@ -42,14 +42,13 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::get('form-inv', 'InventarioController@formInvMeans');
         Route::get('records', 'InventarioController@records');
         Route::post('store', 'InventarioController@store');
+        Route::post('update', 'InventarioController@update');
     });
     Route::group(['prefix' => 'inventario/cabecera','middleware'=>'auth'], function () {
         Route::get('filter', 'InventarioCabeceraController@filter');
         Route::get('form-bien', 'InventarioCabeceraController@formBienMeans');
         Route::get('records', 'InventarioCabeceraController@records');
         Route::get('detalle', 'InventarioCabeceraController@detalle');
-        //Route::post('detalle/store', 'InventarioCabeceraController@store');
-        //Route::post('detalle/update', 'InventarioCabeceraController@update');
     });
 
     Route::group(['prefix' => 'inventario/ingresos','middleware'=>'auth'], function () {
@@ -77,7 +76,6 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::post('respuesta/store', 'SolicitudController@respuestaStore');
         Route::post('respuesta/update', 'SolicitudController@respuestaUpdate');
         Route::get('detalle', 'SolicitudController@detalle');
-        //Route::post('nullify', 'SolicitudController@nullify');
     });
     Route::group(['prefix' => 'movimientos','middleware'=>'auth'], function () {
         Route::get('filter', 'MovimientoController@filter');
@@ -86,8 +84,6 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::post('store', 'MovimientoController@store');
         Route::post('nullify', 'MovimientoController@nullify');
         Route::get('detalle/{movimiento}', 'MovimientoController@detalle');
-        /*Route::post('detalle/store', 'IngresosController@store');
-        Route::post('detalle/nullify', 'IngresosController@nullify');*/
     });
     Route::group(['prefix' => 'saldos','middleware'=>'auth'], function () {
         Route::get('filter', 'SaldoController@filter');

@@ -13,6 +13,7 @@ class Almacen extends Model
     public    $timestamps   = false;
     protected $table        = 'alm_almacenes';
     protected $with         = ['centro_costo'];
+    protected $appends      = ['show_btns'];
 
     /**
      * Atributos que son asignables en masa.
@@ -53,6 +54,15 @@ class Almacen extends Model
         $users_id = DB::table('alm_almacen_responsable')
         ->where('almacen_id',$this->id)->pluck('empleado_id');
         return $users_id;
+    }
+
+    public function getShowBtnsAttribute()
+    {
+        $btns = (object)['edit' => false, 'delete' => false];
+        if (Auth::check()) {
+            $btns->edit = $this->empleado_id == auth::user()->IdEmpleado;
+        }
+        return $btns;
     }
 
     /**

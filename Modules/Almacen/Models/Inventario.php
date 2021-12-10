@@ -13,7 +13,7 @@ class Inventario extends Model
     public    $timestamps   = false;
     protected $table        = 'alm_inventarios';
     protected $with         = ['almacen', 'estado'];
-    protected $appends      = ['full_name'];
+    protected $appends      = ['full_name','show_btns'];
 
     /**
      * Atributos que son asignables en masa.
@@ -53,6 +53,7 @@ class Inventario extends Model
             ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
         return $builder->whereNotIn('almacen_id', $almacenes_id);
     }
+
     public function scopeDisplaySelect($builder)
     {
         return  $builder->get()->transform(function ($item) {
@@ -67,11 +68,21 @@ class Inventario extends Model
     {
         return $builder->orWhere('estado_inventario_id', 3);
     }
+
     public function scopeWhereCentroCosto($builder, $id)
     {
         $almacenes_id = DB::table('alm_almacenes')
             ->where('centro_costo_id', $id)->pluck('id');
         return $builder->whereIn('almacen_id', $almacenes_id);
+    }
+
+    public function getShowBtnsAttribute()
+    {
+        $btns = (object)['edit' => false, 'delete' => false];
+        if (Auth::check()) {
+            $btns->edit = $this->empleado_id == auth::user()->IdEmpleado;
+        }
+        return $btns;
     }
 
     public function getResponsablesIdAttribute(): Collection

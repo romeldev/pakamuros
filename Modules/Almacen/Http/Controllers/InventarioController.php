@@ -68,6 +68,21 @@ class InventarioController extends Controller
             return ['status' => 500, 'message' => $e->getMessage()];
         }
     }
+    public function update(InventarioRequest $request)
+    {
+        $almacen     = Almacen::find($request->almacen_id);
+        $inventarios = $almacen->inventarios;
+        $actives_inv = $inventarios->where('estado_inventario_id', 1);
+        if (count($actives_inv) > 0 && $request->estado_inventario_id == 1) {
+            throw new \Exception("El almacen seleccionado tiene un inventario abierto", 1);
+        }
+
+        $inv = Inventario::find($request->id);
+        $inv->estado_inventario_id = $request->estado_inventario_id;
+        $inv->save();
+
+        return ['status' => 200, 'message' => "Operación realizada satisfactoriamente"];
+    }
     private function getRecords($request)
     {
         $records = Inventario::query()->with('almacen');

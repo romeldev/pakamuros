@@ -187,7 +187,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -497,8 +496,7 @@ var render = function() {
                     _c("v-text-field", {
                       attrs: {
                         label: "Nombre",
-                        "error-messages": _vm.errors.nombre,
-                        disabled: _vm.actions === "UPDATE"
+                        "error-messages": _vm.errors.nombre
                       },
                       model: {
                         value: _vm.editedItem.nombre,

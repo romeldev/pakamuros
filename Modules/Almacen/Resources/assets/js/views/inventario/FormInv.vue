@@ -77,7 +77,6 @@
 </template>
 
 <script>
-import ConsolidadoMensualPacienteVue from '../../../../../../../resources/js/views/laboratorio/reportes/ConsolidadoMensualPaciente.vue';
 export default {
   props: {
     dialog: { type: Boolean, default: false },
@@ -92,14 +91,13 @@ export default {
     entriesAlmacenes: new Array(),
     entriesEstados: new Array(),
     inventario: new Form({
-      nombre: null,
+      id: null,
+      numero_inventario: null,
       centro_costo_id: null,
       centro_costo: null,
-      inventory_id: null,
+      almacen_id: null,
       estado_inventario_id: 1,
       fecha_creacion: Moment(new Date()).format("DD-MM-YYYY HH:mm"),
-      responsables: [],
-      responsables_id: [],
     }),
     rules: {
       counter: (value) => 1 <= value <= 15 || "Min 1 - Max 15",
@@ -107,17 +105,17 @@ export default {
     errors: [],
   }),
   computed: {
+    is_create() {
+      return this.actions === "CREATE";
+    },
     formTitle() {
-      return this.actions === "CREATE"
+      return this.is_create
         ? "FORMULARIO NUEVO INVENTARIO"
         : "FORMULARIO ACTUALIZAR INVENTARIO";
     },
     dialogState: {
       get() {
         if (this.dialog) {
-          if (this.actions === "UPDATE") {
-            this.inventario = this.item;
-          }
           this.initState();
         }
         return this.dialog;
@@ -125,7 +123,9 @@ export default {
       set(val) {
         if (val === false) {
           this.inventario.reset();
-          this.inventario.fecha_creacion = Moment(new Date()).format("DD-MM-YYYY HH:mm");
+          this.inventario.fecha_creacion = Moment(new Date()).format(
+            "DD-MM-YYYY HH:mm"
+          );
           this.errors = [];
         }
         this.$emit("update:dialog", val);
@@ -133,7 +133,11 @@ export default {
     },
   },
   watch: {
-
+    dialog(val) {
+      if (this.actions === "UPDATE") {
+        this.inventario.fill({ ...this.item });
+      }
+    },
   },
   mounted() {
     //this.getAlmacenes();
@@ -149,18 +153,10 @@ export default {
       });
     },
     save() {
-      let id = this.$store.getters.GET_USER_ID;
-      this.inventario.empleado_id = id;
-      let resp = [];
-      this.inventario.responsables.forEach((element) => {
-        resp.push(element.IdEmpleado);
-      });
-      this.inventario.responsables_id = resp;
-      let url_action =
-        this.actions === "UPDATE"
-          ? `/${this.url_root}/update`
-          : `/${this.url_root}/store`;
-      axios
+      let url_action = `/${this.url_root}/${
+        this.is_create ? "store" : "update"
+      }`;
+      this.inventario
         .post(url_action, this.inventario)
         .then(({ data }) => {
           if (data.status == "200") {

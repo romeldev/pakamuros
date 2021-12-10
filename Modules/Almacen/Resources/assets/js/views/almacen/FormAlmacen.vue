@@ -12,7 +12,6 @@
                 label="Nombre"
                 v-model="editedItem.nombre"
                 :error-messages="errors.nombre"
-                :disabled="actions === 'UPDATE'"
               >
               </v-text-field>
             </div>

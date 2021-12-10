@@ -25,14 +25,39 @@
           :headersTable="headers"
           ref="childInventarioSimpleDataTable"
         >
-        <template slot="almacen" slot-scope="{ item }">
-            {{`${item.almacen.nombre} - ${item.almacen.centro_costo.nombre} `}}
-        </template>
-        <template slot="estado" slot-scope="{ item }">
+          <template slot="almacen" slot-scope="{ item }">
+            {{
+              `${item.almacen.nombre} - ${item.almacen.centro_costo.nombre} `
+            }}
+          </template>
+          <template slot="estado" slot-scope="{ item }">
             <v-chip :color="item.estado.id == 1 ? 'success' : ''" x-small>
-                <b>{{ item.estado.nombre }}</b>
-              </v-chip>
-        </template>
+              <b>{{ item.estado.nombre }}</b>
+            </v-chip>
+          </template>
+          <template slot="actions" slot-scope="{ item }">
+            <v-menu bottom offset-y>
+              <template v-slot:activator="{ on, attrs }">
+                <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary">
+                  Acciones
+                  <v-icon right dark>
+                    mdi-arrow-down-drop-circle-outline
+                  </v-icon></v-btn
+                >
+              </template>
+              <v-list dense>
+                <v-list-item
+                  v-if="can(clave, 'Modificar') && item.show_btns.edit"
+                  @click="openInvForm('UPDATE', item)"
+                >
+                  <v-list-item-title class="blue--text">
+                    <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
+                    Editar</v-list-item-title
+                  >
+                </v-list-item>
+              </v-list>
+            </v-menu>
+          </template>
         </simple-data-table>
       </div>
     </div>
@@ -95,7 +120,11 @@ export default {
       { text: "N° Inventario", value: "numero_inventario", sortable: false },
       { text: "Almacen", value: "almacen", sortable: false },
       { text: "Fecha Apertura", value: "fecha_creacion", sortable: false },
-      { text: "Ultima actualización", value: "fecha_modificacion", sortable: false },
+      {
+        text: "Ultima actualización",
+        value: "fecha_modificacion",
+        sortable: false,
+      },
       { text: "Estado", value: "estado", sortable: false },
       { text: "", value: "actions", sortable: false },
     ];
