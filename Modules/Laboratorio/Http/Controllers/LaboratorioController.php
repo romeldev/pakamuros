@@ -72,8 +72,8 @@ class LaboratorioController extends Controller
             ->Where(function ($query) use ($json_search, $orden) {
                 $query->where('Auditorias.Tabla', 'Examenes')
                     ->where('Accion', 'Eliminar')
-                    ->where('Auditorias.Detalle', 'like', '%' . $json_search . '%')
-                    ->whereRaw("Auditorias.FechaCreacion >= DATEADD(MINUTE, -1, '$orden->FechaCreacion') ");
+                    ->where('Auditorias.Detalle', 'like', '%' . $json_search . '%');
+                    //->whereRaw("Auditorias.FechaCreacion >= DATEADD(MINUTE, -1, '$orden->FechaCreacion') ");
             });
 
         $data = Auditoria::select('Auditorias.*', 'exam.Descripcion', DB::raw("'three' AS pass"))
