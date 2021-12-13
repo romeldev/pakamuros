@@ -3,5 +3,6 @@
     "Laboratorio": true,
     "Inventario": true,
     "Hospitalizacion": true,
-    "Almacen": true
+    "Almacen": true,
+    "Soporte": true
 }

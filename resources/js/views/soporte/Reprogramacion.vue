@@ -159,7 +159,7 @@ export default {
                 this.loading = true;
                 this.validar();
 
-                axios.post('/api/soporte/reprogramacion',
+                axios.post('/soporte/reprogramacion',
                     {
                         id_medico: this.medico.id,
                         nro_cuenta: this.nro_cuenta,
