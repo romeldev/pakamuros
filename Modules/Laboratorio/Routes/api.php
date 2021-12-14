@@ -1,5 +1,5 @@
 <?php
 
 Route::group(['prefix' => 'laboratorio'], function () {
-    Route::get('reporte/last-eight-week', 'ReportsController@lastEightWeekReport');
+    Route::get('reporte/last-eight-week', 'LaboratorioController@lastEightWeekReport');
 });

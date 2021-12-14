@@ -4,7 +4,7 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
 
     Route::group(['prefix' => 'reports', 'namespace' => 'Reports'], function () {
 
-        Route::group(['prefix' => 'produccion/servicio', 'namespace' => 'Reports'], function () {
+        Route::group(['prefix' => 'produccion/servicio'], function () {
             Route::get('filter', 'ProductionPerServiceController@filter');
             Route::get('records', 'ProductionPerServiceController@records');
             Route::get('excel', 'ProductionPerServiceController@excel');
