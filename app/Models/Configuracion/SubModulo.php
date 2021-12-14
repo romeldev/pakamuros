@@ -31,4 +31,22 @@ class SubModulo extends Model
 
         return true;
     }
+    /**
+     * @param String $sub_mod_key
+     * @return bool
+     */
+    public static function newSubModulo(String $sub_mod_key, int $mod_id, int $order = 1): bool
+    {
+        $state = DB::connection('sqlsrv_sigh')->table('ListBarItems')->insert(
+            [
+                'Texto'       => 'Corregir SIS',
+                'Clave'       => $sub_mod_key,
+                'IdListGrupo' => $mod_id,
+                'Indice'      => $order,
+                'KeyIcon'     => 'HistoriaClinica'
+            ]
+        );
+
+        return $state;
+    }
 }

@@ -1,7 +1,6 @@
 
 import { labGroup } from './groupsLeft/laboratorio';
 import { cajaGroup } from './groupsLeft/caja';
-import { sisGroup } from './groupsLeft/sis';
 import { CQGroup } from './groupsLeft/centroQuirurgico';
 import { oxigenoGroup } from './groupsLeft/oxigeno';
 import { consultaExternaGroup } from './groupsLeft/consultaExterna';
@@ -18,15 +17,14 @@ export const groupsLeft = [
     labGroup,
     HospitalizacionGroup,
     cajaGroup,
-    sisGroup,
+    soporteGroup,
     CQGroup,
+    almacenGroup,
     oxigenoGroup,
     consultaExternaGroup,
     emergenciaGroup,
     inventarioGroup,
-    almacenGroup,
     mantenimientoGroup,
     configuracionGroup,
-    soporteGroup,
     supervisorGroup
 ];

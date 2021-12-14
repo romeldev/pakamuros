@@ -1,5 +1,5 @@
 export const soporteGroup = {
-    icon: "mdi-tools",
+    icon: "mdi-shield-account-outline",
     clave: "SO",
     title: "Soporte",
     items: [
@@ -8,6 +8,12 @@ export const soporteGroup = {
             title: "Reprog. citas",
             to: { name: "soporte.reprogramacion" },
             clave: "SORC",
+        },
+        {
+            icon: "mdi-file-pdf",
+            title: "Corregir SIS",
+            to: { name: "mantenimiento-asegurado" },
+            clave: "SOSIS",
         },
     ],
 };

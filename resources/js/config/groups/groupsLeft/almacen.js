@@ -1,6 +1,6 @@
 export const almacenGroup = {
     icon: "mdi-floor-plan",
-    clave: "OX",
+    clave: "ALM",
     title: "Almacen",
     items: [
         {

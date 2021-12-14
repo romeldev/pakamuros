@@ -1,5 +1,16 @@
 <?php
 
 return [
-    'name' => 'Soporte'
+    'name' => 'Soporte',
+    'sisgalen'  => [
+        'id_module'     => 2005,
+        'key'           => 'SO',
+        'sub_modules_keys'   => [
+            'reprogramacion_citas'   => 'SORC',
+            'seguros'                => 'SOSIS',
+        ]
+    ],
+    'pagination' => [
+        'per_page'   => 10
+    ]
 ];
