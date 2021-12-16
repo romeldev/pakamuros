@@ -49,6 +49,7 @@ class HomeController extends Controller
         $data = Auditoria::selectRaw("Auditorias.*, CAST(FechaCreacion AS date) as fecha")
             ->where('IdEmpleado', $user_id)
             ->where('Accion', '!=', 'WATCH-LOG')
+            ->where('Accion', '!=', 'WATCH-LOG-SGP')
             //->union($dataSGP)
             ->orderBy('Auditorias.IdAuditoria', 'DESC')
             ->paginate($request->per_page, 'fecha');
