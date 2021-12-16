@@ -85,8 +85,8 @@ class HomeController extends Controller
         tap($data)->transform(function ($item) {
             $tempItem = $item->toArray();
             if ($item->Tabla == 'Examenes' || $item->Tabla == 'OrdenesLaboratorio' || $item->Tabla == 'Pruebas') {
-                $tempItem['Detalle'] = '';
             }
+            $tempItem['Detalle'] = $item->observaciones;
             $tempItem['FechaCreacion'] = $item->fecha_creacion_text;
             $tempItem['Accion'] = $item->accion_text;
             return $tempItem;
