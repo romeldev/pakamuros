@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Auditoria;
+use App\Models\AuditoriaSGP;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -48,12 +49,11 @@ class HomeController extends Controller
         $data = Auditoria::selectRaw("Auditorias.*, CAST(FechaCreacion AS date) as fecha")
             ->where('IdEmpleado', $user_id)
             ->where('Accion', '!=', 'WATCH-LOG')
+            //->union($dataSGP)
             ->orderBy('Auditorias.IdAuditoria', 'DESC')
             ->paginate($request->per_page, 'fecha');
 
-
         $data->append('color');
-
 
         tap($data)->transform(function ($item) {
             $tempItem = $item->toArray();
@@ -66,6 +66,33 @@ class HomeController extends Controller
 
         $detalles = json_encode(['page' => $request->page]);
         Auditoria::Registrar($user_id, 'Empleados', 'WATCH-LOG', $user_id, $detalles);
+
+        return compact('data');
+    }
+    public function activityINSGP(Request $request)
+    {
+        $user_id = Auth()->user()->IdEmpleado;
+
+        $data = AuditoriaSGP::selectRaw("Auditoria.*, CAST(FechaHora AS date) as fecha")
+            ->where('IdEmpleado', $user_id)
+            ->orderBy('IdAuditoria', 'DESC')
+            ->paginate($request->per_page);
+
+
+        $data->append('color');
+
+        tap($data)->transform(function ($item) {
+            $tempItem = $item->toArray();
+            if ($item->Tabla == 'Examenes' || $item->Tabla == 'OrdenesLaboratorio' || $item->Tabla == 'Pruebas') {
+                $tempItem['Detalle'] = '';
+            }
+            $tempItem['FechaCreacion'] = $item->fecha_creacion_text;
+            $tempItem['Accion'] = $item->accion_text;
+            return $tempItem;
+        });
+
+        $detalles = json_encode(['page' => $request->page]);
+        Auditoria::Registrar($user_id, 'Empleados', 'WATCH-LOG-SGP', $user_id, $detalles);
 
         return compact('data');
     }

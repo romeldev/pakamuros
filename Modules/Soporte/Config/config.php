@@ -8,6 +8,7 @@ return [
         'sub_modules_keys'   => [
             'reprogramacion_citas'   => 'SORC',
             'seguros'                => 'SOSIS',
+            'solicitud'              => 'SOSOL',
         ]
     ],
     'pagination' => [

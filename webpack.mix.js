@@ -18,7 +18,7 @@ mix.webpackConfig({
         ],
         alias: {
             '@viewsModuleLaboratorio': path.resolve(__dirname, 'Modules/Laboratorio/Resources/assets/js/views'),
-            '@moduleInventario': path.resolve(__dirname, 'Modules/Inventario/Resources/assets/js'),
+            '@moduleSoporte': path.resolve(__dirname, 'Modules/Soporte/Resources/assets/js'),
             '@viewsModuleHosp': path.resolve(__dirname, 'Modules/Hospitalizacion/Resources/assets/js/views'),
             '@moduleAlmacen': path.resolve(__dirname, 'Modules/Almacen/Resources/assets/js'),
         }

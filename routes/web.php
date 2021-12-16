@@ -20,6 +20,7 @@ DB::listen(function($e){
 Route::get('resultados', 'Resultados\PageController@index');
 Route::get('/', 'HomeController@welcome')->middleware('guest');
 Route::post('me/activity-log','HomeController@activity');
+Route::post('me/activity-log-sgp','HomeController@activityINSGP');
 Route::get('cache/clear', 'CacheController@clear');
 Route::get('phpinfo', 'CacheController@phpInfo');
 //Route::get('mantenimiento/prestacion-sis', 'Mantenimiento\PrestacionSisController@clonar');

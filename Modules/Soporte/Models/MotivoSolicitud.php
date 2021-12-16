@@ -1,0 +1,20 @@
+<?php
+
+namespace Modules\Soporte\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class MotivoSolicitud extends Model
+{
+    protected $table = 'so_motivos_solicitud';
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value'           => $item->id,
+                'text'            => $item->nombre,
+            ];
+        });
+    }
+}

@@ -61,6 +61,17 @@ class Paciente extends Model
         "Sectorista"
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value'  => $item->IdPaciente,
+                'text'   => $item->getNombreCompletoAttribute,
+                'hc'     => $item->NroHistoriaClinica
+            ];
+        });
+    }
+
     public function getNombreCompletoAttribute()
     {
         $apellidoPaterno    = $this->ApellidoPaterno ?? "";
@@ -70,4 +81,5 @@ class Paciente extends Model
         $tercerNombre       = $this->TercerNombre ?? "";
         return trim("$apellidoPaterno $apellidoMaterno $primerNombre $segundoNombre $tercerNombre");
     }
+
 }

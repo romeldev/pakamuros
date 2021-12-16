@@ -1,8 +1,6 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
 import { unauthorizedRoute } from './unauthorized';
-import { inventarioRoutes } from '@moduleInventario/routes';
-import { almacenRoutes } from '@moduleAlmacen/routes';
 
 Vue.use(VueRouter);
 
@@ -18,8 +16,6 @@ const routes = [
             import("../layouts/Dashboard.vue"),
         children: homeChildrens
     },
-    inventarioRoutes,
-    almacenRoutes,
     //Authorized siempre tiene que ir al final
     unauthorizedRoute,
 ];

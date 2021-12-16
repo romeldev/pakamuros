@@ -87,7 +87,7 @@
 </template>
 
 <script>
-import ModalMedico from "../../views/oxigeno/ModalMedico";
+import ModalMedico from "./ModalMedico";
 
 export default {
 

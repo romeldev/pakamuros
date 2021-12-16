@@ -22,7 +22,7 @@ class CreatePermissionsToSoporteSis extends Migration
      */
     public function up()
     {
-        SubModulo::newSubModulo($this->sub_mod_key, $this->mod_id, 2);
+        SubModulo::newSubModulo($this->sub_mod_key, $this->mod_id, "Corregir SIS",2);
     }
 
     /**

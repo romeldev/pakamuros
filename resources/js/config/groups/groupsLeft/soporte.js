@@ -15,5 +15,11 @@ export const soporteGroup = {
             to: { name: "mantenimiento-asegurado" },
             clave: "SOSIS",
         },
+        {
+            icon: "mdi-account-voice",
+            title: "Solicitudes",
+            to: { name: "soporte.solicitud" },
+            clave: "SOSOL",
+        },
     ],
 };

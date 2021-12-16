@@ -1,0 +1,20 @@
+export default [
+    {
+        path: "/spa/sis/mantenimiento",
+        name: "mantenimiento-asegurado",
+        component: require('./views/sis/Index.vue').default,
+        props: { clave: "SORC" },
+    },
+    {
+        path: "/spa/soporte/reprogramacion",
+        name: "soporte.reprogramacion",
+        component: require('./views/reprogramacion/Index.vue').default,
+        props: { clave: "SOSIS" },
+    },
+    {
+        path: "/spa/soporte/solicitud",
+        name: "soporte.solicitud",
+        component: require('./views/solicitud/Index.vue').default,
+        props: { clave: "SOSOL" },
+    },
+];
