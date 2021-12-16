@@ -30,10 +30,10 @@ class AuditoriaSGP extends Model
         $text = '';
         switch ($this->Accion) {
             case 'E':
-                $text = 'EDITAR';
+                $text = 'ELIMINO';
                 break;
             case 'A':
-                $text = 'AGREGAR';
+                $text = 'AGREGO';
                 break;
             case 'C':
                 $text = 'GENERO';
