@@ -3,8 +3,10 @@
 namespace Modules\Almacen\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Auditoria;
 use Modules\Almacen\Models\Almacen;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Modules\Almacen\Models\CentroCosto;
@@ -57,6 +59,7 @@ class AlmacenController extends Controller
         } catch (\Throwable $th) {
             return ['status' => 500, 'message' => $th->getMessage()];
         }
+        Auditoria::Registrar(Auth::user()->IdEmpleado, $almacen->getTable(), 'Registrar', $almacen->id);
         return ['status' => 200, 'message' => 'Creado con exito'];
     }
     public function update(Request $request)
@@ -94,6 +97,7 @@ class AlmacenController extends Controller
         } catch (\Throwable $th) {
             return ['status' => 500, 'message' => $th->getMessage()];
         }
+        Auditoria::Registrar(Auth::user()->IdEmpleado, $almacen->getTable(), 'Actualizar', $almacen->id);
         return ['status' => 200, 'message' => 'Operación realizada con exito'];
     }
     private function getRecords($request)

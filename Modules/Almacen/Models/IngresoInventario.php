@@ -64,7 +64,7 @@ class IngresoInventario extends Model
             $almacenes_id = DB::table('alm_almacen_responsable')
                 ->where('empleado_id', '=', Auth::user()->IdEmpleado)->pluck('almacen_id');
             $centros_costo_id = DB::table('alm_almacenes')->whereIn('id', $almacenes_id)->pluck('centro_costo_id');
-            $btns->edit = in_array($this->centro_costo_requiere_id, $centros_costo_id->toArray());
+            $btns->edit = in_array($this->centro_costo_requiere_id, $centros_costo_id->toArray()) || Auth::user()->is_admin;
         }
         return $btns;
     }

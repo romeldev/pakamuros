@@ -21,7 +21,6 @@ class Inventario extends Model
      * @var array
      */
     protected $fillable = [
-        'id',
         'almacen_id',
         'numero_inventario',
         'fecha_cierre',
@@ -81,7 +80,8 @@ class Inventario extends Model
         $btns = (object)['edit' => false, 'delete' => false];
         if ($this->id == 1) return $btns;
         if (Auth::check()) {
-            $btns->edit = $this->empleado_id == auth::user()->IdEmpleado;
+            $is_admin = Auth::user()->is_admin;
+            $btns->edit = $this->empleado_id == Auth::user()->IdEmpleado || $is_admin;
         }
         return $btns;
     }

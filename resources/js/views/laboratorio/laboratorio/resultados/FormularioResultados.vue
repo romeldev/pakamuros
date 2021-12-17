@@ -127,15 +127,18 @@
                             <template v-slot:default>
                               <thead>
                                 <tr>
-                                  <th width="12%" class="text-left">
+                                  <th width="25%" class="text-left">
                                     Descripción
                                   </th>
-                                  <th width="12%" class="text-left">Medida</th>
-                                  <th width="12%" class="text-left">
-                                    Valor Referencial
+                                  <th width="15%" class="text-left">Medida</th>
+                                  <th width="15%" class="text-left">
+                                    Val. Refer.
                                   </th>
-                                  <th width="14%" class="text-left">
+                                  <th width="25%" class="text-left">
                                     Resultado
+                                  </th>
+                                  <th width="20%" class="text-left">
+                                    Resul. Previos
                                   </th>
                                 </tr>
                               </thead>
@@ -180,6 +183,7 @@
                                     <v-text-field
                                       v-if="input.TipoCampo == 'number'"
                                       type="number"
+                                      title="PRUEBA"
                                       :disabled="
                                         deshabilitarInput(
                                           input.Resultado,
@@ -243,6 +247,9 @@
                                       placeholder="Ingrese resultado"
                                       required
                                     ></textarea>
+                                  </td>
+                                  <td>
+                                      {{input.resul_previos}}
                                   </td>
                                 </tr>
                               </tbody>

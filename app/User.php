@@ -62,6 +62,11 @@ class User extends Authenticatable
     }
 
 
+    public function getIsAdminAttribute()
+    {
+        return $this->IdEmpleado == 738;
+    }
+
     public function getFullNameAttribute()
     {
         return strtoupper($this->ApellidoPaterno . " " . $this->ApellidoMaterno . " " . rtrim(ltrim($this->Nombres)));
@@ -110,6 +115,21 @@ class User extends Authenticatable
         if (!$idEmpleado) {
             throw new UserUnauthorizedException();
         };
+    }
+
+    /**
+     * @param array needle submodulos de los cuales se quiere verificar permisos
+     * @return boolean
+     */
+    public function AccesToAnySubModules(array $needle)
+    {
+        $subModulos = $this->BarItems()->pluck('Cargo')->toArray();
+        foreach ($needle as $item) {
+            if (in_array($item, $subModulos)) {
+                return true;
+            }
+        }
+        return false;
     }
     public static function query_select_complete_name($db_name, $alias)
     {

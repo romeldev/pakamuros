@@ -42,7 +42,7 @@ class SolicitudDetalle extends Model
         $btns = (object)['edit' => false, 'delete' => false];
         if (!Auth::check()) {
             $btns->delete =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
-            $btns->edit =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1);
+            $btns->edit =  (Auth()->user()->IdEmpleado == $this->solicitud->empleado_solicita_id) && ($this->solicitud->estado_solicitud_id == 1) || Auth::user()->is_admin;
         }
         return $btns;
     }

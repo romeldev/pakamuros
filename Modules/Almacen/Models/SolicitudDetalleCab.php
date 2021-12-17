@@ -74,7 +74,7 @@ class SolicitudDetalleCab extends Model
         $is_resp_inv_req = is_null($this->solicitud->inventario_requerido) ? true : $this->solicitud->inventario_requerido->responsables_id->contains(Auth()->user()->IdEmpleado);
         if (Auth::check()) {
             $btns->delete =  $this->solicitud->inventario_requiere->responsables_id->contains(Auth()->user()->IdEmpleado) && ($this->solicitud->estado_solicitud_id == 1);
-            $btns->edit   =  $this->solicitud->inventario_requiere->responsables_id->contains(Auth()->user()->IdEmpleado) && ($this->solicitud->estado_solicitud_id == 1);
+            $btns->edit   =  $this->solicitud->inventario_requiere->responsables_id->contains(Auth()->user()->IdEmpleado) && ($this->solicitud->estado_solicitud_id == 1) || Auth::user()->is_admin;
             $btns->answer =  $is_resp_inv_req  && ($this->cantidad_solicitada > $this->cantidad_atendida);
         }
         return $btns;

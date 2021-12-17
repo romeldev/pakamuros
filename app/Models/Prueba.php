@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class Prueba extends Model
 {
@@ -39,6 +40,7 @@ class Prueba extends Model
 
     protected $hidden = ['pivot'];
     protected $with = ['parentvalrefdet'];
+    protected $appends = ['resul_previos'];
 
     protected $orderBy = 'Orden';
     protected $orderDirection = 'DESC';
@@ -79,24 +81,53 @@ class Prueba extends Model
         'tiene_val_ref_det',
         'val_ref_det'
     ];
-    /**
-     * Los examenes a los que pertenece item
-     */
-    public function examenPlantillas()
-    {
-        return $this->belongsToMany('App\Models\ExamenPlantilla', 'ExamenItemPlantilla', 'IdItemPlantilla', 'IdExamenPlantilla');
-    }
 
 
-    public function parent()
+    public function getResulPreviosAttribute()
     {
-        return $this->belongsTo('App\Models\Prueba', 'clave_p', 'IdPrueba');
-    }
-    public function parentvalrefdet()
-    {
-        return $this->belongsTo('App\Models\Prueba', 'clave_p', 'IdPrueba')->ParamRefDet();
-    }
+        if (!isset($this->clave_p)) return '';
+        $pac = DB::table('Pruebas AS p')
+            ->selectRaw('ol.IdPaciente,ol.ApellidosNombres,ol.NroDocumento,ol.FechaCreacion')
+            ->join('Examenes AS e', 'p.IdExamen', 'e.IdExamen')
+            ->join('OrdenesLaboratorio AS ol', 'ol.IdOrdenLaboratorio', 'e.IdOrdenLaboratorio')
+            ->groupByRaw('ol.IdPaciente,ol.ApellidosNombres,ol.NroDocumento,ol.FechaCreacion')
+            ->where('p.IdPrueba', $this->IdPrueba)
+            ->first();
 
+
+        $res = DB::table('Pruebas AS p')
+            ->selectRaw("TOP 3 p.Resultado,ol.FechaCreacion")
+            ->join('Examenes AS e', 'p.IdExamen', 'e.IdExamen')
+            ->join('OrdenesLaboratorio AS ol', 'ol.IdOrdenLaboratorio', 'e.IdOrdenLaboratorio')
+            ->where('p.clave_p', $this->clave_p)
+            ->where('p.IdPrueba', '!=', $this->IdPrueba);
+            //->whereRaw("(cast(ol.FechaCreacion as date) < cast('$pac->FechaCreacion' as date) AND cast(ol.FechaCreacion as time) < cast('$pac->FechaCreacion' as time) )");
+            //->where("ol.FechaCreacion",'<',DB::Raw("CAST(N'$pac->FechaCreacion' AS Datetime)"));
+            //->where('ol.FechaCreacion', '<', $pac->FechaCreacion);
+
+        if ($pac->IdPaciente > 0) {
+            $res->where('ol.IdPaciente', $pac->IdPaciente);
+        } else {
+            if ($pac->NroDocumento > 0) {
+                $res->where('ol.NroDocumento', $pac->NroDocumento);
+            } else {
+                $res->where('ol.ApellidosNombres', $pac->ApellidosNombres);
+            }
+        }
+        $res->OrderBy('ol.FechaCreacion','DESC');
+
+        $res = $res->get();
+        $res = collect($res)->where('ol.FechaCreacion','<',$pac->FechaCreacion);
+
+        $text = '';
+        foreach ($res as $key => $value) {
+            if ($value->Resultado != '') {
+                $text .= "($value->Resultado) ";
+            }
+        }
+
+        return $text;
+    }
     /**
      * Scope a query que solo incluye pruebas plantilla.
      *
@@ -106,6 +137,29 @@ class Prueba extends Model
     public function scopePlantilla($query)
     {
         return $query->where('EsPlantilla', '=', true);
+    }
+
+    public function scopeOrdered($query)
+    {
+        if ($this->orderBy) {
+            return $query->orderBy($this->orderBy, $this->orderDirection);
+        }
+
+        return $query;
+    }
+
+    public function scopeGetOrdered($query)
+    {
+        return $this->scopeOrdered($query)->get();
+    }
+    public function scopeParamRefDet($query)
+    {
+        return $query->select('IdPrueba', 'clave_p', 'val_ref_det', 'tiene_val_ref_det');
+    }
+
+    public function scopeGetParamRefDet($query)
+    {
+        return $this->scopeParamRefDet($query)->get();
     }
 
     public static function FormatearValorReferencial($prueba)
@@ -223,7 +277,7 @@ class Prueba extends Model
         $tienevalRefDet = $this->tiene_val_ref_det;
         $valRefDet = [];
         if ($this->parentvalrefdet) {
-          $valRefDet = $this->parentvalrefdet->val_ref_det;
+            $valRefDet = $this->parentvalrefdet->val_ref_det;
         }
         if ($tieneValRef) {
             if ($result) {
@@ -304,26 +358,23 @@ class Prueba extends Model
         }
         return $_state;
     }
-    public function scopeOrdered($query)
-    {
-        if ($this->orderBy) {
-            return $query->orderBy($this->orderBy, $this->orderDirection);
-        }
 
-        return $query;
+
+    /**
+     * Los examenes a los que pertenece item
+     */
+    public function examenPlantillas()
+    {
+        return $this->belongsToMany('App\Models\ExamenPlantilla', 'ExamenItemPlantilla', 'IdItemPlantilla', 'IdExamenPlantilla');
     }
 
-    public function scopeGetOrdered($query)
-    {
-        return $this->scopeOrdered($query)->get();
-    }
-    public function scopeParamRefDet($query)
-    {
-        return $query->select('IdPrueba', 'clave_p', 'val_ref_det', 'tiene_val_ref_det');
-    }
 
-    public function scopeGetParamRefDet($query)
+    public function parent()
     {
-        return $this->scopeParamRefDet($query)->get();
+        return $this->belongsTo('App\Models\Prueba', 'clave_p', 'IdPrueba');
+    }
+    public function parentvalrefdet()
+    {
+        return $this->belongsTo('App\Models\Prueba', 'clave_p', 'IdPrueba')->ParamRefDet();
     }
 }

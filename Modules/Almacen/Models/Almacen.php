@@ -61,7 +61,7 @@ class Almacen extends Model
         $btns = (object)['edit' => false, 'delete' => false];
         if ($this->id == 1) return $btns;
         if (Auth::check()) {
-            $btns->edit = $this->empleado_id == auth::user()->IdEmpleado;
+            $btns->edit = $this->empleado_id == Auth::user()->IdEmpleado || Auth::user()->is_admin;
         }
         return $btns;
     }

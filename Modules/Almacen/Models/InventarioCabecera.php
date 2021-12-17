@@ -51,7 +51,7 @@ class InventarioCabecera extends Model
             $inventario_ids = DB::table('alm_almacen_responsable AS alm_res')
                 ->join('alm_inventarios AS inv', 'alm_res.almacen_id', 'inv.almacen_id')
                 ->where('alm_res.empleado_id', '=', Auth::user()->IdEmpleado)->pluck('inv.id');
-            $btns->edit = in_array($this->inventario_id, $inventario_ids->toArray());
+            $btns->edit = in_array($this->inventario_id, $inventario_ids->toArray()) || Auth::user()->is_admin;
         }
         return $btns;
     }
