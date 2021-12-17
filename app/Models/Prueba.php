@@ -96,7 +96,7 @@ class Prueba extends Model
 
 
         $res = DB::table('Pruebas AS p')
-            ->selectRaw("TOP 3 p.Resultado,ol.FechaCreacion")
+            ->select('p.Resultado','ol.FechaCreacion')
             ->join('Examenes AS e', 'p.IdExamen', 'e.IdExamen')
             ->join('OrdenesLaboratorio AS ol', 'ol.IdOrdenLaboratorio', 'e.IdOrdenLaboratorio')
             ->where('p.clave_p', $this->clave_p)
