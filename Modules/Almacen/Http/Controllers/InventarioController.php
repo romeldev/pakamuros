@@ -5,6 +5,7 @@ namespace Modules\Almacen\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Http\Requests\InventarioRequest;
 use Modules\Almacen\Models\Almacen;
@@ -55,6 +56,10 @@ class InventarioController extends Controller
         $almacen     = Almacen::find($request->almacen_id);
         $inventarios = $almacen->inventarios;
         $actives_inv = $inventarios->where('estado_inventario_id', 1);
+        $request->request->remove('id');
+        $request->merge([
+            'empleado_id' => Auth::user()->IdEmpleado,
+        ]);
         if (count($actives_inv) > 0) {
             throw new \Exception("El almacen seleccionado tiene un inventario abierto", 1);
         }

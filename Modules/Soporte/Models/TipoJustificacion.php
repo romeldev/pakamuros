@@ -17,4 +17,8 @@ class TipoJustificacion extends Model
             ];
         });
     }
+    public function scopeOrderByName($builder)
+    {
+        return $builder->OrderBy('nombre','asc');
+    }
 }

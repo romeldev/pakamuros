@@ -1,95 +1,173 @@
 <template>
-  <v-dialog v-model="dialogState" max-width="35rem">
-    <v-card min-height="35vh">
-      <v-card-title>
-        <span class="headline">{{ formTitle }}</span>
-      </v-card-title>
-      <v-card-text>
-        <div class="row">
-          <div class="col-md-12">
-            <div class="row">
-              <div class="col-md-8 col-lg-8">
-                <v-select
-                  outlined
-                  dense
-                  hide-details
-                  label="ESTADO"
-                  :items="entriesEstados"
-                  v-model="inventario.estado_inventario_id"
-                  :error-messages="errors.estado_inventario_id"
-                >
-                </v-select>
-              </div>
-              <div class="col-md-4 col-lg-4">
-                <v-text-field
-                  outlined
-                  dense
-                  hide-details
-                  :disabled="actions == 'CREATE'"
-                  label="FECHA REGISTRO"
-                  v-model="inventario.fecha_creacion"
-                  :error-messages="errors.fecha_creacion"
-                >
-                </v-text-field>
-              </div>
+  <div>
+    <v-dialog v-model="dialogState" max-width="50rem">
+      <v-card>
+        <v-card-title>
+          <span class="headline">{{ formTitle }}</span>
+        </v-card-title>
+        <v-card-text>
+          <div class="row">
+            <div class="col-md-6">
+              <v-select
+                v-model="itemForm.motivo_id"
+                :error-messages="itemForm.errors.getAll('motivo_id')"
+                :hide-details="!itemForm.errors.has('motivo_id')"
+                :items="entriesMotivos"
+                dense
+                label="MOTIVO"
+                outlined
+              >
+              </v-select>
+            </div>
+            <div class="col-md-6">
+              <v-select
+                v-model="itemForm.tipo_justificacion_id"
+                :error-messages="
+                  itemForm.errors.getAll('tipo_justificacion_id')
+                "
+                :hide-details="!itemForm.errors.has('tipo_justificacion_id')"
+                :items="entriesTiposJust"
+                dense
+                label="TIPO JUSTIFICACIÓN"
+                outlined
+              >
+              </v-select>
+            </div>
+            <div class="col-12">
+              <fieldset>
+                <legend><h3>JUSTIFICACIÓN</h3></legend>
+                <div class="row">
+                  <div class="col-md-4">
+                    <v-text-field
+                      v-model="itemForm.justificacion"
+                      :error-messages="itemForm.errors.getAll('justificacion')"
+                      :hide-details="!itemForm.errors.has('justificacion')"
+                      dense
+                      label="CODIGO"
+                      outlined
+                    >
+                    </v-text-field>
+                  </div>
+                  <div class="col-md-4">
+                    <v-text-field
+                      v-model="itemForm.fecha_justificacion"
+                      :error-messages="
+                        itemForm.errors.getAll('fecha_justificacion')
+                      "
+                      :hide-details="
+                        !itemForm.errors.has('fecha_justificacion')
+                      "
+                      dense
+                      type="date"
+                      label="FECHA EMISION"
+                      outlined
+                    >
+                    </v-text-field>
+                  </div>
+                  <div class="col-md-4">
+                    <v-text-field
+                      v-model="itemForm.hora_justificacion"
+                      :error-messages="
+                        itemForm.errors.getAll('hora_justificacion')
+                      "
+                      :hide-details="!itemForm.errors.has('hora_justificacion')"
+                      dense
+                      type="time"
+                      label="HORA EMISION"
+                      outlined
+                    >
+                    </v-text-field>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="col-12">
+              <fieldset>
+                <legend>
+                  <h3>PACIENTE</h3>
+                </legend>
+                <div class="row">
+                  <div class="col-md-4">
+                    <v-text-field
+                      v-model="itemForm.paciente_hc"
+                      :error-messages="itemForm.errors.getAll('paciente_hc')"
+                      :hide-details="!itemForm.errors.has('paciente_hc')"
+                      dense
+                      label="N° H.C."
+                      outlined
+                      append-outer-icon="mdi-magnify"
+                      v-on:keyup.enter="getPaciente()"
+                      @change="getPaciente()"
+                      @click:append-outer="openSearchPaciente()"
+                    >
+                    </v-text-field>
+                  </div>
+                  <template v-if="!isNull(paciente.ApellidosNombres)">
+                    <div class="col-md-8">
+                      <div>
+                        <h4>{{ paciente.ApellidosNombres }}</h4>
+                      </div>
+                    </div>
+                  </template>
+                  <div class="col-md-6">
+                    <v-select
+                      v-model="itemForm.servicio_id"
+                      :error-messages="itemForm.errors.getAll('servicio_id')"
+                      :hide-details="!itemForm.errors.has('servicio_id')"
+                      :items="entriesServicios"
+                      dense
+                      label="SERVICIO"
+                      outlined
+                    >
+                    </v-select>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="col-12">
+              <v-textarea
+                v-model="itemForm.description"
+                :error-messages="itemForm.errors.getAll('description')"
+                :hide-details="!itemForm.errors.has('description')"
+                dense
+                rows="3"
+                label="DETALLES"
+                outlined
+              ></v-textarea>
             </div>
           </div>
-          <div class="col-md-12">
-            <div class="row">
-              <div class="col-md-8 col-lg-8">
-                <v-select
-                  v-model="inventario.almacen_id"
-                  :error-messages="errors.almacen_id"
-                  :items="entriesAlmacenes"
-                  dense
-                  outlined
-                >
-                  <template slot="label">
-                    <div class="red--text"><sup>*</sup>ALMACEN</div>
-                  </template>
-                </v-select>
-              </div>
-              <div class="col-md-4 col-lg-4">
-                <v-text-field
-                  outlined
-                  dense
-                  class="text-red"
-                  label="N° INVENTARIO"
-                  v-model="inventario.numero_inventario"
-                  :error-messages="errors.numero_inventario"
-                >
-                  <template slot="label">
-                    <div class="red--text"><sup>*</sup>N° INVENTARIO</div>
-                  </template>
-                </v-text-field>
-              </div>
-            </div>
-          </div>
-        </div>
-      </v-card-text>
-      <v-card-actions>
-        <v-spacer></v-spacer>
-        <v-btn color="error" @click="dialogState = false">CANCELAR</v-btn>
-        <v-btn color="primary" @click="save()">GUARDAR</v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="error" @click="dialogState = false">CANCELAR</v-btn>
+          <v-btn color="primary" @click="save()">GUARDAR</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <modal-paciente
+      :showModal.sync="show.modalPaciente"
+      :item.sync="paciente"
+    ></modal-paciente>
+  </div>
 </template>
 
 <script>
+import ModalPaciente from "@moduleSoporte/components/ModalPaciente.vue";
 export default {
   props: {
     dialog: { type: Boolean, default: false },
     actions: { type: String, default: "CREATE" },
     item: { type: Object },
   },
-  components: {},
+  components: {
+    ModalPaciente,
+  },
   data: () => ({
-    url_root: "almacen/inventarios",
+    url_root: "soporte/solicitud",
     loading: false,
-    toggle_exclusive: undefined,
-    entriesAlmacenes: new Array(),
-    entriesEstados: new Array(),
+    entriesMotivos: new Array(),
+    entriesTiposJust: new Array(),
+    entriesServicios: new Array(),
     itemForm: new Form({
       id: null,
       empleado_id: null,
@@ -97,9 +175,15 @@ export default {
       motivo_id: null,
       paciente_id: null,
       paciente_hc: null,
+      servicio_id: null,
       tipo_justificacion_id: null,
+      justificacion: null,
       description: null,
     }),
+    show: {
+      modalPaciente: false,
+    },
+    paciente: {},
     errors: [],
   }),
   computed: {
@@ -108,8 +192,8 @@ export default {
     },
     formTitle() {
       return this.is_create
-        ? "FORMULARIO NUEVA SOLICITUD"
-        : "FORMULARIO ACTUALIZAR SOLICITUD";
+        ? "FORMULARIO NUEVA SOLICITUD DE SOPORTE"
+        : "FORMULARIO ACTUALIZAR SOLICITUD DE SOPORTE";
     },
     dialogState: {
       get() {
@@ -133,19 +217,38 @@ export default {
         this.itemForm.fill({ ...this.item });
       }
     },
+    paciente(val) {
+      if (val.IdPaciente) {
+        this.itemForm.paciente_id = val.IdPaciente;
+        this.itemForm.paciente_hc = val.NroHistoriaClinica;
+      }
+    },
   },
   mounted() {
-    //this.getAlmacenes();
+    //this.getValuesForm();
   },
   methods: {
     initState() {
-      this.getAlmacenes();
+      this.getValuesForm();
     },
-    async getAlmacenes() {
-      await axios.get(`/${this.url_root}/form-inv`).then(({ data }) => {
-        this.entriesAlmacenes = data.almacenes;
-        this.entriesEstados = data.estados;
+    openSearchPaciente() {
+      this.show.modalPaciente = true;
+    },
+    async getValuesForm() {
+      await axios.get(`/${this.url_root}/form`).then(({ data }) => {
+        this.entriesMotivos = data.motivos;
+        this.entriesTiposJust = data.tipos_justificaciones;
+        this.entriesServicios = data.servicios;
       });
+    },
+    async getPaciente() {
+      await axios
+        .get(
+          `/${this.url_root}/search-paciente?hc=${this.itemForm.paciente_hc}`
+        )
+        .then(({ data }) => {
+          this.paciente = data.paciente;
+        });
     },
     save() {
       let url_action = `/${this.url_root}/${

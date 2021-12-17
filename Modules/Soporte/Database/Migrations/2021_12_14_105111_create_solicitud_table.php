@@ -19,7 +19,7 @@ class CreateSolicitudTable extends Migration
         Schema::create('so_solicitud', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('empleado_id');
-            $table->unsignedBigInteger('estado_id');
+            $table->unsignedBigInteger('estado_id')->default(1);
             $table->unsignedBigInteger('motivo_id');
             $table->unsignedBigInteger('paciente_id')->nullable();
             $table->unsignedBigInteger('paciente_hc')->nullable();
