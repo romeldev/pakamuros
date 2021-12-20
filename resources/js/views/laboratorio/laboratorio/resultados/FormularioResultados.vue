@@ -130,15 +130,14 @@
                                   <th width="25%" class="text-left">
                                     Descripción
                                   </th>
-                                  <th width="15%" class="text-left">Medida</th>
-                                  <th width="15%" class="text-left">
-                                    Val. Refer.
-                                  </th>
-                                  <th width="25%" class="text-left">
+                                  <th width="30%" class="text-left">
                                     Resultado
                                   </th>
-                                  <th width="20%" class="text-left">
+                                  <th width="30%" class="text-left">
                                     Resul. Previos
+                                  </th>
+                                  <th width="15%" class="text-left">
+                                    Val. Refer.
                                   </th>
                                 </tr>
                               </thead>
@@ -154,29 +153,6 @@
                                       style="width: 6rem; font-size: 0.7rem"
                                     >
                                       {{ input.Descripcion }}
-                                    </div>
-                                  </td>
-                                  <td>
-                                    <div style="font-size: 0.7rem">
-                                      {{ input.Medida }}
-                                    </div>
-                                  </td>
-                                  <td>
-                                    <div style="font-size: 0.7rem">
-                                      <div v-if="input.TieneValorReferencial">
-                                        {{ getValorReferencial(input) }}
-                                      </div>
-                                      <ul
-                                        type="”A”"
-                                        v-if="checkParentRef(input)"
-                                      >
-                                        <li
-                                          v-for="(vrd, i) in input
-                                            .parentvalrefdet.val_ref_det"
-                                          :key="i"
-                                          v-text="formatRefDet(vrd)"
-                                        />
-                                      </ul>
                                     </div>
                                   </td>
                                   <td>
@@ -249,7 +225,28 @@
                                     ></textarea>
                                   </td>
                                   <td>
-                                      {{input.resul_previos}}
+                                    {{ input.previos_res }}
+                                  </td>
+                                  <td v-show="false">
+                                    {{ searchPreviousResul(input) }}
+                                  </td>
+                                  <td>
+                                    <div style="font-size: 0.7rem">
+                                      <div v-if="input.TieneValorReferencial">
+                                        {{ getValorReferencial(input) }}
+                                      </div>
+                                      <ul
+                                        type="”A”"
+                                        v-if="checkParentRef(input)"
+                                      >
+                                        <li
+                                          v-for="(vrd, i) in input
+                                            .parentvalrefdet.val_ref_det"
+                                          :key="i"
+                                          v-text="formatRefDet(vrd)"
+                                        />
+                                      </ul>
+                                    </div>
                                   </td>
                                 </tr>
                               </tbody>
@@ -599,7 +596,10 @@
         Guardar
       </v-btn>
     </v-footer>
-   <time-line :showModal.sync="see_more" :idOrden="IdOrdenLaboratorio"></time-line>
+    <time-line
+      :showModal.sync="see_more"
+      :idOrden="IdOrdenLaboratorio"
+    ></time-line>
   </div>
 </template>
 
@@ -667,6 +667,21 @@ export default {
     },
     addTimeNow(temp) {
       return Moment(new Date(this.created_at)).format("HH:mm");
+    },
+    searchPreviousResul(input) {
+      let idPrueba = input.IdPrueba;
+      if (input.clave_p == null) return true;
+      if (input.previos_res != null) return true;
+      if (input.in_sync) return true;
+      input.in_sync = true;
+      axios
+        .get(
+          `/laboratorio/pruebas/resultados-previos?IdPrueba=${idPrueba}&clave_p=${input.clave_p}`
+        )
+        .then(({ data }) => {
+          console.log(data.respuesta);
+          input.previos_res = data.respuesta;
+        });
     },
     searchExamenesPorIdOrden() {
       this.loading = true;

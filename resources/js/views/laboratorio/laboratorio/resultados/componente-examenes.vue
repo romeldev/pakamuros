@@ -9,8 +9,7 @@
           :key="index_s"
           :width="subexamen.pruebas.divide().length > 1 ? '95vw' : '47vw'"
         >
-          <v-card-title>{{ subexamen.Descripcion }}
-          </v-card-title>
+          <v-card-title>{{ subexamen.Descripcion }} </v-card-title>
           <v-card-title>
             <v-row>
               <v-col cols="auto">
@@ -81,9 +80,9 @@
                       <thead>
                         <tr>
                           <th class="text-left">Descripción</th>
-                          <th class="text-left">Medida</th>
-                          <th class="text-left">Valor Referencial</th>
                           <th class="text-left">Resultado</th>
+                          <th class="text-left">Resul. Previos</th>
+                          <th class="text-left">Val. Refer.</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -98,26 +97,6 @@
                               style="width: 6rem; font-size: 0.7rem"
                             >
                               {{ input.Descripcion }}
-                            </div>
-                          </td>
-                          <td>
-                            <div style="font-size: 0.7rem">
-                              {{ input.Medida }}
-                            </div>
-                          </td>
-                          <td>
-                            <div style="font-size: 0.7rem">
-                              <div v-if="input.TieneValorReferencial">
-                                {{ getValorReferencial(input) }}
-                              </div>
-                              <ul type="”A”" v-if="checkParentRef(input)">
-                                <li
-                                  v-for="(vrd, ivr) in input.parentvalrefdet
-                                    .val_ref_det"
-                                  :key="ivr"
-                                  v-text="formatRefDet(vrd)"
-                                />
-                              </ul>
                             </div>
                           </td>
                           <td>
@@ -169,6 +148,27 @@
                               placeholder="Ingrese resultado"
                               required
                             ></textarea>
+                          </td>
+                          <td>
+                            {{ input.previos_res }}
+                          </td>
+                          <td v-show="false">
+                            {{ searchPreviousResul(input) }}
+                          </td>
+                          <td>
+                            <div style="font-size: 0.7rem">
+                              <div v-if="input.TieneValorReferencial">
+                                {{ getValorReferencial(input) }}
+                              </div>
+                              <ul type="”A”" v-if="checkParentRef(input)">
+                                <li
+                                  v-for="(vrd, ivr) in input.parentvalrefdet
+                                    .val_ref_det"
+                                  :key="ivr"
+                                  v-text="formatRefDet(vrd)"
+                                />
+                              </ul>
+                            </div>
                           </td>
                         </tr>
                       </tbody>
@@ -351,6 +351,21 @@ export default {
     },
     addTimeNow(temp) {
       return Moment(new Date(this.createdAt)).format("HH:mm");
+    },
+    searchPreviousResul(input) {
+      let idPrueba = input.IdPrueba;
+      if (input.clave_p == null) return true;
+      if (input.previos_res != null) return true;
+      if (input.in_sync) return true;
+      input.in_sync = true;
+      axios
+        .get(
+          `/laboratorio/pruebas/resultados-previos?IdPrueba=${idPrueba}&clave_p=${input.clave_p}`
+        )
+        .then(({ data }) => {
+          console.log(data.respuesta);
+          input.previos_res = data.respuesta;
+        });
     },
     saveExamen(examen) {
       this.loadingGuardar = true;

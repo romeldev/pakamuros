@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Mpdf\Tag\Dd;
 
 class Prueba extends Model
 {
@@ -40,7 +41,7 @@ class Prueba extends Model
 
     protected $hidden = ['pivot'];
     protected $with = ['parentvalrefdet'];
-    protected $appends = ['resul_previos'];
+    protected $appends = ['previos_res','in_sync'];
 
     protected $orderBy = 'Orden';
     protected $orderDirection = 'DESC';
@@ -83,49 +84,28 @@ class Prueba extends Model
     ];
 
 
-    public function getResulPreviosAttribute()
+    public function getPreviosResAttribute()
+    {
+        return null;
+    }
+    public function getInSyncAttribute()
+    {
+        return false;
+    }
+
+    public function getResulPrevios()
     {
         if (!isset($this->clave_p)) return '';
-        $pac = DB::table('Pruebas AS p')
-            ->selectRaw('ol.IdPaciente,ol.ApellidosNombres,ol.NroDocumento,ol.FechaCreacion')
-            ->join('Examenes AS e', 'p.IdExamen', 'e.IdExamen')
-            ->join('OrdenesLaboratorio AS ol', 'ol.IdOrdenLaboratorio', 'e.IdOrdenLaboratorio')
-            ->groupByRaw('ol.IdPaciente,ol.ApellidosNombres,ol.NroDocumento,ol.FechaCreacion')
-            ->where('p.IdPrueba', $this->IdPrueba)
-            ->first();
-
-
-        $res = DB::table('Pruebas AS p')
-            ->select('p.Resultado','ol.FechaCreacion')
-            ->join('Examenes AS e', 'p.IdExamen', 'e.IdExamen')
-            ->join('OrdenesLaboratorio AS ol', 'ol.IdOrdenLaboratorio', 'e.IdOrdenLaboratorio')
-            ->where('p.clave_p', $this->clave_p)
-            ->where('p.IdPrueba', '!=', $this->IdPrueba);
-            //->whereRaw("(cast(ol.FechaCreacion as date) < cast('$pac->FechaCreacion' as date) AND cast(ol.FechaCreacion as time) < cast('$pac->FechaCreacion' as time) )");
-            //->where("ol.FechaCreacion",'<',DB::Raw("CAST(N'$pac->FechaCreacion' AS Datetime)"));
-            //->where('ol.FechaCreacion', '<', $pac->FechaCreacion);
-
-        if ($pac->IdPaciente > 0) {
-            $res->where('ol.IdPaciente', $pac->IdPaciente);
-        } else {
-            if ($pac->NroDocumento > 0) {
-                $res->where('ol.NroDocumento', $pac->NroDocumento);
-            } else {
-                $res->where('ol.ApellidosNombres', $pac->ApellidosNombres);
-            }
-        }
-        $res->OrderBy('ol.FechaCreacion','DESC');
-
-        $res = $res->get();
-        $res = collect($res)->where('ol.FechaCreacion','<',$pac->FechaCreacion);
-
+        $res =  DB::select("SET NOCOUNT ON; EXEC previously_result ?,?,?", [$this->IdPrueba, $this->clave_p, 3]);
+        if (count($res) == 0) return '';
+        $fecha = $res[0]->fecha ." ". $res[0]->time;
+        $res = collect($res)->where('FechaCreacion','<',$fecha);
         $text = '';
         foreach ($res as $key => $value) {
             if ($value->Resultado != '') {
                 $text .= "($value->Resultado) ";
             }
         }
-
         return $text;
     }
     /**
