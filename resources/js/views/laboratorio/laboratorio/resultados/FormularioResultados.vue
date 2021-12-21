@@ -679,7 +679,6 @@ export default {
           `/laboratorio/pruebas/resultados-previos?IdPrueba=${idPrueba}&clave_p=${input.clave_p}`
         )
         .then(({ data }) => {
-          console.log(data.respuesta);
           input.previos_res = data.respuesta;
         });
     },

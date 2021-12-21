@@ -50,6 +50,7 @@ Route::post('register', 'Auth\RegisterController@register');
 
 //Personal routes
 Route::post('/login', 'AuthenticateController@login');
+Route::get('/authenticate/me', 'AuthenticateController@me');
 
 Route::get('/home', 'HomeController@index')->name('home');
 

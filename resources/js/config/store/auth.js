@@ -8,6 +8,7 @@ export const auth = {
         groups: null,
         specialPermissions: null,
         reportPermissions: null,
+        auth: false,
     },
     getters: {
         GET_USER: (state) => {
@@ -135,8 +136,31 @@ export const auth = {
                 return router.push({ name: "unauthorized" });
             }
         },
+        async authenticate({ commit, state }) {
+            /**
+             * Si no existe el token, hara un return y acaba el proceso
+             */
+            if (!state.user) {
+                window.location.href = window.location.href;
+            }
+
+            try {
+                await axios.get('/authenticate/me')
+                commit('SET_AUTH', true);
+            } catch (error) {
+                commit('SET_AUTH', false);
+                commit('SET_USER', null);
+                commit('SET_CARGOS', null);
+                commit('SET_ITEMS', null);
+                commit('SET_GROUPS', null);
+            }
+            return state.auth;
+        },
     },
     mutations: {
+        SET_AUTH(state, value) {
+            state.auth = value;
+        },
         SET_USER(state, value) {
             state.user = JSON.stringify(value);
         },

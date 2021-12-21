@@ -25,7 +25,7 @@ class AuthenticateController extends Controller
      */
     public function __construct()
     {
-       // $this->middleware('throttle:3,1')->only('login');
+        // $this->middleware('throttle:3,1')->only('login');
     }
 
     public function login(Request $request)
@@ -33,7 +33,7 @@ class AuthenticateController extends Controller
         if (!$user = User::where([['Usuario', $request->email], ['esActivo', true]])->first()) {
             return $this->sendFailedLoginResponse($request);
         }
-        $this->attemptLogin($request,$user);
+        $this->attemptLogin($request, $user);
 
         if (Auth::check()) {
             return $this->sendLoginResponse($request, $user);
@@ -47,10 +47,9 @@ class AuthenticateController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return bool
      */
-    protected function attemptLogin(Request $request,$user)
+    protected function attemptLogin(Request $request, $user)
     {
-        if($user->password == null)
-        {
+        if ($user->password == null) {
             $user->password = bcrypt(trim($user->DNI));
             $user->save();
         }
@@ -146,12 +145,17 @@ class AuthenticateController extends Controller
     public function update(PassUserUpdateRequest $request)
     {
         $session_id = Session::getId();
-        $user = User::where('session_id',$session_id)->first();
+        $user = User::where('session_id', $session_id)->first();
         $user->password = bcrypt($request->pass);
         //dd($request->pass);
         $user->save();
         Auditoria::Registrar($user->IdEmpleado, 'Empleado', 'CambioPassword', $user->IdEmpleado);
 
         return ['status' => 200, 'message' => 'Actualizado con exito'];
+    }
+    public function me()
+    {
+        $state = Auth::check();
+        return compact('state');
     }
 }

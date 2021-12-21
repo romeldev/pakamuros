@@ -26,7 +26,7 @@ class Form extends BaseForm {
         this.progress = null
     }
     innerAssignForm(needle) {
-        var that = Object.assign({},this.data());
+        var that = Object.assign({}, this.data());
         var clone = Object.assign({}, needle);
         that.inner_assign(clone);
         super.fill(that);
@@ -65,6 +65,9 @@ class Form extends BaseForm {
                     this.failProcessing()
                     if (error.response && error.response.status === 422) {
                         this.errors.set(this.extractErrors(error.response));
+                    }
+                    if (error.response && error.response.status === 401) {
+                        window.location.href = window.location.href;
                     }
                     reject(error);
                 });

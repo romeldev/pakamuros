@@ -1,5 +1,6 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
+import store from '../config/store/index';
 import { unauthorizedRoute } from './unauthorized';
 
 Vue.use(VueRouter);
@@ -14,17 +15,36 @@ const routes = [
         redirect: "/spa",
         component: () =>
             import("../layouts/Dashboard.vue"),
-        children: homeChildrens
+        children: homeChildrens,
+        meta: {
+            requiresAuth: true,
+        }
     },
     //Authorized siempre tiene que ir al final
     unauthorizedRoute,
 ];
+
 
 const router = new VueRouter({
     mode: "history",
     hash: false,
     //base: process.env.APP_URL,
     routes
+});
+
+
+router.beforeEach((to, from, next) => {
+    if (to.matched.some(record => record.meta.requiresAuth)) {
+        store.dispatch('authenticate').then((res) => {
+            if (res) {
+                next();
+            } else {
+                window.location.href = window.location.href;
+            }
+        });
+    } else {
+        next();
+    }
 });
 
 export default router;
