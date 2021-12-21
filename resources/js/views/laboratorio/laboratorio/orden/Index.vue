@@ -109,7 +109,8 @@
             x-small
             v-text="item.IdOrdenLaboratorio"
           >
-          </v-chip><br>
+          </v-chip
+          ><br />
           <template v-if="item.empleado_abrev">
             <v-chip
               class="ma-2 py-0 my-0 font-weight-bold"
@@ -584,7 +585,7 @@ export default {
         .then(({ data }) => {
           if (data.message == "OK") {
             this.items = data.ordenes.data;
-            this.totalPages = data.ordenes.last_page;
+            this.totalPages = Number(data.ordenes.last_page);
             this.asignParameters(this.search);
           } else {
             this.swalMessage(data.message);
@@ -841,6 +842,7 @@ export default {
     },
     loadParameters() {
       let query = Object.assign({}, this.$route.query);
+      //this.search.inner_assign(query)
       let tempKey = {};
       Object.keys(this.search).forEach((key, index) => {
         if (key in query) {
@@ -849,12 +851,14 @@ export default {
             : query[key];
         } else {
           tempKey[key] = this.search[key];
-          Object.assign(query, tempKey);
-          this.$router.push({ query }).catch((error) => {
-            console.log("load");
-          });
         }
       });
+      if (Object.keys(tempKey).length > 0) {
+        Object.assign(query, tempKey);
+        this.$router.push({ query }).catch((error) => {
+          console.log("load");
+        });
+      }
     },
     asignParameters(item) {
       let query = Object.assign({}, this.$route.query);
