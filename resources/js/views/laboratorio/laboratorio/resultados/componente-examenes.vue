@@ -362,7 +362,8 @@ export default {
       this.streamVal.total += 1;
       axios
         .get(
-          `/laboratorio/pruebas/resultados-previos?IdPrueba=${idPrueba}&clave_p=${input.clave_p}`
+          `/laboratorio/pruebas/resultados-previos?IdPrueba=${idPrueba}&clave_p=${input.clave_p}`,
+          { cancelToken: this.streamVal.cancelToken.token }
         )
         .then(({ data }) => {
           input.previos_res = data.respuesta;
