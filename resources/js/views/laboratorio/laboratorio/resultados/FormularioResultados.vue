@@ -2,7 +2,7 @@
   <div>
     <div class="col-md-12 col-lg-12 col-xl-12">
       <div class="row">
-        <div class="col-lg-8 col-md-8 py-1">
+        <div class="col-lg-3 col-md-6 py-1">
           <div class="form-group my-0">
             <label class="control-label font-custom"
               ><strong>LINEA DE TIEMPO</strong></label
@@ -21,6 +21,27 @@
                 ><strong> [- Ocultar]</strong></a
               >
             </template>
+          </div>
+        </div>
+        <div class="col-lg-9 col-md-6 py-1" v-if="streamVal.show()">
+          <div class="row">
+            <div class="col-md-10 col-lg-8">
+              <div style="display: flex;">
+                <strong>RESULTADOS PREVIOS</strong>
+                <v-progress-linear
+                  color="teal"
+                  :buffer-value="streamVal.value()"
+                  :value="streamVal.value()"
+                  stream
+                  striped
+                  class="py-3"
+                >
+                  <template v-slot:default="{ value }">
+                    <strong>{{ Math.ceil(value) }}%</strong>
+                  </template>
+                </v-progress-linear>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -425,6 +446,7 @@
                       :Paciente.sync="Paciente"
                       :action.sync="examsAction"
                       :createdAt.sync="created_at"
+                      :streamVal.sync="streamVal"
                     ></exams-component>
                   </v-card-text>
                   <v-card-actions class="mr-8">
@@ -639,6 +661,16 @@ export default {
     loadingValidar: false,
     loadingGuardar: false,
     prevRoute: null,
+    streamVal: {
+      total: 0,
+      loaded: 0,
+      value: function () {
+        return (this.loaded * 100) / this.total;
+      },
+      show: function () {
+        return this.total != this.loaded;
+      },
+    },
   }),
   beforeRouteEnter(to, from, next) {
     next((vm) => {
@@ -674,12 +706,14 @@ export default {
       if (input.previos_res != null) return true;
       if (input.in_sync) return true;
       input.in_sync = true;
+      this.streamVal.total += 1;
       axios
         .get(
           `/laboratorio/pruebas/resultados-previos?IdPrueba=${idPrueba}&clave_p=${input.clave_p}`
         )
         .then(({ data }) => {
           input.previos_res = data.respuesta;
+          this.streamVal.loaded += 1;
         });
     },
     searchExamenesPorIdOrden() {

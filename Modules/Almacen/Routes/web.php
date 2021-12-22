@@ -26,7 +26,7 @@ Route::group(['prefix' => 'almacen'], function () {
     });
 
     Route::group(['prefix' => 'pecosa','middleware'=>'auth'], function () {
-        Route::get('search/{ano_eje}/{pecosa}/{centro_costo}', 'PecosaController@search');
+        Route::get('search/{ano_eje}/{pecosa}', 'PecosaController@search');
     });
 
     Route::group(['prefix' => 'almacen','middleware'=>'auth'], function () {

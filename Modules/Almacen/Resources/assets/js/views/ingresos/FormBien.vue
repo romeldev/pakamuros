@@ -31,29 +31,30 @@
                     ></v-text-field>
                   </div>
                   <div class="col-12 col-md-6">
-                    <v-autocomplete
-                      v-model="detalle.centro_costo"
-                      :items="centroCostoInventories"
-                      label="CENTRO COSTO"
-                      dense
-                      outlined
-                      :error-messages="detalle.errors.getAll('centro_costo')"
-                      :hide-details="!detalle.errors.has('centro_costo')"
-                    ></v-autocomplete>
-                  </div>
-                  <div class="col-12 col-md-6">
                     <v-text-field
                       v-model="detalle.pecosa"
                       label="PECOSA"
                       dense
                       outlined
-                      :disabled="isNull(detalle.centro_costo)"
+                      :disabled="isNull(detalle.ano_eje)"
                       :error-messages="detalle.errors.getAll('pecosa')"
                       append-outer-icon="mdi-magnify"
                       v-on:keyup.enter="searchPecosa()"
                       @click:append-outer="searchPecosa()"
                       :hide-details="!detalle.errors.has('pecosa')"
                     ></v-text-field>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <v-autocomplete
+                      v-model="detalle.centro_costo"
+                      :items="centroCostoInventories"
+                      label="CENTRO COSTO"
+                      dense
+                      outlined
+                      disabled
+                      :error-messages="detalle.errors.getAll('centro_costo')"
+                      :hide-details="!detalle.errors.has('centro_costo')"
+                    ></v-autocomplete>
                   </div>
                 </div>
               </fieldset>
@@ -210,11 +211,11 @@ export default {
     menu(val) {
       val && this.$nextTick(() => (this.$refs.picker.activePicker = "YEAR"));
     },
-    "detalle.pecosa":{
-        handler: function (val, oldVal) {
-            this.detalle.detalles = [];
-        }
-    }
+    "detalle.pecosa": {
+      handler: function (val, oldVal) {
+        this.detalle.detalles = [];
+      },
+    },
   },
   mounted() {
     this.initState();
@@ -236,10 +237,14 @@ export default {
       });
     },
     async getCentrosCostoByYear() {
-        this.detalle.centro_costo = null;
-      await axios.get(`/almacen/siga/centro-costo/search-by-year?year=${this.detalle.ano_eje}`).then(({ data }) => {
-        this.centroCostoInventories = data.centros_costo;
-      });
+      this.detalle.centro_costo = null;
+      await axios
+        .get(
+          `/almacen/siga/centro-costo/search-by-year?year=${this.detalle.ano_eje}`
+        )
+        .then(({ data }) => {
+          this.centroCostoInventories = data.centros_costo;
+        });
     },
     async searchPecosa() {
       this.loading = true;
@@ -252,10 +257,11 @@ export default {
       }
       await this.detalle
         .get(
-          `/almacen/pecosa/search/${this.detalle.ano_eje}/${this.detalle.pecosa}/${this.detalle.centro_costo}`
+          `/almacen/pecosa/search/${this.detalle.ano_eje}/${this.detalle.pecosa}`
         )
         .then(({ data }) => {
           this.detalle.detalles = data.detalles;
+          this.detalle.centro_costo = data.centro_costo.CENTRO_COSTO;
         })
         .finally(() => {
           this.loading = false;

@@ -10,11 +10,14 @@ use Modules\Almacen\Models\SIGA\DetallePecosa;
 
 class PecosaController extends Controller
 {
-    public function search($ano_eje, $pecosa,$centro_costo)
+    public function search($ano_eje, $pecosa)
     {
+        $centro_costo = null;
+        $detail = DetallePecosa::where('NRO_PECOSA', $pecosa)
+            ->where('ANO_EJE', $ano_eje)->first();
         $detalles = DetallePecosa::where('NRO_PECOSA', $pecosa)
             ->where('ANO_EJE', $ano_eje)
-            ->WhereCentroCostoIs($centro_costo)
+            //->WhereCentroCostoIs($centro_costo)
             ->get()->transform(function ($item) {
                 $detalle = $item->detalle_pedido;
                 return [
@@ -36,16 +39,20 @@ class PecosaController extends Controller
                 ];
             });
 
-        return compact('detalles');
+        if ($detail) {
+            $centro_costo = $detail->pedido->centro_costo;
+        }
+
+        return compact('detalles', 'centro_costo');
     }
 
     public function centroCostoByYear(Request $request)
     {
         $centros_costo = CentroCosto::where('ANO_EJE', $request->year)
-        ->WhereNotHaveChild()
-        ->WhereIsActivo()
-        ->orderBy('NOMBRE_DEPEND')
-        ->DisplaySelect();
+            ->WhereNotHaveChild()
+            ->WhereIsActivo()
+            ->orderBy('NOMBRE_DEPEND')
+            ->DisplaySelect();
 
         return compact('centros_costo');
     }

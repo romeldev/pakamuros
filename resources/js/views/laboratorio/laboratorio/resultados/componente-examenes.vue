@@ -322,6 +322,7 @@ export default {
     Paciente: { type: Object / Array },
     action: { type: String },
     createdAt: { type: String },
+    streamVal: { type: Object, required: true},
   },
   data: () => ({
     loading: true,
@@ -358,12 +359,14 @@ export default {
       if (input.previos_res != null) return true;
       if (input.in_sync) return true;
       input.in_sync = true;
+      this.streamVal.total += 1;
       axios
         .get(
           `/laboratorio/pruebas/resultados-previos?IdPrueba=${idPrueba}&clave_p=${input.clave_p}`
         )
         .then(({ data }) => {
           input.previos_res = data.respuesta;
+          this.streamVal.loaded += 1;
         });
     },
     saveExamen(examen) {
