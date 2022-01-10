@@ -35,6 +35,7 @@
             <tr>
                 <th style="border: 1px solid #000000; background: lightgrey" width="5%">CODIGO</th>
                 <th style="border: 1px solid #000000; background: lightgrey" width="20%">PRODUCTO</th>
+                <th style="border: 1px solid #000000; background: lightgrey" width="5%">RESULTADO</th>
                 <th style="border: 1px solid #000000; background: lightgrey" width="8%">SALDO ANTERIOR</th>
                 @for ($i = 6; $i < count((array) $datos[0]); $i++)
                     <th style="border: 1px solid #000000; background: lightgrey" width="2%">
@@ -51,6 +52,7 @@
                 <tr>
                     <td style="border: 1px solid #000000;">{{ $row->codigo }}</td>
                     <td style="border: 1px solid #000000;">{{ $row->Descripcion }}</td>
+                    <td style="border: 1px solid #000000;"></td>
                     <td style="border: 1px solid #000000;" class="text-center">{{ $row->saldo_previo ?? '' }}</td>
                     @for ($i = 6; $i < count((array) $row); $i++)
                         <td style="border: 1px solid #000000;" class="text-center">
