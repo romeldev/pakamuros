@@ -231,8 +231,11 @@
           disable-pagination
           :hide-default-footer="true"
         >
-          <template v-for="head in headersTable" v-slot:[`item.${head.value}`]="{ item }">
-              <slot :name="head.value" :item="item">{{item[head.value]}}</slot>
+          <template
+            v-for="head in headersTable"
+            v-slot:[`item.${head.value}`]="{ item }"
+          >
+            <slot :name="head.value" :item="item">{{ item[head.value] }}</slot>
           </template>
         </v-data-table>
         <div class="mt-3">
@@ -297,8 +300,6 @@ export default {
         { value: "date", text: "Por fecha" },
         { value: "between_dates", text: "Entre fechas" },
       ],
-      persons: [],
-      all_persons: [],
       loading_search: false,
       columns: [],
       records: [],
@@ -332,7 +333,7 @@ export default {
   computed: {},
   created() {
     this.initForm();
-    this.getRecords();
+    //this.getRecords();
   },
   async mounted() {
     await axios.get(`/${this.resource}/filter`).then((response) => {
@@ -342,31 +343,24 @@ export default {
       this.inventario_destino = response.data.inventario_destino;
     });
 
-    await this.getRecords();
-    await this.filterPersons();
-    // await this.getTotals()
-    this.form.type_person =
-      this.resource === "reports/debts" ? "customers" : "suppliers";
+    await this.getRecordsByFilter();
   },
   methods: {
     gomycell(head) {
       console.log(`item.${head.value}`);
       return `item.${head.value}`;
     },
-    handlePageChange(value) {
+    async handlePageChange(value) {
       this.page = value;
-      this.getRecords();
+      await this.getRecordsByFilter();
     },
-    handlePageSizeChange(size) {
+    async handlePageSizeChange(size) {
       this.pagination.per_page = size;
       this.pagination.current_page = 1;
-      this.getRecords();
+      await this.getRecordsByFilter();
     },
     clickSeeMore() {
       this.see_more = this.see_more ? false : true;
-    },
-    filterPersons() {
-      this.persons = this.all_persons;
     },
     clickDownload(type) {
       let query = queryString.stringify({
@@ -395,7 +389,10 @@ export default {
         1
       );
     },
-    async getRecordsByFilter() {
+    async getRecordsByFilter(newSearch = false) {
+      if (newSearch) {
+        this.pagination.current_page = 1;
+      }
       this.loading_submit = await true;
       await this.getRecords();
       this.loading_submit = await false;

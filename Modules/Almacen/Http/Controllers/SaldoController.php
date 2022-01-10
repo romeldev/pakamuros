@@ -13,7 +13,7 @@ class SaldoController extends Controller
     const nElementosPagina = 10;
     public function filter()
     {
-        $inventories = Inventario::ByUserAuth()->select('id', 'numero_inventario', 'almacen_id')
+        $inventories = Inventario::/*ByUserAuth()->*/select('id', 'numero_inventario', 'almacen_id')
             ->where('estado_inventario_id', 1)->get()->transform(function ($item) {
                 return ['value' => intval($item->id), 'text' => "N° $item->numero_inventario - " . $item->almacen->nombre . " - " . $item->almacen->centro_costo->nombre];
             });
@@ -35,7 +35,7 @@ class SaldoController extends Controller
     }
     private function getRecords($request)
     {
-        $records = Saldo::ByUserAuth()->with(['bien', 'inventario']);
+        $records = Saldo::/*ByUserAuth()->*/with(['bien', 'inventario']);
         if ($request->inventario_id != null) {
             $records->where('inventario_id', $request->inventario_id);
         }

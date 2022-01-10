@@ -114,7 +114,7 @@ class Solicitud extends Model
             $is_discharge         =  $this->estado_solicitud->is_discharge;
             $have_sol_dev         = $this->tipo_solicitud_id == 1 ? isset($this->solicitud_devolucion) : false;
 
-            $btns->edit       = $is_resp_cc_requiere && $is_pendiente || Auth::user()->is_admin;
+            $btns->edit       = $is_resp_cc_requiere && $is_pendiente /*|| Auth::user()->is_admin*/;
             $btns->delete     = $is_resp_cc_requiere && $is_pendiente;
             $btns->answer     = $is_resp_cc_requerido && $is_pendiente;
             $btns->editAnswer = $is_resp_cc_requerido && $is_empleado_resp && $is_discharge && !$have_sol_dev && !$is_definitivo;

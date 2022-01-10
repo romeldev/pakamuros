@@ -72,8 +72,8 @@ class Saldo extends Model
         $btns = (object)['edit' => false, 'delete' => false];
         if (Auth::check()) {
             //$inventarios_id = Inventario::ByUserAuth()->pluck('id');
-            $btns->edit = true;//$inventarios_id->contains($this->inventario_id);
-            $btns->delete = true;//$inventarios_id->contains($this->inventario_id);
+            $btns->edit = true; //$inventarios_id->contains($this->inventario_id);
+            $btns->delete = true; //$inventarios_id->contains($this->inventario_id);
         }
         return $btns;
     }
@@ -95,8 +95,29 @@ class Saldo extends Model
     }
     public function scopeWhereByItemName($builder, $item_name)
     {
-        $keys_concat = CatalogoBienServicio::selectRaw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN) AS keys")->where('NOMBRE_ITEM', 'like', "%$item_name%")->pluck('keys');
-        $builder->whereIn(DB::raw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN)"), $keys_concat->toArray());
+        $keys_query = DB::connection('sqlsrv_siga')->table('CATALOGO_BIEN_SERV_ORIGINAL')->selectRaw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN) AS keys")
+            ->where('NOMBRE_ITEM', 'like', "%$item_name%");
+
+        $keys_concat = $keys_query->pluck('keys');
+
+        if (count($keys_concat) > 1000) {
+            $keys_saldo = DB::table('alm_saldos')->selectRaw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN) AS keys")
+                ->groupByRaw("TIPO_BIEN,GRUPO_BIEN,CLASE_BIEN,FAMILIA_BIEN,ITEM_BIEN")->pluck('keys');
+            if (count($keys_saldo) > 1000) {
+                $keys_saldo_parts = array_chunk($keys_saldo->toArray(), 10);
+                $keys_concat = [];
+                foreach ($keys_saldo_parts as $key => $part) {
+                    $temp_keys =  $keys_query->whereIn(DB::raw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN)"), $part)
+                        ->pluck('keys');
+                    array_push($keys_concat, ...$temp_keys);
+                }
+            } else {
+                $keys_concat = $keys_query->whereIn(DB::raw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN)"), $keys_saldo)->pluck('keys');
+            }
+        }
+
+        $builder->whereIn(DB::raw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN)"), $keys_concat);
+        return $builder;
     }
     public function scopeWhereCentroCostoId($builder, $id)
     {
@@ -104,11 +125,11 @@ class Saldo extends Model
             ->join('alm_inventarios AS inv', 'alm.id', 'inv.almacen_id')
             ->where('alm.centro_costo_id', $id)
             ->pluck('inv.id');
-        $builder->whereIn('inventario_id', $keys_inv);
+        return $builder->whereIn('inventario_id', $keys_inv);
     }
     public function scopeHaveStock($builder)
     {
-        $builder->where('cantidad', '>', 0);
+        return $builder->where('cantidad', '>', 0);
     }
 
     /**
@@ -118,10 +139,11 @@ class Saldo extends Model
      * @param  SIGAPK  $sigaPK
      * @param  float  $cantidad
      * @param  mixed  $precio
-     * @return InventarioCabecera
+     * @return Saldo
      */
-    public static function IncomeItem($inventario_id, SIGAPK $sigaPK,float $cantidad, $precio = null)
+    public static function IncomeItem($inventario_id, SIGAPK $sigaPK, float $cantidad, $precio = null)
     {
+        if ($cantidad == 0) return null;
         $saldoQuery = Saldo::where([
             ['inventario_id', '=', $inventario_id],
             ['TIPO_BIEN', '=', $sigaPK->TIPO_BIEN],
@@ -160,10 +182,11 @@ class Saldo extends Model
      * @param  SIGAPK  $sigaPK
      * @param  float  $cantidad
      * @param  float  $precio
-     * @return InventarioCabecera
+     * @return Saldo
      */
     public static function OutcomeItem(int $inventario_id, SIGAPK $sigaPK, float $cantidad, $precio = null)
     {
+        if ($cantidad == 0) return null;
         $saldo = Saldo::where([
             ['inventario_id', '=', $inventario_id],
             ['TIPO_BIEN', '=', $sigaPK->TIPO_BIEN],

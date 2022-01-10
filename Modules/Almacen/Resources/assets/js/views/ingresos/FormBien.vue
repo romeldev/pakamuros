@@ -44,17 +44,34 @@
                       :hide-details="!detalle.errors.has('pecosa')"
                     ></v-text-field>
                   </div>
-                  <div class="col-12 col-md-6">
-                    <v-autocomplete
+                  <div class="col-12">
+                    <v-select
                       v-model="detalle.centro_costo"
                       :items="centroCostoInventories"
                       label="CENTRO COSTO"
                       dense
                       outlined
-                      disabled
                       :error-messages="detalle.errors.getAll('centro_costo')"
                       :hide-details="!detalle.errors.has('centro_costo')"
-                    ></v-autocomplete>
+                    >
+                      <template v-slot:selection="{ item }">
+                          <h4 class="red--text">{{item.text}}</h4>
+                      </template>
+                      <template v-slot:item="{ item, attrs, on }">
+                        <v-list-item
+                          v-on="on"
+                          v-bind="attrs"
+                          dense
+                          :disabled="true"
+                        >
+                          <v-list-item-content>
+                            <v-list-item-title>
+                              {{ item.text }}</v-list-item-title
+                            >
+                          </v-list-item-content>
+                        </v-list-item>
+                      </template>
+                    </v-select>
                   </div>
                 </div>
               </fieldset>

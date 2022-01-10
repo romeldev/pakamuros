@@ -91,7 +91,7 @@
             </template>
             <v-list dense>
               <v-list-item
-                v-if="can(clave, 'Modificar') && item.show_btns.edit"
+                v-if="can(clave, 'Modificar') || item.show_btns.edit"
                 @click="openAlmacenForm('UPDATE', item)"
               >
                 <v-list-item-title class="blue--text">

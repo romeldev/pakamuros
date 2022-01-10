@@ -223,8 +223,8 @@ export default {
       let target = Object.assign({}, this.return);
       target.inner_assign(item);
       target.cantidad = 1;
-      if ("show_btns_in_select" in target) {
-        target.show_btns = target.show_btns_in_select;
+      if ("show_btns_in_select" in item) {
+        target.show_btns = item.show_btns_in_select;
         delete target.show_btns_in_select;
       }
       this.$emit("update:return", new Form(target));

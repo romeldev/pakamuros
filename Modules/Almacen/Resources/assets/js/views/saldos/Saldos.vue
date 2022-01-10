@@ -30,6 +30,9 @@
           <template slot="unidad_medida" slot-scope="{ item }">
             <div>{{ item.bien.unidad_medida.NOMBRE }}</div>
           </template>
+          <template slot="cantidad" slot-scope="{ item }">
+            <strong :class="item.cantidad == 0 ? 'red--text' : ''">{{ item.cantidad }}</strong>
+          </template>
           <template slot="precio" slot-scope="{ item }">
             <div>S/.{{ item.precio }}</div>
           </template>

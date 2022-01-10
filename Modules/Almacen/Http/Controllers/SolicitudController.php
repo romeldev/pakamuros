@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Http\Requests\SolicitudRespRequest;
 use Modules\Almacen\Http\Requests\SolicitudStoreRequest;
+use Modules\Almacen\Models\Almacen;
 use Modules\Almacen\Models\CentroCosto;
 use Modules\Almacen\Models\EstadoSolicitud;
 use Modules\Almacen\Models\Inventario;
@@ -24,9 +25,14 @@ class SolicitudController extends Controller
     const nElementosPagina = 10;
     public function filter()
     {
-        $centro_costo =  CentroCosto::where('estado', '=', true)->orderBy('nombre')
-            ->get();
-        return compact('centro_costo');
+        $almacenes =  Almacen::ByUserAuth()->select('id as value', 'nombre as text', 'centro_costo_id')->get()->transform(function ($item) {
+            return ['value' => intval($item->value), 'text' => "$item->text - " . $item->centro_costo->nombre];
+        });
+
+        $inventories =  Inventario::where('estado_inventario_id', '!=', 4)
+            ->OrIsHidden()
+            ->DisplaySelect();
+        return compact('almacenes', 'inventories');
     }
     public function formSolMeans()
     {
@@ -265,11 +271,12 @@ class SolicitudController extends Controller
             $records->where('almacen_id', $request->almacen_id);
         }
         if ($request->inventario_id != null) {
-            $centro_costo_id = DB::table('alm_centros_costo AS cc')
+            /*$centro_costo_id = DB::table('alm_centros_costo AS cc')
                 ->join('alm_almacenes AS alm', 'alm.centro_costo_id', 'cc.id')
                 ->join('alm_Inventarios AS inv', 'alm.id', 'inv.almacen_id')
                 ->where('inv.id', $request->inventario_id)->pluck('cc.id')->first();
-            $records->where('centro_costo_requerido_id', $centro_costo_id);
+            $records->where('centro_costo_requerido_id', $centro_costo_id);*/
+            $records->where('inventario_requiere_id', $request->inventario_id);
         }
         return $records;
     }
