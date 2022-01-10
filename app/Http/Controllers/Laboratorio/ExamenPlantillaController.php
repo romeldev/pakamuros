@@ -76,6 +76,7 @@ class ExamenPlantillaController extends Controller
             'IdAreaLaboratorio'          => $request['IdAreaLaboratorio'],
             'Estado'                     => $request['Estado'],
             'child'                      => $request['child'],
+            'codigo'                     => $request['codigo'],
             'prioridad'                  => $request['prioridad'],
             'custom_view'                => $request['custom_view'],
         ]);
@@ -104,6 +105,7 @@ class ExamenPlantillaController extends Controller
         $examen->IdAreaLaboratorio  = $request['IdAreaLaboratorio'];
         $examen->Estado             = $request['Estado'];
         $examen->child              = $request['child'];
+        $examen->codigo             = $request['codigo'];
         $examen->prioridad          = $request['prioridad'];
         $examen->custom_view        = $request['custom_view'];
         $examen->save();

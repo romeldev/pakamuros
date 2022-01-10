@@ -23,7 +23,7 @@ class ConsolidadoMensualController  extends Controller
         /**procesamiento de datos */
         $cabecera = $this->cabeceraReporte($date, $id_atencion,  $apellidos_nombres);
         $datos = $this->datos($date, $IdPaciente, $apellidos_nombres, $id_atencion);
-
+        //dd($datos);
         $pdf = new MPDFClass(["margin_top" => 17, "format" => "A4", "title" => "Reporte de consumo mensual por paciente", "orientation" => "landscape"]);
         $pdf->loadHeaderView('laboratorio::reports.pdf.header_landscape');
         $pdf->loadView('laboratorio::reports.pdf.consumo_cuenta_mensual', compact('cabecera', 'datos'));

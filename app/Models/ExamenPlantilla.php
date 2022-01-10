@@ -54,6 +54,7 @@ class ExamenPlantilla extends Model
      */
     protected $fillable = [
         'Descripcion',
+        'codigo',
         'Estado',
         'IdAreaLaboratorio',
         'ExamenPlantilla_id',

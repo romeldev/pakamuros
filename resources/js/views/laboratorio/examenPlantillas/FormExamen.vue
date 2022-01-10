@@ -11,21 +11,22 @@
               <legend>Configuración básica</legend>
               <v-row>
                 <v-col cols="12" sm="12" md="12">
-                  <div class="form-group">
-                    <div class="input-group">
-                      <span
-                        class="input-group-text"
-                        style="width: 100px !important"
-                        id="inputGroup-sizing-default"
-                        >Nombre:
-                      </span>
-                      <v-text-field
-                        class="form-control my-0 py-0"
-                        :error-messages="errors.Descripcion"
-                        v-model="editedItem.Descripcion"
-                      ></v-text-field>
-                    </div>
-                  </div>
+                  <v-text-field
+                    dense
+                    outline
+                    label="Nombre"
+                    :error-messages="errors.Descripcion"
+                    v-model="editedItem.Descripcion"
+                  ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="12" md="12">
+                  <v-text-field
+                    dense
+                    outline
+                    label="Codigo SIS"
+                    :error-messages="errors.codigo"
+                    v-model="editedItem.codigo"
+                  ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="12" md="12" class="pt-0">
                   <v-radio-group v-model="editedItem.Estado" row>
@@ -144,6 +145,7 @@ export default {
     desserts: [],
     padres: [],
     editedItem: {
+      codigo: null,
       IdExamenPlantilla: "",
       Descripcion: "",
       IdAreaLaboratorio: "1",
@@ -156,6 +158,7 @@ export default {
       custom_view: "",
     },
     defaultItem: {
+      codigo: null,
       IdExamenPlantilla: "",
       Descripcion: "",
       IdAreaLaboratorio: "1",
@@ -222,14 +225,14 @@ export default {
         let _plant = this.editedItem.parents_id;
         let _new = [];
         _plant.forEach((element) => {
-            if (element.parent_id) {
-                _new.push(element.parent_id);
-            }else{
-                _new.push(element);
-            }
+          if (element.parent_id) {
+            _new.push(element.parent_id);
+          } else {
+            _new.push(element);
+          }
         });
-        console.log(this.editedItem.parents_id)
-        console.log(_new)
+        console.log(this.editedItem.parents_id);
+        console.log(_new);
         return _new;
       },
       set(val) {

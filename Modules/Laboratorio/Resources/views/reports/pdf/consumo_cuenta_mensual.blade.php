@@ -33,11 +33,12 @@
         {{-- Tabla del reporte de consumo: Cabecera --}}
         <thead>
             <tr>
-                <th style="border: 1px solid #000000; background: lightgrey" width="25%">PRODUCTO</th>
+                <th style="border: 1px solid #000000; background: lightgrey" width="5%">CODIGO</th>
+                <th style="border: 1px solid #000000; background: lightgrey" width="20%">PRODUCTO</th>
                 <th style="border: 1px solid #000000; background: lightgrey" width="8%">SALDO ANTERIOR</th>
-                @for ($i = 5; $i < count((array) $datos[0]); $i++)
+                @for ($i = 6; $i < count((array) $datos[0]); $i++)
                     <th style="border: 1px solid #000000; background: lightgrey" width="2%">
-                        {{ str_pad($i - 4, 2, '0', STR_PAD_LEFT) }}
+                        {{ str_pad($i - 5, 2, '0', STR_PAD_LEFT) }}
                     </th>
                 @endfor
                 <th style="border: 1px solid #000000; background: lightgrey">TOTAL</th>
@@ -48,11 +49,12 @@
         <tbody>
             @foreach ($datos as $key => $row)
                 <tr>
+                    <td style="border: 1px solid #000000;">{{ $row->codigo }}</td>
                     <td style="border: 1px solid #000000;">{{ $row->Descripcion }}</td>
                     <td style="border: 1px solid #000000;" class="text-center">{{ $row->saldo_previo ?? '' }}</td>
-                    @for ($i = 5; $i < count((array) $row); $i++)
+                    @for ($i = 6; $i < count((array) $row); $i++)
                         <td style="border: 1px solid #000000;" class="text-center">
-                            {{ (is_null($row->{$i - 4}) ? '' : $row->{$i - 4} == 0) ? '' : $row->{$i - 4} }}
+                            {{ (is_null($row->{$i - 5}) ? '' : $row->{$i - 5} == 0) ? '' : $row->{$i - 5} }}
                         </td>
                     @endfor
                     <td style="border: 1px solid #000000;" class="text-center">{{ $row->total ?? '' }}</td>
