@@ -59,7 +59,11 @@
                             {{ (is_null($row->{$i - 5}) ? '' : $row->{$i - 5} == 0) ? '' : $row->{$i - 5} }}
                         </td>
                     @endfor
-                    <td style="border: 1px solid #000000;" class="text-center">{{ $row->total ?? '' }}</td>
+                    @php
+                        $new_total = ($row->total ?? 0) + ($row->saldo_previo ?? 0);
+                    @endphp
+                    @endphp
+                    <td style="border: 1px solid #000000;" class="text-center">{{ $new_total == 0 ? '' :  $new_total }}</td>
                 </tr>
             @endforeach
         </tbody>

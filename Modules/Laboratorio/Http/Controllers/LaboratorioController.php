@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class LaboratorioController extends Controller
 {
+    const nElementosPagina = 9;
     public function BuscarComprobantesPorNroSerie(Request $request)
     {
         $serie = $request->serie;
@@ -140,5 +141,49 @@ class LaboratorioController extends Controller
             ->orderByRaw("Ano,NumMes, NumSemana, NumDia")
             ->get();
         return ['status' => 200, 'msg' => 'OK', 'data' => compact('registradas', 'completadas')];
+    }
+    public function filtroAtencionesporPaciente(Request $request)
+    {
+        $tipoBusqueda = $request->tipo;
+        $paramBusqueda = $request->parametro;
+        $pageSize = $request->pagesize ?? self::nElementosPagina;
+
+
+        $atenciones = DB::table("OrdenesLaboratorio as ol")
+            ->select(
+                'ol.IdPaciente',
+                'ol.NroHistoriaClinica',
+                'ol.NroDocumento',
+                'ol.ApellidosNombres',
+                'ol.DescripcionServicio AS Servicio',
+                'ol.id_atencion as IdAtencion',
+                DB::raw("ol.Estado"),
+                DB::raw('CAST(ate.FechaCreacion as date) AS Fecha')
+            )
+            ->RightJoin(DB::raw("SIGH.dbo.FacturacionCuentasAtencion AS ate"), 'ate.IdCuentaAtencion','=','ol.id_atencion')
+            ->groupByRaw("ol.IdPaciente,ol.NroHistoriaClinica,ol.NroDocumento,ol.
+            ApellidosNombres,ol.DescripcionServicio,ol.id_atencion, ol.Estado, ate.FechaCreacion")
+            ->orderBy('ol.ApellidosNombres')
+            ->orderBy('ate.FechaCreacion', 'DESC');
+
+
+        switch ($tipoBusqueda) {
+            case 'ApeNom':
+                $atenciones = $atenciones->where('ol.ApellidosNombres', 'like', "%$paramBusqueda%");
+                break;
+            case 'NroHistoriaClinica':
+                $atenciones = $atenciones->where('ol.NroHistoriaClinica', '=', "$paramBusqueda");
+                break;
+            case 'IdAtencion':
+                $atenciones = $atenciones->where('ol.id_atencion', '=', $paramBusqueda);
+                break;
+            default:
+                $atenciones = $atenciones->where('NroDocumento', '=', $paramBusqueda);
+                break;
+        }
+        // dd($atenciones->);
+        $atenciones = $atenciones->paginate($pageSize);
+
+        return ['status' => 200, 'message' => 'OK', 'resultado' => $atenciones ?? []];
     }
 }

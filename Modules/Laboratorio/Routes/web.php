@@ -15,4 +15,5 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
     Route::get('buscar/caja-comprobante', 'LaboratorioController@BuscarComprobantesPorNroSerie');
     Route::get('activity-log/orden/records', 'LaboratorioController@ActivityInOrden');
     Route::get('pruebas/resultados-previos', 'PruebaController@getResultadosPrevios');
+    Route::post('reporte/filtro-atenciones-paciente', 'LaboratorioController@filtroAtencionesporPaciente');
 });

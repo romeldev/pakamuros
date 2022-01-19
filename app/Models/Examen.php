@@ -167,4 +167,75 @@ class Examen extends Model
 
         return $examen;
     }
+    public static function convertToArray($examen)
+    {
+        $temp_exam = [];
+        if ($examen->IdExamen) {
+            $temp_exam['IdExamen'] = $examen->IdExamen;
+        }
+        if ($examen->IdOrdenLaboratorio) {
+            $temp_exam['IdOrdenLaboratorio'] = $examen->IdOrdenLaboratorio;
+        }
+        if ($examen->Descripcion) {
+            $temp_exam['Descripcion'] = $examen->Descripcion;
+        }
+        if ($examen->Comentarios) {
+            $temp_exam['Comentarios'] = $examen->Comentarios;
+        }
+        if ($examen->FechaCreacion) {
+            $temp_exam['FechaCreacion'] = $examen->fecha_creacion_text;
+        }
+        if ($examen->IdAreaLaboratorio) {
+            $temp_exam['IdAreaLaboratorio'] = $examen->IdAreaLaboratorio;
+        }
+        if ($examen->IdEmpleadoValido) {
+            $temp_exam['IdEmpleadoValido'] = $examen->IdEmpleadoValido;
+        }
+        if ($examen->FechaValidacion) {
+            $temp_exam['FechaValidacion'] = $examen->FechaValidacion;
+        }
+        if ($examen->HoraValidacion) {
+            $temp_exam['HoraValidacion'] = $examen->HoraValidacion;
+        }
+        if ($examen->FechaTomaPrueba) {
+            $temp_exam['FechaTomaPrueba'] = $examen->FechaTomaPrueba;
+        }
+        if ($examen->HoraTomaPrueba) {
+            $temp_exam['HoraTomaPrueba'] = $examen->HoraTomaPrueba;
+        }
+        if ($examen->TipoMuestra) {
+            $temp_exam['TipoMuestra'] = $examen->TipoMuestra;
+        }
+        if ($examen->examen_id) {
+            $temp_exam['examen_id'] = $examen->examen_id;
+        }
+        if ($examen->clave_e) {
+            $temp_exam['clave_e'] = $examen->clave_e;
+        }
+        if ($examen->FechaVerificacion) {
+            $temp_exam['FechaVerificacion'] = $examen->FechaVerificacion;
+        }
+        if ($examen->empleado_id) {
+            $temp_exam['empleado_id'] = $examen->empleado_id;
+        }
+        if (count($examen->subexamenes) > 0) {
+            $temp_exam['subexamenes'] = [];
+            foreach ($examen->subexamenes as $key => $sub_exam) {
+                $temp_subexam = self::convertToArray($sub_exam);
+                array_push($temp_exam['subexamenes'], $temp_subexam);
+            }
+        }
+        if ($examen->pruebas) {
+            $temp_exam['pruebas'] = [];
+            foreach ($examen->pruebas as $key => $prueba) {
+                $temp_prueba = $prueba->toArray();
+                $temp_prueba = UtilityHelper::removeNullFromArray($temp_prueba);
+                unset($temp_prueba['parentvalrefdet']);
+                unset($temp_prueba['DatosCombo']);
+                array_push($temp_exam['pruebas'], $temp_prueba);
+            }
+        }
+
+        return $temp_exam;
+    }
 }
