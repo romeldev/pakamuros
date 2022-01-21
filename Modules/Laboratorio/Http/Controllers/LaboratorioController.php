@@ -158,9 +158,9 @@ class LaboratorioController extends Controller
                 'ol.DescripcionServicio AS Servicio',
                 'ol.id_atencion as IdAtencion',
                 DB::raw("ol.Estado"),
-                DB::raw('CAST(ate.FechaApertura as date) AS Fecha')
+                DB::raw("CAST(ate.FechaApertura as date) AS Fecha")
             )
-            ->RightJoin(DB::raw("SIGH.dbo.FacturacionCuentasAtencion AS ate"), 'ate.IdCuentaAtencion','=','ol.id_atencion')
+            ->LeftJoin(DB::raw("SIGH.dbo.FacturacionCuentasAtencion AS ate"), 'ate.IdCuentaAtencion','=','ol.id_atencion')
             ->groupByRaw("ol.IdPaciente,ol.NroHistoriaClinica,ol.NroDocumento,ol.
             ApellidosNombres,ol.DescripcionServicio,ol.id_atencion, ol.Estado, ate.FechaApertura")
             ->orderBy('ol.ApellidosNombres')

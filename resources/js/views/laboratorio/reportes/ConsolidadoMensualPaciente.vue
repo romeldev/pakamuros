@@ -229,9 +229,9 @@ export default {
         });
     },
     generarReporte() {
-      let p = this.parametros;
+      let p = Object.assign({},this.parametros);
       if (this.parametros.tp_bus === "PACIENTE") {
-        this.parametros.id_atencion = null;
+        p.id_atencion = null;
       }
       if (p.id_atencion === null || p.id_atencion.length === 0) {
         if (p.apellidos_nombres === null || p.apellidos_nombres.length === 0) {
@@ -251,7 +251,7 @@ export default {
         }
       window.open(
         `/laboratorio/reports/consolidado-mensual-by-paciente?${QueryString.stringify(
-          this.parametros
+          p
         )}`,
         "_blank"
       );
