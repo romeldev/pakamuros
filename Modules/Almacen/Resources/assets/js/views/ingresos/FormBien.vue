@@ -51,6 +51,7 @@
                       label="CENTRO COSTO"
                       dense
                       outlined
+                      readonly
                       :error-messages="detalle.errors.getAll('centro_costo')"
                       :hide-details="!detalle.errors.has('centro_costo')"
                     >
