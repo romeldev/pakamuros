@@ -51,7 +51,7 @@ class AtencionController extends Controller
         ->where("Atenciones.IdPaciente", $paramBusqueda)
         //->whereRaw("datediff(day,Atenciones.FechaIngreso,getdate())<=30")
             ->orderBy('Atenciones.IdAtencion', 'desc')
-            ->take(4)
+            ->take(10)
             ->get();
 
         if (!$atenciones->isEmpty()) {
