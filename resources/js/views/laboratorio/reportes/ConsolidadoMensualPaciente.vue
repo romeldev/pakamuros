@@ -1,299 +1,534 @@
 <template>
   <div class="container">
-    <div class="row">
-      <div class="col-12">
-        <h3>CONSOLIDADO MENSUAL EXAMENES POR PACIENTE</h3>
-        <hr />
-        <form @submit.prevent="generarReporte">
-          <fieldset class="my-3">
-            <legend
-              style="
-                display: flex !important;
-                justify-content: space-around !important;
-              "
-            >
-              <div class="form-check form-check-inline">
-                <input
-                  type="radio"
-                  class="form-check-input"
-                  id="check_nro_cuenta"
-                  name="procedencia"
-                  v-model="parametros.tp_bus"
-                  value="NROCUENTA"
-                />
-                <label class="form-check-label" for="check_nro_cuenta">
-                  ORDEN POR N° DE CUENTA
-                </label>
-              </div>
-              <div class="form-check form-check-inline">
-                <input
-                  type="radio"
-                  id="check_paciente"
-                  class="form-check-input"
-                  name="procedencia"
-                  v-model="parametros.tp_bus"
-                  value="PACIENTE"
-                />
-                <label class="form-check-label" for="check_paciente">
-                  ORDENES POR PACIENTE
-                </label>
-              </div>
-            </legend>
-            <v-row
-              v-if="parametros.tipo_paciente === 'INTERNO'"
-              justify="space-between"
-            >
-              <v-col cols="auto" class="py-1">
-                <v-text-field
-                  type="number"
-                  dense
-                  min="0"
-                  outlined
-                  label="N° Cuenta"
-                  style="width: 10rem !important"
-                  v-model="parametros.id_atencion"
-                  v-on:keyup.enter="buscarAtencion()"
-                  append-outer-icon="mdi-magnify"
-                  @click:append-outer="show.modalAtencion = true"
-                  :error-messages="errors.id_atencion"
-                >
-                </v-text-field>
-              </v-col>
-              <v-col cols="auto" class="py-1 px-1">
-                <v-text-field
-                  dense
-                  disabled
-                  style="width: 17rem !important"
-                  v-bind:value="atencion.ApellidosNombres"
-                  label="Paciente"
-                >
-                </v-text-field>
-              </v-col>
-              <v-col cols="auto" class="py-1">
-                <v-text-field
-                  dense
-                  disabled
-                  v-bind:value="atencion.Servicio"
-                  placeholder="Servicio"
-                  label="Servicio"
-                ></v-text-field>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col cols="12" class="py-5">
-              <v-select
-                v-model="parametros.fecha"
-                :items="enabledMonths"
-                hide-details
-                dense
-                required
-                label="SELECCIONE MES DE REPORTE"
-                no-data-text="SELECIONE PRIMERO UN PACIENTE"
-              >
-              </v-select>
-              </v-col>
-            </v-row>
-          </fieldset>
-          <v-divider></v-divider>
-          <v-row justify="center">
-            <v-col
-              cols="6"
-              class="d-flex justify-space-between"
-              align-self="end"
-            >
-              <v-btn
-                depressed
-                class="btn btn-outline-secondary mb-2"
-                block
-                color="primary"
-                type="submit"
-                :loading="loading"
-                @click="generarReporte()"
-              >
-                Generar reporte
-              </v-btn>
-            </v-col>
-          </v-row>
-        </form>
+    <v-row>
+      <v-col cols="12">
+        <h4>Reporte: Consumo por cuenta</h4>
+        <hr class="mb-1 pb-1" />
+      </v-col>
+    </v-row>
 
-        <modal-atencion-by-paciente
-          :return.sync="atencion"
-          urlSearchPac="/laboratorio/reporte/filtro-atenciones-paciente"
-          :showModal.sync="show.modalAtencion"
-        >
-          <h6 slot="title">BUSCAR PACIENTES CON ORDENES DE LABORATORIO</h6>
-          <v-chip
-            slot-scope="{ estadoItem }"
-            label
-            x-small
-            :color="
-              estadoItem.Estado === 'Ingresado'
-                ? 'primary'
-                : estadoItem.Estado === 'Procesando'
-                ? 'warning'
-                : 'success'
-            "
-            v-text="estadoItem.Estado"
+    <v-row class="mt-0 pt-0">
+      <v-col cols="12" md="4">
+        <v-text-field
+          dense
+          v-model="nroCuenta"
+          type="number"
+          label="N° de cuenta"
+          append-icon="mdi-account-search-outline"
+          clearable
+          clear-icon="mdi-close-circle"
+          :readonly="!enableTextFieldNroCuenta"
+          @click:append="buscarInterfaz"
+          @click:clear="limpiarVista"
+          v-on:keyup.enter="buscarInterfaz"
+        ></v-text-field>
+
+        <fieldset class="border pl-2">
+          <legend class="w-auto">
+            <label>Cuentas relacionadas</label>
+          </legend>
+
+          <div class="d-block">
+            <v-text-field
+              dense
+              v-model="nroCuentaRelacionada"
+              label="N° de cuenta relacionada encontrada (emergencia): "
+              disabled
+            ></v-text-field>
+          </div>
+
+          <v-select
+            multiple
+            chips
+            class="mr-1"
+            dense
+            outlined
+            v-model="comboAtencionesSeleccion"
+            :items="comboAtencionesOpciones"
+            label="Incluir otras cuentas en reporte"
+            item-value="value"
+            hint="Seleccione cuentas a incluir, o deje en blanco"
+            persistent-hint
           >
-          </v-chip>
-        </modal-atencion-by-paciente>
-      </div>
-    <v-alert border="top" colored-border type="info" elevation="2">
-      LA OPCIÓN <strong>(ORDEN POR N° DE CUENTA)</strong> GENERARA LA ORDEN DE
-      LABORATORIO QUE COINCIDE CON EL NUMERO DE CUENTA Y NOMBRE DEL PACIENTE,
-      MIENTRAS QUE LA OPCIÓN <strong>(ORDENES POR PACIENTE)</strong> GENERARA UN
-      ARCHIVO CON TODAS LAS ORDENES REGISTRADAS A NOMBRE DE DEL PACIENTE
-    </v-alert>
-    </div>
+            <template v-slot:prepend-item>
+              <v-list-item ripple @click="toggle">
+                <v-list-item-action>
+                  <v-icon
+                    :color="
+                      comboAtencionesSeleccion.length > 0 ? 'primary' : ''
+                    "
+                  >
+                    {{ icon }}
+                  </v-icon>
+                </v-list-item-action>
+                <v-list-item-content>
+                  <v-list-item-title> Seleccionar todo </v-list-item-title>
+                </v-list-item-content>
+              </v-list-item>
+              <v-divider class="mt-2"></v-divider>
+            </template>
+
+            <template v-slot:item="{ active, item, attrs, on }">
+              <v-list-item v-on="on" v-bind="attrs" #default="{ active }">
+                <v-list-item-action>
+                  <v-checkbox :input-value="active"></v-checkbox>
+                </v-list-item-action>
+                <v-list-item-content>
+                  <v-list-item-title>
+                    <v-row no-gutters align="center">
+                      <v-chip
+                        class="mr-1"
+                        text-color="black"
+                        color="grey lighten-3"
+                        small
+                        >N°C: {{ item.IdAtencion }}</v-chip
+                      >
+                      <v-chip
+                        class="mr-1"
+                        text-color="black"
+                        color="grey lighten-3"
+                        small
+                        >F. Ingreso: {{ item.FechaIngreso }}</v-chip
+                      >
+                      <v-chip
+                        class="mr-1"
+                        text-color="black"
+                        color="grey lighten-3"
+                        small
+                        >FF: {{ item.FuenteFinanciamiento }}</v-chip
+                      >
+                      <v-chip
+                        class="mr-1"
+                        text-color="black"
+                        color="blue-grey lighten-4"
+                        small
+                        >N° Recetas: {{ item.NroRecetas }}</v-chip
+                      >
+                      <v-chip
+                        class="mr-1"
+                        text-color="black"
+                        color="grey lighten-3"
+                        small
+                        >{{ item.Servicio }}</v-chip
+                      >
+                      <v-spacer></v-spacer>
+                      <v-chip text-color="white" :color="item.Color" small>{{
+                        item.TipoServicio
+                      }}</v-chip>
+                    </v-row>
+                  </v-list-item-title>
+                </v-list-item-content>
+              </v-list-item>
+            </template>
+
+            <template v-slot:selection="{ item, index }">
+              <v-chip v-if="index === 0" class="mt-1">
+                <span>{{ item.IdAtencion }}</span>
+              </v-chip>
+              <span v-if="index === 1" class="grey--text text-caption">
+                (+{{ comboAtencionesSeleccion.length - 1 }} cuenta(s))
+              </span>
+            </template>
+
+            <template v-slot:append-item>
+              <v-divider class="mb-2"></v-divider>
+              <v-list-item disabled>
+                <v-list-item-avatar color="grey lighten-3">
+                  <v-icon> mdi-alert-circle-outline </v-icon>
+                </v-list-item-avatar>
+
+                <v-list-item-content v-if="likesAllAtenciones">
+                  <v-list-item-title>
+                    Has seleccionado todas las cuentas del paciente
+                  </v-list-item-title>
+                </v-list-item-content>
+
+                <v-list-item-content v-else-if="likesSomeAtenciones">
+                  <v-list-item-title>
+                    Atenciones adicionales a incluir:
+                  </v-list-item-title>
+                  <v-list-item-subtitle>
+                    {{ comboAtencionesSeleccion.length }}
+                  </v-list-item-subtitle>
+                </v-list-item-content>
+
+                <v-list-item-content v-else>
+                  <v-list-item-title>
+                    Si no deseas incluir cuentas relacionadas...
+                  </v-list-item-title>
+                  <v-list-item-subtitle>
+                    No selecciones ninguna opción en esta lista
+                  </v-list-item-subtitle>
+                </v-list-item-content>
+              </v-list-item>
+            </template>
+          </v-select>
+        </fieldset>
+      </v-col>
+
+      <v-col cols="12" md="8">
+        <v-text-field
+          dense
+          v-model="outputs.descripcion"
+          label="Descripción de cuenta"
+          disabled
+        ></v-text-field>
+        <v-row class="">
+          <v-col cols="12" md="4">
+            <v-text-field
+              dense
+              v-model="outputs.nroHistoria"
+              label="N° HC"
+              disabled
+            ></v-text-field>
+          </v-col>
+
+          <v-col cols="12" md="8">
+            <v-text-field
+              dense
+              v-model="outputs.nombrePaciente"
+              label="Paciente"
+              disabled
+            ></v-text-field>
+          </v-col>
+        </v-row>
+
+        <!-- Tipo de reporte -->
+        <v-row class="mt-0 pt-0">
+          <v-col cols="12">
+            <fieldset class="border pl-2">
+              <legend class="w-auto">
+                <label>Tipo de reporte</label>
+              </legend>
+
+              <input
+                type="radio"
+                name="radio_opcion"
+                id="radio_mensual"
+                value="mensual"
+                v-model="tipoReporte"
+                disabled
+              />
+              <label for="radio_mensual">Mensual</label>
+              <input
+                type="radio"
+                name="radio_opcion"
+                id="radio_detallado"
+                value="detallado"
+                v-model="tipoReporte"
+                disabled
+              />
+              <label for="radio_detallado">Detallado</label>
+
+              <v-select
+                dense
+                outlined
+                v-model="comboMensualSeleccion"
+                :items="comboMensualOpciones"
+                label="Seleccione mes de análisis"
+              ></v-select>
+            </fieldset>
+          </v-col>
+        </v-row>
+
+        <!-- Boton buscar -->
+        <v-row class="mt-0 pt-0">
+          <v-col cols="12">
+            <v-btn color="primary" @click="generarPdf" :loading="loading"
+              >Ver reporte</v-btn
+            >
+          </v-col>
+        </v-row>
+      </v-col>
+    </v-row>
+
+    <modal-paciente
+      :showModal.sync="dialogPaciente"
+      :return.sync="paciente"
+    ></modal-paciente>
+
+    <modal-atencion
+      :showModal.sync="dialogAtencion"
+      :searchParam="paciente.IdPaciente"
+      :return.sync="atencion"
+    ></modal-atencion>
   </div>
 </template>
 
 <script>
-import ModalAtencionByPaciente from "../../recursosGenerales/ModalAtencionByPaciente.vue";
+import ModalPaciente from "./ModalPaciente";
+import ModalAtencion from "./ModalAtencion";
 
 export default {
-  name: "ReportConsolidadoMensualPaciente",
+  name: "ReporteConsumoCuenta",
   components: {
-    ModalAtencionByPaciente,
+    ModalPaciente,
+    ModalAtencion,
   },
   data: () => ({
-    loading: false,
-    areasLaboratorio: [],
-    parametros: {
-      id_atencion: "",
-      tp_bus: "NROCUENTA",
-      tipo_paciente: "INTERNO",
-      apellidos_nombres: "",
-      IdPaciente: null,
-      fecha: null,
-    },
-    show: {
-      modalAtencion: false,
-      modalPaciente: false,
-    },
+    // Interfaz
+    nroCuenta: "",
+    nroCuentaRelacionada: "",
+    tipoReporte: "mensual",
+    solicitud_modal_atencion: true,
+    enableTextFieldNroCuenta: true,
+    outputs: {},
+
+    // Paciente
+    dialogPaciente: false,
+    paciente: {},
+
+    // Atencion
+    dialogAtencion: false,
     atencion: {
-      IdAtencion: "",
-      ApellidosNombres: "",
-      Servicio: "",
+      fuente_financiamiento: {},
     },
-    enabledMonths: [],
-    errors: [],
+
+    // Combo atenciones
+    comboAtencionesOpciones: [],
+    comboAtencionesSeleccion: [],
+
+    // Combo mensual
+    comboMensualOpciones: [],
+    comboMensualSeleccion: null,
+
+    // Otros
+    loading: false,
   }),
   watch: {
-    atencion(val) {
-      this.parametros.id_atencion = val.IdAtencion;
-      this.parametros.IdPaciente = val.IdPaciente;
-      this.parametros.apellidos_nombres = val.ApellidosNombres;
-      this.mesesPorOrdenesPaciente();
+    dialogPaciente: function (val) {
+      if (
+        val === false &&
+        this.solicitud_modal_atencion &&
+        this.paciente.IdPaciente != undefined
+      ) {
+        this.solicitud_modal_atencion = false;
+        this.seleccionarCuenta();
+      }
+    },
+
+    comboAtencionesOpciones: function (val) {
+      if (this.comboAtencionesOpciones.length > 0) {
+        if (
+          this.nroCuentaRelacionada != undefined &&
+          this.nroCuentaRelacionada != 0
+        ) {
+          let objeto = this.comboAtencionesOpciones.find(
+            (row) => row.IdAtencion == this.nroCuentaRelacionada
+          );
+          this.comboAtencionesSeleccion.push(objeto.IdAtencion);
+        }
+      }
+    },
+
+    comboAtencionesSeleccion: function (val) {
+      this.listarComboMeses();
+    },
+
+    atencion: function (val) {
+      if (this.atencion.IdAtencion !== null) {
+        this.nroCuenta = this.atencion.IdAtencion;
+        this.buscarCuenta();
+      }
     },
   },
-  mounted() {},
-  methods: {
-    mesesPorOrdenesPaciente() {
-      this.loading = true;
-      axios
-        .post("/api/laboratorio/reporte/meses-ordenes-paciente", this.atencion)
-        .then(({ data }) => {
-          this.enabledMonths = data.months;
-        })
-        .finally(() => {
-          this.loading = false;
-        });
-    },
-    buscarAtencion() {
-      this.loading = true;
-      this.items = [];
-      axios
-        .post("/api/oxigeno/buscar/atenciones-covid", {
-          tipo: "IdAtencion",
-          parametro: this.parametros.id_atencion,
-        })
-        .then(({ data }) => {
-          if (data.resultado.data.length > 0) {
-            this.atencion = data.resultado.data[0];
-          }
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
-            }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        })
-        .finally(() => {
-          this.loading = false;
-        });
-    },
-    generarReporte() {
-      let p = Object.assign({},this.parametros);
-      if (this.parametros.tp_bus === "PACIENTE") {
-        p.id_atencion = null;
-      }
-      if (p.id_atencion === null || p.id_atencion.length === 0) {
-        if (p.apellidos_nombres === null || p.apellidos_nombres.length === 0) {
-          Toast.fire({
-            icon: "error",
-            title: "Debe seleccionar un paciente",
-          });
-          return;
-        }
-      }
-      if (p.fecha == null) {
-          Toast.fire({
-            icon: "error",
-            title: "Debe selecionar el mes a consolidar",
-          });
-          return;
-        }
-      window.open(
-        `/laboratorio/reports/consolidado-mensual-by-paciente?${QueryString.stringify(
-          p
-        )}`,
-        "_blank"
+  computed: {
+    likesAllAtenciones() {
+      return (
+        this.comboAtencionesSeleccion.length ===
+        this.comboAtencionesOpciones.length
       );
     },
-    swalMessage(msg, title = "Advertencia!", icon = "warning") {
-      Swal.fire({
-        title: title,
-        text: msg,
-        icon: icon,
-        confirmButtonText: "OK",
+    likesSomeAtenciones() {
+      return (
+        this.comboAtencionesSeleccion.length > 0 && !this.likesAllAtenciones
+      );
+    },
+    icon() {
+      if (this.likesAllAtenciones) return "mdi-close-box";
+      if (this.likesSomeAtenciones) return "mdi-minus-box";
+      return "mdi-checkbox-blank-outline";
+    },
+
+    cuentasString() {
+      let cuentaString =
+        this.comboAtencionesSeleccion.length > 0
+          ? this.nroCuenta + ","
+          : this.nroCuenta;
+      return `${cuentaString}${this.comboAtencionesSeleccion}`;
+    },
+  },
+  mounted() {
+    this.inicializar();
+  },
+  methods: {
+    inicializar() {
+      this.limpiarVista();
+    },
+
+    toggle() {
+      this.$nextTick(() => {
+        if (this.likesAllAtenciones) {
+          this.comboAtencionesSeleccion = [];
+        } else {
+          this.comboAtencionesSeleccion = this.comboAtencionesOpciones.slice();
+        }
       });
+    },
+
+    limpiarVista() {
+      this.nroCuenta = "";
+      this.nroCuentaRelacionada = "";
+      this.enableTextFieldNroCuenta = true;
+      this.setPaciente();
+      this.setAtencion();
+      this.setOutputs();
+    },
+
+    setOutputs() {
+      this.outputs = {
+        descripcion: "",
+        nroHistoria: "",
+        nombrePaciente: "",
+      };
+      this.nroCuentaRelacionada = "";
+      this.comboMensualOpciones = [];
+      this.comboMensualSeleccion = null;
+      this.comboAtencionesOpciones = [];
+      this.comboAtencionesSeleccion = [];
+    },
+
+    setPaciente() {
+      this.paciente = {
+        ApellidosNombres: null,
+        DireccionDomicilio: null,
+        FechaNacimiento: null,
+        IdPaciente: null,
+        IdTipoSexo: null,
+        NroDocumento: null,
+        NroHistoriaClinica: null,
+      };
+    },
+
+    setAtencion() {
+      this.atencion = {
+        Edad: null,
+        FechaEgreso: null,
+        FechaIngreso: null,
+        FuenteFinanciamiento: null,
+        IdAtencion: null,
+        Medico: null,
+        NroRecetas: null,
+        Servicio: null,
+      };
+    },
+
+    tooglePaciente() {
+      this.solicitud_modal_atencion = true;
+      this.dialogPaciente = true;
+      this.setAtencion();
+    },
+
+    seleccionarCuenta() {
+      if (this.paciente.IdPaciente == undefined) {
+        this.solicitud_modal_atencion = true;
+        this.dialogPaciente = true;
+        return;
+      }
+      this.dialogAtencion = true;
+    },
+
+    buscarInterfaz() {
+      if (this.nroCuenta == null || this.nroCuenta.length < 1) {
+        this.tooglePaciente();
+      } else {
+        this.buscarCuenta();
+      }
+    },
+
+    listarComboMeses() {
+      if (this.cuentasString.length > 0) {
+        this.loading = true;
+        axios
+          .post("/api/laboratorio/reporte/meses-cuentas", {
+            cuentas: this.cuentasString,
+          })
+          .then(({ data }) => {
+            this.comboMensualOpciones = data.months;
+            this.loading = false;
+          });
+      }
+    },
+
+    buscarCuenta() {
+      this.loading = true;
+      axios
+        .post("/api/farmacia/reportes/consumo_cuenta/componentes", {
+          nroCuenta: this.nroCuenta,
+        })
+        .then(({ data }) => {
+          if (data.status === 500) {
+            this.enableTextFieldNroCuenta = true;
+            this.$store.dispatch("TOASTR_MESSAGE", {
+              message: data.message,
+              icon: "error",
+            });
+            this.setOutputs();
+          } else {
+            this.enableTextFieldNroCuenta = false;
+            this.outputs = data.result;
+            this.comboMensualOpciones = data.result.meses;
+            this.nroCuentaRelacionada = data.result.nroCuentaRelacionada;
+            this.comboAtencionesOpciones = data.result.lista_atenciones;
+          }
+          this.loading = false;
+        });
+    },
+
+    generarPdf() {
+      // Validacion de campos antes de ejecutar metodo
+      if (this.nroCuenta == null) {
+        this.$store.dispatch("TOASTR_MESSAGE", {
+          message: "Debes indicar el número de cuenta ",
+          icon: "error",
+        });
+        return;
+      }
+
+      if (this.nroCuenta.length < 1) {
+        this.$store.dispatch("TOASTR_MESSAGE", {
+          message: "Debes indicar el número de cuenta ",
+          icon: "error",
+        });
+        return;
+      }
+
+      if (
+        this.tipoReporte === "mensual" &&
+        this.comboMensualSeleccion == null
+      ) {
+        this.$store.dispatch("TOASTR_MESSAGE", {
+          message: "Debes indicar el mes de análisis ",
+          icon: "error",
+        });
+        return;
+      }
+      console.log(this.comboMensualSeleccion);
+
+      // Concatenar cuentas
+      let query = "?";
+      query = query + `tipo=${this.tipoReporte}&`;
+      query = query + `paciente=${this.paciente.ApellidosNombres}&`;
+      query = query + `cuentas=${this.cuentasString}&`;
+      query = query + `mes=${this.comboMensualSeleccion}`;
+      window.open(`/laboratorio/reports/consumo_cuenta/${query}`, "_blank");
     },
   },
 };
 </script>
 
 <style scoped>
-fieldset {
-  display: block;
-  margin-inline-start: 2px !important;
-  margin-inline-end: 2px !important;
-  padding-block-start: 0.35em !important;
-  padding-inline-start: 0.75em !important;
-  padding-inline-end: 0.75em !important;
-  padding-block-end: 0.625em !important;
-  min-inline-size: min-content !important;
-  border-width: 1px !important;
-  border-style: groove !important;
-  border-color: threedface !important;
-  border-image: initial !important;
-  width: 100%;
-  height: 100%;
-}
 legend {
-  font-size: 14px;
-  display: block !important;
-  padding-inline-start: 2px !important;
-  padding-inline-end: 2px !important;
-  border-width: initial !important;
-  border-style: none !important;
-  border-color: initial !important;
-  border-image: initial !important;
+  font-size: 1em;
 }
 </style>
-

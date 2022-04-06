@@ -377,6 +377,7 @@ export default {
                     if (data.status == "200") {
                         if (data.message === "OK")
                         {
+                            console.log('busca por nro doc')
                             // Capturar datos de interes
                             let resultado = data.asegurado;
                             this.resultadoAseguradoNroDoc.apePat = resultado[2];
