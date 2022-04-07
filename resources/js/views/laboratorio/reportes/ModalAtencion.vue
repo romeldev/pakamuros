@@ -72,7 +72,7 @@ export default {
             {text: "F. Egreso", value: "FechaEgreso"},
             {text: "Plan", value: "FuenteFinanciamiento"},
             {text: "Servicio", value: "Servicio"},
-            {text: "N° Recetas", value: "NroRecetas"},
+            {text: "N° Ordenes", value: "NroOrdenes"},
             {text: "Médico", value: "Medico"},
             {text: "", value: "actions"},
         ];
@@ -84,7 +84,7 @@ export default {
         search() {
             this.loading = true;
             axios
-                .post(`/api/farmacia/atencion/buscar`, {
+                .post(`/api/laboratorio/atencion/buscar`, {
                     parametro: this.searchParam,
                 })
                 .then(({data}) => {

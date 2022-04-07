@@ -28,7 +28,6 @@ class ConsumoCuenta  extends Controller
         return $pdf->stream();
 
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Consolidado_Paciente', '', json_encode($request->all()));
-
     }
 
     /**
@@ -108,7 +107,7 @@ class ConsumoCuenta  extends Controller
 
         if ($request->tipo === 'mensual') {
             // Capturar datos de cabecera y detalle (datos)
-            $cabecera = $this->cabeceraReporte($mes, $cuentas);
+            $cabecera = $this->cabeceraReporte($mes, $cuentas, "");
             $datos = $this->datos($mes, $cuentas);
             $this->construir_pdf($cabecera, $datos);
         }
@@ -116,14 +115,50 @@ class ConsumoCuenta  extends Controller
 
     public function MesesCuenta(Request $request)
     {
-        $cuentas       = explode(",",$request->cuentas) ;
+        $months = $this->relacionMesesPorCuenta($request->cuentas);
+        return compact('months');
+    }
+    /**
+     * Devuelve la informacion de una cuenta en formato amigable para mostrarse en vista
+     * @access public
+     * @param Request $request
+     * @return array
+     */
+
+    public function componentes(Request $request)
+    {
+        // Buscar datos asociados a la atencion
+        $nroCuenta = $request->nroCuenta;
+        $resultado = DB::connection("sqlsrv_sigh")->select("exec atencionesSelecionarPorCuenta ?", [$nroCuenta]);
+
+        // Si se encuentran datos de la cuenta
+        if (count($resultado) > 0) {
+            $resultado = $resultado[0];
+            $fechaIngreso = ($resultado->FechaIngreso) ? (new Carbon($resultado->FechaIngreso))->format('d-m-Y') : '';
+            $fechaEgreso = ($resultado->FechaEgreso) ? (new Carbon($resultado->FechaEgreso))->format('d-m-Y') : '';
+            $meses = $this->relacionMesesPorCuenta($nroCuenta);
+            $respuesta = array();
+            $respuesta["descripcion"]           = "F. Ing: $fechaIngreso - F. Egreso: $fechaEgreso - {$resultado->dTipoServicio} - (Estado: {$resultado->estadoCta}) IAFA: {$resultado->dFuenteFinanciamiento}";
+            $respuesta["nroHistoria"]           = $resultado->NroHistoriaClinica;
+            $respuesta["nombrePaciente"]        = "{$resultado->ApellidoPaterno} {$resultado->ApellidoMaterno} {$resultado->PrimerNombre} {$resultado->SegundoNombre}";
+            $respuesta["meses"]                 = $meses;
+            $respuesta["nroCuentaRelacionada"]  = $this->getNumeroCuentaRelacionada($nroCuenta);;
+            $respuesta["lista_atenciones"]      = $this->getListaAtenciones($nroCuenta);
+            $respuesta                          = collect($respuesta);
+            return ['status' => 200, 'message' => 'OK', 'result' => $respuesta];
+        }
+        return ['status' => 500, 'message' => 'No se encontró la cuenta', 'result' => array()];
+    }
+    private function relacionMesesPorCuenta(string $str_cuentas)
+    {
+        $cuentas       = explode(",", $str_cuentas);
         setlocale(LC_ALL, "es_ES");
         Carbon::setLocale('es');
 
         $ordenes  = DB::table("OrdenesLaboratorio")->selectRaw("MONTH(FechaCreacion) AS [month], YEAR(FechaCreacion) as [year]");
         $ordenes = $ordenes->whereIn('id_atencion',  $cuentas);
-        $months = $ordenes->groupByRaw("MONTH(FechaCreacion), YEAR(FechaCreacion)")
-        ->orderByRaw("YEAR(FechaCreacion) DESC ,MONTH(FechaCreacion) DESC")
+        return $ordenes->groupByRaw("MONTH(FechaCreacion), YEAR(FechaCreacion)")
+            ->orderByRaw("YEAR(FechaCreacion) DESC ,MONTH(FechaCreacion) DESC")
             ->get()->transform(function ($row) {
                 $dt = new Carbon("$row->year-$row->month-01");
                 $str_month = strtoupper($dt->monthName);
@@ -132,6 +167,55 @@ class ConsumoCuenta  extends Controller
                     'text'  => "$str_month-$row->year"
                 ];
             });
-        return compact('months');
+    }
+    /**
+     * Devuelve el numero de cuenta de emergencia/CE asociado al numero de cuenta
+     * @param int $nroCuenta
+     * @return int
+     */
+    private function getNumeroCuentaRelacionada(int $nroCuenta)
+    {
+        return (int)DB::connection("sqlsrv_sigh")->select(DB::raw("select COALESCE(idAtencionEmeg_CE, 0) as IdCuenta from AtencionesDatosAdicionales where idAtencion = ?"), [$nroCuenta])[0]->IdCuenta;
+    }
+    /**
+     * Lista de atenciones asociadas a una cuenta
+     * @param int $nroCuenta
+     * @param bool $excluirCuentaOrigen
+     * @return array|\Illuminate\Support\Collection
+     */
+    public function getListaAtenciones(int $nroCuenta, bool $excluirCuentaOrigen = true)
+    {
+        $resultado = DB::connection("sqlsrv_sigh")->select("exec atencionesSelecionarPorCuenta ?", [$nroCuenta]);
+        if (count($resultado) > 0) {
+            $resultado = $resultado[0];
+            $idPaciente = $resultado->IdPaciente;
+            $atenciones = collect(DB::select("exec HGJ_SP_ATENCIONES_LABORATORIO_PORIDPACIENTE ?", [$idPaciente]))
+                ->transform(function ($item) {
+                    $item->value = $item->IdAtencion;
+                    $item->text = "{$item->IdAtencion}";
+                    return $item;
+                });
+
+            if ($excluirCuentaOrigen) {
+                $atenciones = $atenciones->reject(function ($item) use ($nroCuenta) {
+                    return $item->IdAtencion == $nroCuenta;
+                });
+                $atenciones = $atenciones->values()->all();
+            }
+
+            return $atenciones;
+        }
+        return array();
+    }
+    public function buscarPorPacienteId(Request $request)
+    {
+        $idPaciente = $request->parametro;
+        $atenciones = DB::select("exec HGJ_SP_ATENCIONES_LABORATORIO_PORIDPACIENTE ?", [$idPaciente]);
+
+        if (count($atenciones)>0) {
+            return ['status' => 200, 'message' => 'OK', 'atenciones' => $atenciones];
+        } else {
+            return ['status' => 200, 'message' => 'No se encuentran atenciones registrado', 'atenciones' => $atenciones];
+        }
     }
 }

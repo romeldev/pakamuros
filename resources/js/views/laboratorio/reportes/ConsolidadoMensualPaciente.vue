@@ -463,7 +463,7 @@ export default {
     buscarCuenta() {
       this.loading = true;
       axios
-        .post("/api/farmacia/reportes/consumo_cuenta/componentes", {
+        .post("/api/laboratorio/reportes/consumo_cuenta/componentes", {
           nroCuenta: this.nroCuenta,
         })
         .then(({ data }) => {
