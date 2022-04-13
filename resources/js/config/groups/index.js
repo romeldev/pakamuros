@@ -1,30 +1,5 @@
+const files = require.context('./modules/', true, /\.js$/i)
+let dataset = new Array();
+files.keys().forEach(function (e) { dataset.push(files(e).default) });
 
-import { labGroup } from './groupsLeft/laboratorio';
-import { cajaGroup } from './groupsLeft/caja';
-import { CQGroup } from './groupsLeft/centroQuirurgico';
-import { oxigenoGroup } from './groupsLeft/oxigeno';
-import { consultaExternaGroup } from './groupsLeft/consultaExterna';
-import { mantenimientoGroup } from './groupsLeft/mantenimiento';
-import { configuracionGroup } from './groupsLeft/configuracion';
-import {emergenciaGroup} from "./groupsLeft/emergencia";
-import { soporteGroup } from "./groupsLeft/soporte";
-import { supervisorGroup } from "./groupsLeft/supervisor";
-import { inventarioGroup } from "./groupsLeft/inventario";
-import { almacenGroup } from "./groupsLeft/almacen";
-import { HospitalizacionGroup } from "./groupsLeft/hospitalizacion";
-
-export const groupsLeft = [
-    labGroup,
-    HospitalizacionGroup,
-    cajaGroup,
-    soporteGroup,
-    CQGroup,
-    almacenGroup,
-    oxigenoGroup,
-    consultaExternaGroup,
-    emergenciaGroup,
-    inventarioGroup,
-    mantenimientoGroup,
-    configuracionGroup,
-    supervisorGroup
-];
+export const groupsLeft = dataset;

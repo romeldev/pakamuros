@@ -3,5 +3,6 @@
     "Laboratorio": true,
     "Hospitalizacion": true,
     "Almacen": true,
-    "Soporte": true
+    "Soporte": true,
+    "BancoSangre": true
 }

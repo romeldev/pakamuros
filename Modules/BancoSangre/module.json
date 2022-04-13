@@ -1,0 +1,13 @@
+{
+    "name": "BancoSangre",
+    "alias": "bancosangre",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\BancoSangre\\Providers\\BancoSangreServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
