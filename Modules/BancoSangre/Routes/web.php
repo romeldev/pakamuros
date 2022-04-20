@@ -12,5 +12,6 @@
 */
 
 Route::prefix('bancosangre')->group(function() {
-    Route::get('/', 'BancoSangreController@index');
+    Route::get('records', 'BancoSangreController@index');
+    Route::get('resources', 'BancoSangreController@resources');
 });

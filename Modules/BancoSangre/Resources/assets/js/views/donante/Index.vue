@@ -354,6 +354,15 @@
                 >
                   <v-icon left> mdi-file-outline </v-icon>IMPRIMIR</v-btn
                 >
+                <v-btn
+                  color="success"
+                  x-small
+                  class="mr-2"
+                  @click="openFormOrden()"
+                >
+                  <v-icon left> mdi-file-outline </v-icon>INGRESAR
+                  RESULTADOS</v-btn
+                >
               </v-col>
             </v-row>
             <v-row>
@@ -398,6 +407,7 @@
                       <tr
                         v-for="(detFactOrden, i_dfo) in detalleFacOrden"
                         :key="i_dfo"
+                        @dblclick="fillPrueba(detFactOrden)"
                       >
                         <td>
                           <input
@@ -454,6 +464,7 @@ export default {
   },
   data: () => ({
     loading: false,
+    resource: `/laboratorio/common`,
     showFormOrden: true,
     actionFormOrden: "new",
     returnFormOrden: {},
@@ -470,11 +481,14 @@ export default {
       filtrar_cpt: false,
       fecha_cpt_inicio: "",
       fecha_cpt_fin: "",
+      idPtoCarga: 11,
     },
     entries: [],
     comprobantes: [],
     detalleFacOrden: [],
-    ordenSelected: {},
+    ordenSelected: {
+        IdCuentaAtencion: null
+    },
     boletaSelected: {},
     detFactOrdenSelected: {},
   }),
@@ -544,6 +558,13 @@ export default {
     this.search.fecha_cpt_fin = currentDate;
   },
   methods: {
+    fillPrueba(prueba) {
+      console.log(prueba);
+      this.$router.push({
+        name: "bs.resultados",
+        query: { ica: this.ordenSelected.IdCuentaAtencion, ie: "", cpt: prueba.Codigo, io: prueba.idOrden },
+      });
+    },
     openFormOrden(action = "new") {
       this.actionFormOrden = action;
       this.showFormOrden = true;
@@ -551,12 +572,9 @@ export default {
     searchFactOrdenServicio() {
       this.loading = true;
       axios
-        .post(
-          `/api/laboratorio/anato-patologica/buscar-orden-servicio-fechas`,
-          {
-            param: this.search,
-          }
-        )
+        .post(`${this.resource}/buscar-orden-servicio-fechas`, {
+          param: this.search,
+        })
         .then(({ data }) => {
           this.entries = data.resultado;
         })
@@ -579,12 +597,9 @@ export default {
     searchFactOrdenServicioComprobante() {
       this.loading = true;
       axios
-        .post(
-          `/api/laboratorio/anato-patologica/buscar-orden-servicio-fechas-comprobante`,
-          {
-            param: this.search,
-          }
-        )
+        .post(`${this.resource}/buscar-orden-servicio-fechas-comprobante`, {
+          param: this.search,
+        })
         .then(({ data }) => {
           this.comprobantes = data.resultado;
         })
@@ -605,10 +620,11 @@ export default {
     },
     searchDetalleFactOrden() {
       axios
-        .post(`/api/laboratorio/anato-patologica/buscar-detalle-orden`, {
+        .post(`${this.resource}/buscar-detalle-orden`, {
           param: {
             id_orden: this.ordenSelected.IdOrden,
             id_movimiento: this.ordenSelected.IdMovimiento,
+            idPtoCarga: this.search.idPtoCarga,
           },
         })
         .then(({ data }) => {

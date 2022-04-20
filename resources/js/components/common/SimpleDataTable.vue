@@ -61,7 +61,7 @@ export default {
       required: true,
     },
     filters: {
-      type: Array,
+      type: Object,
       required: true,
     },
   },
@@ -70,13 +70,10 @@ export default {
       loading_submit: false,
       records: [],
       pagination: { per_page: 6 },
-      form: {},
     };
   },
   computed: {},
   created() {
-    this.initForm();
-    //this.getRecords();
   },
   async mounted() {
     await this.getRecordsByFilter();
@@ -90,20 +87,6 @@ export default {
       this.pagination.per_page = size;
       this.pagination.current_page = 1;
       await this.getRecordsByFilter();
-    },
-    initForm() {
-      this.form = {
-        period: "month",
-        date_start: moment().format("YYYY-MM-DD"),
-        date_end: moment().format("YYYY-MM-DD"),
-        month_start: moment().format("YYYY-MM"),
-        month_end: moment().format("YYYY-MM"),
-        inventario_id: null,
-        nombre_item: null,
-        almacen_id: null,
-        inventario_origen_id: null,
-        inventario_destino_id: null,
-      };
     },
     async getRecordsByFilter(newSearch = false) {
       if (newSearch) {
@@ -127,7 +110,7 @@ export default {
       return queryString.stringify({
         page: this.pagination.current_page,
         per_page: this.pagination.per_page,
-        ...this.form,
+        ...this.filters,
       });
     },
   },

@@ -13,6 +13,23 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
         Route::get('consolidado-mensual-by-paciente', 'ConsolidadoMensualController@ConsolidadoExamenesPaciente');
         Route::get('consumo_cuenta', 'ConsumoCuenta@ConsumoCuenta');
     });
+    Route::group(['prefix' => 'common'], function () {
+        Route::post('buscar-orden-servicio-fechas', 'LabCommonController@BuscarOrdenServicioPorFechas');
+        Route::post('buscar-orden-servicio-fechas-comprobante', 'LabCommonController@BuscarOrdenServicioPorFechasComprobante');
+        Route::post('buscar-detalle-orden', 'LabCommonController@BuscarDetalleOrdenAnatomiaPato');
+        Route::post('buscar-resultado-orden', 'LabCommonController@BuscarPruebaTieneResultado');
+        Route::post('buscar-comprobantes-por-nro-serie', 'LabCommonController@BuscarComprobantesPorNroSerie');
+        Route::post('buscar-paciente-por-id', 'LabCommonController@searchPacientePorId');
+        Route::post('buscar-detalles-recetas', 'LabCommonController@BuscarRecetasConCabeceraYdetalleSoloCpt');
+        Route::post('listar-pruebas-select', 'LabCommonController@listarPruebas');
+        Route::post('listar-tipos-financiamiento-farmacia', 'LabCommonController@listarTiposFinanciamientoFarmacia');
+        Route::post('listar-registran-orden', 'LabCommonController@listarRegistranOrden');
+        Route::post('listar-medico-solicita', 'LabCommonController@listarMedicoSolicita');
+        Route::post('listar-tipos-numeracion-historia', 'LabCommonController@listarTiposNumeracionHistoria');
+        Route::post('atenciones-selecionar-por-cuenta', 'LabCommonController@atencionesSelecionarPorCuenta');
+        Route::post('registrar-orden', 'LabCommonController@registrarOrden');
+    });
+
     Route::get('buscar/caja-comprobante', 'LaboratorioController@BuscarComprobantesPorNroSerie');
     Route::get('activity-log/orden/records', 'LaboratorioController@ActivityInOrden');
     Route::get('pruebas/resultados-previos', 'PruebaController@getResultadosPrevios');
