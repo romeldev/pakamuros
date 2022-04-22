@@ -155,7 +155,7 @@ export default {
     resource: { type: String, required: true },
   },
   data: () => ({
-    see_more: false,
+    see_more: true,
     loading_submit: false,
     almacenes: new Array(),
     records: new Array(),

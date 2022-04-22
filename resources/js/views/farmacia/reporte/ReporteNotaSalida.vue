@@ -15,7 +15,11 @@
         :donwload.sync="donwload"
         :filters.sync="filters"
         ref="rpnotasalida"
-      ></simpledatatable>
+      >
+        <template slot="Total" slot-scope="{ item }">
+          <div>{{ formatMoney(item.Total) }}</div>
+        </template>
+      </simpledatatable>
     </v-card-text>
   </v-card>
 </template>
@@ -94,6 +98,9 @@ export default {
   methods: {
     search() {
       this.$refs.rpnotasalida.getRecordsByFilter();
+    },
+    formatMoney(val) {
+      return formattermoney.format(val);
     },
   },
 };
