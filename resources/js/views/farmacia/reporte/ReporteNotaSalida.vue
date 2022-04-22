@@ -5,7 +5,7 @@
         :form.sync="filters"
         :donwload.sync="donwload"
         :resource="url"
-        @clicked="search"
+        @clicked="$refs.rpnotasalida.getRecordsByFilter()"
       ></notasalidafilters>
     </v-card-title>
     <v-card-text class="py-1">
@@ -41,6 +41,7 @@ export default {
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),
       almacen_id: null,
+      concepto_id: null,
     },
   }),
   mounted() {
@@ -96,9 +97,6 @@ export default {
     ];
   },
   methods: {
-    search() {
-      this.$refs.rpnotasalida.getRecordsByFilter();
-    },
     formatMoney(val) {
       return formattermoney.format(val);
     },

@@ -29,7 +29,7 @@
           <div class="col-md-4 col-lg-3">
             <v-autocomplete
               v-model="form.almacen_id"
-              :items="almacenes"
+              :items="meta.almacenes"
               label="Farmacia"
               hide-details
               dense
@@ -37,6 +37,21 @@
               clearable
               item-value="idAlmacen"
               item-text="descripcion"
+            ></v-autocomplete>
+          </div>
+        </template>
+        <template>
+          <div class="col-md-4 col-lg-3">
+            <v-autocomplete
+              v-model="form.concepto_id"
+              :items="meta.conceptos"
+              label="Concepto"
+              hide-details
+              dense
+              outlined
+              clearable
+              item-value="idTipoConcepto"
+              item-text="Concepto"
             ></v-autocomplete>
           </div>
         </template>
@@ -127,8 +142,8 @@
         </div>
       </div>
     </div>
-    <div class="col-12">
-      <template v-if="donwload">
+    <div class="col-12" v-if="donwload">
+      <template>
         <v-btn
           color="error"
           disabled
@@ -157,7 +172,7 @@ export default {
   data: () => ({
     see_more: true,
     loading_submit: false,
-    almacenes: new Array(),
+    meta: new Array(),
     records: new Array(),
     periods: [
       { value: "month", text: "Por mes" },
@@ -174,7 +189,7 @@ export default {
   }),
   async mounted() {
     await axios.get(`/${this.resource}/filter`).then((response) => {
-      this.almacenes = response.data.almacenes;
+      this.meta = response.data;
     });
   },
   methods: {

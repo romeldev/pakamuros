@@ -23,25 +23,26 @@ class NotaSalidaController extends Controller
         $meta = array();
         $filter = "idTipoLocales='F' and idEstado=1";
         $meta["almacenes"] = DB::connection("sqlsrv_sigh")->select("exec FarmAlmacenFiltrar ?", [$filter]);
+        $meta["conceptos"] = DB::connection("sqlsrv_sigh")->select("exec dbo.FarmTipoConceptosDevuelveTodos");
         return $meta;
     }
     public function records(Request $request)
     {
         $per_page = $request->per_page ?? 10;
         $periodo = (new PeriodoHelper($request->all()))->getPeriod();
-        $records = $request->almacen_id != null ? $this->getRecords($request->almacen_id, $periodo) : [];
+        $records = $request->almacen_id != null ? $this->getRecords($request, $periodo) : [];
         return $this->paginate($records, $per_page);
     }
     public function download(String $type, Request $request)
     {
         $periodo = (new PeriodoHelper($request->all()))->getPeriod();
-        $records = $this->getRecords($request->almacen_id, $periodo);
+        $records = $this->getRecords($request, $periodo);
         $filters = [];
-        $filters['periodo'] = $periodo ;
+        $filters['periodo'] = $periodo;
         $filters['almacen'] = FarmAlmacen::findOrFail($request->almacen_id);
         switch ($type) {
             case 'excel':
-                return (new NotaSalidaExport($records, (Object)$filters))
+                return (new NotaSalidaExport($records, (object)$filters))
                     //->records($records,$filters)
                     ->download('NotaSalida_' . Carbon::now() . '.xlsx');
                 break;
@@ -51,14 +52,20 @@ class NotaSalidaController extends Controller
         }
     }
 
-    private function getRecords($almacen_id, $periodo)
+    private function getRecords($request, $periodo)
     {
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
+        $almacen_id  = $request['almacen_id'];
 
         $collected =  DB::connection("sqlsrv_sigh")->select("exec DevuelveMovimientosDeNotaIngresos ?,?,?,?", ["$d_start 00:00:01", $almacen_id, "$d_end 23:59:59", 0]);
 
-        return collect($collected);
+        $collected = collect($collected);
+        if ($request['concepto_id']) {
+            $collected = $collected->where('idTipoConcepto', $request['concepto_id']);
+        }
+
+        return $collected;
     }
 
     public function paginate($items, $perPage = 15, $page = null, $options = [])

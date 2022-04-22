@@ -11,7 +11,12 @@
 |
 */
 
-Route::prefix('bancosangre')->group(function() {
+Route::prefix('bancosangre')->group(function () {
     Route::get('records', 'BancoSangreController@index');
     Route::get('resources', 'BancoSangreController@resources');
+
+    Route::prefix('donacion')->group(function () {
+        Route::get('filter', 'DonacionController@filter');
+        Route::get('records', 'DonacionController@records');
+    });
 });
