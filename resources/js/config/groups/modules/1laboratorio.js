@@ -41,8 +41,8 @@ export default {
         },
         {
             icon: "mdi-test-tube",
-            title: "Banco Sangre",
-            to: { name: "bs.donante" },
+            title: "Donación",
+            to: { name: "bs.donacion" },
             clave: "LabPlantillas",
         },
         {

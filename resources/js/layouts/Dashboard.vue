@@ -319,6 +319,13 @@ export default {
                   clave: "id_saldos",
                   color: "",
               },
+              {
+                  icon: "mdi-file-pdf",
+                  title: "Notas Salida",
+                  to: { name: "farmacia.reporte.nota_salida" },
+                  clave: "id_saldos",
+                  color: "",
+              },
           ],
         },
 

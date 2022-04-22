@@ -16,13 +16,16 @@ export default {
     },
   }),
   mounted() {
-      this.getPruebas()
+    this.getPruebas();
   },
   methods: {
     getPruebas() {
-        axios.post(`/bancosangre/resources`).then(({data}) => {
-            console.log(data)
-        })
+      let url_path = `/bancosangre/resources?${QueryString.stringify(
+        this.$route.query
+      )}`;
+      axios.get(url_path).then(({ data }) => {
+        console.log(data);
+      });
     },
   },
 };

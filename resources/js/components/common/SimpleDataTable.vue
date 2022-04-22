@@ -21,7 +21,7 @@
       <div style="width='10rem;'">
         <v-select
           v-model="pagination.per_page"
-          :items="[3, 6, 9]"
+          :items="[6, 9, 15, 30]"
           outlined
           dense
           hide-details
@@ -50,12 +50,10 @@
 }
 </style>
 <script>
-import moment from "moment";
-import queryString from "query-string";
-
 export default {
   props: {
     resource: String,
+    donwload: { type: Boolean, default: false },
     headers: {
       type: Array,
       required: true,
@@ -69,12 +67,20 @@ export default {
     return {
       loading_submit: false,
       records: [],
-      pagination: { per_page: 6 },
+      pagination: { per_page: 15 },
     };
   },
-  computed: {},
-  created() {
+  computed: {
+    showDownload: {
+      get() {
+        return this.donwload;
+      },
+      set(val) {
+        this.$emit("update:donwload", val);
+      },
+    },
   },
+  created() {},
   async mounted() {
     await this.getRecordsByFilter();
   },
@@ -104,10 +110,11 @@ export default {
           this.pagination = data;
           this.pagination.per_page = parseInt(data.per_page);
           this.loading_submit = false;
+          this.showDownload = data.data.length > 0;
         });
     },
     getQueryParameters() {
-      return queryString.stringify({
+      return QueryString.stringify({
         page: this.pagination.current_page,
         per_page: this.pagination.per_page,
         ...this.filters,

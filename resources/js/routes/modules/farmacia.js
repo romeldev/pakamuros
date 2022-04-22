@@ -29,4 +29,9 @@ export default [
         name: "farmacia.reporte.consumo_total_mensualizado",
         component: require('../../views/farmacia/reporte/ReporteConsumoTotalMes').default,
     },
+    {
+        path: "/spa/farmacia/reporte/nota_salida",
+        name: "farmacia.reporte.nota_salida",
+        component: require('../../views/farmacia/reporte/ReporteNotaSalida').default,
+    },
 ];
