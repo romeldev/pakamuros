@@ -2,6 +2,7 @@
 
 namespace Modules\BancoSangre\Entities;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -15,12 +16,12 @@ class Solicitud extends Model
     public $incrementing = true;
 
     protected $fillable = [
-        "idbs_postulante",
+        "id_postulante",
         "fechaSolicitud",
         "codigoPostulante",
-        "idbs_estadoExamenFisico",
+        "id_estadoExamenFisico",
         "obser_examenFisico",
-        "idbs_precalifica",
+        "id_precalifica",
         "motivoRetorno",
         "tiempoRetorno",
         "fechaRetorno",
@@ -29,48 +30,52 @@ class Solicitud extends Model
         "fechaUltimaMenstruación",
         "fechaUltimoParto",
         "numGestaciones",
-        "idbs_tiposDonante",
-        "idbs_calificaDonante",
+        "id_tipoDonante",
+        "id_calificaDonante",
         "id_pacienteGalenhos"
     ];
 
     public function postulante()
     {
-        return $this->belongsTo(postulante::class, 'idbs_postulante', 'id');
+        return $this->belongsTo(postulante::class, 'id_postulante', 'id');
     }
 
     public function estadoExamenFisico()
     {
-        return $this->belongsTo(estadoExamenFisico::class, 'idbs_estadoExamenFisico', 'id');
+        return $this->belongsTo(estadoExamenFisico::class, 'id_estadoExamenFisico', 'id');
     }
 
     public function preCalifica()
     {
-        return $this->belongsTo(preCalifica::class, 'idbs_precalifica', 'id');
+        return $this->belongsTo(preCalifica::class, 'id_precalifica', 'id');
     }
 
     public function tipoDonante()
     {
-        return $this->belongsTo(tiposDonante::class, 'idbs_tiposDonante', 'id');
+        return $this->belongsTo(tiposDonante::class, 'id_tipoDonante', 'id');
     }
 
     public function calificaDonante()
     {
-        return $this->belongsTo(calificaDonante::class, 'idbs_calificaDonante', 'id');
+        return $this->belongsTo(calificaDonante::class, 'id_calificaDonante', 'id');
     }
 
     public function respuestasEncVF()
     {
-        return $this->hasMany(respuestaEncVF::class, 'id', 'idbs_solicitudes');
+        return $this->hasMany(respuestaEncVF::class, 'id', 'id_solicitudes');
     }
 
     public function examenesFisicos()
     {
-        return $this->hasMany(examenFisico::class, 'id', 'idbs_solicitudes');
+        return $this->hasMany(examenFisico::class, 'id', 'id_solicitudes');
     }
 
     public function donantes()
     {
-        return $this->hasMany(donante::class, 'id', 'idbs_solicitudes');
+        return $this->hasMany(donante::class, 'id', 'id_solicitudes');
+    }
+    public function setFechaSolicitudAttribute($value)
+    {
+        $this->attributes['fechaSolicitud'] = Carbon::parse($value)->format('d-m-Y H:i');
     }
 }

@@ -5,9 +5,8 @@ namespace Modules\BancoSangre\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class viaje extends Model
+class Viaje extends Model
 {
-    use HasFactory;
 
     protected $connection = 'sqlsrv';
     protected $table = "bs_viaje";
@@ -18,23 +17,18 @@ class viaje extends Model
     protected $fillable = [
         "lugar",
         "valorPermanencia",
+        "permanencia_id",
         "fechaViaje",
-        "idbs_expresaPermanencia",
-        "idbs_postulante"
+        "id_postulante"
     ];
-    
-    public function expresaPermanencia()
+
+    public function permanencia()
     {
-        return $this->belongsTo(expresaPermanencia::class, 'idbs_expresaPermanencia', 'id');
+        return $this->belongsTo(Permanencia::class);
     }
 
     public function postulante()
     {
-        return $this->belongsTo(postulante::class, 'idbs_postulante', 'id');
-    }
-
-    protected static function newFactory()
-    {
-        return \Modules\BancoSangre\Database\factories\ViajeFactory::new();
+        return $this->belongsTo(postulante::class, 'id_postulante', 'id');
     }
 }

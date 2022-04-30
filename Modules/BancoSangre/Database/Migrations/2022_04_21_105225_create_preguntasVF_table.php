@@ -20,13 +20,13 @@ class CreatePreguntasVFTable extends Migration
             $table->boolean('tieneRePregunta');
             $table->integer('nCamposResRepregunta');
             $table->string('rePregunta',200);
-            $table->bigInteger('idbs_utilizaCatalogo');
+            $table->bigInteger('id_utilizaCatalogo');
 
 
             $table->timestamps();
 
-            $table->foreign('idbs_utilizaCatalogo')->references('id')->on('bs_utilizaCatalogo') ;     
-            
+            $table->foreign('id_utilizaCatalogo')->references('id')->on('bs_utilizaCatalogo') ;
+
         });
     }
 

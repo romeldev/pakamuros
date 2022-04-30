@@ -16,7 +16,7 @@ class CreateConsentimientoTable extends Migration
         Schema::create('bs_consentimiento', function (Blueprint $table) {
             $table->id();
             $table->string('textoConsentimiento',4000);
-            $table->boolean('estado');
+            $table->boolean('estado')->default(true);
 
             $table->timestamps();
         });

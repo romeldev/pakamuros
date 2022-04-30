@@ -5,9 +5,8 @@ namespace Modules\BancoSangre\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class examenFisico extends Model
+class ExamenFisico extends Model
 {
-    use HasFactory;
 
     protected $connection = 'sqlsrv';
     protected $table = "bs_examenFisico";
@@ -18,31 +17,27 @@ class examenFisico extends Model
     protected $fillable = [
         "valor1",
         "valor2",
-        "idbs_solicitudes",
-        "idbs_signosVitales",
-        "idbs_especialista_evalua"
+        "id_solicitudes",
+        "id_signosVitales",
+        "id_especialista_evalua"
     ];
 
     public function solicitudes()
     {
-        return $this->belongsTo(solicitudes::class, 'idbs_solicitudes', 'id');
-   
+        return $this->belongsTo(solicitudes::class, 'id_solicitudes', 'id');
+
     }
 
     public function signosVitales()
     {
-        return $this->belongsTo(signosVitales::class, 'idbs_signosVitales', 'id');
-   
+        return $this->belongsTo(signosVitales::class, 'id_signosVitales', 'id');
+
     }
 
     public function especialistaEvalua()
     {
-        return $this->belongsTo(especialista::class, 'idbs_especialista_evalua', 'id');
-   
+        return $this->belongsTo(especialista::class, 'id_especialista_evalua', 'id');
+
     }
-    
-    protected static function newFactory()
-    {
-        return \Modules\BancoSangre\Database\factories\ExamenFisicoFactory::new();
-    }
+
 }

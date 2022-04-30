@@ -5,9 +5,8 @@ namespace Modules\BancoSangre\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class respuestaVF extends Model
+class RespuestaVF extends Model
 {
-    use HasFactory;
 
     protected $connection = 'sqlsrv';
     protected $table = "bs_respuestaVF";
@@ -19,9 +18,4 @@ class respuestaVF extends Model
         "respuesta",
         "estado"
     ];
-    
-    protected static function newFactory()
-    {
-        return \Modules\BancoSangre\Database\factories\RespuestaVFFactory::new();
-    }
 }

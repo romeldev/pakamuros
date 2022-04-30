@@ -5,9 +5,8 @@ namespace Modules\BancoSangre\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class calificaDonante extends Model
+class CalificaDonante extends Model
 {
-    use HasFactory;
 
     protected $connection = 'sqlsrv';
     protected $table = "bs_calificaDonante";
@@ -19,9 +18,4 @@ class calificaDonante extends Model
         "calificacion",
         "estado"
     ];
-    
-    protected static function newFactory()
-    {
-        return \Modules\BancoSangre\Database\factories\CalificaDonanteFactory::new();
-    }
 }

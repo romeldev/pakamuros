@@ -1,9 +1,23 @@
 <?php
+
 namespace App\Helpers;
+
+use Illuminate\Database\Eloquent\Model;
 
 class Needle
 {
     protected $resource;
+
+    /**
+     * Construct Needle Class.
+     *
+     * @param  \Illuminate\Database\Eloquent\Model|object|array  $resource
+     * @return Needle
+     */
+    public function __construct($resource)
+    {
+        $this->resource = $resource;
+    }
 
     /**
      * Dynamically retrieve attributes on the model.
@@ -56,6 +70,10 @@ class Needle
 
     public function toObject()
     {
-        return isset($this->resource) ? (object) $this->resource : (object)[];
+        return isset($this->resource) ?
+            (is_object($this->resource) ?
+                $this->resource : ($this->resource instanceof Model ?
+                    $this->resource : (is_array($this->resource) ?
+                        (object) $this->resource : (object)[]))) : (object)[];
     }
 }

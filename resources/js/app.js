@@ -2,6 +2,8 @@ require('./bootstrap');
 
 window.Vue = require('vue');
 
+const files = require.context('./components/common', true, /\.vue$/i)
+files.keys().map(key => Vue.component(key.split('/').pop().split('.')[0], files(key).default))
 Vue.component('app-component', require('./components/App.vue').default);
 Vue.component('spinner', require('./components/widgets/Spinner.vue').default);
 Vue.component('v-resultados', require('./components/resultados/Index.vue').default);

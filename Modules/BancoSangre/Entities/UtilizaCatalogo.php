@@ -5,9 +5,8 @@ namespace Modules\BancoSangre\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class utilizaCatalogo extends Model
+class UtilizaCatalogo extends Model
 {
-    use HasFactory;
 
     protected $connection = 'sqlsrv';
     protected $table = "bs_utilizaCatalogo";
@@ -19,10 +18,5 @@ class utilizaCatalogo extends Model
         "catalogo",
         "estado"
     ];
-    
-    
-    protected static function newFactory()
-    {
-        return \Modules\BancoSangre\Database\factories\UtilizaCatalogoFactory::new();
-    }
+
 }

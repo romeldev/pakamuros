@@ -5,9 +5,8 @@ namespace Modules\BancoSangre\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class estadoExamenFisico extends Model
+class EstadoExamenFisico extends Model
 {
-    use HasFactory;
 
     protected $connection = 'sqlsrv';
     protected $table = "bs_estadoExamenFisico";
@@ -19,9 +18,5 @@ class estadoExamenFisico extends Model
         "examen",
         "estado"
     ];
-    
-    protected static function newFactory()
-    {
-        return \Modules\BancoSangre\Database\factories\EstadoExamenFisicoFactory::new();
-    }
+
 }

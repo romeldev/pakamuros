@@ -1,12 +1,16 @@
 <template>
   <div class="row">
     <div class="col-md-12 col-lg-12 col-xl-12">
-      <div class="row">
+      <div class="row justify-content-between">
         <div class="col-lg-8 col-md-8 py-1">
           <div class="form-group my-0">
-            <label class="control-label font-custom"
-              ><strong>Filtros de busqueda</strong></label
-            >
+            <v-chip label outlined>
+              <v-icon left> mdi-label </v-icon>
+              <slot name="title"></slot>
+            </v-chip>
+            <label class="control-label font-custom">
+              <strong>Filtros de busqueda </strong>
+            </label>
             <template v-if="!see_more">
               <a
                 class="control-label font-weight-bold text-info font-custom"
@@ -21,6 +25,18 @@
                 ><strong> [- Ver menos]</strong></a
               >
             </template>
+          </div>
+        </div>
+        <div class="col-2 py-1">
+          <div class="form-group my-0">
+            <v-btn
+              small
+              color="primary"
+              @click="$emit('crudClicked', { action: 'create' })"
+            >
+              <v-icon left> mdi-file-outline </v-icon>
+              AGREGAR
+            </v-btn>
           </div>
         </div>
       </div>
@@ -120,6 +136,7 @@
             color="primary"
             @click.prevent="$emit('clicked')"
             :loading="loading_submit"
+            outlined
           >
             <v-icon left> mdi-magnify </v-icon>
             Buscar

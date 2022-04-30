@@ -5,9 +5,8 @@ namespace Modules\BancoSangre\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class respuestasRePregunta extends Model
+class RespuestasRePregunta extends Model
 {
-    use HasFactory;
 
     protected $connection = 'sqlsrv';
     protected $table = "bs_respuestasRePregunta";
@@ -18,25 +17,19 @@ class respuestasRePregunta extends Model
     protected $fillable = [
         "respuesta",
         "codigo",
-        "idbs_preguntasVF",
-        "idbs_respuestaEncVF"
+        "id_preguntasVF",
+        "id_respuestaEncVF"
     ];
 
     public function preguntasVF()
     {
-        return $this->belongsTo(preguntasVF::class, 'idbs_preguntasVF', 'id');
-   
+        return $this->belongsTo(preguntasVF::class, 'id_preguntasVF', 'id');
+
     }
 
     public function respuestaEncVF()
     {
-        return $this->belongsTo(respuestaEncVF::class, 'idbs_respuestaEncVF', 'id');
-   
-    }
-    
+        return $this->belongsTo(respuestaEncVF::class, 'id_respuestaEncVF', 'id');
 
-    protected static function newFactory()
-    {
-        return \Modules\BancoSangre\Database\factories\RespuestasRePreguntaFactory::new();
     }
 }

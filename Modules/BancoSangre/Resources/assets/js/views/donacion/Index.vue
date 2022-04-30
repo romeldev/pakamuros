@@ -1,25 +1,29 @@
 <template>
   <v-card elevation="0">
-    <v-card-title class="py-2">
-      <actionsbuttons @clicked="callAction"></actionsbuttons>
-    </v-card-title>
     <v-card-title>
-      <donacionfilters
+      <seleccionfilters
         :form.sync="filters"
         :donwload.sync="donwload"
-        :resource="url"
-        @clicked="$refs.donacionref.getRecordsByFilter()"
-      ></donacionfilters>
+        :resource="apiResource"
+        @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
+        @crudClicked="$refs.seleccionformref.openForm($event)"
+      >
+        <template v-slot:title> DONACIONES </template>
+      </seleccionfilters>
     </v-card-title>
     <v-card-text class="py-1">
-      <simpledatatable
-        :resource="url"
+      <c-simple-data-table
+        :apiResource="apiResource"
         :headers="headers"
         :filters="filters"
         :donwload.sync="donwload"
-        ref="donacionref"
-      ></simpledatatable>
+        ref="seleccionfiltersref"
+      ></c-simple-data-table>
     </v-card-text>
+    <seleccionform
+      ref="seleccionformref"
+      :apiResource="apiResource"
+    ></seleccionform>
   </v-card>
 </template>
 
@@ -27,13 +31,12 @@
 export default {
   name: "bancosangre",
   components: {
-    simpledatatable: () => import("@common/SimpleDataTable.vue"),
-    actionsbuttons: () => import("@common/ActionsButtons.vue"),
-    donacionfilters: () => import("./components/DonacionFilters.vue"),
+    seleccionform: () => import("./components/SeleccionForm.vue"),
+    seleccionfilters: () => import("./components/SeleccionFilters.vue"),
   },
   data: () => ({
     donwload: false,
-    url: "bancosangre/donacion",
+    apiResource: "bancosangre/donacion/seleccion",
     headers: [],
     filters: {
       period: "between_dates",
@@ -97,9 +100,10 @@ export default {
     ];
   },
   methods: {
-      callAction(action){
-          console.log(action)
-      }
-  }
+    callAction(action) {
+      console.log(action);
+    },
+    openCreate() {},
+  },
 };
 </script>

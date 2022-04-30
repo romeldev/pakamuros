@@ -5,9 +5,8 @@ namespace Modules\BancoSangre\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class preguntasVF extends Model
+class PreguntasVF extends Model
 {
-    use HasFactory;
 
     protected $connection = 'sqlsrv';
     protected $table = "bs_preguntasVF";
@@ -21,16 +20,11 @@ class preguntasVF extends Model
         "tieneRePregunta",
         "nCamposResRepregunta",
         "rePregunta",
-        "idbs_utilizaCatalogo"
+        "id_utilizaCatalogo"
     ];
 
     public function catalogo()
     {
-        return $this->belongsTo(utilizaCatalogo::class, 'idbs_utilizaCatalogo', 'id');
-    }
-    
-    protected static function newFactory()
-    {
-        return \Modules\BancoSangre\Database\factories\PreguntasVFFactory::new();
+        return $this->belongsTo(utilizaCatalogo::class, 'id_utilizaCatalogo', 'id');
     }
 }

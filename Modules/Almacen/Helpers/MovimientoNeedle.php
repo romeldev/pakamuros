@@ -14,7 +14,7 @@ class MovimientoNeedle extends Needle
      */
     public function __construct($resource)
     {
-        $this->resource = $this->setData($resource);
+        parent::__construct($this->setData($resource));
         if (isset($resource['detalles'])) $this->setDetalles($resource['detalles']);
     }
 

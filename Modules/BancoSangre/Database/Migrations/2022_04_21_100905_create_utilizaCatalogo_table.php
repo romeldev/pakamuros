@@ -16,7 +16,7 @@ class CreateUtilizaCatalogoTable extends Migration
         Schema::create('bs_utilizaCatalogo', function (Blueprint $table) {
             $table->id();
             $table->string('catalogo',12)->unique();
-            $table->boolean('estado');
+            $table->boolean('estado')->default(true);
 
             $table->timestamps();
         });

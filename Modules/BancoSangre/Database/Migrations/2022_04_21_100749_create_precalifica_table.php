@@ -16,7 +16,7 @@ class CreatePrecalificaTable extends Migration
         Schema::create('bs_precalifica', function (Blueprint $table) {
             $table->id();
             $table->string('precalifica',12)->unique();
-            $table->boolean('estado');
+            $table->boolean('estado')->default(true);
 
 
             $table->timestamps();

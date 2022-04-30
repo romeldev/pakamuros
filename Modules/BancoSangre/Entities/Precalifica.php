@@ -5,9 +5,8 @@ namespace Modules\BancoSangre\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class precalifica extends Model
+class Precalifica extends Model
 {
-    use HasFactory;
 
     protected $connection = 'sqlsrv';
     protected $table = "bs_precalifica";
@@ -19,9 +18,5 @@ class precalifica extends Model
         "precalifica",
         "estado"
     ];
-    
-    protected static function newFactory()
-    {
-        return \Modules\BancoSangre\Database\factories\PrecalificaFactory::new();
-    }
+
 }

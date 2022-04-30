@@ -4,13 +4,13 @@
       <notasalidafilters
         :form.sync="filters"
         :donwload.sync="donwload"
-        :resource="url"
+        :resource="apiResource"
         @clicked="$refs.rpnotasalida.getRecordsByFilter()"
       ></notasalidafilters>
     </v-card-title>
     <v-card-text class="py-1">
       <simpledatatable
-        :resource="url"
+        :apiResource="apiResource"
         :headers="headers"
         :donwload.sync="donwload"
         :filters.sync="filters"
@@ -27,16 +27,16 @@
 <script>
 export default {
   components: {
-    simpledatatable: () => import("@common/SimpleDataTable.vue"),
+    simpledatatable: () => import("@common/CSimpleDataTable.vue"),
     notasalidafilters: () => import("./components/NotaSalidaFilters.vue"),
   },
   data: () => ({
     donwload: false,
     headers: [],
-    url: "farmacia/reportes/nota_salida",
+    apiResource: `farmacia/reportes/nota_salida`,
     filters: {
       period: "between_dates",
-      date_start: Moment().format("YYYY-MM-DD"),
+      date_start: Moment().startOf("month").format("YYYY-MM-DD"),
       date_end: Moment().format("YYYY-MM-DD"),
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),

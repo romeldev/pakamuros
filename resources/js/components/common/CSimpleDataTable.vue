@@ -21,7 +21,12 @@
       <div style="width='10rem;'">
         <v-select
           v-model="pagination.per_page"
-          :items="[6, 9, 15, 30]"
+          :items="[
+            { text: 6, value: 6 },
+            { text: 9, value: 9 },
+            { text: 15, value: 15 },
+            { text: 'Todos', value: -1 },
+          ]"
           outlined
           dense
           hide-details
@@ -52,7 +57,7 @@
 <script>
 export default {
   props: {
-    resource: String,
+    apiResource: String,
     donwload: { type: Boolean, default: false },
     headers: {
       type: Array,
@@ -103,8 +108,8 @@ export default {
       this.loading_submit = await false;
     },
     getRecords() {
-      return axios
-        .get(`/${this.resource}/records?${this.getQueryParameters()}`)
+      return (new Form())
+        .get(`/${this.apiResource}/records?${this.getQueryParameters()}`)
         .then(({ data }) => {
           this.records = data.data;
           this.pagination = data;

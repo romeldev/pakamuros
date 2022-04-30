@@ -1,6 +1,12 @@
 <template>
-  <div class="row">
-    <div class="col-md-2 col-lg-2">
+  <div class="d-flex flex-wrap">
+    <div>
+      <v-chip label outlined>
+        <v-icon left> mdi-label </v-icon>
+        <slot name="title"></slot>
+      </v-chip>
+    </div>
+    <div class="pl-2">
       <v-btn
         small
         color="primary"
@@ -11,24 +17,26 @@
         AGREGAR
       </v-btn>
     </div>
-    <div class="col-md-2 col-lg-2">
+    <div class="pl-2">
       <v-btn
         small
         color="primary"
         class="mr-2"
         @click="$emit('clicked', 'edit')"
       >
-        <v-icon left> mdi-lead-pencil </v-icon>MODIFICAR
+        <v-icon left> mdi-lead-pencil </v-icon>
+        MODIFICAR
       </v-btn>
     </div>
-    <div class="col-md-2 col-lg-2">
+    <div class="pl-2">
       <v-btn
         small
         color="primary"
         class="mr-2"
         @click="$emit('clicked', 'watch')"
-        ><v-icon left> mdi-magnify </v-icon>CONSULTAR</v-btn
-      >
+        ><v-icon left> mdi-magnify </v-icon>
+        CONSULTAR
+      </v-btn>
     </div>
   </div>
 </template>

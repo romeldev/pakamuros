@@ -16,7 +16,7 @@ class CreateCalificaDonanteTable extends Migration
         Schema::create('bs_calificaDonante', function (Blueprint $table) {
             $table->id();
             $table->string('calificacion',12)->unique();
-            $table->boolean('estado');
+            $table->boolean('estado')->default(true);
 
 
             $table->timestamps();

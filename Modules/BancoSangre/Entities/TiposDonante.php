@@ -3,12 +3,10 @@
 namespace Modules\BancoSangre\Entities;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Builder;
 
-class tiposDonante extends Model
+class TiposDonante extends Model
 {
-    use HasFactory;
-
     protected $connection = 'sqlsrv';
     protected $table = "bs_tiposDonante";
     protected $primaryKey = "id";
@@ -19,9 +17,24 @@ class tiposDonante extends Model
         "tipoDonante",
         "estado"
     ];
-    
-    protected static function newFactory()
+    /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
     {
-        return \Modules\BancoSangre\Database\factories\TiposDonanteFactory::new();
+        static::addGlobalScope('isActivo', function (Builder $builder) {
+            $builder->where('estado', true);
+        });
+    }
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->id,
+                'text'  => $item->tipoDonante
+            ];
+        });
     }
 }

@@ -16,15 +16,14 @@ class CreateViajeTable extends Migration
         Schema::create('bs_viaje', function (Blueprint $table) {
             $table->id();
             $table->string('lugar',120);
-            $table->integer('valorPermanencia')->unique();
+            $table->integer('valorPermanencia');
+            $table->foreignId('permanencia_id')->constrained('permanencias');
             $table->datetime('fechaViaje');
-            $table->bigInteger('idbs_expresaPermanencia');
-            $table->bigInteger('idbs_postulante');
+            $table->bigInteger('id_postulante');
 
             $table->timestamps();
 
-            $table->foreign('idbs_expresaPermanencia')->references('id')->on('bs_expresaPermanencia') ;     
-            $table->foreign('idbs_postulante')->references('id')->on('bs_postulante') ;
+            $table->foreign('id_postulante')->references('id')->on('bs_postulante') ;
         });
     }
 

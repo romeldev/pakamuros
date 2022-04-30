@@ -32,6 +32,21 @@ class Form extends BaseForm {
         super.fill(that);
     }
 
+    fillForce(needle) {
+        var needle_keys = Object.keys(needle);
+        var target_keys = Object.keys(this);
+        target_keys.forEach(target_k => {
+            var new_target_key = target_k.replace('_', '').toLowerCase();
+            needle_keys.forEach(needle_k => {
+                var new_needle_key = needle_k.replace('_', '').toLowerCase();
+                if (new_target_key === new_needle_key) {
+                    this[target_k] = needle[needle_k]
+                }
+            });
+        });
+        return this
+    }
+
     async req(url, action, config) {
         return this.submit('post', url, config, action);
     }

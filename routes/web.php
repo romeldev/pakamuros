@@ -77,7 +77,7 @@ Route::group(['prefix' => 'reports','namespace' => 'Report'], function () {
     Route::get('hc/solicitadas', 'ArchivoClinicoController@searchReport')->middleware('auth');
 });
 
-Route::get('common-metas','CommmonController@index');
+Route::get('common','CommonController@index');
 /*
 Route::get('/test', function ()
 {

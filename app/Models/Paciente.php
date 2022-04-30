@@ -2,6 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Admision\Pais;
+use App\Models\Admision\TipoDocIdentidad;
+use App\Models\Admision\TipoOcupacion;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
@@ -11,36 +15,99 @@ class Paciente extends Model
     const adulto = 17;
     const niño = 0;
 
-    /**
-     * Indica si el modelo tiene marcas de tiempo.
-     *
-     * @var bool
-     */
-
     public $timestamps = false;
-
-    /**
-     * Tabla asociada con el modelo.
-     *
-     * @var string
-     */
-
     protected $table = 'Pacientes';
-
-    /**
-     * PrimaryKey asociada con la tabla.
-     *
-     * @var string
-     */
-
     protected $primaryKey = 'IdPaciente';
-
-    /**
-     * Nombre de conexion del modelo.
-     *
-     * @var string
-     */
     protected $connection = 'sqlsrv_sigh';
+
+
+    protected $casts = [
+        'IdEstadoCivil' => 'integer',
+        'IdPaisNacimiento' => 'integer',
+        'IdPaisProcedencia' => 'integer',
+        'IdTipoOcupacion' => 'integer',
+    ];
+
+
+    public function scopeLikeFullName($builder, $apellidos_nombres)
+    {
+        return $builder->whereRaw("upper(ApellidoPaterno + ' ' + ApellidoMaterno + ' '
+        + COALESCE(PrimerNombre,'')+ ' '
+         + COALESCE(SegundoNombre,'')+ ' ' + COALESCE(TercerNombre,'')) like upper('%' +'" . $apellidos_nombres . "' + '%')");
+    }
+
+    public function getFullNameAttribute()
+    {
+        $full_name = $this->ApellidoPaterno;
+        $full_name .= " " . $this->ApellidoMaterno;
+        $full_name .= " " . rtrim(ltrim($this->PrimerNombre));
+        $full_name .= " " . rtrim(ltrim($this->SegundoNombre));
+        $full_name .= " " . rtrim(ltrim($this->TercerNombre));
+        return rtrim(strtoupper($full_name));
+    }
+
+    public function getEdadAttribute()
+    {
+        $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->y;
+        $tipo_edad = 1;
+        $descripcion = 'AÑOS';
+        if ($age == 0) {
+            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->m;
+            $tipo_edad = 2;
+            $descripcion = 'MESES';
+        }
+        if ($age == 0) {
+            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->d;
+            $tipo_edad = 3;
+            $descripcion = 'DIAS';
+        }
+        if ($age == 0) {
+            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->h;
+            $tipo_edad = 4;
+            $descripcion = 'HORAS';
+        }
+        return (object)['Edad' => $age, 'IdTipoEdad' => $tipo_edad, 'TipoEdad' => $descripcion];
+    }
+
+    public function getTipoEdadttribute()
+    {
+        $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->y;
+        if ($age == 0) {
+            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->m;
+        }
+        if ($age == 0) {
+            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->d;
+        }
+        if ($age == 0) {
+            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->h;
+        }
+        return $age;
+    }
+
+    public function TipoDocIdentidad()
+    {
+        return $this->belongsTo(TipoDocIdentidad::class, 'IdDocIdentidad');
+    }
+
+    public function TipoOcupacion()
+    {
+        return $this->belongsTo(TipoOcupacion::class, 'IdTipoOcupacion');
+    }
+
+    public function PaisProcedencia()
+    {
+        return $this->belongsTo(Pais::class, 'IdPaisProcedencia');
+    }
+
+    public function PaisNacimiento()
+    {
+        return $this->belongsTo(Pais::class, 'IdPaisNacimiento');
+    }
+
+    public function TipoSexo()
+    {
+        return $this->belongsTo(TipoSexo::class, 'IdTipoSexo');
+    }
 
     public static function parametros($id)
     {

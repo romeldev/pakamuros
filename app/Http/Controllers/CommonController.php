@@ -2,19 +2,56 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\PacienteResource;
+use App\Models\Admision\TipoEstadoCivil;
+use App\Models\Admision\TipoOcupacion;
+use App\Models\Paciente;
+use App\Models\TipoSexo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Modules\BancoSangre\Entities\TiposDonante;
 
 class CommonController extends Controller
 {
     public function index(Request $request)
     {
-        switch ($request->service) {
-            case "get-meta-kardex":
-                return $this->getMetaPacientes($request);
+        $func = $request->service;
+        try {
+            return $this->$func($request);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
         }
     }
 
-    private function getMetaPacientes(Request $request){
+    private function getMetaCRUDDonacion(Request $request)
+    {
+        $meta['estados_civil'] = TipoEstadoCivil::DisplaySelect();
+        $meta['sexos'] = TipoSexo::DisplaySelect();
+        $meta['ocupaciones'] = TipoOcupacion::DisplaySelect();
+        $meta['tipos_donante'] = TiposDonante::DisplaySelect();
+        return response()->json($meta);
+    }
+    private function getPacientes(Request $request)
+    {
+        $paramBusqueda = $request->parametro;
 
+        $pacienteQuery = Paciente::query();
+        switch ($request->tipo) {
+            case 'ApeNom':
+                $pacienteQuery->LikeFullName($paramBusqueda);
+                break;
+            case 'NroHistoriaClinica':
+                $pacienteQuery->where('NroHistoriaClinica', $paramBusqueda);
+                break;
+            case 'IdPaciente':
+                $pacienteQuery->where('IdPaciente', $paramBusqueda);
+                break;
+            default:
+                $pacienteQuery->whereRaw("upper(" . $request->tipo . ") like upper('%'+'" . $paramBusqueda . "' + '%')");
+                break;
+        }
+
+        $meta = isset($request->per_page) ? $pacienteQuery->paginate($request->per_page) : $pacienteQuery->get();
+        return PacienteResource::collection($meta);
     }
 }

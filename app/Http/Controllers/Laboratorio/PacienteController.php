@@ -20,24 +20,8 @@ class PacienteController extends Controller
         $pageSize = $request->pagesize ?? self::nElementosPagina;
         $paciente = "";
         $condicional = "";
-        switch ($tipoBusqueda) {
-            case 'ApeNom':
-                $condicional = "upper(ApellidoPaterno + ' ' + ApellidoMaterno + ' '
-                + COALESCE(PrimerNombre,'')+ ' '
-                 + COALESCE(SegundoNombre,'')+ ' ' + COALESCE(TercerNombre,'')) like upper('%' +'" . $paramBusqueda . "' + '%')";
-                break;
-            case 'NroHistoriaClinica':
-                $condicional = $tipoBusqueda . " = " . $paramBusqueda;
-                break;
-            case 'IdPaciente':
-                $condicional = $tipoBusqueda . " = " . $paramBusqueda;
-                break;
-            default:
-                $condicional = "upper(" . $tipoBusqueda . ") like upper('%'+'" . $paramBusqueda . "' + '%')";
-                break;
-        }
 
-        $paciente = Paciente::select(
+        $pacienteQuery = Paciente::select(
             'IdPaciente',
             'IdTipoSexo',
             'NroHistoriaClinica',
@@ -46,12 +30,28 @@ class PacienteController extends Controller
             'FechaNacimiento',
             DB::raw("ApellidoPaterno + ' ' + ApellidoMaterno + ' ' + COALESCE(PrimerNombre,'')+ ' '
          + COALESCE(SegundoNombre,'')+ ' ' + COALESCE(TercerNombre,'') AS ApellidosNombres")
-        )->whereRaw($condicional)->paginate($pageSize);
+        );
+        switch ($tipoBusqueda) {
+            case 'ApeNom':
+                $pacienteQuery->LikeFullName($paramBusqueda);;
+                break;
+            case 'NroHistoriaClinica':
+                $pacienteQuery->where('NroHistoriaClinica', $paramBusqueda);
+                break;
+            case 'IdPaciente':
+                $pacienteQuery->where('IdPaciente', $paramBusqueda);
+                break;
+            default:
+                $pacienteQuery->whereRaw("upper(" . $tipoBusqueda . ") like upper('%'+'" . $paramBusqueda . "' + '%')");
+                break;
+        }
 
-        if (!$paciente->isEmpty()) {
-            return ['status' => 200, 'message' => 'OK', 'pacientes' => $paciente];
+        $pacientes = $pacienteQuery->paginate($pageSize);
+
+        if (!$pacientes->isEmpty()) {
+            return ['status' => 200, 'message' => 'OK', 'pacientes' => $pacientes];
         } else {
-            return ['status' => 200, 'message' => 'No se encontro el paciente buscado', 'pacientes' => $paciente];
+            return ['status' => 200, 'message' => 'No se encontro el paciente buscado', 'pacientes' => $pacientes];
         }
     }
     public function buscarParam(Request $request)

@@ -15,11 +15,19 @@ class CreateEstadoExamenFisicoTable extends Migration
     {
         Schema::create('bs_estadoExamenFisico', function (Blueprint $table) {
             $table->id();
-            $table->string('examen',12)->unique();
-            $table->boolean('estado');
+            $table->string('nombre', 12)->unique();
+            $table->boolean('estado')->default(true);
 
             $table->timestamps();
         });
+
+        DB::table('bs_estadoExamenFisico')->insert(
+            [
+                ['nombre' => 'Pendiente'],
+                ['nombre' => 'Aprobado'],
+                ['nombre' => 'Desaprobado']
+            ]
+        );
     }
 
     /**

@@ -16,7 +16,7 @@ class CreateRespuestaVFTable extends Migration
         Schema::create('bs_respuestaVF', function (Blueprint $table) {
             $table->id();
             $table->string('respuesta',10)->unique();
-            $table->boolean('estado');
+            $table->boolean('estado')->default(true);
 
 
             $table->timestamps();

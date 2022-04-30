@@ -5,9 +5,8 @@ namespace Modules\BancoSangre\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class especialista extends Model
+class Especialista extends Model
 {
-    use HasFactory;
 
     protected $connection = 'sqlsrv';
     protected $table = "bs_especialista";
@@ -18,9 +17,5 @@ class especialista extends Model
     protected $fillable = [
         "idEspecialistaGalenhos"
     ];
-    
-    protected static function newFactory()
-    {
-        return \Modules\BancoSangre\Database\factories\EspecialistaFactory::new();
-    }
+
 }

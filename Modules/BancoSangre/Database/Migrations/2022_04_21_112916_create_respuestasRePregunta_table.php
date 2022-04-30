@@ -17,13 +17,13 @@ class CreateRespuestasRePreguntaTable extends Migration
             $table->id();
             $table->string('respuesta',200);
             $table->string('codigo',20);
-            $table->bigInteger('idbs_preguntasVF');
-            $table->bigInteger('idbs_respuestaEncVF');
+            $table->bigInteger('id_preguntasVF');
+            $table->bigInteger('id_respuestaEncVF');
 
             $table->timestamps();
-            
-            $table->foreign('idbs_preguntasVF')->references('id')->on('bs_preguntasVF') ;
-            $table->foreign('idbs_respuestaEncVF')->references('id')->on('bs_respuestaEncVF') ;
+
+            $table->foreign('id_preguntasVF')->references('id')->on('bs_preguntasVF') ;
+            $table->foreign('id_respuestaEncVF')->references('id')->on('bs_respuestaEncVF') ;
         });
     }
 

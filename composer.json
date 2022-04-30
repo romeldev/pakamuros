@@ -48,6 +48,7 @@
     },
     "autoload": {
         "files": [
+            "app/Helpers/helpers.php",
             "app/Helpers/PDFHelper.php",
             "app/Helpers/AtencionesHelper.php"
         ],

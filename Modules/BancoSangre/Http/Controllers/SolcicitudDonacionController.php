@@ -3,13 +3,14 @@
 namespace Modules\BancoSangre\Http\Controllers;
 
 use App\Helpers\PeriodoHelper;
+use Carbon\Carbon;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Entities\Solicitud;
 
-class DonacionController extends Controller
+class SolcicitudDonacionController extends Controller
 {
     public function filter()
     {
@@ -25,24 +26,6 @@ class DonacionController extends Controller
         $records = $this->getRecords($request->almacen_id, $periodo);
         return $records->paginate($per_page);
     }
-    public function download(String $type, Request $request)
-    {
-        $periodo = (new PeriodoHelper($request->all()))->getPeriod();
-        $records = $this->getRecords($request->almacen_id, $periodo);
-        $filters = [];
-        $filters['periodo'] = $periodo;
-        $filters['almacen'] = FarmAlmacen::findOrFail($request->almacen_id);
-        switch ($type) {
-            case 'excel':
-                return (new NotaSalidaExport($records, (object)$filters))
-                    //->records($records,$filters)
-                    ->download('NotaSalida_' . Carbon::now() . '.xlsx');
-                break;
-            case 'pdf':
-                dd($request->all());
-                break;
-        }
-    }
 
     private function getRecords($almacen_id, $periodo)
     {
@@ -51,5 +34,11 @@ class DonacionController extends Controller
 
         $solicitud = Solicitud::whereBetween('created_at', [$d_start, $d_end]);
         return $solicitud;
+    }
+    public function store(Request $request)
+    {
+        $filtered = $request->except(['id_estadoExamenFisico','obser_examenFisico']);
+        $solicitud = Solicitud::create($filtered);
+        dd($solicitud);
     }
 }

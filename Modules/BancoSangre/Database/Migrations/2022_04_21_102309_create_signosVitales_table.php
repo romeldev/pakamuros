@@ -19,7 +19,7 @@ class CreateSignosVitalesTable extends Migration
             $table->string('abreviatura',7)->unique();
             $table->integer('nValores');
             $table->string('unidadPresValor',15);
-            $table->boolean('estado');
+            $table->boolean('estado')->default(true);
 
 
             $table->timestamps();

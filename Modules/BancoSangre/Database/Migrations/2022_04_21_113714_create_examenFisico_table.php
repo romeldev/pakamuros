@@ -18,15 +18,15 @@ class CreateExamenFisicoTable extends Migration
 
             $table->float('valor1');
             $table->float('valor2');
-            $table->bigInteger('idbs_solicitudes');
-            $table->bigInteger('idbs_signosVitales');
-            $table->bigInteger('idbs_especialista_evalua');
+            $table->bigInteger('id_solicitudes');
+            $table->bigInteger('id_signosVitales');
+            $table->bigInteger('id_especialista_evalua');
 
             $table->timestamps();
-            
-            $table->foreign('idbs_solicitudes')->references('id')->on('bs_solicitudes') ;
-            $table->foreign('idbs_signosVitales')->references('id')->on('bs_signosVitales') ;
-            $table->foreign('idbs_especialista_evalua')->references('id')->on('bs_especialista') ;
+
+            $table->foreign('id_solicitudes')->references('id')->on('bs_solicitudes') ;
+            $table->foreign('id_signosVitales')->references('id')->on('bs_signosVitales') ;
+            $table->foreign('id_especialista_evalua')->references('id')->on('bs_especialista') ;
 
         });
     }
