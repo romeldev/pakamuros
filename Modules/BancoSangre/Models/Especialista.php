@@ -1,22 +1,21 @@
 <?php
 
-namespace Modules\BancoSangre\Entities;
+namespace Modules\BancoSangre\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class UtilizaCatalogo extends Model
+class Especialista extends Model
 {
 
     protected $connection = 'sqlsrv';
-    protected $table = "bs_utilizaCatalogo";
+    protected $table = "bs_especialista";
     protected $primaryKey = "id";
     public $timestamps = false;
     public $incrementing = true;
 
     protected $fillable = [
-        "catalogo",
-        "estado"
+        "idEspecialistaGalenhos"
     ];
 
 }

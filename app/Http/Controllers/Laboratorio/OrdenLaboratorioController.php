@@ -7,6 +7,7 @@ use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Controller;
 use App\Exports\ProduccionLaboratorioExport;
 use App\Http\Requests\OrdenLaboratorioStoreRequest;
+use App\Http\Resources\LabResources\ExamToAudiFromCacheResource;
 use App\Models\Auditoria;
 use App\Models\Examen;
 use App\Models\ExamenPlantilla;

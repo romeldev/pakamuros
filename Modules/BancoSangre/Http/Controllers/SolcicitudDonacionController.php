@@ -8,7 +8,9 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\BancoSangre\Entities\Solicitud;
+use Modules\BancoSangre\Models\Postulante;
+use Modules\BancoSangre\Models\Solicitud;
+use Modules\BancoSangre\Http\Resources\BSSolicitudResource;
 
 class SolcicitudDonacionController extends Controller
 {
@@ -22,23 +24,36 @@ class SolcicitudDonacionController extends Controller
     public function records(Request $request)
     {
         $per_page = $request->per_page ?? 10;
-        $periodo = (new PeriodoHelper($request->all()))->getPeriod();
+        $periodo = (new PeriodoHelper($request->all()))->getPeriod('Y-m-d');
         $records = $this->getRecords($request->almacen_id, $periodo);
-        return $records->paginate($per_page);
+        return BSSolicitudResource::collection($records->paginate($per_page));
     }
 
     private function getRecords($almacen_id, $periodo)
     {
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
-
-        $solicitud = Solicitud::whereBetween('created_at', [$d_start, $d_end]);
+        $solicitud = Solicitud::query();
+        //$solicitud = Solicitud::whereDate('created_at', '>=',$d_start)->whereDate('created_at', '<=',$d_end);
         return $solicitud;
     }
     public function store(Request $request)
     {
-        $filtered = $request->except(['id_estadoExamenFisico','obser_examenFisico']);
-        $solicitud = Solicitud::create($filtered);
-        dd($solicitud);
+        $filtered = $request->except(['id_estadoExamenFisico', 'obser_examenFisico', 'numGestaciones','id']);
+        DB::beginTransaction();
+        try {
+            $postulante = Postulante::createOrGet((object)$request->postulante);
+            if (isset($request->postulante->isUpdated)) {
+                $postulante->updatePaciente((object)$request->postulante);
+            }
+            $solicitud = new Solicitud($filtered);
+            //$solicitud->
+            $postulante->solicitudes()->save($solicitud);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json($th->getMessage(), 501);
+        }
+        db::commit();
+        return response()->json($solicitud);
     }
 }

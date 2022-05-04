@@ -120,6 +120,7 @@
                 :error="form.errors.has('idEstadoCivil')"
                 :error-messages="form.errors.get('idEstadoCivil')"
                 :readonly="readonly"
+                @change="postulante.isUpdated = true"
               ></v-select>
             </div>
             <div class="p-1 col-sm-6">
@@ -133,6 +134,7 @@
                 :error="form.errors.has('idTipoOcupacion')"
                 :error-messages="form.errors.get('idTipoOcupacion')"
                 :readonly="readonly"
+                @change="postulante.isUpdated = true"
               ></v-autocomplete>
             </div>
 
@@ -146,6 +148,7 @@
                 :error="form.errors.has('telefono')"
                 :error-messages="form.errors.get('telefono')"
                 :readonly="readonly"
+                @change="postulante.isUpdated = true"
               ></v-text-field>
             </div>
 
@@ -159,6 +162,7 @@
                 :error="form.errors.has('email')"
                 :error-messages="form.errors.get('email')"
                 :readonly="readonly"
+                @change="postulante.isUpdated = true"
               ></v-text-field>
             </div>
           </div>
@@ -262,7 +266,7 @@ export default {
       otros: null,
     }),
     postulante: new Form({
-      idpaciente: null,
+      IdPaciente: null,
       apellidosnombres: null,
       sexo: null,
       fecha_nac: null,
@@ -277,6 +281,7 @@ export default {
       telefono: null,
       email: null,
       lugar_trabajo: null,
+      isUpdated: false
     }),
     tableHeaders: [
       { value: "lugar", text: "Lugar" },
@@ -379,7 +384,8 @@ export default {
     cargarDonante(data) {
       this.form.id_postulante = data.IdPaciente;
       this.postulante.fillForce(data);
-      this.setpostulante = data;
+      this.postulante.isUpdated = false;
+      //this.setpostulante = data;
     },
     limpiarPostulante() {
       this.postulante.clear();

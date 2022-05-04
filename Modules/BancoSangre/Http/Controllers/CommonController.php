@@ -8,8 +8,8 @@ use App\Models\Admision\TipoOcupacion;
 use App\Models\TipoSexo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Modules\BancoSangre\Entities\Permanencia;
-use Modules\BancoSangre\Entities\TiposDonante;
+use Modules\BancoSangre\Models\Permanencia;
+use Modules\BancoSangre\Models\TiposDonante;
 
 class CommonController extends Controller
 {

@@ -37,26 +37,26 @@ class PeriodoHelper extends Needle
         ];
     }
 
-    public function getPeriod()
+    public function getPeriod($format = 'd-m-Y')
     {
         $d_start     = null;
         $d_end       = null;
         switch ($this->period) {
             case 'month':
-                $d_start = Carbon::parse($this->month_start . '-01')->format('d-m-Y');
-                $d_end   = Carbon::parse($this->month_start . '-01')->endOfMonth()->format('d-m-Y');
+                $d_start = Carbon::parse($this->month_start . '-01')->format($format);
+                $d_end   = Carbon::parse($this->month_start . '-01')->endOfMonth()->format($format);
                 break;
             case 'between_months':
-                $d_start = Carbon::parse($this->month_start . '-01')->format('d-m-Y');
-                $d_end   = Carbon::parse($this->month_end . '-01')->endOfMonth()->format('d-m-Y');
+                $d_start = Carbon::parse($this->month_start . '-01')->format($format);
+                $d_end   = Carbon::parse($this->month_end . '-01')->endOfMonth()->format($format);
                 break;
             case 'date':
-                $d_start = Carbon::parse($this->date_start)->format('d-m-Y');
-                $d_end   = Carbon::parse($this->date_start)->format('d-m-Y');
+                $d_start = Carbon::parse($this->date_start)->format($format);
+                $d_end   = Carbon::parse($this->date_start)->format($format);
                 break;
             case 'between_dates':
-                $d_start = Carbon::parse($this->date_start)->format('d-m-Y');
-                $d_end   = Carbon::parse($this->date_end)->format('d-m-Y');
+                $d_start = Carbon::parse($this->date_start)->format($format);
+                $d_end   = Carbon::parse($this->date_end)->format($format);
                 break;
         }
         return (object)['start' => $d_start, 'end' => $d_end];

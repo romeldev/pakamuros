@@ -9,7 +9,7 @@ use App\Models\Paciente;
 use App\Models\TipoSexo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Modules\BancoSangre\Entities\TiposDonante;
+use Modules\BancoSangre\Models\TiposDonante;
 
 class CommonController extends Controller
 {

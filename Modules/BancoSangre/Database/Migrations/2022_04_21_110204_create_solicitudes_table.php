@@ -21,17 +21,17 @@ class CreateSolicitudesTable extends Migration
             $table->bigInteger('id_estadoExamenFisico')->default(1);
             $table->string('obser_examenFisico', 250)->nullable();
             $table->bigInteger('id_precalifica')->nullable();
-            $table->string('motivoRetorno', 150);
-            $table->integer('tiempoRetorno');
-            $table->date('fechaRetorno');
-            $table->string('motivoDefinitivo', 150);
-            $table->datetime('fechaPrecalifica');
+            $table->string('motivoRetorno', 150)->nullable();
+            $table->integer('tiempoRetorno')->nullable();
+            $table->date('fechaRetorno')->nullable();
+            $table->string('motivoDefinitivo', 150)->nullable();
+            $table->datetime('fechaPrecalifica')->nullable();
             $table->date('fechaUltimaMenstruación')->nullable();
             $table->date('fechaUltimoParto')->nullable();
             $table->integer('numGestaciones')->default(0);
             $table->bigInteger('id_tipoDonante');
             $table->bigInteger('id_calificaDonante')->nullable();
-            $table->integer('id_pacienteGalenhos');
+            $table->integer('id_pacienteGalenhos')->nullable();
 
             $table->timestamps();
 

@@ -1,22 +1,21 @@
 <?php
 
-namespace Modules\BancoSangre\Entities;
+namespace Modules\BancoSangre\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Precalifica extends Model
+class RespuestaVF extends Model
 {
 
     protected $connection = 'sqlsrv';
-    protected $table = "bs_precalifica";
+    protected $table = "bs_respuestaVF";
     protected $primaryKey = "id";
     public $timestamps = false;
     public $incrementing = true;
 
     protected $fillable = [
-        "precalifica",
+        "respuesta",
         "estado"
     ];
-
 }

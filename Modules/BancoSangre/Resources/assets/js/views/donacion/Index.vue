@@ -50,28 +50,28 @@ export default {
   mounted() {
     this.headers = [
       {
-        text: "Nota Salida",
+        text: "F. Solicitud",
         align: "start",
         sortable: false,
-        value: "MovNumero",
+        value: "fechaSolicitud",
       },
       {
-        text: "Tipo",
+        text: "Codigo Post.",
         align: "start",
         sortable: false,
-        value: "MovTipo",
+        value: "codigoPostulante",
       },
       {
-        text: "Doc.Tipo",
+        text: "F. Retorno",
         align: "start",
         sortable: false,
-        value: "Abreviatura",
+        value: "fechaRetorno",
       },
       {
-        text: "Doc.Numero",
+        text: "F. Pre-Califica",
         align: "start",
         sortable: false,
-        value: "DocumentoNumero",
+        value: "fechaPrecalifica",
       },
       {
         text: "Fecha",

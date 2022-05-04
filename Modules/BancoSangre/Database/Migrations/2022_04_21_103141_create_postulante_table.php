@@ -16,9 +16,7 @@ class CreatePostulanteTable extends Migration
         Schema::create('bs_postulante', function (Blueprint $table) {
             $table->id();
             $table->integer('idPacienteGalanhos')->unique();
-            $table->string('correo',150);
-            $table->string('lugarTrabajo',250);
-
+            $table->string('lugarTrabajo',250)->nullable();
             $table->timestamps();
         });
     }

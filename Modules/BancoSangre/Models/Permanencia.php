@@ -1,27 +1,15 @@
 <?php
 
-namespace Modules\BancoSangre\Entities;
+namespace Modules\BancoSangre\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 
-class TiposDonante extends Model
+class Permanencia extends Model
 {
-    protected $connection = 'sqlsrv';
-    protected $table = "bs_tiposDonante";
-    protected $primaryKey = "id";
+    protected $table = "permanencias";
     public $timestamps = false;
-    public $incrementing = true;
 
-    protected $fillable = [
-        "tipoDonante",
-        "estado"
-    ];
-    /**
-     * The "booted" method of the model.
-     *
-     * @return void
-     */
     protected static function booted()
     {
         static::addGlobalScope('isActivo', function (Builder $builder) {
@@ -33,7 +21,7 @@ class TiposDonante extends Model
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->id,
-                'text'  => $item->tipoDonante
+                'text'  => $item->nombre
             ];
         });
     }

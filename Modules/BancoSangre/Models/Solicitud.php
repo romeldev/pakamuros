@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BancoSangre\Entities;
+namespace Modules\BancoSangre\Models;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
@@ -12,8 +12,6 @@ class Solicitud extends Model
     protected $connection = 'sqlsrv';
     protected $table = "bs_solicitudes";
     protected $primaryKey = "id";
-    public $timestamps = false;
-    public $incrementing = true;
 
     protected $fillable = [
         "id_postulante",

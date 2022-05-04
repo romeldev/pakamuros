@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Helpers\UtilityHelper;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
@@ -137,33 +136,31 @@ class Examen extends Model
         return parent::delete();
     }
 
-    public static function generateToAuditoriaFromCache($examenes)
+    public static function generateToAuditoriaFromCache($examenesPorIdOl)
     {
-        $examenes = $examenes->toArray();
+        $new_areas = $examenesPorIdOl->mapWithKeys(function ($examenes, $key) {
+            return [
+                $key => $examenes->map(function ($examen) {
+                    return parent::generateToAuditoriaExamen($examen->toArray());
+                })
+            ];
+        });
 
-        foreach ($examenes as $key_area => $area) {
-            foreach ($area as $key_exam => $examen) {
-                $examenes[$key_area][$key_exam] = parent::generateToAuditoriaExamen($examen);
-            }
-        }
-
-        return $examenes;
+        return $new_areas;
     }
-    public static function generateToAuditoriaExamen($examen)
+    public static function generateToAuditoriaExamen(array $examen)
     {
-        $examen = UtilityHelper::removeNullFromArray($examen);
-        unset($examen['empleado']);
-        unset($examen['area_laboratorio']);
-        foreach ($examen['subexamenes'] as $key_sub_exam => $sub_examen) {
-            $examen['subexamenes'][$key_sub_exam] = UtilityHelper::removeNullFromArray($sub_examen);
-            unset($examen['subexamenes'][$key_sub_exam]['empleado']);
-            unset($examen['subexamenes'][$key_sub_exam]['area_laboratorio']);
-        }
-        foreach ($examen['pruebas'] as $key_prueb => $prueba) {
-            $examen['pruebas'][$key_prueb] = UtilityHelper::removeNullFromArray($prueba);
-            unset($examen['pruebas'][$key_prueb]['parentvalrefdet']);
-            unset($examen['pruebas'][$key_prueb]['DatosCombo']);
-        }
+        $remove = ['empleado', 'area_laboratorio'];
+        $examen = leftJoinKeysInArray($examen, $remove);
+        $examen = removeNullFromArray($examen);
+
+        $examen['subexamenes'] = collect($examen['subexamenes'])->map(function ($subexam) {
+            return parent::generateToAuditoriaExamen($subexam);
+        });
+        $examen['pruebas'] = collect($examen['pruebas'])->map(function ($prueba) {
+            $prueba = removeNullFromArray($prueba);
+            return leftJoinKeysInArray($prueba, ['parentvalrefdet', 'DatosCombo']);
+        });
 
         return $examen;
     }
@@ -229,7 +226,7 @@ class Examen extends Model
             $temp_exam['pruebas'] = [];
             foreach ($examen->pruebas as $key => $prueba) {
                 $temp_prueba = $prueba->toArray();
-                $temp_prueba = UtilityHelper::removeNullFromArray($temp_prueba);
+                $temp_prueba = removeNullFromArray($temp_prueba);
                 unset($temp_prueba['parentvalrefdet']);
                 unset($temp_prueba['DatosCombo']);
                 array_push($temp_exam['pruebas'], $temp_prueba);
