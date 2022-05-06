@@ -18,7 +18,11 @@
         :filters="filters"
         :donwload.sync="donwload"
         ref="seleccionfiltersref"
-      ></c-simple-data-table>
+      >
+        <template slot="postulante" slot-scope="{ item }">
+          <div>{{ item.postulante.paciente.ApellidosNombres }}</div>
+        </template>
+      </c-simple-data-table>
     </v-card-text>
     <seleccionform
       ref="seleccionformref"
@@ -60,6 +64,12 @@ export default {
         align: "start",
         sortable: false,
         value: "codigoPostulante",
+      },
+      {
+        text: "Postulante",
+        align: "start",
+        sortable: false,
+        value: "postulante",
       },
       {
         text: "F. Retorno",

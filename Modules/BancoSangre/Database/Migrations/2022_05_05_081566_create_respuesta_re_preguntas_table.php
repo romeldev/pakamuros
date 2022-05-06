@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateRespuestasRePreguntaTable extends Migration
+class CreateRespuestaRePreguntasTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,17 +13,17 @@ class CreateRespuestasRePreguntaTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_respuestasRePregunta', function (Blueprint $table) {
+        Schema::create('respuesta_re_preguntas', function (Blueprint $table) {
             $table->id();
             $table->string('respuesta',200);
             $table->string('codigo',20);
-            $table->bigInteger('id_preguntasVF');
-            $table->bigInteger('id_respuestaEncVF');
+            $table->bigInteger('pregunta_vf_id');
+            $table->bigInteger('respuestas_enc_vf_id');
 
             $table->timestamps();
 
-            $table->foreign('id_preguntasVF')->references('id')->on('bs_preguntasVF') ;
-            $table->foreign('id_respuestaEncVF')->references('id')->on('bs_respuestaEncVF') ;
+            $table->foreign('pregunta_vf_id')->references('id')->on('bs_preguntas_vf') ;
+            $table->foreign('respuestas_enc_vf_id')->references('id')->on('bs_respuestas_enc_vf') ;
         });
     }
 
@@ -34,6 +34,6 @@ class CreateRespuestasRePreguntaTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_respuestasRePregunta');
+        Schema::dropIfExists('respuesta_re_preguntas');
     }
 }

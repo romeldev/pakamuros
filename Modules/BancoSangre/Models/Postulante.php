@@ -2,17 +2,14 @@
 
 namespace Modules\BancoSangre\Models;
 
+use App\Models\Paciente;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Postulante extends Model
 {
 
-    protected $connection = 'sqlsrv';
-    protected $table = "bs_postulante";
-    protected $primaryKey = "id";
-    public $timestamps = false;
-    public $incrementing = true;
+    protected $table = "bs_postulantes";
 
     protected $fillable = [
         "idPacienteGalanhos",
@@ -22,38 +19,38 @@ class Postulante extends Model
 
     public function solicitudes()
     {
-        return $this->hasMany(Solicitud::class, 'id_postulante');
+        return $this->hasMany(Solicitud::class);
     }
 
     public function viajes()
     {
-        return $this->hasMany(Viaje::class, 'id_postulante');
+        return $this->hasMany(Viaje::class);
     }
 
     public function donaciones()
     {
-        return $this->hasMany(Donante::class, 'id_postulante');
+        return $this->hasMany(Donante::class);
     }
 
     public function paciente()
     {
-        return $this->belongsTo(Paciente::class, 'IdPaciente', 'idPacienteGalanhos');
+        return $this->belongsTo(Paciente::class, 'idPacienteGalanhos', 'IdPaciente');
     }
 
     public function updatePaciente($newData)
     {
         $paciente = $this->paciente;
         if (isset($newData->idEstadoCivil)) {
-            $paciente->idEstadoCivil = $newData->idEstadoCivil;
+            $paciente->IdEstadoCivil = $newData->idEstadoCivil;
         }
         if (isset($newData->idTipoOcupacion)) {
-            $paciente->idTipoOcupacion = $newData->idTipoOcupacion;
+            $paciente->IdTipoOcupacion = $newData->idTipoOcupacion;
         }
         if (isset($newData->telefono)) {
-            $paciente->telefono = $newData->telefono;
+            $paciente->Telefono = $newData->telefono;
         }
         if (isset($newData->email)) {
-            $paciente->email = $newData->email;
+            $paciente->Email = $newData->email;
         }
         $paciente->save();
     }

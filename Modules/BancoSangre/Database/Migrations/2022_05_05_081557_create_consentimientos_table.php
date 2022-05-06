@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateSignosVitalesTable extends Migration
+class CreateConsentimientosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,14 +13,10 @@ class CreateSignosVitalesTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_signosVitales', function (Blueprint $table) {
+        Schema::create('bs_consentimientos', function (Blueprint $table) {
             $table->id();
-            $table->string('signoVital',150)->unique();
-            $table->string('abreviatura',7)->unique();
-            $table->integer('nValores');
-            $table->string('unidadPresValor',15);
+            $table->text('textoConsentimiento',4000);
             $table->boolean('estado')->default(true);
-
 
             $table->timestamps();
         });
@@ -33,6 +29,6 @@ class CreateSignosVitalesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_signosVitales');
+        Schema::dropIfExists('bs_consentimientos');
     }
 }

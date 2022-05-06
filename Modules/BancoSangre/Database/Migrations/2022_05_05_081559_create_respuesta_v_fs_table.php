@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateConsentimientoTable extends Migration
+class CreateRespuestaVFsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,11 @@ class CreateConsentimientoTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_consentimiento', function (Blueprint $table) {
+        Schema::create('bs_respuestas_vf', function (Blueprint $table) {
             $table->id();
-            $table->string('textoConsentimiento',4000);
+            $table->string('respuesta',10)->unique();
             $table->boolean('estado')->default(true);
+
 
             $table->timestamps();
         });
@@ -29,6 +30,6 @@ class CreateConsentimientoTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_consentimiento');
+        Schema::dropIfExists('bs_respuestas_vf');
     }
 }

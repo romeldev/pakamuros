@@ -2,6 +2,7 @@
 
 namespace Modules\BancoSangre\Models;
 
+use App\Models\Paciente;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,17 +10,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Solicitud extends Model
 {
 
-    protected $connection = 'sqlsrv';
     protected $table = "bs_solicitudes";
-    protected $primaryKey = "id";
 
     protected $fillable = [
-        "id_postulante",
+        "postulante_id",
         "fechaSolicitud",
         "codigoPostulante",
-        "id_estadoExamenFisico",
+        "estadoexamenfisico_id",
         "obser_examenFisico",
-        "id_precalifica",
+        "precalificacion_id",
         "motivoRetorno",
         "tiempoRetorno",
         "fechaRetorno",
@@ -28,34 +27,34 @@ class Solicitud extends Model
         "fechaUltimaMenstruación",
         "fechaUltimoParto",
         "numGestaciones",
-        "id_tipoDonante",
-        "id_calificaDonante",
+        "tipodonante_id",
+        "calificadonante_id",
         "id_pacienteGalenhos"
     ];
 
     public function postulante()
     {
-        return $this->belongsTo(postulante::class, 'id_postulante', 'id');
+        return $this->belongsTo(postulante::class, 'postulante_id');
     }
 
     public function estadoExamenFisico()
     {
-        return $this->belongsTo(estadoExamenFisico::class, 'id_estadoExamenFisico', 'id');
+        return $this->belongsTo(estadoExamenFisico::class, 'estadoexamenfisico_id');
     }
 
-    public function preCalifica()
+    public function preCalificacion()
     {
-        return $this->belongsTo(preCalifica::class, 'id_precalifica', 'id');
+        return $this->belongsTo(preCalificacion::class, 'precalificacion_id');
     }
 
     public function tipoDonante()
     {
-        return $this->belongsTo(tiposDonante::class, 'id_tipoDonante', 'id');
+        return $this->belongsTo(tiposDonante::class, 'tipodonante_id');
     }
 
     public function calificaDonante()
     {
-        return $this->belongsTo(calificaDonante::class, 'id_calificaDonante', 'id');
+        return $this->belongsTo(calificaDonante::class, 'calificadonante_id');
     }
 
     public function respuestasEncVF()

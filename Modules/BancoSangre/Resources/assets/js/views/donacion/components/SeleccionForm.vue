@@ -56,14 +56,14 @@
             </div>
             <div class="p-1 col-sm-4 col-lg-3">
               <v-select
-                v-model="form.id_tipoDonante"
+                v-model="form.tipodonante_id"
                 :items="meta.tipos_donante"
                 dense
                 outlined
                 label="Tipo Donante"
                 hide-details="auto"
-                :error="form.errors.has('id_tipoDonante')"
-                :error-messages="form.errors.get('id_tipoDonante')"
+                :error="form.errors.has('tipodonante_id')"
+                :error-messages="form.errors.get('tipodonante_id')"
                 :readonly="readonly"
               ></v-select>
             </div>
@@ -215,7 +215,7 @@
       </div>
       <c-modal-paciente
         ref="don_mdl_pac"
-        @selected="cargarPostulante($event)"
+        @selected="cargarPaciente($event)"
       ></c-modal-paciente>
       <c-modal-paciente
         ref="don_mdl_don"
@@ -243,13 +243,13 @@ export default {
     action: "create",
     form: new Form({
       id: null,
-      id_postulante: null,
+      postulante_id: null,
       postulante: {},
       fechaSolicitud: Moment().format("YYYY-MM-DD HH:mm"),
       codigoPostulante: null,
-      id_estadoExamenFisico: null,
+      estadoexamenfisico_id: null,
       obser_examenFisico: null,
-      id_precalifica: null,
+      precalificacion_id: null,
       motivoRetorno: null,
       tiempoRetorno: null,
       fechaRetorno: null,
@@ -258,8 +258,8 @@ export default {
       fechaUltimaMenstruación: null,
       fechaUltimoParto: null,
       numGestaciones: null,
-      id_tipoDonante: null,
-      id_calificaDonante: null,
+      tipodonante_id: null,
+      calificadonante_id: null,
       id_pacienteGalenhos: null,
       pacienteGalenhos: null,
       viajes: [],
@@ -281,7 +281,7 @@ export default {
       telefono: null,
       email: null,
       lugar_trabajo: null,
-      isUpdated: false
+      isUpdated: false,
     }),
     tableHeaders: [
       { value: "lugar", text: "Lugar" },
@@ -377,12 +377,13 @@ export default {
         this.saving = false;
       }
     },
-    cargarPostulante(data) {
+    cargarPaciente(data) {
       this.form.id_pacienteGalenhos = data.IdPaciente;
       this.form.pacienteGalenhos = data.ApellidosNombres;
     },
     cargarDonante(data) {
-      this.form.id_postulante = data.IdPaciente;
+      this.form.postulante_id = data.IdPaciente;
+      this.getPostulante(data.IdPaciente);
       this.postulante.fillForce(data);
       this.postulante.isUpdated = false;
       //this.setpostulante = data;
@@ -390,6 +391,16 @@ export default {
     limpiarPostulante() {
       this.postulante.clear();
       this.postulante.reset();
+    },
+    getPostulante(paciente_id) {
+      axios
+        .get(`/bancosangre/donacion/postulante/by_paciente_id/${paciente_id}`)
+        .then(({ data }) => {
+          if (data.id) {
+            console.log(data);
+            this.form.viajes.push(...data.viajes);
+          }
+        });
     },
   },
 };

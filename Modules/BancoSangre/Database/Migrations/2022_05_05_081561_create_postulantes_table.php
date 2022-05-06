@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePrecalificaTable extends Migration
+class CreatePostulantesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,10 @@ class CreatePrecalificaTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_precalifica', function (Blueprint $table) {
+        Schema::create('bs_postulantes', function (Blueprint $table) {
             $table->id();
-            $table->string('precalifica',12)->unique();
-            $table->boolean('estado')->default(true);
-
-
+            $table->integer('idPacienteGalanhos')->unique();
+            $table->string('lugarTrabajo',250)->nullable();
             $table->timestamps();
         });
     }
@@ -30,6 +28,6 @@ class CreatePrecalificaTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_precalifica');
+        Schema::dropIfExists('bs_postulantes');
     }
 }

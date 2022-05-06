@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEspecialistaTable extends Migration
+class CreateSignosVitalesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,15 @@ class CreateEspecialistaTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_especialista', function (Blueprint $table) {
+        Schema::create('bs_signos_vitales', function (Blueprint $table) {
             $table->id();
-            $table->integer('idEspecialistaGalenhos')->unique();
-            
+            $table->string('signoVital',150)->unique();
+            $table->string('abreviatura',7)->unique();
+            $table->integer('nValores');
+            $table->string('unidadPresValor',15);
+            $table->boolean('estado')->default(true);
+
+
             $table->timestamps();
         });
     }
@@ -28,6 +33,6 @@ class CreateEspecialistaTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_especialista');
+        Schema::dropIfExists('bs_signos_vitales');
     }
 }

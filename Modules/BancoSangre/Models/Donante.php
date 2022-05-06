@@ -7,11 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Donante extends Model
 {
-    protected $connection = 'sqlsrv';
-    protected $table = "bs_donante";
-    protected $primaryKey = "id";
-    public $timestamps = false;
-    public $incrementing = true;
+    protected $table = "bs_donantes";
 
     protected $fillable = [
         "codigo",

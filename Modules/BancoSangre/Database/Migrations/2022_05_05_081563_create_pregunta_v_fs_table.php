@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePreguntasVFTable extends Migration
+class CreatePreguntaVFsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,19 +13,19 @@ class CreatePreguntasVFTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_preguntasVF', function (Blueprint $table) {
+        Schema::create('bs_preguntas_vf', function (Blueprint $table) {
             $table->id();
             $table->integer('ordenPregunta');
             $table->String('pregunta',250)->unique();
             $table->boolean('tieneRePregunta');
             $table->integer('nCamposResRepregunta');
             $table->string('rePregunta',200);
-            $table->bigInteger('id_utilizaCatalogo');
+            $table->bigInteger('utilizacatagolo_id');
 
 
             $table->timestamps();
 
-            $table->foreign('id_utilizaCatalogo')->references('id')->on('bs_utilizaCatalogo') ;
+            $table->foreign('utilizacatagolo_id')->references('id')->on('bs_utiliza_catalogos') ;
 
         });
     }
@@ -37,6 +37,6 @@ class CreatePreguntasVFTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_preguntasVF');
+        Schema::dropIfExists('bs_preguntas_vf');
     }
 }

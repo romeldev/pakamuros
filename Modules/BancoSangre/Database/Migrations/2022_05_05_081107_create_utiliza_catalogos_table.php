@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePostulanteTable extends Migration
+class CreateUtilizaCatalogosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,11 @@ class CreatePostulanteTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_postulante', function (Blueprint $table) {
+        Schema::create('bs_utiliza_catalogos', function (Blueprint $table) {
             $table->id();
-            $table->integer('idPacienteGalanhos')->unique();
-            $table->string('lugarTrabajo',250)->nullable();
+            $table->string('catalogo',12)->unique();
+            $table->boolean('estado')->default(true);
+
             $table->timestamps();
         });
     }
@@ -28,6 +29,6 @@ class CreatePostulanteTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_postulante');
+        Schema::dropIfExists('bs_utiliza_catalogos');
     }
 }

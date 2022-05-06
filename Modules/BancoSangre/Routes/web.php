@@ -22,9 +22,14 @@ Route::prefix('bancosangre')->group(function () {
 
         Route::prefix('seleccion')->group(function () {
 
-            Route::get('filter', 'SolcicitudDonacionController@filter');
-            Route::get('records', 'SolcicitudDonacionController@records');
-            Route::post('/', 'SolcicitudDonacionController@store');
+            Route::get('filter', 'SolicitudDonacionController@filter');
+            Route::get('records', 'SolicitudDonacionController@records');
+            Route::post('/', 'SolicitudDonacionController@store');
+        });
+        //Postulante Resources
+        Route::prefix('postulante')->group(function () {
+
+            Route::get('by_paciente_id/{paciente_id}', 'PostulanteController@showByPacienteId');
         });
     });
 });

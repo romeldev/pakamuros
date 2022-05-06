@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEstadoExamenFisicoTable extends Migration
+class CreateTipoDonantesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,19 +13,19 @@ class CreateEstadoExamenFisicoTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_estadoExamenFisico', function (Blueprint $table) {
+        Schema::create('bs_tipos_donante', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre', 12)->unique();
+            $table->string('tipoDonante', 25)->unique();
             $table->boolean('estado')->default(true);
 
             $table->timestamps();
         });
 
-        DB::table('bs_estadoExamenFisico')->insert(
+        DB::table('bs_tipos_donante')->insert(
             [
-                ['nombre' => 'Pendiente'],
-                ['nombre' => 'Aprobado'],
-                ['nombre' => 'Desaprobado']
+                ['tipoDonante' => 'Voluntario'],
+                ['nombre' => 'Autologo'],
+                ['nombre' => 'Reposición']
             ]
         );
     }
@@ -37,6 +37,6 @@ class CreateEstadoExamenFisicoTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_estadoExamenFisico');
+        Schema::dropIfExists('bs_tipos_donante');
     }
 }

@@ -7,11 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class TiposDonante extends Model
 {
-    protected $connection = 'sqlsrv';
-    protected $table = "bs_tiposDonante";
-    protected $primaryKey = "id";
-    public $timestamps = false;
-    public $incrementing = true;
+    protected $table = "bs_tipos_donante";
 
     protected $fillable = [
         "tipoDonante",

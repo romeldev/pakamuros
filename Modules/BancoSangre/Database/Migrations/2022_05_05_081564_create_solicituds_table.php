@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateSolicitudesTable extends Migration
+class CreateSolicitudsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -15,12 +15,12 @@ class CreateSolicitudesTable extends Migration
     {
         Schema::create('bs_solicitudes', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('id_postulante');
+            $table->bigInteger('postulante_id');
             $table->datetime('fechaSolicitud')->useCurrent();
             $table->string('codigoPostulante', 6);
-            $table->bigInteger('id_estadoExamenFisico')->default(1);
+            $table->bigInteger('estadoexamenfisico_id')->default(1);
             $table->string('obser_examenFisico', 250)->nullable();
-            $table->bigInteger('id_precalifica')->nullable();
+            $table->bigInteger('precalificacion_id')->nullable();
             $table->string('motivoRetorno', 150)->nullable();
             $table->integer('tiempoRetorno')->nullable();
             $table->date('fechaRetorno')->nullable();
@@ -29,17 +29,17 @@ class CreateSolicitudesTable extends Migration
             $table->date('fechaUltimaMenstruación')->nullable();
             $table->date('fechaUltimoParto')->nullable();
             $table->integer('numGestaciones')->default(0);
-            $table->bigInteger('id_tipoDonante');
-            $table->bigInteger('id_calificaDonante')->nullable();
+            $table->bigInteger('tipodonante_id');
+            $table->bigInteger('calificadonante_id')->nullable();
             $table->integer('id_pacienteGalenhos')->nullable();
 
             $table->timestamps();
 
-            $table->foreign('id_postulante')->references('id')->on('bs_postulante');
-            $table->foreign('id_estadoExamenFisico')->references('id')->on('bs_estadoExamenFisico');
-            $table->foreign('id_precalifica')->references('id')->on('bs_precalifica');
-            $table->foreign('id_tipoDonante')->references('id')->on('bs_tiposDonante');
-            $table->foreign('id_calificaDonante')->references('id')->on('bs_calificaDonante');
+            $table->foreign('postulante_id')->references('id')->on('bs_postulantes');
+            $table->foreign('estadoexamenfisico_id')->references('id')->on('bs_estados_examen_fisico');
+            $table->foreign('precalificacion_id')->references('id')->on('bs_precalificaciones');
+            $table->foreign('tipodonante_id')->references('id')->on('bs_tipos_donante');
+            $table->foreign('calificadonante_id')->references('id')->on('bs_califica_donantes');
         });
     }
 

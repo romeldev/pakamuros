@@ -152,6 +152,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ViajeForm_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ViajeForm.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/ViajeForm.vue");
 
 
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
@@ -408,13 +420,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       action: "create",
       form: new Form({
         id: null,
-        id_postulante: null,
+        postulante_id: null,
         postulante: {},
         fechaSolicitud: Moment().format("YYYY-MM-DD HH:mm"),
         codigoPostulante: null,
-        id_estadoExamenFisico: null,
+        estadoexamenfisico_id: null,
         obser_examenFisico: null,
-        id_precalifica: null,
+        precalificacion_id: null,
         motivoRetorno: null,
         tiempoRetorno: null,
         fechaRetorno: null,
@@ -423,8 +435,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         fechaUltimaMenstruación: null,
         fechaUltimoParto: null,
         numGestaciones: null,
-        id_tipoDonante: null,
-        id_calificaDonante: null,
+        tipodonante_id: null,
+        calificadonante_id: null,
         id_pacienteGalenhos: null,
         pacienteGalenhos: null,
         viajes: [],
@@ -657,18 +669,34 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee3, null, [[0, 17, 21, 24]]);
       }))();
     },
-    cargarPostulante: function cargarPostulante(data) {
+    cargarPaciente: function cargarPaciente(data) {
       this.form.id_pacienteGalenhos = data.IdPaciente;
       this.form.pacienteGalenhos = data.ApellidosNombres;
     },
     cargarDonante: function cargarDonante(data) {
-      this.form.id_postulante = data.IdPaciente;
+      this.form.postulante_id = data.IdPaciente;
+      this.getPostulante(data.IdPaciente);
       this.postulante.fillForce(data);
       this.postulante.isUpdated = false; //this.setpostulante = data;
     },
     limpiarPostulante: function limpiarPostulante() {
       this.postulante.clear();
       this.postulante.reset();
+    },
+    getPostulante: function getPostulante(paciente_id) {
+      var _this4 = this;
+
+      axios.get("/bancosangre/donacion/postulante/by_paciente_id/".concat(paciente_id)).then(function (_ref) {
+        var data = _ref.data;
+
+        if (data.id) {
+          var _this4$form$viajes;
+
+          console.log(data);
+
+          (_this4$form$viajes = _this4.form.viajes).push.apply(_this4$form$viajes, _toConsumableArray(data.viajes));
+        }
+      });
     }
   }
 });
@@ -1043,18 +1071,18 @@ var render = function() {
                           outlined: "",
                           label: "Tipo Donante",
                           "hide-details": "auto",
-                          error: _vm.form.errors.has("id_tipoDonante"),
+                          error: _vm.form.errors.has("tipodonante_id"),
                           "error-messages": _vm.form.errors.get(
-                            "id_tipoDonante"
+                            "tipodonante_id"
                           ),
                           readonly: _vm.readonly
                         },
                         model: {
-                          value: _vm.form.id_tipoDonante,
+                          value: _vm.form.tipodonante_id,
                           callback: function($$v) {
-                            _vm.$set(_vm.form, "id_tipoDonante", $$v)
+                            _vm.$set(_vm.form, "tipodonante_id", $$v)
                           },
-                          expression: "form.id_tipoDonante"
+                          expression: "form.tipodonante_id"
                         }
                       })
                     ],
@@ -1406,7 +1434,7 @@ var render = function() {
               ref: "don_mdl_pac",
               on: {
                 selected: function($event) {
-                  return _vm.cargarPostulante($event)
+                  return _vm.cargarPaciente($event)
                 }
               }
             }),

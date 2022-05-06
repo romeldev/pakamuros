@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Permanencia extends Model
 {
-    protected $table = "permanencias";
+    protected $table = "bs_permanencias";
     public $timestamps = false;
 
     protected static function booted()

@@ -8,11 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class RespuestaEncVF extends Model
 {
 
-    protected $connection = 'sqlsrv';
-    protected $table = "bs_respuestaEncVF";
-    protected $primaryKey = "id";
-    public $timestamps = false;
-    public $incrementing = true;
+    protected $table = "bs_respuestas_enc_vf";
 
     protected $fillable = [
         "id_respuestaVF",

@@ -13,13 +13,13 @@ class CreatePermanenciasTable extends Migration
      */
     public function up()
     {
-        Schema::create('permanencias', function (Blueprint $table) {
+        Schema::create('bs_permanencias', function (Blueprint $table) {
             $table->id();
             $table->string('nombre', 20)->unique();
             $table->string('abreviatura', 7)->unique();
             $table->boolean('estado')->default(true);
         });
-        DB::table('permanencias')->insert(
+        DB::table('bs_permanencias')->insert(
             [
                 ['nombre' => 'Años', 'abreviatura' => 'A'],
                 ['nombre' => 'Mes', 'abreviatura' => 'M'],
@@ -36,6 +36,6 @@ class CreatePermanenciasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('permanencias');
+        Schema::dropIfExists('bs_permanencias');
     }
 }

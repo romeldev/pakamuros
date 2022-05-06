@@ -11,8 +11,9 @@ use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\Postulante;
 use Modules\BancoSangre\Models\Solicitud;
 use Modules\BancoSangre\Http\Resources\BSSolicitudResource;
+use Modules\BancoSangre\Models\Viaje;
 
-class SolcicitudDonacionController extends Controller
+class SolicitudDonacionController extends Controller
 {
     public function filter()
     {
@@ -39,21 +40,27 @@ class SolcicitudDonacionController extends Controller
     }
     public function store(Request $request)
     {
-        $filtered = $request->except(['id_estadoExamenFisico', 'obser_examenFisico', 'numGestaciones','id']);
+        $filtered = $request->except(['estadoexamenfisico_id', 'obser_examenFisico', 'numGestaciones', 'id']);
         DB::beginTransaction();
         try {
             $postulante = Postulante::createOrGet((object)$request->postulante);
-            if (isset($request->postulante->isUpdated)) {
+            if (needle($request->postulante)->isUpdated) {
                 $postulante->updatePaciente((object)$request->postulante);
             }
             $solicitud = new Solicitud($filtered);
+            $viajes = collect($request->viajes);
+            $viajes = $viajes->where('id', '=', null);
+            $viajes = $viajes->map(function ($viaje) {
+                return new Viaje($viaje);
+            });
             //$solicitud->
             $postulante->solicitudes()->save($solicitud);
+            $postulante->viajes()->saveMany($viajes);
         } catch (\Throwable $th) {
             DB::rollBack();
             return response()->json($th->getMessage(), 501);
         }
         db::commit();
-        return response()->json($solicitud);
+        return response()->json(new BSSolicitudResource($solicitud));
     }
 }

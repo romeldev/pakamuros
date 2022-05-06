@@ -7,12 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class CalificaDonante extends Model
 {
-
-    protected $connection = 'sqlsrv';
-    protected $table = "bs_calificaDonante";
-    protected $primaryKey = "id";
-    public $timestamps = false;
-    public $incrementing = true;
+    protected $table = "bs_califica_donantes";
 
     protected $fillable = [
         "calificacion",

@@ -7,12 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class ExamenFisico extends Model
 {
-
-    protected $connection = 'sqlsrv';
-    protected $table = "bs_examenFisico";
-    protected $primaryKey = "id";
-    public $timestamps = false;
-    public $incrementing = true;
+    protected $table = "bs_examenes_fisicos";
 
     protected $fillable = [
         "valor1",

@@ -8,18 +8,18 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Viaje extends Model
 {
 
-    protected $connection = 'sqlsrv';
-    protected $table = "bs_viaje";
-    protected $primaryKey = "id";
-    public $timestamps = false;
-    public $incrementing = true;
+    protected $table = "bs_viajes";
 
     protected $fillable = [
         "lugar",
         "valorPermanencia",
         "permanencia_id",
         "fechaViaje",
-        "id_postulante"
+        "postulante_id"
+    ];
+
+    protected $casts = [
+        'valorPermanencia' => 'integer'
     ];
 
     public function permanencia()
@@ -29,6 +29,6 @@ class Viaje extends Model
 
     public function postulante()
     {
-        return $this->belongsTo(postulante::class, 'id_postulante', 'id');
+        return $this->belongsTo(postulante::class);
     }
 }

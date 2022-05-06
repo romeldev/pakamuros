@@ -58,6 +58,7 @@
 export default {
   props: {
     apiResource: String,
+    alterApiResource: String,
     donwload: { type: Boolean, default: false },
     headers: {
       type: Array,
@@ -108,8 +109,12 @@ export default {
       this.loading_submit = await false;
     },
     getRecords() {
-      return (new Form())
-        .get(`/${this.apiResource}/records?${this.getQueryParameters()}`)
+      let url = `/${this.apiResource}/records?`;
+      if (this.alterApiResource) {
+        url = `${this.alterApiResource}?`;
+      }
+      return new Form()
+        .get(`${url}${this.getQueryParameters()}`)
         .then(({ data }) => {
           this.records = data.data;
           this.pagination = data;

@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateCalificaDonanteTable extends Migration
+class CreatePrecalificasTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,9 @@ class CreateCalificaDonanteTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_calificaDonante', function (Blueprint $table) {
+        Schema::create('bs_precalificaciones', function (Blueprint $table) {
             $table->id();
-            $table->string('calificacion',12)->unique();
+            $table->string('precalifica',12)->unique();
             $table->boolean('estado')->default(true);
 
 
@@ -30,6 +30,6 @@ class CreateCalificaDonanteTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_calificaDonante');
+        Schema::dropIfExists('bs_precalificaciones');
     }
 }

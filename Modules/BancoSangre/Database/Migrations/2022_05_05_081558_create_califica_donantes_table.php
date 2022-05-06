@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateRespuestaVFTable extends Migration
+class CreateCalificaDonantesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,9 @@ class CreateRespuestaVFTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_respuestaVF', function (Blueprint $table) {
+        Schema::create('bs_califica_donantes', function (Blueprint $table) {
             $table->id();
-            $table->string('respuesta',10)->unique();
+            $table->string('calificacion',12)->unique();
             $table->boolean('estado')->default(true);
 
 
@@ -30,6 +30,6 @@ class CreateRespuestaVFTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_respuestaVF');
+        Schema::dropIfExists('bs_califica_donantes');
     }
 }
