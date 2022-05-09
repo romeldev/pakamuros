@@ -11,6 +11,7 @@
         "php": "^7.2.5|^8.0",
         "awobaz/compoships": "^2.1",
         "barryvdh/laravel-dompdf": "^0.8.7",
+        "barryvdh/laravel-snappy": "^1.0",
         "beyondcode/laravel-websockets": "^1.9",
         "carlos-meneses/laravel-mpdf": "^2.1",
         "doctrine/dbal": "^2.12.1",
@@ -19,6 +20,8 @@
         "fruitcake/laravel-cors": "^2.0",
         "geekcom/phpjasper": "^3.3",
         "guzzlehttp/guzzle": "^6.3.1|^7.0.1",
+        "h4cc/wkhtmltoimage-amd64": "^0.12.4",
+        "h4cc/wkhtmltopdf-amd64": "^0.12.4",
         "laravel/framework": "^7.29",
         "laravel/tinker": "^2.5",
         "laravel/ui": "2.*",
@@ -26,7 +29,8 @@
         "mpdf/mpdf": "^8.0",
         "nwidart/laravel-modules": "^8.2",
         "pusher/pusher-php-server": "^4.1",
-        "react/dns": "^1.4"
+        "react/dns": "^1.4",
+        "robgridley/zebra": "^2.0"
     },
     "require-dev": {
         "facade/ignition": "^2.0",

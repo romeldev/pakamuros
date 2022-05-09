@@ -54,4 +54,9 @@ class CommonController extends Controller
         $meta = isset($request->per_page) ? $pacienteQuery->paginate($request->per_page) : $pacienteQuery->get();
         return PacienteResource::collection($meta);
     }
+    private function getMetaSeries()
+    {
+        $meta['series'] = TipoEstadoCivil::DisplaySelect();
+        return response()->json($meta);
+    }
 }
