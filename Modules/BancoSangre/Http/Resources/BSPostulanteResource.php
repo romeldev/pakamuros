@@ -19,7 +19,7 @@ class BSPostulanteResource extends JsonResource
             'id' => $this->id,
             'idPacienteGalanhos' => $this->idPacienteGalanhos,
             'paciente' => new PacienteResource($this->paciente),
-            'viajes' => $this->viajes,
+            'viajes' => BSViajeResource::collection($this->viajes),
             'donaciones' => $this->donaciones,
             'solicitudes' => $this->solicitudes,
             'lugarTrabajo' => $this->lugarTrabajo,

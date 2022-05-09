@@ -1,1 +1,743 @@
-(window.webpackJsonp=window.webpackJsonp||[]).push([[10],{rMqk:function(e,t,a){"use strict";a.r(t);var o=a("o0o1"),n=a.n(o);function r(e,t,a,o,n,r,i){try{var s=e[r](i),l=s.value}catch(e){return void a(e)}s.done?t(l):Promise.resolve(l).then(o,n)}var i={props:{dialogWidth:{type:String,default:"40rem"}},data:function(){return{dialog:!1,meta:[],rules:{required:function(e){return!!e||"Requerido."}},form:new Form({id:null,lugar:null,valorPermanencia:null,permanencia_id:null,permanencia:null,fechaViaje:null,id_postulante:null,edit:!0})}},computed:{permanencia:{get:function(){return this.form.permanencia_id},set:function(e){if(e){var t=this.meta.permanencias.find((function(t){return t.value==e}));this.form.permanencia_id=t.value,this.form.permanencia=t.text}}}},created:function(){this.getMeta()},methods:{close:function(){this.dialog=!1},getMeta:function(){var e,t=this;return(e=n.a.mark((function e(){var a,o,r;return n.a.wrap((function(e){for(;;)switch(e.prev=e.next){case 0:return e.prev=0,a={service:"getPermanencias"},e.next=4,t.form.get("/bancosangre/common",{params:a});case 4:o=e.sent,r=o.data,t.meta=r,e.next=12;break;case 9:e.prev=9,e.t0=e.catch(0),t.$toast(params.service,"danger");case 12:case"end":return e.stop()}}),e,null,[[0,9]])})),function(){var t=this,a=arguments;return new Promise((function(o,n){var i=e.apply(t,a);function s(e){r(i,o,n,s,l,"next",e)}function l(e){r(i,o,n,s,l,"throw",e)}s(void 0)}))})()},add:function(){this.validateForm()&&(this.$emit("add",this.form.data()),this.form.clear(),this.form.reset(),this.$refs.form.reset(),Toast.fire({icon:"success",title:"VIAJE CARGADO SATISFACTORIAMENTE"}))},validateForm:function(){return!!this.form.lugar&&(!!this.form.valorPermanencia&&(!!this.form.permanencia_id&&!!this.form.fechaViaje))}}},s=a("KHd+"),l=Object(s.a)(i,(function(){var e=this,t=e.$createElement,a=e._self._c||t;return a("div",{staticClass:"text-center"},[a("v-dialog",{attrs:{persistent:"","max-width":e.dialogWidth},scopedSlots:e._u([{key:"activator",fn:function(t){var o=t.on,n=t.attrs;return[a("v-btn",e._g(e._b({attrs:{block:"",color:"primary"}},"v-btn",n,!1),o),[e._v("REGISTRAR VIAJE")])]}}]),model:{value:e.dialog,callback:function(t){e.dialog=t},expression:"dialog"}},[e._v(" "),a("v-card",[a("v-card-title",[a("h6",[e._v("REGISTRO DE VIAJE")])]),e._v(" "),a("v-card-text",{staticClass:"pb-0"},[a("v-form",{ref:"form"},[a("div",{staticClass:"row"},[a("div",{staticClass:"col-sm-6"},[a("v-text-field",{attrs:{rules:[e.rules.required],hideDetails:"auto",outlined:"",type:"date",dense:"",label:"Fecha Viaje"},model:{value:e.form.fechaViaje,callback:function(t){e.$set(e.form,"fechaViaje",t)},expression:"form.fechaViaje"}})],1),e._v(" "),a("div",{staticClass:"col-sm-6"},[a("v-text-field",{attrs:{rules:[e.rules.required],hideDetails:"auto",outlined:"",dense:"",label:"Lugar"},model:{value:e.form.lugar,callback:function(t){e.$set(e.form,"lugar",t)},expression:"form.lugar"}})],1),e._v(" "),a("div",{staticClass:"col-sm-6"},[a("v-select",{attrs:{items:e.meta.permanencias,rules:[e.rules.required],hideDetails:"auto",outlined:"",dense:"",label:"Duracion"},model:{value:e.permanencia,callback:function(t){e.permanencia=t},expression:"permanencia"}})],1),e._v(" "),a("div",{staticClass:"col-sm-6"},[a("v-text-field",{attrs:{rules:[e.rules.required],hideDetails:"auto",outlined:"",dense:"",label:"Permanencia"},model:{value:e.form.valorPermanencia,callback:function(t){e.$set(e.form,"valorPermanencia",t)},expression:"form.valorPermanencia"}})],1)])])],1),e._v(" "),a("v-card-actions",[a("v-spacer"),e._v(" "),a("v-btn",{attrs:{color:"danger",text:""},on:{click:function(t){return e.close()}}},[e._v(" Cerrar")]),e._v(" "),a("v-btn",{attrs:{color:"primary",text:""},on:{click:function(t){return e.add()}}},[e._v(" Agregar")])],1)],1)],1)],1)}),[],!1,null,null,null).exports;function c(e){return function(e){if(Array.isArray(e))return d(e)}(e)||function(e){if("undefined"!=typeof Symbol&&Symbol.iterator in Object(e))return Array.from(e)}(e)||function(e,t){if(!e)return;if("string"==typeof e)return d(e,t);var a=Object.prototype.toString.call(e).slice(8,-1);"Object"===a&&e.constructor&&(a=e.constructor.name);if("Map"===a||"Set"===a)return Array.from(e);if("Arguments"===a||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(a))return d(e,t)}(e)||function(){throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}()}function d(e,t){(null==t||t>e.length)&&(t=e.length);for(var a=0,o=new Array(t);a<t;a++)o[a]=e[a];return o}function u(e,t,a,o,n,r,i){try{var s=e[r](i),l=s.value}catch(e){return void a(e)}s.done?t(l):Promise.resolve(l).then(o,n)}function m(e){return function(){var t=this,a=arguments;return new Promise((function(o,n){var r=e.apply(t,a);function i(e){u(r,o,n,i,s,"next",e)}function s(e){u(r,o,n,i,s,"throw",e)}i(void 0)}))}}var f={props:{apiResource:{type:String}},components:{viajesform:l},data:function(){return{icon:"mdi-clipboard-list",title:"SELECCIÓN DEL DONANTE",dialog:!1,dialogWidth:"60rem",resource:"floors",metaService:"getMetaCRUDDonacion",headers:"",meta:[],loading:!1,saving:!1,action:"create",form:new Form({id:null,postulante_id:null,postulante:{},fechaSolicitud:Moment().format("YYYY-MM-DD HH:mm"),codigoPostulante:null,estadoexamenfisico_id:null,obser_examenFisico:null,precalificacion_id:null,motivoRetorno:null,tiempoRetorno:null,fechaRetorno:null,motivoDefinitivo:null,fechaPrecalifica:null,"fechaUltimaMenstruación":null,fechaUltimoParto:null,numGestaciones:null,tipodonante_id:null,calificadonante_id:null,id_pacienteGalenhos:null,pacienteGalenhos:null,viajes:[],otros:null}),postulante:new Form({IdPaciente:null,apellidosnombres:null,sexo:null,fecha_nac:null,edad:null,procedencia:null,idEstadoCivil:null,domicilio:null,distrito:null,provincia:null,departamento:null,idTipoOcupacion:null,telefono:null,email:null,lugar_trabajo:null,isUpdated:!1}),tableHeaders:[{value:"lugar",text:"Lugar"},{value:"valorPermanencia",text:"Duracion",width:"2rem"},{value:"permanencia",text:"permanencia"},{value:"fechaViaje",text:"Fecha"},{value:"action",text:"",width:"2rem"}]}},computed:{readonly:function(){return"delete"===this.action||"show"===this.action}},mounted:function(){this.getMeta()},methods:{closeForm:function(){this.dialog=!1,this.form.clear(),this.form.reset()},openForm:function(e){var t=this;return m(n.a.mark((function a(){return n.a.wrap((function(a){for(;;)switch(a.prev=a.next){case 0:if(t.form.clear(),t.form.reset(),t.dialog=!0,t.action=e.action,t.item=e.item,!t.item){a.next=14;break}if(!t.showRequest){a.next=12;break}return a.next=9,t.getItem(t.item.id);case 9:t.item=a.sent,a.next=13;break;case 12:t.item=JSON.parse(JSON.stringify(t.item));case 13:t.form.fill(t.item);case 14:case"end":return a.stop()}}),a)})))()},getMeta:function(){var e=this;return m(n.a.mark((function t(){var a,o,r;return n.a.wrap((function(t){for(;;)switch(t.prev=t.next){case 0:if(e.metaService){t.next=2;break}return t.abrupt("return");case 2:return t.prev=2,a={service:e.metaService},t.next=6,e.form.get("/bancosangre/common",{params:a});case 6:o=t.sent,r=o.data,e.meta=r,t.next=14;break;case 11:t.prev=11,t.t0=t.catch(2),e.$toast(params.service,"danger");case 14:case"end":return t.stop()}}),t,null,[[2,11]])})))()},submit:function(e){var t=this;return m(n.a.mark((function e(){var a,o;return n.a.wrap((function(e){for(;;)switch(e.prev=e.next){case 0:if(e.prev=0,t.form.clear(),t.saving=!0,"delete"!==t.action||confirm("¿Realmente desea eliminar el registro?")){e.next=5;break}return e.abrupt("return");case 5:return t.form.postulante=t.postulante.data(),e.next=8,t.form.req("/".concat(t.apiResource),t.action);case 8:a=e.sent,o=a.data,"create"===t.action&&Toast("registro creado!","success"),"edit"===t.action&&Toast("registro actualizado!","success"),"delete"===t.action&&Toast("registro eliminado!","success"),t.$emit("submited",{action:t.action,item:o}),t.closeForm(),e.next=21;break;case 17:e.prev=17,e.t0=e.catch(0),(!e.t0.response||e.t0.response&&422!==e.t0.response.status)&&Toast(e.t0.message,"danger"),e.t0.response&&422===e.t0.response.status&&t.form.errors.has("box_error")&&Toast(t.form.errors.get("box_error"),"error");case 21:return e.prev=21,t.saving=!1,e.finish(21);case 24:case"end":return e.stop()}}),e,null,[[0,17,21,24]])})))()},cargarPaciente:function(e){this.form.id_pacienteGalenhos=e.IdPaciente,this.form.pacienteGalenhos=e.ApellidosNombres},cargarDonante:function(e){this.form.postulante_id=e.IdPaciente,this.getPostulante(e.IdPaciente),this.postulante.fillForce(e),this.postulante.isUpdated=!1},limpiarPostulante:function(){this.postulante.clear(),this.postulante.reset()},getPostulante:function(e){var t=this;axios.get("/bancosangre/donacion/postulante/by_paciente_id/".concat(e)).then((function(e){var a,o=e.data;o.id&&(console.log(o),(a=t.form.viajes).push.apply(a,c(o.viajes)))}))}}},p=Object(s.a)(f,(function(){var e=this,t=e.$createElement,a=e._self._c||t;return a("c-resource-form",{attrs:{icon:e.icon,title:e.title,dialogWidth:e.dialogWidth,loading:e.loading,saving:e.saving,dialog:e.dialog,action:e.action},on:{"click-close":function(t){return e.closeForm()},"click-submit":e.submit},scopedSlots:e._u([{key:"body",fn:function(){return[a("div",{staticClass:"row"},[a("div",{staticClass:"p-1 col-12"},[a("v-text-field",{attrs:{dense:"",outlined:"","hide-details":"auto",label:"Paciente","append-icon":"mdi-account-search-outline",clearable:"","clear-icon":"mdi-close-circle",readonly:e.readonly},on:{"click:append":function(t){return e.$refs.don_mdl_pac.openModal()},"click:clear":e.limpiarPostulante,keyup:function(t){return!t.type.indexOf("key")&&e._k(t.keyCode,"enter",13,t.key,"Enter")?null:e.$refs.don_mdl_pac.openModal()}},model:{value:e.form.pacienteGalenhos,callback:function(t){e.$set(e.form,"pacienteGalenhos",t)},expression:"form.pacienteGalenhos"}})],1),e._v(" "),a("div",{staticClass:"p-1 col-12"},[a("div",{staticClass:"p-2 row"},[a("div",{staticClass:"p-1 col-sm-4 col-lg-3"},[a("v-text-field",{attrs:{dense:"",outlined:"",label:"Fecha","hide-details":"auto",error:e.form.errors.has("fechaSolicitud"),"error-messages":e.form.errors.get("fechaSolicitud"),readonly:e.readonly},model:{value:e.form.fechaSolicitud,callback:function(t){e.$set(e.form,"fechaSolicitud",t)},expression:"form.fechaSolicitud"}})],1),e._v(" "),a("div",{staticClass:"p-1 col-sm-4 col-lg-3"},[a("v-text-field",{attrs:{dense:"",outlined:"",label:"Codigo Donante","hide-details":"auto",error:e.form.errors.has("codigoPostulante"),"error-messages":e.form.errors.get("codigoPostulante"),readonly:e.readonly},model:{value:e.form.codigoPostulante,callback:function(t){e.$set(e.form,"codigoPostulante",t)},expression:"form.codigoPostulante"}})],1),e._v(" "),a("div",{staticClass:"p-1 col-sm-4 col-lg-3"},[a("v-select",{attrs:{items:e.meta.tipos_donante,dense:"",outlined:"",label:"Tipo Donante","hide-details":"auto",error:e.form.errors.has("tipodonante_id"),"error-messages":e.form.errors.get("tipodonante_id"),readonly:e.readonly},model:{value:e.form.tipodonante_id,callback:function(t){e.$set(e.form,"tipodonante_id",t)},expression:"form.tipodonante_id"}})],1)])]),e._v(" "),a("div",{staticClass:"p-1 col-sm-6"},[a("div",{staticClass:"p-2 row"},[a("div",{staticClass:"p-1 col-sm-12"},[a("v-text-field",{attrs:{dense:"",outlined:"","hide-details":"auto",label:"Donante","append-icon":"mdi-account-search-outline",clearable:"","clear-icon":"mdi-close-circle",readonly:e.readonly},on:{"click:append":function(t){return e.$refs.don_mdl_don.openModal()},"click:clear":e.limpiarPostulante,keyup:function(t){return!t.type.indexOf("key")&&e._k(t.keyCode,"enter",13,t.key,"Enter")?null:e.$refs.don_mdl_don.openModal()}},model:{value:e.postulante.apellidosnombres,callback:function(t){e.$set(e.postulante,"apellidosnombres",t)},expression:"postulante.apellidosnombres"}})],1),e._v(" "),a("div",{staticClass:"p-1 col-sm-4"},[a("v-text-field",{attrs:{dense:"",outlined:"",label:"Sexo*","hide-details":"auto",readonly:""},model:{value:e.postulante.sexo,callback:function(t){e.$set(e.postulante,"sexo",t)},expression:"postulante.sexo"}})],1),e._v(" "),a("div",{staticClass:"p-1 col-sm-3"},[a("v-text-field",{attrs:{dense:"",outlined:"",label:"Edad*","hide-details":"auto",readonly:""},model:{value:e.postulante.edad,callback:function(t){e.$set(e.postulante,"edad",t)},expression:"postulante.edad"}})],1),e._v(" "),a("div",{staticClass:"p-1 col-sm-5"},[a("v-select",{attrs:{dense:"",outlined:"",items:e.meta.estados_civil,label:"Estado Civil","hide-details":"auto",error:e.form.errors.has("idEstadoCivil"),"error-messages":e.form.errors.get("idEstadoCivil"),readonly:e.readonly},on:{change:function(t){e.postulante.isUpdated=!0}},model:{value:e.postulante.idEstadoCivil,callback:function(t){e.$set(e.postulante,"idEstadoCivil",t)},expression:"postulante.idEstadoCivil"}})],1),e._v(" "),a("div",{staticClass:"p-1 col-sm-6"},[a("v-autocomplete",{attrs:{dense:"",outlined:"",items:e.meta.ocupaciones,label:"Ocupación","hide-details":"auto",error:e.form.errors.has("idTipoOcupacion"),"error-messages":e.form.errors.get("idTipoOcupacion"),readonly:e.readonly},on:{change:function(t){e.postulante.isUpdated=!0}},model:{value:e.postulante.idTipoOcupacion,callback:function(t){e.$set(e.postulante,"idTipoOcupacion",t)},expression:"postulante.idTipoOcupacion"}})],1),e._v(" "),a("div",{staticClass:"p-1 col-sm-6"},[a("v-text-field",{attrs:{dense:"",outlined:"",label:"Telefono*","hide-details":"auto",error:e.form.errors.has("telefono"),"error-messages":e.form.errors.get("telefono"),readonly:e.readonly},on:{change:function(t){e.postulante.isUpdated=!0}},model:{value:e.postulante.telefono,callback:function(t){e.$set(e.postulante,"telefono",t)},expression:"postulante.telefono"}})],1),e._v(" "),a("div",{staticClass:"p-1 col-sm-12"},[a("v-text-field",{attrs:{dense:"",outlined:"",label:"Correo*","hide-details":"auto",error:e.form.errors.has("email"),"error-messages":e.form.errors.get("email"),readonly:e.readonly},on:{change:function(t){e.postulante.isUpdated=!0}},model:{value:e.postulante.email,callback:function(t){e.$set(e.postulante,"email",t)},expression:"postulante.email"}})],1)])]),e._v(" "),a("div",{staticClass:"p-1 col-sm-6"},[a("div",{staticClass:"p-2 row"},[a("div",{staticClass:"p-1 col-12"},[a("viajesform",{on:{add:function(t){return e.form.viajes.push(t)}}}),e._v(" "),a("v-data-table",{staticClass:"elevation-1",attrs:{dense:"",headers:e.tableHeaders,items:e.form.viajes,"disable-sort":"","disable-pagination":"","disable-filtering":"","hide-default-footer":""},scopedSlots:e._u([{key:"item.action",fn:function(t){var o=t.item,n=t.index;return[o.edit?a("v-btn",{attrs:{icon:"",small:"",title:"Eliminar"},on:{click:function(t){return e.removeTable(o,n)}}},[a("v-icon",{attrs:{small:""}},[e._v("mdi-close")])],1):e._e()]}}],null,!0)}),e._v(" "),e.form.errors.has("tables")?a("small",{staticClass:"error--text",domProps:{innerHTML:e._s(e.form.errors.get("tables"))}}):e._e()],1)])]),e._v(" "),a("div",{staticClass:"p-1 col-12"},[a("v-textarea",{attrs:{dense:"",rows:"2",outlined:"",label:"Otros","hide-details":"auto"},model:{value:e.form.otros,callback:function(t){e.$set(e.form,"otros",t)},expression:"form.otros"}})],1)]),e._v(" "),a("c-modal-paciente",{ref:"don_mdl_pac",on:{selected:function(t){return e.cargarPaciente(t)}}}),e._v(" "),a("c-modal-paciente",{ref:"don_mdl_don",on:{selected:function(t){return e.cargarDonante(t)}}})]},proxy:!0}])})}),[],!1,null,null,null);t.default=p.exports}}]);
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([[10],{
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+var _this = undefined;
+
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    form: {
+      type: Object,
+      required: true
+    },
+    donwload: {
+      type: Boolean,
+      "default": false
+    },
+    resource: {
+      type: String,
+      required: true
+    }
+  },
+  data: function data() {
+    return {
+      see_more: true,
+      loading_submit: false,
+      meta: new Array(),
+      records: new Array(),
+      periods: [{
+        value: "month",
+        text: "Por mes"
+      }, {
+        value: "between_months",
+        text: "Entre meses"
+      }, {
+        value: "date",
+        text: "Por fecha"
+      }, {
+        value: "between_dates",
+        text: "Entre fechas"
+      }],
+      pickerOptionsDates: {
+        disabledDate: function disabledDate(time) {
+          time = Moment(time).format("YYYY-MM-DD");
+          return _this.form.date_start > time;
+        }
+      }
+    };
+  },
+  mounted: function mounted() {
+    var _this2 = this;
+
+    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+        while (1) {
+          switch (_context.prev = _context.next) {
+            case 0:
+              _context.next = 2;
+              return axios.get("/".concat(_this2.resource, "/filter")).then(function (response) {
+                _this2.meta = response.data;
+              });
+
+            case 2:
+            case "end":
+              return _context.stop();
+          }
+        }
+      }, _callee);
+    }))();
+  },
+  methods: {
+    clickSeeMore: function clickSeeMore() {
+      this.see_more = this.see_more ? false : true;
+    },
+    clickDownload: function clickDownload(type) {
+      var query = QueryString.stringify(_objectSpread({}, this.form));
+      window.open("/".concat(this.resource, "/").concat(type, "/?").concat(query), "_blank");
+    },
+    changeDisabledDates: function changeDisabledDates() {
+      if (this.form.date_end < this.form.date_start) {
+        this.form.date_end = this.form.date_start;
+      } // this.loadAll();
+
+    },
+    changeDisabledMonths: function changeDisabledMonths() {
+      if (this.form.month_end < this.form.month_start) {
+        this.form.month_end = this.form.month_start;
+      } // this.loadAll();
+
+    },
+    changePeriod: function changePeriod() {
+      if (this.form.period === "month") {
+        this.form.month_start = Moment().format("YYYY-MM");
+        this.form.month_end = Moment().format("YYYY-MM");
+      }
+
+      if (this.form.period === "between_months") {
+        this.form.month_start = Moment().startOf("year").format("YYYY-MM"); //'2019-01';
+
+        this.form.month_end = Moment().endOf("year").format("YYYY-MM");
+      }
+
+      if (this.form.period === "date") {
+        this.form.date_start = Moment().format("YYYY-MM-DD");
+        this.form.date_end = Moment().format("YYYY-MM-DD");
+      }
+
+      if (this.form.period === "between_dates") {
+        this.form.date_start = Moment().startOf("month").format("YYYY-MM-DD");
+        this.form.date_end = Moment().endOf("month").format("YYYY-MM-DD");
+      } // this.loadAll();
+
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=template&id=836c8bcc&":
+/*!*******************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=template&id=836c8bcc& ***!
+  \*******************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("div", { staticClass: "row" }, [
+    _c("div", { staticClass: "col-md-12 col-lg-12 col-xl-12" }, [
+      _c("div", { staticClass: "row" }, [
+        _c("div", { staticClass: "col-lg-8 col-md-8 py-1" }, [
+          _c(
+            "div",
+            { staticClass: "form-group my-0" },
+            [
+              _vm._m(0),
+              _vm._v(" "),
+              !_vm.see_more
+                ? [
+                    _c(
+                      "a",
+                      {
+                        staticClass:
+                          "control-label font-weight-bold text-info font-custom",
+                        on: { click: _vm.clickSeeMore }
+                      },
+                      [_c("strong", [_vm._v(" [+ Ver más]")])]
+                    )
+                  ]
+                : [
+                    _c(
+                      "a",
+                      {
+                        staticClass:
+                          "control-label font-weight-bold text-info font-custom",
+                        on: { click: _vm.clickSeeMore }
+                      },
+                      [_c("strong", [_vm._v(" [- Ver menos]")])]
+                    )
+                  ]
+            ],
+            2
+          )
+        ])
+      ]),
+      _vm._v(" "),
+      _vm.see_more
+        ? _c(
+            "div",
+            { staticClass: "row mt-2" },
+            [
+              [
+                _c(
+                  "div",
+                  { staticClass: "col-md-4 col-lg-3" },
+                  [
+                    _c("v-autocomplete", {
+                      attrs: {
+                        items: _vm.meta.almacenes,
+                        label: "Farmacia",
+                        "hide-details": "",
+                        dense: "",
+                        outlined: "",
+                        clearable: "",
+                        "item-value": "idAlmacen",
+                        "item-text": "descripcion"
+                      },
+                      model: {
+                        value: _vm.form.almacen_id,
+                        callback: function($$v) {
+                          _vm.$set(_vm.form, "almacen_id", $$v)
+                        },
+                        expression: "form.almacen_id"
+                      }
+                    })
+                  ],
+                  1
+                )
+              ],
+              _vm._v(" "),
+              [
+                _c(
+                  "div",
+                  { staticClass: "col-md-4 col-lg-3" },
+                  [
+                    _c("v-autocomplete", {
+                      attrs: {
+                        items: _vm.meta.conceptos,
+                        label: "Concepto",
+                        "hide-details": "",
+                        dense: "",
+                        outlined: "",
+                        clearable: "",
+                        "item-value": "idTipoConcepto",
+                        "item-text": "Concepto"
+                      },
+                      model: {
+                        value: _vm.form.concepto_id,
+                        callback: function($$v) {
+                          _vm.$set(_vm.form, "concepto_id", $$v)
+                        },
+                        expression: "form.concepto_id"
+                      }
+                    })
+                  ],
+                  1
+                )
+              ],
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "col-md-3 col-lg-2" },
+                [
+                  _c("v-select", {
+                    attrs: {
+                      items: _vm.periods,
+                      label: "Periodo",
+                      "hide-details": "",
+                      dense: "",
+                      outlined: ""
+                    },
+                    on: { change: _vm.changePeriod },
+                    model: {
+                      value: _vm.form.period,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "period", $$v)
+                      },
+                      expression: "form.period"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _vm.form.period === "month" ||
+              _vm.form.period === "between_months"
+                ? [
+                    _c(
+                      "div",
+                      { staticClass: "col-md-4 col-lg-2" },
+                      [
+                        _c("v-text-field", {
+                          attrs: {
+                            type: "month",
+                            "value-format": "yyyy-MM",
+                            format: "MM/yyyy",
+                            label: "Mes de",
+                            "hide-details": "",
+                            dense: "",
+                            outlined: ""
+                          },
+                          on: { change: _vm.changeDisabledMonths },
+                          model: {
+                            value: _vm.form.month_start,
+                            callback: function($$v) {
+                              _vm.$set(_vm.form, "month_start", $$v)
+                            },
+                            expression: "form.month_start"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.form.period === "between_months"
+                ? [
+                    _c(
+                      "div",
+                      { staticClass: "col-md-4 col-lg-2" },
+                      [
+                        _c("v-text-field", {
+                          attrs: {
+                            type: "month",
+                            "picker-options": _vm.pickerOptionsMonths,
+                            "value-format": "yyyy-MM",
+                            format: "MM/yyyy",
+                            label: "Mes al",
+                            "hide-details": "",
+                            dense: "",
+                            outlined: ""
+                          },
+                          model: {
+                            value: _vm.form.month_end,
+                            callback: function($$v) {
+                              _vm.$set(_vm.form, "month_end", $$v)
+                            },
+                            expression: "form.month_end"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.form.period === "date" || _vm.form.period === "between_dates"
+                ? [
+                    _c(
+                      "div",
+                      { staticClass: "col-md-4 col-lg-2" },
+                      [
+                        _c("v-text-field", {
+                          attrs: {
+                            type: "date",
+                            "value-format": "yyyy-MM-dd",
+                            format: "dd/MM/yyyy",
+                            label: "Fecha del",
+                            "hide-details": "",
+                            dense: "",
+                            outlined: ""
+                          },
+                          on: { change: _vm.changeDisabledDates },
+                          model: {
+                            value: _vm.form.date_start,
+                            callback: function($$v) {
+                              _vm.$set(_vm.form, "date_start", $$v)
+                            },
+                            expression: "form.date_start"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.form.period === "between_dates"
+                ? [
+                    _c(
+                      "div",
+                      { staticClass: "col-md-4 col-lg-2" },
+                      [
+                        _c("v-text-field", {
+                          attrs: {
+                            type: "date",
+                            "picker-options": _vm.pickerOptionsDates,
+                            "value-format": "yyyy-MM-dd",
+                            format: "dd/MM/yyyy",
+                            label: "Fecha al",
+                            "hide-details": "",
+                            dense: "",
+                            outlined: ""
+                          },
+                          model: {
+                            value: _vm.form.date_end,
+                            callback: function($$v) {
+                              _vm.$set(_vm.form, "date_end", $$v)
+                            },
+                            expression: "form.date_end"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]
+                : _vm._e(),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "col-md-4 col-lg-2" },
+                [
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { color: "primary", loading: _vm.loading_submit },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          return _vm.$emit("clicked")
+                        }
+                      }
+                    },
+                    [
+                      _c("v-icon", { attrs: { left: "" } }, [
+                        _vm._v(" mdi-magnify ")
+                      ]),
+                      _vm._v("\n          Buscar\n        ")
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            2
+          )
+        : _vm._e()
+    ]),
+    _vm._v(" "),
+    _vm.donwload
+      ? _c(
+          "div",
+          { staticClass: "col-12" },
+          [
+            [
+              _c(
+                "v-btn",
+                {
+                  attrs: {
+                    color: "error",
+                    disabled: "",
+                    loading: _vm.loading_submit
+                  },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      return _vm.clickDownload("pdf")
+                    }
+                  }
+                },
+                [
+                  _c("v-icon", { attrs: { left: "" } }, [
+                    _vm._v(" mdi-file-pdf ")
+                  ]),
+                  _vm._v("Exportar PDF")
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { color: "success", loading: _vm.loading_submit },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      return _vm.clickDownload("excel")
+                    }
+                  }
+                },
+                [
+                  _c("v-icon", { attrs: { left: "" } }, [
+                    _vm._v(" mdi-microsoft-excel ")
+                  ]),
+                  _vm._v("Exportar Excel")
+                ],
+                1
+              )
+            ]
+          ],
+          2
+        )
+      : _vm._e()
+  ])
+}
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", { staticClass: "control-label font-custom" }, [
+      _c("strong", [_vm._v("Filtros de busqueda")])
+    ])
+  }
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue":
+/*!******************************************************************************!*\
+  !*** ./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue ***!
+  \******************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _NotaSalidaFilters_vue_vue_type_template_id_836c8bcc___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./NotaSalidaFilters.vue?vue&type=template&id=836c8bcc& */ "./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=template&id=836c8bcc&");
+/* harmony import */ var _NotaSalidaFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./NotaSalidaFilters.vue?vue&type=script&lang=js& */ "./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _NotaSalidaFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _NotaSalidaFilters_vue_vue_type_template_id_836c8bcc___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _NotaSalidaFilters_vue_vue_type_template_id_836c8bcc___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************!*\
+  !*** ./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./NotaSalidaFilters.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=template&id=836c8bcc&":
+/*!*************************************************************************************************************!*\
+  !*** ./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=template&id=836c8bcc& ***!
+  \*************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_template_id_836c8bcc___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./NotaSalidaFilters.vue?vue&type=template&id=836c8bcc& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=template&id=836c8bcc&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_template_id_836c8bcc___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_template_id_836c8bcc___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ })
+
+}]);

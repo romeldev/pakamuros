@@ -8,6 +8,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\BancoSangre\Http\Requests\SolicitudReq;
 use Modules\BancoSangre\Models\Postulante;
 use Modules\BancoSangre\Models\Solicitud;
 use Modules\BancoSangre\Http\Resources\BSSolicitudResource;
@@ -38,7 +39,7 @@ class SolicitudDonacionController extends Controller
         //$solicitud = Solicitud::whereDate('created_at', '>=',$d_start)->whereDate('created_at', '<=',$d_end);
         return $solicitud;
     }
-    public function store(Request $request)
+    public function store(SolicitudReq $request)
     {
         $filtered = $request->except(['estadoexamenfisico_id', 'obser_examenFisico', 'numGestaciones', 'id']);
         DB::beginTransaction();

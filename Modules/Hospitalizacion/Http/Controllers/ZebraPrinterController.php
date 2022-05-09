@@ -7,12 +7,15 @@ use Illuminate\Routing\Controller;
 
 class ZebraPrinterController extends Controller
 {
-    public function test()
+    public function test(Request $request)
     {
         $data = [];
         $view = view('hospitalizacion::zebra.printer', compact('data'));
         $imagerpt = new ImageReport();
-        return $imagerpt->getZPL($view);
+        if (isset($request->print)) {
+            return $imagerpt->getZPL($view);
+        }
+        return $imagerpt->loadHTML($view);
         return $view;
     }
 }

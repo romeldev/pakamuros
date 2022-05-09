@@ -304,6 +304,8 @@ export default {
       this.dialog = false;
       this.form.clear();
       this.form.reset();
+      this.postulante.clear();
+      this.postulante.reset();
     },
     async openForm(data) {
       this.form.clear();
@@ -391,6 +393,7 @@ export default {
     limpiarPostulante() {
       this.postulante.clear();
       this.postulante.reset();
+      this.form.viajes = [];
     },
     getPostulante(paciente_id) {
       axios
@@ -398,7 +401,7 @@ export default {
         .then(({ data }) => {
           if (data.id) {
             console.log(data);
-            this.form.viajes.push(...data.viajes);
+            this.form.viajes = data.viajes;
           }
         });
     },
