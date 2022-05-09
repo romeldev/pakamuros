@@ -40,7 +40,7 @@ class ImageReport
         return $image->inline();
     }
 
-    public function getZPL($view)
+    public function getZPL($view, $host='10.0.0.50')
     {
         $image = $this->loadHTML($view);
         $decoder = GdDecoder::fromString($image->getContent());
@@ -49,7 +49,7 @@ class ImageReport
         $zpl = new Builder();
         $zpl->fo(50, 50)->gf($image)->fs();
 
-        $client = new Client('10.0.0.50');
+        $client = new Client($host);
         $client->send($zpl);
     }
 }
