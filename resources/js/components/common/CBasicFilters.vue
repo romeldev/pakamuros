@@ -27,7 +27,7 @@
             </template>
           </div>
         </div>
-        <div class="col-2 py-1">
+        <div class="col-2 py-1" v-if="create">
           <div class="form-group my-0">
             <v-btn
               small
@@ -155,6 +155,7 @@ export default {
   props: {
     form: { type: Object, required: true },
     donwload: { type: Boolean, default: false },
+    create: { type: Boolean, default: false },
     resource: { type: String, required: true },
   },
   data: () => ({

@@ -3,25 +3,27 @@
     <v-card-title>
       <c-basic-filters
         :form.sync="filters"
-        :donwload.sync="donwload"
         :resource="apiResource"
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
         <template v-slot:title> ADMISION EMERGENCIA</template>
-        <template slot="filters" slot-scope="{ meta }">
+        <template slot="filters">
           <div class="col-md-4 col-lg-3">
-            <v-autocomplete
+            <v-text-field
               v-model="filters.almacen_id"
-              :items="meta.almacenes"
-              label="Farmacia"
+              label="Paciente"
               hide-details
               dense
               outlined
               clearable
-              item-value="idAlmacen"
-              item-text="descripcion"
-            ></v-autocomplete>
+              readonly
+              append-icon="mdi-account-search-outline"
+              clear-icon="mdi-close-circle"
+              @click:append="$refs.don_mdl_don.openModal()"
+              @click:clear="limpiarPostulante"
+              v-on:keyup.enter="$refs.don_mdl_don.openModal()"
+            ></v-text-field>
           </div>
         </template>
       </c-basic-filters>
@@ -62,6 +64,10 @@
         </template>
       </c-simple-data-table>
     </v-card-text>
+    <c-modal-paciente
+      ref="don_mdl_don"
+      @selected="cargarDonante($event)"
+    ></c-modal-paciente>
   </v-card>
 </template>
 
@@ -141,7 +147,7 @@ export default {
         align: "start",
         sortable: false,
         value: "actions",
-        width: "5"
+        width: "5",
       },
     ];
   },
