@@ -45,6 +45,10 @@ class Atencion extends Model
      */
     public function fuenteFinanciamiento()
     {
+        return $this->belongsTo(FuenteFinanciamiento::class,'IdFuenteFinanciamiento','IdFuenteFinanciamiento');
+    }
+    public function fuenteFinanciamiento_sgh()
+    {
         return $this->belongsTo(FuenteFinanciamiento::class,'idFuenteFinanciamiento','IdFuenteFinanciamiento');
     }
         /**

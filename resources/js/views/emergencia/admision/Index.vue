@@ -9,10 +9,10 @@
       >
         <template v-slot:title> ADMISION EMERGENCIA</template>
         <template slot="filters">
-          <div class="col-md-4 col-lg-3">
+          <div class="col-md-4 col-lg-4">
             <v-text-field
-              v-model="filters.almacen_id"
               label="Paciente"
+              v-model="paciente.ApellidosNombres"
               hide-details
               dense
               outlined
@@ -21,7 +21,7 @@
               append-icon="mdi-account-search-outline"
               clear-icon="mdi-close-circle"
               @click:append="$refs.don_mdl_don.openModal()"
-              @click:clear="limpiarPostulante"
+              @click:clear="clearPaciente"
               v-on:keyup.enter="$refs.don_mdl_don.openModal()"
             ></v-text-field>
           </div>
@@ -48,6 +48,22 @@
         <template slot="ServicioIngreso" slot-scope="{ item }">
           <div>{{ item.ServicioIngreso.Nombre }}</div>
         </template>
+        <template slot="FechaIngreso" slot-scope="{ item }">
+          <div>
+            {{
+              item.FechaIngreso
+                ? `${item.FechaIngreso} ${item.HoraIngreso} `
+                : ""
+            }}
+          </div>
+        </template>
+        <template slot="FechaEgreso" slot-scope="{ item }">
+          <div>
+            {{
+              item.FechaEgreso ? `${item.FechaEgreso} ${item.HoraEgreso} ` : ""
+            }}
+          </div>
+        </template>
         <template slot="Estado" slot-scope="{ item }">
           <v-chip
             label
@@ -66,7 +82,7 @@
     </v-card-text>
     <c-modal-paciente
       ref="don_mdl_don"
-      @selected="cargarDonante($event)"
+      @selected="cargarPaciente($event)"
     ></c-modal-paciente>
   </v-card>
 </template>
@@ -83,8 +99,12 @@ export default {
       date_end: Moment().format("YYYY-MM-DD"),
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),
-      almacen_id: null,
+      paciente_id: null,
     },
+    paciente: new Form({
+      IdPaciente: null,
+      ApellidosNombres: null,
+    }),
   }),
   mounted() {
     this.headers = [
@@ -154,6 +174,17 @@ export default {
   methods: {
     print(idAtencion) {
       window.open(`/emergencia/print/${idAtencion}`, "_blank");
+    },
+    clearPaciente() {
+      this.paciente.clear();
+      this.paciente.reset();
+      this.filters.paciente_id = null;
+    },
+    cargarPaciente(value) {
+      if (value.IdPaciente) {
+        this.paciente.fillForce(value);
+        this.filters.paciente_id = value.IdPaciente;
+      }
     },
   },
 };

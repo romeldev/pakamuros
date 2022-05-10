@@ -18,9 +18,10 @@ class AdmisionResource extends JsonResource
         return [
             "IdAtencion" => $this->IdAtencion,
             "IdCuentaAtencion" => $this->IdCuentaAtencion,
-            "FechaIngreso" => Carbon::createFromTimestamp(strtotime(Carbon::parse($this->FechaIngreso). $this->HoraIngreso)) ->format('Y-m-d H:i'),
-            "FechaEgreso" => $this->FechaEgreso ? Carbon::createFromTimestamp(strtotime(Carbon::parse($this->FechaEgreso). $this->HoraEgreso)) ->format('Y-m-d H:i') : NULL,
+            "FechaIngreso" =>  Carbon::parse($this->FechaIngreso)->format('Y-m-d'),
             "HoraIngreso" => $this->HoraIngreso,
+            "FechaEgreso" => $this->FechaEgreso ? Carbon::parse($this->FechaEgreso)->format('Y-m-d') : NULL,
+            "HoraEgreso" => $this->HoraEgreso,
             "IdCamaEgreso" => $this->IdCamaEgreso,
             "IdCondicionAlta" => $this->IdCondicionAlta,
             "IdMedicoIngreso" => $this->IdMedicoIngreso,
@@ -30,7 +31,7 @@ class AdmisionResource extends JsonResource
             "IdServicioIngreso" => $this->IdServicioIngreso,
             "ServicioIngreso" => $this->servicio,
             "idFuenteFinanciamiento" => $this->idFuenteFinanciamiento,
-            "FuenteFinanciamiento" => $this->fuenteFinanciamiento->Descripcion,
+            "FuenteFinanciamiento" => $this->fuenteFinanciamiento_sgh->Descripcion,
             "IdEstado" => $this->facturacionCuentasAtencion->estadosCuenta->IdEstado,
             "Estado" => $this->facturacionCuentasAtencion->estadosCuenta->Descripcion,
         ];
