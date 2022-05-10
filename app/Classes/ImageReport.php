@@ -19,8 +19,8 @@ class ImageReport
             $this->config = $config;
         } else {
             $this->config = [
-                'width' => 2108,
-                'height' => 113
+                'width' => 1200,
+                'height' => 94
             ];
         }
         $this->snapy = SnappyImage::setOptions($this->config);

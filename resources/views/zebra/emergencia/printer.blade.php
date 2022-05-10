@@ -15,12 +15,12 @@
     <table>
         <body>
             <tr>
-                <td width="400" rowspan="4">
+                <td width="120" rowspan="4">
                 </td>
                 <td rowspan="4">
                     <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 200px; height: 80px;">
                 </td>
-                <td colspan="2"  width="350" class="pl-2">
+                <td colspan="2"  width="330" class="pl-2">
                     {{ $data['atencion']->tipoServicio->Descripcion }}
                 </td>
                 <td rowspan="2">
