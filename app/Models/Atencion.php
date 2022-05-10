@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Admision\FacturacionCuentaAtencion;
 use Illuminate\Database\Eloquent\Model;
 
 class Atencion extends Model
@@ -44,7 +45,7 @@ class Atencion extends Model
      */
     public function fuenteFinanciamiento()
     {
-        return $this->belongsTo(FuenteFinanciamiento::class,'IdFuenteFinanciamiento','IdFuenteFinanciamiento');
+        return $this->belongsTo(FuenteFinanciamiento::class,'idFuenteFinanciamiento','IdFuenteFinanciamiento');
     }
         /**
      * Get the tipo servicio.
@@ -57,5 +58,10 @@ class Atencion extends Model
     public function paciente()
     {
         return $this->belongsTo(Paciente::class,'IdPaciente','IdPaciente');
+    }
+
+    public function facturacionCuentasAtencion()
+    {
+        return $this->belongsTo(FacturacionCuentaAtencion::class,'IdCuentaAtencion','IdCuentaAtencion');
     }
 }

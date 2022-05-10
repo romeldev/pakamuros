@@ -26,6 +26,7 @@ class Paciente extends Model
         'IdPaisNacimiento' => 'integer',
         'IdPaisProcedencia' => 'integer',
         'IdTipoOcupacion' => 'integer',
+        'FechaNacimiento' => 'datetime:d-m-Y'
     ];
 
 

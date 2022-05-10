@@ -9,7 +9,7 @@ use Illuminate\Routing\Controller;
 
 class ZebraPrinterController extends Controller
 {
-    public function test(Atencion $atencion)
+    public function print(Atencion $atencion)
     {
         $data['atencion'] = $atencion;
         $data['paciente'] = $atencion->paciente;

@@ -1,0 +1,156 @@
+<template>
+  <v-card elevation="0">
+    <v-card-title>
+      <c-basic-filters
+        :form.sync="filters"
+        :donwload.sync="donwload"
+        :resource="apiResource"
+        @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
+        @crudClicked="$refs.seleccionformref.openForm($event)"
+      >
+        <template v-slot:title> ADMISION EMERGENCIA</template>
+        <template slot="filters" slot-scope="{ meta }">
+          <div class="col-md-4 col-lg-3">
+            <v-autocomplete
+              v-model="filters.almacen_id"
+              :items="meta.almacenes"
+              label="Farmacia"
+              hide-details
+              dense
+              outlined
+              clearable
+              item-value="idAlmacen"
+              item-text="descripcion"
+            ></v-autocomplete>
+          </div>
+        </template>
+      </c-basic-filters>
+    </v-card-title>
+    <v-card-text class="py-1">
+      <c-simple-data-table
+        :apiResource="apiResource"
+        :headers="headers"
+        :filters="filters"
+        :donwload.sync="donwload"
+        ref="seleccionfiltersref"
+      >
+        <template slot="PacienteFullName" slot-scope="{ item }">
+          <div>{{ item.PacienteFullName }}</div>
+        </template>
+        <template slot="hc" slot-scope="{ item }">
+          <div>{{ item.Paciente.NroHistoriaClinica }}</div>
+        </template>
+        <template slot="fechanacimiento" slot-scope="{ item }">
+          <div>{{ item.Paciente.FechaNacimiento }}</div>
+        </template>
+        <template slot="ServicioIngreso" slot-scope="{ item }">
+          <div>{{ item.ServicioIngreso.Nombre }}</div>
+        </template>
+        <template slot="Estado" slot-scope="{ item }">
+          <v-chip
+            label
+            small
+            outlined
+            :color="item.IdEstado == 1 ? 'success' : ''"
+            >{{ item.Estado }}</v-chip
+          >
+        </template>
+        <template slot="actions" slot-scope="{ item }">
+          <v-btn icon @click="print(item.IdAtencion)">
+            <v-icon>mdi-printer</v-icon></v-btn
+          >
+        </template>
+      </c-simple-data-table>
+    </v-card-text>
+  </v-card>
+</template>
+
+<script>
+export default {
+  data: () => ({
+    donwload: false,
+    apiResource: "emergencia/admision",
+    headers: [],
+    filters: {
+      period: "between_dates",
+      date_start: Moment().format("YYYY-MM-DD"),
+      date_end: Moment().format("YYYY-MM-DD"),
+      month_start: Moment().format("YYYY-MM"),
+      month_end: Moment().format("YYYY-MM"),
+      almacen_id: null,
+    },
+  }),
+  mounted() {
+    this.headers = [
+      {
+        text: "N° Cuenta",
+        align: "start",
+        sortable: false,
+        value: "IdAtencion",
+      },
+      {
+        text: "Paciente",
+        align: "start",
+        sortable: false,
+        value: "PacienteFullName",
+      },
+      {
+        text: "H.C.",
+        align: "start",
+        sortable: false,
+        value: "hc",
+      },
+      {
+        text: "F. Nacimiento",
+        align: "start",
+        sortable: false,
+        value: "fechanacimiento",
+      },
+      {
+        text: "F. Ingreso",
+        align: "start",
+        sortable: false,
+        value: "FechaIngreso",
+      },
+      {
+        text: "F. Egreso",
+        align: "start",
+        sortable: false,
+        value: "FechaEgreso",
+      },
+      {
+        text: "S. Ingreso",
+        align: "start",
+        sortable: false,
+        value: "ServicioIngreso",
+      },
+      {
+        text: "Plan",
+        align: "start",
+        sortable: false,
+        value: "FuenteFinanciamiento",
+      },
+      {
+        text: "Estado",
+        align: "start",
+        sortable: false,
+        value: "Estado",
+      },
+      {
+        text: "",
+        align: "start",
+        sortable: false,
+        value: "actions",
+      },
+    ];
+  },
+  methods: {
+    print(idAtencion) {
+      window.open(`/emergencia/print/${idAtencion}`, "_blank");
+    },
+  },
+};
+</script>
+
+<style>
+</style>

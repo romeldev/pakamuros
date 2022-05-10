@@ -117,8 +117,13 @@ export default {
         .get(`${url}${this.getQueryParameters()}`)
         .then(({ data }) => {
           this.records = data.data;
-          this.pagination = data;
-          this.pagination.per_page = parseInt(data.per_page);
+          if (data.meta) {
+            this.pagination = data.meta;
+            this.pagination.per_page = parseInt(data.meta.per_page);
+          } else {
+            this.pagination = data;
+            this.pagination.per_page = parseInt(data.per_page);
+          }
           this.loading_submit = false;
           this.showDownload = data.data.length > 0;
         });
