@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Emergencia;
 
 use App\Classes\ImageReport;
+use App\Classes\MPDFClass;
 use App\Models\Atencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -13,9 +14,9 @@ class ZebraPrinterController extends Controller
     {
         $data['atencion'] = $atencion;
         $data['paciente'] = $atencion->paciente;
-        $view = view('zebra.emergencia.printer', compact('data'));
-        $imagerpt = new ImageReport();
-        return $imagerpt->loadHTML($view);
-        return $view;
+        $pdf = new MPDFClass(["margin_top" => 1,"margin_bottom"=> 1, 'format' => [25, 280],"orientation" => "landscape"]);
+        $pdf->loadView('zebra.emergencia.printer', compact('data'));
+        //dd($pdf);
+        return $pdf->stream();
     }
 }
