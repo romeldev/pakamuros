@@ -30,6 +30,7 @@ class AdmisionResource extends JsonResource
             "PacienteFullName" => $this->Paciente->full_name,
             "IdServicioIngreso" => $this->IdServicioIngreso,
             "ServicioIngreso" => $this->servicio,
+            "TipoServicio" => $this->tipoServicio,
             "idFuenteFinanciamiento" => $this->idFuenteFinanciamiento,
             "FuenteFinanciamiento" => $this->fuenteFinanciamiento_sgh->Descripcion,
             "IdEstado" => $this->facturacionCuentasAtencion->estadosCuenta->IdEstado,

@@ -8,7 +8,18 @@
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
         <template v-slot:title> ADMISION EMERGENCIA</template>
-        <template slot="filters">
+        <template slot="filters" slot-scope="{ meta }">
+          <div class="col-md-4 col-lg-2" >
+            <v-autocomplete
+              label="Tipo Servicio"
+              v-model="filters.tipo_servicio_id"
+              :items="meta.tipos_servicio"
+              hide-details
+              dense
+              outlined
+              clearable
+            ></v-autocomplete>
+          </div>
           <div class="col-md-4 col-lg-4">
             <v-text-field
               label="Paciente"
@@ -47,6 +58,9 @@
         </template>
         <template slot="ServicioIngreso" slot-scope="{ item }">
           <div>{{ item.ServicioIngreso.Nombre }}</div>
+          <v-chip label small outlined
+            >{{ item.TipoServicio.Descripcion }}
+          </v-chip>
         </template>
         <template slot="FechaIngreso" slot-scope="{ item }">
           <div>
@@ -70,8 +84,8 @@
             small
             outlined
             :color="item.IdEstado == 1 ? 'success' : ''"
-            >{{ item.Estado }}</v-chip
-          >
+            >{{ item.Estado }}
+          </v-chip>
         </template>
         <template slot="actions" slot-scope="{ item }">
           <v-btn icon @click="print(item.IdAtencion)">
