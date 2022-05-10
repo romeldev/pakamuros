@@ -141,6 +141,7 @@ export default {
         align: "start",
         sortable: false,
         value: "actions",
+        width: "5"
       },
     ];
   },
