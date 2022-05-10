@@ -15,6 +15,7 @@ class ZebraPrinterController extends Controller
         $data['atencion'] = $atencion;
         $data['paciente'] = $atencion->paciente;
         $pdf = new MPDFClass(["margin_top" => 1,"margin_bottom"=> 1, 'format' => [25, 280],"orientation" => "landscape"]);
+        $pdf->getMpdf()->showImageErrors = true;
         $pdf->loadView('zebra.emergencia.printer', compact('data'));
         //dd($pdf);
         return $pdf->stream();

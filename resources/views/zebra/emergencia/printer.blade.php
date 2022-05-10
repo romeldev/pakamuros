@@ -26,8 +26,8 @@
                 $image = DNS1D::getBarcodePNG($data['paciente']->NroDocumento, 'C128');
             @endphp
             <td rowspan="2">
-                <img src={{ "data:image/png;base64,'" . $image . "'" }}
-                    alt="barcode" width="150" height="40" style="vertical-align:bottom" />
+                <img src={{ "data:image/png;base64," . $image }}
+                    alt="barcode" width="100" height="40" style="vertical-align:bottom" />
             </td>
             <!--<td>
                 </td>-->
