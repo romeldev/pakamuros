@@ -71,7 +71,11 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="red darken-1" text @click="close()">Cancelar</v-btn>
-          <v-btn color="blue darken-1" :loading="loadingSave" outlined @click="save()"
+          <v-btn
+            color="blue darken-1"
+            :loading="loadingSave"
+            outlined
+            @click="save()"
             >Guardar</v-btn
           >
         </v-card-actions>
@@ -132,9 +136,12 @@ export default {
     search() {
       this.loading = true;
       axios
-        .post(`/api/laboratorio/examen-plantilla/listar-without-pruebas-por-id-orden`, {
-          IdOrdenLaboratorio: this.searchParam,
-        })
+        .post(
+          `/api/laboratorio/examen-plantilla/listar-without-pruebas-por-id-orden`,
+          {
+            IdOrdenLaboratorio: this.searchParam,
+          }
+        )
         .then(({ data }) => {
           this.itemsSelected = data.resultado;
           this.loading = false;
@@ -180,6 +187,16 @@ export default {
     save() {
       let id = this.$store.getters.GET_USER_ID;
       this.loadingSave = true;
+      this.$store.dispatch("STORE_LOG", {
+        accion: "click-editar-examenes",
+        tabla: "Examenes",
+        id_referencia: this.searchParam,
+        detalle: {
+          FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
+          detalles: this.itemsSelected,
+        },
+        id_empleado: id,
+      });
       axios
         .post(`/api/laboratorio/editar/examenes`, {
           IdOrdenLaboratorio: this.searchParam,
@@ -221,11 +238,13 @@ export default {
       this.items = [];
     },
     remove(item) {
-      if (item.IdEmpleadoValido === undefined || item.IdEmpleadoValido === null) {
+      if (
+        item.IdEmpleadoValido === undefined ||
+        item.IdEmpleadoValido === null
+      ) {
         Swal.fire({
           title: "Estas seguro?",
-          text:
-            "Si hay datos ingresados en este examen, estos se borraran permanentemente!",
+          text: "Si hay datos ingresados en este examen, estos se borraran permanentemente!",
           icon: "warning",
           showCancelButton: true,
           confirmButtonColor: "#3085d6",
@@ -241,11 +260,11 @@ export default {
             this.items.push(itemRemovido[0]);
           }
         });
-      }else{
-          Toast.fire({
-            icon: "warning",
-            title: 'Los examenes validados no pueden ser eliminados',
-          });
+      } else {
+        Toast.fire({
+          icon: "warning",
+          title: "Los examenes validados no pueden ser eliminados",
+        });
       }
     },
     removeAll() {

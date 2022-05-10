@@ -6,35 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Atencion extends Model
 {
-    /**
-     * Indica si el modelo tiene marcas de tiempo.
-     *
-     * @var bool
-     */
-
     public $timestamps = false;
-
-    /**
-     * Tabla asociada con el modelo.
-     *
-     * @var string
-     */
-
     protected $table = 'Atenciones';
-
-    /**
-     * PrimaryKey asociada con la tabla.
-     *
-     * @var string
-     */
-
     protected $primaryKey = 'IdAtencion';
-
-    /**
-     * Nombre de conexion del modelo.
-     *
-     * @var string
-     */
     protected $connection = 'sqlsrv_sigh';
 
     /**
@@ -49,34 +23,39 @@ class Atencion extends Model
      */
     public function servicio()
     {
-        return $this->hasOne('App\Models\Servicio','IdServicio','IdServicioIngreso')->with('especialidad');
+        return $this->hasOne(Servicio::class,'IdServicio','IdServicioIngreso')->with('especialidad');
     }
     /**
      * Get the tipo servicio.
      */
     public function tipoServicio()
     {
-        return $this->hasOne('App\Models\TipoServicio','IdTipoServicio','IdTipoServicio');
+        return $this->hasOne(TipoServicio::class,'IdTipoServicio','IdTipoServicio');
     }
     /**
      * Get the medico.
      */
     public function medico()
     {
-        return $this->belongsTo('App\Models\Medico','IdMedicoIngreso','IdMedico');
+        return $this->belongsTo(Medico::class,'IdMedicoIngreso','IdMedico');
     }
     /**
      * Get the tipo de financiamiento.
      */
     public function fuenteFinanciamiento()
     {
-        return $this->belongsTo('App\Models\FuenteFinanciamiento','IdFuenteFinanciamiento','IdFuenteFinanciamiento');
+        return $this->belongsTo(FuenteFinanciamiento::class,'IdFuenteFinanciamiento','IdFuenteFinanciamiento');
     }
         /**
      * Get the tipo servicio.
      */
     public function sisFuaAtencion()
     {
-        return $this->hasOne('App\Models\SisFuaAtencion','idCuentaAtencion','IdAtencion');
+        return $this->hasOne(SisFuaAtencion::class,'idCuentaAtencion','IdAtencion');
+    }
+
+    public function paciente()
+    {
+        return $this->belongsTo(Paciente::class,'IdPaciente','IdPaciente');
     }
 }

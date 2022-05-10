@@ -5,6 +5,3 @@ Route::group(['prefix' => 'hospitalizacion', 'namespace' => 'Reportes'], functio
     Route::get('reporte/cuentas_sin_codigo_prestacion/pdf', 'CuentasSinCodigoPrestacionController@pdf');
     Route::get('reporte/emergencia_hospitalizacion_diaria/pdf', 'EmergenciaHospitalizacionDiariaController@pdf');
 });
-Route::group(['prefix' => 'hospitalizacion'], function () {
-    Route::get('test', 'ZebraPrinterController@test');
-});
