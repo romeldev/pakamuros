@@ -734,9 +734,9 @@ export default {
       }
     },
     edadPaciente() {
-    var edad = null;
+      var edad = null;
       if (this.paciente.Edad) {
-          edad = `${this.paciente.Edad.Edad} ${this.paciente.Edad.TipoEdad}`;
+        edad = `${this.paciente.Edad.Edad} ${this.paciente.Edad.TipoEdad}`;
       }
 
       return edad;
@@ -784,7 +784,7 @@ export default {
       { id: "Descripcion", nombre: "Descripcion" },
     ];
     this.tipBusSelecDiag = { id: "CodigoCIE10", nombre: "Codigo CIE 10" };
-    this.$store.commit('SET_EXAMENES_ORDEN',[]);
+    this.$store.commit("SET_EXAMENES_ORDEN", []);
   },
   methods: {
     siguiente() {
