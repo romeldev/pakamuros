@@ -2,6 +2,8 @@
 
 namespace Modules\Laboratorio\Http\Controllers;
 
+use App\Models\OrdenLaboratorio;
+use App\Models\Paciente;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -21,5 +23,20 @@ class PruebaController extends Controller
             }
         }
         return compact('respuesta');
+    }
+
+    public function fixedad(Request $request)
+    {
+        $date = $request->date;
+        $ordenes = OrdenLaboratorio::orderby('IdOrdenLaboratorio','DESC')->where('FechaCreacion','>',$date)->get();
+        dd($ordenes);
+        $ordenes->each(function ($item){
+            if (isset($item->IdPaciente)) {
+                $paciente = Paciente::find($item->IdPaciente);
+                $item->Edad = $paciente->Edad->Edad ." ".$paciente->Edad->TipoEdad;
+                $item->save();
+            }
+        });
+        return response()->json("actualizado con exito");
     }
 }

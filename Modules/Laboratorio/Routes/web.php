@@ -34,4 +34,5 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
     Route::get('activity-log/orden/records', 'LaboratorioController@ActivityInOrden');
     Route::get('pruebas/resultados-previos', 'PruebaController@getResultadosPrevios');
     Route::post('reporte/filtro-atenciones-paciente', 'LaboratorioController@filtroAtencionesporPaciente');
+    Route::get('fix-edad', 'PruebaController@fixedad');
 });
