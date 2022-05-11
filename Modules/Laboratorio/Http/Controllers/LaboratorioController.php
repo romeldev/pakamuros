@@ -27,9 +27,11 @@ class LaboratorioController extends Controller
             $full_name = $value->ApellidoPaterno . " " . $value->ApellidoMaterno . " " . $value->PrimerNombre;
             $fecha = "";
             $paciente = null;
+            $edad = null;
             if ($value->NroHistoriaClinica != null) {
                 $paciente = Paciente::firstWhere('NroHistoriaClinica', $value->NroHistoriaClinica);
                 $fecha = $paciente->FechaNacimiento;
+                $edad = $paciente->Edad;
                 $full_name .= $paciente->SegundoNombre != null ? " $paciente->SegundoNombre" : '';
                 $full_name .= $paciente->TercerNombre != null ? " $paciente->TercerNombre" : '';
                 $fecha = Carbon::parse($fecha)->format('Y-m-d');
@@ -42,6 +44,7 @@ class LaboratorioController extends Controller
                     'NroHistoriaClinica' => $value->NroHistoriaClinica ?? 0,
                     'IdCuentaAtencion'   => $value->IdCuentaAtencion,
                     'FechaNacimiento'    => $fecha,
+                    'Edad'               => $edad,
                     'IdTipoSexo'         => $value->NroHistoriaClinica != null ? ($paciente->IdTipoSexo == 2 ? 0 : 1) : 1,
                     'serie'              => $value->NroSerie,
                     'nro_doc'            => $value->NroDocumento,

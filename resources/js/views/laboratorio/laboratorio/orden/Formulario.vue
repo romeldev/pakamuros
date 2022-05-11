@@ -737,6 +737,12 @@ export default {
       var edad = null;
       if (this.paciente.Edad) {
         edad = `${this.paciente.Edad.Edad} ${this.paciente.Edad.TipoEdad}`;
+      } else {
+        if (this.paciente.IdPaciente == 0) {
+          edad = Moment(this.paciente.FechaNacimiento, "YYYYMMDD").fromNow(
+            true
+          );
+        }
       }
 
       return edad;
