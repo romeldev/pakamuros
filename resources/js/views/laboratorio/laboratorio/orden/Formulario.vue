@@ -734,10 +734,11 @@ export default {
       }
     },
     edadPaciente() {
-      let date = this.paciente.FechaNacimiento;
-      var edad = Moment(date, "YYYYMMDD").fromNow(true);
-      //var regex = /(\d+)/g;
-      //edad = edad.match(regex)[0];
+    var edad = null;
+      if (this.paciente.Edad) {
+          edad = `${this.paciente.Edad.Edad} ${this.paciente.Edad.TipoEdad}`;
+      }
+
       return edad;
     },
     currentTitle() {

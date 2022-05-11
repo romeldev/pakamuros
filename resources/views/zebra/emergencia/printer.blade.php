@@ -20,7 +20,7 @@
                 <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 200px; height: 80px;">
             </td>
             <td colspan="2" width="350" class="pl-2">
-                {{ $data['atencion']->tipoServicio->Descripcion }}
+                {{ $data['atencion']->servicio->Nombre }}
             </td>
             @php
                 $image = DNS1D::getBarcodePNG($data['paciente']->NroDocumento, 'C128');

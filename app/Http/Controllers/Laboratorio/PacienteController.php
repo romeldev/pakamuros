@@ -47,6 +47,7 @@ class PacienteController extends Controller
         }
 
         $pacientes = $pacienteQuery->paginate($pageSize);
+        $pacientes->append('Edad');
 
         if (!$pacientes->isEmpty()) {
             return ['status' => 200, 'message' => 'OK', 'pacientes' => $pacientes];
