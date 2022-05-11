@@ -251,6 +251,7 @@ export default {
       TipoReferencia: "",
       serie: null,
       nro_doc: null,
+      Edad: null
     }),
     detalles: [],
     nombre: "",
