@@ -24,4 +24,9 @@ export default [
         name: "hospitalizacion.enfermeria",
         component: require('@viewsModuleHosp/EnfermeriaHospitalizacion.vue').default,
     },
+    {
+        path: "/spa/hospitalizacion/admision",
+        name: "hospitalizacion.admision",
+        component: require('../../views/emergencia/admision/Index').default,
+    },
 ];
