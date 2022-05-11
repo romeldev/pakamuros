@@ -30,7 +30,7 @@ class PruebaController extends Controller
         $date = $request->date;
         $ordenes = OrdenLaboratorio::orderby('IdOrdenLaboratorio','DESC')->where('FechaCreacion','>',$date)->get();
         $ordenes->each(function ($item){
-            if (isset($item->IdPaciente)) {
+            if ($item->IdPaciente != 0) {
                 $paciente = Paciente::find($item->IdPaciente);
                 $item->Edad = $paciente->Edad->Edad ." ".$paciente->Edad->TipoEdad;
                 $item->save();
