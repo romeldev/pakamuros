@@ -7,7 +7,7 @@
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
-        <template v-slot:title> ADMISION EMERGENCIA</template>
+        <template v-slot:title> ADMISION </template>
         <template slot="filters" slot-scope="{ meta }">
           <div class="col-md-4 col-lg-2" >
             <v-autocomplete
