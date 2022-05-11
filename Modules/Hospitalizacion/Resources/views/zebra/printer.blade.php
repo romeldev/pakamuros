@@ -14,7 +14,7 @@
 <body>
     <table>
         <tr>
-            <td width="150" rowspan="4">
+            <td width="20" rowspan="4">
             </td>
             <td rowspan="4">
                 <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 200px; height: 80px;">
