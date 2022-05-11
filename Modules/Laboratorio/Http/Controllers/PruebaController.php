@@ -15,8 +15,8 @@ class PruebaController extends Controller
         $respuesta = '';
         $res =  DB::select("SET NOCOUNT ON; EXEC hgj_previously_result_in_prueba ?,?,?", [$request->IdPrueba, $request->clave_p, 2]);
         if (count($res) == 0) return compact('respuesta');
-        $fecha = $res[0]->fecha ." ". $res[0]->time;
-        $res = collect($res)->where('FechaCreacion','<',$fecha);
+        $fecha = $res[0]->fecha . " " . $res[0]->time;
+        $res = collect($res)->where('FechaCreacion', '<', $fecha);
         foreach ($res as $key => $value) {
             if ($value->Resultado != '') {
                 $respuesta .= "($value->Resultado) ";
@@ -27,16 +27,19 @@ class PruebaController extends Controller
 
     public function fixedad(Request $request)
     {
-        $date = $request->date;
-        $ordenes = OrdenLaboratorio::orderby('IdOrdenLaboratorio','DESC')->where('FechaCreacion','>',$date)->get();
-        $ordenes->each(function ($item){
-            if ($item->IdPaciente != 0) {
-                $paciente = Paciente::find($item->IdPaciente);
-                $item->Edad = $paciente->Edad->Edad ." ".$paciente->Edad->TipoEdad;
-                $item->save();
-            }
-        });
-        dd($ordenes);
-        return response()->json("actualizado con exito");
+        if (isset($request->date)) {
+            $date = $request->date;
+            $ordenes = OrdenLaboratorio::orderby('IdOrdenLaboratorio', 'DESC')->where('FechaCreacion', '>', $date)->get();
+            $ordenes->each(function ($item) {
+                if ($item->IdPaciente != 0) {
+                    $paciente = Paciente::find($item->IdPaciente);
+                    $item->Edad = $paciente->Edad->Edad . " " . $paciente->Edad->TipoEdad;
+                    $item->save();
+                }
+            });
+            return response()->json("actualizado con exito");
+        } else {
+            return response()->json("ingrese edad");
+        }
     }
 }
