@@ -601,6 +601,7 @@ export default {
       DireccionDomicilio: "",
       FechaNacimiento: "1985-07-20 00:00:00.000",
       IdTipoSexo: 1,
+      Edad: null
     }),
     medicoTratante: new Form({
       IdMedico: "",
