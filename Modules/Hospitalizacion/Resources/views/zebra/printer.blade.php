@@ -19,7 +19,7 @@
             <td rowspan="4">
                 <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 200px; height: 80px;">
             </td>
-            <td colspan="2" width="350" class="pl-2">
+            <td colspan="2" width="350" class="pl-2 f-15">
                 {{ $data['atencion']->servicio->Nombre }}
             </td>
             @php
@@ -33,24 +33,24 @@
                 </td>-->
         </tr>
         <tr>
-            <td colspan="2" class="pl-2"><strong>{{ $data['paciente']->full_name }}</strong> </td>
+            <td colspan="2" class="pl-2 f-14"><strong>{{ $data['paciente']->full_name }}</strong> </td>
         </tr>
         <tr>
-            <td class="pl-2">F. NAC:
+            <td class="pl-2 f-13">F. NAC:
                 {{ \Carbon\Carbon::parse($data['paciente']->FechaNacimiento)->format('Y-m-d') }}
             </td>
-            <td>
+            <td class="f-13">
                 EDAD: {{ $data['paciente']->edad->Edad }} {{ $data['paciente']->edad->TipoEdad }}
             </td>
-            <td>
+            <td class="f-14">
                 HC. {{ $data['paciente']->NroHistoriaClinica }}
             </td>
         </tr>
         <tr>
-            <td class="pl-2">
+            <td class="pl-2 f-13">
                 {{ needle($data['paciente']->TipoDocIdentidad)->Descripcion }}: {{ $data['paciente']->NroDocumento }}
             </td>
-            <td>
+            <td class="f-13">
                 F. / H. INGRESO: {{ \Carbon\Carbon::parse($data['atencion']->FechaIngreso)->format('Y-m-d') }}
                 {{ $data['atencion']->HoraIngreso }}
             </td>
@@ -59,3 +59,14 @@
 </body>
 
 </html>
+<style>
+    .f-13 {
+        font-size: 14px;
+    }
+    .f-14 {
+        font-size: 14px;
+    }
+    .f-15 {
+        font-size: 14px;
+    }
+</style>
