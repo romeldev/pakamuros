@@ -36,6 +36,7 @@ class PruebaController extends Controller
                 $item->save();
             }
         });
+        dd($ordenes);
         return response()->json("actualizado con exito");
     }
 }
