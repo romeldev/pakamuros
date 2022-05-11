@@ -19,30 +19,25 @@
             <td rowspan="4">
                 <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 200px; height: 80px;">
             </td>
-            <td colspan="2" width="350" class="pl-2 f-15">
-                {{ $data['atencion']->servicio->Nombre }}
+            <td colspan="2"  class="pl-2 f-15">
+                {{ strtoupper($data['atencion']->servicio->Nombre) }}
             </td>
-            @php
-                $image = DNS1D::getBarcodePNG($data['paciente']->NroDocumento, 'C128');
-            @endphp
-            <td rowspan="2">
-                <img src={{ "data:image/png;base64," . $image }}
+            <td rowspan="2" colspan="2">
+                <img src={{ "data:image/png;base64," . DNS1D::getBarcodePNG($data['paciente']->NroDocumento, 'C128') }}
                     alt="barcode" width="100" height="40" style="vertical-align:bottom" />
             </td>
-            <!--<td>
-                </td>-->
         </tr>
         <tr>
             <td colspan="2" class="pl-2 f-14"><strong>{{ $data['paciente']->full_name }}</strong> </td>
         </tr>
         <tr>
             <td class="pl-2 f-13">F. NAC:
-                {{ \Carbon\Carbon::parse($data['paciente']->FechaNacimiento)->format('Y-m-d') }}
+                {{ \Carbon\Carbon::parse($data['paciente']->FechaNacimiento)->format('d/m/Y') }}
             </td>
             <td class="f-13">
                 EDAD: {{ $data['paciente']->edad->Edad }} {{ $data['paciente']->edad->TipoEdad }}
             </td>
-            <td class="f-14">
+            <td class="f-14" colspan="2">
                 HC. {{ $data['paciente']->NroHistoriaClinica }}
             </td>
         </tr>
@@ -50,8 +45,8 @@
             <td class="pl-2 f-13">
                 {{ needle($data['paciente']->TipoDocIdentidad)->Descripcion }}: {{ $data['paciente']->NroDocumento }}
             </td>
-            <td class="f-13">
-                F. / H. INGRESO: {{ \Carbon\Carbon::parse($data['atencion']->FechaIngreso)->format('Y-m-d') }}
+            <td class="f-13" colspan="3">
+                F. / H. INGRESO: {{ \Carbon\Carbon::parse($data['atencion']->FechaIngreso)->format('d/m/Y') }}
                 {{ $data['atencion']->HoraIngreso }}
             </td>
         </tr>
