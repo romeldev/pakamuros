@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Emergencia;
+namespace Modules\Hospitalizacion\Http\Controllers;
 
 use App\Classes\ImageReport;
 use App\Classes\MPDFClass;
@@ -16,7 +16,7 @@ class ZebraPrinterController extends Controller
         $data['paciente'] = $atencion->paciente;
         $pdf = new MPDFClass(["margin_top" => 1,"margin_bottom"=> 1, 'format' => [25, 280],"orientation" => "landscape"]);
         $pdf->getMpdf()->showImageErrors = true;
-        $pdf->loadView('zebra.emergencia.printer', compact('data'));
+        $pdf->loadView('hospitalizacion::zebra.printer', compact('data'));
         //dd($pdf);
         return $pdf->stream();
     }

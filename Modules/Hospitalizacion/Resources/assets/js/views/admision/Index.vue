@@ -105,7 +105,7 @@
 export default {
   data: () => ({
     donwload: false,
-    apiResource: "emergencia/admision",
+    apiResource: "hospitalizacion/admision",
     headers: [],
     filters: {
       period: "between_dates",
@@ -187,7 +187,7 @@ export default {
   },
   methods: {
     print(idAtencion) {
-      window.open(`/emergencia/print/${idAtencion}`, "_blank");
+      window.open(`/${this.apiResource}/print/${idAtencion}`, "_blank");
     },
     clearPaciente() {
       this.paciente.clear();

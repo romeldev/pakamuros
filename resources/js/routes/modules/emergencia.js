@@ -7,6 +7,6 @@ export default [
     {
         path: "/spa/emergencia/admision",
         name: "emer.admision",
-        component: require('../../views/emergencia/admision/Index').default,
+        component: require('@viewsModuleHosp/admision/Index').default,
     },
 ];

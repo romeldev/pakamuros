@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Emergencia;
+namespace Modules\Hospitalizacion\Http\Controllers;
 
 use App\Helpers\PeriodoHelper;
 use App\Http\Controllers\Controller;
