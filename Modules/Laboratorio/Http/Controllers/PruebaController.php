@@ -29,7 +29,6 @@ class PruebaController extends Controller
     {
         $date = $request->date;
         $ordenes = OrdenLaboratorio::orderby('IdOrdenLaboratorio','DESC')->where('FechaCreacion','>',$date)->get();
-        dd($ordenes);
         $ordenes->each(function ($item){
             if (isset($item->IdPaciente)) {
                 $paciente = Paciente::find($item->IdPaciente);
