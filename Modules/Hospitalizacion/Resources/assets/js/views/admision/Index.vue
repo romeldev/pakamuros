@@ -98,11 +98,16 @@
       ref="don_mdl_don"
       @selected="cargarPaciente($event)"
     ></c-modal-paciente>
+    <c-modal-report-view
+      ref="don_mdl_rep_vw"
+    ></c-modal-report-view>
   </v-card>
 </template>
 
 <script>
+import CModalReportView from '../../../../../../../resources/js/components/common/CModalReportView.vue';
 export default {
+  components: { CModalReportView },
   data: () => ({
     donwload: false,
     apiResource: "hospitalizacion/admision",
@@ -187,7 +192,8 @@ export default {
   },
   methods: {
     print(idAtencion) {
-      window.open(`/${this.apiResource}/print/${idAtencion}`, "_blank");
+        this.$refs.don_mdl_rep_vw.openModal(`/${this.apiResource}/print/${idAtencion}`)
+      //window.open(`/${this.apiResource}/print/${idAtencion}`, "_blank");
     },
     clearPaciente() {
       this.paciente.clear();
