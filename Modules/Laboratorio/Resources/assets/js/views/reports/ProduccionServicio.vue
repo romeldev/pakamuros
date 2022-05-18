@@ -1,70 +1,81 @@
 <template>
-    <div class="card mb-0 pt-2 pt-md-0">
-        <div class="card-header bg-info">
-            <h3 class="my-0">CONSULTA DE PRODUCCIÓN DE LABORATORIO POR SERVICIO</h3>
-        </div>
-        <div class="card mb-0">
-                <div class="card-body">
-                    <simple-data-table :applyCustomer="true" :resource="resource">
-                        <tr slot="heading">
-                            <th width="30%">Tip. Servicio</th>
-                            <th width="30%">Servicio</th>
-                            <th width="30%">Examen</th>
-                            <th width="10%">Cantidad</th>
-                        <tr>
-                        <tr slot-scope="{ index, row }" :key="index">
-                            <td>{{ row.tipo_servicio }}</td>
-                            <td>{{ row.servicio }}</td>
-                            <td>{{ row.examen }}</td>
-                            <td>{{ row.cant}}</td>
-                        </tr>
-
-                    </simple-data-table>
-
-
-                </div>
-        </div>
-        <!--
-        <document-options :showDialog.sync="showDialogOptions"
-                          :recordId="recordId"
-                          :showClose="true"
-                          :configuration="configuration"
-        ></document-options>-->
-    </div>
+  <v-card elevation="0">
+    <v-card-title>
+      <c-basic-filters
+        :form.sync="filters"
+        :donwload.sync="donwload"
+        :resource="apiResource"
+        @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
+        @crudClicked="$refs.seleccionformref.openForm($event)"
+      >
+        <template v-slot:title> REPORTE PRODUCCION POR SERVICIO </template>
+      </c-basic-filters>
+    </v-card-title>
+    <v-card-text class="py-1">
+      <c-simple-data-table
+        :apiResource="apiResource"
+        :headers="headers"
+        :filters="filters"
+        :donwload.sync="donwload"
+        ref="seleccionfiltersref"
+      >
+      </c-simple-data-table>
+    </v-card-text>
+  </v-card>
 </template>
 
 <script>
-    import SimpleDataTable from '../../components/SimpleDataTable.vue'
-    export default {
-        props: ['configuration'],
-        components: {SimpleDataTable},
-        data() {
-            return {
-                showDialogOptions: false,
-                recordId: null,
-                resource: 'laboratorio/reports/produccion/servicio',
-                form: {},
-                columns: {
-                    guides: {
-                        title: 'Guias',
-                        visible: false
-                    },
-                    options: {
-                        title: 'Opciones',
-                        visible: false
-                    },
-                }
-
-            }
-        },
-        async created() {
-        },
-        methods: {
-            clickOptions(recordId = null) {
-                this.recordId = recordId
-                this.showDialogOptions = true
-            },
-
-        }
-    }
+export default {
+  name: "labRepProdDia",
+  components: {},
+  data: () => ({
+    donwload: false,
+    apiResource: "laboratorio/reports/produccion/servicio",
+    headers: [],
+    filters: {
+      period: "between_dates",
+      area_id: null,
+      date_start: Moment().format("YYYY-MM-DD"),
+      time_start: "07:00",
+      date_end: Moment().format("YYYY-MM-DD"),
+      time_end: "19:00",
+      month_start: Moment().format("YYYY-MM"),
+      month_end: Moment().format("YYYY-MM"),
+      almacen_id: null,
+    },
+  }),
+  mounted() {
+    this.headers = [
+      {
+        text: "Tip. Servicio",
+        align: "start",
+        sortable: false,
+        value: "tipo_servicio",
+      },
+      {
+        text: "Servicio",
+        align: "start",
+        sortable: false,
+        value: "servicio",
+      },
+      {
+        text: "Examen",
+        align: "start",
+        sortable: false,
+        value: "examen",
+      },
+      {
+        text: "Cantidad",
+        align: "start",
+        sortable: false,
+        value: "cant",
+      },
+    ];
+  },
+  methods: {
+    callAction(action) {
+      console.log(action);
+    },
+  },
+};
 </script>

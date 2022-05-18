@@ -5,7 +5,6 @@
         :form.sync="filters"
         :donwload.sync="donwload"
         :resource="apiResource"
-        create
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
