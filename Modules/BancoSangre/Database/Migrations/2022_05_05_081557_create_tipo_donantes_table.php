@@ -15,7 +15,7 @@ class CreateTipoDonantesTable extends Migration
     {
         Schema::create('bs_tipos_donante', function (Blueprint $table) {
             $table->id();
-            $table->string('tipoDonante', 25)->unique();
+            $table->string('nombre', 25)->unique();
             $table->boolean('estado')->default(true);
 
             $table->timestamps();
@@ -23,7 +23,7 @@ class CreateTipoDonantesTable extends Migration
 
         DB::table('bs_tipos_donante')->insert(
             [
-                ['tipoDonante' => 'Voluntario'],
+                ['nombre' => 'Voluntario'],
                 ['nombre' => 'Autologo'],
                 ['nombre' => 'Reposición']
             ]

@@ -25,9 +25,7 @@ class CreateRespuestaEncVFsTable extends Migration
 
             $table->foreign('respuestavf_id')->references('id')->on('bs_respuestas_vf') ;
             $table->foreign('preguntavf_id')->references('id')->on('bs_preguntas_vf') ;
-            $table->foreign('especialista_entrev_id')->references('id')->on('bs_especialistas') ;
             $table->foreign('id_solicitudes')->references('id')->on('bs_solicitudes') ;
-            $table->foreign('especialista_validador_id')->references('id')->on('bs_especialistas') ;
 
         });
     }

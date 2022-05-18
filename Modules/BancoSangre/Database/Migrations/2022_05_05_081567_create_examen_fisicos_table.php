@@ -15,18 +15,19 @@ class CreateExamenFisicosTable extends Migration
     {
         Schema::create('bs_examenes_fisicos', function (Blueprint $table) {
             $table->id();
-
-            $table->float('valor1');
-            $table->float('valor2');
             $table->bigInteger('solicitud_id');
-            $table->bigInteger('signos_vitales_id');
             $table->bigInteger('especialista_id');
+            $table->string('peso',7);
+            $table->string('talla',7);
+            $table->string('presion',13);
+            $table->integer('frec_cardiaca');
+            $table->string('temperatura',13);
+            $table->text('observacion')->nullable();
+            $table->foreignId('acces_venoso_id')->constrained('bs_accesos_venosos');
 
             $table->timestamps();
 
             $table->foreign('solicitud_id')->references('id')->on('bs_solicitudes') ;
-            $table->foreign('signos_vitales_id')->references('id')->on('bs_signos_vitales') ;
-            $table->foreign('especialista_id')->references('id')->on('bs_especialistas') ;
 
         });
     }

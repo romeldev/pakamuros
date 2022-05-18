@@ -34,6 +34,8 @@ class PeriodoHelper extends Needle
             'month_end'     => in_array($resource['period'], ['month', 'between_months']) ? $this->required($resource, 'month_end') : null,
             'date_start'   => in_array($resource['period'], ['date', 'between_dates']) ? $this->required($resource, 'date_start') : null,
             'date_end'   => in_array($resource['period'], ['date', 'between_dates']) ? $this->required($resource, 'date_end') : null,
+            'time_start' => $resource['time_start'],
+            'time_end' => $resource['time_end'],
         ];
     }
 
@@ -41,6 +43,8 @@ class PeriodoHelper extends Needle
     {
         $d_start     = null;
         $d_end       = null;
+        $time_s = $this->time_start ? " $this->time_start" : '';
+        $time_e = $this->time_end ? " $this->time_end" : '';
         switch ($this->period) {
             case 'month':
                 $d_start = Carbon::parse($this->month_start . '-01')->format($format);
@@ -51,12 +55,12 @@ class PeriodoHelper extends Needle
                 $d_end   = Carbon::parse($this->month_end . '-01')->endOfMonth()->format($format);
                 break;
             case 'date':
-                $d_start = Carbon::parse($this->date_start)->format($format);
-                $d_end   = Carbon::parse($this->date_start)->format($format);
+                $d_start = Carbon::parse($this->date_start . $time_s)->format($format);
+                $d_end   = Carbon::parse($this->date_end . $time_e)->format($format);
                 break;
             case 'between_dates':
-                $d_start = Carbon::parse($this->date_start)->format($format);
-                $d_end   = Carbon::parse($this->date_end)->format($format);
+                $d_start = Carbon::parse($this->date_start . $time_s)->format($format);
+                $d_end   = Carbon::parse($this->date_end . $time_e)->format($format);
                 break;
         }
         return (object)['start' => $d_start, 'end' => $d_end];

@@ -15,7 +15,7 @@ class SolicitudReq extends FormRequest
     {
         return [
             "fechaSolicitud" => "required|date",
-            "codigoPostulante" => "required",
+            "codigoPostulante" => "integer|nullable",
             "tipodonante_id" => "required",
             "id_pacienteGalenhos" => "nullable"
         ];

@@ -27,7 +27,6 @@ class CreateDonantesTable extends Migration
 
             $table->foreign('consentimiento_id')->references('id')->on('bs_consentimientos') ;
             $table->foreign('postulante_id')->references('id')->on('bs_postulantes') ;
-            $table->foreign('especialista_id')->references('id')->on('bs_especialistas') ;
             $table->foreign('solicitud_id')->references('id')->on('bs_solicitudes') ;
         });
     }

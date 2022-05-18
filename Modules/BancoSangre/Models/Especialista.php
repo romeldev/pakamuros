@@ -2,16 +2,25 @@
 
 namespace Modules\BancoSangre\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Facturacion\Empleado;
+use App\User;
 
-class Especialista extends Model
+class Especialista extends User
 {
 
-    protected $table = "bs_especialistas";
 
-    protected $fillable = [
-        "idEspecialistaGalenhos"
-    ];
+    public function getFullNameAttribute()
+    {
+        return strtoupper($this->ApellidoPaterno . " " . $this->ApellidoMaterno . " " . rtrim(ltrim($this->Nombres)));
+    }
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEmpleado,
+                'text'  => $item->FullName
+            ];
+        });
+    }
 }

@@ -4,10 +4,21 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
 
     Route::group(['prefix' => 'reports', 'namespace' => 'Reports'], function () {
 
-        Route::group(['prefix' => 'produccion/servicio'], function () {
-            Route::get('filter', 'ProductionPerServiceController@filter');
-            Route::get('records', 'ProductionPerServiceController@records');
-            Route::get('excel', 'ProductionPerServiceController@excel');
+        Route::group(['prefix' => 'produccion'], function () {
+
+            //Producción por servicio de laboratorio
+            Route::group(['prefix' => 'servicio'], function () {
+                Route::get('filter', 'ProductionPerServiceController@filter');
+                Route::get('records', 'ProductionPerServiceController@records');
+                Route::get('excel', 'ProductionPerServiceController@excel');
+            });
+
+            //Producción por servicio de laboratorio
+            Route::group(['prefix' => 'diaria'], function () {
+                Route::get('filter', 'ProduccionDiariaController@filter');
+                Route::get('records', 'ProduccionDiariaController@records');
+                Route::get('excel', 'ProduccionDiariaController@excel');
+            });
         });
 
         Route::get('consolidado-mensual-by-paciente', 'ConsolidadoMensualController@ConsolidadoExamenesPaciente');

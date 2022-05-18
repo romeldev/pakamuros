@@ -9,6 +9,7 @@ class Viaje extends Model
 {
 
     protected $table = "bs_viajes";
+    protected $dateFormat = "d-m-Y H:i:s";
 
     protected $fillable = [
         "lugar",

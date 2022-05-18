@@ -11,10 +11,12 @@ class Solicitud extends Model
 {
 
     protected $table = "bs_solicitudes";
+    protected $dateFormat = "d-m-Y H:i:s";
 
     protected $fillable = [
         "postulante_id",
         "fechaSolicitud",
+        "horaSolicitud",
         "codigoPostulante",
         "estadoexamenfisico_id",
         "obser_examenFisico",
@@ -31,6 +33,26 @@ class Solicitud extends Model
         "calificadonante_id",
         "id_pacienteGalenhos"
     ];
+
+    protected $casts = [
+        'tipodonante_id' => 'integer',
+        'id_pacienteGalenhos' => 'integer',
+        'calificadonante_id' => 'integer',
+        'precalificacion_id' => 'integer',
+        'estadoexamenfisico_id' => 'integer',
+        'postulante_id' => 'integer',
+    ];
+
+    public function getShowBtnsAttribute()
+    {
+        $btns = (object)['edit' => true, 'delete' => true];
+        if ($this->id == 1) return $btns;
+        if (auth()->check()) {
+            $usr = auth()->user();
+            //$btns->edit = $this->empleado_id == $usr->IdEmpleado || $usr->is_admin;
+        }
+        return $btns;
+    }
 
     public function postulante()
     {
@@ -59,20 +81,21 @@ class Solicitud extends Model
 
     public function respuestasEncVF()
     {
-        return $this->hasMany(respuestaEncVF::class, 'id', 'id_solicitudes');
+        return $this->hasMany(respuestaEncVF::class,  'solicitud_id');
     }
 
-    public function examenesFisicos()
+    public function examenFisico()
     {
-        return $this->hasMany(examenFisico::class, 'id', 'id_solicitudes');
+        return $this->hasOne(examenFisico::class,  'solicitud_id');
     }
 
     public function donantes()
     {
-        return $this->hasMany(donante::class, 'id', 'id_solicitudes');
+        return $this->hasMany(donante::class,  'solicitud_id');
     }
-    public function setFechaSolicitudAttribute($value)
+
+    public static function generateCodigoPost(): int
     {
-        $this->attributes['fechaSolicitud'] = Carbon::parse($value)->format('d-m-Y H:i');
+        return ((int) parent::max('codigoPostulante')) + 1;
     }
 }

@@ -8,6 +8,9 @@ use App\Models\Admision\TipoOcupacion;
 use App\Models\TipoSexo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\BancoSangre\Models\AccesoVenoso;
+use Modules\BancoSangre\Models\Especialista;
+use Modules\BancoSangre\Models\EstadoExamenFisico;
 use Modules\BancoSangre\Models\Permanencia;
 use Modules\BancoSangre\Models\TiposDonante;
 
@@ -36,6 +39,15 @@ class CommonController extends Controller
         $meta['ocupaciones'] = TipoOcupacion::DisplaySelect();
         $meta['tipos_donante'] = TiposDonante::DisplaySelect();
         $meta['permanencias'] = Permanencia::DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function getMetaCRUDExamenFisico()
+    {
+        $meta['accesos_venosos'] = AccesoVenoso::DisplaySelect();
+        $meta['especialistas'] = Especialista::DisplaySelect();
+        $meta['estados_examen'] = EstadoExamenFisico::DisplaySelect();
+
         return response()->json($meta);
     }
 }

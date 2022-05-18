@@ -1,5 +1,143 @@
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[1],{
 
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue":
+/*!****************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue ***!
+  \****************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _FormItemExamenFisico_vue_vue_type_template_id_7fcc12c6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FormItemExamenFisico.vue?vue&type=template&id=7fcc12c6& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue?vue&type=template&id=7fcc12c6&");
+/* harmony import */ var _FormItemExamenFisico_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormItemExamenFisico.vue?vue&type=script&lang=js& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _FormItemExamenFisico_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _FormItemExamenFisico_vue_vue_type_template_id_7fcc12c6___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FormItemExamenFisico_vue_vue_type_template_id_7fcc12c6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemExamenFisico_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemExamenFisico.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemExamenFisico_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue?vue&type=template&id=7fcc12c6&":
+/*!***********************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue?vue&type=template&id=7fcc12c6& ***!
+  \***********************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemExamenFisico_vue_vue_type_template_id_7fcc12c6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemExamenFisico.vue?vue&type=template&id=7fcc12c6& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue?vue&type=template&id=7fcc12c6&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemExamenFisico_vue_vue_type_template_id_7fcc12c6___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemExamenFisico_vue_vue_type_template_id_7fcc12c6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue":
+/*!**************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue ***!
+  \**************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _FormItemPostulante_vue_vue_type_template_id_6da82a6e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FormItemPostulante.vue?vue&type=template&id=6da82a6e& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue?vue&type=template&id=6da82a6e&");
+/* harmony import */ var _FormItemPostulante_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormItemPostulante.vue?vue&type=script&lang=js& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _FormItemPostulante_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _FormItemPostulante_vue_vue_type_template_id_6da82a6e___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FormItemPostulante_vue_vue_type_template_id_6da82a6e___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemPostulante_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemPostulante.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemPostulante_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue?vue&type=template&id=6da82a6e&":
+/*!*********************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue?vue&type=template&id=6da82a6e& ***!
+  \*********************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemPostulante_vue_vue_type_template_id_6da82a6e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemPostulante.vue?vue&type=template&id=6da82a6e& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue?vue&type=template&id=6da82a6e&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemPostulante_vue_vue_type_template_id_6da82a6e___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemPostulante_vue_vue_type_template_id_6da82a6e___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/SeleccionForm.vue":
 /*!*********************************************************************************************!*\
   !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/SeleccionForm.vue ***!
@@ -138,10 +276,353 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/SeleccionForm.vue?vue&type=script&lang=js&":
-/*!******************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/SeleccionForm.vue?vue&type=script&lang=js& ***!
-  \******************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue?vue&type=script&lang=js&":
+/*!*************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    apiResource: {
+      type: String
+    }
+  },
+  data: function data() {
+    return {
+      tabId: 1,
+      metaService: "getMetaCRUDExamenFisico",
+      //si es null no hace request
+      meta: [],
+      saving: false,
+      item: null,
+      action: "create",
+      form: new Form({
+        id: null,
+        solicitud_id: null,
+        especialista_id: null,
+        peso: null,
+        talla: null,
+        presion: null,
+        frec_cardiaca: null,
+        temperatura: null,
+        acces_venoso_id: null,
+        estadoexamenfisico_id: null,
+        observacion: null
+      })
+    };
+  },
+  computed: {
+    readonly: function readonly() {
+      return this.action === "delete" || this.action === "show";
+    }
+  },
+  mounted: function mounted() {
+    this.getMeta();
+  },
+  methods: {
+    cleanForm: function cleanForm() {
+      this.form.clear();
+      this.form.reset();
+    },
+    openForm: function openForm(data) {
+      var _this = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                _this.form.clear();
+
+                _this.form.reset();
+
+                _this.action = data.action;
+
+                if (data.item) {
+                  _this.item = data.item.examenFisico;
+
+                  _this.form.fill(_this.item);
+                }
+
+              case 4:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    getMeta: function getMeta() {
+      var _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _params, _yield$_this2$form$ge, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                if (_this2.metaService) {
+                  _context2.next = 2;
+                  break;
+                }
+
+                return _context2.abrupt("return");
+
+              case 2:
+                _context2.prev = 2;
+                _params = {
+                  service: _this2.metaService
+                };
+                _context2.next = 6;
+                return _this2.form.get("/bancosangre/common", {
+                  params: _params
+                });
+
+              case 6:
+                _yield$_this2$form$ge = _context2.sent;
+                data = _yield$_this2$form$ge.data;
+                _this2.meta = data;
+                _context2.next = 14;
+                break;
+
+              case 11:
+                _context2.prev = 11;
+                _context2.t0 = _context2["catch"](2);
+
+                _this2.$toast(params.service, "danger");
+
+              case 14:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[2, 11]]);
+      }))();
+    },
+    submit: function submit(data) {
+      var _this3 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
+        var success, _yield$_this3$form$re, _data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
+          while (1) {
+            switch (_context3.prev = _context3.next) {
+              case 0:
+                success = false;
+                _context3.prev = 1;
+
+                _this3.form.clear();
+
+                _this3.saving = true;
+
+                if (!(_this3.action === "delete" && !confirm("¿Realmente desea eliminar el registro?"))) {
+                  _context3.next = 6;
+                  break;
+                }
+
+                return _context3.abrupt("return");
+
+              case 6:
+                _context3.next = 8;
+                return _this3.form.req("/".concat(_this3.apiResource), _this3.action);
+
+              case 8:
+                _yield$_this3$form$re = _context3.sent;
+                _data = _yield$_this3$form$re.data;
+
+                if (_this3.action === "create") {
+                  Toastr.success("registro creado!");
+                }
+
+                if (_this3.action === "edit") {
+                  Toastr.success("registro actualizado!");
+                }
+
+                if (_this3.action === "delete") {
+                  Toastr.success("registro eliminado!");
+                }
+
+                _this3.$emit("submited");
+
+                success = true;
+
+                _this3.cleanForm();
+
+                _context3.next = 22;
+                break;
+
+              case 18:
+                _context3.prev = 18;
+                _context3.t0 = _context3["catch"](1);
+
+                if (!_context3.t0.response || _context3.t0.response && _context3.t0.response.status !== 422) {
+                  _this3.$store.dispatch("SWAL_MESSAGE", {
+                    message: _context3.t0.response.data
+                  });
+                }
+
+                if (_context3.t0.response && _context3.t0.response.status === 422) {
+                  if (_this3.form.errors.has("box_error")) _this3.$store.dispatch("SWAL_MESSAGE", {
+                    message: _this3.form.errors.get("box_error")
+                  });
+                }
+
+              case 22:
+                _context3.prev = 22;
+                _this3.saving = false;
+                return _context3.finish(22);
+
+              case 25:
+                return _context3.abrupt("return", success);
+
+              case 26:
+              case "end":
+                return _context3.stop();
+            }
+          }
+        }, _callee3, null, [[1, 18, 22, 25]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -372,16 +853,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -394,23 +865,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   data: function data() {
     return {
-      icon: "mdi-clipboard-list",
-      title: "SELECCIÓN DEL DONANTE",
-      dialog: false,
-      dialogWidth: "60rem",
-      resource: "floors",
+      tabId: 0,
       metaService: "getMetaCRUDDonacion",
       //si es null no hace request
-      headers: "",
       meta: [],
-      loading: false,
       saving: false,
+      item: null,
       action: "create",
       form: new Form({
         id: null,
         postulante_id: null,
+        edad_postulante_anos: null,
         postulante: {},
-        fechaSolicitud: Moment().format("YYYY-MM-DD HH:mm"),
+        fechaSolicitud: Moment().format("YYYY-MM-DD"),
+        horaSolicitud: Moment().format("HH:mm"),
         codigoPostulante: null,
         estadoexamenfisico_id: null,
         obser_examenFisico: null,
@@ -477,8 +945,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     this.getMeta();
   },
   methods: {
-    closeForm: function closeForm() {
-      this.dialog = false;
+    cleanForm: function cleanForm() {
       this.form.clear();
       this.form.reset();
       this.postulante.clear();
@@ -501,7 +968,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.item = data.item;
 
                 if (!_this.item) {
-                  _context.next = 14;
+                  _context.next = 15;
                   break;
                 }
 
@@ -522,9 +989,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.item = JSON.parse(JSON.stringify(_this.item));
 
               case 13:
+                _this.cargarDonante(_this.item.postulante.paciente);
+
                 _this.form.fill(_this.item);
 
-              case 14:
+              case 15:
               case "end":
                 return _context.stop();
             }
@@ -584,79 +1053,86 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var _this3 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var _yield$_this3$form$re, _data;
+        var success, _yield$_this3$form$re, _data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
           while (1) {
             switch (_context3.prev = _context3.next) {
               case 0:
-                _context3.prev = 0;
+                success = false;
+                _context3.prev = 1;
 
                 _this3.form.clear();
 
                 _this3.saving = true;
 
                 if (!(_this3.action === "delete" && !confirm("¿Realmente desea eliminar el registro?"))) {
-                  _context3.next = 5;
+                  _context3.next = 6;
                   break;
                 }
 
                 return _context3.abrupt("return");
 
-              case 5:
+              case 6:
                 _this3.form.postulante = _this3.postulante.data();
-                _context3.next = 8;
+                _context3.next = 9;
                 return _this3.form.req("/".concat(_this3.apiResource), _this3.action);
 
-              case 8:
+              case 9:
                 _yield$_this3$form$re = _context3.sent;
                 _data = _yield$_this3$form$re.data;
 
                 if (_this3.action === "create") {
-                  Toast("registro creado!", "success");
+                  Toastr.success("registro creado!");
                 }
 
                 if (_this3.action === "edit") {
-                  Toast("registro actualizado!", "success");
+                  Toastr.success("registro actualizado!");
                 }
 
                 if (_this3.action === "delete") {
-                  Toast("registro eliminado!", "success");
+                  Toastr.success("registro eliminado!");
                 }
 
-                _this3.$emit("submited", {
-                  action: _this3.action,
-                  item: _data
-                });
+                _this3.$emit("submited");
 
-                _this3.closeForm();
+                success = true;
 
-                _context3.next = 21;
+                _this3.cleanForm();
+
+                _context3.next = 23;
                 break;
 
-              case 17:
-                _context3.prev = 17;
-                _context3.t0 = _context3["catch"](0);
+              case 19:
+                _context3.prev = 19;
+                _context3.t0 = _context3["catch"](1);
 
                 if (!_context3.t0.response || _context3.t0.response && _context3.t0.response.status !== 422) {
-                  Toast(_context3.t0.message, "danger");
+                  _this3.$store.dispatch("SWAL_MESSAGE", {
+                    message: _context3.t0.response.data
+                  });
                 }
 
                 if (_context3.t0.response && _context3.t0.response.status === 422) {
-                  if (_this3.form.errors.has("box_error")) Toast(_this3.form.errors.get("box_error"), "error");
+                  if (_this3.form.errors.has("box_error")) _this3.$store.dispatch("SWAL_MESSAGE", {
+                    message: _this3.form.errors.get("box_error")
+                  });
                 }
 
-              case 21:
-                _context3.prev = 21;
+              case 23:
+                _context3.prev = 23;
                 _this3.saving = false;
-                return _context3.finish(21);
+                return _context3.finish(23);
 
-              case 24:
+              case 26:
+                return _context3.abrupt("return", success);
+
+              case 27:
               case "end":
                 return _context3.stop();
             }
           }
-        }, _callee3, null, [[0, 17, 21, 24]]);
+        }, _callee3, null, [[1, 19, 23, 26]]);
       }))();
     },
     cargarPaciente: function cargarPaciente(data) {
@@ -665,6 +1141,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     cargarDonante: function cargarDonante(data) {
       this.form.postulante_id = data.IdPaciente;
+      this.form.edad_postulante_anos = data.Edad;
       this.getPostulante(data.IdPaciente);
       this.postulante.fillForce(data);
       this.postulante.isUpdated = false; //this.setpostulante = data;
@@ -672,6 +1149,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     limpiarPostulante: function limpiarPostulante() {
       this.postulante.clear();
       this.postulante.reset();
+      this.form.postulante_id = null;
+      this.form.edad_postulante_anos = null;
       this.form.viajes = [];
     },
     getPostulante: function getPostulante(paciente_id) {
@@ -681,10 +1160,186 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         var data = _ref.data;
 
         if (data.id) {
-          console.log(data);
           _this4.form.viajes = data.viajes;
         }
       });
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/SeleccionForm.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/SeleccionForm.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _FormItemExamenFisico_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormItemExamenFisico.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue");
+/* harmony import */ var _FormItemPostulante_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FormItemPostulante.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue");
+/* harmony import */ var _ViajeForm_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ViajeForm.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/ViajeForm.vue");
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    apiResource: {
+      type: String
+    }
+  },
+  components: {
+    viajesform: _ViajeForm_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    FormItemPostulante: _FormItemPostulante_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    FormItemExamenFisico: _FormItemExamenFisico_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  data: function data() {
+    return {
+      icon: "mdi-clipboard-list",
+      title: "SELECCIÓN DEL DONANTE",
+      dialog: false,
+      dialogWidth: "60rem",
+      metaService: "getMetaCRUDDonacion",
+      //si es null no hace request
+      meta: [],
+      loading: false,
+      saving: false,
+      item: null,
+      action: "create",
+      tab: 0,
+      references: ["frmItemPost", "frmItemExamFis"]
+    };
+  },
+  computed: {
+    disableExamenTab: function disableExamenTab() {
+      return this.action == "create";
+    }
+  },
+  watch: {
+    tab: function tab(val, Old) {
+      var _this = this;
+
+      this.$nextTick(function () {
+        var child = _this.$refs[_this.references[_this.tab]];
+        child.openForm({
+          action: _this.action,
+          item: _this.item
+        });
+
+        if (child) {}
+      });
+    }
+  },
+  methods: {
+    print: function print(val) {
+      console.log(val);
+    },
+    closeForm: function closeForm() {
+      this.dialog = false;
+      this.item = null;
+      this.$refs.frmItemPost.cleanForm();
+      /*this.form.clear();
+      this.form.reset();
+      this.postulante.clear();
+      this.postulante.reset();*/
+    },
+    openForm: function openForm(data) {
+      var _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                /*this.form.clear();
+                this.form.reset();*/
+                _this2.dialog = true;
+                _this2.action = data.action;
+                _this2.item = data.item;
+                _context.next = 5;
+                return _this2.$nextTick();
+
+              case 5:
+                _this2.$refs[_this2.references[_this2.tab]].openForm(data);
+
+              case 6:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    submit: function submit(data) {
+      var _this3 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var val;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _this3.saving = true;
+                _context2.next = 3;
+                return _this3.$refs[_this3.references[_this3.tab]].submit();
+
+              case 3:
+                val = _context2.sent;
+                _this3.saving = false;
+
+              case 5:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2);
+      }))();
     }
   }
 });
@@ -905,6 +1560,768 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue?vue&type=template&id=7fcc12c6&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue?vue&type=template&id=7fcc12c6& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("v-container", [
+    _c("div", { staticClass: "row" }, [
+      _c(
+        "div",
+        { staticClass: "col-12" },
+        [
+          _c("v-autocomplete", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              "hide-details": "auto",
+              label: "Especialista",
+              readonly: _vm.readonly,
+              items: _vm.meta.especialistas,
+              error: _vm.form.errors.has("especialista_id"),
+              "error-messages": _vm.form.errors.get("especialista_id")
+            },
+            model: {
+              value: _vm.form.especialista_id,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "especialista_id", $$v)
+              },
+              expression: "form.especialista_id"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-lg-6 col-md-6" },
+        [
+          _c("v-text-field", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              "hide-details": "auto",
+              label: "Peso (Kgrs)",
+              readonly: _vm.readonly,
+              error: _vm.form.errors.has("peso"),
+              "error-messages": _vm.form.errors.get("peso")
+            },
+            model: {
+              value: _vm.form.peso,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "peso", $$v)
+              },
+              expression: "form.peso"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-lg-6 col-md-6" },
+        [
+          _c("v-text-field", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              "hide-details": "auto",
+              label: "Talla (Mt.)",
+              readonly: _vm.readonly,
+              error: _vm.form.errors.has("talla"),
+              "error-messages": _vm.form.errors.get("talla")
+            },
+            model: {
+              value: _vm.form.talla,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "talla", $$v)
+              },
+              expression: "form.talla"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-lg-6 col-md-6" },
+        [
+          _c("v-text-field", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              "hide-details": "auto",
+              label: "Pres. Art.(mmHg)",
+              readonly: _vm.readonly,
+              error: _vm.form.errors.has("presion"),
+              "error-messages": _vm.form.errors.get("presion")
+            },
+            model: {
+              value: _vm.form.presion,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "presion", $$v)
+              },
+              expression: "form.presion"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-lg-6 col-md-6" },
+        [
+          _c("v-text-field", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              "hide-details": "auto",
+              label: "Temperatura",
+              readonly: _vm.readonly,
+              error: _vm.form.errors.has("temperatura"),
+              "error-messages": _vm.form.errors.get("temperatura")
+            },
+            model: {
+              value: _vm.form.temperatura,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "temperatura", $$v)
+              },
+              expression: "form.temperatura"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-lg-6 col-md-6" },
+        [
+          _c("v-text-field", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              "hide-details": "auto",
+              label: "Frec. Card. (I/min)",
+              readonly: _vm.readonly,
+              error: _vm.form.errors.has("frec_cardiaca"),
+              "error-messages": _vm.form.errors.get("frec_cardiaca")
+            },
+            model: {
+              value: _vm.form.frec_cardiaca,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "frec_cardiaca", $$v)
+              },
+              expression: "form.frec_cardiaca"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-lg-6 col-md-6" },
+        [
+          _c("v-select", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              "hide-details": "auto",
+              label: "Acceso Venoso",
+              readonly: _vm.readonly,
+              items: _vm.meta.accesos_venosos,
+              error: _vm.form.errors.has("acces_venoso_id"),
+              "error-messages": _vm.form.errors.get("acces_venoso_id")
+            },
+            model: {
+              value: _vm.form.acces_venoso_id,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "acces_venoso_id", $$v)
+              },
+              expression: "form.acces_venoso_id"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-12" },
+        [
+          _c("v-select", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              "hide-details": "auto",
+              items: _vm.meta.estados_examen,
+              label: "Estado Examen",
+              error: _vm.form.errors.has("estadoexamenfisico_id"),
+              "error-messages": _vm.form.errors.get(
+                "obseestadoexamenfisico_idvacion"
+              )
+            },
+            model: {
+              value: _vm.form.estadoexamenfisico_id,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "estadoexamenfisico_id", $$v)
+              },
+              expression: "form.estadoexamenfisico_id"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-12" },
+        [
+          _c("v-textarea", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              "hide-details": "auto",
+              rows: "2",
+              label: "Observaciones",
+              error: _vm.form.errors.has("observacion"),
+              "error-messages": _vm.form.errors.get("observacion")
+            },
+            model: {
+              value: _vm.form.observacion,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "observacion", $$v)
+              },
+              expression: "form.observacion"
+            }
+          })
+        ],
+        1
+      )
+    ])
+  ])
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue?vue&type=template&id=6da82a6e&":
+/*!***************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue?vue&type=template&id=6da82a6e& ***!
+  \***************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-container",
+    [
+      _c("div", { staticClass: "row" }, [
+        _c(
+          "div",
+          { staticClass: "p-1 col-12" },
+          [
+            _c("v-text-field", {
+              attrs: {
+                dense: "",
+                outlined: "",
+                "hide-details": "auto",
+                label: "Paciente",
+                "append-icon": "mdi-account-search-outline",
+                clearable: "",
+                "clear-icon": "mdi-close-circle",
+                readonly: _vm.readonly
+              },
+              on: {
+                "click:append": function($event) {
+                  return _vm.$refs.don_mdl_pac.openModal()
+                },
+                "click:clear": _vm.limpiarPostulante,
+                keyup: function($event) {
+                  if (
+                    !$event.type.indexOf("key") &&
+                    _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")
+                  ) {
+                    return null
+                  }
+                  return _vm.$refs.don_mdl_pac.openModal()
+                }
+              },
+              model: {
+                value: _vm.form.pacienteGalenhos,
+                callback: function($$v) {
+                  _vm.$set(_vm.form, "pacienteGalenhos", $$v)
+                },
+                expression: "form.pacienteGalenhos"
+              }
+            })
+          ],
+          1
+        ),
+        _vm._v(" "),
+        _c("div", { staticClass: "p-1 col-12" }, [
+          _c("div", { staticClass: "p-2 row" }, [
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-4 col-lg-3" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    type: "date",
+                    label: "Fecha",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("fechaSolicitud"),
+                    "error-messages": _vm.form.errors.get("fechaSolicitud"),
+                    readonly: _vm.readonly
+                  },
+                  model: {
+                    value: _vm.form.fechaSolicitud,
+                    callback: function($$v) {
+                      _vm.$set(_vm.form, "fechaSolicitud", $$v)
+                    },
+                    expression: "form.fechaSolicitud"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-4 col-lg-3" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    type: "time",
+                    label: "Fecha",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("horaSolicitud"),
+                    "error-messages": _vm.form.errors.get("horaSolicitud"),
+                    readonly: _vm.readonly
+                  },
+                  model: {
+                    value: _vm.form.horaSolicitud,
+                    callback: function($$v) {
+                      _vm.$set(_vm.form, "horaSolicitud", $$v)
+                    },
+                    expression: "form.horaSolicitud"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-4 col-lg-3" },
+              [
+                _c("v-select", {
+                  attrs: {
+                    items: _vm.meta.tipos_donante,
+                    dense: "",
+                    outlined: "",
+                    label: "Tipo Donante",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("tipodonante_id"),
+                    "error-messages": _vm.form.errors.get("tipodonante_id"),
+                    readonly: _vm.readonly
+                  },
+                  model: {
+                    value: _vm.form.tipodonante_id,
+                    callback: function($$v) {
+                      _vm.$set(_vm.form, "tipodonante_id", $$v)
+                    },
+                    expression: "form.tipodonante_id"
+                  }
+                })
+              ],
+              1
+            )
+          ])
+        ]),
+        _vm._v(" "),
+        _c("div", { staticClass: "p-1 col-sm-6" }, [
+          _c("div", { staticClass: "p-2 row" }, [
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-12" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    "hide-details": "auto",
+                    label: "Donante",
+                    "append-icon": "mdi-account-search-outline",
+                    clearable: "",
+                    "clear-icon": "mdi-close-circle",
+                    readonly: _vm.readonly
+                  },
+                  on: {
+                    "click:append": function($event) {
+                      return _vm.$refs.don_mdl_don.openModal()
+                    },
+                    "click:clear": _vm.limpiarPostulante,
+                    keyup: function($event) {
+                      if (
+                        !$event.type.indexOf("key") &&
+                        _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")
+                      ) {
+                        return null
+                      }
+                      return _vm.$refs.don_mdl_don.openModal()
+                    }
+                  },
+                  model: {
+                    value: _vm.postulante.apellidosnombres,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "apellidosnombres", $$v)
+                    },
+                    expression: "postulante.apellidosnombres"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-4" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    label: "Sexo*",
+                    "hide-details": "auto",
+                    readonly: ""
+                  },
+                  model: {
+                    value: _vm.postulante.sexo,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "sexo", $$v)
+                    },
+                    expression: "postulante.sexo"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-3" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    label: "Edad*",
+                    "hide-details": "auto",
+                    readonly: ""
+                  },
+                  model: {
+                    value: _vm.form.edad_postulante_anos,
+                    callback: function($$v) {
+                      _vm.$set(_vm.form, "edad_postulante_anos", $$v)
+                    },
+                    expression: "form.edad_postulante_anos"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-5" },
+              [
+                _c("v-select", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    items: _vm.meta.estados_civil,
+                    label: "Estado Civil",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("idEstadoCivil"),
+                    "error-messages": _vm.form.errors.get("idEstadoCivil"),
+                    readonly: _vm.readonly
+                  },
+                  on: {
+                    change: function($event) {
+                      _vm.postulante.isUpdated = true
+                    }
+                  },
+                  model: {
+                    value: _vm.postulante.idEstadoCivil,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "idEstadoCivil", $$v)
+                    },
+                    expression: "postulante.idEstadoCivil"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-6" },
+              [
+                _c("v-autocomplete", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    items: _vm.meta.ocupaciones,
+                    label: "Ocupación",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("idTipoOcupacion"),
+                    "error-messages": _vm.form.errors.get("idTipoOcupacion"),
+                    readonly: _vm.readonly
+                  },
+                  on: {
+                    change: function($event) {
+                      _vm.postulante.isUpdated = true
+                    }
+                  },
+                  model: {
+                    value: _vm.postulante.idTipoOcupacion,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "idTipoOcupacion", $$v)
+                    },
+                    expression: "postulante.idTipoOcupacion"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-6" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    label: "Telefono*",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("telefono"),
+                    "error-messages": _vm.form.errors.get("telefono"),
+                    readonly: _vm.readonly
+                  },
+                  on: {
+                    change: function($event) {
+                      _vm.postulante.isUpdated = true
+                    }
+                  },
+                  model: {
+                    value: _vm.postulante.telefono,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "telefono", $$v)
+                    },
+                    expression: "postulante.telefono"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-12" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    label: "Correo*",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("email"),
+                    "error-messages": _vm.form.errors.get("email"),
+                    readonly: _vm.readonly
+                  },
+                  on: {
+                    change: function($event) {
+                      _vm.postulante.isUpdated = true
+                    }
+                  },
+                  model: {
+                    value: _vm.postulante.email,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "email", $$v)
+                    },
+                    expression: "postulante.email"
+                  }
+                })
+              ],
+              1
+            )
+          ])
+        ]),
+        _vm._v(" "),
+        _c("div", { staticClass: "p-1 col-sm-6" }, [
+          _c("div", { staticClass: "p-2 row" }, [
+            _c(
+              "div",
+              { staticClass: "p-1 col-12" },
+              [
+                _c("viajesform", {
+                  on: {
+                    add: function($event) {
+                      return _vm.form.viajes.push($event)
+                    }
+                  }
+                }),
+                _vm._v(" "),
+                _c("v-data-table", {
+                  staticClass: "elevation-1",
+                  attrs: {
+                    dense: "",
+                    headers: _vm.tableHeaders,
+                    items: _vm.form.viajes,
+                    "disable-sort": "",
+                    "disable-pagination": "",
+                    "disable-filtering": "",
+                    "hide-default-footer": ""
+                  },
+                  scopedSlots: _vm._u(
+                    [
+                      {
+                        key: "item.action",
+                        fn: function(ref) {
+                          var item = ref.item
+                          var index = ref.index
+                          return [
+                            item.edit
+                              ? _c(
+                                  "v-btn",
+                                  {
+                                    attrs: {
+                                      icon: "",
+                                      small: "",
+                                      title: "Eliminar"
+                                    },
+                                    on: {
+                                      click: function($event) {
+                                        return _vm.removeTable(item, index)
+                                      }
+                                    }
+                                  },
+                                  [
+                                    _c("v-icon", { attrs: { small: "" } }, [
+                                      _vm._v("mdi-close")
+                                    ])
+                                  ],
+                                  1
+                                )
+                              : _vm._e()
+                          ]
+                        }
+                      }
+                    ],
+                    null,
+                    true
+                  )
+                }),
+                _vm._v(" "),
+                _vm.form.errors.has("tables")
+                  ? _c("small", {
+                      staticClass: "error--text",
+                      domProps: {
+                        innerHTML: _vm._s(_vm.form.errors.get("tables"))
+                      }
+                    })
+                  : _vm._e()
+              ],
+              1
+            )
+          ])
+        ]),
+        _vm._v(" "),
+        _c(
+          "div",
+          { staticClass: "p-1 col-12" },
+          [
+            _c("v-textarea", {
+              attrs: {
+                dense: "",
+                rows: "2",
+                outlined: "",
+                label: "Otros",
+                "hide-details": "auto"
+              },
+              model: {
+                value: _vm.form.otros,
+                callback: function($$v) {
+                  _vm.$set(_vm.form, "otros", $$v)
+                },
+                expression: "form.otros"
+              }
+            })
+          ],
+          1
+        )
+      ]),
+      _vm._v(" "),
+      _c("c-modal-paciente", {
+        ref: "don_mdl_pac",
+        on: {
+          selected: function($event) {
+            return _vm.cargarPaciente($event)
+          }
+        }
+      }),
+      _vm._v(" "),
+      _c("c-modal-paciente", {
+        ref: "don_mdl_don",
+        on: {
+          selected: function($event) {
+            return _vm.cargarDonante($event)
+          }
+        }
+      })
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/SeleccionForm.vue?vue&type=template&id=6579600f&":
 /*!**********************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/SeleccionForm.vue?vue&type=template&id=6579600f& ***!
@@ -938,500 +2355,74 @@ var render = function() {
     },
     scopedSlots: _vm._u([
       {
+        key: "titleappend",
+        fn: function() {
+          return [
+            _c(
+              "v-tabs",
+              {
+                attrs: { "fixed-tabs": "", dense: "" },
+                model: {
+                  value: _vm.tab,
+                  callback: function($$v) {
+                    _vm.tab = $$v
+                  },
+                  expression: "tab"
+                }
+              },
+              [
+                _c("v-tab", [_vm._v("DATOS PERSONALES")]),
+                _vm._v(" "),
+                _c("v-tab", { attrs: { disabled: _vm.disableExamenTab } }, [
+                  _vm._v("EXAMEN FISICO")
+                ])
+              ],
+              1
+            )
+          ]
+        },
+        proxy: true
+      },
+      {
         key: "body",
         fn: function() {
           return [
-            _c("div", { staticClass: "row" }, [
-              _c(
-                "div",
-                { staticClass: "p-1 col-12" },
-                [
-                  _c("v-text-field", {
-                    attrs: {
-                      dense: "",
-                      outlined: "",
-                      "hide-details": "auto",
-                      label: "Paciente",
-                      "append-icon": "mdi-account-search-outline",
-                      clearable: "",
-                      "clear-icon": "mdi-close-circle",
-                      readonly: _vm.readonly
-                    },
-                    on: {
-                      "click:append": function($event) {
-                        return _vm.$refs.don_mdl_pac.openModal()
-                      },
-                      "click:clear": _vm.limpiarPostulante,
-                      keyup: function($event) {
-                        if (
-                          !$event.type.indexOf("key") &&
-                          _vm._k(
-                            $event.keyCode,
-                            "enter",
-                            13,
-                            $event.key,
-                            "Enter"
-                          )
-                        ) {
-                          return null
-                        }
-                        return _vm.$refs.don_mdl_pac.openModal()
-                      }
-                    },
-                    model: {
-                      value: _vm.form.pacienteGalenhos,
-                      callback: function($$v) {
-                        _vm.$set(_vm.form, "pacienteGalenhos", $$v)
-                      },
-                      expression: "form.pacienteGalenhos"
-                    }
-                  })
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c("div", { staticClass: "p-1 col-12" }, [
-                _c("div", { staticClass: "p-2 row" }, [
-                  _c(
-                    "div",
-                    { staticClass: "p-1 col-sm-4 col-lg-3" },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          dense: "",
-                          outlined: "",
-                          label: "Fecha",
-                          "hide-details": "auto",
-                          error: _vm.form.errors.has("fechaSolicitud"),
-                          "error-messages": _vm.form.errors.get(
-                            "fechaSolicitud"
-                          ),
-                          readonly: _vm.readonly
-                        },
-                        model: {
-                          value: _vm.form.fechaSolicitud,
-                          callback: function($$v) {
-                            _vm.$set(_vm.form, "fechaSolicitud", $$v)
-                          },
-                          expression: "form.fechaSolicitud"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "div",
-                    { staticClass: "p-1 col-sm-4 col-lg-3" },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          dense: "",
-                          outlined: "",
-                          label: "Codigo Donante",
-                          "hide-details": "auto",
-                          error: _vm.form.errors.has("codigoPostulante"),
-                          "error-messages": _vm.form.errors.get(
-                            "codigoPostulante"
-                          ),
-                          readonly: _vm.readonly
-                        },
-                        model: {
-                          value: _vm.form.codigoPostulante,
-                          callback: function($$v) {
-                            _vm.$set(_vm.form, "codigoPostulante", $$v)
-                          },
-                          expression: "form.codigoPostulante"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "div",
-                    { staticClass: "p-1 col-sm-4 col-lg-3" },
-                    [
-                      _c("v-select", {
-                        attrs: {
-                          items: _vm.meta.tipos_donante,
-                          dense: "",
-                          outlined: "",
-                          label: "Tipo Donante",
-                          "hide-details": "auto",
-                          error: _vm.form.errors.has("tipodonante_id"),
-                          "error-messages": _vm.form.errors.get(
-                            "tipodonante_id"
-                          ),
-                          readonly: _vm.readonly
-                        },
-                        model: {
-                          value: _vm.form.tipodonante_id,
-                          callback: function($$v) {
-                            _vm.$set(_vm.form, "tipodonante_id", $$v)
-                          },
-                          expression: "form.tipodonante_id"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ])
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "p-1 col-sm-6" }, [
-                _c("div", { staticClass: "p-2 row" }, [
-                  _c(
-                    "div",
-                    { staticClass: "p-1 col-sm-12" },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          dense: "",
-                          outlined: "",
-                          "hide-details": "auto",
-                          label: "Donante",
-                          "append-icon": "mdi-account-search-outline",
-                          clearable: "",
-                          "clear-icon": "mdi-close-circle",
-                          readonly: _vm.readonly
-                        },
-                        on: {
-                          "click:append": function($event) {
-                            return _vm.$refs.don_mdl_don.openModal()
-                          },
-                          "click:clear": _vm.limpiarPostulante,
-                          keyup: function($event) {
-                            if (
-                              !$event.type.indexOf("key") &&
-                              _vm._k(
-                                $event.keyCode,
-                                "enter",
-                                13,
-                                $event.key,
-                                "Enter"
-                              )
-                            ) {
-                              return null
-                            }
-                            return _vm.$refs.don_mdl_don.openModal()
-                          }
-                        },
-                        model: {
-                          value: _vm.postulante.apellidosnombres,
-                          callback: function($$v) {
-                            _vm.$set(_vm.postulante, "apellidosnombres", $$v)
-                          },
-                          expression: "postulante.apellidosnombres"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "div",
-                    { staticClass: "p-1 col-sm-4" },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          dense: "",
-                          outlined: "",
-                          label: "Sexo*",
-                          "hide-details": "auto",
-                          readonly: ""
-                        },
-                        model: {
-                          value: _vm.postulante.sexo,
-                          callback: function($$v) {
-                            _vm.$set(_vm.postulante, "sexo", $$v)
-                          },
-                          expression: "postulante.sexo"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "div",
-                    { staticClass: "p-1 col-sm-3" },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          dense: "",
-                          outlined: "",
-                          label: "Edad*",
-                          "hide-details": "auto",
-                          readonly: ""
-                        },
-                        model: {
-                          value: _vm.postulante.edad,
-                          callback: function($$v) {
-                            _vm.$set(_vm.postulante, "edad", $$v)
-                          },
-                          expression: "postulante.edad"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "div",
-                    { staticClass: "p-1 col-sm-5" },
-                    [
-                      _c("v-select", {
-                        attrs: {
-                          dense: "",
-                          outlined: "",
-                          items: _vm.meta.estados_civil,
-                          label: "Estado Civil",
-                          "hide-details": "auto",
-                          error: _vm.form.errors.has("idEstadoCivil"),
-                          "error-messages": _vm.form.errors.get(
-                            "idEstadoCivil"
-                          ),
-                          readonly: _vm.readonly
-                        },
-                        on: {
-                          change: function($event) {
-                            _vm.postulante.isUpdated = true
-                          }
-                        },
-                        model: {
-                          value: _vm.postulante.idEstadoCivil,
-                          callback: function($$v) {
-                            _vm.$set(_vm.postulante, "idEstadoCivil", $$v)
-                          },
-                          expression: "postulante.idEstadoCivil"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "div",
-                    { staticClass: "p-1 col-sm-6" },
-                    [
-                      _c("v-autocomplete", {
-                        attrs: {
-                          dense: "",
-                          outlined: "",
-                          items: _vm.meta.ocupaciones,
-                          label: "Ocupación",
-                          "hide-details": "auto",
-                          error: _vm.form.errors.has("idTipoOcupacion"),
-                          "error-messages": _vm.form.errors.get(
-                            "idTipoOcupacion"
-                          ),
-                          readonly: _vm.readonly
-                        },
-                        on: {
-                          change: function($event) {
-                            _vm.postulante.isUpdated = true
-                          }
-                        },
-                        model: {
-                          value: _vm.postulante.idTipoOcupacion,
-                          callback: function($$v) {
-                            _vm.$set(_vm.postulante, "idTipoOcupacion", $$v)
-                          },
-                          expression: "postulante.idTipoOcupacion"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "div",
-                    { staticClass: "p-1 col-sm-6" },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          dense: "",
-                          outlined: "",
-                          label: "Telefono*",
-                          "hide-details": "auto",
-                          error: _vm.form.errors.has("telefono"),
-                          "error-messages": _vm.form.errors.get("telefono"),
-                          readonly: _vm.readonly
-                        },
-                        on: {
-                          change: function($event) {
-                            _vm.postulante.isUpdated = true
-                          }
-                        },
-                        model: {
-                          value: _vm.postulante.telefono,
-                          callback: function($$v) {
-                            _vm.$set(_vm.postulante, "telefono", $$v)
-                          },
-                          expression: "postulante.telefono"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "div",
-                    { staticClass: "p-1 col-sm-12" },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          dense: "",
-                          outlined: "",
-                          label: "Correo*",
-                          "hide-details": "auto",
-                          error: _vm.form.errors.has("email"),
-                          "error-messages": _vm.form.errors.get("email"),
-                          readonly: _vm.readonly
-                        },
-                        on: {
-                          change: function($event) {
-                            _vm.postulante.isUpdated = true
-                          }
-                        },
-                        model: {
-                          value: _vm.postulante.email,
-                          callback: function($$v) {
-                            _vm.$set(_vm.postulante, "email", $$v)
-                          },
-                          expression: "postulante.email"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ])
-              ]),
-              _vm._v(" "),
-              _c("div", { staticClass: "p-1 col-sm-6" }, [
-                _c("div", { staticClass: "p-2 row" }, [
-                  _c(
-                    "div",
-                    { staticClass: "p-1 col-12" },
-                    [
-                      _c("viajesform", {
-                        on: {
-                          add: function($event) {
-                            return _vm.form.viajes.push($event)
-                          }
-                        }
-                      }),
-                      _vm._v(" "),
-                      _c("v-data-table", {
-                        staticClass: "elevation-1",
-                        attrs: {
-                          dense: "",
-                          headers: _vm.tableHeaders,
-                          items: _vm.form.viajes,
-                          "disable-sort": "",
-                          "disable-pagination": "",
-                          "disable-filtering": "",
-                          "hide-default-footer": ""
-                        },
-                        scopedSlots: _vm._u(
-                          [
-                            {
-                              key: "item.action",
-                              fn: function(ref) {
-                                var item = ref.item
-                                var index = ref.index
-                                return [
-                                  item.edit
-                                    ? _c(
-                                        "v-btn",
-                                        {
-                                          attrs: {
-                                            icon: "",
-                                            small: "",
-                                            title: "Eliminar"
-                                          },
-                                          on: {
-                                            click: function($event) {
-                                              return _vm.removeTable(
-                                                item,
-                                                index
-                                              )
-                                            }
-                                          }
-                                        },
-                                        [
-                                          _c(
-                                            "v-icon",
-                                            { attrs: { small: "" } },
-                                            [_vm._v("mdi-close")]
-                                          )
-                                        ],
-                                        1
-                                      )
-                                    : _vm._e()
-                                ]
-                              }
-                            }
-                          ],
-                          null,
-                          true
-                        )
-                      }),
-                      _vm._v(" "),
-                      _vm.form.errors.has("tables")
-                        ? _c("small", {
-                            staticClass: "error--text",
-                            domProps: {
-                              innerHTML: _vm._s(_vm.form.errors.get("tables"))
-                            }
-                          })
-                        : _vm._e()
-                    ],
-                    1
-                  )
-                ])
-              ]),
-              _vm._v(" "),
-              _c(
-                "div",
-                { staticClass: "p-1 col-12" },
-                [
-                  _c("v-textarea", {
-                    attrs: {
-                      dense: "",
-                      rows: "2",
-                      outlined: "",
-                      label: "Otros",
-                      "hide-details": "auto"
-                    },
-                    model: {
-                      value: _vm.form.otros,
-                      callback: function($$v) {
-                        _vm.$set(_vm.form, "otros", $$v)
-                      },
-                      expression: "form.otros"
-                    }
-                  })
-                ],
-                1
-              )
-            ]),
-            _vm._v(" "),
-            _c("c-modal-paciente", {
-              ref: "don_mdl_pac",
+            _c("form-item-postulante", {
+              directives: [
+                {
+                  name: "show",
+                  rawName: "v-show",
+                  value: _vm.tab == 0,
+                  expression: "tab == 0"
+                }
+              ],
+              ref: "frmItemPost",
+              attrs: {
+                apiResource: _vm.apiResource + "/seleccion",
+                item: _vm.item,
+                action: _vm.action
+              },
               on: {
-                selected: function($event) {
-                  return _vm.cargarPaciente($event)
+                submited: function($event) {
+                  return _vm.$emit("submited")
                 }
               }
             }),
             _vm._v(" "),
-            _c("c-modal-paciente", {
-              ref: "don_mdl_don",
+            _c("form-item-examen-fisico", {
+              directives: [
+                {
+                  name: "show",
+                  rawName: "v-show",
+                  value: _vm.tab == 1,
+                  expression: "tab == 1"
+                }
+              ],
+              ref: "frmItemExamFis",
+              attrs: { apiResource: _vm.apiResource + "/examenfisico" },
               on: {
-                selected: function($event) {
-                  return _vm.cargarDonante($event)
+                submited: function($event) {
+                  return _vm.$emit("submited")
                 }
               }
             })

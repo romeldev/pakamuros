@@ -35,20 +35,22 @@ class SolicitudDonacionController extends Controller
     {
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
-        $solicitud = Solicitud::query();
-        //$solicitud = Solicitud::whereDate('created_at', '>=',$d_start)->whereDate('created_at', '<=',$d_end);
-        return $solicitud;
+        $query = Solicitud::orderBy("fechaSolicitud", "DESC")->orderBy("horaSolicitud", "DESC");
+        $query = $query->whereBetween('fechaSolicitud', [$d_start, $d_end]);
+        return $query;
     }
     public function store(SolicitudReq $request)
     {
-        $filtered = $request->except(['estadoexamenfisico_id', 'obser_examenFisico', 'numGestaciones', 'id']);
+        $filtered = $request->except(['estadoexamenfisico_id', 'obser_examenFisico', 'numGestaciones', 'id', 'precalificacion_id']);
         DB::beginTransaction();
         try {
             $postulante = Postulante::createOrGet((object)$request->postulante);
             if (needle($request->postulante)->isUpdated) {
                 $postulante->updatePaciente((object)$request->postulante);
             }
+            $filtered['codigoPostulante'] = Solicitud::generateCodigoPost();
             $solicitud = new Solicitud($filtered);
+            $solicitud->edad_postulante_anos = $postulante->paciente->edad->Edad;
             $viajes = collect($request->viajes);
             $viajes = $viajes->where('id', '=', null);
             $viajes = $viajes->map(function ($viaje) {

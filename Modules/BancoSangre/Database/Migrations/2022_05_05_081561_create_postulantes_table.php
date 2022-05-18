@@ -16,7 +16,8 @@ class CreatePostulantesTable extends Migration
         Schema::create('bs_postulantes', function (Blueprint $table) {
             $table->id();
             $table->integer('idPacienteGalanhos')->unique();
-            $table->string('lugarTrabajo',250)->nullable();
+            $table->boolean('no_apto_perm')->default(false);
+            $table->string('lugarTrabajo', 250)->nullable();
             $table->timestamps();
         });
     }

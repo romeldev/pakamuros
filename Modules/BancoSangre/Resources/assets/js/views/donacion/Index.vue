@@ -1,15 +1,16 @@
 <template>
   <v-card elevation="0">
     <v-card-title>
-      <seleccionfilters
+      <c-basic-filters
         :form.sync="filters"
         :donwload.sync="donwload"
         :resource="apiResource"
+        create
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
         <template v-slot:title> DONACIONES </template>
-      </seleccionfilters>
+      </c-basic-filters>
     </v-card-title>
     <v-card-text class="py-1">
       <c-simple-data-table
@@ -19,14 +20,39 @@
         :donwload.sync="donwload"
         ref="seleccionfiltersref"
       >
+        <template slot="fechaSolicitud" slot-scope="{ item }">
+          <div>{{ item.fechaSolicitud }} {{ item.horaSolicitud }}</div>
+        </template>
         <template slot="postulante" slot-scope="{ item }">
           <div>{{ item.postulante.paciente.ApellidosNombres }}</div>
+        </template>
+        <template slot="estadoexamenfisico" slot-scope="{ item }">
+          <c-state :values="item.estadoexamenfisico" small></c-state>
+        </template>
+        <template slot="precalificacion" slot-scope="{ item }">
+          <c-state :values="item.precalificacion" small></c-state>
+        </template>
+        <template slot="actions" slot-scope="{ item }">
+          <c-empty-actions-btn>
+            <template slot="appends">
+              <v-list-item
+                v-if="item.show_btns.edit"
+                @click="$refs.seleccionformref.openForm({ action: 'edit' , item : item})"
+              >
+                <v-list-item-title class="blue--text">
+                  <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
+                  Examen Fisico</v-list-item-title
+                >
+              </v-list-item>
+            </template>
+          </c-empty-actions-btn>
         </template>
       </c-simple-data-table>
     </v-card-text>
     <seleccionform
       ref="seleccionformref"
-      :apiResource="apiResource"
+      :apiResource="apiResourceForm"
+      @submited="$refs.seleccionfiltersref.getRecordsByFilter()"
     ></seleccionform>
   </v-card>
 </template>
@@ -41,6 +67,7 @@ export default {
   data: () => ({
     donwload: false,
     apiResource: "bancosangre/donacion/seleccion",
+    apiResourceForm: "bancosangre/donacion",
     headers: [],
     filters: {
       period: "between_dates",
@@ -72,40 +99,28 @@ export default {
         value: "postulante",
       },
       {
-        text: "F. Retorno",
+        text: "Tip. Don.",
         align: "start",
         sortable: false,
-        value: "fechaRetorno",
+        value: "tipodonante_text",
       },
       {
-        text: "F. Pre-Califica",
+        text: "Exam. Fisico",
         align: "start",
         sortable: false,
-        value: "fechaPrecalifica",
+        value: "estadoexamenfisico",
       },
       {
-        text: "Fecha",
+        text: "Precalificación",
         align: "start",
         sortable: false,
-        value: "fechaCreacion",
+        value: "precalificacion",
       },
       {
-        text: "Estado",
+        text: "",
         align: "start",
         sortable: false,
-        value: "Estado",
-      },
-      {
-        text: "Concepto",
-        align: "start",
-        sortable: false,
-        value: "Concepto",
-      },
-      {
-        text: "Total",
-        align: "start",
-        sortable: false,
-        value: "Total",
+        value: "actions",
       },
     ];
   },
@@ -113,7 +128,6 @@ export default {
     callAction(action) {
       console.log(action);
     },
-    openCreate() {},
   },
 };
 </script>

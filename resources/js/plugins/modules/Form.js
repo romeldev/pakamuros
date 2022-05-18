@@ -84,6 +84,9 @@ class Form extends BaseForm {
                     if (error.response && error.response.status === 401) {
                         window.location.href = window.location.href;
                     }
+                    if (error.response && error.response.status === 419) {
+                        window.location.href = window.location.href;
+                    }
                     reject(error);
                 });
         });

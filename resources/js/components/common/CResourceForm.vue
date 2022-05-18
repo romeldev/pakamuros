@@ -7,7 +7,7 @@
     :fullscreen="fullscreen"
   >
     <v-card :loading="loading">
-      <v-card-title>
+      <v-card-title class="pb-0">
         <slot name="title">
           <span class="headline">
             <v-icon left>
@@ -16,8 +16,9 @@
             {{ title }}
           </span>
         </slot>
+        <slot name="titleappend"></slot>
       </v-card-title>
-      <v-divider></v-divider>
+      <hr class="my-0" />
       <v-card-text class="pt-5">
         <div class="row">
           <div class="col-12">

@@ -3,36 +3,30 @@
 namespace Modules\BancoSangre\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class ExamenFisico extends Model
 {
     protected $table = "bs_examenes_fisicos";
+    protected $dateFormat = "d-m-Y H:i:s";
 
-    protected $fillable = [
-        "valor1",
-        "valor2",
-        "id_solicitudes",
-        "id_signosVitales",
-        "id_especialista_evalua"
+    protected $casts = [
+        'especialista_id' => 'integer',
+        'acces_venoso_id' => 'integer',
+        'solicitud_id' => 'integer',
     ];
 
-    public function solicitudes()
+    public function getEstadoexamenfisicoIdAttribute()
     {
-        return $this->belongsTo(solicitudes::class, 'id_solicitudes', 'id');
-
+        return $this->solicitud->estadoexamenfisico_id;
     }
 
-    public function signosVitales()
+    public function solicitud()
     {
-        return $this->belongsTo(signosVitales::class, 'id_signosVitales', 'id');
-
+        return $this->belongsTo(Solicitud::class);
     }
 
     public function especialistaEvalua()
     {
-        return $this->belongsTo(especialista::class, 'id_especialista_evalua', 'id');
-
+        return $this->belongsTo(Especialista::class);
     }
-
 }

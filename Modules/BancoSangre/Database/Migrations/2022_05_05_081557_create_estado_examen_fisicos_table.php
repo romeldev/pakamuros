@@ -16,13 +16,15 @@ class CreateEstadoExamenFisicosTable extends Migration
         Schema::create('bs_estados_examen_fisico', function (Blueprint $table) {
             $table->id();
             $table->string('nombre', 12)->unique();
+            $table->string('color', 20)->nullable();
+            $table->string('icon', 30)->nullable();
             $table->boolean('estado')->default(true);
         });
         DB::table('bs_estados_examen_fisico')->insert(
             [
-                ['nombre' => 'Pendiente'],
-                ['nombre' => 'Aprobado'],
-                ['nombre' => 'Desaprobado']
+                ['nombre' => 'Pendiente','color'  =>null,'icon' =>'mdi-alert-decagram-outline'],
+                ['nombre' => 'Aprobado','color' =>'success','icon' =>null],
+                ['nombre' => 'Desaprobado','color' =>'error','icon' =>null],
             ]
         );
     }

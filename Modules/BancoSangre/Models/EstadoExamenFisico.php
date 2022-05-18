@@ -15,4 +15,13 @@ class EstadoExamenFisico extends Model
         "estado"
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->id,
+                'text'  => $item->nombre
+            ];
+        });
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Resources\PacienteResource;
 use App\Models\Admision\TipoEstadoCivil;
 use App\Models\Admision\TipoOcupacion;
+use App\Models\Auditoria;
 use App\Models\Paciente;
 use App\Models\TipoSexo;
 use Illuminate\Http\Request;
@@ -58,5 +59,14 @@ class CommonController extends Controller
     {
         $meta['series'] = TipoEstadoCivil::DisplaySelect();
         return response()->json($meta);
+    }
+    private function printLog(Request $request)
+    {
+        $table = $request->table;
+        $action = $request->action;
+        $idref = $request->idref;
+        $detail = $request->detail;
+        Auditoria::Registrar(auth()->user()->IdEmpleado, $table, $action, $idref,  $detail);
+        return response()->json("Registrado exitosamente");
     }
 }

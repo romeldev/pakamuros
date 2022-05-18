@@ -15,12 +15,21 @@ class CreatePrecalificasTable extends Migration
     {
         Schema::create('bs_precalificaciones', function (Blueprint $table) {
             $table->id();
-            $table->string('precalifica',12)->unique();
+            $table->string('nombre', 20)->unique();
+            $table->string('color', 20)->nullable();
+            $table->string('icon', 30)->nullable();
             $table->boolean('estado')->default(true);
-
 
             $table->timestamps();
         });
+        DB::table('bs_precalificaciones')->insert(
+            [
+                ['nombre' => 'Pendiente', 'color'  => null, 'icon' => 'mdi-alert-decagram-outline'],
+                ['nombre' => 'Apto', 'color' => 'success', 'icon' => null],
+                ['nombre' => 'No Apto Temporal', 'color' => 'warning', 'icon' => null],
+                ['nombre' => 'No Apto Permanente', 'color' => 'warning', 'icon' => null],
+            ]
+        );
     }
 
     /**

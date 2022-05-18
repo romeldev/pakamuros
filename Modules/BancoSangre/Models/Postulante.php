@@ -10,6 +10,7 @@ class Postulante extends Model
 {
 
     protected $table = "bs_postulantes";
+    protected $dateFormat = "d-m-Y H:i:s";
 
     protected $fillable = [
         "idPacienteGalanhos",
@@ -63,6 +64,10 @@ class Postulante extends Model
             $postulante = new self;
             $postulante->idPacienteGalanhos = $paciente->IdPaciente;
             $postulante->save();
+        }
+
+        if ($postulante->no_apto_perm) {
+            throw new \Exception("Postulante no apto permanentemente", 1);
         }
         return $postulante;
     }

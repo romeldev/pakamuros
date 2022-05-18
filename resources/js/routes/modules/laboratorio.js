@@ -65,4 +65,9 @@ export default [
         name: "laboratorio.reportes.produccion.servicio",
         component: require('@viewsModuleLaboratorio/reports/ProduccionServicio.vue').default
     },
+    {
+        path: "/spa/laboratorio/reportes/produccion-diaria",
+        name: "laboratorio.reportes.produccion.diaria",
+        component: require('@viewsModuleLaboratorio/reports/ProduccionDiaria.vue').default
+    },
 ];

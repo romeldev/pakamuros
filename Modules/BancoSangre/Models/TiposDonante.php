@@ -10,7 +10,7 @@ class TiposDonante extends Model
     protected $table = "bs_tipos_donante";
 
     protected $fillable = [
-        "tipoDonante",
+        "nombre",
         "estado"
     ];
     /**
@@ -29,7 +29,7 @@ class TiposDonante extends Model
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->id,
-                'text'  => $item->tipoDonante
+                'text'  => $item->nombre
             ];
         });
     }

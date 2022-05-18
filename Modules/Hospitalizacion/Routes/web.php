@@ -12,7 +12,7 @@ Route::group(['prefix' => 'hospitalizacion'], function () {
         Route::get('filter', 'AdmisionController@filter');
         Route::get('records', 'AdmisionController@records');
         Route::get('{type}', 'AdmisionController@download');
-        Route::get('print/{atencion}', 'ZebraPrinterController@print');
+        Route::get('print/{atencion}', 'ZebraPrinterController@print')->middleware('auth');
         // Peticiones asociadas a reporte notas salida por
     });
 });

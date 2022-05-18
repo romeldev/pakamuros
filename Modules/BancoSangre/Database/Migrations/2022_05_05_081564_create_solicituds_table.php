@@ -16,11 +16,13 @@ class CreateSolicitudsTable extends Migration
         Schema::create('bs_solicitudes', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('postulante_id');
-            $table->datetime('fechaSolicitud')->useCurrent();
+            $table->integer('edad_postulante_anos');
+            $table->date('fechaSolicitud')->useCurrent();
+            $table->time('horaSolicitud')->useCurrent();
             $table->string('codigoPostulante', 6);
             $table->bigInteger('estadoexamenfisico_id')->default(1);
             $table->string('obser_examenFisico', 250)->nullable();
-            $table->bigInteger('precalificacion_id')->nullable();
+            $table->bigInteger('precalificacion_id')->default(1);
             $table->string('motivoRetorno', 150)->nullable();
             $table->integer('tiempoRetorno')->nullable();
             $table->date('fechaRetorno')->nullable();
