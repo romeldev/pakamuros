@@ -4,6 +4,7 @@ namespace Modules\Laboratorio\Http\Controllers\Reports;
 
 use App\Classes\MPDFClass;
 use App\Helpers\PeriodoHelper;
+use App\Models\Laboratorio\AreaLaboratorio;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -14,7 +15,13 @@ class ProduccionDiariaController extends Controller
 {
     public function filter(Request $request)
     {
-        //dd('paso');
+        $meta['areas'] = AreaLaboratorio::get()->transform(function ($item) {
+            return [
+                'value' => $item->IdAreaLaboratorio,
+                'text' => $item->Nombre,
+            ];
+        });
+        return response()->json($meta);
     }
     public function records(Request $request)
     {
@@ -26,7 +33,8 @@ class ProduccionDiariaController extends Controller
     {
         $d_start = $periodo->start;
         $d_end =   $periodo->end;
-        $query = DB::connection("sqlsrv")->select("EXEC HGJ_SP_LABORATORIO_PROD_RANG_FECHA_HORA ?,?", [$d_start, $d_end]);
+        $area_id =   $request['area_id'] ?? ' ';
+        $query = DB::connection("sqlsrv")->select("EXEC HGJ_SP_LABORATORIO_PROD_RANG_FECHA_HORA ?,?,?", [$d_start, $d_end, $area_id]);
 
         return $query;
     }

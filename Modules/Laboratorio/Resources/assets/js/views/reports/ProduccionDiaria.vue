@@ -10,6 +10,20 @@
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
         <template v-slot:title> REPORTE PRODUCCION DIARIA </template>
+        <template slot="filters" slot-scope="{ meta }">
+          <div class="col-md-3 col-lg-2">
+            <v-select
+              v-model="filters.area_id"
+              :items="meta.areas"
+              type="date"
+              label="Area"
+              outlined
+              clearable
+              dense
+              hide-details
+            ></v-select>
+          </div>
+        </template>
         <template v-slot:datefilters>
           <div class="col-md-3 col-lg-2">
             <v-text-field
@@ -86,6 +100,7 @@ export default {
     headers: [],
     filters: {
       period: "between_dates",
+      area_id: null,
       date_start: Moment().format("YYYY-MM-DD"),
       time_start: "07:00",
       date_end: Moment().format("YYYY-MM-DD"),

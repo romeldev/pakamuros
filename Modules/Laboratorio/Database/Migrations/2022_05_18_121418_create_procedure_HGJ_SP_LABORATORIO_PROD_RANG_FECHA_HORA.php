@@ -14,16 +14,19 @@ class CreateProcedureHGJSPLABORATORIOPRODRANGFECHAHORA extends Migration
     public function up()
     {
         DB::statement("
-        CREATE PROCEDURE HGJ_SP_LABORATORIO_PROD_RANG_FECHA_HORA(@init varchar(max), @end varchar(max)) AS
-BEGIN
-DECLARE @select_query AS NVARCHAR(MAX) ='';
-SET @select_query = 'SELECT * FROM(SELECT exa.clave_e, exa.Descripcion,ol.Estado FROM Examenes as exa
-INNER JOIN OrdenesLaboratorio AS ol ON exa.IdOrdenLaboratorio = ol.IdOrdenLaboratorio
-WHERE examen_id IS NULL
-AND exa.FechaCreacion BETWEEN {ts'''+@init+'''} AND {ts'''+@end+'''})
-AS Data PIVOT(COUNT(Estado) FOR Estado IN([Completado],[Procesando],[Ingresado])) AS pvt';
-execute(@select_query)
-END
+        CREATE PROCEDURE HGJ_SP_LABORATORIO_PROD_RANG_FECHA_HORA(@init varchar(max), @end varchar(max), @idArea varchar(1)) AS
+        BEGIN
+        DECLARE @select_query AS NVARCHAR(MAX) ='',
+        @condition AS NVARCHAR(MAX) = CASE WHEN LEN(@idArea) > 0 THEN ' AND exa.IdAreaLaboratorio = ''' +@idArea+ ''' ' ELSE '' END;
+        SET @select_query = 'SELECT * FROM(SELECT exa.clave_e, exa.Descripcion,ol.Estado FROM Examenes as exa
+        INNER JOIN OrdenesLaboratorio AS ol ON exa.IdOrdenLaboratorio = ol.IdOrdenLaboratorio
+        WHERE examen_id IS NULL
+        '+@condition+'
+        AND exa.FechaCreacion BETWEEN {ts'''+@init+'''} AND {ts'''+@end+'''})
+        AS Data PIVOT(COUNT(Estado) FOR Estado IN([Completado],[Procesando],[Ingresado])) AS pvt';
+
+        execute(@select_query)
+        END
         ");
     }
 
