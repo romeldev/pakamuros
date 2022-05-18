@@ -34,8 +34,8 @@ class PeriodoHelper extends Needle
             'month_end'     => in_array($resource['period'], ['month', 'between_months']) ? $this->required($resource, 'month_end') : null,
             'date_start'   => in_array($resource['period'], ['date', 'between_dates']) ? $this->required($resource, 'date_start') : null,
             'date_end'   => in_array($resource['period'], ['date', 'between_dates']) ? $this->required($resource, 'date_end') : null,
-            'time_start' => $resource['time_start'],
-            'time_end' => $resource['time_end'],
+            'time_start' => needle($resource)->time_start,
+            'time_end' => needle($resource)->time_end,
         ];
     }
 
