@@ -32,7 +32,6 @@ class ProductionPerServiceController extends Controller
         $d_start = $periodo->start;
         $d_end = $periodo->end;
         $values = DB::connection("sqlsrv")->select("EXEC lab_produccion_servicio_per_dates ?,?", [$d_start, $d_end]);
-        dd($values);
         return $values;
     }
     public function pdf(Request $request)
