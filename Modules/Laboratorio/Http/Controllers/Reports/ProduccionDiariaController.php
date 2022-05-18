@@ -33,7 +33,7 @@ class ProduccionDiariaController extends Controller
     {
         $d_start = $periodo->start;
         $d_end =   $periodo->end;
-        $area_id =   $request['area_id'] ?? ' ';
+        $area_id =   $request['area_id'] ?? '';
         $query = DB::connection("sqlsrv")->select("EXEC HGJ_SP_LABORATORIO_PROD_RANG_FECHA_HORA ?,?,?", [$d_start, $d_end, $area_id]);
 
         return $query;
