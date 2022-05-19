@@ -461,12 +461,14 @@ class OrdenLaboratorioController extends Controller
         $day = $dt->day;
         $month = $dt->month;
         $year = $dt->year;
-        $key = "OL.Prod.Mensual.Area.$idArea.$year.$month";
+        /*$key = "OL.Prod.Mensual.Area.$idArea.$year.$month";
         $data =   Cache::rememberForever($key, function () use ($idArea, $year, $month, $day) {
             $raw = DB::select("EXEC ProduccionLaboratorioPorIdAreaYFecha ?, ?", [$idArea,  "$year-$month-$day"]);
             $data = collect($raw);
             return $data;
-        });
+        });*/
+        $raw = DB::select("EXEC ProduccionLaboratorioPorIdAreaYFecha ?, ?", [$idArea,  "$year-$month-$day"]);
+        $data = collect($raw);
         $area = AreaLaboratorio::find($idArea);
         $nombreArea = $area->Nombre;
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'AreasLaboratorio', 'Genero_Reporte_Produccion', $area->IdAreaLaboratorio, json_encode($request->all()));
@@ -717,7 +719,7 @@ class OrdenLaboratorioController extends Controller
         foreach ($subexamenes as $key => $examen_old) {
             $this->clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $examen->IdExamen);
         }
-        $detalle_json = json_encode(['clave_e' => $examen->clave_e,'IdOrdenLaboratorio' => (string) $IdOrdenLaboratorio]);
+        $detalle_json = json_encode(['clave_e' => $examen->clave_e, 'IdOrdenLaboratorio' => (string) $IdOrdenLaboratorio]);
         Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen, $detalle_json);
     }
     private function clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $Id_padre = NULL)
@@ -758,7 +760,7 @@ class OrdenLaboratorioController extends Controller
         }
         //Deshabilito la inserción de primary key
         DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
-        $detalle_json = json_encode(['clave_e' => $examen->clave_e,'IdOrdenLaboratorio' =>  (string) $IdOrdenLaboratorio]);
+        $detalle_json = json_encode(['clave_e' => $examen->clave_e, 'IdOrdenLaboratorio' =>  (string) $IdOrdenLaboratorio]);
         Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen, $detalle_json);
     }
     private function saveExamen($value, Examen $examen, $idEmpleado)
@@ -801,7 +803,7 @@ class OrdenLaboratorioController extends Controller
         }
 
 
-        $detalle_json = json_encode(['clave_e' => $examen->clave_e,'IdOrdenLaboratorio' => (string) $examen->IdOrdenLaboratorio]);
+        $detalle_json = json_encode(['clave_e' => $examen->clave_e, 'IdOrdenLaboratorio' => (string) $examen->IdOrdenLaboratorio]);
         if ($ingreso_resul_count > 0) {
             Auditoria::Registrar($idEmpleado, 'Examenes', 'INGRESO RESUL.', $examen->IdExamen, $detalle_json);
         }
