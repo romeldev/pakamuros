@@ -23,7 +23,10 @@
                 {{ strtoupper($data['atencion']->servicio->Nombre) }}
             </td>
             <td rowspan="2" colspan="2">
-                <img src={{ "data:image/png;base64," . DNS1D::getBarcodePNG($data['paciente']->NroDocumento ?? '666', 'C128') }}
+                @php
+                    $doc = strlen($data['paciente']->NroDocumento) > 0 ? $data['paciente']->NroDocumento : '666';
+                @endphp
+                <img src={{ "data:image/png;base64," . DNS1D::getBarcodePNG($doc, 'C128') }}
                     alt="barcode" width="100" height="40" style="vertical-align:bottom" />
             </td>
         </tr>
