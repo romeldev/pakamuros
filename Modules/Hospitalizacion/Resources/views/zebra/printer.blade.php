@@ -24,7 +24,7 @@
             </td>
             <td rowspan="2" colspan="2">
                 @php
-                    $doc = needle($data['paciente'])->NroDocumento ?? '666';
+                    $doc = needle($data['paciente'])->NroDocumento ?? 'S/N';
                 @endphp
                 <img src={{ "data:image/png;base64," . DNS1D::getBarcodePNG($doc, 'C128') }}
                     alt="barcode" width="100" height="40" style="vertical-align:bottom" />
