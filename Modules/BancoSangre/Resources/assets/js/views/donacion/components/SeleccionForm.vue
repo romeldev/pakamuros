@@ -14,6 +14,7 @@
       <v-tabs fixed-tabs v-model="tab" dense>
         <v-tab>DATOS PERSONALES</v-tab>
         <v-tab :disabled="disableExamenTab">EXAMEN FISICO</v-tab>
+        <v-tab :disabled="disableExamenTab">PROTOCOLO SELECCIÓN</v-tab>
       </v-tabs>
     </template>
     <template v-slot:body>
@@ -31,16 +32,28 @@
         ref="frmItemExamFis"
         v-show="tab == 1"
       ></form-item-examen-fisico>
+      <form-item-prot-sel
+        :apiResource="`${apiResource}/examenfisico`"
+        @submited="$emit('submited')"
+        ref="frmItemProtSel"
+        v-show="tab == 2"
+      ></form-item-prot-sel>
     </template>
   </c-resource-form>
 </template>
 <script>
 import FormItemExamenFisico from "./FormItemExamenFisico.vue";
 import FormItemPostulante from "./FormItemPostulante.vue";
+import FormItemProtSel from "./FormItemProtSel.vue";
 import viajesform from "./ViajeForm.vue";
 export default {
   props: { apiResource: { type: String } },
-  components: { viajesform, FormItemPostulante, FormItemExamenFisico },
+  components: {
+    viajesform,
+    FormItemPostulante,
+    FormItemExamenFisico,
+    FormItemProtSel,
+  },
   data: () => ({
     icon: "mdi-clipboard-list",
     title: "SELECCIÓN DEL DONANTE",
@@ -53,7 +66,7 @@ export default {
     item: null,
     action: "create",
     tab: 0,
-    references: ["frmItemPost", "frmItemExamFis"],
+    references: ["frmItemPost", "frmItemExamFis",'frmItemProtSel'],
   }),
   computed: {
     disableExamenTab() {
@@ -78,6 +91,7 @@ export default {
       this.dialog = false;
       this.item = null;
       this.$refs.frmItemPost.cleanForm();
+      this.tab = 0;
       /*this.form.clear();
       this.form.reset();
       this.postulante.clear();
@@ -89,6 +103,9 @@ export default {
       this.dialog = true;
       this.action = data.action;
       this.item = data.item;
+      if (data.tab) {
+        this.tab = data.tab;
+      }
       await this.$nextTick();
       this.$refs[this.references[this.tab]].openForm(data);
     },

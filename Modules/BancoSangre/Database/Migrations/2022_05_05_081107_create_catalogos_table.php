@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateUtilizaCatalogosTable extends Migration
+class CreateCatalogosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,13 +13,19 @@ class CreateUtilizaCatalogosTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_utiliza_catalogos', function (Blueprint $table) {
+        Schema::create('bs_catalogos', function (Blueprint $table) {
             $table->id();
-            $table->string('catalogo',12)->unique();
+            $table->string('nombre')->unique();
             $table->boolean('estado')->default(true);
 
             $table->timestamps();
         });
+        DB::table('bs_catalogos')->insert(
+            [
+                ['nombre' => 'bs_protoc_selec_donan'],
+                ['nombre' => 'bs_asesoria_entrev'],
+            ]
+        );
     }
 
     /**
@@ -29,6 +35,6 @@ class CreateUtilizaCatalogosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_utiliza_catalogos');
+        Schema::dropIfExists('bs_catalogos');
     }
 }

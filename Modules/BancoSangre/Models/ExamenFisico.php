@@ -9,6 +9,18 @@ class ExamenFisico extends Model
     protected $table = "bs_examenes_fisicos";
     protected $dateFormat = "d-m-Y H:i:s";
 
+    protected $fillable = [
+        'peso',
+        'talla',
+        'presion',
+        'frec_cardiaca',
+        'temperatura',
+        'acces_venoso_id',
+        'especialista_id',
+        'observacion',
+        'solicitud_id',
+    ];
+
     protected $casts = [
         'especialista_id' => 'integer',
         'acces_venoso_id' => 'integer',

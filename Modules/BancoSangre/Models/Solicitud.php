@@ -49,7 +49,8 @@ class Solicitud extends Model
         if ($this->id == 1) return $btns;
         if (auth()->check()) {
             $usr = auth()->user();
-            //$btns->edit = $this->empleado_id == $usr->IdEmpleado || $usr->is_admin;
+            $btns->edit = $this->estadoexamenfisico_id != 3 || $usr->is_admin;
+            $btns->delete = $usr->is_admin;
         }
         return $btns;
     }

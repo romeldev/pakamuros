@@ -36,10 +36,10 @@
           <c-empty-actions-btn>
             <template slot="appends">
               <v-list-item
-                v-if="item.show_btns.edit"
-                @click="$refs.seleccionformref.openForm({ action: 'edit' , item : item})"
+                :disabled="!item.show_btns.edit"
+                @click="$refs.seleccionformref.openForm({ action: 'edit' , item : item, tab : 1})"
               >
-                <v-list-item-title class="blue--text">
+                <v-list-item-title :class="item.show_btns.edit ? 'blue--text' : ''">
                   <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
                   Examen Fisico</v-list-item-title
                 >

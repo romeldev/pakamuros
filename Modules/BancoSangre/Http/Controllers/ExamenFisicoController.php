@@ -5,16 +5,18 @@ namespace Modules\BancoSangre\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\BancoSangre\Http\Requests\ExamFisReq;
 use Modules\BancoSangre\Models\ExamenFisico;
 use Modules\BancoSangre\Models\Solicitud;
 
 class ExamenFisicoController extends Controller
 {
-    public function store(Request $request)
+    public function store(ExamFisReq $request)
     {
         $solicitud = Solicitud::findOrFail($request->solicitud_id);
         $examenFisico = new ExamenFisico($request->all());
-        $solicitud->examenFisico()->hasOne($examenFisico);
+        $examenFisico->save();
+        //$solicitud->examenFisico()->hasOne($examenFisico);
         $solicitud->estadoexamenfisico_id = $request->estadoexamenfisico_id;
         $solicitud->save();
         $examenFisico->append('estadoexamenfisico_id');
@@ -23,7 +25,7 @@ class ExamenFisicoController extends Controller
         //$examenFisico->save();
         return response()->json($examenFisico);
     }
-    public function edit(Request $request,ExamenFisico $examen)
+    public function edit(ExamFisReq $request,ExamenFisico $examen)
     {
         $examen->peso = $request->peso;
         $examen->talla = $request->talla;

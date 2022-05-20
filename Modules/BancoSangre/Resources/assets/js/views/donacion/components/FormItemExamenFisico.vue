@@ -96,7 +96,7 @@
           label="Estado Examen"
           v-model="form.estadoexamenfisico_id"
           :error="form.errors.has('estadoexamenfisico_id')"
-          :error-messages="form.errors.get('obseestadoexamenfisico_idvacion')"
+          :error-messages="form.errors.get('estadoexamenfisico_id')"
         ></v-select>
       </div>
       <div class="col-12">
