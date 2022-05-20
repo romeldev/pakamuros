@@ -24,7 +24,7 @@
             </td>
             <td rowspan="2" colspan="2">
                 @php
-                    $doc = strlen($data['paciente']->NroDocumento) > 0 ? $data['paciente']->NroDocumento : '666';
+                    $doc = needle($data['paciente'])->NroDocumento ?? '666';
                 @endphp
                 <img src={{ "data:image/png;base64," . DNS1D::getBarcodePNG($doc, 'C128') }}
                     alt="barcode" width="100" height="40" style="vertical-align:bottom" />
@@ -46,7 +46,7 @@
         </tr>
         <tr>
             <td class="pl-2 f-13">
-                {{ needle($data['paciente']->TipoDocIdentidad)->Descripcion }}: {{ $data['paciente']->NroDocumento }}
+                {{ needle($data['paciente']->TipoDocIdentidad)->Descripcion }}: {{ needle($data['paciente'])->NroDocumento }}
             </td>
             <td class="f-13" colspan="3">
                 F. / H. INGRESO: {{ \Carbon\Carbon::parse($data['atencion']->FechaIngreso)->format('d/m/Y') }}
