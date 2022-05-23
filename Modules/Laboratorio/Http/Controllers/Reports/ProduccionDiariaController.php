@@ -4,6 +4,7 @@ namespace Modules\Laboratorio\Http\Controllers\Reports;
 
 use App\Classes\MPDFClass;
 use App\Helpers\PeriodoHelper;
+use App\Models\Auditoria;
 use App\Models\Laboratorio\AreaLaboratorio;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -43,6 +44,8 @@ class ProduccionDiariaController extends Controller
     {
         $periodo = new PeriodoHelper($request->all());
         $records = $this->getRecords($request->all(), $periodo->getPeriod('Y-m-d H:i:s'));
+        Auditoria::Registrar(auth()->user()->IdEmpleado, 'Examenes', 'Genero_Produccion_Diaria', '');
+
 
         return (new ProductionDiariaExport)
             ->records($records)

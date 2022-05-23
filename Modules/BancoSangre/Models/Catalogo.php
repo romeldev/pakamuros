@@ -5,7 +5,7 @@ namespace Modules\BancoSangre\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class UtilizaCatalogo extends Model
+class Catalogo extends Model
 {
 
     protected $table = "bs_catalogos";
@@ -15,4 +15,8 @@ class UtilizaCatalogo extends Model
         "estado"
     ];
 
+    public function preguntas()
+    {
+        return $this->hasMany(PreguntasVF::class);
+    }
 }

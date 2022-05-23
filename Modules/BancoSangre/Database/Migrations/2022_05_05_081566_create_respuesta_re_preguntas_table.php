@@ -16,7 +16,7 @@ class CreateRespuestaRePreguntasTable extends Migration
         Schema::create('respuesta_re_preguntas', function (Blueprint $table) {
             $table->id();
             $table->string('respuesta',200);
-            $table->string('codigo',20);
+            $table->string('codigo',20)->nullable();
             $table->bigInteger('pregunta_vf_id');
             $table->bigInteger('respuestas_enc_vf_id');
 

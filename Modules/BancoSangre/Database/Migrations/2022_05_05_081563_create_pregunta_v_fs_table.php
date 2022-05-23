@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\BancoSangre\Models\PreguntasVF;
+use Modules\BancoSangre\Models\Preguntavf;
 
 class CreatePreguntaVFsTable extends Migration
 {
@@ -16,20 +16,20 @@ class CreatePreguntaVFsTable extends Migration
     {
         Schema::create('bs_preguntas_vf', function (Blueprint $table) {
             $table->id();
-            $table->integer('ordenPregunta')->default(0);
+            $table->integer('orden_pregunta')->default(0);
             $table->String('title')->nullable();
             $table->String('type')->default('boolean');
             $table->String('pregunta', 250)->unique();
-            $table->boolean('tieneRePregunta')->default(false);
-            $table->integer('nCamposResRepregunta')->nullable();
-            $table->string('rePregunta', 200)->nullable();
+            $table->boolean('tiene_repregunta')->default(false);
+            $table->integer('n_campos_res_repregunta')->nullable();
+            $table->string('repregunta', 200)->nullable();
             $table->foreignId('catalogo_id')->constrained('bs_catalogos');
             $table->timestamps();
         });
 
         foreach ($this->data() as $key_c => $catalogo) {
             foreach ($catalogo as $key_q => $questions) {
-                $mQues = new PreguntasVF($questions);
+                $mQues = new Preguntavf($questions);
                 $mQues->catalogo_id = $key_c;
                 $mQues->save();
             }
@@ -61,15 +61,15 @@ class CreatePreguntaVFsTable extends Migration
                 ],
                 [
                     'pregunta' => '¿Ha donado sangre en los últimos dos (2) meses?',
-                    'tieneRePregunta' => true,
-                    'nCamposResRepregunta' => 0,
-                    'rePregunta' => '¿Dónde?',
+                    'tiene_repregunta' => true,
+                    'n_campos_res_repregunta' => 0,
+                    'repregunta' => '¿Dónde?',
                 ],
                 [
                     'pregunta' => '¿Está tomando o tomó algún medicamente en los ultimos días?',
-                    'tieneRePregunta' => true,
-                    'nCamposResRepregunta' => 0,
-                    'rePregunta' => '¿Porque?',
+                    'tiene_repregunta' => true,
+                    'n_campos_res_repregunta' => 0,
+                    'repregunta' => '¿Porque?',
                 ],
                 [
                     'pregunta' => '¿Se encuentra ahora bien de salud?',
@@ -85,9 +85,9 @@ class CreatePreguntaVFsTable extends Migration
                 [
                     'title' => 'EN EL ÚLTIMO MES',
                     'pregunta' => '¿Recibió alguna vacuna?',
-                    'tieneRePregunta' => true,
-                    'nCamposResRepregunta' => 0,
-                    'rePregunta' => '¿Cuál?',
+                    'tiene_repregunta' => true,
+                    'n_campos_res_repregunta' => 0,
+                    'repregunta' => '¿Cuál?',
                 ],
                 [
                     'pregunta' => '¿Tuvo contacto con algún paciente portador de alguna enfermedad contagiosa?',
@@ -102,25 +102,27 @@ class CreatePreguntaVFsTable extends Migration
                 [
                     'title' => 'EN ALGUNAS OCASIÓN DURANTE SU VIDA',
                     'pregunta' => '¿Padece de alguna enfermedad o molestia que require control?',
-                    'tieneRePregunta' => true,
-                    'nCamposResRepregunta' => 0,
-                    'rePregunta' => '¿Mencione la enfermedad o molestia?',
+                    'tiene_repregunta' => true,
+                    'n_campos_res_repregunta' => 0,
+                    'repregunta' => '¿Mencione la enfermedad o molestia?',
                 ],
                 [
                     'title' => 'SI ES UD. MUJER',
                     'pregunta' => '¿Está gestando actualmente?',
-                    'tieneRePregunta' => true,
-                    'nCamposResRepregunta' => 1,
-                    'rePregunta' => '¿Fecha de última regla?',
+                    'tiene_repregunta' => true,
+                    'n_campos_res_repregunta' => 1,
+                    'repregunta' => '¿Fecha de última regla?',
                 ],
                 [
                     'pregunta' => '¿Está Ud. actualmente dando de lactar?',
                 ],
                 [
                     'pregunta' => '¿Fecha de último parto?',
-                    'tieneRePregunta' => true,
-                    'nCamposResRepregunta' => 1,
-                    'rePregunta' => '¿N° de gestaciones?',
+                    'type' => 'date',
+                ],
+                [
+                    'pregunta' => '¿N° de gestaciones?',
+                    'type' => 'number',
                 ],
             ],
             2 => [
@@ -141,9 +143,9 @@ class CreatePreguntaVFsTable extends Migration
                 ],
                 [
                     'pregunta' => '¿Ha padecido de alguna enfermedad de transmisión sexual?',
-                    'tieneRePregunta' => true,
-                    'nCamposResRepregunta' => 0,
-                    'rePregunta' => '¿Cual?',
+                    'tiene_repregunta' => true,
+                    'n_campos_res_repregunta' => 0,
+                    'repregunta' => '¿Cual?',
                 ],
             ]
         ];

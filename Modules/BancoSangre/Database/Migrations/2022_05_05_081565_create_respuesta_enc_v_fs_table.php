@@ -15,18 +15,14 @@ class CreateRespuestaEncVFsTable extends Migration
     {
         Schema::create('bs_respuestas_enc_vf', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('respuestavf_id');
-            $table->bigInteger('preguntavf_id');
-            $table->bigInteger('especialista_entrev_id');
-            $table->bigInteger('id_solicitudes');
-            $table->bigInteger('especialista_validador_id');
+            $table->foreignId('preguntavf_id')->constrained('bs_preguntas_vf');
+            $table->foreignId('solicitud_id')->constrained('bs_solicitudes');
+            $table->bigInteger('respuestavf_id')->nullable();
+            $table->string('respuesta')->nullable();
 
             $table->timestamps();
 
             $table->foreign('respuestavf_id')->references('id')->on('bs_respuestas_vf') ;
-            $table->foreign('preguntavf_id')->references('id')->on('bs_preguntas_vf') ;
-            $table->foreign('id_solicitudes')->references('id')->on('bs_solicitudes') ;
-
         });
     }
 

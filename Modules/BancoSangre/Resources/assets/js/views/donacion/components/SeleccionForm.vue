@@ -14,7 +14,7 @@
       <v-tabs fixed-tabs v-model="tab" dense>
         <v-tab>DATOS PERSONALES</v-tab>
         <v-tab :disabled="disableExamenTab">EXAMEN FISICO</v-tab>
-        <v-tab :disabled="disableExamenTab">PROTOCOLO SELECCIÓN</v-tab>
+        <v-tab :disabled="disableProtSelTab">PROTOCOLO SELECCIÓN</v-tab>
       </v-tabs>
     </template>
     <template v-slot:body>
@@ -33,7 +33,7 @@
         v-show="tab == 1"
       ></form-item-examen-fisico>
       <form-item-prot-sel
-        :apiResource="`${apiResource}/examenfisico`"
+        :apiResource="`${apiResource}/protocolo/part-3`"
         @submited="$emit('submited')"
         ref="frmItemProtSel"
         v-show="tab == 2"
@@ -66,11 +66,20 @@ export default {
     item: null,
     action: "create",
     tab: 0,
-    references: ["frmItemPost", "frmItemExamFis",'frmItemProtSel'],
+    references: ["frmItemPost", "frmItemExamFis", "frmItemProtSel"],
   }),
   computed: {
     disableExamenTab() {
       return this.action == "create";
+    },
+    disableProtSelTab() {
+      let is_approved = false;
+      if (this.item) {
+        if (this.item.estadoexamenfisico_id == 2) {
+          is_approved = true;
+        }
+      }
+      return this.action == "create" || !is_approved;
     },
   },
   watch: {

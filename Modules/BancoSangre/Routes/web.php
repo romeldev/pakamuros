@@ -31,6 +31,11 @@ Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
             Route::post('/', 'ExamenFisicoController@store');
             Route::put('/{examen}', 'ExamenFisicoController@edit');
         });
+        Route::prefix('protocolo/part-3')->group(function () {
+
+            Route::post('/', 'ProtocoloSeleccionController@store');
+            Route::put('/{solicitud}', 'ProtocoloSeleccionController@edit');
+        });
         //Postulante Resources
         Route::prefix('postulante')->group(function () {
 

@@ -5,6 +5,7 @@ namespace Modules\BancoSangre\Http\Controllers;
 use Illuminate\Routing\Controller;
 use App\Models\Admision\TipoEstadoCivil;
 use App\Models\Admision\TipoOcupacion;
+use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\TipoSexo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -12,6 +13,7 @@ use Modules\BancoSangre\Models\AccesoVenoso;
 use Modules\BancoSangre\Models\Especialista;
 use Modules\BancoSangre\Models\EstadoExamenFisico;
 use Modules\BancoSangre\Models\Permanencia;
+use Modules\BancoSangre\Models\Preguntavf;
 use Modules\BancoSangre\Models\TiposDonante;
 
 class CommonController extends Controller
@@ -47,6 +49,18 @@ class CommonController extends Controller
         $meta['accesos_venosos'] = AccesoVenoso::DisplaySelect();
         $meta['especialistas'] = Especialista::DisplaySelect();
         $meta['estados_examen'] = EstadoExamenFisico::DisplaySelect();
+
+        return response()->json($meta);
+    }
+
+    private function getMetaCRUDProtocoloSeleccion()
+    {
+        $meta['preguntas'] = Preguntavf::where('catalogo_id', 1)->get();
+        $meta['preguntas']->append('respuesta');
+        $meta['preguntas']->append('respuestasRePregunta');
+        $meta['vacunas'] = FactCatalogoBienesInsumos::select('Denominacion')
+        ->where('Denominacion', 'like', 'VACUNA%')
+        ->groupBy('Denominacion')->pluck('Denominacion');
 
         return response()->json($meta);
     }

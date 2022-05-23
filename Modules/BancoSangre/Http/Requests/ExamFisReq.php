@@ -14,11 +14,11 @@ class ExamFisReq extends FormRequest
     public function rules()
     {
         return [
-            "peso" => "required|number",
-            "talla" => "required|number",
-            "presion" => "required|number",
-            "frec_cardiaca" => "required|number",
-            "temperatura" => "required|number",
+            "peso" => "required|numeric",
+            "talla" => "required|numeric",
+            "presion" => "required|numeric",
+            "frec_cardiaca" => "required|numeric",
+            "temperatura" => "required|numeric",
             "acces_venoso_id" => "required",
             "especialista_id" => "required",
             "estadoexamenfisico_id" => "required",

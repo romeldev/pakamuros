@@ -80,9 +80,11 @@ class Solicitud extends Model
         return $this->belongsTo(calificaDonante::class, 'calificadonante_id');
     }
 
-    public function respuestasEncVF()
+    public function respuestasExaminador()
     {
-        return $this->hasMany(respuestaEncVF::class,  'solicitud_id');
+        return $this->hasMany(Respuestaencvf::class)->whereHas('preguntavf', function ($q) {
+            $q->where('catalogo_id', '=', 1);
+        });
     }
 
     public function examenFisico()

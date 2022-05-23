@@ -5,27 +5,35 @@ namespace Modules\BancoSangre\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class RespuestaEncVF extends Model
+class Respuestaencvf extends Model
 {
 
     protected $table = "bs_respuestas_enc_vf";
+    protected $dateFormat = "d-m-Y H:i:s";
+    protected $appends = ['updated'];
 
     protected $fillable = [
-        "id_respuestaVF",
-        "id_preguntasVF",
-        "id_especialista_entrev",
-        "id_solicitudes",
-        "id_especialista_validador"
+        "preguntavf_id",
+        "solicitud_id",
+        "especialista_entrev_id",
+        "especialista_validador_id",
+        "respuestavf_id",
+        "respuesta"
     ];
+
+    public function getUpdatedAttribute()
+    {
+        return false;
+    }
 
     public function respuestaVF()
     {
         return $this->belongsTo(respuestaVF::class, 'id_respuestaVF', 'id');
     }
 
-    public function preguntasVF()
+    public function preguntavf()
     {
-        return $this->belongsTo(preguntasVF::class, 'id_preguntasVF', 'id');
+        return $this->belongsTo(Preguntavf::class, 'preguntavf_id');
     }
 
     public function especialistaEntrevista()
@@ -45,6 +53,6 @@ class RespuestaEncVF extends Model
 
     public function respuestasRePregunta()
     {
-        return $this->hasMany(respuestasRePregunta::class, 'id', 'id_respuestaEncVF');
+        return $this->hasMany(respuestaRePregunta::class, 'pregunta_vf_id');
     }
 }

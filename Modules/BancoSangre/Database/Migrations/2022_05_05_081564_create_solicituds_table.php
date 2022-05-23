@@ -33,6 +33,8 @@ class CreateSolicitudsTable extends Migration
             $table->integer('numGestaciones')->default(0);
             $table->bigInteger('tipodonante_id');
             $table->bigInteger('calificadonante_id')->nullable();
+            $table->bigInteger('especialista_entrev_id')->nullable();
+            $table->bigInteger('especialista_validador_id')->nullable();
             $table->integer('id_pacienteGalenhos')->nullable();
 
             $table->timestamps();
