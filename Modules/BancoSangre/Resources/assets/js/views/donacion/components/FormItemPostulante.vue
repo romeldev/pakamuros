@@ -324,7 +324,6 @@ export default {
     async submit(data) {
       let success = false;
       try {
-        this.form.clear();
         this.saving = true;
 
         if (
@@ -342,17 +341,19 @@ export default {
 
         if (this.action === "create") {
           Toastr.success("registro creado!");
+          this.form.clear();
         }
         if (this.action === "edit") {
           Toastr.success("registro actualizado!");
         }
         if (this.action === "delete") {
           Toastr.success("registro eliminado!");
+          this.form.clear();
         }
 
         this.$emit("submited");
         success = true;
-        this.cleanForm();
+        //this.cleanForm();
       } catch (error) {
         if (
           !error.response ||
@@ -371,9 +372,6 @@ export default {
         }
       } finally {
         this.saving = false;
-      }
-      if (this.action !== "edit") {
-        this.cleanForm();
       }
       return success;
     },

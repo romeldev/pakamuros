@@ -67,7 +67,7 @@ class Solicitud extends Model
 
     public function preCalificacion()
     {
-        return $this->belongsTo(preCalificacion::class, 'precalificacion_id');
+        return $this->belongsTo(Calificacion::class, 'precalificacion_id');
     }
 
     public function tipoDonante()

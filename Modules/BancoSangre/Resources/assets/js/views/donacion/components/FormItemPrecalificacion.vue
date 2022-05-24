@@ -35,27 +35,29 @@
 </template>
 
 <script>
-import FormRepregunta from "./FormRepregunta.vue";
 export default {
-  components: { FormRepregunta },
   props: {
     apiResource: { type: String },
   },
   data: () => ({
     tabId: 1,
-    metaService: "getMetaCRUDCuestEntrev", //si es null no hace request
+    metaService: "getMetaCRUDExamenFisico", //si es null no hace request
     meta: [],
     saving: false,
-    item: {
-      id: null,
-      solicitud_id: null,
-      respuestasEntrevistador: [],
-    },
+    item: null,
     action: "create",
     form: new Form({
       id: null,
       solicitud_id: null,
-      respuestasEntrevistador: [],
+      especialista_id: null,
+      peso: null,
+      talla: null,
+      presion: null,
+      frec_cardiaca: null,
+      temperatura: null,
+      acces_venoso_id: null,
+      estadoexamenfisico_id: null,
+      observacion: null,
     }),
   }),
   computed: {
@@ -67,26 +69,16 @@ export default {
     this.getMeta();
   },
   methods: {
-    updatedResp(val) {
-      this.form.respuestasEntrevistador[val].updated = true;
-    },
     cleanForm() {
       this.form.clear();
       this.form.reset();
-      this.item.respuestasEntrevistador = this.meta.preguntas;
     },
     async openForm(data) {
       this.form.clear();
       this.form.reset();
       this.action = data.action;
       if (data.item) {
-        if (data.item.respuestasEntrevistador.length > 0) {
-          this.item.id = data.item.id;
-          this.item.respuestasEntrevistador = data.item.respuestasEntrevistador;
-        } else {
-          this.item.solicitud_id = data.item.id;
-          this.item.respuestasEntrevistador = this.meta.preguntas;
-        }
+        this.item = data.item.examenFisico;
         this.form.fill(this.item);
       }
     },
@@ -96,7 +88,6 @@ export default {
         const params = { service: this.metaService };
         const { data } = await this.form.get(`/bancosangre/common`, { params });
         this.meta = data;
-        this.item.respuestasEntrevistador = data.preguntas;
       } catch (error) {
         this.$toast(params.service, "danger");
       }
@@ -111,12 +102,6 @@ export default {
           !confirm("¿Realmente desea eliminar el registro?")
         )
           return;
-
-        console.log("pass");
-        /*if (this.form.respuestasEntrevistador.length == 0) {
-          console.log("pass");
-          this.form.respuestasEntrevistador = this.meta.preguntas;
-        }*/
         const { data } = await this.form.req(
           `/${this.apiResource}`,
           this.action
@@ -162,9 +147,5 @@ export default {
 };
 </script>
 
-<style scoped>
-td {
-  color: black;
-  font-family: Helvetica, Arial, sans-serif;
-}
+<style>
 </style>

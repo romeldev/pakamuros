@@ -179,9 +179,9 @@ export default {
 
         this.$emit("submited");
         success = true;
-        if (this.action !== "edit") {
+        /*if (this.action !== "edit") {
           this.cleanForm();
-        }
+        }*/
       } catch (error) {
         if (
           !error.response ||

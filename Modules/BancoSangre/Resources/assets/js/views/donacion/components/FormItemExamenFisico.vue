@@ -190,19 +190,20 @@ export default {
 
         if (this.action === "create") {
           Toastr.success("registro creado!");
+          this.form.clear();
+          this.cleanForm();
         }
         if (this.action === "edit") {
           Toastr.success("registro actualizado!");
         }
         if (this.action === "delete") {
           Toastr.success("registro eliminado!");
+          this.form.clear();
+          this.cleanForm();
         }
 
         this.$emit("submited");
         success = true;
-        if (this.action !== "edit") {
-          this.cleanForm();
-        }
       } catch (error) {
         if (
           !error.response ||

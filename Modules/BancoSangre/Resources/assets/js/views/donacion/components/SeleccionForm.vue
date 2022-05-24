@@ -16,6 +16,7 @@
         <v-tab :disabled="disableExamenTab">EXAMEN FISICO</v-tab>
         <v-tab :disabled="disableProtSelTab">EXAMINADOR</v-tab>
         <v-tab :disabled="disableProtSelTab">ENTREVISTADOR</v-tab>
+        <v-tab :disabled="disableProtSelTab">PRECALIFICACION</v-tab>
       </v-tabs>
     </template>
     <template v-slot:body>
@@ -45,6 +46,12 @@
         ref="frmItemCuestEntre"
         v-show="tab == 3"
       ></form-item-cuest-entrev>
+      <form-item-precalificacion
+        :apiResource="`${apiResource}/pre-calificacion`"
+        @submited="$emit('submited')"
+        ref="frmItemPrecal"
+        v-show="tab == 4"
+      ></form-item-precalificacion>
     </template>
   </c-resource-form>
 </template>
@@ -53,6 +60,7 @@ import FormItemExamenFisico from "./FormItemExamenFisico.vue";
 import FormItemPostulante from "./FormItemPostulante.vue";
 import FormItemCuestExam from "./FormItemCuestExam.vue";
 import FormItemCuestEntrev from "./FormItemCuestEntrev.vue";
+import FormItemPrecalificacion from "./FormItemPrecalificacion.vue";
 export default {
   props: { apiResource: { type: String } },
   components: {
@@ -60,6 +68,7 @@ export default {
     FormItemExamenFisico,
     FormItemCuestExam,
     FormItemCuestEntrev,
+    FormItemPrecalificacion,
   },
   data: () => ({
     icon: "mdi-clipboard-list",
@@ -73,7 +82,13 @@ export default {
     item: null,
     action: "create",
     tab: 0,
-    references: ["frmItemPost", "frmItemExamFis", "frmItemProtSel",'frmItemCuestEntre'],
+    references: [
+      "frmItemPost",
+      "frmItemExamFis",
+      "frmItemProtSel",
+      "frmItemCuestEntre",
+      "frmItemPrecal",
+    ],
   }),
   computed: {
     disableExamenTab() {

@@ -41,7 +41,7 @@ class CreateSolicitudsTable extends Migration
 
             $table->foreign('postulante_id')->references('id')->on('bs_postulantes');
             $table->foreign('estadoexamenfisico_id')->references('id')->on('bs_estados_examen_fisico');
-            $table->foreign('precalificacion_id')->references('id')->on('bs_precalificaciones');
+            $table->foreign('precalificacion_id')->references('id')->on('bs_calificaciones');
             $table->foreign('tipodonante_id')->references('id')->on('bs_tipos_donante');
             $table->foreign('calificadonante_id')->references('id')->on('bs_califica_donantes');
         });

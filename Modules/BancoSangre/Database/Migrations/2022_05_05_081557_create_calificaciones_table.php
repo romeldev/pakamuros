@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePrecalificasTable extends Migration
+class CreateCalificacionesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreatePrecalificasTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_precalificaciones', function (Blueprint $table) {
+        Schema::create('bs_calificaciones', function (Blueprint $table) {
             $table->id();
             $table->string('nombre', 20)->unique();
             $table->string('color', 20)->nullable();
@@ -22,7 +22,7 @@ class CreatePrecalificasTable extends Migration
 
             $table->timestamps();
         });
-        DB::table('bs_precalificaciones')->insert(
+        DB::table('bs_calificaciones')->insert(
             [
                 ['nombre' => 'Pendiente', 'color'  => null, 'icon' => 'mdi-alert-decagram-outline'],
                 ['nombre' => 'Apto', 'color' => 'success', 'icon' => null],
@@ -39,6 +39,6 @@ class CreatePrecalificasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_precalificaciones');
+        Schema::dropIfExists('bs_calificaciones');
     }
 }
