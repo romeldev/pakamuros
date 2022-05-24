@@ -28,6 +28,7 @@ class BSSolicitudResource extends JsonResource
             "estadoexamenfisico"     => $this->estadoExamenFisico,
             "examenFisico"     => isset($this->examenFisico) ? $this->examenFisico->append('estadoexamenfisico_id') : (object)['solicitud_id' =>  $this->id],
             "respuestasExaminador"     => BSRespuestaEncResource::collection($this->respuestasExaminador),
+            "respuestasEntrevistador"     => BSRespuestaEncResource::collection($this->respuestasEntrevistador),
             "obser_examenFisico"  => $this->obser_examenFisico,
             "precalificacion_id"  => $this->precalifica_id,
             "precalificacion"  => $this->precalificacion,

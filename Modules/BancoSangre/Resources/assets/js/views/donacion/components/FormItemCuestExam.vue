@@ -19,13 +19,13 @@
               <template v-if="row.type == 'boolean'">
                 <td width="10%">
                   <input
-                    @click="print(row.updated)"
+                    @change="updatedResp(index)"
                     type="radio"
                     v-model="row.respuesta"
                     :value="true"
                   />SI
                   <input
-                    @click="print(row.updated)"
+                    @change="updatedResp(index)"
                     type="radio"
                     v-model="row.respuesta"
                     :value="false"
@@ -37,8 +37,19 @@
                   <input
                     type="date"
                     v-model="row.respuesta"
-                    @change="row.updated == true"
+                    @change="updatedResp(index)"
                   />
+                </td>
+              </template>
+              <template v-if="row.type == 'number'">
+                <td width="10%">
+                  <v-text-field
+                    dense
+                    hide-details
+                    type="number"
+                    v-model="row.respuesta"
+                    @change="updatedResp(index)"
+                  ></v-text-field>
                 </td>
               </template>
             </tr>
@@ -49,7 +60,7 @@
                     :pregunta="row.pregunta"
                     :repregunta="row.repregunta"
                     :respuestas.sync="row.respuestasRePregunta"
-                    @updated="row.updated == true"
+                    @updated="updatedResp(index)"
                   ></form-repregunta>
                   {{
                     row.respuestasRePregunta
@@ -82,11 +93,13 @@ export default {
     saving: false,
     item: {
       id: null,
+      solicitud_id: null,
       respuestasExaminador: [],
     },
     action: "create",
     form: new Form({
       id: null,
+      solicitud_id: null,
       respuestasExaminador: [],
     }),
   }),
@@ -99,22 +112,25 @@ export default {
     this.getMeta();
   },
   methods: {
-    print(val) {
-      val = true;
-      console.log(val);
+    updatedResp(val) {
+      this.form.respuestasExaminador[val].updated = true;
     },
     cleanForm() {
       this.form.clear();
       this.form.reset();
+      this.item.respuestasExaminador = this.meta.preguntas;
     },
     async openForm(data) {
       this.form.clear();
       this.form.reset();
       this.action = data.action;
       if (data.item) {
-        this.item.id = data.item.id;
         if (data.item.respuestasExaminador.length > 0) {
+          this.item.id = data.item.id;
           this.item.respuestasExaminador = data.item.respuestasExaminador;
+        } else {
+          this.item.solicitud_id = data.item.id;
+          this.item.respuestasExaminador = this.meta.preguntas;
         }
         this.form.fill(this.item);
       }
@@ -133,7 +149,6 @@ export default {
     async submit(data) {
       let success = false;
       try {
-        this.form.clear();
         this.saving = true;
 
         if (
@@ -164,14 +179,16 @@ export default {
 
         this.$emit("submited");
         success = true;
-        this.cleanForm();
+        if (this.action !== "edit") {
+          this.cleanForm();
+        }
       } catch (error) {
         if (
           !error.response ||
           (error.response && error.response.status !== 422)
         ) {
           this.$store.dispatch("SWAL_MESSAGE", {
-            message: error.response.data,
+            message: error.response.data.message,
           });
         }
 

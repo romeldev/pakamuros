@@ -15,8 +15,6 @@ class Respuestaencvf extends Model
     protected $fillable = [
         "preguntavf_id",
         "solicitud_id",
-        "especialista_entrev_id",
-        "especialista_validador_id",
         "respuestavf_id",
         "respuesta"
     ];
@@ -53,6 +51,6 @@ class Respuestaencvf extends Model
 
     public function respuestasRePregunta()
     {
-        return $this->hasMany(respuestaRePregunta::class, 'pregunta_vf_id');
+        return $this->hasMany(respuestaRePregunta::class, 'respuesta_enc_vf_id');
     }
 }

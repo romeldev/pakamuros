@@ -44,6 +44,15 @@
                   Examen Fisico</v-list-item-title
                 >
               </v-list-item>
+              <v-list-item
+                :disabled="!item.show_btns.edit"
+                @click="$refs.seleccionformref.openForm({ action: 'edit' , item : item, tab : 2})"
+              >
+                <v-list-item-title :class="item.show_btns.edit ? 'warning--text' : ''">
+                  <v-icon color="warning" left dark> mdi-pencil-outline </v-icon>
+                  Cuestionario</v-list-item-title
+                >
+              </v-list-item>
             </template>
           </c-empty-actions-btn>
         </template>
@@ -71,7 +80,7 @@ export default {
     headers: [],
     filters: {
       period: "between_dates",
-      date_start: Moment().format("YYYY-MM-DD"),
+      date_start: Moment().startOf("month").format("YYYY-MM-DD"),
       date_end: Moment().format("YYYY-MM-DD"),
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),

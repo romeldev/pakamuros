@@ -176,7 +176,6 @@ export default {
     async submit(data) {
       let success = false;
       try {
-        this.form.clear();
         this.saving = true;
 
         if (
@@ -201,7 +200,9 @@ export default {
 
         this.$emit("submited");
         success = true;
-        this.cleanForm();
+        if (this.action !== "edit") {
+          this.cleanForm();
+        }
       } catch (error) {
         if (
           !error.response ||

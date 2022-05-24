@@ -66,4 +66,31 @@ class SolicitudDonacionController extends Controller
         db::commit();
         return response()->json(new BSSolicitudResource($solicitud));
     }
+    public function edit(SolicitudReq $request, Solicitud $solicitud)
+    {
+        throw new \Exception("No se puede editar los datos de una solicitud registrada");
+        DB::beginTransaction();
+        try {
+            $postulante = Postulante::createOrGet((object)$request->postulante);
+            if (needle($request->postulante)->isUpdated) {
+                $postulante->updatePaciente((object)$request->postulante);
+            }
+            $filtered['codigoPostulante'] = Solicitud::generateCodigoPost();
+            $solicitud = new Solicitud($filtered);
+            $solicitud->edad_postulante_anos = $postulante->paciente->edad->Edad;
+            $viajes = collect($request->viajes);
+            $viajes = $viajes->where('id', '=', null);
+            $viajes = $viajes->map(function ($viaje) {
+                return new Viaje($viaje);
+            });
+            //$solicitud->
+            $postulante->solicitudes()->save($solicitud);
+            $postulante->viajes()->saveMany($viajes);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json($th->getMessage(), 501);
+        }
+        db::commit();
+        return response()->json(new BSSolicitudResource($solicitud));
+    }
 }

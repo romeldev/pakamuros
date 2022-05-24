@@ -86,6 +86,12 @@ class Solicitud extends Model
             $q->where('catalogo_id', '=', 1);
         });
     }
+    public function respuestasEntrevistador()
+    {
+        return $this->hasMany(Respuestaencvf::class)->whereHas('preguntavf', function ($q) {
+            $q->where('catalogo_id', '=', 2);
+        });
+    }
 
     public function examenFisico()
     {

@@ -18,12 +18,12 @@ class CreateRespuestaRePreguntasTable extends Migration
             $table->string('respuesta',200);
             $table->string('codigo',20)->nullable();
             $table->bigInteger('pregunta_vf_id');
-            $table->bigInteger('respuestas_enc_vf_id');
+            $table->bigInteger('respuesta_enc_vf_id');
 
             $table->timestamps();
 
             $table->foreign('pregunta_vf_id')->references('id')->on('bs_preguntas_vf') ;
-            $table->foreign('respuestas_enc_vf_id')->references('id')->on('bs_respuestas_enc_vf') ;
+            $table->foreign('respuesta_enc_vf_id')->references('id')->on('bs_respuestas_enc_vf') ;
         });
     }
 

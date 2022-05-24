@@ -25,6 +25,7 @@ Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
             Route::get('filter', 'SolicitudDonacionController@filter');
             Route::get('records', 'SolicitudDonacionController@records');
             Route::post('/', 'SolicitudDonacionController@store');
+            Route::put('/{solicitud}', 'SolicitudDonacionController@edit');
         });
         Route::prefix('examenfisico')->group(function () {
 
@@ -35,6 +36,11 @@ Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
 
             Route::post('/', 'ProtocoloSeleccionController@store');
             Route::put('/{solicitud}', 'ProtocoloSeleccionController@edit');
+        });
+        Route::prefix('protocolo/part-4')->group(function () {
+
+            Route::post('/', 'CuestEntrevController@store');
+            Route::put('/{solicitud}', 'CuestEntrevController@edit');
         });
         //Postulante Resources
         Route::prefix('postulante')->group(function () {

@@ -64,4 +64,16 @@ class CommonController extends Controller
 
         return response()->json($meta);
     }
+
+    private function getMetaCRUDCuestEntrev()
+    {
+        $meta['preguntas'] = Preguntavf::where('catalogo_id', 2)->get();
+        $meta['preguntas']->append('respuesta');
+        $meta['preguntas']->append('respuestasRePregunta');
+        $meta['vacunas'] = FactCatalogoBienesInsumos::select('Denominacion')
+        ->where('Denominacion', 'like', 'VACUNA%')
+        ->groupBy('Denominacion')->pluck('Denominacion');
+
+        return response()->json($meta);
+    }
 }

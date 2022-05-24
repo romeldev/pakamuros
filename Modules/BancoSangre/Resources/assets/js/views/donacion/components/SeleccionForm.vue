@@ -14,7 +14,8 @@
       <v-tabs fixed-tabs v-model="tab" dense>
         <v-tab>DATOS PERSONALES</v-tab>
         <v-tab :disabled="disableExamenTab">EXAMEN FISICO</v-tab>
-        <v-tab :disabled="disableProtSelTab">PROTOCOLO SELECCIÓN</v-tab>
+        <v-tab :disabled="disableProtSelTab">EXAMINADOR</v-tab>
+        <v-tab :disabled="disableProtSelTab">ENTREVISTADOR</v-tab>
       </v-tabs>
     </template>
     <template v-slot:body>
@@ -32,27 +33,33 @@
         ref="frmItemExamFis"
         v-show="tab == 1"
       ></form-item-examen-fisico>
-      <form-item-prot-sel
+      <form-item-cuest-exam
         :apiResource="`${apiResource}/protocolo/part-3`"
         @submited="$emit('submited')"
         ref="frmItemProtSel"
         v-show="tab == 2"
-      ></form-item-prot-sel>
+      ></form-item-cuest-exam>
+      <form-item-cuest-entrev
+        :apiResource="`${apiResource}/protocolo/part-4`"
+        @submited="$emit('submited')"
+        ref="frmItemCuestEntre"
+        v-show="tab == 3"
+      ></form-item-cuest-entrev>
     </template>
   </c-resource-form>
 </template>
 <script>
 import FormItemExamenFisico from "./FormItemExamenFisico.vue";
 import FormItemPostulante from "./FormItemPostulante.vue";
-import FormItemProtSel from "./FormItemProtSel.vue";
-import viajesform from "./ViajeForm.vue";
+import FormItemCuestExam from "./FormItemCuestExam.vue";
+import FormItemCuestEntrev from "./FormItemCuestEntrev.vue";
 export default {
   props: { apiResource: { type: String } },
   components: {
-    viajesform,
     FormItemPostulante,
     FormItemExamenFisico,
-    FormItemProtSel,
+    FormItemCuestExam,
+    FormItemCuestEntrev,
   },
   data: () => ({
     icon: "mdi-clipboard-list",
@@ -66,7 +73,7 @@ export default {
     item: null,
     action: "create",
     tab: 0,
-    references: ["frmItemPost", "frmItemExamFis", "frmItemProtSel"],
+    references: ["frmItemPost", "frmItemExamFis", "frmItemProtSel",'frmItemCuestEntre'],
   }),
   computed: {
     disableExamenTab() {

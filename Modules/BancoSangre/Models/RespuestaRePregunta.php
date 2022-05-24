@@ -15,7 +15,7 @@ class RespuestaRePregunta extends Model
         "respuesta",
         "codigo",
         "pregunta_vf_id",
-        "respuestas_enc_vf_id"
+        "respuesta_enc_vf_id"
     ];
 
     public function preguntasVF()
@@ -26,7 +26,7 @@ class RespuestaRePregunta extends Model
 
     public function respuestaEncVF()
     {
-        return $this->belongsTo(respuestaEncVF::class, 'respuestas_enc_vf_id');
+        return $this->belongsTo(respuestaEncVF::class, 'respuesta_enc_vf_id');
 
     }
 }

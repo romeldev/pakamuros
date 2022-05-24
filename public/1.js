@@ -1,5 +1,179 @@
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[1],{
 
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue":
+/*!***************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue ***!
+  \***************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _FormItemCuestEntrev_vue_vue_type_template_id_9776ab7a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FormItemCuestEntrev.vue?vue&type=template&id=9776ab7a&scoped=true& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=template&id=9776ab7a&scoped=true&");
+/* harmony import */ var _FormItemCuestEntrev_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormItemCuestEntrev.vue?vue&type=script&lang=js& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _FormItemCuestEntrev_vue_vue_type_style_index_0_id_9776ab7a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FormItemCuestEntrev.vue?vue&type=style&index=0&id=9776ab7a&scoped=true&lang=css& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=style&index=0&id=9776ab7a&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _FormItemCuestEntrev_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _FormItemCuestEntrev_vue_vue_type_template_id_9776ab7a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FormItemCuestEntrev_vue_vue_type_template_id_9776ab7a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "9776ab7a",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestEntrev_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemCuestEntrev.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestEntrev_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=style&index=0&id=9776ab7a&scoped=true&lang=css&":
+/*!************************************************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=style&index=0&id=9776ab7a&scoped=true&lang=css& ***!
+  \************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestEntrev_vue_vue_type_style_index_0_id_9776ab7a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemCuestEntrev.vue?vue&type=style&index=0&id=9776ab7a&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=style&index=0&id=9776ab7a&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestEntrev_vue_vue_type_style_index_0_id_9776ab7a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestEntrev_vue_vue_type_style_index_0_id_9776ab7a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestEntrev_vue_vue_type_style_index_0_id_9776ab7a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestEntrev_vue_vue_type_style_index_0_id_9776ab7a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=template&id=9776ab7a&scoped=true&":
+/*!**********************************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=template&id=9776ab7a&scoped=true& ***!
+  \**********************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestEntrev_vue_vue_type_template_id_9776ab7a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemCuestEntrev.vue?vue&type=template&id=9776ab7a&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=template&id=9776ab7a&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestEntrev_vue_vue_type_template_id_9776ab7a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestEntrev_vue_vue_type_template_id_9776ab7a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue":
+/*!*************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue ***!
+  \*************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _FormItemCuestExam_vue_vue_type_template_id_7040bbca_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FormItemCuestExam.vue?vue&type=template&id=7040bbca&scoped=true& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=template&id=7040bbca&scoped=true&");
+/* harmony import */ var _FormItemCuestExam_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormItemCuestExam.vue?vue&type=script&lang=js& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _FormItemCuestExam_vue_vue_type_style_index_0_id_7040bbca_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FormItemCuestExam.vue?vue&type=style&index=0&id=7040bbca&scoped=true&lang=css& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=style&index=0&id=7040bbca&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _FormItemCuestExam_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _FormItemCuestExam_vue_vue_type_template_id_7040bbca_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _FormItemCuestExam_vue_vue_type_template_id_7040bbca_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "7040bbca",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestExam_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemCuestExam.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestExam_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=style&index=0&id=7040bbca&scoped=true&lang=css&":
+/*!**********************************************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=style&index=0&id=7040bbca&scoped=true&lang=css& ***!
+  \**********************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestExam_vue_vue_type_style_index_0_id_7040bbca_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemCuestExam.vue?vue&type=style&index=0&id=7040bbca&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=style&index=0&id=7040bbca&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestExam_vue_vue_type_style_index_0_id_7040bbca_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestExam_vue_vue_type_style_index_0_id_7040bbca_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestExam_vue_vue_type_style_index_0_id_7040bbca_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestExam_vue_vue_type_style_index_0_id_7040bbca_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=template&id=7040bbca&scoped=true&":
+/*!********************************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=template&id=7040bbca&scoped=true& ***!
+  \********************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestExam_vue_vue_type_template_id_7040bbca_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemCuestExam.vue?vue&type=template&id=7040bbca&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=template&id=7040bbca&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestExam_vue_vue_type_template_id_7040bbca_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemCuestExam_vue_vue_type_template_id_7040bbca_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue":
 /*!****************************************************************************************************!*\
   !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue ***!
@@ -133,93 +307,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemPostulante_vue_vue_type_template_id_6da82a6e___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemPostulante_vue_vue_type_template_id_6da82a6e___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
-/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue":
-/*!***********************************************************************************************!*\
-  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue ***!
-  \***********************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _FormItemProtSel_vue_vue_type_template_id_f2cb6e2c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FormItemProtSel.vue?vue&type=template&id=f2cb6e2c&scoped=true& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=template&id=f2cb6e2c&scoped=true&");
-/* harmony import */ var _FormItemProtSel_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormItemProtSel.vue?vue&type=script&lang=js& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _FormItemProtSel_vue_vue_type_style_index_0_id_f2cb6e2c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FormItemProtSel.vue?vue&type=style&index=0&id=f2cb6e2c&scoped=true&lang=css& */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=style&index=0&id=f2cb6e2c&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
-  _FormItemProtSel_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _FormItemProtSel_vue_vue_type_template_id_f2cb6e2c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _FormItemProtSel_vue_vue_type_template_id_f2cb6e2c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  "f2cb6e2c",
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=script&lang=js&":
-/*!************************************************************************************************************************!*\
-  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=script&lang=js& ***!
-  \************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemProtSel_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemProtSel.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemProtSel_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=style&index=0&id=f2cb6e2c&scoped=true&lang=css&":
-/*!********************************************************************************************************************************************************!*\
-  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=style&index=0&id=f2cb6e2c&scoped=true&lang=css& ***!
-  \********************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemProtSel_vue_vue_type_style_index_0_id_f2cb6e2c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/style-loader!../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemProtSel.vue?vue&type=style&index=0&id=f2cb6e2c&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=style&index=0&id=f2cb6e2c&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemProtSel_vue_vue_type_style_index_0_id_f2cb6e2c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemProtSel_vue_vue_type_style_index_0_id_f2cb6e2c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemProtSel_vue_vue_type_style_index_0_id_f2cb6e2c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemProtSel_vue_vue_type_style_index_0_id_f2cb6e2c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-
-
-/***/ }),
-
-/***/ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=template&id=f2cb6e2c&scoped=true&":
-/*!******************************************************************************************************************************************!*\
-  !*** ./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=template&id=f2cb6e2c&scoped=true& ***!
-  \******************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemProtSel_vue_vue_type_template_id_f2cb6e2c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemProtSel.vue?vue&type=template&id=f2cb6e2c&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=template&id=f2cb6e2c&scoped=true&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemProtSel_vue_vue_type_template_id_f2cb6e2c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormItemProtSel_vue_vue_type_template_id_f2cb6e2c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -429,6 +516,654 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ViajeForm_vue_vue_type_template_id_85b1fcca___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _FormRepregunta_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormRepregunta.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormRepregunta.vue");
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    FormRepregunta: _FormRepregunta_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  props: {
+    apiResource: {
+      type: String
+    }
+  },
+  data: function data() {
+    return {
+      tabId: 1,
+      metaService: "getMetaCRUDCuestEntrev",
+      //si es null no hace request
+      meta: [],
+      saving: false,
+      item: {
+        id: null,
+        solicitud_id: null,
+        respuestasEntrevistador: []
+      },
+      action: "create",
+      form: new Form({
+        id: null,
+        solicitud_id: null,
+        respuestasEntrevistador: []
+      })
+    };
+  },
+  computed: {
+    readonly: function readonly() {
+      return this.action === "delete" || this.action === "show";
+    }
+  },
+  mounted: function mounted() {
+    this.getMeta();
+  },
+  methods: {
+    updatedResp: function updatedResp(val) {
+      this.form.respuestasEntrevistador[val].updated = true;
+    },
+    cleanForm: function cleanForm() {
+      this.form.clear();
+      this.form.reset();
+      this.item.respuestasEntrevistador = this.meta.preguntas;
+    },
+    openForm: function openForm(data) {
+      var _this = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                _this.form.clear();
+
+                _this.form.reset();
+
+                _this.action = data.action;
+
+                if (data.item) {
+                  if (data.item.respuestasEntrevistador.length > 0) {
+                    _this.item.id = data.item.id;
+                    _this.item.respuestasEntrevistador = data.item.respuestasEntrevistador;
+                  } else {
+                    _this.item.solicitud_id = data.item.id;
+                    _this.item.respuestasEntrevistador = _this.meta.preguntas;
+                  }
+
+                  _this.form.fill(_this.item);
+                }
+
+              case 4:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    getMeta: function getMeta() {
+      var _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _params, _yield$_this2$form$ge, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                if (_this2.metaService) {
+                  _context2.next = 2;
+                  break;
+                }
+
+                return _context2.abrupt("return");
+
+              case 2:
+                _context2.prev = 2;
+                _params = {
+                  service: _this2.metaService
+                };
+                _context2.next = 6;
+                return _this2.form.get("/bancosangre/common", {
+                  params: _params
+                });
+
+              case 6:
+                _yield$_this2$form$ge = _context2.sent;
+                data = _yield$_this2$form$ge.data;
+                _this2.meta = data;
+                _this2.item.respuestasEntrevistador = data.preguntas;
+                _context2.next = 15;
+                break;
+
+              case 12:
+                _context2.prev = 12;
+                _context2.t0 = _context2["catch"](2);
+
+                _this2.$toast(params.service, "danger");
+
+              case 15:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[2, 12]]);
+      }))();
+    },
+    submit: function submit(data) {
+      var _this3 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
+        var success, _yield$_this3$form$re, _data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
+          while (1) {
+            switch (_context3.prev = _context3.next) {
+              case 0:
+                success = false;
+                _context3.prev = 1;
+                _this3.saving = true;
+
+                if (!(_this3.action === "delete" && !confirm("¿Realmente desea eliminar el registro?"))) {
+                  _context3.next = 5;
+                  break;
+                }
+
+                return _context3.abrupt("return");
+
+              case 5:
+                console.log("pass");
+                /*if (this.form.respuestasEntrevistador.length == 0) {
+                  console.log("pass");
+                  this.form.respuestasEntrevistador = this.meta.preguntas;
+                }*/
+
+                _context3.next = 8;
+                return _this3.form.req("/".concat(_this3.apiResource), _this3.action);
+
+              case 8:
+                _yield$_this3$form$re = _context3.sent;
+                _data = _yield$_this3$form$re.data;
+
+                if (_this3.action === "create") {
+                  Toastr.success("registro creado!");
+                }
+
+                if (_this3.action === "edit") {
+                  Toastr.success("registro actualizado!");
+                }
+
+                if (_this3.action === "delete") {
+                  Toastr.success("registro eliminado!");
+                }
+
+                _this3.$emit("submited");
+
+                success = true;
+
+                if (_this3.action !== "edit") {
+                  _this3.cleanForm();
+                }
+
+                _context3.next = 22;
+                break;
+
+              case 18:
+                _context3.prev = 18;
+                _context3.t0 = _context3["catch"](1);
+
+                if (!_context3.t0.response || _context3.t0.response && _context3.t0.response.status !== 422) {
+                  _this3.$store.dispatch("SWAL_MESSAGE", {
+                    message: _context3.t0.response.data
+                  });
+                }
+
+                if (_context3.t0.response && _context3.t0.response.status === 422) {
+                  if (_this3.form.errors.has("box_error")) _this3.$store.dispatch("SWAL_MESSAGE", {
+                    message: _this3.form.errors.get("box_error")
+                  });
+                }
+
+              case 22:
+                _context3.prev = 22;
+                _this3.saving = false;
+                return _context3.finish(22);
+
+              case 25:
+                return _context3.abrupt("return", success);
+
+              case 26:
+              case "end":
+                return _context3.stop();
+            }
+          }
+        }, _callee3, null, [[1, 18, 22, 25]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _FormRepregunta_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormRepregunta.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormRepregunta.vue");
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    FormRepregunta: _FormRepregunta_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  props: {
+    apiResource: {
+      type: String
+    }
+  },
+  data: function data() {
+    return {
+      tabId: 1,
+      metaService: "getMetaCRUDProtocoloSeleccion",
+      //si es null no hace request
+      meta: [],
+      saving: false,
+      item: {
+        id: null,
+        solicitud_id: null,
+        respuestasExaminador: []
+      },
+      action: "create",
+      form: new Form({
+        id: null,
+        solicitud_id: null,
+        respuestasExaminador: []
+      })
+    };
+  },
+  computed: {
+    readonly: function readonly() {
+      return this.action === "delete" || this.action === "show";
+    }
+  },
+  mounted: function mounted() {
+    this.getMeta();
+  },
+  methods: {
+    updatedResp: function updatedResp(val) {
+      this.form.respuestasExaminador[val].updated = true;
+    },
+    cleanForm: function cleanForm() {
+      this.form.clear();
+      this.form.reset();
+      this.item.respuestasExaminador = this.meta.preguntas;
+    },
+    openForm: function openForm(data) {
+      var _this = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                _this.form.clear();
+
+                _this.form.reset();
+
+                _this.action = data.action;
+
+                if (data.item) {
+                  if (data.item.respuestasExaminador.length > 0) {
+                    _this.item.id = data.item.id;
+                    _this.item.respuestasExaminador = data.item.respuestasExaminador;
+                  } else {
+                    _this.item.solicitud_id = data.item.id;
+                    _this.item.respuestasExaminador = _this.meta.preguntas;
+                  }
+
+                  _this.form.fill(_this.item);
+                }
+
+              case 4:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    getMeta: function getMeta() {
+      var _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _params, _yield$_this2$form$ge, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                if (_this2.metaService) {
+                  _context2.next = 2;
+                  break;
+                }
+
+                return _context2.abrupt("return");
+
+              case 2:
+                _context2.prev = 2;
+                _params = {
+                  service: _this2.metaService
+                };
+                _context2.next = 6;
+                return _this2.form.get("/bancosangre/common", {
+                  params: _params
+                });
+
+              case 6:
+                _yield$_this2$form$ge = _context2.sent;
+                data = _yield$_this2$form$ge.data;
+                _this2.meta = data;
+                _this2.item.respuestasExaminador = data.preguntas;
+                _context2.next = 15;
+                break;
+
+              case 12:
+                _context2.prev = 12;
+                _context2.t0 = _context2["catch"](2);
+
+                _this2.$toast(params.service, "danger");
+
+              case 15:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[2, 12]]);
+      }))();
+    },
+    submit: function submit(data) {
+      var _this3 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
+        var success, _yield$_this3$form$re, _data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
+          while (1) {
+            switch (_context3.prev = _context3.next) {
+              case 0:
+                success = false;
+                _context3.prev = 1;
+                _this3.saving = true;
+
+                if (!(_this3.action === "delete" && !confirm("¿Realmente desea eliminar el registro?"))) {
+                  _context3.next = 5;
+                  break;
+                }
+
+                return _context3.abrupt("return");
+
+              case 5:
+                console.log("pass");
+                /*if (this.form.respuestasExaminador.length == 0) {
+                  console.log("pass");
+                  this.form.respuestasExaminador = this.meta.preguntas;
+                }*/
+
+                _context3.next = 8;
+                return _this3.form.req("/".concat(_this3.apiResource), _this3.action);
+
+              case 8:
+                _yield$_this3$form$re = _context3.sent;
+                _data = _yield$_this3$form$re.data;
+
+                if (_this3.action === "create") {
+                  Toastr.success("registro creado!");
+                }
+
+                if (_this3.action === "edit") {
+                  Toastr.success("registro actualizado!");
+                }
+
+                if (_this3.action === "delete") {
+                  Toastr.success("registro eliminado!");
+                }
+
+                _this3.$emit("submited");
+
+                success = true;
+
+                if (_this3.action !== "edit") {
+                  _this3.cleanForm();
+                }
+
+                _context3.next = 22;
+                break;
+
+              case 18:
+                _context3.prev = 18;
+                _context3.t0 = _context3["catch"](1);
+
+                if (!_context3.t0.response || _context3.t0.response && _context3.t0.response.status !== 422) {
+                  _this3.$store.dispatch("SWAL_MESSAGE", {
+                    message: _context3.t0.response.data.message
+                  });
+                }
+
+                if (_context3.t0.response && _context3.t0.response.status === 422) {
+                  if (_this3.form.errors.has("box_error")) _this3.$store.dispatch("SWAL_MESSAGE", {
+                    message: _this3.form.errors.get("box_error")
+                  });
+                }
+
+              case 22:
+                _context3.prev = 22;
+                _this3.saving = false;
+                return _context3.finish(22);
+
+              case 25:
+                return _context3.abrupt("return", success);
+
+              case 26:
+              case "end":
+                return _context3.stop();
+            }
+          }
+        }, _callee3, null, [[1, 18, 22, 25]]);
+      }))();
+    }
+  }
+});
 
 /***/ }),
 
@@ -697,23 +1432,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 0:
                 success = false;
                 _context3.prev = 1;
-
-                _this3.form.clear();
-
                 _this3.saving = true;
 
                 if (!(_this3.action === "delete" && !confirm("¿Realmente desea eliminar el registro?"))) {
-                  _context3.next = 6;
+                  _context3.next = 5;
                   break;
                 }
 
                 return _context3.abrupt("return");
 
-              case 6:
-                _context3.next = 8;
+              case 5:
+                _context3.next = 7;
                 return _this3.form.req("/".concat(_this3.apiResource), _this3.action);
 
-              case 8:
+              case 7:
                 _yield$_this3$form$re = _context3.sent;
                 _data = _yield$_this3$form$re.data;
 
@@ -733,13 +1465,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
                 success = true;
 
-                _this3.cleanForm();
+                if (_this3.action !== "edit") {
+                  _this3.cleanForm();
+                }
 
-                _context3.next = 22;
+                _context3.next = 21;
                 break;
 
-              case 18:
-                _context3.prev = 18;
+              case 17:
+                _context3.prev = 17;
                 _context3.t0 = _context3["catch"](1);
 
                 if (!_context3.t0.response || _context3.t0.response && _context3.t0.response.status !== 422) {
@@ -754,20 +1488,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   });
                 }
 
-              case 22:
-                _context3.prev = 22;
+              case 21:
+                _context3.prev = 21;
                 _this3.saving = false;
-                return _context3.finish(22);
+                return _context3.finish(21);
 
-              case 25:
+              case 24:
                 return _context3.abrupt("return", success);
 
-              case 26:
+              case 25:
               case "end":
                 return _context3.stop();
             }
           }
-        }, _callee3, null, [[1, 18, 22, 25]]);
+        }, _callee3, null, [[1, 17, 21, 24]]);
       }))();
     }
   }
@@ -1265,7 +1999,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
                 if (!_context3.t0.response || _context3.t0.response && _context3.t0.response.status !== 422) {
                   _this3.$store.dispatch("SWAL_MESSAGE", {
-                    message: _context3.t0.response.data
+                    message: _context3.t0.response.data.message
                   });
                 }
 
@@ -1281,9 +2015,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 return _context3.finish(23);
 
               case 26:
+                if (_this3.action !== "edit") {
+                  _this3.cleanForm();
+                }
+
                 return _context3.abrupt("return", success);
 
-              case 27:
+              case 28:
               case "end":
                 return _context3.stop();
             }
@@ -1319,316 +2057,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           _this4.form.viajes = data.viajes;
         }
       });
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=script&lang=js&":
-/*!********************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=script&lang=js& ***!
-  \********************************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _FormRepregunta_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormRepregunta.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormRepregunta.vue");
-
-
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-/* harmony default export */ __webpack_exports__["default"] = ({
-  components: {
-    FormRepregunta: _FormRepregunta_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
-  },
-  props: {
-    apiResource: {
-      type: String
-    }
-  },
-  data: function data() {
-    return {
-      tabId: 1,
-      metaService: "getMetaCRUDProtocoloSeleccion",
-      //si es null no hace request
-      meta: [],
-      saving: false,
-      item: {
-        id: null,
-        respuestasExaminador: []
-      },
-      action: "create",
-      form: new Form({
-        id: null,
-        respuestasExaminador: []
-      })
-    };
-  },
-  computed: {
-    readonly: function readonly() {
-      return this.action === "delete" || this.action === "show";
-    }
-  },
-  mounted: function mounted() {
-    this.getMeta();
-  },
-  methods: {
-    print: function print(val) {
-      val = true;
-      console.log(val);
-    },
-    cleanForm: function cleanForm() {
-      this.form.clear();
-      this.form.reset();
-    },
-    openForm: function openForm(data) {
-      var _this = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
-          while (1) {
-            switch (_context.prev = _context.next) {
-              case 0:
-                _this.form.clear();
-
-                _this.form.reset();
-
-                _this.action = data.action;
-
-                if (data.item) {
-                  _this.item.id = data.item.id;
-
-                  if (data.item.respuestasExaminador.length > 0) {
-                    _this.item.respuestasExaminador = data.item.respuestasExaminador;
-                  }
-
-                  _this.form.fill(_this.item);
-                }
-
-              case 4:
-              case "end":
-                return _context.stop();
-            }
-          }
-        }, _callee);
-      }))();
-    },
-    getMeta: function getMeta() {
-      var _this2 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-        var _params, _yield$_this2$form$ge, data;
-
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
-          while (1) {
-            switch (_context2.prev = _context2.next) {
-              case 0:
-                if (_this2.metaService) {
-                  _context2.next = 2;
-                  break;
-                }
-
-                return _context2.abrupt("return");
-
-              case 2:
-                _context2.prev = 2;
-                _params = {
-                  service: _this2.metaService
-                };
-                _context2.next = 6;
-                return _this2.form.get("/bancosangre/common", {
-                  params: _params
-                });
-
-              case 6:
-                _yield$_this2$form$ge = _context2.sent;
-                data = _yield$_this2$form$ge.data;
-                _this2.meta = data;
-                _this2.item.respuestasExaminador = data.preguntas;
-                _context2.next = 15;
-                break;
-
-              case 12:
-                _context2.prev = 12;
-                _context2.t0 = _context2["catch"](2);
-
-                _this2.$toast(params.service, "danger");
-
-              case 15:
-              case "end":
-                return _context2.stop();
-            }
-          }
-        }, _callee2, null, [[2, 12]]);
-      }))();
-    },
-    submit: function submit(data) {
-      var _this3 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var success, _yield$_this3$form$re, _data;
-
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
-          while (1) {
-            switch (_context3.prev = _context3.next) {
-              case 0:
-                success = false;
-                _context3.prev = 1;
-
-                _this3.form.clear();
-
-                _this3.saving = true;
-
-                if (!(_this3.action === "delete" && !confirm("¿Realmente desea eliminar el registro?"))) {
-                  _context3.next = 6;
-                  break;
-                }
-
-                return _context3.abrupt("return");
-
-              case 6:
-                console.log("pass");
-                /*if (this.form.respuestasExaminador.length == 0) {
-                  console.log("pass");
-                  this.form.respuestasExaminador = this.meta.preguntas;
-                }*/
-
-                _context3.next = 9;
-                return _this3.form.req("/".concat(_this3.apiResource), _this3.action);
-
-              case 9:
-                _yield$_this3$form$re = _context3.sent;
-                _data = _yield$_this3$form$re.data;
-
-                if (_this3.action === "create") {
-                  Toastr.success("registro creado!");
-                }
-
-                if (_this3.action === "edit") {
-                  Toastr.success("registro actualizado!");
-                }
-
-                if (_this3.action === "delete") {
-                  Toastr.success("registro eliminado!");
-                }
-
-                _this3.$emit("submited");
-
-                success = true;
-
-                _this3.cleanForm();
-
-                _context3.next = 23;
-                break;
-
-              case 19:
-                _context3.prev = 19;
-                _context3.t0 = _context3["catch"](1);
-
-                if (!_context3.t0.response || _context3.t0.response && _context3.t0.response.status !== 422) {
-                  _this3.$store.dispatch("SWAL_MESSAGE", {
-                    message: _context3.t0.response.data
-                  });
-                }
-
-                if (_context3.t0.response && _context3.t0.response.status === 422) {
-                  if (_this3.form.errors.has("box_error")) _this3.$store.dispatch("SWAL_MESSAGE", {
-                    message: _this3.form.errors.get("box_error")
-                  });
-                }
-
-              case 23:
-                _context3.prev = 23;
-                _this3.saving = false;
-                return _context3.finish(23);
-
-              case 26:
-                return _context3.abrupt("return", success);
-
-              case 27:
-              case "end":
-                return _context3.stop();
-            }
-          }
-        }, _callee3, null, [[1, 19, 23, 26]]);
-      }))();
     }
   }
 });
@@ -1788,14 +2216,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _FormItemExamenFisico_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FormItemExamenFisico.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemExamenFisico.vue");
 /* harmony import */ var _FormItemPostulante_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./FormItemPostulante.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemPostulante.vue");
-/* harmony import */ var _FormItemProtSel_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./FormItemProtSel.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue");
-/* harmony import */ var _ViajeForm_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./ViajeForm.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/ViajeForm.vue");
+/* harmony import */ var _FormItemCuestExam_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./FormItemCuestExam.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue");
+/* harmony import */ var _FormItemCuestEntrev_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./FormItemCuestEntrev.vue */ "./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue");
 
 
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -1850,10 +2285,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   components: {
-    viajesform: _ViajeForm_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
     FormItemPostulante: _FormItemPostulante_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     FormItemExamenFisico: _FormItemExamenFisico_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    FormItemProtSel: _FormItemProtSel_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
+    FormItemCuestExam: _FormItemCuestExam_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    FormItemCuestEntrev: _FormItemCuestEntrev_vue__WEBPACK_IMPORTED_MODULE_4__["default"]
   },
   data: function data() {
     return {
@@ -1869,7 +2304,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       item: null,
       action: "create",
       tab: 0,
-      references: ["frmItemPost", "frmItemExamFis", "frmItemProtSel"]
+      references: ["frmItemPost", "frmItemExamFis", "frmItemProtSel", 'frmItemCuestEntre']
     };
   },
   computed: {
@@ -2193,10 +2628,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /***/ }),
 
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=style&index=0&id=f2cb6e2c&scoped=true&lang=css&":
-/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=style&index=0&id=f2cb6e2c&scoped=true&lang=css& ***!
-  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=style&index=0&id=9776ab7a&scoped=true&lang=css&":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=style&index=0&id=9776ab7a&scoped=true&lang=css& ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -2205,22 +2640,41 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_
 
 
 // module
-exports.push([module.i, "\ntd[data-v-f2cb6e2c] {\n  color: black;\n  font-family: Helvetica, Arial, sans-serif;\n}\n", ""]);
+exports.push([module.i, "\ntd[data-v-9776ab7a] {\n  color: black;\n  font-family: Helvetica, Arial, sans-serif;\n}\n", ""]);
 
 // exports
 
 
 /***/ }),
 
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=style&index=0&id=f2cb6e2c&scoped=true&lang=css&":
-/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=style&index=0&id=f2cb6e2c&scoped=true&lang=css& ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=style&index=0&id=7040bbca&scoped=true&lang=css&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=style&index=0&id=7040bbca&scoped=true&lang=css& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\ntd[data-v-7040bbca] {\n  color: black;\n  font-family: Helvetica, Arial, sans-serif;\n}\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=style&index=0&id=9776ab7a&scoped=true&lang=css&":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=style&index=0&id=9776ab7a&scoped=true&lang=css& ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 
-var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemProtSel.vue?vue&type=style&index=0&id=f2cb6e2c&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=style&index=0&id=f2cb6e2c&scoped=true&lang=css&");
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemCuestEntrev.vue?vue&type=style&index=0&id=9776ab7a&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=style&index=0&id=9776ab7a&scoped=true&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -2239,6 +2693,522 @@ var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-
 if(content.locals) module.exports = content.locals;
 
 if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=style&index=0&id=7040bbca&scoped=true&lang=css&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=style&index=0&id=7040bbca&scoped=true&lang=css& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormItemCuestExam.vue?vue&type=style&index=0&id=7040bbca&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=style&index=0&id=7040bbca&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=template&id=9776ab7a&scoped=true&":
+/*!****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestEntrev.vue?vue&type=template&id=9776ab7a&scoped=true& ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("v-container", [
+    _c("table", { attrs: { width: "100%" } }, [
+      _c(
+        "tbody",
+        _vm._l(_vm.form.respuestasEntrevistador, function(row, index) {
+          return _c("tr", { key: index }, [
+            _c(
+              "table",
+              { attrs: { width: "100%" } },
+              [
+                row.title
+                  ? _c("tr", [
+                      _c(
+                        "td",
+                        {
+                          staticClass: "border-bottom border-top",
+                          attrs: { colspan: "2" }
+                        },
+                        [_c("b", [_vm._v(" " + _vm._s(row.title) + " ")])]
+                      )
+                    ])
+                  : _vm._e(),
+                _vm._v(" "),
+                _c(
+                  "tr",
+                  [
+                    _c(
+                      "td",
+                      [
+                        _vm._v(
+                          "\n              " +
+                            _vm._s(row.pregunta) +
+                            "\n              "
+                        ),
+                        row.tiene_repregunta && row.respuesta
+                          ? [_c("b", [_vm._v(_vm._s(row.repregunta))])]
+                          : _vm._e()
+                      ],
+                      2
+                    ),
+                    _vm._v(" "),
+                    row.type == "boolean"
+                      ? [
+                          _c("td", { attrs: { width: "10%" } }, [
+                            _c("input", {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: row.respuesta,
+                                  expression: "row.respuesta"
+                                }
+                              ],
+                              attrs: { type: "radio" },
+                              domProps: {
+                                value: true,
+                                checked: _vm._q(row.respuesta, true)
+                              },
+                              on: {
+                                change: [
+                                  function($event) {
+                                    return _vm.$set(row, "respuesta", true)
+                                  },
+                                  function($event) {
+                                    return _vm.updatedResp(index)
+                                  }
+                                ]
+                              }
+                            }),
+                            _vm._v("SI\n                "),
+                            _c("input", {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: row.respuesta,
+                                  expression: "row.respuesta"
+                                }
+                              ],
+                              attrs: { type: "radio" },
+                              domProps: {
+                                value: false,
+                                checked: _vm._q(row.respuesta, false)
+                              },
+                              on: {
+                                change: [
+                                  function($event) {
+                                    return _vm.$set(row, "respuesta", false)
+                                  },
+                                  function($event) {
+                                    return _vm.updatedResp(index)
+                                  }
+                                ]
+                              }
+                            }),
+                            _vm._v("NO\n              ")
+                          ])
+                        ]
+                      : _vm._e(),
+                    _vm._v(" "),
+                    row.type == "date"
+                      ? [
+                          _c("td", { attrs: { width: "10%" } }, [
+                            _c("input", {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: row.respuesta,
+                                  expression: "row.respuesta"
+                                }
+                              ],
+                              attrs: { type: "date" },
+                              domProps: { value: row.respuesta },
+                              on: {
+                                change: function($event) {
+                                  return _vm.updatedResp(index)
+                                },
+                                input: function($event) {
+                                  if ($event.target.composing) {
+                                    return
+                                  }
+                                  _vm.$set(
+                                    row,
+                                    "respuesta",
+                                    $event.target.value
+                                  )
+                                }
+                              }
+                            })
+                          ])
+                        ]
+                      : _vm._e(),
+                    _vm._v(" "),
+                    row.type == "number"
+                      ? [
+                          _c(
+                            "td",
+                            { attrs: { width: "10%" } },
+                            [
+                              _c("v-text-field", {
+                                attrs: {
+                                  dense: "",
+                                  "hide-details": "",
+                                  type: "number"
+                                },
+                                on: {
+                                  change: function($event) {
+                                    return _vm.updatedResp(index)
+                                  }
+                                },
+                                model: {
+                                  value: row.respuesta,
+                                  callback: function($$v) {
+                                    _vm.$set(row, "respuesta", $$v)
+                                  },
+                                  expression: "row.respuesta"
+                                }
+                              })
+                            ],
+                            1
+                          )
+                        ]
+                      : _vm._e()
+                  ],
+                  2
+                ),
+                _vm._v(" "),
+                row.tiene_repregunta && row.respuesta
+                  ? [
+                      _c("tr", [
+                        _c(
+                          "td",
+                          { attrs: { colspan: "2" } },
+                          [
+                            _c("form-repregunta", {
+                              attrs: {
+                                pregunta: row.pregunta,
+                                repregunta: row.repregunta,
+                                respuestas: row.respuestasRePregunta
+                              },
+                              on: {
+                                "update:respuestas": function($event) {
+                                  return _vm.$set(
+                                    row,
+                                    "respuestasRePregunta",
+                                    $event
+                                  )
+                                },
+                                updated: function($event) {
+                                  return _vm.updatedResp(index)
+                                }
+                              }
+                            }),
+                            _vm._v(
+                              "\n                " +
+                                _vm._s(
+                                  row.respuestasRePregunta
+                                    .map(function(item) {
+                                      return item["respuesta"]
+                                    })
+                                    .toString()
+                                ) +
+                                "\n              "
+                            )
+                          ],
+                          1
+                        )
+                      ])
+                    ]
+                  : _vm._e()
+              ],
+              2
+            )
+          ])
+        }),
+        0
+      )
+    ])
+  ])
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=template&id=7040bbca&scoped=true&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemCuestExam.vue?vue&type=template&id=7040bbca&scoped=true& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("v-container", [
+    _c("table", { attrs: { width: "100%" } }, [
+      _c(
+        "tbody",
+        _vm._l(_vm.form.respuestasExaminador, function(row, index) {
+          return _c("tr", { key: index }, [
+            _c(
+              "table",
+              { attrs: { width: "100%" } },
+              [
+                row.title
+                  ? _c("tr", [
+                      _c(
+                        "td",
+                        {
+                          staticClass: "border-bottom border-top",
+                          attrs: { colspan: "2" }
+                        },
+                        [_c("b", [_vm._v(" " + _vm._s(row.title) + " ")])]
+                      )
+                    ])
+                  : _vm._e(),
+                _vm._v(" "),
+                _c(
+                  "tr",
+                  [
+                    _c(
+                      "td",
+                      [
+                        _vm._v(
+                          "\n              " +
+                            _vm._s(row.pregunta) +
+                            "\n              "
+                        ),
+                        row.tiene_repregunta && row.respuesta
+                          ? [_c("b", [_vm._v(_vm._s(row.repregunta))])]
+                          : _vm._e()
+                      ],
+                      2
+                    ),
+                    _vm._v(" "),
+                    row.type == "boolean"
+                      ? [
+                          _c("td", { attrs: { width: "10%" } }, [
+                            _c("input", {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: row.respuesta,
+                                  expression: "row.respuesta"
+                                }
+                              ],
+                              attrs: { type: "radio" },
+                              domProps: {
+                                value: true,
+                                checked: _vm._q(row.respuesta, true)
+                              },
+                              on: {
+                                change: [
+                                  function($event) {
+                                    return _vm.$set(row, "respuesta", true)
+                                  },
+                                  function($event) {
+                                    return _vm.updatedResp(index)
+                                  }
+                                ]
+                              }
+                            }),
+                            _vm._v("SI\n                "),
+                            _c("input", {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: row.respuesta,
+                                  expression: "row.respuesta"
+                                }
+                              ],
+                              attrs: { type: "radio" },
+                              domProps: {
+                                value: false,
+                                checked: _vm._q(row.respuesta, false)
+                              },
+                              on: {
+                                change: [
+                                  function($event) {
+                                    return _vm.$set(row, "respuesta", false)
+                                  },
+                                  function($event) {
+                                    return _vm.updatedResp(index)
+                                  }
+                                ]
+                              }
+                            }),
+                            _vm._v("NO\n              ")
+                          ])
+                        ]
+                      : _vm._e(),
+                    _vm._v(" "),
+                    row.type == "date"
+                      ? [
+                          _c("td", { attrs: { width: "10%" } }, [
+                            _c("input", {
+                              directives: [
+                                {
+                                  name: "model",
+                                  rawName: "v-model",
+                                  value: row.respuesta,
+                                  expression: "row.respuesta"
+                                }
+                              ],
+                              attrs: { type: "date" },
+                              domProps: { value: row.respuesta },
+                              on: {
+                                change: function($event) {
+                                  return _vm.updatedResp(index)
+                                },
+                                input: function($event) {
+                                  if ($event.target.composing) {
+                                    return
+                                  }
+                                  _vm.$set(
+                                    row,
+                                    "respuesta",
+                                    $event.target.value
+                                  )
+                                }
+                              }
+                            })
+                          ])
+                        ]
+                      : _vm._e(),
+                    _vm._v(" "),
+                    row.type == "number"
+                      ? [
+                          _c(
+                            "td",
+                            { attrs: { width: "10%" } },
+                            [
+                              _c("v-text-field", {
+                                attrs: {
+                                  dense: "",
+                                  "hide-details": "",
+                                  type: "number"
+                                },
+                                on: {
+                                  change: function($event) {
+                                    return _vm.updatedResp(index)
+                                  }
+                                },
+                                model: {
+                                  value: row.respuesta,
+                                  callback: function($$v) {
+                                    _vm.$set(row, "respuesta", $$v)
+                                  },
+                                  expression: "row.respuesta"
+                                }
+                              })
+                            ],
+                            1
+                          )
+                        ]
+                      : _vm._e()
+                  ],
+                  2
+                ),
+                _vm._v(" "),
+                row.tiene_repregunta && row.respuesta
+                  ? [
+                      _c("tr", [
+                        _c(
+                          "td",
+                          { attrs: { colspan: "2" } },
+                          [
+                            _c("form-repregunta", {
+                              attrs: {
+                                pregunta: row.pregunta,
+                                repregunta: row.repregunta,
+                                respuestas: row.respuestasRePregunta
+                              },
+                              on: {
+                                "update:respuestas": function($event) {
+                                  return _vm.$set(
+                                    row,
+                                    "respuestasRePregunta",
+                                    $event
+                                  )
+                                },
+                                updated: function($event) {
+                                  return _vm.updatedResp(index)
+                                }
+                              }
+                            }),
+                            _vm._v(
+                              "\n                " +
+                                _vm._s(
+                                  row.respuestasRePregunta
+                                    .map(function(item) {
+                                      return item["respuesta"]
+                                    })
+                                    .toString()
+                                ) +
+                                "\n              "
+                            )
+                          ],
+                          1
+                        )
+                      ])
+                    ]
+                  : _vm._e()
+              ],
+              2
+            )
+          ])
+        }),
+        0
+      )
+    ])
+  ])
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
 
 /***/ }),
 
@@ -3002,214 +3972,6 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=template&id=f2cb6e2c&scoped=true&":
-/*!************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormItemProtSel.vue?vue&type=template&id=f2cb6e2c&scoped=true& ***!
-  \************************************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function() {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c("v-container", [
-    _c("table", { attrs: { width: "100%" } }, [
-      _c(
-        "tbody",
-        _vm._l(_vm.form.respuestasExaminador, function(row, index) {
-          return _c("tr", { key: index }, [
-            _c(
-              "table",
-              { attrs: { width: "100%" } },
-              [
-                row.title
-                  ? _c("tr", [
-                      _c(
-                        "td",
-                        {
-                          staticClass: "border-bottom border-top",
-                          attrs: { colspan: "2" }
-                        },
-                        [_c("b", [_vm._v(" " + _vm._s(row.title) + " ")])]
-                      )
-                    ])
-                  : _vm._e(),
-                _vm._v(" "),
-                _c(
-                  "tr",
-                  [
-                    _c(
-                      "td",
-                      [
-                        _vm._v(
-                          "\n              " +
-                            _vm._s(row.pregunta) +
-                            "\n              "
-                        ),
-                        row.tiene_repregunta && row.respuesta
-                          ? [_c("b", [_vm._v(_vm._s(row.repregunta))])]
-                          : _vm._e()
-                      ],
-                      2
-                    ),
-                    _vm._v(" "),
-                    row.type == "boolean"
-                      ? [
-                          _c("td", { attrs: { width: "10%" } }, [
-                            _c("input", {
-                              directives: [
-                                {
-                                  name: "model",
-                                  rawName: "v-model",
-                                  value: row.respuesta,
-                                  expression: "row.respuesta"
-                                }
-                              ],
-                              attrs: { type: "radio" },
-                              domProps: {
-                                value: true,
-                                checked: _vm._q(row.respuesta, true)
-                              },
-                              on: {
-                                click: function($event) {
-                                  return _vm.print(row.updated)
-                                },
-                                change: function($event) {
-                                  return _vm.$set(row, "respuesta", true)
-                                }
-                              }
-                            }),
-                            _vm._v("SI\n                "),
-                            _c("input", {
-                              directives: [
-                                {
-                                  name: "model",
-                                  rawName: "v-model",
-                                  value: row.respuesta,
-                                  expression: "row.respuesta"
-                                }
-                              ],
-                              attrs: { type: "radio" },
-                              domProps: {
-                                value: false,
-                                checked: _vm._q(row.respuesta, false)
-                              },
-                              on: {
-                                click: function($event) {
-                                  return _vm.print(row.updated)
-                                },
-                                change: function($event) {
-                                  return _vm.$set(row, "respuesta", false)
-                                }
-                              }
-                            }),
-                            _vm._v("NO\n              ")
-                          ])
-                        ]
-                      : _vm._e(),
-                    _vm._v(" "),
-                    row.type == "date"
-                      ? [
-                          _c("td", { attrs: { width: "10%" } }, [
-                            _c("input", {
-                              directives: [
-                                {
-                                  name: "model",
-                                  rawName: "v-model",
-                                  value: row.respuesta,
-                                  expression: "row.respuesta"
-                                }
-                              ],
-                              attrs: { type: "date" },
-                              domProps: { value: row.respuesta },
-                              on: {
-                                change: function($event) {
-                                  row.updated == true
-                                },
-                                input: function($event) {
-                                  if ($event.target.composing) {
-                                    return
-                                  }
-                                  _vm.$set(
-                                    row,
-                                    "respuesta",
-                                    $event.target.value
-                                  )
-                                }
-                              }
-                            })
-                          ])
-                        ]
-                      : _vm._e()
-                  ],
-                  2
-                ),
-                _vm._v(" "),
-                row.tiene_repregunta && row.respuesta
-                  ? [
-                      _c("tr", [
-                        _c(
-                          "td",
-                          { attrs: { colspan: "2" } },
-                          [
-                            _c("form-repregunta", {
-                              attrs: {
-                                pregunta: row.pregunta,
-                                repregunta: row.repregunta,
-                                respuestas: row.respuestasRePregunta
-                              },
-                              on: {
-                                "update:respuestas": function($event) {
-                                  return _vm.$set(
-                                    row,
-                                    "respuestasRePregunta",
-                                    $event
-                                  )
-                                },
-                                updated: function($event) {
-                                  row.updated == true
-                                }
-                              }
-                            }),
-                            _vm._v(
-                              "\n                " +
-                                _vm._s(
-                                  row.respuestasRePregunta
-                                    .map(function(item) {
-                                      return item["respuesta"]
-                                    })
-                                    .toString()
-                                ) +
-                                "\n              "
-                            )
-                          ],
-                          1
-                        )
-                      ])
-                    ]
-                  : _vm._e()
-              ],
-              2
-            )
-          ])
-        }),
-        0
-      )
-    ])
-  ])
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormRepregunta.vue?vue&type=template&id=e0d80afa&":
 /*!***********************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/donacion/components/FormRepregunta.vue?vue&type=template&id=e0d80afa& ***!
@@ -3469,7 +4231,11 @@ var render = function() {
                 ]),
                 _vm._v(" "),
                 _c("v-tab", { attrs: { disabled: _vm.disableProtSelTab } }, [
-                  _vm._v("PROTOCOLO SELECCIÓN")
+                  _vm._v("EXAMINADOR")
+                ]),
+                _vm._v(" "),
+                _c("v-tab", { attrs: { disabled: _vm.disableProtSelTab } }, [
+                  _vm._v("ENTREVISTADOR")
                 ])
               ],
               1
@@ -3522,7 +4288,7 @@ var render = function() {
               }
             }),
             _vm._v(" "),
-            _c("form-item-prot-sel", {
+            _c("form-item-cuest-exam", {
               directives: [
                 {
                   name: "show",
@@ -3533,6 +4299,24 @@ var render = function() {
               ],
               ref: "frmItemProtSel",
               attrs: { apiResource: _vm.apiResource + "/protocolo/part-3" },
+              on: {
+                submited: function($event) {
+                  return _vm.$emit("submited")
+                }
+              }
+            }),
+            _vm._v(" "),
+            _c("form-item-cuest-entrev", {
+              directives: [
+                {
+                  name: "show",
+                  rawName: "v-show",
+                  value: _vm.tab == 3,
+                  expression: "tab == 3"
+                }
+              ],
+              ref: "frmItemCuestEntre",
+              attrs: { apiResource: _vm.apiResource + "/protocolo/part-4" },
               on: {
                 submited: function($event) {
                   return _vm.$emit("submited")

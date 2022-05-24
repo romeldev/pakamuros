@@ -14,43 +14,58 @@ class ProtocoloSeleccionController extends Controller
 {
     public function store(Request $request)
     {
-        $solicitud_id = $request->id;
+        $solicitud_id = $request->solicitud_id;
         $solicitud = Solicitud::find($solicitud_id);
         DB::beginTransaction();
-        collect($request->respuestasExaminador)->each(function ($item) use ($solicitud_id) {
-            $item = needle($item);
-            $respuestaEnc = Respuestaencvf::create([
-                'preguntavf_id' => $item->id,
-                'solicitud_id' => $solicitud_id,
-                'especialista_entrev_id' => auth()->user()->IdEmpleado,
-                'especialista_validador_id' => auth()->user()->IdEmpleado,
-                'respuestavf_id' => null,
-                'respuesta' => $item->respuesta,
-            ]);
-            if ($item->tiene_repregunta) {
-                collect($item->respuestasRePregunta)->each(function ($reRespuesta) use ($respuestaEnc) {
-                    $reRespuesta = needle($reRespuesta);
-                    RespuestaRePregunta::create([
-                        'respuesta' => $reRespuesta->respuesta,
-                        'codigo' => $reRespuesta->codigo,
-                        'pregunta_vf_id' => $respuestaEnc->preguntavf_id,
-                        'respuestas_enc_vf_id' => $respuestaEnc->id,
-                    ]);
-                });
-            }
-        });
-        DB::commit();
         try {
+            collect($request->respuestasExaminador)->each(function ($item) use ($solicitud_id) {
+                $item = needle($item);
+                $respuestaEnc = Respuestaencvf::create([
+                    'preguntavf_id' => $item->id,
+                    'solicitud_id' => $solicitud_id,
+                    'respuestavf_id' => null,
+                    'respuesta' => $item->respuesta,
+                ]);
+                if ($item->tiene_repregunta && $item->respuesta) {
+                    collect($item->respuestasRePregunta)->each(function ($reRespuesta) use ($respuestaEnc) {
+                        $reRespuesta = needle($reRespuesta);
+                        RespuestaRePregunta::create([
+                            'respuesta' => $reRespuesta->respuesta,
+                            'codigo' => $reRespuesta->codigo,
+                            'pregunta_vf_id' => $respuestaEnc->preguntavf_id,
+                            'respuesta_enc_vf_id' => $respuestaEnc->id,
+                        ]);
+                    });
+                }
+            });
         } catch (\Exception $th) {
             return response()->json($th, 500);
         }
+        DB::commit();
         return response()->json($solicitud);
     }
     public function edit(Request $request, Solicitud $solicitud)
     {
 
-        dd($request,$solicitud);
+        collect($request->respuestasExaminador)->where('updated', true)->each(function ($item) {
+            $item = needle($item);
+            $respuestaEnc = Respuestaencvf::find($item->id);
+            $respuestaEnc->respuesta = $item->respuesta;
+            $respuestaEnc->respuestasRePregunta()->delete();
+            if ($item->tiene_repregunta && $item->respuesta) {
+                collect($item->respuestasRePregunta)->each(function ($reRespuesta) use ($respuestaEnc) {
+                    $reRespuesta = needle($reRespuesta);
+                    $re = RespuestaRePregunta::create([
+                        'respuesta' => $reRespuesta->respuesta,
+                        'codigo' => $reRespuesta->codigo,
+                        'pregunta_vf_id' => $respuestaEnc->preguntavf_id,
+                        'respuesta_enc_vf_id' => $respuestaEnc->id,
+                    ]);
+                });
+            }
+            $respuestaEnc->save();
+        });
 
-        return response()->json($examen);
+        return response()->json($solicitud);
     }
 }

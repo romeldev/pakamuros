@@ -359,7 +359,7 @@ export default {
           (error.response && error.response.status !== 422)
         ) {
           this.$store.dispatch("SWAL_MESSAGE", {
-            message: error.response.data,
+            message: error.response.data.message,
           });
         }
 
@@ -371,6 +371,9 @@ export default {
         }
       } finally {
         this.saving = false;
+      }
+      if (this.action !== "edit") {
+        this.cleanForm();
       }
       return success;
     },
