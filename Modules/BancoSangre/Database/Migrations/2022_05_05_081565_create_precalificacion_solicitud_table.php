@@ -30,6 +30,6 @@ class CreatePrecalificacionSolicitudTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_califica_donantes');
+        Schema::dropIfExists('bs_precalificacion_solicitud');
     }
 }
