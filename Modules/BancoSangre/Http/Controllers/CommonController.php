@@ -10,6 +10,7 @@ use App\Models\TipoSexo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\AccesoVenoso;
+use Modules\BancoSangre\Models\Calificacion;
 use Modules\BancoSangre\Models\Especialista;
 use Modules\BancoSangre\Models\EstadoExamenFisico;
 use Modules\BancoSangre\Models\Permanencia;
@@ -59,8 +60,8 @@ class CommonController extends Controller
         $meta['preguntas']->append('respuesta');
         $meta['preguntas']->append('respuestasRePregunta');
         $meta['vacunas'] = FactCatalogoBienesInsumos::select('Denominacion')
-        ->where('Denominacion', 'like', 'VACUNA%')
-        ->groupBy('Denominacion')->pluck('Denominacion');
+            ->where('Denominacion', 'like', 'VACUNA%')
+            ->groupBy('Denominacion')->pluck('Denominacion');
 
         return response()->json($meta);
     }
@@ -70,9 +71,17 @@ class CommonController extends Controller
         $meta['preguntas'] = Preguntavf::where('catalogo_id', 2)->get();
         $meta['preguntas']->append('respuesta');
         $meta['preguntas']->append('respuestasRePregunta');
-        $meta['vacunas'] = FactCatalogoBienesInsumos::select('Denominacion')
+        /*$meta['vacunas'] = FactCatalogoBienesInsumos::select('Denominacion')
         ->where('Denominacion', 'like', 'VACUNA%')
-        ->groupBy('Denominacion')->pluck('Denominacion');
+        ->groupBy('Denominacion')->pluck('Denominacion');*/
+
+        return response()->json($meta);
+    }
+
+    private function getMetaCRUDPrecalificacion()
+    {
+        $meta['precalificaciones'] = Calificacion::DisplaySelect();
+        $meta['permanencias'] = Permanencia::where("id", "!=", 4)->DisplaySelect();
 
         return response()->json($meta);
     }

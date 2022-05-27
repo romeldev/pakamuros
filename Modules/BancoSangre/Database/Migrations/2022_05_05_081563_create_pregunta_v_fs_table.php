@@ -17,6 +17,7 @@ class CreatePreguntaVFsTable extends Migration
         Schema::create('bs_preguntas_vf', function (Blueprint $table) {
             $table->id();
             $table->integer('orden_pregunta')->default(0);
+            $table->integer('tipo_sexo_id')->nullable();
             $table->String('title')->nullable();
             $table->String('type')->default('boolean');
             $table->String('pregunta', 250)->unique();
@@ -108,21 +109,27 @@ class CreatePreguntaVFsTable extends Migration
                 ],
                 [
                     'title' => 'SI ES UD. MUJER',
+                    'pregunta' => '¿¿Fecha de última regla?',
+                    'type' => 'date',
+                    'tipo_sexo_id' => 2,
+                ],
+                [
                     'pregunta' => '¿Está gestando actualmente?',
-                    'tiene_repregunta' => true,
-                    'n_campos_res_repregunta' => 1,
-                    'repregunta' => '¿Fecha de última regla?',
+                    'tipo_sexo_id' => 2,
                 ],
                 [
                     'pregunta' => '¿Está Ud. actualmente dando de lactar?',
+                    'tipo_sexo_id' => 2,
                 ],
                 [
                     'pregunta' => '¿Fecha de último parto?',
                     'type' => 'date',
+                    'tipo_sexo_id' => 2,
                 ],
                 [
                     'pregunta' => '¿N° de gestaciones?',
                     'type' => 'number',
+                    'tipo_sexo_id' => 2,
                 ],
             ],
             2 => [

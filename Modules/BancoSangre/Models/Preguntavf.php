@@ -20,17 +20,20 @@ class Preguntavf extends Model
         "tiene_repregunta",
         "n_campos_res_repregunta",
         "repregunta",
-        "catalogo_id"
+        "catalogo_id",
+        "tipo_sexo_id",
+    ];
+
+    protected $casts = [
+        'tiene_repregunta' => 'boolean',
+        'tipo_sexo_id' => 'integer',
+        'catalogo_id' => 'integer'
     ];
 
     public function getUpdatedAttribute()
     {
         return false;
     }
-
-    protected $casts = [
-        'tiene_repregunta' => 'boolean',
-    ];
 
     public function getRespuestaAttribute()
     {

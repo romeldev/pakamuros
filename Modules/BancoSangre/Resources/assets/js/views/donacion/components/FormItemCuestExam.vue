@@ -2,7 +2,11 @@
   <v-container>
     <table width="100%">
       <tbody>
-        <tr v-for="(row, index) in form.respuestasExaminador" :key="index">
+        <tr
+          v-for="(row, index) in form.respuestasExaminador"
+          :key="index"
+          v-if="showQuestion(row.tipo_sexo_id)"
+        >
           <table width="100%">
             <tr v-if="row.title">
               <td colspan="2" class="border-bottom border-top">
@@ -96,6 +100,9 @@ export default {
       solicitud_id: null,
       respuestasExaminador: [],
     },
+    paciente: {
+      IdTipoSexo: null,
+    },
     action: "create",
     form: new Form({
       id: null,
@@ -107,9 +114,6 @@ export default {
     readonly() {
       return this.action === "delete" || this.action === "show";
     },
-  },
-  mounted() {
-    this.getMeta();
   },
   methods: {
     updatedResp(val) {
@@ -123,20 +127,23 @@ export default {
     async openForm(data) {
       this.form.clear();
       this.form.reset();
+      await this.getMeta();
       this.action = data.action;
       if (data.item) {
-        if (data.item.respuestasExaminador.length > 0) {
-          this.item.id = data.item.id;
-          this.item.respuestasExaminador = data.item.respuestasExaminador;
-        } else {
+        this.paciente = data.item.postulante.paciente;
+        if (data.item.respuestasExaminador.length == 0) {
           this.item.solicitud_id = data.item.id;
           this.item.respuestasExaminador = this.meta.preguntas;
+        } else {
+          this.item.id = data.item.id;
+          this.item.respuestasExaminador = data.item.respuestasExaminador;
         }
         this.form.fill(this.item);
       }
     },
     async getMeta() {
       if (!this.metaService) return;
+      if (this.meta.length != 0) return;
       try {
         const params = { service: this.metaService };
         const { data } = await this.form.get(`/bancosangre/common`, { params });
@@ -202,6 +209,13 @@ export default {
         this.saving = false;
       }
       return success;
+    },
+    showQuestion(tipoSexoId) {
+      if (tipoSexoId) {
+        return tipoSexoId == this.paciente.IdTipoSexo;
+      } else {
+        return true;
+      }
     },
   },
 };

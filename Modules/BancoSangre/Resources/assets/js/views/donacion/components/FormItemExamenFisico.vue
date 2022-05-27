@@ -157,6 +157,7 @@ export default {
     async openForm(data) {
       this.form.clear();
       this.form.reset();
+      await this.getMeta();
       this.action = data.action;
       if (data.item) {
         this.item = data.item.examenFisico;
@@ -165,6 +166,7 @@ export default {
     },
     async getMeta() {
       if (!this.metaService) return;
+      if (this.meta.length != 0) return;
       try {
         const params = { service: this.metaService };
         const { data } = await this.form.get(`/bancosangre/common`, { params });

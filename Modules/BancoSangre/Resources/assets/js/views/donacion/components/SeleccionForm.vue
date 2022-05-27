@@ -11,13 +11,21 @@
     @click-submit="submit"
   >
     <template v-slot:titleappend>
-      <v-tabs fixed-tabs v-model="tab" dense>
-        <v-tab>DATOS PERSONALES</v-tab>
-        <v-tab :disabled="disableExamenTab">EXAMEN FISICO</v-tab>
-        <v-tab :disabled="disableProtSelTab">EXAMINADOR</v-tab>
-        <v-tab :disabled="disableProtSelTab">ENTREVISTADOR</v-tab>
-        <v-tab :disabled="disableProtSelTab">PRECALIFICACION</v-tab>
-      </v-tabs>
+      <v-card elevation="0">
+        <v-tabs
+          v-model="tab"
+          dense
+          next-icon="mdi-arrow-right-bold-box-outline"
+          prev-icon="mdi-arrow-left-bold-box-outline"
+          show-arrows
+        >
+          <v-tab>DATOS PERSONALES</v-tab>
+          <v-tab :disabled="disableExamenTab">EXAMEN FISICO</v-tab>
+          <v-tab :disabled="disableProtSelTab">EXAMINADOR</v-tab>
+          <v-tab :disabled="disableProtSelTab">ENTREVISTADOR</v-tab>
+          <v-tab :disabled="disableProtSelTab">PRECALIFICACION</v-tab>
+        </v-tabs>
+      </v-card>
     </template>
     <template v-slot:body>
       <form-item-postulante
@@ -47,7 +55,7 @@
         v-show="tab == 3"
       ></form-item-cuest-entrev>
       <form-item-precalificacion
-        :apiResource="`${apiResource}/pre-calificacion`"
+        :apiResource="`${apiResource}/precalificacion`"
         @submited="$emit('submited')"
         ref="frmItemPrecal"
         v-show="tab == 4"

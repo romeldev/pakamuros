@@ -21,14 +21,6 @@ class Solicitud extends Model
         "estadoexamenfisico_id",
         "obser_examenFisico",
         "precalificacion_id",
-        "motivoRetorno",
-        "tiempoRetorno",
-        "fechaRetorno",
-        "motivoDefinitivo",
-        "fechaPrecalifica",
-        "fechaUltimaMenstruación",
-        "fechaUltimoParto",
-        "numGestaciones",
         "tipodonante_id",
         "calificadonante_id",
         "id_pacienteGalenhos"
@@ -68,6 +60,11 @@ class Solicitud extends Model
     public function preCalificacion()
     {
         return $this->belongsTo(Calificacion::class, 'precalificacion_id');
+    }
+
+    public function precalificacionDetalle()
+    {
+        return $this->hasOne(PrecalificacionDetalle::class);
     }
 
     public function tipoDonante()

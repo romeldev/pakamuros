@@ -746,6 +746,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
                 _this.form.reset();
 
+                _context.next = 4;
+                return _this.getMeta();
+
+              case 4:
                 _this.action = data.action;
 
                 if (data.item) {
@@ -760,7 +764,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this.form.fill(_this.item);
                 }
 
-              case 4:
+              case 6:
               case "end":
                 return _context.stop();
             }
@@ -786,35 +790,43 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 return _context2.abrupt("return");
 
               case 2:
-                _context2.prev = 2;
+                if (!(_this2.meta.length != 0)) {
+                  _context2.next = 4;
+                  break;
+                }
+
+                return _context2.abrupt("return");
+
+              case 4:
+                _context2.prev = 4;
                 _params = {
                   service: _this2.metaService
                 };
-                _context2.next = 6;
+                _context2.next = 8;
                 return _this2.form.get("/bancosangre/common", {
                   params: _params
                 });
 
-              case 6:
+              case 8:
                 _yield$_this2$form$ge = _context2.sent;
                 data = _yield$_this2$form$ge.data;
                 _this2.meta = data;
                 _this2.item.respuestasEntrevistador = data.preguntas;
-                _context2.next = 15;
+                _context2.next = 17;
                 break;
 
-              case 12:
-                _context2.prev = 12;
-                _context2.t0 = _context2["catch"](2);
+              case 14:
+                _context2.prev = 14;
+                _context2.t0 = _context2["catch"](4);
 
                 _this2.$toast(params.service, "danger");
 
-              case 15:
+              case 17:
               case "end":
                 return _context2.stop();
             }
           }
-        }, _callee2, null, [[2, 12]]);
+        }, _callee2, null, [[4, 14]]);
       }))();
     },
     submit: function submit(data) {
@@ -1011,6 +1023,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
@@ -1033,6 +1049,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         solicitud_id: null,
         respuestasExaminador: []
       },
+      paciente: {
+        IdTipoSexo: null
+      },
       action: "create",
       form: new Form({
         id: null,
@@ -1045,9 +1064,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     readonly: function readonly() {
       return this.action === "delete" || this.action === "show";
     }
-  },
-  mounted: function mounted() {
-    this.getMeta();
   },
   methods: {
     updatedResp: function updatedResp(val) {
@@ -1070,21 +1086,27 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
                 _this.form.reset();
 
+                _context.next = 4;
+                return _this.getMeta();
+
+              case 4:
                 _this.action = data.action;
 
                 if (data.item) {
-                  if (data.item.respuestasExaminador.length > 0) {
-                    _this.item.id = data.item.id;
-                    _this.item.respuestasExaminador = data.item.respuestasExaminador;
-                  } else {
+                  _this.paciente = data.item.postulante.paciente;
+
+                  if (data.item.respuestasExaminador.length == 0) {
                     _this.item.solicitud_id = data.item.id;
                     _this.item.respuestasExaminador = _this.meta.preguntas;
+                  } else {
+                    _this.item.id = data.item.id;
+                    _this.item.respuestasExaminador = data.item.respuestasExaminador;
                   }
 
                   _this.form.fill(_this.item);
                 }
 
-              case 4:
+              case 6:
               case "end":
                 return _context.stop();
             }
@@ -1110,35 +1132,43 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 return _context2.abrupt("return");
 
               case 2:
-                _context2.prev = 2;
+                if (!(_this2.meta.length != 0)) {
+                  _context2.next = 4;
+                  break;
+                }
+
+                return _context2.abrupt("return");
+
+              case 4:
+                _context2.prev = 4;
                 _params = {
                   service: _this2.metaService
                 };
-                _context2.next = 6;
+                _context2.next = 8;
                 return _this2.form.get("/bancosangre/common", {
                   params: _params
                 });
 
-              case 6:
+              case 8:
                 _yield$_this2$form$ge = _context2.sent;
                 data = _yield$_this2$form$ge.data;
                 _this2.meta = data;
                 _this2.item.respuestasExaminador = data.preguntas;
-                _context2.next = 15;
+                _context2.next = 17;
                 break;
 
-              case 12:
-                _context2.prev = 12;
-                _context2.t0 = _context2["catch"](2);
+              case 14:
+                _context2.prev = 14;
+                _context2.t0 = _context2["catch"](4);
 
                 _this2.$toast(params.service, "danger");
 
-              case 15:
+              case 17:
               case "end":
                 return _context2.stop();
             }
           }
-        }, _callee2, null, [[2, 12]]);
+        }, _callee2, null, [[4, 14]]);
       }))();
     },
     submit: function submit(data) {
@@ -1229,6 +1259,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee3, null, [[1, 17, 21, 24]]);
       }))();
+    },
+    showQuestion: function showQuestion(tipoSexoId) {
+      if (tipoSexoId) {
+        return tipoSexoId == this.paciente.IdTipoSexo;
+      } else {
+        return true;
+      }
     }
   }
 });
@@ -1424,6 +1461,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
                 _this.form.reset();
 
+                _context.next = 4;
+                return _this.getMeta();
+
+              case 4:
                 _this.action = data.action;
 
                 if (data.item) {
@@ -1432,7 +1473,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this.form.fill(_this.item);
                 }
 
-              case 4:
+              case 6:
               case "end":
                 return _context.stop();
             }
@@ -1458,34 +1499,42 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 return _context2.abrupt("return");
 
               case 2:
-                _context2.prev = 2;
+                if (!(_this2.meta.length != 0)) {
+                  _context2.next = 4;
+                  break;
+                }
+
+                return _context2.abrupt("return");
+
+              case 4:
+                _context2.prev = 4;
                 _params = {
                   service: _this2.metaService
                 };
-                _context2.next = 6;
+                _context2.next = 8;
                 return _this2.form.get("/bancosangre/common", {
                   params: _params
                 });
 
-              case 6:
+              case 8:
                 _yield$_this2$form$ge = _context2.sent;
                 data = _yield$_this2$form$ge.data;
                 _this2.meta = data;
-                _context2.next = 14;
+                _context2.next = 16;
                 break;
 
-              case 11:
-                _context2.prev = 11;
-                _context2.t0 = _context2["catch"](2);
+              case 13:
+                _context2.prev = 13;
+                _context2.t0 = _context2["catch"](4);
 
                 _this2.$toast(params.service, "danger");
 
-              case 14:
+              case 16:
               case "end":
                 return _context2.stop();
             }
           }
-        }, _callee2, null, [[2, 11]]);
+        }, _callee2, null, [[4, 13]]);
       }))();
     },
     submit: function submit(data) {
@@ -1844,14 +1893,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         estadoexamenfisico_id: null,
         obser_examenFisico: null,
         precalificacion_id: null,
-        motivoRetorno: null,
-        tiempoRetorno: null,
-        fechaRetorno: null,
-        motivoDefinitivo: null,
-        fechaPrecalifica: null,
-        fechaUltimaMenstruación: null,
-        fechaUltimoParto: null,
-        numGestaciones: null,
         tipodonante_id: null,
         calificadonante_id: null,
         id_pacienteGalenhos: null,
@@ -2182,6 +2223,39 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     apiResource: {
@@ -2191,7 +2265,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       tabId: 1,
-      metaService: "getMetaCRUDExamenFisico",
+      metaService: "getMetaCRUDPrecalificacion",
       //si es null no hace request
       meta: [],
       saving: false,
@@ -2200,15 +2274,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       form: new Form({
         id: null,
         solicitud_id: null,
-        especialista_id: null,
-        peso: null,
-        talla: null,
-        presion: null,
-        frec_cardiaca: null,
-        temperatura: null,
-        acces_venoso_id: null,
-        estadoexamenfisico_id: null,
-        observacion: null
+        tiempo: null,
+        permanencia_id: 3,
+        fecha_habilitacion: null,
+        motivo: null,
+        precalificacion_id: 1
       })
     };
   },
@@ -2240,9 +2310,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.action = data.action;
 
                 if (data.item) {
-                  _this.item = data.item.examenFisico;
+                  _this.form.solicitud_id = data.item.id;
 
-                  _this.form.fill(_this.item);
+                  if (data.item.precalificacionDetalle) {
+                    _this.item = data.item.precalificacionDetalle;
+
+                    _this.form.fill(_this.item);
+                  }
                 }
 
               case 4:
@@ -2384,6 +2458,27 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee3, null, [[1, 17, 21, 24]]);
       }))();
+    },
+    clcFechaHabili: function clcFechaHabili() {
+      var dateincrement = "days";
+
+      if (this.form.tiempo) {
+        switch (this.form.permanencia_id) {
+          case 1:
+            dateincrement = "years";
+            break;
+
+          case 2:
+            dateincrement = "months";
+            break;
+
+          default:
+            dateincrement = "days";
+            break;
+        }
+
+        this.form.fecha_habilitacion = Moment().add(this.form.tiempo, dateincrement).format("YYYY-MM-DD");
+      }
     }
   }
 });
@@ -2552,6 +2647,14 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -3326,216 +3429,218 @@ var render = function() {
       _c(
         "tbody",
         _vm._l(_vm.form.respuestasExaminador, function(row, index) {
-          return _c("tr", { key: index }, [
-            _c(
-              "table",
-              { attrs: { width: "100%" } },
-              [
-                row.title
-                  ? _c("tr", [
-                      _c(
-                        "td",
-                        {
-                          staticClass: "border-bottom border-top",
-                          attrs: { colspan: "2" }
-                        },
-                        [_c("b", [_vm._v(" " + _vm._s(row.title) + " ")])]
-                      )
-                    ])
-                  : _vm._e(),
-                _vm._v(" "),
+          return _vm.showQuestion(row.tipo_sexo_id)
+            ? _c("tr", { key: index }, [
                 _c(
-                  "tr",
+                  "table",
+                  { attrs: { width: "100%" } },
                   [
+                    row.title
+                      ? _c("tr", [
+                          _c(
+                            "td",
+                            {
+                              staticClass: "border-bottom border-top",
+                              attrs: { colspan: "2" }
+                            },
+                            [_c("b", [_vm._v(" " + _vm._s(row.title) + " ")])]
+                          )
+                        ])
+                      : _vm._e(),
+                    _vm._v(" "),
                     _c(
-                      "td",
+                      "tr",
                       [
-                        _vm._v(
-                          "\n              " +
-                            _vm._s(row.pregunta) +
-                            "\n              "
+                        _c(
+                          "td",
+                          [
+                            _vm._v(
+                              "\n              " +
+                                _vm._s(row.pregunta) +
+                                "\n              "
+                            ),
+                            row.tiene_repregunta && row.respuesta
+                              ? [_c("b", [_vm._v(_vm._s(row.repregunta))])]
+                              : _vm._e()
+                          ],
+                          2
                         ),
-                        row.tiene_repregunta && row.respuesta
-                          ? [_c("b", [_vm._v(_vm._s(row.repregunta))])]
+                        _vm._v(" "),
+                        row.type == "boolean"
+                          ? [
+                              _c("td", { attrs: { width: "10%" } }, [
+                                _c("input", {
+                                  directives: [
+                                    {
+                                      name: "model",
+                                      rawName: "v-model",
+                                      value: row.respuesta,
+                                      expression: "row.respuesta"
+                                    }
+                                  ],
+                                  attrs: { type: "radio" },
+                                  domProps: {
+                                    value: true,
+                                    checked: _vm._q(row.respuesta, true)
+                                  },
+                                  on: {
+                                    change: [
+                                      function($event) {
+                                        return _vm.$set(row, "respuesta", true)
+                                      },
+                                      function($event) {
+                                        return _vm.updatedResp(index)
+                                      }
+                                    ]
+                                  }
+                                }),
+                                _vm._v("SI\n                "),
+                                _c("input", {
+                                  directives: [
+                                    {
+                                      name: "model",
+                                      rawName: "v-model",
+                                      value: row.respuesta,
+                                      expression: "row.respuesta"
+                                    }
+                                  ],
+                                  attrs: { type: "radio" },
+                                  domProps: {
+                                    value: false,
+                                    checked: _vm._q(row.respuesta, false)
+                                  },
+                                  on: {
+                                    change: [
+                                      function($event) {
+                                        return _vm.$set(row, "respuesta", false)
+                                      },
+                                      function($event) {
+                                        return _vm.updatedResp(index)
+                                      }
+                                    ]
+                                  }
+                                }),
+                                _vm._v("NO\n              ")
+                              ])
+                            ]
+                          : _vm._e(),
+                        _vm._v(" "),
+                        row.type == "date"
+                          ? [
+                              _c("td", { attrs: { width: "10%" } }, [
+                                _c("input", {
+                                  directives: [
+                                    {
+                                      name: "model",
+                                      rawName: "v-model",
+                                      value: row.respuesta,
+                                      expression: "row.respuesta"
+                                    }
+                                  ],
+                                  attrs: { type: "date" },
+                                  domProps: { value: row.respuesta },
+                                  on: {
+                                    change: function($event) {
+                                      return _vm.updatedResp(index)
+                                    },
+                                    input: function($event) {
+                                      if ($event.target.composing) {
+                                        return
+                                      }
+                                      _vm.$set(
+                                        row,
+                                        "respuesta",
+                                        $event.target.value
+                                      )
+                                    }
+                                  }
+                                })
+                              ])
+                            ]
+                          : _vm._e(),
+                        _vm._v(" "),
+                        row.type == "number"
+                          ? [
+                              _c(
+                                "td",
+                                { attrs: { width: "10%" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      "hide-details": "",
+                                      type: "number"
+                                    },
+                                    on: {
+                                      change: function($event) {
+                                        return _vm.updatedResp(index)
+                                      }
+                                    },
+                                    model: {
+                                      value: row.respuesta,
+                                      callback: function($$v) {
+                                        _vm.$set(row, "respuesta", $$v)
+                                      },
+                                      expression: "row.respuesta"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            ]
                           : _vm._e()
                       ],
                       2
                     ),
                     _vm._v(" "),
-                    row.type == "boolean"
+                    row.tiene_repregunta && row.respuesta
                       ? [
-                          _c("td", { attrs: { width: "10%" } }, [
-                            _c("input", {
-                              directives: [
-                                {
-                                  name: "model",
-                                  rawName: "v-model",
-                                  value: row.respuesta,
-                                  expression: "row.respuesta"
-                                }
-                              ],
-                              attrs: { type: "radio" },
-                              domProps: {
-                                value: true,
-                                checked: _vm._q(row.respuesta, true)
-                              },
-                              on: {
-                                change: [
-                                  function($event) {
-                                    return _vm.$set(row, "respuesta", true)
+                          _c("tr", [
+                            _c(
+                              "td",
+                              { attrs: { colspan: "2" } },
+                              [
+                                _c("form-repregunta", {
+                                  attrs: {
+                                    pregunta: row.pregunta,
+                                    repregunta: row.repregunta,
+                                    respuestas: row.respuestasRePregunta
                                   },
-                                  function($event) {
-                                    return _vm.updatedResp(index)
+                                  on: {
+                                    "update:respuestas": function($event) {
+                                      return _vm.$set(
+                                        row,
+                                        "respuestasRePregunta",
+                                        $event
+                                      )
+                                    },
+                                    updated: function($event) {
+                                      return _vm.updatedResp(index)
+                                    }
                                   }
-                                ]
-                              }
-                            }),
-                            _vm._v("SI\n                "),
-                            _c("input", {
-                              directives: [
-                                {
-                                  name: "model",
-                                  rawName: "v-model",
-                                  value: row.respuesta,
-                                  expression: "row.respuesta"
-                                }
+                                }),
+                                _vm._v(
+                                  "\n                " +
+                                    _vm._s(
+                                      row.respuestasRePregunta
+                                        .map(function(item) {
+                                          return item["respuesta"]
+                                        })
+                                        .toString()
+                                    ) +
+                                    "\n              "
+                                )
                               ],
-                              attrs: { type: "radio" },
-                              domProps: {
-                                value: false,
-                                checked: _vm._q(row.respuesta, false)
-                              },
-                              on: {
-                                change: [
-                                  function($event) {
-                                    return _vm.$set(row, "respuesta", false)
-                                  },
-                                  function($event) {
-                                    return _vm.updatedResp(index)
-                                  }
-                                ]
-                              }
-                            }),
-                            _vm._v("NO\n              ")
+                              1
+                            )
                           ])
-                        ]
-                      : _vm._e(),
-                    _vm._v(" "),
-                    row.type == "date"
-                      ? [
-                          _c("td", { attrs: { width: "10%" } }, [
-                            _c("input", {
-                              directives: [
-                                {
-                                  name: "model",
-                                  rawName: "v-model",
-                                  value: row.respuesta,
-                                  expression: "row.respuesta"
-                                }
-                              ],
-                              attrs: { type: "date" },
-                              domProps: { value: row.respuesta },
-                              on: {
-                                change: function($event) {
-                                  return _vm.updatedResp(index)
-                                },
-                                input: function($event) {
-                                  if ($event.target.composing) {
-                                    return
-                                  }
-                                  _vm.$set(
-                                    row,
-                                    "respuesta",
-                                    $event.target.value
-                                  )
-                                }
-                              }
-                            })
-                          ])
-                        ]
-                      : _vm._e(),
-                    _vm._v(" "),
-                    row.type == "number"
-                      ? [
-                          _c(
-                            "td",
-                            { attrs: { width: "10%" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  "hide-details": "",
-                                  type: "number"
-                                },
-                                on: {
-                                  change: function($event) {
-                                    return _vm.updatedResp(index)
-                                  }
-                                },
-                                model: {
-                                  value: row.respuesta,
-                                  callback: function($$v) {
-                                    _vm.$set(row, "respuesta", $$v)
-                                  },
-                                  expression: "row.respuesta"
-                                }
-                              })
-                            ],
-                            1
-                          )
                         ]
                       : _vm._e()
                   ],
                   2
-                ),
-                _vm._v(" "),
-                row.tiene_repregunta && row.respuesta
-                  ? [
-                      _c("tr", [
-                        _c(
-                          "td",
-                          { attrs: { colspan: "2" } },
-                          [
-                            _c("form-repregunta", {
-                              attrs: {
-                                pregunta: row.pregunta,
-                                repregunta: row.repregunta,
-                                respuestas: row.respuestasRePregunta
-                              },
-                              on: {
-                                "update:respuestas": function($event) {
-                                  return _vm.$set(
-                                    row,
-                                    "respuestasRePregunta",
-                                    $event
-                                  )
-                                },
-                                updated: function($event) {
-                                  return _vm.updatedResp(index)
-                                }
-                              }
-                            }),
-                            _vm._v(
-                              "\n                " +
-                                _vm._s(
-                                  row.respuestasRePregunta
-                                    .map(function(item) {
-                                      return item["respuesta"]
-                                    })
-                                    .toString()
-                                ) +
-                                "\n              "
-                            )
-                          ],
-                          1
-                        )
-                      ])
-                    ]
-                  : _vm._e()
-              ],
-              2
-            )
-          ])
+                )
+              ])
+            : _vm._e()
         }),
         0
       )
@@ -4325,57 +4430,156 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c("v-container", [
-    _c("div", { staticClass: "row" }, [
-      _c("div", { staticClass: "col-12" }, [
-        _c("div", { staticClass: "form-check form-check-inline" }, [
-          _c("input", {
-            staticClass: "form-check-input",
-            attrs: { type: "checkbox", id: "inlineCheckbox1", value: "option1" }
-          }),
-          _vm._v(" "),
-          _c(
-            "label",
-            {
-              staticClass: "form-check-label",
-              attrs: { for: "inlineCheckbox1" }
-            },
-            [_vm._v("APTO")]
-          )
-        ]),
+    _c(
+      "div",
+      { staticClass: "row" },
+      [
+        _c(
+          "div",
+          { staticClass: "col-12" },
+          [
+            _c("v-select", {
+              attrs: {
+                "hide-details": "auto",
+                outlined: "",
+                dense: "",
+                items: _vm.meta.precalificaciones,
+                label: "PRECALIFICACIÓN",
+                error: _vm.form.errors.has("precalificacion_id"),
+                "error-messages": _vm.form.errors.get("precalificacion_id")
+              },
+              model: {
+                value: _vm.form.precalificacion_id,
+                callback: function($$v) {
+                  _vm.$set(_vm.form, "precalificacion_id", $$v)
+                },
+                expression: "form.precalificacion_id"
+              }
+            })
+          ],
+          1
+        ),
         _vm._v(" "),
-        _c("div", { staticClass: "form-check form-check-inline" }, [
-          _c("input", {
-            staticClass: "form-check-input",
-            attrs: { type: "checkbox", id: "inlineCheckbox1", value: "option1" }
-          }),
-          _vm._v(" "),
-          _c(
-            "label",
-            {
-              staticClass: "form-check-label",
-              attrs: { for: "inlineCheckbox1" }
-            },
-            [_vm._v("NO APTO TEMPORAL")]
-          )
-        ]),
-        _vm._v(" "),
-        _c("div", { staticClass: "form-check form-check-inline" }, [
-          _c("input", {
-            staticClass: "form-check-input",
-            attrs: { type: "checkbox", id: "inlineCheckbox1", value: "option1" }
-          }),
-          _vm._v(" "),
-          _c(
-            "label",
-            {
-              staticClass: "form-check-label",
-              attrs: { for: "inlineCheckbox1" }
-            },
-            [_vm._v("NO APTO PERMANENTEMENTE")]
-          )
-        ])
-      ])
-    ])
+        ![1, 2].includes(_vm.form.precalificacion_id)
+          ? [
+              _c(
+                "div",
+                { staticClass: "col-lg-3 col-md-3" },
+                [
+                  _c("v-select", {
+                    attrs: {
+                      "hide-details": "auto",
+                      outlined: "",
+                      dense: "",
+                      items: _vm.meta.permanencias,
+                      label: "PERMANENCIA"
+                    },
+                    on: {
+                      change: function($event) {
+                        return _vm.clcFechaHabili()
+                      }
+                    },
+                    model: {
+                      value: _vm.form.permanencia_id,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "permanencia_id", $$v)
+                      },
+                      expression: "form.permanencia_id"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "col-lg-3 col-md-3" },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      dense: "",
+                      outlined: "",
+                      "hide-details": "auto",
+                      label: "TIEMPO",
+                      error: _vm.form.errors.has("tiempo"),
+                      "error-messages": _vm.form.errors.get("tiempo")
+                    },
+                    on: {
+                      keyup: function($event) {
+                        return _vm.clcFechaHabili()
+                      }
+                    },
+                    model: {
+                      value: _vm.form.tiempo,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "tiempo", $$v)
+                      },
+                      expression: "form.tiempo"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "col-lg-6 col-md-6" },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      dense: "",
+                      outlined: "",
+                      "hide-details": "auto",
+                      type: "date",
+                      label: "FECHA QUE PUEDE RETOMAR",
+                      readonly: "",
+                      error: _vm.form.errors.has("fecha_habilitacion"),
+                      "error-messages": _vm.form.errors.get(
+                        "fecha_habilitacion"
+                      )
+                    },
+                    model: {
+                      value: _vm.form.fecha_habilitacion,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "fecha_habilitacion", $$v)
+                      },
+                      expression: "form.fecha_habilitacion"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "col-12" },
+                [
+                  _c("v-textarea", {
+                    attrs: {
+                      dense: "",
+                      outlined: "",
+                      "hide-details": "auto",
+                      rows: "2",
+                      label: "MOTIVOS",
+                      error: _vm.form.errors.has("motivo"),
+                      "error-messages": _vm.form.errors.get("motivo")
+                    },
+                    model: {
+                      value: _vm.form.motivo,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "motivo", $$v)
+                      },
+                      expression: "form.motivo"
+                    }
+                  })
+                ],
+                1
+              )
+            ]
+          : _vm._e()
+      ],
+      2
+    )
   ])
 }
 var staticRenderFns = []
@@ -4625,35 +4829,53 @@ var render = function() {
         fn: function() {
           return [
             _c(
-              "v-tabs",
-              {
-                attrs: { "fixed-tabs": "", dense: "" },
-                model: {
-                  value: _vm.tab,
-                  callback: function($$v) {
-                    _vm.tab = $$v
-                  },
-                  expression: "tab"
-                }
-              },
+              "v-card",
+              { attrs: { elevation: "0" } },
               [
-                _c("v-tab", [_vm._v("DATOS PERSONALES")]),
-                _vm._v(" "),
-                _c("v-tab", { attrs: { disabled: _vm.disableExamenTab } }, [
-                  _vm._v("EXAMEN FISICO")
-                ]),
-                _vm._v(" "),
-                _c("v-tab", { attrs: { disabled: _vm.disableProtSelTab } }, [
-                  _vm._v("EXAMINADOR")
-                ]),
-                _vm._v(" "),
-                _c("v-tab", { attrs: { disabled: _vm.disableProtSelTab } }, [
-                  _vm._v("ENTREVISTADOR")
-                ]),
-                _vm._v(" "),
-                _c("v-tab", { attrs: { disabled: _vm.disableProtSelTab } }, [
-                  _vm._v("PRECALIFICACION")
-                ])
+                _c(
+                  "v-tabs",
+                  {
+                    attrs: {
+                      dense: "",
+                      "next-icon": "mdi-arrow-right-bold-box-outline",
+                      "prev-icon": "mdi-arrow-left-bold-box-outline",
+                      "show-arrows": ""
+                    },
+                    model: {
+                      value: _vm.tab,
+                      callback: function($$v) {
+                        _vm.tab = $$v
+                      },
+                      expression: "tab"
+                    }
+                  },
+                  [
+                    _c("v-tab", [_vm._v("DATOS PERSONALES")]),
+                    _vm._v(" "),
+                    _c("v-tab", { attrs: { disabled: _vm.disableExamenTab } }, [
+                      _vm._v("EXAMEN FISICO")
+                    ]),
+                    _vm._v(" "),
+                    _c(
+                      "v-tab",
+                      { attrs: { disabled: _vm.disableProtSelTab } },
+                      [_vm._v("EXAMINADOR")]
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "v-tab",
+                      { attrs: { disabled: _vm.disableProtSelTab } },
+                      [_vm._v("ENTREVISTADOR")]
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "v-tab",
+                      { attrs: { disabled: _vm.disableProtSelTab } },
+                      [_vm._v("PRECALIFICACION")]
+                    )
+                  ],
+                  1
+                )
               ],
               1
             )
@@ -4751,7 +4973,7 @@ var render = function() {
                 }
               ],
               ref: "frmItemPrecal",
-              attrs: { apiResource: _vm.apiResource + "/pre-calificacion" },
+              attrs: { apiResource: _vm.apiResource + "/precalificacion" },
               on: {
                 submited: function($event) {
                   return _vm.$emit("submited")
