@@ -62,7 +62,7 @@ export default {
 
         generarReporte() {
             window.open(
-                `/hospitalizacion/reporte/emergencia_hospitalizacion_diaria/pdf?fechaIni=${this.fechaIni}&?fechaEnd=${this.fechaEnd}`,
+                `/hospitalizacion/reporte/emergencia_hospitalizacion_diaria/pdf?fechaIni=${this.fechaIni}&fechaEnd=${this.fechaEnd}`,
                 "_blank"
             );
         },
