@@ -21,7 +21,7 @@
 	<parameter name="fecha_ini" class="java.util.Date">
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
 	</parameter>
-	<parameter name="fecha_end" class="java.lang.String"/>
+	<parameter name="fecha_end" class="java.util.Date"/>
 	<queryString>
 		<![CDATA[select * from SIGH.dbo.HGJ_V_REPORTE_HOSPITALIZACION_EMERGENCIA_INGRESOS
 where CAST(FechaIngreso as DATE) BETWEEN $P{fecha_ini} AND $P{fecha_end}
@@ -193,11 +193,11 @@ order by TipoServicio, NombreEspecialidad asc, NombreServicio asc;]]>
 				<imageExpression><![CDATA[$P{cabecera_path_imagen}]]></imageExpression>
 			</image>
 			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
-				<reportElement x="293" y="65" width="117" height="11" uuid="684710ea-f80a-48b0-9485-d890d084c891"/>
+				<reportElement x="293" y="65" width="50" height="11" uuid="684710ea-f80a-48b0-9485-d890d084c891"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{fecha_ini} - $P{fecha_end}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{fecha_ini}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="233" y="65" width="60" height="11" uuid="ed5e13c5-f84c-4a94-938b-044d81aca4cf"/>
@@ -205,6 +205,20 @@ order by TipoServicio, NombreEspecialidad asc, NombreServicio asc;]]>
 					<font size="8"/>
 				</textElement>
 				<text><![CDATA[(Filtros) Fecha:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="353" y="65" width="50" height="11" uuid="8b495066-7fad-4983-8e59-b3633e4a8bc8"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{fecha_end}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="343" y="65" width="10" height="11" uuid="a5ef5cff-d412-4e92-90e3-30c8f9db78d1"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[-]]></text>
 			</staticText>
 		</band>
 	</pageHeader>
