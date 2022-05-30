@@ -11,18 +11,28 @@
                             hospitalización que se encuentren sin alta médica.
                         </div>
                     </v-col>
-                    <v-col cols="6" class="pb-0">
+                    <v-col cols="4" class="pb-0">
                         <v-text-field
                             dense
-                            v-model="fecha"
+                            v-model="fechaIni"
                             type="date"
-                            label="Fecha de ingreso"
+                            label="Fecha Inicial"
+                            clearable
+                            clear-icon="mdi-close-circle"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="4" class="pb-0">
+                        <v-text-field
+                            dense
+                            v-model="fechaEnd"
+                            type="date"
+                            label="Fecha Final"
                             clearable
                             clear-icon="mdi-close-circle"
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="6" class="pb-0">
+                    <v-col cols="4" class="pb-0">
                         <v-btn color="primary" class="d-block" @click="generarReporte">Generar reporte
                             <v-icon>mdi-file-pdf</v-icon>
                         </v-btn>
@@ -36,7 +46,8 @@
 <script>
 export default {
     data: () => ({
-        fecha: null,
+        fechaIni: Moment().format("YYYY-MM-DD"),
+        fechaEnd: Moment().format("YYYY-MM-DD"),
     }),
     watch: {},
     computed:
@@ -51,7 +62,7 @@ export default {
 
         generarReporte() {
             window.open(
-                `/hospitalizacion/reporte/emergencia_hospitalizacion_diaria/pdf?fecha=${this.fecha}`,
+                `/hospitalizacion/reporte/emergencia_hospitalizacion_diaria/pdf?fechaIni=${this.fechaIni}&?fechaEnd=${this.fechaEnd}`,
                 "_blank"
             );
         },
