@@ -5,7 +5,7 @@
         <tr
           v-for="(row, index) in form.respuestasExaminador"
           :key="index"
-          v-if="showQuestion(row.tipo_sexo_id)"
+          v-if="showQuestionBySex(row.tipo_sexo_id)"
         >
           <table width="100%">
             <tr v-if="row.title">
@@ -210,7 +210,7 @@ export default {
       }
       return success;
     },
-    showQuestion(tipoSexoId) {
+    showQuestionBySex(tipoSexoId) {
       if (tipoSexoId) {
         return tipoSexoId == this.paciente.IdTipoSexo;
       } else {

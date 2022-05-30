@@ -39,7 +39,8 @@ class EmergenciaHospitalizacionDiariaController extends Controller
         {
             $nombrePlantilla        = "hospitalizacion_emergencia_ingresos";
             $parametros             = $this->getCabeceraParams();
-            $parametros["fecha"]    = $request->fecha;
+            $parametros["fecha_ini"]    = $request->fecha;
+            $parametros["fecha_end"]    = $request->fecha;
             $archivoGenerado        = $jasperObject->generatePdfWithDB($nombrePlantilla, $parametros);
             $prettyNameFile         =  "cuentas_sin_cod_prestacion ".date("d.m.Y H_i_s").".pdf";
             return response()->file($archivoGenerado, ['Content-Disposition' => 'inline; filename="'.$prettyNameFile.'"'])->deleteFileAfterSend(true);

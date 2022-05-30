@@ -1260,7 +1260,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee3, null, [[1, 17, 21, 24]]);
       }))();
     },
-    showQuestion: function showQuestion(tipoSexoId) {
+    showQuestionBySex: function showQuestionBySex(tipoSexoId) {
       if (tipoSexoId) {
         return tipoSexoId == this.paciente.IdTipoSexo;
       } else {
@@ -2187,6 +2187,8 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
+//
+//
 //
 //
 //
@@ -3429,7 +3431,7 @@ var render = function() {
       _c(
         "tbody",
         _vm._l(_vm.form.respuestasExaminador, function(row, index) {
-          return _vm.showQuestion(row.tipo_sexo_id)
+          return _vm.showQuestionBySex(row.tipo_sexo_id)
             ? _c("tr", { key: index }, [
                 _c(
                   "table",
@@ -4460,7 +4462,7 @@ var render = function() {
           1
         ),
         _vm._v(" "),
-        ![1, 2].includes(_vm.form.precalificacion_id)
+        _vm.form.precalificacion_id == 3
           ? [
               _c(
                 "div",
@@ -4548,8 +4550,12 @@ var render = function() {
                   })
                 ],
                 1
-              ),
-              _vm._v(" "),
+              )
+            ]
+          : _vm._e(),
+        _vm._v(" "),
+        ![1, 2].includes(_vm.form.precalificacion_id)
+          ? [
               _c(
                 "div",
                 { staticClass: "col-12" },

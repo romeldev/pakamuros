@@ -16,7 +16,7 @@ class ExamFisReq extends FormRequest
         return [
             "peso" => "required|numeric",
             "talla" => "required|numeric",
-            "presion" => "required|numeric",
+            "presion" => "required",
             "frec_cardiaca" => "required|numeric",
             "temperatura" => "required|numeric",
             "acces_venoso_id" => "required",

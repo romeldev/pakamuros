@@ -13,7 +13,7 @@
           :error-messages="form.errors.get('precalificacion_id')"
         ></v-select>
       </div>
-      <template v-if="![1, 2].includes(form.precalificacion_id)">
+      <template v-if="form.precalificacion_id == 3">
         <div class="col-lg-3 col-md-3">
           <v-select
             hide-details="auto"
@@ -50,6 +50,8 @@
             :error-messages="form.errors.get('fecha_habilitacion')"
           ></v-text-field>
         </div>
+      </template>
+      <template v-if="![1, 2].includes(form.precalificacion_id)">
         <div class="col-12">
           <v-textarea
             dense

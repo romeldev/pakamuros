@@ -10,6 +10,18 @@ export default {
             clave: "OrdenesPatologia",
         },
         {
+            icon: "mdi-blood-bag",
+            title: "Donación",
+            to: { name: "bs.donacion" },
+            clave: "BS",
+        },
+        {
+            icon: "mdi-water-plus-outline",
+            title: "Banco Sangre",
+            to: { name: "bs.ordenes" },
+            clave: "BS",
+        },
+        {
             icon: "mdi-xamarin-outline",
             title: "Anatomia Patológica",
             to: { name: "anatomiaPatologica.orden.index" },
@@ -37,18 +49,6 @@ export default {
             icon: "mdi-test-tube",
             title: "Pruebas",
             to: { name: "items-plantilla" },
-            clave: "LabPlantillas",
-        },
-        {
-            icon: "mdi-test-tube",
-            title: "Donación",
-            to: { name: "bs.donacion" },
-            clave: "LabPlantillas",
-        },
-        {
-            icon: "mdi-test-tube",
-            title: "Ordenes",
-            to: { name: "bs.ordenes" },
             clave: "LabPlantillas",
         },
     ],

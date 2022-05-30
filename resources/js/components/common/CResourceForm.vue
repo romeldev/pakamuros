@@ -34,7 +34,7 @@
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn text @click="$emit('click-close')" :disabled="saving"
-          >close</v-btn
+          >CERRAR</v-btn
         >
         <slot name="actions">
           <v-btn
