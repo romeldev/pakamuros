@@ -29,50 +29,46 @@
             <div>{{ item.inventario.almacen.nombre }}</div>
           </template>
           <template slot="centro_costo" slot-scope="{ item }">
-            <div>{{ item.inventario.almacen.centro_costo.nombre}}</div>
+            <div>{{ item.inventario.almacen.centro_costo.nombre }}</div>
           </template>
           <template slot="actions" slot-scope="{ item }">
-              <v-menu bottom offset-y>
-                <template v-slot:activator="{ on, attrs }">
-                  <v-btn
-                    class="ma-0"
-                    v-bind="attrs"
-                    v-on="on"
-                    color="primary"
-                    x-small
+            <v-menu bottom offset-y>
+              <template v-slot:activator="{ on, attrs }">
+                <v-btn
+                  class="ma-0"
+                  v-bind="attrs"
+                  v-on="on"
+                  color="primary"
+                  x-small
+                >
+                  Acciones
+                  <v-icon right dark>
+                    mdi-arrow-down-drop-circle-outline
+                  </v-icon></v-btn
+                >
+              </template>
+              <v-list>
+                <v-list-item
+                  v-if="item.show_btns.edit"
+                  @click="openBienForm('UPDATE', item)"
+                >
+                  <v-list-item-title class="blue--text">
+                    <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
+                    Editar</v-list-item-title
                   >
-                    Acciones
-                    <v-icon right dark>
-                      mdi-arrow-down-drop-circle-outline
-                    </v-icon></v-btn
+                </v-list-item>
+                <v-list-item
+                  @click="eliminar(item)"
+                  color="red"
+                  v-if="item.show_btns.delete"
+                >
+                  <v-list-item-title class="red--text">
+                    <v-icon color="red" left dark>mdi-trash-can-outline</v-icon>
+                    Eliminar</v-list-item-title
                   >
-                </template>
-                <v-list>
-                  <v-list-item
-                    v-if="item.show_btns.edit"
-                    @click="openBienForm('UPDATE', item)"
-                  >
-                    <v-list-item-title class="blue--text">
-                      <v-icon color="blue" left dark>
-                        mdi-pencil-outline
-                      </v-icon>
-                      Editar</v-list-item-title
-                    >
-                  </v-list-item>
-                  <v-list-item
-                    @click="eliminar(item)"
-                    color="red"
-                    v-if="item.show_btns.delete"
-                  >
-                    <v-list-item-title class="red--text">
-                      <v-icon color="red" left dark
-                        >mdi-trash-can-outline</v-icon
-                      >
-                      Eliminar</v-list-item-title
-                    >
-                  </v-list-item>
-                </v-list>
-              </v-menu>
+                </v-list-item>
+              </v-list>
+            </v-menu>
           </template>
         </simple-data-table>
       </div>
@@ -152,6 +148,27 @@ export default {
       this.showForm.bien = true;
       this.actionForm.bien = action;
       this.itemSelected = item;
+    },
+    eliminar(item) {
+      this.loading = true;
+      axios
+        .delete(`/${this.resource}/${item.id}`)
+        .then(({ data }) => {
+          Toast.fire({
+            icon: "success",
+            title: data,
+          });
+          this.$refs.childIngresosSimpleDataTable.getRecords();
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
+        })
+        .finally(() => {
+          this.loading = false;
+        });
     },
   },
 };

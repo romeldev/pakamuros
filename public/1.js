@@ -1970,7 +1970,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.item = data.item;
 
                 if (!_this.item) {
-                  _context.next = 15;
+                  _context.next = 16;
                   break;
                 }
 
@@ -1993,9 +1993,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 13:
                 _this.cargarDonante(_this.item.postulante.paciente);
 
-                _this.form.fill(_this.item);
+                _this.cargarPaciente(_this.item.paciente);
 
-              case 15:
+                _this.form.innerAssignForm(_this.item);
+
+              case 16:
               case "end":
                 return _context.stop();
             }

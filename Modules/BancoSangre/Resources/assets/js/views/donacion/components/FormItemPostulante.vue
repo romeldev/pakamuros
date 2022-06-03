@@ -300,7 +300,8 @@ export default {
           this.item = JSON.parse(JSON.stringify(this.item));
         }
         this.cargarDonante(this.item.postulante.paciente);
-        this.form.fill(this.item);
+        this.cargarPaciente(this.item.paciente);
+        this.form.innerAssignForm(this.item);
       }
     },
     async getMeta() {

@@ -7,7 +7,33 @@
       <v-card-text>
         <div class="row">
           <div class="col-md-6 col-lg-6">
-            <template>
+            <div class="col-12">
+              <div class="form-check form-check-inline">
+                <input
+                  v-model="detalle.input_type"
+                  class="form-check-input"
+                  type="radio"
+                  id="inlineradiopecosa"
+                  value="pecosa"
+                />
+                <label class="form-check-label" for="inlineradiopecosa"
+                  >PECOSA</label
+                >
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  v-model="detalle.input_type"
+                  class="form-check-input"
+                  type="radio"
+                  value="manual"
+                  id="inlineradiomanual"
+                />
+                <label class="form-check-label" for="inlineradiomanual"
+                  >MANUAL</label
+                >
+              </div>
+            </div>
+            <template v-if="detalle.input_type == 'pecosa'">
               <fieldset>
                 <legend
                   style="
@@ -15,7 +41,7 @@
                     justify-content: space-around !important;
                   "
                 >
-                  BUSQUEDA DE PECOSA
+                  INGRESO POR PECOSA
                 </legend>
                 <div class="row">
                   <div class="col-12 col-md-6">
@@ -56,7 +82,7 @@
                       :hide-details="!detalle.errors.has('centro_costo')"
                     >
                       <template v-slot:selection="{ item }">
-                          <h4 class="red--text">{{item.text}}</h4>
+                        <h4 class="red--text">{{ item.text }}</h4>
                       </template>
                       <template v-slot:item="{ item, attrs, on }">
                         <v-list-item
@@ -76,6 +102,11 @@
                   </div>
                 </div>
               </fieldset>
+            </template>
+            <template v-else>
+              <modal-item-list-manual
+                @add="addNewListBien"
+              ></modal-item-list-manual>
             </template>
             <template>
               <fieldset class="mt-5">
@@ -140,6 +171,7 @@
 </template>
 
 <script>
+import ModalItemListManual from "../../components/ModalItemListManual.vue";
 import ModalItemSearch from "../../components/ModalPecosaSearch.vue";
 export default {
   props: {
@@ -149,6 +181,7 @@ export default {
   },
   components: {
     ModalItemSearch,
+    ModalItemListManual,
     //FormCentroCosto: () => import("./FormCentroCosto"),
   },
   data: () => ({
@@ -161,6 +194,7 @@ export default {
     entriesInventories: new Array(),
     centroCostoInventories: new Array(),
     detalle: new Form({
+      input_type: "pecosa",
       id: null,
       inventario_id: null,
       centro_costo: null,
@@ -240,6 +274,30 @@ export default {
     this.getCentrosCostoByYear();
   },
   methods: {
+    addNewListBien(listBien) {
+      this.detalle.detalles = listBien.map((x) => {
+        let newBien = {
+          CENTRO_COSTO: null,
+          CLASE_BIEN: null,
+          FAMILIA_BIEN: null,
+          GRUPO_BIEN: null,
+          ITEM_BIEN: null,
+          NOMBRE_BIEN: null,
+          TIPO_BIEN: null,
+          ano_eje: null,
+          cantidad: null,
+          cantidad_sol: null,
+          lote: null,
+          nro_pedido: null,
+          pecosa: null,
+          precio: null,
+          unidad_medida: null,
+        };
+        newBien.inner_assign(x);
+        newBien.NOMBRE_BIEN = x.NOMBRE_ITEM;
+        return newBien;
+      });
+    },
     saveYear(date) {
       this.$refs.menu.save(date);
       this.$refs.picker.activePicker = "YEAR";
@@ -248,6 +306,7 @@ export default {
     },
     initState() {
       this.getResources();
+      this.loading = false;
     },
     async getResources() {
       await axios.get(`/${this.url_root}/form-bien`).then(({ data }) => {

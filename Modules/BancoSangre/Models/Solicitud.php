@@ -47,6 +47,11 @@ class Solicitud extends Model
         return $btns;
     }
 
+    public function paciente()
+    {
+        return $this->belongsTo(Paciente::class, 'id_pacienteGalenhos','IdPaciente');
+    }
+
     public function postulante()
     {
         return $this->belongsTo(postulante::class, 'postulante_id');

@@ -24,19 +24,19 @@ class CreateIngresosInvTable extends Migration
     {
         Schema::create('alm_ingresos_inv', function (Blueprint $table) {
             $table->id();
-            $table->string('ano_eje');
-            $table->string('pecosa');
-            $table->string('centro_costo');
+            $table->string('ano_eje')->nullable();
+            $table->string('pecosa')->nullable();
+            $table->string('centro_costo')->nullable();
             $table->unsignedInteger('inventario_id');
             $table->unsignedInteger('empleado_id');
 
             $table->timestamps();
         });
 
-        DB::connection('sqlsrv')->statement('
+        /*DB::connection('sqlsrv')->statement('
         ALTER TABLE alm_ingresos_inv
         ADD CONSTRAINT uc_ingresos_inv UNIQUE (ano_eje, pecosa)
-        ');
+        ');*/
 
 
         DB::connection('sqlsrv_sigh')->table('ListBarItems')->insert(

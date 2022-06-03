@@ -98,21 +98,21 @@
                 </div>
               </template>
               <template v-if="isSalida">
-              <div class="col-12">
-                <v-autocomplete
-                  outlined
-                  dense
-                  :hide-details="!form.errors.has('empleado_responsable_id')"
-                  label="RESPONSABLE DE RECEPCIONAR LOS BIENES"
-                  v-model="form.empleado_responsable_id"
-                  :items="entriesResponsables"
-                  :error-messages="
-                    form.errors.getAll('empleado_responsable_id')
-                  "
-                  clearable
-                >
-                </v-autocomplete>
-              </div>
+                <div class="col-12">
+                  <v-autocomplete
+                    outlined
+                    dense
+                    :hide-details="!form.errors.has('empleado_responsable_id')"
+                    label="RESPONSABLE DE RECEPCIONAR LOS BIENES"
+                    v-model="form.empleado_responsable_id"
+                    :items="entriesResponsables"
+                    :error-messages="
+                      form.errors.getAll('empleado_responsable_id')
+                    "
+                    clearable
+                  >
+                  </v-autocomplete>
+                </div>
               </template>
               <template>
                 <div class="col-12">
@@ -129,6 +129,14 @@
                     <v-icon left> mdi-magnify </v-icon>
                     BUSCAR STOCK DISPONIBLE
                   </v-btn>
+                  <modal-item-list-manual
+                    v-if="
+                      !isSalida &&
+                      !isNull(form.inventario_destino_id) &&
+                      form.tipo_concepto_id == 1
+                    "
+                    @add="addNewListBien"
+                  ></modal-item-list-manual>
                 </div>
               </template>
               <div class="col-12">
@@ -227,6 +235,7 @@
 <script>
 import ModalStockSearch from "../../components/ModalStockSearch.vue";
 import ModalSolicitudSearch from "../../components/ModalSolicitudSearch.vue";
+import ModalItemListManual from '../../components/ModalItemListManual.vue';
 export default {
   props: {
     dialog: { type: Boolean, default: false },
@@ -237,6 +246,7 @@ export default {
   components: {
     ModalStockSearch,
     ModalSolicitudSearch,
+    ModalItemListManual,
   },
   data: () => ({
     loading: false,
@@ -458,6 +468,12 @@ export default {
     },
     openSolicitudSearch() {
       this.showForm.solicitudSearch = true;
+    },
+    addNewListBien(listBien) {
+        listBien.forEach(element => {
+            this.itemSelected.innerAssignForm(element);
+            this.addBien();
+        });
     },
     async getResources() {
       await axios.get(`/${this.url}/form-means`).then(({ data }) => {

@@ -52,6 +52,14 @@
                   Cuestionario</v-list-item-title
                 >
               </v-list-item>
+              <v-list-item
+                @click="generateDoc(item.id)"
+              >
+                <v-list-item-title class='error--text'>
+                  <v-icon color="error" left dark> mdi-file-pdf </v-icon>
+                  GENERAR DOCUMENTO</v-list-item-title
+                >
+              </v-list-item>
             </template>
           </c-empty-actions-btn>
         </template>
@@ -135,6 +143,9 @@ export default {
   methods: {
     callAction(action) {
       console.log(action);
+    },
+    generateDoc(id) {
+         window.open(`/${this.apiResource}/print/${id}`, "_blank");
     },
   },
 };

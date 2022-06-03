@@ -1,5 +1,8 @@
 <template>
   <v-dialog v-model="showModal" persistent max-width="900px">
+    <template v-slot:activator="{ on, attrs }">
+      <v-btn block v-bind="attrs" v-on="on" color="primary">BUSCAR BIEN</v-btn>
+    </template>
     <v-card>
       <v-card-title>
         <h6>BUSCAR ITEM</h6>
@@ -117,8 +120,8 @@
 
 <script>
 export default {
-  props: ["showModal", "return"],
   data: () => ({
+    showModal: false,
     page: 1,
     totalPages: 0,
     loading_submit: false,
@@ -234,17 +237,11 @@ export default {
       });
     },
     addItem(item) {
-      let target = Object.assign({}, this.return);
-      target.inner_assign(item);
-      if (this.return.constructor.name === "Form") {
-        this.$emit("update:return", new Form(target));
-      } else {
-        this.$emit("update:return", target);
-      }
+      this.$emit("selected", item);
       this.close();
     },
     close() {
-      this.$emit("update:showModal", false);
+      this.showModal = false;
       this.initialForm();
     },
     swalMessage(message, title = "Advertencia!", icon = "warning") {

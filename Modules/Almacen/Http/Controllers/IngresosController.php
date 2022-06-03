@@ -78,7 +78,7 @@ class IngresosController extends Controller
         $records = IngresoInventario::ByUserAuth();
 
         if ($request->inventario_id != null) {
-            $records->where('inventario_id',$request->inventario_id);
+            $records->where('inventario_id', $request->inventario_id);
         }
 
         return $records;
@@ -95,5 +95,15 @@ class IngresosController extends Controller
             ['ITEM_BIEN', '=', $request->ITEM_BIEN]
         ])->get();
         return compact('detalles');
+    }
+
+    public function destroy(IngresoInventario $ingreso)
+    {
+        $ingreso->detalles->each(function ($detail) {
+            InventarioDetalle::NullifyDetail($detail->toArray());
+            $detail->delete();
+        });
+        $ingreso->delete();
+        return response()->json("Eliminado con exito");
     }
 }

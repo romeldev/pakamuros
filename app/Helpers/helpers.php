@@ -1,9 +1,11 @@
 <?php
 
+use App\Classes\MPDFClass;
 use App\Helpers\Needle;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 if (!function_exists('needle')) {
     function needle($resource)
@@ -36,5 +38,24 @@ if (!function_exists('paginate')) {
         $page = $page ?: (Paginator::resolveCurrentPage() ?: 1);
         $items = $items instanceof Collection ? $items : Collection::make($items);
         return new LengthAwarePaginator(array_values($items->forPage($page, $perPage)->toArray()), $items->count(), $perPage, $page, $options);
+    }
+}
+
+if (!function_exists('mpdfclass')) {
+    function mpdfclass($config = [])
+    {
+        return new MPDFClass($config);;
+    }
+}
+
+if (!function_exists('getDatosEncabezadoPdf')) {
+    function getDatosEncabezadoPdf()
+    {
+        $cabecera = array();
+        $cabecera["nombre_establecimiento"] = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 205")[0]->ValorTexto;
+        $cabecera["ruc"]                    = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 339")[0]->ValorTexto;
+        $cabecera["direccion"]              = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 206")[0]->ValorTexto;
+        $cabecera["usuario"]                = auth()->user()->FullName;
+        return (Object) $cabecera;
     }
 }

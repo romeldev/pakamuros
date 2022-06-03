@@ -118,6 +118,19 @@ class MPDFClass
 		return $this->mpdf->SetHTMLHeader(View::make($view, $data, $mergeData)->render());
 	}
 
+    /**
+     * Load a Header View and convert to Header HTML
+     *
+     * @param string $view
+     * @param array $data
+     * @param array $mergeData
+     * @return Pdf
+     */
+    public function loadFooterView($view, $data = [], $mergeData = [])
+    {
+        return $this->mpdf->SetHTMLFooter(View::make($view, $data, $mergeData)->render());
+    }
+
 	/**
 	 * Load a View and convert to HTML
 	 *
@@ -215,19 +228,6 @@ class MPDFClass
     public function stream($filename = 'document.pdf')
     {
         return $this->mpdf->Output($filename, 'I');
-    }
-
-    /**
-     * Load a Header View and convert to Header HTML
-     *
-     * @param string $view
-     * @param array $data
-     * @param array $mergeData
-     * @return Pdf
-     */
-    public function loadFooterView($view, $data = [], $mergeData = [])
-    {
-        return $this->mpdf->SetHTMLFooter(View::make($view, $data, $mergeData)->render());
     }
 
 }

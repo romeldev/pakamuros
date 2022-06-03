@@ -25,6 +25,7 @@ class IngresoInvRequest extends FormRequest
     public function rules()
     {
         $ano_eje = $this->request->get('ano_eje');
+        $is_pecosa = $this->request->get('input_type') == 'pecosa';
         Validator::extend('uniquepecosaforalmacen', function ($attribute, $value, $parameters, $validator) use ($ano_eje) {
             $count = DB::table('alm_ingresos_inv')->where('pecosa', $value)
                 ->where('ano_eje', $ano_eje)
@@ -33,9 +34,9 @@ class IngresoInvRequest extends FormRequest
         });
         return [
             'inventario_id' => 'required',
-            'ano_eje'       => 'required|numeric',
-            'centro_costo'  => 'required|numeric',
-            'pecosa'        => 'required|numeric|uniquepecosaforalmacen:pecosa,pecosa'
+            'ano_eje'       => $is_pecosa ? 'required|numeric' : '',
+            'centro_costo'  => $is_pecosa ? 'required|numeric' : '',
+            'pecosa'        => $is_pecosa ? 'required|numeric|uniquepecosaforalmacen:pecosa,pecosa' : ''
         ];
     }
 
