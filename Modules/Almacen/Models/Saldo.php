@@ -96,7 +96,7 @@ class Saldo extends Model
     public function scopeWhereByItemName($builder, $item_name)
     {
         $keys_query = DB::connection('sqlsrv_siga')->table('CATALOGO_BIEN_SERV_ORIGINAL')->selectRaw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN) AS keys")
-            ->where('NOMBRE_ITEM', 'like', "%$item_name%");
+            ->where('NOMBRE_ITEM', 'like', "$item_name");
 
         $keys_concat = $keys_query->pluck('keys');
 

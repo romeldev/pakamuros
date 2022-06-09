@@ -3,6 +3,7 @@
 namespace Modules\BancoSangre\Models;
 
 use App\Models\Paciente;
+use App\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -97,12 +98,22 @@ class Solicitud extends Model
 
     public function examenFisico()
     {
-        return $this->hasOne(examenFisico::class,  'solicitud_id');
+        return $this->hasOne(ExamenFisico::class,  'solicitud_id');
     }
 
     public function donantes()
     {
-        return $this->hasMany(donante::class,  'solicitud_id');
+        return $this->hasMany(Donante::class,  'solicitud_id');
+    }
+
+    public function especialistaEntrevista()
+    {
+        return $this->hasMany(User::class,  'especialista_entrev_id');
+    }
+
+    public function especialistaValida()
+    {
+        return $this->hasMany(User::class,  'especialista_validador_id');
     }
 
     public static function generateCodigoPost(): int

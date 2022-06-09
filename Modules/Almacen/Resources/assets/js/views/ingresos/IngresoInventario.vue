@@ -11,7 +11,7 @@
         class="float-right text-xs mr-2"
         v-if="can(clave, 'Agregar')"
         :loading="loading"
-        @click="openBienForm('CREATE')"
+        @click="$refs.formIngInv.openForm({ action: 'CREATE' })"
       >
         <i class="fa fa-plus"></i> &nbsp; REGISTRAR
       </v-btn>
@@ -49,13 +49,23 @@
               </template>
               <v-list>
                 <v-list-item
+                  @click="$refs.watchIngInv.openForm({ item: item })"
+                >
+                  <v-list-item-title class="success--text">
+                    <v-icon color="success" left dark> mdi-eye-outline </v-icon>
+                    Ver Detalles
+                  </v-list-item-title>
+                </v-list-item>
+                <v-list-item
                   v-if="item.show_btns.edit"
-                  @click="openBienForm('UPDATE', item)"
+                  @click="
+                    $refs.formIngInv.openForm({ item: item, action: 'UPDATE' })
+                  "
                 >
                   <v-list-item-title class="blue--text">
                     <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
-                    Editar</v-list-item-title
-                  >
+                    Editar
+                  </v-list-item-title>
                 </v-list-item>
                 <v-list-item
                   @click="eliminar(item)"
@@ -64,8 +74,8 @@
                 >
                   <v-list-item-title class="red--text">
                     <v-icon color="red" left dark>mdi-trash-can-outline</v-icon>
-                    Eliminar</v-list-item-title
-                  >
+                    Eliminar
+                  </v-list-item-title>
                 </v-list-item>
               </v-list>
             </v-menu>
@@ -74,16 +84,17 @@
       </div>
     </div>
     <form-bien
-      :dialog.sync="showForm.bien"
-      :actions.sync="actionForm.bien"
-      :item="itemSelected"
+      ref="formIngInv"
+      @submit="$refs.childIngresosSimpleDataTable.getRecords()"
     ></form-bien>
+    <form-view ref="watchIngInv"></form-view>
   </div>
 </template>
 
 <script>
 import SimpleDataTable from "../../components/SimpleDataTableBeta.vue";
 import FormBien from "./FormBien.vue";
+import FormView from "./FormView.vue";
 export default {
   props: {
     clave: { type: String, required: false, default: "OXPRESC" },
@@ -91,6 +102,7 @@ export default {
   components: {
     SimpleDataTable,
     FormBien,
+    FormView,
   },
   data: () => ({
     tab: 0,

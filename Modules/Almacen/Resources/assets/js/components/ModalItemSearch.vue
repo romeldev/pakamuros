@@ -5,7 +5,7 @@
     </template>
     <v-card>
       <v-card-title>
-        <h6>BUSCAR ITEM</h6>
+        <h6>BUSCAR BIEN EN CATALOGO SIGA</h6>
       </v-card-title>
       <v-card-text class="pb-0">
         <v-row>
@@ -55,6 +55,17 @@
               clearable
               label="NOMBRE DEL BIEN"
               v-model="searchValues.NOMBRE_ITEM"
+            >
+            </v-text-field>
+          </v-col>
+          <v-col cols="12" class="py-1 px-1">
+            <v-text-field
+              outlined
+              dense
+              hide-details
+              clearable
+              label="CODIGO DEL BIEN"
+              v-model="searchValues.CODIGO_ITEM"
             >
             </v-text-field>
           </v-col>
@@ -131,6 +142,7 @@ export default {
       CLASE_BIEN: null,
       FAMILIA_BIEN: null,
       NOMBRE_ITEM: null,
+      CODIGO_ITEM: null,
     },
     pagination: { per_page: 6 },
     pageSize: 6,

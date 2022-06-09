@@ -41,4 +41,9 @@ class ExamenFisico extends Model
     {
         return $this->belongsTo(Especialista::class);
     }
+
+    public function accesoVenoso()
+    {
+        return $this->belongsTo(AccesoVenoso::class,'acces_venoso_id');
+    }
 }

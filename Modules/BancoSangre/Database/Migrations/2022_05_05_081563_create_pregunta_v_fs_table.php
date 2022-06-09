@@ -61,10 +61,10 @@ class CreatePreguntaVFsTable extends Migration
                     'pregunta' => '¿Pesa más de 50 kilos?',
                 ],
                 [
-                    'pregunta' => '¿Ha donado sangre en los últimos dos (2) meses?',
+                    'pregunta' => '¿Ha donado sangre?',
                     'tiene_repregunta' => true,
                     'n_campos_res_repregunta' => 0,
-                    'repregunta' => '¿Dónde?',
+                    'repregunta' => '¿Dónde y Cuando?',
                 ],
                 [
                     'pregunta' => '¿Está tomando o tomó algún medicamente en los ultimos días?',
@@ -128,6 +128,11 @@ class CreatePreguntaVFsTable extends Migration
                 ],
                 [
                     'pregunta' => '¿N° de gestaciones?',
+                    'type' => 'number',
+                    'tipo_sexo_id' => 2,
+                ],
+                [
+                    'pregunta' => '¿N° de abortos?',
                     'type' => 'number',
                     'tipo_sexo_id' => 2,
                 ],

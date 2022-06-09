@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
+use App\Models\Admision\CentroPoblado;
+use App\Models\Admision\Distrito;
 use App\Models\Admision\Pais;
 use App\Models\Admision\TipoDocIdentidad;
+use App\Models\Admision\TipoEstadoCivil;
 use App\Models\Admision\TipoOcupacion;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
@@ -42,6 +45,14 @@ class Paciente extends Model
         $full_name = $this->ApellidoPaterno;
         $full_name .= " " . $this->ApellidoMaterno;
         $full_name .= " " . rtrim(ltrim($this->PrimerNombre));
+        $full_name .= " " . rtrim(ltrim($this->SegundoNombre));
+        $full_name .= " " . rtrim(ltrim($this->TercerNombre));
+        return rtrim(strtoupper($full_name));
+    }
+
+    public function getNamesAttribute()
+    {
+        $full_name = rtrim(ltrim($this->PrimerNombre));
         $full_name .= " " . rtrim(ltrim($this->SegundoNombre));
         $full_name .= " " . rtrim(ltrim($this->TercerNombre));
         return rtrim(strtoupper($full_name));
@@ -100,6 +111,21 @@ class Paciente extends Model
         return $this->belongsTo(Pais::class, 'IdPaisProcedencia');
     }
 
+    public function DistritoProcedencia()
+    {
+        return $this->belongsTo(Distrito::class, 'IdDistritoProcedencia');
+    }
+
+    public function DistritoDomicilio()
+    {
+        return $this->belongsTo(Distrito::class, 'IdDistritoDomicilio');
+    }
+
+    public function DistritoNacimiento()
+    {
+        return $this->belongsTo(Distrito::class, 'IdDistritoNacimiento');
+    }
+
     public function PaisNacimiento()
     {
         return $this->belongsTo(Pais::class, 'IdPaisNacimiento');
@@ -108,6 +134,21 @@ class Paciente extends Model
     public function TipoSexo()
     {
         return $this->belongsTo(TipoSexo::class, 'IdTipoSexo');
+    }
+
+    public function TipoEstadoCivil()
+    {
+        return $this->belongsTo(TipoEstadoCivil::class, 'IdEstadoCivil');
+    }
+
+    public function CentroPobladoNacimiento()
+    {
+        return $this->belongsTo(CentroPoblado::class, 'IdCentroPobladoNacimiento');
+    }
+
+    public function CentroPobladoProcedencia()
+    {
+        return $this->belongsTo(CentroPoblado::class, 'IdCentroPobladoProcedencia');
     }
 
     public static function parametros($id)

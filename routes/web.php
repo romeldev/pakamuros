@@ -77,6 +77,14 @@ Route::group(['prefix' => 'reports','namespace' => 'Report'], function () {
     Route::get('hc/solicitadas', 'ArchivoClinicoController@searchReport')->middleware('auth');
 });
 
+Route::group(['prefix' => 'hc','namespace' => 'HC'], function () {
+    Route::group(['prefix' => 'movimientos'], function () {
+        Route::get('records', 'MovimientoController@records');
+        Route::get('filter', 'MovimientoController@filters');
+        Route::get('{type}', 'MovimientoController@donwload');
+    });
+});
+
 Route::get('common','CommonController@index');
 /*
 Route::get('/test', function ()

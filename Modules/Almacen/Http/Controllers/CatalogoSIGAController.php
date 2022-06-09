@@ -4,6 +4,7 @@ namespace Modules\Almacen\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Models\SIGA\CatalogoBienServicio;
 use Modules\Almacen\Models\SIGA\CentroCosto;
 use Modules\Almacen\Models\SIGA\ClaseBien;
@@ -29,7 +30,7 @@ class CatalogoSIGAController extends Controller
         $grupos = GrupoBien::Ordered()->get()->transform(function ($grupo) {
             return [
                 'value' => $grupo->grupo_bien,
-                'text'  => $grupo->nombre_grupo
+                'text'  => "$grupo->grupo_bien-$grupo->nombre_grupo"
             ];
         });
         return compact('grupos');
@@ -39,7 +40,7 @@ class CatalogoSIGAController extends Controller
         $clases = ClaseBien::Ordered()->where('grupo_bien', $grupo_bien)->get()->transform(function ($item) {
             return [
                 'value' => $item->clase_bien,
-                'text'  => $item->nombre_clase
+                'text'  => "$item->clase_bien-$item->nombre_clase"
             ];
         });
         return compact('clases');
@@ -49,7 +50,7 @@ class CatalogoSIGAController extends Controller
         $familias = FamiliaBien::Ordered()->where([['grupo_bien', $grupo_bien], ['clase_bien', $clase_bien]])->get()->transform(function ($item) {
             return [
                 'value' => $item->familia_bien,
-                'text'  => $item->nombre_fam
+                'text'  => "$item->familia_bien-$item->nombre_fam"
             ];
         });
         return compact('familias');
@@ -96,9 +97,13 @@ class CatalogoSIGAController extends Controller
         foreach ($request as $key => $value) {
             if ($value != null) {
                 if ($key == 'NOMBRE_ITEM') {
-                    $model->where($key, 'like', "%$value%");
+                    $model->where($key, 'like', "$value");
                 } else {
-                    $model->where($key, $value);
+                    if ($key == 'CODIGO_ITEM') {
+                        $model->where(DB::raw("CONCAT(GRUPO_BIEN,CLASE_BIEN,FAMILIA_BIEN,ITEM_BIEN)"), $value);
+                    } else {
+                        $model->where($key, $value);
+                    }
                 }
             }
         }

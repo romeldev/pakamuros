@@ -58,6 +58,7 @@ Route::group(['prefix' => 'almacen'], function () {
         Route::delete('{ingreso}', 'IngresosController@destroy');
         Route::get('detalle', 'IngresosController@detalle');
         Route::post('detalle/store', 'IngresosController@store');
+        Route::post('detalle/update', 'IngresosController@update');
         Route::post('detalle/nullify', 'IngresosController@nullify');
     });
 

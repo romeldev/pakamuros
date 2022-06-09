@@ -90,4 +90,9 @@ class InventarioDetalle extends Model
             ['TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
         );
     }
+
+    public function ingreso_inventario()
+    {
+        return $this->belongsTo(IngresoInventario::class,'ingreso_inv_id');
+    }
 }

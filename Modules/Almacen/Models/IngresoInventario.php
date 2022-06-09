@@ -34,6 +34,7 @@ class IngresoInventario extends Model
 
     protected $casts = [
         'empleado_id'   => 'integer',
+        'inventario_id'   => 'integer',
         'ano_eje'       => 'integer'
     ];
 

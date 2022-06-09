@@ -225,6 +225,13 @@ export default {
               clave: "ID_HCSOLICPORSERV",
               color: "",
             },
+            {
+              icon: "mdi-file-pdf",
+              title: "Movimientos",
+              to: { name: "hc.movimientos" },
+              clave: "ID_HCSOLICPORSERV",
+              color: "",
+            },
           ],
         },
         {

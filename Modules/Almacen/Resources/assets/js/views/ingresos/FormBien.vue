@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialogState" max-width="75rem">
+  <v-dialog v-model="dialog" max-width="75rem">
     <v-card>
       <v-card-title>
         <span class="headline">{{ formTitle }}</span>
@@ -174,11 +174,6 @@
 import ModalItemListManual from "../../components/ModalItemListManual.vue";
 import ModalItemSearch from "../../components/ModalPecosaSearch.vue";
 export default {
-  props: {
-    dialog: { type: Boolean, default: false },
-    actions: { type: String, default: "CREATE" },
-    item: { type: Object },
-  },
   components: {
     ModalItemSearch,
     ModalItemListManual,
@@ -186,6 +181,9 @@ export default {
   },
   data: () => ({
     url_root: "almacen/inventario/ingresos",
+    dialog: false,
+    action: "CREATE",
+    item: null,
     loading: false,
     hideDetails: true,
     date: null,
@@ -239,25 +237,6 @@ export default {
       ];
       return header;
     },
-    dialogState: {
-      get() {
-        if (this.dialog) {
-          if (this.actions === "UPDATE") {
-            /*this.detalle.inner_assign(this.item);
-            this.detalle.cantidad = null;
-            this.detalle.precio = null;*/
-          }
-          this.initState();
-        }
-        return this.dialog;
-      },
-      set(val) {
-        if (val === false) {
-          this.errors = [];
-        }
-        this.$emit("update:dialog", val);
-      },
-    },
   },
   watch: {
     menu(val) {
@@ -274,6 +253,18 @@ export default {
     this.getCentrosCostoByYear();
   },
   methods: {
+    async openForm(data) {
+      this.detalle.clear();
+      this.detalle.reset();
+      this.action = data.action;
+      this.item = data.item;
+      if (data.item) {
+        this.detalle.innerAssignForm(this.item);
+        this.detalle.input_type = this.item.pecosa ? "pecosa" : "manual";
+        this.loadDetails();
+      }
+      this.dialog = true;
+    },
     addNewListBien(listBien) {
       this.detalle.detalles = listBien.map((x) => {
         let newBien = {
@@ -347,7 +338,7 @@ export default {
     async loadDetails() {
       this.loading = true;
       await axios
-        .get(`/${this.url_root}/detalle?${QueryString.stringify(this.detalle)}`)
+        .get(`/${this.url_root}/detalle`, { params: this.detalle.data() })
         .then(({ data }) => {
           this.detalle.detalles = data.detalles;
         })
@@ -355,30 +346,23 @@ export default {
           this.loading = false;
         });
     },
-    save(action = "CREATE") {
+    save() {
       this.hideDetails = true;
       this.loading = true;
       let url_action = `/${this.url_root}/detalle/${
-        action == "CREATE" ? "store" : "update"
+        this.action == "CREATE" ? "store" : "update"
       }`;
       this.detalle
         .post(url_action)
         .then(({ data }) => {
-          if (data.status == "200") {
-            Toast.fire({
-              icon: "success",
-              title: data.message,
-            });
-            this.$emit("update:actions", "SUCCESS");
-            this.loadDetails();
-            this.detalle.reset();
-            this.disableButtons.reset();
-          } else {
-            Toast.fire({
-              icon: "error",
-              title: data.message,
-            });
-          }
+          Toast.fire({
+            icon: "success",
+            title: data,
+          });
+          this.$emit("submit");
+          this.loadDetails();
+          this.detalle.reset();
+          this.disableButtons.reset();
         })
         .catch((error) => {
           Toast.fire({
@@ -428,7 +412,7 @@ export default {
     closeForm() {
       this.detalle.reset();
       this.disableButtons.reset();
-      this.dialogState = false;
+      this.dialog = false;
     },
     editDetalle(item) {
       this.detalle.inner_assign(item);

@@ -38,6 +38,8 @@ class ProtocoloSeleccionController extends Controller
                     });
                 }
             });
+            $solicitud->especialista_entrev_id = auth()->user()->IdEmpleado;
+            $solicitud->save();
         } catch (\Exception $th) {
             return response()->json($th, 500);
         }

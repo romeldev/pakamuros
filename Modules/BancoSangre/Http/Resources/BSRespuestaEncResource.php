@@ -30,6 +30,7 @@ class BSRespuestaEncResource extends JsonResource
             "n_campos_res_repregunta" => $pregunta->n_campos_res_repregunta,
             "repregunta"              => $pregunta->repregunta,
             "catalogo_id"             => $pregunta->catalogo_id,
+            "tipo_sexo_id"            => $pregunta->tipo_sexo_id
         ];
         return parent::toArray($request);
     }

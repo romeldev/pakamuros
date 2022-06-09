@@ -7,9 +7,11 @@ use Modules\Almacen\Models\Inventario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Http\Requests\IngresoInvRequest;
+use Modules\Almacen\Http\Resources\IngInvDetResource;
 use Modules\Almacen\Models\IngresoInventario;
 use Modules\Almacen\Models\InventarioCabecera;
 use Modules\Almacen\Models\InventarioDetalle;
+use Illuminate\Support\Facades\Validator;
 
 class IngresosController extends Controller
 {
@@ -55,11 +57,37 @@ class IngresosController extends Controller
                 InventarioDetalle::AddNewDetail($detalle);
             }
             DB::commit();
-            return ['status' => 200, 'message' => "Operación realizada con exito"];
+            return response()->json("Operación realizada con exito");
         } catch (\Exception $e) {
             DB::rollBack();
-            return ['status' => 500, 'message' => $e->getMessage()];
+            return response()->json($e->getMessage(), 500);
         }
+    }
+    public function update(Request $request)
+    {
+        $is_pecosa =  $request->input_type == 'pecosa';
+        $rules = [
+            'input_type' => 'required',
+            'pecosa' => $is_pecosa ? 'required' : '',
+            'ano_eje' => $is_pecosa ? 'required' : '',
+            'ingreso_inventario' => $is_pecosa ? 'required' : '',
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) return response()->json($validator->messages(), 422);
+        if ($is_pecosa) {
+            $count = DB::table('alm_ingresos_inv')->where('pecosa', $request->pecosa)
+                ->where('ano_eje', $request->ano_eje)
+                ->count();
+            if ($count > 0) throw new \Exception("Pecosa ya registrada");
+
+            $ingreso =  IngresoInventario::find($request->id);
+            $ingreso->pecosa = $request->pecosa;
+            $ingreso->save();
+        }
+
+        return response()->json("Operación realizada con exito");
     }
     public function nullify(Request $request)
     {
@@ -75,7 +103,7 @@ class IngresosController extends Controller
     }
     private function getRecords($request)
     {
-        $records = IngresoInventario::ByUserAuth();
+        $records = IngresoInventario::ByUserAuth()->orderByDesc('id');
 
         if ($request->inventario_id != null) {
             $records->where('inventario_id', $request->inventario_id);
@@ -86,14 +114,19 @@ class IngresosController extends Controller
 
     public function detalle(Request $request)
     {
-        $detalles = InventarioDetalle::Where([
-            ['inventario_id', '=', $request->inventario_id],
-            ['TIPO_BIEN', '=', $request->TIPO_BIEN],
-            ['GRUPO_BIEN', '=', $request->GRUPO_BIEN],
-            ['CLASE_BIEN', '=', $request->CLASE_BIEN],
-            ['FAMILIA_BIEN', '=', $request->FAMILIA_BIEN],
-            ['ITEM_BIEN', '=', $request->ITEM_BIEN]
-        ])->get();
+        $detalles = [];
+        if ($request->ITEM_BIEN) {
+            $detalles = InventarioDetalle::Where([
+                ['inventario_id', '=', $request->inventario_id],
+                ['TIPO_BIEN', '=', $request->TIPO_BIEN],
+                ['GRUPO_BIEN', '=', $request->GRUPO_BIEN],
+                ['CLASE_BIEN', '=', $request->CLASE_BIEN],
+                ['FAMILIA_BIEN', '=', $request->FAMILIA_BIEN],
+                ['ITEM_BIEN', '=', $request->ITEM_BIEN]
+            ])->get();
+        } else {
+            $detalles = IngInvDetResource::collection(InventarioDetalle::Where('ingreso_inv_id', $request->id)->get());
+        }
         return compact('detalles');
     }
 

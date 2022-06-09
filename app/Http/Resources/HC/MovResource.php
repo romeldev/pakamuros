@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Resources\HC;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class MovResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'id' => $this->IdMovimiento,
+            'paciente' => $this->paciente->FullName,
+            'nroHC' => $this->paciente->NroHistoriaClinica,
+            'fechaMovimiento' => dateFormat($this->FechaMovimiento ,'d-m-Y H:i:s'),
+            'origen' => $this->origen->Nombre,
+            'destino' => $this->destino->Nombre,
+            'motivo' => $this->motivo->Descripcion,
+            'observacion' => $this->Observacion,
+            'fechaSolicitud' => $this->FechaCita ? dateFormat($this->FechaCita ,'d-m-Y H:i:s') : null,
+        ];
+        return parent::toArray($request);
+    }
+}

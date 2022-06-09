@@ -2,8 +2,10 @@
 
 use App\Classes\MPDFClass;
 use App\Helpers\Needle;
+use App\Helpers\PeriodoHelper;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -57,5 +59,19 @@ if (!function_exists('getDatosEncabezadoPdf')) {
         $cabecera["direccion"]              = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 206")[0]->ValorTexto;
         $cabecera["usuario"]                = auth()->user()->FullName;
         return (Object) $cabecera;
+    }
+}
+
+if (!function_exists('dateFormat')) {
+    function dateFormat($date ,$format = 'd-m-Y')
+    {
+        return  Carbon::parse($date)->format($format);
+    }
+}
+
+if (!function_exists('perdiodohelper')) {
+    function perdiodohelper(array $resources)
+    {
+        return new PeriodoHelper($resources);;
     }
 }

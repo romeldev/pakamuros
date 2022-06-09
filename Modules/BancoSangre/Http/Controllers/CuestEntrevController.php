@@ -38,6 +38,8 @@ class CuestEntrevController extends Controller
                     });
                 }
             });
+            $solicitud->especialista_validador_id= auth()->user()->IdEmpleado;
+            $solicitud->save();
         } catch (\Exception $th) {
             return response()->json($th, 500);
         }

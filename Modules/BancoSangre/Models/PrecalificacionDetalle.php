@@ -10,6 +10,7 @@ class PrecalificacionDetalle extends Model
 
     protected $table = "bs_precalificacion_detalles";
     protected $dateFormat = "d-m-Y H:i:s";
+    protected $with = ['permanencia'];
 
     protected $fillable = [
         "solicitud_id",
@@ -25,4 +26,10 @@ class PrecalificacionDetalle extends Model
         "permanencia_id" => 'integer',
         "precalificacion_id" => 'integer'
     ];
+
+
+    public function permanencia()
+    {
+        return $this->belongsTo(Permanencia::class);
+    }
 }
