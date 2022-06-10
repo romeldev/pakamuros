@@ -41,7 +41,10 @@ class MovimientoController extends Controller
     {
         ini_set('memory_limit', '-1');
         $nroHc = explode(",", $request['nroHistoria']);
-        $empleadosId = json_decode($request['empleadosId']);;
+        $apePaterno = $request['apePaterno'];
+        $apeMaterno = $request['apeMaterno'];
+        $empleadosId = json_decode($request['empleadosId']);
+        $request['time_end'] = '23:59:59';
         $periodo = perdiodohelper($request)->getPeriod('Y-m-d H:i:s');
         $date_ini = $periodo->start;
         $date_end = $periodo->end;
@@ -49,6 +52,16 @@ class MovimientoController extends Controller
         if ($request['nroHistoria']) {
             $query = $query->whereHas('paciente', function ($q) use ($nroHc) {
                 $q->whereIn('NroHistoriaClinica', $nroHc);
+            });
+        }
+        if ($apePaterno) {
+            $query = $query->whereHas('paciente', function ($q) use ($apePaterno) {
+                $q->where('ApellidoPaterno', $apePaterno);
+            });
+        }
+        if ($apeMaterno) {
+            $query = $query->whereHas('paciente', function ($q) use ($apeMaterno) {
+                $q->where('ApellidoMaterno', $apeMaterno);
             });
         }
         if ($request['empleadosId']) {

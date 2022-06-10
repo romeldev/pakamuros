@@ -23,7 +23,27 @@
               label="Nro HC"
             ></v-text-field>
           </div>
-          <div class="col-md-4 col-lg-4">
+          <div class="col-md-3 col-lg-3">
+            <v-text-field
+              dense
+              hide-details
+              outlined
+              clearable
+              v-model="filters.apePaterno"
+              label="Ape. Paterno"
+            ></v-text-field>
+          </div>
+          <div class="col-md-3 col-lg-3">
+            <v-text-field
+              dense
+              hide-details
+              outlined
+              clearable
+              v-model="filters.apeMaterno"
+              label="Ape. Materno"
+            ></v-text-field>
+          </div>
+          <div class="col-md-3 col-lg-3">
             <v-autocomplete
               :items="meta.empleados"
               outlined
@@ -32,6 +52,7 @@
               dense
               hide-details
               clearable
+              label="Archivador"
               v-model="empleadosSelected"
             >
               <template v-slot:selection="{ item, index }">
@@ -128,14 +149,16 @@ export default {
     apiResource: "hc/movimientos",
     headers: [],
     filters: {
-      period: "between_dates",
+      period: "between_months",
       date_start: Moment().startOf("month").format("YYYY-MM-DD"),
       date_end: Moment().format("YYYY-MM-DD"),
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),
       empleadosId: null,
       nroHistoria: null,
-      todos: false
+      apePaterno: null,
+      apeMaterno: null,
+      todos: false,
     },
   }),
   computed: {
