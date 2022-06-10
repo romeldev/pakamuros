@@ -48,7 +48,7 @@ class MovimientoController extends Controller
         $periodo = perdiodohelper($request)->getPeriod('Y-m-d H:i:s');
         $date_ini = $periodo->start;
         $date_end = $periodo->end;
-        $query = MovimientoHistoriaClinica::orderByDesc('FechaMovimiento');
+        $query = MovimientoHistoriaClinica::with(['paciente','origen','destino','motivo','empleadoArchivo'])->orderByDesc('FechaMovimiento');
         if ($request['nroHistoria']) {
             $query = $query->whereHas('paciente', function ($q) use ($nroHc) {
                 $q->whereIn('NroHistoriaClinica', $nroHc);

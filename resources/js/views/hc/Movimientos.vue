@@ -10,7 +10,7 @@
       >
         <template v-slot:title> DONACIONES </template>
         <template slot="filters" slot-scope="{ meta }">
-          <div class="col-1">
+          <div class="col-md-1 col-lg-1">
             <input type="checkbox" v-model="filters.todos" /> TODOS
           </div>
           <div class="col-md-2 col-lg-2">
