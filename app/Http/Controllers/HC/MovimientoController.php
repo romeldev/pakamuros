@@ -56,12 +56,12 @@ class MovimientoController extends Controller
         }
         if ($apePaterno) {
             $query = $query->whereHas('paciente', function ($q) use ($apePaterno) {
-                $q->whereLike('ApellidoPaterno', "$apePaterno%");
+                $q->where('ApellidoPaterno', 'like',"$apePaterno%");
             });
         }
         if ($apeMaterno) {
             $query = $query->whereHas('paciente', function ($q) use ($apeMaterno) {
-                $q->whereLike('ApellidoMaterno', "$apeMaterno%");
+                $q->where('ApellidoMaterno', 'like',"$apeMaterno%");
             });
         }
         if ($request['empleadosId']) {
