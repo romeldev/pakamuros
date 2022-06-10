@@ -20,8 +20,9 @@
             <th style="font-weight: bold;">Origen</th>
             <th style="font-weight: bold;">Destino</th>
             <th style="font-weight: bold;">Motivo</th>
-            <th style="font-weight: bold;">Observacion</th>
+            <th style="font-weight: bold;">Archivador</th>
             <th style="font-weight: bold;">Fecha Sol.</th>
+            <th style="font-weight: bold;">Observacion</th>
         </tr>
     </thead>
     <tbody>
@@ -34,8 +35,9 @@
                 <td>{{ $record['origen'] }}</td>
                 <td>{{ $record['destino'] }}</td>
                 <td>{{ $record['motivo'] }}</td>
-                <td>{{ $record['observacion'] }}</td>
+                <td>{{ $record['empleadoArchivo'] }}</td>
                 <td>{{ $record['fechaSolicitud'] }}</td>
+                <td>{{ $record['observacion'] }}</td>
             </tr>
         @endforeach
         <tr>

@@ -4,21 +4,45 @@
       <c-basic-filters
         :form.sync="filters"
         :resource="apiResource"
-        create
         :donwload="donwload"
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
         <template v-slot:title> DONACIONES </template>
-        <template v-slot:filters>
-          <div class="col-md-1 col-lg-1">
+        <template slot="filters" slot-scope="{ meta }">
+          <div class="col-1">
+            <input type="checkbox" v-model="filters.todos" /> TODOS
+          </div>
+          <div class="col-md-2 col-lg-2">
             <v-text-field
               dense
               hide-details
               outlined
+              clearable
               v-model="filters.nroHistoria"
               label="Nro HC"
             ></v-text-field>
+          </div>
+          <div class="col-md-4 col-lg-4">
+            <v-autocomplete
+              :items="meta.empleados"
+              outlined
+              multiple
+              chips
+              dense
+              hide-details
+              clearable
+              v-model="empleadosSelected"
+            >
+              <template v-slot:selection="{ item, index }">
+                <v-chip v-if="index === 0">
+                  <span>{{ item.text }}</span>
+                </v-chip>
+                <span v-if="index === 1" class="grey--text text-caption">
+                  (+{{ empleadosSelected.length - 1 }} otros)
+                </span>
+              </template>
+            </v-autocomplete>
           </div>
         </template>
       </c-basic-filters>
@@ -109,10 +133,21 @@ export default {
       date_end: Moment().format("YYYY-MM-DD"),
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),
-      almacen_id: null,
+      empleadosId: null,
       nroHistoria: null,
+      todos: false
     },
   }),
+  computed: {
+    empleadosSelected: {
+      get() {
+        return JSON.parse(this.filters.empleadosId);
+      },
+      set(val) {
+        this.filters.empleadosId = JSON.stringify(val);
+      },
+    },
+  },
   mounted() {
     this.headers = [
       {
@@ -158,16 +193,22 @@ export default {
         value: "motivo",
       },
       {
-        text: "Observacion",
+        text: "Archivador",
         align: "start",
         sortable: false,
-        value: "observacion",
+        value: "empleadoArchivo",
       },
       {
         text: "Fecha Sol.",
         align: "start",
         sortable: false,
         value: "fechaSolicitud",
+      },
+      {
+        text: "Observacion",
+        align: "start",
+        sortable: false,
+        value: "observacion",
       },
     ];
   },

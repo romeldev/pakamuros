@@ -4,6 +4,7 @@ namespace App\Models\HistoriaClinica;
 
 use App\Models\Paciente;
 use App\Models\Servicio;
+use App\User;
 use Illuminate\Database\Eloquent\Model;
 
 class MovimientoHistoriaClinica extends Model
@@ -32,6 +33,11 @@ class MovimientoHistoriaClinica extends Model
     public function destino()
     {
         return $this->belongsTo(Servicio::class,'IdServicioDestino');
+    }
+
+    public function empleadoArchivo()
+    {
+        return $this->belongsTo(User::class,'IdEmpleadoArchivo');
     }
 
 }

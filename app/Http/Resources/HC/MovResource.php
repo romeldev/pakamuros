@@ -23,6 +23,7 @@ class MovResource extends JsonResource
             'destino' => $this->destino->Nombre,
             'motivo' => $this->motivo->Descripcion,
             'observacion' => $this->Observacion,
+            'empleadoArchivo' => $this->empleadoArchivo->FullName,
             'fechaSolicitud' => $this->FechaCita ? dateFormat($this->FechaCita ,'d-m-Y H:i:s') : null,
         ];
         return parent::toArray($request);

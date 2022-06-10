@@ -61,6 +61,13 @@ class User extends Authenticatable
         );
     }
 
+    public function scopeCanBarItem($query, string $clave)
+    {
+        return $query->whereHas('roles.items', function ($q) use ($clave) {
+            $q->where('ListBarItems.Clave', $clave);
+        });
+    }
+
 
     public function getIsAdminAttribute()
     {

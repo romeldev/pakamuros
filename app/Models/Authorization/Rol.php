@@ -36,4 +36,9 @@ class Rol extends Model
      * @var string
      */
     protected $connection = 'sqlsrv_sigh';
+
+    public function items()
+    {
+        return $this->belongsToMany(ListItem::class, 'RolesItems', 'IdRol', 'IdListItem');
+    }
 }
