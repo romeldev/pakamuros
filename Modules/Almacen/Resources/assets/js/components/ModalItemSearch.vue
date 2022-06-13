@@ -53,8 +53,8 @@
               dense
               hide-details
               clearable
-              label="NOMBRE DEL BIEN"
-              v-model="searchValues.NOMBRE_ITEM"
+              label="CODIGO DEL BIEN"
+              v-model="searchValues.CODIGO_ITEM"
             >
             </v-text-field>
           </v-col>
@@ -64,13 +64,13 @@
               dense
               hide-details
               clearable
-              label="CODIGO DEL BIEN"
-              v-model="searchValues.CODIGO_ITEM"
+              label="NOMBRE DEL BIEN"
+              v-model="searchValues.NOMBRE_ITEM"
             >
             </v-text-field>
           </v-col>
           <v-col cols="12" class="py-1 px-1 text-center">
-            <v-btn color="primary" @click="getRecords()">BUSCAR</v-btn>
+            <v-btn color="primary" @click="getRecords(true)">BUSCAR</v-btn>
           </v-col>
         </v-row>
         <v-row>
@@ -230,7 +230,10 @@ export default {
           this.entriesFamilias = response.data.familias;
         });
     },
-    async getRecords() {
+    async getRecords(newSearch = false) {
+      if (newSearch) {
+        this.pagination.current_page = 1;
+      }
       this.loading_submit = true;
       await axios
         .get(`/almacen/siga/items/records?${this.getQueryParameters()}`)

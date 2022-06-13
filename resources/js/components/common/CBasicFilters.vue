@@ -76,7 +76,6 @@
               <v-text-field
                 v-model="form.month_end"
                 type="month"
-                :picker-options="pickerOptionsMonths"
                 value-format="yyyy-MM"
                 format="MM/yyyy"
                 label="Mes al"

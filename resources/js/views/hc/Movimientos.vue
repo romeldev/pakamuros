@@ -167,7 +167,11 @@ export default {
         return JSON.parse(this.filters.empleadosId);
       },
       set(val) {
-        this.filters.empleadosId = JSON.stringify(val);
+        if (val.length > 0) {
+          this.filters.empleadosId = JSON.stringify(val);
+        } else {
+          this.filters.empleadosId = null;
+        }
       },
     },
   },
