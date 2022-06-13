@@ -23,9 +23,12 @@ class CreateTipoDonantesTable extends Migration
 
         DB::table('bs_tipos_donante')->insert(
             [
-                ['nombre' => 'Voluntario'],
-                ['nombre' => 'Autologo'],
-                ['nombre' => 'Reposición']
+                ['nombre' => 'VOLUNTARIO'],
+                ['nombre' => 'AUTÓLOGO'],
+                ['nombre' => 'REPOSICIÓN'],
+                ['nombre' => 'SANGRE TOTAL'],
+                ['nombre' => 'AFÉRESIS'],
+                ['nombre' => 'DEPOSITO'],
             ]
         );
     }
