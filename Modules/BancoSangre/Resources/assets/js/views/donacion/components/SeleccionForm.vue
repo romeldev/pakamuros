@@ -30,7 +30,7 @@
     <template v-slot:body>
       <form-item-postulante
         :apiResource="`${apiResource}/seleccion`"
-        @submited="$emit('submited')"
+        @submited="preSubmit"
         ref="frmItemPost"
         :item="item"
         :action="action"
@@ -38,25 +38,25 @@
       ></form-item-postulante>
       <form-item-examen-fisico
         :apiResource="`${apiResource}/examenfisico`"
-        @submited="$emit('submited')"
+        @submited="preSubmit"
         ref="frmItemExamFis"
         v-show="tab == 1"
       ></form-item-examen-fisico>
       <form-item-cuest-exam
         :apiResource="`${apiResource}/protocolo/part-3`"
-        @submited="$emit('submited')"
+        @submited="preSubmit"
         ref="frmItemProtSel"
         v-show="tab == 2"
       ></form-item-cuest-exam>
       <form-item-cuest-entrev
         :apiResource="`${apiResource}/protocolo/part-4`"
-        @submited="$emit('submited')"
+        @submited="preSubmit"
         ref="frmItemCuestEntre"
         v-show="tab == 3"
       ></form-item-cuest-entrev>
       <form-item-precalificacion
         :apiResource="`${apiResource}/precalificacion`"
-        @submited="$emit('submited')"
+        @submited="preSubmit"
         ref="frmItemPrecal"
         v-show="tab == 4"
       ></form-item-precalificacion>
@@ -100,7 +100,7 @@ export default {
   }),
   computed: {
     disableExamenTab() {
-      return this.action == "create";
+      return !this.item;
     },
     disableProtSelTab() {
       let is_approved = false;
@@ -152,6 +152,11 @@ export default {
       this.saving = true;
       let val = await this.$refs[this.references[this.tab]].submit();
       this.saving = false;
+    },
+    preSubmit(data) {
+      this.item = data;
+      this.action = 'edit';
+      this.$emit("submited");
     },
   },
 };

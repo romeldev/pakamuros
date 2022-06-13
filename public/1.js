@@ -876,7 +876,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   Toastr.success("registro eliminado!");
                 }
 
-                _this3.$emit("submited");
+                _this3.$emit("submited", _data);
 
                 success = true;
 
@@ -1218,7 +1218,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   Toastr.success("registro eliminado!");
                 }
 
-                _this3.$emit("submited");
+                _this3.$emit("submited", _data);
 
                 success = true;
                 /*if (this.action !== "edit") {
@@ -1586,7 +1586,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this3.cleanForm();
                 }
 
-                _this3.$emit("submited");
+                _this3.$emit("submited", _data);
 
                 success = true;
                 _context3.next = 20;
@@ -2099,7 +2099,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this3.form.clear();
                 }
 
-                _this3.$emit("submited");
+                _this3.$emit("submited", _data);
 
                 success = true; //this.cleanForm();
 
@@ -2420,7 +2420,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   Toastr.success("registro eliminado!");
                 }
 
-                _this3.$emit("submited");
+                _this3.$emit("submited", _data);
 
                 success = true;
 
@@ -2753,7 +2753,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   computed: {
     disableExamenTab: function disableExamenTab() {
-      return this.action == "create";
+      return !this.item;
     },
     disableProtSelTab: function disableProtSelTab() {
       var is_approved = false;
@@ -2852,6 +2852,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee2);
       }))();
+    },
+    preSubmit: function preSubmit(data) {
+      this.item = data;
+      this.action = 'edit';
+      this.$emit("submited");
     }
   }
 });
@@ -4910,11 +4915,7 @@ var render = function() {
                 item: _vm.item,
                 action: _vm.action
               },
-              on: {
-                submited: function($event) {
-                  return _vm.$emit("submited")
-                }
-              }
+              on: { submited: _vm.preSubmit }
             }),
             _vm._v(" "),
             _c("form-item-examen-fisico", {
@@ -4928,11 +4929,7 @@ var render = function() {
               ],
               ref: "frmItemExamFis",
               attrs: { apiResource: _vm.apiResource + "/examenfisico" },
-              on: {
-                submited: function($event) {
-                  return _vm.$emit("submited")
-                }
-              }
+              on: { submited: _vm.preSubmit }
             }),
             _vm._v(" "),
             _c("form-item-cuest-exam", {
@@ -4946,11 +4943,7 @@ var render = function() {
               ],
               ref: "frmItemProtSel",
               attrs: { apiResource: _vm.apiResource + "/protocolo/part-3" },
-              on: {
-                submited: function($event) {
-                  return _vm.$emit("submited")
-                }
-              }
+              on: { submited: _vm.preSubmit }
             }),
             _vm._v(" "),
             _c("form-item-cuest-entrev", {
@@ -4964,11 +4957,7 @@ var render = function() {
               ],
               ref: "frmItemCuestEntre",
               attrs: { apiResource: _vm.apiResource + "/protocolo/part-4" },
-              on: {
-                submited: function($event) {
-                  return _vm.$emit("submited")
-                }
-              }
+              on: { submited: _vm.preSubmit }
             }),
             _vm._v(" "),
             _c("form-item-precalificacion", {
@@ -4982,11 +4971,7 @@ var render = function() {
               ],
               ref: "frmItemPrecal",
               attrs: { apiResource: _vm.apiResource + "/precalificacion" },
-              on: {
-                submited: function($event) {
-                  return _vm.$emit("submited")
-                }
-              }
+              on: { submited: _vm.preSubmit }
             })
           ]
         },

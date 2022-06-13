@@ -5,6 +5,7 @@ namespace Modules\BancoSangre\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\BancoSangre\Http\Resources\BSSolicitudResource;
 use Modules\BancoSangre\Models\ExamenFisico;
 use Modules\BancoSangre\Models\Respuestaencvf;
 use Modules\BancoSangre\Models\RespuestaRePregunta;
@@ -44,7 +45,7 @@ class ProtocoloSeleccionController extends Controller
             return response()->json($th, 500);
         }
         DB::commit();
-        return response()->json($solicitud);
+        return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(Request $request, Solicitud $solicitud)
     {
@@ -68,6 +69,6 @@ class ProtocoloSeleccionController extends Controller
             $respuestaEnc->save();
         });
 
-        return response()->json($solicitud);
+        return response()->json(new BSSolicitudResource($solicitud));
     }
 }

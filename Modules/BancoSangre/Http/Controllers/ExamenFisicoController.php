@@ -6,6 +6,7 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BancoSangre\Http\Requests\ExamFisReq;
+use Modules\BancoSangre\Http\Resources\BSSolicitudResource;
 use Modules\BancoSangre\Models\ExamenFisico;
 use Modules\BancoSangre\Models\Solicitud;
 
@@ -23,7 +24,7 @@ class ExamenFisicoController extends Controller
         //$examenFisico->solicitud_id = $request->solicitud_id;
         //$examenFisico->especialista_id = $request->especialista_id;
         //$examenFisico->save();
-        return response()->json($examenFisico);
+        return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(ExamFisReq $request,ExamenFisico $examen)
     {
@@ -40,6 +41,6 @@ class ExamenFisicoController extends Controller
 
         $examen->append('estadoexamenfisico_id');
 
-        return response()->json($examen);
+        return response()->json(new BSSolicitudResource($examen->solicitud));
     }
 }

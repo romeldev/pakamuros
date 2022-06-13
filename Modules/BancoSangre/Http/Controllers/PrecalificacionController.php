@@ -5,6 +5,7 @@ namespace Modules\BancoSangre\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\BancoSangre\Http\Resources\BSSolicitudResource;
 use Modules\BancoSangre\Models\PrecalificacionDetalle;
 use Modules\BancoSangre\Models\Solicitud;
 
@@ -16,7 +17,7 @@ class PrecalificacionController extends Controller
         $precalificacion = PrecalificacionDetalle::create($request->all());
         $solicitud->precalificacion_id = $request->precalificacion_id;
         $solicitud->save();
-        return response()->json($precalificacion);
+        return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(Request $request,PrecalificacionDetalle $precalificacion)
     {
@@ -30,6 +31,6 @@ class PrecalificacionController extends Controller
         $solicitud->precalificacion_id = $request->precalificacion_id;
         $solicitud->save();
 
-        return response()->json($precalificacion);
+        return response()->json(new BSSolicitudResource($solicitud));
     }
 }

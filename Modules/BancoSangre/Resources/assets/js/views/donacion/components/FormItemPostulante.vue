@@ -344,7 +344,7 @@ export default {
           this.form.clear();
         }
 
-        this.$emit("submited");
+        this.$emit("submited", data);
         success = true;
         //this.cleanForm();
       } catch (error) {

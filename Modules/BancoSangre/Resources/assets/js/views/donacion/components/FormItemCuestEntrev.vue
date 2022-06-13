@@ -179,7 +179,7 @@ export default {
           Toastr.success("registro eliminado!");
         }
 
-        this.$emit("submited");
+        this.$emit("submited", data);
         success = true;
         if (this.action !== "edit") {
           this.cleanForm();
