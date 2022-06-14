@@ -18,9 +18,10 @@ class ModulePermissionsTableSeeder extends Seeder
     {
         $data = $this->data();
         $group = ListGrupo::where('Clave', $data['Clave'])->first();
+        $idListGroup = ((int)ListGrupo::max('IdListGrupo')) + 1;
         if (!$group) {
             $group = new ListGrupo();
-            $group->IdListGrupo = ((int)ListGrupo::max('IdListGrupo')) + 1;
+            $group->IdListGrupo = $idListGroup;
         }
         $group->Texto = $data['Texto'];
         $group->Clave = $data['Clave'];
@@ -33,7 +34,7 @@ class ModulePermissionsTableSeeder extends Seeder
             $ListItem = ListItem::where('Clave', $clave)->first();
             if (!$ListItem) {
                 $ListItem = new ListItem();
-                $ListItem->IdListGrupo = $group->IdListGrupo;
+                $ListItem->IdListGrupo = $idListGroup;
             }
             $ListItem->Texto = $item['Texto'];
             $ListItem->Clave = $clave;
