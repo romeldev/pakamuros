@@ -40,16 +40,7 @@
               >
                 <v-list-item-title :class="item.show_btns.edit ? 'blue--text' : ''">
                   <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
-                  Examen Fisico</v-list-item-title
-                >
-              </v-list-item>
-              <v-list-item
-                :disabled="!item.show_btns.edit"
-                @click="$refs.seleccionformref.openForm({ action: 'edit' , item : item, tab : 2})"
-              >
-                <v-list-item-title :class="item.show_btns.edit ? 'warning--text' : ''">
-                  <v-icon color="warning" left dark> mdi-pencil-outline </v-icon>
-                  Cuestionario</v-list-item-title
+                  Editar</v-list-item-title
                 >
               </v-list-item>
               <v-list-item

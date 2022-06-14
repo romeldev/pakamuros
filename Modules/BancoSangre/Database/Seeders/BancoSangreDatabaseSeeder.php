@@ -16,6 +16,6 @@ class BancoSangreDatabaseSeeder extends Seeder
     {
         Model::unguard();
 
-        // $this->call("OthersTableSeeder");
+        $this->call(ModulePermissionsTableSeeder::class);
     }
 }

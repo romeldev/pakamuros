@@ -17,6 +17,7 @@
               clearable
               label="GRUPO BIEN"
               @change="getClases()"
+              v-on:keyup.enter="getRecords(true)"
               v-model="searchValues.GRUPO_BIEN"
               :items="entriesGrupos"
             >
@@ -30,6 +31,7 @@
               clearable
               @change="getFamilias()"
               label="CLASE BIEN"
+              v-on:keyup.enter="getRecords(true)"
               v-model="searchValues.CLASE_BIEN"
               :items="entriesClases"
             >
@@ -42,6 +44,7 @@
               hide-details
               clearable
               label="FAMILIA BIEN"
+              v-on:keyup.enter="getRecords(true)"
               v-model="searchValues.FAMILIA_BIEN"
               :items="entriesFamilias"
             >
@@ -54,6 +57,7 @@
               hide-details
               clearable
               label="CODIGO DEL BIEN"
+              v-on:keyup.enter="getRecords(true)"
               v-model="searchValues.CODIGO_ITEM"
             >
             </v-text-field>
@@ -65,6 +69,7 @@
               hide-details
               clearable
               label="NOMBRE DEL BIEN"
+              v-on:keyup.enter="getRecords(true)"
               v-model="searchValues.NOMBRE_ITEM"
             >
             </v-text-field>
