@@ -15,7 +15,7 @@ class CreateCalificacionesTable extends Migration
     {
         Schema::create('bs_calificaciones', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre', 20)->unique();
+            $table->string('nombre', 30)->unique();
             $table->string('color', 20)->nullable();
             $table->string('icon', 30)->nullable();
             $table->boolean('estado')->default(true);
