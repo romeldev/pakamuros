@@ -5,6 +5,7 @@ namespace App\Http\Controllers\HC;
 use App\Exports\HC\MovExport;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\HC\MovResource;
+use App\Models\Auditoria;
 use App\Models\HistoriaClinica\MovimientoHistoriaClinica;
 use App\User;
 use Carbon\Carbon;
@@ -34,6 +35,8 @@ class MovimientoController extends Controller
     {
         $resources = [];
         $resources['records'] = MovResource::collection($this->getRecords($request->all())->get())->toArray($request);
+        Auditoria::Registrar(auth()->user()->IdEmpleado, 'HC', 'GENERAR_EXCEL_MOV', '');
+
 
         return (new MovExport())->resources($resources)->download('Movimientos de Historia Clinica' . Carbon::now() . '.xlsx');
     }

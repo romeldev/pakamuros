@@ -42,8 +42,9 @@ class Solicitud extends Model
         if ($this->id == 1) return $btns;
         if (auth()->check()) {
             $usr = auth()->user();
-            $btns->edit = $this->estadoexamenfisico_id != 3 || $usr->is_admin;
-            $btns->delete = $usr->is_admin;
+            $is_admin = $usr->is_admin;
+            $btns->edit = $is_admin;
+            $btns->delete = $is_admin;
         }
         return $btns;
     }
@@ -108,12 +109,12 @@ class Solicitud extends Model
 
     public function especialistaEntrevista()
     {
-        return $this->hasMany(User::class,  'especialista_entrev_id');
+        return $this->belongsTo(User::class,  'especialista_entrev_id');
     }
 
     public function especialistaValida()
     {
-        return $this->hasMany(User::class,  'especialista_validador_id');
+        return $this->belongsTo(User::class,  'especialista_validador_id');
     }
 
     public static function generateCodigoPost(): int

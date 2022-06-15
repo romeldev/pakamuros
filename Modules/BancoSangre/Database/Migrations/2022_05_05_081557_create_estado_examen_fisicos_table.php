@@ -22,9 +22,9 @@ class CreateEstadoExamenFisicosTable extends Migration
         });
         DB::table('bs_estados_examen_fisico')->insert(
             [
-                ['nombre' => 'Pendiente','color'  =>null,'icon' =>'mdi-alert-decagram-outline'],
-                ['nombre' => 'Aprobado','color' =>'success','icon' =>null],
-                ['nombre' => 'Desaprobado','color' =>'error','icon' =>null],
+                ['nombre' => 'PENDIENTE','color'  =>null,'icon' =>'mdi-alert-decagram-outline'],
+                ['nombre' => 'APROBADO','color' =>'success','icon' =>null],
+                ['nombre' => 'DESAPROBADO','color' =>'error','icon' =>null],
             ]
         );
     }

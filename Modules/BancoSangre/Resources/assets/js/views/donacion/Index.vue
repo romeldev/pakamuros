@@ -36,17 +36,23 @@
             <template slot="appends">
               <v-list-item
                 :disabled="!item.show_btns.edit"
-                @click="$refs.seleccionformref.openForm({ action: 'edit' , item : item, tab : 1})"
+                @click="
+                  $refs.seleccionformref.openForm({
+                    action: 'edit',
+                    item: item,
+                    tab: 1,
+                  })
+                "
               >
-                <v-list-item-title :class="item.show_btns.edit ? 'blue--text' : ''">
+                <v-list-item-title
+                  :class="item.show_btns.edit ? 'blue--text' : ''"
+                >
                   <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
-                  Editar</v-list-item-title
+                  EDITAR</v-list-item-title
                 >
               </v-list-item>
-              <v-list-item
-                @click="generateDoc(item.id)"
-              >
-                <v-list-item-title class='error--text'>
+              <v-list-item @click="generateDoc(item.id)">
+                <v-list-item-title class="error--text">
                   <v-icon color="error" left dark> mdi-file-pdf </v-icon>
                   GENERAR DOCUMENTO</v-list-item-title
                 >
@@ -136,7 +142,7 @@ export default {
       console.log(action);
     },
     generateDoc(id) {
-         window.open(`/${this.apiResource}/print/${id}`, "_blank");
+      window.open(`/${this.apiResource}/print/${id}`, "_blank");
     },
   },
 };

@@ -138,9 +138,8 @@ table {
     border-bottom: thin solid #333;
 }
 
-.border-bottom-dotted {
-    border-bottom: thin solid #333;
-    border-style: dotted
+.dotted {
+    border-style: dotted!important;
 }
 
 .border-bottom-groove {
@@ -228,6 +227,10 @@ p {
     display: block;
     text-align: left !important;
     float: left !important;
+}
+
+.text-bottom {
+    vertical-align:bottom!important;
 }
 
 .desc-9 {
@@ -837,4 +840,21 @@ table.borde tr th:last-child {
 .cross-out:after {
     -webkit-transform: rotate(45deg);
     transform: rotate(45deg);
+}
+
+.height-30{
+    height: 30px!important;
+}
+
+.height-45{
+    height: 45px!important;
+}
+
+.tbl-unbreaker {
+    page-break-inside: avoid!important;
+    /*page-break-inside:auto;*/
+}
+.tbl-breaker {
+    page-break-inside: auto!important;
+    /*page-break-inside:auto;*/
 }

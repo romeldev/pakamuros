@@ -1,6 +1,6 @@
 <table width="100%">
     <tr>
-        <td colspan="3" class="border-top">
+        <td colspan="3" class="border-top pt-2">
             <strong>3. PROTOCOLO DE SELECCIÓN DEL DONANTE: </strong> PARA SER COMPLETADO CON APOYO DEL
             EXAMINADOR
         </td>

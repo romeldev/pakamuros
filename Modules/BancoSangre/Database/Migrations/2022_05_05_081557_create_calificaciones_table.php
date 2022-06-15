@@ -24,10 +24,10 @@ class CreateCalificacionesTable extends Migration
         });
         DB::table('bs_calificaciones')->insert(
             [
-                ['nombre' => 'Pendiente', 'color'  => null, 'icon' => 'mdi-alert-decagram-outline'],
-                ['nombre' => 'Apto', 'color' => 'success', 'icon' => null],
-                ['nombre' => 'No Apto Temporal', 'color' => 'warning', 'icon' => null],
-                ['nombre' => 'No Apto Permanente', 'color' => 'warning', 'icon' => null],
+                ['nombre' => 'PENDIENTE', 'color'  => null, 'icon' => 'mdi-alert-decagram-outline'],
+                ['nombre' => 'APTO', 'color' => 'success', 'icon' => null],
+                ['nombre' => 'NO APTO TEMPORALMENTE', 'color' => 'warning', 'icon' => null],
+                ['nombre' => 'NO APTO PERMANENTEMENTE', 'color' => 'warning', 'icon' => null],
             ]
         );
     }

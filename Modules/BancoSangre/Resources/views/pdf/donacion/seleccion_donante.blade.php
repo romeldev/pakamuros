@@ -9,7 +9,7 @@
     {{-- Cabecera del reporte --}}
     <table width="100%">
         <tr>
-            <td colspan="5" class="title text-center"> <strong>FORMATO DE SELECCÓN DEL POSTULANTE </strong></td>
+            <td colspan="5" class="title text-center"> <strong>FORMATO DE SELECCIÓN DEL POSTULANTE </strong></td>
         </tr>
         <tr>
             <td colspan="5">PACIENTE: {{ needle($solicitud->paciente)->FullName }}</td>
@@ -206,35 +206,24 @@
                 <td width="15%">Observaciones:</td>
                 <td colspan="7">{{ $examenFisico->observacion }}</td>
             </tr>
-            @if ($examenFisico->EstadoexamenfisicoId == 3)
-                <tr>
-                    <td colspan="8" class="border-top">EN CASO EL POSTULANTE NO CALIFIQUE HASTA ESTE PUNTO, SE DA POR
-                        FINALIZADO EL PROCESO DE
-                        SELECCIÓN. FIRMANDO EL POSTULANTE EN SEÑAL DE ACEPTACIÓN: (PRE-EXTRACCIÓN)</td>
-                </tr>
-                <tr>
-                    <td>
-                        FIRMA DEL POSTULANTE:
-                    </td>
-                    <td colspan="7" class="border-bottom-dotted">
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        ENTREVISTADOR:
-                    </td>
-                    <td colspan="7" class="border-bottom-dotted">
-                        {{ $solicitud->especialistaValida->FullName }}
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        FIRMA:
-                    </td>
-                    <td colspan="7" class="border-bottom-dotted">
-                    </td>
-                </tr>
-            @endif
+            <tr>
+                <td colspan="8" class="border-top">EN CASO EL POSTULANTE NO CALIFIQUE HASTA ESTE PUNTO, SE DA POR
+                    FINALIZADO EL PROCESO DE
+                    SELECCIÓN. FIRMANDO EL POSTULANTE EN SEÑAL DE ACEPTACIÓN: (PRE-EXTRACCIÓN)</td>
+            </tr>
+            <tr>
+                <td colspan="8" class="height-45"></td>
+            </tr>
+            <tr>
+                <td colspan="3" class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
+                <td></td>
+                <td colspan="4" class="border-top dotted text-center">FIRMA DEL ENTREVISTADOR</td>
+            </tr>
+            <tr>
+                <td colspan="3" class="text-center">{{ $post_paciente->FullName }}</td>
+                <td></td>
+                <td colspan="4" class="text-center">{{ $solicitud->especialistaEntrevista->FullName }}</td>
+            </tr>
         </table>
     @endif
     {{-- Cuestionario examinador --}}
@@ -256,14 +245,14 @@
 
     {{-- PRECALIFICACIÓN --}}
     @if ($solicitud->precalificacionDetalle)
-        <table width="100%">
+        <table width="100%"  class="tbl-breaker">
             <tr>
-                <td colspan="2" class="border-top">
+                <td colspan="3" class="border-top">
                     <strong>PRE-CALIFICACIÓN</strong>
                 </td>
             </tr>
             <tr>
-                <td class="text-center" colspan="2">
+                <td class="text-center" colspan="3">
                     <strong>{{ $solicitud->precalificacion->nombre }}</strong>
                 </td>
             </tr>
@@ -272,7 +261,7 @@
                     <td width="15%">
                         TIEMPO:
                     </td>
-                    <td>
+                    <td colspan="2">
                         {{ $solicitud->precalificacionDetalle->permanencia->nombre }}
                         {{ $solicitud->precalificacionDetalle->tiempo }}
                     </td>
@@ -281,7 +270,7 @@
                     <td width="15%">
                         FECHA QUE PUEDE RETOMAR:
                     </td>
-                    <td>
+                    <td  colspan="2">
                         {{ $solicitud->precalificacionDetalle->fecha_habilitacion }}
                     </td>
                 </tr>
@@ -292,47 +281,47 @@
                     <td width="15%">
                         MOTIVO:
                     </td>
-                    <td>
+                    <td  colspan="2">
                         {{ $solicitud->precalificacionDetalle->motivo }}
                     </td>
                 </tr>
             @endif
-            @if (in_array($solicitud->precalificacion_id, [3, 4]))
-                <tr>
-                    <td colspan="2">EN CASO SE DETERMINE QUE EL POSTULANTE NO CALIFIQUE, SE DA POR FINALIZADO EL
-                        PROCESO. FIRMANDO
-                        EN SEÑAL DE ACEPTACIÓN</td>
-                </tr>
-                <tr>
-                    <td> <strong>POSTULANTE:</strong></td>
-                    <td rowspan="2">
-                        {{ $post_paciente->fullName }}
-                    </td>
-                </tr>
-                <tr>
-                    <td> <strong>(PRE-EXTRACCIÓN)</strong></td>
-                </tr>
-                <tr>
-                    <td> <strong>FIRMA:</strong></td>
-                    <td> </td>
-                </tr>
-                <tr>
-                    <td> <strong>ENTREVISTADOR:</strong></td>
-                    <td> </td>
-                </tr>
-                <tr>
-                    <td> <strong>FIRMA Y SELLO:</strong></td>
-                    <td> </td>
-                </tr>
-                <tr>
-                    <td> <strong>OBSERVACIONES:</strong></td>
-                    <td> </td>
-                </tr>
-            @endif
+            <tr>
+                <td colspan="3">EN CASO SE DETERMINE QUE EL POSTULANTE NO CALIFIQUE, SE DA POR FINALIZADO EL
+                    PROCESO. FIRMANDO
+                    EN SEÑAL DE ACEPTACIÓN</td>
+            </tr>
+
+            <tr>
+                <td colspan="3" class="height-45"></td>
+            </tr>
+            <tr>
+                <td colspan="3" class="height-45"></td>
+            </tr>
+            <tr>
+                <td class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
+                <td></td>
+                <td class="border-top dotted text-center">FIRMA Y SELLO DEL ENTREVISTADOR</td>
+            </tr>
+            <tr>
+                <td class="text-center">{{ $post_paciente->FullName }}</td>
+                <td></td>
+                <td class="text-center">{{ $solicitud->especialistaValida->FullName }}</td>
+            </tr>
+            <tr>
+                <td class="text-center"><strong>(PRE-EXTRACCIÓN)</strong></td>
+                <td></td>
+                <td class="text-center"></td>
+            </tr>
+
+            <tr>
+                <td> <strong>OBSERVACIONES:</strong></td>
+                <td colspan="2"> </td>
+            </tr>
         </table>
     @endif
     @if ($solicitud->precalificacion_id == 2)
-        <table width="100%">
+        <table width="100%" class="tbl-unbreaker">
 
             <tr>
                 <td colspan="3" class="border-top">
@@ -399,5 +388,4 @@
         font-size: 9px;
         /*padding-left: 0.5rem !important;*/
     }
-
 </style>

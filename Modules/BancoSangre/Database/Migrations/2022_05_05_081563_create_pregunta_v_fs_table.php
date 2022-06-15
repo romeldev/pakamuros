@@ -143,9 +143,15 @@ class CreatePreguntaVFsTable extends Migration
                 ],
                 [
                     'pregunta' => '¿Alguna vez en su vida uso drogas ilícitas endovenosas u otras?',
+                    'tiene_repregunta' => true,
+                    'n_campos_res_repregunta' => 0,
+                    'repregunta' => '¿Cuales?',
                 ],
                 [
                     'pregunta' => '¿Tiene o ah tenido conducta sexual de riesgo en el ultimo año?',
+                    'tiene_repregunta' => true,
+                    'n_campos_res_repregunta' => 0,
+                    'repregunta' => '¿Cuales?',
                 ],
                 [
                     'pregunta' => '¿Se ha hecho alguna prueba de descarte de VIH?',
