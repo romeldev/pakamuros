@@ -17,7 +17,7 @@ class CreateViewMovHcSinRetorno extends Migration
         CREATE VIEW HGJ_VIEW_MOVIMIENTOS_HC_SIN_RETORNO
         AS
         SELECT mov_glob.IdMovimiento AS IdMov FROM MovimientosHistoriaClinica AS mov_glob
-        LEFT JOIN MovimientosHistoriaClinica AS mov_post
+        INNER JOIN MovimientosHistoriaClinica AS mov_post
         ON mov_glob.IdPaciente = mov_post.IdPaciente AND mov_post.IdMotivo != 9
         AND mov_post.FechaMovimiento > mov_glob.FechaMovimiento
         WHERE mov_glob.IdMotivo != 9
