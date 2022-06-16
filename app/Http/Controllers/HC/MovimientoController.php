@@ -41,6 +41,7 @@ class MovimientoController extends Controller
     {
         ini_set('memory_limit', '-1');
         $nroHc = explode(",", $request['nroHistoria']);
+        $observaciones = $request['observaciones'];
         $apePaterno = $request['apePaterno'];
         $apeMaterno = $request['apeMaterno'];
         $empleadosId = json_decode($request['empleadosId']);
@@ -70,6 +71,9 @@ class MovimientoController extends Controller
         }
         if ($request['ServDestId']) {
             $query = $query->whereIn('IdServicioDestino', $ServDestId);
+        }
+        if ($observaciones) {
+            $query = $query->where('Observacion','like', $observaciones);
         }
 
         if ($request['todos'] != 'true') {

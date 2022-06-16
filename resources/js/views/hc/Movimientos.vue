@@ -87,6 +87,16 @@
               </template>
             </v-autocomplete>
           </div>
+          <div class="col-md-3 col-lg-3">
+            <v-text-field
+              dense
+              hide-details
+              outlined
+              clearable
+              v-model="filters.observaciones"
+              label="Observaciones"
+            ></v-text-field>
+          </div>
         </template>
       </c-basic-filters>
     </v-card-title>
@@ -179,6 +189,7 @@ export default {
       empleadosId: null,
       ServDestId: null,
       nroHistoria: null,
+      observaciones: null,
       apePaterno: null,
       apeMaterno: null,
       todos: false,
