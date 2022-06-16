@@ -25,7 +25,7 @@ class MovimientoController extends Controller
         $meta = [];
         $meta['empleados'] = User::CanBarItem('MovimientoHistoria')
             ->DisplaySelect();
-        $meta['serviciosDestino'] = Servicio::DisplaySelect();
+        $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
         return response()->json($meta);
     }
     public function donwload(Request $request, $type)
