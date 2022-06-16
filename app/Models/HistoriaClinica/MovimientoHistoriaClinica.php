@@ -5,6 +5,7 @@ namespace App\Models\HistoriaClinica;
 use App\Models\Paciente;
 use App\Models\Servicio;
 use App\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class MovimientoHistoriaClinica extends Model
@@ -13,31 +14,53 @@ class MovimientoHistoriaClinica extends Model
     protected $table = 'MovimientosHistoriaClinica';
     protected $primaryKey = 'IdMovimiento';
     protected $connection = 'sqlsrv_sigh';
+    protected $appends       = ['MovimientoDevolucion'];
 
+    public function getIsReturnAttribute()
+    {
+        return $this->IdMotivo == 9;
+    }
+    public function getTiempoFueraAttribute()
+    {
+        $diff = null;
+        if (!$this->IsReturn) {
+            $regDev = $this->MovimientoDevolucion;
+            if ($regDev) {
+                $diff = Carbon::parse($this->FechaMovimiento)->diff($regDev->FechaMovimiento)->h;
+            }
+        }
+        return $diff;
+    }
+
+    public function getMovimientoDevolucionAttribute()
+    {
+        return !$this->IsReturn ? self::orderBy('FechaMovimiento')
+            ->where('IdPaciente', $this->IdPaciente)
+            ->whereRaw("FechaMovimiento > {ts'$this->FechaMovimiento'}")->where('IdMotivo', 9)->first() : null;
+    }
 
     public function motivo()
     {
-        return $this->belongsTo(MotivoMovimientoHistoria::class,'IdMotivo');
+        return $this->belongsTo(MotivoMovimientoHistoria::class, 'IdMotivo');
     }
 
     public function paciente()
     {
-        return $this->belongsTo(Paciente::class,'IdPaciente');
+        return $this->belongsTo(Paciente::class, 'IdPaciente');
     }
 
     public function origen()
     {
-        return $this->belongsTo(Servicio::class,'IdServicioOrigen');
+        return $this->belongsTo(Servicio::class, 'IdServicioOrigen');
     }
 
     public function destino()
     {
-        return $this->belongsTo(Servicio::class,'IdServicioDestino');
+        return $this->belongsTo(Servicio::class, 'IdServicioDestino');
     }
 
     public function empleadoArchivo()
     {
-        return $this->belongsTo(User::class,'IdEmpleadoArchivo');
+        return $this->belongsTo(User::class, 'IdEmpleadoArchivo');
     }
-
 }

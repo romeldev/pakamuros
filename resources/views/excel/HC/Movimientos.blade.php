@@ -22,6 +22,8 @@
             <th style="font-weight: bold;">Motivo</th>
             <th style="font-weight: bold;">Archivador</th>
             <th style="font-weight: bold;">Fecha Sol.</th>
+            <th style="font-weight: bold;">Devuelto</th>
+            <th style="font-weight: bold;">Horas Fuera</th>
             <th style="font-weight: bold;">Observacion</th>
         </tr>
     </thead>
@@ -37,11 +39,13 @@
                 <td>{{ $record['motivo'] }}</td>
                 <td>{{ $record['empleadoArchivo'] }}</td>
                 <td>{{ $record['fechaSolicitud'] }}</td>
+                <td>{{ $record['devuelto'] }}</td>
+                <td>{{ $record['tiempoFuera'] }}</td>
                 <td>{{ $record['observacion'] }}</td>
             </tr>
         @endforeach
         <tr>
-            <th colspan="4" style="font-weight: bold;text-align: center;">REPORTE GENERADO POR:
+            <th colspan="8" style="font-weight: bold;text-align: center;">REPORTE GENERADO POR:
                 {{ Auth::user()->FullName }} - {{ \Carbon\Carbon::now()->format('Y-m-d H:i') }}</th>
         </tr>
     </tbody>

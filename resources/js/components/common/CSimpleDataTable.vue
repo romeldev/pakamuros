@@ -104,9 +104,9 @@ export default {
       if (newSearch) {
         this.pagination.current_page = 1;
       }
-      this.loading_submit = await true;
+      this.loading_submit =  true;
       await this.getRecords();
-      this.loading_submit = await false;
+      this.loading_submit =  false;
     },
     getRecords() {
       let url = `/${this.apiResource}/records?`;

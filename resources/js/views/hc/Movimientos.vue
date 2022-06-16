@@ -5,7 +5,7 @@
         :form.sync="filters"
         :resource="apiResource"
         :donwload="donwload"
-        @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
+        @clicked="$refs.seleccionfiltersref.getRecordsByFilter(true)"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
         <template v-slot:title> DONACIONES </template>
@@ -276,6 +276,18 @@ export default {
         align: "start",
         sortable: false,
         value: "fechaSolicitud",
+      },
+      {
+        text: "Devuelto",
+        align: "start",
+        sortable: false,
+        value: "devuelto",
+      },
+      {
+        text: "Horas Fuera",
+        align: "start",
+        sortable: false,
+        value: "tiempoFuera",
       },
       {
         text: "Observacion",
