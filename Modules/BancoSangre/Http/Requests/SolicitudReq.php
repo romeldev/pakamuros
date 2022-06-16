@@ -17,7 +17,10 @@ class SolicitudReq extends FormRequest
             "fechaSolicitud" => "required|date",
             "codigoPostulante" => "integer|nullable",
             "tipodonante_id" => "required",
-            "id_pacienteGalenhos" => "nullable"
+            "id_pacienteGalenhos" => "nullable",
+            "postulante.apellidosnombres" => 'required',
+            "postulante.edad" => 'required|numeric',
+            "postulante.telefono" => 'required|numeric',
         ];
     }
 
@@ -29,5 +32,13 @@ class SolicitudReq extends FormRequest
     public function authorize()
     {
         return true;
+    }
+
+    public function attributes()
+    {
+        return [
+            'postulante.edad' => 'Edad postulante',
+            'postulante.telefono' => 'Telefono postulante',
+        ];
     }
 }

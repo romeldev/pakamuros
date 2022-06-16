@@ -97,6 +97,8 @@
               v-model="form.edad_postulante_anos"
               label="Edad*"
               hide-details="auto"
+              :error="form.errors.has('postulante.edad')"
+              :error-messages="form.errors.get('postulante.edad')"
               readonly
             ></v-text-field>
           </div>
@@ -136,8 +138,8 @@
               v-model="postulante.telefono"
               label="Telefono*"
               hide-details="auto"
-              :error="form.errors.has('telefono')"
-              :error-messages="form.errors.get('telefono')"
+              :error="form.errors.has('postulante.telefono')"
+              :error-messages="form.errors.get('postulante.telefono')"
               :readonly="readonly"
               @change="postulante.isUpdated = true"
             ></v-text-field>
@@ -300,7 +302,9 @@ export default {
           this.item = JSON.parse(JSON.stringify(this.item));
         }
         this.cargarDonante(this.item.postulante.paciente);
-        this.cargarPaciente(this.item.paciente);
+        if (this.item.paciente) {
+            this.cargarPaciente(this.item.paciente);
+        }
         this.form.innerAssignForm(this.item);
       }
     },
@@ -373,11 +377,11 @@ export default {
       this.form.pacienteGalenhos = data.ApellidosNombres;
     },
     cargarDonante(data) {
-      this.form.postulante_id = data.IdPaciente;
-      this.form.edad_postulante_anos = data.Edad;
-      this.getPostulante(data.IdPaciente);
-      this.postulante.fillForce(data);
-      this.postulante.isUpdated = false;
+        this.form.postulante_id = data.IdPaciente;
+        this.form.edad_postulante_anos = data.Edad;
+        this.getPostulante(data.IdPaciente);
+        this.postulante.fillForce(data);
+        this.postulante.isUpdated = false;
       //this.setpostulante = data;
     },
     limpiarPostulante() {

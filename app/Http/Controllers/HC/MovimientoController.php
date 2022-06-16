@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\HC\MovResource;
 use App\Models\Auditoria;
 use App\Models\HistoriaClinica\MovimientoHistoriaClinica;
+use App\Models\Servicio;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -23,12 +24,8 @@ class MovimientoController extends Controller
     {
         $meta = [];
         $meta['empleados'] = User::CanBarItem('MovimientoHistoria')
-            ->get()->transform(function ($item) {
-                return [
-                    'text' => $item->FullName,
-                    'value' => $item->IdEmpleado,
-                ];
-            });
+            ->DisplaySelect();
+        $meta['serviciosDestino'] = Servicio::DisplaySelect();
         return response()->json($meta);
     }
     public function donwload(Request $request, $type)
@@ -47,11 +44,12 @@ class MovimientoController extends Controller
         $apePaterno = $request['apePaterno'];
         $apeMaterno = $request['apeMaterno'];
         $empleadosId = json_decode($request['empleadosId']);
+        $ServDestId = json_decode($request['ServDestId']);
         $request['time_end'] = '23:59:59';
         $periodo = perdiodohelper($request)->getPeriod('Y-m-d H:i:s');
         $date_ini = $periodo->start;
         $date_end = $periodo->end;
-        $query = MovimientoHistoriaClinica::with(['paciente','origen','destino','motivo','empleadoArchivo'])->orderByDesc('FechaMovimiento');
+        $query = MovimientoHistoriaClinica::with(['paciente', 'origen', 'destino', 'motivo', 'empleadoArchivo'])->orderByDesc('FechaMovimiento');
         if ($request['nroHistoria']) {
             $query = $query->whereHas('paciente', function ($q) use ($nroHc) {
                 $q->whereIn('NroHistoriaClinica', $nroHc);
@@ -59,16 +57,19 @@ class MovimientoController extends Controller
         }
         if ($apePaterno) {
             $query = $query->whereHas('paciente', function ($q) use ($apePaterno) {
-                $q->where('ApellidoPaterno', 'like',"$apePaterno%");
+                $q->where('ApellidoPaterno', 'like', "$apePaterno%");
             });
         }
         if ($apeMaterno) {
             $query = $query->whereHas('paciente', function ($q) use ($apeMaterno) {
-                $q->where('ApellidoMaterno', 'like',"$apeMaterno%");
+                $q->where('ApellidoMaterno', 'like', "$apeMaterno%");
             });
         }
         if ($request['empleadosId']) {
             $query = $query->whereIn('IdEmpleadoArchivo', $empleadosId);
+        }
+        if ($request['ServDestId']) {
+            $query = $query->whereIn('IdServicioDestino', $ServDestId);
         }
 
         if ($request['todos'] != 'true') {

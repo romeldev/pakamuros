@@ -19,7 +19,8 @@ class CreateSolicitudsTable extends Migration
             $table->integer('edad_postulante_anos');
             $table->date('fechaSolicitud')->useCurrent();
             $table->time('horaSolicitud')->useCurrent();
-            $table->string('codigoPostulante', 6);
+            $table->string('codigoPostulante', 7);
+            $table->string('codigoDonante', 7);
             $table->bigInteger('estadoexamenfisico_id')->default(1);
             $table->string('obser_examenFisico', 250)->nullable();
             $table->bigInteger('precalificacion_id')->default(1);

@@ -65,6 +65,28 @@
               </template>
             </v-autocomplete>
           </div>
+          <div class="col-md-3 col-lg-3">
+            <v-autocomplete
+              :items="meta.serviciosDestino"
+              outlined
+              multiple
+              chips
+              dense
+              hide-details
+              clearable
+              label="Servicios Destino"
+              v-model="servDestSelected"
+            >
+              <template v-slot:selection="{ item, index }">
+                <v-chip v-if="index === 0">
+                  <span>{{ item.text }}</span>
+                </v-chip>
+                <span v-if="index === 1" class="grey--text text-caption">
+                  (+{{ servDestSelected.length - 1 }} otros)
+                </span>
+              </template>
+            </v-autocomplete>
+          </div>
         </template>
       </c-basic-filters>
     </v-card-title>
@@ -155,6 +177,7 @@ export default {
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),
       empleadosId: null,
+      ServDestId: null,
       nroHistoria: null,
       apePaterno: null,
       apeMaterno: null,
@@ -171,6 +194,18 @@ export default {
           this.filters.empleadosId = JSON.stringify(val);
         } else {
           this.filters.empleadosId = null;
+        }
+      },
+    },
+    servDestSelected: {
+      get() {
+        return JSON.parse(this.filters.ServDestId);
+      },
+      set(val) {
+        if (val.length > 0) {
+          this.filters.ServDestId = JSON.stringify(val);
+        } else {
+          this.filters.ServDestId = null;
         }
       },
     },

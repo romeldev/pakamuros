@@ -65,7 +65,7 @@ if (!function_exists('getDatosEncabezadoPdf')) {
 if (!function_exists('dateFormat')) {
     function dateFormat($date ,$format = 'd-m-Y')
     {
-        return  Carbon::parse($date)->format($format);
+        return  $date ? Carbon::parse($date)->format($format) : $date;
     }
 }
 

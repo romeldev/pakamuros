@@ -2,6 +2,7 @@
 
 namespace Modules\BancoSangre\Models;
 
+use App\User;
 use Illuminate\Database\Eloquent\Model;
 
 class ExamenFisico extends Model
@@ -39,7 +40,7 @@ class ExamenFisico extends Model
 
     public function especialistaEvalua()
     {
-        return $this->belongsTo(Especialista::class);
+        return $this->belongsTo(User::class,'especialista_id');
     }
 
     public function accesoVenoso()

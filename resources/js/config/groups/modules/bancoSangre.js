@@ -1,5 +1,5 @@
 export default {
-    icon: "mdi-blood-bag",
+    icon: "mdi-water",
     clave: "bs",
     title: "Banco Sangre",
     items: [

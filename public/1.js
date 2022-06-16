@@ -1863,6 +1863,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -1993,7 +1995,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 13:
                 _this.cargarDonante(_this.item.postulante.paciente);
 
-                _this.cargarPaciente(_this.item.paciente);
+                if (_this.item.paciente) {
+                  _this.cargarPaciente(_this.item.paciente);
+                }
 
                 _this.form.innerAssignForm(_this.item);
 
@@ -4149,6 +4153,8 @@ var render = function() {
                     outlined: "",
                     label: "Edad*",
                     "hide-details": "auto",
+                    error: _vm.form.errors.has("postulante.edad"),
+                    "error-messages": _vm.form.errors.get("postulante.edad"),
                     readonly: ""
                   },
                   model: {
@@ -4237,8 +4243,10 @@ var render = function() {
                     outlined: "",
                     label: "Telefono*",
                     "hide-details": "auto",
-                    error: _vm.form.errors.has("telefono"),
-                    "error-messages": _vm.form.errors.get("telefono"),
+                    error: _vm.form.errors.has("postulante.telefono"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.telefono"
+                    ),
                     readonly: _vm.readonly
                   },
                   on: {

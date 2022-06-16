@@ -19,6 +19,7 @@ class Solicitud extends Model
         "fechaSolicitud",
         "horaSolicitud",
         "codigoPostulante",
+        "codigoDonante",
         "estadoexamenfisico_id",
         "obser_examenFisico",
         "precalificacion_id",
@@ -120,5 +121,10 @@ class Solicitud extends Model
     public static function generateCodigoPost(): int
     {
         return ((int) parent::max('codigoPostulante')) + 1;
+    }
+
+    public static function generateCodigoDon(): int
+    {
+        return ((int) parent::max('codigoDonante')) + 1;
     }
 }

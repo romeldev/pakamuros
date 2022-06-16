@@ -49,6 +49,7 @@ class SolicitudDonacionController extends Controller
                 $postulante->updatePaciente((object)$request->postulante);
             }
             $filtered['codigoPostulante'] = Solicitud::generateCodigoPost();
+            $filtered['codigoDonante'] = Solicitud::generateCodigoDon();
             $solicitud = new Solicitud($filtered);
             $solicitud->edad_postulante_anos = $postulante->paciente->edad->Edad;
             $viajes = collect($request->viajes);
@@ -75,8 +76,6 @@ class SolicitudDonacionController extends Controller
             if (needle($request->postulante)->isUpdated) {
                 $postulante->updatePaciente((object)$request->postulante);
             }
-            $filtered['codigoPostulante'] = Solicitud::generateCodigoPost();
-            $solicitud = new Solicitud($filtered);
             $solicitud->edad_postulante_anos = $postulante->paciente->edad->Edad;
             $viajes = collect($request->viajes);
             $viajes = $viajes->where('id', '=', null);
@@ -84,8 +83,8 @@ class SolicitudDonacionController extends Controller
                 return new Viaje($viaje);
             });
             //$solicitud->
-            $postulante->solicitudes()->save($solicitud);
-            $postulante->viajes()->saveMany($viajes);
+            //$postulante->solicitudes()->save($solicitud);
+            //$postulante->viajes()->saveMany($viajes);
         } catch (\Throwable $th) {
             DB::rollBack();
             return response()->json($th->getMessage(), 501);
