@@ -14,6 +14,9 @@
             <input type="checkbox" v-model="filters.todos" /> TODOS
           </div>
           <div class="col-md-2 col-lg-2">
+            <input type="checkbox" v-model="filters.sinRetorno" /> SIN/DEVOLUCION
+          </div>
+          <div class="col-md-2 col-lg-2">
             <v-text-field
               dense
               hide-details
@@ -192,6 +195,7 @@ export default {
       observaciones: null,
       apePaterno: null,
       apeMaterno: null,
+      sinRetorno: null,
       todos: false,
     },
   }),

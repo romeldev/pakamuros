@@ -11,6 +11,7 @@ use App\Models\Servicio;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class MovimientoController extends Controller
 {
@@ -42,6 +43,7 @@ class MovimientoController extends Controller
         ini_set('memory_limit', '-1');
         $nroHc = explode(",", $request['nroHistoria']);
         $observaciones = $request['observaciones'];
+        $sinRetorno = $request['sinRetorno'];
         $apePaterno = $request['apePaterno'];
         $apeMaterno = $request['apeMaterno'];
         $empleadosId = json_decode($request['empleadosId']);
@@ -73,7 +75,10 @@ class MovimientoController extends Controller
             $query = $query->whereIn('IdServicioDestino', $ServDestId);
         }
         if ($observaciones) {
-            $query = $query->where('Observacion','like', $observaciones);
+            $query = $query->where('Observacion', 'like', $observaciones);
+        }
+        if ($sinRetorno) {
+            $query = $query->join(DB::raw('SIGH.dbo.HGJ_VIEW_MOVIMIENTOS_HC_SIN_RETORNO AS mov'), 'IdMovimiento', '=', 'mov.IdMov');
         }
 
         if ($request['todos'] != 'true') {
