@@ -24,10 +24,8 @@ class MovimientoHistoriaClinica extends Model
     {
         $diff = null;
         if (!$this->IsReturn) {
-            $regDev = $this->MovimientoDevolucion;
-            if ($regDev) {
-                $diff = Carbon::parse($this->FechaMovimiento)->diff($regDev->FechaMovimiento)->h;
-            }
+            $FechaMovimiento = needle($this->MovimientoDevolucion)->FechaMovimiento ?? Carbon::now();
+            $diff = Carbon::parse($this->FechaMovimiento)->diff($FechaMovimiento)->h;
         }
         return $diff;
     }
