@@ -1,98 +1,103 @@
 <template>
-  <div class="card mb-0 pt-2 pt-md-0">
-    <div
-      class="card-header d-flex justify-space-between"
-      style="background-color: #fff"
-    >
-      <h3 class="my-0">INGRESOS A INVENTARIO DESDE ALMACÉN PRINCIPAL</h3>
-      <v-btn
-        depressed
-        color="success"
-        class="float-right text-xs mr-2"
-        v-if="can(clave, 'Agregar')"
-        :loading="loading"
-        @click="$refs.formIngInv.openForm({ action: 'CREATE' })"
+  <v-card elevation="0">
+    <v-card-title>
+      <c-basic-filters
+        :form.sync="filters"
+        :resource="apiResource"
+        :dateFilters="false"
+        create
+        @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
+        @crudClicked="$refs.formIngInv.openForm({ action: 'CREATE' })"
       >
-        <i class="fa fa-plus"></i> &nbsp; REGISTRAR
-      </v-btn>
-    </div>
-    <div class="card mb-0">
-      <div class="card-body">
-        <simple-data-table
-          :applyCustomer="true"
-          :resource="resource"
-          :headersTable="headers"
-          :filtersAvailable="Array('inventario')"
-          ref="childIngresosSimpleDataTable"
-        >
-          <template slot="inventario" slot-scope="{ item }">
-            <div>{{ item.inventario.almacen.nombre }}</div>
-          </template>
-          <template slot="centro_costo" slot-scope="{ item }">
-            <div>{{ item.inventario.almacen.centro_costo.nombre }}</div>
-          </template>
-          <template slot="actions" slot-scope="{ item }">
-            <v-menu bottom offset-y>
-              <template v-slot:activator="{ on, attrs }">
-                <v-btn
-                  class="ma-0"
-                  v-bind="attrs"
-                  v-on="on"
-                  color="primary"
-                  x-small
-                >
-                  Acciones
-                  <v-icon right dark>
-                    mdi-arrow-down-drop-circle-outline
-                  </v-icon></v-btn
-                >
-              </template>
-              <v-list>
-                <v-list-item
-                  @click="$refs.watchIngInv.openForm({ item: item })"
-                >
-                  <v-list-item-title class="success--text">
-                    <v-icon color="success" left dark> mdi-eye-outline </v-icon>
-                    Ver Detalles
-                  </v-list-item-title>
-                </v-list-item>
-                <v-list-item
-                  v-if="item.show_btns.edit"
-                  @click="
-                    $refs.formIngInv.openForm({ item: item, action: 'UPDATE' })
-                  "
-                >
-                  <v-list-item-title class="blue--text">
-                    <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
-                    Editar
-                  </v-list-item-title>
-                </v-list-item>
-                <v-list-item
-                  @click="eliminar(item)"
-                  color="red"
-                  v-if="item.show_btns.delete"
-                >
-                  <v-list-item-title class="red--text">
-                    <v-icon color="red" left dark>mdi-trash-can-outline</v-icon>
-                    Eliminar
-                  </v-list-item-title>
-                </v-list-item>
-              </v-list>
-            </v-menu>
-          </template>
-        </simple-data-table>
-      </div>
-    </div>
+        <template slot="filters" slot-scope="{ meta }">
+          <div class="col-md-3 col-lg-3">
+            <v-autocomplete
+              :items="meta.inventories"
+              outlined
+              dense
+              hide-details
+              clearable
+              label="Inventario"
+              v-model="filters.inventario_id"
+            >
+            </v-autocomplete>
+          </div>
+        </template>
+      </c-basic-filters>
+    </v-card-title>
+    <v-card-text>
+      <c-simple-data-table
+        :apiResource="apiResource"
+        :headers="headers"
+        :filters="filters"
+        ref="seleccionfiltersref"
+      >
+        <template slot="inventario" slot-scope="{ item }">
+          <div>{{ item.inventario.almacen.nombre }}</div>
+        </template>
+        <template slot="centro_costo" slot-scope="{ item }">
+          <div>{{ item.inventario.almacen.centro_costo.nombre }}</div>
+        </template>
+        <template slot="actions" slot-scope="{ item }">
+          <v-menu bottom offset-y>
+            <template v-slot:activator="{ on, attrs }">
+              <v-btn
+                class="ma-0"
+                v-bind="attrs"
+                v-on="on"
+                color="primary"
+                x-small
+              >
+                Acciones
+                <v-icon right dark>
+                  mdi-arrow-down-drop-circle-outline
+                </v-icon></v-btn
+              >
+            </template>
+            <v-list>
+              <v-list-item @click="$refs.watchIngInv.openForm({ item: item })">
+                <v-list-item-title class="success--text">
+                  <v-icon color="success" left dark> mdi-eye-outline </v-icon>
+                  Ver Detalles
+                </v-list-item-title>
+              </v-list-item>
+              <v-list-item
+                v-if="item.show_btns.edit"
+                @click="
+                  $refs.formIngInv.openForm({ item: item, action: 'UPDATE' })
+                "
+              >
+                <v-list-item-title class="blue--text">
+                  <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
+                  Editar
+                </v-list-item-title>
+              </v-list-item>
+              <v-list-item
+                @click="eliminar(item)"
+                color="red"
+                v-if="item.show_btns.delete"
+              >
+                <v-list-item-title class="red--text">
+                  <v-icon color="red" left dark>mdi-trash-can-outline</v-icon>
+                  Eliminar
+                </v-list-item-title>
+              </v-list-item>
+            </v-list>
+          </v-menu>
+        </template>
+      </c-simple-data-table>
+    </v-card-text>
     <form-bien
       ref="formIngInv"
-      @submit="$refs.childIngresosSimpleDataTable.getRecords()"
+      @submit="$refs.seleccionfiltersref.getRecordsByFilter()"
     ></form-bien>
     <form-view ref="watchIngInv"></form-view>
-  </div>
+  </v-card>
 </template>
 
 <script>
-import SimpleDataTable from "../../components/SimpleDataTableBeta.vue";
+import CBasicFilters from "../../../../../../../resources/js/components/common/CBasicFilters.vue";
+import CSimpleDataTable from "../../../../../../../resources/js/components/common/CSimpleDataTable.vue";
 import FormBien from "./FormBien.vue";
 import FormView from "./FormView.vue";
 export default {
@@ -100,18 +105,19 @@ export default {
     clave: { type: String, required: false, default: "OXPRESC" },
   },
   components: {
-    SimpleDataTable,
     FormBien,
     FormView,
+    CBasicFilters,
+    CSimpleDataTable,
   },
   data: () => ({
     tab: 0,
-    pageSizes: [3, 6, 9],
     loading: false,
-    resource: "almacen/inventario/ingresos",
-    entriesItems: [],
+    apiResource: "almacen/inventario/ingresos",
     headers: [],
-    searchTipesItems: [],
+    filters: new Form({
+      inventario_id: null,
+    }),
     showForm: {
       bien: false,
     },

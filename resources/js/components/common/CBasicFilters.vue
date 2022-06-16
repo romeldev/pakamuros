@@ -42,82 +42,84 @@
       </div>
       <div class="row mt-2" v-if="see_more">
         <slot name="filters" :meta="meta"></slot>
-        <slot name="datefilters">
-          <div class="col-md-3 col-lg-2">
-            <v-select
-              v-model="form.period"
-              :items="periods"
-              @change="changePeriod"
-              label="Periodo"
-              hide-details
-              dense
-              outlined
-            ></v-select>
-          </div>
-          <template
-            v-if="form.period === 'month' || form.period === 'between_months'"
-          >
-            <div class="col-md-4 col-lg-2">
-              <v-text-field
-                v-model="form.month_start"
-                type="month"
-                @change="changeDisabledMonths"
-                value-format="yyyy-MM"
-                format="MM/yyyy"
-                label="Mes de"
+        <template v-if="dateFilters">
+          <slot name="datefilters">
+            <div class="col-md-3 col-lg-2">
+              <v-select
+                v-model="form.period"
+                :items="periods"
+                @change="changePeriod"
+                label="Periodo"
                 hide-details
                 dense
                 outlined
-              ></v-text-field>
+              ></v-select>
             </div>
-          </template>
-          <template v-if="form.period === 'between_months'">
-            <div class="col-md-4 col-lg-2">
-              <v-text-field
-                v-model="form.month_end"
-                type="month"
-                value-format="yyyy-MM"
-                format="MM/yyyy"
-                label="Mes al"
-                hide-details
-                dense
-                outlined
-              ></v-text-field>
-            </div>
-          </template>
-          <template
-            v-if="form.period === 'date' || form.period === 'between_dates'"
-          >
-            <div class="col-md-4 col-lg-2">
-              <v-text-field
-                v-model="form.date_start"
-                type="date"
-                @change="changeDisabledDates"
-                value-format="yyyy-MM-dd"
-                format="dd/MM/yyyy"
-                label="Fecha del"
-                hide-details
-                dense
-                outlined
-              ></v-text-field>
-            </div>
-          </template>
-          <template v-if="form.period === 'between_dates'">
-            <div class="col-md-4 col-lg-2">
-              <v-text-field
-                v-model="form.date_end"
-                type="date"
-                :picker-options="pickerOptionsDates"
-                value-format="yyyy-MM-dd"
-                format="dd/MM/yyyy"
-                label="Fecha al"
-                hide-details
-                dense
-                outlined
-              ></v-text-field>
-            </div>
-          </template>
-        </slot>
+            <template
+              v-if="form.period === 'month' || form.period === 'between_months'"
+            >
+              <div class="col-md-4 col-lg-2">
+                <v-text-field
+                  v-model="form.month_start"
+                  type="month"
+                  @change="changeDisabledMonths"
+                  value-format="yyyy-MM"
+                  format="MM/yyyy"
+                  label="Mes de"
+                  hide-details
+                  dense
+                  outlined
+                ></v-text-field>
+              </div>
+            </template>
+            <template v-if="form.period === 'between_months'">
+              <div class="col-md-4 col-lg-2">
+                <v-text-field
+                  v-model="form.month_end"
+                  type="month"
+                  value-format="yyyy-MM"
+                  format="MM/yyyy"
+                  label="Mes al"
+                  hide-details
+                  dense
+                  outlined
+                ></v-text-field>
+              </div>
+            </template>
+            <template
+              v-if="form.period === 'date' || form.period === 'between_dates'"
+            >
+              <div class="col-md-4 col-lg-2">
+                <v-text-field
+                  v-model="form.date_start"
+                  type="date"
+                  @change="changeDisabledDates"
+                  value-format="yyyy-MM-dd"
+                  format="dd/MM/yyyy"
+                  label="Fecha del"
+                  hide-details
+                  dense
+                  outlined
+                ></v-text-field>
+              </div>
+            </template>
+            <template v-if="form.period === 'between_dates'">
+              <div class="col-md-4 col-lg-2">
+                <v-text-field
+                  v-model="form.date_end"
+                  type="date"
+                  :picker-options="pickerOptionsDates"
+                  value-format="yyyy-MM-dd"
+                  format="dd/MM/yyyy"
+                  label="Fecha al"
+                  hide-details
+                  dense
+                  outlined
+                ></v-text-field>
+              </div>
+            </template>
+          </slot>
+        </template>
         <div class="col-md-4 col-lg-2">
           <v-btn
             color="primary"
@@ -155,6 +157,7 @@
 export default {
   props: {
     form: { type: Object, required: true },
+    dateFilters: { type: Boolean, default: true },
     donwload: { type: Boolean, default: false },
     create: { type: Boolean, default: false },
     resource: { type: String, required: true },

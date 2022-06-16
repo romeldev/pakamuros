@@ -23,7 +23,7 @@ class MovimientoController extends Controller
     public function filters(Request $request)
     {
         $meta = [];
-        $meta['empleados'] = User::CanBarItem('MovimientoHistoria')
+        $meta['empleados'] = User::Orderby('ApellidoPaterno')->Orderby('ApellidoMaterno')->CanBarItem('MovimientoHistoria')
             ->DisplaySelect();
         $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
         return response()->json($meta);
