@@ -77,7 +77,7 @@ class MovimientoController extends Controller
         if ($observaciones) {
             $query = $query->where('Observacion', 'like', $observaciones);
         }
-        if ($sinRetorno) {
+        if ($sinRetorno == 'true') {
             $query = $query->join(DB::raw('SIGH.dbo.HGJ_VIEW_MOVIMIENTOS_HC_SIN_RETORNO AS mov'), 'IdMovimiento', '=', 'mov.IdMov');
         }
 
