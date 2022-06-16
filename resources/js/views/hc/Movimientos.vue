@@ -248,6 +248,18 @@ export default {
         value: "fechaMovimiento",
       },
       {
+        text: "Horas Fuera",
+        align: "start",
+        sortable: false,
+        value: "tiempoFuera",
+      },
+      {
+        text: "Devuelto",
+        align: "start",
+        sortable: false,
+        value: "devuelto",
+      },
+      {
         text: "Origen",
         align: "start",
         sortable: false,
@@ -276,18 +288,6 @@ export default {
         align: "start",
         sortable: false,
         value: "fechaSolicitud",
-      },
-      {
-        text: "Devuelto",
-        align: "start",
-        sortable: false,
-        value: "devuelto",
-      },
-      {
-        text: "Horas Fuera",
-        align: "start",
-        sortable: false,
-        value: "tiempoFuera",
       },
       {
         text: "Observacion",
