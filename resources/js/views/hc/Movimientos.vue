@@ -314,9 +314,7 @@ export default {
       axios
         .post(`/hc/movimientos/notificacionVencidos`,this.filters)
         .then(({ data }) => {
-            console.log(data);
             data.forEach(element => {
-                console.log(element);
               this.$store.dispatch("ADD_NOTIFICATION", {
                 key: `MovHCVencidos${element.tipo}`,
                 class: "ordenes-pendientes text--white",
