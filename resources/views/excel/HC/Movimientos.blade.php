@@ -17,13 +17,13 @@
             <th style="font-weight: bold;">Paciente</th>
             <th style="font-weight: bold;">HC</th>
             <th style="font-weight: bold;">Fecha Mov.</th>
+            <th style="font-weight: bold;">Devuelto</th>
+            <th style="font-weight: bold;">Horas Fuera</th>
             <th style="font-weight: bold;">Origen</th>
             <th style="font-weight: bold;">Destino</th>
             <th style="font-weight: bold;">Motivo</th>
             <th style="font-weight: bold;">Archivador</th>
             <th style="font-weight: bold;">Fecha Sol.</th>
-            <th style="font-weight: bold;">Devuelto</th>
-            <th style="font-weight: bold;">Horas Fuera</th>
             <th style="font-weight: bold;">Observacion</th>
         </tr>
     </thead>
@@ -34,13 +34,13 @@
                 <td>{{ $record['paciente'] }}</td>
                 <td>{{ $record['nroHC'] }}</td>
                 <td>{{ $record['fechaMovimiento'] }}</td>
+                <td>{{ $record['devuelto'] }}</td>
+                <td>{{ $record['tiempoFuera'] }}</td>
                 <td>{{ $record['origen'] }}</td>
                 <td>{{ $record['destino'] }}</td>
                 <td>{{ $record['motivo'] }}</td>
                 <td>{{ $record['empleadoArchivo'] }}</td>
                 <td>{{ $record['fechaSolicitud'] }}</td>
-                <td>{{ $record['devuelto'] }}</td>
-                <td>{{ $record['tiempoFuera'] }}</td>
                 <td>{{ $record['observacion'] }}</td>
             </tr>
         @endforeach

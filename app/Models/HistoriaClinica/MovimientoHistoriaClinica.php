@@ -25,6 +25,7 @@ class MovimientoHistoriaClinica extends Model
         $diff = null;
         if (!$this->IsReturn) {
             $FechaMovimiento = needle($this->MovimientoDevolucion)->FechaMovimiento ?? Carbon::now();
+            dd(dateFormat($this->FechaMovimiento, 'Y-m-d H:i:s'));
             $diff = Carbon::parse(dateFormat($this->FechaMovimiento, 'Y-m-d H:i:s'))->diffInHours($FechaMovimiento);
         }
         return $diff;
