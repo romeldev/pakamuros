@@ -20,7 +20,7 @@ class MovResource extends JsonResource
             'nroHC' => $this->paciente->NroHistoriaClinica,
             'fechaMovimiento' => dateFormat($this->FechaMovimiento, 'd-m-Y H:i:s'),
             'origen' => $this->origen->Nombre,
-            'destino' => $this->destino->Nombre,
+            'destino' => $this->destino->TipoServicio->Abreviatura ." - ". $this->destino->Nombre,
             'motivo' => $this->motivo->Descripcion,
             'observacion' => $this->Observacion,
             'empleadoArchivo' => $this->empleadoArchivo->FullName,

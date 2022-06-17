@@ -10,12 +10,16 @@
       >
         <template v-slot:title> DONACIONES </template>
         <template slot="filters" slot-scope="{ meta }">
-          <div class="col-md-1 col-lg-1">
+          <div class="col-md-2 col-lg-2">
             <input type="checkbox" v-model="filters.todos" /> TODOS
           </div>
           <div class="col-md-2 col-lg-2">
             <input type="checkbox" v-model="filters.sinRetorno" />
             SIN/DEVOLUCION
+          </div>
+          <div class="col-md-2 col-lg-2">
+            <input type="checkbox" v-model="filters.vencidos" />
+            VENCIDOS
           </div>
           <div class="col-md-2 col-lg-2">
             <v-text-field
@@ -26,6 +30,28 @@
               v-model="filters.nroHistoria"
               label="Nro HC"
             ></v-text-field>
+          </div>
+          <div class="col-md-3 col-lg-3">
+            <v-autocomplete
+              :items="meta.serviciosDestino"
+              outlined
+              multiple
+              chips
+              dense
+              hide-details
+              clearable
+              label="Servicios Destino"
+              v-model="servDestSelected"
+            >
+              <template v-slot:selection="{ item, index }">
+                <v-chip v-if="index === 0">
+                  <span>{{ item.text }}</span>
+                </v-chip>
+                <span v-if="index === 1" class="grey--text text-caption">
+                  (+{{ servDestSelected.length - 1 }} otros)
+                </span>
+              </template>
+            </v-autocomplete>
           </div>
           <div class="col-md-3 col-lg-3">
             <v-text-field
@@ -65,28 +91,6 @@
                 </v-chip>
                 <span v-if="index === 1" class="grey--text text-caption">
                   (+{{ empleadosSelected.length - 1 }} otros)
-                </span>
-              </template>
-            </v-autocomplete>
-          </div>
-          <div class="col-md-3 col-lg-3">
-            <v-autocomplete
-              :items="meta.serviciosDestino"
-              outlined
-              multiple
-              chips
-              dense
-              hide-details
-              clearable
-              label="Servicios Destino"
-              v-model="servDestSelected"
-            >
-              <template v-slot:selection="{ item, index }">
-                <v-chip v-if="index === 0">
-                  <span>{{ item.text }}</span>
-                </v-chip>
-                <span v-if="index === 1" class="grey--text text-caption">
-                  (+{{ servDestSelected.length - 1 }} otros)
                 </span>
               </template>
             </v-autocomplete>
@@ -198,6 +202,7 @@ export default {
       apeMaterno: null,
       sinRetorno: null,
       todos: false,
+      vencidos: false,
     },
   }),
   computed: {

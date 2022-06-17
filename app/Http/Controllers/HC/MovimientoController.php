@@ -66,6 +66,7 @@ class MovimientoController extends Controller
         $nroHc = isset($request['nroHistoria']) ? explode(",", $request['nroHistoria']) : null;
         $observaciones = $request['observaciones'];
         $sinRetorno = $request['sinRetorno'];
+        $vencidos = $request['vencidos'];
         $apePaterno = $request['apePaterno'];
         $apeMaterno = $request['apeMaterno'];
         $request['time_end'] = '23:59:59';
@@ -99,8 +100,12 @@ class MovimientoController extends Controller
         if ($observaciones) {
             $query = $query->where('Observacion', 'like', $observaciones);
         }
-        if ($sinRetorno == 'true') {
+
+        if ($sinRetorno == 'true' || $vencidos == 'true') {
             $query = $query->join(DB::raw('SIGH.dbo.HGJ_VIEW_MOVIMIENTOS_HC_SIN_RETORNO AS mov'), 'IdMovimiento', '=', 'mov.IdMov');
+        }
+        if ($vencidos == 'true') {
+            $query = $query->where('mov.vencido', true);
         }
 
         if ($request['todos'] != 'true') {
