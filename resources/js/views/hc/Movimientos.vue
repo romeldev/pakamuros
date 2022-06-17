@@ -119,6 +119,14 @@
         <template slot="fechaSolicitud" slot-scope="{ item }">
           <div>{{ item.fechaSolicitud }} {{ item.horaSolicitud }}</div>
         </template>
+        <template slot="devuelto" slot-scope="{ item }">
+          <v-chip small label>
+            <v-icon v-if="item.vencido" color="error"
+            title="SUPERO TIEMPO FUERA"
+              >mdi-alert-decagram </v-icon
+            >{{ item.devuelto }}
+          </v-chip>
+        </template>
         <template slot="postulante" slot-scope="{ item }">
           <div>{{ item.postulante.paciente.ApellidosNombres }}</div>
         </template>
@@ -271,6 +279,12 @@ export default {
         value: "devuelto",
       },
       {
+        text: "Vencido",
+        align: "start",
+        sortable: false,
+        value: "vencido",
+      },
+      {
         text: "Origen",
         align: "start",
         sortable: false,
@@ -317,15 +331,15 @@ export default {
     },
     loadImcompleteItems() {
       axios
-        .post(`/hc/movimientos/notificacionVencidos`,this.filters)
+        .post(`/hc/movimientos/notificacionVencidos`, this.filters)
         .then(({ data }) => {
-            data.forEach(element => {
-              this.$store.dispatch("ADD_NOTIFICATION", {
-                key: `MovHCVencidos${element.tipo}`,
-                class: "ordenes-pendientes text--white",
-                message: `${element.cantidad} VENCIDOS EN ${element.tipo}`,
-              });
+          data.forEach((element) => {
+            this.$store.dispatch("ADD_NOTIFICATION", {
+              key: `MovHCVencidos${element.tipo}`,
+              class: "ordenes-pendientes text--white",
+              message: `${element.cantidad} VENCIDOS EN ${element.tipo}`,
             });
+          });
         })
         .catch((error) => {});
     },

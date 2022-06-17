@@ -28,6 +28,7 @@ class MovResource extends JsonResource
             'movimientoDevolucion' => $this->MovimientoDevolucion,
             'devuelto' => $this->IsReturn ? null : ($this->MovimientoDevolucion ? 'SI' : 'NO'),
             'tiempoFuera' => $this->tiempoFuera,
+            'vencido' => $this->funShowAlert($this->destino->TipoServicio),
         ];
         return parent::toArray($request);
     }
