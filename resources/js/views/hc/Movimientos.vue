@@ -279,12 +279,6 @@ export default {
         value: "devuelto",
       },
       {
-        text: "Vencido",
-        align: "start",
-        sortable: false,
-        value: "vencido",
-      },
-      {
         text: "Origen",
         align: "start",
         sortable: false,
