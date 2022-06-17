@@ -30,6 +30,32 @@ class MovimientoHistoriaClinica extends Model
         return $diff;
     }
 
+    public function getShowAlertAttribute()
+    {
+
+        return $this->funShowAlert($this->destino->tipoServicio);
+    }
+
+    public function funShowAlert($tipoServ)
+    {
+        $state = false;
+        if (!$this->IsReturn) {
+            $horas = $this->TiempoFuera;
+            if ($horas > 24) {
+                switch ($tipoServ->Abreviatura) {
+                    case 'HOSP':
+                        $state = $horas > 48;
+                        break;
+
+                    default:
+                        $state = $horas > 24;
+                        break;
+                }
+            }
+        }
+        return $state;
+    }
+
     public function getMovimientoDevolucionAttribute()
     {
         return !$this->IsReturn ? self::orderBy('FechaMovimiento')

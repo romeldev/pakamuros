@@ -38,17 +38,39 @@ class MovimientoController extends Controller
 
         return (new MovExport())->resources($resources)->download('Movimientos de Historia Clinica' . Carbon::now() . '.xlsx');
     }
+
+    public function movimientosVencidos(Request $request)
+    {
+        $resources = $this->getRecords($request->all())->get()->transform(function ($item) {
+            $tipoServ = $item->destino->tipoServicio;
+            return [
+                'NroHc' => $item->paciente->NroHistoriaClinica,
+                'tipo'   => $tipoServ->Abreviatura,
+                'horas'  => $item->destino->tipoServicio->Abreviatura,
+                'showAlert' => $item->funShowAlert($tipoServ),
+            ];
+        });
+        $resources = collect($resources)->where('showAlert', true);
+        $resources = $resources->groupBy('tipo');
+        $resources = $resources->map(function ($item) {
+            return [
+                'tipo' => $item[0]['tipo'] ?? '',
+                'cantidad' => count($item)
+            ];
+        });
+        return response()->json(array_values($resources->toArray()));
+    }
     private function getRecords(array $request)
     {
         ini_set('memory_limit', '-1');
-        $nroHc = explode(",", $request['nroHistoria']);
+        $nroHc = isset($request['nroHistoria']) ? explode(",", $request['nroHistoria']) : null;
         $observaciones = $request['observaciones'];
         $sinRetorno = $request['sinRetorno'];
         $apePaterno = $request['apePaterno'];
         $apeMaterno = $request['apeMaterno'];
+        $request['time_end'] = '23:59:59';
         $empleadosId = json_decode($request['empleadosId']);
         $ServDestId = json_decode($request['ServDestId']);
-        $request['time_end'] = '23:59:59';
         $periodo = perdiodohelper($request)->getPeriod('Y-m-d H:i:s');
         $date_ini = $periodo->start;
         $date_end = $periodo->end;

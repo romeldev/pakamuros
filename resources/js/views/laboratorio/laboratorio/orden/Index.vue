@@ -565,7 +565,7 @@ export default {
         .post(`/api/laboratorio/orden/incomplete-list`)
         .then(({ data }) => {
           if (data.message == "OK") {
-            let _cant = data.ordenes.CANT;
+            let _cant = data.ordenes;
             if (_cant > 0) {
               this.$store.dispatch("ADD_NOTIFICATION", {
                 key: "OrdenesPendientes",

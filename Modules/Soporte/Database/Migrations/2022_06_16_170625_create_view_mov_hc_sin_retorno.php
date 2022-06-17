@@ -16,12 +16,11 @@ class CreateViewMovHcSinRetorno extends Migration
         DB::connection("sqlsrv_sigh")->statement("
         CREATE VIEW HGJ_VIEW_MOVIMIENTOS_HC_SIN_RETORNO
         AS
-        SELECT mov_glob.IdMovimiento AS IdMov FROM MovimientosHistoriaClinica AS mov_glob
-        LEFT JOIN MovimientosHistoriaClinica AS mov_post
-        ON mov_glob.IdPaciente = mov_post.IdPaciente AND mov_post.IdMotivo != 9
-        AND mov_post.FechaMovimiento > mov_glob.FechaMovimiento
-        WHERE mov_glob.IdMotivo != 9  AND mov_post.IdMotivo IS NULL
-        GROUP BY mov_glob.IdMovimiento
+        SELECT presOne.IdMovimiento AS IdMov, DATEDIFF(hour,presOne.FechaMovimiento, GETDATE()) as horasFuera
+        FROM   dbo.MovimientosHistoriaClinica AS presOne LEFT OUTER JOIN
+        dbo.MovimientosHistoriaClinica AS presTwo ON presOne.IdPaciente = presTwo.IdPaciente
+	    AND presOne.IdMovimiento < presTwo.IdMovimiento AND presTwo.IdMotivo = 9
+        WHERE  (presOne.IdMotivo <> 9) AND (presTwo.IdMovimiento IS NULL)
         ");
     }
 

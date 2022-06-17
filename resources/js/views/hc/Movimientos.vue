@@ -14,7 +14,8 @@
             <input type="checkbox" v-model="filters.todos" /> TODOS
           </div>
           <div class="col-md-2 col-lg-2">
-            <input type="checkbox" v-model="filters.sinRetorno" /> SIN/DEVOLUCION
+            <input type="checkbox" v-model="filters.sinRetorno" />
+            SIN/DEVOLUCION
           </div>
           <div class="col-md-2 col-lg-2">
             <v-text-field
@@ -226,6 +227,7 @@ export default {
     },
   },
   mounted() {
+    this.loadImcompleteItems();
     this.headers = [
       {
         text: "Id",
@@ -303,10 +305,26 @@ export default {
   },
   methods: {
     callAction(action) {
-      console.log(action);
+      //console.log(action);
     },
     generateDoc(id) {
       window.open(`/${this.apiResource}/print/${id}`, "_blank");
+    },
+    loadImcompleteItems() {
+      axios
+        .post(`/hc/movimientos/notificacionVencidos`,this.filters)
+        .then(({ data }) => {
+            console.log(data);
+            data.forEach(element => {
+                console.log(element);
+              this.$store.dispatch("ADD_NOTIFICATION", {
+                key: `MovHCVencidos${element.tipo}`,
+                class: "ordenes-pendientes text--white",
+                message: `${element.cantidad} VENCIDOS EN ${element.tipo}`,
+              });
+            });
+        })
+        .catch((error) => {});
     },
   },
 };

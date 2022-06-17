@@ -82,6 +82,7 @@ Route::group(['prefix' => 'hc','namespace' => 'HC'], function () {
         Route::get('records', 'MovimientoController@records');
         Route::get('filter', 'MovimientoController@filters');
         Route::get('{type}', 'MovimientoController@donwload');
+        Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
     });
 });
 
