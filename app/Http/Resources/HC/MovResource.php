@@ -16,14 +16,14 @@ class MovResource extends JsonResource
     {
         return [
             'id' => $this->IdMovimiento,
-            'paciente' => $this->paciente->FullName,
-            'nroHC' => $this->paciente->NroHistoriaClinica,
+            'paciente' => needle($this->paciente)->FullName,
+            'nroHC' => needle($this->paciente)->NroHistoriaClinica,
             'fechaMovimiento' => dateFormat($this->FechaMovimiento, 'd-m-Y H:i:s'),
             'origen' => needle($this->origen)->Nombre,
             'destino' => $this->destino->TipoServicio->Abreviatura ." - ". $this->destino->Nombre,
             'motivo' => $this->motivo->Descripcion,
             'observacion' => $this->Observacion,
-            'empleadoArchivo' => $this->empleadoArchivo->FullName,
+            'empleadoArchivo' => needle($this->empleadoArchivo)->FullName,
             'fechaSolicitud' => $this->FechaCita ? dateFormat($this->FechaCita, 'd-m-Y H:i:s') : null,
             'movimientoDevolucion' => $this->MovimientoDevolucion,
             'devuelto' => $this->IsReturn ? null : ($this->MovimientoDevolucion ? 'SI' : 'NO'),
