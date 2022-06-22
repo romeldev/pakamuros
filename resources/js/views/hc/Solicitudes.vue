@@ -117,7 +117,7 @@
         <template slot="ApellidoPaterno" slot-scope="{ item }">
           <div>
             {{
-              `${item.ApellidoPaterno} ${item.ApellidoMaterno} ${item.PrimerNombre} ${item.SegundoNombre}`
+              `${item.ApellidoPaterno} ${item.ApellidoMaterno} ${item.PrimerNombre}`
             }}
           </div>
         </template>
