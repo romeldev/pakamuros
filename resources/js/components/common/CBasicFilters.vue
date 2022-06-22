@@ -134,21 +134,23 @@
       </div>
     </div>
     <div class="col-12" v-if="donwload">
-      <template>
-        <v-btn
-          color="error"
-          disabled
-          @click.prevent="clickDownload('pdf')"
-          :loading="loading_submit"
-          ><v-icon left> mdi-file-pdf </v-icon>Exportar PDF</v-btn
-        >
-        <v-btn
-          color="success"
-          @click.prevent="clickDownload('excel')"
-          :loading="loading_submit"
-          ><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel</v-btn
-        >
-      </template>
+      <slot name="downloads">
+        <template>
+          <v-btn
+            color="error"
+            disabled
+            @click.prevent="clickDownload('pdf')"
+            :loading="loading_submit"
+            ><v-icon left> mdi-file-pdf </v-icon>Exportar PDF</v-btn
+          >
+          <v-btn
+            color="success"
+            @click.prevent="clickDownload('excel')"
+            :loading="loading_submit"
+            ><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel</v-btn
+          >
+        </template>
+      </slot>
     </div>
   </div>
 </template>

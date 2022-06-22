@@ -78,6 +78,12 @@ Route::group(['prefix' => 'reports','namespace' => 'Report'], function () {
 });
 
 Route::group(['prefix' => 'hc','namespace' => 'HC'], function () {
+    Route::group(['prefix' => 'solicitadas'], function () {
+        Route::get('records', 'SolicitadoController@records');
+        Route::get('filter', 'SolicitadoController@filters');
+        Route::get('{type}', 'SolicitadoController@donwload');
+        Route::post('notificacionVencidos', 'SolicitadoController@movimientosVencidos');
+    });
     Route::group(['prefix' => 'movimientos'], function () {
         Route::get('records', 'MovimientoController@records');
         Route::get('filter', 'MovimientoController@filters');

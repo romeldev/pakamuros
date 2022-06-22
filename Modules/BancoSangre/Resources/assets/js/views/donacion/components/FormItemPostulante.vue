@@ -249,21 +249,34 @@ export default {
       otros: null,
     }),
     postulante: new Form({
-      IdPaciente: null,
-      apellidosnombres: null,
-      sexo: null,
-      fecha_nac: null,
-      edad: null,
-      procedencia: null,
-      idEstadoCivil: null,
-      domicilio: null,
-      distrito: null,
-      provincia: null,
-      departamento: null,
-      idTipoOcupacion: null,
-      telefono: null,
-      email: null,
-      lugar_trabajo: null,
+      Email: null,
+      ApellidoPaterno: null,
+      ApellidoMaterno: null,
+      PrimerNombre: null,
+      SegundoNombre: null,
+      TercerNombre: null,
+      FechaNacimiento: null,
+      NroDocumento: null,
+      Telefono: null,
+      DireccionDomicilio: null,
+      IdTipoSexo: null,
+      IdProcedencia: null,
+      IdGradoInstruccion: null,
+      IdEstadoCivil: null,
+      IdDocIdentidad: null,
+      IdTipoOcupacion: null,
+      IdCentroPobladoNacimiento: null,
+      IdCentroPobladoDomicilio: null,
+      IdCentroPobladoProcedencia: null,
+      IdPaisDomicilio: null,
+      IdPaisProcedencia: null,
+      IdPaisNacimiento: null,
+      IdDistritoProcedencia: null,
+      IdDistritoDomicilio: null,
+      IdDistritoNacimiento: null,
+      IdEtnia: null,
+      GrupoSanguineo: null,
+      FactorRh: null,
       isUpdated: false,
     }),
     tableHeaders: [
@@ -303,7 +316,7 @@ export default {
         }
         this.cargarDonante(this.item.postulante.paciente);
         if (this.item.paciente) {
-            this.cargarPaciente(this.item.paciente);
+          this.cargarPaciente(this.item.paciente);
         }
         this.form.innerAssignForm(this.item);
       }
@@ -377,11 +390,11 @@ export default {
       this.form.pacienteGalenhos = data.ApellidosNombres;
     },
     cargarDonante(data) {
-        this.form.postulante_id = data.IdPaciente;
-        this.form.edad_postulante_anos = data.Edad;
-        this.getPostulante(data.IdPaciente);
-        this.postulante.fillForce(data);
-        this.postulante.isUpdated = false;
+      this.form.postulante_id = data.IdPaciente;
+      this.form.edad_postulante_anos = data.Edad;
+      this.getPostulante(data.IdPaciente);
+      this.postulante.fillForce(data);
+      this.postulante.isUpdated = false;
       //this.setpostulante = data;
     },
     limpiarPostulante() {
