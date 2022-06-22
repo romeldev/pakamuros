@@ -2,6 +2,7 @@
 
 namespace Modules\BancoSangre\Http\Controllers;
 
+use App\Models\Admision\TipoDocIdentidad;
 use Illuminate\Routing\Controller;
 use App\Models\Admision\TipoEstadoCivil;
 use App\Models\Admision\TipoOcupacion;
@@ -42,6 +43,7 @@ class CommonController extends Controller
         $meta['ocupaciones'] = TipoOcupacion::DisplaySelect();
         $meta['tipos_donante'] = TiposDonante::DisplaySelect();
         $meta['permanencias'] = Permanencia::DisplaySelect();
+        $meta['tipos_doc'] = TipoDocIdentidad::whereIn('IdDocIdentidad',[1,2,3,4,11])->DisplaySelect();
         return response()->json($meta);
     }
 

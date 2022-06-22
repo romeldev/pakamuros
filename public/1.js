@@ -1865,6 +1865,65 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -1906,9 +1965,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         Email: null,
         ApellidoPaterno: null,
         ApellidoMaterno: null,
-        PrimerNombre: null,
-        SegundoNombre: null,
-        TercerNombre: null,
+        Nombres: null,
         FechaNacimiento: null,
         NroDocumento: null,
         Telefono: null,
@@ -1917,7 +1974,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdProcedencia: null,
         IdGradoInstruccion: null,
         IdEstadoCivil: null,
-        IdDocIdentidad: null,
+        IdDocIdentidad: 1,
         IdTipoOcupacion: null,
         IdCentroPobladoNacimiento: null,
         IdCentroPobladoDomicilio: null,
@@ -2181,6 +2238,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
         if (data.id) {
           _this4.form.viajes = data.viajes;
+        }
+      });
+    },
+    searchDNI: function searchDNI() {
+      axios.get("/common", {
+        params: {
+          service: "searchDNI"
         }
       });
     }
@@ -4090,6 +4154,151 @@ var render = function() {
         _vm._v(" "),
         _c("div", { staticClass: "p-1 col-sm-6" }, [
           _c("div", { staticClass: "p-2 row" }, [
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-6" },
+              [
+                _c("v-select", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    items: _vm.meta.tipos_doc,
+                    "hide-details": "auto",
+                    label: "Tip. Doc"
+                  },
+                  model: {
+                    value: _vm.postulante.IdDocIdentidad,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "IdDocIdentidad", $$v)
+                    },
+                    expression: "postulante.IdDocIdentidad"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-6" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    label: "N° Documento",
+                    clearable: "",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("postulante.NroDocumento"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.NroDocumento"
+                    )
+                  },
+                  on: {
+                    keyup: function($event) {
+                      if (
+                        !$event.type.indexOf("key") &&
+                        _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")
+                      ) {
+                        return null
+                      }
+                      return _vm.searchDNI()
+                    }
+                  },
+                  model: {
+                    value: _vm.postulante.NroDocumento,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "NroDocumento", $$v)
+                    },
+                    expression: "postulante.NroDocumento"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-6" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    label: "Apellido Pater.",
+                    clearable: "",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("postulante.ApellidoPaterno"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.ApellidoPaterno"
+                    )
+                  },
+                  model: {
+                    value: _vm.postulante.ApellidoPaterno,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "ApellidoPaterno", $$v)
+                    },
+                    expression: "postulante.ApellidoPaterno"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-6" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    label: "Apellido Matern.",
+                    clearable: "",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("postulante.ApellidoMaterno"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.ApellidoMaterno"
+                    )
+                  },
+                  model: {
+                    value: _vm.postulante.ApellidoMaterno,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "ApellidoMaterno", $$v)
+                    },
+                    expression: "postulante.ApellidoMaterno"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-12" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    label: "Nombres",
+                    clearable: "",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("postulante.Nombres"),
+                    "error-messages": _vm.form.errors.get("postulante.Nombres")
+                  },
+                  model: {
+                    value: _vm.postulante.Nombres,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "Nombres", $$v)
+                    },
+                    expression: "postulante.Nombres"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
             _c(
               "div",
               { staticClass: "p-1 col-sm-12" },

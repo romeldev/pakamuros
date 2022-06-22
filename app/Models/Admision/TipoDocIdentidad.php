@@ -10,4 +10,14 @@ class TipoDocIdentidad extends Model
     protected $table = 'TiposDocIdentidad';
     protected $primaryKey = 'IdDocIdentidad';
     protected $connection = 'sqlsrv_sigh';
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value'  => $item->IdDocIdentidad,
+                'text'   => $item->Descripcion
+            ];
+        });
+    }
 }

@@ -62,6 +62,65 @@
       </div>
       <div class="p-1 col-sm-6">
         <div class="p-2 row">
+          <div class="p-1 col-sm-6">
+            <v-select
+              dense
+              outlined
+              :items="meta.tipos_doc"
+              hide-details="auto"
+              v-model="postulante.IdDocIdentidad"
+              label="Tip. Doc"
+            ></v-select>
+          </div>
+          <div class="p-1 col-sm-6">
+            <v-text-field
+              dense
+              outlined
+              v-model="postulante.NroDocumento"
+              label="N° Documento"
+              clearable
+              hide-details="auto"
+              v-on:keyup.enter="searchDNI()"
+              :error="form.errors.has('postulante.NroDocumento')"
+              :error-messages="form.errors.get('postulante.NroDocumento')"
+            ></v-text-field>
+          </div>
+          <div class="p-1 col-sm-6">
+            <v-text-field
+              dense
+              outlined
+              v-model="postulante.ApellidoPaterno"
+              label="Apellido Pater."
+              clearable
+              hide-details="auto"
+              :error="form.errors.has('postulante.ApellidoPaterno')"
+              :error-messages="form.errors.get('postulante.ApellidoPaterno')"
+            ></v-text-field>
+          </div>
+          <div class="p-1 col-sm-6">
+            <v-text-field
+              dense
+              outlined
+              v-model="postulante.ApellidoMaterno"
+              label="Apellido Matern."
+              clearable
+              hide-details="auto"
+              :error="form.errors.has('postulante.ApellidoMaterno')"
+              :error-messages="form.errors.get('postulante.ApellidoMaterno')"
+            ></v-text-field>
+          </div>
+          <div class="p-1 col-sm-12">
+            <v-text-field
+              dense
+              outlined
+              v-model="postulante.Nombres"
+              label="Nombres"
+              clearable
+              hide-details="auto"
+              :error="form.errors.has('postulante.Nombres')"
+              :error-messages="form.errors.get('postulante.Nombres')"
+            ></v-text-field>
+          </div>
           <div class="p-1 col-sm-12">
             <v-text-field
               dense
@@ -78,7 +137,7 @@
               v-on:keyup.enter="$refs.don_mdl_don.openModal()"
             ></v-text-field>
           </div>
-          <!-- box_id -->
+
           <div class="p-1 col-sm-4">
             <v-text-field
               dense
@@ -252,9 +311,7 @@ export default {
       Email: null,
       ApellidoPaterno: null,
       ApellidoMaterno: null,
-      PrimerNombre: null,
-      SegundoNombre: null,
-      TercerNombre: null,
+      Nombres: null,
       FechaNacimiento: null,
       NroDocumento: null,
       Telefono: null,
@@ -263,7 +320,7 @@ export default {
       IdProcedencia: null,
       IdGradoInstruccion: null,
       IdEstadoCivil: null,
-      IdDocIdentidad: null,
+      IdDocIdentidad: 1,
       IdTipoOcupacion: null,
       IdCentroPobladoNacimiento: null,
       IdCentroPobladoDomicilio: null,
@@ -412,6 +469,9 @@ export default {
             this.form.viajes = data.viajes;
           }
         });
+    },
+    searchDNI() {
+      axios.get(`/common`, { params: { service: "searchDNI" } });
     },
   },
 };
