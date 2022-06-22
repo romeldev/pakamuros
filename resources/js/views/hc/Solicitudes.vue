@@ -26,7 +26,7 @@
               dense
               outlined
               type="time"
-              v-model="filters.date_start"
+              v-model="filters.time_start"
               label="Hora inicio"
             ></v-text-field>
           </div>
@@ -46,7 +46,7 @@
               dense
               outlined
               type="time"
-              v-model="filters.date_start"
+              v-model="filters.time_end"
               label="Hora fin"
             ></v-text-field>
           </div>
