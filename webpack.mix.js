@@ -32,8 +32,8 @@ mix.js('resources/js/app.js', 'public/js')
     .copy('resources/sass/style_pdf_print.css', 'public/css')
     .copy('resources/img', 'public/img');
 
-if (mix.inProduction()) {
     mix.version();
+if (mix.inProduction()) {
 }
 
 //mix.browserSync('sgh.test');

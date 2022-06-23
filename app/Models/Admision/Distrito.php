@@ -18,7 +18,8 @@ class Distrito extends Model
         return $builder->get()->transform(function ($item) {
             return [
                 'value'  => $item->IdDistrito,
-                'text'   => $item->Nombre
+                'text'   => $item->Nombre,
+                'idReniec'   => $item->IdReniec,
             ];
         });
     }

@@ -18,7 +18,8 @@ class Departamento extends Model
         return $builder->get()->transform(function ($item) {
             return [
                 'value'  => $item->IdDepartamento,
-                'text'   => $item->Nombre
+                'text'   => $item->Nombre,
+                'idReniec'   => $item->idReniec,
             ];
         });
     }

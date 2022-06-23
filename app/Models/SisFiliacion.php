@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Classes\SOAP\SOAPClass;
+use App\Classes\SOAP\SOAPPost;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
@@ -78,7 +79,7 @@ class SisFiliacion extends Model
         }
     }
 
-    public static function buscarAsegurados($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
+    public static function buscarAseguradosDEPRECATED($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
     {
         $servicio = "http://app.sis.gob.pe/edi/RecepcionTrama.asmx?wsdl";
         // Instanciar SOAP
@@ -99,7 +100,7 @@ class SisFiliacion extends Model
             return null;
         }
     }
-    public static function buscarAseguradosOptional($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
+    public static function buscarAsegurados($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
     {
         $parametros  = (object)[
             "Disa"         => $disa,
@@ -108,8 +109,10 @@ class SisFiliacion extends Model
             "Correlativo"  => $correlativo,
             "CodTabla"     => $codTabla
         ];
-        $sisSOAP = new SOAPClass($parametros);
-        $sisSOAP->createXmlUnsigned();
+        $url = "http://app.sis.gob.pe/edi/RecepcionTrama.asmx";
+        $action = 'http://www.sis.gob.pe/BuscarAsegurados';
+        $sisSOAP = new SOAPPost($url,$action);
+        $sisSOAP->createXmlUnsigned('SISByFiliacion',$parametros);
         $xml = $sisSOAP->send();
         $respuesta = $xml->Body->BuscarAseguradosResponse->BuscarAseguradosResult;
 

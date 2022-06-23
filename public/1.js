@@ -1924,6 +1924,44 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -2013,6 +2051,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   computed: {
     readonly: function readonly() {
       return this.action === "delete" || this.action === "show";
+    },
+    departamentosFiltered: function departamentosFiltered() {
+      return this.meta.departamentos.filter(function (element) {});
     }
   },
   mounted: function mounted() {
@@ -2230,6 +2271,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.form.edad_postulante_anos = null;
       this.form.viajes = [];
     },
+    limpiarPaciente: function limpiarPaciente() {
+      this.form.id_pacienteGalenhos = null;
+      this.form.pacienteGalenhos = null;
+    },
     getPostulante: function getPostulante(paciente_id) {
       var _this4 = this;
 
@@ -2241,11 +2286,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }
       });
     },
-    searchDNI: function searchDNI() {
+    searchDNI: function searchDNI(dni) {
+      var _this5 = this;
+
       axios.get("/common", {
         params: {
-          service: "searchDNI"
+          service: "searchDNI",
+          dni: dni
         }
+      }).then(function (_ref2) {
+        var data = _ref2.data;
+
+        _this5.postulante.fillForce(data);
+
+        _this5.form.edad_postulante_anos = data.Edad;
       });
     }
   }
@@ -4044,7 +4098,7 @@ var render = function() {
                 "click:append": function($event) {
                   return _vm.$refs.don_mdl_pac.openModal()
                 },
-                "click:clear": _vm.limpiarPostulante,
+                "click:clear": _vm.limpiarPaciente,
                 keyup: function($event) {
                   if (
                     !$event.type.indexOf("key") &&
@@ -4202,8 +4256,9 @@ var render = function() {
                       ) {
                         return null
                       }
-                      return _vm.searchDNI()
-                    }
+                      return _vm.searchDNI(_vm.postulante.NroDocumento)
+                    },
+                    "click:clear": _vm.limpiarPostulante
                   },
                   model: {
                     value: _vm.postulante.NroDocumento,
@@ -4275,7 +4330,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "p-1 col-sm-12" },
+              { staticClass: "p-1 col-sm-6" },
               [
                 _c("v-text-field", {
                   attrs: {
@@ -4301,40 +4356,26 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "p-1 col-sm-12" },
+              { staticClass: "p-1 col-sm-6" },
               [
-                _c("v-text-field", {
+                _c("v-select", {
                   attrs: {
                     dense: "",
                     outlined: "",
+                    items: _vm.meta.sexos,
+                    label: "Sexo*",
                     "hide-details": "auto",
-                    label: "Donante",
-                    "append-icon": "mdi-account-search-outline",
-                    clearable: "",
-                    "clear-icon": "mdi-close-circle",
-                    readonly: _vm.readonly
-                  },
-                  on: {
-                    "click:append": function($event) {
-                      return _vm.$refs.don_mdl_don.openModal()
-                    },
-                    "click:clear": _vm.limpiarPostulante,
-                    keyup: function($event) {
-                      if (
-                        !$event.type.indexOf("key") &&
-                        _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")
-                      ) {
-                        return null
-                      }
-                      return _vm.$refs.don_mdl_don.openModal()
-                    }
+                    error: _vm.form.errors.has("postulante.IdTipoSexo"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.IdTipoSexo"
+                    )
                   },
                   model: {
-                    value: _vm.postulante.apellidosnombres,
+                    value: _vm.postulante.IdTipoSexo,
                     callback: function($$v) {
-                      _vm.$set(_vm.postulante, "apellidosnombres", $$v)
+                      _vm.$set(_vm.postulante, "IdTipoSexo", $$v)
                     },
-                    expression: "postulante.apellidosnombres"
+                    expression: "postulante.IdTipoSexo"
                   }
                 })
               ],
@@ -4349,16 +4390,20 @@ var render = function() {
                   attrs: {
                     dense: "",
                     outlined: "",
-                    label: "Sexo*",
+                    label: "Fecha Nacimiento*",
                     "hide-details": "auto",
+                    error: _vm.form.errors.has("postulante.FechaNacimiento"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.FechaNacimiento"
+                    ),
                     readonly: ""
                   },
                   model: {
-                    value: _vm.postulante.sexo,
+                    value: _vm.postulante.FechaNacimiento,
                     callback: function($$v) {
-                      _vm.$set(_vm.postulante, "sexo", $$v)
+                      _vm.$set(_vm.postulante, "FechaNacimiento", $$v)
                     },
-                    expression: "postulante.sexo"
+                    expression: "postulante.FechaNacimiento"
                   }
                 })
               ],
@@ -4373,7 +4418,7 @@ var render = function() {
                   attrs: {
                     dense: "",
                     outlined: "",
-                    label: "Edad*",
+                    label: "Edad(Años)*",
                     "hide-details": "auto",
                     error: _vm.form.errors.has("postulante.edad"),
                     "error-messages": _vm.form.errors.get("postulante.edad"),
@@ -4513,6 +4558,66 @@ var render = function() {
                       _vm.$set(_vm.postulante, "email", $$v)
                     },
                     expression: "postulante.email"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-12" },
+              [
+                _c("v-select", {
+                  attrs: {
+                    items: _vm.meta.departamentos,
+                    dense: "",
+                    outlined: "",
+                    label: "Departamento",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("IdDepartamento"),
+                    "error-messages": _vm.form.errors.get("IdDepartamento"),
+                    readonly: _vm.readonly
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-12" },
+              [
+                _c("v-select", {
+                  attrs: {
+                    items: _vm.meta.provincias,
+                    dense: "",
+                    outlined: "",
+                    label: "Provincia",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("IdProvincia"),
+                    "error-messages": _vm.form.errors.get("IdProvincia"),
+                    readonly: _vm.readonly
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-12" },
+              [
+                _c("v-select", {
+                  attrs: {
+                    items: _vm.meta.distritos,
+                    dense: "",
+                    outlined: "",
+                    label: "Distritos",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("IdDistrito"),
+                    "error-messages": _vm.form.errors.get("IdDistrito"),
+                    readonly: _vm.readonly
                   }
                 })
               ],

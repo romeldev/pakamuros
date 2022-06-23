@@ -1,9 +1,7 @@
 <?php
-
-use FontLib\Table\Type\name;
-
 namespace App\Classes\SOAP;
 
+use FontLib\Table\Type\name;
 use Exeption;
 use App\Classes\SOAP\WS\XmlFormat;
 use App\Classes\SOAP\WS\Client\WsClient;

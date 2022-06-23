@@ -13,7 +13,7 @@
           clear-icon="mdi-close-circle"
           :readonly="readonly"
           @click:append="$refs.don_mdl_pac.openModal()"
-          @click:clear="limpiarPostulante"
+          @click:clear="limpiarPaciente"
           v-on:keyup.enter="$refs.don_mdl_pac.openModal()"
         ></v-text-field>
       </div>
@@ -80,7 +80,8 @@
               label="N° Documento"
               clearable
               hide-details="auto"
-              v-on:keyup.enter="searchDNI()"
+              v-on:keyup.enter="searchDNI(postulante.NroDocumento)"
+              @click:clear="limpiarPostulante"
               :error="form.errors.has('postulante.NroDocumento')"
               :error-messages="form.errors.get('postulante.NroDocumento')"
             ></v-text-field>
@@ -109,7 +110,7 @@
               :error-messages="form.errors.get('postulante.ApellidoMaterno')"
             ></v-text-field>
           </div>
-          <div class="p-1 col-sm-12">
+          <div class="p-1 col-sm-6">
             <v-text-field
               dense
               outlined
@@ -121,40 +122,38 @@
               :error-messages="form.errors.get('postulante.Nombres')"
             ></v-text-field>
           </div>
-          <div class="p-1 col-sm-12">
-            <v-text-field
+
+          <div class="p-1 col-sm-6">
+            <v-select
               dense
               outlined
+              :items="meta.sexos"
+              v-model="postulante.IdTipoSexo"
+              label="Sexo*"
               hide-details="auto"
-              v-model="postulante.apellidosnombres"
-              label="Donante"
-              append-icon="mdi-account-search-outline"
-              clearable
-              clear-icon="mdi-close-circle"
-              :readonly="readonly"
-              @click:append="$refs.don_mdl_don.openModal()"
-              @click:clear="limpiarPostulante"
-              v-on:keyup.enter="$refs.don_mdl_don.openModal()"
-            ></v-text-field>
+              :error="form.errors.has('postulante.IdTipoSexo')"
+              :error-messages="form.errors.get('postulante.IdTipoSexo')"
+            ></v-select>
           </div>
 
           <div class="p-1 col-sm-4">
             <v-text-field
               dense
               outlined
-              v-model="postulante.sexo"
-              label="Sexo*"
+              v-model="postulante.FechaNacimiento"
+              label="Fecha Nacimiento*"
               hide-details="auto"
+              :error="form.errors.has('postulante.FechaNacimiento')"
+              :error-messages="form.errors.get('postulante.FechaNacimiento')"
               readonly
             ></v-text-field>
           </div>
-
           <div class="p-1 col-sm-3">
             <v-text-field
               dense
               outlined
               v-model="form.edad_postulante_anos"
-              label="Edad*"
+              label="Edad(Años)*"
               hide-details="auto"
               :error="form.errors.has('postulante.edad')"
               :error-messages="form.errors.get('postulante.edad')"
@@ -216,6 +215,45 @@
               :readonly="readonly"
               @change="postulante.isUpdated = true"
             ></v-text-field>
+          </div>
+
+          <div class="p-1 col-sm-12">
+            <v-select
+              :items="meta.departamentos"
+              dense
+              outlined
+              label="Departamento"
+              hide-details="auto"
+              :error="form.errors.has('IdDepartamento')"
+              :error-messages="form.errors.get('IdDepartamento')"
+              :readonly="readonly"
+            ></v-select>
+          </div>
+
+          <div class="p-1 col-sm-12">
+            <v-select
+              :items="meta.provincias"
+              dense
+              outlined
+              label="Provincia"
+              hide-details="auto"
+              :error="form.errors.has('IdProvincia')"
+              :error-messages="form.errors.get('IdProvincia')"
+              :readonly="readonly"
+            ></v-select>
+          </div>
+
+          <div class="p-1 col-sm-12">
+            <v-select
+              :items="meta.distritos"
+              dense
+              outlined
+              label="Distritos"
+              hide-details="auto"
+              :error="form.errors.has('IdDistrito')"
+              :error-messages="form.errors.get('IdDistrito')"
+              :readonly="readonly"
+            ></v-select>
           </div>
         </div>
       </div>
@@ -348,6 +386,11 @@ export default {
     readonly() {
       return this.action === "delete" || this.action === "show";
     },
+    departamentosFiltered(){
+        return this.meta.departamentos.filter(element => {
+
+        })
+    }
   },
   mounted() {
     this.getMeta();
@@ -461,6 +504,10 @@ export default {
       this.form.edad_postulante_anos = null;
       this.form.viajes = [];
     },
+    limpiarPaciente() {
+      this.form.id_pacienteGalenhos = null;
+      this.form.pacienteGalenhos = null;
+    },
     getPostulante(paciente_id) {
       axios
         .get(`/bancosangre/donacion/postulante/by_paciente_id/${paciente_id}`)
@@ -470,8 +517,13 @@ export default {
           }
         });
     },
-    searchDNI() {
-      axios.get(`/common`, { params: { service: "searchDNI" } });
+    searchDNI(dni) {
+      axios
+        .get(`/common`, { params: { service: "searchDNI", dni: dni } })
+        .then(({ data }) => {
+          this.postulante.fillForce(data);
+          this.form.edad_postulante_anos = data.Edad;
+        });
     },
   },
 };

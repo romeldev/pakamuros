@@ -18,7 +18,8 @@ class Provincia extends Model
         return $builder->get()->transform(function ($item) {
             return [
                 'value'  => $item->IdProvincia,
-                'text'   => $item->Nombre
+                'text'   => $item->Nombre,
+                'idReniec'   => $item->IdReniec,
             ];
         });
     }
