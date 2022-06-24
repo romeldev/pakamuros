@@ -25,9 +25,9 @@ class ConsumoCuenta  extends Controller
         $pdf = new MPDFClass(["margin_top" => 17, "format" => "A4", "title" => "Reporte de consumo mensual por paciente", "orientation" => "landscape"]);
         $pdf->loadHeaderView('laboratorio::reports.pdf.header_landscape');
         $pdf->loadView('laboratorio::reports.pdf.consumo_cuenta_mensual', compact('cabecera', 'datos'));
+        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Consolidado_Paciente', '', json_encode($request->all()));
         return $pdf->stream();
 
-        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Consolidado_Paciente', '', json_encode($request->all()));
     }
 
     /**
