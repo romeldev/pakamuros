@@ -1962,6 +1962,63 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -2014,9 +2071,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdEstadoCivil: null,
         IdDocIdentidad: 1,
         IdTipoOcupacion: null,
-        IdCentroPobladoNacimiento: null,
+        IdDepartamentoDomicilio: null,
+        IdProvinciaDomicilio: null,
         IdCentroPobladoDomicilio: null,
-        IdCentroPobladoProcedencia: null,
         IdPaisDomicilio: null,
         IdPaisProcedencia: null,
         IdPaisNacimiento: null,
@@ -2054,6 +2111,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     departamentosFiltered: function departamentosFiltered() {
       return this.meta.departamentos.filter(function (element) {});
+    }
+  },
+  watch: {
+    "postulante.IdDepartamentoDomicilio": function postulanteIdDepartamentoDomicilio(newVal) {
+      this.getProvincias(newVal);
+    },
+    "postulante.IdProvinciaDomicilio": function postulanteIdProvinciaDomicilio(newVal) {
+      this.getDistritos(newVal);
+    },
+    "postulante.IdDistritoDomicilio": function postulanteIdDistritoDomicilio(newVal) {
+      this.getCentrosPoblados(newVal);
     }
   },
   mounted: function mounted() {
@@ -2289,6 +2357,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     searchDNI: function searchDNI(dni) {
       var _this5 = this;
 
+      if (!dni) return;
       axios.get("/common", {
         params: {
           service: "searchDNI",
@@ -2301,6 +2370,114 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
         _this5.form.edad_postulante_anos = data.Edad;
       });
+    },
+    getProvincias: function getProvincias(IdDepartamento) {
+      var _this6 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
+        var params;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
+          while (1) {
+            switch (_context4.prev = _context4.next) {
+              case 0:
+                if (IdDepartamento) {
+                  _context4.next = 2;
+                  break;
+                }
+
+                return _context4.abrupt("return");
+
+              case 2:
+                params = {
+                  service: "getProvincias",
+                  IdDepartamento: IdDepartamento
+                };
+                axios.get("/common", {
+                  params: params
+                }).then(function (_ref3) {
+                  var data = _ref3.data;
+                  _this6.meta.provincias = data;
+                });
+
+              case 4:
+              case "end":
+                return _context4.stop();
+            }
+          }
+        }, _callee4);
+      }))();
+    },
+    getDistritos: function getDistritos(IdProvincia) {
+      var _this7 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
+        var params;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
+          while (1) {
+            switch (_context5.prev = _context5.next) {
+              case 0:
+                if (IdProvincia) {
+                  _context5.next = 2;
+                  break;
+                }
+
+                return _context5.abrupt("return");
+
+              case 2:
+                params = {
+                  service: "getDistritos",
+                  IdProvincia: IdProvincia
+                };
+                axios.get("/common", {
+                  params: params
+                }).then(function (_ref4) {
+                  var data = _ref4.data;
+                  _this7.meta.distritos = data;
+                });
+
+              case 4:
+              case "end":
+                return _context5.stop();
+            }
+          }
+        }, _callee5);
+      }))();
+    },
+    getCentrosPoblados: function getCentrosPoblados(IdDistrito) {
+      var _this8 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
+        var params;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
+          while (1) {
+            switch (_context6.prev = _context6.next) {
+              case 0:
+                if (IdDistrito) {
+                  _context6.next = 2;
+                  break;
+                }
+
+                return _context6.abrupt("return");
+
+              case 2:
+                params = {
+                  service: "getCentrosPoblados",
+                  IdDistrito: IdDistrito
+                };
+                axios.get("/common", {
+                  params: params
+                }).then(function (_ref5) {
+                  var data = _ref5.data;
+                  _this8.meta.centrosPoblados = data;
+                });
+
+              case 4:
+              case "end":
+                return _context6.stop();
+            }
+          }
+        }, _callee6);
+      }))();
     }
   }
 });
@@ -4330,7 +4507,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "p-1 col-sm-6" },
+              { staticClass: "p-1 col-7" },
               [
                 _c("v-text-field", {
                   attrs: {
@@ -4356,7 +4533,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "p-1 col-sm-6" },
+              { staticClass: "p-1 col-5" },
               [
                 _c("v-select", {
                   attrs: {
@@ -4390,6 +4567,7 @@ var render = function() {
                   attrs: {
                     dense: "",
                     outlined: "",
+                    type: "date",
                     label: "Fecha Nacimiento*",
                     "hide-details": "auto",
                     error: _vm.form.errors.has("postulante.FechaNacimiento"),
@@ -4535,6 +4713,73 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
+              { staticClass: "p-1 col-sm-6" },
+              [
+                _c("v-autocomplete", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    items: _vm.meta.grupos_saguineos,
+                    label: "Grupo Sanguineo",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("postulante.gruposanguineo_id"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.gruposanguineo_id"
+                    ),
+                    readonly: _vm.readonly
+                  },
+                  on: {
+                    change: function($event) {
+                      _vm.postulante.isUpdated = true
+                    }
+                  },
+                  model: {
+                    value: _vm.postulante.gruposanguineo_id,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "gruposanguineo_id", $$v)
+                    },
+                    expression: "postulante.gruposanguineo_id"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-6" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    label: "Factor Rh*",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("postulante.FactorRh"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.FactorRh"
+                    ),
+                    readonly: _vm.readonly
+                  },
+                  on: {
+                    change: function($event) {
+                      _vm.postulante.isUpdated = true
+                    }
+                  },
+                  model: {
+                    value: _vm.postulante.FactorRh,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "FactorRh", $$v)
+                    },
+                    expression: "postulante.FactorRh"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
               { staticClass: "p-1 col-sm-12" },
               [
                 _c("v-text-field", {
@@ -4568,7 +4813,7 @@ var render = function() {
               "div",
               { staticClass: "p-1 col-sm-12" },
               [
-                _c("v-select", {
+                _c("v-autocomplete", {
                   attrs: {
                     items: _vm.meta.departamentos,
                     dense: "",
@@ -4578,6 +4823,13 @@ var render = function() {
                     error: _vm.form.errors.has("IdDepartamento"),
                     "error-messages": _vm.form.errors.get("IdDepartamento"),
                     readonly: _vm.readonly
+                  },
+                  model: {
+                    value: _vm.postulante.IdDepartamentoDomicilio,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "IdDepartamentoDomicilio", $$v)
+                    },
+                    expression: "postulante.IdDepartamentoDomicilio"
                   }
                 })
               ],
@@ -4588,7 +4840,7 @@ var render = function() {
               "div",
               { staticClass: "p-1 col-sm-12" },
               [
-                _c("v-select", {
+                _c("v-autocomplete", {
                   attrs: {
                     items: _vm.meta.provincias,
                     dense: "",
@@ -4598,6 +4850,13 @@ var render = function() {
                     error: _vm.form.errors.has("IdProvincia"),
                     "error-messages": _vm.form.errors.get("IdProvincia"),
                     readonly: _vm.readonly
+                  },
+                  model: {
+                    value: _vm.postulante.IdProvinciaDomicilio,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "IdProvinciaDomicilio", $$v)
+                    },
+                    expression: "postulante.IdProvinciaDomicilio"
                   }
                 })
               ],
@@ -4608,16 +4867,78 @@ var render = function() {
               "div",
               { staticClass: "p-1 col-sm-12" },
               [
-                _c("v-select", {
+                _c("v-autocomplete", {
                   attrs: {
                     items: _vm.meta.distritos,
                     dense: "",
                     outlined: "",
-                    label: "Distritos",
+                    label: "Distrito",
                     "hide-details": "auto",
                     error: _vm.form.errors.has("IdDistrito"),
                     "error-messages": _vm.form.errors.get("IdDistrito"),
                     readonly: _vm.readonly
+                  },
+                  model: {
+                    value: _vm.postulante.IdDistritoDomicilio,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "IdDistritoDomicilio", $$v)
+                    },
+                    expression: "postulante.IdDistritoDomicilio"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-12" },
+              [
+                _c("v-autocomplete", {
+                  attrs: {
+                    items: _vm.meta.centrosPoblados,
+                    dense: "",
+                    outlined: "",
+                    label: "Centro Poblado",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("IdDistrito"),
+                    "error-messages": _vm.form.errors.get("IdDistrito"),
+                    readonly: _vm.readonly
+                  },
+                  model: {
+                    value: _vm.postulante.IdCentroPobladoDomicilio,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "IdCentroPobladoDomicilio", $$v)
+                    },
+                    expression: "postulante.IdCentroPobladoDomicilio"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-12" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    label: "Dirección domicilio",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("postulante.DireccionDomicilio"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.DireccionDomicilio"
+                    ),
+                    readonly: _vm.readonly
+                  },
+                  model: {
+                    value: _vm.postulante.DireccionDomicilio,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "DireccionDomicilio", $$v)
+                    },
+                    expression: "postulante.DireccionDomicilio"
                   }
                 })
               ],

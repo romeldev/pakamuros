@@ -13,9 +13,14 @@ class Departamento extends Model
 
 
 
+    public static function findByIdReniec(string $idReniec)
+    {
+        return self::where('idReniec', $idReniec)->first();
+    }
+
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->orderBy('Nombre')->get()->transform(function ($item) {
             return [
                 'value'  => $item->IdDepartamento,
                 'text'   => $item->Nombre,
@@ -23,4 +28,5 @@ class Departamento extends Model
             ];
         });
     }
+
 }

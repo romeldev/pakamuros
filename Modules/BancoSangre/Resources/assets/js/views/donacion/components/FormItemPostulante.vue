@@ -110,7 +110,7 @@
               :error-messages="form.errors.get('postulante.ApellidoMaterno')"
             ></v-text-field>
           </div>
-          <div class="p-1 col-sm-6">
+          <div class="p-1 col-7">
             <v-text-field
               dense
               outlined
@@ -123,7 +123,7 @@
             ></v-text-field>
           </div>
 
-          <div class="p-1 col-sm-6">
+          <div class="p-1 col-5">
             <v-select
               dense
               outlined
@@ -140,6 +140,7 @@
             <v-text-field
               dense
               outlined
+              type="date"
               v-model="postulante.FechaNacimiento"
               label="Fecha Nacimiento*"
               hide-details="auto"
@@ -202,6 +203,34 @@
               @change="postulante.isUpdated = true"
             ></v-text-field>
           </div>
+          <div class="p-1 col-sm-6">
+            <v-autocomplete
+              dense
+              outlined
+              v-model="postulante.gruposanguineo_id"
+              :items="meta.grupos_saguineos"
+              label="Grupo Sanguineo"
+              hide-details="auto"
+              :error="form.errors.has('postulante.gruposanguineo_id')"
+              :error-messages="form.errors.get('postulante.gruposanguineo_id')"
+              :readonly="readonly"
+              @change="postulante.isUpdated = true"
+            ></v-autocomplete>
+          </div>
+
+          <div class="p-1 col-sm-6">
+            <v-text-field
+              dense
+              outlined
+              v-model="postulante.FactorRh"
+              label="Factor Rh*"
+              hide-details="auto"
+              :error="form.errors.has('postulante.FactorRh')"
+              :error-messages="form.errors.get('postulante.FactorRh')"
+              :readonly="readonly"
+              @change="postulante.isUpdated = true"
+            ></v-text-field>
+          </div>
 
           <div class="p-1 col-sm-12">
             <v-text-field
@@ -218,8 +247,9 @@
           </div>
 
           <div class="p-1 col-sm-12">
-            <v-select
+            <v-autocomplete
               :items="meta.departamentos"
+              v-model="postulante.IdDepartamentoDomicilio"
               dense
               outlined
               label="Departamento"
@@ -227,12 +257,13 @@
               :error="form.errors.has('IdDepartamento')"
               :error-messages="form.errors.get('IdDepartamento')"
               :readonly="readonly"
-            ></v-select>
+            ></v-autocomplete>
           </div>
 
           <div class="p-1 col-sm-12">
-            <v-select
+            <v-autocomplete
               :items="meta.provincias"
+              v-model="postulante.IdProvinciaDomicilio"
               dense
               outlined
               label="Provincia"
@@ -240,20 +271,46 @@
               :error="form.errors.has('IdProvincia')"
               :error-messages="form.errors.get('IdProvincia')"
               :readonly="readonly"
-            ></v-select>
+            ></v-autocomplete>
           </div>
 
           <div class="p-1 col-sm-12">
-            <v-select
+            <v-autocomplete
               :items="meta.distritos"
+              v-model="postulante.IdDistritoDomicilio"
               dense
               outlined
-              label="Distritos"
+              label="Distrito"
               hide-details="auto"
               :error="form.errors.has('IdDistrito')"
               :error-messages="form.errors.get('IdDistrito')"
               :readonly="readonly"
-            ></v-select>
+            ></v-autocomplete>
+          </div>
+          <div class="p-1 col-sm-12">
+            <v-autocomplete
+              :items="meta.centrosPoblados"
+              v-model="postulante.IdCentroPobladoDomicilio"
+              dense
+              outlined
+              label="Centro Poblado"
+              hide-details="auto"
+              :error="form.errors.has('IdDistrito')"
+              :error-messages="form.errors.get('IdDistrito')"
+              :readonly="readonly"
+            ></v-autocomplete>
+          </div>
+          <div class="p-1 col-sm-12">
+            <v-text-field
+              v-model="postulante.DireccionDomicilio"
+              dense
+              outlined
+              label="Dirección domicilio"
+              hide-details="auto"
+              :error="form.errors.has('postulante.DireccionDomicilio')"
+              :error-messages="form.errors.get('postulante.DireccionDomicilio')"
+              :readonly="readonly"
+            ></v-text-field>
           </div>
         </div>
       </div>
@@ -360,9 +417,9 @@ export default {
       IdEstadoCivil: null,
       IdDocIdentidad: 1,
       IdTipoOcupacion: null,
-      IdCentroPobladoNacimiento: null,
+      IdDepartamentoDomicilio: null,
+      IdProvinciaDomicilio: null,
       IdCentroPobladoDomicilio: null,
-      IdCentroPobladoProcedencia: null,
       IdPaisDomicilio: null,
       IdPaisProcedencia: null,
       IdPaisNacimiento: null,
@@ -386,11 +443,20 @@ export default {
     readonly() {
       return this.action === "delete" || this.action === "show";
     },
-    departamentosFiltered(){
-        return this.meta.departamentos.filter(element => {
-
-        })
-    }
+    departamentosFiltered() {
+      return this.meta.departamentos.filter((element) => {});
+    },
+  },
+  watch: {
+    "postulante.IdDepartamentoDomicilio": function (newVal) {
+      this.getProvincias(newVal);
+    },
+    "postulante.IdProvinciaDomicilio": function (newVal) {
+      this.getDistritos(newVal);
+    },
+    "postulante.IdDistritoDomicilio": function (newVal) {
+      this.getCentrosPoblados(newVal);
+    },
   },
   mounted() {
     this.getMeta();
@@ -518,12 +584,43 @@ export default {
         });
     },
     searchDNI(dni) {
+      if (!dni) return;
       axios
         .get(`/common`, { params: { service: "searchDNI", dni: dni } })
         .then(({ data }) => {
           this.postulante.fillForce(data);
           this.form.edad_postulante_anos = data.Edad;
         });
+    },
+    async getProvincias(IdDepartamento) {
+      if (!IdDepartamento) return;
+      const params = {
+        service: "getProvincias",
+        IdDepartamento: IdDepartamento,
+      };
+      axios.get(`/common`, { params }).then(({ data }) => {
+        this.meta.provincias = data;
+      });
+    },
+    async getDistritos(IdProvincia) {
+      if (!IdProvincia) return;
+      const params = {
+        service: "getDistritos",
+        IdProvincia: IdProvincia,
+      };
+      axios.get(`/common`, { params }).then(({ data }) => {
+        this.meta.distritos = data;
+      });
+    },
+    async getCentrosPoblados(IdDistrito) {
+      if (!IdDistrito) return;
+      const params = {
+        service: "getCentrosPoblados",
+        IdDistrito: IdDistrito,
+      };
+      axios.get(`/common`, { params }).then(({ data }) => {
+        this.meta.centrosPoblados = data;
+      });
     },
   },
 };

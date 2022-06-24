@@ -43,7 +43,7 @@ class CreatePostulantesTable extends Migration
             $table->unsignedInteger('IdDistritoDomicilio');
             $table->unsignedInteger('IdDistritoNacimiento');
             $table->unsignedInteger('IdEtnia');
-            $table->string('GrupoSanguineo')->nullable();
+            $table->foreignId('gruposanguineo_id')->constrained('bs_grupos_sanguineos');
             $table->string('FactorRh')->nullable();
             $table->string('Email')->nullable();
             $table->timestamps();

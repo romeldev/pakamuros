@@ -15,7 +15,7 @@ class CentroPoblado extends Model
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->orderBy('Nombre')->get()->transform(function ($item) {
             return [
                 'value'  => $item->IdCentroPoblado,
                 'text'   => $item->Nombre

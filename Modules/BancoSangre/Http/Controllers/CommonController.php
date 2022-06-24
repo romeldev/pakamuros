@@ -18,6 +18,7 @@ use Modules\BancoSangre\Models\AccesoVenoso;
 use Modules\BancoSangre\Models\Calificacion;
 use Modules\BancoSangre\Models\Especialista;
 use Modules\BancoSangre\Models\EstadoExamenFisico;
+use Modules\BancoSangre\Models\GrupoSanguineo;
 use Modules\BancoSangre\Models\Permanencia;
 use Modules\BancoSangre\Models\Preguntavf;
 use Modules\BancoSangre\Models\TiposDonante;
@@ -42,15 +43,17 @@ class CommonController extends Controller
 
     private function getMetaCRUDDonacion(Request $request)
     {
+        $meta['grupos_saguineos'] = GrupoSanguineo::DisplaySelect();
         $meta['estados_civil'] = TipoEstadoCivil::DisplaySelect();
         $meta['sexos'] = TipoSexo::DisplaySelect();
         $meta['ocupaciones'] = TipoOcupacion::DisplaySelect();
         $meta['tipos_donante'] = TiposDonante::DisplaySelect();
         $meta['permanencias'] = Permanencia::DisplaySelect();
-        $meta['departamentos'] = Departamento::DisplaySelect();
         $meta['paises'] = Pais::DisplaySelect();
-        $meta['provincias'] = Provincia::DisplaySelect();
-        $meta['distritos'] = Distrito::DisplaySelect();
+        $meta['departamentos'] = Departamento::DisplaySelect();
+        $meta['provincias'] = [];
+        $meta['distritos'] = [];
+        $meta['centrosPoblados'] = [];
         $meta['tipos_doc'] = TipoDocIdentidad::whereIn('IdDocIdentidad',[1,2,3,4,11])->DisplaySelect();
         return response()->json($meta);
     }

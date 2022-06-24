@@ -15,13 +15,18 @@ class Provincia extends Model
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->orderBy('Nombre')->get()->transform(function ($item) {
             return [
                 'value'  => $item->IdProvincia,
                 'text'   => $item->Nombre,
                 'idReniec'   => $item->IdReniec,
             ];
         });
+    }
+
+    public static function findByIdReniec(string $idReniec)
+    {
+        return self::where('IdReniec', $idReniec)->first();
     }
 
     public function departamento()
