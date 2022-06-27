@@ -91,7 +91,7 @@
               dense
               outlined
               v-model="postulante.ApellidoPaterno"
-              label="Apellido Pater."
+              label="Apellido Paterno"
               clearable
               hide-details="auto"
               :error="form.errors.has('postulante.ApellidoPaterno')"
@@ -103,7 +103,7 @@
               dense
               outlined
               v-model="postulante.ApellidoMaterno"
-              label="Apellido Matern."
+              label="Apellido Materno"
               clearable
               hide-details="auto"
               :error="form.errors.has('postulante.ApellidoMaterno')"
@@ -244,6 +244,20 @@
               :readonly="readonly"
               @change="postulante.isUpdated = true"
             ></v-text-field>
+          </div>
+
+          <div class="p-1 col-sm-12">
+            <v-autocomplete
+              :items="meta.paises"
+              v-model="postulante.IdPaisDomicilio"
+              dense
+              outlined
+              label="Pais Domicilio"
+              hide-details="auto"
+              :error="form.errors.has('IdPaisDomicilio')"
+              :error-messages="form.errors.get('IdPaisDomicilio')"
+              :readonly="readonly"
+            ></v-autocomplete>
           </div>
 
           <div class="p-1 col-sm-12">
@@ -408,26 +422,22 @@ export default {
       ApellidoMaterno: null,
       Nombres: null,
       FechaNacimiento: null,
+      IdDocIdentidad: 1,
       NroDocumento: null,
       Telefono: null,
-      DireccionDomicilio: null,
       IdTipoSexo: null,
       IdProcedencia: null,
       IdGradoInstruccion: null,
       IdEstadoCivil: null,
-      IdDocIdentidad: 1,
       IdTipoOcupacion: null,
+      IdPaisDomicilio: null,
       IdDepartamentoDomicilio: null,
       IdProvinciaDomicilio: null,
-      IdCentroPobladoDomicilio: null,
-      IdPaisDomicilio: null,
-      IdPaisProcedencia: null,
-      IdPaisNacimiento: null,
-      IdDistritoProcedencia: null,
       IdDistritoDomicilio: null,
-      IdDistritoNacimiento: null,
+      IdCentroPobladoDomicilio: null,
+      DireccionDomicilio: null,
       IdEtnia: null,
-      GrupoSanguineo: null,
+      gruposanguineo_id: null,
       FactorRh: null,
       isUpdated: false,
     }),
@@ -448,6 +458,13 @@ export default {
     },
   },
   watch: {
+    "postulante.IdPaisDomicilio": function (newVal) {
+      if (newVal != 166) {
+        this.postulante.IdDepartamentoDomicilio = null;
+        this.postulante.IdProvinciaDomicilio = null;
+        this.postulante.IdDistritoDomicilio = null;
+      }
+    },
     "postulante.IdDepartamentoDomicilio": function (newVal) {
       this.getProvincias(newVal);
     },

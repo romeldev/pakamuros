@@ -18,7 +18,7 @@
       <!--        <v-icon>mdi-minus</v-icon>-->
       <!--      </v-btn>-->
       <v-btn icon @click="$router.push({ name: 'home.logs' })">
-      <v-icon>mdi-home</v-icon>
+        <v-icon>mdi-home</v-icon>
       </v-btn>
       <v-toolbar-title>
         <v-menu bottom offset-y>
@@ -115,11 +115,15 @@
             </v-menu>
           </v-list>
         </v-menu>
-        <v-btn @click="changeTheme()" text :color="darkTheme === true ?'warning':''">
+        <v-btn
+          @click="changeTheme()"
+          text
+          :color="darkTheme === true ? 'warning' : ''"
+        >
           <v-icon>
             {{ darkTheme === true ? "mdi-brightness-5" : "mdi-brightness-3" }}
           </v-icon>
-          {{themeMessage}}
+          {{ themeMessage }}
         </v-btn>
       </v-toolbar-title>
       <v-spacer />
@@ -326,20 +330,27 @@ export default {
               clave: "ID_ConsumoporNCuenta",
               color: "",
             },
-              {
-                  icon: "mdi-file-pdf",
-                  title: "Consumo de farmacias",
-                  to: { name: "farmacia.reporte.consumo_total_mensualizado" },
-                  clave: "id_saldos",
-                  color: "",
-              },
-              {
-                  icon: "mdi-file-pdf",
-                  title: "Notas Salida",
-                  to: { name: "farmacia.reporte.nota_salida" },
-                  clave: "id_saldos",
-                  color: "",
-              },
+            {
+              icon: "mdi-file-pdf",
+              title: "Consumo de farmacias",
+              to: { name: "farmacia.reporte.consumo_total_mensualizado" },
+              clave: "id_saldos",
+              color: "",
+            },
+            {
+              icon: "mdi-file-pdf",
+              title: "Notas Salida",
+              to: { name: "farmacia.reporte.nota_salida" },
+              clave: "id_saldos",
+              color: "",
+            },
+            {
+              icon: "mdi-file-pdf",
+              title: "Movimientos",
+              to: { name: "farmacia.reporte.movimiento.detallado" },
+              clave: "ID_ConsumoporNCuenta",
+              color: "",
+            },
           ],
         },
 

@@ -4,9 +4,11 @@ namespace App\Models\Facturacion;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Awobaz\Compoships\Compoships;
 
 class FarmMovimiento extends Model
 {
+    use Compoships;
     protected $connection   = "sqlsrv_sigh";
     protected $table        = "farmMovimiento";
     public $incrementing    = false;
@@ -41,5 +43,10 @@ class FarmMovimiento extends Model
     public static function detallesMovimientoVentas($mov_numero)
     {
         return DB::connection("sqlsrv_sigh")->select("exec FarmMovimientoVentasDetalleSeleccionarPorMovNumero @MovNumero = '$mov_numero', @MovTipo = 'S';");
+    }
+
+    public function venta()
+    {
+        return $this->belongsTo(FarmMovimientoVenta::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);
     }
 }

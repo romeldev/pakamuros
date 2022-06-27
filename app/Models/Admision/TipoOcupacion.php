@@ -13,7 +13,7 @@ class TipoOcupacion extends Model
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->orderBy('descripcion')->get()->transform(function ($item) {
             return [
                 'value'  => $item->IdTipoOcupacion,
                 'text'   => $item->descripcion

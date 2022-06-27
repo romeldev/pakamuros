@@ -2019,6 +2019,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -2062,26 +2076,22 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         ApellidoMaterno: null,
         Nombres: null,
         FechaNacimiento: null,
+        IdDocIdentidad: 1,
         NroDocumento: null,
         Telefono: null,
-        DireccionDomicilio: null,
         IdTipoSexo: null,
         IdProcedencia: null,
         IdGradoInstruccion: null,
         IdEstadoCivil: null,
-        IdDocIdentidad: 1,
         IdTipoOcupacion: null,
+        IdPaisDomicilio: null,
         IdDepartamentoDomicilio: null,
         IdProvinciaDomicilio: null,
-        IdCentroPobladoDomicilio: null,
-        IdPaisDomicilio: null,
-        IdPaisProcedencia: null,
-        IdPaisNacimiento: null,
-        IdDistritoProcedencia: null,
         IdDistritoDomicilio: null,
-        IdDistritoNacimiento: null,
+        IdCentroPobladoDomicilio: null,
+        DireccionDomicilio: null,
         IdEtnia: null,
-        GrupoSanguineo: null,
+        gruposanguineo_id: null,
         FactorRh: null,
         isUpdated: false
       }),
@@ -2114,6 +2124,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   watch: {
+    "postulante.IdPaisDomicilio": function postulanteIdPaisDomicilio(newVal) {
+      if (newVal != 166) {
+        this.postulante.IdDepartamentoDomicilio = null;
+        this.postulante.IdProvinciaDomicilio = null;
+        this.postulante.IdDistritoDomicilio = null;
+      }
+    },
     "postulante.IdDepartamentoDomicilio": function postulanteIdDepartamentoDomicilio(newVal) {
       this.getProvincias(newVal);
     },
@@ -4457,7 +4474,7 @@ var render = function() {
                   attrs: {
                     dense: "",
                     outlined: "",
-                    label: "Apellido Pater.",
+                    label: "Apellido Paterno",
                     clearable: "",
                     "hide-details": "auto",
                     error: _vm.form.errors.has("postulante.ApellidoPaterno"),
@@ -4485,7 +4502,7 @@ var render = function() {
                   attrs: {
                     dense: "",
                     outlined: "",
-                    label: "Apellido Matern.",
+                    label: "Apellido Materno",
                     clearable: "",
                     "hide-details": "auto",
                     error: _vm.form.errors.has("postulante.ApellidoMaterno"),
@@ -4803,6 +4820,33 @@ var render = function() {
                       _vm.$set(_vm.postulante, "email", $$v)
                     },
                     expression: "postulante.email"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-12" },
+              [
+                _c("v-autocomplete", {
+                  attrs: {
+                    items: _vm.meta.paises,
+                    dense: "",
+                    outlined: "",
+                    label: "Pais Domicilio",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("IdPaisDomicilio"),
+                    "error-messages": _vm.form.errors.get("IdPaisDomicilio"),
+                    readonly: _vm.readonly
+                  },
+                  model: {
+                    value: _vm.postulante.IdPaisDomicilio,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "IdPaisDomicilio", $$v)
+                    },
+                    expression: "postulante.IdPaisDomicilio"
                   }
                 })
               ],

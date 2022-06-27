@@ -69,6 +69,13 @@ if (!function_exists('dateFormat')) {
     }
 }
 
+if (!function_exists('moneyFormat')) {
+    function moneyFormat($precio)
+    {
+        return  $precio ? number_format($precio,2): $precio;
+    }
+}
+
 if (!function_exists('perdiodohelper')) {
     function perdiodohelper(array $resources)
     {

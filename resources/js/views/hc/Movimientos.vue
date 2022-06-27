@@ -8,7 +8,7 @@
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter(true)"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
-        <template v-slot:title> DONACIONES </template>
+        <template v-slot:title> MOVIMIENTOS DE HC </template>
         <template slot="filters" slot-scope="{ meta }">
           <div class="col-md-2 col-lg-2">
             <input type="checkbox" v-model="filters.todos" /> TODOS
@@ -21,15 +21,17 @@
             <input type="checkbox" v-model="filters.vencidos" />
             VENCIDOS
           </div>
-          <div class="col-md-2 col-lg-2">
-            <v-text-field
+          <div class="col-md-3 col-lg-3">
+            <v-autocomplete
+              :items="meta.departamentos"
+              outlined
               dense
               hide-details
-              outlined
               clearable
-              v-model="filters.nroHistoria"
-              label="Nro HC"
-            ></v-text-field>
+              label="Departamento"
+              v-model="filters.departamentoId"
+            >
+            </v-autocomplete>
           </div>
           <div class="col-md-3 col-lg-3">
             <v-autocomplete
@@ -52,6 +54,16 @@
                 </span>
               </template>
             </v-autocomplete>
+          </div>
+          <div class="col-md-3 col-lg-3">
+            <v-text-field
+              dense
+              hide-details
+              outlined
+              clearable
+              v-model="filters.nroHistoria"
+              label="Nro HC"
+            ></v-text-field>
           </div>
           <div class="col-md-3 col-lg-3">
             <v-text-field
@@ -204,6 +216,7 @@ export default {
       month_end: Moment().format("YYYY-MM"),
       empleadosId: null,
       ServDestId: null,
+      departamentoId: null,
       nroHistoria: null,
       observaciones: null,
       apePaterno: null,

@@ -8,6 +8,7 @@ use App\Http\Resources\PacienteResource;
 use App\Models\Admision\CentroPoblado;
 use App\Models\Admision\Departamento;
 use App\Models\Admision\Distrito;
+use App\Models\Admision\Pais;
 use App\Models\Admision\Provincia;
 use App\Models\Admision\TipoEstadoCivil;
 use App\Models\Admision\TipoOcupacion;
@@ -98,6 +99,7 @@ class CommonController extends Controller
         $idReinec = (int)$values[6];
         $persona->IdDepartamento = $idReinec;
         $persona->IdDepartamentoDomicilio = needle(Departamento::findByIdReniec($persona->IdDepartamento))->IdDepartamento;
+        $persona->IdPaisDomicilio = $persona->IdDepartamentoDomicilio ? 166 : null;
         $idReinec .= $values[7];
         $persona->IdProvincia = $idReinec;
         $persona->IdProvinciaDomicilio = needle(Provincia::findByIdReniec($idReinec))->IdProvincia;

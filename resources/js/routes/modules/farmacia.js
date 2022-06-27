@@ -34,4 +34,9 @@ export default [
         name: "farmacia.reporte.nota_salida",
         component: require('../../views/farmacia/reporte/ReporteNotaSalida').default,
     },
+    {
+        path: "/spa/farmacia/reporte/movimiento/detallado",
+        name: "farmacia.reporte.movimiento.detallado",
+        component: require('../../views/farmacia/reporte/MovimientosDetallados').default,
+    },
 ];

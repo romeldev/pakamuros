@@ -31,3 +31,13 @@ Route::group(['prefix' => 'farmacia/reportes/ixi_mensual', 'namespace' => 'Farma
 Route::group(['prefix' => 'farmacia/reportes/consumo_total_mes_farmacia', 'namespace' => 'Farmacia\Reportes'], function () {
     Route::get('download/{mes}/{anio}', 'ReporteConsumoMensualizadoFarmaciaController@download');
 });
+
+
+Route::group(['prefix' => 'farmacia','namespace' => 'Farmacia'], function () {
+    Route::group(['prefix' => 'movimientos', 'namespace' => 'Reportes'], function () {
+        Route::get('records', 'MovimientoController@records');
+        Route::get('filter', 'MovimientoController@filters');
+        Route::get('{type}', 'MovimientoController@donwload');
+        Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
+    });
+});

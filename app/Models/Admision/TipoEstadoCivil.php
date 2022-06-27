@@ -13,7 +13,7 @@ class TipoEstadoCivil extends Model
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->orderBy('Descripcion')->get()->transform(function ($item) {
             return [
                 'value'  => $item->IdEstadoCivil,
                 'text'   => $item->Descripcion

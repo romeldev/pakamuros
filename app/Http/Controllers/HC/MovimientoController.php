@@ -8,6 +8,7 @@ use App\Http\Resources\HC\MovResource;
 use App\Models\Auditoria;
 use App\Models\HistoriaClinica\MovimientoHistoriaClinica;
 use App\Models\Servicio;
+use App\Models\TipoServicio;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ class MovimientoController extends Controller
     }
     public function filters(Request $request)
     {
-        $meta = [];
+        $meta['departamentos'] = TipoServicio::DisplaySelect();
         $meta['empleados'] = User::Orderby('ApellidoPaterno')->Orderby('ApellidoMaterno')->CanBarItem('MovimientoHistoria')
             ->DisplaySelect();
         $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
@@ -69,6 +70,7 @@ class MovimientoController extends Controller
         $vencidos = $request['vencidos'];
         $apePaterno = $request['apePaterno'];
         $apeMaterno = $request['apeMaterno'];
+        $departamentoId = $request['departamentoId'];
         $request['time_end'] = '23:59:59';
         $empleadosId = json_decode($request['empleadosId']);
         $ServDestId = json_decode($request['ServDestId']);
@@ -93,6 +95,11 @@ class MovimientoController extends Controller
         }
         if ($request['empleadosId']) {
             $query = $query->whereIn('IdEmpleadoArchivo', $empleadosId);
+        }
+        if ($departamentoId) {
+            $query = $query->whereHas('destino', function ($q) use ($departamentoId) {
+                $q->where('IdTipoServicio', '=', "$departamentoId");
+            });
         }
         if ($request['ServDestId']) {
             $query = $query->whereIn('IdServicioDestino', $ServDestId);
