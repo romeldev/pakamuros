@@ -2,8 +2,10 @@
 
 namespace Modules\BancoSangre\Http\Controllers;
 
+use App\Classes\RENIEC;
 use App\Models\Admision\Departamento;
 use App\Models\Admision\Distrito;
+use App\Models\Admision\Etnia;
 use App\Models\Admision\Pais;
 use App\Models\Admision\Provincia;
 use App\Models\Admision\TipoDocIdentidad;
@@ -20,6 +22,7 @@ use Modules\BancoSangre\Models\Especialista;
 use Modules\BancoSangre\Models\EstadoExamenFisico;
 use Modules\BancoSangre\Models\GrupoSanguineo;
 use Modules\BancoSangre\Models\Permanencia;
+use Modules\BancoSangre\Models\Postulante;
 use Modules\BancoSangre\Models\Preguntavf;
 use Modules\BancoSangre\Models\TiposDonante;
 
@@ -43,6 +46,7 @@ class CommonController extends Controller
 
     private function getMetaCRUDDonacion(Request $request)
     {
+        $meta['etnias'] = Etnia::DisplaySelect();
         $meta['grupos_saguineos'] = GrupoSanguineo::DisplaySelect();
         $meta['estados_civil'] = TipoEstadoCivil::DisplaySelect();
         $meta['sexos'] = TipoSexo::DisplaySelect();
@@ -54,7 +58,7 @@ class CommonController extends Controller
         $meta['provincias'] = [];
         $meta['distritos'] = [];
         $meta['centrosPoblados'] = [];
-        $meta['tipos_doc'] = TipoDocIdentidad::whereIn('IdDocIdentidad',[1,2,3,4,11])->DisplaySelect();
+        $meta['tipos_doc'] = TipoDocIdentidad::whereIn('IdDocIdentidad', [1, 2, 3, 4, 11])->DisplaySelect();
         return response()->json($meta);
     }
 
@@ -97,5 +101,22 @@ class CommonController extends Controller
         $meta['permanencias'] = Permanencia::where("id", "!=", 4)->DisplaySelect();
 
         return response()->json($meta);
+    }
+
+    public function postulanteByNroDoc(Request $request)
+    {
+        $postulante = [];
+        $nroDoc = $request->nroDoc;
+        $tipoDoc = $request->tipoDoc;
+        $postulante = Postulante::where('NroDocumento', $nroDoc)
+            ->where('IdDocIdentidad', $tipoDoc)
+            ->first();
+        if ($postulante) {
+            $postulante->append('Edad');
+        }
+        if (!$postulante && $tipoDoc == 1) {
+            $postulante = RENIEC::searchDNI($nroDoc);
+        }
+        return response()->json($postulante);
     }
 }

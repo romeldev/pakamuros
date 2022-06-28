@@ -3,7 +3,7 @@
 <body>
     {{-- DATOS GENERALES --}}
     @php
-        $post_paciente = $solicitud->postulante->paciente;
+        $post_paciente = $solicitud->postulante;
     @endphp
 
     {{-- Cabecera del reporte --}}
@@ -66,7 +66,6 @@
         $distrito = $post_paciente->DistritoDomicilio;
         $provincia = $distrito ? $distrito->provincia : null;
         $departamento = $provincia ? $provincia->departamento : null;
-        $edad = $post_paciente->edad;
     @endphp
     <table width="100%">
         <tr>
@@ -78,7 +77,7 @@
         </tr>
         <tr>
             <td>NOMBRES: </td>
-            <td colspan="2">{{ $post_paciente->names }}</td>
+            <td colspan="2">{{ $post_paciente->Nombres }}</td>
             <td>SEXO: </td>
             <td colspan="2">{{ $post_paciente->tipoSexo->Descripcion }}</td>
         </tr>

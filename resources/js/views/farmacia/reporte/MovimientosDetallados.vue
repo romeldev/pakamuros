@@ -13,6 +13,17 @@
         </template>
         <template slot="filters" slot-scope="{ meta }">
           <div class="col-md-2 col-lg-2">
+            <v-autocomplete
+              dense
+              hide-details
+              outlined
+              :items="meta.farmacias"
+              clearable
+              v-model="filters.farmaciaId"
+              label="Farmacia"
+            ></v-autocomplete>
+          </div>
+          <div class="col-md-2 col-lg-2">
             <v-text-field
               dense
               hide-details
@@ -122,14 +133,8 @@ export default {
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),
       empleadosId: null,
-      ServDestId: null,
+      farmaciaId: null,
       atencionIds: null,
-      observaciones: null,
-      apePaterno: null,
-      apeMaterno: null,
-      sinRetorno: null,
-      todos: false,
-      vencidos: false,
     },
   }),
   computed: {
@@ -161,16 +166,22 @@ export default {
         value: "movNumero",
       },
       {
+        text: "Concepto",
+        align: "start",
+        sortable: false,
+        value: "tipoConcepto",
+      },
+      {
         text: "Tipo Mov",
         align: "start",
         sortable: false,
         value: "tipoMov",
       },
       {
-        text: "TipoVenta",
+        text: "TipoOperacion",
         align: "start",
         sortable: false,
-        value: "tipoVenta",
+        value: "tipoOperacion",
       },
       {
         text: "Paciente",

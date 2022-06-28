@@ -44,20 +44,18 @@ class SolicitudDonacionController extends Controller
         $filtered = $request->except(['estadoexamenfisico_id', 'obser_examenFisico', 'numGestaciones', 'id', 'precalificacion_id']);
         DB::beginTransaction();
         try {
-            $postulante = Postulante::createOrGet((object)$request->postulante);
+            $postulante = Postulante::createOrGet($request->postulante);
             if (needle($request->postulante)->isUpdated) {
-                $postulante->updatePaciente((object)$request->postulante);
+                $postulante->updatePaciente($request->postulante);
             }
             $filtered['codigoPostulante'] = Solicitud::generateCodigoPost();
             $filtered['codigoDonante'] = Solicitud::generateCodigoDon();
-            $solicitud = new Solicitud($filtered);
-            $solicitud->edad_postulante_anos = $postulante->paciente->edad->Edad;
+            $solicitud = new Solicitud((array)$filtered);
             $viajes = collect($request->viajes);
             $viajes = $viajes->where('id', '=', null);
             $viajes = $viajes->map(function ($viaje) {
                 return new Viaje($viaje);
             });
-            //$solicitud->
             $postulante->solicitudes()->save($solicitud);
             $postulante->viajes()->saveMany($viajes);
         } catch (\Throwable $th) {

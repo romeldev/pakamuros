@@ -16,14 +16,27 @@ class MovResource extends JsonResource
     {
         $movimiento = $this->movimiento;
         $venta = $movimiento->venta;
-        $paciente = needle($venta)->paciente;
+        $nroCuenta = null;
+        $tipoOperacion = null;
+        $paciente = null;
+        if ($venta) {
+            $paciente = needle($venta)->paciente;
+            $nroCuenta = needle($venta)->idCuentaAtencion;
+            $tipoOperacion = needle($venta)->tipoVenta ? (needle($venta)->tipoVenta == 'D' ? 'DIRECTA' : 'PREVENTA') : NULL;
+        }else{
+            $notaIngreso = $movimiento->notaIngreso;
+            $paciente = needle($notaIngreso)->paciente;
+            $nroCuenta = needle($notaIngreso)->idCuentaAtencion;
+            $tipoOperacion = needle(needle($notaIngreso)->tipoCompra)->descripcion;
+        }
         return [
             'movNumero'  => $this->MovNumero,
             'tipoMov'  => $this->MovTipo,
             'fechaCreacion'  => dateformat($this->movimiento->fechaCreacion, 'd-m-Y H:i'),
             'pacienteName' => needle($paciente)->FullName,
-            'idAtencion'  => needle($venta)->idCuentaAtencion,
-            'tipoVenta'   => needle($venta)->tipoVenta ? (needle($venta)->tipoVenta == 'D' ? 'DIRECTA' : 'PREVENTA') : NULL,
+            'idAtencion'  => $nroCuenta,
+            'tipoOperacion'   => $tipoOperacion,
+            'tipoConcepto'  => $movimiento->tipoConcepto->Concepto,
             'item'  => $this->Item,
             'cantidad'  => $this->Cantidad,
             'precio'  => moneyFormat($this->Precio),

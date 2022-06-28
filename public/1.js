@@ -2033,6 +2033,26 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -2071,6 +2091,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         otros: null
       }),
       postulante: new Form({
+        id: null,
         Email: null,
         ApellidoPaterno: null,
         ApellidoMaterno: null,
@@ -2189,7 +2210,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.item = JSON.parse(JSON.stringify(_this.item));
 
               case 13:
-                _this.cargarDonante(_this.item.postulante.paciente);
+                _this.cargarDonante(_this.item.postulante);
 
                 if (_this.item.paciente) {
                   _this.cargarPaciente(_this.item.paciente);
@@ -2343,10 +2364,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.form.pacienteGalenhos = data.ApellidosNombres;
     },
     cargarDonante: function cargarDonante(data) {
-      this.form.postulante_id = data.IdPaciente;
-      this.form.edad_postulante_anos = data.Edad;
-      this.getPostulante(data.IdPaciente);
       this.postulante.fillForce(data);
+      this.form.edad_postulante_anos = data.Edad;
+      this.getPostulante(data.id);
       this.postulante.isUpdated = false; //this.setpostulante = data;
     },
     limpiarPostulante: function limpiarPostulante() {
@@ -2360,10 +2380,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.form.id_pacienteGalenhos = null;
       this.form.pacienteGalenhos = null;
     },
-    getPostulante: function getPostulante(paciente_id) {
+    getPostulante: function getPostulante(postulanteId) {
       var _this4 = this;
 
-      axios.get("/bancosangre/donacion/postulante/by_paciente_id/".concat(paciente_id)).then(function (_ref) {
+      axios.get("/bancosangre/donacion/postulante/by_postulante_id/".concat(postulanteId)).then(function (_ref) {
         var data = _ref.data;
 
         if (data.id) {
@@ -2371,21 +2391,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }
       });
     },
-    searchDNI: function searchDNI(dni) {
+    searchPostulante: function searchPostulante(nroDoc, tipoDoc) {
       var _this5 = this;
 
-      if (!dni) return;
-      axios.get("/common", {
+      if (!nroDoc) return;
+      this.limpiarPostulante();
+      axios.get("/bancosangre/common", {
         params: {
-          service: "searchDNI",
-          dni: dni
+          service: "postulanteByNroDoc",
+          nroDoc: nroDoc,
+          tipoDoc: tipoDoc
         }
       }).then(function (_ref2) {
         var data = _ref2.data;
 
-        _this5.postulante.fillForce(data);
-
-        _this5.form.edad_postulante_anos = data.Edad;
+        _this5.cargarDonante(data);
       });
     },
     getProvincias: function getProvincias(IdDepartamento) {
@@ -3279,6 +3299,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialogWidth: {
@@ -3289,6 +3310,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       dialog: false,
+      dateMax: Moment().format("YYYY-MM-DD"),
       meta: [],
       rules: {
         required: function required(value) {
@@ -4326,6 +4348,7 @@ var render = function() {
                     dense: "",
                     outlined: "",
                     type: "date",
+                    max: _vm.form.fechaSolicitud,
                     label: "Fecha",
                     "hide-details": "auto",
                     error: _vm.form.errors.has("fechaSolicitud"),
@@ -4450,7 +4473,10 @@ var render = function() {
                       ) {
                         return null
                       }
-                      return _vm.searchDNI(_vm.postulante.NroDocumento)
+                      return _vm.searchPostulante(
+                        _vm.postulante.NroDocumento,
+                        _vm.postulante.IdDocIdentidad
+                      )
                     },
                     "click:clear": _vm.limpiarPostulante
                   },
@@ -4615,8 +4641,10 @@ var render = function() {
                     outlined: "",
                     label: "Edad(Años)*",
                     "hide-details": "auto",
-                    error: _vm.form.errors.has("postulante.edad"),
-                    "error-messages": _vm.form.errors.get("postulante.edad"),
+                    error: _vm.form.errors.has("edad_postulante_anos"),
+                    "error-messages": _vm.form.errors.get(
+                      "edad_postulante_anos"
+                    ),
                     readonly: ""
                   },
                   model: {
@@ -4642,8 +4670,10 @@ var render = function() {
                     items: _vm.meta.estados_civil,
                     label: "Estado Civil",
                     "hide-details": "auto",
-                    error: _vm.form.errors.has("idEstadoCivil"),
-                    "error-messages": _vm.form.errors.get("idEstadoCivil"),
+                    error: _vm.form.errors.has("postulante.IdEstadoCivil"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.IdEstadoCivil"
+                    ),
                     readonly: _vm.readonly
                   },
                   on: {
@@ -4652,11 +4682,11 @@ var render = function() {
                     }
                   },
                   model: {
-                    value: _vm.postulante.idEstadoCivil,
+                    value: _vm.postulante.IdEstadoCivil,
                     callback: function($$v) {
-                      _vm.$set(_vm.postulante, "idEstadoCivil", $$v)
+                      _vm.$set(_vm.postulante, "IdEstadoCivil", $$v)
                     },
-                    expression: "postulante.idEstadoCivil"
+                    expression: "postulante.IdEstadoCivil"
                   }
                 })
               ],
@@ -4674,8 +4704,10 @@ var render = function() {
                     items: _vm.meta.ocupaciones,
                     label: "Ocupación",
                     "hide-details": "auto",
-                    error: _vm.form.errors.has("idTipoOcupacion"),
-                    "error-messages": _vm.form.errors.get("idTipoOcupacion"),
+                    error: _vm.form.errors.has("postulante.IdTipoOcupacion"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.IdTipoOcupacion"
+                    ),
                     readonly: _vm.readonly
                   },
                   on: {
@@ -4684,11 +4716,11 @@ var render = function() {
                     }
                   },
                   model: {
-                    value: _vm.postulante.idTipoOcupacion,
+                    value: _vm.postulante.IdTipoOcupacion,
                     callback: function($$v) {
-                      _vm.$set(_vm.postulante, "idTipoOcupacion", $$v)
+                      _vm.$set(_vm.postulante, "IdTipoOcupacion", $$v)
                     },
-                    expression: "postulante.idTipoOcupacion"
+                    expression: "postulante.IdTipoOcupacion"
                   }
                 })
               ],
@@ -4705,9 +4737,9 @@ var render = function() {
                     outlined: "",
                     label: "Telefono*",
                     "hide-details": "auto",
-                    error: _vm.form.errors.has("postulante.telefono"),
+                    error: _vm.form.errors.has("postulante.Telefono"),
                     "error-messages": _vm.form.errors.get(
-                      "postulante.telefono"
+                      "postulante.Telefono"
                     ),
                     readonly: _vm.readonly
                   },
@@ -4717,11 +4749,11 @@ var render = function() {
                     }
                   },
                   model: {
-                    value: _vm.postulante.telefono,
+                    value: _vm.postulante.Telefono,
                     callback: function($$v) {
-                      _vm.$set(_vm.postulante, "telefono", $$v)
+                      _vm.$set(_vm.postulante, "Telefono", $$v)
                     },
-                    expression: "postulante.telefono"
+                    expression: "postulante.Telefono"
                   }
                 })
               ],
@@ -4730,7 +4762,39 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "p-1 col-sm-6" },
+              { staticClass: "p-1 col-sm-4" },
+              [
+                _c("v-autocomplete", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    items: _vm.meta.etnias,
+                    label: "Etnia",
+                    "hide-details": "auto",
+                    error: _vm.form.errors.has("postulante.IdEtnia"),
+                    "error-messages": _vm.form.errors.get("postulante.IdEtnia"),
+                    readonly: _vm.readonly
+                  },
+                  on: {
+                    change: function($event) {
+                      _vm.postulante.isUpdated = true
+                    }
+                  },
+                  model: {
+                    value: _vm.postulante.IdEtnia,
+                    callback: function($$v) {
+                      _vm.$set(_vm.postulante, "IdEtnia", $$v)
+                    },
+                    expression: "postulante.IdEtnia"
+                  }
+                })
+              ],
+              1
+            ),
+            _vm._v(" "),
+            _c(
+              "div",
+              { staticClass: "p-1 col-sm-4" },
               [
                 _c("v-autocomplete", {
                   attrs: {
@@ -4764,7 +4828,7 @@ var render = function() {
             _vm._v(" "),
             _c(
               "div",
-              { staticClass: "p-1 col-sm-6" },
+              { staticClass: "p-1 col-sm-4" },
               [
                 _c("v-text-field", {
                   attrs: {
@@ -4805,8 +4869,8 @@ var render = function() {
                     outlined: "",
                     label: "Correo*",
                     "hide-details": "auto",
-                    error: _vm.form.errors.has("email"),
-                    "error-messages": _vm.form.errors.get("email"),
+                    error: _vm.form.errors.has("postulante.Email"),
+                    "error-messages": _vm.form.errors.get("postulante.Email"),
                     readonly: _vm.readonly
                   },
                   on: {
@@ -4815,11 +4879,11 @@ var render = function() {
                     }
                   },
                   model: {
-                    value: _vm.postulante.email,
+                    value: _vm.postulante.Email,
                     callback: function($$v) {
-                      _vm.$set(_vm.postulante, "email", $$v)
+                      _vm.$set(_vm.postulante, "Email", $$v)
                     },
-                    expression: "postulante.email"
+                    expression: "postulante.Email"
                   }
                 })
               ],
@@ -4837,8 +4901,10 @@ var render = function() {
                     outlined: "",
                     label: "Pais Domicilio",
                     "hide-details": "auto",
-                    error: _vm.form.errors.has("IdPaisDomicilio"),
-                    "error-messages": _vm.form.errors.get("IdPaisDomicilio"),
+                    error: _vm.form.errors.has("postulante.IdPaisDomicilio"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.IdPaisDomicilio"
+                    ),
                     readonly: _vm.readonly
                   },
                   model: {
@@ -4864,8 +4930,10 @@ var render = function() {
                     outlined: "",
                     label: "Departamento",
                     "hide-details": "auto",
-                    error: _vm.form.errors.has("IdDepartamento"),
-                    "error-messages": _vm.form.errors.get("IdDepartamento"),
+                    error: _vm.form.errors.has("postulante.IdDepartamento"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.IdDepartamento"
+                    ),
                     readonly: _vm.readonly
                   },
                   model: {
@@ -4891,8 +4959,10 @@ var render = function() {
                     outlined: "",
                     label: "Provincia",
                     "hide-details": "auto",
-                    error: _vm.form.errors.has("IdProvincia"),
-                    "error-messages": _vm.form.errors.get("IdProvincia"),
+                    error: _vm.form.errors.has("postulante.IdProvincia"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.IdProvincia"
+                    ),
                     readonly: _vm.readonly
                   },
                   model: {
@@ -4918,8 +4988,10 @@ var render = function() {
                     outlined: "",
                     label: "Distrito",
                     "hide-details": "auto",
-                    error: _vm.form.errors.has("IdDistrito"),
-                    "error-messages": _vm.form.errors.get("IdDistrito"),
+                    error: _vm.form.errors.has("postulante.IdDistrito"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.IdDistrito"
+                    ),
                     readonly: _vm.readonly
                   },
                   model: {
@@ -4945,8 +5017,10 @@ var render = function() {
                     outlined: "",
                     label: "Centro Poblado",
                     "hide-details": "auto",
-                    error: _vm.form.errors.has("IdDistrito"),
-                    "error-messages": _vm.form.errors.get("IdDistrito"),
+                    error: _vm.form.errors.has("postulante.IdDistrito"),
+                    "error-messages": _vm.form.errors.get(
+                      "postulante.IdDistrito"
+                    ),
                     readonly: _vm.readonly
                   },
                   model: {
@@ -5761,6 +5835,7 @@ var render = function() {
                         [
                           _c("v-text-field", {
                             attrs: {
+                              max: _vm.dateMax,
                               rules: [_vm.rules.required],
                               hideDetails: "auto",
                               outlined: "",

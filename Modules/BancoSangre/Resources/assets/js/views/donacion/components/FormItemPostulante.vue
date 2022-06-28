@@ -24,6 +24,7 @@
               dense
               outlined
               type="date"
+              :max="form.fechaSolicitud"
               v-model="form.fechaSolicitud"
               label="Fecha"
               hide-details="auto"
@@ -80,7 +81,12 @@
               label="N° Documento"
               clearable
               hide-details="auto"
-              v-on:keyup.enter="searchDNI(postulante.NroDocumento)"
+              v-on:keyup.enter="
+                searchPostulante(
+                  postulante.NroDocumento,
+                  postulante.IdDocIdentidad
+                )
+              "
               @click:clear="limpiarPostulante"
               :error="form.errors.has('postulante.NroDocumento')"
               :error-messages="form.errors.get('postulante.NroDocumento')"
@@ -156,8 +162,8 @@
               v-model="form.edad_postulante_anos"
               label="Edad(Años)*"
               hide-details="auto"
-              :error="form.errors.has('postulante.edad')"
-              :error-messages="form.errors.get('postulante.edad')"
+              :error="form.errors.has('edad_postulante_anos')"
+              :error-messages="form.errors.get('edad_postulante_anos')"
               readonly
             ></v-text-field>
           </div>
@@ -165,12 +171,12 @@
             <v-select
               dense
               outlined
-              v-model="postulante.idEstadoCivil"
+              v-model="postulante.IdEstadoCivil"
               :items="meta.estados_civil"
               label="Estado Civil"
               hide-details="auto"
-              :error="form.errors.has('idEstadoCivil')"
-              :error-messages="form.errors.get('idEstadoCivil')"
+              :error="form.errors.has('postulante.IdEstadoCivil')"
+              :error-messages="form.errors.get('postulante.IdEstadoCivil')"
               :readonly="readonly"
               @change="postulante.isUpdated = true"
             ></v-select>
@@ -179,12 +185,12 @@
             <v-autocomplete
               dense
               outlined
-              v-model="postulante.idTipoOcupacion"
+              v-model="postulante.IdTipoOcupacion"
               :items="meta.ocupaciones"
               label="Ocupación"
               hide-details="auto"
-              :error="form.errors.has('idTipoOcupacion')"
-              :error-messages="form.errors.get('idTipoOcupacion')"
+              :error="form.errors.has('postulante.IdTipoOcupacion')"
+              :error-messages="form.errors.get('postulante.IdTipoOcupacion')"
               :readonly="readonly"
               @change="postulante.isUpdated = true"
             ></v-autocomplete>
@@ -194,16 +200,30 @@
             <v-text-field
               dense
               outlined
-              v-model="postulante.telefono"
+              v-model="postulante.Telefono"
               label="Telefono*"
               hide-details="auto"
-              :error="form.errors.has('postulante.telefono')"
-              :error-messages="form.errors.get('postulante.telefono')"
+              :error="form.errors.has('postulante.Telefono')"
+              :error-messages="form.errors.get('postulante.Telefono')"
               :readonly="readonly"
               @change="postulante.isUpdated = true"
             ></v-text-field>
           </div>
-          <div class="p-1 col-sm-6">
+          <div class="p-1 col-sm-4">
+            <v-autocomplete
+              dense
+              outlined
+              v-model="postulante.IdEtnia"
+              :items="meta.etnias"
+              label="Etnia"
+              hide-details="auto"
+              :error="form.errors.has('postulante.IdEtnia')"
+              :error-messages="form.errors.get('postulante.IdEtnia')"
+              :readonly="readonly"
+              @change="postulante.isUpdated = true"
+            ></v-autocomplete>
+          </div>
+          <div class="p-1 col-sm-4">
             <v-autocomplete
               dense
               outlined
@@ -218,7 +238,7 @@
             ></v-autocomplete>
           </div>
 
-          <div class="p-1 col-sm-6">
+          <div class="p-1 col-sm-4">
             <v-text-field
               dense
               outlined
@@ -236,11 +256,11 @@
             <v-text-field
               dense
               outlined
-              v-model="postulante.email"
+              v-model="postulante.Email"
               label="Correo*"
               hide-details="auto"
-              :error="form.errors.has('email')"
-              :error-messages="form.errors.get('email')"
+              :error="form.errors.has('postulante.Email')"
+              :error-messages="form.errors.get('postulante.Email')"
               :readonly="readonly"
               @change="postulante.isUpdated = true"
             ></v-text-field>
@@ -254,8 +274,8 @@
               outlined
               label="Pais Domicilio"
               hide-details="auto"
-              :error="form.errors.has('IdPaisDomicilio')"
-              :error-messages="form.errors.get('IdPaisDomicilio')"
+              :error="form.errors.has('postulante.IdPaisDomicilio')"
+              :error-messages="form.errors.get('postulante.IdPaisDomicilio')"
               :readonly="readonly"
             ></v-autocomplete>
           </div>
@@ -268,8 +288,8 @@
               outlined
               label="Departamento"
               hide-details="auto"
-              :error="form.errors.has('IdDepartamento')"
-              :error-messages="form.errors.get('IdDepartamento')"
+              :error="form.errors.has('postulante.IdDepartamento')"
+              :error-messages="form.errors.get('postulante.IdDepartamento')"
               :readonly="readonly"
             ></v-autocomplete>
           </div>
@@ -282,8 +302,8 @@
               outlined
               label="Provincia"
               hide-details="auto"
-              :error="form.errors.has('IdProvincia')"
-              :error-messages="form.errors.get('IdProvincia')"
+              :error="form.errors.has('postulante.IdProvincia')"
+              :error-messages="form.errors.get('postulante.IdProvincia')"
               :readonly="readonly"
             ></v-autocomplete>
           </div>
@@ -296,8 +316,8 @@
               outlined
               label="Distrito"
               hide-details="auto"
-              :error="form.errors.has('IdDistrito')"
-              :error-messages="form.errors.get('IdDistrito')"
+              :error="form.errors.has('postulante.IdDistrito')"
+              :error-messages="form.errors.get('postulante.IdDistrito')"
               :readonly="readonly"
             ></v-autocomplete>
           </div>
@@ -309,8 +329,8 @@
               outlined
               label="Centro Poblado"
               hide-details="auto"
-              :error="form.errors.has('IdDistrito')"
-              :error-messages="form.errors.get('IdDistrito')"
+              :error="form.errors.has('postulante.IdDistrito')"
+              :error-messages="form.errors.get('postulante.IdDistrito')"
               :readonly="readonly"
             ></v-autocomplete>
           </div>
@@ -417,6 +437,7 @@ export default {
       otros: null,
     }),
     postulante: new Form({
+      id: null,
       Email: null,
       ApellidoPaterno: null,
       ApellidoMaterno: null,
@@ -497,7 +518,7 @@ export default {
         } else {
           this.item = JSON.parse(JSON.stringify(this.item));
         }
-        this.cargarDonante(this.item.postulante.paciente);
+        this.cargarDonante(this.item.postulante);
         if (this.item.paciente) {
           this.cargarPaciente(this.item.paciente);
         }
@@ -573,10 +594,9 @@ export default {
       this.form.pacienteGalenhos = data.ApellidosNombres;
     },
     cargarDonante(data) {
-      this.form.postulante_id = data.IdPaciente;
-      this.form.edad_postulante_anos = data.Edad;
-      this.getPostulante(data.IdPaciente);
       this.postulante.fillForce(data);
+      this.form.edad_postulante_anos = data.Edad;
+      this.getPostulante(data.id);
       this.postulante.isUpdated = false;
       //this.setpostulante = data;
     },
@@ -591,22 +611,30 @@ export default {
       this.form.id_pacienteGalenhos = null;
       this.form.pacienteGalenhos = null;
     },
-    getPostulante(paciente_id) {
+    getPostulante(postulanteId) {
       axios
-        .get(`/bancosangre/donacion/postulante/by_paciente_id/${paciente_id}`)
+        .get(
+          `/bancosangre/donacion/postulante/by_postulante_id/${postulanteId}`
+        )
         .then(({ data }) => {
           if (data.id) {
             this.form.viajes = data.viajes;
           }
         });
     },
-    searchDNI(dni) {
-      if (!dni) return;
+    searchPostulante(nroDoc, tipoDoc) {
+      if (!nroDoc) return;
+      this.limpiarPostulante();
       axios
-        .get(`/common`, { params: { service: "searchDNI", dni: dni } })
+        .get(`/bancosangre/common`, {
+          params: {
+            service: "postulanteByNroDoc",
+            nroDoc: nroDoc,
+            tipoDoc: tipoDoc,
+          },
+        })
         .then(({ data }) => {
-          this.postulante.fillForce(data);
-          this.form.edad_postulante_anos = data.Edad;
+          this.cargarDonante(data);
         });
     },
     async getProvincias(IdDepartamento) {

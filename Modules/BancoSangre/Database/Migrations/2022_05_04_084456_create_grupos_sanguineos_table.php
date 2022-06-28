@@ -38,6 +38,6 @@ class CreateGruposSanguineosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('grupos_sanguineos');
+        Schema::dropIfExists('bs_grupos_sanguineos');
     }
 }

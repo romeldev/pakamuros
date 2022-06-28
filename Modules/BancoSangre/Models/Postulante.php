@@ -26,31 +26,37 @@ class Postulante extends Model
         "Email",
         "ApellidoPaterno",
         "ApellidoMaterno",
-        "PrimerNombre",
-        "SegundoNombre",
-        "TercerNombre",
+        "Nombres",
         "FechaNacimiento",
         "NroDocumento",
         "Telefono",
-        "DireccionDomicilio",
         "IdTipoSexo",
-        "IdProcedencia",
-        "IdGradoInstruccion",
         "IdEstadoCivil",
         "IdDocIdentidad",
         "IdTipoOcupacion",
-        "IdCentroPobladoNacimiento",
-        "IdCentroPobladoDomicilio",
-        "IdCentroPobladoProcedencia",
         "IdPaisDomicilio",
-        "IdPaisProcedencia",
-        "IdPaisNacimiento",
-        "IdDistritoProcedencia",
+        "IdDepartamentoDomicilio",
+        "IdProvinciaDomicilio",
         "IdDistritoDomicilio",
-        "IdDistritoNacimiento",
+        "IdCentroPobladoDomicilio",
+        "DireccionDomicilio",
         "IdEtnia",
-        "GrupoSanguineo",
+        "gruposanguineo_id",
         "FactorRh",
+    ];
+
+    protected $casts = [
+        "IdTipoSexo" => 'integer',
+        "IdEstadoCivil" => 'integer',
+        "IdDocIdentidad" => 'integer',
+        "IdTipoOcupacion" => 'integer',
+        "IdCentroPobladoDomicilio" => 'integer',
+        "IdPaisDomicilio" => 'integer',
+        "IdDepartamentoDomicilio" => 'integer',
+        "IdProvinciaDomicilio" => 'integer',
+        "IdDistritoDomicilio" => 'integer',
+        "IdEtnia" => 'integer',
+        "gruposanguineo_id" => 'integer',
     ];
 
     public function solicitudes()
@@ -68,31 +74,18 @@ class Postulante extends Model
         return $this->hasMany(Donante::class);
     }
 
-    public function updatePaciente($newData)
+    public function updatePaciente(array $newData)
     {
-        $paciente = $this->paciente;
-        if (isset($newData->idEstadoCivil)) {
-            $paciente->IdEstadoCivil = $newData->idEstadoCivil;
-        }
-        if (isset($newData->idTipoOcupacion)) {
-            $paciente->IdTipoOcupacion = $newData->idTipoOcupacion;
-        }
-        if (isset($newData->telefono)) {
-            $paciente->Telefono = $newData->telefono;
-        }
-        if (isset($newData->email)) {
-            $paciente->Email = $newData->email;
-        }
-        $paciente->save();
+        $this->update($newData);
+        $this->save();
     }
 
-    static function createOrGet($paciente): Postulante
+    static function createOrGet(array $paciente): Postulante
     {
-        $postulante = Postulante::where([['IdDocIdentidad', $paciente->IdDocIdentidad], ['NroDocumento', $paciente->NroDocumento]])->first();
+        $postulante = Postulante::where([['IdDocIdentidad', $paciente['IdDocIdentidad']], ['NroDocumento', $paciente['NroDocumento']]])->first();
 
         if (!$postulante) {
-            $postulante = new self;
-            $postulante->idPacienteGalanhos = $paciente->IdPaciente;
+            $postulante = self::create($paciente);
             $postulante->save();
         }
 
@@ -114,41 +107,19 @@ class Postulante extends Model
     {
         $full_name = $this->ApellidoPaterno;
         $full_name .= " " . $this->ApellidoMaterno;
-        $full_name .= " " . rtrim(ltrim($this->PrimerNombre));
-        $full_name .= " " . rtrim(ltrim($this->SegundoNombre));
-        $full_name .= " " . rtrim(ltrim($this->TercerNombre));
+        $full_name .= " " . rtrim(ltrim($this->Nombres));
         return rtrim(strtoupper($full_name));
     }
 
     public function getNamesAttribute()
     {
-        $full_name = rtrim(ltrim($this->PrimerNombre));
-        $full_name .= " " . rtrim(ltrim($this->SegundoNombre));
-        $full_name .= " " . rtrim(ltrim($this->TercerNombre));
+        $full_name = rtrim(ltrim($this->Nombres));
         return rtrim(strtoupper($full_name));
     }
 
     public function getEdadAttribute()
     {
-        $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->y;
-        $tipo_edad = 1;
-        $descripcion = 'AÑOS';
-        if ($age == 0) {
-            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->m;
-            $tipo_edad = 2;
-            $descripcion = 'MESES';
-        }
-        if ($age == 0) {
-            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->d;
-            $tipo_edad = 3;
-            $descripcion = 'DIAS';
-        }
-        if ($age == 0) {
-            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->h;
-            $tipo_edad = 4;
-            $descripcion = 'HORAS';
-        }
-        return (object)['Edad' => $age, 'IdTipoEdad' => $tipo_edad, 'TipoEdad' => $descripcion];
+        return Carbon::parse($this->FechaNacimiento)->diffInYears(Carbon::now());
     }
 
     public function getTipoEdadttribute()

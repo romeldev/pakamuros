@@ -23,7 +23,7 @@
           <div>{{ item.fechaSolicitud }} {{ item.horaSolicitud }}</div>
         </template>
         <template slot="postulante" slot-scope="{ item }">
-          <div>{{ item.postulante.paciente.ApellidosNombres }}</div>
+          <div>{{ item.postulante.postulanteText }}</div>
         </template>
         <template slot="estadoexamenfisico" slot-scope="{ item }">
           <c-state :values="item.estadoexamenfisico" small></c-state>

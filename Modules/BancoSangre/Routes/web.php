@@ -46,7 +46,7 @@ Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
         //Postulante Resources
         Route::prefix('postulante')->group(function () {
 
-            Route::get('by_paciente_id/{paciente_id}', 'PostulanteController@showByPacienteId');
+            Route::get('by_postulante_id/{postulanteId}', 'PostulanteController@showByPacienteId');
         });
 
         Route::prefix('precalificacion')->group(function () {

@@ -15,6 +15,7 @@ class Solicitud extends Model
     protected $dateFormat = "d-m-Y H:i:s";
 
     protected $fillable = [
+        "edad_postulante_anos",
         "postulante_id",
         "fechaSolicitud",
         "horaSolicitud",

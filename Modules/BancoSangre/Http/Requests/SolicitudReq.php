@@ -29,8 +29,7 @@ class SolicitudReq extends FormRequest
             "postulante.NroDocumento" => 'required|numeric',
             "postulante.Telefono" => 'required|numeric',
             "postulante.IdTipoSexo" => 'required|numeric',
-            "postulante.IdProcedencia" => 'required|numeric',
-            "postulante.IdGradoInstruccion" => 'required|numeric',
+           // "postulante.IdGradoInstruccion" => 'required|numeric',
             "postulante.IdEstadoCivil" => 'required|numeric',
             "postulante.IdTipoOcupacion" => 'required|numeric',
             "postulante.IdPaisDomicilio" => 'required|numeric',
@@ -40,9 +39,8 @@ class SolicitudReq extends FormRequest
             "postulante.IdCentroPobladoDomicilio" => $per_cond,
             "postulante.DireccionDomicilio" => 'required',
             "postulante.IdEtnia" => 'required|numeric',
-            "postulante.GrupoSanguineo" => 'nullable',
+            "postulante.gruposanguineo_id" => 'required|numeric',
             "postulante.FactorRh" => 'nullable',
-            "postulante.telefono" => 'required|numeric',
         ];
     }
 

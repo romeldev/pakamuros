@@ -16,6 +16,7 @@
               <div class="col-sm-6">
                 <v-text-field
                   v-model="form.fechaViaje"
+                  :max="dateMax"
                   :rules="[rules.required]"
                   hideDetails="auto"
                   outlined
@@ -75,6 +76,7 @@ export default {
   },
   data: () => ({
     dialog: false,
+    dateMax: Moment().format("YYYY-MM-DD"),
     meta: [],
     rules: {
       required: (value) => !!value || "Requerido.",
@@ -87,7 +89,7 @@ export default {
       permanencia: null,
       fechaViaje: null,
       id_postulante: null,
-      edit: true
+      edit: true,
     }),
   }),
   computed: {

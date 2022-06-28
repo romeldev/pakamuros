@@ -15,15 +15,12 @@ class BSPostulanteResource extends JsonResource
      */
     public function toArray($request)
     {
-        return [
-            'id' => $this->id,
-            'idPacienteGalanhos' => $this->idPacienteGalanhos,
-            'paciente' => new PacienteResource($this->paciente),
-            'viajes' => BSViajeResource::collection($this->viajes),
-            'donaciones' => $this->donaciones,
-            'solicitudes' => $this->solicitudes,
-            'lugarTrabajo' => $this->lugarTrabajo,
-        ];
-        return parent::toArray($request);
+        $temp = parent::toArray($request);
+        $temp['viajes'] = BSViajeResource::collection($this->viajes);
+        $temp['donaciones'] = $this->donaciones;
+        $temp['solicitudes'] = $this->solicitudes;
+        $temp['lugarTrabajo'] = $this->lugarTrabajo;
+        $temp['postulanteText'] = $this->FullName;
+        return $temp;
     }
 }

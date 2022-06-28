@@ -2,6 +2,7 @@
 
 namespace App\Models\Facturacion;
 
+use App\Models\Farmacia\FarmTipoConcepto;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
@@ -48,5 +49,15 @@ class FarmMovimiento extends Model
     public function venta()
     {
         return $this->belongsTo(FarmMovimientoVenta::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);
+    }
+
+    public function notaIngreso()
+    {
+        return $this->belongsTo(FarmMovimientoNotaIngreso::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
+    }
+
+    public function tipoConcepto()
+    {
+        return $this->belongsTo(FarmTipoConcepto::class, 'idTipoConcepto', 'idTipoConcepto');
     }
 }

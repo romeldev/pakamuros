@@ -10,9 +10,9 @@ use Modules\BancoSangre\Models\Postulante;
 
 class PostulanteController extends Controller
 {
-    public function showByPacienteId($paciente_id)
+    public function showByPacienteId($postulanteId)
     {
-        $postulante = Postulante::where('idPacienteGalanhos', $paciente_id)->first();
+        $postulante = Postulante::find($postulanteId);
         $postulante = isset($postulante) ? new BSPostulanteResource($postulante) : $postulante;
         return response()->json($postulante);
     }
