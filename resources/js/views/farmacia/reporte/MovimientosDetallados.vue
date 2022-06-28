@@ -184,6 +184,18 @@ export default {
         value: "tipoOperacion",
       },
       {
+        text: "Origen",
+        align: "start",
+        sortable: false,
+        value: "origen",
+      },
+      {
+        text: "destino",
+        align: "start",
+        sortable: false,
+        value: "destino",
+      },
+      {
         text: "Paciente",
         align: "start",
         sortable: false,

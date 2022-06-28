@@ -18,6 +18,8 @@
             <th style="font-weight: bold;">Concepto</th>
             <th style="font-weight: bold;">Tipo Mov</th>
             <th style="font-weight: bold;">Tipo Operación</th>
+            <th style="font-weight: bold;">Origen</th>
+            <th style="font-weight: bold;">Destino</th>
             <th style="font-weight: bold;">Paciente</th>
             <th style="font-weight: bold;">N° Cuenta</th>
             <th style="font-weight: bold;">Item</th>
@@ -35,6 +37,8 @@
                 <td>{{ $record['tipoConcepto'] }}</td>
                 <td>{{ $record['tipoMov'] }}</td>
                 <td>{{ $record['tipoOperacion'] }}</td>
+                <td>{{ $record['origen'] }}</td>
+                <td>{{ $record['destino'] }}</td>
                 <td>{{ $record['pacienteName'] }}</td>
                 <td>{{ $record['idAtencion'] }}</td>
                 <td>{{ $record['item'] }}</td>
@@ -45,7 +49,7 @@
             </tr>
         @endforeach
         <tr>
-            <th colspan="12" style="font-weight: bold;text-align: center;">REPORTE GENERADO POR:
+            <th colspan="14" style="font-weight: bold;text-align: center;">REPORTE GENERADO POR:
                 {{ Auth::user()->FullName }} - {{ \Carbon\Carbon::now()->format('Y-m-d H:i') }}</th>
         </tr>
     </tbody>

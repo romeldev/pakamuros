@@ -2,6 +2,7 @@
 
 namespace App\Models\Facturacion;
 
+use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Farmacia\FarmTipoConcepto;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -59,5 +60,15 @@ class FarmMovimiento extends Model
     public function tipoConcepto()
     {
         return $this->belongsTo(FarmTipoConcepto::class, 'idTipoConcepto', 'idTipoConcepto');
+    }
+
+    public function origen()
+    {
+        return $this->belongsTo(FarmAlmacen::class, 'idAlmacenOrigen', 'idAlmacen');
+    }
+
+    public function destino()
+    {
+        return $this->belongsTo(FarmAlmacen::class, 'idAlmacenDestino', 'idAlmacen');
     }
 }
