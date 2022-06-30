@@ -12,6 +12,7 @@ use App\Models\Servicio;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class MovimientoController extends Controller
 {
@@ -47,20 +48,46 @@ class MovimientoController extends Controller
         $farmaciaId = $request['farmaciaId'];
         $date_ini = $periodo->start;
         $date_end = $periodo->end;
-        $query = FarmMovimientoDetalle::selectRaw('farmMovimientoDetalle.*')
-            ->with(['movimiento.venta', 'insumo'])
+        $query = DB::connection('sqlsrv_sigh')->table('farmMovimientoDetalle')
+            ->selectRaw("
+              farmMovimientoDetalle.* ,TC.Concepto as tipoConcepto, FO.descripcion AS origen, FD.descripcion AS destino, INS.Nombre as insumo,
+              CASE WHEN PV.ApellidoPaterno IS NOT NULL THEN
+              CONCAT(PV.ApellidoPaterno, ' ',PV.ApellidoMaterno, ' ',PV.PrimerNombre, ' ', PV.SegundoNombre)
+              WHEN PNI.ApellidoPaterno IS NOT NULL THEN
+              CONCAT(PNI.ApellidoPaterno, ' ',PNI.ApellidoMaterno, ' ',PNI.PrimerNombre, ' ', PNI.SegundoNombre)
+              END AS paciente,
+              CASE WHEN [FMNI].idTipoCompra IS NOT NULL THEN
+              TCNI.descripcion
+              WHEN [FMV].tipoVenta IS NOT NULL THEN
+              [FMV].tipoVenta
+              END AS tipoOperacion,
+              CASE WHEN [FMNI].idCuentaAtencion IS NOT NULL THEN
+              [FMNI].idCuentaAtencion
+              WHEN [FMV].idCuentaAtencion IS NOT NULL THEN
+              [FMV].idCuentaAtencion
+              END AS idCuentaAtencion,
+              FM.fechaCreacion
+            ")
+            // ->with(['movimiento.venta', 'insumo'])
+            ->leftJoin('FactCatalogoBienesInsumos as INS', 'farmMovimientoDetalle.idProducto', '=', 'INS.IdProducto')
             ->leftJoin('farmMovimiento AS FM', function ($join) {
                 $join->on('farmMovimientoDetalle.MovNumero', '=', 'FM.MovNumero');
                 $join->on('farmMovimientoDetalle.MovTipo', '=', 'FM.MovTipo');
             })
+            ->leftJoin('farmTipoConceptos as TC', 'FM.idTipoConcepto', '=', 'TC.idTipoConcepto')
+            ->leftJoin('farmAlmacen as FO', 'FM.idAlmacenOrigen', '=', 'FO.idAlmacen')
+            ->leftJoin('farmAlmacen as FD', 'FM.idAlmacenDestino', '=', 'FD.idAlmacen')
             ->leftJoin('farmMovimientoVentas AS FMV', function ($join) {
                 $join->on('FM.MovNumero', '=', 'FMV.movNumero');
                 $join->on('FM.MovTipo', '=', 'FMV.movTipo');
             })
+            ->leftJoin('Pacientes AS PV', 'FMV.idPaciente', '=', 'PV.IdPaciente')
             ->leftJoin('farmMovimientoNotaIngreso AS FMNI', function ($join) {
                 $join->on('FM.MovNumero', '=', 'FMNI.MovNumero');
                 $join->on('FM.MovTipo', '=', 'FMNI.MovTipo');
             })
+            ->leftJoin('Pacientes AS PNI', 'FMNI.idPaciente', '=', 'PNI.IdPaciente')
+            ->leftJoin('farmTipoCompra AS TCNI', 'FMNI.idTipoCompra', '=', 'TCNI.idTipoCompra')
             ->orderBy('FM.fechaCreacion', 'DESC')
             ->orderBy('FM.MovNumero', 'DESC')
             ->orderBy('farmMovimientoDetalle.Item')
@@ -68,7 +95,7 @@ class MovimientoController extends Controller
         if ($request['atencionIds']) {
             $query->where(function ($q) use ($atencionNros) {
                 $q->whereIn('FMV.idCuentaAtencion', $atencionNros);
-                $q->whereIn('FMNI.idCuentaAtencion', $atencionNros,'or');
+                $q->whereIn('FMNI.idCuentaAtencion', $atencionNros, 'or');
             });
         }
         if ($request['empleadosId']) {

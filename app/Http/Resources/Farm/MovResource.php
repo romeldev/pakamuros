@@ -14,38 +14,23 @@ class MovResource extends JsonResource
      */
     public function toArray($request)
     {
-        $movimiento = $this->movimiento;
-        $venta = $movimiento->venta;
-        $nroCuenta = null;
-        $tipoOperacion = null;
-        $paciente = null;
-        if ($venta) {
-            $paciente = needle($venta)->paciente;
-            $nroCuenta = needle($venta)->idCuentaAtencion;
-            $tipoOperacion = needle($venta)->tipoVenta ? (needle($venta)->tipoVenta == 'D' ? 'DIRECTA' : 'PREVENTA') : NULL;
-        }else{
-            $notaIngreso = $movimiento->notaIngreso;
-            $paciente = needle($notaIngreso)->paciente;
-            $nroCuenta = needle($notaIngreso)->idCuentaAtencion;
-            $tipoOperacion = needle(needle($notaIngreso)->tipoCompra)->descripcion;
-        }
+
+        $tipoOperacion = $this->tipoOperacion ? ($this->tipoOperacion == 'D' ? 'DIRECTA' : ($this->tipoOperacion == 'P' ? 'PREVENTA' : $this->tipoOperacion)) : NULL;
         return [
             'movNumero'  => $this->MovNumero,
             'tipoMov'  => $this->MovTipo,
-            'fechaCreacion'  => dateformat($this->movimiento->fechaCreacion, 'd-m-Y H:i'),
-            'pacienteName' => needle($paciente)->FullName,
-            'idAtencion'  => $nroCuenta,
+            'fechaCreacion'  => dateformat($this->fechaCreacion, 'd-m-Y H:i'),
+            'pacienteName' => $this->paciente,
+            'idAtencion'  => $this->idCuentaAtencion,
             'tipoOperacion'   => $tipoOperacion,
-            'tipoConcepto'  => $movimiento->tipoConcepto->Concepto,
+            'tipoConcepto'  => $this->tipoConcepto,
             'item'  => $this->Item,
             'cantidad'  => $this->Cantidad,
             'precio'  => moneyFormat($this->Precio),
             'total'  => moneyFormat($this->Total),
-            'insumoName' => $this->insumo->Nombre,
-            'origen' => $movimiento->origen->descripcion,
-            'idAlmacenOrigen' => $movimiento->idAlmacenOrigen,
-            'idAlmacenDestino' => $movimiento->idAlmacenDestino,
-            'destino' => $movimiento->destino->descripcion,
+            'insumoName' => $this->insumo,
+            'origen' => $this->origen,
+            'destino' => $this->destino,
         ];
         return parent::toArray($request);
     }
