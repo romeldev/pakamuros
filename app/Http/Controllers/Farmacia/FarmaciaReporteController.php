@@ -57,7 +57,6 @@ class FarmaciaReporteController extends Controller
         $almacen = $request->almacen;
         $orden = $request->orden;
         $detalle = $request->detalle;
-        dd($request->all());
         $detalles = DB::connection("sqlsrv_sigh")->select("exec FarmDevuelveSaldosConSinLotesPorAlmacen ?, ?, ?, '0'", [$almacen, $orden, $detalle]);
         $detalles = collect($detalles);
         $fecha = date("dmY");

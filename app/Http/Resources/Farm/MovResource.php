@@ -43,6 +43,8 @@ class MovResource extends JsonResource
             'total'  => moneyFormat($this->Total),
             'insumoName' => $this->insumo->Nombre,
             'origen' => $movimiento->origen->descripcion,
+            'idAlmacenOrigen' => $movimiento->idAlmacenOrigen,
+            'idAlmacenDestino' => $movimiento->idAlmacenDestino,
             'destino' => $movimiento->destino->descripcion,
         ];
         return parent::toArray($request);
