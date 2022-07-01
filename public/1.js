@@ -2383,6 +2383,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     getPostulante: function getPostulante(postulanteId) {
       var _this4 = this;
 
+      if (!postulanteId) return;
       axios.get("/bancosangre/donacion/postulante/by_postulante_id/".concat(postulanteId)).then(function (_ref) {
         var data = _ref.data;
 
@@ -2396,6 +2397,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
       if (!nroDoc) return;
       this.limpiarPostulante();
+      this.postulante.NroDocumento = nroDoc;
+      this.postulante.IdDocIdentidad = tipoDoc;
       axios.get("/bancosangre/common", {
         params: {
           service: "postulanteByNroDoc",

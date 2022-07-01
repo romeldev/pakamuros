@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Classes\RENIEC;
 use App\Classes\SOAP\SOAPPost;
 use App\Classes\SOAP\WS\Template;
+use App\Http\Resources\Farm\InsumosResource;
 use App\Http\Resources\PacienteResource;
 use App\Models\Admision\CentroPoblado;
 use App\Models\Admision\Departamento;
@@ -14,6 +15,7 @@ use App\Models\Admision\Provincia;
 use App\Models\Admision\TipoEstadoCivil;
 use App\Models\Admision\TipoOcupacion;
 use App\Models\Auditoria;
+use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Paciente;
 use App\Models\TipoSexo;
 use Carbon\Carbon;
@@ -44,6 +46,19 @@ class CommonController extends Controller
         $meta['tipos_donante'] = TiposDonante::DisplaySelect();
         return response()->json($meta);
     }
+
+    private function getFarmInsumos(Request $request)
+    {
+        $insumos = FactCatalogoBienesInsumos::query();
+        if ($request->nombre) {
+            $insumos->where('Nombre', 'like', $request->nombre);
+        }
+        if ($request->codigo) {
+            $insumos->where('Codigo', '=', "$request->codigo");
+        }
+        return InsumosResource::collection($insumos->paginate($request->per_page));
+    }
+
     private function getPacientes(Request $request)
     {
         $paramBusqueda = $request->parametro;

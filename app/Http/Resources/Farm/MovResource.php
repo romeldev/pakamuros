@@ -31,6 +31,7 @@ class MovResource extends JsonResource
             'insumoName' => $this->insumo,
             'origen' => $this->origen,
             'destino' => $this->destino,
+            'estado' => $this->idEstadoMovimiento == 1 ? ['nombre' => 'ACTIVO', 'color' => 'success'] : ['nombre' => 'ANULADO', 'color' => 'error'],
         ];
         return parent::toArray($request);
     }

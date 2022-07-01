@@ -43,6 +43,7 @@ class MovimientoController extends Controller
     {
         ini_set('memory_limit', '-1');
         $atencionNros = isset($request['atencionIds']) ? explode(",", $request['atencionIds']) : null;
+        $codigo = isset($request['codigo']) ? explode(",", $request['codigo']) : null;
         $empleadosId = json_decode($request['empleadosId']);
         $periodo = perdiodohelper($request)->getPeriod('Y-m-d H:i:s');
         $farmaciaId = $request['farmaciaId'];
@@ -51,6 +52,7 @@ class MovimientoController extends Controller
         $query = DB::connection('sqlsrv_sigh')->table('farmMovimientoDetalle')
             ->selectRaw("
               farmMovimientoDetalle.* ,TC.Concepto as tipoConcepto, FO.descripcion AS origen, FD.descripcion AS destino, INS.Nombre as insumo,
+              FM.idEstadoMovimiento,
               CASE WHEN PV.ApellidoPaterno IS NOT NULL THEN
               CONCAT(PV.ApellidoPaterno, ' ',PV.ApellidoMaterno, ' ',PV.PrimerNombre, ' ', PV.SegundoNombre)
               WHEN PNI.ApellidoPaterno IS NOT NULL THEN
@@ -97,6 +99,9 @@ class MovimientoController extends Controller
                 $q->whereIn('FMV.idCuentaAtencion', $atencionNros);
                 $q->whereIn('FMNI.idCuentaAtencion', $atencionNros, 'or');
             });
+        }
+        if ($request['codigo']) {
+            $query->whereIn('INS.Codigo', $codigo);
         }
         if ($request['empleadosId']) {
             $query = $query->whereIn('IdEmpleadoArchivo', $empleadosId);

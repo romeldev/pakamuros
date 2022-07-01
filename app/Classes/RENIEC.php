@@ -23,6 +23,7 @@ class RENIEC
         $xml = $soap->send();
         $values = (array)$xml->Body->GetReniecResponse->GetReniecResult->string;
         if (count($values) > 0) {
+            $persona->NroDocumento = $values[21];
             $persona->ApellidoPaterno = $values[1];
             $persona->ApellidoMaterno = $values[2];
             $persona->Nombres = $values[3];

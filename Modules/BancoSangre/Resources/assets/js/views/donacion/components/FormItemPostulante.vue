@@ -612,6 +612,7 @@ export default {
       this.form.pacienteGalenhos = null;
     },
     getPostulante(postulanteId) {
+      if (!postulanteId) return;
       axios
         .get(
           `/bancosangre/donacion/postulante/by_postulante_id/${postulanteId}`
@@ -625,6 +626,8 @@ export default {
     searchPostulante(nroDoc, tipoDoc) {
       if (!nroDoc) return;
       this.limpiarPostulante();
+      this.postulante.NroDocumento = nroDoc;
+      this.postulante.IdDocIdentidad = tipoDoc;
       axios
         .get(`/bancosangre/common`, {
           params: {

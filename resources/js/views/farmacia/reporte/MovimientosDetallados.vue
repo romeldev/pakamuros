@@ -33,6 +33,18 @@
               label="Cuentas"
             ></v-text-field>
           </div>
+          <div class="col-md-2 col-lg-2">
+            <v-text-field
+              dense
+              hide-details
+              outlined
+              clearable
+              append-icon="mdi-magnify"
+              @click:append="$refs.seleccionfarmref.openModal()"
+              v-model="filters.codigo"
+              label="Codigo Insumo"
+            ></v-text-field>
+          </div>
         </template>
       </c-basic-filters>
     </v-card-title>
@@ -44,83 +56,23 @@
         :donwload.sync="donwload"
         ref="seleccionfiltersref"
       >
-        <template slot="fechaSolicitud" slot-scope="{ item }">
-          <div>{{ item.fechaSolicitud }} {{ item.horaSolicitud }}</div>
-        </template>
-        <template slot="devuelto" slot-scope="{ item }">
-          <v-chip small label>
-            <v-icon
-              v-if="item.vencido"
-              color="error"
-              title="SUPERO TIEMPO FUERA"
-              >mdi-alert-decagram </v-icon
-            >{{ item.devuelto }}
-          </v-chip>
-        </template>
-        <template slot="postulante" slot-scope="{ item }">
-          <div>{{ item.postulante.paciente.ApellidosNombres }}</div>
-        </template>
-        <template slot="estadoexamenfisico" slot-scope="{ item }">
-          <c-state :values="item.estadoexamenfisico" small></c-state>
-        </template>
-        <template slot="precalificacion" slot-scope="{ item }">
-          <c-state :values="item.precalificacion" small></c-state>
-        </template>
-        <template slot="actions" slot-scope="{ item }">
-          <c-empty-actions-btn>
-            <template slot="appends">
-              <v-list-item
-                :disabled="!item.show_btns.edit"
-                @click="
-                  $refs.seleccionformref.openForm({
-                    action: 'edit',
-                    item: item,
-                    tab: 1,
-                  })
-                "
-              >
-                <v-list-item-title
-                  :class="item.show_btns.edit ? 'blue--text' : ''"
-                >
-                  <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
-                  Examen Fisico</v-list-item-title
-                >
-              </v-list-item>
-              <v-list-item
-                :disabled="!item.show_btns.edit"
-                @click="
-                  $refs.seleccionformref.openForm({
-                    action: 'edit',
-                    item: item,
-                    tab: 2,
-                  })
-                "
-              >
-                <v-list-item-title
-                  :class="item.show_btns.edit ? 'warning--text' : ''"
-                >
-                  <v-icon color="warning" left dark>
-                    mdi-pencil-outline
-                  </v-icon>
-                  Cuestionario</v-list-item-title
-                >
-              </v-list-item>
-              <v-list-item @click="generateDoc(item.id)">
-                <v-list-item-title class="error--text">
-                  <v-icon color="error" left dark> mdi-file-pdf </v-icon>
-                  GENERAR DOCUMENTO</v-list-item-title
-                >
-              </v-list-item>
-            </template>
-          </c-empty-actions-btn>
+        <template slot="estado" slot-scope="{ item }">
+          <c-state :values="item.estado" small></c-state>
         </template>
       </c-simple-data-table>
     </v-card-text>
+    <CModalFarmInsumo
+      ref="seleccionfarmref"
+      @selected="selectedInsumo($event)"
+    >
+    </CModalFarmInsumo>
   </v-card>
 </template>
 
 <script>
+import CModalFarmInsumo from "../../../components/common/CModalFarmInsumo.vue";
 export default {
+  components: { CModalFarmInsumo },
   name: "hcMovimientos",
   data: () => ({
     donwload: false,
@@ -135,6 +87,7 @@ export default {
       empleadosId: null,
       farmaciaId: null,
       atencionIds: null,
+      codigo: null,
     },
   }),
   computed: {
@@ -237,11 +190,17 @@ export default {
         sortable: false,
         value: "total",
       },
+      {
+        text: "Estado",
+        align: "start",
+        sortable: false,
+        value: "estado",
+      },
     ];
   },
   methods: {
-    callAction(action) {
-      //console.log(action);
+    selectedInsumo(event) {
+      this.filters.codigo = event.Codigo;
     },
     generateDoc(id) {
       window.open(`/${this.apiResource}/print/${id}`, "_blank");
