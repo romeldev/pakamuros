@@ -7,7 +7,7 @@
       <v-card-text class="pb-0">
         <div class="row">
           <template v-if="InventarioId">
-            <div class="col-12 col-md-6 py-1 px-1">
+            <div class="col-md-3 py-1 px-1">
               <v-select
                 v-model="searchValues.inventario_id"
                 :items="entriesInv"
@@ -20,7 +20,7 @@
             </div>
           </template>
           <template v-if="centroCostoId">
-            <div class="col-12 col-md-6 py-1 px-1">
+            <div class="col-md-3 py-1 px-1">
               <v-select
                 v-model="searchValues.centro_costo_id"
                 :items="entriesCenCos"
@@ -32,7 +32,18 @@
               ></v-select>
             </div>
           </template>
-          <div class="col-12 col-md-6 py-1 px-1">
+          <div class="col-md-3 py-1 px-1">
+            <v-text-field
+              outlined
+              dense
+              hide-details
+              clearable
+              label="CODIGO DEL BIEN"
+              v-model="searchValues.codigo_bien"
+            >
+            </v-text-field>
+          </div>
+          <div class="col-md-6 py-1 px-1">
             <v-text-field
               outlined
               dense
@@ -124,6 +135,7 @@ export default {
       inventario_id: null,
       centro_costo_id: null,
       only_with_stock: true,
+      codigo_bien: null,
       NOMBRE_ITEM: null,
     }),
     pagination: { per_page: 6 },
@@ -163,6 +175,7 @@ export default {
     // Tabla
     this.headers = [
       { text: "Inventario", value: "inventario_text", sortable: "false" },
+      { text: "CODIGO ITEM", value: "codigo_bien", sortable: "false" },
       { text: "NOMBRE ITEM", value: "NOMBRE_ITEM", sortable: "false" },
       { text: "UNI. MEDID.", value: "unidad_medida" },
       { text: "Stock", value: "cantidad" },

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Traits\HasCompositePrimaryKey;
 use Illuminate\Database\Eloquent\Builder;
 use Awobaz\Compoships\Compoships;
+use Illuminate\Support\Facades\DB;
 
 class CatalogoBienServicio extends Model
 {
@@ -66,6 +67,15 @@ class CatalogoBienServicio extends Model
     public function scopeOrdered($builder)
     {
         $builder->OrderBy('ITEM_BIEN','ASC');
+    }
+
+    public function scopeWhereCodigoFlatten($builder, $value)
+    {
+        $builder->where(DB::raw("CONCAT(GRUPO_BIEN,CLASE_BIEN,FAMILIA_BIEN,ITEM_BIEN)"), $value);
+    }
+
+    public function getCodigoFlattenAttribute(){
+        return $this->GRUPO_BIEN.$this->CLASE_BIEN.$this->FAMILIA_BIEN.$this->ITEM_BIEN;
     }
 
     public function grupo()

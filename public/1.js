@@ -4298,48 +4298,6 @@ var render = function() {
     "v-container",
     [
       _c("div", { staticClass: "row" }, [
-        _c(
-          "div",
-          { staticClass: "p-1 col-12" },
-          [
-            _c("v-text-field", {
-              attrs: {
-                dense: "",
-                outlined: "",
-                "hide-details": "auto",
-                label: "Paciente",
-                "append-icon": "mdi-account-search-outline",
-                clearable: "",
-                "clear-icon": "mdi-close-circle",
-                readonly: _vm.readonly
-              },
-              on: {
-                "click:append": function($event) {
-                  return _vm.$refs.don_mdl_pac.openModal()
-                },
-                "click:clear": _vm.limpiarPaciente,
-                keyup: function($event) {
-                  if (
-                    !$event.type.indexOf("key") &&
-                    _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")
-                  ) {
-                    return null
-                  }
-                  return _vm.$refs.don_mdl_pac.openModal()
-                }
-              },
-              model: {
-                value: _vm.form.pacienteGalenhos,
-                callback: function($$v) {
-                  _vm.$set(_vm.form, "pacienteGalenhos", $$v)
-                },
-                expression: "form.pacienteGalenhos"
-              }
-            })
-          ],
-          1
-        ),
-        _vm._v(" "),
         _c("div", { staticClass: "p-1 col-12" }, [
           _c("div", { staticClass: "p-2 row" }, [
             _c(
@@ -4425,6 +4383,48 @@ var render = function() {
             )
           ])
         ]),
+        _vm._v(" "),
+        _c(
+          "div",
+          { staticClass: "p-1 col-12" },
+          [
+            _c("v-text-field", {
+              attrs: {
+                dense: "",
+                outlined: "",
+                "hide-details": "auto",
+                label: "Paciente",
+                "append-icon": "mdi-account-search-outline",
+                clearable: "",
+                "clear-icon": "mdi-close-circle",
+                readonly: _vm.readonly
+              },
+              on: {
+                "click:append": function($event) {
+                  return _vm.$refs.don_mdl_pac.openModal()
+                },
+                "click:clear": _vm.limpiarPaciente,
+                keyup: function($event) {
+                  if (
+                    !$event.type.indexOf("key") &&
+                    _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")
+                  ) {
+                    return null
+                  }
+                  return _vm.$refs.don_mdl_pac.openModal()
+                }
+              },
+              model: {
+                value: _vm.form.pacienteGalenhos,
+                callback: function($$v) {
+                  _vm.$set(_vm.form, "pacienteGalenhos", $$v)
+                },
+                expression: "form.pacienteGalenhos"
+              }
+            })
+          ],
+          1
+        ),
         _vm._v(" "),
         _c("div", { staticClass: "p-1 col-sm-6" }, [
           _c("div", { staticClass: "p-2 row" }, [

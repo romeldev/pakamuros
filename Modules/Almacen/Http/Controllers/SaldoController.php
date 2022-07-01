@@ -5,6 +5,7 @@ namespace Modules\Almacen\Http\Controllers;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\Almacen\Http\Resources\SaldoResources;
 use Modules\Almacen\Models\Inventario;
 use Modules\Almacen\Models\Saldo;
 
@@ -31,7 +32,7 @@ class SaldoController extends Controller
     {
         $per_page = $request->per_page ?? self::nElementosPagina;
         $records = $this->getRecords($request);
-        return $records->paginate($per_page);
+        return SaldoResources::collection($records->paginate($per_page));
     }
     private function getRecords($request)
     {
@@ -41,6 +42,9 @@ class SaldoController extends Controller
         }
         if ($request->nombre_item != null) {
             $records->WhereByItemName($request->nombre_item);
+        }
+        if ($request->codigo_bien) {
+            $records->WhereCodigoFlatten($request->codigo_bien);
         }
         return $records;
     }
@@ -72,6 +76,9 @@ class SaldoController extends Controller
         }
         if ($request->NOMBRE_ITEM != null) {
             $records->WhereByItemName($request->NOMBRE_ITEM);
+        }
+        if ($request->codigo_bien) {
+            $records->WhereCodigoFlatten($request->codigo_bien);
         }
         return $records;
     }

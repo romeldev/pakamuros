@@ -20,7 +20,7 @@ class Saldo extends Model
     protected $table        = 'alm_saldos';
     protected $primaryKey   = ['inventario_id', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'];
     protected $with         = [];
-    protected $appends      = ['show_btns', 'show_btns_in_select', 'NOMBRE_ITEM', 'max_saldo', 'inventario_text'];
+    protected $appends      = ['show_btns', 'show_btns_in_select', 'NOMBRE_ITEM', 'max_saldo', 'inventario_text','codigo_bien'];
 
     /**
      * Atributos que son asignables en masa.
@@ -45,6 +45,10 @@ class Saldo extends Model
         'precio'            => 'float',
         'total'             => 'float',
     ];
+
+    public function getCodigoBienAttribute(){
+        return $this->GRUPO_BIEN.$this->CLASE_BIEN.$this->FAMILIA_BIEN.$this->ITEM_BIEN;
+    }
 
     public function getFechaCreacionTextAttribute()
     {
@@ -86,6 +90,11 @@ class Saldo extends Model
             $btns->delete = $inventarios_id->contains($this->inventario_id);
         }
         return $btns;
+    }
+
+    public function scopeWhereCodigoFlatten($builder, $value)
+    {
+        $builder->where(DB::raw("CONCAT(GRUPO_BIEN,CLASE_BIEN,FAMILIA_BIEN,ITEM_BIEN)"), $value);
     }
 
     public function scopeByUserAuth($builder)

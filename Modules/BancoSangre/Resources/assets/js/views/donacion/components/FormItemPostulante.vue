@@ -2,22 +2,6 @@
   <v-container>
     <div class="row">
       <div class="p-1 col-12">
-        <v-text-field
-          dense
-          outlined
-          hide-details="auto"
-          v-model="form.pacienteGalenhos"
-          label="Paciente"
-          append-icon="mdi-account-search-outline"
-          clearable
-          clear-icon="mdi-close-circle"
-          :readonly="readonly"
-          @click:append="$refs.don_mdl_pac.openModal()"
-          @click:clear="limpiarPaciente"
-          v-on:keyup.enter="$refs.don_mdl_pac.openModal()"
-        ></v-text-field>
-      </div>
-      <div class="p-1 col-12">
         <div class="p-2 row">
           <div class="p-1 col-sm-4 col-lg-3">
             <v-text-field
@@ -60,6 +44,22 @@
             ></v-select>
           </div>
         </div>
+      </div>
+      <div class="p-1 col-12">
+        <v-text-field
+          dense
+          outlined
+          hide-details="auto"
+          v-model="form.pacienteGalenhos"
+          label="Paciente"
+          append-icon="mdi-account-search-outline"
+          clearable
+          clear-icon="mdi-close-circle"
+          :readonly="readonly"
+          @click:append="$refs.don_mdl_pac.openModal()"
+          @click:clear="limpiarPaciente"
+          v-on:keyup.enter="$refs.don_mdl_pac.openModal()"
+        ></v-text-field>
       </div>
       <div class="p-1 col-sm-6">
         <div class="p-2 row">
