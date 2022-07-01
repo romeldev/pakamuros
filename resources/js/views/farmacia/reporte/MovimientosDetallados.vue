@@ -79,7 +79,7 @@ export default {
     apiResource: "farmacia/movimientos",
     headers: [],
     filters: {
-      period: "between_months",
+      period: "month",
       date_start: Moment().startOf("month").format("YYYY-MM-DD"),
       date_end: Moment().format("YYYY-MM-DD"),
       month_start: Moment().format("YYYY-MM"),
