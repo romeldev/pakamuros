@@ -7,7 +7,7 @@
         :dateFilters="false"
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
       >
-      <template slot:title> SALDOS DISPONIBLES </template>
+        <template v-slot:title> SALDOS DISPONIBLES </template>
         <template slot="filters" slot-scope="{ meta }">
           <div class="col-md-3 col-lg-3">
             <v-autocomplete
