@@ -148,6 +148,12 @@ export default {
         value: "tipoOperacion",
       },
       {
+        text: "N° Doc",
+        align: "start",
+        sortable: false,
+        value: "DocumentoNumero",
+      },
+      {
         text: "Origen",
         align: "start",
         sortable: false,
