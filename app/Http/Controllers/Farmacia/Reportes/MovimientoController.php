@@ -52,7 +52,7 @@ class MovimientoController extends Controller
         $query = DB::connection('sqlsrv_sigh')->table('farmMovimientoDetalle')
             ->selectRaw("
               farmMovimientoDetalle.* ,TC.Concepto as tipoConcepto, FO.descripcion AS origen, FD.descripcion AS destino, INS.Nombre as insumo,
-              FM.idEstadoMovimiento, FM.DocumentoNumero,
+              FM.idEstadoMovimiento, FM.DocumentoNumero AS nroDoc,
               CASE WHEN PV.ApellidoPaterno IS NOT NULL THEN
               CONCAT(PV.ApellidoPaterno, ' ',PV.ApellidoMaterno, ' ',PV.PrimerNombre, ' ', PV.SegundoNombre)
               WHEN PNI.ApellidoPaterno IS NOT NULL THEN
