@@ -130,7 +130,7 @@ export default {
       await this.getMeta();
       this.action = data.action;
       if (data.item) {
-        this.paciente = data.item.postulante.paciente;
+        this.paciente = data.item.postulante;
         if (data.item.respuestasExaminador.length == 0) {
           this.item.solicitud_id = data.item.id;
           this.item.respuestasExaminador = this.meta.preguntas;

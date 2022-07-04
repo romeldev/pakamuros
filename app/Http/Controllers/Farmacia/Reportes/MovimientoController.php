@@ -106,6 +106,9 @@ class MovimientoController extends Controller
         if ($request['empleadosId']) {
             $query = $query->whereIn('IdEmpleadoArchivo', $empleadosId);
         }
+        if ($request['DocumentoNumero']) {
+            $query = $query->where('FM.DocumentoNumero', '=', $request['DocumentoNumero']);
+        }
         if ($farmaciaId) {
             $query->where(function ($q) use ($farmaciaId) {
                 $q->where('FM.idAlmacenDestino', $farmaciaId);

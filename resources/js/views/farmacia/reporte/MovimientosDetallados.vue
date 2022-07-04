@@ -39,6 +39,16 @@
               hide-details
               outlined
               clearable
+              v-model="filters.DocumentoNumero"
+              label="N° Documento"
+            ></v-text-field>
+          </div>
+          <div class="col-md-2 col-lg-2">
+            <v-text-field
+              dense
+              hide-details
+              outlined
+              clearable
               append-icon="mdi-magnify"
               @click:append="$refs.seleccionfarmref.openModal()"
               v-model="filters.codigo"
@@ -85,6 +95,7 @@ export default {
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),
       empleadosId: null,
+      DocumentoNumero: null,
       farmaciaId: null,
       atencionIds: null,
       codigo: null,
