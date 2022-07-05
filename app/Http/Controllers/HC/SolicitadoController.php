@@ -11,6 +11,7 @@ use Barryvdh\DomPDF\Facade as PDF;
 use App\Classes\MPDFClass;
 use App\Exports\CitasSolicitadasExport;
 use App\Models\Servicio;
+use App\User;
 use Maatwebsite\Excel\Facades\Excel;
 
 class SolicitadoController extends Controller
@@ -26,6 +27,7 @@ class SolicitadoController extends Controller
     {
         $meta = [];
         $meta['servicios'] = Servicio::OrderBy('Nombre')->DisplaySelect();
+        $meta['medicos'] = User::whereHas('medico')->OrderBy('ApellidoPaterno')->DisplaySelect();
         return response()->json($meta);
     }
 
@@ -66,6 +68,7 @@ class SolicitadoController extends Controller
 
         $serviciosId = json_decode($request['serviciosId']);
 
+        $medicoId = $request['medicoId'];
         $date_start = $request['date_start'];
         $date_end = $request['date_end'];
         $time_start = $request['time_start'];
@@ -103,6 +106,9 @@ class SolicitadoController extends Controller
             ->orderByRaw("c.Fecha,s.Nombre,c.HoraInicio");
         if ($serviciosId) {
             $query->whereIn("c.IdServicio", $serviciosId);
+        }
+        if ($medicoId) {
+            $query->where("e.IdEmpleado", '=',$medicoId);
         }
         if ($time_start && $time_end) {
             $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");

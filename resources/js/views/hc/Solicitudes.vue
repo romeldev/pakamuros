@@ -74,6 +74,18 @@
               </template>
             </v-autocomplete>
           </div>
+          <div class="col-md-3 col-lg-3">
+            <v-autocomplete
+              :items="meta.medicos"
+              outlined
+              dense
+              hide-details
+              clearable
+              label="Medico"
+              v-model="filters.medicoId"
+            >
+            </v-autocomplete>
+          </div>
         </template>
         <template v-slot:downloads>
           <v-btn
@@ -173,6 +185,7 @@ export default {
       time_start: null,
       time_end: null,
       serviciosId: null,
+      medicoId: null,
     },
   }),
   computed: {
