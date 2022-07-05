@@ -34,7 +34,9 @@ class SolicitadoController extends Controller
 
     public function donwload(Request $request, $type)
     {
-        $records =  $this->getRecords($request->all());
+        $filters = $request->all();
+        $filters['type'] = $type;
+        $records =  $this->getRecords($filters);
         $records = $records->get();
         $fechaMenor = $request->fechaMenor;
         $fechaMayor = $request->fechaMayor;
@@ -47,6 +49,7 @@ class SolicitadoController extends Controller
                     'margin_bottom' => 20,
                     'margin_header'        => 5,
                     'margin_footer'        => 5,
+                    "orientation" => "landscape"
                 ]
             );
             $pdf->loadHeaderView('pdf.hc.header');
@@ -54,8 +57,8 @@ class SolicitadoController extends Controller
             $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
             $pdf->loadView('pdf.hc.citasSolicitadas', compact('records'));
             return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
-        } else if ($type === 'excel') {
-            return Excel::download(new CitasSolicitadasExport(collect($records)), "CITAS-SOLICITADAS.xlsx");
+        } else if ($type === 'excel' || $type === 'excel-tec-enfermeria') {
+            return Excel::download(new CitasSolicitadasExport(collect($records),$type), "CITAS-SOLICITADAS.xlsx");
         } else {
             $idServicios = [60, 123, 194, 257, 265, 274, 1293, 1294, 1296, 1297, 1298, 1312, 1354, 1355, 1311, 1316, 1317, 1328, 240, 1295, 1299, 1300, 1301, 1313, 196, 1291, 168, 178, 187, 248, 264, 78, 195, 1356, 199, 132];
             $records = $records->whereNotIn('IdServicio',  $idServicios);
@@ -73,6 +76,35 @@ class SolicitadoController extends Controller
         $date_end = $request['date_end'];
         $time_start = $request['time_start'];
         $time_end = $request['time_end'];
+        $columns = [
+            DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
+            "c.HoraInicio",
+            "c.IdAtencion",
+            "s.IdServicio",
+            "p.NroHistoriaClinica",
+            "p.ApellidoPaterno",
+            "p.ApellidoMaterno",
+            "p.PrimerNombre",
+            "p.SegundoNombre",
+            "p.NroDocumento",
+            DB::raw("CAST(at.Edad as varchar(3)) +' '+te.Descripcion  AS Edad"),
+            "p.Telefono",
+            "ff.Descripcion AS FuenteFinanciamiento",
+            "s.Nombre as Servicio",
+            "estb.Nombre as Referencia",
+            DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres  AS Doctor")
+        ];
+
+        if (needle($request)->type == 'excel-tec-enfermeria') {
+            array_push($columns, DB::raw("STUFF((SELECT ' - (' + RTRIM([CodigoCIE10])+') '+[Descripcion]
+            FROM AtencionesDiagnosticos AS ATE_DIAG
+            INNER JOIN Diagnosticos DIAG ON ATE_DIAG.IdDiagnostico = DIAG.IdDiagnostico
+            WHERE ATE_DIAG.IdAtencion = c.IdAtencion
+            GROUP BY [CodigoCIE10],[Descripcion]
+              ORDER BY  [Descripcion]
+              FOR XML PATH(''),TYPE).value('(./text())[1]','VARCHAR(MAX)')
+            ,1,2,'') AS Diagnosticos"));
+        }
 
         $query = DB::connection('sqlsrv_sigh')->table("Citas as c")
             ->join("Pacientes as p", "p.IdPaciente", "=", "c.IdPaciente")
@@ -84,31 +116,14 @@ class SolicitadoController extends Controller
             ->leftJoin("TiposEdad as te", "at.IdTipoEdad", "=", "te.IdTipoEdad")
             ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion", "=", "at_da.idAtencion")
             ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen", "=", "estb.IdEstablecimiento")
-            ->select(
-                DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
-                "c.HoraInicio",
-                "c.IdAtencion",
-                "s.IdServicio",
-                "p.NroHistoriaClinica",
-                "p.ApellidoPaterno",
-                "p.ApellidoMaterno",
-                "p.PrimerNombre",
-                "p.SegundoNombre",
-                "p.NroDocumento",
-                DB::raw("CAST(at.Edad as varchar(3)) +' '+te.Descripcion  AS Edad"),
-                "p.Telefono",
-                "ff.Descripcion AS FuenteFinanciamiento",
-                "s.Nombre as Servicio",
-                "estb.Nombre as Referencia",
-                DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres  AS Doctor")
-            )
+            ->select($columns)
             ->whereRaw("(CAST(c.Fecha as date) BETWEEN '$date_start' AND '$date_end')")
             ->orderByRaw("c.Fecha,s.Nombre,c.HoraInicio");
         if ($serviciosId) {
             $query->whereIn("c.IdServicio", $serviciosId);
         }
         if ($medicoId) {
-            $query->where("e.IdEmpleado", '=',$medicoId);
+            $query->where("e.IdEmpleado", '=', $medicoId);
         }
         if ($time_start && $time_end) {
             $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");

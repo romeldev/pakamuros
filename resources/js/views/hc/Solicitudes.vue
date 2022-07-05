@@ -101,6 +101,13 @@
             ><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel</v-btn
           >
           <v-btn
+            color="warning"
+            @click.prevent="clickDownload('excel-tec-enfermeria')"
+            :loading="loading_submit"
+            ><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel (TEC.
+            ENFERMERIA)
+          </v-btn>
+          <v-btn
             color="primary"
             @click.prevent="clickDownload('excel-callcenter')"
             :loading="loading_submit"
