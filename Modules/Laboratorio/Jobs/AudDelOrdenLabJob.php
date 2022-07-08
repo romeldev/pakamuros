@@ -51,7 +51,7 @@ class AudDelOrdenLabJob implements ShouldQueue
         $examenes = Examen::generateToAuditoriaFromCache($examenes);
 
         $js_detalles = json_encode(['orden' => $this->orden_lab->toArray(), 'examenes' => $examenes]);
-        Auditoria::Registrar($this->empleado_id, 'OrdenesLaboratorio', 'Eliminar', $id, $js_detalles);
+        Auditoria::Registrar($this->empleado_id, 'OrdenesLaboratorio', 'Eliminar-job', $id, $js_detalles);
         DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
         DB::delete("delete from Examenes WHERE child = 1 and IdOrdenLaboratorio = '$id'");
         DB::delete("delete from Examenes WHERE child = 0 and IdOrdenLaboratorio = '$id'");

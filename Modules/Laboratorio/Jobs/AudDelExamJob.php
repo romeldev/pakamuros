@@ -40,6 +40,6 @@ class AudDelExamJob implements ShouldQueue
     public function handle()
     {
         $examenReg_temp = Examen::generateToAuditoriaExamen($this->examen);
-        Auditoria::Registrar($this->empleado_id, 'Examenes', 'Eliminar', $this->examen_id, json_encode($examenReg_temp));
+        Auditoria::Registrar($this->empleado_id, 'Examenes', 'Eliminar-job', $this->examen_id, json_encode($examenReg_temp));
     }
 }
