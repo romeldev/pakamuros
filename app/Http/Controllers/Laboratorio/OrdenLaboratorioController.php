@@ -24,6 +24,8 @@ use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\Laboratorio\Jobs\AudDelExamJob;
+use Modules\Laboratorio\Jobs\AudDelOrdenLabJob;
 
 class OrdenLaboratorioController extends Controller
 {
@@ -576,23 +578,21 @@ class OrdenLaboratorioController extends Controller
             if ($existe_validado && !$user->canCargo("Respons.Laboratorio")) {
                 throw new \Exception("No tienes permisos para eliminar ordenes con examenes validados");
             }
-
-            $examenes_temp = Examen::generateToAuditoriaFromCache($examenes);
-
+            AudDelOrdenLabJob::dispatch($orden,$request->IdEmpleado,$id);
+            /*$examenes_temp = Examen::generateToAuditoriaFromCache($examenes);
             $js_detalles = json_encode(['orden' => $orden->toArray(), 'examenes' => $examenes_temp]);
             Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, $js_detalles);
             DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
             DB::delete("delete from Examenes WHERE child = 1 and IdOrdenLaboratorio = '$id'");
             DB::delete("delete from Examenes WHERE child = 0 and IdOrdenLaboratorio = '$id'");
             DB::delete("delete from OrdenesLaboratorio WHERE IdOrdenLaboratorio = '$id'");
-            Cache::forget('OL.ExamenesPorIdOL.' . $id);
+            //Cache::forget('OL.ExamenesPorIdOL.' . $id);*/
         } catch (\Exception $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
         DB::commit();
-        Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
-        event(new OrdenEvent((int)$orden->IdOrdenLaboratorio, "Eliminar", $request->IdEmpleado, true, $orden));
+        //event(new OrdenEvent((int)$orden->IdOrdenLaboratorio, "Eliminar", $request->IdEmpleado, true, $orden));
         return ['status' => 200, 'message' => 'OK'];
     }
     public function cambiarEstadoImpresion(Request $request)
@@ -615,6 +615,7 @@ class OrdenLaboratorioController extends Controller
         $examenesReg = $examenes->pluck('Descripcion');
         $examenesRegArray = $examenesReg->toArray();
         $examenesNew = $request->examenes;
+        $empleado_id = $request->IdEmpleado;
         $examenesAdded = [];
         $examenesRemoved = [];
         DB::beginTransaction();
@@ -638,22 +639,24 @@ class OrdenLaboratorioController extends Controller
                     if ($examenReg->examen_id === null) {
                         array_push($examenesRemoved, $examenRedDes);
                         if ($examenReg->child) {
-                            $examenReg_temp = Examen::generateToAuditoriaExamen($examenReg->toArray());
-                            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg_temp));
+                            AudDelExamJob::dispatch($examenReg->toArray(),$examenReg->IdExamen,$empleado_id);
                             DB::delete("delete from Pruebas where IdExamen = '$examenReg->IdExamen'");
                             DB::delete("delete from Examenes WHERE IdExamen = '$examenReg->IdExamen'");
                         } else {
                             $subExamenes = $examenReg->subexamenes;
+                            AudDelExamJob::dispatch($examenReg->toArray(),$examenReg->IdExamen,$empleado_id);
                             foreach ($subExamenes as $key => $subexamen) {
                                 DB::delete("delete from Pruebas where IdExamen = '$subexamen->IdExamen'");
                             }
+
+                            /*
                             $examenReg_temp = $examenReg->subexamenes->transform(function ($item) {
                                 return Examen::generateToAuditoriaExamen($item->toArray());
                             });
-
                             $examenReg_temp = Examen::generateToAuditoriaExamen($examenReg->toArray());
-
                             Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg_temp));
+                            */
+
                             DB::delete("delete from Examenes WHERE child = '1' and examen_id = '$examenReg->IdExamen'");
                             DB::delete("delete from Examenes WHERE child = '0' and IdExamen = '$examenReg->IdExamen'");
                         }
