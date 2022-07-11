@@ -15,6 +15,10 @@ class AdmisionResource extends JsonResource
      */
     public function toArray($request)
     {
+        $paciente = $this->paciente;
+        $facturacionCuentasAtencion = $this->facturacionCuentasAtencion;
+        $estadosCuenta = $facturacionCuentasAtencion->estadosCuenta;
+        $tipoAlta = $this->tipoAlta;
         return [
             "IdAtencion" => $this->IdAtencion,
             "IdCuentaAtencion" => $this->IdCuentaAtencion,
@@ -26,15 +30,16 @@ class AdmisionResource extends JsonResource
             "IdCondicionAlta" => $this->IdCondicionAlta,
             "IdMedicoIngreso" => $this->IdMedicoIngreso,
             "IdPaciente" => $this->IdPaciente,
-            "Paciente" => $this->paciente,
-            "PacienteFullName" => $this->Paciente->full_name,
+            "Paciente" => $paciente,
+            "PacienteFullName" => $paciente->full_name,
             "IdServicioIngreso" => $this->IdServicioIngreso,
             "ServicioIngreso" => $this->servicio,
             "TipoServicio" => $this->tipoServicio,
             "idFuenteFinanciamiento" => $this->idFuenteFinanciamiento,
             "FuenteFinanciamiento" => $this->fuenteFinanciamiento_sgh->Descripcion,
-            "IdEstado" => $this->facturacionCuentasAtencion->estadosCuenta->IdEstado,
-            "Estado" => $this->facturacionCuentasAtencion->estadosCuenta->Descripcion,
+            "IdEstado" => $estadosCuenta->IdEstado,
+            "Estado" => $estadosCuenta->Descripcion,
+            "tipoAlta" => needle($tipoAlta)->Descripcion,
         ];
         return parent::toArray($request);
     }

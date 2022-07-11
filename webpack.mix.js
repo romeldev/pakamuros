@@ -22,6 +22,7 @@ mix.webpackConfig({
             '@viewsModuleHosp': path.resolve(__dirname, 'Modules/Hospitalizacion/Resources/assets/js/views'),
             '@moduleAlmacen': path.resolve(__dirname, 'Modules/Almacen/Resources/assets/js'),
             '@moduleBanco': path.resolve(__dirname, 'Modules/BancoSangre/Resources/assets/js'),
+            '@moduleEmer': path.resolve(__dirname, 'Modules/Emergencia/Resources/assets/js'),
             '@common': path.resolve(__dirname, 'resources/js/components/common'),
         }
     }

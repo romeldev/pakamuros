@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Admision\FacturacionCuentaAtencion;
+use App\Models\Admision\TipoAlta;
 use Illuminate\Database\Eloquent\Model;
 
 class Atencion extends Model
@@ -47,6 +48,7 @@ class Atencion extends Model
     {
         return $this->belongsTo(FuenteFinanciamiento::class,'IdFuenteFinanciamiento','IdFuenteFinanciamiento');
     }
+
     public function fuenteFinanciamiento_sgh()
     {
         return $this->belongsTo(FuenteFinanciamiento::class,'idFuenteFinanciamiento','IdFuenteFinanciamiento');
@@ -62,6 +64,11 @@ class Atencion extends Model
     public function paciente()
     {
         return $this->belongsTo(Paciente::class,'IdPaciente','IdPaciente');
+    }
+
+    public function tipoAlta()
+    {
+        return $this->belongsTo(TipoAlta::class,'IdTipoAlta','IdTipoAlta');
     }
 
     public function facturacionCuentasAtencion()

@@ -44,7 +44,7 @@ class PeriodoHelper extends Needle
         $d_start     = null;
         $d_end       = null;
         $time_s = $this->time_start ? " $this->time_start" : '';
-        $time_e = $this->time_end ? " $this->time_end" : '';
+        $time_e = $this->time_end ? " $this->time_end" : '24:59:59';
         switch ($this->period) {
             case 'month':
                 $d_start = Carbon::parse($this->month_start . '-01')->format($format);

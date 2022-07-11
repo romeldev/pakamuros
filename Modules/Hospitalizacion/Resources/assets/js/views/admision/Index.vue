@@ -20,6 +20,17 @@
               clearable
             ></v-autocomplete>
           </div>
+          <div class="col-md-4 col-lg-2">
+            <v-autocomplete
+              label="Tipo Alta"
+              v-model="filters.tipo_alta_id"
+              :items="meta.tipos_alta"
+              hide-details
+              dense
+              outlined
+              clearable
+            ></v-autocomplete>
+          </div>
           <div class="col-md-4 col-lg-4">
             <v-text-field
               label="Paciente"
@@ -34,6 +45,50 @@
               @click:append="$refs.don_mdl_don.openModal()"
               @click:clear="clearPaciente"
               v-on:keyup.enter="$refs.don_mdl_don.openModal()"
+            ></v-text-field>
+          </div>
+        </template>
+        <template v-slot:datefilters>
+          <div class="col-md-2 col-lg-2">
+            <v-text-field
+              hide-details
+              dense
+              outlined
+              type="date"
+              v-model="filters.date_start"
+              label="Fecha Inicio"
+            ></v-text-field>
+          </div>
+          <div class="col-md-2 col-lg-2">
+            <v-text-field
+              hide-details
+              dense
+              outlined
+              type="time"
+              v-model="filters.time_start"
+              clearable
+              label="Hora inicio"
+            ></v-text-field>
+          </div>
+          <div class="col-md-2 col-lg-2">
+            <v-text-field
+              hide-details
+              dense
+              outlined
+              type="date"
+              v-model="filters.date_end"
+              label="Fecha Fin"
+            ></v-text-field>
+          </div>
+          <div class="col-md-2 col-lg-2">
+            <v-text-field
+              hide-details
+              dense
+              outlined
+              type="time"
+              clearable
+              v-model="filters.time_end"
+              label="Hora fin"
             ></v-text-field>
           </div>
         </template>
@@ -115,11 +170,15 @@ export default {
     headers: [],
     filters: {
       period: "between_dates",
-      date_start: Moment().format("YYYY-MM-DD"),
+      date_start: Moment().startOf("month").format("YYYY-MM-DD"),
+      time_start: null,
       date_end: Moment().format("YYYY-MM-DD"),
+      time_end: null,
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),
       paciente_id: null,
+      tipo_servicio_id: null,
+      tipo_alta_id: null,
     },
     paciente: new Form({
       IdPaciente: null,
@@ -147,22 +206,10 @@ export default {
         value: "hc",
       },
       {
-        text: "F. Nacimiento",
-        align: "start",
-        sortable: false,
-        value: "fechanacimiento",
-      },
-      {
         text: "F. Ingreso",
         align: "start",
         sortable: false,
         value: "FechaIngreso",
-      },
-      {
-        text: "F. Egreso",
-        align: "start",
-        sortable: false,
-        value: "FechaEgreso",
       },
       {
         text: "S. Ingreso",
@@ -171,13 +218,25 @@ export default {
         value: "ServicioIngreso",
       },
       {
+        text: "F. Egreso",
+        align: "start",
+        sortable: false,
+        value: "FechaEgreso",
+      },
+      {
+        text: "Alta",
+        align: "start",
+        sortable: false,
+        value: "tipoAlta",
+      },
+      {
         text: "Plan",
         align: "start",
         sortable: false,
         value: "FuenteFinanciamiento",
       },
       {
-        text: "Estado",
+        text: "Estado Cuenta",
         align: "start",
         sortable: false,
         value: "Estado",

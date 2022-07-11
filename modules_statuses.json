@@ -4,5 +4,6 @@
     "Hospitalizacion": true,
     "Almacen": true,
     "Soporte": true,
-    "BancoSangre": true
+    "BancoSangre": true,
+    "Emergencia": true
 }
