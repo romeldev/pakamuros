@@ -61,10 +61,10 @@ class User extends Authenticatable
         );
     }
 
-    public function scopeCanBarItem($query, string $clave)
+    public function scopeCanBarItem($query, array $clave)
     {
         return $query->whereHas('roles.items', function ($q) use ($clave) {
-            $q->where('ListBarItems.Clave', $clave);
+            $q->whereIn('ListBarItems.Clave', $clave);
         });
     }
 

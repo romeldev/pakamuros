@@ -138,13 +138,14 @@
         <template>
           <v-btn
             color="error"
-            disabled
+            v-if="pdf"
             @click.prevent="clickDownload('pdf')"
             :loading="loading_submit"
             ><v-icon left> mdi-file-pdf </v-icon>Exportar PDF</v-btn
           >
           <v-btn
             color="success"
+            v-if="excel"
             @click.prevent="clickDownload('excel')"
             :loading="loading_submit"
             ><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel</v-btn
@@ -161,6 +162,8 @@ export default {
     form: { type: Object, required: true },
     dateFilters: { type: Boolean, default: true },
     donwload: { type: Boolean, default: false },
+    excel: { type: Boolean, default: true },
+    pdf: { type: Boolean, default: true },
     create: { type: Boolean, default: false },
     resource: { type: String, required: true },
   },

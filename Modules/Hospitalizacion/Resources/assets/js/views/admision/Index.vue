@@ -4,11 +4,24 @@
       <c-basic-filters
         :form.sync="filters"
         :resource="apiResource"
+        :donwload.sync="donwload"
+        :pdf='false'
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
         <template v-slot:title> ADMISION </template>
         <template slot="filters" slot-scope="{ meta }">
+          <div class="col-md-4 col-lg-2">
+            <v-autocomplete
+              label="Admisionista"
+              v-model="filters.admisionista_id"
+              :items="meta.admisionistas"
+              hide-details
+              dense
+              outlined
+              clearable
+            ></v-autocomplete>
+          </div>
           <div class="col-md-4 col-lg-2">
             <v-autocomplete
               label="Tipo Servicio"
@@ -116,15 +129,6 @@
           <v-chip label small outlined
             >{{ item.TipoServicio.Descripcion }}
           </v-chip>
-        </template>
-        <template slot="FechaIngreso" slot-scope="{ item }">
-          <div>
-            {{
-              item.FechaIngreso
-                ? `${item.FechaIngreso} ${item.HoraIngreso} `
-                : ""
-            }}
-          </div>
         </template>
         <template slot="FechaEgreso" slot-scope="{ item }">
           <div>

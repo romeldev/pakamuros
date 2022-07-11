@@ -19,10 +19,12 @@ class AdmisionResource extends JsonResource
         $facturacionCuentasAtencion = $this->facturacionCuentasAtencion;
         $estadosCuenta = $facturacionCuentasAtencion->estadosCuenta;
         $tipoAlta = $this->tipoAlta;
+        $tipoServicio = $this->tipoServicio;
+        $servicio = $this->servicio;
         return [
             "IdAtencion" => $this->IdAtencion,
             "IdCuentaAtencion" => $this->IdCuentaAtencion,
-            "FechaIngreso" =>  Carbon::parse($this->FechaIngreso)->format('Y-m-d'),
+            "FechaIngreso" =>  Carbon::parse($this->FechaIngreso)->format('Y-m-d') .' '.$this->HoraIngreso,
             "HoraIngreso" => $this->HoraIngreso,
             "FechaEgreso" => $this->FechaEgreso ? Carbon::parse($this->FechaEgreso)->format('Y-m-d') : NULL,
             "HoraEgreso" => $this->HoraEgreso,
@@ -32,9 +34,12 @@ class AdmisionResource extends JsonResource
             "IdPaciente" => $this->IdPaciente,
             "Paciente" => $paciente,
             "PacienteFullName" => $paciente->full_name,
+            "hc" => $paciente->NroHistoriaClinica,
             "IdServicioIngreso" => $this->IdServicioIngreso,
-            "ServicioIngreso" => $this->servicio,
-            "TipoServicio" => $this->tipoServicio,
+            "ServicioIngreso" => $servicio,
+            "ServicioIngresoText" => $servicio->Nombre,
+            "TipoServicio" => $tipoServicio,
+            "TipoServicioText" => $tipoServicio->Descripcion,
             "idFuenteFinanciamiento" => $this->idFuenteFinanciamiento,
             "FuenteFinanciamiento" => $this->fuenteFinanciamiento_sgh->Descripcion,
             "IdEstado" => $estadosCuenta->IdEstado,

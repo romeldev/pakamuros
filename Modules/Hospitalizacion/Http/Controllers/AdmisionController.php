@@ -2,12 +2,15 @@
 
 namespace Modules\Hospitalizacion\Http\Controllers;
 
+use App\Exports\CommonExport;
 use App\Helpers\PeriodoHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Emer\AdmisionResource;
 use App\Models\Admision\TipoAlta;
 use App\Models\Atencion;
 use App\Models\TipoServicio;
+use App\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class AdmisionController extends Controller
@@ -16,6 +19,8 @@ class AdmisionController extends Controller
     {
         $data['tipos_servicio'] = TipoServicio::DisplaySelect();
         $data['tipos_alta'] = TipoAlta::DisplaySelect();
+        $data['admisionistas'] = User::Orderby('ApellidoPaterno')->Orderby('ApellidoMaterno')
+            ->CanBarItem(['AdmisionConsultorioEmerg', 'AdmisionHospitalizacion', 'AdmisionCE'])->DisplaySelect();
         return  $data;
     }
     public function records(Request $request)
@@ -23,6 +28,15 @@ class AdmisionController extends Controller
         $periodo = (new PeriodoHelper($request->all()))->getPeriod('Y-m-d H:i:s');
         $dataQ = $this->getRecords($periodo, $request);
         return AdmisionResource::collection($dataQ->paginate($request->per_page));
+    }
+    public function download(Request $request, string $type)
+    {
+        $periodo = (new PeriodoHelper($request->all()))->getPeriod('Y-m-d H:i:s');
+        $dataQ = $this->getRecords($periodo, $request);
+        $resources['records'] = AdmisionResource::collection($dataQ->get())->toArray($request);
+        //dd($resources);
+        $resources['headers'] = $this->headersExcel();
+        return (new CommonExport)->resources($resources)->download('Admisiones' . Carbon::now() . '.xlsx');
     }
     private function getRecords($periodo, $request)
     {
@@ -32,12 +46,15 @@ class AdmisionController extends Controller
         //dd($periodo);
 
         $data = Atencion::with(['fuenteFinanciamiento_sgh', 'paciente'])
-          //  ->leftJoin('FacturacionCuentasAtencion as FCA', 'Atenciones.IdAtencion', '=', 'FCA.IdCuentaAtencion')
             ->OrderBy('IdAtencion', 'desc');
         $data = $data->whereRaw("CONVERT(DATETIME, CONCAT( CONVERT(varchar, FechaIngreso, 23),' ',HoraIngreso ),102) BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;
         //$data = $data->whereRaw("FCA.FechaCreacion BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");
 
         //$data = $data->where('IdTipoAlta', '!=',NULL);
+        if (isset($request->admisionista_id)) {
+            $data = $data->LeftJoin('FacturacionCuentasAtencion as FCA', 'Atenciones.IdAtencion', '=', 'FCA.IdCuentaAtencion')
+                ->where('FCA.IdUsuarioCrea', $request->admisionista_id);
+        }
         if (isset($request->paciente_id)) {
             $data = $data->where('IdPaciente', $request->paciente_id);
         }
@@ -50,5 +67,21 @@ class AdmisionController extends Controller
 
 
         return $data;
+    }
+
+    private  function headersExcel() : array
+    {
+        return [ [ 'text' => "N° Cuenta", 'value' => "IdAtencion"],
+        ['text' => "Paciente",'value' => "PacienteFullName"],
+        ['text' => "H.C.",'value' => "hc"],
+        ['text' => "F. Ingreso",'value' => "FechaIngreso"],
+        ['text' => "S. Ingreso",'value' => "ServicioIngresoText"],
+        ['text' => "",'value' => "TipoServicioText"],
+        ['text' => "F. Egreso",'value' => "FechaEgreso"],
+        ['text' => "Alta",'value' => "tipoAlta"],
+        ['text' => "Plan",'value' => "FuenteFinanciamiento"],
+        ['text' => "Estado Cuenta",'value' => "Estado"],
+        ['text' => "",'value' => "actions"],
+        ];
     }
 }
