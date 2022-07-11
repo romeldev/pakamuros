@@ -31,7 +31,7 @@ class AdmisionController extends Controller
         })->OrderBy('IdAtencion', 'desc');*/
         //dd($periodo);
 
-        $data = Atencion::with(['fuenteFinanciamiento_sgh','paciente'])->OrderBy('FechaIngreso', 'desc');
+        $data = Atencion::with(['fuenteFinanciamiento_sgh','paciente'])->OrderBy('IdAtencion', 'desc');
         $data = $data->whereRaw("CONVERT(DATETIME, CONCAT( CONVERT(varchar, FechaIngreso, 23),' ',HoraIngreso ),102) BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;
         //$data = $data->whereBetween('FechaIngreso', [$periodo->start, $periodo->end]);
 
