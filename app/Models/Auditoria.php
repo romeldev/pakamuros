@@ -59,6 +59,9 @@ class Auditoria extends Model
                 if (str_contains(strtolower($this->Accion),'gener')) {
                     $color = 'deep-purple';
                 }
+                if (str_contains(strtolower($this->Accion),'Eliminar')) {
+                    $color = 'deep-purple';
+                }
                 break;
         }
         return $color;
