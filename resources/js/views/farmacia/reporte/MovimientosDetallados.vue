@@ -5,6 +5,7 @@
         :form.sync="filters"
         :resource="apiResource"
         :donwload="donwload"
+        :pdf='false'
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter(true)"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >

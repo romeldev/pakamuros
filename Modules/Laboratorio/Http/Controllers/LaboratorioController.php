@@ -75,7 +75,7 @@ class LaboratorioController extends Controller
         $delete = Auditoria::selectRaw("Auditorias.* , 'D' AS Descripcion, 'two' AS pass")
             ->Where(function ($query) use ($json_search, $orden) {
                 $query->where('Auditorias.Tabla', 'Examenes')
-                    ->where('Accion', 'Eliminar')
+                    ->where('Accion','like', 'Eliminar%')
                     ->where('Auditorias.Detalle', 'like', '%' . $json_search . '%');
                     //->whereRaw("Auditorias.FechaCreacion >= DATEADD(MINUTE, -1, '$orden->FechaCreacion') ");
             });
@@ -100,7 +100,7 @@ class LaboratorioController extends Controller
 
         $data = $data->map(function ($item) {
             $descripcion = '';
-            if ($item->Accion == 'Eliminar') {
+            if ($item->Accion == 'Eliminar' || $item->Accion == 'Eliminar-job') {
                 $json_dec = json_decode($item->Detalle);
                 $descripcion =  isset($json_dec->Descripcion) ? $json_dec->Descripcion : '';
             } else {
