@@ -60,7 +60,7 @@ class Auditoria extends Model
                     $color = 'deep-purple';
                 }
                 if (str_contains(strtolower($this->Accion),'Eliminar')) {
-                    $color = 'deep-purple';
+                    $color = 'error';
                 }
                 break;
         }
