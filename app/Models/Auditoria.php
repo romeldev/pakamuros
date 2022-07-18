@@ -43,6 +43,9 @@ class Auditoria extends Model
             case 'Eliminar':
                 $color = 'error';
                 break;
+            case 'Eliminar-job':
+                $color = 'error';
+                break;
             case 'CambioPassword':
                 $color = 'error';
                 break;
