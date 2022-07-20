@@ -19,16 +19,23 @@
             <td rowspan="4">
                 <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 200px; height: 80px;">
             </td>
-            <td colspan="2"  class="pl-2 f-15">
+            <td colspan="2" class="pl-2 f-15">
                 {{ strtoupper($data['servicio']) }}
             </td>
             <td rowspan="2" colspan="2">
-                <img src={{ "data:image/png;base64," . DNS1D::getBarcodePNG($data['nroDoc'], 'C128') }}
-                    alt="barcode" width="100" height="40" style="vertical-align:bottom" />
+                <img src={{ 'data:image/png;base64,' . DNS1D::getBarcodePNG($data['nroDoc'], 'C128') }} alt="barcode"
+                    width="100" height="40" style="vertical-align:bottom" />
             </td>
+            @if ($data['is_estancia'])
+                <td rowspan="4">
+                    <div style="position:absolute; bottom: 0; rotate: -90; text-align: center; width: 25mm; right: 350px;">
+                        {{$data['estancia_text']}}
+                    </div>
+                </td>
+            @endif
         </tr>
         <tr>
-            <td colspan="2" class="pl-2 f-14"><strong>{{ $data['paciente_text']}}</strong> </td>
+            <td colspan="2" class="pl-2 f-14"><strong>{{ $data['paciente_text'] }}</strong> </td>
         </tr>
         <tr>
             <td class="pl-2 f-13">F. NAC:
@@ -46,7 +53,7 @@
                 {{ $data['doc_text'] }}
             </td>
             <td class="f-13" colspan="3">
-                F. / H. INGRESO: {{  $data['fechaHoraIngreso']}}
+                F. / H. INGRESO: {{ $data['fechaHoraIngreso'] }}
             </td>
         </tr>
     </table>
@@ -57,9 +64,11 @@
     .f-13 {
         font-size: 14px;
     }
+
     .f-14 {
         font-size: 14px;
     }
+
     .f-15 {
         font-size: 14px;
     }

@@ -15,9 +15,13 @@ class ZebraPrinterController extends Controller
     public function print(Atencion $atencion, Request $request)
     {
         $estancia = null;
+        $data['is_estancia'] = false;
         if ($request->idEstancia) {
             $estancia = AtencionEstanciaHospitalaria::find($request->idEstancia);
-            //dd($estancia->toArray());
+            if ($estancia->Secuencia > 1) {
+                $data['is_estancia'] = true;
+                $data['estancia_text'] = "Estancia #{$estancia->Secuencia}";
+            }
         }
         $paciente = $atencion->paciente;
         $data['nroDoc'] = needle($paciente)->NroDocumento ?? 'S/N';
@@ -29,7 +33,7 @@ class ZebraPrinterController extends Controller
         if ($estancia) {
             $data['servicio'] = strtoupper($estancia->servicio->Nombre);
             $data['fechaHoraIngreso'] = dateFormat($estancia->FechaOcupacion, 'd/m/Y') . ' ' . $estancia->HoraOcupacion;
-        }else{
+        } else {
             $data['servicio'] = strtoupper($atencion->servicio->Nombre);
             $data['fechaHoraIngreso'] = dateFormat($atencion->FechaIngreso, 'd/m/Y') . ' ' . $atencion->HoraIngreso;
         }
