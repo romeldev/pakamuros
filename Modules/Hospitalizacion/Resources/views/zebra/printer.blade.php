@@ -20,37 +20,33 @@
                 <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 200px; height: 80px;">
             </td>
             <td colspan="2"  class="pl-2 f-15">
-                {{ strtoupper($data['atencion']->servicio->Nombre) }}
+                {{ strtoupper($data['servicio']) }}
             </td>
             <td rowspan="2" colspan="2">
-                @php
-                    $doc = needle($data['paciente'])->NroDocumento ?? 'S/N';
-                @endphp
-                <img src={{ "data:image/png;base64," . DNS1D::getBarcodePNG($doc, 'C128') }}
+                <img src={{ "data:image/png;base64," . DNS1D::getBarcodePNG($data['nroDoc'], 'C128') }}
                     alt="barcode" width="100" height="40" style="vertical-align:bottom" />
             </td>
         </tr>
         <tr>
-            <td colspan="2" class="pl-2 f-14"><strong>{{ $data['paciente']->full_name }}</strong> </td>
+            <td colspan="2" class="pl-2 f-14"><strong>{{ $data['paciente_text']}}</strong> </td>
         </tr>
         <tr>
             <td class="pl-2 f-13">F. NAC:
-                {{ \Carbon\Carbon::parse($data['paciente']->FechaNacimiento)->format('d/m/Y') }}
+                {{ $data['fechaNacimiento'] }}
             </td>
             <td class="f-13">
-                EDAD: {{ $data['paciente']->edad->Edad }} {{ $data['paciente']->edad->TipoEdad }}
+                EDAD: {{ $data['edad_text'] }}
             </td>
             <td class="f-14" colspan="2">
-                HC. {{ $data['paciente']->NroHistoriaClinica }}
+                HC. {{ $data['hc'] }}
             </td>
         </tr>
         <tr>
             <td class="pl-2 f-13">
-                {{ needle($data['paciente']->TipoDocIdentidad)->Descripcion }}: {{ needle($data['paciente'])->NroDocumento }}
+                {{ $data['doc_text'] }}
             </td>
             <td class="f-13" colspan="3">
-                F. / H. INGRESO: {{ \Carbon\Carbon::parse($data['atencion']->FechaIngreso)->format('d/m/Y') }}
-                {{ $data['atencion']->HoraIngreso }}
+                F. / H. INGRESO: {{  $data['fechaHoraIngreso']}}
             </td>
         </tr>
     </table>

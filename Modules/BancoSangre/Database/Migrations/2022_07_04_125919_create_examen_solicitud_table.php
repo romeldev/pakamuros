@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateOrdeneslaboratorioTable extends Migration
+class CreateExamenSolicitudTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,10 @@ class CreateOrdeneslaboratorioTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_lab_ordenes', function (Blueprint $table) {
+        Schema::create('bs_examen_solicitud', function (Blueprint $table) {
             $table->id();
             $table->foreignId('solicitud_id')->constrained('bs_solicitudes');
+            $table->foreignId('examen_id')->constrained('bs_solicitudes');
             $table->timestamps();
         });
     }
@@ -27,6 +28,6 @@ class CreateOrdeneslaboratorioTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ordeneslaboratorio');
+        Schema::dropIfExists('bs_examen_solicitud');
     }
 }

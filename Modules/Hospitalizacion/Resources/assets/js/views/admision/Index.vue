@@ -5,7 +5,7 @@
         :form.sync="filters"
         :resource="apiResource"
         :donwload.sync="donwload"
-        :pdf='false'
+        :pdf="false"
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
@@ -147,9 +147,43 @@
           </v-chip>
         </template>
         <template slot="actions" slot-scope="{ item }">
-          <v-btn icon @click="print(item.IdAtencion)">
-            <v-icon>mdi-printer</v-icon></v-btn
+          <v-btn
+            v-if="item.estancias.length < 2"
+            icon
+            @click="print(item.IdAtencion)"
           >
+            <v-icon>mdi-printer</v-icon>
+          </v-btn>
+          <v-menu bottom offset-y v-else>
+            <template v-slot:activator="{ on, attrs }">
+              <v-btn
+                class="ma-0"
+                v-bind="attrs"
+                v-on="on"
+                color="primary"
+                x-small
+              >
+                Estancias
+                <v-icon right>
+                  mdi-arrow-down-drop-circle-outline
+                </v-icon></v-btn
+              >
+            </template>
+            <v-list dense>
+              <v-list-item
+                v-for="(estancia, index) in item.estancias"
+                :key="index"
+                @click="print(item.IdAtencion, estancia.id)"
+              >
+                <v-list-item-title class="success--text">
+                  <v-icon left x-small color="success">
+                    mdi-printer
+                  </v-icon>
+                  {{estancia.servicio}}
+                </v-list-item-title>
+              </v-list-item>
+            </v-list>
+          </v-menu>
         </template>
       </c-simple-data-table>
     </v-card-text>
@@ -255,9 +289,9 @@ export default {
     ];
   },
   methods: {
-    print(idAtencion) {
+    print(idAtencion, idEstancia = null) {
       this.$refs.don_mdl_rep_vw.openModal(
-        `/${this.apiResource}/print/${idAtencion}`
+        `/${this.apiResource}/print/${idAtencion}${idEstancia ? '?idEstancia='+idEstancia : ''}`
       );
       //window.open(`/${this.apiResource}/print/${idAtencion}`, "_blank");
     },

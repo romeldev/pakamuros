@@ -21,10 +21,16 @@ class AdmisionResource extends JsonResource
         $tipoAlta = $this->tipoAlta;
         $tipoServicio = $this->tipoServicio;
         $servicio = $this->servicio;
+        $estancias = $this->estancias->map(function ($item) {
+            return [
+                'id' => $item->IdEstanciaHospitalaria,
+                'servicio' => $item->servicio->Nombre
+            ];
+        });
         return [
             "IdAtencion" => $this->IdAtencion,
             "IdCuentaAtencion" => $this->IdCuentaAtencion,
-            "FechaIngreso" =>  Carbon::parse($this->FechaIngreso)->format('Y-m-d') .' '.$this->HoraIngreso,
+            "FechaIngreso" =>  Carbon::parse($this->FechaIngreso)->format('Y-m-d') . ' ' . $this->HoraIngreso,
             "HoraIngreso" => $this->HoraIngreso,
             "FechaEgreso" => $this->FechaEgreso ? Carbon::parse($this->FechaEgreso)->format('Y-m-d') : NULL,
             "HoraEgreso" => $this->HoraEgreso,
@@ -45,6 +51,7 @@ class AdmisionResource extends JsonResource
             "IdEstado" => $estadosCuenta->IdEstado,
             "Estado" => $estadosCuenta->Descripcion,
             "tipoAlta" => needle($tipoAlta)->Descripcion,
+            "estancias" => $estancias,
         ];
         return parent::toArray($request);
     }

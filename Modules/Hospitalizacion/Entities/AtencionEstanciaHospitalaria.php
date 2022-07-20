@@ -34,6 +34,11 @@ class AtencionEstanciaHospitalaria extends Model
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
     }
 
+    public function servicio()
+    {
+        return $this->hasOne(Servicio::class,'IdServicio','IdServicio');
+    }
+
 
 
 

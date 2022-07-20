@@ -8,18 +8,36 @@ use App\Models\Atencion;
 use App\Models\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Hospitalizacion\Entities\AtencionEstanciaHospitalaria;
 
 class ZebraPrinterController extends Controller
 {
-    public function print(Atencion $atencion)
+    public function print(Atencion $atencion, Request $request)
     {
-        $data['atencion'] = $atencion;
-        $data['paciente'] = $atencion->paciente;
-        $pdf = new MPDFClass(["margin_top" => 1,"margin_bottom"=> 1, 'format' => [25, 280],"orientation" => "landscape"]);
+        $estancia = null;
+        if ($request->idEstancia) {
+            $estancia = AtencionEstanciaHospitalaria::find($request->idEstancia);
+            //dd($estancia->toArray());
+        }
+        $paciente = $atencion->paciente;
+        $data['nroDoc'] = needle($paciente)->NroDocumento ?? 'S/N';
+        $data['paciente_text'] = $paciente->full_name;
+        $data['fechaNacimiento'] = dateFormat($paciente->FechaNacimiento, 'd/m/Y');
+        $data['edad_text'] = $paciente->edad->Edad . ' ' . $paciente->edad->TipoEdad;
+        $data['hc'] = $paciente->NroHistoriaClinica;
+        $data['doc_text'] = needle($paciente->TipoDocIdentidad)->Descripcion . ' ' . needle($paciente)->NroDocumento;
+        if ($estancia) {
+            $data['servicio'] = strtoupper($estancia->servicio->Nombre);
+            $data['fechaHoraIngreso'] = dateFormat($estancia->FechaOcupacion, 'd/m/Y') . ' ' . $estancia->HoraOcupacion;
+        }else{
+            $data['servicio'] = strtoupper($atencion->servicio->Nombre);
+            $data['fechaHoraIngreso'] = dateFormat($atencion->FechaIngreso, 'd/m/Y') . ' ' . $atencion->HoraIngreso;
+        }
+        $pdf = new MPDFClass(["margin_top" => 1, "margin_bottom" => 1, 'format' => [25, 280], "orientation" => "landscape"]);
         $pdf->getMpdf()->showImageErrors = true;
         $pdf->loadView('hospitalizacion::zebra.printer', compact('data'));
         //dd($pdf);
-        $save = json_encode(['NroCuenta' => $atencion->IdAtencion,'NroHistoria' => $data['paciente']->NroHistoriaClinica]);
+        $save = json_encode(['NroCuenta' => $atencion->IdAtencion, 'NroHistoria' => $data['hc']]);
         Auditoria::Registrar(auth()->user()->IdEmpleado, 'Atenciones', 'imprimir-brazalete', $atencion->IdAtencion,  $save);
         return $pdf->stream();
     }
