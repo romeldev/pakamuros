@@ -28,9 +28,9 @@
             </td>
             @if ($data['is_estancia'])
                 <td rowspan="4">
-                    <div style="position:absolute; bottom: 0; rotate: -90; text-align: center; width: 25mm; right: 350px;">
+                    <b style="position:absolute; bottom: 0; rotate: -90; text-align: center; width: 25mm; right: 350px;">
                         {{$data['estancia_text']}}
-                    </div>
+                    </b>
                 </td>
             @endif
         </tr>
