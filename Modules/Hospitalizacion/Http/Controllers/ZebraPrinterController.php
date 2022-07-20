@@ -20,7 +20,7 @@ class ZebraPrinterController extends Controller
             $estancia = AtencionEstanciaHospitalaria::find($request->idEstancia);
             if ($estancia->Secuencia > 1) {
                 $data['is_estancia'] = true;
-                $data['estancia_text'] = "Estancia #{$estancia->Secuencia}";
+                $data['estancia_text'] = "ESTANCIA #{$estancia->Secuencia}";
             }
         }
         $paciente = $atencion->paciente;
