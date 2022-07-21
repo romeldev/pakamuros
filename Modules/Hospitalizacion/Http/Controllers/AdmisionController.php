@@ -95,7 +95,7 @@ class AdmisionController extends Controller
             ['text' => "Plan", 'value' => "FuenteFinanciamiento"],
             ['text' => "Estado Cuenta", 'value' => "Estado"],
             ['text' => "Usuario Registro", 'value' => "empleado_text"],
-            ['text' => "Fecha Registro", 'value' => "fecha_reg"],
+            ['text' => "Fecha Registro", 'value' => "FechaCreacion"],
             ['text' => "", 'value' => "actions"],
         ];
     }
