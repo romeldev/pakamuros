@@ -30,7 +30,8 @@ class ExamenFisicoController extends Controller
     {
         $examen->peso = $request->peso;
         $examen->talla = $request->talla;
-        $examen->presion = $request->presion;
+        $examen->presion_diastolica = $request->presion_diastolica;
+        $examen->presion_sistolica = $request->presion_sistolica;
         $examen->frec_cardiaca = $request->frec_cardiaca;
         $examen->temperatura = $request->temperatura;
         $examen->acces_venoso_id = $request->acces_venoso_id;

@@ -101,6 +101,7 @@ export default {
     tab: 0,
     references: [
       "frmItemPost",
+      "frmItemExamLab",
       "frmItemExamFis",
       "frmItemProtSel",
       "frmItemCuestEntre",
@@ -159,6 +160,7 @@ export default {
     },
     async submit(data) {
       this.saving = true;
+      console.log(this.references[this.tab], this.tab)
       let val = await this.$refs[this.references[this.tab]].submit();
       this.saving = false;
     },

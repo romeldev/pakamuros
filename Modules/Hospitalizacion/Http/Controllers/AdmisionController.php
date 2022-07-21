@@ -56,7 +56,7 @@ class AdmisionController extends Controller
                 ->where('FCA.IdUsuarioCrea', $request->admisionista_id);
         }
         if (isset($request->paciente_id)) {
-            $data = $data->where('IdPaciente', $request->paciente_id);
+            $data = $data->where('Atenciones.IdPaciente', $request->paciente_id);
         }
         if (isset($request->tipo_servicio_id)) {
             $data = $data->where('IdTipoServicio', $request->tipo_servicio_id);

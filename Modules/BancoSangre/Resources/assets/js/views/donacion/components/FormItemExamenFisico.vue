@@ -14,7 +14,7 @@
           :error-messages="form.errors.get('especialista_id')"
         ></v-autocomplete>
       </div>
-      <div class="col-lg-6 col-md-6">
+      <div class="col-lg-2 col-md-2">
         <v-text-field
           dense
           outlined
@@ -26,7 +26,7 @@
           :error-messages="form.errors.get('peso')"
         ></v-text-field>
       </div>
-      <div class="col-lg-6 col-md-6">
+      <div class="col-lg-2 col-md-2">
         <v-text-field
           dense
           outlined
@@ -38,19 +38,31 @@
           :error-messages="form.errors.get('talla')"
         ></v-text-field>
       </div>
-      <div class="col-lg-6 col-md-6">
+      <div class="col-lg-3 col-md-3">
         <v-text-field
           dense
           outlined
           hide-details="auto"
-          label="Pres. Art.(mmHg)"
+          label="Pres. Art. Sisto.(mmHg)"
           :readonly="readonly"
-          v-model="form.presion"
-          :error="form.errors.has('presion')"
-          :error-messages="form.errors.get('presion')"
+          v-model="form.presion_sistolica"
+          :error="form.errors.has('presion_sistolica')"
+          :error-messages="form.errors.get('presion_sistolica')"
         ></v-text-field>
       </div>
-      <div class="col-lg-6 col-md-6">
+      <div class="col-lg-3 col-md-3">
+        <v-text-field
+          dense
+          outlined
+          hide-details="auto"
+          label="Pres. Art. Diasto.(mmHg)"
+          :readonly="readonly"
+          v-model="form.presion_diastolica"
+          :error="form.errors.has('presion_diastolica')"
+          :error-messages="form.errors.get('presion_diastolica')"
+        ></v-text-field>
+      </div>
+      <div class="col-lg-2 col-md-2">
         <v-text-field
           dense
           outlined
@@ -62,7 +74,7 @@
           :error-messages="form.errors.get('temperatura')"
         ></v-text-field>
       </div>
-      <div class="col-lg-6 col-md-6">
+      <div class="col-lg-2 col-md-2">
         <v-text-field
           dense
           outlined
@@ -74,7 +86,7 @@
           :error-messages="form.errors.get('frec_cardiaca')"
         ></v-text-field>
       </div>
-      <div class="col-lg-6 col-md-6">
+      <div class="col-lg-3 col-md-3">
         <v-select
           dense
           outlined
@@ -133,7 +145,8 @@ export default {
       especialista_id: null,
       peso: null,
       talla: null,
-      presion: null,
+      presion_sistolica: null,
+      presion_diastolica: null,
       frec_cardiaca: null,
       temperatura: null,
       acces_venoso_id: null,

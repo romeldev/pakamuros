@@ -19,7 +19,8 @@ class CreateExamenFisicosTable extends Migration
             $table->bigInteger('especialista_id');
             $table->string('peso',7);
             $table->string('talla',7);
-            $table->string('presion',13);
+            $table->string('presion_diastolica',13);
+            $table->string('presion_sistolica',13);
             $table->integer('frec_cardiaca');
             $table->string('temperatura',13);
             $table->text('observacion')->nullable();

@@ -13,7 +13,8 @@ class ExamenFisico extends Model
     protected $fillable = [
         'peso',
         'talla',
-        'presion',
+        'presion_diastolica',
+        'presion_sistolica',
         'frec_cardiaca',
         'temperatura',
         'acces_venoso_id',

@@ -1475,6 +1475,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     apiResource: {
@@ -1496,7 +1508,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         especialista_id: null,
         peso: null,
         talla: null,
-        presion: null,
+        presion_sistolica: null,
+        presion_diastolica: null,
         frec_cardiaca: null,
         temperatura: null,
         acces_venoso_id: null,
@@ -1715,103 +1728,6 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 //
 //
 //
@@ -3536,7 +3452,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       item: null,
       action: "create",
       tab: 0,
-      references: ["frmItemPost", "frmItemExamFis", "frmItemProtSel", "frmItemCuestEntre", "frmItemPrecal"]
+      references: ["frmItemPost", "frmItemExamLab", "frmItemExamFis", "frmItemProtSel", "frmItemCuestEntre", "frmItemPrecal"]
     };
   },
   computed: {
@@ -3626,14 +3542,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context2.prev = _context2.next) {
               case 0:
                 _this3.saving = true;
-                _context2.next = 3;
+                console.log(_this3.references[_this3.tab], _this3.tab);
+                _context2.next = 4;
                 return _this3.$refs[_this3.references[_this3.tab]].submit();
 
-              case 3:
+              case 4:
                 val = _context2.sent;
                 _this3.saving = false;
 
-              case 5:
+              case 6:
               case "end":
                 return _context2.stop();
             }
@@ -4499,7 +4416,7 @@ var render = function() {
       _vm._v(" "),
       _c(
         "div",
-        { staticClass: "col-lg-6 col-md-6" },
+        { staticClass: "col-lg-2 col-md-2" },
         [
           _c("v-text-field", {
             attrs: {
@@ -4525,7 +4442,7 @@ var render = function() {
       _vm._v(" "),
       _c(
         "div",
-        { staticClass: "col-lg-6 col-md-6" },
+        { staticClass: "col-lg-2 col-md-2" },
         [
           _c("v-text-field", {
             attrs: {
@@ -4551,24 +4468,24 @@ var render = function() {
       _vm._v(" "),
       _c(
         "div",
-        { staticClass: "col-lg-6 col-md-6" },
+        { staticClass: "col-lg-3 col-md-3" },
         [
           _c("v-text-field", {
             attrs: {
               dense: "",
               outlined: "",
               "hide-details": "auto",
-              label: "Pres. Art.(mmHg)",
+              label: "Pres. Art. Sisto.(mmHg)",
               readonly: _vm.readonly,
-              error: _vm.form.errors.has("presion"),
-              "error-messages": _vm.form.errors.get("presion")
+              error: _vm.form.errors.has("presion_sistolica"),
+              "error-messages": _vm.form.errors.get("presion_sistolica")
             },
             model: {
-              value: _vm.form.presion,
+              value: _vm.form.presion_sistolica,
               callback: function($$v) {
-                _vm.$set(_vm.form, "presion", $$v)
+                _vm.$set(_vm.form, "presion_sistolica", $$v)
               },
-              expression: "form.presion"
+              expression: "form.presion_sistolica"
             }
           })
         ],
@@ -4577,7 +4494,33 @@ var render = function() {
       _vm._v(" "),
       _c(
         "div",
-        { staticClass: "col-lg-6 col-md-6" },
+        { staticClass: "col-lg-3 col-md-3" },
+        [
+          _c("v-text-field", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              "hide-details": "auto",
+              label: "Pres. Art. Diasto.(mmHg)",
+              readonly: _vm.readonly,
+              error: _vm.form.errors.has("presion_diastolica"),
+              "error-messages": _vm.form.errors.get("presion_diastolica")
+            },
+            model: {
+              value: _vm.form.presion_diastolica,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "presion_diastolica", $$v)
+              },
+              expression: "form.presion_diastolica"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-lg-2 col-md-2" },
         [
           _c("v-text-field", {
             attrs: {
@@ -4603,7 +4546,7 @@ var render = function() {
       _vm._v(" "),
       _c(
         "div",
-        { staticClass: "col-lg-6 col-md-6" },
+        { staticClass: "col-lg-2 col-md-2" },
         [
           _c("v-text-field", {
             attrs: {
@@ -4629,7 +4572,7 @@ var render = function() {
       _vm._v(" "),
       _c(
         "div",
-        { staticClass: "col-lg-6 col-md-6" },
+        { staticClass: "col-lg-3 col-md-3" },
         [
           _c("v-select", {
             attrs: {
@@ -4753,215 +4696,6 @@ var render = function() {
                 _vm.$set(_vm.form, "especialista_id", $$v)
               },
               expression: "form.especialista_id"
-            }
-          })
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "col-lg-6 col-md-6" },
-        [
-          _c("v-text-field", {
-            attrs: {
-              dense: "",
-              outlined: "",
-              "hide-details": "auto",
-              label: "Peso (Kgrs)",
-              readonly: _vm.readonly,
-              error: _vm.form.errors.has("peso"),
-              "error-messages": _vm.form.errors.get("peso")
-            },
-            model: {
-              value: _vm.form.peso,
-              callback: function($$v) {
-                _vm.$set(_vm.form, "peso", $$v)
-              },
-              expression: "form.peso"
-            }
-          })
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "col-lg-6 col-md-6" },
-        [
-          _c("v-text-field", {
-            attrs: {
-              dense: "",
-              outlined: "",
-              "hide-details": "auto",
-              label: "Talla (Mt.)",
-              readonly: _vm.readonly,
-              error: _vm.form.errors.has("talla"),
-              "error-messages": _vm.form.errors.get("talla")
-            },
-            model: {
-              value: _vm.form.talla,
-              callback: function($$v) {
-                _vm.$set(_vm.form, "talla", $$v)
-              },
-              expression: "form.talla"
-            }
-          })
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "col-lg-6 col-md-6" },
-        [
-          _c("v-text-field", {
-            attrs: {
-              dense: "",
-              outlined: "",
-              "hide-details": "auto",
-              label: "Pres. Art.(mmHg)",
-              readonly: _vm.readonly,
-              error: _vm.form.errors.has("presion"),
-              "error-messages": _vm.form.errors.get("presion")
-            },
-            model: {
-              value: _vm.form.presion,
-              callback: function($$v) {
-                _vm.$set(_vm.form, "presion", $$v)
-              },
-              expression: "form.presion"
-            }
-          })
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "col-lg-6 col-md-6" },
-        [
-          _c("v-text-field", {
-            attrs: {
-              dense: "",
-              outlined: "",
-              "hide-details": "auto",
-              label: "Temperatura",
-              readonly: _vm.readonly,
-              error: _vm.form.errors.has("temperatura"),
-              "error-messages": _vm.form.errors.get("temperatura")
-            },
-            model: {
-              value: _vm.form.temperatura,
-              callback: function($$v) {
-                _vm.$set(_vm.form, "temperatura", $$v)
-              },
-              expression: "form.temperatura"
-            }
-          })
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "col-lg-6 col-md-6" },
-        [
-          _c("v-text-field", {
-            attrs: {
-              dense: "",
-              outlined: "",
-              "hide-details": "auto",
-              label: "Frec. Card. (I/min)",
-              readonly: _vm.readonly,
-              error: _vm.form.errors.has("frec_cardiaca"),
-              "error-messages": _vm.form.errors.get("frec_cardiaca")
-            },
-            model: {
-              value: _vm.form.frec_cardiaca,
-              callback: function($$v) {
-                _vm.$set(_vm.form, "frec_cardiaca", $$v)
-              },
-              expression: "form.frec_cardiaca"
-            }
-          })
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "col-lg-6 col-md-6" },
-        [
-          _c("v-select", {
-            attrs: {
-              dense: "",
-              outlined: "",
-              "hide-details": "auto",
-              label: "Acceso Venoso",
-              readonly: _vm.readonly,
-              items: _vm.meta.accesos_venosos,
-              error: _vm.form.errors.has("acces_venoso_id"),
-              "error-messages": _vm.form.errors.get("acces_venoso_id")
-            },
-            model: {
-              value: _vm.form.acces_venoso_id,
-              callback: function($$v) {
-                _vm.$set(_vm.form, "acces_venoso_id", $$v)
-              },
-              expression: "form.acces_venoso_id"
-            }
-          })
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "col-12" },
-        [
-          _c("v-select", {
-            attrs: {
-              dense: "",
-              outlined: "",
-              "hide-details": "auto",
-              items: _vm.meta.estados_examen,
-              label: "Estado Examen",
-              error: _vm.form.errors.has("estadoexamenfisico_id"),
-              "error-messages": _vm.form.errors.get("estadoexamenfisico_id")
-            },
-            model: {
-              value: _vm.form.estadoexamenfisico_id,
-              callback: function($$v) {
-                _vm.$set(_vm.form, "estadoexamenfisico_id", $$v)
-              },
-              expression: "form.estadoexamenfisico_id"
-            }
-          })
-        ],
-        1
-      ),
-      _vm._v(" "),
-      _c(
-        "div",
-        { staticClass: "col-12" },
-        [
-          _c("v-textarea", {
-            attrs: {
-              dense: "",
-              outlined: "",
-              "hide-details": "auto",
-              rows: "2",
-              label: "Observaciones",
-              error: _vm.form.errors.has("observacion"),
-              "error-messages": _vm.form.errors.get("observacion")
-            },
-            model: {
-              value: _vm.form.observacion,
-              callback: function($$v) {
-                _vm.$set(_vm.form, "observacion", $$v)
-              },
-              expression: "form.observacion"
             }
           })
         ],
