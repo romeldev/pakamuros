@@ -47,12 +47,13 @@ class AdmisionResource extends JsonResource
             "TipoServicio" => $tipoServicio,
             "TipoServicioText" => $tipoServicio->Descripcion,
             "idFuenteFinanciamiento" => $this->idFuenteFinanciamiento,
-            "FuenteFinanciamiento" => $this->fuenteFinanciamiento_sgh->Descripcion,
+            "FuenteFinanciamiento" => needle($this->fuenteFinanciamiento_sgh)->Descripcion,
             "IdEstado" => $estadosCuenta->IdEstado,
             "Estado" => $estadosCuenta->Descripcion,
             "tipoAlta" => needle($tipoAlta)->Descripcion,
             "estancias" => $estancias,
             "empleado_text" => $this->empleado_text,
+            "FechaCreacion" => dateFormat($this->fecha_reg, 'Y-m-d H:i'),
         ];
         return parent::toArray($request);
     }

@@ -12,6 +12,7 @@ use App\Models\TipoServicio;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class AdmisionController extends Controller
 {
@@ -45,12 +46,21 @@ class AdmisionController extends Controller
         })->OrderBy('IdAtencion', 'desc');*/
         //dd($periodo);
 
-        $data = Atencion::selectRaw("Atenciones.*,EMP.ApellidoPaterno + ' ' + EMP.ApellidoMaterno + ' '+ EMP.Nombres AS empleado_text")
+        $data = Atencion::selectRaw("Atenciones.*,AUD.FechaHora as fecha_reg, EMP.ApellidoPaterno + ' ' + EMP.ApellidoMaterno + ' '+ EMP.Nombres AS empleado_text")
             ->with(['fuenteFinanciamiento_sgh', 'paciente', 'estancias'])
             ->LeftJoin('FacturacionCuentasAtencion as FCA', 'Atenciones.IdAtencion', '=', 'FCA.IdCuentaAtencion')
             ->LeftJoin('Empleados as EMP',  'FCA.IdUsuarioCrea', '=', 'EMP.IDEmpleado')
             ->OrderBy('IdAtencion', 'desc');
-        $data = $data->whereRaw("CONVERT(DATETIME, CONCAT( CONVERT(varchar, Atenciones.FechaIngreso, 23),' ',Atenciones.HoraIngreso ),102) BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;
+        if ($request->tipo_periodo == 'fecha_admision') {
+            $data = $data->whereRaw("CONVERT(DATETIME, CONCAT( CONVERT(varchar, Atenciones.FechaIngreso, 23),' ',Atenciones.HoraIngreso ),102) BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;
+        } else {
+            $data = $data->join('Auditoria as AUD', function ($join) use ($request) {
+                $join->on('AUD.Tabla', DB::raw("'Atenciones'") )
+                    ->on('AUD.Accion', DB::raw("'A'"))
+                    ->on('AUD.IdRegistro', 'Atenciones.IdAtencion');
+            });
+            $data = $data->whereRaw("AUD.FechaHora BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;
+        }
         //$data = $data->whereRaw("FCA.FechaCreacion BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");
 
         //$data = $data->where('IdTipoAlta', '!=',NULL);
@@ -85,6 +95,7 @@ class AdmisionController extends Controller
             ['text' => "Plan", 'value' => "FuenteFinanciamiento"],
             ['text' => "Estado Cuenta", 'value' => "Estado"],
             ['text' => "Usuario Registro", 'value' => "empleado_text"],
+            ['text' => "Fecha Registro", 'value' => "fecha_reg"],
             ['text' => "", 'value' => "actions"],
         ];
     }

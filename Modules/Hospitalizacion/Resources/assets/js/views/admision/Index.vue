@@ -63,6 +63,16 @@
         </template>
         <template v-slot:datefilters>
           <div class="col-md-2 col-lg-2">
+            <v-select
+              hide-details
+              dense
+              outlined
+              :items="tipos_periodos"
+              v-model="filters.tipo_periodo"
+              label="Buscar en Periodo por"
+            ></v-select>
+          </div>
+          <div class="col-md-2 col-lg-2">
             <v-text-field
               hide-details
               dense
@@ -176,10 +186,8 @@
                 @click="print(item.IdAtencion, estancia.id)"
               >
                 <v-list-item-title class="success--text">
-                  <v-icon left x-small color="success">
-                    mdi-printer
-                  </v-icon>
-                  {{estancia.servicio}}
+                  <v-icon left x-small color="success"> mdi-printer </v-icon>
+                  {{ estancia.servicio }}
                 </v-list-item-title>
               </v-list-item>
             </v-list>
@@ -208,6 +216,7 @@ export default {
     headers: [],
     filters: {
       period: "between_dates",
+      tipo_periodo: "fecha_admision",
       date_start: Moment().startOf("month").format("YYYY-MM-DD"),
       time_start: null,
       date_end: Moment().format("YYYY-MM-DD"),
@@ -222,6 +231,16 @@ export default {
       IdPaciente: null,
       ApellidosNombres: null,
     }),
+    tipos_periodos: [
+      {
+        value: "fecha_admision",
+        text: "Fecha Admisión",
+      },
+      {
+        value: "fecha_registro",
+        text: "Fecha Registro",
+      },
+    ],
   }),
   mounted() {
     this.headers = [
@@ -286,6 +305,12 @@ export default {
         value: "empleado_text",
       },
       {
+        text: "Reg.",
+        align: "start",
+        sortable: false,
+        value: "FechaCreacion",
+      },
+      {
         text: "",
         align: "start",
         sortable: false,
@@ -297,7 +322,9 @@ export default {
   methods: {
     print(idAtencion, idEstancia = null) {
       this.$refs.don_mdl_rep_vw.openModal(
-        `/${this.apiResource}/print/${idAtencion}${idEstancia ? '?idEstancia='+idEstancia : ''}`
+        `/${this.apiResource}/print/${idAtencion}${
+          idEstancia ? "?idEstancia=" + idEstancia : ""
+        }`
       );
       //window.open(`/${this.apiResource}/print/${idAtencion}`, "_blank");
     },
