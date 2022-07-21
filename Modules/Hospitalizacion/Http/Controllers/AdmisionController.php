@@ -50,15 +50,15 @@ class AdmisionController extends Controller
             ->with(['fuenteFinanciamiento_sgh', 'paciente', 'estancias'])
             ->LeftJoin('FacturacionCuentasAtencion as FCA', 'Atenciones.IdAtencion', '=', 'FCA.IdCuentaAtencion')
             ->LeftJoin('Empleados as EMP',  'FCA.IdUsuarioCrea', '=', 'EMP.IDEmpleado')
+            ->join('Auditoria as AUD', function ($join) use ($request) {
+                $join->on('AUD.Tabla', DB::raw("'Atenciones'") )
+                    ->on('AUD.Accion', DB::raw("'A'"))
+                    ->on('AUD.IdRegistro', 'Atenciones.IdAtencion');
+            })
             ->OrderBy('IdAtencion', 'desc');
         if ($request->tipo_periodo == 'fecha_admision') {
             $data = $data->whereRaw("CONVERT(DATETIME, CONCAT( CONVERT(varchar, Atenciones.FechaIngreso, 23),' ',Atenciones.HoraIngreso ),102) BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;
         } else {
-            $data = $data->join('Auditoria as AUD', function ($join) use ($request) {
-                $join->on('AUD.Tabla', DB::raw("'Atenciones'") )
-                    ->on('AUD.Accion', DB::raw("'A'"))
-                    ->on('AUD.IdRegistro', 'Atenciones.IdAtencion');
-            });
             $data = $data->whereRaw("AUD.FechaHora BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;
         }
         //$data = $data->whereRaw("FCA.FechaCreacion BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");
