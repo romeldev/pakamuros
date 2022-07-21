@@ -20,6 +20,7 @@ use Modules\BancoSangre\Models\AccesoVenoso;
 use Modules\BancoSangre\Models\Calificacion;
 use Modules\BancoSangre\Models\Especialista;
 use Modules\BancoSangre\Models\EstadoExamenFisico;
+use Modules\BancoSangre\Models\Fenotipo;
 use Modules\BancoSangre\Models\GrupoSanguineo;
 use Modules\BancoSangre\Models\Permanencia;
 use Modules\BancoSangre\Models\Postulante;
@@ -47,7 +48,6 @@ class CommonController extends Controller
     private function getMetaCRUDDonacion(Request $request)
     {
         $meta['etnias'] = Etnia::DisplaySelect();
-        $meta['grupos_saguineos'] = GrupoSanguineo::DisplaySelect();
         $meta['estados_civil'] = TipoEstadoCivil::DisplaySelect();
         $meta['sexos'] = TipoSexo::DisplaySelect();
         $meta['ocupaciones'] = TipoOcupacion::DisplaySelect();
@@ -67,6 +67,15 @@ class CommonController extends Controller
         $meta['accesos_venosos'] = AccesoVenoso::DisplaySelect();
         $meta['especialistas'] = Especialista::DisplaySelect();
         $meta['estados_examen'] = EstadoExamenFisico::DisplaySelect();
+
+        return response()->json($meta);
+    }
+
+    private function getMetaCRUDExamenPreDon()
+    {
+        $meta['especialistas'] = Especialista::DisplaySelect();
+        $meta['fenotipos'] = Fenotipo::DisplaySelect();
+        $meta['grupos_saguineos'] = GrupoSanguineo::DisplaySelect();
 
         return response()->json($meta);
     }

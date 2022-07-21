@@ -45,15 +45,17 @@ class AdmisionController extends Controller
         })->OrderBy('IdAtencion', 'desc');*/
         //dd($periodo);
 
-        $data = Atencion::with(['fuenteFinanciamiento_sgh', 'paciente','estancias'])
+        $data = Atencion::selectRaw("Atenciones.*,EMP.ApellidoPaterno + ' ' + EMP.ApellidoMaterno + ' '+ EMP.Nombres AS empleado_text")
+            ->with(['fuenteFinanciamiento_sgh', 'paciente', 'estancias'])
+            ->LeftJoin('FacturacionCuentasAtencion as FCA', 'Atenciones.IdAtencion', '=', 'FCA.IdCuentaAtencion')
+            ->LeftJoin('Empleados as EMP',  'FCA.IdUsuarioCrea', '=', 'EMP.IDEmpleado')
             ->OrderBy('IdAtencion', 'desc');
-        $data = $data->whereRaw("CONVERT(DATETIME, CONCAT( CONVERT(varchar, FechaIngreso, 23),' ',HoraIngreso ),102) BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;
+        $data = $data->whereRaw("CONVERT(DATETIME, CONCAT( CONVERT(varchar, Atenciones.FechaIngreso, 23),' ',Atenciones.HoraIngreso ),102) BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;
         //$data = $data->whereRaw("FCA.FechaCreacion BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");
 
         //$data = $data->where('IdTipoAlta', '!=',NULL);
         if (isset($request->admisionista_id)) {
-            $data = $data->LeftJoin('FacturacionCuentasAtencion as FCA', 'Atenciones.IdAtencion', '=', 'FCA.IdCuentaAtencion')
-                ->where('FCA.IdUsuarioCrea', $request->admisionista_id);
+            $data = $data->where('FCA.IdUsuarioCrea', $request->admisionista_id);
         }
         if (isset($request->paciente_id)) {
             $data = $data->where('Atenciones.IdPaciente', $request->paciente_id);
@@ -69,19 +71,21 @@ class AdmisionController extends Controller
         return $data;
     }
 
-    private  function headersExcel() : array
+    private  function headersExcel(): array
     {
-        return [ [ 'text' => "N° Cuenta", 'value' => "IdAtencion"],
-        ['text' => "Paciente",'value' => "PacienteFullName"],
-        ['text' => "H.C.",'value' => "hc"],
-        ['text' => "F. Ingreso",'value' => "FechaIngreso"],
-        ['text' => "S. Ingreso",'value' => "ServicioIngresoText"],
-        ['text' => "",'value' => "TipoServicioText"],
-        ['text' => "F. Egreso",'value' => "FechaEgreso"],
-        ['text' => "Alta",'value' => "tipoAlta"],
-        ['text' => "Plan",'value' => "FuenteFinanciamiento"],
-        ['text' => "Estado Cuenta",'value' => "Estado"],
-        ['text' => "",'value' => "actions"],
+        return [
+            ['text' => "N° Cuenta", 'value' => "IdAtencion"],
+            ['text' => "Paciente", 'value' => "PacienteFullName"],
+            ['text' => "H.C.", 'value' => "hc"],
+            ['text' => "F. Ingreso", 'value' => "FechaIngreso"],
+            ['text' => "S. Ingreso", 'value' => "ServicioIngresoText"],
+            ['text' => "", 'value' => "TipoServicioText"],
+            ['text' => "F. Egreso", 'value' => "FechaEgreso"],
+            ['text' => "Alta", 'value' => "tipoAlta"],
+            ['text' => "Plan", 'value' => "FuenteFinanciamiento"],
+            ['text' => "Estado Cuenta", 'value' => "Estado"],
+            ['text' => "Usuario Registro", 'value' => "empleado_text"],
+            ['text' => "", 'value' => "actions"],
         ];
     }
 }

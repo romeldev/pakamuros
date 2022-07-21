@@ -223,34 +223,6 @@
               @change="postulante.isUpdated = true"
             ></v-autocomplete>
           </div>
-          <div class="p-1 col-sm-4">
-            <v-autocomplete
-              dense
-              outlined
-              v-model="postulante.gruposanguineo_id"
-              :items="meta.grupos_saguineos"
-              label="Grupo Sanguineo"
-              hide-details="auto"
-              :error="form.errors.has('postulante.gruposanguineo_id')"
-              :error-messages="form.errors.get('postulante.gruposanguineo_id')"
-              :readonly="readonly"
-              @change="postulante.isUpdated = true"
-            ></v-autocomplete>
-          </div>
-
-          <div class="p-1 col-sm-4">
-            <v-text-field
-              dense
-              outlined
-              v-model="postulante.FactorRh"
-              label="Factor Rh*"
-              hide-details="auto"
-              :error="form.errors.has('postulante.FactorRh')"
-              :error-messages="form.errors.get('postulante.FactorRh')"
-              :readonly="readonly"
-              @change="postulante.isUpdated = true"
-            ></v-text-field>
-          </div>
 
           <div class="p-1 col-sm-12">
             <v-text-field
@@ -458,8 +430,6 @@ export default {
       IdCentroPobladoDomicilio: null,
       DireccionDomicilio: null,
       IdEtnia: null,
-      gruposanguineo_id: null,
-      FactorRh: null,
       isUpdated: false,
     }),
     tableHeaders: [

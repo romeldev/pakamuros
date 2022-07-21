@@ -42,6 +42,7 @@
         <v-text-field
           dense
           outlined
+          shaped
           hide-details="auto"
           label="Pres. Art. Sisto.(mmHg)"
           :readonly="readonly"
@@ -54,6 +55,7 @@
         <v-text-field
           dense
           outlined
+          shaped
           hide-details="auto"
           label="Pres. Art. Diasto.(mmHg)"
           :readonly="readonly"

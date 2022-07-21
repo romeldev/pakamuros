@@ -104,6 +104,11 @@ class Solicitud extends Model
         return $this->hasOne(ExamenFisico::class,  'solicitud_id');
     }
 
+    public function examenPreDonacion()
+    {
+        return $this->hasOne(ExamenPreDonacion::class,  'solicitud_id');
+    }
+
     public function donantes()
     {
         return $this->hasMany(Donante::class,  'solicitud_id');

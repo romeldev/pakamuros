@@ -280,6 +280,12 @@ export default {
         value: "Estado",
       },
       {
+        text: "Adm.Reg.",
+        align: "start",
+        sortable: false,
+        value: "empleado_text",
+      },
+      {
         text: "",
         align: "start",
         sortable: false,

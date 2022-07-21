@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateExamenSolicitudTable extends Migration
+class CreateExamenesPreDonacionTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,14 @@ class CreateExamenSolicitudTable extends Migration
      */
     public function up()
     {
-        Schema::create('bs_examen_solicitud', function (Blueprint $table) {
+        Schema::create('bs_examenes_pre_donacion', function (Blueprint $table) {
             $table->id();
             $table->foreignId('solicitud_id')->constrained('bs_solicitudes');
-            $table->foreignId('examen_id')->constrained('bs_solicitudes');
+            $table->unsignedInteger('tomo_prueba_id')->nullable();
+            $table->foreignId('gruposanguineo_id')->constrained('bs_grupos_sanguineos');
+            $table->float('titulacion');
+            $table->float('score');
+            $table->foreignId('fenotipo_id')->constrained('bs_fenotipos_rh');
             $table->timestamps();
         });
     }
@@ -28,6 +32,6 @@ class CreateExamenSolicitudTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('bs_examen_solicitud');
+        Schema::dropIfExists('bs_examenes_pre_donacion');
     }
 }

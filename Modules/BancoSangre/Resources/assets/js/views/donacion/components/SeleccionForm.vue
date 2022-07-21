@@ -20,10 +20,9 @@
           show-arrows
         >
           <v-tab>DATOS PERSONALES</v-tab>
-          <v-tab :disabled="disableExamenTab">EXAMEN LABORATORIO</v-tab>
+          <v-tab :disabled="disableExamenTab">PRUEBAS PRE-DONACIÓN</v-tab>
           <v-tab :disabled="disableExamenTab">EXAMEN FISICO</v-tab>
-          <v-tab :disabled="disableProtSelTab">EXAMINADOR</v-tab>
-          <v-tab :disabled="disableProtSelTab">ENTREVISTADOR</v-tab>
+          <v-tab :disabled="disableProtSelTab">CUESTIONARIO</v-tab>
           <v-tab :disabled="disableProtSelTab">PRECALIFICACION</v-tab>
         </v-tabs>
       </v-card>
@@ -37,12 +36,12 @@
         :action="action"
         v-show="tab == 0"
       ></form-item-postulante>
-      <form-item-examen-lab
-        :apiResource="`${apiResource}/examenfisico`"
+      <form-item-examenes-pre-donacion
+        :apiResource="`${apiResource}/examen-pre-donacion`"
         @submited="preSubmit"
-        ref="frmItemExamLab"
+        ref="frmItemExamPreDon"
         v-show="tab == 1"
-      ></form-item-examen-lab>
+      ></form-item-examenes-pre-donacion>
       <form-item-examen-fisico
         :apiResource="`${apiResource}/examenfisico`"
         @submited="preSubmit"
@@ -50,22 +49,16 @@
         v-show="tab == 2"
       ></form-item-examen-fisico>
       <form-item-cuest-exam
-        :apiResource="`${apiResource}/protocolo/part-3`"
+        :apiResource="`${apiResource}/cuestionario`"
         @submited="preSubmit"
-        ref="frmItemProtSel"
+        ref="frmItemCuestionario"
         v-show="tab == 3"
       ></form-item-cuest-exam>
-      <form-item-cuest-entrev
-        :apiResource="`${apiResource}/protocolo/part-4`"
-        @submited="preSubmit"
-        ref="frmItemCuestEntre"
-        v-show="tab == 4"
-      ></form-item-cuest-entrev>
       <form-item-precalificacion
         :apiResource="`${apiResource}/precalificacion`"
         @submited="preSubmit"
         ref="frmItemPrecal"
-        v-show="tab == 5"
+        v-show="tab == 4"
       ></form-item-precalificacion>
     </template>
   </c-resource-form>
@@ -74,18 +67,16 @@
 import FormItemExamenFisico from "./FormItemExamenFisico.vue";
 import FormItemPostulante from "./FormItemPostulante.vue";
 import FormItemCuestExam from "./FormItemCuestExam.vue";
-import FormItemCuestEntrev from "./FormItemCuestEntrev.vue";
 import FormItemPrecalificacion from "./FormItemPrecalificacion.vue";
-import FormItemExamenLab from './FormItemExamenLab.vue';
+import FormItemExamenesPreDonacion from './FormItemExamenLab.vue';
 export default {
   props: { apiResource: { type: String } },
   components: {
     FormItemPostulante,
     FormItemExamenFisico,
     FormItemCuestExam,
-    FormItemCuestEntrev,
     FormItemPrecalificacion,
-    FormItemExamenLab,
+    FormItemExamenesPreDonacion,
   },
   data: () => ({
     icon: "mdi-clipboard-list",
@@ -101,10 +92,9 @@ export default {
     tab: 0,
     references: [
       "frmItemPost",
-      "frmItemExamLab",
+      "frmItemExamPreDon",
       "frmItemExamFis",
-      "frmItemProtSel",
-      "frmItemCuestEntre",
+      "frmItemCuestionario",
       "frmItemPrecal",
     ],
   }),

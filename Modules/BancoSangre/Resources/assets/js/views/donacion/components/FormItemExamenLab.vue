@@ -8,10 +8,38 @@
           hide-details="auto"
           label="Especialista"
           :readonly="readonly"
-          v-model="form.especialista_id"
+          v-model="form.tomo_prueba_id"
           :items="meta.especialistas"
-          :error="form.errors.has('especialista_id')"
-          :error-messages="form.errors.get('especialista_id')"
+          :error="form.errors.has('tomo_prueba_id')"
+          :error-messages="form.errors.get('tomo_prueba_id')"
+        ></v-autocomplete>
+      </div>
+      <div class="col-sm-4">
+        <v-autocomplete
+          dense
+          outlined
+          v-model="form.gruposanguineo_id"
+          :items="meta.grupos_saguineos"
+          label="Grupo Sanguineo"
+          hide-details="auto"
+          :error="form.errors.has('gruposanguineo_id')"
+          :error-messages="form.errors.get('gruposanguineo_id')"
+          :readonly="readonly"
+          @change="form.isUpdated = true"
+        ></v-autocomplete>
+      </div>
+      <div class="col-sm-4">
+        <v-autocomplete
+          dense
+          outlined
+          v-model="form.fenotipo_id"
+          :items="meta.fenotipos"
+          label="Fenotipo"
+          hide-details="auto"
+          :error="form.errors.has('fenotipo_id')"
+          :error-messages="form.errors.get('fenotipo_id')"
+          :readonly="readonly"
+          @change="form.isUpdated = true"
         ></v-autocomplete>
       </div>
     </div>
@@ -25,7 +53,7 @@ export default {
   },
   data: () => ({
     tabId: 1,
-    metaService: "getMetaCRUDExamenFisico", //si es null no hace request
+    metaService: "getMetaCRUDExamenPreDon", //si es null no hace request
     meta: [],
     saving: false,
     item: null,
@@ -33,15 +61,11 @@ export default {
     form: new Form({
       id: null,
       solicitud_id: null,
-      especialista_id: null,
-      peso: null,
-      talla: null,
-      presion: null,
-      frec_cardiaca: null,
-      temperatura: null,
-      acces_venoso_id: null,
-      estadoexamenfisico_id: null,
-      observacion: null,
+      tomo_prueba_id: null,
+      gruposanguineo_id: null,
+      titulacion: null,
+      score: null,
+      fenotipo_id: null,
     }),
   }),
   computed: {
@@ -63,8 +87,8 @@ export default {
       await this.getMeta();
       this.action = data.action;
       if (data.item) {
-        this.item = data.item.examenFisico;
-        this.form.fill(this.item);
+        this.item = data.item.examenPreDonacion;
+        this.form.innerAssignForm(this.item);
       }
     },
     async getMeta() {

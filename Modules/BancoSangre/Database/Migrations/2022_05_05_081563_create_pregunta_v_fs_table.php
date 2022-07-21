@@ -136,8 +136,6 @@ class CreatePreguntaVFsTable extends Migration
                     'type' => 'number',
                     'tipo_sexo_id' => 2,
                 ],
-            ],
-            2 => [
                 [
                     'pregunta' => '¿Cree que podría ser o tiene dudas respectoa que podría ser portador de VIH, Hepatitis B y C?',
                 ],
@@ -165,7 +163,7 @@ class CreatePreguntaVFsTable extends Migration
                     'n_campos_res_repregunta' => 0,
                     'repregunta' => '¿Cual?',
                 ],
-            ]
+            ],
         ];
     }
 }

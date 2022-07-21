@@ -41,8 +41,6 @@ class Postulante extends Model
         "IdCentroPobladoDomicilio",
         "DireccionDomicilio",
         "IdEtnia",
-        "gruposanguineo_id",
-        "FactorRh",
     ];
 
     protected $casts = [
@@ -55,8 +53,7 @@ class Postulante extends Model
         "IdDepartamentoDomicilio" => 'integer',
         "IdProvinciaDomicilio" => 'integer',
         "IdDistritoDomicilio" => 'integer',
-        "IdEtnia" => 'integer',
-        "gruposanguineo_id" => 'integer',
+        "IdEtnia" => 'integer'
     ];
 
     public function solicitudes()

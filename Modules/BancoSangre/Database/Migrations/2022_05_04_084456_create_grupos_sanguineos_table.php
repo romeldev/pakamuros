@@ -20,14 +20,14 @@ class CreateGruposSanguineosTable extends Migration
             $table->boolean('estado')->default(true);
         });
         DB::table('bs_grupos_sanguineos')->insert([
-            ['nombre' => 'O-'],
-            ['nombre' => 'O+'],
-            ['nombre' => 'A-'],
-            ['nombre' => 'A+'],
-            ['nombre' => 'B-'],
-            ['nombre' => 'B+'],
-            ['nombre' => 'AB-'],
-            ['nombre' => 'AB+'],
+            ['nombre' => 'A RH POSITIVO', 'estado' => true],
+            ['nombre' => 'A RH NEGATIVO', 'estado' => true],
+            ['nombre' => 'B RH POSITIVO', 'estado' => true],
+            ['nombre' => 'B RH NEGATIVO', 'estado' => true],
+            ['nombre' => 'AB RH POSITIVO', 'estado' => true],
+            ['nombre' => 'AB RH NEGATIVO', 'estado' => true],
+            ['nombre' => 'O RH POSITIVO', 'estado' => true],
+            ['nombre' => 'O RH NEGATIVO', 'estado' => true],
         ]);
     }
 

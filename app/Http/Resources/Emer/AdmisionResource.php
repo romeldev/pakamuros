@@ -52,6 +52,7 @@ class AdmisionResource extends JsonResource
             "Estado" => $estadosCuenta->Descripcion,
             "tipoAlta" => needle($tipoAlta)->Descripcion,
             "estancias" => $estancias,
+            "empleado_text" => $this->empleado_text,
         ];
         return parent::toArray($request);
     }

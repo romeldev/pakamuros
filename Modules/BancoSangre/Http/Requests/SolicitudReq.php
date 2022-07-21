@@ -39,8 +39,6 @@ class SolicitudReq extends FormRequest
             "postulante.IdCentroPobladoDomicilio" => $per_cond,
             "postulante.DireccionDomicilio" => 'required',
             "postulante.IdEtnia" => 'required|numeric',
-            "postulante.gruposanguineo_id" => 'required|numeric',
-            "postulante.FactorRh" => 'nullable',
         ];
     }
 
