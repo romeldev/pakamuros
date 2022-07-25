@@ -35,8 +35,8 @@ Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
         });
         Route::prefix('examen-pre-donacion')->group(function () {
 
-            Route::post('/', 'ExamenFisicoController@store');
-            Route::put('/{examen}', 'ExamenFisicoController@edit');
+            Route::post('/', 'ExamenPreDonacionController@store');
+            Route::put('/{examen}', 'ExamenPreDonacionController@edit');
         });
         Route::prefix('cuestionario')->group(function () {
 

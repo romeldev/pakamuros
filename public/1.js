@@ -1355,6 +1355,34 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     apiResource: {
@@ -1413,6 +1441,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.action = data.action;
 
                 if (data.item) {
+                  console.log(data.item);
                   _this.item = data.item.examenPreDonacion;
 
                   _this.form.innerAssignForm(_this.item);
@@ -4001,6 +4030,70 @@ var render = function() {
                 _vm.$set(_vm.form, "gruposanguineo_id", $$v)
               },
               expression: "form.gruposanguineo_id"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-sm-2" },
+        [
+          _c("v-text-field", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              shaped: "",
+              label: "Titulación",
+              "hide-details": "auto",
+              error: _vm.form.errors.has("titulacion"),
+              "error-messages": _vm.form.errors.get("titulacion"),
+              readonly: _vm.readonly
+            },
+            on: {
+              change: function($event) {
+                _vm.form.isUpdated = true
+              }
+            },
+            model: {
+              value: _vm.form.titulacion,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "titulacion", $$v)
+              },
+              expression: "form.titulacion"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-sm-2" },
+        [
+          _c("v-text-field", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              shaped: "",
+              label: "Score",
+              "hide-details": "auto",
+              error: _vm.form.errors.has("score"),
+              "error-messages": _vm.form.errors.get("score"),
+              readonly: _vm.readonly
+            },
+            on: {
+              change: function($event) {
+                _vm.form.isUpdated = true
+              }
+            },
+            model: {
+              value: _vm.form.score,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "score", $$v)
+              },
+              expression: "form.score"
             }
           })
         ],

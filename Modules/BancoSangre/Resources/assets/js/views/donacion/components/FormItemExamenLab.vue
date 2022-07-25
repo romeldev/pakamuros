@@ -28,6 +28,34 @@
           @change="form.isUpdated = true"
         ></v-autocomplete>
       </div>
+      <div class="col-sm-2">
+        <v-text-field
+          dense
+          outlined
+          shaped
+          v-model="form.titulacion"
+          label="Titulación"
+          hide-details="auto"
+          :error="form.errors.has('titulacion')"
+          :error-messages="form.errors.get('titulacion')"
+          :readonly="readonly"
+          @change="form.isUpdated = true"
+        ></v-text-field>
+      </div>
+      <div class="col-sm-2">
+        <v-text-field
+          dense
+          outlined
+          shaped
+          v-model="form.score"
+          label="Score"
+          hide-details="auto"
+          :error="form.errors.has('score')"
+          :error-messages="form.errors.get('score')"
+          :readonly="readonly"
+          @change="form.isUpdated = true"
+        ></v-text-field>
+      </div>
       <div class="col-sm-4">
         <v-autocomplete
           dense
@@ -87,6 +115,7 @@ export default {
       await this.getMeta();
       this.action = data.action;
       if (data.item) {
+        console.log(data.item)
         this.item = data.item.examenPreDonacion;
         this.form.innerAssignForm(this.item);
       }
