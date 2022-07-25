@@ -54,19 +54,21 @@ class MovimientoController extends Controller
               farmMovimientoDetalle.* ,TC.Concepto as tipoConcepto, FO.descripcion AS origen, FD.descripcion AS destino, INS.Nombre as insumo,
               FM.idEstadoMovimiento, FM.DocumentoNumero AS nroDoc,
               CASE WHEN PV.ApellidoPaterno IS NOT NULL THEN
-              CONCAT(PV.ApellidoPaterno, ' ',PV.ApellidoMaterno, ' ',PV.PrimerNombre, ' ', PV.SegundoNombre)
-              WHEN PNI.ApellidoPaterno IS NOT NULL THEN
-              CONCAT(PNI.ApellidoPaterno, ' ',PNI.ApellidoMaterno, ' ',PNI.PrimerNombre, ' ', PNI.SegundoNombre)
+                        CONCAT(PV.ApellidoPaterno, ' ',PV.ApellidoMaterno, ' ',PV.PrimerNombre, ' ', PV.SegundoNombre)
+                   WHEN PNI.ApellidoPaterno IS NOT NULL THEN
+                        CONCAT(PNI.ApellidoPaterno, ' ',PNI.ApellidoMaterno, ' ',PNI.PrimerNombre, ' ', PNI.SegundoNombre)
+                   WHEN PMP.ApellidoPaterno IS NOT NULL THEN
+                        CONCAT(PMP.ApellidoPaterno, ' ',PMP.ApellidoMaterno, ' ',PMP.PrimerNombre, ' ', PMP.SegundoNombre)
               END AS paciente,
               CASE WHEN [FMNI].idTipoCompra IS NOT NULL THEN
-              TCNI.descripcion
-              WHEN [FMV].tipoVenta IS NOT NULL THEN
-              [FMV].tipoVenta
+                        TCNI.descripcion
+                   WHEN [FMV].tipoVenta IS NOT NULL THEN
+                        [FMV].tipoVenta
               END AS tipoOperacion,
               CASE WHEN [FMNI].idCuentaAtencion IS NOT NULL THEN
-              [FMNI].idCuentaAtencion
-              WHEN [FMV].idCuentaAtencion IS NOT NULL THEN
-              [FMV].idCuentaAtencion
+                        [FMNI].idCuentaAtencion
+                   WHEN [FMV].idCuentaAtencion IS NOT NULL THEN
+                        [FMV].idCuentaAtencion
               END AS idCuentaAtencion,
               FM.fechaCreacion
             ")
@@ -90,6 +92,12 @@ class MovimientoController extends Controller
             })
             ->leftJoin('Pacientes AS PNI', 'FMNI.idPaciente', '=', 'PNI.IdPaciente')
             ->leftJoin('farmTipoCompra AS TCNI', 'FMNI.idTipoCompra', '=', 'TCNI.idTipoCompra')
+            //INTERVENCIONES SANITARIAS | PROGRAMAS
+            ->leftJoin('farmMovimientoProgramas AS FMP', function ($join) {
+                $join->on('FM.MovNumero', '=', 'FMP.MovNumero');
+                $join->on('FM.MovTipo', '=', 'FMP.MovTipo');
+            })
+            ->leftJoin('Pacientes AS PMP', 'FMP.idPaciente', '=', 'PMP.IdPaciente')
             ->orderBy('FM.fechaCreacion', 'DESC')
             ->orderBy('FM.MovNumero', 'DESC')
             ->orderBy('farmMovimientoDetalle.Item')
