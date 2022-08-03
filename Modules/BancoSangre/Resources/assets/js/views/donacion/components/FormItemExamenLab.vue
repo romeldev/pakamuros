@@ -6,7 +6,7 @@
           dense
           outlined
           hide-details="auto"
-          label="Especialista"
+          label="Especialista Toma Prueba"
           :readonly="readonly"
           v-model="form.tomo_prueba_id"
           :items="meta.especialistas"
@@ -115,10 +115,10 @@ export default {
       await this.getMeta();
       this.action = data.action;
       if (data.item) {
-        console.log(data.item)
         this.item = data.item.examenPreDonacion;
         this.form.innerAssignForm(this.item);
       }
+      this.form.solicitud_id = data.item.id;
     },
     async getMeta() {
       if (!this.metaService) return;

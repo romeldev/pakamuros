@@ -45,7 +45,7 @@
           </div>
         </div>
       </div>
-      <div class="p-1 col-12">
+      <div class="p-1 col-12" v-if="req_paciente">
         <v-text-field
           dense
           outlined
@@ -444,8 +444,14 @@ export default {
     readonly() {
       return this.action === "delete" || this.action === "show";
     },
-    departamentosFiltered() {
-      return this.meta.departamentos.filter((element) => {});
+    req_paciente() {
+      if (this.meta.tipos_donante && this.form.tipodonante_id) {
+        let tip = this.meta.tipos_donante.find(
+          (item) => item.value == this.form.tipodonante_id
+        );
+        return tip.req_paciente;
+      }
+      return false;
     },
   },
   watch: {
@@ -607,7 +613,24 @@ export default {
           },
         })
         .then(({ data }) => {
-          this.cargarDonante(data);
+          if (data.error) {
+            Toast.fire({
+              icon: "warning",
+              title: data.error,
+            });
+          } else {
+            Toast.fire({
+              icon: "success",
+              title: "Postulante encontrado",
+            });
+            this.cargarDonante(data);
+          }
+        })
+        .catch((error) => {
+          Toast.fire({
+            icon: "error",
+            title: error.response.data.message,
+          });
         });
     },
     async getProvincias(IdDepartamento) {

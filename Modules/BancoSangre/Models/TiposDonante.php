@@ -13,6 +13,10 @@ class TiposDonante extends Model
         "nombre",
         "estado"
     ];
+
+    protected $casts = [
+        "req_paciente" => "boolean"
+    ];
     /**
      * The "booted" method of the model.
      *
@@ -26,10 +30,11 @@ class TiposDonante extends Model
     }
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->orderBy('nombre')->get()->transform(function ($item) {
             return [
                 'value' => $item->id,
-                'text'  => $item->nombre
+                'text'  => $item->nombre,
+                'req_paciente'  => $item->req_paciente,
             ];
         });
     }

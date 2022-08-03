@@ -126,6 +126,10 @@ class CommonController extends Controller
         if (!$postulante && $tipoDoc == 1) {
             $postulante = RENIEC::searchDNI($nroDoc);
         }
-        return response()->json($postulante);
+        if (isset($postulante->NroDocumento)) {
+            return response()->json($postulante);
+        }else{
+            return response()->json(['error' => 'No se encontró el postulante']);
+        }
     }
 }

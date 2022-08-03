@@ -15,7 +15,8 @@ class PrecalificacionController extends Controller
     {
         $solicitud = Solicitud::findOrFail($request->solicitud_id);
         $precalificacion = PrecalificacionDetalle::create($request->all());
-        $solicitud->precalificacion_id = $request->precalificacion_id;
+        $solicitud->precalificacion_id = $precalificacion->id;
+        $solicitud->especialista_validador_id = auth()->user()->IdEmpleado;
         $solicitud->save();
         return response()->json(new BSSolicitudResource($solicitud));
     }

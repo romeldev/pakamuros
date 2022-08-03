@@ -1441,13 +1441,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.action = data.action;
 
                 if (data.item) {
-                  console.log(data.item);
                   _this.item = data.item.examenPreDonacion;
 
                   _this.form.innerAssignForm(_this.item);
                 }
 
-              case 6:
+                _this.form.solicitud_id = data.item.id;
+
+              case 7:
               case "end":
                 return _context.stop();
             }
@@ -2084,8 +2085,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     readonly: function readonly() {
       return this.action === "delete" || this.action === "show";
     },
-    departamentosFiltered: function departamentosFiltered() {
-      return this.meta.departamentos.filter(function (element) {});
+    req_paciente: function req_paciente() {
+      var _this = this;
+
+      if (this.meta.tipos_donante && this.form.tipodonante_id) {
+        var tip = this.meta.tipos_donante.find(function (item) {
+          return item.value == _this.form.tipodonante_id;
+        });
+        return tip.req_paciente;
+      }
+
+      return false;
     }
   },
   watch: {
@@ -2117,50 +2127,50 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.postulante.reset();
     },
     openForm: function openForm(data) {
-      var _this = this;
+      var _this2 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                _this.form.clear();
+                _this2.form.clear();
 
-                _this.form.reset();
+                _this2.form.reset();
 
-                _this.dialog = true;
-                _this.action = data.action;
-                _this.item = data.item;
+                _this2.dialog = true;
+                _this2.action = data.action;
+                _this2.item = data.item;
 
-                if (!_this.item) {
+                if (!_this2.item) {
                   _context.next = 16;
                   break;
                 }
 
-                if (!_this.showRequest) {
+                if (!_this2.showRequest) {
                   _context.next = 12;
                   break;
                 }
 
                 _context.next = 9;
-                return _this.getItem(_this.item.id);
+                return _this2.getItem(_this2.item.id);
 
               case 9:
-                _this.item = _context.sent;
+                _this2.item = _context.sent;
                 _context.next = 13;
                 break;
 
               case 12:
-                _this.item = JSON.parse(JSON.stringify(_this.item));
+                _this2.item = JSON.parse(JSON.stringify(_this2.item));
 
               case 13:
-                _this.cargarDonante(_this.item.postulante);
+                _this2.cargarDonante(_this2.item.postulante);
 
-                if (_this.item.paciente) {
-                  _this.cargarPaciente(_this.item.paciente);
+                if (_this2.item.paciente) {
+                  _this2.cargarPaciente(_this2.item.paciente);
                 }
 
-                _this.form.innerAssignForm(_this.item);
+                _this2.form.innerAssignForm(_this2.item);
 
               case 16:
               case "end":
@@ -2171,16 +2181,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     getMeta: function getMeta() {
-      var _this2 = this;
+      var _this3 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-        var _params, _yield$_this2$form$ge, data;
+        var _params, _yield$_this3$form$ge, data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
           while (1) {
             switch (_context2.prev = _context2.next) {
               case 0:
-                if (_this2.metaService) {
+                if (_this3.metaService) {
                   _context2.next = 2;
                   break;
                 }
@@ -2190,17 +2200,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 2:
                 _context2.prev = 2;
                 _params = {
-                  service: _this2.metaService
+                  service: _this3.metaService
                 };
                 _context2.next = 6;
-                return _this2.form.get("/bancosangre/common", {
+                return _this3.form.get("/bancosangre/common", {
                   params: _params
                 });
 
               case 6:
-                _yield$_this2$form$ge = _context2.sent;
-                data = _yield$_this2$form$ge.data;
-                _this2.meta = data;
+                _yield$_this3$form$ge = _context2.sent;
+                data = _yield$_this3$form$ge.data;
+                _this3.meta = data;
                 _context2.next = 14;
                 break;
 
@@ -2208,7 +2218,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context2.prev = 11;
                 _context2.t0 = _context2["catch"](2);
 
-                _this2.$toast(params.service, "danger");
+                _this3.$toast(params.service, "danger");
 
               case 14:
               case "end":
@@ -2219,10 +2229,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     submit: function submit(data) {
-      var _this3 = this;
+      var _this4 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var success, _yield$_this3$form$re, _data;
+        var success, _yield$_this4$form$re, _data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
           while (1) {
@@ -2230,9 +2240,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 0:
                 success = false;
                 _context3.prev = 1;
-                _this3.saving = true;
+                _this4.saving = true;
 
-                if (!(_this3.action === "delete" && !confirm("¿Realmente desea eliminar el registro?"))) {
+                if (!(_this4.action === "delete" && !confirm("¿Realmente desea eliminar el registro?"))) {
                   _context3.next = 5;
                   break;
                 }
@@ -2240,31 +2250,31 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 return _context3.abrupt("return");
 
               case 5:
-                _this3.form.postulante = _this3.postulante.data();
+                _this4.form.postulante = _this4.postulante.data();
                 _context3.next = 8;
-                return _this3.form.req("/".concat(_this3.apiResource), _this3.action);
+                return _this4.form.req("/".concat(_this4.apiResource), _this4.action);
 
               case 8:
-                _yield$_this3$form$re = _context3.sent;
-                _data = _yield$_this3$form$re.data;
+                _yield$_this4$form$re = _context3.sent;
+                _data = _yield$_this4$form$re.data;
 
-                if (_this3.action === "create") {
+                if (_this4.action === "create") {
                   Toastr.success("registro creado!");
 
-                  _this3.form.clear();
+                  _this4.form.clear();
                 }
 
-                if (_this3.action === "edit") {
+                if (_this4.action === "edit") {
                   Toastr.success("registro actualizado!");
                 }
 
-                if (_this3.action === "delete") {
+                if (_this4.action === "delete") {
                   Toastr.success("registro eliminado!");
 
-                  _this3.form.clear();
+                  _this4.form.clear();
                 }
 
-                _this3.$emit("submited", _data);
+                _this4.$emit("submited", _data);
 
                 success = true; //this.cleanForm();
 
@@ -2276,20 +2286,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context3.t0 = _context3["catch"](1);
 
                 if (!_context3.t0.response || _context3.t0.response && _context3.t0.response.status !== 422) {
-                  _this3.$store.dispatch("SWAL_MESSAGE", {
+                  _this4.$store.dispatch("SWAL_MESSAGE", {
                     message: _context3.t0.response.data.message
                   });
                 }
 
                 if (_context3.t0.response && _context3.t0.response.status === 422) {
-                  if (_this3.form.errors.has("box_error")) _this3.$store.dispatch("SWAL_MESSAGE", {
-                    message: _this3.form.errors.get("box_error")
+                  if (_this4.form.errors.has("box_error")) _this4.$store.dispatch("SWAL_MESSAGE", {
+                    message: _this4.form.errors.get("box_error")
                   });
                 }
 
               case 21:
                 _context3.prev = 21;
-                _this3.saving = false;
+                _this4.saving = false;
                 return _context3.finish(21);
 
               case 24:
@@ -2325,19 +2335,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.form.pacienteGalenhos = null;
     },
     getPostulante: function getPostulante(postulanteId) {
-      var _this4 = this;
+      var _this5 = this;
 
       if (!postulanteId) return;
       axios.get("/bancosangre/donacion/postulante/by_postulante_id/".concat(postulanteId)).then(function (_ref) {
         var data = _ref.data;
 
         if (data.id) {
-          _this4.form.viajes = data.viajes;
+          _this5.form.viajes = data.viajes;
         }
       });
     },
     searchPostulante: function searchPostulante(nroDoc, tipoDoc) {
-      var _this5 = this;
+      var _this6 = this;
 
       if (!nroDoc) return;
       this.limpiarPostulante();
@@ -2352,11 +2362,28 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }).then(function (_ref2) {
         var data = _ref2.data;
 
-        _this5.cargarDonante(data);
+        if (data.error) {
+          Toast.fire({
+            icon: "warning",
+            title: data.error
+          });
+        } else {
+          Toast.fire({
+            icon: "success",
+            title: "Postulante encontrado"
+          });
+
+          _this6.cargarDonante(data);
+        }
+      })["catch"](function (error) {
+        Toast.fire({
+          icon: "error",
+          title: error.response.data.message
+        });
       });
     },
     getProvincias: function getProvincias(IdDepartamento) {
-      var _this6 = this;
+      var _this7 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
         var params;
@@ -2380,7 +2407,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   params: params
                 }).then(function (_ref3) {
                   var data = _ref3.data;
-                  _this6.meta.provincias = data;
+                  _this7.meta.provincias = data;
                 });
 
               case 4:
@@ -2392,7 +2419,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     getDistritos: function getDistritos(IdProvincia) {
-      var _this7 = this;
+      var _this8 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
         var params;
@@ -2416,7 +2443,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   params: params
                 }).then(function (_ref4) {
                   var data = _ref4.data;
-                  _this7.meta.distritos = data;
+                  _this8.meta.distritos = data;
                 });
 
               case 4:
@@ -2428,7 +2455,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     getCentrosPoblados: function getCentrosPoblados(IdDistrito) {
-      var _this8 = this;
+      var _this9 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
         var params;
@@ -2452,7 +2479,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   params: params
                 }).then(function (_ref5) {
                   var data = _ref5.data;
-                  _this8.meta.centrosPoblados = data;
+                  _this9.meta.centrosPoblados = data;
                 });
 
               case 4:
@@ -3134,15 +3161,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context2.prev = _context2.next) {
               case 0:
                 _this3.saving = true;
-                console.log(_this3.references[_this3.tab], _this3.tab);
-                _context2.next = 4;
+                _context2.next = 3;
                 return _this3.$refs[_this3.references[_this3.tab]].submit();
 
-              case 4:
+              case 3:
                 val = _context2.sent;
                 _this3.saving = false;
 
-              case 6:
+              case 5:
               case "end":
                 return _context2.stop();
             }
@@ -3986,7 +4012,7 @@ var render = function() {
               dense: "",
               outlined: "",
               "hide-details": "auto",
-              label: "Especialista",
+              label: "Especialista Toma Prueba",
               readonly: _vm.readonly,
               items: _vm.meta.especialistas,
               error: _vm.form.errors.has("tomo_prueba_id"),
@@ -4246,47 +4272,49 @@ var render = function() {
           ])
         ]),
         _vm._v(" "),
-        _c(
-          "div",
-          { staticClass: "p-1 col-12" },
-          [
-            _c("v-text-field", {
-              attrs: {
-                dense: "",
-                outlined: "",
-                "hide-details": "auto",
-                label: "Paciente",
-                "append-icon": "mdi-account-search-outline",
-                clearable: "",
-                "clear-icon": "mdi-close-circle",
-                readonly: _vm.readonly
-              },
-              on: {
-                "click:append": function($event) {
-                  return _vm.$refs.don_mdl_pac.openModal()
-                },
-                "click:clear": _vm.limpiarPaciente,
-                keyup: function($event) {
-                  if (
-                    !$event.type.indexOf("key") &&
-                    _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")
-                  ) {
-                    return null
+        _vm.req_paciente
+          ? _c(
+              "div",
+              { staticClass: "p-1 col-12" },
+              [
+                _c("v-text-field", {
+                  attrs: {
+                    dense: "",
+                    outlined: "",
+                    "hide-details": "auto",
+                    label: "Paciente",
+                    "append-icon": "mdi-account-search-outline",
+                    clearable: "",
+                    "clear-icon": "mdi-close-circle",
+                    readonly: _vm.readonly
+                  },
+                  on: {
+                    "click:append": function($event) {
+                      return _vm.$refs.don_mdl_pac.openModal()
+                    },
+                    "click:clear": _vm.limpiarPaciente,
+                    keyup: function($event) {
+                      if (
+                        !$event.type.indexOf("key") &&
+                        _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")
+                      ) {
+                        return null
+                      }
+                      return _vm.$refs.don_mdl_pac.openModal()
+                    }
+                  },
+                  model: {
+                    value: _vm.form.pacienteGalenhos,
+                    callback: function($$v) {
+                      _vm.$set(_vm.form, "pacienteGalenhos", $$v)
+                    },
+                    expression: "form.pacienteGalenhos"
                   }
-                  return _vm.$refs.don_mdl_pac.openModal()
-                }
-              },
-              model: {
-                value: _vm.form.pacienteGalenhos,
-                callback: function($$v) {
-                  _vm.$set(_vm.form, "pacienteGalenhos", $$v)
-                },
-                expression: "form.pacienteGalenhos"
-              }
-            })
-          ],
-          1
-        ),
+                })
+              ],
+              1
+            )
+          : _vm._e(),
         _vm._v(" "),
         _c("div", { staticClass: "p-1 col-sm-6" }, [
           _c("div", { staticClass: "p-2 row" }, [
