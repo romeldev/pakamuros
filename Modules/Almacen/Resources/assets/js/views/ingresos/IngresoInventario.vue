@@ -170,7 +170,7 @@ export default {
     eliminar(item) {
       this.loading = true;
       axios
-        .delete(`/${this.resource}/${item.id}`)
+        .delete(`/${this.apiResource}/${item.id}`)
         .then(({ data }) => {
           Toast.fire({
             icon: "success",

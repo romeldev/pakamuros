@@ -2,6 +2,7 @@
 
 namespace Modules\Almacen\Http\Controllers;
 
+use App\Models\Auditoria;
 use Illuminate\Routing\Controller;
 use Modules\Almacen\Models\Inventario;
 use Illuminate\Http\Request;
@@ -56,6 +57,7 @@ class IngresosController extends Controller
                 $detalle['inventario_id']  = $ingreso->inventario_id;
                 InventarioDetalle::AddNewDetail($detalle);
             }
+            Auditoria::Registrar(auth()->user()->IdEmpleado, 'alm_ingresos_inv', 'Registro', $ingreso->id, json_encode($request->detalles));
             DB::commit();
             return response()->json("Operación realizada con exito");
         } catch (\Exception $e) {
@@ -85,6 +87,7 @@ class IngresosController extends Controller
             $ingreso =  IngresoInventario::find($request->id);
             $ingreso->pecosa = $request->pecosa;
             $ingreso->save();
+            Auditoria::Registrar(auth()->user()->IdEmpleado, 'alm_ingresos_inv', 'Actualizo',$ingreso->id);
         }
 
         return response()->json("Operación realizada con exito");
@@ -94,6 +97,8 @@ class IngresosController extends Controller
         DB::beginTransaction();
         try {
             InventarioDetalle::NullifyDetail($request->all());
+            Auditoria::Registrar(auth()->user()->IdEmpleado, 'alm_ingresos_inv', 'Anulo',$request->id);
+
             DB::commit();
             return ['status' => 200, 'message' => "Operación realizada con exito"];
         } catch (\Exception $e) {
@@ -137,6 +142,7 @@ class IngresosController extends Controller
             $detail->delete();
         });
         $ingreso->delete();
+        Auditoria::Registrar(auth()->user()->IdEmpleado, 'alm_ingresos_inv', 'Elimino',$ingreso->id);
         return response()->json("Eliminado con exito");
     }
 }
