@@ -50,6 +50,10 @@
                     <td class="text-left">Responsable</td>
                     <td>{{ item.emp_responsable_full_name }}</td>
                   </tr>
+                  <tr>
+                    <td class="text-left">Detalle</td>
+                    <td>{{ item.descripcion }}</td>
+                  </tr>
                 </tbody>
               </template>
             </v-simple-table>

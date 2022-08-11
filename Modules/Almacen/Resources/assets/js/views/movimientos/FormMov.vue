@@ -82,7 +82,7 @@
                   ></v-select>
                 </div>
               </template>
-              <template v-if="!isSalida">
+              <template v-if="!isSalida || form.tipo_concepto_id == 7">
                 <div class="col-12">
                   <v-select
                     v-model="form.inventario_destino_id"

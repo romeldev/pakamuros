@@ -61,8 +61,17 @@ class MovimientoController extends Controller
     {
         DB::beginTransaction();
         try {
+            $is_distrib = $request->tipo_concepto_id == 7;
+            if ($is_distrib && $request->inventario_destino_id == 1) throw new \Exception('INVENTARIO DESTINO INVALIDO');
+            if ($request->inventario_destino_id == $request->inventario_origen_id) throw new \Exception('INVENTARIO ORIGEN Y DESTINO NO PUEDEN SER LOS MISMOS');
             $request->merge(['empleado_id'  => (int) Auth()->user()->IdEmpleado]);
-            Movimiento::AddNewMovimiento(new MovimientoNeedle($request->all()));
+            $movNeedle = new MovimientoNeedle($request->all());
+            //distribucion
+            Movimiento::AddNewMovimiento($movNeedle);
+            if ($is_distrib) {
+                $movNeedle->tipo_movimiento = 'E';
+                Movimiento::AddNewMovimiento($movNeedle);
+            }
             DB::commit();
             return ['status' => 200, 'message' => "Operación realizada con exito"];
         } catch (\Exception $e) {
