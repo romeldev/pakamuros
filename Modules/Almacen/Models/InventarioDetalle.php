@@ -6,6 +6,7 @@ use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Almacen\Models\SIGA\CatalogoBienServicio;
 use App\Traits\HasCompositePrimaryKey;
+use Illuminate\Support\Facades\DB;
 use Modules\Almacen\Helpers\SIGAPK;
 
 class InventarioDetalle extends Model
@@ -14,7 +15,7 @@ class InventarioDetalle extends Model
     protected $dateFormat   = 'd-m-Y H:i:s';
     public    $timestamps   = true;
     protected $table        = 'alm_inventario_detalles';
-    protected $appends      = ['total'];
+    protected $appends      = ['total','FechaCreacionText'];
 
 
     /**
@@ -43,6 +44,25 @@ class InventarioDetalle extends Model
         'precio'            => 'numeric',
         'estado'            => 'bool',
     ];
+
+    public function getFechaCreacionTextAttribute()
+    {
+        return $this->created_at->format('Y-m-d H:i:s');
+    }
+
+    public function scopeByUserAuth($builder)
+    {
+        $inventario_ids = DB::table('alm_almacen_responsable AS alm_res')
+            ->join('alm_inventarios AS inv', 'alm_res.almacen_id', 'inv.almacen_id')
+            ->where('alm_res.empleado_id', '=', auth()->user()->IdEmpleado)->pluck('inv.id');
+        $builder->whereIn('inventario_id', $inventario_ids);
+    }
+
+    public function scopeWhereByItemName($builder, $item_name)
+    {
+        $keys_concat = CatalogoBienServicio::selectRaw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN) AS keys")->where('NOMBRE_ITEM', 'like', "%$item_name%")->pluck('keys');
+        $builder->whereIn(DB::raw("CONCAT(TIPO_BIEN,'-',GRUPO_BIEN,'-',CLASE_BIEN,'-',FAMILIA_BIEN,'-',ITEM_BIEN)"), $keys_concat->toArray());
+    }
 
     public function getTotalAttribute()
     {
@@ -94,5 +114,10 @@ class InventarioDetalle extends Model
     public function ingreso_inventario()
     {
         return $this->belongsTo(IngresoInventario::class,'ingreso_inv_id');
+    }
+
+    public function inventario()
+    {
+        return $this->belongsTo(Inventario::class);
     }
 }
