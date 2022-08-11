@@ -26,7 +26,9 @@ class ProdIngrDetallController extends Controller
     }
     private function getRecords($request)
     {
-        $records = InventarioDetalle::ByUserAuth()->with(['bien','inventario']);
+        $records = InventarioDetalle::ByUserAuth()
+        ->with(['bien','inventario'])
+        ->orderBy('created_at', 'desc');
         if ($request->inventario_id != null) {
             $records->where('inventario_id',$request->inventario_id);
         }
