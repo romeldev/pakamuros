@@ -218,6 +218,7 @@ export default {
     RespHeaders() {
       let is_create = this.actions === "CREATE";
       let header = [
+        { text: `Codigo`, value: "codigo", sortable: false },
         { text: `Bien`, value: "NOMBRE_BIEN", sortable: false },
         {
           text: `${is_create ? "Solicitado" : "Solicitado"}`,

@@ -20,7 +20,9 @@ class PecosaController extends Controller
             //->WhereCentroCostoIs($centro_costo)
             ->get()->transform(function ($item) {
                 $detalle = $item->detalle_pedido;
+                $bien = $detalle->bien;
                 return [
+                    'codigo'        => $bien->CodigoFlatten,
                     'ano_eje'       => $detalle->ano_eje,
                     'pecosa'        => $detalle->pecosa,
                     'TIPO_BIEN'     => $detalle->TIPO_BIEN,
@@ -28,9 +30,9 @@ class PecosaController extends Controller
                     'CLASE_BIEN'    => $detalle->CLASE_BIEN,
                     'FAMILIA_BIEN'  => $detalle->FAMILIA_BIEN,
                     'ITEM_BIEN'     => $detalle->ITEM_BIEN,
-                    'NOMBRE_BIEN'   => $detalle->bien->NOMBRE_ITEM,
+                    'NOMBRE_BIEN'   => $bien->NOMBRE_ITEM,
                     'CENTRO_COSTO'  => $item->pedido->CENTRO_COSTO,
-                    'unidad_medida' => $detalle->bien->unidad_medida->NOMBRE,
+                    'unidad_medida' => $bien->unidad_medida->NOMBRE,
                     'cantidad'      => number_format($item->CANT_ATENDIDA, 2, '.', ''),
                     'cantidad_sol'  => number_format($detalle->CANT_SOLICITADA, 2, '.', ''),
                     'lote'          => $item->NRO_LOTE,
