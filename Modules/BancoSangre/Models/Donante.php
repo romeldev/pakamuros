@@ -20,21 +20,21 @@ class Donante extends Model
 
     public function consentimiento()
     {
-        return $this->belongsTo(consentimiento::class, 'id_consentimiento', 'id');
+        return $this->belongsTo(Consentimiento::class, 'id_consentimiento', 'id');
     }
 
     public function postulante()
     {
-        return $this->belongsTo(postulante::class, 'id_postulante', 'id');
+        return $this->belongsTo(Postulante::class, 'id_postulante', 'id');
     }
 
     public function especialista()
     {
-        return $this->belongsTo(especialista::class, 'id_especialista', 'id');
+        return $this->belongsTo(Especialista::class, 'id_especialista', 'id');
     }
 
     public function solicitud()
     {
-        return $this->belongsTo(solicitudes::class, 'id_solicitudes', 'id');
+        return $this->belongsTo(Solicitudes::class, 'id_solicitudes', 'id');
     }
 }

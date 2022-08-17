@@ -30,6 +30,6 @@ class Viaje extends Model
 
     public function postulante()
     {
-        return $this->belongsTo(postulante::class);
+        return $this->belongsTo(Postulante::class);
     }
 }

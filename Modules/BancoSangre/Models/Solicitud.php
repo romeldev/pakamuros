@@ -58,7 +58,7 @@ class Solicitud extends Model
 
     public function postulante()
     {
-        return $this->belongsTo(postulante::class, 'postulante_id');
+        return $this->belongsTo(Postulante::class, 'postulante_id');
     }
 
     public function estadoExamenFisico()
