@@ -63,7 +63,7 @@ class Solicitud extends Model
 
     public function estadoExamenFisico()
     {
-        return $this->belongsTo(estadoExamenFisico::class, 'estadoexamenfisico_id');
+        return $this->belongsTo(EstadoExamenFisico::class, 'estadoexamenfisico_id');
     }
 
     public function preCalificacion()
