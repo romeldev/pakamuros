@@ -17,9 +17,12 @@ class CreateExamenesPreDonacionTable extends Migration
             $table->id();
             $table->foreignId('solicitud_id')->constrained('bs_solicitudes');
             $table->unsignedInteger('tomo_prueba_id')->nullable();
+            $table->unsignedInteger('valido_prueba_id')->nullable();
             $table->foreignId('gruposanguineo_id')->constrained('bs_grupos_sanguineos');
             $table->float('titulacion');
             $table->float('score');
+            $table->float('hemoglobina');
+            $table->float('hematocrito');
             $table->foreignId('fenotipo_id')->constrained('bs_fenotipos_rh');
             $table->timestamps();
         });

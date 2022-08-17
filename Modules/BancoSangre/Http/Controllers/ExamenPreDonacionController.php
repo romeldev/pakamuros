@@ -22,6 +22,8 @@ class ExamenPreDonacionController extends Controller
         $examen->gruposanguineo_id = $request->gruposanguineo_id;
         $examen->titulacion = $request->titulacion;
         $examen->score = $request->score;
+        $examen->hemoglobina = $request->hemoglobina;
+        $examen->hematocrito = $request->hematocrito;
         $examen->fenotipo_id = $request->fenotipo_id;
         $examen->solicitud->save();
         $examen->save();

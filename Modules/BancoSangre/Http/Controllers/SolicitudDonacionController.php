@@ -70,9 +70,9 @@ class SolicitudDonacionController extends Controller
         throw new \Exception("No se puede editar los datos de una solicitud registrada");
         DB::beginTransaction();
         try {
-            $postulante = Postulante::createOrGet((object)$request->postulante);
+            $postulante = Postulante::createOrGet($request->postulante);
             if (needle($request->postulante)->isUpdated) {
-                $postulante->updatePaciente((object)$request->postulante);
+                $postulante->updatePaciente($request->postulante);
             }
             $solicitud->edad_postulante_anos = $postulante->paciente->edad->Edad;
             $viajes = collect($request->viajes);

@@ -16,9 +16,12 @@ class ExamPreDonReq extends FormRequest
         return [
             "solicitud_id" => "required|numeric",
             "tomo_prueba_id" => "required|numeric",
+            "valido_prueba_id" => "required|numeric",
             "gruposanguineo_id" => "required|numeric",
             "titulacion" => "required|numeric",
             "score" => "required|numeric",
+            "hemoglobina" => "required|numeric",
+            "hematocrito" => "required|numeric",
         ];
     }
 

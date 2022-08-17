@@ -70,6 +70,48 @@
           @change="form.isUpdated = true"
         ></v-autocomplete>
       </div>
+      <div class="col-sm-2">
+        <v-text-field
+          dense
+          outlined
+          shaped
+          v-model="form.hemoglobina"
+          label="Hemoglobina"
+          hide-details="auto"
+          :error="form.errors.has('hemoglobina')"
+          :error-messages="form.errors.get('hemoglobina')"
+          :readonly="readonly"
+          @change="form.isUpdated = true"
+        ></v-text-field>
+      </div>
+      <div class="col-sm-2">
+        <v-text-field
+          dense
+          outlined
+          shaped
+          v-model="form.hematocrito"
+          label="Hematocrito"
+          hide-details="auto"
+          :error="form.errors.has('hematocrito')"
+          :error-messages="form.errors.get('hematocrito')"
+          :readonly="readonly"
+          @change="form.isUpdated = true"
+        ></v-text-field>
+      </div>
+
+      <div class="col-12">
+        <v-autocomplete
+          dense
+          outlined
+          hide-details="auto"
+          label="Especialista Valida Prueba"
+          :readonly="readonly"
+          v-model="form.valido_prueba_id"
+          :items="meta.especialistas"
+          :error="form.errors.has('valido_prueba_id')"
+          :error-messages="form.errors.get('valido_prueba_id')"
+        ></v-autocomplete>
+      </div>
     </div>
   </v-container>
 </template>
@@ -90,9 +132,12 @@ export default {
       id: null,
       solicitud_id: null,
       tomo_prueba_id: null,
+      valido_prueba_id: null,
       gruposanguineo_id: null,
       titulacion: null,
       score: null,
+      hemoglobina: null,
+      hematocrito: null,
       fenotipo_id: null,
     }),
   }),

@@ -82,7 +82,7 @@
                   ></v-select>
                 </div>
               </template>
-              <template v-if="!isSalida || form.tipo_concepto_id == 7">
+              <template v-if="!isSalida || form.tipo_concepto_id != 6">
                 <div class="col-12">
                   <v-select
                     v-model="form.inventario_destino_id"
@@ -235,7 +235,7 @@
 <script>
 import ModalStockSearch from "../../components/ModalStockSearch.vue";
 import ModalSolicitudSearch from "../../components/ModalSolicitudSearch.vue";
-import ModalItemListManual from '../../components/ModalItemListManual.vue';
+import ModalItemListManual from "../../components/ModalItemListManual.vue";
 export default {
   props: {
     dialog: { type: Boolean, default: false },
@@ -440,6 +440,15 @@ export default {
       handler: function (val, oldVal) {
         this.form.tipo_documento_id = null;
         this.form.codigo_documento = null;
+        if (val == 6) {
+          if (this.form.tipo_movimiento == "S") {
+            this.form.inventario_origen_id = null;
+            this.form.inventario_destino_id = 1;
+          } else {
+            this.form.inventario_origen_id = 1;
+            this.form.inventario_destino_id = null;
+          }
+        }
         //this.form.inventario_origen_id = null;
         //this.form.inventario_destino_id = null;
       },
@@ -470,10 +479,10 @@ export default {
       this.showForm.solicitudSearch = true;
     },
     addNewListBien(listBien) {
-        listBien.forEach(element => {
-            this.itemSelected.innerAssignForm(element);
-            this.addBien();
-        });
+      listBien.forEach((element) => {
+        this.itemSelected.innerAssignForm(element);
+        this.addBien();
+      });
     },
     async getResources() {
       await axios.get(`/${this.url}/form-means`).then(({ data }) => {

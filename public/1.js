@@ -1383,6 +1383,48 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     apiResource: {
@@ -1402,9 +1444,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         id: null,
         solicitud_id: null,
         tomo_prueba_id: null,
+        valido_prueba_id: null,
         gruposanguineo_id: null,
         titulacion: null,
         score: null,
+        hemoglobina: null,
+        hematocrito: null,
         fenotipo_id: null
       })
     };
@@ -4152,6 +4197,97 @@ var render = function() {
                 _vm.$set(_vm.form, "fenotipo_id", $$v)
               },
               expression: "form.fenotipo_id"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-sm-2" },
+        [
+          _c("v-text-field", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              shaped: "",
+              label: "Hemoglobina",
+              "hide-details": "auto",
+              error: _vm.form.errors.has("hemoglobina"),
+              "error-messages": _vm.form.errors.get("hemoglobina"),
+              readonly: _vm.readonly
+            },
+            on: {
+              change: function($event) {
+                _vm.form.isUpdated = true
+              }
+            },
+            model: {
+              value: _vm.form.hemoglobina,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "hemoglobina", $$v)
+              },
+              expression: "form.hemoglobina"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-sm-2" },
+        [
+          _c("v-text-field", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              shaped: "",
+              label: "Hematocrito",
+              "hide-details": "auto",
+              error: _vm.form.errors.has("hematocrito"),
+              "error-messages": _vm.form.errors.get("hematocrito"),
+              readonly: _vm.readonly
+            },
+            on: {
+              change: function($event) {
+                _vm.form.isUpdated = true
+              }
+            },
+            model: {
+              value: _vm.form.hematocrito,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "hematocrito", $$v)
+              },
+              expression: "form.hematocrito"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "div",
+        { staticClass: "col-12" },
+        [
+          _c("v-autocomplete", {
+            attrs: {
+              dense: "",
+              outlined: "",
+              "hide-details": "auto",
+              label: "Especialista Valida Prueba",
+              readonly: _vm.readonly,
+              items: _vm.meta.especialistas,
+              error: _vm.form.errors.has("valido_prueba_id"),
+              "error-messages": _vm.form.errors.get("valido_prueba_id")
+            },
+            model: {
+              value: _vm.form.valido_prueba_id,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "valido_prueba_id", $$v)
+              },
+              expression: "form.valido_prueba_id"
             }
           })
         ],
