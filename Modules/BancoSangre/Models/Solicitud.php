@@ -78,12 +78,12 @@ class Solicitud extends Model
 
     public function tipoDonante()
     {
-        return $this->belongsTo(tiposDonante::class, 'tipodonante_id');
+        return $this->belongsTo(TiposDonante::class, 'tipodonante_id');
     }
 
     public function calificaDonante()
     {
-        return $this->belongsTo(calificaDonante::class, 'calificadonante_id');
+        return $this->belongsTo(CalificaDonante::class, 'calificadonante_id');
     }
 
     public function respuestasExaminador()
