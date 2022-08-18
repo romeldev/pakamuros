@@ -29,7 +29,7 @@ class DetallePecosa extends Model
         });
     }
 
-    public function scopeWhereCentroCostoIs($builder, int $centroCosto)
+    public function scopeWhereCentroCostoIs($builder, $centroCosto)
     {
         $builder->whereHas('pedido', function ($q) use ($centroCosto) {
             $q->where('CENTRO_COSTO', $centroCosto);

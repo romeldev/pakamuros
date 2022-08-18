@@ -10,14 +10,13 @@ use Modules\Almacen\Models\SIGA\DetallePecosa;
 
 class PecosaController extends Controller
 {
-    public function search($ano_eje, $pecosa)
+    public function search($ano_eje, $pecosa,$centro_costo)
     {
-        $centro_costo = null;
         $detail = DetallePecosa::where('NRO_PECOSA', $pecosa)
             ->where('ANO_EJE', $ano_eje)->first();
         $detalles = DetallePecosa::where('NRO_PECOSA', $pecosa)
             ->where('ANO_EJE', $ano_eje)
-            //->WhereCentroCostoIs($centro_costo)
+            ->WhereCentroCostoIs($centro_costo)
             ->get()->transform(function ($item) {
                 $detalle = $item->detalle_pedido;
                 $bien = $detalle->bien;

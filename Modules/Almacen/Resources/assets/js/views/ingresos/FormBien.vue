@@ -44,6 +44,35 @@
                   INGRESO POR PECOSA
                 </legend>
                 <div class="row">
+                  <div class="col-12">
+                    <v-autocomplete
+                      v-model="detalle.centro_costo"
+                      :items="centroCostoInventories"
+                      label="CENTRO COSTO"
+                      dense
+                      outlined
+                      :error-messages="detalle.errors.getAll('centro_costo')"
+                      :hide-details="!detalle.errors.has('centro_costo')"
+                    >
+                      <template v-slot:selection="{ item }">
+                        <h4 class="red--text">{{ item.text }}</h4>
+                      </template>
+                      <template v-slot:item="{ item, attrs, on }">
+                        <v-list-item
+                          v-on="on"
+                          v-bind="attrs"
+                          dense
+                          :disabled="false"
+                        >
+                          <v-list-item-content>
+                            <v-list-item-title>
+                              {{ item.text }}</v-list-item-title
+                            >
+                          </v-list-item-content>
+                        </v-list-item>
+                      </template>
+                    </v-autocomplete>
+                  </div>
                   <div class="col-12 col-md-6">
                     <v-text-field
                       v-model="detalle.ano_eje"
@@ -69,36 +98,6 @@
                       @click:append-outer="searchPecosa()"
                       :hide-details="!detalle.errors.has('pecosa')"
                     ></v-text-field>
-                  </div>
-                  <div class="col-12">
-                    <v-select
-                      v-model="detalle.centro_costo"
-                      :items="centroCostoInventories"
-                      label="CENTRO COSTO"
-                      dense
-                      outlined
-                      readonly
-                      :error-messages="detalle.errors.getAll('centro_costo')"
-                      :hide-details="!detalle.errors.has('centro_costo')"
-                    >
-                      <template v-slot:selection="{ item }">
-                        <h4 class="red--text">{{ item.text }}</h4>
-                      </template>
-                      <template v-slot:item="{ item, attrs, on }">
-                        <v-list-item
-                          v-on="on"
-                          v-bind="attrs"
-                          dense
-                          :disabled="true"
-                        >
-                          <v-list-item-content>
-                            <v-list-item-title>
-                              {{ item.text }}</v-list-item-title
-                            >
-                          </v-list-item-content>
-                        </v-list-item>
-                      </template>
-                    </v-select>
                   </div>
                 </div>
               </fieldset>
@@ -324,9 +323,16 @@ export default {
         });
         return false;
       }
+      if (this.detalle.centro_costo == null) {
+        this.$store.dispatch("TOASTR_MESSAGE", {
+          message: "INGRESE CENTRO COSTO",
+          icon: "warning",
+        });
+        return false;
+      }
       await this.detalle
         .get(
-          `/almacen/pecosa/search/${this.detalle.ano_eje}/${this.detalle.pecosa}`
+          `/almacen/pecosa/search/${this.detalle.ano_eje}/${this.detalle.pecosa}/${this.detalle.centro_costo}`
         )
         .then(({ data }) => {
           this.detalle.detalles = data.detalles;

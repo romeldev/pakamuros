@@ -34,7 +34,6 @@
                     <v-text-field
                       dense
                       hideDetails
-                      type="number"
                       v-model="item.lote"
                       outlined
                     ></v-text-field>
