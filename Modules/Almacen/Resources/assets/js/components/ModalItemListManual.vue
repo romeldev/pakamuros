@@ -133,6 +133,7 @@ export default {
           `${x.GRUPO_BIEN}${x.CLASE_BIEN}${x.FAMILIA_BIEN}${x.ITEM_BIEN}`
       );
       if (index != -1) return;
+      bien.edit = true;
       this.newList.push(bien);
     },
     add() {
@@ -152,6 +153,9 @@ export default {
           !this.isNull(x.precio) &&
           !this.isNull(x.cantidad)
       );
+    },
+    removeTable(item, index) {
+        this.newList.splice(index, 1);
     },
   },
 };
