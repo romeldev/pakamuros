@@ -315,7 +315,6 @@ export default {
         });
     },
     async searchPecosa() {
-      this.loading = true;
       if (this.detalle.pecosa == null) {
         this.$store.dispatch("TOASTR_MESSAGE", {
           message: "INGRESE PECOSA",
@@ -330,6 +329,7 @@ export default {
         });
         return false;
       }
+      this.loading = true;
       await this.detalle
         .get(
           `/almacen/pecosa/search/${this.detalle.ano_eje}/${this.detalle.pecosa}/${this.detalle.centro_costo}`
