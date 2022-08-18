@@ -12,8 +12,6 @@ class PecosaController extends Controller
 {
     public function search($ano_eje, $pecosa,$centro_costo)
     {
-        $detail = DetallePecosa::where('NRO_PECOSA', $pecosa)
-            ->where('ANO_EJE', $ano_eje)->first();
         $detalles = DetallePecosa::where('NRO_PECOSA', $pecosa)
             ->where('ANO_EJE', $ano_eje)
             ->WhereCentroCostoIs($centro_costo)
@@ -40,11 +38,7 @@ class PecosaController extends Controller
                 ];
             });
 
-        if ($detail) {
-            $centro_costo = $detail->pedido->centro_costo;
-        }
-
-        return compact('detalles', 'centro_costo');
+        return compact('detalles');
     }
 
     public function centroCostoByYear(Request $request)

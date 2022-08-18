@@ -336,7 +336,7 @@ export default {
         )
         .then(({ data }) => {
           this.detalle.detalles = data.detalles;
-          this.detalle.centro_costo = data.centro_costo.CENTRO_COSTO;
+          //this.detalle.centro_costo = data.centro_costo.CENTRO_COSTO;
         })
         .finally(() => {
           this.loading = false;
