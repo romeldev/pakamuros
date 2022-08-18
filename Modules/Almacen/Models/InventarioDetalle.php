@@ -34,6 +34,7 @@ class InventarioDetalle extends Model
         'lote',
         'cantidad',
         'precio',
+        'fecha_vencimiento',
         'cantidad_saldo',
         'cantidad_faltante',
         'cantidad_sobrante',
@@ -48,6 +49,11 @@ class InventarioDetalle extends Model
     public function getFechaCreacionTextAttribute()
     {
         return $this->created_at->format('Y-m-d H:i:s');
+    }
+
+    public function setFechaVencimientoAttribute($value)
+    {
+        $this->attributes['fecha_vencimiento'] = isset($value) ? date('d-m-Y', strtotime($value)) : null;
     }
 
     public function scopeByUserAuth($builder)

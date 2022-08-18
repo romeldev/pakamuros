@@ -283,6 +283,7 @@ export default {
           pecosa: null,
           precio: null,
           unidad_medida: null,
+          fecha_vencimiento: null,
         };
         newBien.inner_assign(x);
         newBien.NOMBRE_BIEN = x.NOMBRE_ITEM;

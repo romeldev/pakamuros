@@ -56,6 +56,15 @@
                       outlined
                     ></v-text-field>
                   </template>
+                  <template v-slot:[`item.fecha_vencimiento`]="{ item }">
+                    <v-text-field
+                      dense
+                      hideDetails
+                      type="date"
+                      v-model="item.fecha_vencimiento"
+                      outlined
+                    ></v-text-field>
+                  </template>
                   <template v-slot:[`item.action`]="{ item, index }">
                     <v-btn
                       icon
@@ -89,7 +98,7 @@ import ModalItemSearch from "./ModalItemSearch.vue";
 export default {
   components: { ModalItemSearch },
   props: {
-    dialogWidth: { type: String, default: "50rem" },
+    dialogWidth: { type: String, default: "65rem" },
     btnText: { type: String, default: "CREAR LISTA DE BIENES" },
   },
   data: () => ({
@@ -107,6 +116,7 @@ export default {
       { value: "lote", text: "LOTE", width: "8rem" },
       { value: "precio", text: "PRECIO", width: "8rem" },
       { value: "cantidad", text: "CANT.", width: "8rem" },
+      { value: "fecha_vencimiento", text: "F.VENC.", width: "8rem" },
       { value: "action", text: "", width: "2rem" },
     ];
   },
@@ -126,7 +136,6 @@ export default {
       this.newList.push(bien);
     },
     add() {
-      console.log(this.validateForm());
       if (this.validateForm()) {
         this.$emit("add", this.newList);
         Toast.fire({
