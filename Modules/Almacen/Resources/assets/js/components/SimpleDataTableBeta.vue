@@ -242,7 +242,7 @@
           <div style="width='10rem;'">
             <v-select
               v-model="pagination.per_page"
-              :items="[3, 6, 9]"
+              :items="[3, 6, 9, 15]"
               outlined
               dense
               hide-details
@@ -305,7 +305,7 @@ export default {
       records: [],
       headers: headers_token,
       document_types: [],
-      pagination: { per_page: 6 },
+      pagination: { per_page: 15 },
       search: {},
       totals: {},
       establishment: null,
