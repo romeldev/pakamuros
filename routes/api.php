@@ -99,17 +99,6 @@ Route::group(['prefix' => 'sis', 'namespace' => 'SSis'], function () {
     Route::post('filiacion/store', 'SisFiliacionController@store');
 });
 
-Route::group(['prefix' => 'cqx', 'namespace' => 'Quirurgico'], function () {
-    Route::post('fac-catalogo-servicios/buscar', 'FactCatalogoServicioController@listar');
-    Route::post('cirujano/listar', 'CirujanoController@listar');
-    Route::post('procedencias/listar-select', 'ProcedenciaController@listarSelect');
-    Route::post('servicios/listar-por-procedencia-select', 'ServicioController@listarPorIdProcedenciaSelect');
-    Route::post('asistentes/listar', 'AsistenteController@listar');
-    Route::post('atenciones/buscar-por-id-paciente', 'AtencionController@buscarPorPacienteId');
-    Route::post('solicitud/sala-operaciones', 'SolicitudSalaOperacionesController@store');
-    Route::post('fuentes-financiamiento/listar-select', 'FuenteFinanciamientoController@listarSelect');
-});
-
 Route::group(['prefix' => 'mantenimiento', 'namespace' => 'Mantenimiento'], function () {
     Route::post('empleados/listar', 'EmpleadoController@listar');
     Route::post('empleados/buscar', 'EmpleadoController@buscar');

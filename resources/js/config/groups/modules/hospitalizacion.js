@@ -5,6 +5,12 @@ export default {
     items: [
         {
             icon: "mdi-file-document-outline",
+            title: "Ordenes de hospitalización",
+            to: { name: "hospitalizacion.orden" },
+            clave: "KH.OH",
+        },
+        {
+            icon: "mdi-file-document-outline",
             title: "Admision",
             to: { name: "hospitalizacion.admision" },
             clave: "AdmisionHospitalizacion",

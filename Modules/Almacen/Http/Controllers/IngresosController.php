@@ -57,7 +57,7 @@ class IngresosController extends Controller
                 $detalle['inventario_id']  = $ingreso->inventario_id;
                 InventarioDetalle::AddNewDetail($detalle);
             }
-            Auditoria::Registrar(auth()->user()->IdEmpleado, 'alm_ingresos_inv', 'Registro', $ingreso->id, json_encode($request->detalles));
+            auditStore('alm_ingresos_inv','Registro',$ingreso->id,json_encode($request->detalles), false);
             DB::commit();
             return response()->json("Operación realizada con exito");
         } catch (\Exception $e) {

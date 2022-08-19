@@ -2,7 +2,7 @@
 
 namespace App\Imports\Mantenimiento;
 
-use App\Models\CentroQuirurgico\FactCatalogoServicios;
+use App\Modules\CentroQuirurgico\Models\FactCatalogoServicios;
 use App\Models\Log;
 use App\Models\Mantenimiento\FactCatalogoServiciosPtos;
 use Illuminate\Support\Collection;

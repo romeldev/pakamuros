@@ -1,0 +1,41 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateHospOrdenesTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('hosp_ordenes', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('especialista_id');
+            $table->unsignedBigInteger('paciente_id');
+            $table->unsignedBigInteger('servicio_id');
+            $table->unsignedBigInteger('atencion_id');
+            $table->date('fecha_hospitalizacion');
+            $table->time('hora_hospitalizacion');
+            $table->date('fecha_estimada_qx');
+            $table->string('apoderado',100)->nullable();
+            $table->string('telefono_apoderado',20)->nullable();
+            $table->text('observacion')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('hosp_ordenes');
+    }
+}

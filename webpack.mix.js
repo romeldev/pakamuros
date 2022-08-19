@@ -19,10 +19,11 @@ mix.webpackConfig({
         alias: {
             '@viewsModuleLaboratorio': path.resolve(__dirname, 'Modules/Laboratorio/Resources/assets/js/views'),
             '@moduleSoporte': path.resolve(__dirname, 'Modules/Soporte/Resources/assets/js'),
-            '@viewsModuleHosp': path.resolve(__dirname, 'Modules/Hospitalizacion/Resources/assets/js/views'),
+            '@moduleHosp': path.resolve(__dirname, 'Modules/Hospitalizacion/Resources/assets/js'),
             '@moduleAlmacen': path.resolve(__dirname, 'Modules/Almacen/Resources/assets/js'),
             '@moduleBanco': path.resolve(__dirname, 'Modules/BancoSangre/Resources/assets/js'),
             '@moduleEmer': path.resolve(__dirname, 'Modules/Emergencia/Resources/assets/js'),
+            '@moduleCQX': path.resolve(__dirname, 'Modules/CentroQuirurgico/Resources/assets/js'),
             '@common': path.resolve(__dirname, 'resources/js/components/common'),
         }
     }

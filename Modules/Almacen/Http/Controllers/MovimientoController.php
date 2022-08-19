@@ -67,11 +67,12 @@ class MovimientoController extends Controller
             $request->merge(['empleado_id'  => (int) Auth()->user()->IdEmpleado]);
             $movNeedle = new MovimientoNeedle($request->all());
             //distribucion
-            Movimiento::AddNewMovimiento($movNeedle);
+            $mov = Movimiento::AddNewMovimiento($movNeedle);
             if ($is_distrib) {
                 $movNeedle->tipo_movimiento = 'E';
                 Movimiento::AddNewMovimiento($movNeedle);
             }
+            auditStore('alm_movimientos','Registro',$mov->id,$mov->toJson(), false);
             DB::commit();
             return ['status' => 200, 'message' => "Operación realizada con exito"];
         } catch (\Exception $e) {
@@ -84,9 +85,10 @@ class MovimientoController extends Controller
     {
         DB::beginTransaction();
         try {
-            $usuario_id = (int) Auth()->user()->IdEmpleado;
+            //$usuario_id = (int) Auth()->user()->IdEmpleado;
             $mov = Movimiento::find($request->id);
             $mov->Nullify();
+            auditStore('alm_movimientos','Anular',$mov->id,$mov->toJson(), false);
         } catch (\Exception $e) {
             DB::rollBack();
             return ['status' => 500, 'message' => $e->getMessage()];

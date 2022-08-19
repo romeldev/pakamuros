@@ -3,6 +3,7 @@
 use App\Classes\MPDFClass;
 use App\Helpers\Needle;
 use App\Helpers\PeriodoHelper;
+use App\Models\Auditoria;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
@@ -80,5 +81,12 @@ if (!function_exists('perdiodohelper')) {
     function perdiodohelper(array $resources)
     {
         return new PeriodoHelper($resources);;
+    }
+}
+
+if (!function_exists('auditStore')) {
+    function auditStore($tabla, $accion, $id, $detalle,bool $showDetails = true, $userId = null)
+    {
+        return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
     }
 }

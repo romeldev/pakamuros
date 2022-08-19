@@ -23,10 +23,12 @@ class Auditoria extends Model
         'Accion',
         'IdReferencial',
         'Detalle',
+        'show_details',
     ];
 
     protected $casts = [
         'FechaCreacion' => 'datetime:d-m-Y H:i:s',
+        'show_details'   => 'boolean',
     ];
 
 
@@ -97,7 +99,7 @@ class Auditoria extends Model
         return $query->orWhere([['Tabla', '=', $tabla], ['Accion', '=', $accion]]);
     }
 
-    public static function Registrar($idEmpleado, $tabla, $accion, $idReferencial, $detalle = null)
+    public static function Registrar($idEmpleado, $tabla, $accion, $idReferencial, $detalle = null, $showDetails = true)
     {
         if ($idEmpleado) {
             //Habilito la inserción de primary key
@@ -109,7 +111,8 @@ class Auditoria extends Model
                 'Tabla'          => $tabla,
                 'Accion'         => $accion,
                 'IdReferencial'  => $idReferencial,
-                'Detalle'        => $detalle
+                'Detalle'        => $detalle,
+                'show_details'   => $showDetails,
             ]);
             //Deshabilito la inserción de primary key
             DB::unprepared('SET IDENTITY_INSERT Auditorias OFF');

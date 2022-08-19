@@ -178,7 +178,8 @@ class Movimiento extends Model
         DB::unprepared('SET IDENTITY_INSERT alm_movimientos OFF');
         foreach ($data->detalles as $key => $detalle) {
             $detalle->movimiento_id = $movimiento->id;
-            MovimientoDetalle::AddNewDetail($detalle, $movimiento);
+            $det = MovimientoDetalle::AddNewDetail($detalle, $movimiento);
+            auditStore('alm_movimiento_detalles','Registro',$det->id,$det->toJson(), false);
         }
         return $movimiento;
     }
