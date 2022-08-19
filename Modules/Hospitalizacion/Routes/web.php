@@ -15,4 +15,10 @@ Route::group(['prefix' => 'hospitalizacion'], function () {
         Route::get('print/{atencion}', 'ZebraPrinterController@print')->middleware('auth');
         // Peticiones asociadas a reporte notas salida por
     });
+    Route::group(['prefix' => 'orden'], function () {
+        Route::get('filter', 'OrdenController@filter');
+        Route::get('records', 'OrdenController@records');
+        Route::get('{type}', 'OrdenController@download');
+        // Peticiones asociadas a reporte notas salida por
+    });
 });

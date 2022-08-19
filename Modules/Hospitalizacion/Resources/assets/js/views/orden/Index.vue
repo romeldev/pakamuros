@@ -6,8 +6,9 @@
         :resource="apiResource"
         :donwload.sync="donwload"
         :pdf="false"
+        create
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
-        @crudClicked="$refs.seleccionformref.openForm($event)"
+        @crudClicked="$refs.frmRef.openForm($event)"
       >
         <template v-slot:title> ORDENES DE HOSPITALIZACIÓN </template>
         <template slot="filters" slot-scope="{ meta }">
@@ -81,20 +82,21 @@
       ref="don_mdl_don"
       @selected="cargarPaciente($event)"
     ></c-modal-paciente>
-    <c-modal-report-view
-      ref="don_mdl_rep_vw"
-      @printed="LogPrinted()"
-    ></c-modal-report-view>
+    <orden-form
+      :apiResource="apiResource"
+      @submited="$refs.seleccionfiltersref.getRecordsByFilter()"
+      ref="frmRef"
+    ></orden-form>
   </v-card>
 </template>
 
 <script>
-import CModalReportView from "../../../../../../../resources/js/components/common/CModalReportView.vue";
+import OrdenForm from "./components/Form.vue";
 export default {
-  components: { CModalReportView },
+  components: { OrdenForm },
   data: () => ({
     donwload: false,
-    apiResource: "hospitalizacion/admision",
+    apiResource: "hospitalizacion/orden",
     headers: [],
     filters: {
       period: "between_dates",
