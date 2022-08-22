@@ -55,7 +55,7 @@ export default {
     loading: false,
     searchText: "",
     items: [],
-    searchParam: null,
+    pacienteId: null,
     headers: [],
   }),
   mounted() {
@@ -65,13 +65,12 @@ export default {
         align: "start",
         value: "IdAtencion",
       },
-      { text: "Edad", value: "Edad" },
-      { text: "F. Ingreso", value: "FechaIngreso" },
-      { text: "F. Egreso", value: "FechaEgreso" },
-      { text: "Plan", value: "FuenteFinanciamiento" },
-      { text: "Servicio", value: "Servicio" },
-      { text: "N° Ordenes", value: "NroOrdenes" },
-      { text: "Médico", value: "Medico" },
+      { text: "Edad", value: "EdadText" },
+      { text: "F. Ingreso", value: "FechaHoraIngreso" },
+      { text: "F. Egreso", value: "FechaHoraEgreso" },
+      { text: "Plan", value: "fuenteFinanciamientoText" },
+      { text: "Servicio", value: "servicioIngresoText" },
+      { text: "Médico", value: "medicoText" },
       { text: "", value: "actions" },
     ];
   },
@@ -80,7 +79,7 @@ export default {
       this.items = [];
     },
     openModal(data) {
-      this.searchParam = data.IdPaciente;
+      this.pacienteId = data.IdPaciente;
       this.search();
       this.initialForm();
       this.showModal = true;
@@ -88,20 +87,18 @@ export default {
     search() {
       this.loading = true;
       axios
-        .post(`/api/laboratorio/atencion/buscar`, {
-          parametro: this.searchParam,
+        .get(`/common`, {
+          params: {
+            service: "getAtencionesByPacienteId",
+            IdPaciente: this.pacienteId,
+          },
         })
         .then(({ data }) => {
-          if (data.message == "OK") {
-            if (data.atenciones.length === 1) {
-              this.$emit("update:selected", data.atenciones[0]);
-              this.close();
-            }
-            this.items = data.atenciones;
-          } else {
-            this.swalMessage(data.message);
+          if (data.length === 1) {
+            this.$emit("update:selected", data[0]);
+            this.close();
           }
-          this.loading = false;
+          this.items = data;
         })
         .catch((error) => {
           if (error.response) {
@@ -113,6 +110,9 @@ export default {
             // console.log("Error", error.message);
           }
           // console.log(error.config);
+        })
+        .finally(() => {
+          this.loading = false;
         });
     },
     addAtencion(item) {

@@ -3,28 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Classes\RENIEC;
-use App\Classes\SOAP\SOAPPost;
-use App\Classes\SOAP\WS\Template;
+use App\Http\Resources\CAtencionResource;
 use App\Http\Resources\Farm\InsumosResource;
 use App\Http\Resources\PacienteResource;
 use App\Models\Admision\CentroPoblado;
-use App\Models\Admision\Departamento;
 use App\Models\Admision\Distrito;
-use App\Models\Admision\Pais;
 use App\Models\Admision\Provincia;
 use App\Models\Admision\TipoEstadoCivil;
 use App\Models\Admision\TipoOcupacion;
+use App\Models\Atencion;
 use App\Models\Auditoria;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Paciente;
 use App\Models\TipoSexo;
-use Carbon\Carbon;
-use DOMDocument;
-use DOMXPath;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\TiposDonante;
-use SimpleXMLElement;
 
 class CommonController extends Controller
 {
@@ -120,5 +113,12 @@ class CommonController extends Controller
     {
         $meta = CentroPoblado::where('IdDistrito', $request->IdDistrito)->DisplaySelect();
         return response()->json($meta);
+    }
+
+    private function getAtencionesByPacienteId(Request $request)
+    {
+        $atenciones = Atencion::where('IdPaciente', $request->IdPaciente)->orderBy('FechaIngreso', 'desc')
+            ->orderBy('HoraIngreso', 'desc')->get();
+        return response()->json(CAtencionResource::collection($atenciones));
     }
 }

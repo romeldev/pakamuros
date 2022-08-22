@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Carbon\Carbon;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class CAtencionResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        $Edad = $this->Edad;
+        $medico = $this->medico;
+        return [
+            'IdAtencion' => $this->IdAtencion,
+            'IdPaciente' => $this->IdPaciente,
+            'IdMedico' => $this->IdMedico,
+            'FechaHoraIngreso' => Carbon::parse($this->FechaHoraIngreso)->format('d/m/Y H:i'),
+            'FechaHoraEgreso' => Carbon::parse($this->FechaEgresoAdministrativo)->format('d/m/Y H:i'),
+            'EdadText' => $this->EdadText,
+            'medicoText' => $medico->empleado->FullName,
+            'fuenteFinanciamientoText' => $this->fuenteFinanciamientoText,
+            'servicioIngresoText' => $this->servicioIngresoText,
+        ];
+        return parent::toArray($request);
+    }
+}
