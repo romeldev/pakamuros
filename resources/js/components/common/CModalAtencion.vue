@@ -26,6 +26,16 @@
                 item[head.value]
               }}</slot>
             </template>
+
+            <template v-slot:item.estadoCuentaText="{ item }">
+              <v-chip
+                label
+                x-small
+                :color="item.id_estado_cuenta == 1 ? 'success' : 'error'"
+                v-text="item.estadoCuentaText"
+              >
+              </v-chip>
+            </template>
             <template v-slot:item.actions="{ item }">
               <v-btn
                 color="primary"
@@ -71,6 +81,7 @@ export default {
       { text: "Plan", value: "fuenteFinanciamientoText" },
       { text: "Servicio", value: "servicioIngresoText" },
       { text: "Médico", value: "medicoText" },
+      { text: "Estado", value: "estadoCuentaText" },
       { text: "", value: "actions" },
     ];
   },

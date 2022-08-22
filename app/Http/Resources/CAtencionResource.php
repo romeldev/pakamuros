@@ -27,6 +27,8 @@ class CAtencionResource extends JsonResource
             'medicoText' => $medico->empleado->FullName,
             'fuenteFinanciamientoText' => $this->fuenteFinanciamientoText,
             'servicioIngresoText' => $this->servicioIngresoText,
+            'estadoCuentaText' => $this->estadoCuentaText,
+            'id_estado_cuenta' => $this->facturacionCuentasAtencion->IdEstado
         ];
         return parent::toArray($request);
     }

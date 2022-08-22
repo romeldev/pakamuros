@@ -102,9 +102,15 @@ class Atencion extends Model
     {
         return $this->fuenteFinanciamiento_sgh->Descripcion;
     }
+
     public function getServicioIngresoTextAttribute()
     {
         $servicio = $this->servicio;
         return needle($servicio->especialidad)->Nombre . ' - ' . $servicio->Nombre;
+    }
+
+    public function getEstadoCuentaTextAttribute()
+    {
+        return needle($this->facturacionCuentasAtencion->estadosCuenta)->Descripcion;
     }
 }
