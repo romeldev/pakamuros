@@ -13,6 +13,9 @@
     <template v-slot:titleappend> </template>
     <template v-slot:body>
       <div class="row">
+        <div class="col-sm-3">
+            <search-nro-cuenta></search-nro-cuenta>
+        </div>
         <div class="col-12">
           <v-autocomplete
             dense
@@ -129,10 +132,11 @@
   </c-resource-form>
 </template>
 <script>
+import SearchNroCuenta from '../../../../../../../../resources/js/components/common/SearchNroCuenta.vue';
 //import FormItemExamenesPreDonacion from './FormItemExamenLab.vue';
 export default {
   props: { apiResource: { type: String } },
-  components: {},
+  components: {SearchNroCuenta},
   data: () => ({
     icon: "mdi-clipboard-list",
     title: "SELECCIÓN DEL DONANTE",
@@ -146,6 +150,7 @@ export default {
     action: "create",
     form: new Form({
       id: null,
+      atencion_id: null,
       solicitud_id: null,
       tomo_prueba_id: null,
       valido_prueba_id: null,
@@ -175,6 +180,7 @@ export default {
       this.form.reset();
       await this.getMeta();
       this.action = data.action;
+      this.dialog = true;
       if (data.item) {
         this.item = data.item.examenPreDonacion;
         this.form.innerAssignForm(this.item);
@@ -243,10 +249,9 @@ export default {
       }
       return success;
     },
-    preSubmit(data) {
-      this.item = data;
-      this.action = 'edit';
-      this.$emit("submited");
+    closeForm() {
+      this.dialog = false;
+      this.cleanForm();
     },
   },
 };

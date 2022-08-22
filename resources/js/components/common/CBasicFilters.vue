@@ -34,7 +34,7 @@
               color="primary"
               @click="$emit('crudClicked', { action: 'create' })"
             >
-              <v-icon left> mdi-file-outline </v-icon>
+              <v-icon left> mdi-plus-thick </v-icon>
               AGREGAR
             </v-btn>
           </div>

@@ -50,20 +50,14 @@
 
 <script>
 export default {
-  props: ["showModal", "searchParam", "return"],
   data: () => ({
+    showModal: false,
     loading: false,
     searchText: "",
     items: [],
+    searchParam: null,
     headers: [],
   }),
-  watch: {
-    showModal(val) {
-      if (val == true) {
-        this.search();
-      }
-    },
-  },
   mounted() {
     this.headers = [
       {
@@ -85,6 +79,12 @@ export default {
     initialForm() {
       this.items = [];
     },
+    openModal(data) {
+      this.searchParam = data.IdPaciente;
+      this.search();
+      this.initialForm();
+      this.showModal = true;
+    },
     search() {
       this.loading = true;
       axios
@@ -94,7 +94,7 @@ export default {
         .then(({ data }) => {
           if (data.message == "OK") {
             if (data.atenciones.length === 1) {
-              this.$emit("update:return", data.atenciones[0]);
+              this.$emit("update:selected", data.atenciones[0]);
               this.close();
             }
             this.items = data.atenciones;
@@ -116,11 +116,11 @@ export default {
         });
     },
     addAtencion(item) {
-      this.$emit("update:return", item);
+      this.$emit("update:selected", item);
       this.close();
     },
     close() {
-      this.$emit("update:showModal", false);
+      this.showModal = false;
       this.initialForm();
     },
     swalMessage(message, title = "Advertencia!", icon = "warning") {
