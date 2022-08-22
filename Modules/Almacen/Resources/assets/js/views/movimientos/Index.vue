@@ -161,8 +161,9 @@ export default {
       { text: "Concepto", value: "tipo_concepto", sortable: false },
       { text: "Documento", value: "tipo_documento", sortable: false },
       { text: "Cod. Doc.", value: "codigo_documento", sortable: false },
-      { text: "Estado", value: "estado", sortable: false },
+      { text: "Registro", value: "empleado_full_name", sortable: false },
       { text: "F.Registro", value: "fecha_creacion_text", sortable: false },
+      { text: "Estado", value: "estado", sortable: false },
       { text: "", value: "actions", sortable: false, width: "7rem" },
     ];
   },
