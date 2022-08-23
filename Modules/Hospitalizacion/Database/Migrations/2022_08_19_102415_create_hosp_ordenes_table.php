@@ -21,9 +21,10 @@ class CreateHospOrdenesTable extends Migration
             $table->unsignedBigInteger('atencion_id');
             $table->date('fecha_hospitalizacion');
             $table->time('hora_hospitalizacion');
-            $table->date('fecha_estimada_qx');
+            $table->date('fecha_estimada_qx')->nullable();
             $table->string('apoderado',100)->nullable();
             $table->string('telefono_apoderado',20)->nullable();
+            $table->string('cama',20)->nullable();
             $table->text('observacion')->nullable();
             $table->timestamps();
         });

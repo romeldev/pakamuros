@@ -2,6 +2,7 @@
 
 namespace Modules\Hospitalizacion\Transformers;
 
+use DateTime;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class HospOrdenResource extends JsonResource
@@ -14,19 +15,28 @@ class HospOrdenResource extends JsonResource
      */
     public function toArray($request)
     {
+        $paciente = $this->paciente;
         return [
             'id' => $this->id,
             'especialista_id' => $this->especialista_id,
+            'especialista_text' => $this->especialista->FullName,
             'paciente_id' => $this->paciente_id,
+            'paciente_text' => $paciente->FullName,
+            'doc_text' => needle($paciente->TipoDocIdentidad)->Descripcion,
+            'NroDocumento' => needle($paciente)->NroDocumento ?? 'S/N',
+            'DireccionDomicilio' => $paciente->DireccionDomicilio,
             'servicio_id' => $this->servicio_id,
+            'servicio_text' => $this->servicio->Nombre,
             'atencion_id' => $this->atencion_id,
-            'fecha_hospitalizacion' => $this->fecha_hospitalizacion,
-            'hora_hospitalizacion' => $this->hora_hospitalizacion,
-            'fecha_estimada_qx' => $this->fecha_estimada_qx,
+            'fecha_hospitalizacion' => dateFormat($this->fecha_hospitalizacion, 'Y-m-d'),
+            'hora_hospitalizacion' => dateFormat($this->hora_hospitalizacion, 'H:i:s'),
+            'fecha_estimada_qx' => dateFormat($this->fecha_estimada_qx, 'Y-m-d'),
             'apoderado' => $this->apoderado,
             'telefono_apoderado' => $this->telefono_apoderado,
+            'cama' => $this->cama,
             'observacion' => $this->observacion,
-            'created_at' => $this->created_at,
+            'diagnosticos' => $this->diagnosticos,
+            'created_at' => dateFormat($this->created_at, 'Y-m-d H:i:s'),
             'updated_at' => $this->updated_at,
         ];
         return parent::toArray($request);

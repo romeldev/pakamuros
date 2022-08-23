@@ -2,6 +2,8 @@
 
 Route::group(['prefix' => 'hospitalizacion'], function () {
 
+    Route::get('common', 'CommonController@index');
+
     Route::group(['namespace' => 'Reportes'], function () {
         Route::get('reporte/relacion_camas', 'RelacionCamasController@reporte');
         Route::get('reporte/cuentas_sin_codigo_prestacion/pdf', 'CuentasSinCodigoPrestacionController@pdf');
@@ -18,7 +20,8 @@ Route::group(['prefix' => 'hospitalizacion'], function () {
     Route::group(['prefix' => 'orden'], function () {
         Route::get('filter', 'OrdenController@filter');
         Route::get('records', 'OrdenController@records');
-        Route::get('{type}', 'OrdenController@download');
+        Route::post('/', 'OrdenController@store');
+        Route::get('print/{orden}', 'OrdenController@print')->middleware('auth');
         // Peticiones asociadas a reporte notas salida por
     });
 });

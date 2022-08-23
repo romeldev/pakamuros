@@ -1,18 +1,16 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="showModal" persistent max-width="70vw">
+    <v-dialog v-model="showModal" persistent :max-width="dialogWidth">
       <v-card>
         <v-card-title>
           Listado de atenciones
           <v-spacer />
-          <v-text-field v-model="searchText" label="Filtrar"></v-text-field>
         </v-card-title>
         <v-card-text class="pb-0">
           <v-data-table
             :headers="headers"
             :items="items"
             :loading="loading"
-            :search="searchText"
             :items-per-page="5"
             sort-desc
             loading-text="Consultando Atenciones..."
@@ -60,10 +58,14 @@
 
 <script>
 export default {
+  props: {
+    apiResource: { type: String, default: "/common" },
+    metaService: { type: String, default: "getAtencionesByPacienteId" },
+    dialogWidth: { type: String, default: "200rem" },
+  },
   data: () => ({
     showModal: false,
     loading: false,
-    searchText: "",
     items: [],
     pacienteId: null,
     headers: [],
@@ -98,15 +100,15 @@ export default {
     search() {
       this.loading = true;
       axios
-        .get(`/common`, {
+        .get(this.apiResource, {
           params: {
-            service: "getAtencionesByPacienteId",
+            service: this.metaService,
             IdPaciente: this.pacienteId,
           },
         })
         .then(({ data }) => {
           if (data.length === 1) {
-            this.$emit("update:selected", data[0]);
+            this.$emit("selected", data[0]);
             this.close();
           }
           this.items = data;
@@ -127,7 +129,7 @@ export default {
         });
     },
     addAtencion(item) {
-      this.$emit("update:selected", item);
+      this.$emit("selected", item);
       this.close();
     },
     close() {

@@ -5,7 +5,9 @@ namespace Modules\Hospitalizacion\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Hospitalizacion\Entities\HospDiagnosticoOrden;
 use Modules\Hospitalizacion\Entities\HospOrden;
+use Modules\Hospitalizacion\Http\Requests\HospOrdenRequest;
 use Modules\Hospitalizacion\Transformers\HospOrdenResource;
 
 class OrdenController extends Controller
@@ -33,5 +35,30 @@ class OrdenController extends Controller
         $query = HospOrden::orderBy("fecha_hospitalizacion", "DESC");
         $query = $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
         return $query;
+    }
+    //store
+    public function store(HospOrdenRequest $request)
+    {
+        $orden = new HospOrden();
+        $request->merge(['especialista_id' => auth()->user()->IdEmpleado]);
+        $orden->fill($request->all());
+        $orden->save();
+        $diagnosticos = collect($request->diagnosticos)->map(function ($item) {
+            return new HospDiagnosticoOrden([
+                'diagnostico_id' => $item['IdDiagnostico']
+            ]);
+        });
+        $orden->diagnosticos()->saveMany($diagnosticos);
+        return response()->json(new HospOrdenResource($orden));
+    }
+    //print
+    public function print(HospOrden $orden)
+    {
+        $orden = (new HospOrdenResource($orden))->resolve();
+        $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A4", "title" => "ORDEN HOSPIZACION"]);
+        $pdf->loadHeaderView('pdf.common.header_landscape');
+        //$pdf->loadFooterView('pdf.common.footer_landscape');
+        $pdf->loadView('hospitalizacion::pdf.orden', compact('orden'));
+        return $pdf->stream();
     }
 }

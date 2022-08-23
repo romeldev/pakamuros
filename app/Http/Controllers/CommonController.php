@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Classes\RENIEC;
 use App\Http\Resources\CAtencionResource;
+use App\Http\Resources\CDiagnosticoResource;
 use App\Http\Resources\Farm\InsumosResource;
 use App\Http\Resources\PacienteResource;
 use App\Models\Admision\CentroPoblado;
@@ -13,6 +14,7 @@ use App\Models\Admision\TipoEstadoCivil;
 use App\Models\Admision\TipoOcupacion;
 use App\Models\Atencion;
 use App\Models\Auditoria;
+use App\Models\Diagnostico;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Paciente;
 use App\Models\TipoSexo;
@@ -120,5 +122,31 @@ class CommonController extends Controller
         $atenciones = Atencion::where('IdPaciente', $request->IdPaciente)->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc')->get();
         return response()->json(CAtencionResource::collection($atenciones));
+    }
+    private function getAtencionesByNroCuenta(Request $request)
+    {
+        $atencion = Atencion::where('IdAtencion', $request->nroCuenta)->first();
+        if ($atencion) {
+            $paciente = $atencion->paciente;
+            $meta['atencion'] = new CAtencionResource($atencion);
+            $meta['paciente'] = new PacienteResource($paciente);
+            return response()->json($meta);
+        }
+        return response()->json("No se encontró la atención", 422);
+    }
+
+    private function getDiagnosticos($request)
+    {
+        $tipoBusqueda = isset($request->tipBusqueda) ? $request->tipBusqueda : 'CodigoCIE10';
+        $valorBusqueda = $request->valorBusqueda ?? "%%";
+        $diagnosticos = Diagnostico::OrderBy('Descripcion');
+        if ($tipoBusqueda == 'CodigoCIE10') {
+            if (!isset($request->valorBusqueda)) throw new \Exception("INGRESE CODIGO CIE", 422);
+
+            $diagnosticos = $diagnosticos->where('CodigoCIE10', '=', $valorBusqueda);
+        } else {
+            $diagnosticos = $diagnosticos->where($tipoBusqueda, 'like', $valorBusqueda);
+        }
+        return  CDiagnosticoResource::collection($diagnosticos->paginate($request->per_page));
     }
 }

@@ -20,7 +20,8 @@ class CAtencionResource extends JsonResource
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
-            'IdMedico' => $this->IdMedico,
+            'IdMedicoIngreso' => $this->IdMedicoIngreso,
+            'IdServicioIngreso' => $this->IdServicioIngreso,
             'FechaHoraIngreso' => Carbon::parse($this->FechaHoraIngreso)->format('d/m/Y H:i'),
             'FechaHoraEgreso' => Carbon::parse($this->FechaEgresoAdministrativo)->format('d/m/Y H:i'),
             'EdadText' => $this->EdadText,

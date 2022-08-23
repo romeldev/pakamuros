@@ -40,14 +40,7 @@
         ref="seleccionfiltersref"
       >
         <template slot="actions" slot-scope="{ item }">
-          <v-btn
-            v-if="item.estancias.length < 2"
-            icon
-            @click="print(item.IdAtencion)"
-          >
-            <v-icon>mdi-printer</v-icon>
-          </v-btn>
-          <v-menu bottom offset-y v-else>
+          <v-menu bottom offset-y>
             <template v-slot:activator="{ on, attrs }">
               <v-btn
                 class="ma-0"
@@ -56,21 +49,17 @@
                 color="primary"
                 x-small
               >
-                Estancias
+                ACCIONES
                 <v-icon right>
                   mdi-arrow-down-drop-circle-outline
                 </v-icon></v-btn
               >
             </template>
             <v-list dense>
-              <v-list-item
-                v-for="(estancia, index) in item.estancias"
-                :key="index"
-                @click="print(item.IdAtencion, estancia.id)"
-              >
+              <v-list-item @click="print(item)">
                 <v-list-item-title class="success--text">
                   <v-icon left x-small color="success"> mdi-printer </v-icon>
-                  {{ estancia.servicio }}
+                  GENERAR ORDEN
                 </v-list-item-title>
               </v-list-item>
             </v-list>
@@ -132,67 +121,61 @@ export default {
         text: "N° Cuenta",
         align: "start",
         sortable: false,
-        value: "IdAtencion",
+        value: "atencion_id",
       },
       {
         text: "Paciente",
         align: "start",
         sortable: false,
-        value: "PacienteFullName",
+        value: "paciente_text",
       },
       {
-        text: "H.C.",
+        text: "Servicio",
         align: "start",
         sortable: false,
-        value: "hc",
+        value: "servicio_text",
       },
       {
-        text: "F. Ingreso",
+        text: "Especialista",
         align: "start",
         sortable: false,
-        value: "FechaIngreso",
+        value: "especialista_text",
       },
       {
-        text: "S. Ingreso",
+        text: "F.Hosp.",
         align: "start",
         sortable: false,
-        value: "ServicioIngreso",
+        value: "fecha_hospitalizacion",
       },
       {
-        text: "F. Egreso",
+        text: "H.Hosp.",
         align: "start",
         sortable: false,
-        value: "FechaEgreso",
+        value: "hora_hospitalizacion",
       },
       {
-        text: "Alta",
+        text: "F.Cirugía",
         align: "start",
         sortable: false,
-        value: "tipoAlta",
+        value: "fecha_estimada_qx",
       },
       {
-        text: "Plan",
+        text: "Apoderado",
         align: "start",
         sortable: false,
-        value: "FuenteFinanciamiento",
+        value: "apoderado",
       },
       {
-        text: "Estado Cuenta",
+        text: "Tel.Apoderado",
         align: "start",
         sortable: false,
-        value: "Estado",
-      },
-      {
-        text: "Adm.Reg.",
-        align: "start",
-        sortable: false,
-        value: "empleado_text",
+        value: "telefono_apoderado",
       },
       {
         text: "Reg.",
         align: "start",
         sortable: false,
-        value: "FechaCreacion",
+        value: "created_at",
       },
       {
         text: "",
@@ -204,13 +187,11 @@ export default {
     ];
   },
   methods: {
-    print(idAtencion, idEstancia = null) {
-      this.$refs.don_mdl_rep_vw.openModal(
-        `/${this.apiResource}/print/${idAtencion}${
-          idEstancia ? "?idEstancia=" + idEstancia : ""
-        }`
-      );
-      //window.open(`/${this.apiResource}/print/${idAtencion}`, "_blank");
+    print(orden) {
+      /*this.$refs.don_mdl_rep_vw.openModal(
+        `/${this.apiResource}/print/${orden.id}`
+      );*/
+      window.open(`/${this.apiResource}/print/${orden.id}`, "_blank");
     },
     clearPaciente() {
       this.paciente.clear();

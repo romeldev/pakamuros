@@ -15,6 +15,13 @@ class Atencion extends Model
     protected $primaryKey = 'IdAtencion';
     protected $connection = 'sqlsrv_sigh';
 
+
+    protected $casts = [
+        'IdServicioIngreso' => 'integer',
+        'IdMedicoIngreso' => 'integer',
+        'IdPaciente' => 'integer',
+    ];
+
     /**
      * Get the tipo servicio.
      */

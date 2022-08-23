@@ -1,0 +1,35 @@
+<template>
+  <v-data-table
+    dense
+    :headers="respHeaders"
+    :items="items"
+    loading-text="Cargando..."
+    :footer-props="{
+      'items-per-page-options': [5],
+    }"
+    :items-per-page="5"
+  >
+    <template v-slot:item.actions="{ item, index }">
+      <v-btn icon @click="removeItem(index)" small
+        ><v-icon color="error">mdi-minus-circle-outline</v-icon></v-btn
+      >
+    </template></v-data-table
+  >
+</template>
+<script>
+export default {
+  props: {
+    respHeaders: { type: Array, default: () => Array() },
+    actions: { type: String, default: "CREATE" },
+    items: { type: Array, default: () => Array() },
+  },
+  methods: {
+    removeItem(index) {
+      this.items.splice(index, 1);
+    },
+  },
+};
+</script>
+
+<style>
+</style>

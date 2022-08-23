@@ -1,6 +1,6 @@
 <template>
   <v-row justify="center">
-    <v-dialog v-model="showModal" persistent max-width="850px">
+    <v-dialog v-model="showModal" persistent :max-width="dialogWidth">
       <v-card>
         <v-card-title>
           <h6>Buscar paciente</h6>
@@ -101,6 +101,7 @@ export default {
   props: {
     apiResource: { type: String, default: "common" },
     metaService: { type: String, default: "getPacientes" },
+    dialogWidth: { type: String, default: "80rem" },
   },
   data: () => ({
     page: 1,
@@ -201,39 +202,7 @@ export default {
       this.initialForm();
       this.showModal = true;
     },
-    /*search() {
-      this.loading = true;
-      this.items = [];
-      axios
-        .post(this.apiResource, {
-          tipo: this.tipBusSelecPac.id,
-          parametro: this.paramBusPac,
-          page: this.page,
-          pagesize: this.pageSize,
-        })
-        .then(({ data }) => {
-          if (data.message == "OK") {
-            this.items = data.pacientes.data;
-            this.totalPages = data.pacientes.last_page;
-          } else {
-            this.swalMessage(data.message);
-          }
-          this.loading = false;
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
-            }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        });
-    },*/
     addPaciente(item) {
-      //this.$emit("update:return", item);
       this.$emit("selected", item);
       this.close();
     },
