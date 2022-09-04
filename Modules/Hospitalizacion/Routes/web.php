@@ -24,4 +24,6 @@ Route::group(['prefix' => 'hospitalizacion'], function () {
         Route::get('print/{orden}', 'OrdenController@print')->middleware('auth');
         // Peticiones asociadas a reporte notas salida por
     });
+
+    Route::get('test', 'ZebraPrinterController@test');
 });

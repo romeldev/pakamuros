@@ -23,6 +23,7 @@ class PacienteResource extends JsonResource
             'Sexo' => needle($this->TipoSexo)->Descripcion,
             'Edad' => $Edad->Edad,
             'TipoEdad' => $Edad->TipoEdad,
+            'IdTipoEdad' => $Edad->IdTipoEdad,
             'ApellidosNombres' => $this->FullName,
             'ApellidoPaterno' => $this->ApellidoPaterno,
             'ApellidoMaterno' => $this->ApellidoMaterno,

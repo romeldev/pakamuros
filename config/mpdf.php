@@ -12,7 +12,7 @@ return [
 	'margin_footer'            => 5,
 	'orientation'              => 'P',
 	'title'                    => 'REPORTE EN PDF',
-	'author'                   => '',
+	'author'                   => 'TORRES FARO DENIS JOEL',
 	'watermark'                => '',
 	'show_watermark'           => true,
 	'show_watermark_image'     => true,

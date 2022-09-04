@@ -6,5 +6,6 @@
     "Soporte": true,
     "BancoSangre": true,
     "Emergencia": true,
-    "CentroQuirurgico": true
+    "CentroQuirurgico": true,
+    "ConsultaExterna": true
 }

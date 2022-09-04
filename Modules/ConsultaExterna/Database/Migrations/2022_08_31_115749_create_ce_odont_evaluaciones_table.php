@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateCeOdontEvaluacionesTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('ce_odont_evaluaciones', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('atencion_id');
+            $table->unsignedBigInteger('paciente_id');
+            $table->unsignedBigInteger('paciente_hc');
+            $table->foreignId('etapa_vida_id')->constrained('ce_etapas_vida');
+            $table->date('fecha_estimada_parto')->nullable();
+            $table->string('cpn',20)->nullable();
+            $table->string('edad_gestacional',20)->nullable();
+            $table->unsignedBigInteger('especialista_id');
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('ce_odont_evaluaciones');
+    }
+}

@@ -6,6 +6,7 @@
         :resource="apiResource"
         :donwload.sync="donwload"
         :pdf="false"
+        :excel="false"
         create
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.frmRef.openForm($event)"

@@ -58,6 +58,18 @@ class Needle
         }
     }
 
+    /**
+     * mergeArray.
+     *
+     * @param  array  $resource
+     * @return Needle
+     */
+    public function mergeArray(array $array)
+    {
+        $this->resource = array_merge($this->resource, $array);
+        return $this;
+    }
+
     public function getData()
     {
         return $this->resource;

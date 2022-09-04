@@ -24,6 +24,7 @@ mix.webpackConfig({
             '@moduleBanco': path.resolve(__dirname, 'Modules/BancoSangre/Resources/assets/js'),
             '@moduleEmer': path.resolve(__dirname, 'Modules/Emergencia/Resources/assets/js'),
             '@moduleCQX': path.resolve(__dirname, 'Modules/CentroQuirurgico/Resources/assets/js'),
+            '@moduleCE': path.resolve(__dirname, 'Modules/ConsultaExterna/Resources/assets/js'),
             '@common': path.resolve(__dirname, 'resources/js/components/common'),
         }
     }

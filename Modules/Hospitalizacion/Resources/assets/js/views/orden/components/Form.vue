@@ -55,7 +55,19 @@
             :error-messages="form.errors.get('tomo_prueba_id')"
           ></v-text-field>
         </div>
-        <div class="col-9">
+        <div class="col-sm-3">
+          <v-text-field
+            dense
+            outlined
+            readonly
+            hide-details="auto"
+            label="EDAD"
+            v-model="form.edad_text"
+            :error="form.errors.has('edad')"
+            :error-messages="form.errors.get('edad')"
+          ></v-text-field>
+        </div>
+        <div class="col-6">
           <v-autocomplete
             dense
             outlined
@@ -178,6 +190,9 @@ export default {
       paciente_id: null,
       especialista_id: null,
       servicio_id: null,
+      tipo_edad_id: null,
+      edad: null,
+      edad_text: null,
       fecha_hospitalizacion: null,
       hora_hospitalizacion: null,
       fecha_estimada_qx: null,
@@ -193,6 +208,8 @@ export default {
       tipoDocIdentidad: null,
       NroDocumento: null,
       DireccionDomicilio: null,
+      Edad: null,
+      TipoEdad: null,
     }),
     atencion: new Form({
       IdAtencion: null,
@@ -310,6 +327,9 @@ export default {
       this.atencion.innerAssignForm(data.atencion);
       this.form.servicio_id = data.atencion.IdServicioIngreso;
       this.form.atencion_id = data.atencion.IdAtencion;
+      this.form.tipo_edad_id = data.paciente.IdTipoEdad;
+      this.form.edad = data.paciente.Edad;
+      this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
       this.form.paciente_id = data.paciente.IdPaciente;
     },
     cargaDiagnostico(data) {

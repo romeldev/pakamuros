@@ -1,6 +1,7 @@
 <?php
 
 use App\Classes\MPDFClass;
+use App\Classes\WKHtmlToPDF;
 use App\Helpers\Needle;
 use App\Helpers\PeriodoHelper;
 use App\Models\Auditoria;
@@ -48,6 +49,13 @@ if (!function_exists('mpdfclass')) {
     function mpdfclass($config = [])
     {
         return new MPDFClass($config);;
+    }
+}
+
+if (!function_exists('snappy')) {
+    function snappy($config = [], $type = "pdf")
+    {
+        return new WKHtmlToPDF($config,$type);
     }
 }
 

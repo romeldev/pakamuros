@@ -6,7 +6,7 @@ export default {
         {
             icon: "mdi-account-tie-outline",
             title: "Atenciones médicas",
-            to: {name: "atencion_medica"},
+            to: {name: "ce.atencion_medica"},
             clave: "AtencionesCE",
         },
     ],

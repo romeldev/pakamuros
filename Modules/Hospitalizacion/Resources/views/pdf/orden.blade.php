@@ -15,6 +15,7 @@
         </tr>
         <tr>
             <td colspan="4">DIRECCION DOMICILIO: {{ $orden->DireccionDomicilio }}</td>
+            <td colspan="2">EDAD: {{$orden->edad_text}}</td>
         </tr>
         <tr>
             <td colspan="4">SERVICIO: {{ $orden->servicio_text }}</td>

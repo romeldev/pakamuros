@@ -45,4 +45,11 @@ class ZebraPrinterController extends Controller
         Auditoria::Registrar(auth()->user()->IdEmpleado, 'Atenciones', 'imprimir-brazalete', $atencion->IdAtencion,  $save);
         return $pdf->stream();
     }
+
+    public function test(){
+        $pdf = snappy(["title" => "ORDEN HOSPIZACION"]);
+        //$pdf->loadHeaderView('pdf.common.header_landscape');
+        $pdf->loadView('hospitalizacion::test');
+        return $pdf->stream();
+    }
 }

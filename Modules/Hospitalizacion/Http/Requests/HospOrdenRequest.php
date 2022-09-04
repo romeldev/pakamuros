@@ -18,6 +18,8 @@ class HospOrdenRequest extends FormRequest
             "paciente_id" => "required",
             "especialista_id" => "nullable",
             "servicio_id" => "required",
+            "tipo_edad_id" => "required",
+            "edad" => "required",
             "fecha_hospitalizacion" => "required",
             "hora_hospitalizacion" => "required",
             "fecha_estimada_qx" => "required",
