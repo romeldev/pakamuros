@@ -88,7 +88,6 @@
                 <div class="links">
                     <a href="/spa/laboratorio/orden">Laboratorio</a>
                     <a href="/spa/caja/reportes">Caja</a>
-                    <a href="/resultados">Resultados</a>
                 </div>
             </div>
         </div>
