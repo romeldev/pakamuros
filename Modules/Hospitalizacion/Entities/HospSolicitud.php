@@ -9,11 +9,11 @@ use App\Models\Servicio;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 
-class HospOrden extends Model
+class HospSolicitud extends Model
 {
     protected $connection = 'sqlsrv';
     protected $dateFormat = "d-m-Y H:i:s";
-    protected $table = "hosp_ordenes";
+    protected $table = "hosp_solicitudes";
 
     protected $fillable = [
         "especialista_id",
@@ -53,7 +53,7 @@ class HospOrden extends Model
 
     public function diagnosticos()
     {
-        return $this->hasMany(HospDiagnosticoOrden::class, 'orden_id');
+        return $this->hasMany(HospDiagnosticoSolicitud::class, 'solicitud_id');
     }
 
     public function especialista()

@@ -11,7 +11,7 @@
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.frmRef.openForm($event)"
       >
-        <template v-slot:title> ORDENES DE HOSPITALIZACIÓN </template>
+        <template v-slot:title> SOLICITUD DE HOSPITALIZACIÓN </template>
         <template slot="filters" slot-scope="{ meta }">
           <div class="col-md-4 col-lg-4">
             <v-text-field
@@ -72,21 +72,21 @@
       ref="don_mdl_don"
       @selected="cargarPaciente($event)"
     ></c-modal-paciente>
-    <orden-form
+    <solicitud-form
       :apiResource="apiResource"
       @submited="$refs.seleccionfiltersref.getRecordsByFilter()"
       ref="frmRef"
-    ></orden-form>
+    ></solicitud-form>
   </v-card>
 </template>
 
 <script>
-import OrdenForm from "./components/Form.vue";
+import SolicitudForm from "./components/Form.vue";
 export default {
-  components: { OrdenForm },
+  components: { SolicitudForm },
   data: () => ({
     donwload: false,
-    apiResource: "hospitalizacion/orden",
+    apiResource: "hospitalizacion/solicitud",
     headers: [],
     filters: {
       period: "between_dates",
@@ -188,11 +188,11 @@ export default {
     ];
   },
   methods: {
-    print(orden) {
+    print(solicitud) {
       /*this.$refs.don_mdl_rep_vw.openModal(
-        `/${this.apiResource}/print/${orden.id}`
+        `/${this.apiResource}/print/${solicitud.id}`
       );*/
-      window.open(`/${this.apiResource}/print/${orden.id}`, "_blank");
+      window.open(`/${this.apiResource}/print/${solicitud.id}`, "_blank");
     },
     clearPaciente() {
       this.paciente.clear();

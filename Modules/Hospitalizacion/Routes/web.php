@@ -17,11 +17,11 @@ Route::group(['prefix' => 'hospitalizacion'], function () {
         Route::get('print/{atencion}', 'ZebraPrinterController@print')->middleware('auth');
         // Peticiones asociadas a reporte notas salida por
     });
-    Route::group(['prefix' => 'orden'], function () {
-        Route::get('filter', 'OrdenController@filter');
-        Route::get('records', 'OrdenController@records');
-        Route::post('/', 'OrdenController@store');
-        Route::get('print/{orden}', 'OrdenController@print')->middleware('auth');
+    Route::group(['prefix' => 'solicitud'], function () {
+        Route::get('filter', 'SolicitudController@filter');
+        Route::get('records', 'SolicitudController@records');
+        Route::post('/', 'SolicitudController@store');
+        Route::get('print/{orden}', 'SolicitudController@print')->middleware('auth');
         // Peticiones asociadas a reporte notas salida por
     });
 

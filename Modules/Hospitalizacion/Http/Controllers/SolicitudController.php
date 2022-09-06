@@ -5,12 +5,12 @@ namespace Modules\Hospitalizacion\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Hospitalizacion\Entities\HospDiagnosticoOrden;
-use Modules\Hospitalizacion\Entities\HospOrden;
-use Modules\Hospitalizacion\Http\Requests\HospOrdenRequest;
-use Modules\Hospitalizacion\Transformers\HospOrdenResource;
+use Modules\Hospitalizacion\Entities\HospDiagnosticoSolicitud;
+use Modules\Hospitalizacion\Entities\HospSolicitud;
+use Modules\Hospitalizacion\Http\Requests\HospSolicRequest;
+use Modules\Hospitalizacion\Transformers\HospSolicResource;
 
-class OrdenController extends Controller
+class SolicitudController extends Controller
 {
     public function filter()
     {
@@ -23,7 +23,7 @@ class OrdenController extends Controller
     {
         $per_page = $request->per_page ?? 10;
         $records = $this->getRecords($request);
-        return HospOrdenResource::collection($records->paginate($per_page));
+        return HospSolicResource::collection($records->paginate($per_page));
     }
 
     //getRecords
@@ -32,29 +32,29 @@ class OrdenController extends Controller
         $periodo = (perdiodohelper($request->all()))->getPeriod('Y-m-d');
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
-        $query = HospOrden::orderBy("fecha_hospitalizacion", "DESC");
+        $query = HospSolicitud::orderBy("fecha_hospitalizacion", "DESC");
         $query = $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
         return $query;
     }
     //store
-    public function store(HospOrdenRequest $request)
+    public function store(HospSolicRequest $request)
     {
-        $orden = new HospOrden();
+        $orden = new HospSolicitud();
         $request->merge(['especialista_id' => auth()->user()->IdEmpleado]);
         $orden->fill($request->all());
         $orden->save();
         $diagnosticos = collect($request->diagnosticos)->map(function ($item) {
-            return new HospDiagnosticoOrden([
+            return new HospDiagnosticoSolicitud([
                 'diagnostico_id' => $item['IdDiagnostico']
             ]);
         });
         $orden->diagnosticos()->saveMany($diagnosticos);
-        return response()->json(new HospOrdenResource($orden));
+        return response()->json(new HospSolicResource($orden));
     }
     //print
-    public function print(HospOrden $orden)
+    public function print(HospSolicitud $orden)
     {
-        $orden = (new HospOrdenResource($orden))->resolve();
+        $orden = (new HospSolicResource($orden))->resolve();
         $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A4", "title" => "ORDEN HOSPIZACION"]);
         $pdf->loadHeaderView('pdf.common.header_landscape');
         //$pdf->loadFooterView('pdf.common.footer_landscape');

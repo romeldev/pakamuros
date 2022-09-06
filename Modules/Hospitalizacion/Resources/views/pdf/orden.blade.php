@@ -6,7 +6,7 @@
     @endphp
     <table width="100%">
         <tr>
-            <td colspan="6" class="title text-center"> <strong> ORDEN DE HOSPITALIZACIÓN DE CONSULTA EXTERNA A LOS
+            <td colspan="6" class="title text-center"> <strong> SOLICITUD DE HOSPITALIZACIÓN DE CONSULTA EXTERNA A LOS
                     SERVICIOS DE ASISTENCIAL Y EMERGENCIA </strong></td>
         </tr>
         <tr>

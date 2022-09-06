@@ -30,8 +30,8 @@ export default [
         component: require('@moduleHosp/views/admision/Index').default,
     },
     {
-        path: "/spa/hospitalizacion/ordenes",
+        path: "/spa/hospitalizacion/solicitudes",
         name: "hospitalizacion.orden",
-        component: require('@moduleHosp/views/orden/Index').default,
+        component: require('@moduleHosp/views/solicitud/Index').default,
     },
 ];

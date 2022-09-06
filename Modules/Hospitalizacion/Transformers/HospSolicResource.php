@@ -5,7 +5,7 @@ namespace Modules\Hospitalizacion\Transformers;
 use DateTime;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class HospOrdenResource extends JsonResource
+class HospSolicResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

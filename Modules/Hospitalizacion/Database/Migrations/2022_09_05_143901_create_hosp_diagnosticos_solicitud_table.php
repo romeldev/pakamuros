@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateHospDiagnosticoOrdenTable extends Migration
+class CreateHospDiagnosticosSolicitudTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,11 +13,10 @@ class CreateHospDiagnosticoOrdenTable extends Migration
      */
     public function up()
     {
-        Schema::create('hosp_diagnostico_orden', function (Blueprint $table) {
+        Schema::create('hosp_diagnosticos_solicitud', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('diagnostico_id')->unsigned();
-            $table->foreignId('orden_id')->constrained('hosp_ordenes');
-
+            $table->foreignId('solicitud_id')->constrained('hosp_solicitudes');
         });
     }
 
@@ -28,6 +27,6 @@ class CreateHospDiagnosticoOrdenTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('hosp_diagnostico_orden');
+        Schema::dropIfExists('hosp_diagnosticos_solicitud');
     }
 }

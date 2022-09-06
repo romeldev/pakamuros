@@ -4,7 +4,7 @@ namespace Modules\Hospitalizacion\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class HospOrdenRequest extends FormRequest
+class HospSolicRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -14,7 +14,7 @@ class HospOrdenRequest extends FormRequest
     public function rules()
     {
         return [
-            "atencion_id" => "required|unique:hosp_ordenes,atencion_id,".$this->request->get('id').',id',
+            "atencion_id" => "required|unique:hosp_solicitudes,atencion_id,".$this->request->get('id').',id',
             "paciente_id" => "required",
             "especialista_id" => "nullable",
             "servicio_id" => "required",

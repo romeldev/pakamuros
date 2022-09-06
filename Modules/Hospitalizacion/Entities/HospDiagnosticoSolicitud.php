@@ -5,13 +5,13 @@ namespace Modules\Hospitalizacion\Entities;
 use App\Models\Diagnostico;
 use Illuminate\Database\Eloquent\Model;
 
-class HospDiagnosticoOrden extends Model
+class HospDiagnosticoSolicitud extends Model
 {
-    protected $table = "hosp_diagnostico_orden";
+    protected $table = "hosp_diagnosticos_solicitud";
     public $timestamps = false;
     protected $fillable = [
         "diagnostico_id",
-        "orden_id"
+        "solicitud_id"
     ];
 
     public function diagnostico()
@@ -19,8 +19,8 @@ class HospDiagnosticoOrden extends Model
         return $this->belongsTo(Diagnostico::class, 'diagnostico_id');
     }
 
-    public function orden()
+    public function solicitud()
     {
-        return $this->belongsTo(HospOrden::class, 'orden_id');
+        return $this->belongsTo(HospSolicitud::class, 'solicitud_id');
     }
 }
