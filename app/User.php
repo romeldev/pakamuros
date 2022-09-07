@@ -190,6 +190,19 @@ class User extends Authenticatable
         return count($can) > 0;
     }
 
+    public function canSpecialPermissions(array $permissions)
+    {
+        $can =  DB::connection("sqlsrv_sigh")->table('Permisos')->selectRaw('Permisos.*')
+            ->join('RolesPermisos', 'RolesPermisos.IdPermiso', '=', 'Permisos.IdPermiso')
+            ->join('UsuariosRoles', 'RolesPermisos.IdPermiso', '=', 'UsuariosRoles.IdRol')
+            ->orderBy('Permisos.Modulo')
+            ->where('UsuariosRoles.IdEmpleado', '=', $this->IdEmpleado)
+            ->whereIn('Permisos.Descripcion', $permissions)
+            ->get();
+
+        return count($can) > 0;
+    }
+
     public function scopeBarItems($query)
     {
         return $query->selectRaw('RolesItems.*,ListBarGrupos.Texto as TextGrupo,ListBarGrupos.Clave as ClaveGrupo,ListBarItems.Texto as TextoItem, ListBarItems.Clave as ClaveItem')
@@ -210,6 +223,7 @@ class User extends Authenticatable
             ->groupByRaw('ListBarGrupos.IdListGrupo,ListBarGrupos.Texto,ListBarGrupos.Clave')
             ->where('Empleados.IdEmpleado', '=', $this->IdEmpleado);
     }
+
     public function scopeSpecialPermissions($query)
     {
         return $query->selectRaw('Permisos.*')
@@ -219,6 +233,7 @@ class User extends Authenticatable
             ->orderBy('Permisos.Modulo')
             ->where('Empleados.IdEmpleado', '=', $this->IdEmpleado);
     }
+
     public function scopeReportPermissions($query)
     {
         return $query->selectRaw('ListBarReporte.MODULO,

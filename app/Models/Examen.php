@@ -116,6 +116,7 @@ class Examen extends Model
     {
         return $this->scopeOrdered($query)->get();
     }
+
     public function scopeCustomView($query)
     {
         return $query->select('Examenes.IdExamen', 'Examenes.Descripcion', 'Examenes.custom_view', "Examenes.IdOrdenLaboratorio", "Examenes.clave_e")->where("custom_view", "!=", NULL);
@@ -124,6 +125,12 @@ class Examen extends Model
     public function scopeGetCustomView($query)
     {
         return $this->scopeCustomView($query)->get();
+    }
+
+    public function scopeExcludeConfidenciales($query)
+    {
+        return $query->join('ExamenPlantillas as plantilla', 'plantilla.IdExamenPlantilla', 'Examenes.clave_e')
+            ->where('plantilla.Confidencial', false);
     }
 
     public function delete()
@@ -149,6 +156,7 @@ class Examen extends Model
 
         return $new_areas;
     }
+
     public static function generateToAuditoriaExamen(array $examen)
     {
         $remove = ['empleado', 'area_laboratorio'];

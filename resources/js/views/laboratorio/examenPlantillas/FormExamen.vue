@@ -28,11 +28,21 @@
                     v-model="editedItem.codigo"
                   ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="12" md="12" class="pt-0">
-                  <v-radio-group v-model="editedItem.Estado" row>
-                    <v-radio label="Activo" value="Activo"></v-radio>
-                    <v-radio label="Inactivo" value="Inactivo"></v-radio>
-                  </v-radio-group>
+                <v-col cols="6" sm="6" md="6" class="pt-0">
+                  <input
+                    type="checkbox"
+                    id="check"
+                    v-model="exmEstado"
+                  />
+                  <label for="check"> <strong>ACTIVO</strong> </label>
+                </v-col>
+                <v-col cols="6" sm="6" md="6" class="pt-0">
+                  <input
+                    type="checkbox"
+                    id="cf_check"
+                    v-model="editedItem.confidencial"
+                  />
+                  <label for="cf_check"> <strong>CONFIDENCIAL</strong> </label>
                 </v-col>
                 <v-col cols="12" class="pt-0">
                   <div class="input-group">
@@ -150,6 +160,7 @@ export default {
       Descripcion: "",
       IdAreaLaboratorio: "1",
       Estado: "Activo",
+      confidencial: false,
       IdEmpleado: "",
       ExamenPlantilla_id: [],
       parents_id: [],
@@ -163,6 +174,7 @@ export default {
       Descripcion: "",
       IdAreaLaboratorio: "1",
       Estado: "Activo",
+      confidencial: false,
       IdEmpleado: "",
       ExamenPlantilla_id: [],
       parents_id: [],
@@ -184,6 +196,14 @@ export default {
     errors: [],
   }),
   computed: {
+    exmEstado: {
+      get() {
+        return this.editedItem.Estado == "Activo" ? true : false;
+      },
+      set(val) {
+        this.editedItem.Estado = (val ? "Activo" : "Inactivo") || "Inactivo";
+      },
+    },
     formTitle() {
       return this.editedIndex === -1 ? "Ingrese los datos" : "Edite los datos";
     },

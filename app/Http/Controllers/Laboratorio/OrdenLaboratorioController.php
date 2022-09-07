@@ -210,17 +210,21 @@ class OrdenLaboratorioController extends Controller
      */
     public function ExportPDF(OrdenLaboratorio $orden)
     {
-        /*$orden->load(['examenes' => function ($query)use($area) {
-            return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
-        }]);*/
+        $user = Auth::user();
+        $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
         $idOrden = $orden->IdOrdenLaboratorio;
-        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['custom_view', '=', NULL]])
+        $query =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['Examenes.examen_id', '=', null], ['Examenes.custom_view', '=', NULL]])
             ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
-            }])->get()->groupBy('areaLaboratorio.Nombre');
+            }]);
+        if (!$canSeeCondifencial) {
+            $query = $query->ExcludeConfidenciales();
+        }
+        $items = $query->get()
+            ->groupBy('areaLaboratorio.Nombre');
 
 
-        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $usuarioGenera = "Generado por: " . $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno;
         $pdf = new MPDFClass();
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
@@ -256,7 +260,7 @@ class OrdenLaboratorioController extends Controller
                 $pdf->addView('pdf.laboratorio.custom_view.' . $plantilla->custom_view, compact('orden', 'plantilla', 'akey', 'area', 'num'), [], $pageBreaker);
             }
         }
-        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
+        Auditoria::Registrar($user->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
         $pdf->stream();
     }
     /**
@@ -266,20 +270,23 @@ class OrdenLaboratorioController extends Controller
      */
     public function ExportPDFPorArea(OrdenLaboratorio $orden, $area)
     {
-        /*$orden->load(['examenes' => function ($query)use($area) {
-            return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
-        }]);*/
+
+        $user = Auth::user();
+        $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
         $idOrden = $orden->IdOrdenLaboratorio;
-        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['IdAreaLaboratorio', $area], ['custom_view', '=', NULL]])
+        $query =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['Examenes.examen_id', '=', null], ['Examenes.IdAreaLaboratorio', $area], ['Examenes.custom_view', '=', NULL]])
             ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }])
-            ->withCount('pruebas')
-            //->orderBy('pruebas_count', 'desc')
-            ->get();
-        $items = $items->groupBy('areaLaboratorio.Nombre');
+            ->withCount('pruebas');
 
-        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        if (!$canSeeCondifencial) {
+            $query = $query->ExcludeConfidenciales();
+        }
+        $items = $query->get()
+            ->groupBy('areaLaboratorio.Nombre');
+
+        $usuarioGenera = "Generado por: " . $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno;
         $pdf = new MPDFClass();
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
@@ -316,7 +323,7 @@ class OrdenLaboratorioController extends Controller
             }
         }
         $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
-        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
+        Auditoria::Registrar($user->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
 
         return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
     }
@@ -395,8 +402,9 @@ class OrdenLaboratorioController extends Controller
         $user = $orden->getCompleteUser();
         $pdf = new MPDFClass();
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
 
-        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}| COMPLETADO POR: ' . (isset($user->full_name) ? $user->full_name : '') . '|Página {PAGENO} de {nbpg}');
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}| COMPLETADO POR: ' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
 
         $cantSinPlantilla = count($items);
         $pageBreaker = true;
@@ -578,7 +586,7 @@ class OrdenLaboratorioController extends Controller
             if ($existe_validado && !$user->canCargo("Respons.Laboratorio")) {
                 throw new \Exception("No tienes permisos para eliminar ordenes con examenes validados");
             }
-            AudDelOrdenLabJob::dispatch($orden,$request->IdEmpleado,$id);
+            AudDelOrdenLabJob::dispatch($orden, $request->IdEmpleado, $id);
             /*$examenes_temp = Examen::generateToAuditoriaFromCache($examenes);
             $js_detalles = json_encode(['orden' => $orden->toArray(), 'examenes' => $examenes_temp]);
             Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, $js_detalles);
@@ -639,12 +647,12 @@ class OrdenLaboratorioController extends Controller
                     if ($examenReg->examen_id === null) {
                         array_push($examenesRemoved, $examenRedDes);
                         if ($examenReg->child) {
-                            AudDelExamJob::dispatch($examenReg->toArray(),$examenReg->IdExamen,$empleado_id);
+                            AudDelExamJob::dispatch($examenReg->toArray(), $examenReg->IdExamen, $empleado_id);
                             DB::delete("delete from Pruebas where IdExamen = '$examenReg->IdExamen'");
                             DB::delete("delete from Examenes WHERE IdExamen = '$examenReg->IdExamen'");
                         } else {
                             $subExamenes = $examenReg->subexamenes;
-                            AudDelExamJob::dispatch($examenReg->toArray(),$examenReg->IdExamen,$empleado_id);
+                            AudDelExamJob::dispatch($examenReg->toArray(), $examenReg->IdExamen, $empleado_id);
                             foreach ($subExamenes as $key => $subexamen) {
                                 DB::delete("delete from Pruebas where IdExamen = '$subexamen->IdExamen'");
                             }

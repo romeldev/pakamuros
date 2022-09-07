@@ -56,6 +56,7 @@ class ExamenPlantilla extends Model
         'Descripcion',
         'codigo',
         'Estado',
+        'confidencial',
         'IdAreaLaboratorio',
         'ExamenPlantilla_id',
         'child',
@@ -70,6 +71,7 @@ class ExamenPlantilla extends Model
      */
     protected $casts = [
         'child'              => 'boolean',
+        'confidencial'              => 'boolean',
         'ExamenPlantilla_id' => 'integer',
         'IdExamenPlantilla' => 'integer',
         'parent_id' => 'integer',
