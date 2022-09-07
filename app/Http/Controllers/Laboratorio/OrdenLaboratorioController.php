@@ -402,7 +402,7 @@ class OrdenLaboratorioController extends Controller
         $user = $orden->getCompleteUser();
         $pdf = new MPDFClass();
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
-        $usuarioGenera = "Generado por: " . $user == NULL ? '' : $user->FullName;
+        $usuarioGenera = "Generado por: " . $user == NULL ? 'Usuario no encontrado' : $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno;
 
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}| COMPLETADO POR: ' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
 
