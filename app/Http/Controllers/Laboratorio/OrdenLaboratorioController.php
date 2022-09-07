@@ -127,7 +127,7 @@ class OrdenLaboratorioController extends Controller
                 ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
                 ->update(['Estado' => $estado]);
             DB::commit();
-            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio);
+            auditStore( 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio, null, true,$request->IdEmpleado);
         } catch (\Throwable $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
@@ -402,7 +402,7 @@ class OrdenLaboratorioController extends Controller
         $user = $orden->getCompleteUser();
         $pdf = new MPDFClass();
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
-        $usuarioGenera = "Generado por: " . isset($user) ? '' : needle($user)->FullName;
+        $usuarioGenera = needle($user)->FullName;
 
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}| COMPLETADO POR: ' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
 
