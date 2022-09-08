@@ -68,15 +68,21 @@
         </template>
       </c-simple-data-table>
     </v-card-text>
+    <odonto-form
+      ref="frmRef"
+      :apiResource="apiResource"
+      @submited="$refs.dataRef.getRecordsByFilter()"
+    ></odonto-form>
   </v-card>
 </template>
 
 <script>
+import OdontoForm from "./components/Form.vue";
 export default {
-  components: {  },
+  components: { OdontoForm },
   data: () => ({
     donwload: false,
-    apiResource: "ce/atencion/odontologicas",
+    apiResource: "ce/atencion/odonto",
     headers: [],
     filters: {
       period: "between_dates",

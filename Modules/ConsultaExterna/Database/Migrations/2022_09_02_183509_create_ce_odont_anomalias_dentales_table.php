@@ -16,7 +16,8 @@ class CreateCeOdontAnomaliasDentalesTable extends Migration
         Schema::create('ce_odont_anomalias_dentales', function (Blueprint $table) {
             $table->id();
             $table->foreignId('evaluacion_id')->nullable()->constrained('ce_odont_evaluaciones');
-            $table->foreignId('seccion_dental_id')->nullable()->constrained('ce_odont_secciones_dentales');
+            $table->foreignId('diente_id')->nullable()->constrained('ce_odont_dientes');
+            $table->foreignId('seccion_id')->nullable()->constrained('ce_odont_tipos_secciones_dentales');
             $table->foreignId('tipo_anomalia_id')->nullable()->constrained('ce_odont_tipos_anomalias_dentales');
 
             $table->timestamps();

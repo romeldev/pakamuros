@@ -1,13 +1,13 @@
 <?php
 
-namespace Modules\ConsultaExterna\Models;
+namespace Modules\ConsultaExterna\Models\Odonto;
 
 use Illuminate\Database\Eloquent\Model;
 
-class TipoOclusal extends Model
+class TipoRaiz extends Model
 {
 
-    protected $table = "ce_odont_tipos_oclusales";
+    protected $table = "ce_odont_tipos_raiz";
     public $timestamps = false;
 
     protected $fillable = [
@@ -23,5 +23,10 @@ class TipoOclusal extends Model
                 'text'  => $item->nombre
             ];
         });
+    }
+
+    public function dientes()
+    {
+        return $this->hasMany(Diente::class);
     }
 }

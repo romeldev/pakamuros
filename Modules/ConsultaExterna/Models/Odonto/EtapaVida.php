@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\ConsultaExterna\Models;
+namespace Modules\ConsultaExterna\Models\Odonto;
 
 use Illuminate\Database\Eloquent\Model;
 

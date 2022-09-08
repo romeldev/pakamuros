@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\ConsultaExterna\Models\Odonto\Diente;
 
 class CreateCeOdontDientesTable extends Migration
 {
@@ -22,6 +23,10 @@ class CreateCeOdontDientesTable extends Migration
             $table->foreignId('tipo_oclusal_id')->constrained('ce_odont_tipos_oclusales');
             $table->timestamps();
         });
+
+        // Insertar dientes
+        Diente::insert($this->data());
+
     }
 
     /**
@@ -32,5 +37,76 @@ class CreateCeOdontDientesTable extends Migration
     public function down()
     {
         Schema::dropIfExists('ce_odont_dientes');
+    }
+
+    private function data() : array {
+        $cuadrantes = [1, 2, 3, 4, 5, 6, 7, 8];
+        $posiciones = [1, 2, 3, 4, 5, 6, 7, 8];
+        $tiposRaiz = [
+            '36' => 2,
+            '37' => 2,
+            '38' => 2,
+            '46' => 2,
+            '47' => 2,
+            '48' => 2,
+            '74' => 2,
+            '75' => 2,
+            '84' => 2,
+            '85' => 2,
+            '14' => 3,
+            '24' => 4,
+            '16' => 5,
+            '17' => 5,
+            '18' => 5,
+            '26' => 5,
+            '27' => 5,
+            '28' => 5,
+            '54' => 5,
+            '55' => 5,
+            '64' => 5,
+            '65' => 5,
+        ];
+        $tiposOclusales = [
+            '14' => 2,
+            '15' => 2,
+            '24' => 2,
+            '25' => 2,
+            '34' => 2,
+            '35' => 2,
+            '44' => 2,
+            '45' => 2,
+            '54' => 3,
+            '64' => 3,
+            '16' => 4,
+            '17' => 4,
+            '18' => 4,
+            '26' => 4,
+            '27' => 4,
+            '28' => 4,
+            '37' => 4,
+            '38' => 4,
+            '47' => 4,
+            '48' => 4,
+            '75' => 5,
+            '85' => 5,
+            '46' => 6,
+            '47' => 7,
+        ];
+        $output = [];
+        foreach ($cuadrantes as $c) {
+            foreach ($posiciones as $p) {
+                if ($c > 4 && $p > 5) {
+                    break;
+                }
+                array_push($output, [
+                    'odontograma_id' => 1,
+                    'cuadrante' => $c,
+                    'posicion' => $p,
+                    'tipo_raiz_id' => isset($tiposRaiz["$c$p"]) ? $tiposRaiz["$c$p"] : 1,
+                    'tipo_oclusal_id' => isset($tiposOclusales["$c$p"]) ? $tiposOclusales["$c$p"] : 1,
+                ]);
+            }
+        }
+        return $output;
     }
 }

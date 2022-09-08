@@ -6,8 +6,8 @@ export default [
         props: { clave: "BS" },
     },
     {
-        path: "/spa/consulta_externa/atencion_medica",
-        name: "atencion_medica",
-        component: require('./views/atencion_medica/Index').default,
+        path: "/spa/consulta_externa/odonto",
+        name: "ce.odonto",
+        component: require('./views/odonto/Index').default,
     },
 ];

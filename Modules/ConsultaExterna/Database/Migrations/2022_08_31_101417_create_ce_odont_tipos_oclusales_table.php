@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\ConsultaExterna\Models\TipoOclusal;
+use Modules\ConsultaExterna\Models\Odonto\TipoOclusal;
 
 class CreateCeOdontTiposOclusalesTable extends Migration
 {
@@ -38,6 +38,6 @@ class CreateCeOdontTiposOclusalesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ce_odont_oclusales');
+        Schema::dropIfExists('ce_odont_tipos_oclusales');
     }
 }

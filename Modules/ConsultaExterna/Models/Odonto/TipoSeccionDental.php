@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\ConsultaExterna\Models;
+namespace Modules\ConsultaExterna\Models\Odonto;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -25,5 +25,10 @@ class TipoSeccionDental extends Model
                 'text'  => $item->nombre
             ];
         });
+    }
+
+    public function dientes()
+    {
+        return $this->hasMany(Diente::class);
     }
 }

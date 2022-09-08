@@ -19,7 +19,7 @@ Route::group(['prefix' => 'ce'], function () {
     Route::group(['prefix' => 'atencion'], function () {
 
         // ATENCIONES ODONTOLOGICAS - CONSULTA EXTERNA
-        Route::group(['prefix' => 'odontologica'], function () {
+        Route::group(['prefix' => 'odonto'], function () {
             Route::get('filter', 'AtencionOdontologicaController@filter');
             Route::get('records', 'AtencionOdontologicaController@records');
             Route::get('{type}', 'AtencionOdontologicaController@download');
