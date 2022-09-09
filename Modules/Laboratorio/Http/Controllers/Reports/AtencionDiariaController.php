@@ -29,14 +29,10 @@ class AtencionDiariaController extends Controller
         $periodo = (new PeriodoHelper($request))->getPeriod('Y-m-d');
         $d_start = $periodo->start;
         $d_end = $periodo->end;
-        /*$query = OrdenLaboratorio::whereBetween(DB::Raw("CONVERT(date, OrdenesLaboratorio.FechaCreacion)"), [$d_start, $d_end])
-            ->leftJoin('Examenes as exam', 'OrdenesLaboratorio.IdOrdenLaboratorio', '=', 'exam.IdOrdenLaboratorio')
-            ->leftJoin('AreasLaboratorio AS al', 'exam.IdAreaLaboratorio', '=', 'al.IdAreaLaboratorio')
-            ->orderBy('OrdenesLaboratorio.FechaCreacion', 'DESC')
-            ->orderBy('ApellidosNombres', 'DESC')
-            ->orderBy('al.Nombre', 'DESC');*/
         $query = DB::table('Examenes as exam')
-            ->selectRaw("ts.Descripcion AS tipo_servicio, s.Nombre AS servicio, exam.Descripcion AS examen, COUNT(exam.Descripcion) AS cant")
+            ->selectRaw("exam.IdOrdenLaboratorio, ol.TipoReferencia,ol.EstadoImpresion,ol.NroDocumento,ol.NroHistoriaClinica,ol.ApellidosNombres,ol.id_atencion,
+            ol.Sexo,ol.Edad, ol.FechaCreacion,ol.TipoSeguro,ol.IdProcedencia,ol.DescripcionProcedencia,ts.Descripcion AS TIPO_SERVICIO,
+            ol.IdServicio,ol.DescripcionServicio,ol.DescripcionMedicoTratante,exam.Descripcion AS examen,al.Nombre AS area_lab")
             ->join('AreasLaboratorio AS al', 'exam.IdAreaLaboratorio', '=', 'al.IdAreaLaboratorio')
             ->join('OrdenesLaboratorio AS ol', 'exam.IdOrdenLaboratorio', '=', 'ol.IdOrdenLaboratorio')
             ->join(DB::Raw("SIGH.dbo.Servicios AS s"), 'ol.IdServicio', '=', 's.IdServicio')
@@ -46,19 +42,6 @@ class AtencionDiariaController extends Controller
             ->orderBy('ol.FechaCreacion', 'DESC')
             ->orderBy('ol.ApellidosNombres', 'DESC')
             ->orderBy('al.Nombre', 'DESC');
-        /*$query = DB::table('OrdenesLaboratorio as ol')
-            ->selectRaw("e.IdOrdenLaboratorio, ol.TipoReferencia,ol.EstadoImpresion,ol.NroDocumento,ol.NroHistoriaClinica,ol.ApellidosNombres,ol.id_atencion,
-                                    ol.Sexo,ol.Edad, ol.FechaCreacion,ol.TipoSeguro,ol.IdProcedencia,ol.DescripcionProcedencia,ts.Descripcion AS TIPO_SERVICIO,
-                                    ol.IdServicio,ol.DescripcionServicio,ol.DescripcionMedicoTratante,e.Descripcion AS examen,al.Nombre AS area_lab")
-            ->join('Examenes AS e', 'ol.IdOrdenLaboratorio', '=', 'e.IdOrdenLaboratorio')
-            ->join('AreasLaboratorio AS al', 'e.IdAreaLaboratorio', '=', 'al.IdAreaLaboratorio')
-            ->join(DB::Raw("SIGH.dbo.Servicios AS s"), 'ol.IdServicio', '=', 's.IdServicio')
-            ->join(DB::Raw("SIGH.dbo.TiposServicio AS ts"), 's.IdTipoServicio', '=', 'ts.IdTipoServicio')
-            ->whereNull('e.examen_id')
-            ->whereRaw("ol.FechaCreacion BETWEEN {ts'$d_start'} AND {ts'$d_end'}")
-            ->orderBy('ol.FechaCreacion', 'DESC')
-            ->orderBy('ol.ApellidosNombres', 'DESC')
-            ->orderBy('al.Nombre', 'DESC');*/
 
         return $query;
     }
