@@ -19,6 +19,7 @@ class AtencionDiariaController extends Controller
     }
     public function records(Request $request)
     {
+        dd($request->all());
         $records = $this->getRecords($request->all());
         $per_page = $request->per_page ?? 6;
         return AtencionDiariaResources::collection($records->paginate($per_page));
@@ -42,7 +43,6 @@ class AtencionDiariaController extends Controller
             ->orderBy('ol.ApellidosNombres', 'DESC')
             ->orderBy('al.Nombre', 'DESC');
 
-        dd($query->get());
         return $query;
     }
     public function pdf(Request $request)
