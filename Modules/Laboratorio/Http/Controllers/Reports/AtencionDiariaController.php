@@ -19,7 +19,6 @@ class AtencionDiariaController extends Controller
     }
     public function records(Request $request)
     {
-        dd($request->all());
         $records = $this->getRecords($request->all());
         $per_page = $request->per_page ?? 6;
         return AtencionDiariaResources::collection($records->paginate($per_page));
@@ -29,6 +28,7 @@ class AtencionDiariaController extends Controller
         $periodo = (new PeriodoHelper($request))->getPeriod('Y-m-d H:i:s');
         $d_start = $periodo->start;
         $d_end = $periodo->end;
+        dd($periodo);
         $query = DB::table('OrdenesLaboratorio as ol')
             ->selectRaw("e.IdOrdenLaboratorio, ol.TipoReferencia,ol.EstadoImpresion,ol.NroDocumento,ol.NroHistoriaClinica,ol.ApellidosNombres,ol.id_atencion,
                                     ol.Sexo,ol.Edad, ol.FechaCreacion,ol.TipoSeguro,ol.IdProcedencia,ol.DescripcionProcedencia,ts.Descripcion AS TIPO_SERVICIO,
