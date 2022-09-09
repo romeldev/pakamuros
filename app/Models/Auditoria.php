@@ -103,10 +103,10 @@ class Auditoria extends Model
     {
         if ($idEmpleado) {
             //Habilito la inserción de primary key
-            $maxAudId = Auditoria::max('IdAuditoria');
-            DB::unprepared('SET IDENTITY_INSERT Auditorias ON');
+            //$maxAudId = Auditoria::max('IdAuditoria');
+            //DB::unprepared('SET IDENTITY_INSERT Auditorias ON');
             DB::table('Auditorias')->insert([
-                'IdAuditoria'    => (int) $maxAudId + 1,
+              //  'IdAuditoria'    => (int) $maxAudId + 1,
                 'IdEmpleado'     => $idEmpleado,
                 'Tabla'          => $tabla,
                 'Accion'         => $accion,
@@ -115,7 +115,7 @@ class Auditoria extends Model
                 'show_details'   => $showDetails,
             ]);
             //Deshabilito la inserción de primary key
-            DB::unprepared('SET IDENTITY_INSERT Auditorias OFF');
+            //DB::unprepared('SET IDENTITY_INSERT Auditorias OFF');
         } else {
             throw new UserUnauthorizedException();
         }
