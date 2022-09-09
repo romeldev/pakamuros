@@ -4,6 +4,7 @@ namespace Modules\ConsultaExterna\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\ConsultaExterna\Http\Resources\Odonto\CuadranteResource;
 use Modules\ConsultaExterna\Models\Odonto\Odontograma;
 use Modules\ConsultaExterna\Models\Odonto\TipoTratamiento;
 
@@ -28,11 +29,8 @@ class CommonController extends Controller
     private function getMetaCRUDOdonto($request)
     {
         $data = [];
-        $odonto = Odontograma::with(['dientes' => function ($query) {
-            $query->with(['tipoRaiz', 'tipoOclusal']);
-        }])->first();
-        $data['odontograma'] = $odonto->dientes->groupBy('cuadrante');
-
+        $odonto = Odontograma::first();
+        $data['odontograma'] =  $odonto->default_dientes;
 
         return $data;
     }

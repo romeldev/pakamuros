@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Models\Odonto;
 
 use Illuminate\Database\Eloquent\Model;
+use Modules\ConsultaExterna\Http\Resources\Odonto\DienteResource;
 
 class Odontograma extends Model
 {
@@ -33,5 +34,14 @@ class Odontograma extends Model
     public function tratamientos()
     {
         return $this->belongsToMany(TipoTratamiento::class, 'ce_odont_dientes_tratamientos', 'odontograma_id', 'tratamiento_id');
+    }
+
+    public function getDefaultDientesAttribute()
+    {
+        return $this->dientes()->with(['tipoRaiz', 'tipoOclusal'])->get()->groupBy('cuadrante')->mapWithKeys(function ($cuadrante, $key) {
+            return [$key => $cuadrante->map(function ($diente) {
+                return new DienteResource($diente);
+            })];
+        });
     }
 }

@@ -131,6 +131,11 @@ class MPDFClass
         return $this->mpdf->SetHTMLFooter(View::make($view, $data, $mergeData)->render());
     }
 
+    public function SetFooter($footer)
+    {
+        return $this->mpdf->SetFooter($footer);
+    }
+
 	/**
 	 * Load a View and convert to HTML
 	 *

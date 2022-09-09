@@ -9,7 +9,10 @@ $records = $resources['records'];
         <thead>
             <tr>
                 @foreach ($headers as $header)
-                    <th style="font-weight: bold;">{{ needle($header)->text }}</th>
+                @php
+                    $header = needle($header)->text ?? $header;
+                @endphp
+                    <th style="font-weight: bold;">{{ $header }}</th>
                 @endforeach
             </tr>
         </thead>
@@ -17,7 +20,10 @@ $records = $resources['records'];
             @foreach ($records as $record)
                 <tr>
                     @foreach ($headers as $header)
-                        <td>{{ needle($record)->{needle($header)->value} }}</td>
+                    @php
+                        $header = needle($header)->text ?? $header;
+                    @endphp
+                        <td>{{ needle($record)->{$header} }}</td>
                     @endforeach
                 </tr>
             @endforeach
