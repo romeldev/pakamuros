@@ -29,9 +29,9 @@ class AtencionDiariaController extends Controller
         $periodo = (new PeriodoHelper($request))->getPeriod('Y-m-d H:i:s');
         $d_start = $periodo->start;
         $d_end = $periodo->end;
-        $query = OrdenLaboratorio::whereRaw("ol.FechaCreacion BETWEEN {ts'$d_start'} AND {ts'$d_end'}")
-            ->orderBy('ol.FechaCreacion', 'DESC')
-            ->orderBy('ol.ApellidosNombres', 'DESC')
+        $query = OrdenLaboratorio::whereRaw("FechaCreacion BETWEEN {ts'$d_start'} AND {ts'$d_end'}")
+            ->orderBy('FechaCreacion', 'DESC')
+            ->orderBy('ApellidosNombres', 'DESC')
             ->orderBy('al.Nombre', 'DESC');
         /*$query = DB::table('OrdenesLaboratorio as ol')
             ->selectRaw("e.IdOrdenLaboratorio, ol.TipoReferencia,ol.EstadoImpresion,ol.NroDocumento,ol.NroHistoriaClinica,ol.ApellidosNombres,ol.id_atencion,
