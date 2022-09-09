@@ -29,8 +29,9 @@ class AtencionDiariaController extends Controller
         $periodo = (new PeriodoHelper($request))->getPeriod('Y-m-d H:i:s');
         $d_start = $periodo->start;
         $d_end = $periodo->end;
-        $query = OrdenLaboratorio::whereRaw("OrdenesLaboratorio.FechaCreacion BETWEEN {ts'$d_start'} AND {ts'$d_end'}")
-            ->leftJoin('Examenes as exam', 'OrdenesLaboratorio.IdOrdenLaboratorio', '=', 'exam.IdOrdenLaboratorio')
+        $query = OrdenLaboratorio::
+             //whereRaw("OrdenesLaboratorio.FechaCreacion BETWEEN {ts'$d_start'} AND {ts'$d_end'}")
+              leftJoin('Examenes as exam', 'OrdenesLaboratorio.IdOrdenLaboratorio', '=', 'exam.IdOrdenLaboratorio')
             ->leftJoin('AreasLaboratorio AS al', 'exam.IdAreaLaboratorio', '=', 'al.IdAreaLaboratorio')
             ->orderBy('OrdenesLaboratorio.FechaCreacion', 'DESC')
             ->orderBy('ApellidosNombres', 'DESC')
