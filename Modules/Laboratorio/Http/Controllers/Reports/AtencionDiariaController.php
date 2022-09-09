@@ -29,14 +29,7 @@ class AtencionDiariaController extends Controller
         $periodo = (new PeriodoHelper($request))->getPeriod('Y-m-d H:i:s');
         $d_start = $periodo->start;
         $d_end = $periodo->end;
-        $query = OrdenLaboratorio::
-             //whereRaw("OrdenesLaboratorio.FechaCreacion BETWEEN {ts'$d_start'} AND {ts'$d_end'}")
-              leftJoin('Examenes as exam', 'OrdenesLaboratorio.IdOrdenLaboratorio', '=', 'exam.IdOrdenLaboratorio')
-            ->leftJoin('AreasLaboratorio AS al', 'exam.IdAreaLaboratorio', '=', 'al.IdAreaLaboratorio')
-            ->orderBy('OrdenesLaboratorio.FechaCreacion', 'DESC')
-            ->orderBy('ApellidosNombres', 'DESC')
-            ->orderBy('al.Nombre', 'DESC');
-        /*$query = DB::table('OrdenesLaboratorio as ol')
+        $query = DB::table('OrdenesLaboratorio as ol')
             ->selectRaw("e.IdOrdenLaboratorio, ol.TipoReferencia,ol.EstadoImpresion,ol.NroDocumento,ol.NroHistoriaClinica,ol.ApellidosNombres,ol.id_atencion,
                                     ol.Sexo,ol.Edad, ol.FechaCreacion,ol.TipoSeguro,ol.IdProcedencia,ol.DescripcionProcedencia,ts.Descripcion AS TIPO_SERVICIO,
                                     ol.IdServicio,ol.DescripcionServicio,ol.DescripcionMedicoTratante,e.Descripcion AS examen,al.Nombre AS area_lab")
@@ -45,10 +38,11 @@ class AtencionDiariaController extends Controller
             ->join(DB::Raw("SIGH.dbo.Servicios AS s"), 'ol.IdServicio', '=', 's.IdServicio')
             ->join(DB::Raw("SIGH.dbo.TiposServicio AS ts"), 's.IdTipoServicio', '=', 'ts.IdTipoServicio')
             ->whereNull('e.examen_id')
+            ->whereBetween(DB::Raw("CONVERT(date, OrdenesLaboratorio.FechaCreacion)"), [$d_start, $d_end])
             ->whereRaw("ol.FechaCreacion BETWEEN {ts'$d_start'} AND {ts'$d_end'}")
             ->orderBy('ol.FechaCreacion', 'DESC')
             ->orderBy('ol.ApellidosNombres', 'DESC')
-            ->orderBy('al.Nombre', 'DESC');*/
+            ->orderBy('al.Nombre', 'DESC');
 
         return $query;
     }
