@@ -16,7 +16,7 @@ class AtencionDiariaController extends Controller
 {
     public function filter(Request $request)
     {
-        //dd('paso');
+        return [];
     }
     public function records(Request $request)
     {
