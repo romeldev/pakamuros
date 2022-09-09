@@ -38,7 +38,7 @@ class AtencionDiariaController extends Controller
             ->join(DB::Raw("SIGH.dbo.Servicios AS s"), 'ol.IdServicio', '=', 's.IdServicio')
             ->join(DB::Raw("SIGH.dbo.TiposServicio AS ts"), 's.IdTipoServicio', '=', 'ts.IdTipoServicio')
             ->whereNull('e.examen_id')
-            ->whereBetween(DB::Raw("CONVERT(date, OrdenesLaboratorio.FechaCreacion)"), [$d_start, $d_end])
+            ->whereBetween(DB::Raw("CONVERT(date, ol.FechaCreacion)"), [$d_start, $d_end])
             ->whereRaw("ol.FechaCreacion BETWEEN {ts'$d_start'} AND {ts'$d_end'}")
             ->orderBy('ol.FechaCreacion', 'DESC')
             ->orderBy('ol.ApellidosNombres', 'DESC')
