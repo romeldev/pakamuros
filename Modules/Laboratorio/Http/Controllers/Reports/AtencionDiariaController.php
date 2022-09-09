@@ -42,6 +42,7 @@ class AtencionDiariaController extends Controller
             ->orderBy('ol.ApellidosNombres', 'DESC')
             ->orderBy('al.Nombre', 'DESC');
 
+        dd($query->get());
         return $query;
     }
     public function pdf(Request $request)
