@@ -30,6 +30,8 @@ class AtencionDiariaController extends Controller
         $d_start = $periodo->start;
         $d_end = $periodo->end;
         $query = OrdenLaboratorio::whereRaw("FechaCreacion BETWEEN {ts'$d_start'} AND {ts'$d_end'}")
+            ->leftJoin('Examenes as exam', 'OrdenLaboratorio.IdOrdenLaboratorio', '=', 'exam.IdOrdenLaboratorio')
+            ->leftJoin('AreasLaboratorio AS al', 'exam.IdAreaLaboratorio', '=', 'al.IdAreaLaboratorio')
             ->orderBy('FechaCreacion', 'DESC')
             ->orderBy('ApellidosNombres', 'DESC')
             ->orderBy('al.Nombre', 'DESC');
