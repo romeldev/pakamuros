@@ -12,5 +12,5 @@
 */
 
 Route::prefix('emergencia')->group(function() {
-    Route::get('/', 'EmergenciaController@index');
+    Route::get('/test', 'TestController@index');
 });

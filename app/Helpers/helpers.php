@@ -98,3 +98,5 @@ if (!function_exists('auditStore')) {
         return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
     }
 }
+
+
