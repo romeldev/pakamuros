@@ -12,6 +12,7 @@ class Diente extends Model
 
     protected $fillable = [
         "odontograma_id",
+        "cuadrante_text",
         "cuadrante",
         "posicion",
         "tipo_raiz_id",

@@ -38,9 +38,9 @@ class Odontograma extends Model
 
     public function getDefaultDientesAttribute()
     {
-        return $this->dientes()->with(['tipoRaiz', 'tipoOclusal'])->get()->groupBy('cuadrante')->mapWithKeys(function ($cuadrante, $key) {
-            return [$key => $cuadrante->map(function ($diente) {
-                return new DienteResource($diente);
+        return $this->dientes()->with(['tipoRaiz', 'tipoOclusal'])->get()->groupBy('cuadrante_text')->mapWithKeys(function ($item, $key) {
+            return [$key => $item->mapWithKeys(function ($item, $key) {
+                return [$item->posicion => new DienteResource($item)];
             })];
         });
     }
