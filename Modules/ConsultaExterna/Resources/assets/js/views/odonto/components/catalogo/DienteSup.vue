@@ -31,8 +31,18 @@
       class="diente"
     />
     <!-- Start Oclusales -->
-    <oclu-tipo-uno-a v-if="oclusal.clave == 'oclusal_tipo_1d1m'"></oclu-tipo-uno-a>
-    <oclu-tipo-uno-b v-if="oclusal.clave == 'oclusal_tipo_1v1p'"></oclu-tipo-uno-b>
+    <oclu-tipo-uno-a
+      v-if="oclusal.clave == 'oclusal_tipo_1d1m'"
+    ></oclu-tipo-uno-a>
+    <oclu-tipo-uno-b
+      v-else-if="oclusal.clave == 'oclusal_tipo_1v1p'"
+    ></oclu-tipo-uno-b>
+    <oclu-tipo-tres
+      v-else-if="oclusal.clave == 'oclusal_tipo_2v1p'"
+    ></oclu-tipo-tres>
+    <oclu-tipo-cuatro
+      v-else-if="oclusal.clave == 'oclusal_tipo_4'"
+    ></oclu-tipo-cuatro>
     <!-- End Oclusales -->
   </svg>
 </template>
@@ -42,17 +52,25 @@ import RaizUno from "./raices/RaizUno";
 import RaizDosA from "./raices/RaizDosA";
 import RaizDosB from "./raices/RaizDosB";
 import RaizTres from "./raices/RaizTres";
-import OcluTipoUnoA from "./oclusales/TipoUnodUnom.vue"
-import OcluTipoUnoB from "./oclusales/TipoUnovUnop.vue"
+import OcluTipoUnoA from "./oclusales/TipoUnodUnom.vue";
+import OcluTipoUnoB from "./oclusales/TipoUnovUnop.vue";
+import OcluTipoTres from "./oclusales/TipoTres.vue";
+import OcluTipoCuatro from "./oclusales/TipoCuatro.vue";
 export default {
   name: "Diente",
   props: {
     raiz: { type: Object },
     oclusal: { type: Object },
   },
-  components: { RaizUno, RaizTres, RaizDosA, RaizDosB, OcluTipoUnoA, OcluTipoUnoB },
+  components: {
+    RaizUno,
+    RaizTres,
+    RaizDosA,
+    RaizDosB,
+    OcluTipoUnoA,
+    OcluTipoUnoB,
+    OcluTipoTres,
+    OcluTipoCuatro,
+  },
 };
 </script>
-
-<style>
-</style>

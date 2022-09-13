@@ -27,7 +27,7 @@ class CreateCeOdontTiposOclusalesTable extends Migration
             ['nombre' => 'oclusal_tipo_4', 'clave' => 'oclusal_tipo_4'],
             ['nombre' => 'oclusal_tipo_5_A', 'clave' => 'oclusal_tipo_5_2v3p'],
             ['nombre' => 'oclusal_tipo_5_B', 'clave' => 'oclusal_tipo_5_1d_2v2P'],
-            ['nombre' => 'oclusal_tipo_5_B', 'clave' => 'oclusal_tipo_5_2v2P_1m'],
+            ['nombre' => 'oclusal_tipo_5_C', 'clave' => 'oclusal_tipo_5_2v2P_1m'],
         ]);
     }
 

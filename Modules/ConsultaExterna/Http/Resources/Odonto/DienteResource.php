@@ -19,6 +19,7 @@ class DienteResource extends JsonResource
             'odontograma_id'   => $this->odontograma_id,
             'posicion'         => $this->posicion,
             'cuadrante'        => $this->cuadrante,
+            'cuadrante_text'        => $this->cuadrante_text,
             'tipo_raiz_id'     => $this->tipo_raiz_id,
             'tipo_raiz'        => new TipoRaizResource($this->tipoRaiz),
             'tipo_oclusal_id'  => $this->tipo_oclusal_id,

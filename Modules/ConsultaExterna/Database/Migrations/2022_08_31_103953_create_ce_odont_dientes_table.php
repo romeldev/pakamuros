@@ -42,7 +42,7 @@ class CreateCeOdontDientesTable extends Migration
 
     private function data() : array {
         $cuadrantes = [1, 2, 3, 4, 5, 6, 7, 8];
-        $cuadrates_text = ['sup_izq', 'sup_der', 'inf_izq', 'inf_der', 'sup_izq_infante', 'sup_der_infante', 'inf_izq_infante', 'inf_der_infante'];
+        $cuadrates_text = ['sup_izq', 'sup_der',  'inf_der', 'inf_izq', 'sup_izq_infante', 'sup_der_infante', 'inf_der_infante' , 'inf_izq_infante'];
         $posiciones = [1, 2, 3, 4, 5, 6, 7, 8];
         $tiposRaiz = [
             '36' => 2,
@@ -71,28 +71,32 @@ class CreateCeOdontDientesTable extends Migration
         $tiposOclusales = [
             '14' => 2,
             '15' => 2,
-            '24' => 2,
-            '25' => 2,
-            '34' => 2,
-            '35' => 2,
-            '44' => 2,
-            '45' => 2,
-            '54' => 3,
-            '64' => 3,
             '16' => 4,
             '17' => 4,
             '18' => 4,
+            '24' => 2,
+            '25' => 2,
             '26' => 4,
             '27' => 4,
             '28' => 4,
+            '34' => 2,
+            '35' => 2,
+            '36' => 7,
             '37' => 4,
             '38' => 4,
+            '44' => 2,
+            '45' => 2,
+            '46' => 6,
             '47' => 4,
             '48' => 4,
+            '54' => 3,
+            '55' => 4,
+            '64' => 3,
+            '65' => 4,
+            '74' => 4,
             '75' => 5,
+            '84' => 4,
             '85' => 5,
-            '46' => 6,
-            '47' => 7,
         ];
         $output = [];
         foreach ($cuadrantes as $c) {

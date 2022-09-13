@@ -13,81 +13,122 @@
     <template v-slot:titleappend> </template>
     <template v-slot:body>
       <div class="row">
-        <div class="col-12 text-center">
-          <template
-            v-for="i in meta.odontograma ? meta.odontograma.sup_izq : []"
-          >
-            <diente-sup
-              :key="`${i.cuadrante}${i.posicion}`"
-              :id="`${i.cuadrante}${i.posicion}`"
-              :raiz="i.tipo_raiz"
-              :oclusal="i.tipo_oclusal"
-            ></diente-sup>
-          </template>
-          <diente-sup
-            v-for="i in meta.odontograma ? meta.odontograma.sup_der : []"
-            :key="`${i.cuadrante}${i.posicion}`"
-            :id="`${i.cuadrante}${i.posicion}`"
-            :raiz="i.tipo_raiz"
-            :oclusal="i.tipo_oclusal"
-          ></diente-sup>
-        </div>
-        <div class="col-12 text-center">
-          <diente-sup
-            v-for="i in meta.odontograma
-              ? meta.odontograma.sup_izq_infante
-              : []"
-            :key="`${i.cuadrante}${i.posicion}`"
-            :id="`${i.cuadrante}${i.posicion}`"
-            :raiz="i.tipo_raiz"
-            :oclusal="i.tipo_oclusal"
-          ></diente-sup>
-          <diente-sup
-            v-for="i in meta.odontograma
-              ? meta.odontograma.sup_der_infante
-              : []"
-            :key="`${i.cuadrante}${i.posicion}`"
-            :id="`${i.cuadrante}${i.posicion}`"
-            :raiz="i.tipo_raiz"
-            :oclusal="i.tipo_oclusal"
-          ></diente-sup>
-        </div>
-        <div class="col-12 text-center">
-          <diente-inf
-            v-for="i in meta.odontograma
-              ? meta.odontograma.inf_izq_infante
-              : []"
-            :key="`${i.cuadrante}${i.posicion}`"
-            :id="`${i.cuadrante}${i.posicion}`"
-            :raiz="i.tipo_raiz"
-            :oclusal="i.tipo_oclusal"
-          ></diente-inf>
-          <diente-inf
-            v-for="i in meta.odontograma
-              ? meta.odontograma.inf_der_infante
-              : []"
-            :key="`${i.cuadrante}${i.posicion}`"
-            :id="`${i.cuadrante}${i.posicion}`"
-            :raiz="i.tipo_raiz"
-            :oclusal="i.tipo_oclusal"
-          ></diente-inf>
-        </div>
-        <div class="col-12 text-center">
-          <diente-inf
-            v-for="i in meta.odontograma ? meta.odontograma.inf_izq : []"
-            :key="`${i.cuadrante}${i.posicion}`"
-            :id="`${i.cuadrante}${i.posicion}`"
-            :raiz="i.tipo_raiz"
-            :oclusal="i.tipo_oclusal"
-          ></diente-inf>
-          <diente-inf
-            v-for="i in meta.odontograma ? meta.odontograma.inf_der : []"
-            :key="`${i.cuadrante}${i.posicion}`"
-            :id="`${i.cuadrante}${i.posicion}`"
-            :raiz="i.tipo_raiz"
-            :oclusal="i.tipo_oclusal"
-          ></diente-inf>
-        </div>
+        <table>
+          <tr>
+            <td
+              v-for="i in meta.odontograma ? meta.odontograma.sup : []"
+              class="text-center"
+            >
+              <tr>
+                <td>
+                  <v-text-field
+                    :label="`${i.cuadrante}${i.posicion}`"
+                    dense
+                    hide-details
+                    outlined
+                  ></v-text-field>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <diente-sup
+                    :key="`${i.cuadrante}${i.posicion}`"
+                    :id="`${i.cuadrante}${i.posicion}`"
+                    :raiz="i.tipo_raiz"
+                    :oclusal="i.tipo_oclusal"
+                  ></diente-sup>
+                </td>
+              </tr>
+            </td>
+          </tr>
+        </table>
+        <table>
+          <tr>
+            <td
+              v-for="i in meta.odontograma ? meta.odontograma.sup_infante : []"
+              class="text-center"
+            >
+              <tr>
+                <td>
+                  <v-text-field
+                    :label="`${i.cuadrante}${i.posicion}`"
+                    dense
+                    hide-details
+                    outlined
+                  ></v-text-field>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <diente-sup
+                    :key="`${i.cuadrante}${i.posicion}`"
+                    :id="`${i.cuadrante}${i.posicion}`"
+                    :raiz="i.tipo_raiz"
+                    :oclusal="i.tipo_oclusal"
+                  ></diente-sup>
+                </td>
+              </tr>
+            </td>
+          </tr>
+        </table>
+        <table>
+          <tr>
+            <td
+              v-for="i in meta.odontograma ? meta.odontograma.inf_infante : []"
+              class="text-center"
+            >
+              <tr>
+                <td>
+                  <diente-inf
+                    :key="`${i.cuadrante}${i.posicion}`"
+                    :id="`${i.cuadrante}${i.posicion}`"
+                    :raiz="i.tipo_raiz"
+                    :oclusal="i.tipo_oclusal"
+                  ></diente-inf>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <v-text-field
+                    :label="`${i.cuadrante}${i.posicion}`"
+                    dense
+                    hide-details
+                    outlined
+                  ></v-text-field>
+                </td>
+              </tr>
+            </td>
+          </tr>
+        </table>
+        <table>
+          <tr>
+            <td
+              v-for="i in meta.odontograma ? meta.odontograma.inf : []"
+              class="text-center"
+            >
+              <tr>
+                <td>
+                  <diente-inf
+                    :key="`${i.cuadrante}${i.posicion}`"
+                    :id="`${i.cuadrante}${i.posicion}`"
+                    :raiz="i.tipo_raiz"
+                    :oclusal="i.tipo_oclusal"
+                  ></diente-inf>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <v-text-field
+                    :label="`${i.cuadrante}${i.posicion}`"
+                    dense
+                    hide-details
+                    outlined
+                  ></v-text-field>
+                </td>
+              </tr>
+            </td>
+          </tr>
+        </table>
       </div>
     </template>
   </c-resource-form>
@@ -102,7 +143,7 @@ export default {
     icon: "mdi-clipboard-list",
     title: "FICHA DE EVALUACIÓN ODONTOLOGICA",
     dialog: true,
-    dialogWidth: "60rem",
+    dialogWidth: "55rem",
     metaService: "getMetaCRUDOdonto", //si es null no hace request
     meta: [],
     loading: false,
@@ -320,7 +361,7 @@ export default {
   stroke-width: 1px;
 }
 /deep/ .diente {
-  fill-opacity: 0;
+  fill: white;
   stroke: black;
   stroke-width: 1px;
 }
@@ -350,5 +391,8 @@ export default {
 /deep/ .implante {
   fill: none;
   opacity: 0;
+}
+/deep/ polygon:hover {
+  fill: red;
 }
 </style>
