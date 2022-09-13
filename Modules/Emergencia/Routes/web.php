@@ -12,5 +12,13 @@
 */
 
 Route::prefix('emergencia')->group(function() {
+
+    Route::get('/common', 'CommonController@index');
+
     Route::get('/test', 'TestController@index');
+
+    Route::get('/admision/meta-ingreso', 'AdmisionController@metaIngreso');
+    
+    Route::get('/admision/meta', 'AdmisionController@metaData');
+    Route::get('/admision/buscar-paciente', 'AdmisionController@buscarPaciente');
 });

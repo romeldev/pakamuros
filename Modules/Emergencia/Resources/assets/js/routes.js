@@ -7,6 +7,12 @@ export default [
     {
         path: "/spa/emergencia/admision",
         name: "emer.admision",
-        component: require('@moduleHosp/views/admision/Index').default,
+        component: require('@moduleEmer/views/admision/Index').default,
+    },
+
+    {
+        path: "/spa/emergencia/admision/registrar",
+        name: "emer.admision",
+        component: require('@moduleEmer/views/admision/components/registrar/Index').default,
     },
 ];

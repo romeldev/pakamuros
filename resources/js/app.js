@@ -11,6 +11,7 @@ Vue.component('sesgalenplus-sis-filiacion', require('./components/sisGalenPlus/S
 Vue.component('modal-items-examen-plantilla', require('./views/laboratorio/examenPlantillas/ModalItemsPlantilla.vue').default);
 Vue.component('formulario-item-plantilla', require('./views/laboratorio/itemsPlantilla/Formulario.vue').default);
 
+
 //support vue-the-mask
 import VueTheMask from 'vue-the-mask'
 Vue.use(VueTheMask)

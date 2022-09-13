@@ -8177,7 +8177,8 @@ class Procedure
 	}
 
 	public static function MedicosFiltrar($lcFiltro) { 
-		$data = self::DB()->select("EXEC MedicosFiltrar ?", [$lcFiltro]); 
+		// $data = self::DB()->select("EXEC MedicosFiltrar ?", [$lcFiltro]); 
+		$data = self::DB()->select("EXEC MedicosFiltrar $lcFiltro"); 
 		return $data; 
 	}
 
