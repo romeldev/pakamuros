@@ -13,95 +13,91 @@
     <template v-slot:titleappend> </template>
     <template v-slot:body>
       <div class="row">
-        <div>
-          <svg
-            height="100"
-            width="50"
+        <div class="col-12 text-center">
+          <template
+            v-for="i in meta.odontograma ? meta.odontograma.sup_izq : []"
+          >
+            <diente-sup
+              :key="`${i.cuadrante}${i.posicion}`"
+              :id="`${i.cuadrante}${i.posicion}`"
+              :raiz="i.tipo_raiz"
+              :oclusal="i.tipo_oclusal"
+            ></diente-sup>
+          </template>
+          <diente-sup
             v-for="i in meta.odontograma ? meta.odontograma.sup_der : []"
             :key="`${i.cuadrante}${i.posicion}`"
             :id="`${i.cuadrante}${i.posicion}`"
-          >
-            <polygon
-              points="10,15 15,10 50,45 45,50"
-              estado="4"
-              value="6"
-              class="ausente"
-            />
-            <polygon
-              points="45,10 50,15 15,50 10,45"
-              estado="4"
-              value="7"
-              class="ausente"
-            />
-            <circle
-              cx="30"
-              cy="30"
-              r="16"
-              estado="8"
-              value="8"
-              class="corona"
-            />
-            <circle
-              cx="30"
-              cy="30"
-              r="20"
-              estado="3"
-              value="9"
-              class="endodoncia"
-            />
-            <polygon
-              points="50,10 40,10 10,26 10,32 46,32 10,50 20,50 50,36 50,28 14,28"
-              estado="6"
-              value="10"
-              class="implante"
-            />
-
-            <!--START RAIZ-->
-            <g>
-              <polygon points="15,60 30,10 45,60" class="raiz" />
-              <polygon points="10,60 20,10 30,60 40,10 50,60" class="raiz" />
-            </g>
-            <!--END RAIZ-->
-            <polygon
-              points="10,60 50,60 40,70 20,70"
-              estado="0"
-              value="1"
-              class="diente"
-            />
-            <polygon
-              points="50,60 50,100 40,90 40,70"
-              estado="0"
-              value="2"
-              class="diente"
-            />
-            <polygon
-              points="50,100 10,100 20,90 40,90"
-              estado="0"
-              value="3"
-              class="diente"
-            />
-            <polygon
-              points="10,100 20,90 20,70 10,60"
-              estado="0"
-              value="4"
-              class="diente"
-            />
-            <polygon
-              points="20,70 40,70 40,90 20,90"
-              estado="0"
-              value="5"
-              class="diente"
-            />
-          </svg>
+            :raiz="i.tipo_raiz"
+            :oclusal="i.tipo_oclusal"
+          ></diente-sup>
+        </div>
+        <div class="col-12 text-center">
+          <diente-sup
+            v-for="i in meta.odontograma
+              ? meta.odontograma.sup_izq_infante
+              : []"
+            :key="`${i.cuadrante}${i.posicion}`"
+            :id="`${i.cuadrante}${i.posicion}`"
+            :raiz="i.tipo_raiz"
+            :oclusal="i.tipo_oclusal"
+          ></diente-sup>
+          <diente-sup
+            v-for="i in meta.odontograma
+              ? meta.odontograma.sup_der_infante
+              : []"
+            :key="`${i.cuadrante}${i.posicion}`"
+            :id="`${i.cuadrante}${i.posicion}`"
+            :raiz="i.tipo_raiz"
+            :oclusal="i.tipo_oclusal"
+          ></diente-sup>
+        </div>
+        <div class="col-12 text-center">
+          <diente-inf
+            v-for="i in meta.odontograma
+              ? meta.odontograma.inf_izq_infante
+              : []"
+            :key="`${i.cuadrante}${i.posicion}`"
+            :id="`${i.cuadrante}${i.posicion}`"
+            :raiz="i.tipo_raiz"
+            :oclusal="i.tipo_oclusal"
+          ></diente-inf>
+          <diente-inf
+            v-for="i in meta.odontograma
+              ? meta.odontograma.inf_der_infante
+              : []"
+            :key="`${i.cuadrante}${i.posicion}`"
+            :id="`${i.cuadrante}${i.posicion}`"
+            :raiz="i.tipo_raiz"
+            :oclusal="i.tipo_oclusal"
+          ></diente-inf>
+        </div>
+        <div class="col-12 text-center">
+          <diente-inf
+            v-for="i in meta.odontograma ? meta.odontograma.inf_izq : []"
+            :key="`${i.cuadrante}${i.posicion}`"
+            :id="`${i.cuadrante}${i.posicion}`"
+            :raiz="i.tipo_raiz"
+            :oclusal="i.tipo_oclusal"
+          ></diente-inf>
+          <diente-inf
+            v-for="i in meta.odontograma ? meta.odontograma.inf_der : []"
+            :key="`${i.cuadrante}${i.posicion}`"
+            :id="`${i.cuadrante}${i.posicion}`"
+            :raiz="i.tipo_raiz"
+            :oclusal="i.tipo_oclusal"
+          ></diente-inf>
         </div>
       </div>
     </template>
   </c-resource-form>
 </template>
 <script>
+import DienteSup from "./catalogo/DienteSup.vue";
+import DienteInf from "./catalogo/DienteInf.vue";
 export default {
   props: { apiResource: { type: String } },
-  components: {},
+  components: { DienteSup, DienteInf },
   data: () => ({
     icon: "mdi-clipboard-list",
     title: "FICHA DE EVALUACIÓN ODONTOLOGICA",
@@ -277,77 +273,81 @@ export default {
 </script>
 
 <style scoped>
-
-.desabilitado {
+/deep/ .desabilitado {
   fill: black;
   stroke: black;
   stroke-width: 1px;
   opacity: 0.3;
 }
-.marcadoAzul {
+/deep/ .marcadoAzul {
   fill: none;
   stroke: blue;
   stroke-width: 7px;
 }
-.marcadoVerde {
+/deep/ .marcadoVerde {
   fill: green;
   stroke: black;
   stroke-width: 1px;
 }
-.marcadoMorado {
+/deep/ .marcadoMorado {
   fill: #cc66cc;
   stroke: black;
   stroke-width: 1px;
 }
-.marcadoMarron {
+/deep/ .marcadoMarron {
   fill: #cc6600;
   stroke: black;
   stroke-width: 1px;
 }
-.marcadoAmarillo {
+/deep/ .marcadoAmarillo {
   fill: yellow;
   stroke: black;
   stroke-width: 1px;
 }
-.marcadoRojo {
+/deep/ .marcadoRojo {
   fill: red;
   stroke: black;
   stroke-width: 1px;
 }
-.marcadoNaranja {
+/deep/ .marcadoNaranja {
   fill: orange;
   stroke: black;
   stroke-width: 1px;
 }
-.marcadoTomate {
+/deep/ .marcadoTomate {
   fill: tomato;
   stroke: black;
   stroke-width: 1px;
 }
-.diente {
+/deep/ .diente {
   fill-opacity: 0;
   stroke: black;
   stroke-width: 1px;
 }
-.raiz {
+/deep/ .raiz {
   fill: white;
   stroke: black;
   stroke-width: 1px;
 }
-.ausente {
+/deep/ .raiz_dotted {
+  fill: white;
+  stroke: black;
+  stroke-width: 1px;
+  stroke-dasharray: 5, 5;
+}
+/deep/ .ausente {
   fill: none;
   opacity: 0;
 }
-.corona {
+/deep/ .corona {
   fill: none;
   opacity: 0;
 }
-.endodoncia {
+/deep/ .endodoncia {
   fill: none;
   opacity: 0;
 }
-
-.implante {
+/deep/ .implante {
   fill: none;
   opacity: 0;
 }

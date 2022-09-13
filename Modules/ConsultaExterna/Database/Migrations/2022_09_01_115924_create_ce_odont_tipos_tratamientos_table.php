@@ -21,7 +21,6 @@ class CreateCeOdontTiposTratamientosTable extends Migration
             $table->string('clave');
             $table->string('descripcion')->nullable();
             $table->boolean('activo')->default(true);
-            $table->timestamps();
         });
 
         $tipos = $this->data();

@@ -46,19 +46,19 @@ class CreateCeOdontTiposSeccionesDentalesTable extends Migration
                 ],
                 [
                     'nombre' => 'CARA SUPERIOR',
-                    'clave' => 'cara_superior',
+                    'clave' => 'cara_sup',
                 ],
                 [
                     'nombre' => 'CARA INFERIOR',
-                    'clave' => 'cara_inferior',
+                    'clave' => 'cara_inf',
                 ],
                 [
                     'nombre' => 'CARA DERECHA',
-                    'clave' => 'cara_derecha',
+                    'clave' => 'cara_der',
                 ],
                 [
                     'nombre' => 'CARA IZQUIERDA',
-                    'clave' => 'cara_izquierda',
+                    'clave' => 'cara_izq',
                 ],
             ]
         );

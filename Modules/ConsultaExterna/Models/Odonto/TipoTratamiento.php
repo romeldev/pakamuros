@@ -8,6 +8,7 @@ class TipoTratamiento extends Model
 {
 
     protected $table = "ce_odont_tipos_tratamientos";
+    public $timestamps = false;
 
     protected $fillable = [
         "nombre",

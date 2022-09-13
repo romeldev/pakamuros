@@ -42,6 +42,7 @@ class CreateCeOdontDientesTable extends Migration
 
     private function data() : array {
         $cuadrantes = [1, 2, 3, 4, 5, 6, 7, 8];
+        $cuadrates_text = ['sup_izq', 'sup_der', 'inf_izq', 'inf_der', 'sup_izq_infante', 'sup_der_infante', 'inf_izq_infante', 'inf_der_infante'];
         $posiciones = [1, 2, 3, 4, 5, 6, 7, 8];
         $tiposRaiz = [
             '36' => 2,
@@ -102,6 +103,7 @@ class CreateCeOdontDientesTable extends Migration
                 array_push($output, [
                     'odontograma_id' => 1,
                     'cuadrante' => $c,
+                    'cuadrante_text' => $cuadrates_text[$c - 1],
                     'posicion' => $p,
                     'tipo_raiz_id' => isset($tiposRaiz["$c$p"]) ? $tiposRaiz["$c$p"] : 1,
                     'tipo_oclusal_id' => isset($tiposOclusales["$c$p"]) ? $tiposOclusales["$c$p"] : 1,
