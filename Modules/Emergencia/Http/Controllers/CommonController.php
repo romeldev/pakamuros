@@ -28,6 +28,21 @@ class CommonController extends Controller
         $data['causas_externas_morbilidad'] = Procedure::EmergenciaCausaExternaMorbilidadSeleccionarTodos(); 
         $data['referencia_servicios'] = Procedure::SuSalud_upsSeleccionarTodos(); 
 
+
+        // para la informacion del paciente
+        $data['documento_tipos'] = Procedure::TiposDocIdentidadSeleccionarTodos();
+        $data['historia_tipos'] = Procedure::TiposNumeracionHistoriaSeleccionarTodos();
+        $data['sexo_tipos'] = Procedure::TiposSexoSeleccionarTodos();
+        $data['etnias'] = Procedure::EtniaHISseleccionarTodos();
+        $data['idiomas'] = Procedure::TiposIdiomasSeleccionarTodos();
+        $data['estados_civiles'] = Procedure::TiposEstadoCivilTodos();
+        $data['instruccion_grados'] = Procedure::TiposGradoInstruccionTodos();
+        $data['procedencia_tipos'] = Procedure::TiposProcedenciaTodos();
+        $data['ocupaciones'] = Procedure::TiposOcupacionTodos();
+        $data['edad_tipos'] = Procedure::TiposEdadSeleccionarTodos();
+        $data['paises'] = Procedure::PaisesSeleccionarTodos();
+        $data['departamentos'] = Procedure::DepartamentosSeleccionarTodos();
+
         return response()->json($data);
     }
 

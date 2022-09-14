@@ -6,19 +6,6 @@
         <v-card-text>
             <v-row>
                 <v-col cols="12">
-                    
-                </v-col>
-
-                <v-col cols="12">
-                    BuscarPaciente (component)
-                    <!-- <BuscarPaciente /> -->
-                </v-col>
-
-                <v-col cols="12">
-                    Datos del paciente (component)
-                </v-col>
-
-                <v-col cols="12">
                     <Ingreso />
                 </v-col>
             </v-row>
@@ -27,12 +14,10 @@
 </template>
 
 <script>
-import BuscarPaciente from './BuscarPaciente.vue'
 import Ingreso from './Ingreso.vue'
 
 export default {
     components: {
-        BuscarPaciente,
         Ingreso,
     },
 

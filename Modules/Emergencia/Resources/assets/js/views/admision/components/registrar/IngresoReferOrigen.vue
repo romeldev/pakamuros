@@ -2,94 +2,98 @@
     <v-card outlined>
         <v-card-text>
             <v-row>
-                <!-- tipo_referencia -->
+                <!-- referencia_tipo -->
                 <v-col cols="8">
                     <v-select dense
                         :items="referenciaTipos"
                         item-value="IdTipoReferencia"
                         item-text="DescripcionLarga"
                         label="Tipo Referencia"
-                        v-model="form.tipo_referencia"
+                        v-model="form.referencia_tipo"
                         hide-details="auto"
-                        :error="form.errors.has('tipo_referencia')"
-                        :error-message="form.errors.get('tipo_referencia')"
+                        :error="form.errors.has('referencia_tipo')"
+                        :error-message="form.errors.get('referencia_tipo')"
                     ></v-select>
                 </v-col>
 
-                <!-- numero_referencia -->
+                <!-- referencia_numero -->
                 <v-col cols="4">
                     <v-select dense
                         type="number"
                         label="N° Ref"
-                        v-model="form.numero_referencia"
+                        v-model="form.referencia_numero"
                         hide-details="auto"
-                        :error="form.errors.has('numero_referencia')"
-                        :error-message="form.errors.get('numero_referencia')"
+                        :error="form.errors.has('referencia_numero')"
+                        :error-message="form.errors.get('referencia_numero')"
                     ></v-select>
                 </v-col>
 
-                <!-- establecimiento_referencia_id -->
+                <!-- referencia_establecimiento_codigo -->
                 <v-col cols="4">
                     <v-text-field dense
                         label="Estab.Ref"
-                        v-model="form.establecimiento_referencia_id"
+                        v-model="form.referencia_establecimiento_codigo"
                         hide-details="auto"
-                        :error="form.errors.has('establecimiento_referencia_id')"
-                        :error-message="form.errors.get('establecimiento_referencia_id')"
+                        :error="form.errors.has('referencia_establecimiento_codigo')"
+                        :error-message="form.errors.get('referencia_establecimiento_codigo')"
                         append-icon="mdi-magnify"
-                        @click:append="openBuscarEstabRef()"
+                        @click:append="openBuscarEstablecimiento()"
+                        readonly
                     ></v-text-field>
                 </v-col>
-                <!-- establecimiento_referencia_nombre -->
+                <!-- referencia_establecimiento_nombre -->
                 <v-col cols="8">
                     <v-text-field dense
                         label="Estab.Ref (nombre)"
-                        v-model="form.establecimiento_referencia_nombre"
+                        v-model="form.referencia_establecimiento_nombre"
                         hide-details="auto"
-                        :error="form.errors.has('establecimiento_referencia_nombre')"
-                        :error-message="form.errors.get('establecimiento_referencia_nombre')"
+                        :error="form.errors.has('referencia_establecimiento_nombre')"
+                        :error-message="form.errors.get('referencia_establecimiento_nombre')"
+                        readonly
                     ></v-text-field>
                 </v-col>
 
-                <!-- servicio_referencia -->
+                <!-- referencia_servicio -->
                 <v-col cols="12">
                     <v-autocomplete dense
                         :items="referenciaServicios"
                         item-value="codigo"
                         item-text="descripcion"
                         label="Servicio Referencia"
-                        v-model="form.servicio_referencia"
+                        v-model="form.referencia_servicio"
                         hide-details="auto"
-                        :error="form.errors.has('servicio_referencia')"
-                        :error-message="form.errors.get('servicio_referencia')"
+                        :error="form.errors.has('referencia_servicio')"
+                        :error-message="form.errors.get('referencia_servicio')"
                     ></v-autocomplete>
                 </v-col>
 
-                <!-- establecimiento_referencia_id -->
+                <!-- referencia_medico_nombre -->
                 <v-col cols="4">
                     <v-text-field dense
                         label="M.Codigo"
-                        v-model="form.establecimiento_referencia_id"
+                        v-model="form.referencia_medico_nombre"
                         hide-details="auto"
-                        :error="form.errors.has('establecimiento_referencia_id')"
-                        :error-message="form.errors.get('establecimiento_referencia_id')"
+                        :error="form.errors.has('referencia_medico_nombre')"
+                        :error-message="form.errors.get('referencia_medico_nombre')"
                         append-icon="mdi-magnify"
-                        @click:append="openBuscarEstabRef()"
                     ></v-text-field>
                 </v-col>
 
-                <!-- establecimiento_referencia_nombre -->
+                <!-- referencia_medico_codigo -->
                 <v-col cols="8">
                     <v-select dense
                         label="Medico"
-                        v-model="form.establecimiento_referencia_nombre"
+                        v-model="form.referencia_medico_codigo"
                         hide-details="auto"
-                        :error="form.errors.has('establecimiento_referencia_nombre')"
-                        :error-message="form.errors.get('establecimiento_referencia_nombre')"
+                        :error="form.errors.has('referencia_medico_codigo')"
+                        :error-message="form.errors.get('referencia_medico_codigo')"
                     ></v-select>
                 </v-col>
             </v-row>
         </v-card-text>
+
+        <BuscarEstablecimiento ref="buscarEstablecimiento" @selected="handleBuscarEstablecimiento" />
+
     </v-card>
 </template>
 
@@ -102,8 +106,19 @@ export default {
     },
 
     methods: {
-        openBuscarEstabRef() {
-            alert('Modal Buscar Estab.Ref')
+        removeBuscarEstablecimiento() {
+            this.form.referencia_establecimiento_codigo = null
+            this.form.referencia_establecimiento_nombre = null
+        },
+
+        openBuscarEstablecimiento() {
+            this.$refs.buscarEstablecimiento.openForm()
+        },
+
+        handleBuscarEstablecimiento(item) {
+            this.form.referencia_establecimiento_codigo = item.codigo
+            this.form.referencia_establecimiento_nombre = item.Nombre
+            this.$refs.buscarEstablecimiento.closeForm()
         }
     }
 }

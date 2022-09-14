@@ -26,8 +26,10 @@
                         hide-details="auto"
                         :error="form.errors.has('origen')"
                         :error-message="form.errors.get('origen')"
+                        @change="handleOrigen"
                     ></v-select>
                 </v-col>
+
                 <!-- ingreso_servicio_nombre -->
                 <v-col cols="8">
                     <v-text-field dense
@@ -39,18 +41,20 @@
                         append-icon="mdi-magnify"
                         @click:append="openBuscarServicio()"
 
-                        :prepend-inner-icon="form.ingreso_servicio_id?'mdi-close': ''"
+                        :prepend-inner-icon="form.ingreso_servicio_codigo?'mdi-close': ''"
                         @click:prepend-inner="removeServicio()"
+                        readonly
                     ></v-text-field>
                 </v-col>
-                <!-- ingreso_servicio_id -->
+                <!-- ingreso_servicio_codigo -->
                 <v-col cols="4">
                     <v-text-field dense
                         label="S.Codigo"
-                        v-model="form.ingreso_servicio_id"
+                        v-model="form.ingreso_servicio_codigo"
                         hide-details="auto"
-                        :error="form.errors.has('ingreso_servicio_id')"
-                        :error-message="form.errors.get('ingreso_servicio_id')"
+                        :error="form.errors.has('ingreso_servicio_codigo')"
+                        :error-message="form.errors.get('ingreso_servicio_codigo')"
+                        readonly
                     ></v-text-field>
                 </v-col>
 
@@ -101,19 +105,19 @@
                         append-icon="mdi-magnify"
                         @click:append="openBuscarMedico()"
                         readonly
-                        :prepend-inner-icon="form.ingreso_medico_id?'mdi-close': ''"
+                        :prepend-inner-icon="form.ingreso_medico_codigo?'mdi-close': ''"
                         @click:prepend-inner="removeMedico()"
                     >
                     </v-text-field>
                 </v-col>
-                <!-- ingreso_servicio_id -->
+                <!-- ingreso_medico_codigo -->
                 <v-col cols="4">
                     <v-text-field dense
                         label="M.Codigo"
-                        v-model="form.ingreso_medico_id"
+                        v-model="form.ingreso_medico_codigo"
                         hide-details="auto"
-                        :error="form.errors.has('ingreso_servicio_id')"
-                        :error-message="form.errors.get('ingreso_medico_id')"
+                        :error="form.errors.has('ingreso_medico_codigo')"
+                        :error-message="form.errors.get('ingreso_medico_codigo')"
                         readonly
                     ></v-text-field>
                 </v-col>
@@ -228,17 +232,29 @@ export default {
     },
 
     methods: {
+
+        handleOrigen() {
+            if(['21', '22'].includes(this.form.origen)) {
+                if(this.form.referencia_tipo==null) {
+                    this.form.referencia_tipo = '1'
+                }
+            }else {
+                this.form.referencia_tipo = null
+            }
+        },
+
         removeMedico() {
-            this.form.ingreso_medico_id = null
+            this.form.ingreso_medico_codigo = null
             this.form.ingreso_medico_nombre = null
         },
+
         removeServicio() {
-            this.form.ingreso_servicio_id = null
+            this.form.ingreso_servicio_codigo = null
             this.form.ingreso_servicio_nombre = null
         },
 
         openBuscarServicio() {
-            this.$refs.buscarServicio.openForm('38')
+            this.$refs.buscarServicio.openForm('2')
         },
 
         openBuscarMedico() {
@@ -248,13 +264,13 @@ export default {
         handleBuscarMedico(item) {
             this.$refs.buscarMedico.closeForm()
             this.form.ingreso_medico_nombre = `${item.ApellidoPaterno} ${item.ApellidoMaterno} ${item.Nombres}`
-            this.form.ingreso_medico_id = item.CodigoPlanilla
+            this.form.ingreso_medico_codigo = item.CodigoPlanilla
         },
 
         handleBuscarServicio(item) {
             this.$refs.buscarServicio.closeForm()
-            this.form.ingreso_medico_nombre = `${item.ApellidoPaterno} ${item.ApellidoMaterno} ${item.Nombres}`
-            this.form.ingreso_medico_id = item.CodigoPlanilla
+            this.form.ingreso_servicio_codigo = item.Codigo
+            this.form.ingreso_servicio_nombre = item.Nombre
         }
     }
 }

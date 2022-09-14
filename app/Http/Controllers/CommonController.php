@@ -18,6 +18,7 @@ use App\Models\Diagnostico;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Paciente;
 use App\Models\TipoSexo;
+use App\Services\Procedure;
 use Illuminate\Http\Request;
 use Modules\BancoSangre\Models\TiposDonante;
 
@@ -148,5 +149,25 @@ class CommonController extends Controller
             $diagnosticos = $diagnosticos->where($tipoBusqueda, 'like', $valorBusqueda);
         }
         return  CDiagnosticoResource::collection($diagnosticos->paginate($request->per_page));
+    }
+
+    private function getServicioTipos() {
+        $data['servicio_tipos'] = Procedure::TiposServicioSeleccionarTodos();
+        return response()->json($data);
+    }
+
+    private function getDepartamentos() {
+        $data['departamentos'] = Procedure::DepartamentosSeleccionarTodos();
+        return response()->json($data);
+    }
+
+    private function getProvinciasPorDepartamento($request) {
+        $data['provincias'] = Procedure::ProvinciasSeleccionarPorDepartamento($request->departamento_id);
+        return response()->json($data);
+    }
+
+    private function getDistritosPorProvincia($request) {
+        $data['distritos'] = Procedure::DistritosSeleccionarPorProvincia($request->provincia_id);
+        return response()->json($data);
     }
 }

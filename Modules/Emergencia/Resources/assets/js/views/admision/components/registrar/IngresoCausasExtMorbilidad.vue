@@ -5,6 +5,9 @@
                 <!-- causa_externa_morbilidad -->
                 <v-col cols="12">
                     <v-select dense
+                        :items="causasExternasMorbilidad"
+                        item-value="IdCausaExternaMorbilidad"
+                        item-text="DescripcionLarga"
                         label="Causa externa de morbilidad"
                         v-model="form.causa_externa_morbilidad"
                         hide-details="auto"
@@ -130,7 +133,8 @@
 <script>
 export default {
     props: {
-        form: { type: Object }
+        form: { type: Object },
+        causasExternasMorbilidad: { type: Array, default: () => [] }
     },
 
     data() {

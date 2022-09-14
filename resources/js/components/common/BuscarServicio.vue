@@ -39,11 +39,15 @@
                             <!-- id_tipo_servicio -->
                             <v-col cols="4">
                                 <v-select dense outlined
+                                    :items="servicioTipos"
+                                    item-value="IdTipoServicio"
+                                    item-text="DescripcionLarga"
                                     label="Tipo de Servicio"
-                                    v-model="form.id_tipo_servicio"
+                                    v-model="idTipoServicio"
                                     hide-details="auto"
                                     :error="form.errors.has('id_tipo_servicio')"
                                     :error-message="form.errors.get('id_tipo_servicio')"
+                                    :disabled="bloqueoTipoServicio"
                                 ></v-select>
                             </v-col>
 
@@ -99,33 +103,32 @@ export default {
             icon: 'mdi-cube',
             title: 'Buscar Servicio',
             loading: false,
-            dialog: true,
+            dialog: false,
             form: new Form({
                 codigo: null,
                 nombre: null,
             }),
 
             headers: [
-                { value: 'CodigoPlanilla', text: 'Codigo.P' },
-                { value: 'ApellidoPaterno', text: 'Ap.Paterno' },
-                { value: 'ApellidoMaterno', text: 'Ap.Materno' },
-                { value: 'Nombres', text: 'Nombres' },
+                { value: 'Codigo', text: 'Codigo' },
+                { value: 'Nombre', text: 'Nombre' },
                 { value: 'Especialidad', text: 'Especialidad' },
-                { value: 'Colegiatura', text: 'Colegiatura' },
-                { value: 'esActivo', text: 'Activo', align: 'center' },
                 { value: 'actions', text: '' },
             ],
 
             idTipoServicio: null,
+            bloqueoTipoServicio: false,
 
             items: [],
 
-            idTipoServicio: 2,
+            idTipoServicio: null,
+            servicioTipos: [],
             servicioTipos: [],
         }
     },
 
     mounted() {
+        this.getServicioTipos()
     },
 
     methods: {
@@ -134,7 +137,10 @@ export default {
         },
 
         openForm(idTipoServicio=null) {
-            this.idTipoServicio = idTipoServicio
+            if(idTipoServicio) {
+                this.idTipoServicio = idTipoServicio
+                this.bloqueoTipoServicio = true
+            }
             this.buscar()
             this.dialog = true
         },
@@ -146,9 +152,28 @@ export default {
         },
 
         clearForm() {
+            if(this.bloqueoTipoServicio==false) {
+                this.idTipoServicio = null
+            }
             this.form.clear()
             this.form.reset()
             this.items = []
+        },
+
+        async getServicioTipos() {
+            try {
+                this.loading = true
+                this.items = []
+                const params = {
+                    service: 'getServicioTipos'
+                }
+                const {data} = await this.form.get('/common', {params})
+                this.servicioTipos = data.servicio_tipos
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
         },
 
         async buscar() {

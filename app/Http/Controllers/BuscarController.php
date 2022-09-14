@@ -14,22 +14,13 @@ class BuscarController extends Controller
         $conditions = [];
         if($request->id_tipo_servicio) $conditions[] = "Servicios.IdTipoServicio = $request->id_tipo_servicio";
         if($request->codigo) $conditions[] = "Servicios.Codigo = '$request->codigo'";
-        if($request->nombre) $conditions[] = "Servicios.Nombre like ''%$request->nombre%''";
+        if($request->nombre) $conditions[] = "Servicios.Nombre like \"%$request->nombre%\"";
 
         $lcFiltro = "";
         if(count($conditions)){
-            $lcFiltro .= "' where ". implode(" and ", $conditions);
-            $lcFiltro .= " and  Servicios.idEstado=1  order by Servicios.Nombre, Especialidades.Nombre'";
+            $lcFiltro .= " where ". implode(" and ", $conditions);
+            $lcFiltro .= " and  Servicios.idEstado=1  order by Servicios.Nombre, Especialidades.Nombre";
         }
-
-
-        // where  Servicios.IdTipoServicio = 2
-        // and  Servicios.Codigo = ''2438''
-        // and  Servicios.Nombre like ''%TOPICO DE CIRUGIA%''
-        // and  Servicios.idEstado=1  order by Servicios.Nombre,
-        // Especialidades.Nombre'
-
-        
         $data = Procedure::ServiciosFiltrar($lcFiltro);
         return response()->json($data);
     }
@@ -56,7 +47,27 @@ class BuscarController extends Controller
 
     public function buscarEstablecimientos(Request $request)
     {
-        $data = [];
+        // exec EstablecimientosFiltrar
+        // where  Establecimientos.Codigo = ''04210''
+        // and  Establecimientos.Nombre like ''%Gral%''
+        // and  Establecimientos.IdDistrito = 60801
+        // and  Departamentos.IdDepartamento = 6
+        // and  Provincias.IdProvincia = 608
+
+        $lcFiltro = "";
+        $conditions = [];
+
+        if($request->codigo) $conditions[] = "Establecimientos.Codigo = \"$request->codigo\"";
+        if($request->nombre) $conditions[] = "Establecimientos.Nombre like \"%$request->nombre%\"";
+        if($request->distrito_id) $conditions[] = "Establecimientos.IdDistrito = $request->distrito_id";
+        if($request->provincia_id) $conditions[] = "Provincias.IdProvincia = $request->provincia_id";
+        if($request->departamento_id) $conditions[] = "Departamentos.IdDepartamento = $request->departamento_id";
+
+        if(count($conditions)){
+            $lcFiltro .= " where ". implode(" and ", $conditions);
+        }
+
+        $data = Procedure::EstablecimientosFiltrar($lcFiltro);
         return response()->json($data);
     }
 
