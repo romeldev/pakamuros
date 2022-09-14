@@ -16,41 +16,35 @@
                 <v-row class="pt-3">
                     <v-col cols="12">
                         <v-row>
+                            <!-- Codigo -->
                             <v-col cols="2">
                                 <v-text-field dense outlined
                                     label="Codigo"
-                                    v-model="form.codigo_planilla"
+                                    v-model="form.codigo"
                                     hide-details="auto"
-                                    :error="form.errors.has('codigo_planilla')"
-                                    :error-message="form.errors.get('codigo_planilla')"
+                                    :error="form.errors.has('codigo')"
+                                    :error-message="form.errors.get('codigo')"
                                 ></v-text-field>
                             </v-col>
-                            <v-col cols="2">
-                                <v-text-field dense outlined
-                                    label="Ap.Paterno"
-                                    v-model="form.ap_paterno"
-                                    hide-details="auto"
-                                    :error="form.errors.has('ap_paterno')"
-                                    :error-message="form.errors.get('ap_paterno')"
-                                ></v-text-field>
-                            </v-col>
-                            <v-col cols="2">
-                                <v-text-field dense outlined
-                                    label="Ap.Materno"
-                                    v-model="form.ap_materno"
-                                    hide-details="auto"
-                                    :error="form.errors.has('ap_materno')"
-                                    :error-message="form.errors.get('ap_materno')"
-                                ></v-text-field>
-                            </v-col>
+                            <!-- nombre -->
                             <v-col cols="4">
                                 <v-text-field dense outlined
                                     label="Nombres"
-                                    v-model="form.nombres"
+                                    v-model="form.nombre"
                                     hide-details="auto"
-                                    :error="form.errors.has('nombres')"
-                                    :error-message="form.errors.get('nombres')"
+                                    :error="form.errors.has('nombre')"
+                                    :error-message="form.errors.get('nombre')"
                                 ></v-text-field>
+                            </v-col>
+                            <!-- id_tipo_servicio -->
+                            <v-col cols="4">
+                                <v-select dense outlined
+                                    label="Tipo de Servicio"
+                                    v-model="form.id_tipo_servicio"
+                                    hide-details="auto"
+                                    :error="form.errors.has('id_tipo_servicio')"
+                                    :error-message="form.errors.get('id_tipo_servicio')"
+                                ></v-select>
                             </v-col>
 
                             <v-col cols="2">
@@ -105,12 +99,10 @@ export default {
             icon: 'mdi-cube',
             title: 'Buscar Servicio',
             loading: false,
-            dialog: false,
+            dialog: true,
             form: new Form({
-                codigo_planilla: null,
-                ap_paterno: null,
-                ap_materno: null,
-                nombres: null,
+                codigo: null,
+                nombre: null,
             }),
 
             headers: [
@@ -124,9 +116,12 @@ export default {
                 { value: 'actions', text: '' },
             ],
 
-            idEspecialidad: null,
+            idTipoServicio: null,
 
             items: [],
+
+            idTipoServicio: 2,
+            servicioTipos: [],
         }
     },
 
@@ -138,14 +133,14 @@ export default {
             this.$emit('selected', item)
         },
 
-        openForm(idEspecialidad=null) {
-            this.idEspecialidad = idEspecialidad
+        openForm(idTipoServicio=null) {
+            this.idTipoServicio = idTipoServicio
             this.buscar()
             this.dialog = true
         },
 
         closeForm() {
-            this.idEspecialidad = null
+            this.idTipoServicio = null
             this.clearForm();
             this.dialog = false
         },
@@ -161,11 +156,11 @@ export default {
                 this.loading = true
                 this.items = []
                 const params = {
-                    id_especialidad: this.idEspecialidad,
+                    id_tipo_servicio: this.idTipoServicio,
                     ...this.form.data()
                 }
-                const {data} = await this.form.get('/buscar/medicos', {params})
-                this.items = data.filter(x => x.esActivo=='1')
+                const {data} = await this.form.get('/buscar/servicios', {params})
+                this.items = data
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

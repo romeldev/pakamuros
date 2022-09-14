@@ -10,17 +10,27 @@ class BuscarController extends Controller
     public function buscarServicios(Request $request)
     {
         // exec ServiciosFiltrar ' where  Servicios.IdTipoServicio = 2 and  Servicios.Codigo = ''2438'' and  Servicios.Nombre like ''%TOPICO%'' and  Servicios.idEstado=1  order by Servicios.Nombre, Especialidades.Nombre'
+        
+        $conditions = [];
         if($request->id_tipo_servicio) $conditions[] = "Servicios.IdTipoServicio = $request->id_tipo_servicio";
-        if($request->codigo) $conditions[] = "Servicios.IdTipoServicio = $request->codigo";
-        if($request->nombre) $conditions[] = "Servicios.IdTipoServicio = $request->nombre";
+        if($request->codigo) $conditions[] = "Servicios.Codigo = '$request->codigo'";
+        if($request->nombre) $conditions[] = "Servicios.Nombre like ''%$request->nombre%''";
 
         $lcFiltro = "";
         if(count($conditions)){
             $lcFiltro .= "' where ". implode(" and ", $conditions);
-            $lcFiltro .= " order by Empleados.ApellidoPaterno, Empleados.ApellidoMaterno, Empleados.Nombres'";
+            $lcFiltro .= " and  Servicios.idEstado=1  order by Servicios.Nombre, Especialidades.Nombre'";
         }
+
+
+        // where  Servicios.IdTipoServicio = 2
+        // and  Servicios.Codigo = ''2438''
+        // and  Servicios.Nombre like ''%TOPICO DE CIRUGIA%''
+        // and  Servicios.idEstado=1  order by Servicios.Nombre,
+        // Especialidades.Nombre'
+
         
-        $data = [];
+        $data = Procedure::ServiciosFiltrar($lcFiltro);
         return response()->json($data);
     }
 

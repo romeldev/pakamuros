@@ -21,19 +21,20 @@ const plugin = {
       methods: {
         $toast(type=null, message=null, config={}) {
           switch(type) {
-            case 'error':
-              this.$toastr.s(message)
-              break;
             case 'success':
               this.$toastr.s(message)
               break;
-            case 'warning':
+            case 'info':
               this.$toastr.w(message)
               break;
             case 'warning':
               this.$toastr.w(message)
+              break;
+            case 'error':
+              this.$toastr.e(message)
               break;
           }
+          
         }
       }
     })

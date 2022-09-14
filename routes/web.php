@@ -96,7 +96,7 @@ Route::group(['prefix' => 'hc','namespace' => 'HC'], function () {
 
 Route::group(['prefix' => 'buscar'], function () {
     Route::get('medicos', 'BuscarController@buscarMedicos');
-    // Route::get('servicios', 'BuscarController@buscarServicios');
+    Route::get('servicios', 'BuscarController@buscarServicios');
     // Route::get('establecimientos', 'BuscarController@buscarEstablecimientos');
     // Route::get('diagnosticos', 'BuscarController@buscarDiagnosticos');
 });

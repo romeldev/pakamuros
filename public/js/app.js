@@ -26172,18 +26172,12 @@ function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (O
 
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
-//
-//
-//
-//
-//
-//
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 //
 //
 //
@@ -26280,16 +26274,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
-    return {
+    var _ref;
+
+    return _ref = {
       icon: 'mdi-cube',
       title: 'Buscar Servicio',
       loading: false,
-      dialog: false,
+      dialog: true,
       form: new Form({
-        codigo_planilla: null,
-        ap_paterno: null,
-        ap_materno: null,
-        nombres: null
+        codigo: null,
+        nombre: null
       }),
       headers: [{
         value: 'CodigoPlanilla',
@@ -26317,9 +26311,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: 'actions',
         text: ''
       }],
-      idEspecialidad: null,
+      idTipoServicio: null,
       items: []
-    };
+    }, _defineProperty(_ref, "idTipoServicio", 2), _defineProperty(_ref, "servicioTipos", []), _ref;
   },
   mounted: function mounted() {},
   methods: {
@@ -26327,13 +26321,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.$emit('selected', item);
     },
     openForm: function openForm() {
-      var idEspecialidad = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
-      this.idEspecialidad = idEspecialidad;
+      var idTipoServicio = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+      this.idTipoServicio = idTipoServicio;
       this.buscar();
       this.dialog = true;
     },
     closeForm: function closeForm() {
-      this.idEspecialidad = null;
+      this.idTipoServicio = null;
       this.clearForm();
       this.dialog = false;
     },
@@ -26356,19 +26350,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.loading = true;
                 _this.items = [];
                 params = _objectSpread({
-                  id_especialidad: _this.idEspecialidad
+                  id_tipo_servicio: _this.idTipoServicio
                 }, _this.form.data());
                 _context.next = 6;
-                return _this.form.get('/buscar/medicos', {
+                return _this.form.get('/buscar/servicios', {
                   params: params
                 });
 
               case 6:
                 _yield$_this$form$get = _context.sent;
                 data = _yield$_this$form$get.data;
-                _this.items = data.filter(function (x) {
-                  return x.esActivo == '1';
-                });
+                _this.items = data;
                 _context.next = 14;
                 break;
 
@@ -175457,71 +175449,15 @@ var render = function() {
                                   outlined: "",
                                   label: "Codigo",
                                   "hide-details": "auto",
-                                  error: _vm.form.errors.has("codigo_planilla"),
-                                  "error-message": _vm.form.errors.get(
-                                    "codigo_planilla"
-                                  )
+                                  error: _vm.form.errors.has("codigo"),
+                                  "error-message": _vm.form.errors.get("codigo")
                                 },
                                 model: {
-                                  value: _vm.form.codigo_planilla,
+                                  value: _vm.form.codigo,
                                   callback: function($$v) {
-                                    _vm.$set(_vm.form, "codigo_planilla", $$v)
+                                    _vm.$set(_vm.form, "codigo", $$v)
                                   },
-                                  expression: "form.codigo_planilla"
-                                }
-                              })
-                            ],
-                            1
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "v-col",
-                            { attrs: { cols: "2" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  outlined: "",
-                                  label: "Ap.Paterno",
-                                  "hide-details": "auto",
-                                  error: _vm.form.errors.has("ap_paterno"),
-                                  "error-message": _vm.form.errors.get(
-                                    "ap_paterno"
-                                  )
-                                },
-                                model: {
-                                  value: _vm.form.ap_paterno,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.form, "ap_paterno", $$v)
-                                  },
-                                  expression: "form.ap_paterno"
-                                }
-                              })
-                            ],
-                            1
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "v-col",
-                            { attrs: { cols: "2" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  outlined: "",
-                                  label: "Ap.Materno",
-                                  "hide-details": "auto",
-                                  error: _vm.form.errors.has("ap_materno"),
-                                  "error-message": _vm.form.errors.get(
-                                    "ap_materno"
-                                  )
-                                },
-                                model: {
-                                  value: _vm.form.ap_materno,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.form, "ap_materno", $$v)
-                                  },
-                                  expression: "form.ap_materno"
+                                  expression: "form.codigo"
                                 }
                               })
                             ],
@@ -175538,17 +175474,44 @@ var render = function() {
                                   outlined: "",
                                   label: "Nombres",
                                   "hide-details": "auto",
-                                  error: _vm.form.errors.has("nombres"),
+                                  error: _vm.form.errors.has("nombre"),
+                                  "error-message": _vm.form.errors.get("nombre")
+                                },
+                                model: {
+                                  value: _vm.form.nombre,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.form, "nombre", $$v)
+                                  },
+                                  expression: "form.nombre"
+                                }
+                              })
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "v-col",
+                            { attrs: { cols: "4" } },
+                            [
+                              _c("v-select", {
+                                attrs: {
+                                  dense: "",
+                                  outlined: "",
+                                  label: "Tipo de Servicio",
+                                  "hide-details": "auto",
+                                  error: _vm.form.errors.has(
+                                    "id_tipo_servicio"
+                                  ),
                                   "error-message": _vm.form.errors.get(
-                                    "nombres"
+                                    "id_tipo_servicio"
                                   )
                                 },
                                 model: {
-                                  value: _vm.form.nombres,
+                                  value: _vm.form.id_tipo_servicio,
                                   callback: function($$v) {
-                                    _vm.$set(_vm.form, "nombres", $$v)
+                                    _vm.$set(_vm.form, "id_tipo_servicio", $$v)
                                   },
-                                  expression: "form.nombres"
+                                  expression: "form.id_tipo_servicio"
                                 }
                               })
                             ],
@@ -276177,20 +276140,20 @@ var plugin = {
           var config = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
 
           switch (type) {
-            case 'error':
-              this.$toastr.s(message);
-              break;
-
             case 'success':
               this.$toastr.s(message);
               break;
 
-            case 'warning':
+            case 'info':
               this.$toastr.w(message);
               break;
 
             case 'warning':
               this.$toastr.w(message);
+              break;
+
+            case 'error':
+              this.$toastr.e(message);
               break;
           }
         }
@@ -282541,8 +282504,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })
