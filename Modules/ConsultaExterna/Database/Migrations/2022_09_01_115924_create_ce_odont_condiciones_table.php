@@ -3,9 +3,9 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\ConsultaExterna\Models\Odonto\TipoTratamiento;
+use Modules\ConsultaExterna\Models\Odonto\Condicion;
 
-class CreateCeOdontTiposTratamientosTable extends Migration
+class CreateCeOdontCondicionesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,9 +14,9 @@ class CreateCeOdontTiposTratamientosTable extends Migration
      */
     public function up()
     {
-        Schema::create('ce_odont_tipos_tratamientos', function (Blueprint $table) {
+        Schema::create('ce_odont_condiciones', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('parent_id')->nullable()->constrained('ce_odont_tipos_tratamientos');
+            $table->foreignId('parent_id')->nullable()->constrained('ce_odont_condiciones');
             $table->string('nombre');
             $table->string('clave');
             $table->string('descripcion')->nullable();
@@ -36,7 +36,7 @@ class CreateCeOdontTiposTratamientosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ce_odont_tipos_tratamientos');
+        Schema::dropIfExists('ce_odont_condiciones');
     }
 
     private function data(): array
@@ -242,7 +242,7 @@ class CreateCeOdontTiposTratamientosTable extends Migration
     }
 
     private function register($tratamiento, $parent = null){
-        $new = new TipoTratamiento();
+        $new = new Condicion();
         $nombre = $tratamiento['nombre'];
         $clave = $tratamiento['clave'];
         if ($parent) {

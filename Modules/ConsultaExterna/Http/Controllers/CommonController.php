@@ -5,15 +5,15 @@ namespace Modules\ConsultaExterna\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\ConsultaExterna\Http\Resources\Odonto\CuadranteResource;
+use Modules\ConsultaExterna\Models\Odonto\Condicion;
 use Modules\ConsultaExterna\Models\Odonto\Odontograma;
-use Modules\ConsultaExterna\Models\Odonto\TipoTratamiento;
 
 class CommonController extends Controller
 {
     public function indexdemo()
     {
-        $records = TipoTratamiento::where('parent_id', null)->with('childs')->get();
-        dd($records->toArray());
+        $records = Condicion::where('parent_id', null)->with('childs')->get();
+        //dd($records->toArray());
     }
 
     public function index(Request $request)
@@ -30,6 +30,7 @@ class CommonController extends Controller
     {
         $data = [];
         $odonto = Odontograma::first();
+        $data['condiciones'] = Condicion::DisplaySelect();
         $data['odontograma'] =  $odonto->default_dientes;
 
         return $data;

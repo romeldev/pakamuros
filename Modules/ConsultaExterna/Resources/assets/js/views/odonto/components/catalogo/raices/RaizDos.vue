@@ -1,7 +1,7 @@
 <template>
   <g>
-    <polygon points="25,60 35,10 50,60" class="raiz" />
-    <polygon points="10,60 20,10 35,60" class="raiz" />
+    <polygon points="25,60 35,25 50,60" class="raiz" />
+    <polygon points="10,60 20,25 35,60" class="raiz" />
   </g>
 </template>
 

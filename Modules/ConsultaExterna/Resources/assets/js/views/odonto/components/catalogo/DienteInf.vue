@@ -1,35 +1,35 @@
 <template>
-  <svg height="100" width="50">
+  <svg viewBox="0 0 50 140">
     <!--START RAIZ-->
     <raiz-uno
       v-if="'raiz_tipo_1' == raiz.clave"
-      transform="scale(1 -1) translate(0 -110)"
+      transform="scale(1 -1) translate(0 -130)"
     ></raiz-uno>
     <raiz-dos
       v-else-if="'raiz_tipo_2' == raiz.clave"
-      transform="scale(1 -1) translate(0 -110)"
+      transform="scale(1 -1) translate(0 -130)"
     ></raiz-dos>
     <!--END RAIZ-->
     <polygon
-      points="10,10 50,10 40,20 20,20"
+      points="10,40 50,40 40,50 20,50"
       estado="0"
       value="1"
       class="diente"
     />
     <polygon
-      points="50,10 50,50 40,40 40,20"
+      points="50,40 50,80 40,70 40,50"
       estado="0"
       value="2"
       class="diente"
     />
     <polygon
-      points="50,50 10,50 20,40 40,40"
+      points="50,80 10,80 20,70 40,70"
       estado="0"
       value="3"
       class="diente"
     />
     <polygon
-      points="10,50 20,40 20,20 10,10"
+      points="10,80 20,70 20,50 10,40"
       estado="0"
       value="4"
       class="diente"
@@ -37,27 +37,27 @@
     <!-- Start Oclusales -->
     <oclu-tipo-uno-a
       v-if="oclusal.clave == 'oclusal_tipo_1d1m'"
-      transform=" translate(0 -50)"
+      transform=" translate(0 -20)"
     ></oclu-tipo-uno-a>
     <oclu-tipo-uno-b
       v-if="oclusal.clave == 'oclusal_tipo_1v1p'"
-      transform=" translate(0 -50)"
+      transform=" translate(0 -20)"
     ></oclu-tipo-uno-b>
     <oclu-tipo-cuatro
       v-else-if="oclusal.clave == 'oclusal_tipo_4'"
-      transform=" translate(0 -50)"
+      transform=" translate(0 -20)"
     ></oclu-tipo-cuatro>
     <oclu-tipo-cinco-a
       v-else-if="oclusal.clave == 'oclusal_tipo_5_2v3p'"
-      transform=" translate(0 -50)"
+      transform=" translate(0 -20)"
     ></oclu-tipo-cinco-a>
     <oclu-tipo-cinco-b
       v-else-if="oclusal.clave == 'oclusal_tipo_5_1d_2v2P'"
-      transform=" translate(0 -50)"
+      transform=" translate(0 -20)"
     ></oclu-tipo-cinco-b>
     <oclu-tipo-cinco-c
       v-else-if="oclusal.clave == 'oclusal_tipo_5_2v2P_1m'"
-      transform=" translate(0 -50)"
+      transform=" translate(0 -20)"
     ></oclu-tipo-cinco-c>
     <!-- End Oclusales -->
   </svg>

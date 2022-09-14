@@ -1,5 +1,5 @@
 <template>
-  <svg height="100" width="50">
+  <svg viewBox="0 0 50 140">
     <!--START RAIZ-->
     <raiz-tres v-if="'raiz_tipo_3' == raiz.clave"></raiz-tres>
     <raiz-uno v-else-if="'raiz_tipo_1' == raiz.clave"></raiz-uno>

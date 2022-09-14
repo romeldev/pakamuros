@@ -12,144 +12,44 @@
   >
     <template v-slot:titleappend> </template>
     <template v-slot:body>
-      <div class="row">
-        <table>
-          <tr>
-            <td
-              v-for="i in meta.odontograma ? meta.odontograma.sup : []"
-              class="text-center"
-            >
-              <tr>
-                <td>
-                  <v-text-field
-                    :label="`${i.cuadrante}${i.posicion}`"
-                    dense
-                    hide-details
-                    outlined
-                  ></v-text-field>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <diente-sup
-                    :key="`${i.cuadrante}${i.posicion}`"
-                    :id="`${i.cuadrante}${i.posicion}`"
-                    :raiz="i.tipo_raiz"
-                    :oclusal="i.tipo_oclusal"
-                  ></diente-sup>
-                </td>
-              </tr>
-            </td>
-          </tr>
-        </table>
-        <table>
-          <tr>
-            <td
-              v-for="i in meta.odontograma ? meta.odontograma.sup_infante : []"
-              class="text-center"
-            >
-              <tr>
-                <td>
-                  <v-text-field
-                    :label="`${i.cuadrante}${i.posicion}`"
-                    dense
-                    hide-details
-                    outlined
-                  ></v-text-field>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <diente-sup
-                    :key="`${i.cuadrante}${i.posicion}`"
-                    :id="`${i.cuadrante}${i.posicion}`"
-                    :raiz="i.tipo_raiz"
-                    :oclusal="i.tipo_oclusal"
-                  ></diente-sup>
-                </td>
-              </tr>
-            </td>
-          </tr>
-        </table>
-        <table>
-          <tr>
-            <td
-              v-for="i in meta.odontograma ? meta.odontograma.inf_infante : []"
-              class="text-center"
-            >
-              <tr>
-                <td>
-                  <diente-inf
-                    :key="`${i.cuadrante}${i.posicion}`"
-                    :id="`${i.cuadrante}${i.posicion}`"
-                    :raiz="i.tipo_raiz"
-                    :oclusal="i.tipo_oclusal"
-                  ></diente-inf>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <v-text-field
-                    :label="`${i.cuadrante}${i.posicion}`"
-                    dense
-                    hide-details
-                    outlined
-                  ></v-text-field>
-                </td>
-              </tr>
-            </td>
-          </tr>
-        </table>
-        <table>
-          <tr>
-            <td
-              v-for="i in meta.odontograma ? meta.odontograma.inf : []"
-              class="text-center"
-            >
-              <tr>
-                <td>
-                  <diente-inf
-                    :key="`${i.cuadrante}${i.posicion}`"
-                    :id="`${i.cuadrante}${i.posicion}`"
-                    :raiz="i.tipo_raiz"
-                    :oclusal="i.tipo_oclusal"
-                  ></diente-inf>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <v-text-field
-                    :label="`${i.cuadrante}${i.posicion}`"
-                    dense
-                    hide-details
-                    outlined
-                  ></v-text-field>
-                </td>
-              </tr>
-            </td>
-          </tr>
-        </table>
-      </div>
+      <v-row>
+        <v-col cols="6">
+          <v-autocomplete
+            clearable
+            v-model="condiciones"
+            :items="meta.condiciones"
+            label="Condición"
+          ></v-autocomplete>
+        </v-col>
+        <v-col>
+          <v-select v-model="tipo" :items="tipos" label="Tipo"></v-select>
+        </v-col>
+        <v-col cols="12">
+            <odontograma :dientes="meta.odontograma" :tipo="tipo"></odontograma>
+        </v-col>
+      </v-row>
     </template>
   </c-resource-form>
 </template>
 <script>
-import DienteSup from "./catalogo/DienteSup.vue";
-import DienteInf from "./catalogo/DienteInf.vue";
+import Odontograma from "./Odontograma.vue";
 export default {
   props: { apiResource: { type: String } },
-  components: { DienteSup, DienteInf },
+  components: { Odontograma },
   data: () => ({
     icon: "mdi-clipboard-list",
     title: "FICHA DE EVALUACIÓN ODONTOLOGICA",
     dialog: true,
-    dialogWidth: "55rem",
+    dialogWidth: "50rem",
     metaService: "getMetaCRUDOdonto", //si es null no hace request
     meta: [],
+    tipos: ["adulto", "infante", "ambos"],
     loading: false,
     saving: false,
     item: null,
     action: "create",
+    condiciones: null,
+    tipo: "adulto",
     form: new Form({
       id: null,
       atencion_id: null,
@@ -201,12 +101,7 @@ export default {
   methods: {
     cleanForm() {
       this.form.clear();
-      this.paciente.clear();
-      this.atencion.clear();
       this.form.reset();
-      this.paciente.reset();
-      this.atencion.reset();
-      this.$refs.nroCuentaRef.limpiarInput();
     },
     async openForm(data) {
       this.form.clear();
@@ -288,24 +183,6 @@ export default {
       this.dialog = false;
       this.cleanForm();
     },
-    cargaSearchNroCuenta(data) {
-      this.paciente.innerAssignForm(data.paciente);
-      this.atencion.innerAssignForm(data.atencion);
-      this.form.servicio_id = data.atencion.IdServicioIngreso;
-      this.form.atencion_id = data.atencion.IdAtencion;
-      this.form.tipo_edad_id = data.paciente.IdTipoEdad;
-      this.form.edad = data.paciente.Edad;
-      this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
-      this.form.paciente_id = data.paciente.IdPaciente;
-    },
-    cargaDiagnostico(data) {
-      let temp = {
-        IdDiagnostico: data.IdDiagnostico,
-        CodigoCIE10: data.CodigoCIE10,
-        Descripcion: data.Descripcion,
-      };
-      this.form.diagnosticos.push(temp);
-    },
     removeItem(index) {
       this.form.diagnosticos.splice(index, 1);
     },
@@ -314,85 +191,4 @@ export default {
 </script>
 
 <style scoped>
-/deep/ .desabilitado {
-  fill: black;
-  stroke: black;
-  stroke-width: 1px;
-  opacity: 0.3;
-}
-/deep/ .marcadoAzul {
-  fill: none;
-  stroke: blue;
-  stroke-width: 7px;
-}
-/deep/ .marcadoVerde {
-  fill: green;
-  stroke: black;
-  stroke-width: 1px;
-}
-/deep/ .marcadoMorado {
-  fill: #cc66cc;
-  stroke: black;
-  stroke-width: 1px;
-}
-/deep/ .marcadoMarron {
-  fill: #cc6600;
-  stroke: black;
-  stroke-width: 1px;
-}
-/deep/ .marcadoAmarillo {
-  fill: yellow;
-  stroke: black;
-  stroke-width: 1px;
-}
-/deep/ .marcadoRojo {
-  fill: red;
-  stroke: black;
-  stroke-width: 1px;
-}
-/deep/ .marcadoNaranja {
-  fill: orange;
-  stroke: black;
-  stroke-width: 1px;
-}
-/deep/ .marcadoTomate {
-  fill: tomato;
-  stroke: black;
-  stroke-width: 1px;
-}
-/deep/ .diente {
-  fill: white;
-  stroke: black;
-  stroke-width: 1px;
-}
-/deep/ .raiz {
-  fill: white;
-  stroke: black;
-  stroke-width: 1px;
-}
-/deep/ .raiz_dotted {
-  fill: white;
-  stroke: black;
-  stroke-width: 1px;
-  stroke-dasharray: 5, 5;
-}
-/deep/ .ausente {
-  fill: none;
-  opacity: 0;
-}
-/deep/ .corona {
-  fill: none;
-  opacity: 0;
-}
-/deep/ .endodoncia {
-  fill: none;
-  opacity: 0;
-}
-/deep/ .implante {
-  fill: none;
-  opacity: 0;
-}
-/deep/ polygon:hover {
-  fill: red;
-}
 </style>
