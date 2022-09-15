@@ -40,8 +40,8 @@ class Diente extends Model
         return $this->belongsTo(TipoOclusal::class);
     }
 
-    public function tratamientos()
+    public function condiciones()
     {
-        return $this->belongsToMany(TipoTratamiento::class, 'ce_odont_dientes_tratamientos', 'diente_id', 'tratamiento_id');
+        return $this->belongsToMany(Condicion::class, 'ce_odont_dientes_condiciones', 'diente_id');
     }
 }

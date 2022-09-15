@@ -5,7 +5,7 @@
         v-for="i in dientes ? dientes.sup : []"
         class="diente-with magnify"
         :key="`${i.cuadrante}${i.posicion}`"
-        @click="selectDiente(i)"
+        @click="selectDiente(i, 'sup')"
       >
         <div class="diente-container">
           <strong>{{ `${i.cuadrante}${i.posicion}` }}</strong>
@@ -23,6 +23,7 @@
         v-for="i in dientes ? dientes.sup_infante : []"
         class="diente-with magnify"
         :key="`${i.cuadrante}${i.posicion}`"
+        @click="selectDiente(i, 'sup')"
       >
         <div class="diente-container">
           <strong>{{ `${i.cuadrante}${i.posicion}` }}</strong>
@@ -40,6 +41,7 @@
         v-for="i in dientes ? dientes.inf_infante : []"
         class="diente-with magnify"
         :key="`${i.cuadrante}${i.posicion}`"
+        @click="selectDiente(i, 'inf')"
       >
         <div class="diente-container">
           <diente-inf
@@ -57,6 +59,7 @@
         v-for="i in dientes ? dientes.inf : []"
         class="diente-with magnify"
         :key="`${i.cuadrante}${i.posicion}`"
+        @click="selectDiente(i, 'inf')"
       >
         <div class="diente-container">
           <diente-inf
@@ -97,9 +100,9 @@ export default {
     removeItem(index) {
       this.form.diagnosticos.splice(index, 1);
     },
-    selectDiente(diente) {
+    selectDiente(diente, posicion = "sup") {
       this.dienteSelected = diente;
-      this.$refs.refDiente.openModal(diente);
+      this.$refs.refDiente.openModal(posicion);
     },
   },
 };

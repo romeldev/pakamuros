@@ -2,23 +2,47 @@
   <div class="text-center">
     <v-dialog v-model="show" width="50rem">
       <v-card>
-        <div class="row">
-          <div class="col-md-6 col-lg-6">
-            <div class="diente-container">
-              <strong>{{ `${diente.cuadrante}${diente.posicion}` }}</strong>
-              <div class="diente-with">
-                <DienteSup
-                  :id="`${diente.cuadrante}${diente.posicion}`"
-                  :raiz="diente.tipo_raiz"
-                  :oclusal="diente.tipo_oclusal"
-                  @seccionClick="selectDiente"
-                  class="svg-hover"
-                ></DienteSup>
+        <v-card-title class="headline">
+          ESTADO DEL DIENTE
+          <strong>{{ `(${diente.cuadrante}${diente.posicion})` }}</strong>
+        </v-card-title>
+        <v-card-text>
+          <div class="row">
+            <div class="col-md-6 col-lg-6">
+              <div class="diente-container">
+                <div class="diente-with">
+                  <DienteSup
+                    v-if="posicion === 'sup'"
+                    :id="`${diente.cuadrante}${diente.posicion}`"
+                    :raiz="diente.tipo_raiz"
+                    :oclusal="diente.tipo_oclusal"
+                    @seccionClick="seccionSelected"
+                    class="svg-hover"
+                  ></DienteSup>
+                  <DienteInf
+                    v-else
+                    :id="`${diente.cuadrante}${diente.posicion}`"
+                    :raiz="diente.tipo_raiz"
+                    :oclusal="diente.tipo_oclusal"
+                    @seccionClick="seccionSelected"
+                    class="svg-hover"
+                  ></DienteInf>
+                </div>
               </div>
             </div>
+            <div class="col-md-6 col-lg-6">
+              <v-autocomplete
+                v-model="condicion"
+                :items="meta.condiciones"
+                label="Condicion"
+                hide-details
+                dense
+                outlined
+              ></v-autocomplete>
+              <strong>{{ seccion }}</strong>
+            </div>
           </div>
-          <div class="col-md-6 col-lg-6"></div>
-        </div>
+        </v-card-text>
       </v-card>
     </v-dialog>
   </div>
@@ -28,24 +52,32 @@
 import DienteSup from "./catalogo/DienteSup.vue";
 import DienteInf from "./catalogo/DienteInf.vue";
 export default {
-  props: { diente: { type: Object, default: () => {} } },
+  props: {
+    diente: { type: Object, default: () => {} },
+  },
   components: {
     DienteSup,
     DienteInf,
   },
   data: () => ({
     meta: [],
+    posicion: "sup",
+    condicion: null,
+    seccion: null,
     show: false,
   }),
+  created() {
+    this.getMeta();
+  },
   methods: {
     openModal(data) {
       this.show = true;
-      this.item = data.item;
+      this.posicion = data;
       console.log(data);
     },
-    selectDiente(data) {
-        console.log(data);
-      //this.$emit("emitClick", data);
+    seccionSelected(data) {
+      this.seccion = data;
+      console.log(data);
     },
     async getMeta() {
       if (this.meta.length != 0) return;

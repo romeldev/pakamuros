@@ -28,15 +28,19 @@
     />
     <!-- Start Oclusales -->
     <oclu-tipo-uno-a
+      @seccionClick="$emit('seccionClick', $event)"
       v-if="oclusal.clave == 'oclusal_tipo_1d1m'"
     ></oclu-tipo-uno-a>
     <oclu-tipo-uno-b
+      @seccionClick="$emit('seccionClick', $event)"
       v-else-if="oclusal.clave == 'oclusal_tipo_1v1p'"
     ></oclu-tipo-uno-b>
     <oclu-tipo-tres
+      @seccionClick="$emit('seccionClick', $event)"
       v-else-if="oclusal.clave == 'oclusal_tipo_2v1p'"
     ></oclu-tipo-tres>
     <oclu-tipo-cuatro
+      @seccionClick="$emit('seccionClick', $event)"
       v-else-if="oclusal.clave == 'oclusal_tipo_4'"
     ></oclu-tipo-cuatro>
     <!-- End Oclusales -->
