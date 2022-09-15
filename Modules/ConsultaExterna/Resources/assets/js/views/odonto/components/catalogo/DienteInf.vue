@@ -14,25 +14,25 @@
       points="10,40 50,40 40,50 20,50"
       estado="0"
       value="1"
-      class="diente"
+      class="svg-diente"
     />
     <polygon
       points="50,40 50,80 40,70 40,50"
       estado="0"
       value="2"
-      class="diente"
+      class="svg-diente"
     />
     <polygon
       points="50,80 10,80 20,70 40,70"
       estado="0"
       value="3"
-      class="diente"
+      class="svg-diente"
     />
     <polygon
       points="10,80 20,70 20,50 10,40"
       estado="0"
       value="4"
-      class="diente"
+      class="svg-diente"
     />
     <!-- Start Oclusales -->
     <oclu-tipo-uno-a

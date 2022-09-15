@@ -35,4 +35,12 @@ class CommonController extends Controller
 
         return $data;
     }
+
+    private function getMetaDiente($request)
+    {
+        $data = [];
+        $data['condiciones'] = Condicion::DisplaySelect();
+
+        return $data;
+    }
 }

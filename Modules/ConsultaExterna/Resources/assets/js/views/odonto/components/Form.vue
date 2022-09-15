@@ -13,17 +13,6 @@
     <template v-slot:titleappend> </template>
     <template v-slot:body>
       <v-row>
-        <v-col cols="6">
-          <v-autocomplete
-            clearable
-            v-model="condiciones"
-            :items="meta.condiciones"
-            label="Condición"
-          ></v-autocomplete>
-        </v-col>
-        <v-col>
-          <v-select v-model="tipo" :items="tipos" label="Tipo"></v-select>
-        </v-col>
         <v-col cols="12">
             <odontograma :dientes="meta.odontograma" :tipo="tipo"></odontograma>
         </v-col>
@@ -49,7 +38,7 @@ export default {
     item: null,
     action: "create",
     condiciones: null,
-    tipo: "adulto",
+    tipo: "ambos",
     form: new Form({
       id: null,
       atencion_id: null,

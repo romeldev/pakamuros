@@ -7,28 +7,24 @@
     <raiz-dos-b v-else-if="'raiz_tipo_2_b' == raiz.clave"></raiz-dos-b>
     <!--END RAIZ-->
     <polygon
-      points="10,60 50,60 40,70 20,70"
-      estado="0"
-      value="1"
-      class="diente"
+      points="10,60 20,70 40,70 50,60"
+      @click="$emit('seccionClick', 'cara_sup')"
+      class="svg-diente"
     />
     <polygon
       points="50,60 50,100 40,90 40,70"
-      estado="0"
-      value="2"
-      class="diente"
+      @click="$emit('seccionClick', 'cara_der')"
+      class="svg-diente"
     />
     <polygon
       points="50,100 10,100 20,90 40,90"
-      estado="0"
-      value="3"
-      class="diente"
+      @click="$emit('seccionClick', 'cara_inf')"
+      class="svg-diente"
     />
     <polygon
-      points="10,100 20,90 20,70 10,60"
-      estado="0"
-      value="4"
-      class="diente"
+      points="10,60 10,100 20,90 20,70"
+      @click="$emit('seccionClick', 'cara_izq')"
+      class="svg-diente"
     />
     <!-- Start Oclusales -->
     <oclu-tipo-uno-a

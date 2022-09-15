@@ -51,8 +51,8 @@ class MovimientoController extends Controller
         $date_end = $periodo->end;
         $query = DB::connection('sqlsrv_sigh')->table('farmMovimientoDetalle')
             ->selectRaw("
-              farmMovimientoDetalle.* ,TC.Concepto as tipoConcepto, FO.descripcion AS origen, FD.descripcion AS destino, INS.Nombre as insumo,
-              FM.idEstadoMovimiento, FM.DocumentoNumero AS nroDoc,
+              farmMovimientoDetalle.* ,TC.Concepto as tipoConcepto, FO.descripcion AS origen, FD.descripcion AS destino,
+              INS.Codigo , INS.Nombre as insumo, FM.idEstadoMovimiento, FM.DocumentoNumero AS nroDoc,
               CASE WHEN PV.ApellidoPaterno IS NOT NULL THEN
                         CONCAT(PV.ApellidoPaterno, ' ',PV.ApellidoMaterno, ' ',PV.PrimerNombre, ' ', PV.SegundoNombre)
                    WHEN PNI.ApellidoPaterno IS NOT NULL THEN
@@ -70,6 +70,9 @@ class MovimientoController extends Controller
                    WHEN [FMV].idCuentaAtencion IS NOT NULL THEN
                         [FMV].idCuentaAtencion
               END AS idCuentaAtencion,
+              CASE WHEN [FMVMED].IdEmpleado IS NOT NULL THEN
+                        CONCAT(FMVMEDEMP.ApellidoPaterno, ' ',FMVMEDEMP.ApellidoMaterno, ' ',FMVMEDEMP.Nombres)
+              END AS prescriptor,
               FM.fechaCreacion
             ")
             // ->with(['movimiento.venta', 'insumo'])
@@ -85,6 +88,8 @@ class MovimientoController extends Controller
                 $join->on('FM.MovNumero', '=', 'FMV.movNumero');
                 $join->on('FM.MovTipo', '=', 'FMV.movTipo');
             })
+            ->leftJoin('Medicos as FMVMED', 'FMV.idPrescriptor', '=', 'FMVMED.IdMedico')
+            ->leftJoin('Empleados as FMVMEDEMP', 'FMVMED.IdEmpleado', '=', 'FMVMEDEMP.IdEmpleado')
             ->leftJoin('Pacientes AS PV', 'FMV.idPaciente', '=', 'PV.IdPaciente')
             ->leftJoin('farmMovimientoNotaIngreso AS FMNI', function ($join) {
                 $join->on('FM.MovNumero', '=', 'FMNI.MovNumero');

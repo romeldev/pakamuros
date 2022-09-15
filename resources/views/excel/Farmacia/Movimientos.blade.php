@@ -20,9 +20,11 @@
             <th style="font-weight: bold;">Tipo Operación</th>
             <th style="font-weight: bold;">Origen</th>
             <th style="font-weight: bold;">Destino</th>
+            <th style="font-weight: bold;">Prescriptor</th>
             <th style="font-weight: bold;">Paciente</th>
             <th style="font-weight: bold;">N° Cuenta</th>
             <th style="font-weight: bold;">Item</th>
+            <th style="font-weight: bold;">Codigo</th>
             <th style="font-weight: bold;">NombreProducto</th>
             <th style="font-weight: bold;">Cantidad</th>
             <th style="font-weight: bold;">Precio</th>
@@ -39,9 +41,11 @@
                 <td>{{ $record['tipoOperacion'] }}</td>
                 <td>{{ $record['origen'] }}</td>
                 <td>{{ $record['destino'] }}</td>
+                <td>{{ $record['prescriptor'] }}</td>
                 <td>{{ $record['pacienteName'] }}</td>
                 <td>{{ $record['idAtencion'] }}</td>
                 <td>{{ $record['item'] }}</td>
+                <td>{{ $record['codigo'] }}</td>
                 <td>{{ $record['insumoName'] }}</td>
                 <td>{{ $record['cantidad'] }}</td>
                 <td>{{ $record['precio'] }}</td>

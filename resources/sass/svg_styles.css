@@ -1,0 +1,102 @@
+.svg-desabilitado {
+    fill: black;
+    stroke: black;
+    stroke-width: 1px;
+    opacity: 0.3;
+  }
+  .svg-marcadoAzul {
+    fill: none;
+    stroke: blue;
+    stroke-width: 7px;
+  }
+  .svg-marcadoVerde {
+    fill: green;
+    stroke: black;
+    stroke-width: 1px;
+  }
+  .svg-marcadoMorado {
+    fill: #cc66cc;
+    stroke: black;
+    stroke-width: 1px;
+  }
+  .svg-marcadoMarron {
+    fill: #cc6600;
+    stroke: black;
+    stroke-width: 1px;
+  }
+  .svg-marcadoAmarillo {
+    fill: yellow;
+    stroke: black;
+    stroke-width: 1px;
+  }
+  .svg-marcadoRojo {
+    fill: red;
+    stroke: black;
+    stroke-width: 1px;
+  }
+  .svg-marcadoNaranja {
+    fill: orange;
+    stroke: black;
+    stroke-width: 1px;
+  }
+  .svg-marcadoTomate {
+    fill: tomato;
+    stroke: black;
+    stroke-width: 1px;
+  }
+  .svg-diente {
+    fill: white;
+    stroke: black;
+    stroke-width: 1px;
+    stroke-linejoin: round;
+  }
+  .svg-raiz {
+    fill: white;
+    stroke: black;
+    stroke-width: 1px;
+  }
+  .svg-raiz_dotted {
+    fill: white;
+    stroke: black;
+    stroke-width: 1px;
+    stroke-dasharray: 5, 5;
+  }
+  .svg-ausente {
+    fill: none;
+    opacity: 0;
+  }
+  .svg-corona {
+    fill: none;
+    opacity: 0;
+  }
+  .svg-endodoncia {
+    fill: none;
+    opacity: 0;
+  }
+  .svg-implante {
+    fill: none;
+    opacity: 0;
+  }
+  .svg-hover *:hover {
+    fill: red;
+  }
+
+  .magnify:hover {
+    transform: scale(1.5);
+    transition: 0.5s;
+  }
+
+  .odonto-container {
+    justify-content: center;
+    display: flex;
+  }
+
+  .diente-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .diente-with {
+    width: 2rem !important;
+  }

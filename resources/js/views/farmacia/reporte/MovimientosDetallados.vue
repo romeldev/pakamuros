@@ -167,6 +167,12 @@ export default {
         value: "destino",
       },
       {
+        text: "Prescriptor",
+        align: "start",
+        sortable: false,
+        value: "prescriptor",
+      },
+      {
         text: "Paciente",
         align: "start",
         sortable: false,
@@ -183,6 +189,12 @@ export default {
         align: "start",
         sortable: false,
         value: "item",
+      },
+      {
+        text: "Codigo",
+        align: "start",
+        sortable: false,
+        value: "codigo",
       },
       {
         text: "NombreProducto",
