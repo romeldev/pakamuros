@@ -4,7 +4,7 @@
       <v-card>
         <v-card-title class="headline">
           ESTADO DEL DIENTE
-          <strong>{{ `(${diente.cuadrante}${diente.posicion})` }}</strong>
+          <strong>{{ `(${form.cuadrante}${form.posicion})` }}</strong>
         </v-card-title>
         <v-card-text>
           <div class="row">
@@ -13,17 +13,19 @@
                 <div class="diente-with">
                   <DienteSup
                     v-if="posicion === 'sup'"
-                    :id="`${diente.cuadrante}${diente.posicion}`"
-                    :raiz="diente.tipo_raiz"
-                    :oclusal="diente.tipo_oclusal"
+                    :id="`${form.cuadrante}${form.posicion}`"
+                    :raiz="form.tipo_raiz"
+                    :oclusal="form.tipo_oclusal"
+                    :condiciones="condiciones"
                     @seccionClick="seccionSelected"
                     class="svg-hover"
                   ></DienteSup>
                   <DienteInf
                     v-else
-                    :id="`${diente.cuadrante}${diente.posicion}`"
-                    :raiz="diente.tipo_raiz"
-                    :oclusal="diente.tipo_oclusal"
+                    :id="`${form.cuadrante}${form.posicion}`"
+                    :raiz="form.tipo_raiz"
+                    :oclusal="form.tipo_oclusal"
+                    :condiciones="condiciones"
                     @seccionClick="seccionSelected"
                     class="svg-hover"
                   ></DienteInf>
@@ -43,18 +45,21 @@
             </div>
           </div>
         </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="error" text @click="closeForm()">Cerrar</v-btn>
+          <v-btn color="primary" text @click="saveForm()">Guardar</v-btn>
+        </v-card-actions>
       </v-card>
     </v-dialog>
   </div>
 </template>
 
 <script>
+import { mapMutations } from "vuex";
 import DienteSup from "./catalogo/DienteSup.vue";
 import DienteInf from "./catalogo/DienteInf.vue";
 export default {
-  props: {
-    diente: { type: Object, default: () => {} },
-  },
   components: {
     DienteSup,
     DienteInf,
@@ -62,22 +67,60 @@ export default {
   data: () => ({
     meta: [],
     posicion: "sup",
-    condicion: null,
+    condicion: 17,
     seccion: null,
     show: false,
+    condiciones: new Object(),
+    form: new Form({
+      id: null,
+      cuadrante: null,
+      posicion: null,
+      cuadrante_text: null,
+      tipo_raiz: new Object(),
+      tipo_oclusal: new Object(),
+      condiciones: new Object(),
+    }),
   }),
   created() {
     this.getMeta();
   },
   methods: {
+    ...mapMutations({
+      updateDiente: "odontoMod/SET_CONDICIONES_DIENTE",
+    }),
     openModal(data) {
       this.show = true;
-      this.posicion = data;
-      console.log(data);
+      this.posicion = data.posicion;
+      if (data.diente) {
+        let diente = Object.assign({}, data.diente);
+        let cond = Object.assign({}, diente.condiciones);
+        this.form.fill(diente);
+        this.condiciones = cond;
+      }
     },
-    seccionSelected(data) {
-      this.seccion = data;
-      console.log(data);
+    closeForm() {
+      this.form.clear();
+      this.form.reset();
+      this.condiciones = new Object();
+      this.show = false;
+    },
+    seccionSelected(seccion) {
+      if (!this.condicion) return;
+      let condicion = this.meta["condiciones"].find(
+        (item) => item.value === this.condicion
+      );
+      let clave = condicion.clave;
+      if (!this.condiciones[seccion]) {
+        this.condiciones[seccion] = clave;
+      } else {
+        if (clave === this.condiciones[seccion]) {
+          this.condiciones[seccion] = null;
+        } else {
+          this.condiciones[seccion] = null;
+          this.condiciones[seccion] = clave;
+        }
+      }
+      this.condiciones = Object.assign({}, this.condiciones);
     },
     async getMeta() {
       if (this.meta.length != 0) return;
@@ -90,6 +133,11 @@ export default {
       } catch (error) {
         this.$toast(params.service, "danger");
       }
+    },
+    saveForm() {
+      this.form.condiciones = this.condiciones;
+      this.updateDiente(this.form.data());
+      this.closeForm();
     },
   },
 };

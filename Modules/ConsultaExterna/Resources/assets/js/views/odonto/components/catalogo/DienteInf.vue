@@ -14,50 +14,60 @@
       points="10,40 50,40 40,50 20,50"
       @click="$emit('seccionClick', 'cara_sup')"
       class="svg-diente"
+      :class="[condiciones.cara_sup]"
     />
     <polygon
       points="50,40 50,80 40,70 40,50"
       @click="$emit('seccionClick', 'cara_der')"
       class="svg-diente"
+      :class="[condiciones.cara_der]"
     />
     <polygon
       points="50,80 10,80 20,70 40,70"
       @click="$emit('seccionClick', 'cara_inf')"
       class="svg-diente"
+      :class="[condiciones.cara_inf]"
     />
     <polygon
       points="10,80 20,70 20,50 10,40"
       @click="$emit('seccionClick', 'cara_izq')"
       class="svg-diente"
+      :class="[condiciones.cara_izq]"
     />
     <!-- Start Oclusales -->
     <oclu-tipo-uno-a
       v-if="oclusal.clave == 'oclusal_tipo_1d1m'"
+      :condiciones="condiciones"
       @seccionClick="$emit('seccionClick', $event)"
       transform=" translate(0 -20)"
     ></oclu-tipo-uno-a>
     <oclu-tipo-uno-b
       v-if="oclusal.clave == 'oclusal_tipo_1v1p'"
+      :condiciones="condiciones"
       @seccionClick="$emit('seccionClick', $event)"
       transform=" translate(0 -20)"
     ></oclu-tipo-uno-b>
     <oclu-tipo-cuatro
       v-else-if="oclusal.clave == 'oclusal_tipo_4'"
+      :condiciones="condiciones"
       @seccionClick="$emit('seccionClick', $event)"
       transform=" translate(0 -20)"
     ></oclu-tipo-cuatro>
     <oclu-tipo-cinco-a
       v-else-if="oclusal.clave == 'oclusal_tipo_5_2v3p'"
+      :condiciones="condiciones"
       @seccionClick="$emit('seccionClick', $event)"
       transform=" translate(0 -20)"
     ></oclu-tipo-cinco-a>
     <oclu-tipo-cinco-b
       v-else-if="oclusal.clave == 'oclusal_tipo_5_1d_2v2P'"
+      :condiciones="condiciones"
       @seccionClick="$emit('seccionClick', $event)"
       transform=" translate(0 -20)"
     ></oclu-tipo-cinco-b>
     <oclu-tipo-cinco-c
       v-else-if="oclusal.clave == 'oclusal_tipo_5_2v2P_1m'"
+      :condiciones="condiciones"
       @seccionClick="$emit('seccionClick', $event)"
       transform=" translate(0 -20)"
     ></oclu-tipo-cinco-c>
@@ -79,6 +89,7 @@ export default {
   props: {
     raiz: { type: Object },
     oclusal: { type: Object },
+    condiciones: { type: Object, default: () => new Object() },
   },
   components: {
     RaizUno,

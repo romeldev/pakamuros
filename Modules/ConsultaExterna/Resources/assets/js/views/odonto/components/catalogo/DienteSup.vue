@@ -10,38 +10,46 @@
       points="10,60 20,70 40,70 50,60"
       @click="$emit('seccionClick', 'cara_sup')"
       class="svg-diente"
+      :class="[condiciones.cara_sup]"
     />
     <polygon
       points="50,60 50,100 40,90 40,70"
       @click="$emit('seccionClick', 'cara_der')"
       class="svg-diente"
+      :class="[condiciones.cara_der]"
     />
     <polygon
       points="50,100 10,100 20,90 40,90"
       @click="$emit('seccionClick', 'cara_inf')"
       class="svg-diente"
+      :class="[condiciones.cara_inf]"
     />
     <polygon
       points="10,60 10,100 20,90 20,70"
       @click="$emit('seccionClick', 'cara_izq')"
       class="svg-diente"
+      :class="[condiciones.cara_izq]"
     />
     <!-- Start Oclusales -->
     <oclu-tipo-uno-a
       @seccionClick="$emit('seccionClick', $event)"
       v-if="oclusal.clave == 'oclusal_tipo_1d1m'"
+      :condiciones="condiciones"
     ></oclu-tipo-uno-a>
     <oclu-tipo-uno-b
       @seccionClick="$emit('seccionClick', $event)"
       v-else-if="oclusal.clave == 'oclusal_tipo_1v1p'"
+      :condiciones="condiciones"
     ></oclu-tipo-uno-b>
     <oclu-tipo-tres
       @seccionClick="$emit('seccionClick', $event)"
       v-else-if="oclusal.clave == 'oclusal_tipo_2v1p'"
+      :condiciones="condiciones"
     ></oclu-tipo-tres>
     <oclu-tipo-cuatro
       @seccionClick="$emit('seccionClick', $event)"
       v-else-if="oclusal.clave == 'oclusal_tipo_4'"
+      :condiciones="condiciones"
     ></oclu-tipo-cuatro>
     <!-- End Oclusales -->
   </svg>
@@ -61,6 +69,7 @@ export default {
   props: {
     raiz: { type: Object },
     oclusal: { type: Object },
+    condiciones: { type: Object, default: () => new Object() },
   },
   components: {
     RaizUno,

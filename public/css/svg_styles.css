@@ -78,7 +78,7 @@
     opacity: 0;
   }
   .svg-hover *:hover {
-    fill: red;
+    fill: rgb(195, 199, 202);
   }
 
   .magnify:hover {
@@ -99,4 +99,11 @@
 
   .diente-with {
     width: 2rem !important;
+  }
+
+  /*LESIONES DENTALES*/
+  .lesion_caries_dental{
+    fill: #ff0000;
+    stroke: #000000;
+    stroke-width: 1px;
   }

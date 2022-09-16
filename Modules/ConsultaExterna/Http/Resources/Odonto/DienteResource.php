@@ -24,7 +24,7 @@ class DienteResource extends JsonResource
             'tipo_raiz'        => new TipoRaizResource($this->tipoRaiz),
             'tipo_oclusal_id'  => $this->tipo_oclusal_id,
             'tipo_oclusal'     => new TipoOclusalResource($this->tipoOclusal),
-            'condiciones'        => []
+            'condiciones'        => (object)[]
         ];
     }
 }

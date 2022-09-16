@@ -14,7 +14,7 @@
     <template v-slot:body>
       <v-row>
         <v-col cols="12">
-            <odontograma :dientes="meta.odontograma" :tipo="tipo"></odontograma>
+          <odontograma :tipo="tipo"></odontograma>
         </v-col>
       </v-row>
     </template>
@@ -22,6 +22,7 @@
 </template>
 <script>
 import Odontograma from "./Odontograma.vue";
+import { mapMutations } from "vuex";
 export default {
   props: { apiResource: { type: String } },
   components: { Odontograma },
@@ -88,6 +89,9 @@ export default {
     this.getMeta();
   },
   methods: {
+    ...mapMutations({
+      setOdontograma: "odontoMod/SET_ODONTOGRAMA",
+    }),
     cleanForm() {
       this.form.clear();
       this.form.reset();
@@ -112,6 +116,7 @@ export default {
           params,
         });
         this.meta = data;
+        this.setOdontograma(data.odontograma);
       } catch (error) {
         this.$toast(params.service, "danger");
       }

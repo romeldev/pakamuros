@@ -5,7 +5,7 @@
         v-for="i in dientes ? dientes.sup : []"
         class="diente-with magnify"
         :key="`${i.cuadrante}${i.posicion}`"
-        @click="selectDiente(i, 'sup')"
+        @click="selectDiente(i, i.condiciones, 'sup')"
       >
         <div class="diente-container">
           <strong>{{ `${i.cuadrante}${i.posicion}` }}</strong>
@@ -13,6 +13,7 @@
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
+            :condiciones="i.condiciones"
             class="svg-hover"
           ></diente-sup>
         </div>
@@ -23,7 +24,7 @@
         v-for="i in dientes ? dientes.sup_infante : []"
         class="diente-with magnify"
         :key="`${i.cuadrante}${i.posicion}`"
-        @click="selectDiente(i, 'sup')"
+        @click="selectDiente(i, i.condiciones, 'sup')"
       >
         <div class="diente-container">
           <strong>{{ `${i.cuadrante}${i.posicion}` }}</strong>
@@ -31,6 +32,7 @@
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
+            :condiciones="i.condiciones"
             class="svg-hover"
           ></diente-sup>
         </div>
@@ -41,13 +43,14 @@
         v-for="i in dientes ? dientes.inf_infante : []"
         class="diente-with magnify"
         :key="`${i.cuadrante}${i.posicion}`"
-        @click="selectDiente(i, 'inf')"
+        @click="selectDiente(i, i.condiciones, 'inf')"
       >
         <div class="diente-container">
           <diente-inf
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
+            :condiciones="i.condiciones"
             class="svg-hover"
           ></diente-inf>
           <strong>{{ `${i.cuadrante}${i.posicion}` }}</strong>
@@ -59,36 +62,38 @@
         v-for="i in dientes ? dientes.inf : []"
         class="diente-with magnify"
         :key="`${i.cuadrante}${i.posicion}`"
-        @click="selectDiente(i, 'inf')"
+        @click="selectDiente(i, i.condiciones, 'inf')"
       >
         <div class="diente-container">
           <diente-inf
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
+            :condiciones="i.condiciones"
             class="svg-hover"
           ></diente-inf>
           <strong>{{ `${i.cuadrante}${i.posicion}` }}</strong>
         </div>
       </div>
     </div>
-    <ModalDiente :diente.sync="dienteSelected" ref="refDiente" />
+    <ModalDiente ref="refDiente" />
   </div>
 </template>
 <script>
 import DienteSup from "./catalogo/DienteSup.vue";
 import DienteInf from "./catalogo/DienteInf.vue";
 import ModalDiente from "./ModalDiente.vue";
+import { mapState, mapMutations } from "vuex";
 export default {
   props: {
-    dientes: { type: Object },
     tipo: { type: String, default: "adulto" },
   },
   components: { DienteSup, DienteInf, ModalDiente },
-  data: () => ({
-    dienteSelected: {},
-  }),
+  data: () => ({}),
   computed: {
+    ...mapState({
+      dientes: (state) => state.odontoMod.odontograma,
+    }),
     isAdulto() {
       return this.tipo === "adulto" || this.tipo === "ambos";
     },
@@ -97,12 +102,11 @@ export default {
     },
   },
   methods: {
-    removeItem(index) {
-      this.form.diagnosticos.splice(index, 1);
-    },
-    selectDiente(diente, posicion = "sup") {
-      this.dienteSelected = diente;
-      this.$refs.refDiente.openModal(posicion);
+    ...mapMutations({
+      setCuadrante: "odontoMod/SET_CUADRANTE",
+    }),
+    selectDiente(diente, condiciones, posicion = "sup") {
+      this.$refs.refDiente.openModal({ posicion: posicion, diente: diente, condiciones: condiciones });
     },
   },
 };

@@ -26,14 +26,14 @@ class Condicion extends Model
     public function scopeDisplaySelect($builder)
     {
         $data = [];
-        $builder->whereNull('parent_id')->with('childs')->get()->each(function ($item) use(&$data) {
+        $builder->whereNull('parent_id')->with('childs')->get()->each(function ($item) use (&$data) {
             if ($item->childs->count() > 0) {
                 $data[] = ['header' => $item->nombre];
-                $item->childs->each(function ($child) use ( &$item, &$data) {
-                    $data[] = ['value' => $child->id, 'text' => $child->nombre, 'group' => $item->nombre];
+                $item->childs->each(function ($child) use (&$item, &$data) {
+                    $data[] = ['value' => $child->id, 'text' => $child->nombre, 'group' => $item->nombre, 'clave' => $child->clave];
                 });
             } else {
-                $data[] = ['value' => $item->id, 'text' => $item->nombre, 'group' => $item->nombre];
+                $data[] = ['value' => $item->id, 'text' => $item->nombre, 'group' => $item->nombre, 'clave' => $item->clave];
             }
         });
         return $data;
