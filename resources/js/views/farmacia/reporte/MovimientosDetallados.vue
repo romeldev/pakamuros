@@ -173,6 +173,12 @@ export default {
         value: "prescriptor",
       },
       {
+        text: "Serv.Ing",
+        align: "start",
+        sortable: false,
+        value: "servicioIngreso",
+      },
+      {
         text: "Paciente",
         align: "start",
         sortable: false,

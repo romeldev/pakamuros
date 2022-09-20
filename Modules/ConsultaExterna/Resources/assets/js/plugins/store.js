@@ -25,10 +25,25 @@ export const odontoMod = {
             state.odontograma[cuadrante][index].condiciones = value.condiciones;
         }
     },
-    actions: {},
+    actions: {
+        GET_CONDICIONES({ commit }, { cudrante, dienteId }) {
+            let cuadrante = cudrante
+                .replace("_der", "")
+                .replace("_izq", "");
+            return state.odontograma[cuadrante].find(
+                (diente) => diente.id === dienteId
+            ).condiciones;
+        },
+        EXTRACT_CONDICIONES_CLASS({ commit }, condicion) {
+            if (condicion) {
+                return condicion.clave;
+            }
+            return null;
+        },
+    },
     getters: {
         GET_ODONTOGRAMA(state) {
             return state.odontograma;
-        }
+        },
     }
 }

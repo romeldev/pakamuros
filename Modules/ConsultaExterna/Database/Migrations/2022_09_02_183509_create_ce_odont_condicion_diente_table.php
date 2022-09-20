@@ -19,6 +19,7 @@ class CreateCeOdontCondicionDienteTable extends Migration
             $table->foreignId('diente_id')->nullable()->constrained('ce_odont_dientes');
             $table->foreignId('seccion_id')->nullable()->constrained('ce_odont_tipos_secciones_dentales');
             $table->foreignId('condicion_id')->nullable()->constrained('ce_odont_condiciones');
+            $table->boolean('estado')->default(true);
 
             $table->timestamps();
         });
@@ -31,6 +32,6 @@ class CreateCeOdontCondicionDienteTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ce_odont_anomalias_dentales');
+        Schema::dropIfExists('ce_odont_condicion_diente');
     }
 }

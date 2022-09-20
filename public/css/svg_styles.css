@@ -78,7 +78,8 @@
     opacity: 0;
   }
   .svg-hover *:hover {
-    fill: rgb(195, 199, 202);
+    stroke: red;
+    stroke-width: 2px;
   }
 
   .magnify:hover {

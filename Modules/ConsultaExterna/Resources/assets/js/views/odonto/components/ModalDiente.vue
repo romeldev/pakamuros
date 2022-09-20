@@ -8,7 +8,7 @@
         </v-card-title>
         <v-card-text>
           <div class="row">
-            <div class="col-md-6 col-lg-6">
+            <div class="col-md-4 col-lg-4">
               <div class="diente-container">
                 <div class="diente-with">
                   <DienteSup
@@ -32,7 +32,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-md-6 col-lg-6">
+            <div class="col-md-8 col-lg-8">
               <v-autocomplete
                 v-model="condicion"
                 :items="meta.condiciones"
@@ -109,15 +109,14 @@ export default {
       let condicion = this.meta["condiciones"].find(
         (item) => item.value === this.condicion
       );
-      let clave = condicion.clave;
       if (!this.condiciones[seccion]) {
-        this.condiciones[seccion] = clave;
+        this.condiciones[seccion] = condicion;
       } else {
-        if (clave === this.condiciones[seccion]) {
+        if (condicion.id === this.condiciones[seccion].id) {
           this.condiciones[seccion] = null;
         } else {
           this.condiciones[seccion] = null;
-          this.condiciones[seccion] = clave;
+          this.condiciones[seccion] = condicion;
         }
       }
       this.condiciones = Object.assign({}, this.condiciones);

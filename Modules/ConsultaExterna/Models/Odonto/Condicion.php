@@ -15,11 +15,15 @@ class Condicion extends Model
         "clave",
         "descripcion",
         "activo",
+        "especial",
+        "mixed",
         "parent_id"
     ];
 
     protected $casts = [
         "activo" => "boolean",
+        "especial" => "boolean",
+        "mixed" => "boolean",
         "parent_id" => "integer"
     ];
 
@@ -30,10 +34,26 @@ class Condicion extends Model
             if ($item->childs->count() > 0) {
                 $data[] = ['header' => $item->nombre];
                 $item->childs->each(function ($child) use (&$item, &$data) {
-                    $data[] = ['value' => $child->id, 'text' => $child->nombre, 'group' => $item->nombre, 'clave' => $child->clave];
+                    $data[] = [
+                        'value'    => $child->id,
+                        'text'     => $child->nombre,
+                        'texto'    => $item->texto,
+                        'especial' => $child->especial,
+                        'mixed'    => $child->mixed,
+                        'clave'    => $child->clave,
+                        'group'    => $item->nombre,
+                    ];
                 });
             } else {
-                $data[] = ['value' => $item->id, 'text' => $item->nombre, 'group' => $item->nombre, 'clave' => $item->clave];
+                $data[] = [
+                    'value'    => $item->id,
+                    'text'     => $item->nombre,
+                    'texto'    => $item->texto,
+                    'especial' => $item->especial,
+                    'mixed'    => $item->mixed,
+                    'clave'    => $item->clave,
+                    'group'    => $item->nombre,
+                ];
             }
         });
         return $data;

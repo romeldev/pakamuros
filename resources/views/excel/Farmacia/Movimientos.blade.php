@@ -21,6 +21,7 @@
             <th style="font-weight: bold;">Origen</th>
             <th style="font-weight: bold;">Destino</th>
             <th style="font-weight: bold;">Prescriptor</th>
+            <th style="font-weight: bold;">servicioIngreso</th>
             <th style="font-weight: bold;">Paciente</th>
             <th style="font-weight: bold;">N° Cuenta</th>
             <th style="font-weight: bold;">Item</th>
@@ -42,6 +43,7 @@
                 <td>{{ $record['origen'] }}</td>
                 <td>{{ $record['destino'] }}</td>
                 <td>{{ $record['prescriptor'] }}</td>
+                <td>{{ $record['servicioIngreso'] }}</td>
                 <td>{{ $record['pacienteName'] }}</td>
                 <td>{{ $record['idAtencion'] }}</td>
                 <td>{{ $record['item'] }}</td>
