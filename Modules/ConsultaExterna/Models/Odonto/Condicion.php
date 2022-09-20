@@ -16,6 +16,7 @@ class Condicion extends Model
         "descripcion",
         "activo",
         "especial",
+        "tiene_estado",
         "mixed",
         "parent_id"
     ];
@@ -23,6 +24,7 @@ class Condicion extends Model
     protected $casts = [
         "activo" => "boolean",
         "especial" => "boolean",
+        "tiene_estado" => "boolean",
         "mixed" => "boolean",
         "parent_id" => "integer"
     ];
@@ -41,6 +43,7 @@ class Condicion extends Model
                         'especial' => $child->especial,
                         'mixed'    => $child->mixed,
                         'clave'    => $child->clave,
+                        'tiene_estado'    => $child->tiene_estado,
                         'group'    => $item->nombre,
                     ];
                 });
@@ -52,6 +55,7 @@ class Condicion extends Model
                     'especial' => $item->especial,
                     'mixed'    => $item->mixed,
                     'clave'    => $item->clave,
+                    'tiene_estado'    => $item->tiene_estado,
                     'group'    => $item->nombre,
                 ];
             }

@@ -33,15 +33,32 @@
               </div>
             </div>
             <div class="col-md-8 col-lg-8">
-              <v-autocomplete
-                v-model="condicion"
-                :items="meta.condiciones"
-                label="Condicion"
-                hide-details
-                dense
-                outlined
-              ></v-autocomplete>
-              <strong>{{ seccion }}</strong>
+              <div class="row">
+                <div class="col-12">
+                  <v-autocomplete
+                    v-model="condicion"
+                    :items="meta.condiciones"
+                    label="Condicion"
+                    hide-details
+                    dense
+                    outlined
+                  ></v-autocomplete>
+                </div>
+                <div class="col-12" v-if="tieneEstado">
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      v-model="estado"
+                    />
+                    <label class="form-check-label" for="flexCheckChecked">
+                      <strong>
+                        {{ estado ? "BUEN ESTADO" : "MAL ESTADO" }}
+                      </strong>
+                    </label>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </v-card-text>
@@ -67,8 +84,8 @@ export default {
   data: () => ({
     meta: [],
     posicion: "sup",
-    condicion: 17,
-    seccion: null,
+    estado: null,
+    condicion: 26,
     show: false,
     condiciones: new Object(),
     form: new Form({
@@ -81,6 +98,24 @@ export default {
       condiciones: new Object(),
     }),
   }),
+  computed: {
+    tieneEstado() {
+      if (this.meta["condiciones"]) {
+        let condicion = this.meta["condiciones"].find(
+          (item) => item.value === this.condicion
+        );
+        if (condicion) {
+          return condicion.tiene_estado;
+        }
+      }
+      return false;
+    },
+  },
+  watch: {
+    condicion(val) {
+      this.estado = null;
+    },
+  },
   created() {
     this.getMeta();
   },
@@ -109,6 +144,7 @@ export default {
       let condicion = this.meta["condiciones"].find(
         (item) => item.value === this.condicion
       );
+      if (condicion.tiene_estado && !this.estado) return;
       if (!this.condiciones[seccion]) {
         this.condiciones[seccion] = condicion;
       } else {

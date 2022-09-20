@@ -20,6 +20,7 @@ class CreateCeOdontCondicionesTable extends Migration
             $table->string('nombre');
             $table->string('texto')->nullable();
             $table->string('clave');
+            $table->boolean('tiene_estado')->default(false);
             $table->boolean('especial')->default(false);
             $table->boolean('mixed')->default(false);
             $table->string('descripcion')->nullable();
@@ -53,11 +54,13 @@ class CreateCeOdontCondicionesTable extends Migration
                         'nombre' => 'FIJO',
                         'clave' => 'fijo',
                         'mixed' => true,
+                        'tiene_estado' => true,
                     ],
                     [
                         'nombre' => 'REMOVIBLE',
                         'clave' => 'removible',
                         'mixed' => true,
+                        'tiene_estado' => true,
                     ],
                 ]
             ],
@@ -70,41 +73,47 @@ class CreateCeOdontCondicionesTable extends Migration
                         'clave' => 'metalica',
                         'texto' => 'CM',
                         'especial' => true,
+                        'tiene_estado' => true,
                     ],
                     [
                         'nombre' => 'FENESTRADA',
                         'clave' => 'fenestrada',
                         'texto' => 'CF',
                         'especial' => true,
+                        'tiene_estado' => true,
                     ],
                     [
                         'nombre' => 'METAL CERAMICA',
                         'clave' => 'meta_ceramica',
                         'texto' => 'CMC',
                         'especial' => true,
+                        'tiene_estado' => true,
                     ],
                     [
                         'nombre' => 'VENEER',
                         'clave' => 'veneer',
                         'texto' => 'CV',
                         'especial' => true,
+                        'tiene_estado' => true,
                     ],
                     [
                         'nombre' => 'LIBRE DE METAL CON NÚCLEO',
                         'clave' => 'libre_metal_nucleo',
                         'texto' => 'CLM',
                         'especial' => true,
+                        'tiene_estado' => true,
                     ],
                     [
                         'nombre' => 'TEMPORAL',
                         'clave' => 'temporal',
                         'texto' => 'CT',
                         'especial' => true,
+                        'tiene_estado' => true,
                     ],
                 ]
             ],
             [
-                'nombre' => 'DEFECTO DES. ESMALTE',
+                'nombre' => 'DEFECTO DESARR. ESMALTE',
                 'clave' => 'defecto_des_esmalte',
                 'childs' => [
                     [
@@ -140,6 +149,7 @@ class CreateCeOdontCondicionesTable extends Migration
             [
                 'nombre' => 'ESPIGO-MUÑON',
                 'clave' => 'espigo_muñon',
+                'tiene_estado' => true,
             ],
             [
                 'nombre' => 'FOSAS Y FISURAS PROFUNDAS',
@@ -176,6 +186,7 @@ class CreateCeOdontCondicionesTable extends Migration
                 'clave' => 'impactacion',
                 'texto' => 'IMP',
                 'especial' => true,
+                'tiene_estado' => true,
 
             ],
             [
@@ -297,6 +308,7 @@ class CreateCeOdontCondicionesTable extends Migration
             [
                 'nombre' => 'PULPOTOMÍA',
                 'clave' => 'pulpotomia',
+                'tiene_estado' => true,
                 'texto' => 'PP'
             ],
             [
@@ -337,21 +349,25 @@ class CreateCeOdontCondicionesTable extends Migration
                     [
                         'nombre' => 'PARCIAL FIJA',
                         'clave' => 'parcial_fija',
+                        'tiene_estado' => true,
                         'mixed' => true,
                     ],
                     [
                         'nombre' => 'COMPLETA SUPERIOR',
                         'clave' => 'completa_superior',
+                        'tiene_estado' => true,
                         'mixed' => true,
                     ],
                     [
                         'nombre' => 'COMPLETA INFERIOR',
                         'clave' => 'completa_superior',
+                        'tiene_estado' => true,
                         'mixed' => true,
                     ],
                     [
                         'nombre' => 'PARCIAL REMOVIBLE',
                         'clave' => 'parcial_removible',
+                        'tiene_estado' => true,
                         'mixed' => true,
                     ],
                 ]
@@ -368,31 +384,37 @@ class CreateCeOdontCondicionesTable extends Migration
                     [
                         'nombre' => 'DEFINITIVA (AMALGAMA)',
                         'clave' => 'definitiva_amalgama',
+                        'tiene_estado' => true,
                         'texto' => 'AM'
                     ],
                     [
                         'nombre' => 'DEFINITIVA (RESINA)',
                         'clave' => 'definitiva_resina',
+                        'tiene_estado' => true,
                         'texto' => 'R'
                     ],
                     [
                         'nombre' => 'DEFINITIVA (IONÓMERO VIDRIO)',
                         'clave' => 'definitiva_ionomero_vidrio',
+                        'tiene_estado' => true,
                         'texto' => 'IV'
                     ],
                     [
                         'nombre' => 'DEFINITIVA (INCRUSTACIÓN METÁLICA)',
                         'clave' => 'definitiva_incrust_metalica',
+                        'tiene_estado' => true,
                         'texto' => 'IM'
                     ],
                     [
                         'nombre' => 'DEFINITIVA (INCRUSTACIÓN ESTETICA)',
                         'clave' => 'definitiva_incrust_estetica',
+                        'tiene_estado' => true,
                         'texto' => 'IM'
                     ],
                     [
                         'nombre' => 'DEFINITIVA (CARILLA)',
                         'clave' => 'definitiva_carilla',
+                        'tiene_estado' => true,
                         'texto' => 'C'
                     ],
                     [
@@ -404,6 +426,7 @@ class CreateCeOdontCondicionesTable extends Migration
             [
                 'nombre' => 'SELLANTES',
                 'clave' => 'sellantes',
+                'tiene_estado' => true,
                 'texto' => 'S'
             ],
             [
@@ -417,11 +440,13 @@ class CreateCeOdontCondicionesTable extends Migration
                     [
                         'nombre' => 'UNIRADICULAR',
                         'clave' => 'uniradicular',
+                        'tiene_estado' => true,
                         'texto' => 'TC'
                     ],
                     [
                         'nombre' => 'PULPECTOMÍA',
                         'clave' => 'pulpectomia',
+                        'tiene_estado' => true,
                         'texto' => 'PC'
                     ],
                 ]
@@ -443,6 +468,7 @@ class CreateCeOdontCondicionesTable extends Migration
         $texto = needle($tratamiento)->texto;
         $especial = needle($tratamiento)->especial;
         $mixed = needle($tratamiento)->mixed;
+        $tiene_estado = needle($tratamiento)->tiene_estado;
         if ($parent) {
             $new->parent_id = $parent->id;
             $nombre = $parent->nombre . ' - ' . $nombre;
@@ -451,6 +477,7 @@ class CreateCeOdontCondicionesTable extends Migration
         $new->nombre = $nombre;
         $new->especial = $especial ?? false;
         $new->mixed = $mixed ?? false;
+        $new->tiene_estado = $tiene_estado ?? false;
         $new->clave = $clave;
         $new->texto = $texto;
         $new->save();

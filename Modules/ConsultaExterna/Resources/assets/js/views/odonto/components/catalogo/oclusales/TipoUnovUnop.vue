@@ -3,15 +3,13 @@
     <polygon
       points="20,70 40,70 40,80 20,80"
       class="svg-diente"
-      :class="[condiciones.oclusal_a]"
-      :condiciones="condiciones"
+      :class="[needle(condiciones.oclusal_a).clave]"
       @click="$emit('seccionClick', 'oclusal_a')"
     />
     <polygon
       points="20,80 40,80 40,90 20,90"
       class="svg-diente"
-      :class="[condiciones.oclusal_b]"
-      :condiciones="condiciones"
+      :class="[needle(condiciones.oclusal_b).clave]"
       @click="$emit('seccionClick', 'oclusal_b')"
     />
   </g>

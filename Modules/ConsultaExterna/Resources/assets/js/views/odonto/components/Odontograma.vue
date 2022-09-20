@@ -102,9 +102,6 @@ export default {
     },
   },
   methods: {
-    ...mapMutations({
-      setCuadrante: "odontoMod/SET_CUADRANTE",
-    }),
     selectDiente(diente, condiciones, posicion = "sup") {
       this.$refs.refDiente.openModal({ posicion: posicion, diente: diente, condiciones: condiciones });
     },

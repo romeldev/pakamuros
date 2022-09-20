@@ -1,3 +1,5 @@
+import DienteClass from "./Classes/odonto/DienteClass";
+import CondicionClass from "./Classes/odonto/CondicionClass";
 export const odontoMod = {
     namespaced: true,
     state: () => ({
@@ -10,19 +12,29 @@ export const odontoMod = {
     }),
     mutations: {
         SET_ODONTOGRAMA(state, value) {
-            state.odontograma = value;
+            Object.keys(value).forEach(function (key) {
+                state.odontograma[key] = value[key].map(
+                    (diente) => new DienteClass(diente)
+                )
+            });
+            //state.odontograma = value;
         },
         SET_CUADRANTE(state, { cuadrante, value }) {
+            console.log('cuadrante')
             state.odontograma[cuadrante] = value;
         },
-        SET_CONDICIONES_DIENTE(state, value) {
-            let cuadrante = value.cuadrante_text
+        SET_CONDICIONES_DIENTE(state, diente) {
+            let cuadrante = diente.cuadrante_text
                 .replace("_der", "")
                 .replace("_izq", "");
             let index = state.odontograma[cuadrante].findIndex(
-                (diente) => diente.id === value.id
+                (item) => item.id == diente.id
             );
-            state.odontograma[cuadrante][index].condiciones = value.condiciones;
+            let tempCond = new Object();
+            Object.keys(diente.condiciones).forEach((key) => {
+                tempCond[key] = new CondicionClass(diente.condiciones[key]);
+            });
+            state.odontograma[cuadrante][index].condiciones = tempCond;
         }
     },
     actions: {
@@ -33,12 +45,6 @@ export const odontoMod = {
             return state.odontograma[cuadrante].find(
                 (diente) => diente.id === dienteId
             ).condiciones;
-        },
-        EXTRACT_CONDICIONES_CLASS({ commit }, condicion) {
-            if (condicion) {
-                return condicion.clave;
-            }
-            return null;
         },
     },
     getters: {

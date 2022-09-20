@@ -77,7 +77,13 @@
     fill: none;
     opacity: 0;
   }
-  .svg-hover *:hover {
+/*
+  .svg-hover *:hover{
+    stroke: red;
+    stroke-width: 2px;
+  }*/
+
+  .svg-diente:hover{
     stroke: red;
     stroke-width: 2px;
   }
@@ -107,4 +113,11 @@
     fill: #ff0000;
     stroke: #000000;
     stroke-width: 1px;
+  }
+
+  .svg_text_sm{
+    font-size: 0.4rem;
+  }
+  .svg_text_xm{
+    font-size: 0.2rem;
   }
