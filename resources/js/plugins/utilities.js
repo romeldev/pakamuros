@@ -4,7 +4,6 @@ export default {
             return value == null;
         }
         Vue.prototype.needle = function (value) {
-            console.log(value);
             if (!value) return new Object();
             return value;
         }

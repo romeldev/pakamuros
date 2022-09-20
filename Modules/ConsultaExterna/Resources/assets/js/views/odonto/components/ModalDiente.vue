@@ -49,6 +49,7 @@
                     <input
                       class="form-check-input"
                       type="checkbox"
+                      checked
                       v-model="estado"
                     />
                     <label class="form-check-label" for="flexCheckChecked">
@@ -84,7 +85,7 @@ export default {
   data: () => ({
     meta: [],
     posicion: "sup",
-    estado: null,
+    estado: true,
     condicion: 26,
     show: false,
     condiciones: new Object(),
@@ -113,7 +114,7 @@ export default {
   },
   watch: {
     condicion(val) {
-      this.estado = null;
+      this.estado = true;
     },
   },
   created() {
@@ -144,7 +145,9 @@ export default {
       let condicion = this.meta["condiciones"].find(
         (item) => item.value === this.condicion
       );
-      if (condicion.tiene_estado && !this.estado) return;
+      condicion = new DienteCondicionClass(condicion);
+      condicion.estado = this.estado;
+      //if (condicion.tiene_estado && this.estado == null) return;
       if (!this.condiciones[seccion]) {
         this.condiciones[seccion] = condicion;
       } else {

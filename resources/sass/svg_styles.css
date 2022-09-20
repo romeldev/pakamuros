@@ -3,121 +3,151 @@
     stroke: black;
     stroke-width: 1px;
     opacity: 0.3;
-  }
-  .svg-marcadoAzul {
+}
+
+.svg-marcadoAzul {
     fill: none;
     stroke: blue;
     stroke-width: 7px;
-  }
-  .svg-marcadoVerde {
+}
+
+.svg-marcadoVerde {
     fill: green;
     stroke: black;
     stroke-width: 1px;
-  }
-  .svg-marcadoMorado {
+}
+
+.svg-marcadoMorado {
     fill: #cc66cc;
     stroke: black;
     stroke-width: 1px;
-  }
-  .svg-marcadoMarron {
+}
+
+.svg-marcadoMarron {
     fill: #cc6600;
     stroke: black;
     stroke-width: 1px;
-  }
-  .svg-marcadoAmarillo {
+}
+
+.svg-marcadoAmarillo {
     fill: yellow;
     stroke: black;
     stroke-width: 1px;
-  }
-  .svg-marcadoRojo {
+}
+
+.svg-marcadoRojo {
     fill: red;
     stroke: black;
     stroke-width: 1px;
-  }
-  .svg-marcadoNaranja {
+}
+
+.svg-marcadoNaranja {
     fill: orange;
     stroke: black;
     stroke-width: 1px;
-  }
-  .svg-marcadoTomate {
+}
+
+.svg-marcadoTomate {
     fill: tomato;
     stroke: black;
     stroke-width: 1px;
-  }
-  .svg-diente {
+}
+
+.svg-diente {
     fill: white;
     stroke: black;
     stroke-width: 1px;
     stroke-linejoin: round;
-  }
-  .svg-raiz {
+}
+
+.svg-raiz {
     fill: white;
     stroke: black;
     stroke-width: 1px;
-  }
-  .svg-raiz_dotted {
+}
+
+.svg-raiz_dotted {
     fill: white;
     stroke: black;
     stroke-width: 1px;
     stroke-dasharray: 5, 5;
-  }
-  .svg-ausente {
+}
+
+.svg-ausente {
     fill: none;
     opacity: 0;
-  }
-  .svg-corona {
+}
+
+.svg-corona {
     fill: none;
     opacity: 0;
-  }
-  .svg-endodoncia {
+}
+
+.svg-endodoncia {
     fill: none;
     opacity: 0;
-  }
-  .svg-implante {
+}
+
+.svg-implante {
     fill: none;
     opacity: 0;
-  }
+}
+
 /*
   .svg-hover *:hover{
     stroke: red;
     stroke-width: 2px;
   }*/
 
-  .svg-diente:hover{
+.svg-diente:hover {
     stroke: red;
     stroke-width: 2px;
-  }
+}
 
-  .magnify:hover {
+.magnify:hover {
     transform: scale(1.5);
     transition: 0.5s;
-  }
+}
 
-  .odonto-container {
+.odonto-container {
     justify-content: center;
     display: flex;
-  }
+}
 
-  .diente-container {
+.diente-container {
     display: flex;
     flex-direction: column;
     justify-content: center;
-  }
+}
 
-  .diente-with {
+.diente-with {
     width: 2rem !important;
-  }
+}
 
-  /*LESIONES DENTALES*/
-  .lesion_caries_dental{
+/*CONDICIONES DENTALES*/
+.corona_veneer{
+    fill: #cc6600;
+    stroke: black;
+    stroke-width: 1px;
+}
+.lesion_caries_dental {
     fill: #ff0000;
     stroke: #000000;
     stroke-width: 1px;
-  }
+}
 
-  .svg_text_sm{
+.svg_text_sm {
     font-size: 0.4rem;
-  }
-  .svg_text_xm{
+}
+
+.svg_text_xm {
     font-size: 0.2rem;
-  }
+}
+
+.svg_blue {
+    fill: blue;
+}
+
+.svg_red {
+    fill: red;
+}

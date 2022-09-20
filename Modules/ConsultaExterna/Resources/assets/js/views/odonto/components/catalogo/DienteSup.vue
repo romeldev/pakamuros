@@ -10,25 +10,25 @@
       points="10,60 20,70 40,70 50,60"
       @click="$emit('seccionClick', 'cara_sup')"
       class="svg-diente"
-      :class="[needle(condiciones.cara_sup).clave]"
+      :class="[needle(condiciones.cara_sup).getClasses]"
     />
     <polygon
       points="50,60 50,100 40,90 40,70"
       @click="$emit('seccionClick', 'cara_der')"
       class="svg-diente"
-      :class="[needle(condiciones.cara_der).clave]"
+      :class="[needle(condiciones.cara_der).getClasses]"
     />
     <polygon
       points="50,100 10,100 20,90 40,90"
       @click="$emit('seccionClick', 'cara_inf')"
       class="svg-diente"
-      :class="[needle(condiciones.cara_inf).clave]"
+      :class="[needle(condiciones.cara_inf).getClasses]"
     />
     <polygon
       points="10,60 10,100 20,90 20,70"
       @click="$emit('seccionClick', 'cara_izq')"
       class="svg-diente"
-      :class="[needle(condiciones.cara_izq).clave]"
+      :class="[needle(condiciones.cara_izq).getClasses]"
     />
     <!-- Start Oclusales -->
     <oclu-tipo-uno-a
