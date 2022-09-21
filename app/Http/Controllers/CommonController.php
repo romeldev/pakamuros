@@ -21,6 +21,8 @@ use App\Models\TipoSexo;
 use App\Services\Procedure;
 use Illuminate\Http\Request;
 use Modules\BancoSangre\Models\TiposDonante;
+use sghTipoEstados;
+use sghTipoServicio;
 
 class CommonController extends Controller
 {
@@ -168,6 +170,19 @@ class CommonController extends Controller
 
     private function getDistritosPorProvincia($request) {
         $data['distritos'] = Procedure::DistritosSeleccionarPorProvincia($request->provincia_id);
+        return response()->json($data);
+    }
+    private function getCentrosPobladosPorDistrito($request) {
+        $data['centros_poblados'] = Procedure::CentrosPobladosSeleccionarPorDistrito($request->distrito_id);
+        return response()->json($data);
+    }
+    private function getServiciosPorTipoServicio($request) {
+        $conditions = [];
+        if( $request->tipo_estado == sghTipoEstados::sghFiltraAnuladosYactivos) $conditions[] = " idEstado=$request->tipo_estado";
+        if( $request->servicio_tipo_id == sghTipoServicio::sghEmergenciaConsultorios) $conditions[] = " EsObservacionEmergencia=1";
+        $filter = "";
+        if(count($conditions)) $filter .= implode(" and ", $conditions);
+        $data['servicios'] = Procedure::ServiciosSeleccionarPorTipoV2debb(2, $filter);
         return response()->json($data);
     }
 }

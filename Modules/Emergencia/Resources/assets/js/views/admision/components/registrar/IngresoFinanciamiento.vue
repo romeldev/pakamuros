@@ -2,54 +2,54 @@
     <v-card outlined>
         <v-card-text>
             <v-row>
-                <!-- fuente_financiamiento -->
+                <!-- financiamiento.fuente_id -->
                 <v-col cols="12">
                     <v-select dense
                         :items="fuentesFinanciamiento"
                         item-value="IdFuenteFinanciamiento"
                         item-text="Descripcion"
                         label="Fte. Financiam/IAFA"
-                        v-model="form.fuente_financiamiento"
+                        v-model="form.financiamiento.fuente_id"
                         hide-details="auto"
-                        :error="form.errors.has('fuente_financiamiento')"
-                        :error-message="form.errors.get('fuente_financiamiento')"
+                        :error="form.errors.has('financiamiento.fuente_id')"
+                        :error-messages="form.errors.get('financiamiento.fuente_id')"
 
                         @change="changeFuenteFinanciamiento()"
                     ></v-select>
                 </v-col>
-                <!-- producto_plan -->
+                <!-- financiamiento.forma_pago_id -->
                 <v-col cols="12">
                     <v-select dense
                         :items="financiamientoTipos"
                         item-value="idTipoFinanciamiento"
                         item-text="Descripcion"
                         label="Producto/Plan"
-                        v-model="form.producto_plan"
+                        v-model="form.financiamiento.forma_pago_id"
                         hide-details="auto"
-                        :error="form.errors.has('producto_plan')"
-                        :error-message="form.errors.get('producto_plan')"
+                        :error="form.errors.has('financiamiento.forma_pago_id')"
+                        :error-messages="form.errors.get('financiamiento.forma_pago_id')"
                     ></v-select>
                 </v-col>
-                <!-- codigo_prestacion_sis -->
+                <!-- financiamiento.codigo_prestacion_sis -->
                 <v-col cols="12">
                     <v-text-field dense
                         type="number"
                         label="Cod.Prestacion (SIS)"
-                        v-model="form.codigo_prestacion_sis"
+                        v-model="form.financiamiento.codigo_prestacion_sis"
                         hide-details="auto"
-                        :error="form.errors.has('codigo_prestacion_sis')"
-                        :error-message="form.errors.get('codigo_prestacion_sis')"
+                        :error="form.errors.has('financiamiento.codigo_prestacion_sis')"
+                        :error-messages="form.errors.get('financiamiento.codigo_prestacion_sis')"
                     ></v-text-field>
                 </v-col>
-                <!-- numero_afiliacion_sis -->
+                <!-- financiamiento.numero_afiliacion_sis -->
                 <v-col cols="12">
                     <v-text-field dense
                         type="number"
                         label="N° Afiliación (SIS)"
-                        v-model="form.numero_afiliacion_sis"
+                        v-model="form.financiamiento.numero_afiliacion_sis"
                         hide-details="auto"
-                        :error="form.errors.has('numero_afiliacion_sis')"
-                        :error-message="form.errors.get('numero_afiliacion_sis')"
+                        :error="form.errors.has('financiamiento.numero_afiliacion_sis')"
+                        :error-messages="form.errors.get('financiamiento.numero_afiliacion_sis')"
                     ></v-text-field>
                 </v-col>
             </v-row>
@@ -73,11 +73,11 @@ export default {
     methods: {
         async changeFuenteFinanciamiento() {
             this.financiamientoTipos = []
-            this.form.producto_plan = null
+            this.form.financiamiento.forma_pago_id = null
             try {
                 const params = {
                     service: 'getTiposFinanciamientosTarifaSeleccionarPorPlan',
-                    IdFuenteFinanciamiento: this.form.fuente_financiamiento
+                    IdFuenteFinanciamiento: this.form.financiamiento.fuente_id
                 }
                 const {data} = await axios.get('/emergencia/common', {params})
                 this.financiamientoTipos = data.financiamiento_tipos

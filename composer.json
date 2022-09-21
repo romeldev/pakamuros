@@ -54,6 +54,8 @@
     "autoload": {
         "files": [
             "app/Helpers/helpers.php",
+            "app/Helpers/Enumerados.php",
+            "app/Helpers/VBNativeFunctions.php",
             "app/Helpers/PDFHelper.php",
             "app/Helpers/AtencionesHelper.php"
         ],

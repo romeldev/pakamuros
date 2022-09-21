@@ -12,19 +12,26 @@
                 <v-col cols="12">
                     <PacienteDatos
                         :form="form"
-
+                        :sexo-tipos="sexoTipos"
+                        :etnias="etnias"
+                        :idiomas="idiomas"
+                        :estadosCiviles="estadosCiviles"
+                        :instruccionGrados="instruccionGrados"
+                        :procedenciaTipos="procedenciaTipos"
+                        :ocupaciones="ocupaciones"
                     />
                 </v-col>
                 <v-col cols="12">
                     <PacienteTutor
                         :form="form"
-
+                        :documento-tipos="documentoTipos"
                     />
                 </v-col>
                 <v-col cols="12">
                     <PacienteUbigeo
                         :form="form"
-
+                        :paises="paises"
+                        :departamentos="departamentos"
                     />
                 </v-col>
             </v-row>
@@ -63,11 +70,7 @@ export default {
         departamentos: { type: Array, default: () => [] },
     },
 
-    data() {
-        return {
-            
-        }
-    },
+    
 
     methods: {
         

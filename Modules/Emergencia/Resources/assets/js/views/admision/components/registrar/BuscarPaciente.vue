@@ -1,24 +1,24 @@
 <template>
     <v-card outlined>
         <v-card-text>
-            
             <v-row>
                 <v-col cols="12">
-                    <v-select dense outlined clearable
-                        label="Buscar por:"
-                        :items="buscarOpciones"
-                        hide-details="auto"
-                        :error="this.form.errors.has('tipo_busqueda')"
-                        :error-messages="this.form.errors.get('tipo_busqueda')"
-                        v-model="form.tipo_busqueda"
-                        @change="changeBuscarPor()"
-                    ></v-select>
-                </v-col>
-
-                <v-col cols="12">
                     <v-row>
+                        <!-- tipo_busqueda -->
+                        <v-col cols="2" sm="6" md="4">
+                            <v-select dense outlined clearable
+                                label="Buscar por:"
+                                :items="buscarOpciones"
+                                hide-details="auto"
+                                :error="this.form.errors.has('tipo_busqueda')"
+                                :error-messages="this.form.errors.get('tipo_busqueda')"
+                                v-model="form.tipo_busqueda"
+                                @change="changeBuscarPor()"
+                            ></v-select>
+                        </v-col>
+
                         <!-- numero_dni -->
-                        <v-col cols="2" v-if="form.tipo_busqueda=='dni'">
+                        <v-col cols="2" sm="6" md="4" v-if="form.tipo_busqueda=='dni'">
                             <v-text-field dense outlined
                                 label="N° DNI"
                                 hide-details="auto"
@@ -28,7 +28,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- numero_historia -->
-                        <v-col cols="2" v-if="form.tipo_busqueda=='historia'">
+                        <v-col cols="2" sm="6" md="4" v-if="form.tipo_busqueda=='historia'">
                             <v-text-field dense outlined
                                 label="N° Historia"
                                 hide-details="auto"
@@ -38,7 +38,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- apellido_paterno -->
-                        <v-col cols="2" v-if="form.tipo_busqueda=='nombres_apellidos'">
+                        <v-col cols="2" sm="6" md="4" v-if="form.tipo_busqueda=='nombres_apellidos'">
                             <v-text-field dense outlined
                                 label="Ap.Paterno"
                                 hide-details="auto"
@@ -48,7 +48,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- apellido_materno -->
-                        <v-col cols="2" v-if="form.tipo_busqueda=='nombres_apellidos'">
+                        <v-col cols="2" sm="6" md="4" v-if="form.tipo_busqueda=='nombres_apellidos'">
                             <v-text-field dense outlined
                                 label="Ap.Materno"
                                 hide-details="auto"
@@ -58,7 +58,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- primer_nombre -->
-                        <v-col cols="2" v-if="form.tipo_busqueda=='nombres_apellidos'">
+                        <v-col cols="2" sm="6" md="4" v-if="form.tipo_busqueda=='nombres_apellidos'">
                             <v-text-field dense outlined
                                 label="1er Nombre"
                                 hide-details="auto"
@@ -68,7 +68,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- segundo_nombre -->
-                        <v-col cols="2" v-if="form.tipo_busqueda=='nombres_apellidos'">
+                        <v-col cols="2" sm="6" md="4" v-if="form.tipo_busqueda=='nombres_apellidos'">
                             <v-text-field dense outlined
                                 label="2do Nombre"
                                 hide-details="auto"
@@ -78,7 +78,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- afiliacion_tipo -->
-                        <v-col cols="2" v-if="form.tipo_busqueda=='sis'">
+                        <v-col cols="2" sm="6" md="4" v-if="form.tipo_busqueda=='sis'">
                             <v-select dense outlined
                                 :items="afiliacionTipos"
                                 label="Af.Tipo"
@@ -89,7 +89,7 @@
                             ></v-select>
                         </v-col>
                         <!-- afiliacion_codigo -->
-                        <v-col cols="2" v-if="form.tipo_busqueda=='sis'">
+                        <v-col cols="2" sm="6" md="4" v-if="form.tipo_busqueda=='sis'">
                             <v-text-field dense outlined
                                 label="Af.Codigo"
                                 hide-details="auto"
@@ -99,7 +99,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- afiliacion_formato -->
-                        <v-col cols="2" v-if="form.tipo_busqueda=='sis'">
+                        <v-col cols="2" sm="6" md="4" v-if="form.tipo_busqueda=='sis'">
                             <v-text-field dense outlined
                                 label="Af.Formato"
                                 hide-details="auto"
@@ -109,7 +109,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- afiliacion_contrato -->
-                        <v-col cols="2" v-if="form.tipo_busqueda=='sis'">
+                        <v-col cols="2" sm="6" md="4" v-if="form.tipo_busqueda=='sis'">
                             <v-text-field dense outlined
                                 label="Af.Numero"
                                 hide-details="auto"
@@ -119,7 +119,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- afiliacion_correlativo -->
-                        <v-col cols="2" v-if="form.tipo_busqueda=='sis'">
+                        <v-col cols="2" sm="6" md="4" v-if="form.tipo_busqueda=='sis'">
                             <v-text-field dense outlined
                                 type="number"
                                 label="Af.Correlativo"
@@ -129,13 +129,16 @@
                                 v-model="form.afiliacion_correlativo"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="2">
-                            <v-btn color="primary" dense dark @click="buscarPaciente()" :loading="loading">
-                                <v-icon>mdi-magnify</v-icon>
-                            </v-btn>
-                            <v-btn color="primary" dense dark @click="limpiarBusqueda()" :disabled="loading">
-                                <v-icon>mdi-broom</v-icon>
-                            </v-btn>
+                        <!-- actions -->
+                        <v-col cols="2" sm="6" md="4">
+                            <v-btn-toggle dense>
+                                <v-btn @click="searchPaciente()" :loading="loading">
+                                    <v-icon>mdi-magnify</v-icon>
+                                </v-btn>
+                                <v-btn @click="clearBusqueda()" :disabled="loading">
+                                    <v-icon>mdi-broom</v-icon>
+                                </v-btn>
+                            </v-btn-toggle>
                         </v-col>
                     </v-row>
                 </v-col>
@@ -166,8 +169,6 @@ export default {
                 { value: 'nombres_apellidos', text: 'Nombre y Apellidos'},
                 { value: 'sis', text: 'SIS'},
             ],
-
-
 
             form: new Form({
                 tipo_busqueda: 'dni',
@@ -200,12 +201,13 @@ export default {
             this.form.tipo_busqueda = tmpTipoBusqueda
         },
 
-        limpiarBusqueda(){
+        clearBusqueda(){
+            this.results = []
             this.form.clear()
             this.form.reset()
         },
 
-        async buscarPaciente() {
+        async searchPaciente() {
             try {
                 this.results = []
                 this.loading = true

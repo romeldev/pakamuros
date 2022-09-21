@@ -9,6 +9,8 @@
                 <v-col cols="12" sm="6" md="4">
                     <v-select dense
                         :items="documentoTipos"
+                        item-value="IdDocIdentidad"
+                        item-text="DescripcionLarga"
                         label="Doc.Tipo"
                         v-model="form.paciente.historia.doc_tipo"
                         hide-details="auto"
@@ -27,21 +29,14 @@
                         :error-messages="form.errors.get('paciente.historia.doc_numero')"
                     ></v-text-field>
                 </v-col>
-                <!-- fecha_creacion -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense
-                        type="date"
-                        label="Fecha creacion"
-                        v-model="form.paciente.historia.fecha_creacion"
-                        hide-details="auto"
-                        :error="form.errors.has('paciente.historia.fecha_creacion')"
-                        :error-messages="form.errors.get('paciente.historia.fecha_creacion')"
-                    ></v-text-field>
-                </v-col>
+                
 
                 <!-- tipo -->
                 <v-col cols="12" sm="6" md="4">
                     <v-select dense
+                        :items="historiaTipos"
+                        item-value="IdTipoNumeracion"
+                        item-text="DescripcionLarga"
                         type="number"
                         label="Tipo"
                         v-model="form.paciente.historia.tipo"
@@ -58,6 +53,19 @@
                         hide-details="auto"
                         :error="form.errors.has('paciente.historia.numero')"
                         :error-messages="form.errors.get('paciente.historia.numero')"
+                        :disabled="!esHistoriaManual"
+                    ></v-text-field>
+                </v-col>
+                <!-- fecha_creacion -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense
+                        type="date"
+                        label="Fecha creacion"
+                        v-model="form.paciente.historia.fecha_creacion"
+                        hide-details="auto"
+                        :error="form.errors.has('paciente.historia.fecha_creacion')"
+                        :error-messages="form.errors.get('paciente.historia.fecha_creacion')"
+                        :disabled="!esHistoriaManual"
                     ></v-text-field>
                 </v-col>
                 <!-- nn -->
@@ -82,6 +90,12 @@ export default {
         documentoTipos: { type: Array, default: () => [] },
         historiaTipos: { type: Array, default: () => [] },
     },
+
+    computed: {
+        esHistoriaManual() {
+            return this.form.paciente.historia.tipo=='2'
+        }
+    }
 
 }
 </script>

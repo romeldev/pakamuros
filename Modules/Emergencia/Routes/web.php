@@ -21,4 +21,5 @@ Route::prefix('emergencia')->group(function() {
     
     Route::get('/admision/meta', 'AdmisionController@metaData');
     Route::get('/admision/buscar-paciente', 'AdmisionController@buscarPaciente');
+    Route::post('/admision/registrar', 'AdmisionController@registrar');
 });

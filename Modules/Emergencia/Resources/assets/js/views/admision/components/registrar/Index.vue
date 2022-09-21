@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-title>
-            {{ title }}
+            <v-btn>open</v-btn>
         </v-card-title>
         <v-card-text>
             <v-row>
@@ -23,7 +23,6 @@ export default {
 
     data() {
         return {
-            title: 'Agregar Adminision Emergencia',
             loadingMeta: false,
             afiliacionTipos: [],
         }

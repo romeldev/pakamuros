@@ -69,9 +69,23 @@
                                 :error-messages="form.errors.get('paciente.datos.fecha_nacimiento')"
                             ></v-text-field>
                         </v-col>
+                        <!-- hora_nacimiento -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-text-field dense
+                                type="time"
+                                label="N.Hora"
+                                v-model="form.paciente.datos.hora_nacimiento"
+                                hide-details="auto"
+                                :error="form.errors.has('paciente.datos.hora_nacimiento')"
+                                :error-messages="form.errors.get('paciente.datos.hora_nacimiento')"
+                            ></v-text-field>
+                        </v-col>
                         <!-- sexo -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
+                                :items="sexoTipos"
+                                item-value="IdTipoSexo"
+                                item-text="DescripcionLarga"
                                 label="Sexo"
                                 v-model="form.paciente.datos.sexo"
                                 hide-details="auto"
@@ -82,6 +96,9 @@
                         <!-- etnia -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
+                                :items="etnias"
+                                item-value="codetni"
+                                item-text="dCorto"
                                 label="Etnia"
                                 v-model="form.paciente.datos.etnia"
                                 hide-details="auto"
@@ -92,6 +109,9 @@
                         <!-- idioma_materno -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
+                                :items="idiomas"
+                                item-value="IdIdioma"
+                                item-text="Lengua"
                                 label="Idioma M."
                                 v-model="form.paciente.datos.idioma_materno"
                                 hide-details="auto"
@@ -117,6 +137,9 @@
                         <!-- estado_civil -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
+                                :items="estadosCiviles"
+                                item-value="IdEstadoCivil"
+                                item-text="dCorto"
                                 label="Estado Civil"
                                 v-model="form.paciente.datos.estado_civil"
                                 hide-details="auto"
@@ -146,13 +169,16 @@
                         </v-col>
                         <!-- grado_instruccion -->
                         <v-col cols="12">
-                            <v-text-field dense
+                            <v-select dense
+                                :items="instruccionGrados"
+                                item-value="IdGradoInstruccion"
+                                item-text="dCorto"
                                 label="Grado de Instruccion"
                                 v-model="form.paciente.datos.grado_instruccion"
                                 hide-details="auto"
                                 :error="form.errors.has('paciente.datos.grado_instruccion')"
                                 :error-messages="form.errors.get('paciente.datos.grado_instruccion')"
-                            ></v-text-field>
+                            ></v-select>
                         </v-col>
                         <!-- telefono -->
                         <v-col cols="12" sm="6">
@@ -179,6 +205,9 @@
                         <!-- procedencia -->
                         <v-col cols="12">
                             <v-select dense
+                                :items="procedenciaTipos"
+                                item-value="IdProcedencia"
+                                item-text="dCorto"
                                 label="Procedencia"
                                 v-model="form.paciente.datos.procedencia"
                                 hide-details="auto"
@@ -189,6 +218,9 @@
                         <!-- ocupacion -->
                         <v-col cols="12">
                             <v-select dense
+                                :items="ocupaciones"
+                                item-value="IdTipoOcupacion"
+                                item-text="dCorto"
                                 label="Ocupacion"
                                 v-model="form.paciente.datos.ocupacion"
                                 hide-details="auto"
@@ -196,7 +228,6 @@
                                 :error-messages="form.errors.get('paciente.datos.ocupacion')"
                             ></v-select>
                         </v-col>
-
                         <!-- nombre_padre -->
                         <v-col cols="12">
                             <v-text-field dense
@@ -240,8 +271,19 @@
 export default {
     props: {
         form: { type: Object },
+        sexoTipos: { type: Array, default: () => [] },
+        etnias: { type: Array, default: () => [] },
+        idiomas: { type: Array, default: () => [] },
+        estadosCiviles: { type: Array, default: () => [] },
+        instruccionGrados: { type: Array, default: () => [] },
+        procedenciaTipos: { type: Array, default: () => [] },
+        ocupaciones: { type: Array, default: () => [] },
+        edadTipos: { type: Array, default: () => [] },
     },
 
+    mounted() {
+        console.log( this.$moment )
+    }
 }
 </script>
 

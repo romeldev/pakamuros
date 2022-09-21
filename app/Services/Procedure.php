@@ -12072,8 +12072,16 @@ class Procedure
 		return $data; 
 	}
 
-	public static function HistoriasClinicasGenerarNroHistoria($IdTipoNumeracion) { 
-		$data = self::DB()->select("EXEC HistoriasClinicasGenerarNroHistoria ?", [$IdTipoNumeracion]); 
+	public static function HistoriasClinicasGenerarNroHistoria($p2, $IdTipoNumeracion) { 
+
+		$query = "SET NOCOUNT ON;
+        declare @p2 int;
+        set @p2=?;
+        exec HistoriasClinicasGenerarNroHistoria ?,@p2 output;
+        select @p2 as p2";
+		$data = self::DB()->select($query, [$p2, $IdTipoNumeracion]); 
+
+		// $data = self::DB()->select("EXEC HistoriasClinicasGenerarNroHistoria ?", [$IdTipoNumeracion]); 
 		return $data; 
 	}
 

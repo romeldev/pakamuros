@@ -51,4 +51,45 @@ class CommonController extends Controller
         $data['financiamiento_tipos'] = Procedure::TiposFinanciamientosTarifaSeleccionarPorPlan($request->IdFuenteFinanciamiento); 
         return response()->json($data);
     }
+
+    public function getMetaDinamicCuasasEM($request)
+    {
+        $datasets = $request->datasets;
+        $data = [];
+
+        if( in_array('lugar_evento_list', $datasets)) {
+            $data['lugar_evento_list'] = Procedure::EmergenciaLugarEventoSeleccionarTodos();
+        }
+        if( in_array('tipo_evento_list', $datasets)) {
+            $data['tipo_evento_list'] = Procedure::EmergenciaTipoEventoSeleccionarTodos();
+        }
+        if( in_array('seguridad_list', $datasets)) {
+            $data['seguridad_list'] = Procedure::EmergenciaSeguridadSeleccionarTodos();
+        }
+        if( in_array('relacion_agresor_victima_list', $datasets)) {
+            $data['relacion_agresor_victima_list'] = Procedure::EmergenciaRelacionAgresorVictimaSeleccionarTodos();
+        }
+        if( in_array('clase_accidente_list', $datasets)) {
+            $data['clase_accidente_list'] = Procedure::EmergenciaClaseAccidenteSeleccionarTodos();
+        }
+        if( in_array('tipo_vehiculo_list', $datasets)) {
+            $data['tipo_vehiculo_list'] = Procedure::EmergenciaTipoVehiculoSeleccionarTodos();
+        }
+        if( in_array('tipo_transporte_list', $datasets)) {
+            $data['tipo_transporte_list'] = Procedure::EmergenciaTipoTransporteSeleccionarTodos();
+        }
+        if( in_array('ubicacion_lesionado_list', $datasets)) {
+            $data['ubicacion_lesionado_list'] = Procedure::EmergenciaUbicacionLesionadoSeleccionarTodos();
+        }
+        if( in_array('posicion_lesionado_alab_list', $datasets)) {
+            $data['posicion_lesionado_alab_list'] = Procedure::EmergenciaPosicionLesionadoALABSeleccionarTodos();
+        }
+        if( in_array('grupo_ocupacional_alab_list', $datasets)) {
+            $data['grupo_ocupacional_alab_list'] = Procedure::EmergenciaGrupoOcupacionalALABSeleccionarTodos();
+        }
+        if( in_array('tipo_agente_agan_list', $datasets)) {
+            $data['tipo_agente_agan_list'] = Procedure::EmergenciaTipoAgenteAGANSeleccionarTodos();
+        }
+        return response()->json($data);
+    }
 }

@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class BuscarController extends Controller
 {
-    public function buscarServicios(Request $request)
+    public function searchServicios(Request $request)
     {
         // exec ServiciosFiltrar ' where  Servicios.IdTipoServicio = 2 and  Servicios.Codigo = ''2438'' and  Servicios.Nombre like ''%TOPICO%'' and  Servicios.idEstado=1  order by Servicios.Nombre, Especialidades.Nombre'
         
@@ -25,7 +25,7 @@ class BuscarController extends Controller
         return response()->json($data);
     }
 
-    public function buscarMedicos(Request $request)
+    public function searchMedicos(Request $request)
     {
         $lcFiltro = "";
         $conditions = [];
@@ -45,7 +45,7 @@ class BuscarController extends Controller
         return response()->json($data);
     }
 
-    public function buscarEstablecimientos(Request $request)
+    public function searchEstablecimientos(Request $request)
     {
         // exec EstablecimientosFiltrar
         // where  Establecimientos.Codigo = ''04210''
@@ -71,9 +71,15 @@ class BuscarController extends Controller
         return response()->json($data);
     }
 
-    public function buscarDiagnosticos(Request $request)
+    public function searchDiagnosticos(Request $request)
     {
         $data = [];
+        return response()->json($data);
+    }
+
+    public function searchCamasDisponibles(Request $request)
+    {
+        $data = Procedure::CamasSeleccionarDisponibilidadPorServicioUbicacionActual($request->servicio_id);
         return response()->json($data);
     }
 }
