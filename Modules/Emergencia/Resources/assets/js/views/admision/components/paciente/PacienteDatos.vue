@@ -8,234 +8,234 @@
             <v-row>
                 <v-col cols="12" sm="6">
                     <v-row>
-                        <!-- apellido_paterno -->
+                        <!-- ApellidoPaterno -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="Apellido Paterno"
-                                v-model="form.paciente.datos.apellido_paterno"
+                                v-model="form.paciente.datos.ApellidoPaterno"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.apellido_paterno')"
-                                :error-messages="form.errors.get('paciente.datos.apellido_paterno')"
+                                :error="form.errors.has('paciente.datos.ApellidoPaterno')"
+                                :error-messages="form.errors.get('paciente.datos.ApellidoPaterno')"
                             ></v-text-field>
                         </v-col>
-                        <!-- apellido_materno -->
+                        <!-- ApellidoMaterno -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="Apellido Materno"
-                                v-model="form.paciente.datos.apellido_materno"
+                                v-model="form.paciente.datos.ApellidoMaterno"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.apellido_materno')"
-                                :error-messages="form.errors.get('paciente.datos.apellido_materno')"
+                                :error="form.errors.has('paciente.datos.ApellidoMaterno')"
+                                :error-messages="form.errors.get('paciente.datos.ApellidoMaterno')"
                             ></v-text-field>
                         </v-col>
-                        <!-- primer_nombre -->
+                        <!-- PrimerNombre -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="Primer Nombre"
-                                v-model="form.paciente.datos.primer_nombre"
+                                v-model="form.paciente.datos.PrimerNombre"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.primer_nombre')"
-                                :error-messages="form.errors.get('paciente.datos.primer_nombre')"
+                                :error="form.errors.has('paciente.datos.PrimerNombre')"
+                                :error-messages="form.errors.get('paciente.datos.PrimerNombre')"
                             ></v-text-field>
                         </v-col>
-                        <!-- segundo_nombre -->
+                        <!-- SegundoNombre -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="Segundo Nombre"
-                                v-model="form.paciente.datos.segundo_nombre"
+                                v-model="form.paciente.datos.SegundoNombre"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.segundo_nombre')"
-                                :error-messages="form.errors.get('paciente.datos.segundo_nombre')"
+                                :error="form.errors.has('paciente.datos.SegundoNombre')"
+                                :error-messages="form.errors.get('paciente.datos.SegundoNombre')"
                             ></v-text-field>
                         </v-col>
-                        <!-- tercer_nombre -->
+                        <!-- TercerNombre -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="Tercer Nombre"
-                                v-model="form.paciente.datos.tercer_nombre"
+                                v-model="form.paciente.datos.TercerNombre"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.tercer_nombre')"
-                                :error-messages="form.errors.get('paciente.datos.tercer_nombre')"
+                                :error="form.errors.has('paciente.datos.TercerNombre')"
+                                :error-messages="form.errors.get('paciente.datos.TercerNombre')"
                             ></v-text-field>
                         </v-col>
-                        <!-- fecha_nacimiento -->
+                        <!-- FechaNacimiento -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 type="date"
                                 label="Fecha Nacimiento"
-                                v-model="form.paciente.datos.fecha_nacimiento"
+                                v-model="form.paciente.datos.FechaNacimiento"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.fecha_nacimiento')"
-                                :error-messages="form.errors.get('paciente.datos.fecha_nacimiento')"
+                                :error="form.errors.has('paciente.datos.FechaNacimiento')"
+                                :error-messages="form.errors.get('paciente.datos.FechaNacimiento')"
                             ></v-text-field>
                         </v-col>
-                        <!-- hora_nacimiento -->
+                        <!-- HoraNacimiento -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 type="time"
                                 label="N.Hora"
-                                v-model="form.paciente.datos.hora_nacimiento"
+                                v-model="form.paciente.datos.HoraNacimiento"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.hora_nacimiento')"
-                                :error-messages="form.errors.get('paciente.datos.hora_nacimiento')"
+                                :error="form.errors.has('paciente.datos.HoraNacimiento')"
+                                :error-messages="form.errors.get('paciente.datos.HoraNacimiento')"
                             ></v-text-field>
                         </v-col>
-                        <!-- sexo -->
+                        <!-- IdTipoSexo -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="sexoTipos"
                                 item-value="IdTipoSexo"
                                 item-text="DescripcionLarga"
                                 label="Sexo"
-                                v-model="form.paciente.datos.sexo"
+                                v-model="form.paciente.datos.IdTipoSexo"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.sexo')"
-                                :error-messages="form.errors.get('paciente.datos.sexo')"
+                                :error="form.errors.has('paciente.datos.IdTipoSexo')"
+                                :error-messages="form.errors.get('paciente.datos.IdTipoSexo')"
                             ></v-select>
                         </v-col>
-                        <!-- etnia -->
+                        <!-- IdEtnia -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="etnias"
                                 item-value="codetni"
                                 item-text="dCorto"
                                 label="Etnia"
-                                v-model="form.paciente.datos.etnia"
+                                v-model="form.paciente.datos.IdEtnia"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.etnia')"
-                                :error-messages="form.errors.get('paciente.datos.etnia')"
+                                :error="form.errors.has('paciente.datos.IdEtnia')"
+                                :error-messages="form.errors.get('paciente.datos.IdEtnia')"
                             ></v-select>
                         </v-col>
-                        <!-- idioma_materno -->
+                        <!-- IdIdioma -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="idiomas"
                                 item-value="IdIdioma"
                                 item-text="Lengua"
                                 label="Idioma M."
-                                v-model="form.paciente.datos.idioma_materno"
+                                v-model="form.paciente.datos.IdIdioma"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.idioma_materno')"
-                                :error-messages="form.errors.get('paciente.datos.idioma_materno')"
+                                :error="form.errors.has('paciente.datos.IdIdioma')"
+                                :error-messages="form.errors.get('paciente.datos.IdIdioma')"
                             ></v-select>
                         </v-col>
-                        <!-- numero_hijo -->
+                        <!-- NroOrdenHijo -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 type="number"
                                 label="Numero Hijo"
-                                v-model="form.paciente.datos.numero_hijo"
+                                v-model="form.paciente.datos.NroOrdenHijo"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.numero_hijo')"
-                                :error-messages="form.errors.get('paciente.datos.numero_hijo')"
+                                :error="form.errors.has('paciente.datos.NroOrdenHijo')"
+                                :error-messages="form.errors.get('paciente.datos.NroOrdenHijo')"
                             ></v-text-field>
                         </v-col>
                     </v-row>
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-row>
-                        <!-- estado_civil -->
+                        <!-- IdEstadoCivil -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="estadosCiviles"
                                 item-value="IdEstadoCivil"
                                 item-text="dCorto"
                                 label="Estado Civil"
-                                v-model="form.paciente.datos.estado_civil"
+                                v-model="form.paciente.datos.IdEstadoCivil"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.estado_civil')"
-                                :error-messages="form.errors.get('paciente.datos.estado_civil')"
+                                :error="form.errors.has('paciente.datos.IdEstadoCivil')"
+                                :error-messages="form.errors.get('paciente.datos.IdEstadoCivil')"
                             ></v-select>
                         </v-col>
-                        <!-- paciente_id -->
+                        <!-- IdPaciente -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="ID Paciente"
-                                v-model="form.paciente.datos.paciente_id"
+                                v-model="form.paciente.datos.IdPaciente"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.paciente_id')"
-                                :error-messages="form.errors.get('paciente.datos.paciente_id')"
+                                :error="form.errors.has('paciente.datos.IdPaciente')"
+                                :error-messages="form.errors.get('paciente.datos.IdPaciente')"
                             ></v-text-field>
                         </v-col>
-                        <!-- edad -->
+                        <!-- Edad -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="Edad"
-                                v-model="form.paciente.datos.edad"
+                                v-model="form.paciente.datos.Edad"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.edad')"
-                                :error-messages="form.errors.get('paciente.datos.edad')"
+                                :error="form.errors.has('paciente.datos.Edad')"
+                                :error-messages="form.errors.get('paciente.datos.Edad')"
                             ></v-text-field>
                         </v-col>
-                        <!-- grado_instruccion -->
+                        <!-- IdGradoInstruccion -->
                         <v-col cols="12">
                             <v-select dense
                                 :items="instruccionGrados"
                                 item-value="IdGradoInstruccion"
                                 item-text="dCorto"
                                 label="Grado de Instruccion"
-                                v-model="form.paciente.datos.grado_instruccion"
+                                v-model="form.paciente.datos.IdGradoInstruccion"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.grado_instruccion')"
-                                :error-messages="form.errors.get('paciente.datos.grado_instruccion')"
+                                :error="form.errors.has('paciente.datos.IdGradoInstruccion')"
+                                :error-messages="form.errors.get('paciente.datos.IdGradoInstruccion')"
                             ></v-select>
                         </v-col>
-                        <!-- telefono -->
+                        <!-- Telefono -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense
                                 type="tel"
                                 label="Telefono"
-                                v-model="form.paciente.datos.telefono"
+                                v-model="form.paciente.datos.Telefono"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.telefono')"
-                                :error-messages="form.errors.get('paciente.datos.telefono')"
+                                :error="form.errors.has('paciente.datos.Telefono')"
+                                :error-messages="form.errors.get('paciente.datos.Telefono')"
                             ></v-text-field>
                         </v-col>
-                        <!-- email -->
+                        <!-- Email -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense
-                                type="email"
+                                type="Email"
                                 label="Correo"
-                                v-model="form.paciente.datos.email"
+                                v-model="form.paciente.datos.Email"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.email')"
-                                :error-messages="form.errors.get('paciente.datos.email')"
+                                :error="form.errors.has('paciente.datos.Email')"
+                                :error-messages="form.errors.get('paciente.datos.Email')"
                             ></v-text-field>
                         </v-col>
-                        <!-- procedencia -->
+                        <!-- IdProcedencia -->
                         <v-col cols="12">
                             <v-select dense
                                 :items="procedenciaTipos"
                                 item-value="IdProcedencia"
                                 item-text="dCorto"
                                 label="Procedencia"
-                                v-model="form.paciente.datos.procedencia"
+                                v-model="form.paciente.datos.IdProcedencia"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.procedencia')"
-                                :error-messages="form.errors.get('paciente.datos.procedencia')"
+                                :error="form.errors.has('paciente.datos.IdProcedencia')"
+                                :error-messages="form.errors.get('paciente.datos.IdProcedencia')"
                             ></v-select>
                         </v-col>
-                        <!-- ocupacion -->
+                        <!-- IdTipoOcupacion -->
                         <v-col cols="12">
                             <v-select dense
                                 :items="ocupaciones"
                                 item-value="IdTipoOcupacion"
                                 item-text="dCorto"
                                 label="Ocupacion"
-                                v-model="form.paciente.datos.ocupacion"
+                                v-model="form.paciente.datos.IdTipoOcupacion"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.ocupacion')"
-                                :error-messages="form.errors.get('paciente.datos.ocupacion')"
+                                :error="form.errors.has('paciente.datos.IdTipoOcupacion')"
+                                :error-messages="form.errors.get('paciente.datos.IdTipoOcupacion')"
                             ></v-select>
                         </v-col>
-                        <!-- nombre_padre -->
+                        <!-- NombrePadre -->
                         <v-col cols="12">
                             <v-text-field dense
                                 label="Nombre del padre"
-                                v-model="form.paciente.datos.nombre_padre"
+                                v-model="form.paciente.datos.NombrePadre"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.datos.nombre_padre')"
-                                :error-messages="form.errors.get('paciente.datos.nombre_padre')"
+                                :error="form.errors.has('paciente.datos.NombrePadre')"
+                                :error-messages="form.errors.get('paciente.datos.NombrePadre')"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -246,28 +246,6 @@
 </template>
 
 <script>
-// apellido_paterno: null,
-// apellido_materno: null,
-// primer_nombre: null,
-// segundo_nombre: null,
-// tercer_nombre: null,
-// fecha_nacimiento: null,
-// sexo: null,
-// numero_hijo: null,
-// etnia: null,
-// idioma_materno: null,
-// observaciones: null,
-
-// estado_civil: null,
-// paciente_id: null,
-// grado_instruccion: null,
-// edad: null,
-// edad_unidad: null,
-// telefono: null,
-// procedencia: null,
-// ocupacion: null,
-// email: null,
-// nombre_padre: null,
 export default {
     props: {
         form: { type: Object },

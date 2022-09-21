@@ -2,185 +2,185 @@
     <v-card outlined>
         <v-card-text>
             <v-row>
-                <!-- registro.tipo_servicio_id -->
+                <!-- registro.IdTipoServicio -->
                 <v-col cols="6">
                     <v-select dense clearable
                         :items="servicioTipos"
                         item-value="IdTipoServicio"
                         item-text="Descripcion"
                         label="Tipo Servicio"
-                        v-model="form.registro.tipo_servicio_id"
+                        v-model="form.registro.IdTipoServicio"
                         hide-details="auto"
-                        :error="form.errors.has('registro.tipo_servicio_id')"
-                        :error-messages="form.errors.get('registro.tipo_servicio_id')"
+                        :error="form.errors.has('registro.IdTipoServicio')"
+                        :error-messages="form.errors.get('registro.IdTipoServicio')"
                     ></v-select>
                 </v-col>
-                <!-- registro.vias_adminsion_id -->
+                <!-- registro.IdOrigenAtencion -->
                 <v-col cols="6">
                     <v-select dense
                         :items="origenTipos"
                         item-value="IdOrigenAtencion"
                         item-text="DescripcionLarga"
                         label="Origen"
-                        v-model="form.registro.vias_adminsion_id"
+                        v-model="form.registro.IdOrigenAtencion"
                         hide-details="auto"
-                        :error="form.errors.has('registro.vias_adminsion_id')"
-                        :error-messages="form.errors.get('registro.vias_adminsion_id')"
+                        :error="form.errors.has('registro.IdOrigenAtencion')"
+                        :error-messages="form.errors.get('registro.IdOrigenAtencion')"
                         @change="handleOrigen"
                     ></v-select>
                 </v-col>
 
-                <!-- registro.servicio_nombre -->
+                <!-- registro.NombreServicioIngreso(IdServicioIngreso) -->
                 <v-col cols="8">
                     <v-text-field dense
                         label="Servicio"
-                        v-model="form.registro.servicio_nombre"
+                        v-model="form.registro.NombreServicioIngreso"
                         hide-details="auto"
-                        :error="form.errors.has('registro.servicio_id')"
-                        :error-messages="form.errors.get('registro.servicio_id')"
+                        :error="form.errors.has('registro.IdServicioIngreso')"
+                        :error-messages="form.errors.get('registro.IdServicioIngreso')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarServicio()"
 
-                        :prepend-inner-icon="form.registro.servicio_codigo?'mdi-close': ''"
+                        :prepend-inner-icon="form.registro.CodigoServicioIngreso?'mdi-close': ''"
                         @click:prepend-inner="removeServicio()"
                         readonly
                     ></v-text-field>
                 </v-col>
-                <!-- registro.servicio_codigo -->
+                <!-- registro.CodigoServicioIngreso -->
                 <v-col cols="4">
                     <v-text-field dense
                         label="S.Codigo"
-                        v-model="form.registro.servicio_codigo"
+                        v-model="form.registro.CodigoServicioIngreso"
                         hide-details="auto"
-                        :error="form.errors.has('registro.servicio_codigo')"
-                        :error-messages="form.errors.get('registro.servicio_codigo')"
+                        :error="form.errors.has('registro.CodigoServicioIngreso')"
+                        :error-messages="form.errors.get('registro.CodigoServicioIngreso')"
                         readonly
                     ></v-text-field>
                 </v-col>
 
-                <!-- registro.fecha -->
+                <!-- registro.FechaIngreso -->
                 <v-col cols="4">
                     <v-text-field dense
                         type="date"
                         label="Ingr.Fecha"
-                        v-model="form.registro.fecha"
+                        v-model="form.registro.FechaIngreso"
                         hide-details="auto"
-                        :error="form.errors.has('registro.fecha')"
-                        :error-messages="form.errors.get('registro.fecha')"
+                        :error="form.errors.has('registro.FechaIngreso')"
+                        :error-messages="form.errors.get('registro.FechaIngreso')"
                     ></v-text-field>
                 </v-col>
-                <!-- registro.hora -->
+                <!-- registro.HoraIngreso -->
                 <v-col cols="4">
                     <v-text-field dense
                         type="time"
                         label="Ingr.Hora"
-                        v-model="form.registro.hora"
+                        v-model="form.registro.HoraIngreso"
                         hide-details="auto"
-                        :error="form.errors.has('registro.hora')"
-                        :error-messages="form.errors.get('registro.hora')"
+                        :error="form.errors.has('registro.HoraIngreso')"
+                        :error-messages="form.errors.get('registro.HoraIngreso')"
                     ></v-text-field>
                 </v-col>
-                <!-- registro.tipo_gravedad_id -->
+                <!-- registro.IdTipoGravedad -->
                 <v-col cols="4">
                     <v-select dense
                         :items="gravedadOpciones"
                         item-value="IdTipoGravedad"
                         item-text="DESCRIPCION"
                         label="Gravedad"
-                        v-model="form.registro.tipo_gravedad_id"
+                        v-model="form.registro.IdTipoGravedad"
                         hide-details="auto"
-                        :error="form.errors.has('registro.tipo_gravedad_id')"
-                        :error-messages="form.errors.get('registro.tipo_gravedad_id')"
+                        :error="form.errors.has('registro.IdTipoGravedad')"
+                        :error-messages="form.errors.get('registro.IdTipoGravedad')"
                     ></v-select>
                 </v-col>
 
-                <!-- registro.medico_nombre -->
+                <!-- registro.NombreMedicoIngreso (IdMedicoIngreso) -->
                 <v-col cols="8">
                     <v-text-field dense
                         label="Medico"
-                        v-model="form.registro.medico_nombre"
+                        v-model="form.registro.NombreMedicoIngreso"
                         hide-details="auto"
-                        :error="form.errors.has('registro.medico_id')"
-                        :error-messages="form.errors.get('registro.medico_id')"
+                        :error="form.errors.has('registro.IdMedicoIngreso')"
+                        :error-messages="form.errors.get('registro.IdMedicoIngreso')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarMedico()"
                         readonly
-                        :prepend-inner-icon="form.registro.medico_id?'mdi-close': ''"
+                        :prepend-inner-icon="form.registro.IdMedicoIngreso?'mdi-close': ''"
                         @click:prepend-inner="removeMedico()"
                     >
                     </v-text-field>
                 </v-col>
-                <!-- registro.medico_codigo -->
+                <!-- registro.CodigoMedicoIngreso -->
                 <v-col cols="4">
                     <v-text-field dense
                         label="M.Codigo"
-                        v-model="form.registro.medico_codigo"
+                        v-model="form.registro.CodigoMedicoIngreso"
                         hide-details="auto"
-                        :error="form.errors.has('registro.medico_codigo')"
-                        :error-messages="form.errors.get('registro.medico_codigo')"
+                        :error="form.errors.has('registro.CodigoMedicoIngreso')"
+                        :error-messages="form.errors.get('registro.CodigoMedicoIngreso')"
                         readonly
                     ></v-text-field>
                 </v-col>
 
-                <!-- registro.edad -->
+                <!-- registro.Edad -->
                 <v-col cols="4">
                     <v-text-field dense
                         label="Edad"
-                        v-model="form.registro.edad"
+                        v-model="form.registro.Edad"
                         hide-details="auto"
-                        :error="form.errors.has('registro.edad')"
-                        :error-messages="form.errors.get('registro.edad')"
+                        :error="form.errors.has('registro.Edad')"
+                        :error-messages="form.errors.get('registro.Edad')"
                     ></v-text-field>
                 </v-col>
 
-                <!-- registro.edad_tipo_id -->
+                <!-- registro.IdTipoEdad -->
                 <v-col cols="4">
                     <v-select dense
                         label="Edad Tipo"
-                        v-model="form.registro.edad_tipo_id"
+                        v-model="form.registro.IdTipoEdad"
                         hide-details="auto"
-                        :error="form.errors.has('registro.edad_tipo_id')"
-                        :error-messages="form.errors.get('registro.edad_tipo_id')"
+                        :error="form.errors.has('registro.IdTipoEdad')"
+                        :error-messages="form.errors.get('registro.IdTipoEdad')"
                     ></v-select>
                 </v-col>
 
-                <!-- registro.recien_nacido -->
+                <!-- registro.RecienNacido -->
                 <v-col cols="4">
                     <v-checkbox dense
                         label="¿Recien nacido?"
-                        v-model="form.registro.recien_nacido"
+                        v-model="form.registro.RecienNacido"
                         hide-details="auto"
-                        :error="form.errors.has('registro.recien_nacido')"
-                        :error-messages="form.errors.get('registro.recien_nacido')"
+                        :error="form.errors.has('registro.RecienNacido')"
+                        :error-messages="form.errors.get('registro.RecienNacido')"
                     ></v-checkbox>
                 </v-col>
 
-                <!-- registro.ingreso_cama_id -->
+                <!-- registro.IdCamaIngreso -->
                 <v-col cols="12">
                     <v-text-field dense
                         label="Cama"
-                        v-model="form.registro.ingreso_cama_codigo"
+                        v-model="form.registro.CodigoCamaIngreso"
                         hide-details="auto"
-                        :error="form.errors.has('registro.ingreso_cama_id')"
-                        :error-messages="form.errors.get('registro.ingreso_cama_id')"
+                        :error="form.errors.has('registro.IdCamaIngreso')"
+                        :error-messages="form.errors.get('registro.IdCamaIngreso')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarCama()"
                         readonly
-                        :prepend-inner-icon="form.registro.ingreso_cama_id?'mdi-close': ''"
+                        :prepend-inner-icon="form.registro.IdCamaIngreso?'mdi-close': ''"
                         @click:prepend-inner="removeCama()"
                     >
                     </v-text-field>
                 </v-col>
 
-                <!-- registro.como_llego -->
+                <!-- registro.ComoLLego -->
                 <v-col cols="6">
                     <v-select dense
                         :items="comoLlegoOpciones"
                         label="Como LLegó"
-                        v-model="form.registro.como_llego"
+                        v-model="form.registro.ComoLLego"
                         hide-details="auto"
-                        :error="form.errors.has('registro.como_llego')"
-                        :error-messages="form.errors.get('registro.como_llego')"
+                        :error="form.errors.has('registro.ComoLLego')"
+                        :error-messages="form.errors.get('registro.ComoLLego')"
                     ></v-select>
                 </v-col>
                 <!-- registro.tipo_atencion -->
@@ -194,15 +194,15 @@
                         :error-messages="form.errors.get('registro.tipo_atencion')"
                     ></v-select>
                 </v-col>
-                <!-- registro.estado_llego -->
+                <!-- registro.EstadoLLego -->
                 <v-col cols="6">
                     <v-select dense
                         :items="estadoOpciones"
-                        label="registro.estado_llego"
-                        v-model="form.registro.estado_llego"
+                        label="registro.EstadoLLego"
+                        v-model="form.registro.EstadoLLego"
                         hide-details="auto"
-                        :error="form.errors.has('registro.estado_llego')"
-                        :error-messages="form.errors.get('registro.estado_llego')"
+                        :error="form.errors.has('registro.EstadoLLego')"
+                        :error-messages="form.errors.get('registro.EstadoLLego')"
                     ></v-select>
                 </v-col>
             </v-row>
@@ -253,7 +253,7 @@ export default {
     methods: {
         openBuscarCama() {
             let servicioTipoId = '2'
-            let servicioId = this.form.registro.servicio_id
+            let servicioId = this.form.registro.IdServicioIngreso
             this.$refs.buscarCama.openForm(servicioTipoId, servicioId)
         },
         handleBuscarCama(cama) {
@@ -261,19 +261,19 @@ export default {
             if(cama.Estado=='Ocupada') {
                 this.$toast('warning', 'La cama no esta disponible');
             }else {
-                this.form.registro.ingreso_cama_id = cama.IdCama
-                this.form.registro.ingreso_cama_codigo = cama.Codigo
+                this.form.registro.IdCamaIngreso = cama.IdCama
+                this.form.registro.CodigoCamaIngreso = cama.Codigo
                 this.$refs.buscarCama.closeForm()
             }
         },
         removeCama() {
-            this.form.registro.ingreso_cama_id = null
-            this.form.registro.ingreso_cama_codigo = null
+            this.form.registro.IdCamaIngreso = null
+            this.form.registro.CodigoCamaIngreso = null
         },
 
 
         handleOrigen() {
-            if(['21', '22'].includes(this.form.registro.vias_adminsion_id)) {
+            if(['21', '22'].includes(this.form.registro.IdOrigenAtencion)) {
                 if(this.form.referencia_tipo==null) {
                     this.form.referencia_tipo = '1'
                 }
@@ -283,15 +283,15 @@ export default {
         },
 
         removeMedico() {
-            this.form.registro.medico_id = null
-            this.form.registro.medico_codigo = null
-            this.form.registro.medico_nombre = null
+            this.form.registro.IdMedicoIngreso = null
+            this.form.registro.CodigoMedicoIngreso = null
+            this.form.registro.NombreMedicoIngreso = null
         },
 
         removeServicio() {
-            this.form.registro.servicio_id = null
-            this.form.registro.servicio_codigo = null
-            this.form.registro.servicio_nombre = null
+            this.form.registro.IdServicioIngreso = null
+            this.form.registro.CodigoServicioIngreso = null
+            this.form.registro.NombreServicioIngreso = null
         },
 
         openBuscarServicio() {
@@ -304,16 +304,16 @@ export default {
 
         handleBuscarMedico(item) {
             this.$refs.buscarMedico.closeForm()
-            this.form.registro.medico_id = item.IdMedico
-            this.form.registro.medico_nombre = `${item.ApellidoPaterno} ${item.ApellidoMaterno} ${item.Nombres}`
-            this.form.registro.medico_codigo = item.CodigoPlanilla
+            this.form.registro.IdMedicoIngreso = item.IdMedico
+            this.form.registro.NombreMedicoIngreso = `${item.ApellidoPaterno} ${item.ApellidoMaterno} ${item.Nombres}`
+            this.form.registro.CodigoMedicoIngreso = item.CodigoPlanilla
         },
 
         handleBuscarServicio(item) {
             this.$refs.buscarServicio.closeForm()
-            this.form.registro.servicio_id = item.IdServicio
-            this.form.registro.servicio_codigo = item.Codigo
-            this.form.registro.servicio_nombre = item.Nombre
+            this.form.registro.IdServicioIngreso = item.IdServicio
+            this.form.registro.CodigoServicioIngreso = item.Codigo
+            this.form.registro.NombreServicioIngreso = item.Nombre
         }
     }
 }

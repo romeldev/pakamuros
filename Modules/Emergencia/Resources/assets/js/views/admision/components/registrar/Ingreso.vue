@@ -44,11 +44,11 @@
                                         <BuscarPaciente />
 
                                         <v-checkbox
-                                            v-model="form.paciente_nuevo"
+                                            v-model="form.PacienteNuevo"
                                             label="Paciente Nuevo"
                                             hide-details="auto"
-                                            :error="this.form.errors.has('paciente_nuevo')"
-                                            :error-messages="this.form.errors.get('paciente_nuevo')"
+                                            :error="this.form.errors.has('PacienteNuevo')"
+                                            :error-messages="this.form.errors.get('PacienteNuevo')"
                                         ></v-checkbox>
 
                                     </v-col>
@@ -88,7 +88,7 @@
                                             <v-col cols="6">
                                                 <IngresoRegistro :form="form"
                                                     :servicio-tipos="meta.servicio_tipos"
-                                                    :vias_adminsion_id-tipos="meta.origen_tipos"
+                                                    :IdOrigenAtencion-tipos="meta.origen_tipos"
                                                     :gravedad-opciones="meta.gravedad_opciones"
                                                 />
                                             </v-col>
@@ -175,37 +175,35 @@ export default {
             servicioTipoId: '2',
 
             form: new Form({
-
-
-                paciente_nuevo: false,
+                PacienteNuevo: false,
 
                 registro: {
-                    tipo_servicio_id: '2',
-                    vias_adminsion_id: null,
-                    servicio_nombre: null,
-                    servicio_codigo: null,
-                    servicio_id: null,
-                    fecha: this.$moment().format('YYYY-MM-DD'),
-                    hora: this.$moment().format('HH:mm'),
-                    tipo_gravedad_id: "1",
-                    medico_nombre: null,
-                    medico_codigo: null,
-                    medico_id: null,
-                    edad: null,
-                    edad_tipo_id: null,
-                    recien_nacido: false,
-                    como_llego: 'Caminando',
+                    IdTipoServicio: '2',
+                    IdOrigenAtencion: null,
+                    NombreServicioIngreso: null,
+                    CodigoServicioIngreso: null,
+                    IdServicioIngreso: null,
+                    FechaIngreso: this.$moment().format('YYYY-MM-DD'),
+                    HoraIngreso: this.$moment().format('HH:mm'),
+                    IdTipoGravedad: "1",
+                    NombreMedicoIngreso: null,
+                    CodigoMedicoIngreso: null,
+                    IdMedicoIngreso: null,
+                    Edad: null,
+                    IdTipoEdad: null,
+                    RecienNacido: false,
+                    ComoLLego: 'Caminando',
                     tipo_atencion: 'Emergencia',
-                    estado_llego: 'Despierto',
+                    EstadoLLego: 'Despierto',
 
-                    ingreso_cama_id: null,
-                    ingreso_cama_codigo: null,
+                    IdCamaIngreso: null,
+                    CodigoCamaIngreso: null,
                 },
 
                 // financiamiento
                 financiamiento: {
-                    fuente_id: null,
-                    forma_pago_id: null,
+                    IdFuenteFinanciamiento: null,
+                    IdFormaPago: null,
                     codigo_prestacion_sis: null,
                     numero_afiliacion_sis: null,
                 },
@@ -219,7 +217,7 @@ export default {
                     establecimiento_servicio: null,
                     servicio: null,
                     medico_nombre: null,
-                    medico_codigo: null,
+                    CodigoMedicoIngreso: null,
                 },
 
                 // Diagnosticos
@@ -234,92 +232,88 @@ export default {
 
                 // Causas externas de morvilidad
                 causas: {
-                    causa_externa_morbilidad: null,
-                    lugar_evento: null,
-                    tipo_evento: null,
-                    seguridad: null,
-                    relacion_agresor_victima: null,
-                    clase_accidente: null,
-                    tipo_vehiculo: null,
-                    tipo_transporte: null,
-                    ubicacion_lesionado: null,
-                    posicion_lesionado_alab: null,
-                    grupo_ocupacional_alab: null,
-                    tipo_agente_agan: null,
+                    IdCausaExternaMorbilidad: null,
+                    IdLugarEvento: null,
+                    IdTipoEvento: null,
+                    IdSeguridad: null,
+                    IdRelacionAgresorVictima: null,
+                    IdClaseAccidente: null,
+                    IdTipoVehiculo: null,
+                    IdTipoTransporte: null,
+                    IdUbicacionLesionado: null,
+                    IdPosicionLesionadoALAB: null,
+                    IdGrupoOcupacionalALAB: null,
+                    IdTipoAgenteAGAN: null,
                 },
 
                 paciente: {
                     // Datos de la Historia Clinica
                     historia: {
                         nn: false,
-                        doc_tipo: '1',
-                        doc_numero: null,
-                        tipo: '1',
-                        numero: null,
-                        fecha_creacion: this.$moment().format('YYYY-MM-DD'),
+                        IdDocIdentidad: '1',
+                        NroDocumento: null,
+                        IdTipoNumeracion: '1',
+                        NroHistoriaClinica: null,
+                        FechaCreacion: this.$moment().format('YYYY-MM-DD'),
                     },
 
                     // Datos del paciente
                     datos: {
-                        apellido_paterno: null,
-                        apellido_materno: null,
-                        primer_nombre: null,
-                        segundo_nombre: null,
-                        tercer_nombre: null,
-                        fecha_nacimiento: null,
-                        hora_nacimiento: null,
-                        sexo: null,
-                        numero_hijo: null,
-                        etnia: '80',
-                        idioma_materno: null,
-                        observaciones: null,
-    
-                        estado_civil: null,
-                        id_paciente: null,
-                        grado_instruccion: null,
-                        edad: null,
-                        edad_unidad: null,
-                        telefono: null,
-                        procedencia: null,
-                        ocupacion: null,
-                        email: null,
-                        nombre_padre: null,
+                        IdPaciente: null,
+                        ApellidoPaterno: null,
+                        ApellidoMaterno: null,
+                        PrimerNombre: null,
+                        SegundoNombre: null,
+                        TercerNombre: null,
+                        FechaNacimiento: null,
+                        HoraNacimiento: null,
+                        IdTipoSexo: null,
+                        NroOrdenHijo: null,
+                        IdEtnia: '80',
+                        IdIdioma: null,
+                        Observaciones: null,
+                        IdEstadoCivil: null,
+                        IdGradoInstruccion: null,
+                        Edad: null,
+                        IdTipoEdad: null,
+                        Telefono: null,
+                        IdProcedencia: null,
+                        IdTipoOcupacion: null,
+                        Email: null,
+                        NombrePadre: null,
                     },
 
                     // Datos de la madre o tutor
                     tutor: {
-                        doc_tipo: '1',
-                        doc_numero: null,
-                        apellido_paterno: null,
-                        apellido_materno: null,
-                        primer_nombre: null,
-                        segundo_nombre: null,
+                        TutorTipoDocumento: '1',
+                        TutorDocumento: null,
+                        TutorApellidoPaterno: null,
+                        TutorApellidoMaterno: null,
+                        TutorPrimerNombre: null,
+                        TutorSegundoNombre: null,
                     },
 
                     // Datos de ubigeo
                     ubigeo: {
-                        domicilio: {
-                            departamento_id: '6',
-                            provincia_id: null,
-                            distrito_id: null,
-                            centro_poblado_id: null,
-                            pais_id: '166',
-                            direccion: null,
-                        },
-                        procedencia: {
-                            departamento_id: '6',
-                            provincia_id: null,
-                            distrito_id: null,
-                            centro_poblado_id: null,
-                            pais_id: '166',
-                        },
-                        nacimiento: {
-                            departamento_id: '6',
-                            provincia_id: null,
-                            distrito_id: null,
-                            centro_poblado_id: null,
-                            pais_id: '166',
-                        },
+                        // domicilio
+                        IdDepartamentoDomicilio: '6',
+                        IdProvinciaDomicilio: null,
+                        IdDistritoDomicilio: null,
+                        IdCentroPobladoDomicilio: null,
+                        IdPaisDomicilio: '166',
+                        DireccionDomicilio: null,
+                        // IdProcedencia
+                        IdDepartamentoProcedencia: '6',
+                        IdProvinciaProcedencia: null,
+                        IdDistritoProcedencia: null,
+                        IdCentroPobladoProcedencia: null,
+                        IdPaisProcedencia: '166',
+                        // nacimiento
+                        IdDepartamentoNacimiento: '6',
+                        IdProvinciaNacimiento: null,
+                        IdDistritoNacimiento: null,
+                        IdCentroPobladoNacimiento: null,
+                        IdPaisNacimiento: '166',
                     }
                 }
             }),

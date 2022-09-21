@@ -18997,27 +18997,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-// apellido_paterno: null,
-// apellido_materno: null,
-// primer_nombre: null,
-// segundo_nombre: null,
-// tercer_nombre: null,
-// fecha_nacimiento: null,
-// sexo: null,
-// numero_hijo: null,
-// etnia: null,
-// idioma_materno: null,
-// observaciones: null,
-// estado_civil: null,
-// paciente_id: null,
-// grado_instruccion: null,
-// edad: null,
-// edad_unidad: null,
-// telefono: null,
-// procedencia: null,
-// ocupacion: null,
-// email: null,
-// nombre_padre: null,
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     form: {
@@ -19193,7 +19172,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   computed: {
     esHistoriaManual: function esHistoriaManual() {
-      return this.form.paciente.historia.tipo == '2';
+      return this.form.paciente.historia.IdTipoNumeracion == '2';
     }
   }
 });
@@ -19584,7 +19563,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     form: {
@@ -19636,13 +19614,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                _this.form.paciente.ubigeo.domicilio.provincia_id = null;
-                _this.form.paciente.ubigeo.domicilio.distrito_id = null;
-                _this.form.paciente.ubigeo.domicilio.centro_poblado_id = null;
+                _this.form.paciente.ubigeo.IdProvinciaDomicilio = null;
+                _this.form.paciente.ubigeo.IdDistritoDomicilio = null;
+                _this.form.paciente.ubigeo.IdCentroPobladoDomicilio = null;
                 _context.prev = 3;
                 params = {
                   service: 'getProvinciasPorDepartamento',
-                  departamento_id: _this.form.paciente.ubigeo.domicilio.departamento_id
+                  departamento_id: _this.form.paciente.ubigeo.IdDepartamentoDomicilio
                 };
                 _context.next = 7;
                 return _this.form.get('/common', {
@@ -19680,12 +19658,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context2.prev = _context2.next) {
               case 0:
-                _this2.form.paciente.ubigeo.domicilio.distrito_id = null;
-                _this2.form.paciente.ubigeo.domicilio.centro_poblado_id = null;
+                _this2.form.paciente.ubigeo.IdDistritoDomicilio = null;
+                _this2.form.paciente.ubigeo.IdCentroPobladoDomicilio = null;
                 _context2.prev = 2;
                 params = {
                   service: 'getDistritosPorProvincia',
-                  provincia_id: _this2.form.paciente.ubigeo.domicilio.provincia_id
+                  provincia_id: _this2.form.paciente.ubigeo.IdProvinciaDomicilio
                 };
                 _context2.next = 6;
                 return _this2.form.get('/common', {
@@ -19726,7 +19704,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context3.prev = 0;
                 params = {
                   service: 'getCentrosPobladosPorDistrito',
-                  distrito_id: _this3.form.paciente.ubigeo.domicilio.distrito_id
+                  distrito_id: _this3.form.paciente.ubigeo.IdDistritoDomicilio
                 };
                 _context3.next = 4;
                 return _this3.form.get('/common', {
@@ -19765,13 +19743,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context4.prev = _context4.next) {
               case 0:
-                _this4.form.paciente.ubigeo.procedencia.provincia_id = null;
-                _this4.form.paciente.ubigeo.procedencia.distrito_id = null;
-                _this4.form.paciente.ubigeo.procedencia.centro_poblado_id = null;
+                _this4.form.paciente.ubigeo.IdProvinciaProcedencia = null;
+                _this4.form.paciente.ubigeo.IdDistritoProcedencia = null;
+                _this4.form.paciente.ubigeo.IdCentroPobladoProcedencia = null;
                 _context4.prev = 3;
                 params = {
                   service: 'getProvinciasPorDepartamento',
-                  departamento_id: _this4.form.paciente.ubigeo.procedencia.departamento_id
+                  departamento_id: _this4.form.paciente.ubigeo.IdDepartamentoProcedencia
                 };
                 _context4.next = 7;
                 return _this4.form.get('/common', {
@@ -19809,12 +19787,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
-                _this5.form.paciente.ubigeo.domicilio.distrito_id = null;
-                _this5.form.paciente.ubigeo.domicilio.centro_poblado_id = null;
+                _this5.form.paciente.ubigeo.IdDistritoProcedencia = null;
+                _this5.form.paciente.ubigeo.IdCentroPobladoProcedencia = null;
                 _context5.prev = 2;
                 params = {
                   service: 'getDistritosPorProvincia',
-                  provincia_id: _this5.form.paciente.ubigeo.procedencia.provincia_id
+                  provincia_id: _this5.form.paciente.ubigeo.IdProvinciaProcedencia
                 };
                 _context5.next = 6;
                 return _this5.form.get('/common', {
@@ -19855,7 +19833,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context6.prev = 0;
                 params = {
                   service: 'getCentrosPobladosPorDistrito',
-                  distrito_id: _this6.form.paciente.ubigeo.procedencia.distrito_id
+                  distrito_id: _this6.form.paciente.ubigeo.IdDistritoProcedencia
                 };
                 _context6.next = 4;
                 return _this6.form.get('/common', {
@@ -19894,13 +19872,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context7.prev = _context7.next) {
               case 0:
-                _this7.form.paciente.ubigeo.nacimiento.provincia_id = null;
-                _this7.form.paciente.ubigeo.nacimiento.distrito_id = null;
-                _this7.form.paciente.ubigeo.nacimiento.centro_poblado_id = null;
+                _this7.form.paciente.ubigeo.IdProvinciaNacimiento = null;
+                _this7.form.paciente.ubigeo.IdDistritoNacimiento = null;
+                _this7.form.paciente.ubigeo.IdCentroPobladoNacimiento = null;
                 _context7.prev = 3;
                 params = {
                   service: 'getProvinciasPorDepartamento',
-                  departamento_id: _this7.form.paciente.ubigeo.nacimiento.departamento_id
+                  departamento_id: _this7.form.paciente.ubigeo.IdDepartamentoNacimiento
                 };
                 _context7.next = 7;
                 return _this7.form.get('/common', {
@@ -19938,12 +19916,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context8.prev = _context8.next) {
               case 0:
-                _this8.form.paciente.ubigeo.domicilio.distrito_id = null;
-                _this8.form.paciente.ubigeo.domicilio.centro_poblado_id = null;
+                _this8.form.paciente.ubigeo.IdDistritoNacimiento = null;
+                _this8.form.paciente.ubigeo.IdCentroPobladoNacimiento = null;
                 _context8.prev = 2;
                 params = {
                   service: 'getDistritosPorProvincia',
-                  provincia_id: _this8.form.paciente.ubigeo.nacimiento.provincia_id
+                  provincia_id: _this8.form.paciente.ubigeo.IdProvinciaNacimiento
                 };
                 _context8.next = 6;
                 return _this8.form.get('/common', {
@@ -19984,7 +19962,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context9.prev = 0;
                 params = {
                   service: 'getCentrosPobladosPorDistrito',
-                  distrito_id: _this9.form.paciente.ubigeo.nacimiento.distrito_id
+                  distrito_id: _this9.form.paciente.ubigeo.IdDistritoNacimiento
                 };
                 _context9.next = 4;
                 return _this9.form.get('/common', {
@@ -20591,32 +20569,32 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       saving: false,
       servicioTipoId: '2',
       form: new Form({
-        paciente_nuevo: false,
+        PacienteNuevo: false,
         registro: {
-          tipo_servicio_id: '2',
-          vias_adminsion_id: null,
-          servicio_nombre: null,
-          servicio_codigo: null,
-          servicio_id: null,
-          fecha: this.$moment().format('YYYY-MM-DD'),
-          hora: this.$moment().format('HH:mm'),
-          tipo_gravedad_id: "1",
-          medico_nombre: null,
-          medico_codigo: null,
-          medico_id: null,
-          edad: null,
-          edad_tipo_id: null,
-          recien_nacido: false,
-          como_llego: 'Caminando',
+          IdTipoServicio: '2',
+          IdOrigenAtencion: null,
+          NombreServicioIngreso: null,
+          CodigoServicioIngreso: null,
+          IdServicioIngreso: null,
+          FechaIngreso: this.$moment().format('YYYY-MM-DD'),
+          HoraIngreso: this.$moment().format('HH:mm'),
+          IdTipoGravedad: "1",
+          NombreMedicoIngreso: null,
+          CodigoMedicoIngreso: null,
+          IdMedicoIngreso: null,
+          Edad: null,
+          IdTipoEdad: null,
+          RecienNacido: false,
+          ComoLLego: 'Caminando',
           tipo_atencion: 'Emergencia',
-          estado_llego: 'Despierto',
-          ingreso_cama_id: null,
-          ingreso_cama_codigo: null
+          EstadoLLego: 'Despierto',
+          IdCamaIngreso: null,
+          CodigoCamaIngreso: null
         },
         // financiamiento
         financiamiento: {
-          fuente_id: null,
-          forma_pago_id: null,
+          IdFuenteFinanciamiento: null,
+          IdFormaPago: null,
           codigo_prestacion_sis: null,
           numero_afiliacion_sis: null
         },
@@ -20629,7 +20607,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           establecimiento_servicio: null,
           servicio: null,
           medico_nombre: null,
-          medico_codigo: null
+          CodigoMedicoIngreso: null
         },
         // Diagnosticos
         diagnosticos: [],
@@ -20641,87 +20619,84 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         numero_emergencia: null,
         // Causas externas de morvilidad
         causas: {
-          causa_externa_morbilidad: null,
-          lugar_evento: null,
-          tipo_evento: null,
-          seguridad: null,
-          relacion_agresor_victima: null,
-          clase_accidente: null,
-          tipo_vehiculo: null,
-          tipo_transporte: null,
-          ubicacion_lesionado: null,
-          posicion_lesionado_alab: null,
-          grupo_ocupacional_alab: null,
-          tipo_agente_agan: null
+          IdCausaExternaMorbilidad: null,
+          IdLugarEvento: null,
+          IdTipoEvento: null,
+          IdSeguridad: null,
+          IdRelacionAgresorVictima: null,
+          IdClaseAccidente: null,
+          IdTipoVehiculo: null,
+          IdTipoTransporte: null,
+          IdUbicacionLesionado: null,
+          IdPosicionLesionadoALAB: null,
+          IdGrupoOcupacionalALAB: null,
+          IdTipoAgenteAGAN: null
         },
         paciente: {
           // Datos de la Historia Clinica
           historia: {
             nn: false,
-            doc_tipo: '1',
-            doc_numero: null,
-            tipo: '1',
-            numero: null,
-            fecha_creacion: this.$moment().format('YYYY-MM-DD')
+            IdDocIdentidad: '1',
+            NroDocumento: null,
+            IdTipoNumeracion: '1',
+            NroHistoriaClinica: null,
+            FechaCreacion: this.$moment().format('YYYY-MM-DD')
           },
           // Datos del paciente
           datos: {
-            apellido_paterno: null,
-            apellido_materno: null,
-            primer_nombre: null,
-            segundo_nombre: null,
-            tercer_nombre: null,
-            fecha_nacimiento: null,
-            hora_nacimiento: null,
-            sexo: null,
-            numero_hijo: null,
-            etnia: '80',
-            idioma_materno: null,
-            observaciones: null,
-            estado_civil: null,
-            id_paciente: null,
-            grado_instruccion: null,
-            edad: null,
-            edad_unidad: null,
-            telefono: null,
-            procedencia: null,
-            ocupacion: null,
-            email: null,
-            nombre_padre: null
+            IdPaciente: null,
+            ApellidoPaterno: null,
+            ApellidoMaterno: null,
+            PrimerNombre: null,
+            SegundoNombre: null,
+            TercerNombre: null,
+            FechaNacimiento: null,
+            HoraNacimiento: null,
+            IdTipoSexo: null,
+            NroOrdenHijo: null,
+            IdEtnia: '80',
+            IdIdioma: null,
+            Observaciones: null,
+            IdEstadoCivil: null,
+            IdGradoInstruccion: null,
+            Edad: null,
+            IdTipoEdad: null,
+            Telefono: null,
+            IdProcedencia: null,
+            IdTipoOcupacion: null,
+            Email: null,
+            NombrePadre: null
           },
           // Datos de la madre o tutor
           tutor: {
-            doc_tipo: '1',
-            doc_numero: null,
-            apellido_paterno: null,
-            apellido_materno: null,
-            primer_nombre: null,
-            segundo_nombre: null
+            TutorTipoDocumento: '1',
+            TutorDocumento: null,
+            TutorApellidoPaterno: null,
+            TutorApellidoMaterno: null,
+            TutorPrimerNombre: null,
+            TutorSegundoNombre: null
           },
           // Datos de ubigeo
           ubigeo: {
-            domicilio: {
-              departamento_id: '6',
-              provincia_id: null,
-              distrito_id: null,
-              centro_poblado_id: null,
-              pais_id: '166',
-              direccion: null
-            },
-            procedencia: {
-              departamento_id: '6',
-              provincia_id: null,
-              distrito_id: null,
-              centro_poblado_id: null,
-              pais_id: '166'
-            },
-            nacimiento: {
-              departamento_id: '6',
-              provincia_id: null,
-              distrito_id: null,
-              centro_poblado_id: null,
-              pais_id: '166'
-            }
+            // domicilio
+            IdDepartamentoDomicilio: '6',
+            IdProvinciaDomicilio: null,
+            IdDistritoDomicilio: null,
+            IdCentroPobladoDomicilio: null,
+            IdPaisDomicilio: '166',
+            DireccionDomicilio: null,
+            // IdProcedencia
+            IdDepartamentoProcedencia: '6',
+            IdProvinciaProcedencia: null,
+            IdDistritoProcedencia: null,
+            IdCentroPobladoProcedencia: null,
+            IdPaisProcedencia: '166',
+            // nacimiento
+            IdDepartamentoNacimiento: '6',
+            IdProvinciaNacimiento: null,
+            IdDistritoNacimiento: null,
+            IdCentroPobladoNacimiento: null,
+            IdPaisNacimiento: '166'
           }
         }
       }),
@@ -21084,21 +21059,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   methods: {
     clearCausasEM: function clearCausasEM() {
-      this.form.causas.lugar_evento = null;
+      this.form.causas.IdLugarEvento = null;
       this.form.causas.tipo_evento = null;
-      this.form.causas.seguridad = null;
-      this.form.causas.relacion_agresor_victima = null;
-      this.form.causas.clase_accidente = null;
-      this.form.causas.tipo_vehiculo = null;
-      this.form.causas.tipo_transporte = null;
-      this.form.causas.ubicacion_lesionado = null;
-      this.form.causas.posicion_lesionado_alab = null;
-      this.form.causas.grupo_ocupacional_alab = null;
-      this.form.causas.tipo_agente_agan = null;
+      this.form.causas.IdSeguridad = null;
+      this.form.causas.IdRelacionAgresorVictima = null;
+      this.form.causas.IdClaseAccidente = null;
+      this.form.causas.IdTipoVehiculo = null;
+      this.form.causas.IdTipoTransporte = null;
+      this.form.causas.IdUbicacionLesionado = null;
+      this.form.causas.IdPosicionLesionadoALAB = null;
+      this.form.causas.IdGrupoOcupacionalALAB = null;
+      this.form.causas.IdTipoAgenteAGAN = null;
     },
     handleCausasEM: function handleCausasEM() {
       if (this.servicioTipoId == this.sghEmergenciaConsultorios || this.servicioTipoId == this.sghEmergenciaObservacion) {
-        var causaEM = parseInt(this.form.causas.causa_externa_morbilidad);
+        var causaEM = parseInt(this.form.causas.IdCausaExternaMorbilidad);
         this.metaRequire = [];
         this.clearCausasEM();
         this.lugar_evento_show = false;
@@ -21398,11 +21373,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context.prev = _context.next) {
               case 0:
                 _this.financiamientoTipos = [];
-                _this.form.financiamiento.forma_pago_id = null;
+                _this.form.financiamiento.IdFormaPago = null;
                 _context.prev = 2;
                 params = {
                   service: 'getTiposFinanciamientosTarifaSeleccionarPorPlan',
-                  IdFuenteFinanciamiento: _this.form.financiamiento.fuente_id
+                  IdFuenteFinanciamiento: _this.form.financiamiento.IdFuenteFinanciamiento
                 };
                 _context.next = 6;
                 return axios.get('/emergencia/common', {
@@ -22013,24 +21988,24 @@ __webpack_require__.r(__webpack_exports__);
   methods: {
     openBuscarCama: function openBuscarCama() {
       var servicioTipoId = '2';
-      var servicioId = this.form.registro.servicio_id;
+      var servicioId = this.form.registro.IdServicioIngreso;
       this.$refs.buscarCama.openForm(servicioTipoId, servicioId);
     },
     handleBuscarCama: function handleBuscarCama(cama) {
       if (cama.Estado == 'Ocupada') {
         this.$toast('warning', 'La cama no esta disponible');
       } else {
-        this.form.registro.ingreso_cama_id = cama.IdCama;
-        this.form.registro.ingreso_cama_codigo = cama.Codigo;
+        this.form.registro.IdCamaIngreso = cama.IdCama;
+        this.form.registro.CodigoCamaIngreso = cama.Codigo;
         this.$refs.buscarCama.closeForm();
       }
     },
     removeCama: function removeCama() {
-      this.form.registro.ingreso_cama_id = null;
-      this.form.registro.ingreso_cama_codigo = null;
+      this.form.registro.IdCamaIngreso = null;
+      this.form.registro.CodigoCamaIngreso = null;
     },
     handleOrigen: function handleOrigen() {
-      if (['21', '22'].includes(this.form.registro.vias_adminsion_id)) {
+      if (['21', '22'].includes(this.form.registro.IdOrigenAtencion)) {
         if (this.form.referencia_tipo == null) {
           this.form.referencia_tipo = '1';
         }
@@ -22039,14 +22014,14 @@ __webpack_require__.r(__webpack_exports__);
       }
     },
     removeMedico: function removeMedico() {
-      this.form.registro.medico_id = null;
-      this.form.registro.medico_codigo = null;
-      this.form.registro.medico_nombre = null;
+      this.form.registro.IdMedicoIngreso = null;
+      this.form.registro.CodigoMedicoIngreso = null;
+      this.form.registro.NombreMedicoIngreso = null;
     },
     removeServicio: function removeServicio() {
-      this.form.registro.servicio_id = null;
-      this.form.registro.servicio_codigo = null;
-      this.form.registro.servicio_nombre = null;
+      this.form.registro.IdServicioIngreso = null;
+      this.form.registro.CodigoServicioIngreso = null;
+      this.form.registro.NombreServicioIngreso = null;
     },
     openBuscarServicio: function openBuscarServicio() {
       this.$refs.buscarServicio.openForm('2');
@@ -22056,15 +22031,15 @@ __webpack_require__.r(__webpack_exports__);
     },
     handleBuscarMedico: function handleBuscarMedico(item) {
       this.$refs.buscarMedico.closeForm();
-      this.form.registro.medico_id = item.IdMedico;
-      this.form.registro.medico_nombre = "".concat(item.ApellidoPaterno, " ").concat(item.ApellidoMaterno, " ").concat(item.Nombres);
-      this.form.registro.medico_codigo = item.CodigoPlanilla;
+      this.form.registro.IdMedicoIngreso = item.IdMedico;
+      this.form.registro.NombreMedicoIngreso = "".concat(item.ApellidoPaterno, " ").concat(item.ApellidoMaterno, " ").concat(item.Nombres);
+      this.form.registro.CodigoMedicoIngreso = item.CodigoPlanilla;
     },
     handleBuscarServicio: function handleBuscarServicio(item) {
       this.$refs.buscarServicio.closeForm();
-      this.form.registro.servicio_id = item.IdServicio;
-      this.form.registro.servicio_codigo = item.Codigo;
-      this.form.registro.servicio_nombre = item.Nombre;
+      this.form.registro.IdServicioIngreso = item.IdServicio;
+      this.form.registro.CodigoServicioIngreso = item.Codigo;
+      this.form.registro.NombreServicioIngreso = item.Nombre;
     }
   }
 });
@@ -168730,22 +168705,22 @@ var render = function() {
                               label: "Apellido Paterno",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.apellido_paterno"
+                                "paciente.datos.ApellidoPaterno"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.apellido_paterno"
+                                "paciente.datos.ApellidoPaterno"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.apellido_paterno,
+                              value: _vm.form.paciente.datos.ApellidoPaterno,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "apellido_paterno",
+                                  "ApellidoPaterno",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.apellido_paterno"
+                              expression: "form.paciente.datos.ApellidoPaterno"
                             }
                           })
                         ],
@@ -168762,22 +168737,22 @@ var render = function() {
                               label: "Apellido Materno",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.apellido_materno"
+                                "paciente.datos.ApellidoMaterno"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.apellido_materno"
+                                "paciente.datos.ApellidoMaterno"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.apellido_materno,
+                              value: _vm.form.paciente.datos.ApellidoMaterno,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "apellido_materno",
+                                  "ApellidoMaterno",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.apellido_materno"
+                              expression: "form.paciente.datos.ApellidoMaterno"
                             }
                           })
                         ],
@@ -168794,22 +168769,22 @@ var render = function() {
                               label: "Primer Nombre",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.primer_nombre"
+                                "paciente.datos.PrimerNombre"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.primer_nombre"
+                                "paciente.datos.PrimerNombre"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.primer_nombre,
+                              value: _vm.form.paciente.datos.PrimerNombre,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "primer_nombre",
+                                  "PrimerNombre",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.primer_nombre"
+                              expression: "form.paciente.datos.PrimerNombre"
                             }
                           })
                         ],
@@ -168826,22 +168801,22 @@ var render = function() {
                               label: "Segundo Nombre",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.segundo_nombre"
+                                "paciente.datos.SegundoNombre"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.segundo_nombre"
+                                "paciente.datos.SegundoNombre"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.segundo_nombre,
+                              value: _vm.form.paciente.datos.SegundoNombre,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "segundo_nombre",
+                                  "SegundoNombre",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.segundo_nombre"
+                              expression: "form.paciente.datos.SegundoNombre"
                             }
                           })
                         ],
@@ -168858,22 +168833,22 @@ var render = function() {
                               label: "Tercer Nombre",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.tercer_nombre"
+                                "paciente.datos.TercerNombre"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.tercer_nombre"
+                                "paciente.datos.TercerNombre"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.tercer_nombre,
+                              value: _vm.form.paciente.datos.TercerNombre,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "tercer_nombre",
+                                  "TercerNombre",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.tercer_nombre"
+                              expression: "form.paciente.datos.TercerNombre"
                             }
                           })
                         ],
@@ -168891,22 +168866,22 @@ var render = function() {
                               label: "Fecha Nacimiento",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.fecha_nacimiento"
+                                "paciente.datos.FechaNacimiento"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.fecha_nacimiento"
+                                "paciente.datos.FechaNacimiento"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.fecha_nacimiento,
+                              value: _vm.form.paciente.datos.FechaNacimiento,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "fecha_nacimiento",
+                                  "FechaNacimiento",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.fecha_nacimiento"
+                              expression: "form.paciente.datos.FechaNacimiento"
                             }
                           })
                         ],
@@ -168924,22 +168899,22 @@ var render = function() {
                               label: "N.Hora",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.hora_nacimiento"
+                                "paciente.datos.HoraNacimiento"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.hora_nacimiento"
+                                "paciente.datos.HoraNacimiento"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.hora_nacimiento,
+                              value: _vm.form.paciente.datos.HoraNacimiento,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "hora_nacimiento",
+                                  "HoraNacimiento",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.hora_nacimiento"
+                              expression: "form.paciente.datos.HoraNacimiento"
                             }
                           })
                         ],
@@ -168958,17 +168933,23 @@ var render = function() {
                               "item-text": "DescripcionLarga",
                               label: "Sexo",
                               "hide-details": "auto",
-                              error: _vm.form.errors.has("paciente.datos.sexo"),
+                              error: _vm.form.errors.has(
+                                "paciente.datos.IdTipoSexo"
+                              ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.sexo"
+                                "paciente.datos.IdTipoSexo"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.sexo,
+                              value: _vm.form.paciente.datos.IdTipoSexo,
                               callback: function($$v) {
-                                _vm.$set(_vm.form.paciente.datos, "sexo", $$v)
+                                _vm.$set(
+                                  _vm.form.paciente.datos,
+                                  "IdTipoSexo",
+                                  $$v
+                                )
                               },
-                              expression: "form.paciente.datos.sexo"
+                              expression: "form.paciente.datos.IdTipoSexo"
                             }
                           })
                         ],
@@ -168988,18 +168969,22 @@ var render = function() {
                               label: "Etnia",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.etnia"
+                                "paciente.datos.IdEtnia"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.etnia"
+                                "paciente.datos.IdEtnia"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.etnia,
+                              value: _vm.form.paciente.datos.IdEtnia,
                               callback: function($$v) {
-                                _vm.$set(_vm.form.paciente.datos, "etnia", $$v)
+                                _vm.$set(
+                                  _vm.form.paciente.datos,
+                                  "IdEtnia",
+                                  $$v
+                                )
                               },
-                              expression: "form.paciente.datos.etnia"
+                              expression: "form.paciente.datos.IdEtnia"
                             }
                           })
                         ],
@@ -169019,22 +169004,22 @@ var render = function() {
                               label: "Idioma M.",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.idioma_materno"
+                                "paciente.datos.IdIdioma"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.idioma_materno"
+                                "paciente.datos.IdIdioma"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.idioma_materno,
+                              value: _vm.form.paciente.datos.IdIdioma,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "idioma_materno",
+                                  "IdIdioma",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.idioma_materno"
+                              expression: "form.paciente.datos.IdIdioma"
                             }
                           })
                         ],
@@ -169052,22 +169037,22 @@ var render = function() {
                               label: "Numero Hijo",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.numero_hijo"
+                                "paciente.datos.NroOrdenHijo"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.numero_hijo"
+                                "paciente.datos.NroOrdenHijo"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.numero_hijo,
+                              value: _vm.form.paciente.datos.NroOrdenHijo,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "numero_hijo",
+                                  "NroOrdenHijo",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.numero_hijo"
+                              expression: "form.paciente.datos.NroOrdenHijo"
                             }
                           })
                         ],
@@ -169100,22 +169085,22 @@ var render = function() {
                               label: "Estado Civil",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.estado_civil"
+                                "paciente.datos.IdEstadoCivil"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.estado_civil"
+                                "paciente.datos.IdEstadoCivil"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.estado_civil,
+                              value: _vm.form.paciente.datos.IdEstadoCivil,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "estado_civil",
+                                  "IdEstadoCivil",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.estado_civil"
+                              expression: "form.paciente.datos.IdEstadoCivil"
                             }
                           })
                         ],
@@ -169132,22 +169117,22 @@ var render = function() {
                               label: "ID Paciente",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.paciente_id"
+                                "paciente.datos.IdPaciente"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.paciente_id"
+                                "paciente.datos.IdPaciente"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.paciente_id,
+                              value: _vm.form.paciente.datos.IdPaciente,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "paciente_id",
+                                  "IdPaciente",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.paciente_id"
+                              expression: "form.paciente.datos.IdPaciente"
                             }
                           })
                         ],
@@ -169163,17 +169148,17 @@ var render = function() {
                               dense: "",
                               label: "Edad",
                               "hide-details": "auto",
-                              error: _vm.form.errors.has("paciente.datos.edad"),
+                              error: _vm.form.errors.has("paciente.datos.Edad"),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.edad"
+                                "paciente.datos.Edad"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.edad,
+                              value: _vm.form.paciente.datos.Edad,
                               callback: function($$v) {
-                                _vm.$set(_vm.form.paciente.datos, "edad", $$v)
+                                _vm.$set(_vm.form.paciente.datos, "Edad", $$v)
                               },
-                              expression: "form.paciente.datos.edad"
+                              expression: "form.paciente.datos.Edad"
                             }
                           })
                         ],
@@ -169193,23 +169178,23 @@ var render = function() {
                               label: "Grado de Instruccion",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.grado_instruccion"
+                                "paciente.datos.IdGradoInstruccion"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.grado_instruccion"
+                                "paciente.datos.IdGradoInstruccion"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.grado_instruccion,
+                              value: _vm.form.paciente.datos.IdGradoInstruccion,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "grado_instruccion",
+                                  "IdGradoInstruccion",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.datos.grado_instruccion"
+                                "form.paciente.datos.IdGradoInstruccion"
                             }
                           })
                         ],
@@ -169227,22 +169212,22 @@ var render = function() {
                               label: "Telefono",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.telefono"
+                                "paciente.datos.Telefono"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.telefono"
+                                "paciente.datos.Telefono"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.telefono,
+                              value: _vm.form.paciente.datos.Telefono,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "telefono",
+                                  "Telefono",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.telefono"
+                              expression: "form.paciente.datos.Telefono"
                             }
                           })
                         ],
@@ -169256,22 +169241,22 @@ var render = function() {
                           _c("v-text-field", {
                             attrs: {
                               dense: "",
-                              type: "email",
+                              type: "Email",
                               label: "Correo",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.email"
+                                "paciente.datos.Email"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.email"
+                                "paciente.datos.Email"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.email,
+                              value: _vm.form.paciente.datos.Email,
                               callback: function($$v) {
-                                _vm.$set(_vm.form.paciente.datos, "email", $$v)
+                                _vm.$set(_vm.form.paciente.datos, "Email", $$v)
                               },
-                              expression: "form.paciente.datos.email"
+                              expression: "form.paciente.datos.Email"
                             }
                           })
                         ],
@@ -169291,22 +169276,22 @@ var render = function() {
                               label: "Procedencia",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.procedencia"
+                                "paciente.datos.IdProcedencia"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.procedencia"
+                                "paciente.datos.IdProcedencia"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.procedencia,
+                              value: _vm.form.paciente.datos.IdProcedencia,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "procedencia",
+                                  "IdProcedencia",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.procedencia"
+                              expression: "form.paciente.datos.IdProcedencia"
                             }
                           })
                         ],
@@ -169326,22 +169311,22 @@ var render = function() {
                               label: "Ocupacion",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.ocupacion"
+                                "paciente.datos.IdTipoOcupacion"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.ocupacion"
+                                "paciente.datos.IdTipoOcupacion"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.ocupacion,
+                              value: _vm.form.paciente.datos.IdTipoOcupacion,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "ocupacion",
+                                  "IdTipoOcupacion",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.ocupacion"
+                              expression: "form.paciente.datos.IdTipoOcupacion"
                             }
                           })
                         ],
@@ -169358,22 +169343,22 @@ var render = function() {
                               label: "Nombre del padre",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.datos.nombre_padre"
+                                "paciente.datos.NombrePadre"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.datos.nombre_padre"
+                                "paciente.datos.NombrePadre"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.datos.nombre_padre,
+                              value: _vm.form.paciente.datos.NombrePadre,
                               callback: function($$v) {
                                 _vm.$set(
                                   _vm.form.paciente.datos,
-                                  "nombre_padre",
+                                  "NombrePadre",
                                   $$v
                                 )
                               },
-                              expression: "form.paciente.datos.nombre_padre"
+                              expression: "form.paciente.datos.NombrePadre"
                             }
                           })
                         ],
@@ -169443,17 +169428,23 @@ var render = function() {
                       "item-text": "DescripcionLarga",
                       label: "Doc.Tipo",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("paciente.historia.doc_tipo"),
+                      error: _vm.form.errors.has(
+                        "paciente.historia.IdDocIdentidad"
+                      ),
                       "error-messages": _vm.form.errors.get(
-                        "paciente.historia.doc_tipo"
+                        "paciente.historia.IdDocIdentidad"
                       )
                     },
                     model: {
-                      value: _vm.form.paciente.historia.doc_tipo,
+                      value: _vm.form.paciente.historia.IdDocIdentidad,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.paciente.historia, "doc_tipo", $$v)
+                        _vm.$set(
+                          _vm.form.paciente.historia,
+                          "IdDocIdentidad",
+                          $$v
+                        )
                       },
-                      expression: "form.paciente.historia.doc_tipo"
+                      expression: "form.paciente.historia.IdDocIdentidad"
                     }
                   })
                 ],
@@ -169471,18 +169462,22 @@ var render = function() {
                       label: "Doc.Tipo",
                       "hide-details": "auto",
                       error: _vm.form.errors.has(
-                        "paciente.historia.doc_numero"
+                        "paciente.historia.NroDocumento"
                       ),
                       "error-messages": _vm.form.errors.get(
-                        "paciente.historia.doc_numero"
+                        "paciente.historia.NroDocumento"
                       )
                     },
                     model: {
-                      value: _vm.form.paciente.historia.doc_numero,
+                      value: _vm.form.paciente.historia.NroDocumento,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.paciente.historia, "doc_numero", $$v)
+                        _vm.$set(
+                          _vm.form.paciente.historia,
+                          "NroDocumento",
+                          $$v
+                        )
                       },
-                      expression: "form.paciente.historia.doc_numero"
+                      expression: "form.paciente.historia.NroDocumento"
                     }
                   })
                 ],
@@ -169502,17 +169497,23 @@ var render = function() {
                       type: "number",
                       label: "Tipo",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("paciente.historia.tipo"),
+                      error: _vm.form.errors.has(
+                        "paciente.historia.IdTipoNumeracion"
+                      ),
                       "error-messages": _vm.form.errors.get(
-                        "paciente.historia.tipo"
+                        "paciente.historia.IdTipoNumeracion"
                       )
                     },
                     model: {
-                      value: _vm.form.paciente.historia.tipo,
+                      value: _vm.form.paciente.historia.IdTipoNumeracion,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.paciente.historia, "tipo", $$v)
+                        _vm.$set(
+                          _vm.form.paciente.historia,
+                          "IdTipoNumeracion",
+                          $$v
+                        )
                       },
-                      expression: "form.paciente.historia.tipo"
+                      expression: "form.paciente.historia.IdTipoNumeracion"
                     }
                   })
                 ],
@@ -169528,18 +169529,24 @@ var render = function() {
                       dense: "",
                       label: "Numero",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("paciente.historia.numero"),
+                      error: _vm.form.errors.has(
+                        "paciente.historia.NroHistoriaClinica"
+                      ),
                       "error-messages": _vm.form.errors.get(
-                        "paciente.historia.numero"
+                        "paciente.historia.NroHistoriaClinica"
                       ),
                       disabled: !_vm.esHistoriaManual
                     },
                     model: {
-                      value: _vm.form.paciente.historia.numero,
+                      value: _vm.form.paciente.historia.NroHistoriaClinica,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.paciente.historia, "numero", $$v)
+                        _vm.$set(
+                          _vm.form.paciente.historia,
+                          "NroHistoriaClinica",
+                          $$v
+                        )
                       },
-                      expression: "form.paciente.historia.numero"
+                      expression: "form.paciente.historia.NroHistoriaClinica"
                     }
                   })
                 ],
@@ -169557,23 +169564,23 @@ var render = function() {
                       label: "Fecha creacion",
                       "hide-details": "auto",
                       error: _vm.form.errors.has(
-                        "paciente.historia.fecha_creacion"
+                        "paciente.historia.FechaCreacion"
                       ),
                       "error-messages": _vm.form.errors.get(
-                        "paciente.historia.fecha_creacion"
+                        "paciente.historia.FechaCreacion"
                       ),
                       disabled: !_vm.esHistoriaManual
                     },
                     model: {
-                      value: _vm.form.paciente.historia.fecha_creacion,
+                      value: _vm.form.paciente.historia.FechaCreacion,
                       callback: function($$v) {
                         _vm.$set(
                           _vm.form.paciente.historia,
-                          "fecha_creacion",
+                          "FechaCreacion",
                           $$v
                         )
                       },
-                      expression: "form.paciente.historia.fecha_creacion"
+                      expression: "form.paciente.historia.FechaCreacion"
                     }
                   })
                 ],
@@ -169661,17 +169668,23 @@ var render = function() {
                       "item-text": "DescripcionLarga",
                       label: "Doc.Tipo",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("paciente.tutor.doc_tipo"),
+                      error: _vm.form.errors.has(
+                        "paciente.tutor.TutorTipoDocumento"
+                      ),
                       "error-messages": _vm.form.errors.get(
-                        "paciente.tutor.doc_tipo"
+                        "paciente.tutor.TutorTipoDocumento"
                       )
                     },
                     model: {
-                      value: _vm.form.paciente.tutor.doc_tipo,
+                      value: _vm.form.paciente.tutor.TutorTipoDocumento,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.paciente.tutor, "doc_tipo", $$v)
+                        _vm.$set(
+                          _vm.form.paciente.tutor,
+                          "TutorTipoDocumento",
+                          $$v
+                        )
                       },
-                      expression: "form.paciente.tutor.doc_tipo"
+                      expression: "form.paciente.tutor.TutorTipoDocumento"
                     }
                   })
                 ],
@@ -169688,17 +169701,19 @@ var render = function() {
                       type: "number",
                       label: "Doc.Tipo",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("paciente.tutor.doc_numero"),
+                      error: _vm.form.errors.has(
+                        "paciente.tutor.TutorDocumento"
+                      ),
                       "error-messages": _vm.form.errors.get(
-                        "paciente.tutor.doc_numero"
+                        "paciente.tutor.TutorDocumento"
                       )
                     },
                     model: {
-                      value: _vm.form.paciente.tutor.doc_numero,
+                      value: _vm.form.paciente.tutor.TutorDocumento,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.paciente.tutor, "doc_numero", $$v)
+                        _vm.$set(_vm.form.paciente.tutor, "TutorDocumento", $$v)
                       },
-                      expression: "form.paciente.tutor.doc_numero"
+                      expression: "form.paciente.tutor.TutorDocumento"
                     }
                   })
                 ],
@@ -169715,22 +169730,22 @@ var render = function() {
                       label: "Ap. Paterno",
                       "hide-details": "auto",
                       error: _vm.form.errors.has(
-                        "paciente.tutor.apellido_paterno"
+                        "paciente.tutor.TutorApellidoPaterno"
                       ),
                       "error-messages": _vm.form.errors.get(
-                        "paciente.tutor.apellido_paterno"
+                        "paciente.tutor.TutorApellidoPaterno"
                       )
                     },
                     model: {
-                      value: _vm.form.paciente.tutor.apellido_paterno,
+                      value: _vm.form.paciente.tutor.TutorApellidoPaterno,
                       callback: function($$v) {
                         _vm.$set(
                           _vm.form.paciente.tutor,
-                          "apellido_paterno",
+                          "TutorApellidoPaterno",
                           $$v
                         )
                       },
-                      expression: "form.paciente.tutor.apellido_paterno"
+                      expression: "form.paciente.tutor.TutorApellidoPaterno"
                     }
                   })
                 ],
@@ -169747,22 +169762,22 @@ var render = function() {
                       label: "Ap. Materno",
                       "hide-details": "auto",
                       error: _vm.form.errors.has(
-                        "paciente.tutor.apellido_materno"
+                        "paciente.tutor.TutorApellidoMaterno"
                       ),
                       "error-messages": _vm.form.errors.get(
-                        "paciente.tutor.apellido_materno"
+                        "paciente.tutor.TutorApellidoMaterno"
                       )
                     },
                     model: {
-                      value: _vm.form.paciente.tutor.apellido_materno,
+                      value: _vm.form.paciente.tutor.TutorApellidoMaterno,
                       callback: function($$v) {
                         _vm.$set(
                           _vm.form.paciente.tutor,
-                          "apellido_materno",
+                          "TutorApellidoMaterno",
                           $$v
                         )
                       },
-                      expression: "form.paciente.tutor.apellido_materno"
+                      expression: "form.paciente.tutor.TutorApellidoMaterno"
                     }
                   })
                 ],
@@ -169779,18 +169794,22 @@ var render = function() {
                       label: "Primer Nombre",
                       "hide-details": "auto",
                       error: _vm.form.errors.has(
-                        "paciente.tutor.primer_nombre"
+                        "paciente.tutor.TutorPrimerNombre"
                       ),
                       "error-messages": _vm.form.errors.get(
-                        "paciente.tutor.primer_nombre"
+                        "paciente.tutor.TutorPrimerNombre"
                       )
                     },
                     model: {
-                      value: _vm.form.paciente.tutor.primer_nombre,
+                      value: _vm.form.paciente.tutor.TutorPrimerNombre,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.paciente.tutor, "primer_nombre", $$v)
+                        _vm.$set(
+                          _vm.form.paciente.tutor,
+                          "TutorPrimerNombre",
+                          $$v
+                        )
                       },
-                      expression: "form.paciente.tutor.primer_nombre"
+                      expression: "form.paciente.tutor.TutorPrimerNombre"
                     }
                   })
                 ],
@@ -169807,18 +169826,22 @@ var render = function() {
                       label: "Segundo Nombre",
                       "hide-details": "auto",
                       error: _vm.form.errors.has(
-                        "paciente.tutor.segundo_nombre"
+                        "paciente.tutor.TutorSegundoNombre"
                       ),
                       "error-messages": _vm.form.errors.get(
-                        "paciente.tutor.segundo_nombre"
+                        "paciente.tutor.TutorSegundoNombre"
                       )
                     },
                     model: {
-                      value: _vm.form.paciente.tutor.segundo_nombre,
+                      value: _vm.form.paciente.tutor.TutorSegundoNombre,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.paciente.tutor, "segundo_nombre", $$v)
+                        _vm.$set(
+                          _vm.form.paciente.tutor,
+                          "TutorSegundoNombre",
+                          $$v
+                        )
                       },
-                      expression: "form.paciente.tutor.segundo_nombre"
+                      expression: "form.paciente.tutor.TutorSegundoNombre"
                     }
                   })
                 ],
@@ -169918,10 +169941,10 @@ var render = function() {
                               label: "Departamento",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.domicilio.departamento_id"
+                                "paciente.ubigeo.IdDepartamentoDomicilio"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.domicilio.departamento_id"
+                                "paciente.ubigeo.IdDepartamentoDomicilio"
                               )
                             },
                             on: {
@@ -169931,17 +169954,17 @@ var render = function() {
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.domicilio
-                                  .departamento_id,
+                                _vm.form.paciente.ubigeo
+                                  .IdDepartamentoDomicilio,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.domicilio,
-                                  "departamento_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdDepartamentoDomicilio",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.domicilio.departamento_id"
+                                "form.paciente.ubigeo.IdDepartamentoDomicilio"
                             }
                           })
                         ],
@@ -169961,10 +169984,10 @@ var render = function() {
                               label: "Provincia",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.domicilio.provincia_id"
+                                "paciente.ubigeo.IdProvinciaDomicilio"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.domicilio.provincia_id"
+                                "paciente.ubigeo.IdProvinciaDomicilio"
                               )
                             },
                             on: {
@@ -169974,16 +169997,16 @@ var render = function() {
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.domicilio.provincia_id,
+                                _vm.form.paciente.ubigeo.IdProvinciaDomicilio,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.domicilio,
-                                  "provincia_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdProvinciaDomicilio",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.domicilio.provincia_id"
+                                "form.paciente.ubigeo.IdProvinciaDomicilio"
                             }
                           })
                         ],
@@ -170003,10 +170026,10 @@ var render = function() {
                               label: "Distrito",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.domicilio.distrito_id"
+                                "paciente.ubigeo.IdDistritoDomicilio"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.domicilio.distrito_id"
+                                "paciente.ubigeo.IdDistritoDomicilio"
                               )
                             },
                             on: {
@@ -170016,16 +170039,16 @@ var render = function() {
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.domicilio.distrito_id,
+                                _vm.form.paciente.ubigeo.IdDistritoDomicilio,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.domicilio,
-                                  "distrito_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdDistritoDomicilio",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.domicilio.distrito_id"
+                                "form.paciente.ubigeo.IdDistritoDomicilio"
                             }
                           })
                         ],
@@ -170045,25 +170068,25 @@ var render = function() {
                               label: "Centro Poblado",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.domicilio.centro_poblado_id"
+                                "paciente.ubigeo.IdCentroPobladoDomicilio"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.domicilio.centro_poblado_id"
+                                "paciente.ubigeo.IdCentroPobladoDomicilio"
                               )
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.domicilio
-                                  .centro_poblado_id,
+                                _vm.form.paciente.ubigeo
+                                  .IdCentroPobladoDomicilio,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.domicilio,
-                                  "centro_poblado_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdCentroPobladoDomicilio",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.domicilio.centro_poblado_id"
+                                "form.paciente.ubigeo.IdCentroPobladoDomicilio"
                             }
                           })
                         ],
@@ -170083,23 +170106,22 @@ var render = function() {
                               label: "Pais",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.domicilio.pais_id"
+                                "paciente.ubigeo.IdPaisDomicilio"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.domicilio.pais_id"
+                                "paciente.ubigeo.IdPaisDomicilio"
                               )
                             },
                             model: {
-                              value: _vm.form.paciente.ubigeo.domicilio.pais_id,
+                              value: _vm.form.paciente.ubigeo.IdPaisDomicilio,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.domicilio,
-                                  "pais_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdPaisDomicilio",
                                   $$v
                                 )
                               },
-                              expression:
-                                "form.paciente.ubigeo.domicilio.pais_id"
+                              expression: "form.paciente.ubigeo.IdPaisDomicilio"
                             }
                           })
                         ],
@@ -170116,24 +170138,24 @@ var render = function() {
                               label: "Direccion",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.domicilio.direccion"
+                                "paciente.ubigeo.DireccionDomicilio"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.domicilio.direccion"
+                                "paciente.ubigeo.DireccionDomicilio"
                               )
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.domicilio.direccion,
+                                _vm.form.paciente.ubigeo.DireccionDomicilio,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.domicilio,
-                                  "direccion",
+                                  _vm.form.paciente.ubigeo,
+                                  "DireccionDomicilio",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.domicilio.direccion"
+                                "form.paciente.ubigeo.DireccionDomicilio"
                             }
                           })
                         ],
@@ -170166,10 +170188,10 @@ var render = function() {
                               label: "Departamento",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.procedencia.departamento_id"
+                                "paciente.ubigeo.IdDepartamentoProcedencia"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.procedencia.departamento_id"
+                                "paciente.ubigeo.IdDepartamentoProcedencia"
                               )
                             },
                             on: {
@@ -170179,17 +170201,17 @@ var render = function() {
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.procedencia
-                                  .departamento_id,
+                                _vm.form.paciente.ubigeo
+                                  .IdDepartamentoProcedencia,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.procedencia,
-                                  "departamento_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdDepartamentoProcedencia",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.procedencia.departamento_id"
+                                "form.paciente.ubigeo.IdDepartamentoProcedencia"
                             }
                           })
                         ],
@@ -170209,10 +170231,10 @@ var render = function() {
                               label: "Provincia",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.procedencia.provincia_id"
+                                "paciente.ubigeo.IdProvinciaProcedencia"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.procedencia.provincia_id"
+                                "paciente.ubigeo.IdProvinciaProcedencia"
                               )
                             },
                             on: {
@@ -170222,17 +170244,16 @@ var render = function() {
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.procedencia
-                                  .provincia_id,
+                                _vm.form.paciente.ubigeo.IdProvinciaProcedencia,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.procedencia,
-                                  "provincia_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdProvinciaProcedencia",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.procedencia.provincia_id"
+                                "form.paciente.ubigeo.IdProvinciaProcedencia"
                             }
                           })
                         ],
@@ -170252,10 +170273,10 @@ var render = function() {
                               label: "Distrito",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.procedencia.distrito_id"
+                                "paciente.ubigeo.IdDistritoProcedencia"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.procedencia.distrito_id"
+                                "paciente.ubigeo.IdDistritoProcedencia"
                               )
                             },
                             on: {
@@ -170265,17 +170286,16 @@ var render = function() {
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.procedencia
-                                  .distrito_id,
+                                _vm.form.paciente.ubigeo.IdDistritoProcedencia,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.procedencia,
-                                  "distrito_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdDistritoProcedencia",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.procedencia.distrito_id"
+                                "form.paciente.ubigeo.IdDistritoProcedencia"
                             }
                           })
                         ],
@@ -170295,25 +170315,25 @@ var render = function() {
                               label: "Centro Poblado",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.procedencia.centro_poblado_id"
+                                "paciente.ubigeo.IdCentroPobladoProcedencia"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.procedencia.centro_poblado_id"
+                                "paciente.ubigeo.IdCentroPobladoProcedencia"
                               )
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.procedencia
-                                  .centro_poblado_id,
+                                _vm.form.paciente.ubigeo
+                                  .IdCentroPobladoProcedencia,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.procedencia,
-                                  "centro_poblado_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdCentroPobladoProcedencia",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.procedencia.centro_poblado_id"
+                                "form.paciente.ubigeo.IdCentroPobladoProcedencia"
                             }
                           })
                         ],
@@ -170333,24 +170353,23 @@ var render = function() {
                               label: "Pais",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.procedencia.pais_id"
+                                "paciente.ubigeo.IdPaisProcedencia"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.procedencia.pais_id"
+                                "paciente.ubigeo.IdPaisProcedencia"
                               )
                             },
                             model: {
-                              value:
-                                _vm.form.paciente.ubigeo.procedencia.pais_id,
+                              value: _vm.form.paciente.ubigeo.IdPaisProcedencia,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.procedencia,
-                                  "pais_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdPaisProcedencia",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.procedencia.pais_id"
+                                "form.paciente.ubigeo.IdPaisProcedencia"
                             }
                           })
                         ],
@@ -170405,10 +170424,10 @@ var render = function() {
                               label: "Departamento",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.nacimiento.departamento_id"
+                                "paciente.ubigeo.IdDepartamentoNacimiento"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.nacimiento.departamento_id"
+                                "paciente.ubigeo.IdDepartamentoNacimiento"
                               )
                             },
                             on: {
@@ -170418,17 +170437,17 @@ var render = function() {
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.nacimiento
-                                  .departamento_id,
+                                _vm.form.paciente.ubigeo
+                                  .IdDepartamentoNacimiento,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.nacimiento,
-                                  "departamento_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdDepartamentoNacimiento",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.nacimiento.departamento_id"
+                                "form.paciente.ubigeo.IdDepartamentoNacimiento"
                             }
                           })
                         ],
@@ -170448,10 +170467,10 @@ var render = function() {
                               label: "Provincia",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.nacimiento.provincia_id"
+                                "paciente.ubigeo.IdProvinciaNacimiento"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.nacimiento.provincia_id"
+                                "paciente.ubigeo.IdProvinciaNacimiento"
                               )
                             },
                             on: {
@@ -170461,17 +170480,16 @@ var render = function() {
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.nacimiento
-                                  .provincia_id,
+                                _vm.form.paciente.ubigeo.IdProvinciaNacimiento,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.nacimiento,
-                                  "provincia_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdProvinciaNacimiento",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.nacimiento.provincia_id"
+                                "form.paciente.ubigeo.IdProvinciaNacimiento"
                             }
                           })
                         ],
@@ -170491,10 +170509,10 @@ var render = function() {
                               label: "Distrito",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.nacimiento.distrito_id"
+                                "paciente.ubigeo.IdDistritoNacimiento"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.nacimiento.distrito_id"
+                                "paciente.ubigeo.IdDistritoNacimiento"
                               )
                             },
                             on: {
@@ -170504,16 +170522,16 @@ var render = function() {
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.nacimiento.distrito_id,
+                                _vm.form.paciente.ubigeo.IdDistritoNacimiento,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.nacimiento,
-                                  "distrito_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdDistritoNacimiento",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.nacimiento.distrito_id"
+                                "form.paciente.ubigeo.IdDistritoNacimiento"
                             }
                           })
                         ],
@@ -170533,25 +170551,25 @@ var render = function() {
                               label: "Centro Poblado",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.nacimiento.centro_poblado_id"
+                                "paciente.ubigeo.IdCentroPobladoNacimiento"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.nacimiento.centro_poblado_id"
+                                "paciente.ubigeo.IdCentroPobladoNacimiento"
                               )
                             },
                             model: {
                               value:
-                                _vm.form.paciente.ubigeo.nacimiento
-                                  .centro_poblado_id,
+                                _vm.form.paciente.ubigeo
+                                  .IdCentroPobladoNacimiento,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.nacimiento,
-                                  "centro_poblado_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdCentroPobladoNacimiento",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.nacimiento.centro_poblado_id"
+                                "form.paciente.ubigeo.IdCentroPobladoNacimiento"
                             }
                           })
                         ],
@@ -170571,24 +170589,23 @@ var render = function() {
                               label: "Pais",
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
-                                "paciente.ubigeo.procedencia.pais_id"
+                                "paciente.ubigeo.IdPaisProcedencia"
                               ),
                               "error-messages": _vm.form.errors.get(
-                                "paciente.ubigeo.procedencia.pais_id"
+                                "paciente.ubigeo.IdPaisProcedencia"
                               )
                             },
                             model: {
-                              value:
-                                _vm.form.paciente.ubigeo.procedencia.pais_id,
+                              value: _vm.form.paciente.ubigeo.IdPaisProcedencia,
                               callback: function($$v) {
                                 _vm.$set(
-                                  _vm.form.paciente.ubigeo.procedencia,
-                                  "pais_id",
+                                  _vm.form.paciente.ubigeo,
+                                  "IdPaisProcedencia",
                                   $$v
                                 )
                               },
                               expression:
-                                "form.paciente.ubigeo.procedencia.pais_id"
+                                "form.paciente.ubigeo.IdPaisProcedencia"
                             }
                           })
                         ],
@@ -171322,22 +171339,22 @@ var render = function() {
                                           label: "Paciente Nuevo",
                                           "hide-details": "auto",
                                           error: this.form.errors.has(
-                                            "paciente_nuevo"
+                                            "PacienteNuevo"
                                           ),
                                           "error-messages": this.form.errors.get(
-                                            "paciente_nuevo"
+                                            "PacienteNuevo"
                                           )
                                         },
                                         model: {
-                                          value: _vm.form.paciente_nuevo,
+                                          value: _vm.form.PacienteNuevo,
                                           callback: function($$v) {
                                             _vm.$set(
                                               _vm.form,
-                                              "paciente_nuevo",
+                                              "PacienteNuevo",
                                               $$v
                                             )
                                           },
-                                          expression: "form.paciente_nuevo"
+                                          expression: "form.PacienteNuevo"
                                         }
                                       })
                                     ],
@@ -171437,7 +171454,7 @@ var render = function() {
                                                   form: _vm.form,
                                                   "servicio-tipos":
                                                     _vm.meta.servicio_tipos,
-                                                  "vias_adminsion_id-tipos":
+                                                  "IdOrigenAtencion-tipos":
                                                     _vm.meta.origen_tipos,
                                                   "gravedad-opciones":
                                                     _vm.meta.gravedad_opciones
@@ -171635,10 +171652,10 @@ var render = function() {
                       label: "Causa externa de morbilidad",
                       "hide-details": "auto",
                       error: _vm.form.errors.has(
-                        "causas.causa_externa_morbilidad"
+                        "causas.IdCausaExternaMorbilidad"
                       ),
                       "error-messages": _vm.form.errors.get(
-                        "causas.causa_externa_morbilidad"
+                        "causas.IdCausaExternaMorbilidad"
                       )
                     },
                     on: {
@@ -171647,15 +171664,15 @@ var render = function() {
                       }
                     },
                     model: {
-                      value: _vm.form.causas.causa_externa_morbilidad,
+                      value: _vm.form.causas.IdCausaExternaMorbilidad,
                       callback: function($$v) {
                         _vm.$set(
                           _vm.form.causas,
-                          "causa_externa_morbilidad",
+                          "IdCausaExternaMorbilidad",
                           $$v
                         )
                       },
-                      expression: "form.causas.causa_externa_morbilidad"
+                      expression: "form.causas.IdCausaExternaMorbilidad"
                     }
                   })
                 ],
@@ -171675,17 +171692,17 @@ var render = function() {
                           "item-value": "IdLugarEvento",
                           "item-text": "DescripcionLarga",
                           "hide-details": "auto",
-                          error: _vm.form.errors.has("causas.lugar_evento"),
+                          error: _vm.form.errors.has("causas.IdLugarEvento"),
                           "error-messages": _vm.form.errors.get(
-                            "causas.lugar_evento"
+                            "causas.IdLugarEvento"
                           )
                         },
                         model: {
-                          value: _vm.form.causas.lugar_evento,
+                          value: _vm.form.causas.IdLugarEvento,
                           callback: function($$v) {
-                            _vm.$set(_vm.form.causas, "lugar_evento", $$v)
+                            _vm.$set(_vm.form.causas, "IdLugarEvento", $$v)
                           },
-                          expression: "form.causas.lugar_evento"
+                          expression: "form.causas.IdLugarEvento"
                         }
                       })
                     ],
@@ -171735,19 +171752,19 @@ var render = function() {
                           items: _vm.meta.seguridad_list,
                           "item-value": "IdSeguridad",
                           "item-text": "DescripcionLarga",
-                          label: "causas.seguridad",
+                          label: "causas.IdSeguridad",
                           "hide-details": "auto",
-                          error: _vm.form.errors.has("causas.seguridad"),
+                          error: _vm.form.errors.has("causas.IdSeguridad"),
                           "error-messages": _vm.form.errors.get(
-                            "causas.seguridad"
+                            "causas.IdSeguridad"
                           )
                         },
                         model: {
-                          value: _vm.form.causas.seguridad,
+                          value: _vm.form.causas.IdSeguridad,
                           callback: function($$v) {
-                            _vm.$set(_vm.form.causas, "seguridad", $$v)
+                            _vm.$set(_vm.form.causas, "IdSeguridad", $$v)
                           },
-                          expression: "form.causas.seguridad"
+                          expression: "form.causas.IdSeguridad"
                         }
                       })
                     ],
@@ -171769,22 +171786,22 @@ var render = function() {
                           label: "Relacion agresor victima",
                           "hide-details": "auto",
                           error: _vm.form.errors.has(
-                            "causas.relacion_agresor_victima"
+                            "causas.IdRelacionAgresorVictima"
                           ),
                           "error-messages": _vm.form.errors.get(
-                            "causas.relacion_agresor_victima"
+                            "causas.IdRelacionAgresorVictima"
                           )
                         },
                         model: {
-                          value: _vm.form.causas.relacion_agresor_victima,
+                          value: _vm.form.causas.IdRelacionAgresorVictima,
                           callback: function($$v) {
                             _vm.$set(
                               _vm.form.causas,
-                              "relacion_agresor_victima",
+                              "IdRelacionAgresorVictima",
                               $$v
                             )
                           },
-                          expression: "form.causas.relacion_agresor_victima"
+                          expression: "form.causas.IdRelacionAgresorVictima"
                         }
                       })
                     ],
@@ -171805,17 +171822,17 @@ var render = function() {
                           "item-text": "DescripcionLarga",
                           label: "Clase de accidente",
                           "hide-details": "auto",
-                          error: _vm.form.errors.has("causas.clase_accidente"),
+                          error: _vm.form.errors.has("causas.IdClaseAccidente"),
                           "error-messages": _vm.form.errors.get(
-                            "causas.clase_accidente"
+                            "causas.IdClaseAccidente"
                           )
                         },
                         model: {
-                          value: _vm.form.causas.clase_accidente,
+                          value: _vm.form.causas.IdClaseAccidente,
                           callback: function($$v) {
-                            _vm.$set(_vm.form.causas, "clase_accidente", $$v)
+                            _vm.$set(_vm.form.causas, "IdClaseAccidente", $$v)
                           },
-                          expression: "form.causas.clase_accidente"
+                          expression: "form.causas.IdClaseAccidente"
                         }
                       })
                     ],
@@ -171836,17 +171853,17 @@ var render = function() {
                           "item-text": "DescripcionLarga",
                           label: "Tipo de vehiculo",
                           "hide-details": "auto",
-                          error: _vm.form.errors.has("causas.tipo_vehiculo"),
+                          error: _vm.form.errors.has("causas.IdTipoVehiculo"),
                           "error-messages": _vm.form.errors.get(
-                            "causas.tipo_vehiculo"
+                            "causas.IdTipoVehiculo"
                           )
                         },
                         model: {
-                          value: _vm.form.causas.tipo_vehiculo,
+                          value: _vm.form.causas.IdTipoVehiculo,
                           callback: function($$v) {
-                            _vm.$set(_vm.form.causas, "tipo_vehiculo", $$v)
+                            _vm.$set(_vm.form.causas, "IdTipoVehiculo", $$v)
                           },
-                          expression: "form.causas.tipo_vehiculo"
+                          expression: "form.causas.IdTipoVehiculo"
                         }
                       })
                     ],
@@ -171867,17 +171884,17 @@ var render = function() {
                           "item-text": "DescripcionLarga",
                           label: "Tipo de transporte",
                           "hide-details": "auto",
-                          error: _vm.form.errors.has("causas.tipo_transporte"),
+                          error: _vm.form.errors.has("causas.IdTipoTransporte"),
                           "error-messages": _vm.form.errors.get(
-                            "causas.tipo_transporte"
+                            "causas.IdTipoTransporte"
                           )
                         },
                         model: {
-                          value: _vm.form.causas.tipo_transporte,
+                          value: _vm.form.causas.IdTipoTransporte,
                           callback: function($$v) {
-                            _vm.$set(_vm.form.causas, "tipo_transporte", $$v)
+                            _vm.$set(_vm.form.causas, "IdTipoTransporte", $$v)
                           },
-                          expression: "form.causas.tipo_transporte"
+                          expression: "form.causas.IdTipoTransporte"
                         }
                       })
                     ],
@@ -171899,22 +171916,22 @@ var render = function() {
                           label: "Ubicación del lesionado",
                           "hide-details": "auto",
                           error: _vm.form.errors.has(
-                            "causas.ubicacion_lesionado"
+                            "causas.IdUbicacionLesionado"
                           ),
                           "error-messages": _vm.form.errors.get(
-                            "causas.ubicacion_lesionado"
+                            "causas.IdUbicacionLesionado"
                           )
                         },
                         model: {
-                          value: _vm.form.causas.ubicacion_lesionado,
+                          value: _vm.form.causas.IdUbicacionLesionado,
                           callback: function($$v) {
                             _vm.$set(
                               _vm.form.causas,
-                              "ubicacion_lesionado",
+                              "IdUbicacionLesionado",
                               $$v
                             )
                           },
-                          expression: "form.causas.ubicacion_lesionado"
+                          expression: "form.causas.IdUbicacionLesionado"
                         }
                       })
                     ],
@@ -171936,22 +171953,22 @@ var render = function() {
                           label: "Posición del lesionado ALAB",
                           "hide-details": "auto",
                           error: _vm.form.errors.has(
-                            "causas.posicion_lesionado_alab"
+                            "causas.IdPosicionLesionadoALAB"
                           ),
                           "error-messages": _vm.form.errors.get(
-                            "causas.posicion_lesionado_alab"
+                            "causas.IdPosicionLesionadoALAB"
                           )
                         },
                         model: {
-                          value: _vm.form.causas.posicion_lesionado_alab,
+                          value: _vm.form.causas.IdPosicionLesionadoALAB,
                           callback: function($$v) {
                             _vm.$set(
                               _vm.form.causas,
-                              "posicion_lesionado_alab",
+                              "IdPosicionLesionadoALAB",
                               $$v
                             )
                           },
-                          expression: "form.causas.posicion_lesionado_alab"
+                          expression: "form.causas.IdPosicionLesionadoALAB"
                         }
                       })
                     ],
@@ -171973,22 +171990,22 @@ var render = function() {
                           label: "Grupo ocupacional ALAB",
                           "hide-details": "auto",
                           error: _vm.form.errors.has(
-                            "causas.grupo_ocupacional_alab"
+                            "causas.IdGrupoOcupacionalALAB"
                           ),
                           "error-messages": _vm.form.errors.get(
-                            "causas.grupo_ocupacional_alab"
+                            "causas.IdGrupoOcupacionalALAB"
                           )
                         },
                         model: {
-                          value: _vm.form.causas.grupo_ocupacional_alab,
+                          value: _vm.form.causas.IdGrupoOcupacionalALAB,
                           callback: function($$v) {
                             _vm.$set(
                               _vm.form.causas,
-                              "grupo_ocupacional_alab",
+                              "IdGrupoOcupacionalALAB",
                               $$v
                             )
                           },
-                          expression: "form.causas.grupo_ocupacional_alab"
+                          expression: "form.causas.IdGrupoOcupacionalALAB"
                         }
                       })
                     ],
@@ -172009,17 +172026,17 @@ var render = function() {
                           "item-text": "DescripcionLarga",
                           label: "Tipo de agente ALAB",
                           "hide-details": "auto",
-                          error: _vm.form.errors.has("causas.tipo_agente_agan"),
+                          error: _vm.form.errors.has("causas.IdTipoAgenteAGAN"),
                           "error-messages": _vm.form.errors.get(
-                            "causas.tipo_agente_agan"
+                            "causas.IdTipoAgenteAGAN"
                           )
                         },
                         model: {
-                          value: _vm.form.causas.tipo_agente_agan,
+                          value: _vm.form.causas.IdTipoAgenteAGAN,
                           callback: function($$v) {
-                            _vm.$set(_vm.form.causas, "tipo_agente_agan", $$v)
+                            _vm.$set(_vm.form.causas, "IdTipoAgenteAGAN", $$v)
                           },
-                          expression: "form.causas.tipo_agente_agan"
+                          expression: "form.causas.IdTipoAgenteAGAN"
                         }
                       })
                     ],
@@ -172168,9 +172185,11 @@ var render = function() {
                       "item-text": "Descripcion",
                       label: "Fte. Financiam/IAFA",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("financiamiento.fuente_id"),
+                      error: _vm.form.errors.has(
+                        "financiamiento.IdFuenteFinanciamiento"
+                      ),
                       "error-messages": _vm.form.errors.get(
-                        "financiamiento.fuente_id"
+                        "financiamiento.IdFuenteFinanciamiento"
                       )
                     },
                     on: {
@@ -172179,11 +172198,15 @@ var render = function() {
                       }
                     },
                     model: {
-                      value: _vm.form.financiamiento.fuente_id,
+                      value: _vm.form.financiamiento.IdFuenteFinanciamiento,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.financiamiento, "fuente_id", $$v)
+                        _vm.$set(
+                          _vm.form.financiamiento,
+                          "IdFuenteFinanciamiento",
+                          $$v
+                        )
                       },
-                      expression: "form.financiamiento.fuente_id"
+                      expression: "form.financiamiento.IdFuenteFinanciamiento"
                     }
                   })
                 ],
@@ -172202,19 +172225,17 @@ var render = function() {
                       "item-text": "Descripcion",
                       label: "Producto/Plan",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has(
-                        "financiamiento.forma_pago_id"
-                      ),
+                      error: _vm.form.errors.has("financiamiento.IdFormaPago"),
                       "error-messages": _vm.form.errors.get(
-                        "financiamiento.forma_pago_id"
+                        "financiamiento.IdFormaPago"
                       )
                     },
                     model: {
-                      value: _vm.form.financiamiento.forma_pago_id,
+                      value: _vm.form.financiamiento.IdFormaPago,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.financiamiento, "forma_pago_id", $$v)
+                        _vm.$set(_vm.form.financiamiento, "IdFormaPago", $$v)
                       },
-                      expression: "form.financiamiento.forma_pago_id"
+                      expression: "form.financiamiento.IdFormaPago"
                     }
                   })
                 ],
@@ -172698,17 +172719,17 @@ var render = function() {
                       "item-text": "Descripcion",
                       label: "Tipo Servicio",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.tipo_servicio_id"),
+                      error: _vm.form.errors.has("registro.IdTipoServicio"),
                       "error-messages": _vm.form.errors.get(
-                        "registro.tipo_servicio_id"
+                        "registro.IdTipoServicio"
                       )
                     },
                     model: {
-                      value: _vm.form.registro.tipo_servicio_id,
+                      value: _vm.form.registro.IdTipoServicio,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "tipo_servicio_id", $$v)
+                        _vm.$set(_vm.form.registro, "IdTipoServicio", $$v)
                       },
-                      expression: "form.registro.tipo_servicio_id"
+                      expression: "form.registro.IdTipoServicio"
                     }
                   })
                 ],
@@ -172727,18 +172748,18 @@ var render = function() {
                       "item-text": "DescripcionLarga",
                       label: "Origen",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.vias_adminsion_id"),
+                      error: _vm.form.errors.has("registro.IdOrigenAtencion"),
                       "error-messages": _vm.form.errors.get(
-                        "registro.vias_adminsion_id"
+                        "registro.IdOrigenAtencion"
                       )
                     },
                     on: { change: _vm.handleOrigen },
                     model: {
-                      value: _vm.form.registro.vias_adminsion_id,
+                      value: _vm.form.registro.IdOrigenAtencion,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "vias_adminsion_id", $$v)
+                        _vm.$set(_vm.form.registro, "IdOrigenAtencion", $$v)
                       },
-                      expression: "form.registro.vias_adminsion_id"
+                      expression: "form.registro.IdOrigenAtencion"
                     }
                   })
                 ],
@@ -172754,12 +172775,13 @@ var render = function() {
                       dense: "",
                       label: "Servicio",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.servicio_id"),
+                      error: _vm.form.errors.has("registro.IdServicioIngreso"),
                       "error-messages": _vm.form.errors.get(
-                        "registro.servicio_id"
+                        "registro.IdServicioIngreso"
                       ),
                       "append-icon": "mdi-magnify",
-                      "prepend-inner-icon": _vm.form.registro.servicio_codigo
+                      "prepend-inner-icon": _vm.form.registro
+                        .CodigoServicioIngreso
                         ? "mdi-close"
                         : "",
                       readonly: ""
@@ -172773,11 +172795,15 @@ var render = function() {
                       }
                     },
                     model: {
-                      value: _vm.form.registro.servicio_nombre,
+                      value: _vm.form.registro.NombreServicioIngreso,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "servicio_nombre", $$v)
+                        _vm.$set(
+                          _vm.form.registro,
+                          "NombreServicioIngreso",
+                          $$v
+                        )
                       },
-                      expression: "form.registro.servicio_nombre"
+                      expression: "form.registro.NombreServicioIngreso"
                     }
                   })
                 ],
@@ -172793,18 +172819,24 @@ var render = function() {
                       dense: "",
                       label: "S.Codigo",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.servicio_codigo"),
+                      error: _vm.form.errors.has(
+                        "registro.CodigoServicioIngreso"
+                      ),
                       "error-messages": _vm.form.errors.get(
-                        "registro.servicio_codigo"
+                        "registro.CodigoServicioIngreso"
                       ),
                       readonly: ""
                     },
                     model: {
-                      value: _vm.form.registro.servicio_codigo,
+                      value: _vm.form.registro.CodigoServicioIngreso,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "servicio_codigo", $$v)
+                        _vm.$set(
+                          _vm.form.registro,
+                          "CodigoServicioIngreso",
+                          $$v
+                        )
                       },
-                      expression: "form.registro.servicio_codigo"
+                      expression: "form.registro.CodigoServicioIngreso"
                     }
                   })
                 ],
@@ -172821,15 +172853,17 @@ var render = function() {
                       type: "date",
                       label: "Ingr.Fecha",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.fecha"),
-                      "error-messages": _vm.form.errors.get("registro.fecha")
+                      error: _vm.form.errors.has("registro.FechaIngreso"),
+                      "error-messages": _vm.form.errors.get(
+                        "registro.FechaIngreso"
+                      )
                     },
                     model: {
-                      value: _vm.form.registro.fecha,
+                      value: _vm.form.registro.FechaIngreso,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "fecha", $$v)
+                        _vm.$set(_vm.form.registro, "FechaIngreso", $$v)
                       },
-                      expression: "form.registro.fecha"
+                      expression: "form.registro.FechaIngreso"
                     }
                   })
                 ],
@@ -172846,15 +172880,17 @@ var render = function() {
                       type: "time",
                       label: "Ingr.Hora",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.hora"),
-                      "error-messages": _vm.form.errors.get("registro.hora")
+                      error: _vm.form.errors.has("registro.HoraIngreso"),
+                      "error-messages": _vm.form.errors.get(
+                        "registro.HoraIngreso"
+                      )
                     },
                     model: {
-                      value: _vm.form.registro.hora,
+                      value: _vm.form.registro.HoraIngreso,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "hora", $$v)
+                        _vm.$set(_vm.form.registro, "HoraIngreso", $$v)
                       },
-                      expression: "form.registro.hora"
+                      expression: "form.registro.HoraIngreso"
                     }
                   })
                 ],
@@ -172873,17 +172909,17 @@ var render = function() {
                       "item-text": "DESCRIPCION",
                       label: "Gravedad",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.tipo_gravedad_id"),
+                      error: _vm.form.errors.has("registro.IdTipoGravedad"),
                       "error-messages": _vm.form.errors.get(
-                        "registro.tipo_gravedad_id"
+                        "registro.IdTipoGravedad"
                       )
                     },
                     model: {
-                      value: _vm.form.registro.tipo_gravedad_id,
+                      value: _vm.form.registro.IdTipoGravedad,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "tipo_gravedad_id", $$v)
+                        _vm.$set(_vm.form.registro, "IdTipoGravedad", $$v)
                       },
-                      expression: "form.registro.tipo_gravedad_id"
+                      expression: "form.registro.IdTipoGravedad"
                     }
                   })
                 ],
@@ -172899,13 +172935,13 @@ var render = function() {
                       dense: "",
                       label: "Medico",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.medico_id"),
+                      error: _vm.form.errors.has("registro.IdMedicoIngreso"),
                       "error-messages": _vm.form.errors.get(
-                        "registro.medico_id"
+                        "registro.IdMedicoIngreso"
                       ),
                       "append-icon": "mdi-magnify",
                       readonly: "",
-                      "prepend-inner-icon": _vm.form.registro.medico_id
+                      "prepend-inner-icon": _vm.form.registro.IdMedicoIngreso
                         ? "mdi-close"
                         : ""
                     },
@@ -172918,11 +172954,11 @@ var render = function() {
                       }
                     },
                     model: {
-                      value: _vm.form.registro.medico_nombre,
+                      value: _vm.form.registro.NombreMedicoIngreso,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "medico_nombre", $$v)
+                        _vm.$set(_vm.form.registro, "NombreMedicoIngreso", $$v)
                       },
-                      expression: "form.registro.medico_nombre"
+                      expression: "form.registro.NombreMedicoIngreso"
                     }
                   })
                 ],
@@ -172938,18 +172974,20 @@ var render = function() {
                       dense: "",
                       label: "M.Codigo",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.medico_codigo"),
+                      error: _vm.form.errors.has(
+                        "registro.CodigoMedicoIngreso"
+                      ),
                       "error-messages": _vm.form.errors.get(
-                        "registro.medico_codigo"
+                        "registro.CodigoMedicoIngreso"
                       ),
                       readonly: ""
                     },
                     model: {
-                      value: _vm.form.registro.medico_codigo,
+                      value: _vm.form.registro.CodigoMedicoIngreso,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "medico_codigo", $$v)
+                        _vm.$set(_vm.form.registro, "CodigoMedicoIngreso", $$v)
                       },
-                      expression: "form.registro.medico_codigo"
+                      expression: "form.registro.CodigoMedicoIngreso"
                     }
                   })
                 ],
@@ -172965,15 +173003,15 @@ var render = function() {
                       dense: "",
                       label: "Edad",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.edad"),
-                      "error-messages": _vm.form.errors.get("registro.edad")
+                      error: _vm.form.errors.has("registro.Edad"),
+                      "error-messages": _vm.form.errors.get("registro.Edad")
                     },
                     model: {
-                      value: _vm.form.registro.edad,
+                      value: _vm.form.registro.Edad,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "edad", $$v)
+                        _vm.$set(_vm.form.registro, "Edad", $$v)
                       },
-                      expression: "form.registro.edad"
+                      expression: "form.registro.Edad"
                     }
                   })
                 ],
@@ -172989,17 +173027,17 @@ var render = function() {
                       dense: "",
                       label: "Edad Tipo",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.edad_tipo_id"),
+                      error: _vm.form.errors.has("registro.IdTipoEdad"),
                       "error-messages": _vm.form.errors.get(
-                        "registro.edad_tipo_id"
+                        "registro.IdTipoEdad"
                       )
                     },
                     model: {
-                      value: _vm.form.registro.edad_tipo_id,
+                      value: _vm.form.registro.IdTipoEdad,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "edad_tipo_id", $$v)
+                        _vm.$set(_vm.form.registro, "IdTipoEdad", $$v)
                       },
-                      expression: "form.registro.edad_tipo_id"
+                      expression: "form.registro.IdTipoEdad"
                     }
                   })
                 ],
@@ -173015,17 +173053,17 @@ var render = function() {
                       dense: "",
                       label: "¿Recien nacido?",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.recien_nacido"),
+                      error: _vm.form.errors.has("registro.RecienNacido"),
                       "error-messages": _vm.form.errors.get(
-                        "registro.recien_nacido"
+                        "registro.RecienNacido"
                       )
                     },
                     model: {
-                      value: _vm.form.registro.recien_nacido,
+                      value: _vm.form.registro.RecienNacido,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "recien_nacido", $$v)
+                        _vm.$set(_vm.form.registro, "RecienNacido", $$v)
                       },
-                      expression: "form.registro.recien_nacido"
+                      expression: "form.registro.RecienNacido"
                     }
                   })
                 ],
@@ -173041,13 +173079,13 @@ var render = function() {
                       dense: "",
                       label: "Cama",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.ingreso_cama_id"),
+                      error: _vm.form.errors.has("registro.IdCamaIngreso"),
                       "error-messages": _vm.form.errors.get(
-                        "registro.ingreso_cama_id"
+                        "registro.IdCamaIngreso"
                       ),
                       "append-icon": "mdi-magnify",
                       readonly: "",
-                      "prepend-inner-icon": _vm.form.registro.ingreso_cama_id
+                      "prepend-inner-icon": _vm.form.registro.IdCamaIngreso
                         ? "mdi-close"
                         : ""
                     },
@@ -173060,11 +173098,11 @@ var render = function() {
                       }
                     },
                     model: {
-                      value: _vm.form.registro.ingreso_cama_codigo,
+                      value: _vm.form.registro.CodigoCamaIngreso,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "ingreso_cama_codigo", $$v)
+                        _vm.$set(_vm.form.registro, "CodigoCamaIngreso", $$v)
                       },
-                      expression: "form.registro.ingreso_cama_codigo"
+                      expression: "form.registro.CodigoCamaIngreso"
                     }
                   })
                 ],
@@ -173081,17 +173119,17 @@ var render = function() {
                       items: _vm.comoLlegoOpciones,
                       label: "Como LLegó",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.como_llego"),
+                      error: _vm.form.errors.has("registro.ComoLLego"),
                       "error-messages": _vm.form.errors.get(
-                        "registro.como_llego"
+                        "registro.ComoLLego"
                       )
                     },
                     model: {
-                      value: _vm.form.registro.como_llego,
+                      value: _vm.form.registro.ComoLLego,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "como_llego", $$v)
+                        _vm.$set(_vm.form.registro, "ComoLLego", $$v)
                       },
-                      expression: "form.registro.como_llego"
+                      expression: "form.registro.ComoLLego"
                     }
                   })
                 ],
@@ -173133,19 +173171,19 @@ var render = function() {
                     attrs: {
                       dense: "",
                       items: _vm.estadoOpciones,
-                      label: "registro.estado_llego",
+                      label: "registro.EstadoLLego",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("registro.estado_llego"),
+                      error: _vm.form.errors.has("registro.EstadoLLego"),
                       "error-messages": _vm.form.errors.get(
-                        "registro.estado_llego"
+                        "registro.EstadoLLego"
                       )
                     },
                     model: {
-                      value: _vm.form.registro.estado_llego,
+                      value: _vm.form.registro.EstadoLLego,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.registro, "estado_llego", $$v)
+                        _vm.$set(_vm.form.registro, "EstadoLLego", $$v)
                       },
-                      expression: "form.registro.estado_llego"
+                      expression: "form.registro.EstadoLLego"
                     }
                   })
                 ],
@@ -293860,8 +293898,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

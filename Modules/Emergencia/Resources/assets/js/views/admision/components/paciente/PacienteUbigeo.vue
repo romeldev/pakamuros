@@ -15,83 +15,82 @@
                 <!-- domicilio -->
                 <v-tab-item>
                     <v-row class="py-3">
-                        <!-- departamento_id -->
+                        <!-- IdDepartamentoDomicilio -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="departamentos"
                                 item-value="IdDepartamento"
                                 item-text="Nombre"
                                 label="Departamento"
-                                v-model="form.paciente.ubigeo.domicilio.departamento_id"
+                                v-model="form.paciente.ubigeo.IdDepartamentoDomicilio"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.domicilio.departamento_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.domicilio.departamento_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdDepartamentoDomicilio')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdDepartamentoDomicilio')"
                                 @change="getDomicilioProvincias()"
                             ></v-select>
                         </v-col>
-                        <!-- provincia_id -->
+                        <!-- IdProvinciaDomicilio -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="domicilioProvincias"
                                 item-value="IdProvincia"
                                 item-text="Nombre"
                                 label="Provincia"
-                                v-model="form.paciente.ubigeo.domicilio.provincia_id"
+                                v-model="form.paciente.ubigeo.IdProvinciaDomicilio"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.domicilio.provincia_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.domicilio.provincia_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdProvinciaDomicilio')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdProvinciaDomicilio')"
                                 @change="getDomicilioDistritos()"
                             ></v-select>
                         </v-col>
-                        <!-- distrito_id -->
+                        <!-- IdDistritoDomicilio -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="domicilioDistritos"
                                 item-value="IdDistrito"
                                 item-text="Nombre"
                                 label="Distrito"
-                                v-model="form.paciente.ubigeo.domicilio.distrito_id"
+                                v-model="form.paciente.ubigeo.IdDistritoDomicilio"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.domicilio.distrito_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.domicilio.distrito_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdDistritoDomicilio')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdDistritoDomicilio')"
                                 @change="getDomicilioCentrosPoblados()"
                             ></v-select>
                         </v-col>
-                        <!-- centro_poblado_id -->
+                        <!-- IdCentroPobladoDomicilio -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="domicilioCentrosPoblados"
                                 item-value="IdCentroPoblado"
                                 item-text="Nombre"
                                 label="Centro Poblado"
-                                v-model="form.paciente.ubigeo.domicilio.centro_poblado_id"
+                                v-model="form.paciente.ubigeo.IdCentroPobladoDomicilio"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.domicilio.centro_poblado_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.domicilio.centro_poblado_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdCentroPobladoDomicilio')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdCentroPobladoDomicilio')"
                             ></v-select>
                         </v-col>
-                        <!-- pais_id -->
+                        <!-- IdPaisDomicilio -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="paises"
                                 item-value="IdPais"
                                 item-text="Nombre"
                                 label="Pais"
-                                v-model="form.paciente.ubigeo.domicilio.pais_id"
+                                v-model="form.paciente.ubigeo.IdPaisDomicilio"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.domicilio.pais_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.domicilio.pais_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdPaisDomicilio')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdPaisDomicilio')"
                             ></v-select>
                         </v-col>
-
-                        <!-- direccion -->
+                        <!-- DireccionDomicilio -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="Direccion"
-                                v-model="form.paciente.ubigeo.domicilio.direccion"
+                                v-model="form.paciente.ubigeo.DireccionDomicilio"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.domicilio.direccion')"
-                                :error-messages="form.errors.get('paciente.ubigeo.domicilio.direccion')"
+                                :error="form.errors.has('paciente.ubigeo.DireccionDomicilio')"
+                                :error-messages="form.errors.get('paciente.ubigeo.DireccionDomicilio')"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -99,76 +98,76 @@
                 <!-- procedencia -->
                 <v-tab-item>
                     <v-row class="pt-3">
-                        <!-- departamento_id -->
+                        <!-- IdDepartamentoProcedencia -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="departamentos"
                                 item-value="IdDepartamento"
                                 item-text="Nombre"
                                 label="Departamento"
-                                v-model="form.paciente.ubigeo.procedencia.departamento_id"
+                                v-model="form.paciente.ubigeo.IdDepartamentoProcedencia"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.procedencia.departamento_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.procedencia.departamento_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdDepartamentoProcedencia')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdDepartamentoProcedencia')"
                                 @change="getProcedenciaProvincias()"
                             ></v-select>
                         </v-col>
-                        <!-- provincia_id -->
+                        <!-- IdProvinciaProcedencia -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="procedenciaProvincias"
                                 item-value="IdProvincia"
                                 item-text="Nombre"
                                 label="Provincia"
-                                v-model="form.paciente.ubigeo.procedencia.provincia_id"
+                                v-model="form.paciente.ubigeo.IdProvinciaProcedencia"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.procedencia.provincia_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.procedencia.provincia_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdProvinciaProcedencia')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdProvinciaProcedencia')"
                                 @change="getProcedenciaDistritos()"
                             ></v-select>
                         </v-col>
-                        <!-- distrito_id -->
+                        <!-- IdDistritoProcedencia -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="procedenciaDistritos"
                                 item-value="IdDistrito"
                                 item-text="Nombre"
                                 label="Distrito"
-                                v-model="form.paciente.ubigeo.procedencia.distrito_id"
+                                v-model="form.paciente.ubigeo.IdDistritoProcedencia"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.procedencia.distrito_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.procedencia.distrito_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdDistritoProcedencia')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdDistritoProcedencia')"
                                 @change="getProcedenciaCentrosPoblados()"
                             ></v-select>
                         </v-col>
-                        <!-- centro_poblado_id -->
+                        <!-- IdCentroPobladoProcedencia -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="procedenciaCentrosPoblados"
                                 item-value="IdCentroPoblado"
                                 item-text="Nombre"
                                 label="Centro Poblado"
-                                v-model="form.paciente.ubigeo.procedencia.centro_poblado_id"
+                                v-model="form.paciente.ubigeo.IdCentroPobladoProcedencia"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.procedencia.centro_poblado_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.procedencia.centro_poblado_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdCentroPobladoProcedencia')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdCentroPobladoProcedencia')"
                             ></v-select>
                         </v-col>
-                        <!-- pais_id -->
+                        <!-- IdPaisProcedencia -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="paises"
                                 item-value="IdPais"
                                 item-text="Nombre"
                                 label="Pais"
-                                v-model="form.paciente.ubigeo.procedencia.pais_id"
+                                v-model="form.paciente.ubigeo.IdPaisProcedencia"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.procedencia.pais_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.procedencia.pais_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdPaisProcedencia')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdPaisProcedencia')"
                             ></v-select>
                         </v-col>
 
-                        <!-- direccion -->
+                        <!-- procedenciaIgualQueDomicilio -->
                         <v-col cols="12" sm="6" md="4">
                             <v-checkbox dense
                                 label="Ingual que el domicilio"
@@ -181,76 +180,76 @@
                 <!-- nacimiento -->
                 <v-tab-item>
                     <v-row class="pt-3">
-                        <!-- departamento_id -->
+                        <!-- IdDepartamentoNacimiento -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="departamentos"
                                 item-value="IdDepartamento"
                                 item-text="Nombre"
                                 label="Departamento"
-                                v-model="form.paciente.ubigeo.nacimiento.departamento_id"
+                                v-model="form.paciente.ubigeo.IdDepartamentoNacimiento"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.nacimiento.departamento_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.nacimiento.departamento_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdDepartamentoNacimiento')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdDepartamentoNacimiento')"
                                 @change="getNacimientoProvincias()"
                             ></v-select>
                         </v-col>
-                        <!-- provincia_id -->
+                        <!-- IdProvinciaNacimiento -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="nacimientoProvincias"
                                 item-value="IdProvincia"
                                 item-text="Nombre"
                                 label="Provincia"
-                                v-model="form.paciente.ubigeo.nacimiento.provincia_id"
+                                v-model="form.paciente.ubigeo.IdProvinciaNacimiento"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.nacimiento.provincia_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.nacimiento.provincia_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdProvinciaNacimiento')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdProvinciaNacimiento')"
                                 @change="getNacimientoDistritos()"
                             ></v-select>
                         </v-col>
-                        <!-- distrito_id -->
+                        <!-- IdDistritoNacimiento -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="nacimientoDistritos"
                                 item-value="IdDistrito"
                                 item-text="Nombre"
                                 label="Distrito"
-                                v-model="form.paciente.ubigeo.nacimiento.distrito_id"
+                                v-model="form.paciente.ubigeo.IdDistritoNacimiento"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.nacimiento.distrito_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.nacimiento.distrito_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdDistritoNacimiento')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdDistritoNacimiento')"
                                 @change="getNacimientoCentrosPoblados()"
                             ></v-select>
                         </v-col>
-                        <!-- centro_poblado_id -->
+                        <!-- IdCentroPobladoNacimiento -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="nacimientoCentrosPoblados"
                                 item-value="IdCentroPoblado"
                                 item-text="Nombre"
                                 label="Centro Poblado"
-                                v-model="form.paciente.ubigeo.nacimiento.centro_poblado_id"
+                                v-model="form.paciente.ubigeo.IdCentroPobladoNacimiento"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.nacimiento.centro_poblado_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.nacimiento.centro_poblado_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdCentroPobladoNacimiento')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdCentroPobladoNacimiento')"
                             ></v-select>
                         </v-col>
-                        <!-- pais_id -->
+                        <!-- IdPaisNacimiento -->
                         <v-col cols="12" sm="6" md="4">
                             <v-select dense
                                 :items="paises"
                                 item-value="IdPais"
                                 item-text="Nombre"
                                 label="Pais"
-                                v-model="form.paciente.ubigeo.procedencia.pais_id"
+                                v-model="form.paciente.ubigeo.IdPaisProcedencia"
                                 hide-details="auto"
-                                :error="form.errors.has('paciente.ubigeo.procedencia.pais_id')"
-                                :error-messages="form.errors.get('paciente.ubigeo.procedencia.pais_id')"
+                                :error="form.errors.has('paciente.ubigeo.IdPaisProcedencia')"
+                                :error-messages="form.errors.get('paciente.ubigeo.IdPaisProcedencia')"
                             ></v-select>
                         </v-col>
 
-                        <!-- direccion -->
+                        <!-- nacimientoIgualQueDomicilio -->
                         <v-col cols="12" sm="6" md="4">
                             <v-checkbox dense
                                 label="Igual que el domicilio"
@@ -302,13 +301,13 @@ export default {
     methods: {
         // domicilio
         async getDomicilioProvincias() {
-            this.form.paciente.ubigeo.domicilio.provincia_id = null
-            this.form.paciente.ubigeo.domicilio.distrito_id = null
-            this.form.paciente.ubigeo.domicilio.centro_poblado_id = null
+            this.form.paciente.ubigeo.IdProvinciaDomicilio = null
+            this.form.paciente.ubigeo.IdDistritoDomicilio = null
+            this.form.paciente.ubigeo.IdCentroPobladoDomicilio = null
             try {
                 const params = {
                     service: 'getProvinciasPorDepartamento',
-                    departamento_id: this.form.paciente.ubigeo.domicilio.departamento_id
+                    departamento_id: this.form.paciente.ubigeo.IdDepartamentoDomicilio
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.domicilioProvincias = data.provincias
@@ -317,12 +316,12 @@ export default {
             }
         },
         async getDomicilioDistritos() {
-            this.form.paciente.ubigeo.domicilio.distrito_id = null
-            this.form.paciente.ubigeo.domicilio.centro_poblado_id = null
+            this.form.paciente.ubigeo.IdDistritoDomicilio = null
+            this.form.paciente.ubigeo.IdCentroPobladoDomicilio = null
             try {
                 const params = {
                     service: 'getDistritosPorProvincia',
-                    provincia_id: this.form.paciente.ubigeo.domicilio.provincia_id
+                    provincia_id: this.form.paciente.ubigeo.IdProvinciaDomicilio
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.domicilioDistritos = data.distritos
@@ -334,7 +333,7 @@ export default {
             try {
                 const params = {
                     service: 'getCentrosPobladosPorDistrito',
-                    distrito_id: this.form.paciente.ubigeo.domicilio.distrito_id
+                    distrito_id: this.form.paciente.ubigeo.IdDistritoDomicilio
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.domicilioCentrosPoblados = data.centros_poblados
@@ -345,13 +344,13 @@ export default {
 
         // procedencia
         async getProcedenciaProvincias() {
-            this.form.paciente.ubigeo.procedencia.provincia_id = null
-            this.form.paciente.ubigeo.procedencia.distrito_id = null
-            this.form.paciente.ubigeo.procedencia.centro_poblado_id = null
+            this.form.paciente.ubigeo.IdProvinciaProcedencia = null
+            this.form.paciente.ubigeo.IdDistritoProcedencia = null
+            this.form.paciente.ubigeo.IdCentroPobladoProcedencia = null
             try {
                 const params = {
                     service: 'getProvinciasPorDepartamento',
-                    departamento_id: this.form.paciente.ubigeo.procedencia.departamento_id
+                    departamento_id: this.form.paciente.ubigeo.IdDepartamentoProcedencia
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.procedenciaProvincias = data.provincias
@@ -360,12 +359,12 @@ export default {
             }
         },
         async getProcedenciaDistritos() {
-            this.form.paciente.ubigeo.domicilio.distrito_id = null
-            this.form.paciente.ubigeo.domicilio.centro_poblado_id = null
+            this.form.paciente.ubigeo.IdDistritoProcedencia = null
+            this.form.paciente.ubigeo.IdCentroPobladoProcedencia = null
             try {
                 const params = {
                     service: 'getDistritosPorProvincia',
-                    provincia_id: this.form.paciente.ubigeo.procedencia.provincia_id
+                    provincia_id: this.form.paciente.ubigeo.IdProvinciaProcedencia
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.procedenciaDistritos = data.distritos
@@ -377,7 +376,7 @@ export default {
             try {
                 const params = {
                     service: 'getCentrosPobladosPorDistrito',
-                    distrito_id: this.form.paciente.ubigeo.procedencia.distrito_id
+                    distrito_id: this.form.paciente.ubigeo.IdDistritoProcedencia
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.procedenciaCentrosPoblados = data.centros_poblados
@@ -388,13 +387,13 @@ export default {
 
         // nacimiento
         async getNacimientoProvincias() {
-            this.form.paciente.ubigeo.nacimiento.provincia_id = null
-            this.form.paciente.ubigeo.nacimiento.distrito_id = null
-            this.form.paciente.ubigeo.nacimiento.centro_poblado_id = null
+            this.form.paciente.ubigeo.IdProvinciaNacimiento = null
+            this.form.paciente.ubigeo.IdDistritoNacimiento = null
+            this.form.paciente.ubigeo.IdCentroPobladoNacimiento = null
             try {
                 const params = {
                     service: 'getProvinciasPorDepartamento',
-                    departamento_id: this.form.paciente.ubigeo.nacimiento.departamento_id
+                    departamento_id: this.form.paciente.ubigeo.IdDepartamentoNacimiento
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.nacimientoProvincias = data.provincias
@@ -403,12 +402,12 @@ export default {
             }
         },
         async getNacimientoDistritos() {
-            this.form.paciente.ubigeo.domicilio.distrito_id = null
-            this.form.paciente.ubigeo.domicilio.centro_poblado_id = null
+            this.form.paciente.ubigeo.IdDistritoNacimiento = null
+            this.form.paciente.ubigeo.IdCentroPobladoNacimiento = null
             try {
                 const params = {
                     service: 'getDistritosPorProvincia',
-                    provincia_id: this.form.paciente.ubigeo.nacimiento.provincia_id
+                    provincia_id: this.form.paciente.ubigeo.IdProvinciaNacimiento
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.nacimientoDistritos = data.distritos
@@ -420,7 +419,7 @@ export default {
             try {
                 const params = {
                     service: 'getCentrosPobladosPorDistrito',
-                    distrito_id: this.form.paciente.ubigeo.nacimiento.distrito_id
+                    distrito_id: this.form.paciente.ubigeo.IdDistritoNacimiento
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.nacimientoCentrosPoblados = data.centros_poblados

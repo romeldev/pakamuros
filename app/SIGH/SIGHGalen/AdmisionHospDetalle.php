@@ -11,6 +11,7 @@ use App\SIGH\SIGHCommon\DOPaciente;
 use App\SIGH\SIGHCommon\DoPacienteDatosAdd;
 use App\SIGH\SIGHNegocios\ReglasAdmision;
 use sghEstadoCuenta;
+use sghFuenteFinanciamiento;
 use sghOpciones;
 use sghTipoAccionEmergenciaYHospitalizacion;
 use sghTipoServicio;
@@ -45,18 +46,18 @@ class AdmisionHospDetalle {
         $rules = [];
         
         //  VALIDA DATOS DE LA CUENTA DE ATENCION
-        $rules['registro.medico_id'] = ['required'];
-        $rules['financiamiento.fuente_id'] = ['required'];
+        $rules['registro.IdMedicoIngreso'] = ['required'];
+        $rules['financiamiento.IdFuenteFinanciamiento'] = ['required'];
 
         // VALIDA DATOS DE LA ATENCION
-        $rules['registro.tipo_servicio_id'] = ['required'];
-        $rules['registro.servicio_id'] = ['required']; //txtIdServicioIngreso
-        $rules['registro.fecha'] = ['required', 'date'];
-        $rules['registro.hora'] = ['required'];
+        $rules['registro.IdTipoServicio'] = ['required'];
+        $rules['registro.IdServicioIngreso'] = ['required']; //txtIdServicioIngreso
+        $rules['registro.FechaIngreso'] = ['required', 'date'];
+        $rules['registro.HoraIngreso'] = ['required'];
 
         // propios
-        $rules['registro.como_llego'] = ['required'];
-        $rules['registro.estado_llego'] = ['required'];
+        $rules['registro.ComoLLego'] = ['required'];
+        $rules['registro.EstadoLLego'] = ['required'];
 
 
 
@@ -89,11 +90,11 @@ class AdmisionHospDetalle {
             
         }
        
-        $rules['financiamiento.forma_pago_id'] = ['required'];
+        $rules['financiamiento.IdFormaPago'] = ['required'];
         
         $dxMorbilidadExterna342 = Parametros::SeleccionaFilaParametro('342');
         if( $dxMorbilidadExterna342 == "N") {
-            $rules['causas.causa_externa_morbilidad'] = ['required'];
+            $rules['causas.IdCausaExternaMorbilidad'] = ['required'];
         }
 
         // VALIDA DATOS DE PACIENTES
@@ -110,39 +111,39 @@ class AdmisionHospDetalle {
         $request = request();
         $rules = [];
 
-        $tipoGenHistoria = $request['paciente']['historia']['tipo']?? null;
+        $tipoGenHistoria = $request['paciente']['historia']['IdTipoNumeracion']?? null;
 
         if(!$tipoGenHistoria){
-            $rules['paciente.historia.tipo'] = ['required'];
+            $rules['paciente.historia.IdTipoNumeracion'] = ['required'];
         }else {
             if($tipoGenHistoria=='2') { // si es manual
-                $rules['paciente.historia.numero'] = ['required'];
+                $rules['paciente.historia.NroHistoriaClinica'] = ['required'];
             }
         }
 
         $isNN = $tipoGenHistoria = $request['paciente']['historia']['nn']?? false;
         if(!$isNN){
-            $rules['paciente.datos.apellido_paterno'] = ['required', 'alpha'];
-            $rules['paciente.datos.apellido_materno'] = ['required', 'alpha'];
-            $rules['paciente.datos.primer_nombre'] = ['required', 'alpha'];
+            $rules['paciente.datos.ApellidoPaterno'] = ['required', 'alpha'];
+            $rules['paciente.datos.ApellidoMaterno'] = ['required', 'alpha'];
+            $rules['paciente.datos.PrimerNombre'] = ['required', 'alpha'];
 
-            $rules['paciente.ubigeo.domicilio.direccion'] = ['required'];
+            $rules['paciente.ubigeo.DireccionDomicilio'] = ['required'];
 
-            $fechaNacimiento = $request['paciente']['datos']['fecha_nacimiento']?? null;
+            $fechaNacimiento = $request['paciente']['datos']['FechaNacimiento']?? null;
             if($fechaNacimiento) {
-                $rules['paciente.datos.fecha_nacimiento'] = ['date'];
+                $rules['paciente.datos.FechaNacimiento'] = ['date'];
             }else {
                 //TODO si no tiene fecha de nacimiento validar que tenga edad y medida
             }
 
-            $rules['paciente.datos.sexo'] = ['required'];
-            $rules['paciente.datos.etnia'] = ['required'];
-            $rules['paciente.datos.idioma_materno'] = ['required'];
+            $rules['paciente.datos.IdTipoSexo'] = ['required'];
+            $rules['paciente.datos.IdEtnia'] = ['required'];
+            $rules['paciente.datos.IdIdioma'] = ['required'];
 
-            $email = $request['paciente']['datos']['email']?? null;
-            $telefono = $request['paciente']['datos']['telefono']?? null;
-            if($email) $rules['paciente.datos.email'] = ['required', 'email'];
-            if($telefono) $rules['paciente.datos.telefono'] = ['required', 'digits_between:6,15'];
+            $email = $request['paciente']['datos']['Email']?? null;
+            $telefono = $request['paciente']['datos']['Telefono']?? null;
+            if($email) $rules['paciente.datos.Email'] = ['required', 'email'];
+            if($telefono) $rules['paciente.datos.Telefono'] = ['required', 'digits_between:6,15'];
 
             //  If wxParametro282 = "S" And wxParametro333 = "S" Then  'solo para CS y que se exija el ingreso
             //                 If Trim(txtSector.Text) = "" Then
@@ -156,9 +157,9 @@ class AdmisionHospDetalle {
                 dd('implementar validacion sector');
             }
         }else { // es NN
-            $rules['paciente.datos.sexo'] = ['required'];
-            $rules['paciente.datos.edad'] = ['required', 'integer', 'gte:0'];
-            $rules['paciente.datos.edad_unidad'] = ['required', 'integer', 'gte:0'];
+            $rules['paciente.datos.IdTipoSexo'] = ['required'];
+            $rules['paciente.datos.Edad'] = ['required', 'integer', 'gte:0'];
+            $rules['paciente.datos.IdTipoEdad'] = ['required', 'integer', 'gte:0'];
         }
         // '   If ml_TipoServicio = 1 Then
         // '     If cmbIdDistritoProcedencia.Text = "" And chkIgualQueDomicilio.Value = 0 Then
@@ -166,8 +167,8 @@ class AdmisionHospDetalle {
         // '        UserControl.cmbIdDistritoProcedencia.SetFocus
         // '     End If
         // '   End If
-        $rules['paciente.historia.fecha_creacion'] = ['required', 'date'];
-        $rules['paciente.ubigeo.domicilio.distrito_id'] = ['required'];
+        $rules['paciente.historia.FechaCreacion'] = ['required', 'date'];
+        $rules['paciente.ubigeo.IdDistritoDomicilio'] = ['required'];
         return $rules;
     }
 
@@ -202,13 +203,70 @@ class AdmisionHospDetalle {
         // COMPLETA LOS DATOS DE LA ATENCION
         $this->cargarDatosAtencionAdicionales();
 
+        // CARGA DATOS DE DIAGNOSTICOS DE INGRESO
+        $this->cargarDatosDiagnosticos();
+
 
 
     }
 
 
+    public Array $oDiagnosticos;
+
+    public function cargarDatosDiagnosticos()
+    {
+        //CARGA DATOS DE LOS DIAGNOSTICOS
+        $oRow = null;
+        $oDiagnostico = new DOAtencionDiagnostico();
+
+        $rows = request()->ListaDiagnosticos;
+
+        foreach($rows as $key =>  $oRow) {
+            // If oDiagnosticos.Count < 1 Or (oDiagnosticos.Count > 0 And ml_TipoDiagnostico = 3) Then
+            if($key==1) {
+                //Para el primero
+                $oDiagnostico = New DOAtencionDiagnostico();
+                $oDiagnostico->IdAtencionDiagnostico = 0;
+                $oDiagnostico->IdAtencion = 'ml_IdAtencion';
+                $oDiagnostico->IdDiagnostico = 'oRow.Cells("IdDiagnostico").Value';
+                $oDiagnostico->IdClasificacionDx = 'ml_TipoDiagnostico';
+                $oDiagnostico->IdSubclasificacionDx = 'IIf(IsNull(oRow.Cells("IdTipoDiagnostico").Value), 0, oRow.Cells("IdTipoDiagnostico").Value)';
+                $oDiagnostico->IdUsuarioAuditoria = 'ml_IdUsuario';
+                $oDiagnostico->labConfHIS = 'IIf(IsNull(oRow.Cells("labConfHIS").Value), "", oRow.Cells("labConfHIS").Value)';
+                $oDiagnostico->idOrdenDx = 'IIf(IsNull(oRow.Cells("idordenDx").Value), 0, oRow.Cells("idordenDx").Value)';
+                $oDiagnosticos[]  = $oDiagnostico;
+            }else {
+                // Para los siguientes
+                foreach($oDiagnosticos as $diag) {
+                    $oDiagnostico = New DOAtencionDiagnostico();
+                    $valido = 1;
+                    $nameList = $diag->IdDiagnostico;
+                    if($oRow['IdDiagnostico'] == $nameList) {
+                        $valido = 0;
+                    }
+
+                    if ($valido == 1) {
+                        $oDiagnostico->IdAtencionDiagnostico = 0;
+                        $oDiagnostico->IdAtencion = 'ml_IdAtencion';
+                        $oDiagnostico->IdDiagnostico = 'oRow.Cells("IdDiagnostico").Value';
+                        $oDiagnostico->IdClasificacionDx = 'ml_TipoDiagnostico';
+                        $oDiagnostico->IdSubclasificacionDx = 'IIf(IsNull(oRow.Cells("IdTipoDiagnostico").Value), 0, oRow.Cells("IdTipoDiagnostico").Value)';
+                        $oDiagnostico->IdUsuarioAuditoria = 'ml_IdUsuario';
+                        $oDiagnostico->labConfHIS = 'IIf(IsNull(oRow.Cells("labConfHIS").Value), "", oRow.Cells("labConfHIS").Value)';
+                        $oDiagnostico->idOrdenDx = 'IIf(IsNull(oRow.Cells("idordenDx").Value), 3, oRow.Cells("idordenDx").Value)';
+                        $oDiagnosticos[] = $oDiagnostico;
+                    }
+                }
+     
+            }
+        }
+    }
+
+
     public function cargarDatosAtencionAdicionales()
     {
+        $request = request();
+
         $mo_DoAtencionDatosAdicionales = new DoAtencionDatosAdicionales();
         $mo_DoAtencionDatosAdicionales->IdMedicoRespNacimiento = 'Val(Me.txtIdMedicoNacimiento.Tag)';
         $mo_DoAtencionDatosAdicionales->IdTipoReferenciaOrigen = 'Val(mo_cmbIdTipoReferenciaOrigen.BoundText)';
@@ -220,6 +278,7 @@ class AdmisionHospDetalle {
             $mo_DoAtencionDatosAdicionales->IdEstablecimientoOrigen = 0;
             $mo_DoAtencionDatosAdicionales->IdEstablecimientoNoMinsaOrigen = 'Val(Me.txtIdEstablecimientoOrigen.Tag)';
         }
+
         // '.IdTipoReferenciaDestino = Val(mo_cmbIdTipoReferenciaDestino.BoundText)
 
         if ($mo_DoAtencionDatosAdicionales->IdTipoReferenciaDestino == 1){
@@ -235,14 +294,19 @@ class AdmisionHospDetalle {
         $mo_DoAtencionDatosAdicionales->HuboInfeccionIntraHospitalaria = false;
         $mo_DoAtencionDatosAdicionales->NroReferenciaOrigen = 'txtReferenciaO.Text';
         // '.NroReferenciaDestino = txtReferenciaD.Text
-        
-        $mo_DoAtencionDatosAdicionales->DireccionDomicilio = 'mo_Pacientes.DireccionDomicilio';
 
-        $mo_DoAtencionDatosAdicionales->NombreAcompaniante = 'Me.txtNombreAcompanante.Text';
+        
+        $mo_DoAtencionDatosAdicionales->DireccionDomicilio = $this->oDOPaciente->DireccionDomicilio;
+
+        // // NOTE: NombreAcompaniante columna no existe
+        // $mo_DoAtencionDatosAdicionales->NombreAcompaniante = 'Me.txtNombreAcompanante.Text';
 
         if ($this->miOpcion == sghOpciones::sghAgregar || $this->miOpcion == sghOpciones::sghModificar){
 
-            if( 'Val(cmbFuenteFinanciamiento.BoundText)' == 'sghFuenteFinanciamiento.sghFFSIS' ){
+            // TODO: analizar
+            if( $request->financiamiento['IdFuenteFinanciamiento'] == sghFuenteFinanciamiento::sghFFSIS ){
+
+                dd('analiza cuando es financiamiento sis');
                 if ($lnAfiliacionSIS4 == 0 || $lcCodigoEstablecimientoAdscripcionSIS = "") {
                     // mo_ReglasSISgalenhos.SisFiliacionesDevuelveKEY lnAfiliacionSIS4, lcSIScodigo, _
                     //                         mo_Pacientes.ApellidoPaterno, mo_Pacientes.ApellidoMaterno, _
@@ -269,9 +333,6 @@ class AdmisionHospDetalle {
         }    
     }
 
-
-    
-
     public function cargarDatosPaciente()
     {
         $request = request();
@@ -289,50 +350,50 @@ class AdmisionHospDetalle {
   
         //  CARGA DATOS DEL PACIENTE
         $this->oDOPaciente->IdPaciente = 'Me.IdPaciente';
-        $this->oDOPaciente->ApellidoPaterno = $pDatos['apellido_paterno'];
-        $this->oDOPaciente->ApellidoMaterno = $pDatos['apellido_materno'];
-        $this->oDOPaciente->PrimerNombre = $pDatos['primer_nombre'];
-        $this->oDOPaciente->SegundoNombre = $pDatos['segundo_nombre'];
-        $this->oDOPaciente->TercerNombre = $pDatos['tercer_nombre'];
+        $this->oDOPaciente->ApellidoPaterno = $pDatos['ApellidoPaterno'];
+        $this->oDOPaciente->ApellidoMaterno = $pDatos['ApellidoMaterno'];
+        $this->oDOPaciente->PrimerNombre = $pDatos['PrimerNombre'];
+        $this->oDOPaciente->SegundoNombre = $pDatos['SegundoNombre'];
+        $this->oDOPaciente->TercerNombre = $pDatos['TercerNombre'];
 
-        $fechaNacimiento = $pDatos['fecha_nacimiento']?? null;
+        $fechaNacimiento = $pDatos['FechaNacimiento']?? null;
         if (!$fechaNacimiento) {
             $this->oDOPaciente->FechaNacimiento = 0;
         } else {
-            $horaNacimiento = $pDatos['hora_nacimiento']?? "00:00";
+            $horaNacimiento = $pDatos['HoraNacimiento']?? "00:00";
             $this->oDOPaciente->FechaNacimiento = $fechaNacimiento.' '.$horaNacimiento;
         }
 
 
         // dd($pHistoria);
 
-        $this->oDOPaciente->NroDocumento = $pHistoria['doc_numero'];
-        $this->oDOPaciente->Telefono = $pDatos['telefono'];
-        $this->oDOPaciente->NroHistoriaClinica = $pHistoria['numero'];
-        $this->oDOPaciente->DireccionDomicilio = $pUbigeo['domicilio']['direccion'];
-        $this->oDOPaciente->IdTipoSexo = $pDatos['sexo'];
+        $this->oDOPaciente->NroDocumento = $pHistoria['NroDocumento'];
+        $this->oDOPaciente->Telefono = $pDatos['Telefono'];
+        $this->oDOPaciente->NroHistoriaClinica = $pHistoria['NroHistoriaClinica'];
+        $this->oDOPaciente->DireccionDomicilio = $pUbigeo['DireccionDomicilio'];
+        $this->oDOPaciente->IdTipoSexo = $pDatos['IdTipoSexo'];
 
-        $this->oDOPaciente->IdProcedencia = $pDatos['procedencia']?? 0;
-        $this->oDOPaciente->IdGradoInstruccion = $pDatos['grado_instruccion']?? 0;
-        $this->oDOPaciente->IdEstadoCivil = $pDatos['estado_civil']?? 0;
-        $this->oDOPaciente->IdDocIdentidad = $pHistoria['doc_tipo'];
-        $this->oDOPaciente->IdTipoOcupacion = $pDatos['ocupacion']?? 0;
+        $this->oDOPaciente->IdProcedencia = $pDatos['IdProcedencia']?? 0;
+        $this->oDOPaciente->IdGradoInstruccion = $pDatos['IdGradoInstruccion']?? 0;
+        $this->oDOPaciente->IdEstadoCivil = $pDatos['IdEstadoCivil']?? 0;
+        $this->oDOPaciente->IdDocIdentidad = $pHistoria['IdDocIdentidad'];
+        $this->oDOPaciente->IdTipoOcupacion = $pDatos['IdTipoOcupacion']?? 0;
 
-        $this->oDOPaciente->IdPaisNacimiento = $pUbigeo['nacimiento']['pais_id']?? null;
-        $this->oDOPaciente->IdDistritoNacimiento = $pUbigeo['nacimiento']['distrito_id']?? null;
-        $this->oDOPaciente->IdCentroPobladoNacimiento = $pUbigeo['nacimiento']['centro_poblado_id']?? null;
+        $this->oDOPaciente->IdPaisNacimiento = $pUbigeo['IdPaisNacimiento']?? null;
+        $this->oDOPaciente->IdDistritoNacimiento = $pUbigeo['IdDistritoNacimiento']?? null;
+        $this->oDOPaciente->IdCentroPobladoNacimiento = $pUbigeo['IdCentroPobladoNacimiento']?? null;
         
-        $this->oDOPaciente->IdPaisDomicilio = $pUbigeo['domicilio']['pais_id']?? null;
-        $this->oDOPaciente->IdDistritoDomicilio = $pUbigeo['domicilio']['distrito_id']?? null;
-        $this->oDOPaciente->IdCentroPobladoDomicilio = $pUbigeo['domicilio']['centro_poblado_id']?? null;
+        $this->oDOPaciente->IdPaisDomicilio = $pUbigeo['IdPaisDomicilio']?? null;
+        $this->oDOPaciente->IdDistritoDomicilio = $pUbigeo['IdDistritoDomicilio']?? null;
+        $this->oDOPaciente->IdCentroPobladoDomicilio = $pUbigeo['IdCentroPobladoDomicilio']?? null;
         
-        $this->oDOPaciente->IdPaisProcedencia = $pUbigeo['procedencia']['pais_id']?? null;
-        $this->oDOPaciente->IdDistritoProcedencia = $pUbigeo['procedencia']['distrito_id']?? null;
-        $this->oDOPaciente->IdCentroPobladoProcedencia = $pUbigeo['procedencia']['centro_poblado_id']?? null;
+        $this->oDOPaciente->IdPaisProcedencia = $pUbigeo['IdPaisProcedencia']?? null;
+        $this->oDOPaciente->IdDistritoProcedencia = $pUbigeo['IdDistritoProcedencia']?? null;
+        $this->oDOPaciente->IdCentroPobladoProcedencia = $pUbigeo['IdCentroPobladoProcedencia']?? null;
 
-        $this->oDOPaciente->NombrePadre = $pDatos['nombre_padre'];
-        $this->oDOPaciente->Nombremadre = $pDatos['nombre_madre']?? null;
-        $this->oDOPaciente->IdTipoNumeracion = $pHistoria['tipo'];
+        $this->oDOPaciente->NombrePadre = $pDatos['NombrePadre'];
+        $this->oDOPaciente->NombreMadre = $pDatos['NombreMadre']?? null;
+        $this->oDOPaciente->IdTipoNumeracion = $pHistoria['IdTipoNumeracion'];
 
         //TODO: aki se crea el autogenerado
         // $this->oDOPaciente->Autogenerado = 'mo_AdminAdmision.PacienteCrearNroAutogenerado(oDOPaciente)';
@@ -345,18 +406,19 @@ class AdmisionHospDetalle {
             $this->oDOPaciente->FichaFamiliar = "";
         }
 
-        $this->oDOPaciente->IdEtnia = $pDatos['etnia']?? "";
-        $this->oDOPaciente->IdIdioma = $pDatos['idioma_materno'];
+        $this->oDOPaciente->IdEtnia = $pDatos['IdEtnia']?? "";
+        $this->oDOPaciente->IdIdioma = $pDatos['IdIdioma'];
 
         $this->oDOPaciente->UsoWebReniec = 'mb_UsoWebReniec';
-        $this->oDOPaciente->Email = $pDatos['email'];
-        $this->oDOPaciente->NroOrdenHijo = $pDatos['numero_hijo'];
-        $this->oDOPaciente->madreTipoDocumento = $pTutor['doc_tipo'];
-        $this->oDOPaciente->madreDocumento = $pTutor['doc_numero'];
-        $this->oDOPaciente->madreApellidoPaterno = $pTutor['apellido_paterno'];
-        $this->oDOPaciente->madreApellidoMaterno = $pTutor['apellido_materno'];
-        $this->oDOPaciente->madrePrimerNombre = $pTutor['primer_nombre'];
-        $this->oDOPaciente->madreSegundoNombre = $pTutor['segundo_nombre'];
+        $this->oDOPaciente->Email = $pDatos['Email'];
+        $this->oDOPaciente->NroOrdenHijo = $pDatos['NroOrdenHijo'];
+
+        $this->oDOPaciente->madreTipoDocumento = $pTutor['TutorTipoDocumento'];
+        $this->oDOPaciente->madreDocumento = $pTutor['TutorTipoDocumento'];
+        $this->oDOPaciente->madreApellidoPaterno = $pTutor['TutorDocumento'];
+        $this->oDOPaciente->madreApellidoMaterno = $pTutor['TutorApellidoPaterno'];
+        $this->oDOPaciente->madrePrimerNombre = $pTutor['TutorPrimerNombre'];
+        $this->oDOPaciente->madreSegundoNombre = $pTutor['TutorSegundoNombre'];
 
         
         if( $this->miOpcion != sghOpciones::sghAgregar) {
@@ -372,9 +434,9 @@ class AdmisionHospDetalle {
         }
 
         // CARGA DATOS DE LA HISTORIA CLINICA
-        $this->oDOHistoria->NroHistoriaClinica = $pHistoria['numero'];
-        $this->oDOHistoria->FechaCreacion = $pHistoria['fecha_creacion']?? 0;
-        $this->oDOHistoria->IdTipoNumeracion = $pHistoria['tipo'];
+        $this->oDOHistoria->NroHistoriaClinica = $pHistoria['NroHistoriaClinica'];
+        $this->oDOHistoria->FechaCreacion = $pHistoria['FechaCreacion']?? 0;
+        $this->oDOHistoria->IdTipoNumeracion = $pHistoria['IdTipoNumeracion'];
         $this->oDOHistoria->FechaPasoAPasivo = 0;
         $this->oDOHistoria->IdEstadoHistoria = 1;
         $this->oDOHistoria->IdPaciente = 'Me.IdPaciente';
@@ -387,23 +449,23 @@ class AdmisionHospDetalle {
         $this->mo_Atenciones = new DOAtencion();
         $this->mo_Atenciones->IdAtencion = 'Me.IdAtencion';
         $this->mo_Atenciones->IdEspecialidadMedico = 'ml_IdEspecialidad';
-        $this->mo_Atenciones->IdMedicoIngreso = $request->registro['medico_id'];
+        $this->mo_Atenciones->IdMedicoIngreso = $request->registro['IdMedicoIngreso'];
         $this->mo_Atenciones->IdMedicoEgreso = '0';
-        $this->mo_Atenciones->IdServicioIngreso = $request->registro['servicio_id'];
-        $this->mo_Atenciones->IdOrigenAtencion = $request->registro['vias_adminsion_id'];
+        $this->mo_Atenciones->IdServicioIngreso = $request->registro['IdServicioIngreso'];
+        $this->mo_Atenciones->IdOrigenAtencion = $request->registro['IdOrigenAtencion'];
         $this->mo_Atenciones->IdPaciente = 'ln_IdPac';
         $this->mo_Atenciones->IdDestinoAtencion = 0;
-        $this->mo_Atenciones->HoraIngreso = $request->registro['hora'];
-        $this->mo_Atenciones->FechaIngreso = $request->registro['fecha'];
+        $this->mo_Atenciones->HoraIngreso = $request->registro['HoraIngreso'];
+        $this->mo_Atenciones->FechaIngreso = $request->registro['FechaIngreso'];
         $this->mo_Atenciones->FechaEgreso = 0;
         $this->mo_Atenciones->HoraEgreso = "";
-        $this->mo_Atenciones->IdTipoServicio = $request->registro['tipo_servicio_id'];
-        $this->mo_Atenciones->Edad = $request->registro['edad'];
-        $this->mo_Atenciones->IdTipoEdad = $request->registro['edad_tipo_id'];
+        $this->mo_Atenciones->IdTipoServicio = $request->registro['IdTipoServicio'];
+        $this->mo_Atenciones->Edad = $request->registro['Edad'];
+        $this->mo_Atenciones->IdTipoEdad = $request->registro['IdTipoEdad'];
         $this->mo_Atenciones->IdPaciente = "Me.IdPaciente";
 
         // Estos datos llenaran  en el modulo de registro de atenciones
-        if($request->paciente_nuevo){
+        if($request->PacienteNuevo){
             $this->mo_Atenciones->IdTipoCondicionALEstab = 1;
             $this->mo_Atenciones->IdTipoCondicionAlServicio = 1;
         }else {
@@ -415,7 +477,7 @@ class AdmisionHospDetalle {
         //TODO no existe columna: $this->mo_Atenciones['idcondicionMAterna'] = 'CargaCondicionMaterna(chkGestante.Value, chkPuerpera.Value, chkNinguna.Value)';
         $this->mo_Atenciones->FechaEgresoAdministrativo = 0;
         $this->mo_Atenciones->HoraEgresoAdministrativo = "";
-        $this->mo_Atenciones->IdCamaIngreso = $request->registro['ingreso_cama_id'];
+        $this->mo_Atenciones->IdCamaIngreso = $request->registro['IdCamaIngreso'];
 
         //TODO: analizar este condicional
         if($request->txtCamaTransfVisible){
@@ -439,7 +501,7 @@ class AdmisionHospDetalle {
                 // '$this->mo_Atenciones['IdServicioEgreso'] = 'Val(Me.txtIdServicioIngreso.Tag)';
             // }
         } else if($this->miOpcion == sghOpciones::sghAgregar){
-            $this->mo_Atenciones->IdServicioEgreso = $request->registro['servicio_id'];
+            $this->mo_Atenciones->IdServicioEgreso = $request->registro['IdServicioIngreso'];
         }
 
         $this->mo_Atenciones->IdTipoAlta = 0;
@@ -450,9 +512,9 @@ class AdmisionHospDetalle {
             $validaPrioridad = false;
         }
         
-        $this->mo_Atenciones->IdTipoGravedad = $request->registro['tipo_gravedad_id'];
-        $this->mo_Atenciones->IdFormaPago = $request->financiamiento['forma_pago_id'];;           //Tiposfinanciamiento-->Credito Hospitalario
-        $this->mo_Atenciones->IdFuenteFinanciamiento = $request->financiamiento['fuente_id'];     //Fuentefinanciamiento-->Credito hospitalario
+        $this->mo_Atenciones->IdTipoGravedad = $request->registro['IdTipoGravedad'];
+        $this->mo_Atenciones->IdFormaPago = $request->financiamiento['IdFormaPago'];;           //Tiposfinanciamiento-->Credito Hospitalario
+        $this->mo_Atenciones->IdFuenteFinanciamiento = $request->financiamiento['IdFuenteFinanciamiento'];     //Fuentefinanciamiento-->Credito hospitalario
         $this->mo_Atenciones->IdEstadoAtencion = 1;
 
         // TODO: analizar
