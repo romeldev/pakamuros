@@ -24,7 +24,7 @@
           <div class="col-12">
             <slot name="body"> forms here... </slot>
           </div>
-          <div class="col-12">
+          <div v-if="showReqMssg" class="col-12">
             <small>*Campos requeridos</small>
           </div>
         </div>
@@ -116,6 +116,11 @@ export default {
     fullscreen: {
       type: Boolean,
       default: false,
+    },
+
+    showReqMssg: {
+      type: Boolean,
+      default: true,
     },
   },
 };

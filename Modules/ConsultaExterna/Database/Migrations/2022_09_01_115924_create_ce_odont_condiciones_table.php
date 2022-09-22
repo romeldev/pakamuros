@@ -22,6 +22,7 @@ class CreateCeOdontCondicionesTable extends Migration
             $table->string('clave');
             $table->boolean('tiene_estado')->default(false);
             $table->boolean('especial')->default(false);
+            $table->boolean('no_seccion')->default(false);
             $table->boolean('mixed')->default(false);
             $table->string('descripcion')->nullable();
             $table->boolean('activo')->default(true);
@@ -54,11 +55,13 @@ class CreateCeOdontCondicionesTable extends Migration
                         'nombre' => 'FIJO',
                         'clave' => 'fijo',
                         'mixed' => true,
+                        'no_seccion' => true,
                         'tiene_estado' => true,
                     ],
                     [
                         'nombre' => 'REMOVIBLE',
                         'clave' => 'removible',
+                        'no_seccion' => true,
                         'mixed' => true,
                         'tiene_estado' => true,
                     ],
@@ -70,44 +73,50 @@ class CreateCeOdontCondicionesTable extends Migration
                 'childs' => [
                     [
                         'nombre' => 'METALICA',
-                        'clave' => 'metalica',
+                        'clave' => null,
                         'texto' => 'CM',
+                        'no_seccion' => true,
                         'especial' => true,
                         'tiene_estado' => true,
                     ],
                     [
                         'nombre' => 'FENESTRADA',
-                        'clave' => 'fenestrada',
+                        'clave' => null,
                         'texto' => 'CF',
                         'especial' => true,
+                        'no_seccion' => true,
                         'tiene_estado' => true,
                     ],
                     [
                         'nombre' => 'METAL CERAMICA',
-                        'clave' => 'meta_ceramica',
+                        'clave' => null,
                         'texto' => 'CMC',
                         'especial' => true,
+                        'no_seccion' => true,
                         'tiene_estado' => true,
                     ],
                     [
                         'nombre' => 'VENEER',
-                        'clave' => 'veneer',
+                        'clave' => null,
                         'texto' => 'CV',
                         'especial' => true,
+                        'no_seccion' => true,
                         'tiene_estado' => true,
                     ],
                     [
                         'nombre' => 'LIBRE DE METAL CON NÚCLEO',
-                        'clave' => 'libre_metal_nucleo',
+                        'clave' => null,
                         'texto' => 'CLM',
                         'especial' => true,
+                        'no_seccion' => true,
                         'tiene_estado' => true,
                     ],
                     [
                         'nombre' => 'TEMPORAL',
-                        'clave' => 'temporal',
+                        'clave' => null,
                         'texto' => 'CT',
                         'especial' => true,
+                        'no_seccion' => true,
                         'tiene_estado' => true,
                     ],
                 ]
@@ -120,64 +129,73 @@ class CreateCeOdontCondicionesTable extends Migration
                         'nombre' => 'OPACIDAD',
                         'clave' => 'opacidad',
                         'texto' => 'O',
-                        'especial' => true,
+                        'no_seccion' => true,
                     ],
                     [
                         'nombre' => 'PIGMENTACIÓN',
                         'clave' => 'pigmentacion',
                         'texto' => 'PE',
-                        'especial' => true,
+                        'no_seccion' => true,
                     ],
                     [
                         'nombre' => 'FLUOROSIS',
                         'clave' => 'fluorosis',
                         'texto' => 'F',
-                        'especial' => true,
+                        'no_seccion' => true,
                     ],
                 ]
             ],
             [
                 'nombre' => 'DIASTEMA',
                 'clave' => 'diastema',
+                'no_seccion' => true,
             ],
             [
                 'nombre' => 'EDÉNTULOS',
                 'clave' => 'edentulos',
+                'no_seccion' => true,
                 'mixed' => true,
 
             ],
             [
                 'nombre' => 'ESPIGO-MUÑON',
                 'clave' => 'espigo_muñon',
+                'no_seccion' => true,
                 'tiene_estado' => true,
             ],
             [
                 'nombre' => 'FOSAS Y FISURAS PROFUNDAS',
                 'clave' => 'fosas_fisuras_profundas',
+                'no_seccion' => true,
                 'texto' => 'FFP',
             ],
             [
                 'nombre' => 'FRACTURA DENTAL',
                 'clave' => 'frac_dental',
+                'no_seccion' => true,
             ],
             [
                 'nombre' => 'FUSIÓN',
                 'clave' => 'fusion',
+                'no_seccion' => true,
                 'mixed' => true,
             ],
             [
                 'nombre' => 'GEMINACIÓN',
                 'clave' => 'geminacion',
+                'no_seccion' => true,
                 'mixed' => true,
             ],
             [
                 'nombre' => 'GIROVERSIÓN',
                 'clave' => 'giroversion',
+                'no_seccion' => true,
                 'mixed' => true,
             ],
             [
                 'nombre' => 'IMPACTACIÓN',
                 'clave' => 'impactacion',
+                'no_seccion' => true,
                 'texto' => 'I',
 
             ],
@@ -186,6 +204,7 @@ class CreateCeOdontCondicionesTable extends Migration
                 'clave' => 'impactacion',
                 'texto' => 'IMP',
                 'especial' => true,
+                'no_seccion' => true,
                 'tiene_estado' => true,
 
             ],
@@ -220,12 +239,14 @@ class CreateCeOdontCondicionesTable extends Migration
                 'clave' => 'macrodoncia',
                 'texto' => 'MAC',
                 'mixed' => true,
+                'no_seccion' => true,
             ],
             [
                 'nombre' => 'MICRODONCIA',
                 'clave' => 'microdoncia',
                 'texto' => 'MIC',
                 'mixed' => true,
+                'no_seccion' => true,
             ],
             [
                 'nombre' => 'MOVILIDAD PATOLOGICA',
@@ -236,18 +257,21 @@ class CreateCeOdontCondicionesTable extends Migration
                         'nombre' => 'NIVEL 1',
                         'clave' => 'nivel_1',
                         'mixed' => true,
+                        'no_seccion' => true,
                         'texto' => 'M1'
                     ],
                     [
                         'nombre' => 'NIVEL 2',
                         'clave' => 'nivel_2',
                         'mixed' => true,
+                        'no_seccion' => true,
                         'texto' => 'M2'
                     ],
                     [
                         'nombre' => 'NIVEL 3',
                         'clave' => 'nivel_3',
                         'mixed' => true,
+                        'no_seccion' => true,
                         'texto' => 'M3'
                     ],
                 ]
@@ -260,48 +284,57 @@ class CreateCeOdontCondicionesTable extends Migration
                         'nombre' => 'AUSENTE NO ERUPCIONADO',
                         'clave' => 'ausente_no_erupcionado',
                         'especial' => true,
+                        'no_seccion' => true,
                         'texto' => 'DNE'
                     ],
                     [
                         'nombre' => 'AUSENTE EXTRACCIÓN',
                         'clave' => 'ausente_extraccion',
                         'especial' => true,
+                        'no_seccion' => true,
                         'texto' => 'DEX'
                     ],
                     [
                         'nombre' => 'AUSENTE OTRAS CAUSAS',
                         'clave' => 'ausente_otras_causas',
                         'especial' => true,
+                        'no_seccion' => true,
                         'texto' => 'DAO'
                     ],
                     [
                         'nombre' => 'CLAVIJA',
                         'clave' => 'clavija',
+                        'no_seccion' => true,
                         'mixed' => true,
                     ],
                     [
                         'nombre' => 'EPTÓPICA',
                         'clave' => 'ectopica',
+                        'no_seccion' => true,
                         'mixed' => true,
                         'texto' => 'E'
                     ],
                     [
                         'nombre' => 'ERUPCIÓN',
                         'clave' => 'erupcion',
+                        'no_seccion' => true,
                     ],
                     [
                         'nombre' => 'EXTRUIDA',
                         'clave' => 'extruida',
+                        'no_seccion' => true,
                         'mixed' => true,
                     ],
                     [
                         'nombre' => 'INTRUIDA',
                         'clave' => 'intruida',
+                        'no_seccion' => true,
                         'mixed' => true,
                     ],
                     [
                         'nombre' => 'SUPERNUMERARIA',
                         'clave' => 'supernumeraria',
+                        'no_seccion' => true,
                     ],
                 ]
             ],
@@ -318,26 +351,31 @@ class CreateCeOdontCondicionesTable extends Migration
                     [
                         'nombre' => 'MESIALIZADO',
                         'clave' => 'mesializado',
+                        'no_seccion' => true,
                         'texto' => 'M'
                     ],
                     [
                         'nombre' => 'DISTALIZADO',
                         'clave' => 'distalizado',
+                        'no_seccion' => true,
                         'texto' => 'D'
                     ],
                     [
                         'nombre' => 'VESTIBULARIZADO',
                         'clave' => 'vestibularizado',
+                        'no_seccion' => true,
                         'texto' => 'V'
                     ],
                     [
                         'nombre' => 'PALATINIZADO',
                         'clave' => 'palatinizado',
+                        'no_seccion' => true,
                         'texto' => 'P'
                     ],
                     [
                         'nombre' => 'LINGUALIZADO',
                         'clave' => 'lingualizado',
+                        'no_seccion' => true,
                         'texto' => 'L'
                     ],
                 ]
@@ -350,24 +388,28 @@ class CreateCeOdontCondicionesTable extends Migration
                         'nombre' => 'PARCIAL FIJA',
                         'clave' => 'parcial_fija',
                         'tiene_estado' => true,
+                        'no_seccion' => true,
                         'mixed' => true,
                     ],
                     [
                         'nombre' => 'COMPLETA SUPERIOR',
                         'clave' => 'completa_superior',
                         'tiene_estado' => true,
+                        'no_seccion' => true,
                         'mixed' => true,
                     ],
                     [
                         'nombre' => 'COMPLETA INFERIOR',
                         'clave' => 'completa_superior',
                         'tiene_estado' => true,
+                        'no_seccion' => true,
                         'mixed' => true,
                     ],
                     [
                         'nombre' => 'PARCIAL REMOVIBLE',
                         'clave' => 'parcial_removible',
                         'tiene_estado' => true,
+                        'no_seccion' => true,
                         'mixed' => true,
                     ],
                 ]
@@ -375,6 +417,7 @@ class CreateCeOdontCondicionesTable extends Migration
             [
                 'nombre' => 'REMANENTE RADICULAR',
                 'clave' => 'remanente_radicular',
+                'no_seccion' => true,
                 'texto' => 'RR'
             ],
             [
@@ -441,12 +484,14 @@ class CreateCeOdontCondicionesTable extends Migration
                         'nombre' => 'UNIRADICULAR',
                         'clave' => 'uniradicular',
                         'tiene_estado' => true,
+                        'no_seccion' => true,
                         'texto' => 'TC'
                     ],
                     [
                         'nombre' => 'PULPECTOMÍA',
                         'clave' => 'pulpectomia',
                         'tiene_estado' => true,
+                        'no_seccion' => true,
                         'texto' => 'PC'
                     ],
                 ]
@@ -454,6 +499,7 @@ class CreateCeOdontCondicionesTable extends Migration
             [
                 'nombre' => 'TRANSPOSICIÓN DENTARIA',
                 'clave' => 'transposicion_dentaria',
+                'no_seccion' => true,
                 'mixed' => true,
             ],
 

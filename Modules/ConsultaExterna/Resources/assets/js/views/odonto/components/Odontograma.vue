@@ -8,7 +8,8 @@
         @click="selectDiente(i, i.condiciones, 'sup')"
       >
         <div class="diente-container">
-          <strong>{{ `${i.cuadrante}${i.posicion}` }}</strong>
+          <strong class="info-text-xs" :class="[i.getClassText]">{{i.getCondText}}</strong>
+          <strong class="info-text-xs">{{ `${i.cuadrante}${i.posicion}` }}</strong>
           <diente-sup
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
@@ -27,7 +28,8 @@
         @click="selectDiente(i, i.condiciones, 'sup')"
       >
         <div class="diente-container">
-          <strong>{{ `${i.cuadrante}${i.posicion}` }}</strong>
+          <strong class="info-text-xs" :class="[i.getClassText]">{{i.getCondText}}</strong>
+          <strong class="info-text-xs">{{ `${i.cuadrante}${i.posicion}` }}</strong>
           <diente-sup
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
@@ -53,7 +55,8 @@
             :condiciones="i.condiciones"
             class="svg-hover"
           ></diente-inf>
-          <strong>{{ `${i.cuadrante}${i.posicion}` }}</strong>
+          <strong class="info-text-xs">{{ `${i.cuadrante}${i.posicion}` }}</strong>
+          <strong class="info-text-xs" :class="[i.getClassText]">{{i.getCondText}}</strong>
         </div>
       </div>
     </div>
@@ -72,7 +75,8 @@
             :condiciones="i.condiciones"
             class="svg-hover"
           ></diente-inf>
-          <strong>{{ `${i.cuadrante}${i.posicion}` }}</strong>
+          <strong class="info-text-xs">{{ `${i.cuadrante}${i.posicion}` }}</strong>
+          <strong class="info-text-xs" :class="[i.getClassText]">{{i.getCondText}}</strong>
         </div>
       </div>
     </div>

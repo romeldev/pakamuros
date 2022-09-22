@@ -8,11 +8,29 @@ class DienteClass {
         this.cuadrante_text = cuadrante_text;
         this.tipo_oclusal = tipo_oclusal;
         this.tipo_raiz = tipo_raiz;
-        let tempCond = new Object();
-        Object.keys(condiciones).forEach((key) => {
-            tempCond[key] = new CondicionClass(condiciones[key]);
+        let tempCond = new Map();
+        condiciones.forEach((elem) => {
+            if (elem.seccion_id) {
+                tempCond.set(elem.seccion_clave, new CondicionClass(elem));
+            } else {
+                tempCond.set(elem.condicion_clave, new CondicionClass(elem));
+            }
         });
         this.condiciones = tempCond;
+    }
+
+    get getCondText() {
+        let text = [];
+        this.condiciones.forEach((cond) => {
+            text.push(cond.texto);
+        });
+        //REMOVE DUPLICATES
+        text = [...new Set(text)];
+        return text.join(" ");
+    }
+
+    get getClassText(){
+        return "red--text";
     }
 }
 

@@ -5,6 +5,7 @@
     :dialogWidth="dialogWidth"
     :loading="loading"
     :saving="saving"
+    :showReqMssg="false"
     :dialog="dialog"
     :action="action"
     @click-close="closeForm()"

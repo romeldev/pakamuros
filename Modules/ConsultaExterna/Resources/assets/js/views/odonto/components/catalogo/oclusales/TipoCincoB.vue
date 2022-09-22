@@ -3,31 +3,31 @@
     <polygon
       points="20,70 26,70 26,90 20,90"
       class="svg-diente"
-      :class="[needle(condiciones.oclusal_a).needle]"
+      :class="[needle(condiciones.get('oclusal_a')).getClasses]"
       @click="$emit('seccionClick', 'oclusal_a')"
     />
     <polygon
       points="26,70 33,70 33,80 26,80"
       class="svg-diente"
-      :class="[needle(condiciones.oclusal_b).needle]"
+      :class="[needle(condiciones.get('oclusal_b')).getClasses]"
       @click="$emit('seccionClick', 'oclusal_b')"
     />
     <polygon
       points="33,70 40,70 40,80 33,80"
       class="svg-diente"
-      :class="[needle(condiciones.oclusal_c).needle]"
+      :class="[needle(condiciones.get('oclusal_c')).getClasses]"
       @click="$emit('seccionClick', 'oclusal_c')"
     />
     <polygon
       points="26,80 33,80 33,90 26,90"
       class="svg-diente"
-      :class="[needle(condiciones.oclusal_d).needle]"
+      :class="[needle(condiciones.get('oclusal_d')).getClasses]"
       @click="$emit('seccionClick', 'oclusal_d')"
     />
     <polygon
       points="33,80 40,80 40,90 33,90"
       class="svg-diente"
-      :class="[needle(condiciones.oclusal_e).needle]"
+      :class="[needle(condiciones.get('oclusal_e')).getClasses]"
       @click="$emit('seccionClick', 'oclusal_e')"
     />
   </g>
@@ -37,8 +37,8 @@
 export default {
   props: {
     condiciones: {
-      type: Object,
-      default: () => new Object(),
+      type: Map,
+      default: () => new Map(),
     },
   },
 };

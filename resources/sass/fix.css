@@ -23,3 +23,15 @@ fieldset {
     border-color: initial !important;
     border-image: initial !important;
   }
+
+.info-text-sm{
+    height: 1rem;
+    font-size: 0.75rem;
+}
+.info-text-xs{
+    height: 1rem;
+    font-size: 0.5rem;
+}
+.info-text-lg{
+    font-size: 1.5rem;
+}

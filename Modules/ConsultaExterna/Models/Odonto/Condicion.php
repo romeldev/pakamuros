@@ -16,6 +16,7 @@ class Condicion extends Model
         "descripcion",
         "activo",
         "especial",
+        "texto",
         "tiene_estado",
         "mixed",
         "parent_id"
@@ -39,12 +40,13 @@ class Condicion extends Model
                     $data[] = [
                         'value'    => $child->id,
                         'text'     => $child->nombre,
-                        'texto'    => $item->texto,
+                        'texto'    => $child->texto,
                         'especial' => $child->especial,
                         'mixed'    => $child->mixed,
-                        'clave'    => $child->clave,
-                        'tiene_estado'    => $child->tiene_estado,
                         'group'    => $item->nombre,
+                        'no_seccion'      => $child->no_seccion,
+                        'condicion_clave' => $child->clave,
+                        'tiene_estado'    => $child->tiene_estado,
                     ];
                 });
             } else {
@@ -54,9 +56,10 @@ class Condicion extends Model
                     'texto'    => $item->texto,
                     'especial' => $item->especial,
                     'mixed'    => $item->mixed,
-                    'clave'    => $item->clave,
-                    'tiene_estado'    => $item->tiene_estado,
                     'group'    => $item->nombre,
+                    'no_seccion'      => $item->no_seccion,
+                    'condicion_clave' => $item->clave,
+                    'tiene_estado'    => $item->tiene_estado,
                 ];
             }
         });

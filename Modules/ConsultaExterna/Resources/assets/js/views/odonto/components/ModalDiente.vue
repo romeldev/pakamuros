@@ -8,9 +8,40 @@
         </v-card-title>
         <v-card-text>
           <div class="row">
+            <div class="col-md-8 col-lg-8">
+              <div class="row">
+                <div class="col-12">
+                  <v-autocomplete
+                    v-model="condicion"
+                    :items="meta.condiciones"
+                    label="Condicion"
+                    hide-details
+                    dense
+                    outlined
+                  ></v-autocomplete>
+                </div>
+                <div class="col-12" v-if="tieneEstado">
+                  <div class="form-check">
+                    <input
+                      id="flexCheckChecked"
+                      class="form-check-input"
+                      type="checkbox"
+                      checked
+                      v-model="estado"
+                    />
+                    <label class="form-check-label" for="flexCheckChecked">
+                      <strong for="flexCheckChecked">
+                        {{ estado ? "BUEN ESTADO" : "MAL ESTADO" }}
+                      </strong>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="col-md-4 col-lg-4">
               <div class="diente-container">
                 <div class="diente-with">
+                  <strong class="info-text-lg">{{ getCondText }}</strong>
                   <DienteSup
                     v-if="posicion === 'sup'"
                     :id="`${form.cuadrante}${form.posicion}`"
@@ -29,35 +60,6 @@
                     @seccionClick="seccionSelected"
                     class="svg-hover"
                   ></DienteInf>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-8 col-lg-8">
-              <div class="row">
-                <div class="col-12">
-                  <v-autocomplete
-                    v-model="condicion"
-                    :items="meta.condiciones"
-                    label="Condicion"
-                    hide-details
-                    dense
-                    outlined
-                  ></v-autocomplete>
-                </div>
-                <div class="col-12" v-if="tieneEstado">
-                  <div class="form-check">
-                    <input
-                      class="form-check-input"
-                      type="checkbox"
-                      checked
-                      v-model="estado"
-                    />
-                    <label class="form-check-label" for="flexCheckChecked">
-                      <strong>
-                        {{ estado ? "BUEN ESTADO" : "MAL ESTADO" }}
-                      </strong>
-                    </label>
-                  </div>
                 </div>
               </div>
             </div>
@@ -88,12 +90,13 @@ export default {
     estado: true,
     condicion: 26,
     show: false,
-    condiciones: new Object(),
+    condiciones: new Map(),
     form: new Form({
       id: null,
       cuadrante: null,
       posicion: null,
       cuadrante_text: null,
+      getCondText: null,
       tipo_raiz: new Object(),
       tipo_oclusal: new Object(),
       condiciones: new Object(),
@@ -110,6 +113,15 @@ export default {
         }
       }
       return false;
+    },
+    getCondText() {
+      let text = [];
+      this.condiciones.forEach((cond) => {
+        text.push(cond.texto);
+      });
+      //REMOVE DUPLICATES
+      text = [...new Set(text)];
+      return text.join(" ");
     },
   },
   watch: {
@@ -129,36 +141,73 @@ export default {
       this.posicion = data.posicion;
       if (data.diente) {
         let diente = Object.assign({}, data.diente);
-        let cond = Object.assign({}, diente.condiciones);
+        // let cond = Object.assign({}, diente.condiciones);
         this.form.fill(diente);
-        this.condiciones = cond;
+        this.condiciones = new Map(diente.condiciones);
       }
     },
     closeForm() {
       this.form.clear();
       this.form.reset();
-      this.condiciones = new Object();
+      this.condiciones = new Map();
       this.show = false;
     },
     seccionSelected(seccion) {
       if (!this.condicion) return;
-      let condicion = this.meta["condiciones"].find(
+      let metaCondicion = this.meta["condiciones"].find(
         (item) => item.value === this.condicion
       );
-      condicion = new DienteCondicionClass(condicion);
+      let metaSeccion = this.meta["secciones"].find(
+        (item) => item.clave === seccion
+      );
+      if (metaSeccion) {
+        metaCondicion.seccion_id = metaSeccion.id;
+        metaCondicion.seccion_clave = metaSeccion.clave;
+      }
+      let condicion = new DienteCondicionClass(metaCondicion);
       condicion.estado = this.estado;
       //if (condicion.tiene_estado && this.estado == null) return;
-      if (!this.condiciones[seccion]) {
-        this.condiciones[seccion] = condicion;
-      } else {
-        if (condicion.id === this.condiciones[seccion].id) {
-          this.condiciones[seccion] = null;
-        } else {
-          this.condiciones[seccion] = null;
-          this.condiciones[seccion] = condicion;
-        }
+      if (condicion.no_seccion) {
+        seccion = condicion.condicion_clave;
       }
-      this.condiciones = Object.assign({}, this.condiciones);
+      this.insertCondicion(seccion, condicion);
+    },
+    insertCondicion(seccion, condicion) {
+      let tieneSpecial = false;
+      this.condiciones.forEach((value, key) => {
+        if (value.especial) {
+          tieneSpecial = true;
+        }
+      });
+      if (!tieneSpecial || condicion.especial || condicion.mixed) {
+        if (!this.condiciones.has(seccion)) {
+          this.removeCondicionesNoEspeciales(condicion);
+          this.condiciones.set(seccion, condicion);
+        } else {
+          if (condicion.id === this.condiciones.get(seccion).id) {
+            this.removeCondicion(seccion);
+          } else {
+            this.removeCondicion(seccion);
+            this.removeCondicionesNoEspeciales(condicion);
+            this.condiciones.set(seccion, condicion);
+          }
+        }
+        //asign new map
+        this.condiciones = new Map(this.condiciones);
+      }
+    },
+    removeCondicionesNoEspeciales(condicion) {
+      if (condicion.especial) {
+        this.condiciones.forEach((value, key) => {
+          if (!value.especial || !value.mixed) {
+            this.condiciones.delete(key);
+          }
+        });
+      }
+    },
+    removeCondicion(seccion) {
+      this.condiciones.delete(seccion);
+      this.condiciones = new Map(this.condiciones);
     },
     async getMeta() {
       if (this.meta.length != 0) return;

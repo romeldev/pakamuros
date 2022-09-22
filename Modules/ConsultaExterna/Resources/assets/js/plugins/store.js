@@ -30,11 +30,7 @@ export const odontoMod = {
             let index = state.odontograma[cuadrante].findIndex(
                 (item) => item.id == diente.id
             );
-            let tempCond = new Object();
-            Object.keys(diente.condiciones).forEach((key) => {
-                tempCond[key] = new CondicionClass(diente.condiciones[key]);
-            });
-            state.odontograma[cuadrante][index].condiciones = tempCond;
+            state.odontograma[cuadrante][index].condiciones = diente.condiciones;
         }
     },
     actions: {

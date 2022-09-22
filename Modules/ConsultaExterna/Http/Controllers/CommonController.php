@@ -4,9 +4,9 @@ namespace Modules\ConsultaExterna\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\ConsultaExterna\Http\Resources\Odonto\CuadranteResource;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
 use Modules\ConsultaExterna\Models\Odonto\Odontograma;
+use Modules\ConsultaExterna\Models\Odonto\TipoSeccionDental;
 
 class CommonController extends Controller
 {
@@ -40,6 +40,7 @@ class CommonController extends Controller
     {
         $data = [];
         $data['condiciones'] = Condicion::DisplaySelect();
+        $data['secciones'] = TipoSeccionDental::get();
 
         return $data;
     }

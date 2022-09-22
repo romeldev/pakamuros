@@ -1,5 +1,5 @@
 <template>
-  <svg viewBox="0 0 50 140">
+  <svg viewBox="0 0 53 140">
     <!--START RAIZ-->
     <raiz-uno
       v-if="'raiz_tipo_1' == raiz.clave"
@@ -14,25 +14,25 @@
       points="10,40 50,40 40,50 20,50"
       @click="$emit('seccionClick', 'cara_sup')"
       class="svg-diente"
-      :class="[needle(condiciones.cara_sup).clave]"
+      :class="[needle(condiciones.get('cara_sup')).getClasses]"
     />
     <polygon
       points="50,40 50,80 40,70 40,50"
       @click="$emit('seccionClick', 'cara_der')"
       class="svg-diente"
-      :class="[needle(condiciones.cara_der).clave]"
+      :class="[needle(condiciones.get('cara_der')).getClasses]"
     />
     <polygon
       points="50,80 10,80 20,70 40,70"
       @click="$emit('seccionClick', 'cara_inf')"
       class="svg-diente"
-      :class="[needle(condiciones.cara_inf).clave]"
+      :class="[needle(condiciones.get('cara_inf')).getClasses]"
     />
     <polygon
       points="10,80 20,70 20,50 10,40"
       @click="$emit('seccionClick', 'cara_izq')"
       class="svg-diente"
-      :class="[needle(condiciones.cara_izq).clave]"
+      :class="[needle(condiciones.get('cara_izq')).getClasses]"
     />
     <!-- Start Oclusales -->
     <oclu-tipo-uno-a
@@ -71,7 +71,19 @@
       @seccionClick="$emit('seccionClick', $event)"
       transform=" translate(0 -20)"
     ></oclu-tipo-cinco-c>
-    <!-- End Oclusales -->
+    <!-- CONDICIONES -->
+    <Corona
+      transform=" translate(0 -20)"
+      v-if="condiciones.has('corona')"
+      :class="[needle(condiciones.get('corona')).getClasses]"
+      @seccionClick="$emit('seccionClick', $event)"
+    ></Corona>
+    <Diastema
+      transform=" translate(0 -20)"
+      v-if="condiciones.has('diastema')"
+      :class="[needle(condiciones.get('diastema')).getClasses]"
+      @seccionClick="$emit('seccionClick', $event)"
+    ></Diastema>
   </svg>
 </template>
 
@@ -84,12 +96,14 @@ import OcluTipoCuatro from "./oclusales/TipoCuatro.vue";
 import OcluTipoCincoA from "./oclusales/TipoCincoA.vue";
 import OcluTipoCincoB from "./oclusales/TipoCincoB.vue";
 import OcluTipoCincoC from "./oclusales/TipoCincoC.vue";
+import Corona from './condiciones/corona.vue';
+import Diastema from './condiciones/diastema.vue';
 export default {
   name: "Diente",
   props: {
     raiz: { type: Object },
     oclusal: { type: Object },
-    condiciones: { type: Object, default: () => new Object() },
+    condiciones: { type: Map, default: () => new Map() },
   },
   components: {
     RaizUno,
@@ -100,6 +114,8 @@ export default {
     OcluTipoCincoA,
     OcluTipoCincoB,
     OcluTipoCincoC,
+    Corona,
+    Diastema,
   },
 };
 </script>
