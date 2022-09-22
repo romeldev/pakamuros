@@ -29,17 +29,17 @@
                         :error-messages="form.errors.get('causas.IdLugarEvento')"
                     ></v-select>
                 </v-col>
-                <!-- causas.tipo_evento -->
+                <!-- causas.IdTipoEvento -->
                 <v-col cols="12" sm="6" v-if="tipo_evento_show">
                     <v-select dense
                         :items="meta.tipo_evento_list"
                         item-value="IdTipoEvento"
                         item-text="DescripcionLarga"
                         label="Tipo de evento"
-                        v-model="form.causas.tipo_evento"
+                        v-model="form.causas.IdTipoEvento"
                         hide-details="auto"
-                        :error="form.errors.has('causas.tipo_evento')"
-                        :error-messages="form.errors.get('causas.tipo_evento')"
+                        :error="form.errors.has('causas.IdTipoEvento')"
+                        :error-messages="form.errors.get('causas.IdTipoEvento')"
                     ></v-select>
                 </v-col>
                 <!-- causas.IdSeguridad -->
@@ -212,7 +212,7 @@ export default {
     methods: {
         clearCausasEM() {
             this.form.causas.IdLugarEvento = null
-            this.form.causas.tipo_evento = null
+            this.form.causas.IdTipoEvento = null
             this.form.causas.IdSeguridad = null
             this.form.causas.IdRelacionAgresorVictima = null
             this.form.causas.IdClaseAccidente = null

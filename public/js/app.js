@@ -20600,14 +20600,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         },
         // Referencia Origen
         referencia: {
-          tipo: null,
-          numero: null,
-          establecimiento_codigo: null,
-          establecimiento_nombre: null,
-          establecimiento_servicio: null,
-          servicio: null,
-          medico_nombre: null,
-          CodigoMedicoIngreso: null
+          IdTipoReferencia: null,
+          NroReferencia: null,
+          CodigoEstablecimientoReferencia: null,
+          NombreEstablecimientoReferencia: null,
+          IdEstablecimientoReferencia: null,
+          IdServicioReferencia: null,
+          NombreMedicoReferencia: null,
+          CodigoMedicoReferencia: null
         },
         // Diagnosticos
         diagnosticos: [],
@@ -21060,7 +21060,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   methods: {
     clearCausasEM: function clearCausasEM() {
       this.form.causas.IdLugarEvento = null;
-      this.form.causas.tipo_evento = null;
+      this.form.causas.IdTipoEvento = null;
       this.form.causas.IdSeguridad = null;
       this.form.causas.IdRelacionAgresorVictima = null;
       this.form.causas.IdClaseAccidente = null;
@@ -21685,15 +21685,18 @@ __webpack_require__.r(__webpack_exports__);
   },
   methods: {
     removeBuscarEstablecimiento: function removeBuscarEstablecimiento() {
-      this.form.referencia.establecimiento_codigo = null;
-      this.form.referencia.establecimiento_nombre = null;
+      this.form.referencia.IdEstablecimientoReferencia = null;
+      this.form.referencia.CodigoEstablecimientoReferencia = null;
+      this.form.referencia.NombreEstablecimientoReferencia = null;
     },
     openBuscarEstablecimiento: function openBuscarEstablecimiento() {
       this.$refs.buscarEstablecimiento.openForm();
     },
     handleBuscarEstablecimiento: function handleBuscarEstablecimiento(item) {
-      this.form.referencia.establecimiento_codigo = item.codigo;
-      this.form.referencia.establecimiento_nombre = item.Nombre;
+      console.log(item);
+      this.form.referencia.IdEstablecimientoReferencia = item.IdEstablecimiento;
+      this.form.referencia.CodigoEstablecimientoReferencia = item.Codigo;
+      this.form.referencia.NombreEstablecimientoReferencia = item.Nombre;
       this.$refs.buscarEstablecimiento.closeForm();
     }
   }
@@ -171454,7 +171457,7 @@ var render = function() {
                                                   form: _vm.form,
                                                   "servicio-tipos":
                                                     _vm.meta.servicio_tipos,
-                                                  "IdOrigenAtencion-tipos":
+                                                  "origen-tipos":
                                                     _vm.meta.origen_tipos,
                                                   "gravedad-opciones":
                                                     _vm.meta.gravedad_opciones
@@ -171723,17 +171726,17 @@ var render = function() {
                           "item-text": "DescripcionLarga",
                           label: "Tipo de evento",
                           "hide-details": "auto",
-                          error: _vm.form.errors.has("causas.tipo_evento"),
+                          error: _vm.form.errors.has("causas.IdTipoEvento"),
                           "error-messages": _vm.form.errors.get(
-                            "causas.tipo_evento"
+                            "causas.IdTipoEvento"
                           )
                         },
                         model: {
-                          value: _vm.form.causas.tipo_evento,
+                          value: _vm.form.causas.IdTipoEvento,
                           callback: function($$v) {
-                            _vm.$set(_vm.form.causas, "tipo_evento", $$v)
+                            _vm.$set(_vm.form.causas, "IdTipoEvento", $$v)
                           },
-                          expression: "form.causas.tipo_evento"
+                          expression: "form.causas.IdTipoEvento"
                         }
                       })
                     ],
@@ -172466,15 +172469,17 @@ var render = function() {
                       "item-text": "DescripcionLarga",
                       label: "Tipo Referencia",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("referencia.tipo"),
-                      "error-messages": _vm.form.errors.get("referencia.tipo")
+                      error: _vm.form.errors.has("referencia.IdTipoReferencia"),
+                      "error-messages": _vm.form.errors.get(
+                        "referencia.IdTipoReferencia"
+                      )
                     },
                     model: {
-                      value: _vm.form.referencia.tipo,
+                      value: _vm.form.referencia.IdTipoReferencia,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.referencia, "tipo", $$v)
+                        _vm.$set(_vm.form.referencia, "IdTipoReferencia", $$v)
                       },
-                      expression: "form.referencia.tipo"
+                      expression: "form.referencia.IdTipoReferencia"
                     }
                   })
                 ],
@@ -172491,15 +172496,17 @@ var render = function() {
                       type: "number",
                       label: "N° Ref",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("referencia.numero"),
-                      "error-messages": _vm.form.errors.get("referencia.numero")
+                      error: _vm.form.errors.has("referencia.NroReferencia"),
+                      "error-messages": _vm.form.errors.get(
+                        "referencia.NroReferencia"
+                      )
                     },
                     model: {
-                      value: _vm.form.referencia.numero,
+                      value: _vm.form.referencia.NroReferencia,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.referencia, "numero", $$v)
+                        _vm.$set(_vm.form.referencia, "NroReferencia", $$v)
                       },
-                      expression: "form.referencia.numero"
+                      expression: "form.referencia.NroReferencia"
                     }
                   })
                 ],
@@ -172516,10 +172523,10 @@ var render = function() {
                       label: "Estab.Ref",
                       "hide-details": "auto",
                       error: _vm.form.errors.has(
-                        "referencia.establecimiento_codigo"
+                        "referencia.CodigoEstablecimientoReferencia"
                       ),
                       "error-messages": _vm.form.errors.get(
-                        "referencia.establecimiento_codigo"
+                        "referencia.CodigoEstablecimientoReferencia"
                       ),
                       "append-icon": "mdi-magnify",
                       readonly: ""
@@ -172530,15 +172537,17 @@ var render = function() {
                       }
                     },
                     model: {
-                      value: _vm.form.referencia.establecimiento_codigo,
+                      value:
+                        _vm.form.referencia.CodigoEstablecimientoReferencia,
                       callback: function($$v) {
                         _vm.$set(
                           _vm.form.referencia,
-                          "establecimiento_codigo",
+                          "CodigoEstablecimientoReferencia",
                           $$v
                         )
                       },
-                      expression: "form.referencia.establecimiento_codigo"
+                      expression:
+                        "form.referencia.CodigoEstablecimientoReferencia"
                     }
                   })
                 ],
@@ -172555,23 +172564,25 @@ var render = function() {
                       label: "Estab.Ref (nombre)",
                       "hide-details": "auto",
                       error: _vm.form.errors.has(
-                        "referencia.establecimiento_nombre"
+                        "referencia.NombreEstablecimientoReferencia"
                       ),
                       "error-messages": _vm.form.errors.get(
-                        "referencia.establecimiento_nombre"
+                        "referencia.NombreEstablecimientoReferencia"
                       ),
                       readonly: ""
                     },
                     model: {
-                      value: _vm.form.referencia.establecimiento_nombre,
+                      value:
+                        _vm.form.referencia.NombreEstablecimientoReferencia,
                       callback: function($$v) {
                         _vm.$set(
                           _vm.form.referencia,
-                          "establecimiento_nombre",
+                          "NombreEstablecimientoReferencia",
                           $$v
                         )
                       },
-                      expression: "form.referencia.establecimiento_nombre"
+                      expression:
+                        "form.referencia.NombreEstablecimientoReferencia"
                     }
                   })
                 ],
@@ -172586,21 +172597,27 @@ var render = function() {
                     attrs: {
                       dense: "",
                       items: _vm.referenciaServicios,
-                      "item-value": "codigo",
+                      "item-value": "IdServicioReferencia",
                       "item-text": "descripcion",
                       label: "Servicio Referencia",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("referencia.servicio"),
+                      error: _vm.form.errors.has(
+                        "referencia.IdServicioReferencia"
+                      ),
                       "error-messages": _vm.form.errors.get(
-                        "referencia.servicio"
+                        "referencia.IdServicioReferencia"
                       )
                     },
                     model: {
-                      value: _vm.form.referencia.servicio,
+                      value: _vm.form.referencia.IdServicioReferencia,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.referencia, "servicio", $$v)
+                        _vm.$set(
+                          _vm.form.referencia,
+                          "IdServicioReferencia",
+                          $$v
+                        )
                       },
-                      expression: "form.referencia.servicio"
+                      expression: "form.referencia.IdServicioReferencia"
                     }
                   })
                 ],
@@ -172616,18 +172633,24 @@ var render = function() {
                       dense: "",
                       label: "M.Codigo",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("referencia.medico_nombre"),
+                      error: _vm.form.errors.has(
+                        "referencia.NombreMedicoReferencia"
+                      ),
                       "error-messages": _vm.form.errors.get(
-                        "referencia.medico_nombre"
+                        "referencia.NombreMedicoReferencia"
                       ),
                       "append-icon": "mdi-magnify"
                     },
                     model: {
-                      value: _vm.form.referencia.medico_nombre,
+                      value: _vm.form.referencia.NombreMedicoReferencia,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.referencia, "medico_nombre", $$v)
+                        _vm.$set(
+                          _vm.form.referencia,
+                          "NombreMedicoReferencia",
+                          $$v
+                        )
                       },
-                      expression: "form.referencia.medico_nombre"
+                      expression: "form.referencia.NombreMedicoReferencia"
                     }
                   })
                 ],
@@ -172643,17 +172666,23 @@ var render = function() {
                       dense: "",
                       label: "Medico",
                       "hide-details": "auto",
-                      error: _vm.form.errors.has("referencia.medico_codigo"),
+                      error: _vm.form.errors.has(
+                        "referencia.CodigoMedicoReferencia"
+                      ),
                       "error-messages": _vm.form.errors.get(
-                        "referencia.medico_codigo"
+                        "referencia.CodigoMedicoReferencia"
                       )
                     },
                     model: {
-                      value: _vm.form.referencia.medico_codigo,
+                      value: _vm.form.referencia.CodigoMedicoReferencia,
                       callback: function($$v) {
-                        _vm.$set(_vm.form.referencia, "medico_codigo", $$v)
+                        _vm.$set(
+                          _vm.form.referencia,
+                          "CodigoMedicoReferencia",
+                          $$v
+                        )
                       },
-                      expression: "form.referencia.medico_codigo"
+                      expression: "form.referencia.CodigoMedicoReferencia"
                     }
                   })
                 ],
@@ -293898,8 +293927,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

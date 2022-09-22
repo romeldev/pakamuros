@@ -88,7 +88,7 @@
                                             <v-col cols="6">
                                                 <IngresoRegistro :form="form"
                                                     :servicio-tipos="meta.servicio_tipos"
-                                                    :IdOrigenAtencion-tipos="meta.origen_tipos"
+                                                    :origen-tipos="meta.origen_tipos"
                                                     :gravedad-opciones="meta.gravedad_opciones"
                                                 />
                                             </v-col>
@@ -210,14 +210,14 @@ export default {
 
                 // Referencia Origen
                 referencia: {
-                    tipo: null,
-                    numero: null,
-                    establecimiento_codigo: null,
-                    establecimiento_nombre: null,
-                    establecimiento_servicio: null,
-                    servicio: null,
-                    medico_nombre: null,
-                    CodigoMedicoIngreso: null,
+                    IdTipoReferencia: null,
+                    NroReferencia: null,
+                    CodigoEstablecimientoReferencia: null,
+                    NombreEstablecimientoReferencia: null,
+                    IdEstablecimientoReferencia: null,
+                    IdServicioReferencia: null,
+                    NombreMedicoReferencia: null,
+                    CodigoMedicoReferencia: null,
                 },
 
                 // Diagnosticos
