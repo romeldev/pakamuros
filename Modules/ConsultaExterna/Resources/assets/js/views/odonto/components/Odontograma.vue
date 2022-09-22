@@ -8,15 +8,19 @@
         @click="selectDiente(i, i.condiciones, 'sup')"
       >
         <div class="diente-container">
-          <strong class="info-text-xs" :class="[i.getClassText]">{{i.getCondText}}</strong>
-          <strong class="info-text-xs">{{ `${i.cuadrante}${i.posicion}` }}</strong>
-          <diente-sup
+          <strong class="info-text-xs" :class="[i.getClassText]">{{
+            i.getCondText
+          }}</strong>
+          <strong class="info-text-xs">{{
+            `${i.cuadrante}${i.posicion}`
+          }}</strong>
+          <Diente
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
             class="svg-hover"
-          ></diente-sup>
+          ></Diente>
         </div>
       </div>
     </div>
@@ -28,15 +32,19 @@
         @click="selectDiente(i, i.condiciones, 'sup')"
       >
         <div class="diente-container">
-          <strong class="info-text-xs" :class="[i.getClassText]">{{i.getCondText}}</strong>
-          <strong class="info-text-xs">{{ `${i.cuadrante}${i.posicion}` }}</strong>
-          <diente-sup
+          <strong class="info-text-xs" :class="[i.getClassText]">{{
+            i.getCondText
+          }}</strong>
+          <strong class="info-text-xs">{{
+            `${i.cuadrante}${i.posicion}`
+          }}</strong>
+          <Diente
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
             class="svg-hover"
-          ></diente-sup>
+          ></Diente>
         </div>
       </div>
     </div>
@@ -48,15 +56,20 @@
         @click="selectDiente(i, i.condiciones, 'inf')"
       >
         <div class="diente-container">
-          <diente-inf
+          <Diente
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
             class="svg-hover"
-          ></diente-inf>
-          <strong class="info-text-xs">{{ `${i.cuadrante}${i.posicion}` }}</strong>
-          <strong class="info-text-xs" :class="[i.getClassText]">{{i.getCondText}}</strong>
+            transform="scale(1 -1)"
+          ></Diente>
+          <strong class="info-text-xs">{{
+            `${i.cuadrante}${i.posicion}`
+          }}</strong>
+          <strong class="info-text-xs" :class="[i.getClassText]">{{
+            i.getCondText
+          }}</strong>
         </div>
       </div>
     </div>
@@ -68,15 +81,20 @@
         @click="selectDiente(i, i.condiciones, 'inf')"
       >
         <div class="diente-container">
-          <diente-inf
+          <Diente
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
             class="svg-hover"
-          ></diente-inf>
-          <strong class="info-text-xs">{{ `${i.cuadrante}${i.posicion}` }}</strong>
-          <strong class="info-text-xs" :class="[i.getClassText]">{{i.getCondText}}</strong>
+            transform="scale(1 -1)"
+          ></Diente>
+          <strong class="info-text-xs">{{
+            `${i.cuadrante}${i.posicion}`
+          }}</strong>
+          <strong class="info-text-xs" :class="[i.getClassText]">{{
+            i.getCondText
+          }}</strong>
         </div>
       </div>
     </div>
@@ -84,15 +102,14 @@
   </div>
 </template>
 <script>
-import DienteSup from "./catalogo/DienteSup.vue";
-import DienteInf from "./catalogo/DienteInf.vue";
+import Diente from "./catalogo/Diente.vue";
 import ModalDiente from "./ModalDiente.vue";
-import { mapState, mapMutations } from "vuex";
+import { mapState } from "vuex";
 export default {
   props: {
     tipo: { type: String, default: "adulto" },
   },
-  components: { DienteSup, DienteInf, ModalDiente },
+  components: { Diente, ModalDiente },
   data: () => ({}),
   computed: {
     ...mapState({
@@ -107,7 +124,11 @@ export default {
   },
   methods: {
     selectDiente(diente, condiciones, posicion = "sup") {
-      this.$refs.refDiente.openModal({ posicion: posicion, diente: diente, condiciones: condiciones });
+      this.$refs.refDiente.openModal({
+        posicion: posicion,
+        diente: diente,
+        condiciones: condiciones,
+      });
     },
   },
 };

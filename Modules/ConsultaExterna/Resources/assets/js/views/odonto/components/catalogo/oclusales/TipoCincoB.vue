@@ -9,26 +9,26 @@
     <polygon
       points="26,70 33,70 33,80 26,80"
       class="svg-diente"
-      :class="[needle(condiciones.get('oclusal_b')).getClasses]"
-      @click="$emit('seccionClick', 'oclusal_b')"
-    />
-    <polygon
-      points="33,70 40,70 40,80 33,80"
-      class="svg-diente"
-      :class="[needle(condiciones.get('oclusal_c')).getClasses]"
-      @click="$emit('seccionClick', 'oclusal_c')"
-    />
-    <polygon
-      points="26,80 33,80 33,90 26,90"
-      class="svg-diente"
       :class="[needle(condiciones.get('oclusal_d')).getClasses]"
       @click="$emit('seccionClick', 'oclusal_d')"
     />
     <polygon
-      points="33,80 40,80 40,90 33,90"
+      points="33,70 40,70 40,80 33,80"
       class="svg-diente"
       :class="[needle(condiciones.get('oclusal_e')).getClasses]"
       @click="$emit('seccionClick', 'oclusal_e')"
+    />
+    <polygon
+      points="26,80 33,80 33,90 26,90"
+      class="svg-diente"
+      :class="[needle(condiciones.get('oclusal_b')).getClasses]"
+      @click="$emit('seccionClick', 'oclusal_b')"
+    />
+    <polygon
+      points="33,80 40,80 40,90 33,90"
+      class="svg-diente"
+      :class="[needle(condiciones.get('oclusal_c')).getClasses]"
+      @click="$emit('seccionClick', 'oclusal_c')"
     />
   </g>
 </template>

@@ -515,17 +515,19 @@ class CreateCeOdontCondicionesTable extends Migration
         $especial = needle($tratamiento)->especial;
         $mixed = needle($tratamiento)->mixed;
         $tiene_estado = needle($tratamiento)->tiene_estado;
+        $no_seccion = needle($tratamiento)->no_seccion;
         if ($parent) {
-            $new->parent_id = $parent->id;
-            $nombre = $parent->nombre . ' - ' . $nombre;
-            $clave = $parent->clave . (isset($clave) ? '_' . $clave : '');
+            $new->parent_id  = $parent->id;
+            $nombre          = $parent->nombre . ' - ' . $nombre;
+            $clave           = $parent->clave . (isset($clave) ? '_' . $clave : '');
         }
-        $new->nombre = $nombre;
-        $new->especial = $especial ?? false;
-        $new->mixed = $mixed ?? false;
+        $new->nombre       = $nombre;
+        $new->especial     = $especial ?? false;
+        $new->mixed        = $mixed ?? false;
         $new->tiene_estado = $tiene_estado ?? false;
-        $new->clave = $clave;
-        $new->texto = $texto;
+        $new->no_seccion   = $no_seccion ?? false;
+        $new->clave        = $clave;
+        $new->texto        = $texto;
         $new->save();
         if (isset($tratamiento['childs'])) {
             foreach ($tratamiento['childs'] as $child) {

@@ -26,6 +26,7 @@ class Condicion extends Model
         "activo" => "boolean",
         "especial" => "boolean",
         "tiene_estado" => "boolean",
+        "no_seccion" => "boolean",
         "mixed" => "boolean",
         "parent_id" => "integer"
     ];

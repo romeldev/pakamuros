@@ -42,24 +42,15 @@
               <div class="diente-container">
                 <div class="diente-with">
                   <strong class="info-text-lg">{{ getCondText }}</strong>
-                  <DienteSup
-                    v-if="posicion === 'sup'"
+                  <Diente
+                    :transform="posicion === 'sup' ? '' : 'scale(1 -1)'"
                     :id="`${form.cuadrante}${form.posicion}`"
                     :raiz="form.tipo_raiz"
                     :oclusal="form.tipo_oclusal"
                     :condiciones="condiciones"
                     @seccionClick="seccionSelected"
                     class="svg-hover"
-                  ></DienteSup>
-                  <DienteInf
-                    v-else
-                    :id="`${form.cuadrante}${form.posicion}`"
-                    :raiz="form.tipo_raiz"
-                    :oclusal="form.tipo_oclusal"
-                    :condiciones="condiciones"
-                    @seccionClick="seccionSelected"
-                    class="svg-hover"
-                  ></DienteInf>
+                  ></Diente>
                 </div>
               </div>
             </div>
@@ -77,12 +68,10 @@
 
 <script>
 import { mapMutations } from "vuex";
-import DienteSup from "./catalogo/DienteSup.vue";
-import DienteInf from "./catalogo/DienteInf.vue";
+import Diente from "./catalogo/Diente.vue";
 export default {
   components: {
-    DienteSup,
-    DienteInf,
+    Diente,
   },
   data: () => ({
     meta: [],
@@ -153,6 +142,7 @@ export default {
       this.show = false;
     },
     seccionSelected(seccion) {
+      console.log(seccion);
       if (!this.condicion) return;
       let metaCondicion = this.meta["condiciones"].find(
         (item) => item.value === this.condicion
