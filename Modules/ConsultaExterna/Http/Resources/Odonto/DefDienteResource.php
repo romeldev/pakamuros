@@ -4,7 +4,7 @@ namespace Modules\ConsultaExterna\Http\Resources\Odonto;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class DienteResource extends JsonResource
+class DefDienteResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

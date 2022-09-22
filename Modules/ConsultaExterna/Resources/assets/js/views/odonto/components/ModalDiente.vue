@@ -43,7 +43,7 @@
                 <div class="diente-with">
                   <strong class="info-text-lg">{{ getCondText }}</strong>
                   <Diente
-                    :transform="posicion === 'sup' ? '' : 'scale(1 -1)'"
+                    :transform="getTransformSvg"
                     :id="`${form.cuadrante}${form.posicion}`"
                     :raiz="form.tipo_raiz"
                     :oclusal="form.tipo_oclusal"
@@ -84,7 +84,7 @@ export default {
       id: null,
       cuadrante: null,
       posicion: null,
-      cuadrante_text: null,
+      cuadrante_text: "",
       getCondText: null,
       tipo_raiz: new Object(),
       tipo_oclusal: new Object(),
@@ -111,6 +111,19 @@ export default {
       //REMOVE DUPLICATES
       text = [...new Set(text)];
       return text.join(" ");
+    },
+    getTransformSvg() {
+      let cuadrante = this.form.cuadrante_text.replace("_infante", "");
+      switch (cuadrante) {
+        case "sup_izq":
+          return "scale(-1,1)";
+        case "inf_der":
+          return "scale(1,-1)";
+        case "inf_izq":
+          return "scale(-1,-1)";
+        default:
+          return "";
+      }
     },
   },
   watch: {
@@ -142,7 +155,6 @@ export default {
       this.show = false;
     },
     seccionSelected(seccion) {
-      console.log(seccion);
       if (!this.condicion) return;
       let metaCondicion = this.meta["condiciones"].find(
         (item) => item.value === this.condicion

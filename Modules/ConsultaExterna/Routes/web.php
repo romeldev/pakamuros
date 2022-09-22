@@ -22,8 +22,8 @@ Route::group(['prefix' => 'ce'], function () {
         Route::group(['prefix' => 'odonto'], function () {
             Route::get('filter', 'AtencionOdontologicaController@filter');
             Route::get('records', 'AtencionOdontologicaController@records');
+            Route::get('print', 'AtencionOdontologicaController@print');
             Route::get('{type}', 'AtencionOdontologicaController@download');
-            Route::get('print/{atencion}', 'ZebraPrinterController@print')->middleware('auth');
         });
 
     });

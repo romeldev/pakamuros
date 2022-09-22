@@ -19,6 +19,21 @@ class DienteClass {
         this.condiciones = tempCond;
     }
 
+    get getTransformSvg() {
+        let cuadrante = this.cuadrante_text
+            .replace("_infante", "");
+        switch (cuadrante) {
+            case "sup_izq":
+                return "-webkit-box-reflect: left";
+            case "inf_der":
+                return "scale(1,-1)";
+            case "inf_izq":
+                return "scale(-1,-1)";
+            default:
+                return "";
+        }
+    }
+
     get getCondText() {
         let text = [];
         this.condiciones.forEach((cond) => {
@@ -29,7 +44,7 @@ class DienteClass {
         return text.join(" ");
     }
 
-    get getClassText(){
+    get getClassText() {
         return "red--text";
     }
 }

@@ -27,7 +27,6 @@ class CreateCeOdontDientesTable extends Migration
 
         // Insertar dientes
         Diente::insert($this->data());
-
     }
 
     /**
@@ -40,9 +39,10 @@ class CreateCeOdontDientesTable extends Migration
         Schema::dropIfExists('ce_odont_dientes');
     }
 
-    private function data() : array {
+    private function data(): array
+    {
         $cuadrantes = [1, 2, 3, 4, 5, 6, 7, 8];
-        $cuadrates_text = ['sup_izq', 'sup_der',  'inf_der', 'inf_izq', 'sup_izq_infante', 'sup_der_infante', 'inf_der_infante' , 'inf_izq_infante'];
+        $cuadrates_text = ['sup_der', 'sup_izq', 'inf_izq', 'inf_der', 'sup_der_infante', 'sup_izq_infante', 'inf_izq_infante', 'inf_der_infante'];
         $posiciones = [1, 2, 3, 4, 5, 6, 7, 8];
         $tiposRaiz = [
             '36' => 2,
@@ -56,7 +56,7 @@ class CreateCeOdontDientesTable extends Migration
             '84' => 2,
             '85' => 2,
             '14' => 3,
-            '24' => 4,
+            '24' => 3,
             '16' => 5,
             '17' => 5,
             '18' => 5,
@@ -81,7 +81,7 @@ class CreateCeOdontDientesTable extends Migration
             '28' => 4,
             '34' => 2,
             '35' => 2,
-            '36' => 7,
+            '36' => 6,
             '37' => 4,
             '38' => 4,
             '44' => 2,

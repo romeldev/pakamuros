@@ -44,4 +44,19 @@ class Diente extends Model
     {
         return $this->belongsToMany(Condicion::class, 'ce_odont_dientes_condiciones', 'diente_id');
     }
+
+    public function getTransformSvgAttribute()
+    {
+        $cuadrante = str_replace( '_infante', "",$this->cuadrante_text);
+        switch ($cuadrante) {
+            case "sup_izq":
+                return "scale(-1,1)";
+            case "inf_der":
+                return "scale(1,-1)";
+            case "inf_izq":
+                return "scale(-1,-1)";
+            default:
+                return "";
+        }
+    }
 }

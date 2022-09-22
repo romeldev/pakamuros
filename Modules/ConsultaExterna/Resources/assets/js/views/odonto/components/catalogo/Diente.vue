@@ -7,30 +7,42 @@
     <RaizDosA v-else-if="'raiz_tipo_2_a' == raiz.clave"></RaizDosA>
     <RaizDosB v-else-if="'raiz_tipo_2_b' == raiz.clave"></RaizDosB>
     <!--END RAIZ-->
-    <polygon
-      points="10,60 20,70 40,70 50,60"
-      @click="$emit('seccionClick', 'cara_sup')"
-      class="svg-diente"
-      :class="[needle(condiciones.get('cara_sup')).getClasses]"
-    />
-    <polygon
-      points="50,60 50,100 40,90 40,70"
-      @click="$emit('seccionClick', 'cara_der')"
-      class="svg-diente"
-      :class="[needle(condiciones.get('cara_der')).getClasses]"
-    />
-    <polygon
-      points="50,100 10,100 20,90 40,90"
-      @click="$emit('seccionClick', 'cara_inf')"
-      class="svg-diente"
-      :class="[needle(condiciones.get('cara_inf')).getClasses]"
-    />
-    <polygon
-      points="10,60 10,100 20,90 20,70"
-      @click="$emit('seccionClick', 'cara_izq')"
-      class="svg-diente"
-      :class="[needle(condiciones.get('cara_izq')).getClasses]"
-    />
+    <g @click="$emit('seccionClick', 'cara_ves')">
+      <polygon
+        points="10,60 20,70 40,70 50,60"
+        value="cara_ves"
+        class="svg-diente"
+        :class="[needle(condiciones.get('cara_ves')).getClasses]"
+      />
+      <text x="28" y="67" class="svg-text-sm">V</text>
+    </g>
+    <g @click="$emit('seccionClick', 'cara_med')">
+      <polygon
+        points="50,60 50,100 40,90 40,70"
+        value="cara_med"
+        class="svg-diente"
+        :class="[needle(condiciones.get('cara_med')).getClasses]"
+      />
+      <text x="43" y="80" class="svg-text-sm">M</text>
+    </g>
+    <g @click="$emit('seccionClick', 'cara_int')">
+      <polygon
+        points="50,100 10,100 20,90 40,90"
+        value="cara_int"
+        class="svg-diente"
+        :class="[needle(condiciones.get('cara_int')).getClasses]"
+      />
+      <text x="29" y="97" class="svg-text-sm">I</text>
+    </g>
+    <g @click="$emit('seccionClick', 'cara_dis')">
+      <polygon
+        points="10,60 10,100 20,90 20,70"
+        value="cara_dis"
+        class="svg-diente"
+        :class="[needle(condiciones.get('cara_dis')).getClasses]"
+      />
+      <text x="13" y="80" class="svg-text-sm">D</text>
+    </g>
     <!-- Start Oclusales-->
     <OcluTipoUnoA
       @seccionClick="$emit('seccionClick', $event)"

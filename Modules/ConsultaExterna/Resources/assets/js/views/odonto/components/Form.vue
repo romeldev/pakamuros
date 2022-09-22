@@ -87,7 +87,7 @@ export default {
     },
   },
   created() {
-    this.getMeta();
+   // this.getMeta();
   },
   methods: {
     ...mapMutations({

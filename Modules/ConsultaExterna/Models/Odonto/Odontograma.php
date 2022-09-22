@@ -3,7 +3,7 @@
 namespace Modules\ConsultaExterna\Models\Odonto;
 
 use Illuminate\Database\Eloquent\Model;
-use Modules\ConsultaExterna\Http\Resources\Odonto\DienteResource;
+use Modules\ConsultaExterna\Http\Resources\Odonto\DefDienteResource;
 
 class Odontograma extends Model
 {
@@ -39,17 +39,36 @@ class Odontograma extends Model
     public function getDefaultDientesAttribute()
     {
         $raw = $this->dientes()->with(['tipoRaiz', 'tipoOclusal'])->get()->groupBy('cuadrante_text')->mapWithKeys(function ($item, $key) {
-            if (str_contains($key, 'izq')) {
+            if (str_contains($key, 'der')) {
                 $item = $item->sortByDesc('posicion');
             }
-            $dientes = [$key => DienteResource::collection($item)];
+            $dientes = [$key => DefDienteResource::collection($item)];
             return $dientes;
         });
+        //return $raw;
         return [
-            'sup' => $raw['sup_izq']->merge($raw['sup_der']),
-            'inf' => $raw['inf_izq']->merge($raw['inf_der']),
-            'sup_infante' => $raw['sup_izq_infante']->merge($raw['sup_der_infante']),
-            'inf_infante' => $raw['inf_izq_infante']->merge($raw['inf_der_infante']),
+            'sup' => $raw['sup_der']->merge($raw['sup_izq']),
+            'inf' => $raw['inf_der']->merge($raw['inf_izq']),
+            'sup_infante' => $raw['sup_der_infante']->merge($raw['sup_izq_infante']),
+            'inf_infante' => $raw['inf_der_infante']->merge($raw['inf_izq_infante']),
+        ];
+    }
+
+    public function getOriginalDientesAttribute()
+    {
+        $raw = $this->dientes()->with(['tipoRaiz', 'tipoOclusal'])->get()->groupBy('cuadrante_text')->mapWithKeys(function ($item, $key) {
+            if (str_contains($key, 'der')) {
+                $item = $item->sortByDesc('posicion');
+            }
+            $dientes = [$key => $item];
+            return $dientes;
+        });
+        //return $raw;
+        return [
+            'sup' => $raw['sup_der']->merge($raw['sup_izq']),
+            'inf' => $raw['inf_der']->merge($raw['inf_izq']),
+            'sup_infante' => $raw['sup_der_infante']->merge($raw['sup_izq_infante']),
+            'inf_infante' => $raw['inf_der_infante']->merge($raw['inf_izq_infante']),
         ];
     }
 }
