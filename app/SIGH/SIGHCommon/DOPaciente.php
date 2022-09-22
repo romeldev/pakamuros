@@ -2,6 +2,8 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 class DOPaciente extends ModelSIGH {
 
     protected $table = 'Pacientes';
@@ -23,7 +25,7 @@ class DOPaciente extends ModelSIGH {
         'NroDocumento',
         'Telefono',
         'Autogenerado',
-        'idTipoSexo',
+        'IdTipoSexo',
         'IdProcedencia',
         'IdGradoInstruccion',
         'IdEstadoCivil',
@@ -56,4 +58,21 @@ class DOPaciente extends ModelSIGH {
         'Sector',
         'Sectorista',
     ];
+
+    public function makeAutogenerado()
+    {
+        return Autogenerado::make(
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno,
+            $this->PrimerNombre,
+            $this->SegundoNombre?? "",
+            $this->IdTipoSexo,
+            $this->FechaNacimiento
+        );
+    }
+
+    public function HistoriaClinica(): BelongsTo
+    {
+        return $this->belongsTo(DOHistoriaClinica::class, 'NroHistoriaClinica', 'NroHistoriaClinica');
+    }
 }

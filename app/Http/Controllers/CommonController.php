@@ -19,6 +19,7 @@ use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Paciente;
 use App\Models\TipoSexo;
 use App\Services\Procedure;
+use App\Services\ProcedureSIS;
 use Illuminate\Http\Request;
 use Modules\BancoSangre\Models\TiposDonante;
 use sghTipoEstados;
@@ -183,6 +184,10 @@ class CommonController extends Controller
         $filter = "";
         if(count($conditions)) $filter .= implode(" and ", $conditions);
         $data['servicios'] = Procedure::ServiciosSeleccionarPorTipoV2debb(2, $filter);
+        return response()->json($data);
+    }
+    private function getTiposFormatoSIS($request) {
+        $data['tipo_formatos'] = ProcedureSIS::TipoFormatoSIS();
         return response()->json($data);
     }
 }

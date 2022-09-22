@@ -44,6 +44,7 @@ import PacienteHistoria from '../paciente/PacienteHistoria.vue'
 import PacienteDatos from '../paciente/PacienteDatos.vue'
 import PacienteTutor from '../paciente/PacienteTutor.vue'
 import PacienteUbigeo from '../paciente/PacienteUbigeo.vue'
+
 export default {
 
     components: {

@@ -41,7 +41,6 @@
                             <v-tab-item>
                                 <v-row class="pt-3">
                                     <v-col cols="12">
-                                        <BuscarPaciente />
 
                                         <v-checkbox
                                             v-model="form.PacienteNuevo"
@@ -146,14 +145,12 @@ import IngresoFinanciamiento from './IngresoFinanciamiento.vue'
 import IngresoReferOrigen from './IngresoReferOrigen.vue'
 import IngresoDiagnosticos from './IngresoDiagnosticos.vue'
 import IngresoCausasEM from './IngresoCausasEM.vue'
-import BuscarPaciente from './BuscarPaciente.vue'
 import IngresoPaciente from './IngresoPaciente.vue'
 
 
 export default {
 
     components: {
-        BuscarPaciente,
         IngresoRegistro,
         IngresoFinanciamiento,
         IngresoReferOrigen,
@@ -354,7 +351,7 @@ export default {
         },
 
         closeForm() {
-
+            this.dialog = false
         },
 
         async getMeta() {

@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Models\SisFiliacion;
 use App\Services\Parametros;
 use App\Services\Procedure;
 use App\SIGH\SIGHCommon\DOAtencion;
@@ -46,33 +47,113 @@ class AdmisionController extends Controller
         $result = [];
 
         if($request->tipo_busqueda=='dni'){
-            $result = Procedure::PacientesFiltraPorNroDocumentoYtipo($request->numero_dni, 1);
+            $result = DOPaciente::where([
+                'IdDocIdentidad' => 1,
+                'NroDocumento' => $request->numero_dni,
+            ])->get();
         }
 
         if($request->tipo_busqueda=='historia'){
-            $result = Procedure::PacientesSeleccionarPorHistoriaClinicaDefinitiva($request->numero_historia);
+            $result = DOPaciente::whereIn('IdTipoNumeracion', [1,2,3])
+                ->where('NroHistoriaClinica', $request->numero_historia)->get();
         }
 
         if($request->tipo_busqueda=='nombres_apellidos'){
+            // $result = Procedure::PacientesFiltrarTodosSoloHistoriasDefinit_rap(...$params);
 
-            $params = [
-                0,
-                $request->apellido_paterno?? '',
-                $request->apellido_materno?? '',
-                $request->primer_nombre?? '',
-                $request->segundo_nombre?? '',
-                '1',
-                ''
-            ];
+            $query = DOPaciente::whereHas('HistoriaClinica', function($query){
+                        return $query->where('IdEstadoHistoria', 1);
+                    })
+                    ->whereIn('IdTipoNumeracion', [1, 2, 3] );
 
-            $result = Procedure::PacientesFiltrarTodosSoloHistoriasDefinit_rap(...$params);
+            if($request->numero_historia) $query->where('NroHistoriaClinica', $request->numero_historia);
+            if($request->numero_dni) $query->where('NroDocumento', $request->numero_dni)->where('IdDocIdentidad', 1);
+            if($request->apellido_paterno) $query->where('ApellidoPaterno', 'like', "%$request->apellido_paterno%");
+            if($request->apellido_materno) $query->where('ApellidoMaterno', 'like', "%$request->apellido_materno%");
+            if($request->primer_nombre) $query->where('PrimerNombre', 'like', "%$request->primer_nombre%");
+            if($request->segundo_nombre) $query->where('SegundoNombre', 'like', "%$request->segundo_nombre%");
+
+            $query->orderBy('ApellidoPaterno');
+            $query->orderBy('ApellidoMaterno');
+            $query->orderBy('PrimerNombre');
+            $query->orderBy('SegundoNombre');
+            $result = $query->limit(10)->get();
         }
 
         if($request->tipo_busqueda=='sis'){
-            // buscar api sis
+            try {
+                $asegurado = SisFiliacion::buscarAsegurados(
+                    $request->afiliacion_codigo,
+                    $request->afiliacion_tipo, //codTabla
+                    $request->afiliacion_formato,
+                    $request->afiliacion_contrato,
+                    $request->afiliacion_correlativo
+                );
+
+                if($asegurado){
+                    $result = [ $this->formatAsegurado($asegurado)];
+                }
+
+            } catch (Exception $e) {
+                $result = [];
+            }
+        }
+
+        if($request->tipo_busqueda=='sis_dni'){
+            // try {
+            //     if ($asegurado = SisFiliacion::buscarAseguradosDocIdent($docType, $nroDoc)) {
+            //         $rpta = ['status' => 200, 'message' => 'OK', 'asegurado' => $asegurado];
+            //         return $rpta;
+            //     } else {
+            //         return ['status' => 200, 'message' => 'Asegurado no encontrado en SIS'];
+            //     }
+            // } catch (Exception $e) {
+            //     return ['status' => 500, 'message' => $e->getMessage()];
+            // }
+
+
+            // try {
+            //     if ($asegurado = SisFiliacion::buscarAsegurados($disa, $codTabla, $tipoFormato, $nroContrato, $correlativo)) {
+            //         $oAsegurado = $this->registrarActualizarAsegurado($asegurado);
+            //         return response()->json(['status' => 200, 'message' => 'OK', 'asegurado' => $oAsegurado]);
+    
+            //     } else {
+            //         return ['status' => 200, 'message' => 'Búsqueda no ha arrojado resultados'];
+            //     }
+            // } catch (Exception $e) {
+            //     return ['status' => 500, 'message' => $e->getMessage()];
+            // }
+
         }
 
         return response()->json(['data' => $result]);
+    }
+
+    private function formatAsegurado($asegurado)
+    {
+        $oAsegurado = SisFiliacion::find($asegurado[0]) ?? new SisFiliacion();
+
+        $item = (object) [];
+        $item->IdSiasis = $asegurado[0];
+        $item->Codigo = $asegurado[1];
+        $item->AfiliacionDisa = $asegurado[2];
+        $item->AfiliacionTipoFormato = $asegurado[3];
+        $item->AfiliacionNroFormato = $asegurado[4];
+        $item->AfiliacionNroIntegrante = strlen($asegurado[5]) == 0 ? null : $asegurado[5];
+        $item->IdDocIdentidad = $asegurado[6];
+        $item->CodigoEstablAdscripcion = $asegurado[7];
+        $item->AfiliacionFecha = $asegurado[8];
+        $item->ApellidoPaterno = $asegurado[9];
+        $item->ApellidoMaterno = $asegurado[10];
+        $item->PrimerNombre = $asegurado[11];
+        $item->SegundoNombre = $asegurado[12];
+        $item->IdTipoSexo = $asegurado[13];
+        $item->FechaNacimiento = $asegurado[14];
+        $item->IdDistritoDomicilio = $asegurado[15];
+        $item->Estado = $asegurado[16];
+        $item->Fbaja = $asegurado[17];
+        $item->NroDocumento = ($oAsegurado->DocumentoTipo == "1") ? (strlen($asegurado[18]) > 0 ? $asegurado[18] : $oAsegurado->AfiliacionNroFormato) : null;
+        return (array) $item;
     }
 
     public function registrar(Request $request)

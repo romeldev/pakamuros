@@ -18,4 +18,24 @@ class DOHistoriaClinica extends ModelSIGH {
         'IdEstadoHistoria',
         'IdPaciente',
     ];
+
+    public function insertar()
+    {
+        
+    }
+
+    public function actualizar()
+    {
+
+    }
+
+    public function eliminar()
+    {
+
+    }
+
+    public function generarHistoria()
+    {
+
+    }
 }

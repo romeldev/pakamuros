@@ -18750,6 +18750,7 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _registrar_BuscarPaciente_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./../registrar/BuscarPaciente.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/registrar/BuscarPaciente.vue");
 //
 //
 //
@@ -18997,6 +18998,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     form: {
@@ -19051,8 +19059,16 @@ __webpack_require__.r(__webpack_exports__);
       }
     }
   },
+  components: {
+    BuscarPaciente: _registrar_BuscarPaciente_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  },
   mounted: function mounted() {
     console.log(this.$moment);
+  },
+  methods: {
+    openBuscarPaciente: function openBuscarPaciente() {
+      this.$refs.buscarPaciente.openForm();
+    }
   }
 });
 
@@ -20171,17 +20187,48 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: {
-    afiliacionTipos: {
-      type: Array,
-      "default": function _default() {
-        return [];
-      }
-    }
-  },
   data: function data() {
     return {
+      icon: 'mdi-cube',
+      title: 'Buscar Paciente',
+      dialog: false,
       loading: false,
       buscarOpciones: [{
         value: 'dni',
@@ -20195,26 +20242,50 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         value: 'sis',
         text: 'SIS'
-      }],
+      } // { value: 'sis_dni', text: 'SIS (DNI)'},
+      ],
       form: new Form({
         tipo_busqueda: 'dni',
-        numero_dni: '74436568',
+        numero_dni: null,
         numero_historia: null,
         apellido_paterno: null,
         apellido_materno: null,
         primer_nombre: null,
         segundo_nombre: null,
-        afiliacion_tipo: null,
+        afiliacion_tipo: '7',
         afiliacion_codigo: 160,
         afiliacion_formato: 2,
         afiliacion_contrato: null,
         afiliacion_correlativo: null
       }),
-      results: []
+      results: [],
+      tiposFormatoSIS: [],
+      headers: [{
+        value: 'actions',
+        text: ''
+      }, {
+        value: 'NroDocumento',
+        text: 'Documento'
+      }, {
+        value: 'Nombre',
+        text: 'Nombre'
+      }, {
+        value: 'FechaNacimiento',
+        text: 'F.Nacimiento'
+      }]
     };
   },
-  mounted: function mounted() {},
+  mounted: function mounted() {
+    this.getTiposFormatoSIS();
+  },
   methods: {
+    openForm: function openForm() {
+      this.dialog = true;
+    },
+    closeForm: function closeForm() {
+      this.form.clear();
+      this.dialog = false;
+    },
     changeBuscarPor: function changeBuscarPor() {
       var tmpTipoBusqueda = this.form.tipo_busqueda;
       this.form.clear();
@@ -20248,15 +20319,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 6:
                 _yield$_this$form$get = _context.sent;
                 data = _yield$_this$form$get.data;
-                _this.results = data;
-                console.log(_this.results, data);
+                _this.results = data.data;
+                console.log(_this.results);
                 _context.next = 15;
                 break;
 
               case 12:
                 _context.prev = 12;
                 _context.t0 = _context["catch"](0);
-                console.warn(_context.t0.message);
+
+                _this.$toast('error', _context.t0.message);
 
               case 15:
                 _context.prev = 15;
@@ -20269,6 +20341,50 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             }
           }
         }, _callee, null, [[0, 12, 15, 18]]);
+      }))();
+    },
+    getTiposFormatoSIS: function getTiposFormatoSIS() {
+      var _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var params, _yield$_this2$form$ge, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.prev = 0;
+                params = {
+                  service: 'getTiposFormatoSIS'
+                };
+                _context2.next = 4;
+                return _this2.form.get('/common', {
+                  params: params
+                });
+
+              case 4:
+                _yield$_this2$form$ge = _context2.sent;
+                data = _yield$_this2$form$ge.data;
+                _this2.tiposFormatoSIS = data.tipo_formatos.map(function (i) {
+                  return {
+                    value: i.lot_IdTablaSiasis,
+                    text: "".concat(i.lot_IdTablaSiasis, " = ").concat(i.tfrm_Descripcion, " (").concat(i.com_Descripcion, ")")
+                  };
+                });
+                _context2.next = 12;
+                break;
+
+              case 9:
+                _context2.prev = 9;
+                _context2.t0 = _context2["catch"](0);
+                console.warn(_context2.t0.message);
+
+              case 12:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[0, 9]]);
       }))();
     }
   }
@@ -20391,8 +20507,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _IngresoReferOrigen_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./IngresoReferOrigen.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/registrar/IngresoReferOrigen.vue");
 /* harmony import */ var _IngresoDiagnosticos_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./IngresoDiagnosticos.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/registrar/IngresoDiagnosticos.vue");
 /* harmony import */ var _IngresoCausasEM_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./IngresoCausasEM.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/registrar/IngresoCausasEM.vue");
-/* harmony import */ var _BuscarPaciente_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./BuscarPaciente.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/registrar/BuscarPaciente.vue");
-/* harmony import */ var _IngresoPaciente_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./IngresoPaciente.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/registrar/IngresoPaciente.vue");
+/* harmony import */ var _IngresoPaciente_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./IngresoPaciente.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/registrar/IngresoPaciente.vue");
 
 
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
@@ -20540,8 +20655,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
-//
-
 
 
 
@@ -20550,13 +20663,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    BuscarPaciente: _BuscarPaciente_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
     IngresoRegistro: _IngresoRegistro_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     IngresoFinanciamiento: _IngresoFinanciamiento_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     IngresoReferOrigen: _IngresoReferOrigen_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
     IngresoDiagnosticos: _IngresoDiagnosticos_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
     IngresoCausasEM: _IngresoCausasEM_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
-    IngresoPaciente: _IngresoPaciente_vue__WEBPACK_IMPORTED_MODULE_7__["default"]
+    IngresoPaciente: _IngresoPaciente_vue__WEBPACK_IMPORTED_MODULE_6__["default"]
   },
   data: function data() {
     return {
@@ -20729,7 +20841,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   methods: {
     openForm: function openForm() {},
-    closeForm: function closeForm() {},
+    closeForm: function closeForm() {
+      this.dialog = false;
+    },
     getMeta: function getMeta() {
       var _this = this;
 
@@ -168683,7 +168797,26 @@ var render = function() {
     "v-card",
     { attrs: { outlined: "" } },
     [
-      _c("v-card-subtitle", [_vm._v("\n        DATOS DEL PACIENTE\n    ")]),
+      _c(
+        "v-card-subtitle",
+        [
+          _vm._v("\n        DATOS DEL PACIENTE\n\n        "),
+          _c(
+            "v-btn",
+            {
+              attrs: { icon: "", color: "primary" },
+              on: {
+                click: function($event) {
+                  return _vm.openBuscarPaciente()
+                }
+              }
+            },
+            [_c("v-icon", [_vm._v("mdi-magnify")])],
+            1
+          )
+        ],
+        1
+      ),
       _vm._v(" "),
       _c(
         "v-card-text",
@@ -169378,7 +169511,9 @@ var render = function() {
           )
         ],
         1
-      )
+      ),
+      _vm._v(" "),
+      _c("BuscarPaciente", { ref: "buscarPaciente" })
     ],
     1
   )
@@ -170675,238 +170810,58 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-card",
-    { attrs: { outlined: "" } },
+    "v-dialog",
+    {
+      attrs: { persistent: "", scrollable: "", width: "900" },
+      model: {
+        value: _vm.dialog,
+        callback: function($$v) {
+          _vm.dialog = $$v
+        },
+        expression: "dialog"
+      }
+    },
     [
       _c(
-        "v-card-text",
+        "v-card",
         [
           _c(
-            "v-row",
+            "v-card-title",
             [
+              _vm.icon
+                ? _c("v-icon", { attrs: { left: "" } }, [
+                    _vm._v(_vm._s(_vm.icon))
+                  ])
+                : _vm._e(),
+              _vm._v("\n            " + _vm._s(_vm.title) + "\n            "),
+              _c("v-spacer"),
+              _vm._v(" "),
               _c(
-                "v-col",
-                { attrs: { cols: "12" } },
+                "v-btn",
+                {
+                  attrs: { icon: "" },
+                  on: {
+                    click: function($event) {
+                      return _vm.closeForm()
+                    }
+                  }
+                },
+                [_c("v-icon", [_vm._v("mdi-close")])],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-row",
+                { staticClass: "pt-3" },
                 [
                   _c(
-                    "v-row",
+                    "v-col",
+                    { attrs: { cols: "12" } },
                     [
                       _c(
-                        "v-col",
-                        { attrs: { cols: "2", sm: "6", md: "4" } },
+                        "v-row",
                         [
-                          _c("v-select", {
-                            attrs: {
-                              dense: "",
-                              outlined: "",
-                              clearable: "",
-                              label: "Buscar por:",
-                              items: _vm.buscarOpciones,
-                              "hide-details": "auto",
-                              error: this.form.errors.has("tipo_busqueda"),
-                              "error-messages": this.form.errors.get(
-                                "tipo_busqueda"
-                              )
-                            },
-                            on: {
-                              change: function($event) {
-                                return _vm.changeBuscarPor()
-                              }
-                            },
-                            model: {
-                              value: _vm.form.tipo_busqueda,
-                              callback: function($$v) {
-                                _vm.$set(_vm.form, "tipo_busqueda", $$v)
-                              },
-                              expression: "form.tipo_busqueda"
-                            }
-                          })
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _vm.form.tipo_busqueda == "dni"
-                        ? _c(
-                            "v-col",
-                            { attrs: { cols: "2", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  outlined: "",
-                                  label: "N° DNI",
-                                  "hide-details": "auto",
-                                  error: this.form.errors.has("numero_dni"),
-                                  "error-messages": this.form.errors.get(
-                                    "numero_dni"
-                                  )
-                                },
-                                model: {
-                                  value: _vm.form.numero_dni,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.form, "numero_dni", $$v)
-                                  },
-                                  expression: "form.numero_dni"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.form.tipo_busqueda == "historia"
-                        ? _c(
-                            "v-col",
-                            { attrs: { cols: "2", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  outlined: "",
-                                  label: "N° Historia",
-                                  "hide-details": "auto",
-                                  error: this.form.errors.has(
-                                    "numero_historia"
-                                  ),
-                                  "error-messages": this.form.errors.get(
-                                    "numero_historia"
-                                  )
-                                },
-                                model: {
-                                  value: _vm.form.numero_historia,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.form, "numero_historia", $$v)
-                                  },
-                                  expression: "form.numero_historia"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.form.tipo_busqueda == "nombres_apellidos"
-                        ? _c(
-                            "v-col",
-                            { attrs: { cols: "2", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  outlined: "",
-                                  label: "Ap.Paterno",
-                                  "hide-details": "auto",
-                                  error: this.form.errors.has(
-                                    "apellido_paterno"
-                                  ),
-                                  "error-messages": this.form.errors.get(
-                                    "apellido_paterno"
-                                  )
-                                },
-                                model: {
-                                  value: _vm.form.apellido_paterno,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.form, "apellido_paterno", $$v)
-                                  },
-                                  expression: "form.apellido_paterno"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.form.tipo_busqueda == "nombres_apellidos"
-                        ? _c(
-                            "v-col",
-                            { attrs: { cols: "2", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  outlined: "",
-                                  label: "Ap.Materno",
-                                  "hide-details": "auto",
-                                  error: this.form.errors.has(
-                                    "apellido_materno"
-                                  ),
-                                  "error-messages": this.form.errors.get(
-                                    "apellido_materno"
-                                  )
-                                },
-                                model: {
-                                  value: _vm.form.apellido_materno,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.form, "apellido_materno", $$v)
-                                  },
-                                  expression: "form.apellido_materno"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.form.tipo_busqueda == "nombres_apellidos"
-                        ? _c(
-                            "v-col",
-                            { attrs: { cols: "2", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  outlined: "",
-                                  label: "1er Nombre",
-                                  "hide-details": "auto",
-                                  error: this.form.errors.has("primer_nombre"),
-                                  "error-messages": this.form.errors.get(
-                                    "primer_nombre"
-                                  )
-                                },
-                                model: {
-                                  value: _vm.form.primer_nombre,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.form, "primer_nombre", $$v)
-                                  },
-                                  expression: "form.primer_nombre"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.form.tipo_busqueda == "nombres_apellidos"
-                        ? _c(
-                            "v-col",
-                            { attrs: { cols: "2", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  outlined: "",
-                                  label: "2do Nombre",
-                                  "hide-details": "auto",
-                                  error: this.form.errors.has("segundo_nombre"),
-                                  "error-messages": this.form.errors.get(
-                                    "segundo_nombre"
-                                  )
-                                },
-                                model: {
-                                  value: _vm.form.segundo_nombre,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.form, "segundo_nombre", $$v)
-                                  },
-                                  expression: "form.segundo_nombre"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.form.tipo_busqueda == "sis"
-                        ? _c(
+                          _c(
                             "v-col",
                             { attrs: { cols: "2", sm: "6", md: "4" } },
                             [
@@ -170914,199 +170869,446 @@ var render = function() {
                                 attrs: {
                                   dense: "",
                                   outlined: "",
-                                  items: _vm.afiliacionTipos,
-                                  label: "Af.Tipo",
+                                  clearable: "",
+                                  label: "Buscar por:",
+                                  items: _vm.buscarOpciones,
                                   "hide-details": "auto",
-                                  error: this.form.errors.has(
-                                    "afiliacion_tipo"
-                                  ),
+                                  error: this.form.errors.has("tipo_busqueda"),
                                   "error-messages": this.form.errors.get(
-                                    "afiliacion_tipo"
+                                    "tipo_busqueda"
                                   )
                                 },
-                                model: {
-                                  value: _vm.form.afiliacion_tipo,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.form, "afiliacion_tipo", $$v)
-                                  },
-                                  expression: "form.afiliacion_tipo"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.form.tipo_busqueda == "sis"
-                        ? _c(
-                            "v-col",
-                            { attrs: { cols: "2", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  outlined: "",
-                                  label: "Af.Codigo",
-                                  "hide-details": "auto",
-                                  error: this.form.errors.has(
-                                    "afiliacion_codigo"
-                                  ),
-                                  "error-messages": this.form.errors.get(
-                                    "afiliacion_codigo"
-                                  )
-                                },
-                                model: {
-                                  value: _vm.form.afiliacion_codigo,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.form, "afiliacion_codigo", $$v)
-                                  },
-                                  expression: "form.afiliacion_codigo"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.form.tipo_busqueda == "sis"
-                        ? _c(
-                            "v-col",
-                            { attrs: { cols: "2", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  outlined: "",
-                                  label: "Af.Formato",
-                                  "hide-details": "auto",
-                                  error: this.form.errors.has(
-                                    "afiliacion_formato"
-                                  ),
-                                  "error-messages": this.form.errors.get(
-                                    "afiliacion_formato"
-                                  )
-                                },
-                                model: {
-                                  value: _vm.form.afiliacion_formato,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.form,
-                                      "afiliacion_formato",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "form.afiliacion_formato"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.form.tipo_busqueda == "sis"
-                        ? _c(
-                            "v-col",
-                            { attrs: { cols: "2", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  outlined: "",
-                                  label: "Af.Numero",
-                                  "hide-details": "auto",
-                                  error: this.form.errors.has(
-                                    "afiliacion_contrato"
-                                  ),
-                                  "error-messages": this.form.errors.get(
-                                    "afiliacion_contrato"
-                                  )
-                                },
-                                model: {
-                                  value: _vm.form.afiliacion_contrato,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.form,
-                                      "afiliacion_contrato",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "form.afiliacion_contrato"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _vm.form.tipo_busqueda == "sis"
-                        ? _c(
-                            "v-col",
-                            { attrs: { cols: "2", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  outlined: "",
-                                  type: "number",
-                                  label: "Af.Correlativo",
-                                  "hide-details": "auto",
-                                  error: this.form.errors.has(
-                                    "afiliacion_correlativo"
-                                  ),
-                                  "error-messages": this.form.errors.get(
-                                    "afiliacion_correlativo"
-                                  )
-                                },
-                                model: {
-                                  value: _vm.form.afiliacion_correlativo,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.form,
-                                      "afiliacion_correlativo",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "form.afiliacion_correlativo"
-                                }
-                              })
-                            ],
-                            1
-                          )
-                        : _vm._e(),
-                      _vm._v(" "),
-                      _c(
-                        "v-col",
-                        { attrs: { cols: "2", sm: "6", md: "4" } },
-                        [
-                          _c(
-                            "v-btn-toggle",
-                            { attrs: { dense: "" } },
-                            [
-                              _c(
-                                "v-btn",
-                                {
-                                  attrs: { loading: _vm.loading },
-                                  on: {
-                                    click: function($event) {
-                                      return _vm.searchPaciente()
-                                    }
+                                on: {
+                                  change: function($event) {
+                                    return _vm.changeBuscarPor()
                                   }
                                 },
-                                [_c("v-icon", [_vm._v("mdi-magnify")])],
+                                model: {
+                                  value: _vm.form.tipo_busqueda,
+                                  callback: function($$v) {
+                                    _vm.$set(_vm.form, "tipo_busqueda", $$v)
+                                  },
+                                  expression: "form.tipo_busqueda"
+                                }
+                              })
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _vm.form.tipo_busqueda == "dni" ||
+                          _vm.form.tipo_busqueda == "sis_dni"
+                            ? _c(
+                                "v-col",
+                                { attrs: { cols: "2", sm: "6", md: "4" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      outlined: "",
+                                      label: "N° DNI",
+                                      "hide-details": "auto",
+                                      error: this.form.errors.has("numero_dni"),
+                                      "error-messages": this.form.errors.get(
+                                        "numero_dni"
+                                      )
+                                    },
+                                    model: {
+                                      value: _vm.form.numero_dni,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.form, "numero_dni", $$v)
+                                      },
+                                      expression: "form.numero_dni"
+                                    }
+                                  })
+                                ],
                                 1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-btn",
-                                {
-                                  attrs: { disabled: _vm.loading },
-                                  on: {
-                                    click: function($event) {
-                                      return _vm.clearBusqueda()
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.form.tipo_busqueda == "historia"
+                            ? _c(
+                                "v-col",
+                                { attrs: { cols: "2", sm: "6", md: "4" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      outlined: "",
+                                      label: "N° Historia",
+                                      "hide-details": "auto",
+                                      error: this.form.errors.has(
+                                        "numero_historia"
+                                      ),
+                                      "error-messages": this.form.errors.get(
+                                        "numero_historia"
+                                      )
+                                    },
+                                    model: {
+                                      value: _vm.form.numero_historia,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.form,
+                                          "numero_historia",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "form.numero_historia"
                                     }
-                                  }
-                                },
-                                [_c("v-icon", [_vm._v("mdi-broom")])],
+                                  })
+                                ],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.form.tipo_busqueda == "nombres_apellidos"
+                            ? _c(
+                                "v-col",
+                                { attrs: { cols: "2", sm: "6", md: "4" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      outlined: "",
+                                      label: "Ap.Paterno",
+                                      "hide-details": "auto",
+                                      error: this.form.errors.has(
+                                        "apellido_paterno"
+                                      ),
+                                      "error-messages": this.form.errors.get(
+                                        "apellido_paterno"
+                                      )
+                                    },
+                                    model: {
+                                      value: _vm.form.apellido_paterno,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.form,
+                                          "apellido_paterno",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "form.apellido_paterno"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.form.tipo_busqueda == "nombres_apellidos"
+                            ? _c(
+                                "v-col",
+                                { attrs: { cols: "2", sm: "6", md: "4" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      outlined: "",
+                                      label: "Ap.Materno",
+                                      "hide-details": "auto",
+                                      error: this.form.errors.has(
+                                        "apellido_materno"
+                                      ),
+                                      "error-messages": this.form.errors.get(
+                                        "apellido_materno"
+                                      )
+                                    },
+                                    model: {
+                                      value: _vm.form.apellido_materno,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.form,
+                                          "apellido_materno",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "form.apellido_materno"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.form.tipo_busqueda == "nombres_apellidos"
+                            ? _c(
+                                "v-col",
+                                { attrs: { cols: "2", sm: "6", md: "4" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      outlined: "",
+                                      label: "1er Nombre",
+                                      "hide-details": "auto",
+                                      error: this.form.errors.has(
+                                        "primer_nombre"
+                                      ),
+                                      "error-messages": this.form.errors.get(
+                                        "primer_nombre"
+                                      )
+                                    },
+                                    model: {
+                                      value: _vm.form.primer_nombre,
+                                      callback: function($$v) {
+                                        _vm.$set(_vm.form, "primer_nombre", $$v)
+                                      },
+                                      expression: "form.primer_nombre"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.form.tipo_busqueda == "nombres_apellidos"
+                            ? _c(
+                                "v-col",
+                                { attrs: { cols: "2", sm: "6", md: "4" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      outlined: "",
+                                      label: "2do Nombre",
+                                      "hide-details": "auto",
+                                      error: this.form.errors.has(
+                                        "segundo_nombre"
+                                      ),
+                                      "error-messages": this.form.errors.get(
+                                        "segundo_nombre"
+                                      )
+                                    },
+                                    model: {
+                                      value: _vm.form.segundo_nombre,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.form,
+                                          "segundo_nombre",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "form.segundo_nombre"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.form.tipo_busqueda == "sis"
+                            ? _c(
+                                "v-col",
+                                { attrs: { cols: "2", sm: "6", md: "4" } },
+                                [
+                                  _c("v-select", {
+                                    attrs: {
+                                      dense: "",
+                                      outlined: "",
+                                      items: _vm.tiposFormatoSIS,
+                                      label: "Af.Tipo",
+                                      "hide-details": "auto",
+                                      error: this.form.errors.has(
+                                        "afiliacion_tipo"
+                                      ),
+                                      "error-messages": this.form.errors.get(
+                                        "afiliacion_tipo"
+                                      )
+                                    },
+                                    model: {
+                                      value: _vm.form.afiliacion_tipo,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.form,
+                                          "afiliacion_tipo",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "form.afiliacion_tipo"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.form.tipo_busqueda == "sis"
+                            ? _c(
+                                "v-col",
+                                { attrs: { cols: "2", sm: "6", md: "4" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      outlined: "",
+                                      label: "Af.Codigo",
+                                      "hide-details": "auto",
+                                      error: this.form.errors.has(
+                                        "afiliacion_codigo"
+                                      ),
+                                      "error-messages": this.form.errors.get(
+                                        "afiliacion_codigo"
+                                      )
+                                    },
+                                    model: {
+                                      value: _vm.form.afiliacion_codigo,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.form,
+                                          "afiliacion_codigo",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "form.afiliacion_codigo"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.form.tipo_busqueda == "sis"
+                            ? _c(
+                                "v-col",
+                                { attrs: { cols: "2", sm: "6", md: "4" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      outlined: "",
+                                      label: "Af.Formato",
+                                      "hide-details": "auto",
+                                      error: this.form.errors.has(
+                                        "afiliacion_formato"
+                                      ),
+                                      "error-messages": this.form.errors.get(
+                                        "afiliacion_formato"
+                                      )
+                                    },
+                                    model: {
+                                      value: _vm.form.afiliacion_formato,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.form,
+                                          "afiliacion_formato",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "form.afiliacion_formato"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.form.tipo_busqueda == "sis"
+                            ? _c(
+                                "v-col",
+                                { attrs: { cols: "2", sm: "6", md: "4" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      outlined: "",
+                                      label: "Af.Numero",
+                                      "hide-details": "auto",
+                                      error: this.form.errors.has(
+                                        "afiliacion_contrato"
+                                      ),
+                                      "error-messages": this.form.errors.get(
+                                        "afiliacion_contrato"
+                                      )
+                                    },
+                                    model: {
+                                      value: _vm.form.afiliacion_contrato,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.form,
+                                          "afiliacion_contrato",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "form.afiliacion_contrato"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _vm.form.tipo_busqueda == "sis"
+                            ? _c(
+                                "v-col",
+                                { attrs: { cols: "2", sm: "6", md: "4" } },
+                                [
+                                  _c("v-text-field", {
+                                    attrs: {
+                                      dense: "",
+                                      outlined: "",
+                                      type: "number",
+                                      label: "Af.Correlativo",
+                                      "hide-details": "auto",
+                                      error: this.form.errors.has(
+                                        "afiliacion_correlativo"
+                                      ),
+                                      "error-messages": this.form.errors.get(
+                                        "afiliacion_correlativo"
+                                      )
+                                    },
+                                    model: {
+                                      value: _vm.form.afiliacion_correlativo,
+                                      callback: function($$v) {
+                                        _vm.$set(
+                                          _vm.form,
+                                          "afiliacion_correlativo",
+                                          $$v
+                                        )
+                                      },
+                                      expression: "form.afiliacion_correlativo"
+                                    }
+                                  })
+                                ],
+                                1
+                              )
+                            : _vm._e(),
+                          _vm._v(" "),
+                          _c(
+                            "v-col",
+                            { attrs: { cols: "2", sm: "6", md: "4" } },
+                            [
+                              _c(
+                                "v-btn-toggle",
+                                { attrs: { dense: "" } },
+                                [
+                                  _c(
+                                    "v-btn",
+                                    {
+                                      attrs: { loading: _vm.loading },
+                                      on: {
+                                        click: function($event) {
+                                          return _vm.searchPaciente()
+                                        }
+                                      }
+                                    },
+                                    [_c("v-icon", [_vm._v("mdi-magnify")])],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-btn",
+                                    {
+                                      attrs: { disabled: _vm.loading },
+                                      on: {
+                                        click: function($event) {
+                                          return _vm.clearBusqueda()
+                                        }
+                                      }
+                                    },
+                                    [_c("v-icon", [_vm._v("mdi-broom")])],
+                                    1
+                                  )
+                                ],
                                 1
                               )
                             ],
@@ -171120,13 +171322,88 @@ var render = function() {
                   )
                 ],
                 1
-              ),
-              _vm._v(" "),
-              _c("v-col", { attrs: { cols: "12" } }, [
-                _vm._v(
-                  "\n                " + _vm._s(_vm.results) + "\n            "
-                )
-              ])
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-card-text",
+            { staticClass: "pt-3" },
+            [
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12" } },
+                    [
+                      _c("v-data-table", {
+                        attrs: {
+                          dense: "",
+                          headers: _vm.headers,
+                          items: _vm.results,
+                          loading: _vm.loading,
+                          "disable-filtering": "",
+                          "disable-sort": ""
+                        },
+                        scopedSlots: _vm._u(
+                          [
+                            {
+                              key: "item.Nombre",
+                              fn: function(ref) {
+                                var item = ref.item
+                                return [
+                                  _vm._v(
+                                    "\n                            " +
+                                      _vm._s(
+                                        item.ApellidoPaterno +
+                                          " " +
+                                          item.ApellidoMaterno +
+                                          " " +
+                                          item.PrimerNombre
+                                      ) +
+                                      "\n                        "
+                                  )
+                                ]
+                              }
+                            },
+                            {
+                              key: "item.actions",
+                              fn: function(ref) {
+                                var item = ref.item
+                                return [
+                                  _c(
+                                    "v-btn",
+                                    {
+                                      attrs: { icon: "", title: "Seleccionar" },
+                                      on: {
+                                        click: function($event) {
+                                          return _vm.selectItem(item)
+                                        }
+                                      }
+                                    },
+                                    [
+                                      _c("v-icon", [
+                                        _vm._v("mdi-cursor-pointer")
+                                      ])
+                                    ],
+                                    1
+                                  )
+                                ]
+                              }
+                            }
+                          ],
+                          null,
+                          true
+                        )
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
             ],
             1
           )
@@ -171335,8 +171612,6 @@ var render = function() {
                                     "v-col",
                                     { attrs: { cols: "12" } },
                                     [
-                                      _c("BuscarPaciente"),
-                                      _vm._v(" "),
                                       _c("v-checkbox", {
                                         attrs: {
                                           label: "Paciente Nuevo",
@@ -293927,8 +294202,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

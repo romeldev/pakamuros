@@ -2,6 +2,10 @@
     <v-card outlined>
         <v-card-subtitle>
             DATOS DEL PACIENTE
+
+            <v-btn icon color="primary" @click="openBuscarPaciente()">
+                <v-icon>mdi-magnify</v-icon>
+            </v-btn>
         </v-card-subtitle>
         <v-card-text>
             <!-- {{ form.paciente.datos }} -->
@@ -242,10 +246,14 @@
                 </v-col>
             </v-row>
         </v-card-text>
+
+        <BuscarPaciente ref="buscarPaciente" />
     </v-card>
 </template>
 
 <script>
+import BuscarPaciente from './../registrar/BuscarPaciente.vue'
+
 export default {
     props: {
         form: { type: Object },
@@ -259,8 +267,19 @@ export default {
         edadTipos: { type: Array, default: () => [] },
     },
 
+    components: {
+        BuscarPaciente,
+    },
+
     mounted() {
         console.log( this.$moment )
+    },
+
+    methods: {
+        openBuscarPaciente() {
+            this.$refs.buscarPaciente.openForm()
+        },
+
     }
 }
 </script>

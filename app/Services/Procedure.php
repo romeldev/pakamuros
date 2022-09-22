@@ -11743,7 +11743,7 @@ class Procedure
 	}
 
 	public static function AuditoriaAgregarV($IdEmpleado, $Accion, $IdRegistro, $Tabla, $idListItem, $nombrePC, $observaciones) { 
-		$data = self::DB()->select("EXEC AuditoriaAgregarV ?,?,?,?,?,?,?", [$IdEmpleado, $Accion, $IdRegistro, $Tabla, $idListItem, $nombrePC, $observaciones]); 
+		$data = self::DB()->update("EXEC AuditoriaAgregarV ?,?,?,?,?,?,?", [$IdEmpleado, $Accion, $IdRegistro, $Tabla, $idListItem, $nombrePC, $observaciones]); 
 		return $data; 
 	}
 
