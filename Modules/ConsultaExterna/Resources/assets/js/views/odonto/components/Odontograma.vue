@@ -14,13 +14,14 @@
           <strong class="info-text-xs">{{
             `${i.cuadrante}${i.posicion}`
           }}</strong>
-          <Diente
+          <component
+            :is="i.getComponentName"
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
-            :transform="i.getTransformSvg"
-          ></Diente>
+            class="svg-hover"
+          ></component>
         </div>
       </div>
     </div>
@@ -38,14 +39,14 @@
           <strong class="info-text-xs">{{
             `${i.cuadrante}${i.posicion}`
           }}</strong>
-          <Diente
+          <component
+            :is="i.getComponentName"
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
             class="svg-hover"
-            :transform="i.getTransformSvg"
-          ></Diente>
+          ></component>
         </div>
       </div>
     </div>
@@ -57,14 +58,14 @@
         @click="selectDiente(i, i.condiciones, 'inf')"
       >
         <div class="diente-container">
-          <Diente
+          <component
+            :is="i.getComponentName"
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
             class="svg-hover"
-            :transform="i.getTransformSvg"
-          ></Diente>
+          ></component>
           <strong class="info-text-xs">{{
             `${i.cuadrante}${i.posicion}`
           }}</strong>
@@ -82,14 +83,14 @@
         @click="selectDiente(i, i.condiciones, 'inf')"
       >
         <div class="diente-container">
-          <Diente
+          <component
+            :is="i.getComponentName"
             :id="`${i.cuadrante}${i.posicion}`"
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
             class="svg-hover"
-            :transform="i.getTransformSvg"
-          ></Diente>
+          ></component>
           <strong class="info-text-xs">{{
             `${i.cuadrante}${i.posicion}`
           }}</strong>
@@ -103,14 +104,23 @@
   </div>
 </template>
 <script>
-import Diente from "./catalogo/Diente.vue";
+import DienteSupDer from "./catalogo/dientes/DienteSupDer.vue";
+import DienteSupIzq from "./catalogo/dientes/DienteSupIzq.vue";
+import DienteInfDer from "./catalogo/dientes/DienteInfDer.vue";
+import DienteInfIzq from "./catalogo/dientes/DienteInfIzq.vue";
 import ModalDiente from "./ModalDiente.vue";
 import { mapState, mapMutations } from "vuex";
 export default {
   props: {
     tipo: { type: String, default: "ambos" },
   },
-  components: { Diente, ModalDiente },
+  components: {
+    ModalDiente,
+    DienteSupDer,
+    DienteSupIzq,
+    DienteInfDer,
+    DienteInfIzq,
+  },
   data: () => ({
     metaService: "getMetaCRUDOdonto",
     form: new Form({}),

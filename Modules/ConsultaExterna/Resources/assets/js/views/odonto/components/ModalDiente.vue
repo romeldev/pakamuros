@@ -42,15 +42,15 @@
               <div class="diente-container">
                 <div class="diente-with">
                   <strong class="info-text-lg">{{ getCondText }}</strong>
-                  <Diente
-                    :transform="getTransformSvg"
+                  <component
+                    :is="getComponentName"
                     :id="`${form.cuadrante}${form.posicion}`"
                     :raiz="form.tipo_raiz"
                     :oclusal="form.tipo_oclusal"
                     :condiciones="condiciones"
                     @seccionClick="seccionSelected"
                     class="svg-hover"
-                  ></Diente>
+                  ></component>
                 </div>
               </div>
             </div>
@@ -68,10 +68,16 @@
 
 <script>
 import { mapMutations } from "vuex";
-import Diente from "./catalogo/Diente.vue";
+import DienteSupDer from "./catalogo/dientes/DienteSupDer.vue";
+import DienteSupIzq from "./catalogo/dientes/DienteSupIzq.vue";
+import DienteInfDer from "./catalogo/dientes/DienteInfDer.vue";
+import DienteInfIzq from "./catalogo/dientes/DienteInfIzq.vue";
 export default {
   components: {
-    Diente,
+    DienteSupDer,
+    DienteSupIzq,
+    DienteInfDer,
+    DienteInfIzq,
   },
   data: () => ({
     meta: [],
@@ -112,17 +118,17 @@ export default {
       text = [...new Set(text)];
       return text.join(" ");
     },
-    getTransformSvg() {
+    getComponentName() {
       let cuadrante = this.form.cuadrante_text.replace("_infante", "");
       switch (cuadrante) {
         case "sup_izq":
-          return "scale(-1,1)";
+          return "DienteSupIzq";
         case "inf_der":
-          return "scale(1,-1)";
+          return "DienteInfDer";
         case "inf_izq":
-          return "scale(-1,-1)";
+          return "DienteInfIzq";
         default:
-          return "";
+          return "DienteSupDer";
       }
     },
   },

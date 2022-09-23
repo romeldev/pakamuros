@@ -19,12 +19,27 @@ class DienteClass {
         this.condiciones = tempCond;
     }
 
+    get getComponentName() {
+        let cuadrante = this.cuadrante_text
+            .replace("_infante", "");
+        switch (cuadrante) {
+            case "sup_izq":
+                return "DienteSupIzq";
+            case "inf_der":
+                return "DienteInfDer";
+            case "inf_izq":
+                return "DienteInfIzq";
+            default:
+                return "DienteSupDer";
+        }
+    }
+
     get getTransformSvg() {
         let cuadrante = this.cuadrante_text
             .replace("_infante", "");
         switch (cuadrante) {
             case "sup_izq":
-                return "-webkit-box-reflect: left";
+                return "scale(-1,1)";
             case "inf_der":
                 return "scale(1,-1)";
             case "inf_izq":
@@ -49,4 +64,5 @@ class DienteClass {
     }
 }
 
+window.DienteClass = DienteClass;
 export default DienteClass;
