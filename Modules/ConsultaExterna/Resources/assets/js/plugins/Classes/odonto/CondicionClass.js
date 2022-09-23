@@ -1,10 +1,11 @@
 class DienteCondicionClass {
-    constructor({  seccion_id, condicion_id, condicion_clave, seccion_clave,no_seccion, especial, group, mixed, text, texto, tiene_estado, value, estado }) {
+    constructor({ seccion_id, condicion_id, condicion_clave, seccion_clave, texto_class, no_seccion, especial, group, mixed, text, texto, tiene_estado, value, estado }) {
         this.seccion_id = seccion_id;
         this.condicion_id = condicion_id || value;
         this.no_seccion = no_seccion;
         this.condicion_clave = condicion_clave;
         this.seccion_clave = seccion_clave;
+        this.texto_class = texto_class;
         this.especial = especial;
         this.group = group;
         this.mixed = mixed;
@@ -16,6 +17,10 @@ class DienteCondicionClass {
 
     get getClasses() {
         return `${this.condicion_clave} ${this.tiene_estado ? (this.estado ? 'svg-blue' : 'svg-red') : ''}`;
+    }
+
+    get getTextoClass() {
+        return this.texto_class ?? (this.tiene_estado ? (this.estado ? 'blue--text' : 'red--text') : null);
     }
 }
 window.DienteCondicionClass = DienteCondicionClass;

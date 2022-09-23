@@ -47,6 +47,7 @@ class Condicion extends Model
                         'group'    => $item->nombre,
                         'no_seccion'      => $child->no_seccion,
                         'condicion_clave' => $child->clave,
+                        'texto_class'     => $child->texto_class,
                         'tiene_estado'    => $child->tiene_estado,
                     ];
                 });
@@ -60,6 +61,7 @@ class Condicion extends Model
                     'group'    => $item->nombre,
                     'no_seccion'      => $item->no_seccion,
                     'condicion_clave' => $item->clave,
+                    'texto_class'     => $item->texto_class,
                     'tiene_estado'    => $item->tiene_estado,
                 ];
             }

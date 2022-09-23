@@ -19,6 +19,14 @@ class DienteClass {
         this.condiciones = tempCond;
     }
 
+    get getCondicionesArray(){
+        let array = [];
+        this.condiciones.forEach((cond) => {
+            array.push(cond);
+        });
+        return array;
+    }
+
     get getComponentName() {
         let cuadrante = this.cuadrante_text
             .replace("_infante", "");
@@ -60,7 +68,13 @@ class DienteClass {
     }
 
     get getClassText() {
-        return "red--text";
+        let default_text = "red--text";
+        this.condiciones.forEach((cond) => {
+            if (cond.getTextoClass) {
+                default_text = cond.getTextoClass;
+            }
+        });
+        return default_text;
     }
 }
 

@@ -90,6 +90,16 @@
       :class="[needle(condiciones.get('diastema')).getClasses]"
       @seccionClick="$emit('seccionClick', $event)"
     ></Diastema>
+    <Fusion
+      v-if="condiciones.has('fusion')"
+      :class="[needle(condiciones.get('fusion')).getClasses]"
+      @seccionClick="$emit('seccionClick', $event)"
+    ></Fusion>
+    <PiezaAusente
+      v-if="condiciones.has('pieza_dentaria_ausente')"
+      :class="[needle(condiciones.get('pieza_dentaria_ausente')).getClasses]"
+      @seccionClick="$emit('seccionClick', $event)"
+    ></PiezaAusente>
   </svg>
 </template>
 
@@ -108,6 +118,8 @@ import OcluTipoCincoB from "../oclusales/TipoCincoB.vue";
 import OcluTipoCincoC from "../oclusales/TipoCincoC.vue";
 import Corona from "../condiciones/corona.vue";
 import Diastema from "../condiciones/diastema.vue";
+import Fusion from "../condiciones/fusion.vue";
+import PiezaAusente from "../condiciones/piezaAusente.vue";
 export default {
   name: "Diente",
   props: {
@@ -130,6 +142,8 @@ export default {
     OcluTipoCincoC,
     Corona,
     Diastema,
+    Fusion,
+    PiezaAusente,
   },
   methods: {
     getClass(condiciones) {

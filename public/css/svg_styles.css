@@ -126,9 +126,20 @@
 }
 
 /*CONDICIONES DENTALES*/
+.svg-fusion {
+    fill: none !important;
+    stroke: blue;
+    user-select: none;
+}
 .svg-corona {
     fill: none !important;
     user-select: none;
+}
+
+.svg-pieza-dentaria-ausente{
+    fill: none !important;
+    stroke: blue;
+    stroke-width: 0.2rem;
 }
 
 .svg-diastema{
