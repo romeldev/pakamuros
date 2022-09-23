@@ -237,6 +237,9 @@ export default {
     },
 
     methods: {
+        selectItem(item) {
+            this.$emit('selected', {paciente: item, tipo_busqueda: this.form.tipo_busqueda})
+        },
 
         openForm() {
             this.dialog = true

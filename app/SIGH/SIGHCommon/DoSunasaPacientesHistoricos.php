@@ -8,6 +8,7 @@ class DoSunasaPacientesHistoricos extends ModelSIGH {
     protected $primaryKey = 'idSunasaPacienteHistorico';
 
     protected $fillable = [
+        'idPaciente',
         'IdUsuarioAuditoria',
         'idSunasaPacienteHistorico',
         'IdPaciente',

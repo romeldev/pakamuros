@@ -23,4 +23,9 @@ class DOAtencionEmergencia extends ModelSIGH {
         'IdAtencion',
         'IdAtencionEmergencia',
     ];
+
+    public static function Insertar()
+    {
+        dd('DOAtencionEmergencia.php Insertar');
+    }
 }

@@ -33,7 +33,7 @@
                 <!-- registro.NombreServicioIngreso(IdServicioIngreso) -->
                 <v-col cols="8">
                     <v-text-field dense
-                        label="Servicio"
+                        :label="`Servicio ${form.registro.IdServicioIngreso||''}`"
                         v-model="form.registro.NombreServicioIngreso"
                         hide-details="auto"
                         :error="form.errors.has('registro.IdServicioIngreso')"
@@ -136,6 +136,9 @@
                 <!-- registro.IdTipoEdad -->
                 <v-col cols="4">
                     <v-select dense
+                        :items="edadTipos"
+                        item-value="IdTipoEdad"
+                        item-text="DescripcionLarga"
                         label="Edad Tipo"
                         v-model="form.registro.IdTipoEdad"
                         hide-details="auto"
@@ -218,6 +221,7 @@
 export default {
     props: {
         form: { type: Object },
+        edadTipos: { type: Array, default: () => [] },
         servicioTipos: { type: Array, default: () => [] },
         origenTipos: { type: Array, default: () => [] },
         gravedadOpciones: { type: Array, default: () => [] },
@@ -247,7 +251,7 @@ export default {
 
     mounted() {
 
-        
+
     },
 
     methods: {
@@ -295,11 +299,12 @@ export default {
         },
 
         openBuscarServicio() {
-            this.$refs.buscarServicio.openForm('2')
+            this.$refs.buscarServicio.openForm(this.form.registro.IdTipoServicio)
         },
 
         openBuscarMedico() {
-            this.$refs.buscarMedico.openForm('38')
+            // const servicioId = '38'
+            this.$refs.buscarMedico.openForm(this.form.registro.IdEspecialidad)
         },
 
         handleBuscarMedico(item) {
@@ -309,11 +314,27 @@ export default {
             this.form.registro.CodigoMedicoIngreso = item.CodigoPlanilla
         },
 
-        handleBuscarServicio(item) {
+        async handleBuscarServicio(item) {
+            // console.log('handleBuscarServicio', item)
             this.$refs.buscarServicio.closeForm()
             this.form.registro.IdServicioIngreso = item.IdServicio
             this.form.registro.CodigoServicioIngreso = item.Codigo
             this.form.registro.NombreServicioIngreso = item.Nombre
+
+            //consultar servicio
+            try {
+                const params = {
+                    service: 'getServicioPorId',
+                    IdServicio: item.IdServicio,
+                }
+                const {data} = await axios.get('/common', {params})
+                this.form.registro.IdEspecialidad = data.servicio.IdEspecialidad
+                this.form.registro.IdProductoServicio = data.servicio.IdProducto
+            } catch (error) {
+                this.form.registro.IdEspecialidad = null
+                this.form.registro.IdProductoServicio = null
+                this.$toast('error', 'No se pudo cargar datos del servicio para obtener la especialidad')
+            }
         }
     }
 }

@@ -1,0 +1,32 @@
+<?php
+
+namespace App\SIGH\SIGHCommon;
+
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Distrito extends ModelSIGH {
+
+    protected $table = 'Distritos';
+    protected $primaryKey = 'IdDistrito';
+
+    protected $fillable = [
+        'IdDistrito',
+        'Nombre',
+        'IdProvincia',
+        'IdReniec',
+        'nombreEncriptado',
+    ];
+
+
+    public function provincia(): BelongsTo
+    {
+        return $this->belongsTo(Provincia::class, 'IdProvincia', 'IdProvincia');
+    }
+
+    public function centrosPoblados(): HasMany
+    {
+        return $this->hasMany(CentroPoblado::class, 'IdDistrito', 'IdDistrito');
+    }
+
+}

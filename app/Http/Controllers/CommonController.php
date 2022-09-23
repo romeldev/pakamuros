@@ -190,4 +190,9 @@ class CommonController extends Controller
         $data['tipo_formatos'] = ProcedureSIS::TipoFormatoSIS();
         return response()->json($data);
     }
+
+    private function getServicioPorId($request) {
+        $data['servicio'] = Procedure::ServiciosSeleccionarPorId($request->IdServicio);
+        return response()->json($data);
+    }
 }

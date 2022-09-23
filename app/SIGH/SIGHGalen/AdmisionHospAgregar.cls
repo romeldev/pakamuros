@@ -1,49 +1,49 @@
-Function AdmisionHospAgregar(oDOCuentaAtencion As DOCuentaAtencion, oDoAtencion As DOAtencion, oDOPaciente As doPaciente, _
-                             oDoHistoria As DOHistoriaClinica, lIdTipoNumeracionAnterior As sghTipoNumeracionDeNroHistoria, _
-                             oOcupaciones As Collection, oDiagnosticos As Collection, oProcedimientos As Collection, _
-                             oExamenes As Collection, oNacimientos As Collection, lIdHistoriaAnterior As Long, _
-                             oDOAtencionEmergencia As DOAtencionEmergencia, oDOAtencionPadre As DOAtencion, _
-                             lbPacienteNN As Boolean, lnIdTablaLISTBARITEMS As Long, lcNombrePc As String, _
-                             lcObservacionesAuditoria As String, lnIdNacimientoSeleccionado As Long, _
-                             oDoSunasaPacientesHistoricos As DoSunasaPacientesHistoricos, _
-                             mo_DoAtencionDatosAdicionales As DoAtencionDatosAdicionales, _
-                             lbElServicioEsObservacionDeEmergencia As Boolean, _
-                             Optional oDOPacienteDatosAdd As DoPacienteDatosAdd = Nothing) As Boolean
-Dim oConexion As New ADODB.Connection
-Dim oPaciente As New Pacientes
-Dim oCuentaAtencion As New CuentasAtencion
-Dim oAtencion As New Atenciones
-Dim bProcesoOK As Boolean
-Dim oDOHistoriaSolicitada As New DOHistoriaSolicitada
-Dim oHistoriaSolicitada As New HistoriasSolicitadas
-Dim bPacienteNuevo As Boolean
-Dim oHistoria As New HistoriasClinicas
-Dim oCama As New Camas
-Dim oAtencionesDx As New AtencionesDiagnosticos
-Dim oEstanciaHospitalaria As New AtencionesEstanciaHosp
-Dim oAtencionDiagnostico As New AtencionesDiagnosticos
-Dim oAtencionesNacimientos As New AtencionesNacimientos
-'WCG_20060320
-Dim oFacturacionServicioDespacho As New FacturacionServicioDespacho
-Dim oFacturacionServicioPagos As New FacturacionServicioPagos
-Dim oFacturacionServicioFinan As New FacturacionServicioFin
-Dim oFactServicioPagos As New FactOrdenServicioPagos
-Dim oCatalogoServicios As New CatalogoServicios
-Dim oDOFacturacionServicios As New DOFacturacionServicios
-Dim mo_ReglasFacturacion As New ReglasFacturacion
-Dim oFactOrdenesServicio As New FactOrdenServicio
-Dim oSunasaPacientesHistoricos As New SunasaPacientesHistoricos
-Dim oAtencionesDatosAdicionales As New AtencionesDatosAdicionales
-Dim oBuscaCodigoNombre As New SIGHNegocios.ReglasComunes
-Dim oDOAtencionNacimiento As New DOAtencionNacimiento
-Dim oDoAtencionesHijoMadre As New DoAtencionesHijoMadre, oAtencionesHijoMadre As New AtencionesHijoMadre
-Dim lcCodigoNombre As String
-Dim oRsTmp As New Recordset
-Dim ml_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
+Function AdmisionHospAgregar(
+    oDOCuentaAtencion As DOCuentaAtencion, oDoAtencion As DOAtencion, oDOPaciente As doPaciente, _
+    oDoHistoria As DOHistoriaClinica, lIdTipoNumeracionAnterior As sghTipoNumeracionDeNroHistoria, _
+    oOcupaciones As Collection, oDiagnosticos As Collection, oProcedimientos As Collection, _
+    oExamenes As Collection, oNacimientos As Collection, lIdHistoriaAnterior As Long, _
+    oDOAtencionEmergencia As DOAtencionEmergencia, oDOAtencionPadre As DOAtencion, _
+    lbPacienteNN As Boolean, lnIdTablaLISTBARITEMS As Long, lcNombrePc As String, _
+    lcObservacionesAuditoria As String, lnIdNacimientoSeleccionado As Long, _
+    oDoSunasaPacientesHistoricos As DoSunasaPacientesHistoricos, _
+    mo_DoAtencionDatosAdicionales As DoAtencionDatosAdicionales, _
+    lbElServicioEsObservacionDeEmergencia As Boolean, _
+    Optional oDOPacienteDatosAdd As DoPacienteDatosAdd = Nothing
+) As Boolean
+    Dim oConexion As New ADODB.Connection
+    Dim oPaciente As New Pacientes
+    Dim oCuentaAtencion As New CuentasAtencion
+    Dim oAtencion As New Atenciones
+    Dim bProcesoOK As Boolean
+    Dim oDOHistoriaSolicitada As New DOHistoriaSolicitada
+    Dim oHistoriaSolicitada As New HistoriasSolicitadas
+    Dim bPacienteNuevo As Boolean
+    Dim oHistoria As New HistoriasClinicas
+    Dim oCama As New Camas
+    Dim oAtencionesDx As New AtencionesDiagnosticos
+    Dim oEstanciaHospitalaria As New AtencionesEstanciaHosp
+    Dim oAtencionDiagnostico As New AtencionesDiagnosticos
+    Dim oAtencionesNacimientos As New AtencionesNacimientos
+    'WCG_20060320
+    Dim oFacturacionServicioDespacho As New FacturacionServicioDespacho
+    Dim oFacturacionServicioPagos As New FacturacionServicioPagos
+    Dim oFacturacionServicioFinan As New FacturacionServicioFin
+    Dim oFactServicioPagos As New FactOrdenServicioPagos
+    Dim oCatalogoServicios As New CatalogoServicios
+    Dim oDOFacturacionServicios As New DOFacturacionServicios
+    Dim mo_ReglasFacturacion As New ReglasFacturacion
+    Dim oFactOrdenesServicio As New FactOrdenServicio
+    Dim oSunasaPacientesHistoricos As New SunasaPacientesHistoricos
+    Dim oAtencionesDatosAdicionales As New AtencionesDatosAdicionales
+    Dim oBuscaCodigoNombre As New SIGHNegocios.ReglasComunes
+    Dim oDOAtencionNacimiento As New DOAtencionNacimiento
+    Dim oDoAtencionesHijoMadre As New DoAtencionesHijoMadre, oAtencionesHijoMadre As New AtencionesHijoMadre
+    Dim lcCodigoNombre As String
+    Dim oRsTmp As New Recordset
+    Dim ml_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
 
     oConexion.Open sighEntidades.CadenaConexion
-    
-    
     
     Set oCuentaAtencion.Conexion = oConexion
     Set oAtencion.Conexion = oConexion
@@ -105,8 +105,7 @@ Dim ml_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
         End Select
     
     Else
-    'Paciente antiguo
-        
+        'Paciente antiguo
         'Agregar historia clinica (Si es tenia historia temporal y ahora tiene historia definitiva)
         Select Case lIdTipoNumeracionAnterior
         Case sghHistoriaDefinitivaManual, sghHistoriaDefinitivaAutomatica, sghHistoriaDefinitivaReciclada
@@ -145,8 +144,6 @@ Dim ml_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
         
         
     End If
-    
-   
    
     'Agregar cuenta atenci�n
     oDOCuentaAtencion.FechaCreacion = CDate(oDoAtencion.FechaIngreso & " " & oDoAtencion.HoraIngreso)
@@ -166,6 +163,7 @@ Dim ml_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
         End If
     End If
     oDoAtencion.idSunasaPacienteHistorico = oDoSunasaPacientesHistoricos.idSunasaPacienteHistorico
+    
     'Agregar atencion
     oDoAtencion.idPaciente = oDOPaciente.idPaciente
     oDoAtencion.IdCuentaAtencion = oDOCuentaAtencion.IdCuentaAtencion
@@ -174,9 +172,7 @@ Dim ml_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
     End If
     '
     Call mo_ReglasSeguridad.AuditoriaAgregarV(oDoAtencion.IdUsuarioAuditoria, "A", oDoAtencion.idAtencion, "Atenciones", oConexion, lnIdTablaLISTBARITEMS, lcNombrePc, lcObservacionesAuditoria)    'ListBarItems.idListItem
-    
     'PJLLE 11052017 ATENCION DE ENFERMERIA DE ACUERDO A PRIORIDAD
-   
     
     'Agregar solicitud de prestamo
     Select Case oDoHistoria.IdTipoNumeracion
@@ -190,8 +186,6 @@ Dim ml_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
             bProcesoOK = False: ms_MensajeError = oHistoriaSolicitada.MensajeError: GoTo Terminar
         End If
     End Select
-    
-    
     
     'Modificar la atencion asociada si es que la tuviera
     'Coloca los datos de alta
@@ -357,11 +351,13 @@ Dim ml_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
     If oAtencionesNacimientos.AsignaNULLidPacienteNacido(oDOPaciente.idPaciente) = False Then
        ms_MensajeError = oAtencionesNacimientos.MensajeError: GoTo Terminar
     End If
+
     oDoAtencionesHijoMadre.idAtencion = oDoAtencion.idAtencion
     oDoAtencionesHijoMadre.IdUsuarioAuditoria = oDOPaciente.IdUsuarioAuditoria
     If oAtencionesHijoMadre.Eliminar(oDoAtencionesHijoMadre) = False Then
        ms_MensajeError = oAtencionesHijoMadre.MensajeError: GoTo Terminar
     End If
+
     If lnIdNacimientoSeleccionado > 0 Then
        Dim lnIdAtencionMadre As Long
        oDOAtencionNacimiento.idNacimiento = lnIdNacimientoSeleccionado
@@ -389,10 +385,11 @@ Dim ml_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
           End If
        End If
     End If
+
     'datos adicionales
-     'If oDoAtencion.idTipoServicio = sghEmergenciaConsultorios And oDoAtencion.idFuenteFinanciamiento = 3 Then
+    'If oDoAtencion.idTipoServicio = sghEmergenciaConsultorios And oDoAtencion.idFuenteFinanciamiento = 3 Then
      
-     If oDoAtencion.idTipoServicio = sghEmergenciaConsultorios Then
+    If oDoAtencion.idTipoServicio = sghEmergenciaConsultorios Then
         Dim oDoFactOrdenServEmer As New DoFactOrdenServ
         Dim Orden As Long
         With oDoFactOrdenServEmer
@@ -413,14 +410,14 @@ Dim ml_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
         End With
 
    
-          'orden = oFactOrdenesServicio.InsertarPrioridad(oDoFactOrdenServEmer, oDoAtencion.IdTipoGravedad)
-'
-'            If Not oFactOrdenesServicio.ValidarAdmisionEmergencia(oDoFactOrdenServEmer) Then
-'                           bProcesoOK = False: GoTo Terminar
-'                       End If
-'                  End If
-'
-'             End If
+                'orden = oFactOrdenesServicio.InsertarPrioridad(oDoFactOrdenServEmer, oDoAtencion.IdTipoGravedad)
+        '
+        '            If Not oFactOrdenesServicio.ValidarAdmisionEmergencia(oDoFactOrdenServEmer) Then
+        '                           bProcesoOK = False: GoTo Terminar
+        '                       End If
+        '                  End If
+        '
+        '             End If
            
            If ml_ReglasFacturacion.TiposFinanciamientoGeneraReciboPago(oDoAtencion.IdFormaPago, oConexion) = True Then
 
@@ -428,10 +425,10 @@ Dim ml_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
                            bProcesoOK = False: GoTo Terminar
                End If
               
-                
-'             End If
-'
-'              mo_idOrdenPago = oFactOrdenesServicio.InsertarPrioridadParticular(oDoFactOrdenServEmer, oDoAtencion.idFuenteFinanciamiento)
+                        
+        '             End If
+        '
+        '              mo_idOrdenPago = oFactOrdenesServicio.InsertarPrioridadParticular(oDoFactOrdenServEmer, oDoAtencion.idFuenteFinanciamiento)
 
            Else
 
@@ -444,53 +441,55 @@ Dim ml_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
     If Not oAtencionesDatosAdicionales.Insertar(mo_DoAtencionDatosAdicionales) Then
         bProcesoOK = False: ms_MensajeError = oAtencionesDatosAdicionales.MensajeError: GoTo Terminar
     End If
+
     If mo_DoAtencionDatosAdicionales.idSiaSis > 0 Then
        Call mo_ReglasSeguridad.AuditoriaAgregarV(oDoAtencion.IdUsuarioAuditoria, "A", oDoAtencion.IdCuentaAtencion, "FUA", oConexion, 1345, lcNombrePc, "Cod.Prestacion FUA: " & mo_DoAtencionDatosAdicionales.FuaCodigoPrestacion & " N� Cuenta: " & oDoAtencion.IdCuentaAtencion)
     End If
-    '
-    
+
     If Not oAtencionesDatosAdicionales.AgregarDatosAdicionalesNroexp(mo_DoAtencionDatosAdicionales) Then
          bProcesoOK = False: ms_MensajeError = oAtencionesDatosAdicionales.MensajeError: GoTo Terminar
     End If
+
+
     ms_MensajeError = ""
-Terminar:
-    If bProcesoOK Then
-        AdmisionHospAgregar = True
-        oConexion.CommitTrans
-    Else
-        If Err.Description <> "" Then
-           ms_MensajeError = Err.Description
+    Terminar:
+        If bProcesoOK Then
+            AdmisionHospAgregar = True
+            oConexion.CommitTrans
+        Else
+            If Err.Description <> "" Then
+            ms_MensajeError = Err.Description
+            End If
+            AdmisionHospAgregar = False
+            oConexion.RollbackTrans
         End If
-        AdmisionHospAgregar = False
-        oConexion.RollbackTrans
-    End If
-    oConexion.Close
-    Set oConexion = Nothing
-    Set oPaciente = Nothing
-    Set oCuentaAtencion = Nothing
-    Set oAtencion = Nothing
-    Set oDOHistoriaSolicitada = Nothing
-    Set oHistoriaSolicitada = Nothing
-    Set oHistoria = Nothing
-    Set oCama = Nothing
-    Set oAtencionesDx = Nothing
-    Set oEstanciaHospitalaria = Nothing
-    Set oAtencionDiagnostico = Nothing
-    Set oAtencionesNacimientos = Nothing
-    Set oFacturacionServicioDespacho = Nothing
-    Set oFacturacionServicioPagos = Nothing
-    Set oFacturacionServicioFinan = Nothing
-    Set oFactServicioPagos = Nothing
-    Set oCatalogoServicios = Nothing
-    Set oDOFacturacionServicios = Nothing
-    Set mo_ReglasFacturacion = Nothing
-    Set oFactOrdenesServicio = Nothing
-    Set oBuscaCodigoNombre = Nothing
-    Set oRsTmp = Nothing
-    Set oSunasaPacientesHistoricos = Nothing
-    Set oAtencionesDatosAdicionales = Nothing
-    Set oDOAtencionNacimiento = Nothing
-    Set oDoAtencionesHijoMadre = Nothing
-    Set oAtencionesHijoMadre = Nothing
+        oConexion.Close
+        Set oConexion = Nothing
+        Set oPaciente = Nothing
+        Set oCuentaAtencion = Nothing
+        Set oAtencion = Nothing
+        Set oDOHistoriaSolicitada = Nothing
+        Set oHistoriaSolicitada = Nothing
+        Set oHistoria = Nothing
+        Set oCama = Nothing
+        Set oAtencionesDx = Nothing
+        Set oEstanciaHospitalaria = Nothing
+        Set oAtencionDiagnostico = Nothing
+        Set oAtencionesNacimientos = Nothing
+        Set oFacturacionServicioDespacho = Nothing
+        Set oFacturacionServicioPagos = Nothing
+        Set oFacturacionServicioFinan = Nothing
+        Set oFactServicioPagos = Nothing
+        Set oCatalogoServicios = Nothing
+        Set oDOFacturacionServicios = Nothing
+        Set mo_ReglasFacturacion = Nothing
+        Set oFactOrdenesServicio = Nothing
+        Set oBuscaCodigoNombre = Nothing
+        Set oRsTmp = Nothing
+        Set oSunasaPacientesHistoricos = Nothing
+        Set oAtencionesDatosAdicionales = Nothing
+        Set oDOAtencionNacimiento = Nothing
+        Set oDoAtencionesHijoMadre = Nothing
+        Set oAtencionesHijoMadre = Nothing
 
 End Function

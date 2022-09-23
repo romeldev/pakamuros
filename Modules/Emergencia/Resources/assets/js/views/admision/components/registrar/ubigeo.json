@@ -1,0 +1,36 @@
+{
+
+    "paises": {
+        "160": {
+            "id": "160",
+            "name": "Peru",
+            "departamentos": {
+                "6": {
+                    "id": "6",
+                    "name": "Cajamarca",
+                    "distritos": {
+                        "60608": {
+                            "id": "60608",
+                            "name": "San Andres de Cutervo",
+                            "centros": {
+                                "123": {
+                                    "id": "123",
+                                    "name": "Gramalote"
+                                }
+                            }
+                        },
+                        "60609": {
+                            "id": "60603",
+                            "name": "Socota"
+                        }
+                    }
+                },
+
+                "7": {
+
+                }
+            }
+        }
+    }
+    
+}

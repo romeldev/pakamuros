@@ -75,4 +75,9 @@ class DOPaciente extends ModelSIGH {
     {
         return $this->belongsTo(DOHistoriaClinica::class, 'NroHistoriaClinica', 'NroHistoriaClinica');
     }
+
+    public static function Modificar()
+    {
+        dd('DOPaciente.php Modificar');
+    }
 }

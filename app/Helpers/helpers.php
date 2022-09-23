@@ -99,4 +99,17 @@ if (!function_exists('auditStore')) {
     }
 }
 
+if (!function_exists('dbNow')) {
+    function nowDB($format=null, $conn=null)
+    {
+        $conn = $conn?? 'sqlsrv_sigh';
+        $datetime = \DB::connection($conn)->select('select CURRENT_TIMESTAMP as datetime')[0]->datetime;
+        $now =  \Carbon\Carbon::parse($datetime);
 
+        if($format){
+            return $now->format($format);
+        }else{
+            return $now;
+        }
+    }
+}

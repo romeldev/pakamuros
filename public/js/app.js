@@ -18750,7 +18750,6 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _registrar_BuscarPaciente_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./../registrar/BuscarPaciente.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/registrar/BuscarPaciente.vue");
 //
 //
 //
@@ -19004,13 +19003,36 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     form: {
       type: Object
     },
     sexoTipos: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
+    edadTipos: {
       type: Array,
       "default": function _default() {
         return [];
@@ -19051,23 +19073,64 @@ __webpack_require__.r(__webpack_exports__);
       "default": function _default() {
         return [];
       }
-    },
-    edadTipos: {
-      type: Array,
-      "default": function _default() {
-        return [];
-      }
     }
-  },
-  components: {
-    BuscarPaciente: _registrar_BuscarPaciente_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
   mounted: function mounted() {
     console.log(this.$moment);
   },
+  computed: {
+    editEdad: function editEdad() {
+      // se puede editar la edad siempre que no tenga fecha nacimiento o sea un NN
+      return !this.form.paciente.datos.FechaNacimiento;
+    }
+  },
+  watch: {
+    'form.paciente.datos.FechaNacimiento': {
+      immediate: true,
+      handler: function handler(value) {
+        this.calEdad();
+      }
+    },
+    'form.paciente.datos.HoraNacimiento': {
+      immediate: true,
+      handler: function handler(value) {
+        this.calEdad();
+      }
+    }
+  },
   methods: {
-    openBuscarPaciente: function openBuscarPaciente() {
-      this.$refs.buscarPaciente.openForm();
+    calEdad: function calEdad() {
+      var fechaNac = this.form.paciente.datos.FechaNacimiento;
+      var horaNac = this.form.paciente.datos.HoraNacimiento;
+
+      if (fechaNac) {
+        var fechaHoraNac = horaNac ? fechaNac + ' ' + horaNac : fechaNac; // console.log({fechaHoraNac})
+
+        var years = this.$moment().diff(fechaHoraNac, 'years', false);
+        var months = this.$moment().diff(fechaHoraNac, 'months', false);
+        var days = this.$moment().diff(fechaHoraNac, 'days', false);
+        var hours = this.$moment().diff(fechaHoraNac, 'hours', false);
+
+        if (years > 0) {
+          this.form.paciente.datos.Edad = years;
+          this.form.paciente.datos.IdTipoEdad = '1';
+        } else if (months > 0) {
+          this.form.paciente.datos.Edad = months;
+          this.form.paciente.datos.IdTipoEdad = '2';
+        } else if (days > 0) {
+          this.form.paciente.datos.Edad = days;
+          this.form.paciente.datos.IdTipoEdad = '3';
+        } else {
+          this.form.paciente.datos.Edad = hours;
+          this.form.paciente.datos.IdTipoEdad = '4';
+        }
+      } else {
+        this.form.paciente.datos.Edad = null;
+        this.form.paciente.datos.IdTipoEdad = null;
+      }
+
+      this.form.registro.IdTipoEdad = this.form.paciente.datos.IdTipoEdad;
+      this.form.registro.Edad = this.form.paciente.datos.Edad;
     }
   }
 });
@@ -19610,7 +19673,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       procedenciaCentrosPoblados: [],
       nacimientoProvincias: [],
       nacimientoDistritos: [],
-      nacimientoCentrosPoblados: []
+      nacimientoCentrosPoblados: [],
+      autoload: false
     };
   },
   mounted: function mounted() {
@@ -19619,52 +19683,39 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     this.getNacimientoProvincias();
   },
   methods: {
-    // domicilio
-    getDomicilioProvincias: function getDomicilioProvincias() {
+    loadAutoSelect: function loadAutoSelect() {
       var _this = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-        var params, _yield$_this$form$get, data;
-
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                _this.form.paciente.ubigeo.IdProvinciaDomicilio = null;
-                _this.form.paciente.ubigeo.IdDistritoDomicilio = null;
-                _this.form.paciente.ubigeo.IdCentroPobladoDomicilio = null;
-                _context.prev = 3;
-                params = {
-                  service: 'getProvinciasPorDepartamento',
-                  departamento_id: _this.form.paciente.ubigeo.IdDepartamentoDomicilio
-                };
+                _this.autoload = true;
+                _context.next = 3;
+                return _this.getDomicilioProvincias();
+
+              case 3:
+                _context.next = 5;
+                return _this.getProcedenciaProvincias();
+
+              case 5:
                 _context.next = 7;
-                return _this.form.get('/common', {
-                  params: params
-                });
+                return _this.getNacimientoProvincias();
 
               case 7:
-                _yield$_this$form$get = _context.sent;
-                data = _yield$_this$form$get.data;
-                _this.domicilioProvincias = data.provincias;
-                _context.next = 15;
-                break;
+                _this.autoload = false;
 
-              case 12:
-                _context.prev = 12;
-                _context.t0 = _context["catch"](3);
-
-                _this.$toast('error', _context.t0.message);
-
-              case 15:
+              case 8:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, null, [[3, 12]]);
+        }, _callee);
       }))();
     },
-    getDomicilioDistritos: function getDomicilioDistritos() {
+    // domicilio
+    getDomicilioProvincias: function getDomicilioProvincias() {
       var _this2 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
@@ -19674,40 +19725,54 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context2.prev = _context2.next) {
               case 0:
-                _this2.form.paciente.ubigeo.IdDistritoDomicilio = null;
-                _this2.form.paciente.ubigeo.IdCentroPobladoDomicilio = null;
-                _context2.prev = 2;
+                if (!_this2.autoload) {
+                  _this2.form.paciente.ubigeo.IdProvinciaDomicilio = null;
+                  _this2.form.paciente.ubigeo.IdDistritoDomicilio = null;
+                  _this2.form.paciente.ubigeo.IdCentroPobladoDomicilio = null;
+                }
+
+                _context2.prev = 1;
                 params = {
-                  service: 'getDistritosPorProvincia',
-                  provincia_id: _this2.form.paciente.ubigeo.IdProvinciaDomicilio
+                  service: 'getProvinciasPorDepartamento',
+                  departamento_id: _this2.form.paciente.ubigeo.IdDepartamentoDomicilio
                 };
-                _context2.next = 6;
+                _context2.next = 5;
                 return _this2.form.get('/common', {
                   params: params
                 });
 
-              case 6:
+              case 5:
                 _yield$_this2$form$ge = _context2.sent;
                 data = _yield$_this2$form$ge.data;
-                _this2.domicilioDistritos = data.distritos;
-                _context2.next = 14;
-                break;
+                _this2.domicilioProvincias = data.provincias;
+
+                if (!_this2.autoload) {
+                  _context2.next = 11;
+                  break;
+                }
+
+                _context2.next = 11;
+                return _this2.getDomicilioDistritos();
 
               case 11:
-                _context2.prev = 11;
-                _context2.t0 = _context2["catch"](2);
+                _context2.next = 16;
+                break;
+
+              case 13:
+                _context2.prev = 13;
+                _context2.t0 = _context2["catch"](1);
 
                 _this2.$toast('error', _context2.t0.message);
 
-              case 14:
+              case 16:
               case "end":
                 return _context2.stop();
             }
           }
-        }, _callee2, null, [[2, 11]]);
+        }, _callee2, null, [[1, 13]]);
       }))();
     },
-    getDomicilioCentrosPoblados: function getDomicilioCentrosPoblados() {
+    getDomicilioDistritos: function getDomicilioDistritos() {
       var _this3 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
@@ -19717,39 +19782,44 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context3.prev = _context3.next) {
               case 0:
-                _context3.prev = 0;
+                if (!_this3.autoload) {
+                  _this3.form.paciente.ubigeo.IdDistritoDomicilio = null;
+                  _this3.form.paciente.ubigeo.IdCentroPobladoDomicilio = null;
+                }
+
+                _context3.prev = 1;
                 params = {
-                  service: 'getCentrosPobladosPorDistrito',
-                  distrito_id: _this3.form.paciente.ubigeo.IdDistritoDomicilio
+                  service: 'getDistritosPorProvincia',
+                  provincia_id: _this3.form.paciente.ubigeo.IdProvinciaDomicilio
                 };
-                _context3.next = 4;
+                _context3.next = 5;
                 return _this3.form.get('/common', {
                   params: params
                 });
 
-              case 4:
+              case 5:
                 _yield$_this3$form$ge = _context3.sent;
                 data = _yield$_this3$form$ge.data;
-                _this3.domicilioCentrosPoblados = data.centros_poblados;
-                _context3.next = 12;
+                _this3.domicilioDistritos = data.distritos;
+                if (_this3.autoload) _this3.getDomicilioCentrosPoblados();
+                _context3.next = 14;
                 break;
 
-              case 9:
-                _context3.prev = 9;
-                _context3.t0 = _context3["catch"](0);
+              case 11:
+                _context3.prev = 11;
+                _context3.t0 = _context3["catch"](1);
 
                 _this3.$toast('error', _context3.t0.message);
 
-              case 12:
+              case 14:
               case "end":
                 return _context3.stop();
             }
           }
-        }, _callee3, null, [[0, 9]]);
+        }, _callee3, null, [[1, 11]]);
       }))();
     },
-    // procedencia
-    getProcedenciaProvincias: function getProcedenciaProvincias() {
+    getDomicilioCentrosPoblados: function getDomicilioCentrosPoblados() {
       var _this4 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
@@ -19759,41 +19829,43 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context4.prev = _context4.next) {
               case 0:
-                _this4.form.paciente.ubigeo.IdProvinciaProcedencia = null;
-                _this4.form.paciente.ubigeo.IdDistritoProcedencia = null;
-                _this4.form.paciente.ubigeo.IdCentroPobladoProcedencia = null;
-                _context4.prev = 3;
+                if (!_this4.autoload) {
+                  _this4.form.paciente.ubigeo.IdCentroPobladoDomicilio = null;
+                }
+
+                _context4.prev = 1;
                 params = {
-                  service: 'getProvinciasPorDepartamento',
-                  departamento_id: _this4.form.paciente.ubigeo.IdDepartamentoProcedencia
+                  service: 'getCentrosPobladosPorDistrito',
+                  distrito_id: _this4.form.paciente.ubigeo.IdDistritoDomicilio
                 };
-                _context4.next = 7;
+                _context4.next = 5;
                 return _this4.form.get('/common', {
                   params: params
                 });
 
-              case 7:
+              case 5:
                 _yield$_this4$form$ge = _context4.sent;
                 data = _yield$_this4$form$ge.data;
-                _this4.procedenciaProvincias = data.provincias;
-                _context4.next = 15;
+                _this4.domicilioCentrosPoblados = data.centros_poblados;
+                _context4.next = 13;
                 break;
 
-              case 12:
-                _context4.prev = 12;
-                _context4.t0 = _context4["catch"](3);
+              case 10:
+                _context4.prev = 10;
+                _context4.t0 = _context4["catch"](1);
 
                 _this4.$toast('error', _context4.t0.message);
 
-              case 15:
+              case 13:
               case "end":
                 return _context4.stop();
             }
           }
-        }, _callee4, null, [[3, 12]]);
+        }, _callee4, null, [[1, 10]]);
       }))();
     },
-    getProcedenciaDistritos: function getProcedenciaDistritos() {
+    // procedencia
+    getProcedenciaProvincias: function getProcedenciaProvincias() {
       var _this5 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
@@ -19803,40 +19875,54 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
-                _this5.form.paciente.ubigeo.IdDistritoProcedencia = null;
-                _this5.form.paciente.ubigeo.IdCentroPobladoProcedencia = null;
-                _context5.prev = 2;
+                if (!_this5.autoload) {
+                  _this5.form.paciente.ubigeo.IdProvinciaProcedencia = null;
+                  _this5.form.paciente.ubigeo.IdDistritoProcedencia = null;
+                  _this5.form.paciente.ubigeo.IdCentroPobladoProcedencia = null;
+                }
+
+                _context5.prev = 1;
                 params = {
-                  service: 'getDistritosPorProvincia',
-                  provincia_id: _this5.form.paciente.ubigeo.IdProvinciaProcedencia
+                  service: 'getProvinciasPorDepartamento',
+                  departamento_id: _this5.form.paciente.ubigeo.IdDepartamentoProcedencia
                 };
-                _context5.next = 6;
+                _context5.next = 5;
                 return _this5.form.get('/common', {
                   params: params
                 });
 
-              case 6:
+              case 5:
                 _yield$_this5$form$ge = _context5.sent;
                 data = _yield$_this5$form$ge.data;
-                _this5.procedenciaDistritos = data.distritos;
-                _context5.next = 14;
-                break;
+                _this5.procedenciaProvincias = data.provincias;
+
+                if (!_this5.autoload) {
+                  _context5.next = 11;
+                  break;
+                }
+
+                _context5.next = 11;
+                return _this5.getProcedenciaDistritos();
 
               case 11:
-                _context5.prev = 11;
-                _context5.t0 = _context5["catch"](2);
+                _context5.next = 16;
+                break;
+
+              case 13:
+                _context5.prev = 13;
+                _context5.t0 = _context5["catch"](1);
 
                 _this5.$toast('error', _context5.t0.message);
 
-              case 14:
+              case 16:
               case "end":
                 return _context5.stop();
             }
           }
-        }, _callee5, null, [[2, 11]]);
+        }, _callee5, null, [[1, 13]]);
       }))();
     },
-    getProcedenciaCentrosPoblados: function getProcedenciaCentrosPoblados() {
+    getProcedenciaDistritos: function getProcedenciaDistritos() {
       var _this6 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
@@ -19846,39 +19932,53 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context6.prev = _context6.next) {
               case 0:
-                _context6.prev = 0;
+                if (!_this6.autoload) {
+                  _this6.form.paciente.ubigeo.IdDistritoProcedencia = null;
+                  _this6.form.paciente.ubigeo.IdCentroPobladoProcedencia = null;
+                }
+
+                _context6.prev = 1;
                 params = {
-                  service: 'getCentrosPobladosPorDistrito',
-                  distrito_id: _this6.form.paciente.ubigeo.IdDistritoProcedencia
+                  service: 'getDistritosPorProvincia',
+                  provincia_id: _this6.form.paciente.ubigeo.IdProvinciaProcedencia
                 };
-                _context6.next = 4;
+                _context6.next = 5;
                 return _this6.form.get('/common', {
                   params: params
                 });
 
-              case 4:
+              case 5:
                 _yield$_this6$form$ge = _context6.sent;
                 data = _yield$_this6$form$ge.data;
-                _this6.procedenciaCentrosPoblados = data.centros_poblados;
-                _context6.next = 12;
+                _this6.procedenciaDistritos = data.distritos;
+
+                if (!_this6.autoload) {
+                  _context6.next = 11;
+                  break;
+                }
+
+                _context6.next = 11;
+                return _this6.getProcedenciaCentrosPoblados();
+
+              case 11:
+                _context6.next = 16;
                 break;
 
-              case 9:
-                _context6.prev = 9;
-                _context6.t0 = _context6["catch"](0);
+              case 13:
+                _context6.prev = 13;
+                _context6.t0 = _context6["catch"](1);
 
                 _this6.$toast('error', _context6.t0.message);
 
-              case 12:
+              case 16:
               case "end":
                 return _context6.stop();
             }
           }
-        }, _callee6, null, [[0, 9]]);
+        }, _callee6, null, [[1, 13]]);
       }))();
     },
-    // nacimiento
-    getNacimientoProvincias: function getNacimientoProvincias() {
+    getProcedenciaCentrosPoblados: function getProcedenciaCentrosPoblados() {
       var _this7 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
@@ -19888,41 +19988,43 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context7.prev = _context7.next) {
               case 0:
-                _this7.form.paciente.ubigeo.IdProvinciaNacimiento = null;
-                _this7.form.paciente.ubigeo.IdDistritoNacimiento = null;
-                _this7.form.paciente.ubigeo.IdCentroPobladoNacimiento = null;
-                _context7.prev = 3;
+                if (!_this7.autoload) {
+                  _this7.form.paciente.ubigeo.IdCentroPobladoProcedencia = null;
+                }
+
+                _context7.prev = 1;
                 params = {
-                  service: 'getProvinciasPorDepartamento',
-                  departamento_id: _this7.form.paciente.ubigeo.IdDepartamentoNacimiento
+                  service: 'getCentrosPobladosPorDistrito',
+                  distrito_id: _this7.form.paciente.ubigeo.IdDistritoProcedencia
                 };
-                _context7.next = 7;
+                _context7.next = 5;
                 return _this7.form.get('/common', {
                   params: params
                 });
 
-              case 7:
+              case 5:
                 _yield$_this7$form$ge = _context7.sent;
                 data = _yield$_this7$form$ge.data;
-                _this7.nacimientoProvincias = data.provincias;
-                _context7.next = 15;
+                _this7.procedenciaCentrosPoblados = data.centros_poblados;
+                _context7.next = 13;
                 break;
 
-              case 12:
-                _context7.prev = 12;
-                _context7.t0 = _context7["catch"](3);
+              case 10:
+                _context7.prev = 10;
+                _context7.t0 = _context7["catch"](1);
 
                 _this7.$toast('error', _context7.t0.message);
 
-              case 15:
+              case 13:
               case "end":
                 return _context7.stop();
             }
           }
-        }, _callee7, null, [[3, 12]]);
+        }, _callee7, null, [[1, 10]]);
       }))();
     },
-    getNacimientoDistritos: function getNacimientoDistritos() {
+    // nacimiento
+    getNacimientoProvincias: function getNacimientoProvincias() {
       var _this8 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8() {
@@ -19932,40 +20034,54 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context8.prev = _context8.next) {
               case 0:
-                _this8.form.paciente.ubigeo.IdDistritoNacimiento = null;
-                _this8.form.paciente.ubigeo.IdCentroPobladoNacimiento = null;
-                _context8.prev = 2;
+                if (!_this8.autoload) {
+                  _this8.form.paciente.ubigeo.IdProvinciaNacimiento = null;
+                  _this8.form.paciente.ubigeo.IdDistritoNacimiento = null;
+                  _this8.form.paciente.ubigeo.IdCentroPobladoNacimiento = null;
+                }
+
+                _context8.prev = 1;
                 params = {
-                  service: 'getDistritosPorProvincia',
-                  provincia_id: _this8.form.paciente.ubigeo.IdProvinciaNacimiento
+                  service: 'getProvinciasPorDepartamento',
+                  departamento_id: _this8.form.paciente.ubigeo.IdDepartamentoNacimiento
                 };
-                _context8.next = 6;
+                _context8.next = 5;
                 return _this8.form.get('/common', {
                   params: params
                 });
 
-              case 6:
+              case 5:
                 _yield$_this8$form$ge = _context8.sent;
                 data = _yield$_this8$form$ge.data;
-                _this8.nacimientoDistritos = data.distritos;
-                _context8.next = 14;
-                break;
+                _this8.nacimientoProvincias = data.provincias;
+
+                if (!_this8.autoload) {
+                  _context8.next = 11;
+                  break;
+                }
+
+                _context8.next = 11;
+                return _this8.getNacimientoDistritos();
 
               case 11:
-                _context8.prev = 11;
-                _context8.t0 = _context8["catch"](2);
+                _context8.next = 16;
+                break;
+
+              case 13:
+                _context8.prev = 13;
+                _context8.t0 = _context8["catch"](1);
 
                 _this8.$toast('error', _context8.t0.message);
 
-              case 14:
+              case 16:
               case "end":
                 return _context8.stop();
             }
           }
-        }, _callee8, null, [[2, 11]]);
+        }, _callee8, null, [[1, 13]]);
       }))();
     },
-    getNacimientoCentrosPoblados: function getNacimientoCentrosPoblados() {
+    getNacimientoDistritos: function getNacimientoDistritos() {
       var _this9 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee9() {
@@ -19975,35 +20091,95 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context9.prev = _context9.next) {
               case 0:
-                _context9.prev = 0;
+                if (!_this9.autoload) {
+                  _this9.form.paciente.ubigeo.IdDistritoNacimiento = null;
+                  _this9.form.paciente.ubigeo.IdCentroPobladoNacimiento = null;
+                }
+
+                _context9.prev = 1;
                 params = {
-                  service: 'getCentrosPobladosPorDistrito',
-                  distrito_id: _this9.form.paciente.ubigeo.IdDistritoNacimiento
+                  service: 'getDistritosPorProvincia',
+                  provincia_id: _this9.form.paciente.ubigeo.IdProvinciaNacimiento
                 };
-                _context9.next = 4;
+                _context9.next = 5;
                 return _this9.form.get('/common', {
                   params: params
                 });
 
-              case 4:
+              case 5:
                 _yield$_this9$form$ge = _context9.sent;
                 data = _yield$_this9$form$ge.data;
-                _this9.nacimientoCentrosPoblados = data.centros_poblados;
-                _context9.next = 12;
+                _this9.nacimientoDistritos = data.distritos;
+
+                if (!_this9.autoload) {
+                  _context9.next = 11;
+                  break;
+                }
+
+                _context9.next = 11;
+                return _this9.getNacimientoCentrosPoblados();
+
+              case 11:
+                _context9.next = 16;
                 break;
 
-              case 9:
-                _context9.prev = 9;
-                _context9.t0 = _context9["catch"](0);
+              case 13:
+                _context9.prev = 13;
+                _context9.t0 = _context9["catch"](1);
 
                 _this9.$toast('error', _context9.t0.message);
 
-              case 12:
+              case 16:
               case "end":
                 return _context9.stop();
             }
           }
-        }, _callee9, null, [[0, 9]]);
+        }, _callee9, null, [[1, 13]]);
+      }))();
+    },
+    getNacimientoCentrosPoblados: function getNacimientoCentrosPoblados() {
+      var _this10 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee10() {
+        var params, _yield$_this10$form$g, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee10$(_context10) {
+          while (1) {
+            switch (_context10.prev = _context10.next) {
+              case 0:
+                if (!_this10.autoload) {
+                  _this10.form.paciente.ubigeo.IdCentroPobladoNacimiento = null;
+                }
+
+                _context10.prev = 1;
+                params = {
+                  service: 'getCentrosPobladosPorDistrito',
+                  distrito_id: _this10.form.paciente.ubigeo.IdDistritoNacimiento
+                };
+                _context10.next = 5;
+                return _this10.form.get('/common', {
+                  params: params
+                });
+
+              case 5:
+                _yield$_this10$form$g = _context10.sent;
+                data = _yield$_this10$form$g.data;
+                _this10.nacimientoCentrosPoblados = data.centros_poblados;
+                _context10.next = 13;
+                break;
+
+              case 10:
+                _context10.prev = 10;
+                _context10.t0 = _context10["catch"](1);
+
+                _this10.$toast('error', _context10.t0.message);
+
+              case 13:
+              case "end":
+                return _context10.stop();
+            }
+          }
+        }, _callee10, null, [[1, 10]]);
       }))();
     }
   }
@@ -20279,6 +20455,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     this.getTiposFormatoSIS();
   },
   methods: {
+    selectItem: function selectItem(item) {
+      this.$emit('selected', {
+        paciente: item,
+        tipo_busqueda: this.form.tipo_busqueda
+      });
+    },
     openForm: function openForm() {
       this.dialog = true;
     },
@@ -20508,6 +20690,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _IngresoDiagnosticos_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./IngresoDiagnosticos.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/registrar/IngresoDiagnosticos.vue");
 /* harmony import */ var _IngresoCausasEM_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./IngresoCausasEM.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/registrar/IngresoCausasEM.vue");
 /* harmony import */ var _IngresoPaciente_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./IngresoPaciente.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/registrar/IngresoPaciente.vue");
+/* harmony import */ var path__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! path */ "./node_modules/path-browserify/index.js");
+/* harmony import */ var path__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(path__WEBPACK_IMPORTED_MODULE_7__);
 
 
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
@@ -20646,15 +20830,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
+
 
 
 
@@ -20681,7 +20857,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       saving: false,
       servicioTipoId: '2',
       form: new Form({
+        //variables de control
+        miOpcion: '1',
+        //1: sghAgregar, 2:sghModificar
         PacienteNuevo: false,
+        IdCuentaAtencion: null,
         registro: {
           IdTipoServicio: '2',
           IdOrigenAtencion: null,
@@ -20697,11 +20877,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           Edad: null,
           IdTipoEdad: null,
           RecienNacido: false,
-          ComoLLego: 'Caminando',
+          ComoLLego: 1,
+          // Caminando
           tipo_atencion: 'Emergencia',
-          EstadoLLego: 'Despierto',
+          EstadoLLego: 1,
+          // Despierto
           IdCamaIngreso: null,
-          CodigoCamaIngreso: null
+          CodigoCamaIngreso: null,
+          //variables de control de proceso
+          IdEspecialidad: null,
+          IdProductoServicio: null
         },
         // financiamiento
         financiamiento: {
@@ -20767,17 +20952,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             IdTipoSexo: null,
             NroOrdenHijo: null,
             IdEtnia: '80',
-            IdIdioma: null,
+            IdIdioma: '101',
             Observaciones: null,
             IdEstadoCivil: null,
             IdGradoInstruccion: null,
-            Edad: null,
-            IdTipoEdad: null,
             Telefono: null,
             IdProcedencia: null,
             IdTipoOcupacion: null,
             Email: null,
-            NombrePadre: null
+            NombrePadre: null,
+            Edad: null,
+            IdTipoEdad: null
           },
           // Datos de la madre o tutor
           tutor: {
@@ -20895,18 +21080,27 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context2.prev = _context2.next) {
               case 0:
                 _context2.prev = 0;
+
+                if (!(_this2.calEdadEnAnios() > 130 && !confirm('La edad es mayor a 130 años es correcto?'))) {
+                  _context2.next = 3;
+                  break;
+                }
+
+                return _context2.abrupt("return");
+
+              case 3:
                 _this2.saving = true;
-                _context2.next = 4;
+                _context2.next = 6;
                 return _this2.form.post('/emergencia/admision/registrar');
 
-              case 4:
+              case 6:
                 _yield$_this2$form$po = _context2.sent;
                 data = _yield$_this2$form$po.data;
-                _context2.next = 12;
+                _context2.next = 14;
                 break;
 
-              case 8:
-                _context2.prev = 8;
+              case 10:
+                _context2.prev = 10;
                 _context2.t0 = _context2["catch"](0);
 
                 if (_context2.t0.response && _context2.t0.response.status == 422) {
@@ -20923,18 +21117,56 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this2.$toast('error', _context2.t0.message);
                 }
 
-              case 12:
-                _context2.prev = 12;
+              case 14:
+                _context2.prev = 14;
                 _this2.saving = false;
-                return _context2.finish(12);
+                return _context2.finish(14);
 
-              case 15:
+              case 17:
               case "end":
                 return _context2.stop();
             }
           }
-        }, _callee2, null, [[0, 8, 12, 15]]);
+        }, _callee2, null, [[0, 10, 14, 17]]);
       }))();
+    },
+    calEdadEnAnios: function calEdadEnAnios() {
+      var edadEnDias = this.calEdadEnDias();
+
+      if (edadEnDias > 365) {
+        return parseInt(edadEnDias / 365);
+      } else {
+        return 0;
+      }
+    },
+    calEdadEnDias: function calEdadEnDias() {
+      var edadEnDias = 0;
+      var fechaNac = this.form.paciente.datos.FechaNacimiento;
+
+      if (fechaNac) {
+        var horaNac = this.form.paciente.datos.HoraNacimiento;
+        var fechaHoraNac = horaNac ? fechaNac + ' ' + horaNac : fechaNac;
+        edadEnDias = this.$moment().diff(fechaHoraNac, 'days', false);
+      } else if (this.form.paciente.datos.Edad && this.form.paciente.datos.IdTipoEdad) {
+        var Edad = this.form.paciente.datos.Edad;
+        var IdTipoEdad = this.form.paciente.datos.IdTipoEdad;
+
+        if (IdTipoEdad == 1) {
+          //años
+          edadEnDias = Edad * 365;
+        } else if (IdTipoEdad == 2) {
+          //meses
+          edadEnDias = Edad * 30;
+        } else if (IdTipoEdad == 3) {
+          //dias
+          edadEnDias = Edad;
+        } else if (IdTipoEdad == 4) {
+          //horas
+          edadEnDias = 1;
+        }
+      }
+
+      return edadEnDias;
     }
   }
 });
@@ -21537,6 +21769,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _paciente_PacienteDatos_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../paciente/PacienteDatos.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/paciente/PacienteDatos.vue");
 /* harmony import */ var _paciente_PacienteTutor_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../paciente/PacienteTutor.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/paciente/PacienteTutor.vue");
 /* harmony import */ var _paciente_PacienteUbigeo_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../paciente/PacienteUbigeo.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/paciente/PacienteUbigeo.vue");
+/* harmony import */ var _BuscarPaciente_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./BuscarPaciente.vue */ "./Modules/Emergencia/Resources/assets/js/views/admision/components/registrar/BuscarPaciente.vue");
 //
 //
 //
@@ -21578,6 +21811,23 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 
@@ -21587,7 +21837,8 @@ __webpack_require__.r(__webpack_exports__);
     PacienteHistoria: _paciente_PacienteHistoria_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
     PacienteDatos: _paciente_PacienteDatos_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     PacienteTutor: _paciente_PacienteTutor_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
-    PacienteUbigeo: _paciente_PacienteUbigeo_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
+    PacienteUbigeo: _paciente_PacienteUbigeo_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    BuscarPaciente: _BuscarPaciente_vue__WEBPACK_IMPORTED_MODULE_4__["default"]
   },
   props: {
     form: {
@@ -21606,6 +21857,12 @@ __webpack_require__.r(__webpack_exports__);
       }
     },
     sexoTipos: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
+    edadTipos: {
       type: Array,
       "default": function _default() {
         return [];
@@ -21647,12 +21904,6 @@ __webpack_require__.r(__webpack_exports__);
         return [];
       }
     },
-    edadTipos: {
-      type: Array,
-      "default": function _default() {
-        return [];
-      }
-    },
     paises: {
       type: Array,
       "default": function _default() {
@@ -21666,7 +21917,142 @@ __webpack_require__.r(__webpack_exports__);
       }
     }
   },
-  methods: {}
+  methods: {
+    openBuscarPaciente: function openBuscarPaciente() {
+      this.$refs.buscarPaciente.openForm();
+    },
+    handleBuscarPaciente: function handleBuscarPaciente(_ref) {
+      var paciente = _ref.paciente,
+          tipo_busqueda = _ref.tipo_busqueda;
+      // console.log('handleBuscarPaciente', data)
+      this.$refs.buscarPaciente.closeForm();
+
+      if (tipo_busqueda != 'sis') {
+        // Datos de la Historia Clinica
+        this.form.paciente.historia = {
+          nn: false,
+          IdDocIdentidad: paciente.IdDocIdentidad,
+          NroDocumento: paciente.NroDocumento,
+          IdTipoNumeracion: paciente.IdTipoNumeracion,
+          NroHistoriaClinica: paciente.NroHistoriaClinica,
+          FechaCreacion: this.$moment().format('YYYY-MM-DD')
+        }; // Datos del paciente
+
+        this.form.paciente.datos = {
+          IdPaciente: paciente.IdPaciente,
+          ApellidoPaterno: paciente.ApellidoPaterno,
+          ApellidoMaterno: paciente.ApellidoMaterno,
+          PrimerNombre: paciente.PrimerNombre,
+          SegundoNombre: paciente.SegundoNombre,
+          TercerNombre: paciente.TercerNombre,
+          FechaNacimiento: this.$moment(paciente.FechaNacimiento).format('YYYY-MM-DD'),
+          HoraNacimiento: this.$moment(paciente.FechaNacimiento).format('HH:mm'),
+          IdTipoSexo: paciente.IdTipoSexo,
+          NroOrdenHijo: paciente.NroOrdenHijo,
+          IdEtnia: paciente.IdEtnia,
+          IdIdioma: paciente.IdIdioma,
+          Observaciones: paciente.Observacion,
+          IdEstadoCivil: paciente.IdEstadoCivil,
+          IdGradoInstruccion: paciente.IdGradoInstruccion,
+          Telefono: paciente.Telefono,
+          IdProcedencia: paciente.IdProcedencia,
+          IdTipoOcupacion: paciente.IdTipoOcupacion,
+          Email: paciente.Email,
+          NombrePadre: paciente.NombrePadre
+        }; // Datos de la madre o tutor
+
+        this.form.paciente.tutor = {
+          TutorTipoDocumento: paciente.madreTipoDocumento,
+          TutorDocumento: paciente.madreDocumento,
+          TutorApellidoPaterno: paciente.madreApellidoPaterno,
+          TutorApellidoMaterno: paciente.madreApellidoMaterno,
+          TutorPrimerNombre: paciente.madrePrimerNombre,
+          TutorSegundoNombre: paciente.madreSegundoNombre
+        };
+        var IdDistritoDomicilio = paciente.IdDistritoDomicilio;
+        var IdProvinciaDomicilio = IdDistritoDomicilio ? IdDistritoDomicilio.substring(0, IdDistritoDomicilio.length - 2) : null;
+        var IdDepartamentoDomicilio = IdProvinciaDomicilio ? IdProvinciaDomicilio.substring(0, IdProvinciaDomicilio.length - 2) : null;
+        var IdDistritoProcedencia = paciente.IdDistritoProcedencia;
+        var IdProvinciaProcedencia = IdDistritoProcedencia ? IdDistritoProcedencia.substring(0, IdDistritoProcedencia.length - 2) : null;
+        var IdDepartamentoProcedencia = IdProvinciaProcedencia ? IdProvinciaProcedencia.substring(0, IdProvinciaProcedencia.length - 2) : null;
+        var IdDistritoNacimiento = paciente.IdDistritoNacimiento;
+        var IdProvinciaNacimiento = IdDistritoNacimiento ? IdDistritoNacimiento.substring(0, IdDistritoNacimiento.length - 2) : null;
+        var IdDepartamentoNacimiento = IdProvinciaNacimiento ? IdProvinciaNacimiento.substring(0, IdProvinciaNacimiento.length - 2) : null;
+        this.form.paciente.ubigeo = {
+          // domicilio
+          IdDepartamentoDomicilio: IdDepartamentoDomicilio,
+          IdProvinciaDomicilio: IdProvinciaDomicilio,
+          IdDistritoDomicilio: IdDistritoDomicilio,
+          IdCentroPobladoDomicilio: paciente.IdCentroPobladoDomicilio,
+          IdPaisDomicilio: paciente.IdPaisDomicilio,
+          DireccionDomicilio: paciente.DireccionDomicilio,
+          // IdProcedencia
+          IdDepartamentoProcedencia: IdDepartamentoProcedencia,
+          IdProvinciaProcedencia: IdProvinciaProcedencia,
+          IdDistritoProcedencia: IdDistritoProcedencia,
+          IdCentroPobladoProcedencia: paciente.IdCentroPobladoProcedencia,
+          IdPaisProcedencia: paciente.IdPaisProcedencia,
+          // nacimiento
+          IdDepartamentoNacimiento: IdDepartamentoNacimiento,
+          IdProvinciaNacimiento: IdProvinciaNacimiento,
+          IdDistritoNacimiento: IdDistritoNacimiento,
+          IdCentroPobladoNacimiento: paciente.IdCentroPobladoNacimiento,
+          IdPaisNacimiento: paciente.IdPaisNacimiento
+        };
+        this.$refs.pacienteUbigeo.loadAutoSelect(); // {
+        //     ---"IdPaciente": 77697,
+        //     ---"ApellidoPaterno": "DIAZ",
+        //     ---"ApellidoMaterno": "RAMOS",
+        //     ---"PrimerNombre": "ROMEL",
+        //     ---"SegundoNombre": null,
+        //     ---"TercerNombre": null,
+        //     ---"FechaNacimiento": "1995-08-15 00:00:00.000",
+        //     ---"NroDocumento": "72918104",
+        //     ---"Telefono": null,
+        //     ---"DireccionDomicilio": "Asdfasdf",
+        //     "Autogenerado": "99508151DZROREXX500:00",
+        //     ---"IdTipoSexo": "1",
+        //     ---"IdProcedencia": null,
+        //     ---"IdGradoInstruccion": null,
+        //     ---"IdEstadoCivil": null,
+        //     ---"IdDocIdentidad": "1",
+        //     ---"IdTipoOcupacion": null,
+        //     ---"IdCentroPobladoNacimiento": null,
+        //     ---"IdCentroPobladoDomicilio": null,
+        //     ---"NombrePadre": null,
+        //     "NombreMadre": null,
+        //     ---"NroHistoriaClinica": "72720",
+        //     ---"IdTipoNumeracion": "1",
+        //     ---"IdCentroPobladoProcedencia": null,
+        //     ---"Observacion": null,
+        //     ---"IdPaisDomicilio": "166",
+        //     ---"IdPaisProcedencia": "166",
+        //     ---"IdPaisNacimiento": "166",
+        //     ---"IdDistritoProcedencia": null,
+        //     ---"IdDistritoDomicilio": "60608",
+        //     ---"IdDistritoNacimiento": null,
+        //     "FichaFamiliar": null,
+        //     ---"IdEtnia": "80",
+        //     "GrupoSanguineo": null,
+        //     "FactorRh": null,
+        //     "UsoWebReniec": "0",
+        //     ---"IdIdioma": "101",
+        //     ---"Email": null,
+        //     ---"madreDocumento": null,
+        //     ---"madreApellidoPaterno": null,
+        //     ---"madreApellidoMaterno": null,
+        //     ---"madrePrimerNombre": null,
+        //     ---"madreSegundoNombre": null,
+        //     ---"NroOrdenHijo": "0",
+        //     ---"madreTipoDocumento": "1",
+        //     "Sector": "",
+        //     "Sectorista": "0"
+        // }
+      } else {
+        console.log('paciente sis', paciente);
+      }
+    }
+  }
 });
 
 /***/ }),
@@ -21827,6 +22213,17 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
 //
 //
 //
@@ -22048,6 +22445,12 @@ __webpack_require__.r(__webpack_exports__);
     form: {
       type: Object
     },
+    edadTipos: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
     servicioTipos: {
       type: Array,
       "default": function _default() {
@@ -22141,10 +22544,11 @@ __webpack_require__.r(__webpack_exports__);
       this.form.registro.NombreServicioIngreso = null;
     },
     openBuscarServicio: function openBuscarServicio() {
-      this.$refs.buscarServicio.openForm('2');
+      this.$refs.buscarServicio.openForm(this.form.registro.IdTipoServicio);
     },
     openBuscarMedico: function openBuscarMedico() {
-      this.$refs.buscarMedico.openForm('38');
+      // const servicioId = '38'
+      this.$refs.buscarMedico.openForm(this.form.registro.IdEspecialidad);
     },
     handleBuscarMedico: function handleBuscarMedico(item) {
       this.$refs.buscarMedico.closeForm();
@@ -22153,10 +22557,55 @@ __webpack_require__.r(__webpack_exports__);
       this.form.registro.CodigoMedicoIngreso = item.CodigoPlanilla;
     },
     handleBuscarServicio: function handleBuscarServicio(item) {
-      this.$refs.buscarServicio.closeForm();
-      this.form.registro.IdServicioIngreso = item.IdServicio;
-      this.form.registro.CodigoServicioIngreso = item.Codigo;
-      this.form.registro.NombreServicioIngreso = item.Nombre;
+      var _this = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var params, _yield$axios$get, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                // console.log('handleBuscarServicio', item)
+                _this.$refs.buscarServicio.closeForm();
+
+                _this.form.registro.IdServicioIngreso = item.IdServicio;
+                _this.form.registro.CodigoServicioIngreso = item.Codigo;
+                _this.form.registro.NombreServicioIngreso = item.Nombre; //consultar servicio
+
+                _context.prev = 4;
+                params = {
+                  service: 'getServicioPorId',
+                  IdServicio: item.IdServicio
+                };
+                _context.next = 8;
+                return axios.get('/common', {
+                  params: params
+                });
+
+              case 8:
+                _yield$axios$get = _context.sent;
+                data = _yield$axios$get.data;
+                _this.form.registro.IdEspecialidad = data.servicio.IdEspecialidad;
+                _this.form.registro.IdProductoServicio = data.servicio.IdProducto;
+                _context.next = 19;
+                break;
+
+              case 14:
+                _context.prev = 14;
+                _context.t0 = _context["catch"](4);
+                _this.form.registro.IdEspecialidad = null;
+                _this.form.registro.IdProductoServicio = null;
+
+                _this.$toast('error', 'No se pudo cargar datos del servicio para obtener la especialidad');
+
+              case 19:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee, null, [[4, 14]]);
+      }))();
     }
   }
 });
@@ -29261,7 +29710,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: 'actions',
         text: ''
       }],
-      idEspecialidad: null,
+      IdEspecialidad: null,
       items: []
     };
   },
@@ -29271,13 +29720,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.$emit('selected', item);
     },
     openForm: function openForm() {
-      var idEspecialidad = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
-      this.idEspecialidad = idEspecialidad;
+      var IdEspecialidad = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+      this.IdEspecialidad = IdEspecialidad;
       this.buscar();
       this.dialog = true;
     },
     closeForm: function closeForm() {
-      this.idEspecialidad = null;
+      this.IdEspecialidad = null;
       this.clearForm();
       this.dialog = false;
     },
@@ -29300,7 +29749,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.loading = true;
                 _this.items = [];
                 params = _objectSpread({
-                  id_especialidad: _this.idEspecialidad
+                  IdEspecialidad: _this.IdEspecialidad
                 }, _this.form.data());
                 _context.next = 6;
                 return _this.form.get('/buscar/medicos', {
@@ -168797,26 +169246,7 @@ var render = function() {
     "v-card",
     { attrs: { outlined: "" } },
     [
-      _c(
-        "v-card-subtitle",
-        [
-          _vm._v("\n        DATOS DEL PACIENTE\n\n        "),
-          _c(
-            "v-btn",
-            {
-              attrs: { icon: "", color: "primary" },
-              on: {
-                click: function($event) {
-                  return _vm.openBuscarPaciente()
-                }
-              }
-            },
-            [_c("v-icon", [_vm._v("mdi-magnify")])],
-            1
-          )
-        ],
-        1
-      ),
+      _c("v-card-subtitle", [_vm._v("\n        DATOS DEL PACIENTE\n    ")]),
       _vm._v(" "),
       _c(
         "v-card-text",
@@ -169193,6 +169623,71 @@ var render = function() {
                           })
                         ],
                         1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", sm: "6", md: "4" } },
+                        [
+                          _c("v-text-field", {
+                            attrs: {
+                              dense: "",
+                              type: "number",
+                              min: "0",
+                              label: "Edad",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("paciente.datos.Edad"),
+                              "error-messages": _vm.form.errors.get(
+                                "paciente.datos.Edad"
+                              ),
+                              disabled: !_vm.editEdad
+                            },
+                            model: {
+                              value: _vm.form.paciente.datos.Edad,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form.paciente.datos, "Edad", $$v)
+                              },
+                              expression: "form.paciente.datos.Edad"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", sm: "6", md: "4" } },
+                        [
+                          _c("v-select", {
+                            attrs: {
+                              dense: "",
+                              items: _vm.edadTipos,
+                              "item-value": "IdTipoEdad",
+                              "item-text": "DescripcionLarga",
+                              label: "T.Edad",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has(
+                                "paciente.datos.IdTipoEdad"
+                              ),
+                              "error-messages": _vm.form.errors.get(
+                                "paciente.datos.IdTipoEdad"
+                              ),
+                              disabled: !_vm.editEdad
+                            },
+                            model: {
+                              value: _vm.form.paciente.datos.IdTipoEdad,
+                              callback: function($$v) {
+                                _vm.$set(
+                                  _vm.form.paciente.datos,
+                                  "IdTipoEdad",
+                                  $$v
+                                )
+                              },
+                              expression: "form.paciente.datos.IdTipoEdad"
+                            }
+                          })
+                        ],
+                        1
                       )
                     ],
                     1
@@ -169257,7 +169752,8 @@ var render = function() {
                               ),
                               "error-messages": _vm.form.errors.get(
                                 "paciente.datos.IdPaciente"
-                              )
+                              ),
+                              disabled: ""
                             },
                             model: {
                               value: _vm.form.paciente.datos.IdPaciente,
@@ -169269,32 +169765,6 @@ var render = function() {
                                 )
                               },
                               expression: "form.paciente.datos.IdPaciente"
-                            }
-                          })
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "v-col",
-                        { attrs: { cols: "12", sm: "6", md: "4" } },
-                        [
-                          _c("v-text-field", {
-                            attrs: {
-                              dense: "",
-                              label: "Edad",
-                              "hide-details": "auto",
-                              error: _vm.form.errors.has("paciente.datos.Edad"),
-                              "error-messages": _vm.form.errors.get(
-                                "paciente.datos.Edad"
-                              )
-                            },
-                            model: {
-                              value: _vm.form.paciente.datos.Edad,
-                              callback: function($$v) {
-                                _vm.$set(_vm.form.paciente.datos, "Edad", $$v)
-                              },
-                              expression: "form.paciente.datos.Edad"
                             }
                           })
                         ],
@@ -169511,9 +169981,7 @@ var render = function() {
           )
         ],
         1
-      ),
-      _vm._v(" "),
-      _c("BuscarPaciente", { ref: "buscarPaciente" })
+      )
     ],
     1
   )
@@ -170161,7 +170629,10 @@ var render = function() {
                               items: _vm.domicilioDistritos,
                               "item-value": "IdDistrito",
                               "item-text": "Nombre",
-                              label: "Distrito",
+                              label:
+                                "Distrito " +
+                                (_vm.form.paciente.ubigeo.IdDistritoDomicilio ||
+                                  ""),
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
                                 "paciente.ubigeo.IdDistritoDomicilio"
@@ -170203,7 +170674,10 @@ var render = function() {
                               items: _vm.domicilioCentrosPoblados,
                               "item-value": "IdCentroPoblado",
                               "item-text": "Nombre",
-                              label: "Centro Poblado",
+                              label:
+                                "Centro Poblado " +
+                                (_vm.form.paciente.ubigeo
+                                  .IdCentroPobladoDomicilio || ""),
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
                                 "paciente.ubigeo.IdCentroPobladoDomicilio"
@@ -170408,7 +170882,10 @@ var render = function() {
                               items: _vm.procedenciaDistritos,
                               "item-value": "IdDistrito",
                               "item-text": "Nombre",
-                              label: "Distrito",
+                              label:
+                                "Distrito " +
+                                (_vm.form.paciente.ubigeo
+                                  .IdDistritoProcedencia || ""),
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
                                 "paciente.ubigeo.IdDistritoProcedencia"
@@ -170450,7 +170927,10 @@ var render = function() {
                               items: _vm.procedenciaCentrosPoblados,
                               "item-value": "IdCentroPoblado",
                               "item-text": "Nombre",
-                              label: "Centro Poblado",
+                              label:
+                                "Centro Poblado " +
+                                (_vm.form.paciente.ubigeo
+                                  .IdDistritoProcedencia || ""),
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
                                 "paciente.ubigeo.IdCentroPobladoProcedencia"
@@ -170644,7 +171124,10 @@ var render = function() {
                               items: _vm.nacimientoDistritos,
                               "item-value": "IdDistrito",
                               "item-text": "Nombre",
-                              label: "Distrito",
+                              label:
+                                "Distrito " +
+                                (_vm.form.paciente.ubigeo
+                                  .IdDistritoNacimiento || ""),
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
                                 "paciente.ubigeo.IdDistritoNacimiento"
@@ -170686,7 +171169,10 @@ var render = function() {
                               items: _vm.nacimientoCentrosPoblados,
                               "item-value": "IdCentroPoblado",
                               "item-text": "Nombre",
-                              label: "Centro Poblado",
+                              label:
+                                "Centro Poblado " +
+                                (_vm.form.paciente.ubigeo
+                                  .IdCentroPobladoNacimiento || ""),
                               "hide-details": "auto",
                               error: _vm.form.errors.has(
                                 "paciente.ubigeo.IdCentroPobladoNacimiento"
@@ -171612,40 +172098,10 @@ var render = function() {
                                     "v-col",
                                     { attrs: { cols: "12" } },
                                     [
-                                      _c("v-checkbox", {
-                                        attrs: {
-                                          label: "Paciente Nuevo",
-                                          "hide-details": "auto",
-                                          error: this.form.errors.has(
-                                            "PacienteNuevo"
-                                          ),
-                                          "error-messages": this.form.errors.get(
-                                            "PacienteNuevo"
-                                          )
-                                        },
-                                        model: {
-                                          value: _vm.form.PacienteNuevo,
-                                          callback: function($$v) {
-                                            _vm.$set(
-                                              _vm.form,
-                                              "PacienteNuevo",
-                                              $$v
-                                            )
-                                          },
-                                          expression: "form.PacienteNuevo"
-                                        }
-                                      })
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c(
-                                    "v-col",
-                                    { attrs: { cols: "12" } },
-                                    [
                                       _c("IngresoPaciente", {
                                         attrs: {
                                           form: _vm.form,
+                                          "edad-tipos": _vm.meta.edad_tipos,
                                           "documento-tipos":
                                             _vm.meta.documento_tipos,
                                           "historia-tipos":
@@ -171735,7 +172191,9 @@ var render = function() {
                                                   "origen-tipos":
                                                     _vm.meta.origen_tipos,
                                                   "gravedad-opciones":
-                                                    _vm.meta.gravedad_opciones
+                                                    _vm.meta.gravedad_opciones,
+                                                  "edad-tipos":
+                                                    _vm.meta.edad_tipos
                                                 }
                                               })
                                             ],
@@ -172618,81 +173076,114 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-card",
-    { attrs: { outlined: "" } },
+    "v-row",
+    { staticClass: "mx-3" },
     [
       _c(
-        "v-card-text",
+        "v-col",
+        { staticClass: "d-flex", attrs: { cols: "12" } },
         [
+          _c("BuscarPaciente", {
+            ref: "buscarPaciente",
+            on: { selected: _vm.handleBuscarPaciente }
+          }),
+          _vm._v(" "),
           _c(
-            "v-row",
+            "v-btn",
+            {
+              attrs: { color: "primary", outlined: "" },
+              on: {
+                click: function($event) {
+                  return _vm.openBuscarPaciente()
+                }
+              }
+            },
             [
-              _c(
-                "v-col",
-                { attrs: { cols: "12" } },
-                [
-                  _c("PacienteHistoria", {
-                    attrs: {
-                      form: _vm.form,
-                      "documento-tipos": _vm.documentoTipos,
-                      "historia-tipos": _vm.historiaTipos
-                    }
-                  })
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-col",
-                { attrs: { cols: "12" } },
-                [
-                  _c("PacienteDatos", {
-                    attrs: {
-                      form: _vm.form,
-                      "sexo-tipos": _vm.sexoTipos,
-                      etnias: _vm.etnias,
-                      idiomas: _vm.idiomas,
-                      estadosCiviles: _vm.estadosCiviles,
-                      instruccionGrados: _vm.instruccionGrados,
-                      procedenciaTipos: _vm.procedenciaTipos,
-                      ocupaciones: _vm.ocupaciones
-                    }
-                  })
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-col",
-                { attrs: { cols: "12" } },
-                [
-                  _c("PacienteTutor", {
-                    attrs: {
-                      form: _vm.form,
-                      "documento-tipos": _vm.documentoTipos
-                    }
-                  })
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-col",
-                { attrs: { cols: "12" } },
-                [
-                  _c("PacienteUbigeo", {
-                    attrs: {
-                      form: _vm.form,
-                      paises: _vm.paises,
-                      departamentos: _vm.departamentos
-                    }
-                  })
-                ],
-                1
-              )
+              _c("v-icon", [_vm._v("mdi-magnify")]),
+              _vm._v(" Paciente\n        ")
             ],
             1
-          )
+          ),
+          _vm._v(" "),
+          _c("v-checkbox", {
+            staticClass: "ml-2",
+            attrs: {
+              label: "Paciente Nuevo",
+              "hide-details": "auto",
+              error: this.form.errors.has("PacienteNuevo"),
+              "error-messages": this.form.errors.get("PacienteNuevo")
+            },
+            model: {
+              value: _vm.form.PacienteNuevo,
+              callback: function($$v) {
+                _vm.$set(_vm.form, "PacienteNuevo", $$v)
+              },
+              expression: "form.PacienteNuevo"
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-col",
+        { attrs: { cols: "12" } },
+        [
+          _c("PacienteHistoria", {
+            attrs: {
+              form: _vm.form,
+              "documento-tipos": _vm.documentoTipos,
+              "historia-tipos": _vm.historiaTipos
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-col",
+        { attrs: { cols: "12" } },
+        [
+          _c("PacienteDatos", {
+            attrs: {
+              form: _vm.form,
+              "sexo-tipos": _vm.sexoTipos,
+              "edad-tipos": _vm.edadTipos,
+              etnias: _vm.etnias,
+              idiomas: _vm.idiomas,
+              estadosCiviles: _vm.estadosCiviles,
+              instruccionGrados: _vm.instruccionGrados,
+              procedenciaTipos: _vm.procedenciaTipos,
+              ocupaciones: _vm.ocupaciones
+            }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-col",
+        { attrs: { cols: "12" } },
+        [
+          _c("PacienteTutor", {
+            attrs: { form: _vm.form, "documento-tipos": _vm.documentoTipos }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-col",
+        { attrs: { cols: "12" } },
+        [
+          _c("PacienteUbigeo", {
+            ref: "pacienteUbigeo",
+            attrs: {
+              form: _vm.form,
+              paises: _vm.paises,
+              departamentos: _vm.departamentos
+            }
+          })
         ],
         1
       )
@@ -173077,7 +173568,9 @@ var render = function() {
                   _c("v-text-field", {
                     attrs: {
                       dense: "",
-                      label: "Servicio",
+                      label:
+                        "Servicio " +
+                        (_vm.form.registro.IdServicioIngreso || ""),
                       "hide-details": "auto",
                       error: _vm.form.errors.has("registro.IdServicioIngreso"),
                       "error-messages": _vm.form.errors.get(
@@ -173329,6 +173822,9 @@ var render = function() {
                   _c("v-select", {
                     attrs: {
                       dense: "",
+                      items: _vm.edadTipos,
+                      "item-value": "IdTipoEdad",
+                      "item-text": "DescripcionLarga",
                       label: "Edad Tipo",
                       "hide-details": "auto",
                       error: _vm.form.errors.has("registro.IdTipoEdad"),
@@ -294202,8 +294698,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

@@ -2,6 +2,9 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Services\Procedure;
+use sghTipoNumeracionDeNroHistoria;
+
 class DOHistoriaClinica extends ModelSIGH {
 
     protected $table = 'HistoriasClinicas';
@@ -19,9 +22,9 @@ class DOHistoriaClinica extends ModelSIGH {
         'IdPaciente',
     ];
 
-    public function insertar()
+    public static function insertar(DOHistoriaClinica &$DOHistoriaClinica)
     {
-        
+        dd('DOHistoriaClinica.php > insertar()');
     }
 
     public function actualizar()
@@ -34,8 +37,20 @@ class DOHistoriaClinica extends ModelSIGH {
 
     }
 
-    public function generarHistoria()
-    {
 
+    public static function GenerarNroHistoria($lTipoNumeracion)
+    {
+        $lnNroHistoriaClinica = Procedure::HistoriasClinicasGenerarNroHistoria($lTipoNumeracion);
+
+        if($lTipoNumeracion == sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica){
+            $rsTmp1 = Procedure::HistoriasClinicasSeleccionarPorId($lnNroHistoriaClinica);
+
+            if(count($rsTmp1)) {
+                $rsTmp1 = Procedure::HistoriasClinicasUltimoGenerado();
+                $lnNroHistoriaClinica = $rsTmp1[0]->NroHistoriaClinica + 1;
+                Procedure::generadorNroHistoriaClinicaActualizaNroHistoria($lnNroHistoriaClinica);
+            }
+        }
+        return $lnNroHistoriaClinica;
     }
 }

@@ -41,6 +41,10 @@ class AdmisionHospDetalle {
 
     public DoPacienteDatosAdd $mo_DoPacientesDatosAdd;
 
+    // variables de control UI (por analizar)
+    public $lbEncontroAfiliadoEnWebSIS = false;
+    public $mo_lcNombrePc = 'Developer HP';
+    public $mo_lnIdTablaLISTBARITEMS = '0';
 
     public $miOpcion;
 
@@ -52,59 +56,61 @@ class AdmisionHospDetalle {
 
     public function agregarDatos()
     {
-        dd('aki');
+        $esPacienteNuevo = $mo_Pacientes->IdPaciente==0;
 
-    //     Dim esPacienteNuevo As Boolean
-    //     Dim oRecordset As Recordset
-        
-    //     esPacienteNuevo = False
-    //     If mo_Pacientes.IdPaciente = 0 Then
-    //         esPacienteNuevo = True
-    //     End If
-    //     AgregarDatos = mo_AdminAdmision.AdmisionHospAgregar(mo_CuentasAtencion, mo_Atenciones, mo_Pacientes, mo_Historia, _
-    //                                                         Me.ucPacientesDetalle1.TipoNumeracionAnterior, mo_OcupacionCamas, _
-    //                                                         mo_Diagnosticos, mo_Procedimientos, mo_Examenes, mo_Nacimientos, _
-    //                                                         Me.ucPacientesDetalle1.IdHistoriaClinicaAnterior, _
-    //                                                         mo_AtencionesEmergencia, mo_AtencionPadre, lbPacienteNN, _
-    //                                                         mo_lnIdTablaLISTBARITEMS, mo_lcNombrePc, _
-    //                                                         Trim(tabAdmision.Caption) & "/" & Trim(lcCaptionTab2), _
-    //                                                         lnIdNacimientoSeleccionado, oDoSunasaPacientesHistoricos, _
-    //                                                         mo_DoAtencionDatosAdicionales, mb_EsObservacionEmergencia, _
-    //                                                         mo_DoPacientesDatosAdd)
-    //     ms_MensajeError = mo_AdminAdmision.MensajeError
-    //     If ms_MensajeError = "" Then
-    //         If esPacienteNuevo = True Then
-    //             Dim o_ReglasIntegracion As New ReglasIntegracion
-    //             Call o_ReglasIntegracion.EnviarDatosPacienteRisPacs(mo_Pacientes)
-    //         End If
-    //         GrabaImagenesEnRutaDelServidor
-    //         mo_AdminArchivoClinico.ActualizaIdRecienNacidoEnTablaAtenciones mo_Atenciones.IdAtencion
-    // '        If wxParametro302 = "S" And mo_Atenciones.IdFuenteFinanciamiento = sghFuenteFinanciamiento.sghFFSIS And _
-    // '                                                                             lbEncontroAfiliadoEnWebSIS = True Then
-    //         If lcBuscaParametro.SeleccionaFilaParametro(302) = "S" And mo_Atenciones.IdFuenteFinanciamiento = sghFuenteFinanciamiento.sghFFSIS And _
-    //                                                                              lbEncontroAfiliadoEnWebSIS = True Then
-    //            lcTipoFormatoSIS = IIf(Trim(lcTipoFormatoSIS) = "", Trim(Str(sghSIScodigo.sghAfiliacionAUXgratis)), lcTipoFormatoSIS)
-    // '           mo_ReglasSISgalenhos.SisFiliacionesActualizarAfiliadoDesdeWEB lcDniSIS, lnAfiliacionSIS1, lnAfiliacionSIS2, _
-    // '                                            lnAfiliacionSIS3, lnAfiliacionSIS5, lcTipoFormatoSIS, _
-    // '                                            wxParametro323
-                  
-    // '           Set oRecordset = grdPacientesEncontrados.DataSource
-    //             Set oRecordset = mo_AdminAdmision.CargarPacienteSIS(ml_IdUsuario)
-    //            If oRecordset.RecordCount > 0 Then
-               
-                
-    // '           mo_ReglasSISgalenhos.SisFiliacionesActualizarAfiliadoDesdeWEB lcDniSIS, lnAfiliacionSIS1, lnAfiliacionSIS2, _
-    // '                                           lnAfiliacionSIS3, lnAfiliacionSIS5, lcTipoFormatoSIS, _
-    // '                                            wxParametro323
-    
-    //             mo_ReglasSISgalenhos.SisFiliacionesActualizarAfiliadoDesdeWEB1 oRecordset, wxParametro323
-    
-    //             End If
-                
-                  
-                  
-    //         End If
-    //     End If
+        $AgregarDatos = (new AdmisionHospAgregar)->agregegar(
+            $this->mo_CuentasAtencion,
+            $this->mo_Atenciones,
+            $mo_Pacientes,
+            $mo_Historia,
+            'Me.ucPacientesDetalle1.TipoNumeracionAnterior',
+            $mo_OcupacionCamas,
+            $mo_Diagnosticos,
+            $mo_Procedimientos,
+            $mo_Examenes,
+            $mo_Nacimientos,
+            'Me.ucPacientesDetalle1.IdHistoriaClinicaAnterior',
+            $this->mo_AtencionesEmergencia,
+            $mo_AtencionPadre,
+            $lbPacienteNN,
+            $this->mo_lnIdTablaLISTBARITEMS,
+            $this->mo_lcNombrePc,
+            'trim(tabAdmision.Caption) . "/" . trim(lcCaptionTab2)',
+            $lnIdNacimientoSeleccionado,
+            $this->oDoSunasaPacientesHistoricos,
+            $mo_DoAtencionDatosAdicionales,
+            $mb_EsObservacionEmergencia,
+            $this->mo_DoPacientesDatosAdd
+        );
+
+        $ms_MensajeError = 'mo_AdminAdmision.MensajeError';
+
+        if( $ms_MensajeError == "") {
+            if( $esPacienteNuevo == true){
+                // Dim o_ReglasIntegracion As New ReglasIntegracion
+                // Call o_ReglasIntegracion.EnviarDatosPacienteRisPacs(mo_Pacientes)
+            }
+            //TODO: revisar
+            // GrabaImagenesEnRutaDelServidor
+
+            //TODO: revisar
+            // mo_AdminArchivoClinico.ActualizaIdRecienNacidoEnTablaAtenciones mo_Atenciones.IdAtencion
+
+            // 'If wxParametro302 = "S" And mo_Atenciones.IdFuenteFinanciamiento = sghFuenteFinanciamiento.sghFFSIS And lbEncontroAfiliadoEnWebSIS = True Then
+            if( Parametros::SeleccionaFilaParametro(302) == "S" && $this->mo_Atenciones->IdFuenteFinanciamiento == sghFuenteFinanciamiento::sghFFSIS && $this->lbEncontroAfiliadoEnWebSIS==true) {
+            //    $lcTipoFormatoSIS = IIf(Trim(lcTipoFormatoSIS) = "", Trim(Str(sghSIScodigo.sghAfiliacionAUXgratis)), lcTipoFormatoSIS)
+
+            // 'mo_ReglasSISgalenhos.SisFiliacionesActualizarAfiliadoDesdeWEB lcDniSIS, lnAfiliacionSIS1, lnAfiliacionSIS2,lnAfiliacionSIS3, lnAfiliacionSIS5, lcTipoFormatoSIS, wxParametro323
+            // 'Set oRecordset = grdPacientesEncontrados.DataSource
+
+
+                // $oRecordset = mo_AdminAdmision.CargarPacienteSIS($ml_IdUsuario);
+                // if (count($oRecordset){
+                //     // 'mo_ReglasSISgalenhos.SisFiliacionesActualizarAfiliadoDesdeWEB lcDniSIS, lnAfiliacionSIS1, lnAfiliacionSIS2, lnAfiliacionSIS3, lnAfiliacionSIS5, lcTipoFormatoSIS, wxParametro323
+                //     mo_ReglasSISgalenhos.SisFiliacionesActualizarAfiliadoDesdeWEB1 oRecordset, wxParametro323
+                // }
+            }
+        }
     }
 
     // OK
@@ -404,16 +410,19 @@ class AdmisionHospDetalle {
         //         Exit Function
         //     End If
             
+        // OK
         //     If Not mo_AdminAdmision.ValidaEdadMaximaYSexoSegunServicioHosp(Val(txtEdadEnDias.Text), Val(mo_cmbIdTipoEdad.BoundText), mo_Pacientes.idTipoSexo, mo_Atenciones.IdServicioEgreso) Then
         //         Exit Function
         //     End If
-        
+
+        // OK
         //     If Val(Me.txtEdadEnDias) > 130 Then
         //         If MsgBox("La edad es de mas de 130 a�os, �es correcto?", vbQuestion + vbYesNo, Me.Caption) = vbNo Then
         //             Exit Function
         //         End If
         //     End If
-            
+
+        // OK   
         //     'debb-16/03/2016 (inicio)
         //     If CDate(Me.txtFechaIngreso.Text) > ldFechaActualServidor Then
         //        MsgBox "La FECHA DE INGRESO, no puede ser mayor a HOY", vbInformation, Me.Caption
@@ -427,6 +436,7 @@ class AdmisionHospDetalle {
         //     Dim lIdDxPrincipal As Long
         //     Dim lIdDxIngreso As Long
             
+        // FALTA
         //     ObtenerDiagnosticos lIdDxPrincipal, lIdCausaBasica, lIdCausaIntermedia, lIdCausaFinal, lIdDxIngreso
             
         //     '
@@ -440,6 +450,7 @@ class AdmisionHospDetalle {
         //     Else
         //     End If
             
+        // FALTA
         //     'Verifica si algunos de los servicios es de cirugia, ginecologia u obstetricia
         //     Dim bServPerteneceACirugiaOGinecologia As Boolean
         //     Dim bServicioPerteneceAPediatria As Boolean
@@ -449,6 +460,7 @@ class AdmisionHospDetalle {
         //     Dim oDOServicio As New doServicio
         //     Dim lIdDepartamento As Long
             
+        // FALTA
         //     For Each oDOOcupacion In mo_OcupacionCamas
         //         lIdDepartamento = mo_AdminSErviciosHosp.ServiciosSeleccionarIdDepartamento(oDOOcupacion.IdServicio)
         //         If lIdDepartamento = 3 Or lIdDepartamento = 4 Then  'Cirugia y (Ginecologia y Obstetricia)
@@ -571,6 +583,8 @@ class AdmisionHospDetalle {
             $rules['causas.IdCausaExternaMorbilidad'] = ['required'];
             $messages['causas.IdCausaExternaMorbilidad.required'] = ['Debe elegir CAUSA EXTERNA DE MORBILIDAD (Ficha 2.3-Causas Externas morbilidad)'];
         }
+
+        // continuar
 
 
         // $lcCodigoEstablecimientoAdscripcionSIS = ""; //dev

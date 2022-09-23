@@ -1,0 +1,25 @@
+<?php
+
+namespace App\SIGH\SIGHCommon;
+
+class TipoFinanciamiento extends ModelSIGH {
+
+    protected $table = 'TiposFinanciamiento';
+    protected $primaryKey = 'IdTipoFinanciamiento';
+
+    protected $fillable = [
+        'IdTipoFinanciamiento',
+        'Descripcion',
+        'esOficina',
+        'esSalida',
+        'SeIngresPrecios',
+        'EsFarmacia',
+        'idCajaTiposComprobante',
+        'tipoVenta',
+        'SeImprimeComprobante',
+        'esFuenteFinanciamiento',
+        'GeneraPago',
+        'idTipoConcepto',
+        'PorcPrecio',
+    ];
+}

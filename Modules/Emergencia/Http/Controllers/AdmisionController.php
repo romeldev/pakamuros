@@ -13,11 +13,14 @@ use App\SIGH\SIGHCommon\DOCuentaAtencion;
 use App\SIGH\SIGHCommon\DOHistoriaClinica;
 use App\SIGH\SIGHCommon\DOPaciente;
 use App\SIGH\SIGHCommon\DoPacienteDatosAdd;
+use App\SIGH\SIGHGalen\AdmisionEmergenciaAgregar;
 use App\SIGH\SIGHGalen\AdmisionHospDetalle;
 use App\SIGH\SIGHNegocios\ReglasAdmision;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Http\Requests\RegitrarAdminHosRequest;
 use sghOpciones;
 use sghTipoAccionEmergenciaYHospitalizacion;
 use sghTipoServicio;
@@ -116,7 +119,7 @@ class AdmisionController extends Controller
             //     if ($asegurado = SisFiliacion::buscarAsegurados($disa, $codTabla, $tipoFormato, $nroContrato, $correlativo)) {
             //         $oAsegurado = $this->registrarActualizarAsegurado($asegurado);
             //         return response()->json(['status' => 200, 'message' => 'OK', 'asegurado' => $oAsegurado]);
-    
+
             //     } else {
             //         return ['status' => 200, 'message' => 'Búsqueda no ha arrojado resultados'];
             //     }
@@ -156,14 +159,34 @@ class AdmisionController extends Controller
         return (array) $item;
     }
 
-    public function registrar(Request $request)
+    public function registrar(RegitrarAdminHosRequest $request)
     {
-        $mi_Opcion = sghOpciones::sghAgregar;
-        $ml_TipoServicio = sghTipoServicio::sghEmergenciaConsultorios;
+        // RegitrarAdminHosRequest = validarDatosObligatorios() + validarReglas()
+        DB::connection('sqlsrv_sigh')->beginTransaction();
+        try {
+
+            $miOpcion = sghOpciones::sghAgregar;
+            $IdTipoServicio = $request['registro.IdTipoServicio'];
+
+            $admin = new AdmisionEmergenciaAgregar($miOpcion, $IdTipoServicio);
+            $admin->cargarDatos();
+            dd('end');
+
+            DB::connection('sqlsrv_sigh')->commit();
+        } catch (\Exception $e) {
+            DB::connection('sqlsrv_sigh')->rollBack();
+            dd($e->getMessage());
+        }
+    }
+
+    public function registrarOld(Request $request)
+    {
+        $miOpcion = sghOpciones::sghAgregar;
+        $IdTipoServicio = $request['registro.IdTipoServicio'];
 
         $admisionHospDetalle = new AdmisionHospDetalle(
-            $mi_Opcion,
-            $ml_TipoServicio
+            $miOpcion,
+            $IdTipoServicio,
         );
 
         $admisionHospDetalle->validarDatosObligatorios($request);

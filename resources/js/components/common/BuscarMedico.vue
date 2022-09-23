@@ -124,7 +124,7 @@ export default {
                 { value: 'actions', text: '' },
             ],
 
-            idEspecialidad: null,
+            IdEspecialidad: null,
 
             items: [],
         }
@@ -138,14 +138,14 @@ export default {
             this.$emit('selected', item)
         },
 
-        openForm(idEspecialidad=null) {
-            this.idEspecialidad = idEspecialidad
+        openForm(IdEspecialidad=null) {
+            this.IdEspecialidad = IdEspecialidad
             this.buscar()
             this.dialog = true
         },
 
         closeForm() {
-            this.idEspecialidad = null
+            this.IdEspecialidad = null
             this.clearForm();
             this.dialog = false
         },
@@ -161,7 +161,7 @@ export default {
                 this.loading = true
                 this.items = []
                 const params = {
-                    id_especialidad: this.idEspecialidad,
+                    IdEspecialidad: this.IdEspecialidad,
                     ...this.form.data()
                 }
                 const {data} = await this.form.get('/buscar/medicos', {params})

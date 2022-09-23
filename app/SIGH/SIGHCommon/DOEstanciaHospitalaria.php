@@ -25,4 +25,9 @@ class DOEstanciaHospitalaria extends ModelSIGH {
         'IdMedicoOrdenaOrigen',
         'IdDiagnosticoTrasferencia',
     ];
+
+    public static function ActualizarEstanciaHospitalaria()
+    {
+        dd('DOEstanciaHospitalaria.php ActualizarEstanciaHospitalaria');
+    }
 }

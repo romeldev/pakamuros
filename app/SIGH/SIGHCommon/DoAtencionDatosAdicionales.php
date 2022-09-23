@@ -32,4 +32,9 @@ class DoAtencionDatosAdicionales extends ModelSIGH {
         'SeImprimioFicha',
         'NroExpediente', // GR 0402018
     ];
+
+    public static function AgregarDatosAdicionalesNroexp()
+    {
+        dd('DoAtencionDatosAdicionales.php AgregarDatosAdicionalesNroexp');
+    }
 }

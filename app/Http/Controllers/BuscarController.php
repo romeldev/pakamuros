@@ -10,7 +10,7 @@ class BuscarController extends Controller
     public function searchServicios(Request $request)
     {
         // exec ServiciosFiltrar ' where  Servicios.IdTipoServicio = 2 and  Servicios.Codigo = ''2438'' and  Servicios.Nombre like ''%TOPICO%'' and  Servicios.idEstado=1  order by Servicios.Nombre, Especialidades.Nombre'
-        
+
         $conditions = [];
         if($request->id_tipo_servicio) $conditions[] = "Servicios.IdTipoServicio = $request->id_tipo_servicio";
         if($request->codigo) $conditions[] = "Servicios.Codigo = '$request->codigo'";
@@ -30,7 +30,7 @@ class BuscarController extends Controller
         $lcFiltro = "";
         $conditions = [];
 
-        if($request->id_especialidad) $conditions[] = "MedicosEspecialidad.IdEspecialidad = $request->id_especialidad";
+        if($request->IdEspecialidad) $conditions[] = "MedicosEspecialidad.IdEspecialidad = $request->IdEspecialidad";
         if($request->codigo_planilla) $conditions[] = "Empleados.CodigoPlanilla = ''$request->codigo_planilla''";
         if($request->ap_paterno) $conditions[] = "Empleados.ApellidoPaterno like ''$request->ap_paterno%''";
         if($request->ap_materno) $conditions[] = "Empleados.ApellidoMaterno like ''$request->ap_materno%''";

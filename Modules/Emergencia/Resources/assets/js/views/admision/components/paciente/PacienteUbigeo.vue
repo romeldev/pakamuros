@@ -49,7 +49,7 @@
                                 :items="domicilioDistritos"
                                 item-value="IdDistrito"
                                 item-text="Nombre"
-                                label="Distrito"
+                                :label="`Distrito ${form.paciente.ubigeo.IdDistritoDomicilio||''}`"
                                 v-model="form.paciente.ubigeo.IdDistritoDomicilio"
                                 hide-details="auto"
                                 :error="form.errors.has('paciente.ubigeo.IdDistritoDomicilio')"
@@ -63,7 +63,7 @@
                                 :items="domicilioCentrosPoblados"
                                 item-value="IdCentroPoblado"
                                 item-text="Nombre"
-                                label="Centro Poblado"
+                                :label="`Centro Poblado ${form.paciente.ubigeo.IdCentroPobladoDomicilio||''}`"
                                 v-model="form.paciente.ubigeo.IdCentroPobladoDomicilio"
                                 hide-details="auto"
                                 :error="form.errors.has('paciente.ubigeo.IdCentroPobladoDomicilio')"
@@ -132,7 +132,7 @@
                                 :items="procedenciaDistritos"
                                 item-value="IdDistrito"
                                 item-text="Nombre"
-                                label="Distrito"
+                                :label="`Distrito ${form.paciente.ubigeo.IdDistritoProcedencia||''}`"
                                 v-model="form.paciente.ubigeo.IdDistritoProcedencia"
                                 hide-details="auto"
                                 :error="form.errors.has('paciente.ubigeo.IdDistritoProcedencia')"
@@ -146,7 +146,7 @@
                                 :items="procedenciaCentrosPoblados"
                                 item-value="IdCentroPoblado"
                                 item-text="Nombre"
-                                label="Centro Poblado"
+                                :label="`Centro Poblado ${form.paciente.ubigeo.IdDistritoProcedencia||''}`"
                                 v-model="form.paciente.ubigeo.IdCentroPobladoProcedencia"
                                 hide-details="auto"
                                 :error="form.errors.has('paciente.ubigeo.IdCentroPobladoProcedencia')"
@@ -214,7 +214,7 @@
                                 :items="nacimientoDistritos"
                                 item-value="IdDistrito"
                                 item-text="Nombre"
-                                label="Distrito"
+                                :label="`Distrito ${form.paciente.ubigeo.IdDistritoNacimiento||''}`"
                                 v-model="form.paciente.ubigeo.IdDistritoNacimiento"
                                 hide-details="auto"
                                 :error="form.errors.has('paciente.ubigeo.IdDistritoNacimiento')"
@@ -228,7 +228,7 @@
                                 :items="nacimientoCentrosPoblados"
                                 item-value="IdCentroPoblado"
                                 item-text="Nombre"
-                                label="Centro Poblado"
+                                :label="`Centro Poblado ${form.paciente.ubigeo.IdCentroPobladoNacimiento||''}`"
                                 v-model="form.paciente.ubigeo.IdCentroPobladoNacimiento"
                                 hide-details="auto"
                                 :error="form.errors.has('paciente.ubigeo.IdCentroPobladoNacimiento')"
@@ -289,6 +289,8 @@ export default {
             nacimientoProvincias: [],
             nacimientoDistritos: [],
             nacimientoCentrosPoblados: [],
+
+            autoload: false,
         }
     },
 
@@ -299,11 +301,22 @@ export default {
     },
 
     methods: {
+        async loadAutoSelect() {
+            this.autoload = true
+            await this.getDomicilioProvincias()
+            await this.getProcedenciaProvincias()
+            await this.getNacimientoProvincias()
+            this.autoload = false
+        },
+
         // domicilio
         async getDomicilioProvincias() {
-            this.form.paciente.ubigeo.IdProvinciaDomicilio = null
-            this.form.paciente.ubigeo.IdDistritoDomicilio = null
-            this.form.paciente.ubigeo.IdCentroPobladoDomicilio = null
+
+            if(!this.autoload) {
+                this.form.paciente.ubigeo.IdProvinciaDomicilio = null
+                this.form.paciente.ubigeo.IdDistritoDomicilio = null
+                this.form.paciente.ubigeo.IdCentroPobladoDomicilio = null
+            }
             try {
                 const params = {
                     service: 'getProvinciasPorDepartamento',
@@ -311,13 +324,17 @@ export default {
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.domicilioProvincias = data.provincias
+
+                if(this.autoload) await this.getDomicilioDistritos()
             } catch (error) {
                 this.$toast('error', error.message)
             }
         },
         async getDomicilioDistritos() {
-            this.form.paciente.ubigeo.IdDistritoDomicilio = null
-            this.form.paciente.ubigeo.IdCentroPobladoDomicilio = null
+            if(!this.autoload) {
+                this.form.paciente.ubigeo.IdDistritoDomicilio = null
+                this.form.paciente.ubigeo.IdCentroPobladoDomicilio = null
+            }
             try {
                 const params = {
                     service: 'getDistritosPorProvincia',
@@ -325,11 +342,17 @@ export default {
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.domicilioDistritos = data.distritos
+
+                if(this.autoload) this.getDomicilioCentrosPoblados()
             } catch (error) {
                 this.$toast('error', error.message)
             }
         },
         async getDomicilioCentrosPoblados() {
+            if(!this.autoload) {
+                this.form.paciente.ubigeo.IdCentroPobladoDomicilio = null
+            }
+
             try {
                 const params = {
                     service: 'getCentrosPobladosPorDistrito',
@@ -344,9 +367,11 @@ export default {
 
         // procedencia
         async getProcedenciaProvincias() {
-            this.form.paciente.ubigeo.IdProvinciaProcedencia = null
-            this.form.paciente.ubigeo.IdDistritoProcedencia = null
-            this.form.paciente.ubigeo.IdCentroPobladoProcedencia = null
+            if(!this.autoload) {
+                this.form.paciente.ubigeo.IdProvinciaProcedencia = null
+                this.form.paciente.ubigeo.IdDistritoProcedencia = null
+                this.form.paciente.ubigeo.IdCentroPobladoProcedencia = null
+            }
             try {
                 const params = {
                     service: 'getProvinciasPorDepartamento',
@@ -354,13 +379,17 @@ export default {
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.procedenciaProvincias = data.provincias
+
+                if(this.autoload) await this.getProcedenciaDistritos()
             } catch (error) {
                 this.$toast('error', error.message)
             }
         },
         async getProcedenciaDistritos() {
-            this.form.paciente.ubigeo.IdDistritoProcedencia = null
-            this.form.paciente.ubigeo.IdCentroPobladoProcedencia = null
+            if(!this.autoload) {
+                this.form.paciente.ubigeo.IdDistritoProcedencia = null
+                this.form.paciente.ubigeo.IdCentroPobladoProcedencia = null
+            }
             try {
                 const params = {
                     service: 'getDistritosPorProvincia',
@@ -368,11 +397,16 @@ export default {
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.procedenciaDistritos = data.distritos
+
+                if(this.autoload) await this.getProcedenciaCentrosPoblados()
             } catch (error) {
                 this.$toast('error', error.message)
             }
         },
         async getProcedenciaCentrosPoblados() {
+            if(!this.autoload) {
+                this.form.paciente.ubigeo.IdCentroPobladoProcedencia = null
+            }
             try {
                 const params = {
                     service: 'getCentrosPobladosPorDistrito',
@@ -387,9 +421,11 @@ export default {
 
         // nacimiento
         async getNacimientoProvincias() {
-            this.form.paciente.ubigeo.IdProvinciaNacimiento = null
-            this.form.paciente.ubigeo.IdDistritoNacimiento = null
-            this.form.paciente.ubigeo.IdCentroPobladoNacimiento = null
+            if(!this.autoload) {
+                this.form.paciente.ubigeo.IdProvinciaNacimiento = null
+                this.form.paciente.ubigeo.IdDistritoNacimiento = null
+                this.form.paciente.ubigeo.IdCentroPobladoNacimiento = null
+            }
             try {
                 const params = {
                     service: 'getProvinciasPorDepartamento',
@@ -397,13 +433,17 @@ export default {
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.nacimientoProvincias = data.provincias
+
+                if(this.autoload) await this.getNacimientoDistritos()
             } catch (error) {
                 this.$toast('error', error.message)
             }
         },
         async getNacimientoDistritos() {
-            this.form.paciente.ubigeo.IdDistritoNacimiento = null
-            this.form.paciente.ubigeo.IdCentroPobladoNacimiento = null
+            if(!this.autoload) {
+                this.form.paciente.ubigeo.IdDistritoNacimiento = null
+                this.form.paciente.ubigeo.IdCentroPobladoNacimiento = null
+            }
             try {
                 const params = {
                     service: 'getDistritosPorProvincia',
@@ -411,11 +451,15 @@ export default {
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.nacimientoDistritos = data.distritos
+                if(this.autoload) await this.getNacimientoCentrosPoblados()
             } catch (error) {
                 this.$toast('error', error.message)
             }
         },
         async getNacimientoCentrosPoblados() {
+            if(!this.autoload) {
+                this.form.paciente.ubigeo.IdCentroPobladoNacimiento = null
+            }
             try {
                 const params = {
                     service: 'getCentrosPobladosPorDistrito',

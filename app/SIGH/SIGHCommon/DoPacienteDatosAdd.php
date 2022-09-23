@@ -17,4 +17,10 @@ class DoPacienteDatosAdd extends ModelSIGH {
         'antecedPatologico',
         'FNacimientoCalculada',
     ];
+
+    
+    public static function DatosPersonalesAgregar()
+    {
+        dd('DoPacienteDatosAdd.php > DatosPersonalesAgregar()');
+    }
 }

@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Procedure;
 use App\SIGH\SIGHCommon\Autogenerado;
+use App\SIGH\SIGHCommon\Departamento;
 use App\SIGH\SIGHCommon\DOAtencion;
 use App\SIGH\SIGHCommon\DoAtencionDatosAdicionales;
 use App\SIGH\SIGHCommon\DOAtencionDiagnostico;
@@ -26,9 +27,7 @@ class TestController extends Controller
     
     public function index(Request $request)
     {
-        $x = DOPaciente::where('HistoriaClinica');
-
-        dd($x->HistoriaClinica);
+        
     }
 
 

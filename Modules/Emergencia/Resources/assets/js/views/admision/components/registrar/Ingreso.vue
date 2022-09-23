@@ -36,24 +36,14 @@
             <v-card-text class="px-0">
                 <v-row no-gutters>
                     <v-col cols="12">
-                        
+
                         <v-tabs-items v-model="tab">
                             <v-tab-item>
                                 <v-row class="pt-3">
                                     <v-col cols="12">
-
-                                        <v-checkbox
-                                            v-model="form.PacienteNuevo"
-                                            label="Paciente Nuevo"
-                                            hide-details="auto"
-                                            :error="this.form.errors.has('PacienteNuevo')"
-                                            :error-messages="this.form.errors.get('PacienteNuevo')"
-                                        ></v-checkbox>
-
-                                    </v-col>
-                                    <v-col cols="12">
                                         <IngresoPaciente
                                             :form="form"
+                                            :edad-tipos="meta.edad_tipos"
                                             :documento-tipos="meta.documento_tipos"
                                             :historia-tipos="meta.historia_tipos"
                                             :sexo-tipos="meta.sexo_tipos"
@@ -89,6 +79,7 @@
                                                     :servicio-tipos="meta.servicio_tipos"
                                                     :origen-tipos="meta.origen_tipos"
                                                     :gravedad-opciones="meta.gravedad_opciones"
+                                                    :edad-tipos="meta.edad_tipos"
                                                 />
                                             </v-col>
                                             <v-col cols="6">
@@ -126,7 +117,7 @@
                                     </v-tab-item>
                                 </v-tabs-items>
                             </v-tab-item>
-                            
+
                         </v-tabs-items>
                     </v-col>
                 </v-row>
@@ -146,6 +137,7 @@ import IngresoReferOrigen from './IngresoReferOrigen.vue'
 import IngresoDiagnosticos from './IngresoDiagnosticos.vue'
 import IngresoCausasEM from './IngresoCausasEM.vue'
 import IngresoPaciente from './IngresoPaciente.vue'
+import { parse } from 'path'
 
 
 export default {
@@ -172,7 +164,11 @@ export default {
             servicioTipoId: '2',
 
             form: new Form({
+
+                //variables de control
+                miOpcion: '1', //1: sghAgregar, 2:sghModificar
                 PacienteNuevo: false,
+                IdCuentaAtencion: null,
 
                 registro: {
                     IdTipoServicio: '2',
@@ -189,12 +185,17 @@ export default {
                     Edad: null,
                     IdTipoEdad: null,
                     RecienNacido: false,
-                    ComoLLego: 'Caminando',
+                    ComoLLego: 1, // Caminando
                     tipo_atencion: 'Emergencia',
-                    EstadoLLego: 'Despierto',
+                    EstadoLLego: 1, // Despierto
 
                     IdCamaIngreso: null,
                     CodigoCamaIngreso: null,
+
+
+                    //variables de control de proceso
+                    IdEspecialidad: null,
+                    IdProductoServicio: null,
                 },
 
                 // financiamiento
@@ -267,17 +268,18 @@ export default {
                         IdTipoSexo: null,
                         NroOrdenHijo: null,
                         IdEtnia: '80',
-                        IdIdioma: null,
+                        IdIdioma: '101',
                         Observaciones: null,
                         IdEstadoCivil: null,
                         IdGradoInstruccion: null,
-                        Edad: null,
-                        IdTipoEdad: null,
                         Telefono: null,
                         IdProcedencia: null,
                         IdTipoOcupacion: null,
                         Email: null,
                         NombrePadre: null,
+
+                        Edad: null,
+                        IdTipoEdad: null,
                     },
 
                     // Datos de la madre o tutor
@@ -324,7 +326,7 @@ export default {
                 referencia_tipos: [],
                 referencia_servicios: [],
                 causas_externas_morbilidad: [],
-                
+
                 documento_tipos: [],
                 historia_tipos: [],
                 sexo_tipos: [],
@@ -366,13 +368,16 @@ export default {
             }
         },
 
+
+
         async onRegister() {
             try {
+                if(this.calEdadEnAnios() > 130 && !confirm('La edad es mayor a 130 años es correcto?') ) return
+
                 this.saving = true
                 const {data} = await this.form.post('/emergencia/admision/registrar')
 
             } catch (error) {
-
                 if(error.response && error.response.status==422) {
                     const errors = error.response.data.errors
                     const messages = Object.keys(errors).map(key => errors[key])
@@ -386,6 +391,39 @@ export default {
             } finally {
                 this.saving = false
             }
+        },
+
+        calEdadEnAnios() {
+            let edadEnDias = this.calEdadEnDias();
+            if(edadEnDias>365){
+                return parseInt(edadEnDias/ 365);
+            }else {
+                return 0
+            }
+        },
+
+        calEdadEnDias() {
+            let edadEnDias = 0;
+            let fechaNac = this.form.paciente.datos.FechaNacimiento
+            if(fechaNac){
+                let horaNac = this.form.paciente.datos.HoraNacimiento
+                let fechaHoraNac = horaNac? fechaNac+' '+horaNac: fechaNac
+                edadEnDias = this.$moment().diff(fechaHoraNac, 'days',false)
+            }else if(this.form.paciente.datos.Edad && this.form.paciente.datos.IdTipoEdad){
+                let Edad = this.form.paciente.datos.Edad
+                let IdTipoEdad = this.form.paciente.datos.IdTipoEdad
+
+                if(IdTipoEdad==1) { //años
+                    edadEnDias = Edad * 365
+                }else if(IdTipoEdad==2) { //meses
+                    edadEnDias = Edad * 30
+                }else if(IdTipoEdad==3) { //dias
+                    edadEnDias = Edad
+                }else if(IdTipoEdad==4) { //horas
+                    edadEnDias = 1
+                }
+            }
+            return edadEnDias;
         }
     }
 }

@@ -45,4 +45,9 @@ class DOAtencion extends ModelSIGH {
         //'Pronostico',
         //'EnfermedadActual'
     ];
+
+    public static function Modificar()
+    {
+        dd('DOAtencion.php Modificar');
+    }
 }

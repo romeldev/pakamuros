@@ -2,10 +2,6 @@
     <v-card outlined>
         <v-card-subtitle>
             DATOS DEL PACIENTE
-
-            <v-btn icon color="primary" @click="openBuscarPaciente()">
-                <v-icon>mdi-magnify</v-icon>
-            </v-btn>
         </v-card-subtitle>
         <v-card-text>
             <!-- {{ form.paciente.datos }} -->
@@ -134,6 +130,34 @@
                                 :error-messages="form.errors.get('paciente.datos.NroOrdenHijo')"
                             ></v-text-field>
                         </v-col>
+
+                        <!-- Edad -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-text-field dense
+                                type="number" min="0"
+                                label="Edad"
+                                v-model="form.paciente.datos.Edad"
+                                hide-details="auto"
+                                :error="form.errors.has('paciente.datos.Edad')"
+                                :error-messages="form.errors.get('paciente.datos.Edad')"
+                                :disabled="!editEdad"
+                            ></v-text-field>
+                        </v-col>
+                        <!-- IdTipoEdad -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-select dense
+                                :items="edadTipos"
+                                item-value="IdTipoEdad"
+                                item-text="DescripcionLarga"
+                                label="T.Edad"
+                                v-model="form.paciente.datos.IdTipoEdad"
+                                hide-details="auto"
+                                :error="form.errors.has('paciente.datos.IdTipoEdad')"
+                                :error-messages="form.errors.get('paciente.datos.IdTipoEdad')"
+                                :disabled="!editEdad"
+                            ></v-select>
+                        </v-col>
+
                     </v-row>
                 </v-col>
                 <v-col cols="12" sm="6">
@@ -159,16 +183,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('paciente.datos.IdPaciente')"
                                 :error-messages="form.errors.get('paciente.datos.IdPaciente')"
-                            ></v-text-field>
-                        </v-col>
-                        <!-- Edad -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
-                                label="Edad"
-                                v-model="form.paciente.datos.Edad"
-                                hide-details="auto"
-                                :error="form.errors.has('paciente.datos.Edad')"
-                                :error-messages="form.errors.get('paciente.datos.Edad')"
+                                disabled
                             ></v-text-field>
                         </v-col>
                         <!-- IdGradoInstruccion -->
@@ -184,6 +199,9 @@
                                 :error-messages="form.errors.get('paciente.datos.IdGradoInstruccion')"
                             ></v-select>
                         </v-col>
+
+
+
                         <!-- Telefono -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense
@@ -206,6 +224,7 @@
                                 :error-messages="form.errors.get('paciente.datos.Email')"
                             ></v-text-field>
                         </v-col>
+
                         <!-- IdProcedencia -->
                         <v-col cols="12">
                             <v-select dense
@@ -247,39 +266,84 @@
             </v-row>
         </v-card-text>
 
-        <BuscarPaciente ref="buscarPaciente" />
     </v-card>
 </template>
 
 <script>
-import BuscarPaciente from './../registrar/BuscarPaciente.vue'
 
 export default {
     props: {
         form: { type: Object },
         sexoTipos: { type: Array, default: () => [] },
+        edadTipos: { type: Array, default: () => [] },
         etnias: { type: Array, default: () => [] },
         idiomas: { type: Array, default: () => [] },
         estadosCiviles: { type: Array, default: () => [] },
         instruccionGrados: { type: Array, default: () => [] },
         procedenciaTipos: { type: Array, default: () => [] },
         ocupaciones: { type: Array, default: () => [] },
-        edadTipos: { type: Array, default: () => [] },
-    },
-
-    components: {
-        BuscarPaciente,
     },
 
     mounted() {
         console.log( this.$moment )
     },
 
-    methods: {
-        openBuscarPaciente() {
-            this.$refs.buscarPaciente.openForm()
+    computed: {
+        editEdad() {
+            // se puede editar la edad siempre que no tenga fecha nacimiento o sea un NN
+            return !this.form.paciente.datos.FechaNacimiento
         },
+    },
 
+    watch: {
+        'form.paciente.datos.FechaNacimiento': {
+            immediate: true,
+            handler(value) {
+                this.calEdad()
+            },
+        },
+        'form.paciente.datos.HoraNacimiento': {
+            immediate: true,
+            handler(value) {
+                this.calEdad()
+            },
+        },
+    },
+
+    methods: {
+        calEdad() {
+            let fechaNac = this.form.paciente.datos.FechaNacimiento
+            let horaNac = this.form.paciente.datos.HoraNacimiento
+
+            if(fechaNac) {
+                let fechaHoraNac = horaNac? fechaNac+' '+horaNac: fechaNac
+                // console.log({fechaHoraNac})
+                const years = this.$moment().diff(fechaHoraNac, 'years',false);
+                const months = this.$moment().diff(fechaHoraNac, 'months',false);
+                const days = this.$moment().diff(fechaHoraNac, 'days',false);
+                const hours = this.$moment().diff(fechaHoraNac, 'hours',false);
+
+                if(years > 0) {
+                    this.form.paciente.datos.Edad = years
+                    this.form.paciente.datos.IdTipoEdad = '1'
+                }else if( months > 0){
+                    this.form.paciente.datos.Edad = months
+                    this.form.paciente.datos.IdTipoEdad = '2'
+                }else if( days > 0) {
+                    this.form.paciente.datos.Edad = days
+                    this.form.paciente.datos.IdTipoEdad = '3'
+                }else {
+                    this.form.paciente.datos.Edad = hours
+                    this.form.paciente.datos.IdTipoEdad = '4'
+                }
+            }else{
+                this.form.paciente.datos.Edad = null
+                this.form.paciente.datos.IdTipoEdad = null
+            }
+
+            this.form.registro.IdTipoEdad = this.form.paciente.datos.IdTipoEdad
+            this.form.registro.Edad = this.form.paciente.datos.Edad
+        }
     }
 }
 </script>
