@@ -702,7 +702,6 @@ export default {
       return Moment(new Date(this.created_at)).format("HH:mm");
     },
     async searchPreviousResul(input) {
-      return;
       let idPrueba = input.IdPrueba;
       if (input.clave_p == null) return true;
       if (input.previos_res != null) return true;

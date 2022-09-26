@@ -32,8 +32,8 @@ class PruebaResource extends JsonResource
             "clave_p" => $this->clave_p,
             "tiene_val_ref_det" => $this->tiene_val_ref_det,
             "val_ref_det" => $this->val_ref_det,
-            //"previos_res" => $this->previos_res,
-            "previos_res" => rtrim($this->getResulPrevios()," ") ,
+            "previos_res" => $this->previos_res,
+            //"previos_res" => rtrim($this->getResulPrevios()," ") ,
             "in_sync" => $this->in_sync,
             "parentvalrefdet" => $this->parentvalrefdet,
         ];
