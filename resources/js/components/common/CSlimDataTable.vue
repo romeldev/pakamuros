@@ -5,9 +5,9 @@
     :items="items"
     loading-text="Cargando..."
     :footer-props="{
-      'items-per-page-options': [5],
+      'items-per-page-options': [perPage],
     }"
-    :items-per-page="5"
+    :items-per-page="perPage"
   >
     <template v-slot:item.actions="{ item, index }">
       <v-btn icon @click="removeItem(index)" small
@@ -22,6 +22,7 @@ export default {
     respHeaders: { type: Array, default: () => Array() },
     actions: { type: String, default: "CREATE" },
     items: { type: Array, default: () => Array() },
+    perPage: { type: Number, default: 5 },
   },
   methods: {
     removeItem(index) {

@@ -1,8 +1,9 @@
 <template>
-  <c-resource-form
+  <CResourceForm
     :icon="icon"
     :title="title"
     :dialogWidth="dialogWidth"
+    fullscreen
     :loading="loading"
     :saving="saving"
     :showReqMssg="false"
@@ -10,16 +11,37 @@
     :action="action"
     @click-close="closeForm()"
     @click-submit="submit"
-  >
-    <template v-slot:titleappend> </template>
-    <template v-slot:body>
-      <v-row>
-        <v-col cols="12">
-          <odontograma :tipo="tipo"></odontograma>
-        </v-col>
-      </v-row>
+    ><template v-slot:titleappend>
+      <v-tabs
+        v-model="tab"
+        dense
+        next-icon="mdi-arrow-right-bold-box-outline"
+        prev-icon="mdi-arrow-left-bold-box-outline"
+        show-arrows
+      >
+        <v-tab>DATOS PERSONALES</v-tab>
+        <v-tab>ODONTOGRAMA</v-tab>
+        <v-tab>EXAMEN FISICO</v-tab>
+        <v-tab>CUESTIONARIO</v-tab>
+        <v-tab>PRECALIFICACION</v-tab>
+      </v-tabs>
     </template>
-  </c-resource-form>
+    <template v-slot:body>
+      <v-tabs-items v-model="tab">
+        <v-tab-item>DATOS PERSONALES</v-tab-item>
+        <v-tab-item>
+          <v-row>
+            <v-col cols="6">
+              <odontograma></odontograma>
+            </v-col>
+            <v-col cols="6">
+              <odontograma disabled></odontograma>
+            </v-col>
+          </v-row>
+        </v-tab-item>
+      </v-tabs-items>
+    </template>
+  </CResourceForm>
 </template>
 <script>
 import Odontograma from "./Odontograma.vue";
@@ -28,6 +50,7 @@ export default {
   props: { apiResource: { type: String } },
   components: { Odontograma },
   data: () => ({
+    tab: 0,
     icon: "mdi-clipboard-list",
     title: "FICHA DE EVALUACIÓN ODONTOLOGICA",
     dialog: true,
@@ -87,7 +110,7 @@ export default {
     },
   },
   created() {
-   // this.getMeta();
+    // this.getMeta();
   },
   methods: {
     ...mapMutations({

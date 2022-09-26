@@ -8,7 +8,7 @@
         </v-card-title>
         <v-card-text>
           <div class="row">
-            <div class="col-md-8 col-lg-8">
+            <div class="col-md-6 col-lg-6">
               <div class="row">
                 <div class="col-12">
                   <v-autocomplete
@@ -36,23 +36,30 @@
                     </label>
                   </div>
                 </div>
-              </div>
-            </div>
-            <div class="col-md-4 col-lg-4">
-              <div class="diente-container">
-                <div class="diente-with">
-                  <strong class="info-text-lg">{{ getCondText }}</strong>
-                  <component
-                    :is="getComponentName"
-                    :id="`${form.cuadrante}${form.posicion}`"
-                    :raiz="form.tipo_raiz"
-                    :oclusal="form.tipo_oclusal"
-                    :condiciones="condiciones"
-                    @seccionClick="seccionSelected"
-                    class="svg-hover"
-                  ></component>
+                <div class="col-12">
+                  <div class="diente-container">
+                    <div class="diente-with">
+                      <strong class="info-text-lg">{{ getCondText }}</strong>
+                      <component
+                        :is="getComponentName"
+                        :id="`${form.cuadrante}${form.posicion}`"
+                        :raiz="form.tipo_raiz"
+                        :oclusal="form.tipo_oclusal"
+                        :condiciones="condiciones"
+                        @seccionClick="seccionSelected"
+                        class="svg-hover"
+                      ></component>
+                    </div>
+                  </div>
                 </div>
               </div>
+            </div>
+            <div class="col-md-6 col-lg-6">
+              <CSlimDataTable
+                :respHeaders.sync="RespHeaders"
+                :items="getCondArray"
+                :perPage="10"
+              ></CSlimDataTable>
             </div>
           </div>
         </v-card-text>
@@ -96,6 +103,10 @@ export default {
       tipo_oclusal: new Object(),
       condiciones: new Object(),
     }),
+    RespHeaders: [
+      { text: "Sección", value: "seccion_clave" },
+      { text: "Condición", value: "text" },
+    ],
   }),
   computed: {
     tieneEstado() {
@@ -130,6 +141,13 @@ export default {
         default:
           return "DienteSupDer";
       }
+    },
+    getCondArray() {
+      let arr = [];
+      this.condiciones.forEach((cond) => {
+        arr.push(cond);
+      });
+      return arr;
     },
   },
   watch: {
@@ -172,15 +190,16 @@ export default {
         metaCondicion.seccion_id = metaSeccion.id;
         metaCondicion.seccion_clave = metaSeccion.clave;
       }
-      let condicion = new DienteCondicionClass(metaCondicion);
+      this.insertCondicion(seccion, metaCondicion);
+    },
+    insertCondicion(seccion, condicion) {
+      condicion = new DienteCondicionClass(condicion);
       condicion.estado = this.estado;
       //if (condicion.tiene_estado && this.estado == null) return;
       if (condicion.no_seccion) {
         seccion = condicion.condicion_clave;
+        condicion.seccion_clave = null;
       }
-      this.insertCondicion(seccion, condicion);
-    },
-    insertCondicion(seccion, condicion) {
       let tieneSpecial = false;
       this.condiciones.forEach((value, key) => {
         if (value.especial) {
