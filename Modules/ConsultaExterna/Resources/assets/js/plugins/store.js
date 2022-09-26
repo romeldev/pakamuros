@@ -47,15 +47,33 @@ export const odontoMod = {
                 (diente) => diente.id === dienteId
             ).condiciones;
         },
-        async LOAD_ODONTOGRAMA({ commit, state }, target = 'CURRENT') {
+        PROCESS_ODONTOGRAMA({ commit }, value) {
+            let odonto = new Object();
+            Object.keys(value).forEach(function (key) {
+                odonto[key] = value[key].map((diente) => new DienteClass(diente))
+            });
+            return odonto;
+        },
+        PROCESS_CONDICIONES_DIENTE(state, { odontograma, diente }) {
+            let cuadrante = diente.cuadrante_text
+                .replace("_der", "")
+                .replace("_izq", "");
+            let index = odontograma[cuadrante].findIndex(
+                (item) => item.id == diente.id
+            );
+            odontograma[cuadrante][index].condiciones = diente.condiciones;
+            return odontograma;
+        },
+        async LOAD_ODONTOGRAMA({ commit, state, dispatch }, target = 'CURRENT') {
             console.log('LOAD_ODONTOGRAMA')
             try {
                 let resp = await axios.get('/ce/common', { params: { service: 'getMetaCRUDOdonto' } })
                 commit('SET_ODONTOGRAMA', resp.data.odontograma);
+                return dispatch('PROCESS_ODONTOGRAMA', resp.data.odontograma);
             } catch (error) {
                 console.log(error)
+                return null;
             }
-            return state.auth;
         },
     },
     getters: {

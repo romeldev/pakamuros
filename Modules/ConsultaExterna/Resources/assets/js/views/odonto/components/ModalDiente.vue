@@ -250,7 +250,8 @@ export default {
     },
     saveForm() {
       this.form.condiciones = this.condiciones;
-      this.updateDiente(this.form.data());
+      //this.updateDiente(this.form.data());
+      this.$emit("updated", this.form.data());
       this.closeForm();
     },
   },

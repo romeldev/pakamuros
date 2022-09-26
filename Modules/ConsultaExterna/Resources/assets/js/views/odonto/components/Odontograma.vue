@@ -100,7 +100,7 @@
         </div>
       </div>
     </div>
-    <ModalDiente ref="refDiente" />
+    <ModalDiente ref="refDiente" @updated="$emit('updated', $event)" />
   </div>
 </template>
 <script>
@@ -109,10 +109,11 @@ import DienteSupIzq from "./catalogo/dientes/DienteSupIzq.vue";
 import DienteInfDer from "./catalogo/dientes/DienteInfDer.vue";
 import DienteInfIzq from "./catalogo/dientes/DienteInfIzq.vue";
 import ModalDiente from "./ModalDiente.vue";
-import { mapState, mapMutations, mapActions } from "vuex";
+import { mapState, mapMutations } from "vuex";
 export default {
   props: {
     tipo: { type: String, default: "ambos" },
+    dientes: { type: Object, default: () => new Object() },
   },
   components: {
     ModalDiente,
@@ -121,13 +122,10 @@ export default {
     DienteInfDer,
     DienteInfIzq,
   },
-  data: () => ({
-    metaService: "getMetaCRUDOdonto",
-    form: new Form({}),
-  }),
+  data: () => ({}),
   computed: {
     ...mapState({
-      dientes: (state) => state.odontoMod.odontograma,
+      dientesOld: (state) => state.odontoMod.odontograma,
     }),
     isAdulto() {
       return this.tipo === "adulto" || this.tipo === "ambos";
@@ -137,14 +135,11 @@ export default {
     },
   },
   created() {
-    this.loadOdontograma();
+    //this.loadOdontograma();
   },
   methods: {
     ...mapMutations({
       setOdontograma: "odontoMod/SET_ODONTOGRAMA",
-    }),
-    ...mapActions({
-      loadOdontograma: "odontoMod/LOAD_ODONTOGRAMA",
     }),
     selectDiente(diente, condiciones, posicion = "sup") {
       this.$refs.refDiente.openModal({
@@ -152,7 +147,7 @@ export default {
         diente: diente,
         condiciones: condiciones,
       });
-    }
+    },
   },
 };
 </script>
