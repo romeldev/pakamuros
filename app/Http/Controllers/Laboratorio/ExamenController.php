@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Laboratorio;
 
 use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\LabResources\ExamGrupedResource;
 use App\Models\Auditoria;
 use App\Models\Examen;
 use App\Models\OrdenLaboratorio;
@@ -28,10 +29,12 @@ class ExamenController extends Controller
             ->get()->groupBy('areaLaboratorio.Nombre');
             return $agrupados;
         });
+        $temp = ExamGrupedResource::collection($examenes);
+        //dd($temp);
         $created_at = DB::table('OrdenesLaboratorio')->where('IdOrdenLaboratorio',$request->IdOrdenLaboratorio)->pluck('FechaCreacion')->first();
 
         if (!$examenes->isEmpty()) {
-            return ['status' => 200, 'message' => 'OK', 'examenes' => $examenes,'created_at' => $created_at];
+            return ['status' => 200, 'message' => 'OK', 'examenes' => $temp,'created_at' => $created_at];
         } else {
             return ['status' => 200, 'message' => 'OK', 'examenes' => $examenes];
         }

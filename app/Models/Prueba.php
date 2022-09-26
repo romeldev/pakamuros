@@ -96,7 +96,7 @@ class Prueba extends Model
     public function getResulPrevios()
     {
         if (!isset($this->clave_p)) return '';
-        $res =  DB::select("SET NOCOUNT ON; EXEC previously_result ?,?,?", [$this->IdPrueba, $this->clave_p, 3]);
+        $res =  DB::select("SET NOCOUNT ON; EXEC hgj_previously_result_in_prueba ?,?,?", [$this->IdPrueba, $this->clave_p, 2]);
         if (count($res) == 0) return '';
         $fecha = $res[0]->fecha ." ". $res[0]->time;
         $res = collect($res)->where('FechaCreacion','<',$fecha);

@@ -702,6 +702,7 @@ export default {
       return Moment(new Date(this.created_at)).format("HH:mm");
     },
     async searchPreviousResul(input) {
+      return;
       let idPrueba = input.IdPrueba;
       if (input.clave_p == null) return true;
       if (input.previos_res != null) return true;
@@ -726,6 +727,7 @@ export default {
         })
         .then(({ data }) => {
           if (data.message == "OK") {
+            //console.log(JSON.stringify(Object.keys(data.examenes["HEMATOLOGIA"][0])));
             this.items = data.examenes;
             this.created_at = data.created_at;
           } else {
