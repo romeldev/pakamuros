@@ -2,7 +2,7 @@
 
 namespace App\SIGH\SIGHCommon;
 
-class DoSunasaPacientesHistoricos extends ModelSIGH {
+class SunasaPacientesHistoricos extends ModelSIGH {
 
     protected $table = 'SunasaPacientesHistoricos';
     protected $primaryKey = 'idSunasaPacienteHistorico';

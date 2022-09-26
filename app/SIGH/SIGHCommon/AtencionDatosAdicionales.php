@@ -2,7 +2,7 @@
 
 namespace App\SIGH\SIGHCommon;
 
-class DoAtencionDatosAdicionales extends ModelSIGH {
+class AtencionDatosAdicionales extends ModelSIGH {
 
     protected $table = 'AtencionesDatosAdicionales';
     protected $primaryKey = 'idAtencion';
@@ -35,6 +35,6 @@ class DoAtencionDatosAdicionales extends ModelSIGH {
 
     public static function AgregarDatosAdicionalesNroexp()
     {
-        dd('DoAtencionDatosAdicionales.php AgregarDatosAdicionalesNroexp');
+        dd('AtencionDatosAdicionales.php AgregarDatosAdicionalesNroexp');
     }
 }

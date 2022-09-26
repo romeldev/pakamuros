@@ -4,7 +4,7 @@ namespace App\SIGH\SIGHCommon;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class DOPaciente extends ModelSIGH {
+class Paciente extends ModelSIGH {
 
     protected $table = 'Pacientes';
     protected $primaryKey = 'IdPaciente';
@@ -73,11 +73,11 @@ class DOPaciente extends ModelSIGH {
 
     public function HistoriaClinica(): BelongsTo
     {
-        return $this->belongsTo(DOHistoriaClinica::class, 'NroHistoriaClinica', 'NroHistoriaClinica');
+        return $this->belongsTo(HistoriaClinica::class, 'NroHistoriaClinica', 'NroHistoriaClinica');
     }
 
     public static function Modificar()
     {
-        dd('DOPaciente.php Modificar');
+        dd('Paciente.php Modificar');
     }
 }

@@ -110,10 +110,10 @@ export default {
             }),
 
             headers: [
+                { value: 'actions', text: '' },
                 { value: 'Codigo', text: 'Codigo' },
                 { value: 'Nombre', text: 'Nombre' },
                 { value: 'Especialidad', text: 'Especialidad' },
-                { value: 'actions', text: '' },
             ],
 
             idTipoServicio: null,

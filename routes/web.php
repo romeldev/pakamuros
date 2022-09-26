@@ -99,6 +99,7 @@ Route::group(['prefix' => 'buscar'], function () {
     Route::get('servicios', 'BuscarController@searchServicios');
     Route::get('establecimientos', 'BuscarController@searchEstablecimientos');
     Route::get('camas-disponibles', 'BuscarController@searchCamasDisponibles');
+    Route::get('diagnosticos', 'BuscarController@searchDiagnosticos');
 });
 
 Route::get('common','CommonController@index');

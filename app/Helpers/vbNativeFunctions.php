@@ -45,3 +45,8 @@ function Format($string, $format)
     return Carbon\Carbon::parse($string)->format($format);
 }
 
+function Year($string)
+{
+    return Carbon\Carbon::parse($string)->format('Y');
+}
+

@@ -2,53 +2,53 @@
     <v-card outlined>
         <v-card-text>
             <v-row>
-                <!-- referencia.IdTipoReferencia -->
+                <!-- referencia.IdTipoReferenciaOrigen -->
                 <v-col cols="8">
                     <v-select dense
                         :items="referenciaTipos"
                         item-value="IdTipoReferencia"
                         item-text="DescripcionLarga"
                         label="Tipo Referencia"
-                        v-model="form.referencia.IdTipoReferencia"
+                        v-model="form.referencia.IdTipoReferenciaOrigen"
                         hide-details="auto"
-                        :error="form.errors.has('referencia.IdTipoReferencia')"
-                        :error-messages="form.errors.get('referencia.IdTipoReferencia')"
+                        :error="form.errors.has('referencia.IdTipoReferenciaOrigen')"
+                        :error-messages="form.errors.get('referencia.IdTipoReferenciaOrigen')"
                     ></v-select>
                 </v-col>
 
-                <!-- referencia.NroReferencia -->
+                <!-- referencia.NroReferenciaOrigen -->
                 <v-col cols="4">
                     <v-text-field dense
                         type="number"
                         label="N° Ref"
-                        v-model="form.referencia.NroReferencia"
+                        v-model="form.referencia.NroReferenciaOrigen"
                         hide-details="auto"
-                        :error="form.errors.has('referencia.NroReferencia')"
-                        :error-messages="form.errors.get('referencia.NroReferencia')"
+                        :error="form.errors.has('referencia.NroReferenciaOrigen')"
+                        :error-messages="form.errors.get('referencia.NroReferenciaOrigen')"
                     ></v-text-field>
                 </v-col>
 
-                <!-- referencia.CodigoEstablecimientoReferencia -->
+                <!-- referencia.CodigoEstablecimientoOrigen -->
                 <v-col cols="4">
                     <v-text-field dense
                         label="Estab.Ref"
-                        v-model="form.referencia.CodigoEstablecimientoReferencia"
+                        v-model="form.referencia.CodigoEstablecimientoOrigen"
                         hide-details="auto"
-                        :error="form.errors.has('referencia.CodigoEstablecimientoReferencia')"
-                        :error-messages="form.errors.get('referencia.CodigoEstablecimientoReferencia')"
+                        :error="form.errors.has('referencia.CodigoEstablecimientoOrigen')"
+                        :error-messages="form.errors.get('referencia.CodigoEstablecimientoOrigen')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarEstablecimiento()"
                         readonly
                     ></v-text-field>
                 </v-col>
-                <!-- referencia.NombreEstablecimientoReferencia -->
+                <!-- referencia.NombreEstablecimientoOrigen (IdEstablecimientoOrigen) -->
                 <v-col cols="8">
                     <v-text-field dense
-                        label="Estab.Ref (nombre)"
-                        v-model="form.referencia.NombreEstablecimientoReferencia"
+                        :label="`Estab.Ref (${form.referencia.IdEstablecimientoOrigen})`"
+                        v-model="form.referencia.NombreEstablecimientoOrigen"
                         hide-details="auto"
-                        :error="form.errors.has('referencia.NombreEstablecimientoReferencia')"
-                        :error-messages="form.errors.get('referencia.NombreEstablecimientoReferencia')"
+                        :error="form.errors.has('referencia.IdEstablecimientoOrigen')"
+                        :error-messages="form.errors.get('referencia.IdEstablecimientoOrigen')"
                         readonly
                     ></v-text-field>
                 </v-col>
@@ -105,11 +105,15 @@ export default {
         referenciaServicios: { type: Array, default: () => [] },
     },
 
+    mounted(){
+        console.log(this.referenciaTipos)
+    },
+
     methods: {
         removeBuscarEstablecimiento() {
-            this.form.referencia.IdEstablecimientoReferencia = null
-            this.form.referencia.CodigoEstablecimientoReferencia = null
-            this.form.referencia.NombreEstablecimientoReferencia = null
+            this.form.referencia.IdEstablecimientoOrigen = null
+            this.form.referencia.CodigoEstablecimientoOrigen = null
+            this.form.referencia.NombreEstablecimientoOrigen = null
         },
 
         openBuscarEstablecimiento() {
@@ -118,9 +122,9 @@ export default {
 
         handleBuscarEstablecimiento(item) {
             console.log(item)
-            this.form.referencia.IdEstablecimientoReferencia = item.IdEstablecimiento
-            this.form.referencia.CodigoEstablecimientoReferencia = item.Codigo
-            this.form.referencia.NombreEstablecimientoReferencia = item.Nombre
+            this.form.referencia.IdEstablecimientoOrigen = item.IdEstablecimiento
+            this.form.referencia.CodigoEstablecimientoOrigen = item.codigo
+            this.form.referencia.NombreEstablecimientoOrigen = item.Nombre
             this.$refs.buscarEstablecimiento.closeForm()
         }
     }

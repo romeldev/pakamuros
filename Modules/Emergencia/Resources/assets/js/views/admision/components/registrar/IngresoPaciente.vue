@@ -15,6 +15,7 @@
                 hide-details="auto"
                 :error="this.form.errors.has('PacienteNuevo')"
                 :error-messages="this.form.errors.get('PacienteNuevo')"
+                @change="handlePacienteNuevo"
             ></v-checkbox>
         </v-col>
 
@@ -92,6 +93,15 @@ export default {
     },
 
     methods: {
+        handlePacienteNuevo(isNew) {
+            if(isNew){
+                Object.assign(this.form.paciente.historia, this.form.originalData.paciente.historia)
+                Object.assign(this.form.paciente.datos, this.form.originalData.paciente.datos)
+                Object.assign(this.form.paciente.tutor, this.form.originalData.paciente.tutor)
+                Object.assign(this.form.paciente.ubigeo, this.form.originalData.paciente.ubigeo)
+            }
+        },
+
         openBuscarPaciente() {
             this.$refs.buscarPaciente.openForm()
         },

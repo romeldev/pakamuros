@@ -1,0 +1,20 @@
+<?php
+
+namespace App\SIGH\SIGHCommon;
+
+class Parametro extends ModelSIGH {
+
+    protected $table = 'parametros';
+    protected $primaryKey = 'IdParametro';
+
+    protected $fillable = [
+        'IdParametro',
+        'Tipo',
+        'Codigo',
+        'ValorTexto',
+        'ValorInt',
+        'ValorFloat',
+        'Descripcion',
+        'Grupo',
+    ];
+}

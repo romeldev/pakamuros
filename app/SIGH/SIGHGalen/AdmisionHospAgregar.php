@@ -7,14 +7,14 @@ use App\SIGH\SIGHCommon\AtencionDiagnostico;
 use App\SIGH\SIGHCommon\AtencionHijoMadre;
 use App\SIGH\SIGHCommon\AtencionNacimiento;
 use App\SIGH\SIGHCommon\Cama;
-use App\SIGH\SIGHCommon\DOAtencion;
-use App\SIGH\SIGHCommon\DoAtencionDatosAdicionales;
-use App\SIGH\SIGHCommon\DOAtencionEmergencia;
-use App\SIGH\SIGHCommon\DOCuentaAtencion;
-use App\SIGH\SIGHCommon\DOEstanciaHospitalaria;
-use App\SIGH\SIGHCommon\DOHistoriaClinica;
-use App\SIGH\SIGHCommon\DOPaciente;
-use App\SIGH\SIGHCommon\DoPacienteDatosAdd;
+use App\SIGH\SIGHCommon\Atencion;
+use App\SIGH\SIGHCommon\AtencionDatosAdicionales;
+use App\SIGH\SIGHCommon\AtencionEmergencia;
+use App\SIGH\SIGHCommon\CuentaAtencion;
+use App\SIGH\SIGHCommon\EstanciaHospitalaria;
+use App\SIGH\SIGHCommon\HistoriaClinica;
+use App\SIGH\SIGHCommon\Paciente;
+use App\SIGH\SIGHCommon\PacienteDatosAdd;
 use App\SIGH\SIGHCommon\FactOrdenServicio;
 use App\SIGH\SIGHCommon\HistoriaSolicitada;
 use App\SIGH\SIGHSis\ReglasFacturacion;
@@ -23,9 +23,9 @@ use sghTipoServicio;
 
 class AdmisionHospAgregar
 {
-    public function PacientesAgregar(DOPaciente $oDOPaciente, DoPacienteDatosAdd $oDOPacienteDatosAdd=null)
+    public function PacientesAgregar(Paciente $oDOPaciente, PacienteDatosAdd $oDOPacienteDatosAdd=null)
     {
-        if( DOPaciente::Insertar($oDOPaciente) ) {
+        if( Paciente::Insertar($oDOPaciente) ) {
             if($oDOPacienteDatosAdd) {
                 $oDOPacienteDatosAdd->IdPaciente = $oDOPaciente->IdPaciente;
             }
@@ -39,16 +39,16 @@ class AdmisionHospAgregar
         }
     }
 
-    public function PacientesDatosAdicionalesPersonalesAgregar(DoPacienteDatosAdd $oDOPacienteAdd){
+    public function PacientesDatosAdicionalesPersonalesAgregar(PacienteDatosAdd $oDOPacienteAdd){
         if ($oDOPacienteAdd) {
-            $PacientesDatosAdicionalesPersonalesAgregar = DoPacienteDatosAdd::DatosPersonalesAgregar($oDOPacienteAdd);
+            $PacientesDatosAdicionalesPersonalesAgregar = PacienteDatosAdd::DatosPersonalesAgregar($oDOPacienteAdd);
             return $PacientesDatosAdicionalesPersonalesAgregar;
         }
     }
 
-    public function PacientesModificar(DOPaciente $oDOPaciente, bool $lbVerificaPacientesRepetidosAntesDeGrabarDatos, DoPacienteDatosAdd $oDOPacienteDatosAdd=null)
+    public function PacientesModificar(Paciente $oDOPaciente, bool $lbVerificaPacientesRepetidosAntesDeGrabarDatos, PacienteDatosAdd $oDOPacienteDatosAdd=null)
     {
-        if( DOPaciente::Modificar($oDOPaciente, $lbVerificaPacientesRepetidosAntesDeGrabarDatos) ) {
+        if( Paciente::Modificar($oDOPaciente, $lbVerificaPacientesRepetidosAntesDeGrabarDatos) ) {
             if( $oDOPacienteDatosAdd){
                 $oDOPacienteDatosAdd->IdPaciente = $oDOPaciente->IdPaciente;
             }
@@ -62,7 +62,7 @@ class AdmisionHospAgregar
         }
     }
 
-    public function InicializarPrestamoAutomaticoHosp(DOAtencion $oDoAtencion, DOPaciente $oDOPaciente, HistoriaSolicitada &$oDOHistoriaSolicitada , bool $bPacienteNuevo)
+    public function InicializarPrestamoAutomaticoHosp(Atencion $oDoAtencion, Paciente $oDOPaciente, HistoriaSolicitada &$oDOHistoriaSolicitada , bool $bPacienteNuevo)
     {
         $oDOHistoriaSolicitada->IdPaciente = $oDOPaciente->IdPaciente;
         $oDOHistoriaSolicitada->FechaSolicitud = now()->format('d/m/Y');
@@ -80,7 +80,7 @@ class AdmisionHospAgregar
         }
     }
 
-    public function InicializarPrestamoAutomaticoEmerg(DOAtencion $oDoAtencion, DOPaciente $oDOPaciente, DOHistoriaSolicitada &$oDOHistoriaSolicitada, bool $bPacienteNuevo)
+    public function InicializarPrestamoAutomaticoEmerg(Atencion $oDoAtencion, Paciente $oDOPaciente, DOHistoriaSolicitada &$oDOHistoriaSolicitada, bool $bPacienteNuevo)
     {
         $oDOHistoriaSolicitada->IdPaciente = $oDOPaciente->IdPaciente;
         $oDOHistoriaSolicitada->FechaSolicitud = now()->format('d/m/Y');
@@ -96,7 +96,7 @@ class AdmisionHospAgregar
     public function ObtenerUltimaCamaOcupada($lIdCamaIngreso, array $oOcupaciones, $lEstadoCuenta)
     {
         $lIdUltimaCama = 0; 
-        $oDOOcupacion = new DOEstanciaHospitalaria();
+        $oDOOcupacion = new EstanciaHospitalaria();
         if ($lEstadoCuenta == 1) {
             // 'No hay camas ocupadas por el paciente
             $lIdUltimaCama = 0;
@@ -113,10 +113,10 @@ class AdmisionHospAgregar
     }
 
     public function agregegar(
-        DOCuentaAtencion $oDOCuentaAtencion,
-        DOAtencion $oDoAtencion,
-        DOPaciente $oDOPaciente,
-        DOHistoriaClinica $oDoHistoria,
+        CuentaAtencion $oDOCuentaAtencion,
+        Atencion $oDoAtencion,
+        Paciente $oDOPaciente,
+        HistoriaClinica $oDoHistoria,
         int $lIdTipoNumeracionAnterior, //sghTipoNumeracionDeNroHistoria,
         array $oOcupaciones,
         array $oDiagnosticos,
@@ -124,17 +124,17 @@ class AdmisionHospAgregar
         array $oExamenes,
         array $oNacimientos,
         string $lIdHistoriaAnterior,
-        DOAtencionEmergencia $oDOAtencionEmergencia,
-        DOAtencion $oDOAtencionPadre,
+        AtencionEmergencia $oDOAtencionEmergencia,
+        Atencion $oDOAtencionPadre,
         bool $lbPacienteNN,
         int $lnIdTablaLISTBARITEMS,
         string $lcNombrePc,
         string $lcObservacionesAuditoria,
         int $lnIdNacimientoSeleccionado,
-        DoSunasaPacientesHistoricos $oDoSunasaPacientesHistoricos,
-        DoAtencionDatosAdicionales $mo_DoAtencionDatosAdicionales,
+        SunasaPacientesHistoricos $oDoSunasaPacientesHistoricos,
+        AtencionDatosAdicionales $mo_DoAtencionDatosAdicionales,
         bool $lbElServicioEsObservacionDeEmergencia,
-        DoPacienteDatosAdd $oDOPacienteDatosAdd=null
+        PacienteDatosAdd $oDOPacienteDatosAdd=null
     ): bool {
         // Dim oConexion As New ADODB.Connection
         // Dim oPaciente As New Pacientes
@@ -177,7 +177,7 @@ class AdmisionHospAgregar
         // 'Paciente nuevo
         if($bPacienteNuevo) {
             if($$oDoHistoria->IdTipoNumeracion != sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual){
-                $$oDoHistoria->NroHistoriaClinica = DOHistoriaClinica::GenerarNroHistoria($$oDoHistoria->IdTipoNumeracion);
+                $$oDoHistoria->NroHistoriaClinica = HistoriaClinica::GenerarNroHistoria($$oDoHistoria->IdTipoNumeracion);
             }
             
             if( $$oDoHistoria->NroHistoriaClinica == 0) {
@@ -200,7 +200,7 @@ class AdmisionHospAgregar
 
 
             if( in_array($oDoHistoria->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada])) {
-                if (!DOHistoriaClinica::Insertar($oDoHistoria)){
+                if (!HistoriaClinica::Insertar($oDoHistoria)){
                     dd('HistoriaClinica::Insertar fail!');
                 }
             }
@@ -213,7 +213,7 @@ class AdmisionHospAgregar
 
                 if( in_array($oDoHistoria->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada])) {
                     if($oDoHistoria->IdTipoNumeracion != sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual){
-                        $oDoHistoria->NroHistoriaClinica = DOHistoriaClinica::GenerarNroHistoria($oDOPaciente->IdTipoNumeracion);
+                        $oDoHistoria->NroHistoriaClinica = HistoriaClinica::GenerarNroHistoria($oDOPaciente->IdTipoNumeracion);
                     }
                     
                     if( $oDoHistoria->NroHistoriaClinica == 0) {
@@ -226,7 +226,7 @@ class AdmisionHospAgregar
                     $oDoHistoria->NroHistoriaClinicaAnterior = $lIdHistoriaAnterior;
                     $oDoHistoria->IdTipoNumeracionAnterior = $lIdTipoNumeracionAnterior;
                     
-                    if (!DOHistoriaClinica::Insertar($oDoHistoria)){
+                    if (!HistoriaClinica::Insertar($oDoHistoria)){
                         dd('2HistoriaClinica::Insertar fail!');
                     }
                 }
@@ -241,19 +241,19 @@ class AdmisionHospAgregar
         $oDOCuentaAtencion->FechaCreacion = $oDoAtencion->FechaIngreso . " " . $oDoAtencion->HoraIngreso;
 
         $oDOCuentaAtencion->IdPaciente = $oDOPaciente->IdPaciente;
-        if(!DOCuentaAtencion::Insertar($oDOCuentaAtencion)){
-            dd('DOCuentaAtencion::Insertar FAIL');
+        if(!CuentaAtencion::Insertar($oDOCuentaAtencion)){
+            dd('CuentaAtencion::Insertar FAIL');
         }
 
         // 'Sunasa
         if($oDoSunasaPacientesHistoricos->NuevoSeguro ==true){
             $oDoSunasaPacientesHistoricos->idPaciente = $oDOPaciente->IdPaciente;
-            if(!DoSunasaPacientesHistoricos::Insertar($oDoSunasaPacientesHistoricos)){
-                dd('DoSunasaPacientesHistoricos::Insertar FAIL');
+            if(!SunasaPacientesHistoricos::Insertar($oDoSunasaPacientesHistoricos)){
+                dd('SunasaPacientesHistoricos::Insertar FAIL');
             }
         }else {
-            if( !DoSunasaPacientesHistoricos::Modificar($oDoSunasaPacientesHistoricos)){
-                dd('DoSunasaPacientesHistoricos::Modificar FAIL');
+            if( !SunasaPacientesHistoricos::Modificar($oDoSunasaPacientesHistoricos)){
+                dd('SunasaPacientesHistoricos::Modificar FAIL');
             }
         }
         $oDoAtencion->idSunasaPacienteHistorico = $oDoSunasaPacientesHistoricos->idSunasaPacienteHistorico;
@@ -261,8 +261,8 @@ class AdmisionHospAgregar
         // 'Agregar atencion
         $oDoAtencion->IdPaciente = $oDOPaciente->IdPaciente;
         $oDoAtencion->IdCuentaAtencion = $oDOCuentaAtencion->IdCuentaAtencion;
-        if (!DOAtencion::Insertar($oDoAtencion)){
-            dd('DOAtencion::Insertar FAIL');
+        if (!Atencion::Insertar($oDoAtencion)){
+            dd('Atencion::Insertar FAIL');
         }
 
         Procedure::AuditoriaAgregarV(auth()->id(), "A", $oDoAtencion->idAtencion, "Atenciones", $oConexion, $lnIdTablaLISTBARITEMS, $lcNombrePc, $lcObservacionesAuditoria);
@@ -283,8 +283,8 @@ class AdmisionHospAgregar
         // 'Modificar la atencion asociada si es que la tuviera
         // 'Coloca los datos de alta
         if( $oDOAtencionPadre->idAtencion != 0){
-            if( !DOAtencion::Modificar($oDOAtencionPadre)){
-                dd('DOAtencion::Modificar FAIL');
+            if( !Atencion::Modificar($oDOAtencionPadre)){
+                dd('Atencion::Modificar FAIL');
             }
         }
             
@@ -410,8 +410,8 @@ class AdmisionHospAgregar
         //     End If
             
         //'Agregar estancia en el servicio
-        if( !DOEstanciaHospitalaria::ActualizarEstanciaHospitalaria($oOcupaciones, $oDoAtencion)) {
-            dd('DOEstanciaHospitalaria::ActualizarEstanciaHospitalaria FAIL');
+        if( !EstanciaHospitalaria::ActualizarEstanciaHospitalaria($oOcupaciones, $oDoAtencion)) {
+            dd('EstanciaHospitalaria::ActualizarEstanciaHospitalaria FAIL');
         }
                 
         // 'En el caso de consultorios de emrgencia no se registra nro de cama
@@ -432,8 +432,8 @@ class AdmisionHospAgregar
         // 'Agregar causa externa de morbilidad para paciente de emergencia
         if ($oDoAtencion->IdTipoServicio == sghTipoServicio::sghEmergenciaConsultorios || $oDoAtencion->idTipoServicio == sghTipoServicio::sghEmergenciaObservacion){
             $oDOAtencionEmergencia->IdAtencion = $oDoAtencion->IdAtencion;
-            if( !DOAtencionEmergencia::Insertar($oDOAtencionEmergencia)){
-                dd('DOAtencionEmergencia::Insertar FAIL');
+            if( !AtencionEmergencia::Insertar($oDOAtencionEmergencia)){
+                dd('AtencionEmergencia::Insertar FAIL');
             }
         }
 
@@ -517,8 +517,8 @@ class AdmisionHospAgregar
             Procedure::AuditoriaAgregarV(auth()->id(), "A", $oDoAtencion->IdCuentaAtencion, "FUA", 1345, $lcNombrePc, "Cod.Prestacion FUA: " . $mo_DoAtencionDatosAdicionales->FuaCodigoPrestacion . " Nro Cuenta: " . $oDoAtencion->IdCuentaAtencion);
         }
         
-        if( !DoAtencionDatosAdicionales::AgregarDatosAdicionalesNroexp($mo_DoAtencionDatosAdicionales)) {
-            dd('DoAtencionDatosAdicionales::AgregarDatosAdicionalesNroexp FAIL');
+        if( !AtencionDatosAdicionales::AgregarDatosAdicionalesNroexp($mo_DoAtencionDatosAdicionales)) {
+            dd('AtencionDatosAdicionales::AgregarDatosAdicionalesNroexp FAIL');
         }
 
         return true;

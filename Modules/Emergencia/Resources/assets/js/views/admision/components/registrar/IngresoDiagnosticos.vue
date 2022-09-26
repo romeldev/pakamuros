@@ -8,17 +8,23 @@
                         <v-icon left>mdi-magnify</v-icon>
                         Buscar
                     </v-btn>
+                    <BuscarDiagnostico ref="buscarDiagnostico" @selected="handleBuscarDiagnostico" />
                 </v-col>
                 <v-col cols="12">
                     <v-data-table dense
                         :headers="headers"
-                        :items="form.diagnosticos"
+                        :items="form.DiagnosticosIngreso"
                         search="search"
                         disable-pagination
                         disable-filtering
                         disable-sort
                         hide-default-footer
                     >
+                        <template v-slot:[`item.actions`]="{ item, index }" >
+                            <v-btn icon @click="removeItem(item, index)" title="Quitar">
+                                <v-icon>mdi-close</v-icon>
+                            </v-btn>
+                        </template>
                     </v-data-table>
                 </v-col>
             </v-row>
@@ -35,17 +41,35 @@ export default {
     data() {
         return {
             headers: [
-                { value: 'cie', text: 'CIE' },
-                { value: 'descrip', text: 'DESCRIPCION' },
-                { value: 'actions', text: 'ACCIONES' },
+                { value: 'CodigoCIE10', text: 'CIE' },
+                { value: 'Descripcion', text: 'DESCRIPCION' },
+                { value: 'actions', text: '', align: 'right' },
             ]
         }
     },
 
     methods: {
+
+        removeItem(item, index) {
+            this.form.DiagnosticosIngreso.splice(index, 1)
+        },
+
         openBuscarDiagnostico() {
-            alert('open searcher')
-        }
+            this.$refs.buscarDiagnostico.openForm()
+        },
+
+        handleBuscarDiagnostico(diagnostico) {
+            console.log('handleBuscarDiagnostico', diagnostico)
+
+            const foundDiagnostico = this.form.DiagnosticosIngreso.find(d => d.IdDiagnostico==diagnostico.IdDiagnostico )
+            if(foundDiagnostico){
+                this.$toast('warning', 'El diagnostico ya fue agregado a la lista')
+                return
+            }
+
+            this.form.DiagnosticosIngreso.push(diagnostico)
+            this.$refs.buscarDiagnostico.closeForm()
+        },
     }
 }
 </script>

@@ -5,14 +5,15 @@ namespace Modules\Emergencia\Http\Controllers;
 use App\Services\Procedure;
 use App\SIGH\SIGHCommon\Autogenerado;
 use App\SIGH\SIGHCommon\Departamento;
-use App\SIGH\SIGHCommon\DOAtencion;
-use App\SIGH\SIGHCommon\DoAtencionDatosAdicionales;
-use App\SIGH\SIGHCommon\DOAtencionDiagnostico;
-use App\SIGH\SIGHCommon\DOAtencionEmergencia;
-use App\SIGH\SIGHCommon\DOCuentaAtencion;
-use App\SIGH\SIGHCommon\DOPaciente;
-use App\SIGH\SIGHCommon\DoPacienteDatosAdd;
-use App\SIGH\SIGHCommon\DOHistoriaClinica;
+use App\SIGH\SIGHCommon\Atencion;
+use App\SIGH\SIGHCommon\AtencionDatosAdicionales;
+use App\SIGH\SIGHCommon\AtencionDiagnostico;
+use App\SIGH\SIGHCommon\AtencionEmergencia;
+use App\SIGH\SIGHCommon\CuentaAtencion;
+use App\SIGH\SIGHCommon\Paciente;
+use App\SIGH\SIGHCommon\PacienteDatosAdd;
+use App\SIGH\SIGHCommon\HistoriaClinica;
+use App\SIGH\SIGHGalen\AdmisionEmergenciaAgregar;
 use App\SIGH\SIGHNegocios\ReglasAdminision;
 use App\User;
 use Carbon\Carbon;
@@ -28,6 +29,8 @@ class TestController extends Controller
     public function index(Request $request)
     {
         
+        $admin = new AdmisionEmergenciaAgregar(1,2);
+        $admin->CondicionEstablecimientoYServicio();
     }
 
 

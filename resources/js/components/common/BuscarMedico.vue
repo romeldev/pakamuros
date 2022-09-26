@@ -114,6 +114,7 @@ export default {
             }),
 
             headers: [
+                { value: 'actions', text: '' },
                 { value: 'CodigoPlanilla', text: 'Codigo.P' },
                 { value: 'ApellidoPaterno', text: 'Ap.Paterno' },
                 { value: 'ApellidoMaterno', text: 'Ap.Materno' },
@@ -121,7 +122,6 @@ export default {
                 { value: 'Especialidad', text: 'Especialidad' },
                 { value: 'Colegiatura', text: 'Colegiatura' },
                 { value: 'esActivo', text: 'Activo', align: 'center' },
-                { value: 'actions', text: '' },
             ],
 
             IdEspecialidad: null,

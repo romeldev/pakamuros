@@ -36,7 +36,6 @@
             <v-card-text class="px-0">
                 <v-row no-gutters>
                     <v-col cols="12">
-
                         <v-tabs-items v-model="tab">
                             <v-tab-item>
                                 <v-row class="pt-3">
@@ -73,7 +72,7 @@
                                 </v-tabs>
                                 <v-tabs-items v-model="tab2">
                                     <v-tab-item>
-                                        <v-row class="pt-3">
+                                        <v-row class="pt-3 mx-3">
                                             <v-col cols="6">
                                                 <IngresoRegistro :form="form"
                                                     :servicio-tipos="meta.servicio_tipos"
@@ -169,6 +168,13 @@ export default {
                 miOpcion: '1', //1: sghAgregar, 2:sghModificar
                 PacienteNuevo: false,
                 IdCuentaAtencion: null,
+                IdAtencion: null,
+                IdAtencionEmergencia: null,
+
+                DiagnosticosIngreso: [],
+
+                //atencion datos adicionales
+                NombreAcompaniante: null,
 
                 registro: {
                     IdTipoServicio: '2',
@@ -208,18 +214,15 @@ export default {
 
                 // Referencia Origen
                 referencia: {
-                    IdTipoReferencia: null,
-                    NroReferencia: null,
-                    CodigoEstablecimientoReferencia: null,
-                    NombreEstablecimientoReferencia: null,
-                    IdEstablecimientoReferencia: null,
+                    IdTipoReferenciaOrigen: null,
+                    NroReferenciaOrigen: null,
+                    CodigoEstablecimientoOrigen: null,
+                    NombreEstablecimientoOrigen: null,
+                    IdEstablecimientoOrigen: null,
                     IdServicioReferencia: null,
                     NombreMedicoReferencia: null,
                     CodigoMedicoReferencia: null,
                 },
-
-                // Diagnosticos
-                diagnosticos: [],
 
                 // footer
                 acompanante_nombre: null,

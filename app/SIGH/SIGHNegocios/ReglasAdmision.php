@@ -2,11 +2,11 @@
 
 namespace App\SIGH\SIGHNegocios;
 
-use App\SIGH\SIGHCommon\DOPaciente;
+use App\SIGH\SIGHCommon\Paciente;
 
 class ReglasAdmision {
 
-    public static function PacienteCrearNroAutogenerado(DOPaciente $oPaciente)
+    public static function PacienteCrearNroAutogenerado(Paciente $oPaciente)
     {
         $P1 = "";    //Primer digito del apellido paterno
         $P4 = "";    //Cuarto Digito del apellido paterno

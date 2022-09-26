@@ -2,7 +2,7 @@
 
 namespace App\SIGH\SIGHCommon;
 
-class DOEstanciaHospitalaria extends ModelSIGH {
+class EstanciaHospitalaria extends ModelSIGH {
 
     protected $table = 'AtencionesEstanciaHospitalaria';
     protected $primaryKey = 'IdEstanciaHospitalaria';
@@ -28,6 +28,6 @@ class DOEstanciaHospitalaria extends ModelSIGH {
 
     public static function ActualizarEstanciaHospitalaria()
     {
-        dd('DOEstanciaHospitalaria.php ActualizarEstanciaHospitalaria');
+        dd('EstanciaHospitalaria.php ActualizarEstanciaHospitalaria');
     }
 }

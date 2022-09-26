@@ -2953,6 +2953,7 @@ class Procedure
 		return $data;
 	}
 
+	//TODO: no work fine
 	public static function DiagnosticosFiltrar($lcFiltro, $lbUSAcodigoCIEsinPto) {
 		$data = self::DB()->select("EXEC DiagnosticosFiltrar ?,?", [$lcFiltro, $lbUSAcodigoCIEsinPto]);
 		return $data;
@@ -9700,8 +9701,25 @@ class Procedure
 		return $data;
 	}
 
-	public static function TiposCondicionPacienteCondicionAlEstablecimientoYservicio($IdPaciente, $ldFechaIngreso, $IdAtencion) {
-		$data = self::DB()->select("EXEC TiposCondicionPacienteCondicionAlEstablecimientoYservicio ?,?,?", [$IdPaciente, $ldFechaIngreso, $IdAtencion]);
+	public static function TiposCondicionPacienteCondicionAlEstablecimientoYservicio($IdPaciente, $FechaIngreso, $IdAtencion) {
+		// $data = self::DB()->select("EXEC TiposCondicionPacienteCondicionAlEstablecimientoYservicio ?,?,?", [$IdPaciente, $ldFechaIngreso, $IdAtencion]);
+		// dd( $IdPaciente, $FechaIngreso, $IdAtencion );
+		
+		$data = self::DB()->select("
+            SELECT
+                FechaIngreso,
+                IdTipoCondicionAlEstab,
+                IdTipoCondicionAlServicio,
+                IdServicioIngreso
+            FROM
+                Atenciones 
+            WHERE IdEstadoAtencion >= 1
+            AND IdPaciente = '$IdPaciente'
+            AND FechaIngreso <= '$FechaIngreso'
+            AND IdAtencion <> '$IdAtencion'
+            AND NOT (IdTipoCondicionALEstab IS NULL)
+            ORDER BY FechaIngreso DESC, HoraIngreso Desc
+        ");
 		return $data;
 	}
 

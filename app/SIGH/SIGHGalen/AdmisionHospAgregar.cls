@@ -1,15 +1,15 @@
 Function AdmisionHospAgregar(
-    oDOCuentaAtencion As DOCuentaAtencion, oDoAtencion As DOAtencion, oDOPaciente As doPaciente, _
-    oDoHistoria As DOHistoriaClinica, lIdTipoNumeracionAnterior As sghTipoNumeracionDeNroHistoria, _
+    oDOCuentaAtencion As CuentaAtencion, oDoAtencion As Atencion, oDOPaciente As doPaciente, _
+    oDoHistoria As HistoriaClinica, lIdTipoNumeracionAnterior As sghTipoNumeracionDeNroHistoria, _
     oOcupaciones As Collection, oDiagnosticos As Collection, oProcedimientos As Collection, _
     oExamenes As Collection, oNacimientos As Collection, lIdHistoriaAnterior As Long, _
-    oDOAtencionEmergencia As DOAtencionEmergencia, oDOAtencionPadre As DOAtencion, _
+    oDOAtencionEmergencia As AtencionEmergencia, oDOAtencionPadre As Atencion, _
     lbPacienteNN As Boolean, lnIdTablaLISTBARITEMS As Long, lcNombrePc As String, _
     lcObservacionesAuditoria As String, lnIdNacimientoSeleccionado As Long, _
-    oDoSunasaPacientesHistoricos As DoSunasaPacientesHistoricos, _
-    mo_DoAtencionDatosAdicionales As DoAtencionDatosAdicionales, _
+    oDoSunasaPacientesHistoricos As SunasaPacientesHistoricos, _
+    mo_DoAtencionDatosAdicionales As AtencionDatosAdicionales, _
     lbElServicioEsObservacionDeEmergencia As Boolean, _
-    Optional oDOPacienteDatosAdd As DoPacienteDatosAdd = Nothing
+    Optional oDOPacienteDatosAdd As PacienteDatosAdd = Nothing
 ) As Boolean
     Dim oConexion As New ADODB.Connection
     Dim oPaciente As New Pacientes

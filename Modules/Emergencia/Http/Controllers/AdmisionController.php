@@ -5,14 +5,14 @@ namespace Modules\Emergencia\Http\Controllers;
 use App\Models\SisFiliacion;
 use App\Services\Parametros;
 use App\Services\Procedure;
-use App\SIGH\SIGHCommon\DOAtencion;
-use App\SIGH\SIGHCommon\DoAtencionDatosAdicionales;
-use App\SIGH\SIGHCommon\DOAtencionDiagnostico;
-use App\SIGH\SIGHCommon\DOAtencionEmergencia;
-use App\SIGH\SIGHCommon\DOCuentaAtencion;
-use App\SIGH\SIGHCommon\DOHistoriaClinica;
-use App\SIGH\SIGHCommon\DOPaciente;
-use App\SIGH\SIGHCommon\DoPacienteDatosAdd;
+use App\SIGH\SIGHCommon\Atencion;
+use App\SIGH\SIGHCommon\AtencionDatosAdicionales;
+use App\SIGH\SIGHCommon\AtencionDiagnostico;
+use App\SIGH\SIGHCommon\AtencionEmergencia;
+use App\SIGH\SIGHCommon\CuentaAtencion;
+use App\SIGH\SIGHCommon\HistoriaClinica;
+use App\SIGH\SIGHCommon\Paciente;
+use App\SIGH\SIGHCommon\PacienteDatosAdd;
 use App\SIGH\SIGHGalen\AdmisionEmergenciaAgregar;
 use App\SIGH\SIGHGalen\AdmisionHospDetalle;
 use App\SIGH\SIGHNegocios\ReglasAdmision;
@@ -50,21 +50,21 @@ class AdmisionController extends Controller
         $result = [];
 
         if($request->tipo_busqueda=='dni'){
-            $result = DOPaciente::where([
+            $result = Paciente::where([
                 'IdDocIdentidad' => 1,
                 'NroDocumento' => $request->numero_dni,
             ])->get();
         }
 
         if($request->tipo_busqueda=='historia'){
-            $result = DOPaciente::whereIn('IdTipoNumeracion', [1,2,3])
+            $result = Paciente::whereIn('IdTipoNumeracion', [1,2,3])
                 ->where('NroHistoriaClinica', $request->numero_historia)->get();
         }
 
         if($request->tipo_busqueda=='nombres_apellidos'){
             // $result = Procedure::PacientesFiltrarTodosSoloHistoriasDefinit_rap(...$params);
 
-            $query = DOPaciente::whereHas('HistoriaClinica', function($query){
+            $query = Paciente::whereHas('HistoriaClinica', function($query){
                         return $query->where('IdEstadoHistoria', 1);
                     })
                     ->whereIn('IdTipoNumeracion', [1, 2, 3] );
@@ -170,6 +170,7 @@ class AdmisionController extends Controller
 
             $admin = new AdmisionEmergenciaAgregar($miOpcion, $IdTipoServicio);
             $admin->cargarDatos();
+            $admin->agregarDatos();
             dd('end');
 
             DB::connection('sqlsrv_sigh')->commit();

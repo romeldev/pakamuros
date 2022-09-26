@@ -2,7 +2,7 @@
 
 namespace App\SIGH\SIGHCommon;
 
-class DoPacienteDatosAdd extends ModelSIGH {
+class PacienteDatosAdd extends ModelSIGH {
 
     protected $table = 'PacientesDatosAdicionales';
     protected $primaryKey = 'idPaciente';
@@ -21,6 +21,6 @@ class DoPacienteDatosAdd extends ModelSIGH {
     
     public static function DatosPersonalesAgregar()
     {
-        dd('DoPacienteDatosAdd.php > DatosPersonalesAgregar()');
+        dd('PacienteDatosAdd.php > DatosPersonalesAgregar()');
     }
 }

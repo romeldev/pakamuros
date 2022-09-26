@@ -5,7 +5,7 @@ namespace App\SIGH\SIGHCommon;
 use App\Services\Procedure;
 use sghTipoNumeracionDeNroHistoria;
 
-class DOHistoriaClinica extends ModelSIGH {
+class HistoriaClinica extends ModelSIGH {
 
     protected $table = 'HistoriasClinicas';
     protected $primaryKey = 'IdPaciente';
@@ -22,9 +22,9 @@ class DOHistoriaClinica extends ModelSIGH {
         'IdPaciente',
     ];
 
-    public static function insertar(DOHistoriaClinica &$DOHistoriaClinica)
+    public static function insertar(HistoriaClinica &$HistoriaClinica)
     {
-        dd('DOHistoriaClinica.php > insertar()');
+        dd('HistoriaClinica.php > insertar()');
     }
 
     public function actualizar()

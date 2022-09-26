@@ -18,8 +18,19 @@ class AtencionDiagnostico extends ModelSIGH {
         'SubGrupoHIS',
     ];
 
-    public static function ActualizarDiagnosticosAtencion()
+    public function insertar()
     {
-        dd('AtencionDiagnostico.php ActualizarDiagnosticosAtencion');
+        $data = [
+            'IdSubclasificacionDx' => $this->IdSubclasificacionDx,
+            'IdClasificacionDx' => $this->IdClasificacionDx,
+            'IdDiagnostico' => $this->IdDiagnostico,
+            'IdAtencion' => $this->IdAtencion,
+            'labConfHIS' => $this->labConfHIS,
+            'GrupoHIS' => $this->GrupoHIS,
+            'SubGrupoHIS' => $this->SubGrupoHIS,
+        ];
+        // dd($data);
+        $diagnostico = AtencionDiagnostico::create($data);
+        return $diagnostico;
     }
 }

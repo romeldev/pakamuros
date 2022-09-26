@@ -119,8 +119,8 @@ class RegitrarAdminHosRequest extends FormRequest
             $C = 21; $R = 22; $J=35; $N=55;
 
             if( $IdOrigenAtencion == $R || $IdOrigenAtencion == $C) {
-                $rules['referencia.IdTipoReferencia'] = ['required'];
-                $rules['referencia.NroReferencia'] = ['required'];
+                $rules['referencia.IdTipoReferenciaOrigen'] = ['required'];
+                $rules['referencia.NroReferenciaOrigen'] = ['required'];
             }
 
 
@@ -148,13 +148,11 @@ class RegitrarAdminHosRequest extends FormRequest
             $messages['registro.IdCamaIngreso.required'] = ['Por favor seleccione la CAMA de Observacion de Emergencia'];
         }
 
-
         if($this['registro.IdTipoServicio'] == sghTipoServicio::sghEmergenciaConsultorios){
             $rules['registro.IdOrigenAtencion'] = ['required'];
             $rules['registro.IdTipoGravedad'] = ['required'];
             $rules['causas.IdCausaExternaMorbilidad'] = ['required'];
         }
-
 
         // TODO:: analizar recuperar parametro $ml_sis
         $wxParametro322 = Parametros::SeleccionaFilaParametro('322');
@@ -225,9 +223,6 @@ class RegitrarAdminHosRequest extends FormRequest
 
         return $errors;
     }
-
-
-
 
     public function calEdadEnDias() {
         $edadEnDias = 0;
