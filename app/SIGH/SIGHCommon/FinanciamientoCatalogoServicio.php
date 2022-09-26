@@ -4,9 +4,9 @@ namespace App\SIGH\SIGHCommon;
 
 
 //TODO no existe tabla
-class FinanciamientoCatalogoServicios extends ModelSIGH {
+class FinanciamientoCatalogoServicio extends ModelSIGH {
 
-    protected $table = 'FinanciamientoCatalogoServicios';
+    protected $table = 'FinanciamientoCatalogoServicio';
     protected $primaryKey = 'IdCama';
 
     protected $fillable = [

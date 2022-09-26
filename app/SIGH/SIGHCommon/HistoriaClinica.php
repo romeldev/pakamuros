@@ -22,30 +22,20 @@ class HistoriaClinica extends ModelSIGH {
         'IdPaciente',
     ];
 
-    public static function insertar(HistoriaClinica &$HistoriaClinica)
+    protected $casts = [
+        'FechaCreacion' => 'datetime',
+        'FechaPasoAPasivo' => 'datetime',
+    ];
+
+    public static function GenerarNroHistoria($IdTipoNumeracion)
     {
-        dd('HistoriaClinica.php > insertar()');
-    }
-
-    public function actualizar()
-    {
-
-    }
-
-    public function eliminar()
-    {
-
-    }
+        $lnNroHistoriaClinica = Procedure::HistoriasClinicasGenerarNroHistoria($IdTipoNumeracion);
 
 
-    public static function GenerarNroHistoria($lTipoNumeracion)
-    {
-        $lnNroHistoriaClinica = Procedure::HistoriasClinicasGenerarNroHistoria($lTipoNumeracion);
-
-        if($lTipoNumeracion == sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica){
+        if($IdTipoNumeracion == sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica){
             $rsTmp1 = Procedure::HistoriasClinicasSeleccionarPorId($lnNroHistoriaClinica);
-
             if(count($rsTmp1)) {
+                dd('HistoriaClinica.php > GenerarNroHistoria actualiza NroHistoria');
                 $rsTmp1 = Procedure::HistoriasClinicasUltimoGenerado();
                 $lnNroHistoriaClinica = $rsTmp1[0]->NroHistoriaClinica + 1;
                 Procedure::generadorNroHistoriaClinicaActualizaNroHistoria($lnNroHistoriaClinica);

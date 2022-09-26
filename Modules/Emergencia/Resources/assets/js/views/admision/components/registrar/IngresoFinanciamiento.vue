@@ -13,7 +13,6 @@
                         hide-details="auto"
                         :error="form.errors.has('financiamiento.IdFuenteFinanciamiento')"
                         :error-messages="form.errors.get('financiamiento.IdFuenteFinanciamiento')"
-
                         @change="changeFuenteFinanciamiento()"
                     ></v-select>
                 </v-col>
@@ -31,18 +30,20 @@
                     ></v-select>
                 </v-col>
                 <!-- financiamiento.codigo_prestacion_sis -->
-                <v-col cols="12">
-                    <v-text-field dense
-                        type="number"
+                <v-col cols="12" sm="6">
+                    <v-autocomplete dense
+                        :items="sisServicios"
+                        item-value="dServicioCodigo"
+                        item-text="text"
                         label="Cod.Prestacion (SIS)"
                         v-model="form.financiamiento.codigo_prestacion_sis"
                         hide-details="auto"
                         :error="form.errors.has('financiamiento.codigo_prestacion_sis')"
                         :error-messages="form.errors.get('financiamiento.codigo_prestacion_sis')"
-                    ></v-text-field>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- financiamiento.numero_afiliacion_sis -->
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <v-text-field dense
                         type="number"
                         label="N° Afiliación (SIS)"
@@ -66,7 +67,8 @@ export default {
 
     data() {
         return {
-            financiamientoTipos: []
+            financiamientoTipos: [],
+            sisServicios: [],
         }
     },
 
@@ -81,11 +83,85 @@ export default {
                 }
                 const {data} = await axios.get('/emergencia/common', {params})
                 this.financiamientoTipos = data.financiamiento_tipos
-                console.log(this.financiamientoTipos)
+
+                if(this.form.financiamiento.IdFuenteFinanciamiento==3) {
+                    await this.getSisServicios()
+                }
+
+                console.log(this.financiamientoTipos);
             } catch (error) {
                 console.error(error.message)
             }
-        }
+        },
+
+        async getSisServicios() {
+            this.sisServicios = [];
+            try {
+                const params = {
+                    service: 'getSisServicios',
+                    edadYYYYMMDD: this.calEdadYYYYMMDD(),
+                    IdTipoSexo: this.form.paciente.datos.IdTipoSexo,
+                    IdFuenteFinanciamiento: this.form.financiamiento.IdFuenteFinanciamiento
+                }
+                const {data} = await axios.get('/common', {params})
+                this.sisServicios = data.servicios.map( item => {
+                    return {
+                        ...item,
+                        text: item.dServicioCodigo+'- '+item.dServicio
+                    }
+                })
+                console.log(data)
+            } catch (error) {
+                console.log(error.message)
+                this.$toast('error', 'No se pudo recuperar los servicios SIS')
+            }
+        },
+
+
+        calEdadYYYYMMDD(){
+            const horaNac = this.form.paciente.datos.HoraNacimiento
+            const fechaNac = this.form.paciente.datos.FechaNacimiento
+            const fechaHoraNac = horaNac? fechaNac+' '+horaNac: fechaNac
+            let age = this.calEdad(fechaHoraNac)
+            console.log({age})
+            let YYYYMMDD = age? [ ('0000'+age.years).slice(-4), ('00'+age.months).slice(-2), ('00'+age.days).slice(-2)].join(""): "00000000"
+            // console.log('YYYYMMDD', YYYYMMDD)
+            return YYYYMMDD
+        },
+
+        calEdad(date, inputFormat=null) {
+            if(!date) return null
+
+            // date = this.$moment(date, inputFormat)
+            date = this.$moment(date)
+            let now = this.$moment()
+
+            let years = now.diff(date, 'year');
+            date.add(years, 'years');
+
+            let months = now.diff(date, 'months');
+            date.add(months, 'months');
+
+            let days = now.diff(date, 'days');
+            date.add(days, 'days');
+
+            let hours = now.diff(date, 'hours');
+            date.add(hours, 'hours');
+
+            let minutes = now.diff(date, 'minutes');
+            date.add(minutes, 'minutes');
+
+            let seconds = now.diff(date, 'seconds');
+
+            return {years, months, days, hours, minutes, seconds}
+            // date = this.$moment(date, inputFormat)
+            // const years = this.$moment().diff(date, 'years',false);
+            // const months = this.$moment().diff(date, 'months',false);
+            // const days = this.$moment().diff(date, 'days',false);
+            // const hours = this.$moment().diff(date, 'hours',false);
+        },
+
+        
     }
 }
 </script>

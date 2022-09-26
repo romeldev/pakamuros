@@ -195,4 +195,16 @@ class CommonController extends Controller
         $data['servicio'] = Procedure::ServiciosSeleccionarPorId($request->IdServicio);
         return response()->json($data);
     }
+
+    private function getSisServicios($request) {
+
+        $idSexo = 0;
+        if($request['IdTipoSexo']==1) $idSexo = 1;
+        if($request['IdTipoSexo']==2) $idSexo = 0;
+        $edad = $request['edadYYYYMMDD']?? '00000000';
+
+        $filtro = "and ser_Hosp='N'  and (rc01_idSexo='2' or rc01_idSexo='$idSexo') and ('$edad'>=rc01_edadMin  and '$edad'<= rc01_edadMax)";
+        $data['servicios'] = ProcedureSIS::SisServiciosSeleccionarPorFiltro($filtro);
+        return response()->json($data);
+    }
 }

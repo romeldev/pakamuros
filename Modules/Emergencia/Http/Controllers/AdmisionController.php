@@ -164,7 +164,6 @@ class AdmisionController extends Controller
         // RegitrarAdminHosRequest = validarDatosObligatorios() + validarReglas()
         DB::connection('sqlsrv_sigh')->beginTransaction();
         try {
-
             $miOpcion = sghOpciones::sghAgregar;
             $IdTipoServicio = $request['registro.IdTipoServicio'];
 
@@ -176,7 +175,7 @@ class AdmisionController extends Controller
             DB::connection('sqlsrv_sigh')->commit();
         } catch (\Exception $e) {
             DB::connection('sqlsrv_sigh')->rollBack();
-            dd($e->getMessage());
+            return response()->json($e->getMessage(), 500);
         }
     }
 

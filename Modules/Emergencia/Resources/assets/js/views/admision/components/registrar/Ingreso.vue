@@ -79,6 +79,7 @@
                                                     :origen-tipos="meta.origen_tipos"
                                                     :gravedad-opciones="meta.gravedad_opciones"
                                                     :edad-tipos="meta.edad_tipos"
+                                                    @changeOrigen="$refs.ingresoReferOrigen.handleChangeOrigen($event)"
                                                 />
                                             </v-col>
                                             <v-col cols="6">
@@ -94,6 +95,7 @@
                                                             :form="form"
                                                             :referencia-tipos="meta.referencia_tipos"
                                                             :referencia-servicios="meta.referencia_servicios"
+                                                            ref="ingresoReferOrigen"
                                                         />
                                                     </v-col>
                                                 </v-row>
@@ -137,7 +139,6 @@ import IngresoDiagnosticos from './IngresoDiagnosticos.vue'
 import IngresoCausasEM from './IngresoCausasEM.vue'
 import IngresoPaciente from './IngresoPaciente.vue'
 import { parse } from 'path'
-
 
 export default {
 
@@ -342,7 +343,7 @@ export default {
                 edad_tipos: [],
                 paises: [],
                 departamentos: [],
-            }
+            },
         }
     },
 
@@ -351,6 +352,9 @@ export default {
     },
 
     methods: {
+        
+
+
         openForm() {
 
         },

@@ -19,6 +19,7 @@ Vue.use(VueTheMask)
 import vuetify from './plugins/vuetify';
 import store from "./config/store";
 import router from './routes';
+import './filters';
 import './plugins';
 //support Laravel permission to vuejs
 import LaravelPermissionToVueJS from './plugins/laravel-permission-to-vuejs'

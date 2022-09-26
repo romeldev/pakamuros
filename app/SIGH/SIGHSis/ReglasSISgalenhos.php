@@ -5,6 +5,7 @@ namespace App\SIGH\SIGHSis;
 use App\Services\Parametros;
 use App\Services\ProcedureEXT;
 use App\Services\ProcedureSIS;
+use App\SIGH\SIGHCommon\SisFiliacion;
 use sghTipoServicio;
 
 class ReglasSISgalenhos
@@ -77,5 +78,21 @@ class ReglasSISgalenhos
     public static function SisFuaAtencionSeleccionarPorCuenta($lnIdCuentaAtencion)
     {
         return ProcedureEXT::SisFuaAtencionSeleccionarPorId($lnIdCuentaAtencion);
+    }
+
+    public static function SisFiliacionesDevuelveKEY(
+        $ApellidoPaterno,
+        $ApellidoMaterno,
+        $PrimerNombre,
+        $FechaNacimiento
+    ){
+        // exec SisFiliacionesDevuelveKEY Paterno, Materno, Pnombre, Fnacimiento
+        $sisFiliacion = SisFiliacion::where('paterno', $ApellidoPaterno)
+            ->where('materno', $ApellidoMaterno)
+            ->where('pnombre', $PrimerNombre)
+            ->whereDate('fnacimiento', $FechaNacimiento )
+            ->first();
+
+        return $sisFiliacion;
     }
 }

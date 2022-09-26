@@ -277,13 +277,8 @@ export default {
 
 
         handleOrigen() {
-            if(['21', '22'].includes(this.form.registro.IdOrigenAtencion)) {
-                if(this.form.referencia_tipo==null) {
-                    this.form.referencia_tipo = '1'
-                }
-            }else {
-                this.form.referencia_tipo = null
-            }
+            
+            this.$emit('changeOrigen')
         },
 
         removeMedico() {

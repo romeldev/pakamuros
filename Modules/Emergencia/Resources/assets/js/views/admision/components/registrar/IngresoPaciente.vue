@@ -241,6 +241,32 @@ export default {
                 //     "Sectorista": "0"
                 // }
             }else  {
+
+                // {
+                //     "IdSiasis": "17249406",
+                //     "Codigo": "7",
+                //     "AfiliacionDisa": "120",
+                //     "AfiliacionTipoFormato": "2",
+                //     "AfiliacionNroFormato": "72918104",
+                //     "AfiliacionNroIntegrante": null,
+                //     "IdDocIdentidad": "1",
+                //     "CodigoEstablAdscripcion": "0000005034",
+                //     "AfiliacionFecha": "13/12/2021",
+                //     "ApellidoPaterno": "DIAZ",
+                //     "ApellidoMaterno": "RAMOS",
+                //     "PrimerNombre": "ROMEL",
+                //     "SegundoNombre": "HAMMERLIN",
+                //     "IdTipoSexo": "1",
+                //     "FechaNacimiento": "15/08/1995",
+                //     "IdDistritoDomicilio": "060608",
+                //     "Estado": "0",
+                //     "Fbaja": "",
+                //     "NroDocumento": "72918104"
+                // }
+
+                //busar si tiene historia en el establecimiento
+
+                
                 console.log('paciente sis', paciente)
             }
         },

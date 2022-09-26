@@ -59,6 +59,10 @@ class Paciente extends ModelSIGH {
         'Sectorista',
     ];
 
+    protected $casts = [
+        'FechaNacimiento' => 'datetime'
+    ];
+
     public function makeAutogenerado()
     {
         return Autogenerado::make(
