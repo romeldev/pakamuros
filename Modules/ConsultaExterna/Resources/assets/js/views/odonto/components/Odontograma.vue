@@ -109,7 +109,7 @@ import DienteSupIzq from "./catalogo/dientes/DienteSupIzq.vue";
 import DienteInfDer from "./catalogo/dientes/DienteInfDer.vue";
 import DienteInfIzq from "./catalogo/dientes/DienteInfIzq.vue";
 import ModalDiente from "./ModalDiente.vue";
-import { mapState, mapMutations } from "vuex";
+import { mapState, mapMutations, mapActions } from "vuex";
 export default {
   props: {
     tipo: { type: String, default: "ambos" },
@@ -137,11 +137,14 @@ export default {
     },
   },
   created() {
-    this.getMeta();
+    this.loadOdontograma();
   },
   methods: {
     ...mapMutations({
       setOdontograma: "odontoMod/SET_ODONTOGRAMA",
+    }),
+    ...mapActions({
+      loadOdontograma: "odontoMod/LOAD_ODONTOGRAMA",
     }),
     selectDiente(diente, condiciones, posicion = "sup") {
       this.$refs.refDiente.openModal({
@@ -149,19 +152,7 @@ export default {
         diente: diente,
         condiciones: condiciones,
       });
-    },
-    async getMeta() {
-      if (!this.metaService) return;
-      try {
-        const params = { service: this.metaService };
-        const { data } = await this.form.get(`/ce/common`, {
-          params,
-        });
-        this.setOdontograma(data.odontograma);
-      } catch (error) {
-        this.$toast(params.service, "danger");
-      }
-    },
+    }
   },
 };
 </script>

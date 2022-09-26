@@ -3,6 +3,12 @@ import CondicionClass from "./Classes/odonto/CondicionClass";
 export const odontoMod = {
     namespaced: true,
     state: () => ({
+        odontogramaInicial: {
+            sup: [],
+            inf: [],
+            sup_infante: [],
+            inf_infante: [],
+        },
         odontograma: {
             sup: [],
             inf: [],
@@ -17,7 +23,6 @@ export const odontoMod = {
                     (diente) => new DienteClass(diente)
                 )
             });
-            //state.odontograma = value;
         },
         SET_CUADRANTE(state, { cuadrante, value }) {
             console.log('cuadrante')
@@ -41,6 +46,16 @@ export const odontoMod = {
             return state.odontograma[cuadrante].find(
                 (diente) => diente.id === dienteId
             ).condiciones;
+        },
+        async LOAD_ODONTOGRAMA({ commit, state }, target = 'CURRENT') {
+            console.log('LOAD_ODONTOGRAMA')
+            try {
+                let resp = await axios.get('/ce/common', { params: { service: 'getMetaCRUDOdonto' } })
+                commit('SET_ODONTOGRAMA', resp.data.odontograma);
+            } catch (error) {
+                console.log(error)
+            }
+            return state.auth;
         },
     },
     getters: {
