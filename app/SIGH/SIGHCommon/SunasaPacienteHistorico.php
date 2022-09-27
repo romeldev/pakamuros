@@ -38,6 +38,7 @@ class SunasaPacienteHistorico extends ModelSIGH {
         'SisSepelioSexo',
         'SisNroAfiliacion',
         'YaNoTieneSeguro',
+        'NuevoSeguro', //'No se graba en la tabla
     ];
 
 

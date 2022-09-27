@@ -155,7 +155,7 @@ export default {
         return {
             icon: 'mdi-clipboard-file-outline',
             title: 'Agregar Admision de Emergencia',
-            dialog: false,
+            dialog: true,
 
             tab: 0,
             tab2: 0,
@@ -177,7 +177,11 @@ export default {
                 //atencion datos adicionales
                 NombreAcompaniante: null,
 
+                
+
                 registro: {
+                    
+
                     IdTipoServicio: '2',
                     IdOrigenAtencion: null,
                     NombreServicioIngreso: null,
@@ -209,8 +213,12 @@ export default {
                 financiamiento: {
                     IdFuenteFinanciamiento: null,
                     IdFormaPago: null,
-                    codigo_prestacion_sis: null,
+                    CodigoPrestacion: null,
                     numero_afiliacion_sis: null,
+
+
+                    IdSiasis: null,
+                    CodigoEstablAdscripcion: null,
                 },
 
                 // Referencia Origen
@@ -352,7 +360,7 @@ export default {
     },
 
     methods: {
-        
+
 
 
         openForm() {

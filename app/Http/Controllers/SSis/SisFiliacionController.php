@@ -95,7 +95,6 @@ class SisFiliacionController extends Controller
 
     private function registrarActualizarAsegurado($asegurado)
     {
-
         $oAsegurado = SisFiliacion::find($asegurado[0]) ?? new SisFiliacion();
         $oAsegurado->idSiasis = $asegurado[0];
         $oAsegurado->Codigo = $asegurado[1];

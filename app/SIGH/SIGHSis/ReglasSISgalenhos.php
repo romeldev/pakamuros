@@ -86,13 +86,18 @@ class ReglasSISgalenhos
         $PrimerNombre,
         $FechaNacimiento
     ){
+
+        // dd($ApellidoPaterno,
+        // $ApellidoMaterno,
+        // $PrimerNombre,
+        // $FechaNacimiento);
+
         // exec SisFiliacionesDevuelveKEY Paterno, Materno, Pnombre, Fnacimiento
         $sisFiliacion = SisFiliacion::where('paterno', $ApellidoPaterno)
             ->where('materno', $ApellidoMaterno)
             ->where('pnombre', $PrimerNombre)
-            ->whereDate('fnacimiento', $FechaNacimiento )
+            // ->whereDate('fnacimiento', $FechaNacimiento )
             ->first();
-
         return $sisFiliacion;
     }
 }

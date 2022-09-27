@@ -8,7 +8,7 @@
         <v-card-text>
             <v-row>
                 <v-col cols="12">
-                    <!-- <Ingreso /> -->
+                    <Ingreso />
                 </v-col>
             </v-row>
         </v-card-text>
@@ -49,7 +49,7 @@ export default {
                 const { data } = await this.form.get('/emergencia/admision/atenciones', {params})
                 this.meta = data
             } catch (error) {
-                console.warn(error.message)            
+                console.warn(error.message)
             } finally {
                 this.loadingMeta = false
             }
@@ -60,7 +60,7 @@ export default {
                 const { data } = await this.form.get(`/emergencia/admision/atenciones/${IdAtencion}`)
                 this.meta = data
             } catch (error) {
-                console.warn(error.message)            
+                console.warn(error.message)
             } finally {
                 this.loadingMeta = false
             }

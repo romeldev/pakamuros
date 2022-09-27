@@ -29,17 +29,17 @@
                         :error-messages="form.errors.get('financiamiento.IdFormaPago')"
                     ></v-select>
                 </v-col>
-                <!-- financiamiento.codigo_prestacion_sis -->
+                <!-- financiamiento.CodigoPrestacion -->
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="sisServicios"
                         item-value="dServicioCodigo"
                         item-text="text"
                         label="Cod.Prestacion (SIS)"
-                        v-model="form.financiamiento.codigo_prestacion_sis"
+                        v-model="form.financiamiento.CodigoPrestacion"
                         hide-details="auto"
-                        :error="form.errors.has('financiamiento.codigo_prestacion_sis')"
-                        :error-messages="form.errors.get('financiamiento.codigo_prestacion_sis')"
+                        :error="form.errors.has('financiamiento.CodigoPrestacion')"
+                        :error-messages="form.errors.get('financiamiento.CodigoPrestacion')"
                     ></v-autocomplete>
                 </v-col>
                 <!-- financiamiento.numero_afiliacion_sis -->

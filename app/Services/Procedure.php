@@ -9701,12 +9701,10 @@ class Procedure
 		return $data;
 	}
 
-	public static function TiposCondicionPacienteCondicionAlEstablecimientoYservicio($IdPaciente, $FechaIngreso, $IdAtencion) {
+	public static function TiposCondicionPacienteCondicionAlEstablecimientoYservicio($IdPaciente, $FechaIngreso, $IdAtencion="") {
 		// $data = self::DB()->select("EXEC TiposCondicionPacienteCondicionAlEstablecimientoYservicio ?,?,?", [$IdPaciente, $ldFechaIngreso, $IdAtencion]);
-		// dd( $IdPaciente, $FechaIngreso, $IdAtencion );
-		
-		$data = self::DB()->select("
-            SELECT
+		// dd('Procedure.php > TiposCondicionPacienteCondicionAlEstablecimientoYservicio()', $IdPaciente, $FechaIngreso, $IdAtencion );
+		$data = self::DB()->select( $sql = "SELECT
                 FechaIngreso,
                 IdTipoCondicionAlEstab,
                 IdTipoCondicionAlServicio,

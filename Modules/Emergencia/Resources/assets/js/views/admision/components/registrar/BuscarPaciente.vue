@@ -7,13 +7,15 @@
     >
         <v-card>
             <v-card-title>
-                <v-icon v-if="icon" left>{{ icon }}</v-icon>
-                {{ title }}
-                <v-spacer></v-spacer>
-                <v-btn @click="closeForm()" icon>
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-                <v-row class="pt-3">
+                <v-row>
+                    <v-col cols="12" class="d-flex">
+                        <v-icon v-if="icon" left>{{ icon }}</v-icon>
+                        {{ title }}
+                        <v-spacer></v-spacer>
+                        <v-btn @click="closeForm()" icon>
+                            <v-icon>mdi-close</v-icon>
+                        </v-btn>
+                    </v-col>
                     <v-col cols="12">
                         <v-row>
                             <!-- tipo_busqueda -->
@@ -158,7 +160,7 @@
                     </v-col>
                 </v-row>
             </v-card-title>
-            
+
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12">
@@ -270,9 +272,8 @@ export default {
                 const params = {
                     ...this.form.data()
                 }
-                const { data } = await this.form.get('/emergencia/admision/buscar-paciente', {params})
+                const { data } = await this.form.get('/buscar/paciente', {params})
                 this.results = data.data
-                console.log(this.results)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -293,7 +294,7 @@ export default {
                     }
                 })
             } catch (error) {
-                console.warn(error.message)            
+                console.warn(error.message)
             }
         }
     }

@@ -2,8 +2,6 @@
 
 namespace App\SIGH\SIGHCommon;
 
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
 class Paciente extends ModelSIGH {
 
     protected $table = 'Pacientes';
@@ -75,8 +73,40 @@ class Paciente extends ModelSIGH {
         );
     }
 
-    public function historia(): BelongsTo
+    public function historia()
     {
         return $this->belongsTo(HistoriaClinica::class, 'NroHistoriaClinica', 'NroHistoriaClinica');
+    }
+
+    public function datosAdicionales()
+    {
+        return $this->hasOne(PacienteDatosAdd::class, 'idPaciente', 'IdPaciente');
+    }
+
+    public function sunasaPacienteHistorico() {
+        return $this->hasOne(SunasaPacienteHistorico::class, 'idPaciente', 'IdPaciente');
+    }
+
+    public function verificarRepetidos()
+    {
+        $otroPaciente = Paciente::where([
+            'NroHistoriaClinica' => $this->NroHistoriaClinica,
+            'IdTipoNumeracion' => $this->IdTipoNumeracion,
+            ['IdPaciente', '<>', $this->IdPaciente],
+        ])->first();
+
+        if($otroPaciente){
+            return "Ya existe el Nro Historia Clínica: ".$otroPaciente->first()->NroHistoriaClinica;
+        }else{
+            $otroPaciente = Paciente::where([
+                ['Autogenerado', $this->Autogenerado],
+                ['IdPaciente', '<>', $this->IdPaciente],
+            ])->first();
+
+            if($otroPaciente){
+                return 'El  Nro Historia del  Paciente: '.$otroPaciente->IdPaciente.' tiene el mismo Autogenerado (APat,AMat,Pnom,Snom,Nacim,Sexo)';
+            }
+        }
+        return null;
     }
 }

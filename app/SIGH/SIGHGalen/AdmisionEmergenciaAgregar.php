@@ -133,8 +133,6 @@ class AdmisionEmergenciaAgregar
         $this->cargarAtencionEmergencia();
 
 
-
-
         // CARGAR SUNASA PACIENTE (TODO: analizar)
         // Me.UcPacientesSunasa1.CargarDatosAlObjetoDatos oDoSunasaPacientesHistoricos
 
@@ -162,13 +160,15 @@ class AdmisionEmergenciaAgregar
     public function agregarDatos()
     {
         $this->agregarPaciente();
+        $this->agregarPacienteSunasa(); //NOTE: no se incluye en el proceso de registro emergencia
+        
 
         $this->agregarCuentaAtencion();
-
-        $this->agregarPacienteSunasa(); //NOTE: no se incluye en el proceso de registro
-
         // 'Agregar atencion
         $this->agregarAtencion();
+
+
+
 
         // 'Agregar solicitud de prestamo (historiaSolicitada)
         $this->agregarSolicitudPrestamo();
@@ -179,8 +179,11 @@ class AdmisionEmergenciaAgregar
         // 'Agregar diagnosticos
         $this->agregarDiagnosticos();
 
+
+
         // '**************************Solo para el caso de CONSULTORIO DE EMERGENCIA*******************
         $this->agregarSoloParaEmergencia();
+
 
         // 'Agregar estancia en el servicio
         // $this->agregarEstancia(); //TODO: falta analizar
@@ -203,6 +206,7 @@ class AdmisionEmergenciaAgregar
             //     bProcesoOK = False: ms_MensajeError = $oAtencionesNacimientos->MensajeError: GoTo Terminar
             // End If
         }
+        // dd($this->atencion->IdTipoServicio);
 
         // 'Agregar causa externa de morbilidad para paciente de emergencia
         $this->agregarCausaEM();
@@ -212,10 +216,57 @@ class AdmisionEmergenciaAgregar
         // '****Asocia la Cuenta de la madre con la cuenta con el hijo..................tabla: AtencionesHijoMadre
         // $this->actualizarDatosRecienNacido();
 
+
+        // 'datos adicionales
+        if( $this->atencion->IdTipoServicio == sghTipoServicio::sghEmergenciaConsultorios){
+
+            $factOrdenServicio = new FactOrdenServicio();
+            $factOrdenServicio->FechaCreacion = now();
+            $factOrdenServicio->IdCuentaAtencion = $this->atencion->IdCuentaAtencion;
+            $factOrdenServicio->IdServicioPaciente = $this->atencion->IdServicioIngreso;
+            $factOrdenServicio->IdEstadoFacturacion = 1;               //'Registrado
+            $factOrdenServicio->IdPaciente = $this->atencion->IdPaciente;
+            $factOrdenServicio->IdPuntoCarga = 1;   //'Consumo Servicio
+            $factOrdenServicio->idTipoFinanciamiento = $this->atencion->IdFormaPago;             //'(Contado,sis,soat,convenio,exonerado)
+            $factOrdenServicio->idFuenteFinanciamiento = $this->atencion->idFuenteFinanciamiento;
+            $factOrdenServicio->IdUsuario = auth()->id();
+            $factOrdenServicio->IdUsuarioDespacho = auth()->id();
+            $factOrdenServicio->FechaDespacho = now();
+            $factOrdenServicio->FechaHoraRealizaCpt = now();
+
+            // dd('aaa', $factOrdenServicio->toArray(), $this->atencionDatosAdicionales->toArray());
+            // '            orden = oFactOrdenesServicio.InsertarPrioridad(oDoFactOrdenServEmer, oDoAtencion.IdTipoGravedad)
+            // '            If Not oFactOrdenesServicio.ValidarAdmisionEmergencia(oDoFactOrdenServEmer) Then
+            // '                           bProcesoOK = False: GoTo Terminar
+            // '                  End If
+            // '             End If
+                 
+            
+            if(ReglasFacturacion::TiposFinanciamientoGeneraReciboPago($this->atencion->IdFormaPago) == true){ //es particular
+                dd('insertar prioridad para particular');
+                $this->factOrdenServicio->InsertarPrioridadParticular($this->atencion->IdTipoGravedad);
+            }else{
+                $this->factOrdenServicio->InsertarPrioridad($this->atencion->IdTipoGravedad);
+            }
+
+            $this->atencionDatosAdicionales->idAtencion = $this->atencion->IdAtencion;
+            $this->atencionDatosAdicionales->save();
+            // dd('atencionDatosAdicionales', $this->atencionDatosAdicionales->toArray());
+
+            
+            if( $this->atencionDatosAdicionales->IdSiaSis > 0){
+                $x = Auditoria::AgregarV(auth()->id(), "A", $this->atencion->IdCuentaAtencion, "FUA", 1345, deviceName(), "Cod.Prestacion FUA: ".$this->atencionDatosAdicionales->FuaCodigoPrestacion." N° Cuenta: ".$this->atencion->IdCuentaAtencion);
+                dd($x->toArray());
+            }
+        }
+
         // dd([
         //     'cuentaAtencion' => $this->cuentaAtencion->toArray(),
         // ]);
     }
+
+
+    
 
     // GUARDAR DATOS FUNCIONES
 
@@ -300,38 +351,48 @@ class AdmisionEmergenciaAgregar
                 // dd($this->historia->toArray());
             }
         }else{
-            dd('agregarPaciente() > actualizar paciente');
+            // dd('agregarPaciente() > actualizar paciente');
             // 'Paciente antiguo
             // 'Agregar historia clinica (Si es tenia historia temporal y ahora tiene historia definitiva)
-            $lIdTipoNumeracionAnterior = null;
-            dd('TODO: analizar $lIdTipoNumeracionAnterior');
+            $pacienteAnterior = Paciente::find($this->paciente->IdPaciente);
+            $lIdTipoNumeracionAnterior = $pacienteAnterior->IdTipoNumeracion;
+            $lIdHistoriaAnterior = $pacienteAnterior->NroHistoriaClinica;
+
+
+            // dd('TODO: analizar $lIdTipoNumeracionAnterior');
             if( !in_array($lIdTipoNumeracionAnterior, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada])){
 
                 // 'Si era temporal y ahora es definitiva => Genera y agrega la historia
                 if( in_array($this->historia->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada])){
+                    if($this->historia->IdTipoNumeracion != sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual){
+                        $this->historia->NroHistoriaClinica = HistoriaClinica::GenerarNroHistoria($this->paciente->IdTipoNumeracion);
+                    }
 
-                        if($this->historia->IdTipoNumeracion != sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual){
-                            $this->historia->NroHistoriaClinica = HistoriaClinica::GenerarNroHistoria($this->paciente->IdTipoNumeracion);
+                    if(!$this->historia->NroHistoriaClinica){
+                        if( $this->historia->IdTipoNumeracion == sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada){
+                            dd("No se pudo generar el nro de de historia clinica reciclada", "AdmisionHospAgregar");
                         }
+                    }
 
-                        if(!$this->historia->NroHistoriaClinica){
-                            if( $this->historia->IdTipoNumeracion == sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada){
-                                dd("No se pudo generar el nro de de historia clinica reciclada", "AdmisionHospAgregar");
-                            }
-                        }
+                    $this->paciente->NroHistoriaClinica = $this->historia->NroHistoriaClinica;
 
-                        $this->paciente->NroHistoriaClinica = $this->historia->NroHistoriaClinica;
-
-                        $this->historia->NroHistoriaClinicaAnterior = 'lIdHistoriaAnterior';
-                        $this->historia->IdTipoNumeracionAnterior = 'lIdTipoNumeracionAnterior';
-
-                        // if( Not oHistoria.Insertar(oDoHistoria) Then
-                        //     bProcesoOK = False: ms_MensajeError = oHistoria.MensajeError: GoTo Terminar
-                        // End If
+                    $this->historia->NroHistoriaClinicaAnterior = $lIdHistoriaAnterior;
+                    $this->historia->IdTipoNumeracionAnterior = $lIdTipoNumeracionAnterior;
+                    // if( Not oHistoria.Insertar(oDoHistoria) Then
+                    //     bProcesoOK = False: ms_MensajeError = oHistoria.MensajeError: GoTo Terminar
+                    // End If
                 }
             }
-            // $this->PacientesModificar($this->paciente, $lbPacienteNN == true? false: true, $this->pacienteDatosAdd);
+            
+            $error = $this->paciente->verificarRepetidos();
+            if($error==null){
+                $this->paciente->save();
+                $this->historia->save();
+            }else{
+                throw new \Exception($error, 500);
+            }
         }
+
     }
 
     public function agregarEstancia()
@@ -345,7 +406,7 @@ class AdmisionEmergenciaAgregar
 
     public function agregarCausaEM()
     {
-        if( $this->atencion->IdTipoServicio = sghTipoServicio::sghEmergenciaConsultorios || $this->IdTipoServicio == sghTipoServicio::sghEmergenciaObservacion){
+        if( $this->atencion->IdTipoServicio == sghTipoServicio::sghEmergenciaConsultorios || $this->IdTipoServicio == sghTipoServicio::sghEmergenciaObservacion){
             $this->atencionEmergencia->IdAtencion = $this->atencion->IdAtencion;
             $this->atencionEmergencia->save();
             // dd('atencionEmergencia', $this->atencionEmergencia->toArray());
@@ -364,6 +425,7 @@ class AdmisionEmergenciaAgregar
             $IdServicio = ReglasFacturacion::ObtenerCodigoDeConsultaDeEmergencia();
 
             if($IdServicio > 0) {
+
                 $lnPrecioUnitario = 0;
                 $catalogoServicioHosp->PrecioUnitario = 0;
                 $lnIdtipoFinanciamiento = $this->atencion->IdFormaPago;
@@ -371,7 +433,7 @@ class AdmisionEmergenciaAgregar
 
                 // dd($lnIdtipoFinanciamiento, $lnIdFuenteFinanciamiento);
                 $catalogoServicioHosp = ReglasFacturacion::CatalogoServiciosHospSeleccionarPorId($IdServicio, $lnIdtipoFinanciamiento);
-                // dd($catalogoServicioHosp->toArray());
+
 
                 if( $catalogoServicioHosp->PrecioUnitario == 0 && $catalogoServicioHosp->SeUsaSinPrecio == false){
                     $lcCodigoNombre = ReglasComunes::DevuelveNombreMedicamentoOServicioSegunId($IdServicio, sghTipoProducto::sghServicio);
@@ -386,6 +448,7 @@ class AdmisionEmergenciaAgregar
                 // Dim oDOFactOrdenServicioPagos As New DoFactOrdenServPagos
 
                 $now = nowDB();
+
                 $factOrdenServicio->FechaCreacion = $now;
                 $factOrdenServicio->IdCuentaAtencion = $this->atencion->IdCuentaAtencion;
                 $factOrdenServicio->IdServicioPaciente = $this->atencion->idServicioIngreso;
@@ -399,19 +462,19 @@ class AdmisionEmergenciaAgregar
                 $factOrdenServicio->IdUsuarioDespacho = auth()->id();
                 // $factOrdenServicio = $factOrdenServicio->insertar();
                 $factOrdenServicio->save();
-                // dd($factOrdenServicio->toArray());
+
 
                 $financiamientoGeneraPago = ReglasFacturacion::TiposFinanciamientoGeneraReciboPago($lnIdtipoFinanciamiento);
+
+                $factOrdenServicioPago = new FactOrdenServicioPago();
                 if($financiamientoGeneraPago == true){
                     // '***********Contado ***********
-                    $factOrdenServicioPago = new FactOrdenServicioPago();
                     $factOrdenServicioPago->FechaCreacion = $factOrdenServicio->FechaCreacion;
                     $factOrdenServicioPago->IdEstadoFacturacion = 1;   //'Registrado
                     $factOrdenServicioPago->idOrden = $factOrdenServicio->IdOrden;
                     $factOrdenServicioPago->IdUsuario = auth()->id();
                     $factOrdenServicioPago->ImporteExonerado = 0; //NOTE: propio ya que no permite nulos
                     $factOrdenServicioPago->save();
-                    // $factOrdenServicioPago = $factOrdenServicioPago->insertar();
                     // dd('factOrdenServicioPago', $factOrdenServicioPago->toArray());
                 }
 
@@ -488,7 +551,18 @@ class AdmisionEmergenciaAgregar
     //TODO: Falta
     public function agregarPacienteSunasa()
     {
-        $this->sunasaPacienteHistorico = new SunasaPacienteHistorico();
+        $request = request();
+        $this->sunasaPacienteHistorico =  $this->paciente->sunasaPacienteHistorico?? new SunasaPacienteHistorico();
+        $this->sunasaPacienteHistorico->idPaciente = $this->paciente->IdPaciente;
+
+        // dd($this->sunasaPacienteHistorico->toArray());
+
+        // proviene del formulario sunasa que no existe todavia
+        if($request['sunasa.NuevoSeguro']){
+
+        }else {
+
+        }
         // 'Sunasa
         // if( oDoSunasaPacientesHistoricos.NuevoSeguro = True Then
         //     oDoSunasaPacientesHistoricos.idPaciente = $paciente->idPaciente
@@ -787,18 +861,30 @@ class AdmisionEmergenciaAgregar
         $this->atencionDatosAdicionales->DireccionDomicilio = $request['paciente.ubigeo.DireccionDomicilio'];
         $this->atencionDatosAdicionales->NombreAcompaniante = $request['NombreAcompaniante'];
 
+
+        // dd($this->atencionDatosAdicionales->toArray());
+
         if( $this->miOpcion == sghOpciones::sghAgregar || $this->miOpcion == sghOpciones::sghModificar){
            if( $request['financiamiento.IdFuenteFinanciamiento'] == sghFuenteFinanciamiento::sghFFSIS) {
-
+                // dd('verificcar financiamiento sis');
                 $lnAfiliacionSIS4 = null;
                 $lcSIScodigo = null;
                 $lcCodigoEstablecimientoAdscripcionSIS = null;
+
+              
 
                 $sisFiliacion = ReglasSISgalenhos::SisFiliacionesDevuelveKEY(
                     $this->paciente->ApellidoPaterno,
                     $this->paciente->ApellidoMaterno,
                     $this->paciente->PrimerNombre,
                     $this->paciente->FechaNacimiento);
+
+                if($sisFiliacion){
+                    // dd('sisFiliacion', $sisFiliacion->toArray());
+                    $lnAfiliacionSIS4 = $sisFiliacion->idSiasis;
+                    $lcSIScodigo = $sisFiliacion->Codigo;
+                    $lcCodigoEstablecimientoAdscripcionSIS = $sisFiliacion->CodigoEstablAdscripcion;
+                }
 
                 // dd('AdmisionEmergenciaAgregar.php > completarDatosAtencion() analizar cuando financiamineto es SIS');
                 if( 'lnAfiliacionSIS4' == 0 || 'lcCodigoEstablecimientoAdscripcionSIS' == ""){
@@ -808,8 +894,7 @@ class AdmisionEmergenciaAgregar
                 //                         lcCodigoEstablecimientoAdscripcionSIS
                 }
 
-                //TODO: averiguar variable "lnAfiliacionSIS4"
-                $this->atencionDatosAdicionales->IdSiaSis = 'lnAfiliacionSIS4';
+                $this->atencionDatosAdicionales->IdSiaSis = $lnAfiliacionSIS4;
                 // 'if( wxParametro302 = "S" Then
                     //TODO: este procedimiento no existe en la version anterior
                     // $row = Procedure::ObtenerCodPrestacion($request['registroIdServicioIngreso'], $this->atencion->IdAtencion)[0]?? null;
@@ -821,7 +906,8 @@ class AdmisionEmergenciaAgregar
                         $this->atencionDatosAdicionales->FuaCodigoPrestacion = "";
                     }
                 // 'End If
-                $this->atencionDatosAdicionales->SisCodigo = "lcSIScodigo";
+                $this->atencionDatosAdicionales->SisCodigo = $lcSIScodigo;
+                // dd($this->atencionDatosAdicionales->toArray());
            }else{
                 $this->atencionDatosAdicionales->IdSiaSis = 0;
                 $this->atencionDatosAdicionales->FuaCodigoPrestacion = "";
@@ -835,11 +921,10 @@ class AdmisionEmergenciaAgregar
     {
         $request = request();
 
-        $this->pacienteDatosAdd = new PacienteDatosAdd();
-        $this->pacienteDatosAdd->idPaciente = $request['paciente.datos.IdPaciente'];
-        $this->pacienteDatosAdd->FNacimientoCalculada = false; // TODO: 'IIf(chkSinFechaNacimiento.Value = 1, True, False)';
+        $IdPaciente = $request['paciente.datos.IdPaciente'];
 
-        $this->paciente = new Paciente();
+        $this->paciente = $IdPaciente? Paciente::find($IdPaciente): new Paciente();
+
         // $this->paciente->IdPaciente = $request['paciente.datos.IdPaciente']; // auto insert eloquent
         $this->paciente->ApellidoPaterno = $request['paciente.datos.ApellidoPaterno'];
         $this->paciente->ApellidoMaterno = $request['paciente.datos.ApellidoMaterno'];
@@ -916,7 +1001,7 @@ class AdmisionEmergenciaAgregar
             // ActualizaTipoYnroDocumentoDelPaciente oDOPaciente
 
         //  CARGA DATOS DE LA HISTORIA CLINICA
-        $this->historia = new HistoriaClinica();
+        $this->historia = $this->paciente->historia?? new HistoriaClinica();
         $this->historia->NroHistoriaClinica = $request['paciente.historia.NroHistoriaClinica'];
         $this->historia->FechaCreacion = $request['paciente.historia.FechaCreacion'];
         $this->historia->IdTipoNumeracion = $request['paciente.historia.IdTipoNumeracion'];
@@ -924,6 +1009,12 @@ class AdmisionEmergenciaAgregar
         $this->historia->IdEstadoHistoria = 1;
         $this->historia->IdPaciente = $request['paciente.datos.IdPaciente'];
         $this->historia->IdTipoHistoria = 1;
+
+
+        // CARGAR PACIENTE DATOS ADICIONALES
+        $this->pacienteDatosAdd = $this->paciente->datosAdicionales?? new PacienteDatosAdd();
+        $this->pacienteDatosAdd->idPaciente = $request['paciente.datos.IdPaciente'];
+        $this->pacienteDatosAdd->FNacimientoCalculada = false; // TODO: 'IIf(chkSinFechaNacimiento.Value = 1, True, False)';
     }
 
     public function cargarDatosAtencion()
@@ -944,6 +1035,7 @@ class AdmisionEmergenciaAgregar
         $this->atencion->fechaEgreso = null;
         $this->atencion->HoraEgreso = null;
         $this->atencion->IdTipoServicio = $request['registro.IdTipoServicio'];
+
         $this->atencion->Edad = $request['registro.Edad'];
         $this->atencion->IdTipoEdad = $request['registro.IdTipoEdad'];
         $this->atencion->IdPaciente = $request['paciente.datos.IdPaciente'];
@@ -955,6 +1047,8 @@ class AdmisionEmergenciaAgregar
         }else{
             $_IdTipoCondicionALEstab = null;
             $_IdTipoCondicionAlServicio = null;
+
+
             $this->TiposCondicionPacienteCondicionAlEstablecimientoYservicio(
                 $_IdTipoCondicionALEstab,    //byRef
                 $_IdTipoCondicionAlServicio, //byRef
@@ -1021,6 +1115,7 @@ class AdmisionEmergenciaAgregar
 
     public function cargarDatosCuentaAtencion()
     {
+
         $request = request();
         $this->cuentaAtencion = new CuentaAtencion();
 
@@ -1098,215 +1193,221 @@ class AdmisionEmergenciaAgregar
         $IdPaciente
     )
     {
+
         // $atenciones = Procedure::TiposCondicionPacienteCondicionAlEstablecimientoYservicio('50439', '24-09-2022', '13');
         $atenciones = Procedure::TiposCondicionPacienteCondicionAlEstablecimientoYservicio($IdPaciente, Format($FechaIngreso, 'd-m-Y'), $IdAtencion);
         $atenciones = collect($atenciones);
 
-        $atencionEstablecimiento = $atenciones->first();
-        $atencionServicio = $atenciones->where('IdServicioIngreso', $IdServicio)->first();
-
-        switch ($atencionEstablecimiento->IdTipoCondicionAlEstab) {
-            case sghTipoCondicion::sghTipoCondicionNuevo:
-                switch ($atencionEstablecimiento->IdTipoCondicionAlServicio) {
-                    case sghTipoCondicion::sghTipoCondicionNuevo:          //'N,N
-                        if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso) ) {
-                            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-
-                            if( $atencionServicio == null) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
-                            } else {
-
-                                if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+        if($atenciones->count()==0){
+            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionNuevo;
+            $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+        }else{
+            $atencionEstablecimiento = $atenciones->first();
+            $atencionServicio = $atenciones->where('IdServicioIngreso', $IdServicio)->first();
+    
+            switch ($atencionEstablecimiento->IdTipoCondicionAlEstab) {
+                case sghTipoCondicion::sghTipoCondicionNuevo:
+                    switch ($atencionEstablecimiento->IdTipoCondicionAlServicio) {
+                        case sghTipoCondicion::sghTipoCondicionNuevo:          //'N,N
+                            if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso) ) {
+                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+    
+                                if( $atencionServicio == null) {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+    
+                                    if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    } else {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                    }
+                                }
+                            } else {
+                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
+    
+                                if( $atencionServicio == null) {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                } else {
+                                    if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    } else {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                    }
                                 }
                             }
-                        } else {
-                            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
-
-                            if( $atencionServicio == null) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
-                            } else {
-                                if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
-                                } else {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
-                                }
-                            }
-                        }
-                        break;
-                    case sghTipoCondicion::sghTipoCondicionReingresante:   //'N,R
-                        if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-
-                            if( $atencionServicio == null) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
-                            } else {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
-                            }
-                        } else {
-                            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
-
-                            if( $atencionServicio == null) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
-                            } else {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
-                            }
-                        }
-                        break;
-                    case sghTipoCondicion::sghTipoCondicionContinuador:    //'N,C
-                        if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-
-                            if( $atencionServicio == null) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
-                            } else {
-
-                                if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
-                                } else {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
-                                }
-                            }
-                        } else {
-                            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
-
-                            if( $atencionServicio == null) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
-                            } else {
-                                if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
-                                } else {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
-                                }
-                            }
-                        }
-                        break;
-                }
-                break;
-            case sghTipoCondicion::sghTipoCondicionReingresante:
-                switch ($atencionEstablecimiento->IdTipoCondicionAlServicio) {
-                    case sghTipoCondicion::sghTipoCondicionNuevo:          //'R,N
-                        $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-
-                        if( $atencionServicio == null) {
-                            $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
-                        } else {
-
+                            break;
+                        case sghTipoCondicion::sghTipoCondicionReingresante:   //'N,R
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+    
+                                if( $atencionServicio == null) {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                } else {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                }
                             } else {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
+    
+                                if( $atencionServicio == null) {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                } else {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                }
                             }
-                        }
-                        break;
-                    case sghTipoCondicion::sghTipoCondicionReingresante:   //'R,R
-                        $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-
-                        if( $atencionServicio == null) {
-                            $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
-                        } else {
-                            $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
-                        }
-                        break;
-                    case sghTipoCondicion::sghTipoCondicionContinuador:    //'R,C
-                        $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-
-                        if( $atencionServicio == null) {
-                            $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
-                        } else {
-
+                            break;
+                        case sghTipoCondicion::sghTipoCondicionContinuador:    //'N,C
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+    
+                                if( $atencionServicio == null) {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                } else {
+    
+                                    if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    } else {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                    }
+                                }
                             } else {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
+    
+                                if( $atencionServicio == null) {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                } else {
+                                    if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    } else {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                    }
+                                }
                             }
-                        }
-                        break;
-                }
-                break;
-            case sghTipoCondicion::sghTipoCondicionContinuador:
-                switch ($atencionEstablecimiento->IdTipoCondicionAlServicio) {
-                    case sghTipoCondicion::sghTipoCondicionNuevo:          //'C,N
-                        if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                            break;
+                    }
+                    break;
+                case sghTipoCondicion::sghTipoCondicionReingresante:
+                    switch ($atencionEstablecimiento->IdTipoCondicionAlServicio) {
+                        case sghTipoCondicion::sghTipoCondicionNuevo:          //'R,N
                             $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-
+    
                             if( $atencionServicio == null) {
                                 $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                             } else {
-
+    
                                 if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
                                 } else {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
                                 }
                             }
-                        } else {
-                            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
-
-                            if( $atencionServicio == null) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
-                            } else {
-
-                                if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
-                                } else {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
-                                }
-                            }
-                        }
-                        break;
-                    case sghTipoCondicion::sghTipoCondicionReingresante:   //'C,R
-                        if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                            break;
+                        case sghTipoCondicion::sghTipoCondicionReingresante:   //'R,R
                             $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-
-                            if( $atencionServicio == null) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
-                            } else {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
-                            }
-                        } else {
-                            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
-
+    
                             if( $atencionServicio == null) {
                                 $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                             } else {
                                 $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
                             }
-                        }
-                        break;
-                    case sghTipoCondicion::sghTipoCondicionContinuador:    //'C,C
-                        if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                            break;
+                        case sghTipoCondicion::sghTipoCondicionContinuador:    //'R,C
                             $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-
+    
                             if( $atencionServicio == null) {
                                 $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                             } else {
-
+    
                                 if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
                                 } else {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
                                 }
                             }
-                        } else {
-                            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
-
-                            if( $atencionServicio == null) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
-                            } else {
-
-                                if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                            break;
+                    }
+                    break;
+                case sghTipoCondicion::sghTipoCondicionContinuador:
+                    switch ($atencionEstablecimiento->IdTipoCondicionAlServicio) {
+                        case sghTipoCondicion::sghTipoCondicionNuevo:          //'C,N
+                            if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+    
+                                if( $atencionServicio == null) {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+    
+                                    if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    } else {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                    }
+                                }
+                            } else {
+                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
+    
+                                if( $atencionServicio == null) {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                } else {
+    
+                                    if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    } else {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                    }
                                 }
                             }
-                        }
-                        break;
-                }
-                break;
+                            break;
+                        case sghTipoCondicion::sghTipoCondicionReingresante:   //'C,R
+                            if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+    
+                                if( $atencionServicio == null) {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                } else {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                }
+                            } else {
+                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
+    
+                                if( $atencionServicio == null) {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                } else {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                }
+                            }
+                            break;
+                        case sghTipoCondicion::sghTipoCondicionContinuador:    //'C,C
+                            if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+    
+                                if( $atencionServicio == null) {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                } else {
+    
+                                    if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    } else {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                    }
+                                }
+                            } else {
+                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
+    
+                                if( $atencionServicio == null) {
+                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                } else {
+    
+                                    if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    } else {
+                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                    }
+                                }
+                            }
+                            break;
+                    }
+                    break;
+            }
         }
     }
 }

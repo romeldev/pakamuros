@@ -124,4 +124,33 @@ class SisFiliacion extends Model
             return null;
         }
     }
+
+
+    public static function registrarActualizarAsegurado($asegurado)
+    {
+        $oAsegurado = SisFiliacion::find($asegurado[0]) ?? new SisFiliacion();
+        $oAsegurado->idSiasis = $asegurado[0];
+        $oAsegurado->Codigo = $asegurado[1];
+        $oAsegurado->AfiliacionDisa = $asegurado[2];
+        $oAsegurado->AfiliacionTipoFormato = $asegurado[3];
+        $oAsegurado->AfiliacionNroFormato = $asegurado[4];
+        $oAsegurado->AfiliacionNroIntegrante = strlen($asegurado[5]) == 0 ? null : $asegurado[5];
+        $oAsegurado->DocumentoTipo = $asegurado[6];
+        $oAsegurado->CodigoEstablAdscripcion = $asegurado[7];
+        $oAsegurado->AfiliacionFecha = $asegurado[8];
+        $oAsegurado->Paterno = $asegurado[9];
+        $oAsegurado->Materno = $asegurado[10];
+        $oAsegurado->Pnombre = $asegurado[11];
+        $oAsegurado->Onombres = $asegurado[12];
+        $oAsegurado->Genero = $asegurado[13];
+        $oAsegurado->Fnacimiento = $asegurado[14];
+        $oAsegurado->IdDistritoDomicilio = $asegurado[15];
+        $oAsegurado->Estado = $asegurado[16];
+        $oAsegurado->Fbaja = $asegurado[17];
+        $oAsegurado->DocumentoNumero = ($oAsegurado->DocumentoTipo == "1") ? (strlen($asegurado[18]) > 0 ? $asegurado[18] : $oAsegurado->AfiliacionNroFormato) : null;
+        $oAsegurado->MotivoBaja = null;
+        $oAsegurado->FbajaOK = null;
+        $oAsegurado->save();
+        return $oAsegurado;
+    }
 }

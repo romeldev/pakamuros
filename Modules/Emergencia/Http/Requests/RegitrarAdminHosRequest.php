@@ -171,7 +171,7 @@ class RegitrarAdminHosRequest extends FormRequest
         return $rules;
     }
 
-
+    // VALIDAR REGLAS
     public function withValidator($validator)
     {
         if( !$validator->fails() ) {

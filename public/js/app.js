@@ -20399,6 +20399,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -20494,7 +20496,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.loading = true;
                 params = _objectSpread({}, _this.form.data());
                 _context.next = 6;
-                return _this.form.get('/emergencia/admision/buscar-paciente', {
+                return _this.form.get('/buscar/paciente', {
                   params: params
                 });
 
@@ -20502,27 +20504,26 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _yield$_this$form$get = _context.sent;
                 data = _yield$_this$form$get.data;
                 _this.results = data.data;
-                console.log(_this.results);
-                _context.next = 15;
+                _context.next = 14;
                 break;
 
-              case 12:
-                _context.prev = 12;
+              case 11:
+                _context.prev = 11;
                 _context.t0 = _context["catch"](0);
 
                 _this.$toast('error', _context.t0.message);
 
-              case 15:
-                _context.prev = 15;
+              case 14:
+                _context.prev = 14;
                 _this.loading = false;
-                return _context.finish(15);
+                return _context.finish(14);
 
-              case 18:
+              case 17:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, null, [[0, 12, 15, 18]]);
+        }, _callee, null, [[0, 11, 14, 17]]);
       }))();
     },
     getTiposFormatoSIS: function getTiposFormatoSIS() {
@@ -20901,7 +20902,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     return {
       icon: 'mdi-clipboard-file-outline',
       title: 'Agregar Admision de Emergencia',
-      dialog: false,
+      dialog: true,
       tab: 0,
       tab2: 0,
       loadingMeta: false,
@@ -20948,8 +20949,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         financiamiento: {
           IdFuenteFinanciamiento: null,
           IdFormaPago: null,
-          codigo_prestacion_sis: null,
-          numero_afiliacion_sis: null
+          CodigoPrestacion: null,
+          numero_afiliacion_sis: null,
+          IdSiasis: null,
+          CodigoEstablAdscripcion: null
         },
         // Referencia Origen
         referencia: {
@@ -22119,157 +22122,269 @@ __webpack_require__.r(__webpack_exports__);
       this.$refs.buscarPaciente.openForm();
     },
     handleBuscarPaciente: function handleBuscarPaciente(_ref) {
+      var _this = this;
+
       var paciente = _ref.paciente,
           tipo_busqueda = _ref.tipo_busqueda;
       // console.log('handleBuscarPaciente', data)
       this.$refs.buscarPaciente.closeForm();
 
       if (tipo_busqueda != 'sis') {
-        // Datos de la Historia Clinica
-        this.form.paciente.historia = {
-          nn: false,
-          IdDocIdentidad: paciente.IdDocIdentidad,
-          NroDocumento: paciente.NroDocumento,
-          IdTipoNumeracion: paciente.IdTipoNumeracion,
-          NroHistoriaClinica: paciente.NroHistoriaClinica,
-          FechaCreacion: this.$moment().format('YYYY-MM-DD')
-        }; // Datos del paciente
-
-        this.form.paciente.datos = {
-          IdPaciente: paciente.IdPaciente,
-          ApellidoPaterno: paciente.ApellidoPaterno,
-          ApellidoMaterno: paciente.ApellidoMaterno,
-          PrimerNombre: paciente.PrimerNombre,
-          SegundoNombre: paciente.SegundoNombre,
-          TercerNombre: paciente.TercerNombre,
-          FechaNacimiento: this.$moment(paciente.FechaNacimiento).format('YYYY-MM-DD'),
-          HoraNacimiento: this.$moment(paciente.FechaNacimiento).format('HH:mm'),
-          IdTipoSexo: paciente.IdTipoSexo,
-          NroOrdenHijo: paciente.NroOrdenHijo,
-          IdEtnia: paciente.IdEtnia,
-          IdIdioma: paciente.IdIdioma,
-          Observaciones: paciente.Observacion,
-          IdEstadoCivil: paciente.IdEstadoCivil,
-          IdGradoInstruccion: paciente.IdGradoInstruccion,
-          Telefono: paciente.Telefono,
-          IdProcedencia: paciente.IdProcedencia,
-          IdTipoOcupacion: paciente.IdTipoOcupacion,
-          Email: paciente.Email,
-          NombrePadre: paciente.NombrePadre
-        }; // Datos de la madre o tutor
-
-        this.form.paciente.tutor = {
-          TutorTipoDocumento: paciente.madreTipoDocumento,
-          TutorDocumento: paciente.madreDocumento,
-          TutorApellidoPaterno: paciente.madreApellidoPaterno,
-          TutorApellidoMaterno: paciente.madreApellidoMaterno,
-          TutorPrimerNombre: paciente.madrePrimerNombre,
-          TutorSegundoNombre: paciente.madreSegundoNombre
-        };
-        var IdDistritoDomicilio = paciente.IdDistritoDomicilio;
-        var IdProvinciaDomicilio = IdDistritoDomicilio ? IdDistritoDomicilio.substring(0, IdDistritoDomicilio.length - 2) : null;
-        var IdDepartamentoDomicilio = IdProvinciaDomicilio ? IdProvinciaDomicilio.substring(0, IdProvinciaDomicilio.length - 2) : null;
-        var IdDistritoProcedencia = paciente.IdDistritoProcedencia;
-        var IdProvinciaProcedencia = IdDistritoProcedencia ? IdDistritoProcedencia.substring(0, IdDistritoProcedencia.length - 2) : null;
-        var IdDepartamentoProcedencia = IdProvinciaProcedencia ? IdProvinciaProcedencia.substring(0, IdProvinciaProcedencia.length - 2) : null;
-        var IdDistritoNacimiento = paciente.IdDistritoNacimiento;
-        var IdProvinciaNacimiento = IdDistritoNacimiento ? IdDistritoNacimiento.substring(0, IdDistritoNacimiento.length - 2) : null;
-        var IdDepartamentoNacimiento = IdProvinciaNacimiento ? IdProvinciaNacimiento.substring(0, IdProvinciaNacimiento.length - 2) : null;
-        this.form.paciente.ubigeo = {
-          // domicilio
-          IdDepartamentoDomicilio: IdDepartamentoDomicilio,
-          IdProvinciaDomicilio: IdProvinciaDomicilio,
-          IdDistritoDomicilio: IdDistritoDomicilio,
-          IdCentroPobladoDomicilio: paciente.IdCentroPobladoDomicilio,
-          IdPaisDomicilio: paciente.IdPaisDomicilio,
-          DireccionDomicilio: paciente.DireccionDomicilio,
-          // IdProcedencia
-          IdDepartamentoProcedencia: IdDepartamentoProcedencia,
-          IdProvinciaProcedencia: IdProvinciaProcedencia,
-          IdDistritoProcedencia: IdDistritoProcedencia,
-          IdCentroPobladoProcedencia: paciente.IdCentroPobladoProcedencia,
-          IdPaisProcedencia: paciente.IdPaisProcedencia,
-          // nacimiento
-          IdDepartamentoNacimiento: IdDepartamentoNacimiento,
-          IdProvinciaNacimiento: IdProvinciaNacimiento,
-          IdDistritoNacimiento: IdDistritoNacimiento,
-          IdCentroPobladoNacimiento: paciente.IdCentroPobladoNacimiento,
-          IdPaisNacimiento: paciente.IdPaisNacimiento
-        };
-        this.$refs.pacienteUbigeo.loadAutoSelect(); // {
-        //     ---"IdPaciente": 77697,
-        //     ---"ApellidoPaterno": "DIAZ",
-        //     ---"ApellidoMaterno": "RAMOS",
-        //     ---"PrimerNombre": "ROMEL",
-        //     ---"SegundoNombre": null,
-        //     ---"TercerNombre": null,
-        //     ---"FechaNacimiento": "1995-08-15 00:00:00.000",
-        //     ---"NroDocumento": "72918104",
-        //     ---"Telefono": null,
-        //     ---"DireccionDomicilio": "Asdfasdf",
-        //     "Autogenerado": "99508151DZROREXX500:00",
-        //     ---"IdTipoSexo": "1",
-        //     ---"IdProcedencia": null,
-        //     ---"IdGradoInstruccion": null,
-        //     ---"IdEstadoCivil": null,
-        //     ---"IdDocIdentidad": "1",
-        //     ---"IdTipoOcupacion": null,
-        //     ---"IdCentroPobladoNacimiento": null,
-        //     ---"IdCentroPobladoDomicilio": null,
-        //     ---"NombrePadre": null,
-        //     "NombreMadre": null,
-        //     ---"NroHistoriaClinica": "72720",
-        //     ---"IdTipoNumeracion": "1",
-        //     ---"IdCentroPobladoProcedencia": null,
-        //     ---"Observacion": null,
-        //     ---"IdPaisDomicilio": "166",
-        //     ---"IdPaisProcedencia": "166",
-        //     ---"IdPaisNacimiento": "166",
-        //     ---"IdDistritoProcedencia": null,
-        //     ---"IdDistritoDomicilio": "60608",
-        //     ---"IdDistritoNacimiento": null,
-        //     "FichaFamiliar": null,
-        //     ---"IdEtnia": "80",
-        //     "GrupoSanguineo": null,
-        //     "FactorRh": null,
-        //     "UsoWebReniec": "0",
-        //     ---"IdIdioma": "101",
-        //     ---"Email": null,
-        //     ---"madreDocumento": null,
-        //     ---"madreApellidoPaterno": null,
-        //     ---"madreApellidoMaterno": null,
-        //     ---"madrePrimerNombre": null,
-        //     ---"madreSegundoNombre": null,
-        //     ---"NroOrdenHijo": "0",
-        //     ---"madreTipoDocumento": "1",
-        //     "Sector": "",
-        //     "Sectorista": "0"
-        // }
+        if (!this.form.PacienteNuevo) {
+          this.setPaciente(paciente);
+          this.$refs.pacienteUbigeo.loadAutoSelect();
+        } else {
+          this.$toast('warning', 'El paciente ya tiene historia en el establecimiento');
+        }
       } else {
-        // {
-        //     "IdSiasis": "17249406",
-        //     "Codigo": "7",
-        //     "AfiliacionDisa": "120",
-        //     "AfiliacionTipoFormato": "2",
-        //     "AfiliacionNroFormato": "72918104",
-        //     "AfiliacionNroIntegrante": null,
-        //     "IdDocIdentidad": "1",
-        //     "CodigoEstablAdscripcion": "0000005034",
-        //     "AfiliacionFecha": "13/12/2021",
-        //     "ApellidoPaterno": "DIAZ",
-        //     "ApellidoMaterno": "RAMOS",
-        //     "PrimerNombre": "ROMEL",
-        //     "SegundoNombre": "HAMMERLIN",
-        //     "IdTipoSexo": "1",
-        //     "FechaNacimiento": "15/08/1995",
-        //     "IdDistritoDomicilio": "060608",
-        //     "Estado": "0",
-        //     "Fbaja": "",
-        //     "NroDocumento": "72918104"
-        // }
-        //busar si tiene historia en el establecimiento
-        console.log('paciente sis', paciente);
+        var pacienteSis = paciente;
+        var psNroDocumento = pacienteSis.NroDocumento || pacienteSis.AfiliacionNroFormato;
+
+        if (!psNroDocumento) {
+          this.$toast('warning', 'No se pudo obtener el numero documento para consultar paciente en el establecimiento');
+          return;
+        }
+
+        var params = {
+          tipo_busqueda: 'dni',
+          numero_dni: psNroDocumento
+        };
+        this.form.get('/buscar/paciente', {
+          params: params
+        }).then(function (res) {
+          paciente = res.data.data[0] || null;
+
+          if (_this.form.PacienteNuevo) {
+            if (!paciente) {
+              console.log('es paciente nuevo', _this.form.PacienteNuevo);
+
+              _this.setPacienteSis(pacienteSis);
+
+              _this.$refs.pacienteUbigeo.loadAutoSelect();
+            } else {
+              _this.$toast('warning', 'El paciente ya tiene historia en el establecimiento');
+            }
+          } else {
+            if (paciente) {
+              _this.setPaciente(paciente);
+
+              _this.$refs.pacienteUbigeo.loadAutoSelect();
+            } else {
+              _this.$toast('warning', 'El paciente no tiene historia en el establecimiento');
+            }
+          }
+        })["catch"](function (error) {
+          _this.$toast('error', error.message);
+        }); //busar si tiene historia en el establecimiento
       }
+    },
+    setPacienteSis: function setPacienteSis(paciente) {
+      // console.log('llenar paciente sis', paciente)
+      var NroDocumento = paciente.NroDocumento || paciente.AfiliacionNroFormato;
+      Object.assign(this.form.paciente.historia, {
+        // nn: false,
+        IdDocIdentidad: paciente.IdDocIdentidad,
+        NroDocumento: NroDocumento,
+        // IdTipoNumeracion: paciente.IdTipoNumeracion,
+        // NroHistoriaClinica: paciente.NroHistoriaClinica,
+        FechaCreacion: this.$moment().format('YYYY-MM-DD')
+      }); // Datos del paciente
+
+      Object.assign(this.form.paciente.datos, {
+        // IdPaciente: paciente.IdPaciente,
+        ApellidoPaterno: paciente.ApellidoPaterno,
+        ApellidoMaterno: paciente.ApellidoMaterno,
+        PrimerNombre: paciente.PrimerNombre,
+        SegundoNombre: paciente.SegundoNombre,
+        // TercerNombre: paciente.TercerNombre,
+        FechaNacimiento: this.$moment(paciente.FechaNacimiento, 'DD/MM/YYYY').format('YYYY-MM-DD'),
+        // HoraNacimiento: this.$moment(paciente.FechaNacimiento).format('HH:mm'),
+        IdTipoSexo: paciente.IdTipoSexo // NroOrdenHijo: paciente.NroOrdenHijo,
+        // IdEtnia: paciente.IdEtnia,
+        // IdIdioma: paciente.IdIdioma,
+        // Observaciones: paciente.Observacion,
+        // IdEstadoCivil: paciente.IdEstadoCivil,
+        // IdGradoInstruccion: paciente.IdGradoInstruccion,
+        // Telefono: paciente.Telefono,
+        // IdProcedencia: paciente.IdProcedencia,
+        // IdTipoOcupacion: paciente.IdTipoOcupacion,
+        // Email: paciente.Email,
+        // NombrePadre: paciente.NombrePadre,
+
+      });
+      var IdDistritoDomicilio = parseInt(paciente.IdDistritoDomicilio) + "";
+      Object.assign(this.form.paciente.ubigeo, {
+        // domicilio
+        IdDepartamentoDomicilio: this.calLocationId(IdDistritoDomicilio, 'IdDepartamento'),
+        IdProvinciaDomicilio: this.calLocationId(IdDistritoDomicilio, 'IdProvincia'),
+        IdDistritoDomicilio: this.calLocationId(IdDistritoDomicilio, 'IdDistrito') // IdCentroPobladoDomicilio: paciente.IdCentroPobladoDomicilio,
+        // IdPaisDomicilio: paciente.IdPaisDomicilio,
+        // DireccionDomicilio: paciente.DireccionDomicilio,
+        // // IdProcedencia
+        // IdDepartamentoProcedencia: IdDepartamentoProcedencia,
+        // IdProvinciaProcedencia: IdProvinciaProcedencia,
+        // IdDistritoProcedencia: IdDistritoProcedencia,
+        // IdCentroPobladoProcedencia: paciente.IdCentroPobladoProcedencia,
+        // IdPaisProcedencia: paciente.IdPaisProcedencia,
+        // // nacimiento
+        // IdDepartamentoNacimiento: IdDepartamentoNacimiento,
+        // IdProvinciaNacimiento: IdProvinciaNacimiento,
+        // IdDistritoNacimiento: IdDistritoNacimiento,
+        // IdCentroPobladoNacimiento: paciente.IdCentroPobladoNacimiento,
+        // IdPaisNacimiento: paciente.IdPaisNacimiento,
+
+      }); // {
+      //     "IdSiasis": "17249406",  -> usar
+      //     "Codigo": "7",           -> usar
+      //     "AfiliacionDisa": "120",
+      //     "AfiliacionTipoFormato": "2",
+      //     "AfiliacionNroFormato": "72918104",
+      //     "AfiliacionNroIntegrante": null,
+      //     --"IdDocIdentidad": "1",
+      //     "CodigoEstablAdscripcion": "0000005034",
+      //     "AfiliacionFecha": "13/12/2021",
+      //     --"ApellidoPaterno": "DIAZ",
+      //     --"ApellidoMaterno": "RAMOS",
+      //     --"PrimerNombre": "ROMEL",
+      //     --"SegundoNombre": "HAMMERLIN",
+      //     --"IdTipoSexo": "1",
+      //     --"FechaNacimiento": "15/08/1995",
+      //     "IdDistritoDomicilio": "060608",
+      //     "Estado": "0",
+      //     "Fbaja": "",
+      //     --"NroDocumento": "72918104"
+      // }
+    },
+    setPaciente: function setPaciente(paciente) {
+      // Datos de la Historia Clinica
+      this.form.paciente.historia = {
+        nn: false,
+        IdDocIdentidad: paciente.IdDocIdentidad,
+        NroDocumento: paciente.NroDocumento,
+        IdTipoNumeracion: paciente.IdTipoNumeracion,
+        NroHistoriaClinica: paciente.NroHistoriaClinica,
+        FechaCreacion: this.$moment().format('YYYY-MM-DD')
+      }; // Datos del paciente
+
+      this.form.paciente.datos = {
+        IdPaciente: paciente.IdPaciente,
+        ApellidoPaterno: paciente.ApellidoPaterno,
+        ApellidoMaterno: paciente.ApellidoMaterno,
+        PrimerNombre: paciente.PrimerNombre,
+        SegundoNombre: paciente.SegundoNombre,
+        TercerNombre: paciente.TercerNombre,
+        FechaNacimiento: this.$moment(paciente.FechaNacimiento).format('YYYY-MM-DD'),
+        HoraNacimiento: this.$moment(paciente.FechaNacimiento).format('HH:mm'),
+        IdTipoSexo: paciente.IdTipoSexo,
+        NroOrdenHijo: paciente.NroOrdenHijo,
+        IdEtnia: paciente.IdEtnia,
+        IdIdioma: paciente.IdIdioma,
+        Observaciones: paciente.Observacion,
+        IdEstadoCivil: paciente.IdEstadoCivil,
+        IdGradoInstruccion: paciente.IdGradoInstruccion,
+        Telefono: paciente.Telefono,
+        IdProcedencia: paciente.IdProcedencia,
+        IdTipoOcupacion: paciente.IdTipoOcupacion,
+        Email: paciente.Email,
+        NombrePadre: paciente.NombrePadre
+      }; // Datos de la madre o tutor
+
+      this.form.paciente.tutor = {
+        TutorTipoDocumento: paciente.madreTipoDocumento,
+        TutorDocumento: paciente.madreDocumento,
+        TutorApellidoPaterno: paciente.madreApellidoPaterno,
+        TutorApellidoMaterno: paciente.madreApellidoMaterno,
+        TutorPrimerNombre: paciente.madrePrimerNombre,
+        TutorSegundoNombre: paciente.madreSegundoNombre
+      }; // const IdDistritoDomicilio = paciente.IdDistritoDomicilio
+      // const IdProvinciaDomicilio = IdDistritoDomicilio? IdDistritoDomicilio.substring(0, IdDistritoDomicilio.length-2): null
+      // const IdDepartamentoDomicilio = IdProvinciaDomicilio? IdProvinciaDomicilio.substring(0, IdProvinciaDomicilio.length-2): null
+      // const IdDistritoProcedencia = paciente.IdDistritoProcedencia
+      // const IdProvinciaProcedencia = IdDistritoProcedencia? IdDistritoProcedencia.substring(0, IdDistritoProcedencia.length-2): null
+      // const IdDepartamentoProcedencia = IdProvinciaProcedencia? IdProvinciaProcedencia.substring(0, IdProvinciaProcedencia.length-2): null
+      // const IdDistritoNacimiento = paciente.IdDistritoNacimiento
+      // const IdProvinciaNacimiento = IdDistritoNacimiento? IdDistritoNacimiento.substring(0, IdDistritoNacimiento.length-2): null
+      // const IdDepartamentoNacimiento = IdProvinciaNacimiento? IdProvinciaNacimiento.substring(0, IdProvinciaNacimiento.length-2): null
+
+      this.form.paciente.ubigeo = {
+        // domicilio
+        IdDepartamentoDomicilio: this.calLocationId(paciente.IdDistritoDomicilio, 'IdDepartamento'),
+        IdProvinciaDomicilio: this.calLocationId(paciente.IdDistritoDomicilio, 'IdProvincia'),
+        IdDistritoDomicilio: this.calLocationId(paciente.IdDistritoDomicilio, 'IdDistrito'),
+        IdCentroPobladoDomicilio: paciente.IdCentroPobladoDomicilio,
+        IdPaisDomicilio: paciente.IdPaisDomicilio,
+        DireccionDomicilio: paciente.DireccionDomicilio,
+        // IdProcedencia
+        IdDepartamentoProcedencia: this.calLocationId(paciente.IdDistritoProcedencia, 'IdDepartamento'),
+        IdProvinciaProcedencia: this.calLocationId(paciente.IdDistritoProcedencia, 'IdProvincia'),
+        IdDistritoProcedencia: this.calLocationId(paciente.IdDistritoProcedencia, 'IdDistrito'),
+        IdCentroPobladoProcedencia: paciente.IdCentroPobladoProcedencia,
+        IdPaisProcedencia: paciente.IdPaisProcedencia,
+        // nacimiento
+        IdDepartamentoNacimiento: this.calLocationId(paciente.IdDistritoNacimiento, 'IdDepartamento'),
+        IdProvinciaNacimiento: this.calLocationId(paciente.IdDistritoNacimiento, 'IdProvincia'),
+        IdDistritoNacimiento: this.calLocationId(paciente.IdDistritoNacimiento, 'IdDistrito'),
+        IdCentroPobladoNacimiento: paciente.IdCentroPobladoNacimiento,
+        IdPaisNacimiento: paciente.IdPaisNacimiento
+      };
+      console.log(this.form.paciente.ubigeo); // {
+      //     ---"IdPaciente": 77697,
+      //     ---"ApellidoPaterno": "DIAZ",
+      //     ---"ApellidoMaterno": "RAMOS",
+      //     ---"PrimerNombre": "ROMEL",
+      //     ---"SegundoNombre": null,
+      //     ---"TercerNombre": null,
+      //     ---"FechaNacimiento": "1995-08-15 00:00:00.000",
+      //     ---"NroDocumento": "72918104",
+      //     ---"Telefono": null,
+      //     ---"DireccionDomicilio": "Asdfasdf",
+      //     "Autogenerado": "99508151DZROREXX500:00",
+      //     ---"IdTipoSexo": "1",
+      //     ---"IdProcedencia": null,
+      //     ---"IdGradoInstruccion": null,
+      //     ---"IdEstadoCivil": null,
+      //     ---"IdDocIdentidad": "1",
+      //     ---"IdTipoOcupacion": null,
+      //     ---"IdCentroPobladoNacimiento": null,
+      //     ---"IdCentroPobladoDomicilio": null,
+      //     ---"NombrePadre": null,
+      //     "NombreMadre": null,
+      //     ---"NroHistoriaClinica": "72720",
+      //     ---"IdTipoNumeracion": "1",
+      //     ---"IdCentroPobladoProcedencia": null,
+      //     ---"Observacion": null,
+      //     ---"IdPaisDomicilio": "166",
+      //     ---"IdPaisProcedencia": "166",
+      //     ---"IdPaisNacimiento": "166",
+      //     ---"IdDistritoProcedencia": null,
+      //     ---"IdDistritoDomicilio": "60608",
+      //     ---"IdDistritoNacimiento": null,
+      //     "FichaFamiliar": null,
+      //     ---"IdEtnia": "80",
+      //     "GrupoSanguineo": null,
+      //     "FactorRh": null,
+      //     "UsoWebReniec": "0",
+      //     ---"IdIdioma": "101",
+      //     ---"Email": null,
+      //     ---"madreDocumento": null,
+      //     ---"madreApellidoPaterno": null,
+      //     ---"madreApellidoMaterno": null,
+      //     ---"madrePrimerNombre": null,
+      //     ---"madreSegundoNombre": null,
+      //     ---"NroOrdenHijo": "0",
+      //     ---"madreTipoDocumento": "1",
+      //     "Sector": "",
+      //     "Sectorista": "0"
+      // }
+    },
+    // obtiene el codigo de provincia y departamento basado en
+    calLocationId: function calLocationId(ubigeo, location) {
+      var IdDestrito = ubigeo;
+      var IdProvincia = IdDestrito ? IdDestrito.substring(0, IdDestrito.length - 2) : null;
+      var IdDepartamento = IdProvincia ? IdProvincia.substring(0, IdProvincia.length - 2) : null;
+      if (location == 'IdDistrito') return IdDestrito;
+      if (location == 'IdProvincia') return IdProvincia;
+      if (location == 'IdDepartamento') return IdDepartamento;
     }
   }
 });
@@ -171762,32 +171877,42 @@ var render = function() {
           _c(
             "v-card-title",
             [
-              _vm.icon
-                ? _c("v-icon", { attrs: { left: "" } }, [
-                    _vm._v(_vm._s(_vm.icon))
-                  ])
-                : _vm._e(),
-              _vm._v("\n            " + _vm._s(_vm.title) + "\n            "),
-              _c("v-spacer"),
-              _vm._v(" "),
-              _c(
-                "v-btn",
-                {
-                  attrs: { icon: "" },
-                  on: {
-                    click: function($event) {
-                      return _vm.closeForm()
-                    }
-                  }
-                },
-                [_c("v-icon", [_vm._v("mdi-close")])],
-                1
-              ),
-              _vm._v(" "),
               _c(
                 "v-row",
-                { staticClass: "pt-3" },
                 [
+                  _c(
+                    "v-col",
+                    { staticClass: "d-flex", attrs: { cols: "12" } },
+                    [
+                      _vm.icon
+                        ? _c("v-icon", { attrs: { left: "" } }, [
+                            _vm._v(_vm._s(_vm.icon))
+                          ])
+                        : _vm._e(),
+                      _vm._v(
+                        "\n                    " +
+                          _vm._s(_vm.title) +
+                          "\n                    "
+                      ),
+                      _c("v-spacer"),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: { icon: "" },
+                          on: {
+                            click: function($event) {
+                              return _vm.closeForm()
+                            }
+                          }
+                        },
+                        [_c("v-icon", [_vm._v("mdi-close")])],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
                   _c(
                     "v-col",
                     { attrs: { cols: "12" } },
@@ -172408,7 +172533,13 @@ var render = function() {
       _vm._v(" "),
       _c(
         "v-card-text",
-        [_c("v-row", [_c("v-col", { attrs: { cols: "12" } })], 1)],
+        [
+          _c(
+            "v-row",
+            [_c("v-col", { attrs: { cols: "12" } }, [_c("Ingreso")], 1)],
+            1
+          )
+        ],
         1
       )
     ],
@@ -173507,22 +173638,22 @@ var render = function() {
                       label: "Cod.Prestacion (SIS)",
                       "hide-details": "auto",
                       error: _vm.form.errors.has(
-                        "financiamiento.codigo_prestacion_sis"
+                        "financiamiento.CodigoPrestacion"
                       ),
                       "error-messages": _vm.form.errors.get(
-                        "financiamiento.codigo_prestacion_sis"
+                        "financiamiento.CodigoPrestacion"
                       )
                     },
                     model: {
-                      value: _vm.form.financiamiento.codigo_prestacion_sis,
+                      value: _vm.form.financiamiento.CodigoPrestacion,
                       callback: function($$v) {
                         _vm.$set(
                           _vm.form.financiamiento,
-                          "codigo_prestacion_sis",
+                          "CodigoPrestacion",
                           $$v
                         )
                       },
-                      expression: "form.financiamiento.codigo_prestacion_sis"
+                      expression: "form.financiamiento.CodigoPrestacion"
                     }
                   })
                 ],
@@ -295649,8 +295780,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

@@ -113,3 +113,9 @@ if (!function_exists('dbNow')) {
         }
     }
 }
+
+
+function deviceName()
+{
+    return 'browser';
+}
