@@ -2,6 +2,8 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 class AtencionDiagnostico extends ModelSIGH {
 
     protected $table = 'AtencionesDiagnosticos';
@@ -32,5 +34,10 @@ class AtencionDiagnostico extends ModelSIGH {
         // dd($data);
         $diagnostico = AtencionDiagnostico::create($data);
         return $diagnostico;
+    }
+
+    public function diagnostico(): BelongsTo
+    {
+        return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico');
     }
 }

@@ -75,13 +75,8 @@ class Paciente extends ModelSIGH {
         );
     }
 
-    public function HistoriaClinica(): BelongsTo
+    public function historia(): BelongsTo
     {
         return $this->belongsTo(HistoriaClinica::class, 'NroHistoriaClinica', 'NroHistoriaClinica');
-    }
-
-    public static function Modificar()
-    {
-        dd('Paciente.php Modificar');
     }
 }

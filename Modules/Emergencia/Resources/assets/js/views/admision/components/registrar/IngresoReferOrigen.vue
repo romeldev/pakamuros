@@ -129,10 +129,10 @@ export default {
                 this.form.referencia.enable = true
                 console.log(this.form.originalData.referencia)
             }else {
-                // Object.assign(
-                //     this.form.referencia,
-                //     this.form.originalData.referencia
-                // )
+                Object.assign(
+                    this.form.referencia,
+                    this.form.originalData.referencia
+                )
                 // IdTipoReferenciaOrigen: null,
                 // NroReferenciaOrigen: null,
                 // CodigoEstablecimientoOrigen: null,

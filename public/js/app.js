@@ -20613,6 +20613,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
@@ -20621,11 +20623,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       loadingMeta: false,
-      afiliacionTipos: []
+      afiliacionTipos: [],
+      form: new Form({
+        NroCuenta: null,
+        NroDocumento: null,
+        NroHistoriaClinica: null,
+        ApellidoPaterno: null,
+        FechaIngreso: null,
+        IdServicioIngreso: null
+      })
     };
   },
   methods: {
-    getMeta: function getMeta() {
+    getAtenciones: function getAtenciones() {
       var _this = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
@@ -20639,7 +20649,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.loadingMeta = true;
                 params = _objectSpread({}, _this.form.data());
                 _context.next = 5;
-                return _this.form.get('/emergencia/admision/buscar-paciente', {
+                return _this.form.get('/emergencia/admision/atenciones', {
                   params: params
                 });
 
@@ -20666,6 +20676,46 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             }
           }
         }, _callee, null, [[0, 10, 13, 16]]);
+      }))();
+    },
+    getAtencion: function getAtencion(IdAtencion) {
+      var _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _yield$_this2$form$ge, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.prev = 0;
+                _this2.loadingMeta = true;
+                _context2.next = 4;
+                return _this2.form.get("/emergencia/admision/atenciones/".concat(IdAtencion));
+
+              case 4:
+                _yield$_this2$form$ge = _context2.sent;
+                data = _yield$_this2$form$ge.data;
+                _this2.meta = data;
+                _context2.next = 12;
+                break;
+
+              case 9:
+                _context2.prev = 9;
+                _context2.t0 = _context2["catch"](0);
+                console.warn(_context2.t0.message);
+
+              case 12:
+                _context2.prev = 12;
+                _this2.loadingMeta = false;
+                return _context2.finish(12);
+
+              case 15:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[0, 9, 12, 15]]);
       }))();
     }
   }
@@ -20851,7 +20901,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     return {
       icon: 'mdi-clipboard-file-outline',
       title: 'Agregar Admision de Emergencia',
-      dialog: true,
+      dialog: false,
       tab: 0,
       tab2: 0,
       loadingMeta: false,
@@ -22373,11 +22423,8 @@ __webpack_require__.r(__webpack_exports__);
         // REFERENCIA Y CONTRAREFERENCIA
         this.form.referencia.enable = true;
         console.log(this.form.originalData.referencia);
-      } else {// Object.assign(
-        //     this.form.referencia,
-        //     this.form.originalData.referencia
-        // )
-        // IdTipoReferenciaOrigen: null,
+      } else {
+        Object.assign(this.form.referencia, this.form.originalData.referencia); // IdTipoReferenciaOrigen: null,
         // NroReferenciaOrigen: null,
         // CodigoEstablecimientoOrigen: null,
         // NombreEstablecimientoOrigen: null,
@@ -172327,17 +172374,41 @@ var render = function() {
     "v-card",
     { attrs: { outlined: "" } },
     [
-      _c("v-card-title", [_c("v-btn", [_vm._v("open")])], 1),
+      _c(
+        "v-card-title",
+        [
+          _c("v-btn", [_vm._v("open")]),
+          _vm._v(" "),
+          _c(
+            "v-btn",
+            {
+              on: {
+                click: function($event) {
+                  return _vm.getAtenciones()
+                }
+              }
+            },
+            [_vm._v("GET ATENCIONES")]
+          ),
+          _vm._v(" "),
+          _c(
+            "v-btn",
+            {
+              on: {
+                click: function($event) {
+                  return _vm.getAtencion("327488")
+                }
+              }
+            },
+            [_vm._v("GET ATENCION(77170)")]
+          )
+        ],
+        1
+      ),
       _vm._v(" "),
       _c(
         "v-card-text",
-        [
-          _c(
-            "v-row",
-            [_c("v-col", { attrs: { cols: "12" } }, [_c("Ingreso")], 1)],
-            1
-          )
-        ],
+        [_c("v-row", [_c("v-col", { attrs: { cols: "12" } })], 1)],
         1
       )
     ],
@@ -295578,8 +295649,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

@@ -4,6 +4,8 @@ namespace App\SIGH\SIGHCommon;
 
 class FactOrdenServicio extends ModelSIGH {
 
+    use \Awobaz\Compoships\Compoships;
+
     protected $table = 'FactOrdenServicio';
     protected $primaryKey = 'IdOrden';
 
@@ -29,34 +31,23 @@ class FactOrdenServicio extends ModelSIGH {
         'FechaHoraRealizaCpt' => 'datetime',
     ];
 
-    public function insertar()
+    public function factOrdenServicioPago()
     {
-        $data = [
-            'IdPuntoCarga' => $this->IdPuntoCarga,
-            'IdPaciente' => $this->IdPaciente,
-            'IdCuentaAtencion' => $this->IdCuentaAtencion,
-            'idTipoFinanciamiento' => $this->idTipoFinanciamiento,
-            'FechaCreacion' => $this->FechaCreacion,
-            'IdUsuario' => $this->IdUsuario,
-            'IdEstadoFacturacion' => $this->IdEstadoFacturacion,
-            'idFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
-            'FechaDespacho' => $this->FechaDespacho,
-            'IdUsuarioDespacho' => $this->IdUsuarioDespacho,
-            'IdServicioPaciente' => $this->IdServicioPaciente,
-            'FechaHoraRealizaCpt' => $this->FechaHoraRealizaCpt,
-        ];
-
-        $factOrdenServicio = FactOrdenServicio::create($data);
-        return $factOrdenServicio;
+        return $this->hasOne(FactOrdenServicioPago::class, 'idOrden', 'IdOrden');
     }
 
-    public static function InsertarPrioridadParticular()
+    public function facturacionServicioDespachos()
     {
-        dd('FactOrdenServicio.php InsertarPrioridadParticular');
+        return $this->hasMany(FacturacionServicioDespacho::class, 'idOrden', 'IdOrden');
+        // ->where('IdProducto', '4598') // para emergencia
     }
-    public static function InsertarPrioridad()
+
+    public function facturacionServicioFinanciamiento()
     {
-        dd('FactOrdenServicio.php InsertarPrioridad');
+        return $this->hasMany(FacturacionServicioFinanciamiento::class, ['idOrden', 'IdTipoFinanciamiento'], ['IdOrden','idTipoFinanciamiento'] );
+        // idOrden
+        // idProducto
+        // IdTipoFinanciamiento
     }
 
 }

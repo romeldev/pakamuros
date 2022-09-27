@@ -10,6 +10,7 @@ use App\SIGH\SIGHCommon\AtencionDatosAdicionales;
 use App\SIGH\SIGHCommon\AtencionDiagnostico;
 use App\SIGH\SIGHCommon\AtencionEmergencia;
 use App\SIGH\SIGHCommon\CuentaAtencion;
+use App\SIGH\SIGHCommon\FactOrdenServicio;
 use App\SIGH\SIGHCommon\HistoriaClinica;
 use App\SIGH\SIGHCommon\Paciente;
 use App\SIGH\SIGHCommon\PacienteDatosAdd;
@@ -27,10 +28,32 @@ use sghTipoServicio;
 
 class AdmisionController extends Controller
 {
-    public function metaData() {
-        $data = [];
+    public function atenciones() {
+
+        $data = Atencion::orderBy('FechaIngreso', 'desc')->limit(10)->get();
         return response()->json($data);
     }
+
+    public function show($IdAtencion)
+    {
+        $atencion = Atencion::with([
+            'paciente.historia',
+            'cuentaAtencion',
+            'historiaSolicitada',
+            'atencionDiagnosticos.diagnostico',
+            'factOrdenServicio',
+        ])->find($IdAtencion);
+
+        $factOrdenServicio = FactOrdenServicio::with([
+            'factOrdenServicioPago.facturacionServicioPagos', 
+            'facturacionServicioDespachos',
+            'facturacionServicioFinanciamiento'
+        ])->find($atencion->factOrdenServicio->IdOrden);
+
+        return response()->json($factOrdenServicio);
+    }
+
+
 
     public function buscarPaciente(Request $request)
     {
@@ -170,9 +193,10 @@ class AdmisionController extends Controller
             $admin = new AdmisionEmergenciaAgregar($miOpcion, $IdTipoServicio);
             $admin->cargarDatos();
             $admin->agregarDatos();
-            dd('end');
-
+            // dd('para guardar');
             DB::connection('sqlsrv_sigh')->commit();
+            dd('guardado!');
+
         } catch (\Exception $e) {
             DB::connection('sqlsrv_sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

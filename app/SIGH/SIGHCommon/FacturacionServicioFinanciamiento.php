@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHCommon;
 
 class FacturacionServicioFinanciamiento extends ModelSIGH {
+    use \Awobaz\Compoships\Compoships;
 
     protected $table = 'FacturacionServicioFinanciamientos';
     protected $primaryKey = 'no_id'; //tiene llave compuesta no usar find()

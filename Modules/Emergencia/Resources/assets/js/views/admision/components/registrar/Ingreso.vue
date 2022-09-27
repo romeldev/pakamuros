@@ -155,7 +155,7 @@ export default {
         return {
             icon: 'mdi-clipboard-file-outline',
             title: 'Agregar Admision de Emergencia',
-            dialog: true,
+            dialog: false,
 
             tab: 0,
             tab2: 0,

@@ -21,6 +21,7 @@ use App\SIGH\SIGHCommon\FacturacionServicioDespacho;
 use App\SIGH\SIGHCommon\FacturacionServicioFinanciamiento;
 use App\SIGH\SIGHCommon\FacturacionServicioPago;
 use App\SIGH\SIGHCommon\FinanciamientoCatalogoServicio;
+use App\SIGH\SIGHCommon\HistoriaSolicitada;
 use App\SIGH\SIGHCommon\SunasaPacienteHistorico;
 use App\SIGH\SIGHNegocios\ReglasAdmision;
 use App\SIGH\SIGHNegocios\ReglasComunes;
@@ -55,6 +56,8 @@ class AdmisionEmergenciaAgregar
     public SunasaPacienteHistorico $sunasaPacienteHistorico;
 
     public HistoriaClinica $historia;
+
+    public HistoriaSolicitada $historiaSolicitada;
 
     public PacienteDatosAdd $pacienteDatosAdd;
 
@@ -167,9 +170,11 @@ class AdmisionEmergenciaAgregar
         // 'Agregar atencion
         $this->agregarAtencion();
 
-        // 'Agregar solicitud de prestamo (TODO: falta analizar)
+        // 'Agregar solicitud de prestamo (historiaSolicitada)
+        $this->agregarSolicitudPrestamo();
 
-        // 'Modificar la atencion asociada si es que la tuviera (TODO: falta analizar)
+        // 'Modificar la atencion asociada si es que la tuviera (NOTE: no entra en el proceso el codigo esta comentado)
+        // $this->modificarAtencionAsociada();
 
         // 'Agregar diagnosticos
         $this->agregarDiagnosticos();
@@ -207,12 +212,25 @@ class AdmisionEmergenciaAgregar
         // '****Asocia la Cuenta de la madre con la cuenta con el hijo..................tabla: AtencionesHijoMadre
         // $this->actualizarDatosRecienNacido();
 
-        dd([
-            'cuentaAtencion' => $this->cuentaAtencion->toArray(),
-        ]);
+        // dd([
+        //     'cuentaAtencion' => $this->cuentaAtencion->toArray(),
+        // ]);
     }
 
     // GUARDAR DATOS FUNCIONES
+
+    public function agregarSolicitudPrestamo()
+    {
+        if( in_array($this->historia->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada])){
+            if($this->atencion->IdTipoServicio == 3){
+                $this->inicializarPrestamoAutomaticoHosp();
+            }else{
+                $this->inicializarPrestamoAutomaticoEmerg();
+            }
+            $this->historiaSolicitada->save();
+            // dd('historiaSolicitada', $this->historiaSolicitada->toArray());
+        }
+    }
 
     public function actualizarDatosRecienNacido()
     {
@@ -495,6 +513,45 @@ class AdmisionEmergenciaAgregar
 
     // CARGAR DATOS FUNCIONES
 
+    public function inicializarPrestamoAutomaticoEmerg()
+    {
+        $request = request();
+        $pacienteNuevo = $request['PacienteNuevo']?? false;
+        $this->historiaSolicitada = new HistoriaSolicitada();
+        $this->historiaSolicitada->IdPaciente = $this->paciente->IdPaciente;
+        $this->historiaSolicitada->FechaSolicitud = now()->format('d-m-Y');
+        $this->historiaSolicitada->HoraSolicitud = now()->format('H:i');
+        $this->historiaSolicitada->FechaRequerida = $this->atencion->FechaIngreso;
+        $this->historiaSolicitada->HoraRequerida = $this->atencion->HoraIngreso;
+        $this->historiaSolicitada->IdMotivo = 1;
+        $this->historiaSolicitada->IdServicio = $this->atencion->IdServicioIngreso;
+        $this->historiaSolicitada->Observacion = "ADMISION EMERGENCIA: " . ($pacienteNuevo? "PACIENTE NUEVO": "") . " Fecha Ingreso: ".$this->atencion->FechaIngreso;
+        $this->historiaSolicitada->IdAtencion = $this->atencion->IdAtencion;
+    }
+
+    public function inicializarPrestamoAutomaticoHosp()
+    {
+        dd('implementar cuando es hospitalizacion');
+        // oDOHistoriaSolicitada.idPaciente = oDOPaciente.idPaciente
+        // oDOHistoriaSolicitada.fechaSolicitud = Format(Now, sighEntidades.DevuelveFechaSoloFormato_DMY)
+        // oDOHistoriaSolicitada.horaSolicitud = Format(Now, "hh:mm")
+        // oDOHistoriaSolicitada.fechaRequerida = oDoAtencion.FechaIngreso
+        // oDOHistoriaSolicitada.horaRequerida = oDoAtencion.HoraIngreso
+        // oDOHistoriaSolicitada.IdMotivo = 1
+        // oDOHistoriaSolicitada.IdServicio = oDoAtencion.idServicioIngreso
+        // oDOHistoriaSolicitada.IdUsuarioAuditoria = oDoAtencion.IdUsuarioAuditoria
+        // oDOHistoriaSolicitada.Observacion = "ADMISION HOSP: " + IIf(bPacienteNuevo, "PACIENTE NUEVO", "") + " Fecha Ingreso: " & oDoAtencion.FechaIngreso
+        // oDOHistoriaSolicitada.idAtencion = oDoAtencion.idAtencion
+        // Dim oBuscaHistoriaSolicitada As New SIGHNegocios.ReglasArchivoClinico
+        // Dim oRsTmp As New ADODB.Recordset
+        // Set oRsTmp = oBuscaHistoriaSolicitada.HistoriasSolicitadasSeleccionarPorIdAtencion(oDoAtencion.idAtencion)
+        // If oRsTmp.RecordCount > 0 Then
+        //     oDOHistoriaSolicitada.IdHistoriaSolicitada = oRsTmp.Fields!IdHistoriaSolicitada
+        // End If
+        // Set oRsTmp = Nothing
+        // Set oBuscaHistoriaSolicitada = Nothing
+    }
+
     public function cargarDatosDiagnosticos($tipoDiagnostico, &$diagnosticos)
     {
         $rows = request()->DiagnosticosIngreso;
@@ -542,9 +599,6 @@ class AdmisionEmergenciaAgregar
             }
 
         }
-
-        dd('diags:', $diagnosticos);
-
         return $diagnosticos;
     }
 

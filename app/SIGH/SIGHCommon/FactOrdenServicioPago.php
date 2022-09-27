@@ -4,6 +4,9 @@ namespace App\SIGH\SIGHCommon;
 
 class FactOrdenServicioPago extends ModelSIGH {
 
+    use \Awobaz\Compoships\Compoships;
+
+
     protected $table = 'FactOrdenServicioPagos';
     protected $primaryKey = 'idOrdenPago';
 
@@ -22,19 +25,10 @@ class FactOrdenServicioPago extends ModelSIGH {
         'FechaCreacion' => 'datetime',
     ];
 
-    public function insertar()
+    public function facturacionServicioPagos()
     {
-        $data = [
-            'idComprobantePago' => $this->idComprobantePago,
-            'idOrden' => $this->idOrden,
-            'FechaCreacion' => $this->FechaCreacion,
-            'IdUsuario' => $this->IdUsuario,
-            'IdEstadoFacturacion' => $this->IdEstadoFacturacion,
-            'ImporteExonerado' => $this->ImporteExonerado,
-        ];
-
-        $factOrdenServicioPago = FactOrdenServicioPago::create($data);
-        // dd($factOrdenServicioPago->toArray());
-        return $factOrdenServicioPago;
+        return $this->hasMany(FacturacionServicioPago::class, 'idOrdenPago', 'idOrdenPago');
     }
+
+
 }

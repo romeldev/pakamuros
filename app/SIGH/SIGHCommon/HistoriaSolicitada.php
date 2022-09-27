@@ -23,8 +23,7 @@ class HistoriaSolicitada extends ModelSIGH {
         'IdAtencion',
     ];
 
-    public static function Insertar()
-    {
-        dd('HistoriaSolicitada.php Insertar');
-    }
+    protected $casts = [
+        'FechaRequerida' => 'datetime',  
+    ];
 }

@@ -2,7 +2,17 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
+use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
+use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
+
+// use Illuminate\Database\Eloquent\Relations\BelongsTo;
+// use Illuminate\Database\Eloquent\Relations\HasMany;
+// use Illuminate\Database\Eloquent\Relations\HasOne;
+
 class Atencion extends ModelSIGH {
+
+    use \Awobaz\Compoships\Compoships;
 
     protected $table = 'Atenciones';
     protected $primaryKey = 'IdAtencion';
@@ -93,11 +103,30 @@ class Atencion extends ModelSIGH {
 
         Auditoria::AgregarV(auth()->id(), "A", $atencion->IdAtencion, "Atenciones", 0, 'browser', "");
         return $atencion;
-        
     }
 
-    public static function Modificar()
+    public function paciente(): BelongsTo
     {
-        dd('Atencion.php Modificar');
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+    }
+
+    public function cuentaAtencion(): BelongsTo
+    {
+        return $this->belongsTo(CuentaAtencion::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function historiaSolicitada(): HasOne
+    {
+        return $this->hasOne(HistoriaSolicitada::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function atencionDiagnosticos(): HasMany
+    {
+        return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function factOrdenServicio()
+    {
+        return $this->hasOne(FactOrdenServicio::class, ['IdPaciente', 'IdCuentaAtencion'], ['IdPaciente', 'IdCuentaAtencion']);
     }
 }
