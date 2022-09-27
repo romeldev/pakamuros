@@ -21,9 +21,6 @@
       >
         <v-tab>DATOS PERSONALES</v-tab>
         <v-tab>ODONTOGRAMA</v-tab>
-        <v-tab>EXAMEN FISICO</v-tab>
-        <v-tab>CUESTIONARIO</v-tab>
-        <v-tab>PRECALIFICACION</v-tab>
       </v-tabs>
     </template>
     <template v-slot:body>
@@ -37,37 +34,16 @@
                   :errorMessages="form.errors.get('atencion_id')"
                   ref="nroCuentaRef"
                   @selected="cargaSearchNroCuenta($event)"
+                  @cleared="cleared"
                 ></SearchNroCuenta>
               </div>
-              <div class="col-sm-9">
+              <div class="col-sm-6">
                 <v-text-field
                   dense
                   outlined
                   hide-details="auto"
                   label="APELLIDOS Y NOMBRES (PACIENTE)"
                   v-model="paciente.ApellidosNombres"
-                  readonly
-                  :error="form.errors.has('tomo_prueba_id')"
-                  :error-messages="form.errors.get('tomo_prueba_id')"
-                ></v-text-field>
-              </div>
-              <div class="col-sm-3">
-                <v-text-field
-                  dense
-                  outlined
-                  hide-details="auto"
-                  :label="paciente.tipoDocIdentidad"
-                  v-model="paciente.NroDocumento"
-                  readonly
-                ></v-text-field>
-              </div>
-              <div class="col-sm-9">
-                <v-text-field
-                  dense
-                  outlined
-                  hide-details="auto"
-                  label="DIRECCIÓN (PACIENTE)"
-                  v-model="paciente.DireccionDomicilio"
                   readonly
                   :error="form.errors.has('tomo_prueba_id')"
                   :error-messages="form.errors.get('tomo_prueba_id')"
@@ -84,6 +60,104 @@
                   :error="form.errors.has('edad')"
                   :error-messages="form.errors.get('edad')"
                 ></v-text-field>
+              </div>
+              <div class="col-sm-3">
+                <v-text-field
+                  dense
+                  outlined
+                  type="date"
+                  hide-details="auto"
+                  label="FechaNacimiento"
+                  v-model="paciente.FechaNacimientoText"
+                  readonly
+                ></v-text-field>
+              </div>
+              <div class="col-sm-3">
+                <v-text-field
+                  dense
+                  outlined
+                  hide-details="auto"
+                  :label="paciente.tipoDocIdentidad"
+                  v-model="paciente.NroDocumento"
+                  readonly
+                ></v-text-field>
+              </div>
+              <div class="col-sm-3">
+                <v-text-field
+                  dense
+                  outlined
+                  hide-details="auto"
+                  label="N° HC"
+                  v-model="paciente.NroHistoriaClinica"
+                  readonly
+                  :error="form.errors.has('NroHistoriaClinica')"
+                  :error-messages="form.errors.get('NroHistoriaClinica')"
+                ></v-text-field>
+              </div>
+              <div class="col-sm-3">
+                <v-text-field
+                  dense
+                  outlined
+                  hide-details="auto"
+                  label="Telefono"
+                  v-model="paciente.Telefono"
+                  readonly
+                  :error="form.errors.has('Telefono')"
+                  :error-messages="form.errors.get('Telefono')"
+                ></v-text-field>
+              </div>
+              <div class="col-sm-3">
+                <v-select
+                  dense
+                  outlined
+                  hide-details="auto"
+                  label="Etapa Vida"
+                  :items="meta['etapas_vida']"
+                  v-model="form.etapa_vida_id"
+                  :error="form.errors.has('etapa_vida_id')"
+                  :error-messages="form.errors.get('etapa_vida_id')"
+                ></v-select>
+              </div>
+              <div class="col-sm-3" v-if="esGestante">
+                <v-text-field
+                  dense
+                  outlined
+                  type="date"
+                  hide-details="auto"
+                  label="Fecha Est. Parto"
+                  v-model="paciente.fecha_estimada_parto"
+                ></v-text-field>
+              </div>
+              <div class="col-sm-3" v-if="esGestante">
+                <v-text-field
+                  dense
+                  outlined
+                  type="number"
+                  hide-details="auto"
+                  label="CPN(N°)"
+                  v-model="paciente.cpn"
+                  readonly
+                ></v-text-field>
+              </div>
+              <div class="col-sm-3" v-if="esGestante">
+                <v-text-field
+                  dense
+                  outlined
+                  hide-details="auto"
+                  label="Edad Gestacional"
+                  v-model="paciente.edad_gestacional"
+                  readonly
+                ></v-text-field>
+              </div>
+              <div class="col-sm-3">
+                <v-autocomplete
+                  dense
+                  outlined
+                  :items="meta['especialistas']"
+                  hide-details="auto"
+                  label="Cirujano Dentista"
+                  v-model="paciente.especialista_id"
+                ></v-autocomplete>
               </div>
             </div>
           </v-card-text>
@@ -127,6 +201,7 @@ export default {
     tipos: ["adulto", "infante", "ambos"],
     loading: false,
     saving: false,
+    esGestante: false,
     item: null,
     action: "create",
     condiciones: null,
@@ -137,22 +212,18 @@ export default {
       newdientes: new Array(),
       atencion_id: null,
       paciente_id: null,
+      paciente_hc: null,
       especialista_id: null,
-      servicio_id: null,
-      tipo_edad_id: null,
-      edad: null,
-      edad_text: null,
-      fecha_hospitalizacion: null,
-      hora_hospitalizacion: null,
-      fecha_estimada_qx: null,
-      apoderado: null,
-      telefono_apoderado: null,
-      cama: null,
-      diagnosticos: [],
-      observacion: null,
+      etapa_vida_id: null,
+      fecha_estimada_parto: null,
+      cpn: null,
+      edad_gestacional: null,
     }),
     paciente: new Form({
       IdPaciente: null,
+      FechaNacimientoText: null,
+      NroHistoriaClinica: null,
+      Telefono: null,
       ApellidosNombres: null,
       tipoDocIdentidad: null,
       NroDocumento: null,
@@ -178,8 +249,17 @@ export default {
       return this.action === "delete" || this.action === "show";
     },
   },
+  watch: {
+    "form.etapa_vida_id": function (val) {
+      this.esGestante = val == 5;
+      this.form.fecha_estimada_parto = null;
+      this.form.cpn = null;
+      this.form.edad_gestacional = null;
+    },
+  },
   async created() {
     await this.loadOdontograma();
+    this.getMeta();
   },
   methods: {
     ...mapActions({
@@ -214,7 +294,7 @@ export default {
           params,
         });
         this.meta = data;
-        this.setOdontograma(data.odontograma);
+        //this.setOdontograma(data.odontograma);
       } catch (error) {
         this.$toast(params.service, "danger");
       }
@@ -301,16 +381,20 @@ export default {
       this.form.diagnosticos.splice(index, 1);
     },
     cargaSearchNroCuenta(data) {
-      console.log(data);
       this.paciente.innerAssignForm(data.paciente);
-      /*
-      this.atencion.innerAssignForm(data.atencion);
+      //this.atencion.innerAssignForm(data.atencion);
       this.form.servicio_id = data.atencion.IdServicioIngreso;
       this.form.atencion_id = data.atencion.IdAtencion;
       this.form.tipo_edad_id = data.paciente.IdTipoEdad;
       this.form.edad = data.paciente.Edad;
       this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
-      this.form.paciente_id = data.paciente.IdPaciente;*/
+      this.form.paciente_id = data.paciente.IdPaciente;
+    },
+    cleared() {
+      this.form.clear();
+      this.form.reset();
+      this.paciente.clear();
+      this.paciente.reset();
     },
   },
 };

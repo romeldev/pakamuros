@@ -2,9 +2,11 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
+use Modules\ConsultaExterna\Models\Odonto\EtapaVida;
 use Modules\ConsultaExterna\Models\Odonto\Odontograma;
 use Modules\ConsultaExterna\Models\Odonto\TipoSeccionDental;
 
@@ -29,8 +31,17 @@ class CommonController extends Controller
     private function getMetaCRUDOdonto($request)
     {
         $data = [];
-        $odonto = Odontograma::first();
         $data['condiciones'] = Condicion::DisplaySelect();
+        $data['etapas_vida'] = EtapaVida::DisplaySelect();
+        $data['especialistas'] = User::DisplaySelect();
+
+        return $data;
+    }
+
+    private function getOdontograma($request)
+    {
+        $data = [];
+        $odonto = Odontograma::first();
         $data['odontograma'] =  $odonto->default_dientes;
 
         return $data;

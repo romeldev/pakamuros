@@ -62,7 +62,6 @@ export const odontoMod = {
             return odontograma;
         },
         PROCESS_CONDICIONES_DIENTES({ commit, state, dispatch }, { odontograma, dientes }) {
-            console.log('PROCESS_CONDICIONES_DIENTES', dientes);
             dientes.forEach((diente) => {
                 let cuadrante = diente.cuadrante_text
                     .replace("_der", "")
@@ -76,7 +75,7 @@ export const odontoMod = {
         },
         async REQUEST_ODONTOGRAMA({ commit, state, dispatch }) {
             try {
-                let resp = await axios.get('/ce/common', { params: { service: 'getMetaCRUDOdonto' } })
+                let resp = await axios.get('/ce/common', { params: { service: 'getOdontograma' } })
                 return dispatch('PROCESS_ODONTOGRAMA', resp.data.odontograma);
             } catch (error) {
                 return null;

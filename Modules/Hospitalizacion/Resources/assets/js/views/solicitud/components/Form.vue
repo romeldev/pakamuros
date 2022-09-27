@@ -19,6 +19,7 @@
             :errorMessages="form.errors.get('atencion_id')"
             ref="nroCuentaRef"
             @selected="cargaSearchNroCuenta($event)"
+            @cleared="cleared"
           ></search-nro-cuenta>
         </div>
         <div class="col-sm-9">
@@ -163,9 +164,7 @@
           ></c-slim-data-table>
         </div>
         <div v-if="form.errors.has('apoderado')" class="col-12">
-          <span class="red--text">*{{
-            form.errors.get("diagnosticos")
-          }}</span>
+          <span class="red--text">*{{ form.errors.get("diagnosticos") }}</span>
         </div>
       </div>
     </template>
@@ -347,6 +346,14 @@ export default {
     },
     removeItem(index) {
       this.form.diagnosticos.splice(index, 1);
+    },
+    cleared() {
+      this.form.clear();
+      this.form.reset();
+      this.paciente.clear();
+      this.paciente.reset();
+      this.atencion.clear();
+      this.atencion.reset();
     },
   },
 };
