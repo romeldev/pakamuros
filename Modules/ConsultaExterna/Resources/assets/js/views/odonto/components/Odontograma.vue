@@ -2,7 +2,7 @@
   <div>
     <div class="odonto-container text-center" v-if="isAdulto">
       <div
-        v-for="i in dientes ? dientes.sup : []"
+        v-for="i in odontograma ? odontograma.sup : []"
         class="diente-with magnify"
         :key="`${i.cuadrante}${i.posicion}`"
         @click="selectDiente(i, i.condiciones, 'sup')"
@@ -27,7 +27,7 @@
     </div>
     <div class="odonto-container text-center" v-if="isInfante">
       <div
-        v-for="i in dientes ? dientes.sup_infante : []"
+        v-for="i in odontograma ? odontograma.sup_infante : []"
         class="diente-with magnify"
         :key="`${i.cuadrante}${i.posicion}`"
         @click="selectDiente(i, i.condiciones, 'sup')"
@@ -52,7 +52,7 @@
     </div>
     <div class="odonto-container text-center" v-if="isInfante">
       <div
-        v-for="i in dientes ? dientes.inf_infante : []"
+        v-for="i in odontograma ? odontograma.inf_infante : []"
         class="diente-with magnify"
         :key="`${i.cuadrante}${i.posicion}`"
         @click="selectDiente(i, i.condiciones, 'inf')"
@@ -77,7 +77,7 @@
     </div>
     <div class="odonto-container text-center" v-if="isAdulto">
       <div
-        v-for="i in dientes ? dientes.inf : []"
+        v-for="i in odontograma ? odontograma.inf : []"
         class="diente-with magnify"
         :key="`${i.cuadrante}${i.posicion}`"
         @click="selectDiente(i, i.condiciones, 'inf')"
@@ -109,11 +109,12 @@ import DienteSupIzq from "./catalogo/dientes/DienteSupIzq.vue";
 import DienteInfDer from "./catalogo/dientes/DienteInfDer.vue";
 import DienteInfIzq from "./catalogo/dientes/DienteInfIzq.vue";
 import ModalDiente from "./ModalDiente.vue";
-import { mapState, mapMutations } from "vuex";
+import { mapMutations, mapActions } from "vuex";
 export default {
   props: {
     tipo: { type: String, default: "ambos" },
-    dientes: { type: Object, default: () => new Object() },
+    newDientes: { type: Array, default: () => new Array() },
+    disabled: { type: Boolean, default: false },
   },
   components: {
     ModalDiente,
@@ -122,11 +123,10 @@ export default {
     DienteInfDer,
     DienteInfIzq,
   },
-  data: () => ({}),
+  data: () => ({
+    odontograma: new Object(),
+  }),
   computed: {
-    ...mapState({
-      dientesOld: (state) => state.odontoMod.odontograma,
-    }),
     isAdulto() {
       return this.tipo === "adulto" || this.tipo === "ambos";
     },
@@ -134,14 +134,31 @@ export default {
       return this.tipo === "infante" || this.tipo === "ambos";
     },
   },
-  created() {
-    //this.loadOdontograma();
+  watch: {
+    newDientes() {
+      this.updateDientes({
+        odontograma: this.odontograma,
+        dientes: this.newDientes,
+      });
+    },
+  },
+  async created() {
+    await this.init();
   },
   methods: {
+    ...mapActions({
+      loadOdontograma: "odontoMod/LOAD_ODONTOGRAMA",
+      updateDiente: "odontoMod/PROCESS_CONDICIONES_DIENTE",
+      updateDientes: "odontoMod/PROCESS_CONDICIONES_DIENTES",
+    }),
     ...mapMutations({
       setOdontograma: "odontoMod/SET_ODONTOGRAMA",
     }),
+    async init() {
+      this.odontograma = await this.loadOdontograma();
+    },
     selectDiente(diente, condiciones, posicion = "sup") {
+      if (this.disabled) return;
       this.$refs.refDiente.openModal({
         posicion: posicion,
         diente: diente,

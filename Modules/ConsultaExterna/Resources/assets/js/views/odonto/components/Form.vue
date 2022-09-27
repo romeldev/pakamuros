@@ -28,20 +28,79 @@
     </template>
     <template v-slot:body>
       <v-tabs-items v-model="tab">
-        <v-tab-item>DATOS PERSONALES</v-tab-item>
+        <v-tab-item>
+          <v-card-text>
+            <div class="row">
+              <div class="col-sm-3">
+                <SearchNroCuenta
+                  :error="form.errors.has('atencion_id')"
+                  :errorMessages="form.errors.get('atencion_id')"
+                  ref="nroCuentaRef"
+                  @selected="cargaSearchNroCuenta($event)"
+                ></SearchNroCuenta>
+              </div>
+              <div class="col-sm-9">
+                <v-text-field
+                  dense
+                  outlined
+                  hide-details="auto"
+                  label="APELLIDOS Y NOMBRES (PACIENTE)"
+                  v-model="paciente.ApellidosNombres"
+                  readonly
+                  :error="form.errors.has('tomo_prueba_id')"
+                  :error-messages="form.errors.get('tomo_prueba_id')"
+                ></v-text-field>
+              </div>
+              <div class="col-sm-3">
+                <v-text-field
+                  dense
+                  outlined
+                  hide-details="auto"
+                  :label="paciente.tipoDocIdentidad"
+                  v-model="paciente.NroDocumento"
+                  readonly
+                ></v-text-field>
+              </div>
+              <div class="col-sm-9">
+                <v-text-field
+                  dense
+                  outlined
+                  hide-details="auto"
+                  label="DIRECCIÓN (PACIENTE)"
+                  v-model="paciente.DireccionDomicilio"
+                  readonly
+                  :error="form.errors.has('tomo_prueba_id')"
+                  :error-messages="form.errors.get('tomo_prueba_id')"
+                ></v-text-field>
+              </div>
+              <div class="col-sm-3">
+                <v-text-field
+                  dense
+                  outlined
+                  readonly
+                  hide-details="auto"
+                  label="EDAD"
+                  v-model="form.edad_text"
+                  :error="form.errors.has('edad')"
+                  :error-messages="form.errors.get('edad')"
+                ></v-text-field>
+              </div>
+            </div>
+          </v-card-text>
+        </v-tab-item>
         <v-tab-item>
           <div class="row">
             <div class="col-md-6 text-center">
               <span>ODONTOGRAMA INICIAL</span>
               <odontograma
-                :dientes="form.dientesIniciales"
+                :newDientes="form.newdientesIniciales"
                 @updated="updateDientesIniciales"
               ></odontograma>
             </div>
             <div class="col-md-6 text-center">
               <span>ODONTOGRAMA ACTUAL</span>
               <odontograma
-                :dientes="form.dientes"
+                :newDientes="form.newdientes"
                 @updated="updateDientes"
               ></odontograma>
             </div>
@@ -74,8 +133,8 @@ export default {
     tipo: "ambos",
     form: new Form({
       id: null,
-      dientesIniciales: new Object(),
-      dientes: new Object(),
+      newdientesIniciales: new Array(),
+      newdientes: new Array(),
       atencion_id: null,
       paciente_id: null,
       especialista_id: null,
@@ -120,9 +179,7 @@ export default {
     },
   },
   async created() {
-    // this.getMeta();
-    this.form.dientesIniciales = await this.loadOdontograma();
-    this.form.dientes = await this.loadOdontograma();
+    await this.loadOdontograma();
   },
   methods: {
     ...mapActions({
@@ -137,14 +194,12 @@ export default {
       this.form.reset();
     },
     async openForm(data) {
-      console.log("data");
       this.form.clear();
       this.form.reset();
       await this.getMeta();
       this.action = data.action;
       this.dialog = true;
       this.form.dientes = await this.loadOdontograma();
-      console.log(this.form.dientes);
       if (data.item) {
         this.item = data.item.examenPreDonacion;
         this.form.innerAssignForm(this.item);
@@ -221,19 +276,41 @@ export default {
       this.cleanForm();
     },
     async updateDientes(diente) {
-      this.form.dientes = await this.update({
-        odontograma: this.form.dientes,
-        diente: diente,
-      });
+      let index = this.form.newdientes.findIndex((x) => x.id === diente.id);
+      let newdientes = new Array(...this.form.newdientes);
+      if (index !== -1) {
+        newdientes[index] = diente;
+      } else {
+        newdientes.push(diente);
+      }
+      this.form.newdientes = newdientes;
     },
     async updateDientesIniciales(diente) {
-      this.form.dientesIniciales = await this.update({
-        odontograma: this.form.dientesIniciales,
-        diente: diente,
-      });
+      let index = this.form.newdientesIniciales.findIndex(
+        (x) => x.id === diente.id
+      );
+      let newdientesIniciales = new Array(...this.form.newdientesIniciales);
+      if (index !== -1) {
+        newdientesIniciales[index] = diente;
+      } else {
+        newdientesIniciales.push(diente);
+      }
+      this.form.newdientesIniciales = newdientesIniciales;
     },
     removeItem(index) {
       this.form.diagnosticos.splice(index, 1);
+    },
+    cargaSearchNroCuenta(data) {
+      console.log(data);
+      /*
+      this.paciente.innerAssignForm(data.paciente);
+      this.atencion.innerAssignForm(data.atencion);
+      this.form.servicio_id = data.atencion.IdServicioIngreso;
+      this.form.atencion_id = data.atencion.IdAtencion;
+      this.form.tipo_edad_id = data.paciente.IdTipoEdad;
+      this.form.edad = data.paciente.Edad;
+      this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
+      this.form.paciente_id = data.paciente.IdPaciente;*/
     },
   },
 };

@@ -162,6 +162,11 @@
             :items="form.diagnosticos"
           ></c-slim-data-table>
         </div>
+        <div v-if="form.errors.has('apoderado')" class="col-12">
+          <span class="red--text">*{{
+            form.errors.get("diagnosticos")
+          }}</span>
+        </div>
       </div>
     </template>
   </c-resource-form>

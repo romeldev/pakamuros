@@ -3,20 +3,18 @@ import CondicionClass from "./Classes/odonto/CondicionClass";
 export const odontoMod = {
     namespaced: true,
     state: () => ({
-        odontogramaInicial: {
-            sup: [],
-            inf: [],
-            sup_infante: [],
-            inf_infante: [],
-        },
         odontograma: {
             sup: [],
             inf: [],
             sup_infante: [],
             inf_infante: [],
-        }
+        },
+        sync: false
     }),
     mutations: {
+        SET_SYNC(state, value) {
+            state.sync = value;
+        },
         SET_ODONTOGRAMA(state, value) {
             Object.keys(value).forEach(function (key) {
                 state.odontograma[key] = value[key].map(
@@ -25,7 +23,6 @@ export const odontoMod = {
             });
         },
         SET_CUADRANTE(state, { cuadrante, value }) {
-            console.log('cuadrante')
             state.odontograma[cuadrante] = value;
         },
         SET_CONDICIONES_DIENTE(state, diente) {
@@ -64,16 +61,34 @@ export const odontoMod = {
             odontograma[cuadrante][index].condiciones = diente.condiciones;
             return odontograma;
         },
-        async LOAD_ODONTOGRAMA({ commit, state, dispatch }, target = 'CURRENT') {
-            console.log('LOAD_ODONTOGRAMA')
+        PROCESS_CONDICIONES_DIENTES({ commit, state, dispatch }, { odontograma, dientes }) {
+            console.log('PROCESS_CONDICIONES_DIENTES', dientes);
+            dientes.forEach((diente) => {
+                let cuadrante = diente.cuadrante_text
+                    .replace("_der", "")
+                    .replace("_izq", "");
+                let index = odontograma[cuadrante].findIndex(
+                    (item) => item.id == diente.id
+                );
+                odontograma[cuadrante][index].condiciones = diente.condiciones;
+            });
+            return odontograma;
+        },
+        async REQUEST_ODONTOGRAMA({ commit, state, dispatch }) {
             try {
                 let resp = await axios.get('/ce/common', { params: { service: 'getMetaCRUDOdonto' } })
-                commit('SET_ODONTOGRAMA', resp.data.odontograma);
                 return dispatch('PROCESS_ODONTOGRAMA', resp.data.odontograma);
             } catch (error) {
-                console.log(error)
                 return null;
             }
+        },
+        async LOAD_ODONTOGRAMA({ commit, state, dispatch }) {
+            let odontograma = await dispatch('REQUEST_ODONTOGRAMA');
+            if (odontograma) {
+                commit('SET_ODONTOGRAMA', odontograma);
+                commit('SET_SYNC', true);
+            }
+            return odontograma
         },
     },
     getters: {
