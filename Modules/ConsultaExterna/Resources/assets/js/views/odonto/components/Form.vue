@@ -302,8 +302,8 @@ export default {
     },
     cargaSearchNroCuenta(data) {
       console.log(data);
-      /*
       this.paciente.innerAssignForm(data.paciente);
+      /*
       this.atencion.innerAssignForm(data.atencion);
       this.form.servicio_id = data.atencion.IdServicioIngreso;
       this.form.atencion_id = data.atencion.IdAtencion;

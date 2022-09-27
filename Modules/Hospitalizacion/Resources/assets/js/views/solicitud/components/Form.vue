@@ -180,7 +180,7 @@ export default {
   components: { SearchNroCuenta, CSlimDataTable },
   data: () => ({
     icon: "mdi-clipboard-list",
-    title: "ORDEN DE HOSPITALIZACIÓN",
+    title: "SOLICITUD DE HOSPITALIZACIÓN",
     dialog: false,
     dialogWidth: "60rem",
     metaService: "getMetaCRUDOrdenHosp", //si es null no hace request

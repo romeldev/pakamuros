@@ -55,10 +55,11 @@ class SolicitudController extends Controller
     public function print(HospSolicitud $orden)
     {
         $orden = (new HospSolicResource($orden))->resolve();
-        $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A4", "title" => "ORDEN HOSPIZACION"]);
+        $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A5", "title" => "ORDEN HOSPIZACION", 'orientation' => 'L']);
         $pdf->loadHeaderView('pdf.common.header_landscape');
         //$pdf->loadFooterView('pdf.common.footer_landscape');
         $pdf->loadView('hospitalizacion::pdf.orden', compact('orden'));
+        $pdf->addView('hospitalizacion::pdf.orden', compact('orden'));
         return $pdf->stream();
     }
 }
