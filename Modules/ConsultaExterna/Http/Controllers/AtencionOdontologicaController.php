@@ -48,6 +48,6 @@ class AtencionOdontologicaController extends Controller
 
     public function store(Request $request)
     {
-
+        $evaluacion = Evaluacion::create($request->all());
     }
 }
