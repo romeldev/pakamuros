@@ -164,24 +164,17 @@ export default {
             servicioTipoId: '2',
 
             form: new Form({
-
                 //variables de control
                 miOpcion: '1', //1: sghAgregar, 2:sghModificar
                 PacienteNuevo: false,
                 IdCuentaAtencion: null,
                 IdAtencion: null,
                 IdAtencionEmergencia: null,
-
                 DiagnosticosIngreso: [],
-
                 //atencion datos adicionales
                 NombreAcompaniante: null,
 
-                
-
                 registro: {
-                    
-
                     IdTipoServicio: '2',
                     IdOrigenAtencion: null,
                     NombreServicioIngreso: null,
@@ -199,11 +192,8 @@ export default {
                     ComoLLego: 1, // Caminando
                     tipo_atencion: 'Emergencia',
                     EstadoLLego: 1, // Despierto
-
                     IdCamaIngreso: null,
                     CodigoCamaIngreso: null,
-
-
                     //variables de control de proceso
                     IdEspecialidad: null,
                     IdProductoServicio: null,
@@ -217,7 +207,7 @@ export default {
                     numero_afiliacion_sis: null,
 
 
-                    IdSiasis: null,
+                    IdSiaSis: null,
                     CodigoEstablAdscripcion: null,
                 },
 
@@ -375,6 +365,7 @@ export default {
             try {
                 this.loadingMeta = true
                 const {data} = await axios.get('/emergencia/common?service=getMetaAdmisionRegistro')
+                // console.log(data)
                 this.meta = data
             } catch (error) {
                 console.warn(error.message)

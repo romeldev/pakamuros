@@ -22,6 +22,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\RegitrarAdminHosRequest;
+use Modules\Emergencia\Http\Resources\AtencionEmergenciaDetalleResource;
 use sghOpciones;
 use sghTipoAccionEmergenciaYHospitalizacion;
 use sghTipoServicio;
@@ -50,12 +51,9 @@ class AdmisionController extends Controller
             'facturacionServicioFinanciamiento'
         ])->find($atencion->factOrdenServicio->IdOrden);
 
-        return response()->json($factOrdenServicio);
+        $data = new AtencionEmergenciaDetalleResource($atencion);
+        return response()->json($data);
     }
-
-
-
-
 
     public function registrar(RegitrarAdminHosRequest $request)
     {
@@ -67,9 +65,8 @@ class AdmisionController extends Controller
 
             $admin = new AdmisionEmergenciaAgregar($miOpcion, $IdTipoServicio);
             $admin->cargarDatos();
-
             $admin->agregarDatos();
-            dd('para guardar');
+            // dd('para guardar');
             DB::connection('sqlsrv_sigh')->commit();
             dd('guardado!');
 

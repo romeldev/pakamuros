@@ -240,23 +240,23 @@ class AdmisionEmergenciaAgregar
             // '                           bProcesoOK = False: GoTo Terminar
             // '                  End If
             // '             End If
-                 
-            
+
+            // NOTE: if no hace nada ya que los procedimientos almacenados no existen en version jaen
             if(ReglasFacturacion::TiposFinanciamientoGeneraReciboPago($this->atencion->IdFormaPago) == true){ //es particular
-                dd('insertar prioridad para particular');
-                $this->factOrdenServicio->InsertarPrioridadParticular($this->atencion->IdTipoGravedad);
+                $factOrdenServicio->InsertarPrioridadParticular($this->atencion->IdTipoGravedad);
             }else{
-                $this->factOrdenServicio->InsertarPrioridad($this->atencion->IdTipoGravedad);
+                // dd('insertar prioridad free');
+                $factOrdenServicio->InsertarPrioridad($this->atencion->IdTipoGravedad);
             }
 
             $this->atencionDatosAdicionales->idAtencion = $this->atencion->IdAtencion;
             $this->atencionDatosAdicionales->save();
-            // dd('atencionDatosAdicionales', $this->atencionDatosAdicionales->toArray());
 
+            // dd($this->atencionDatosAdicionales->FuaCodigoPrestacion);
+            // dd('atencionDatosAdicionales', $this->atencionDatosAdicionales->toArray());
             
             if( $this->atencionDatosAdicionales->IdSiaSis > 0){
                 $x = Auditoria::AgregarV(auth()->id(), "A", $this->atencion->IdCuentaAtencion, "FUA", 1345, deviceName(), "Cod.Prestacion FUA: ".$this->atencionDatosAdicionales->FuaCodigoPrestacion." N° Cuenta: ".$this->atencion->IdCuentaAtencion);
-                dd($x->toArray());
             }
         }
 
@@ -265,11 +265,7 @@ class AdmisionEmergenciaAgregar
         // ]);
     }
 
-
-    
-
     // GUARDAR DATOS FUNCIONES
-
     public function agregarSolicitudPrestamo()
     {
         if( in_array($this->historia->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada])){
@@ -285,42 +281,36 @@ class AdmisionEmergenciaAgregar
 
     public function actualizarDatosRecienNacido()
     {
-        if( $this->oDoAtencionesHijoMadre->AsignaNULLidPacienteNacido($this->Paciente->IdPaciente) == false){
-            // ms_MensajeError = $oAtencionesNacimientos->MensajeError: GoTo Terminar
-        }
+        // if( $this->oDoAtencionesHijoMadre->AsignaNULLidPacienteNacido($this->Paciente->IdPaciente) == false){
+        // }
 
-        $this->oAtencionesHijoMadre->idAtencion = $this->atencion->IdAtencion;
+        // $this->oAtencionesHijoMadre->idAtencion = $this->atencion->IdAtencion;
 
-        if( $this->oAtencionesHijoMadre->Eliminar($this->oDoAtencionesHijoMadre) == false){
-            // ms_MensajeError = $oAtencionesHijoMadre->MensajeError: GoTo Terminar
-        }
+        // if( $this->oAtencionesHijoMadre->Eliminar($this->oDoAtencionesHijoMadre) == false){
+        // }
 
-        if($lnIdNacimientoSeleccionado > 0) {
-            $lnIdAtencionMadre = 0;
-            $this->oDOAtencionNacimiento->IdNacimiento = $lnIdNacimientoSeleccionado;
-            if( $this->oAtencionesNacimientos->SeleccionarPorId($this->oDOAtencionNacimiento) == True){
-                $lnIdAtencionMadre = $this->oDOAtencionNacimiento->idAtencion;
-                $this->oDOAtencionNacimiento->IdPacienteNacido = $this->paciente->IdPaciente;
-                if( $this->oAtencionesNacimientos->Modificar($this->oDOAtencionNacimiento) == True){
-                    // ms_MensajeError = $this->oAtencionesNacimientos->MensajeError: GoTo Terminar
-                }
-                $this->oAtencionesHijoMadre->idAtencion = $this->atencion->idAtencion;
-                if( $oAtencionesHijoMadre->SeleccionarPorId($this->oDoAtencionesHijoMadre) == True){
-                    $this->oAtencionesHijoMadre->idAtencionMadre = $lnIdAtencionMadre;
-                    // $this->oAtencionesHijoMadre->IdUsuarioAuditoria = $this->paciente->IdUsuarioAuditoria
-                    if( $oAtencionesHijoMadre->Modificar($this->oDoAtencionesHijoMadre) == True){
-                        // ms_MensajeError = $oAtencionesHijoMadre->MensajeError: GoTo Terminar
-                    }
-                }else{
-                    $this->oAtencionesHijoMadre->idAtencion = $this->atencion->IdAtencion;
-                    $this->oAtencionesHijoMadre->idAtencionMadre = $lnIdAtencionMadre;
-                    // $this->oAtencionesHijoMadre->IdUsuarioAuditoria = $this->paciente->IdUsuarioAuditoria;
-                    if( $oAtencionesHijoMadre->Insertar($this->oDoAtencionesHijoMadre) == True){
-                        // ms_MensajeError = $oAtencionesHijoMadre->MensajeError: GoTo Terminar
-                    }
-                }
-            }
-        }
+        // if($lnIdNacimientoSeleccionado > 0) {
+        //     $lnIdAtencionMadre = 0;
+        //     $this->oDOAtencionNacimiento->IdNacimiento = $lnIdNacimientoSeleccionado;
+        //     if( $this->oAtencionesNacimientos->SeleccionarPorId($this->oDOAtencionNacimiento) == True){
+        //         $lnIdAtencionMadre = $this->oDOAtencionNacimiento->idAtencion;
+        //         $this->oDOAtencionNacimiento->IdPacienteNacido = $this->paciente->IdPaciente;
+        //         if( $this->oAtencionesNacimientos->Modificar($this->oDOAtencionNacimiento) == True){
+        //         }
+        //         $this->oAtencionesHijoMadre->idAtencion = $this->atencion->idAtencion;
+        //         if( $oAtencionesHijoMadre->SeleccionarPorId($this->oDoAtencionesHijoMadre) == True){
+        //             $this->oAtencionesHijoMadre->idAtencionMadre = $lnIdAtencionMadre;
+        //             if( $oAtencionesHijoMadre->Modificar($this->oDoAtencionesHijoMadre) == True){
+        //                 // ms_MensajeError = $oAtencionesHijoMadre->MensajeError: GoTo Terminar
+        //             }
+        //         }else{
+        //             $this->oAtencionesHijoMadre->idAtencion = $this->atencion->IdAtencion;
+        //             $this->oAtencionesHijoMadre->idAtencionMadre = $lnIdAtencionMadre;
+        //             if( $oAtencionesHijoMadre->Insertar($this->oDoAtencionesHijoMadre) == True){
+        //             }
+        //         }
+        //     }
+        // }
     }
 
     public function agregarPaciente()
@@ -358,8 +348,6 @@ class AdmisionEmergenciaAgregar
             $lIdTipoNumeracionAnterior = $pacienteAnterior->IdTipoNumeracion;
             $lIdHistoriaAnterior = $pacienteAnterior->NroHistoriaClinica;
 
-
-            // dd('TODO: analizar $lIdTipoNumeracionAnterior');
             if( !in_array($lIdTipoNumeracionAnterior, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada])){
 
                 // 'Si era temporal y ahora es definitiva => Genera y agrega la historia
@@ -862,7 +850,6 @@ class AdmisionEmergenciaAgregar
         $this->atencionDatosAdicionales->NombreAcompaniante = $request['NombreAcompaniante'];
 
 
-        // dd($this->atencionDatosAdicionales->toArray());
 
         if( $this->miOpcion == sghOpciones::sghAgregar || $this->miOpcion == sghOpciones::sghModificar){
            if( $request['financiamiento.IdFuenteFinanciamiento'] == sghFuenteFinanciamiento::sghFFSIS) {
@@ -883,7 +870,7 @@ class AdmisionEmergenciaAgregar
                     // dd('sisFiliacion', $sisFiliacion->toArray());
                     $lnAfiliacionSIS4 = $sisFiliacion->idSiasis;
                     $lcSIScodigo = $sisFiliacion->Codigo;
-                    $lcCodigoEstablecimientoAdscripcionSIS = $sisFiliacion->CodigoEstablAdscripcion;
+                    $lcCodigoEstablecimientoAdscripcionSIS = substr('00000'.$sisFiliacion->CodigoEstablAdscripcion, -5);
                 }
 
                 // dd('AdmisionEmergenciaAgregar.php > completarDatosAtencion() analizar cuando financiamineto es SIS');
@@ -906,6 +893,10 @@ class AdmisionEmergenciaAgregar
                         $this->atencionDatosAdicionales->FuaCodigoPrestacion = "";
                     }
                 // 'End If
+
+                //propio
+                $this->atencionDatosAdicionales->FuaCodigoPrestacion = $request['financiamiento.CodigoPrestacion'];
+                // dd($this->atencionDatosAdicionales->FuaCodigoPrestacion);
                 $this->atencionDatosAdicionales->SisCodigo = $lcSIScodigo;
                 // dd($this->atencionDatosAdicionales->toArray());
            }else{
@@ -979,7 +970,7 @@ class AdmisionEmergenciaAgregar
         $this->paciente->IdEtnia = $request['paciente.datos.IdEtnia'];
 
         $this->paciente->UsoWebReniec = $request['paciente.datos.UsoWebReniec']; // TODO: no usuado
-        $this->paciente->Email = $request['paciente.datos.IdEtnia'];
+        $this->paciente->Email = $request['paciente.datos.Email'];
         $this->paciente->NroOrdenHijo = $request['paciente.datos.NroOrdenHijo'];
         $this->paciente->madreTipoDocumento = $request['paciente.tutor.TutorTipoDocumento'];
         $this->paciente->madreDocumento = $request['paciente.tutor.TutorDocumento'];

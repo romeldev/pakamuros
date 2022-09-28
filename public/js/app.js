@@ -20951,7 +20951,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           IdFormaPago: null,
           CodigoPrestacion: null,
           numero_afiliacion_sis: null,
-          IdSiasis: null,
+          IdSiaSis: null,
           CodigoEstablAdscripcion: null
         },
         // Referencia Origen
@@ -21104,6 +21104,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 4:
                 _yield$axios$get = _context.sent;
                 data = _yield$axios$get.data;
+                // console.log(data)
                 _this.meta = data;
                 _context.next = 12;
                 break;
@@ -172521,11 +172522,11 @@ var render = function() {
             {
               on: {
                 click: function($event) {
-                  return _vm.getAtencion("327488")
+                  return _vm.getAtencion("327502")
                 }
               }
             },
-            [_vm._v("GET ATENCION(77170)")]
+            [_vm._v("GET ATENCION(327502)")]
           )
         ],
         1
@@ -172533,13 +172534,7 @@ var render = function() {
       _vm._v(" "),
       _c(
         "v-card-text",
-        [
-          _c(
-            "v-row",
-            [_c("v-col", { attrs: { cols: "12" } }, [_c("Ingreso")], 1)],
-            1
-          )
-        ],
+        [_c("v-row", [_c("v-col", { attrs: { cols: "12" } })], 1)],
         1
       )
     ],
@@ -174028,7 +174023,7 @@ var render = function() {
                     attrs: {
                       dense: "",
                       items: _vm.referenciaServicios,
-                      "item-value": "IdServicioReferencia",
+                      "item-value": "codigo",
                       "item-text": "descripcion",
                       label: "Servicio Referencia",
                       "hide-details": "auto",
@@ -295780,8 +295775,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

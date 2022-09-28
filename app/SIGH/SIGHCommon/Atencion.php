@@ -62,47 +62,9 @@ class Atencion extends ModelSIGH {
         'FechaEgreso' => 'datetime',
     ];
 
-    public function insertar()
+    public function datosAdicionales()
     {
-        $data = [
-            'HoraIngreso' => $this->HoraIngreso,
-            'FechaIngreso' => $this->FechaIngreso,
-            'IdTipoServicio' => $this->IdTipoServicio,
-            'IdPaciente' => $this->IdPaciente,
-            'IdTipoCondicionALEstab' => $this->IdTipoCondicionALEstab,
-            'FechaEgresoAdministrativo' => $this->FechaEgresoAdministrativo,
-            'IdCamaEgreso' => $this->IdCamaEgreso,
-            'IdCamaIngreso' => $this->IdCamaIngreso,
-            'IdServicioEgreso' => $this->IdServicioEgreso,
-            'IdTipoAlta' => $this->IdTipoAlta,
-            'IdCondicionAlta' => $this->IdCondicionAlta,
-            'IdTipoEdad' => $this->IdTipoEdad,
-            'IdOrigenAtencion' => $this->IdOrigenAtencion,
-            'IdDestinoAtencion' => $this->IdDestinoAtencion,
-            'HoraEgresoAdministrativo' => $this->HoraEgresoAdministrativo,
-            'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio,
-            'HoraEgreso' => $this->HoraEgreso,
-            'FechaEgreso' => $this->FechaEgreso,
-            'IdMedicoEgreso' => $this->IdMedicoEgreso,
-            'Edad' => $this->Edad,
-            'IdEspecialidadMedico' => $this->IdEspecialidadMedico,
-            'IdMedicoIngreso' => $this->IdMedicoIngreso,
-            'IdServicioIngreso' => $this->IdServicioIngreso,
-            'IdTipoGravedad' => $this->IdTipoGravedad,
-            'IdCuentaAtencion' => $this->IdCuentaAtencion,
-            'IdFormaPago' => $this->IdFormaPago,
-            'idFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
-            'IdEstadoAtencion' => $this->IdEstadoAtencion,
-            'EsPacienteExterno' => $this->EsPacienteExterno,
-            'idSunasaPacienteHistorico' => $this->idSunasaPacienteHistorico,
-            // 'HoraInicioAtencion' => $this->HoraInicioAtencion,
-            // 'EpsPorcentaje' => $this->EpsPorcentaje
-        ];
-
-        $atencion = Atencion::create($data);
-
-        Auditoria::AgregarV(auth()->id(), "A", $atencion->IdAtencion, "Atenciones", 0, 'browser', "");
-        return $atencion;
+        return $this->hasOne(AtencionDatosAdicionales::class, 'idAtencion', 'IdAtencion');
     }
 
     public function paciente(): BelongsTo
@@ -118,6 +80,11 @@ class Atencion extends ModelSIGH {
     public function historiaSolicitada(): HasOne
     {
         return $this->hasOne(HistoriaSolicitada::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function atencionEmergencia(): HasOne
+    {
+        return $this->hasOne(AtencionEmergencia::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function atencionDiagnosticos(): HasMany

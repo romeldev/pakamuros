@@ -3,12 +3,12 @@
         <v-card-title>
             <v-btn>open</v-btn>
             <v-btn @click="getAtenciones()">GET ATENCIONES</v-btn>
-            <v-btn @click="getAtencion('327488')">GET ATENCION(77170)</v-btn>
+            <v-btn @click="getAtencion('327502')">GET ATENCION(327502)</v-btn>
         </v-card-title>
         <v-card-text>
             <v-row>
                 <v-col cols="12">
-                    <Ingreso />
+                    <!-- <Ingreso /> -->
                 </v-col>
             </v-row>
         </v-card-text>

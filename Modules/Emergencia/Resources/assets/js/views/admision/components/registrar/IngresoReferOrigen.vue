@@ -61,7 +61,7 @@
                 <v-col cols="12">
                     <v-autocomplete dense
                         :items="referenciaServicios"
-                        item-value="IdServicioReferencia"
+                        item-value="codigo"
                         item-text="descripcion"
                         label="Servicio Referencia"
                         v-model="form.referencia.IdServicioReferencia"
