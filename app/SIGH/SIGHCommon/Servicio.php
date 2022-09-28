@@ -8,7 +8,6 @@ class Servicio extends ModelSIGH {
     protected $primaryKey = 'IdServicio';
 
     protected $fillable = [
-        'IdServicio',
         'Nombre',
         'IdEspecialidad',
         'IdTipoServicio',

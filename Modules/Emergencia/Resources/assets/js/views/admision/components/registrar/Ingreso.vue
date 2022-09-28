@@ -40,7 +40,7 @@
                             <v-tab-item>
                                 <v-row class="pt-3">
                                     <v-col cols="12">
-                                        <IngresoPaciente
+                                        <IngresoPaciente :action="action"
                                             :form="form"
                                             :edad-tipos="meta.edad_tipos"
                                             :documento-tipos="meta.documento_tipos"
@@ -54,12 +54,13 @@
                                             :ocupaciones="meta.ocupaciones"
                                             :paises="meta.paises"
                                             :departamentos="meta.departamentos"
+                                            ref="ingresoPaciente"
                                         />
                                     </v-col>
                                 </v-row>
                             </v-tab-item>
 
-                            <v-tab-item>
+                            <v-tab-item eager>
                                 <v-tabs
                                     v-model="tab2"
                                 >
@@ -80,6 +81,7 @@
                                                     :gravedad-opciones="meta.gravedad_opciones"
                                                     :edad-tipos="meta.edad_tipos"
                                                     @changeOrigen="$refs.ingresoReferOrigen.handleChangeOrigen($event)"
+                                                    ref="ingresoRegistro"
                                                 />
                                             </v-col>
                                             <v-col cols="6">
@@ -88,6 +90,7 @@
                                                         <IngresoFinanciamiento
                                                             :form="form"
                                                             :fuentes-financiamiento="meta.fuentes_financiamiento"
+                                                            ref="ingresoFinanciamiento"
                                                         />
                                                     </v-col>
                                                     <v-col cols="12">
@@ -100,6 +103,7 @@
                                                     </v-col>
                                                 </v-row>
                                             </v-col>
+
                                             <v-col cols="12">
                                                 <IngresoDiagnosticos :form="form"/>
                                             </v-col>
@@ -154,8 +158,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'Agregar Admision de Emergencia',
-            dialog: true,
+            dialog: false,
 
             tab: 0,
             tab2: 0,
@@ -165,16 +168,17 @@ export default {
 
             form: new Form({
                 //variables de control
-                miOpcion: '1', //1: sghAgregar, 2:sghModificar
                 PacienteNuevo: false,
-                IdCuentaAtencion: null,
-                IdAtencion: null,
-                IdAtencionEmergencia: null,
-                DiagnosticosIngreso: [],
                 //atencion datos adicionales
-                NombreAcompaniante: null,
+
+                DiagnosticosIngreso: [],
 
                 registro: {
+                    IdAtencion: null,
+                    IdCuentaAtencion: null,
+                    IdAtencionEmergencia: null,
+
+
                     IdTipoServicio: '2',
                     IdOrigenAtencion: null,
                     NombreServicioIngreso: null,
@@ -189,11 +193,14 @@ export default {
                     Edad: null,
                     IdTipoEdad: null,
                     RecienNacido: false,
-                    ComoLLego: 1, // Caminando
-                    tipo_atencion: 'Emergencia',
-                    EstadoLLego: 1, // Despierto
+                    comoLLego: '1', // Caminando
+                    tipoAtencion: 'Emergencia',
+                    idEstadoLlegada: '1', // Despierto
                     IdCamaIngreso: null,
                     CodigoCamaIngreso: null,
+
+                    NombreAcompaniante: null, //adicionales
+
                     //variables de control de proceso
                     IdEspecialidad: null,
                     IdProductoServicio: null,
@@ -218,9 +225,9 @@ export default {
                     CodigoEstablecimientoOrigen: null,
                     NombreEstablecimientoOrigen: null,
                     IdEstablecimientoOrigen: null,
-                    IdServicioReferencia: null,
                     NombreMedicoReferencia: null,
                     CodigoMedicoReferencia: null,
+                    referenciaOservicio: null,
                 },
 
                 // footer
@@ -279,7 +286,6 @@ export default {
                         IdTipoOcupacion: null,
                         Email: null,
                         NombrePadre: null,
-
                         Edad: null,
                         IdTipoEdad: null,
                     },
@@ -297,24 +303,24 @@ export default {
                     // Datos de ubigeo
                     ubigeo: {
                         // domicilio
-                        IdDepartamentoDomicilio: '6',
+                        IdDepartamentoDomicilio: 6,
                         IdProvinciaDomicilio: null,
                         IdDistritoDomicilio: null,
                         IdCentroPobladoDomicilio: null,
-                        IdPaisDomicilio: '166',
+                        IdPaisDomicilio: 166,
                         DireccionDomicilio: null,
                         // IdProcedencia
-                        IdDepartamentoProcedencia: '6',
+                        IdDepartamentoProcedencia: 6,
                         IdProvinciaProcedencia: null,
                         IdDistritoProcedencia: null,
                         IdCentroPobladoProcedencia: null,
-                        IdPaisProcedencia: '166',
+                        IdPaisProcedencia: 166,
                         // nacimiento
-                        IdDepartamentoNacimiento: '6',
+                        IdDepartamentoNacimiento: 6,
                         IdProvinciaNacimiento: null,
                         IdDistritoNacimiento: null,
                         IdCentroPobladoNacimiento: null,
-                        IdPaisNacimiento: '166',
+                        IdPaisNacimiento: 166,
                     }
                 }
             }),
@@ -342,6 +348,8 @@ export default {
                 paises: [],
                 departamentos: [],
             },
+
+            action: 'new', //new|edit|delete 
         }
     },
 
@@ -349,16 +357,77 @@ export default {
         this.getMeta()
     },
 
+    computed: {
+        pacienteApellidosNombres() {
+            return [
+                this.form.paciente.datos.ApellidoPaterno,
+                this.form.paciente.datos.ApellidoMaterno,
+                this.form.paciente.datos.PrimerNombre,
+                this.form.paciente.datos.SegundoNombre||"",
+            ].join(" ")
+        },
+
+        title() {
+            if(this.action=='new') return 'Agregar Adminision de Emergencia'
+            if(this.action=='edit') return 'Modificar Adminision de Emergencia '+this.pacienteApellidosNombres
+            if(this.action=='delete') return 'Eliminar Adminision de Emergencia '+this.pacienteApellidosNombres
+        },
+    },
+
     methods: {
 
+        openForm(action='new', atencion=null) {
+            this.action = action
+            this.form.clear()
+            this.form.reset()
+            this.dialog = true
 
+            if(action=='new'){
+                this.tab = 0
+                this.tab2 = 0
+            }else {
+                this.tab = 1
+                this.tab2 = 0
+            }
 
-        openForm() {
-
+            if(atencion) {
+                this.getAtencion(atencion.IdAtencion)
+            }
         },
 
         closeForm() {
+            this.action = 'new'
+            this.form.clear()
+            this.form.reset()
             this.dialog = false
+        },
+
+        async getAtencion(IdAtencion) {
+            try {
+                this.loadingMeta = true
+                const { data } = await this.form.get(`/emergencia/admision/atenciones/${IdAtencion}`)
+                this.form.fill(data)
+
+
+                // cargar automaticamento los tipos de financiamiento
+                this.$refs.ingresoFinanciamiento.getTiposFinanciamientos()
+
+                this.form.paciente.ubigeo.IdDepartamentoDomicilio = this.$refs.ingresoPaciente.calLocationId(this.form.paciente.ubigeo.IdDistritoDomicilio, 'IdDepartamento'),
+                this.form.paciente.ubigeo.IdProvinciaDomicilio = this.$refs.ingresoPaciente.calLocationId(this.form.paciente.ubigeo.IdDistritoDomicilio, 'IdProvincia'),
+                this.form.paciente.ubigeo.IdDistritoDomicilio = this.$refs.ingresoPaciente.calLocationId(this.form.paciente.ubigeo.IdDistritoDomicilio, 'IdDistrito'),
+                this.form.paciente.ubigeo.IdDepartamentoProcedencia = this.$refs.ingresoPaciente.calLocationId(this.form.paciente.ubigeo.IdDistritoProcedencia, 'IdDepartamento'),
+                this.form.paciente.ubigeo.IdProvinciaProcedencia = this.$refs.ingresoPaciente.calLocationId(this.form.paciente.ubigeo.IdDistritoProcedencia, 'IdProvincia'),
+                this.form.paciente.ubigeo.IdDistritoProcedencia = this.$refs.ingresoPaciente.calLocationId(this.form.paciente.ubigeo.IdDistritoProcedencia, 'IdDistrito'),
+                this.form.paciente.ubigeo.IdDepartamentoNacimiento = this.$refs.ingresoPaciente.calLocationId(this.form.paciente.ubigeo.IdDistritoNacimiento, 'IdDepartamento'),
+                this.form.paciente.ubigeo.IdProvinciaNacimiento = this.$refs.ingresoPaciente.calLocationId(this.form.paciente.ubigeo.IdDistritoNacimiento, 'IdProvincia'),
+                this.form.paciente.ubigeo.IdDistritoNacimiento = this.$refs.ingresoPaciente.calLocationId(this.form.paciente.ubigeo.IdDistritoNacimiento, 'IdDistrito'),
+                this.$refs.ingresoPaciente.ubigeoSelectAutoload()
+
+            } catch (error) {
+                console.error(error.message)
+            } finally {
+                this.loadingMeta = false
+            }
         },
 
         async getMeta() {

@@ -8,7 +8,6 @@ class AtencionDatosAdicionales extends ModelSIGH {
     protected $primaryKey = 'idAtencion';
 
     protected $fillable = [
-        'idAtencion',
         'DireccionDomicilio',
         'NombreAcompaniante',
         'Observacion',
@@ -17,12 +16,12 @@ class AtencionDatosAdicionales extends ModelSIGH {
         'IdSiaSis',
         'FuaCodigoPrestacion',
         'SisCodigo',
-        'IdTipoReferenciaDestino',
         'IdTipoReferenciaOrigen',
-        'IdEstablecimientoDestino',
+        'IdTipoReferenciaDestino',
         'IdEstablecimientoOrigen',
-        'IdEstablecimientoNoMinsaDestino',
+        'IdEstablecimientoDestino',
         'IdEstablecimientoNoMinsaOrigen',
+        'IdEstablecimientoNoMinsaDestino',
         'HuboInfeccionIntraHospitalaria',
         'TieneNecropsia',
         'IdMedicoRespNacimiento',
@@ -30,11 +29,48 @@ class AtencionDatosAdicionales extends ModelSIGH {
         'NroReferenciaOrigen',
         'NroReferenciaDestino',
         'SeImprimioFicha',
-        'NroExpediente', // GR 0402018
+        'sisAfiliacion',
+        'referenciaOservicio',
+        'referenciaOidDiagnostico',
+        'referenciaDservicio',
+        'referenciaDfextension',
+        'referenciaDftramite',
+        'ReferenciaMedicoOColeg',
+        'ReferenciaMedicoOIdcolegio',
+        'idServicioDestino',
+        'idAtencionEmeg_CE',
+        'referenciaOdniMedico',
+        'acompanianteDNI',
+        'emergenciaCorrelativo',
+
+        // 'idAtencion',
+        // 'DireccionDomicilio',
+        // 'NombreAcompaniante',
+        // 'Observacion',
+        // 'ProximaCita',
+        // 'NumeroDeHijos',
+        // 'IdSiaSis',
+        // 'FuaCodigoPrestacion',
+        // 'SisCodigo',
+        // 'IdTipoReferenciaDestino',
+        // 'IdTipoReferenciaOrigen',
+        // 'IdEstablecimientoDestino',
+        // 'IdEstablecimientoOrigen',
+        // 'IdEstablecimientoNoMinsaDestino',
+        // 'IdEstablecimientoNoMinsaOrigen',
+        // 'HuboInfeccionIntraHospitalaria',
+        // 'TieneNecropsia',
+        // 'IdMedicoRespNacimiento',
+        // 'RecienNacido',
+        // 'NroReferenciaOrigen',
+        // 'NroReferenciaDestino',
+        // 'SeImprimioFicha',
+        // 'NroExpediente', // GR 0402018
     ];
 
-    public static function AgregarDatosAdicionalesNroexp()
+
+    public function establecimientoOrigen()
     {
-        dd('AtencionDatosAdicionales.php AgregarDatosAdicionalesNroexp');
+        return $this->belongsTo(Establecimiento::class, 'IdEstablecimientoOrigen', 'IdEstablecimiento');
     }
 }

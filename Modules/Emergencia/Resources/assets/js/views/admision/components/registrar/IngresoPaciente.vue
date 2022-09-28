@@ -1,11 +1,14 @@
 <template>
     <v-row class="mx-3">
-        <v-col cols="12"  class="d-flex">
+        <v-col cols="12"  class="d-flex" v-if="action=='new'">
             <BuscarPaciente
                 ref="buscarPaciente"
                 @selected="handleBuscarPaciente"
             />
-            <v-btn color="primary" outlined @click="openBuscarPaciente()">
+            <v-btn color="primary"
+                outlined
+                @click="openBuscarPaciente()"
+            >
                 <v-icon>mdi-magnify</v-icon> Paciente
             </v-btn>
 
@@ -74,6 +77,7 @@ export default {
     },
 
     props: {
+        action: { type: String },
         form: { type: Object },
 
         documentoTipos: { type: Array, default: () => [] },
@@ -90,6 +94,12 @@ export default {
         ocupaciones: { type: Array, default: () => [] },
         paises: { type: Array, default: () => [] },
         departamentos: { type: Array, default: () => [] },
+    },
+
+    computed: {
+        modeNew() {
+            return !this.form.registro.IdAtencion
+        }
     },
 
     methods: {
@@ -135,18 +145,17 @@ export default {
                 .then(res => {
                     paciente = res.data.data[0] || null;
                     if(this.form.PacienteNuevo){
-
                         if(!paciente){
-                            console.log('es paciente nuevo', this.form.PacienteNuevo)
+                            // console.log('es paciente nuevo', this.form.PacienteNuevo)
                             this.setPacienteSis(pacienteSis)
-                            this.$refs.pacienteUbigeo.loadAutoSelect()
+                            this.ubigeoSelectAutoload()
                         }else{
                             this.$toast('warning', 'El paciente ya tiene historia en el establecimiento')
                         }
                     }else {
                         if(paciente){
                             this.setPaciente(paciente)
-                            this.$refs.pacienteUbigeo.loadAutoSelect()
+                            this.ubigeoSelectAutoload()
                         }else {
                             this.$toast('warning', 'El paciente no tiene historia en el establecimiento')
                         }
@@ -156,10 +165,14 @@ export default {
                     this.$toast('error', error.message)
                 })
 
-                
+
 
                 //busar si tiene historia en el establecimiento
             }
+        },
+
+        ubigeoSelectAutoload() {
+            this.$refs.pacienteUbigeo.loadAutoSelect()
         },
 
         setPacienteSis(paciente){
@@ -325,7 +338,7 @@ export default {
                 IdPaisNacimiento: paciente.IdPaisNacimiento,
             }
 
-            console.log(this.form.paciente.ubigeo)
+            // console.log(this.form.paciente.ubigeo)
 
             // {
             //     ---"IdPaciente": 77697,
@@ -383,9 +396,9 @@ export default {
             const IdDestrito = ubigeo
             const IdProvincia = IdDestrito? IdDestrito.substring(0, IdDestrito.length-2): null
             const IdDepartamento = IdProvincia? IdProvincia.substring(0, IdProvincia.length-2): null
-            if(location=='IdDistrito') return IdDestrito
-            if(location=='IdProvincia') return IdProvincia
-            if(location=='IdDepartamento') return IdDepartamento
+            if(location=='IdDistrito') return parseInt(IdDestrito)
+            if(location=='IdProvincia') return parseInt(IdProvincia)
+            if(location=='IdDepartamento') return parseInt(IdDepartamento)
         }
     }
 }

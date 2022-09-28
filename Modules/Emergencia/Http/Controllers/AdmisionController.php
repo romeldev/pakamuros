@@ -23,16 +23,45 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\RegitrarAdminHosRequest;
 use Modules\Emergencia\Http\Resources\AtencionEmergenciaDetalleResource;
+use Modules\Emergencia\Http\Resources\AtencionListResource;
 use sghOpciones;
 use sghTipoAccionEmergenciaYHospitalizacion;
 use sghTipoServicio;
 
 class AdmisionController extends Controller
 {
-    public function atenciones() {
+    public function atenciones()
+    {
+        $NroDocumento = '';
+        $IdServicioEgreso = '249';
+
+        $query = Atencion::with(['paciente', 'servicioIngreso'])
+        ->join('Pacientes', 'Pacientes.IdPaciente', 'Atenciones.IdPaciente');
+
+        $query->whereIn('idTipoServicio', [2, 4]);
+        $query->where('EsPacienteExterno', '<>', 1);
+
+        $query->whereHas('paciente', function ($query) use($NroDocumento){
+            if($NroDocumento){
+                return $query->where('IdDocIdentidad', 1)->where('NroDocumento', $NroDocumento);
+            }else{
+                return $query->where('IdDocIdentidad', 1);
+            }
+        });
+
+        if($IdServicioEgreso) $query->where('IdServicioEgreso', $IdServicioEgreso);
+
+        $data = $query->orderBy('FechaIngreso', 'desc')
+            ->orderBy('HoraIngreso', 'desc')
+            ->orderBy('Pacientes.ApellidoPaterno')
+            ->orderBy('Pacientes.ApellidoMaterno')
+            ->orderBy('Pacientes.PrimerNombre');
+
+        $data = $query->paginate(10);
 
         $data = Atencion::orderBy('FechaIngreso', 'desc')->limit(10)->get();
-        return response()->json($data);
+
+        return AtencionListResource::collection($data);
     }
 
     public function show($IdAtencion)

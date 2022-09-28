@@ -1,347 +1,88 @@
 <template>
-  <v-card elevation="0">
-    <v-card-title>
-      <c-basic-filters
-        :form.sync="filters"
-        :resource="apiResource"
-        :donwload.sync="donwload"
-        :pdf="false"
-        @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
-        @crudClicked="$refs.seleccionformref.openForm($event)"
-      >
-        <template v-slot:title> ADMISION Emergencia </template>
-        <template slot="filters" slot-scope="{ meta }">
-          <div class="col-md-4 col-lg-2">
-            <v-autocomplete
-              label="Admisionista"
-              v-model="filters.admisionista_id"
-              :items="meta.admisionistas"
-              hide-details
-              dense
-              outlined
-              clearable
-            ></v-autocomplete>
-          </div>
-          <div class="col-md-4 col-lg-2">
-            <v-autocomplete
-              label="Tipo Servicio"
-              v-model="filters.tipo_servicio_id"
-              :items="meta.tipos_servicio"
-              hide-details
-              dense
-              outlined
-              clearable
-            ></v-autocomplete>
-          </div>
-          <div class="col-md-4 col-lg-2">
-            <v-autocomplete
-              label="Tipo Alta"
-              v-model="filters.tipo_alta_id"
-              :items="meta.tipos_alta"
-              hide-details
-              dense
-              outlined
-              clearable
-            ></v-autocomplete>
-          </div>
-          <div class="col-md-4 col-lg-4">
-            <v-text-field
-              label="Paciente"
-              v-model="paciente.ApellidosNombres"
-              hide-details
-              dense
-              outlined
-              clearable
-              readonly
-              append-icon="mdi-account-search-outline"
-              clear-icon="mdi-close-circle"
-              @click:append="$refs.don_mdl_don.openModal()"
-              @click:clear="clearPaciente"
-              v-on:keyup.enter="$refs.don_mdl_don.openModal()"
-            ></v-text-field>
-          </div>
-        </template>
-        <template v-slot:datefilters>
-          <div class="col-md-2 col-lg-2">
-            <v-select
-              hide-details
-              dense
-              outlined
-              :items="tipos_periodos"
-              v-model="filters.tipo_periodo"
-              label="Buscar en Periodo por"
-            ></v-select>
-          </div>
-          <div class="col-md-2 col-lg-2">
-            <v-text-field
-              hide-details
-              dense
-              outlined
-              type="date"
-              v-model="filters.date_start"
-              label="Fecha Inicio"
-            ></v-text-field>
-          </div>
-          <div class="col-md-2 col-lg-2">
-            <v-text-field
-              hide-details
-              dense
-              outlined
-              type="time"
-              v-model="filters.time_start"
-              clearable
-              label="Hora inicio"
-            ></v-text-field>
-          </div>
-          <div class="col-md-2 col-lg-2">
-            <v-text-field
-              hide-details
-              dense
-              outlined
-              type="date"
-              v-model="filters.date_end"
-              label="Fecha Fin"
-            ></v-text-field>
-          </div>
-          <div class="col-md-2 col-lg-2">
-            <v-text-field
-              hide-details
-              dense
-              outlined
-              type="time"
-              clearable
-              v-model="filters.time_end"
-              label="Hora fin"
-            ></v-text-field>
-          </div>
-        </template>
-      </c-basic-filters>
-    </v-card-title>
-    <v-card-text class="py-1">
-      <c-simple-data-table
-        :apiResource="apiResource"
-        :headers="headers"
-        :filters="filters"
-        :donwload.sync="donwload"
-        ref="seleccionfiltersref"
-      >
-        <template slot="PacienteFullName" slot-scope="{ item }">
-          <div>{{ item.PacienteFullName }}</div>
-        </template>
-        <template slot="hc" slot-scope="{ item }">
-          <div>{{ item.Paciente.NroHistoriaClinica }}</div>
-        </template>
-        <template slot="fechanacimiento" slot-scope="{ item }">
-          <div>{{ item.Paciente.FechaNacimiento }}</div>
-        </template>
-        <template slot="ServicioIngreso" slot-scope="{ item }">
-          <div>{{ item.ServicioIngreso.Nombre }}</div>
-          <v-chip label small outlined
-            >{{ item.TipoServicio.Descripcion }}
-          </v-chip>
-        </template>
-        <template slot="FechaEgreso" slot-scope="{ item }">
-          <div>
-            {{
-              item.FechaEgreso ? `${item.FechaEgreso} ${item.HoraEgreso} ` : ""
-            }}
-          </div>
-        </template>
-        <template slot="Estado" slot-scope="{ item }">
-          <v-chip
-            label
-            small
-            outlined
-            :color="item.IdEstado == 1 ? 'success' : ''"
-            >{{ item.Estado }}
-          </v-chip>
-        </template>
-        <template slot="actions" slot-scope="{ item }">
-          <v-btn
-            v-if="item.estancias.length < 2"
-            icon
-            @click="print(item.IdAtencion)"
-          >
-            <v-icon>mdi-printer</v-icon>
-          </v-btn>
-          <v-menu bottom offset-y v-else>
-            <template v-slot:activator="{ on, attrs }">
-              <v-btn
-                class="ma-0"
-                v-bind="attrs"
-                v-on="on"
-                color="primary"
-                x-small
-              >
-                Estancias
-                <v-icon right>
-                  mdi-arrow-down-drop-circle-outline
-                </v-icon></v-btn
-              >
-            </template>
-            <v-list dense>
-              <v-list-item
-                v-for="(estancia, index) in item.estancias"
-                :key="index"
-                @click="print(item.IdAtencion, estancia.id)"
-              >
-                <v-list-item-title class="success--text">
-                  <v-icon left x-small color="success"> mdi-printer </v-icon>
-                  {{ estancia.servicio }}
-                </v-list-item-title>
-              </v-list-item>
-            </v-list>
-          </v-menu>
-        </template>
-      </c-simple-data-table>
-    </v-card-text>
-    <c-modal-paciente
-      ref="don_mdl_don"
-      @selected="cargarPaciente($event)"
-    ></c-modal-paciente>
-    <c-modal-report-view
-      ref="don_mdl_rep_vw"
-      @printed="LogPrinted()"
-    ></c-modal-report-view>
-  </v-card>
+    <v-card class="mt-5" outlined>
+        <v-card-title>
+            Admision de Emergencia
+            <v-spacer></v-spacer>
+            <v-btn color="primary" @click="$refs.adminisionIngreso.openForm('new', null)">
+                <v-icon left>mdi-plus</v-icon>
+                Nuevo
+            </v-btn>
+
+            <v-btn icon @click="getData()">
+                <v-icon left>mdi-load</v-icon>
+            </v-btn>
+        </v-card-title>
+
+        <v-card-text class="px-0">
+            <v-data-table
+                :headers="headers"
+                :items="items"
+                :loading="loading"
+            >
+                
+            </v-data-table>
+        </v-card-text>
+
+        <AdminisionIngreso ref="adminisionIngreso" />
+    </v-card>
 </template>
 
 <script>
-import CModalReportView from "../../../../../../../resources/js/components/common/CModalReportView.vue";
+import AdminisionIngreso from "./components/registrar/Ingreso.vue";
+
 export default {
-  components: { CModalReportView },
-  data: () => ({
-    donwload: false,
-    apiResource: "hospitalizacion/admision",
-    headers: [],
-    filters: {
-      period: "between_dates",
-      tipo_periodo: "fecha_admision",
-      date_start: Moment().startOf("month").format("YYYY-MM-DD"),
-      time_start: null,
-      date_end: Moment().format("YYYY-MM-DD"),
-      time_end: null,
-      month_start: Moment().format("YYYY-MM"),
-      month_end: Moment().format("YYYY-MM"),
-      paciente_id: null,
-      tipo_servicio_id: null,
-      tipo_alta_id: null,
+    components: {
+        AdminisionIngreso
     },
-    paciente: new Form({
-      IdPaciente: null,
-      ApellidosNombres: null,
-    }),
-    tipos_periodos: [
-      {
-        value: "fecha_admision",
-        text: "Fecha Admisión",
-      },
-      {
-        value: "fecha_registro",
-        text: "Fecha Registro",
-      },
-    ],
-  }),
-  mounted() {
-    this.headers = [
-      {
-        text: "N° Cuenta",
-        align: "start",
-        sortable: false,
-        value: "IdAtencion",
-      },
-      {
-        text: "Paciente",
-        align: "start",
-        sortable: false,
-        value: "PacienteFullName",
-      },
-      {
-        text: "H.C.",
-        align: "start",
-        sortable: false,
-        value: "hc",
-      },
-      {
-        text: "F. Ingreso",
-        align: "start",
-        sortable: false,
-        value: "FechaIngreso",
-      },
-      {
-        text: "S. Ingreso",
-        align: "start",
-        sortable: false,
-        value: "ServicioIngreso",
-      },
-      {
-        text: "F. Egreso",
-        align: "start",
-        sortable: false,
-        value: "FechaEgreso",
-      },
-      {
-        text: "Alta",
-        align: "start",
-        sortable: false,
-        value: "tipoAlta",
-      },
-      {
-        text: "Plan",
-        align: "start",
-        sortable: false,
-        value: "FuenteFinanciamiento",
-      },
-      {
-        text: "Estado Cuenta",
-        align: "start",
-        sortable: false,
-        value: "Estado",
-      },
-      {
-        text: "Adm.Reg.",
-        align: "start",
-        sortable: false,
-        value: "empleado_text",
-      },
-      {
-        text: "Reg.",
-        align: "start",
-        sortable: false,
-        value: "FechaCreacion",
-      },
-      {
-        text: "",
-        align: "start",
-        sortable: false,
-        value: "actions",
-        width: "5",
-      },
-    ];
-  },
-  methods: {
-    print(idAtencion, idEstancia = null) {
-      this.$refs.don_mdl_rep_vw.openModal(
-        `/${this.apiResource}/print/${idAtencion}${
-          idEstancia ? "?idEstancia=" + idEstancia : ""
-        }`
-      );
-      //window.open(`/${this.apiResource}/print/${idAtencion}`, "_blank");
+
+    data() {
+        return {
+            title: 'Adminision de Emergencia',
+            loading: false,
+            headers: [
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'Paciente', value: 'Paciente' },
+                { text: 'Historia', value: 'NroHistoriaClinica' },
+                { text: 'F.Nacimiento', value: 'FechaNacimiento' },
+                { text: 'F.Ingreso', value: 'FechaIngreso' },
+                { text: 'F.Egreso', value: 'FechaEgreso' },
+                { text: 'Servicio Actual', value: 'ServicioActual' },
+                { text: 'Pago Consulta', value: 'text' },
+                { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
+                { text: 'F.Egreso Adm', value: 'NroCuenta' },
+                { text: 'Plan', value: 'text' },
+                { text: 'Usuario', value: 'text' },
+            ],
+
+            items: [],
+
+            form: new Form({
+                NroDocumento: null,
+            })
+        }
     },
-    clearPaciente() {
-      this.paciente.clear();
-      this.paciente.reset();
-      this.filters.paciente_id = null;
+
+    mounted() {
+        this.getData()
     },
-    cargarPaciente(value) {
-      if (value.IdPaciente) {
-        this.paciente.fillForce(value);
-        this.filters.paciente_id = value.IdPaciente;
-      }
-    },
-  },
-};
+
+    methods: {
+        async getData() {
+            try {
+                this.loading = true
+                const params = { ...this.form.data() }
+                const {data} = await this.form.get('/emergencia/admision/atenciones', {params})
+                this.items = data.data
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        }
+    }
+}
 </script>
 
 <style>
+
 </style>

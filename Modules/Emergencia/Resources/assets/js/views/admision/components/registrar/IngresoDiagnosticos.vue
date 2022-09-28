@@ -48,6 +48,10 @@ export default {
         }
     },
 
+    mounted() {
+        console.log(this.form)
+    },
+
     methods: {
 
         removeItem(item, index) {

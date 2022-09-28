@@ -58,8 +58,23 @@ class Paciente extends ModelSIGH {
     ];
 
     protected $casts = [
-        'FechaNacimiento' => 'datetime'
+        'FechaNacimiento' => 'datetime',
+        
+        'IdCentroPobladoDomicilio' => 'integer',
+        'IdCentroPobladoNacimiento' => 'integer',
+        'IdCentroPobladoProcedencia' => 'integer',
     ];
+    
+
+    public function getApellidosNombresAttribute()
+    {
+        return implode(" ", [
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno,
+            $this->PrimerNombre,
+            $this->SeguroSegundo,
+        ]);
+    }
 
     public function makeAutogenerado()
     {

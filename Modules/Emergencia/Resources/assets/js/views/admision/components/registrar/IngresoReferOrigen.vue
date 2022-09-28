@@ -57,17 +57,17 @@
                     ></v-text-field>
                 </v-col>
 
-                <!-- referencia.IdServicioReferencia -->
+                <!-- referencia.referenciaOservicio -->
                 <v-col cols="12">
                     <v-autocomplete dense
                         :items="referenciaServicios"
                         item-value="codigo"
                         item-text="descripcion"
                         label="Servicio Referencia"
-                        v-model="form.referencia.IdServicioReferencia"
+                        v-model="form.referencia.referenciaOservicio"
                         hide-details="auto"
-                        :error="form.errors.has('referencia.IdServicioReferencia')"
-                        :error-messages="form.errors.get('referencia.IdServicioReferencia')"
+                        :error="form.errors.has('referencia.referenciaOservicio')"
+                        :error-messages="form.errors.get('referencia.referenciaOservicio')"
                         :disabled="disabledForm"
                     ></v-autocomplete>
                 </v-col>

@@ -20,31 +20,48 @@ class AtencionEmergenciaDetalleResource extends JsonResource
             'referencia' => $this->referencia(),
             'paciente' => $this->paciente(),
             'causas' => $this->causas(),
-
-            'diagnosticosIngreso' => $this->atencionDiagnosticos, 
+            'DiagnosticosIngreso' => $this->atencionDiagnosticos->map(function($x) {
+                return [
+                    'IdAtencionDiagnostico' => $x->IdAtencionDiagnostico,
+                    'IdAtencion' => $x->IdAtencion,
+                    'IdDiagnostico' => $x->IdDiagnostico,
+                    'IdClasificacionDx' => $x->IdClasificacionDx,
+                    'IdSubclasificacionDx' => $x->IdSubclasificacionDx,
+                    'labConfHIS' => $x->labConfHIS,
+                    'CodigoCIE10' => $x->diagnostico->CodigoCIE10,
+                    'Descripcion' => $x->diagnostico->Descripcion,
+                ];
+            }),
         ];
     }
 
     public function registro()
     {
         return [
+            'IdAtencion' => $this->IdAtencion,
+            'IdCuentaAtencion' => $this->IdCuentaAtencion,
+            'IdAtencionEmergencia' => $this->atencionEmergencia->IdAtencionEmergencia,
+
+
             'IdTipoServicio' => $this->IdTipoServicio,
+
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
-            'NombreServicioIngreso' => null,
-            'CodigoServicioIngreso' => null,
+            'NombreServicioIngreso' => $this->servicioIngreso->Nombre,
+            'CodigoServicioIngreso' => $this->servicioIngreso->Codigo,
             'IdServicioIngreso' => $this->IdServicioIngreso,
+
             'FechaIngreso' => $this->FechaIngreso->format('Y-m-d'),
             'HoraIngreso' => $this->HoraIngreso,
             'IdTipoGravedad' => $this->IdTipoGravedad,
-            'NombreMedicoIngreso' => null,
-            'CodigoMedicoIngreso' => null,
+            'NombreMedicoIngreso' => $this->medicoIngreso->empleado->apellidosNombres,
+            'CodigoMedicoIngreso' => $this->medicoIngreso->empleado->CodigoPlanilla,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'Edad' => $this->Edad,
             'IdTipoEdad' => $this->IdTipoEdad,
             'RecienNacido' => $this->RecienNacido,
             'comoLLego' => $this->atencionEmergencia->comoLlego,
-            'tipo_atencion' => $this->tipo_atencion,
-            'EstadoLLego' => $this->EstadoLLego,    //TODO: averiguar donde esta guardado
+            'tipoAtencion' => $this->atencionEmergencia->tipoAtencion,
+            'idEstadoLlegada' => $this->atencionEmergencia->idEstadoLlegada,
             'IdCamaIngreso' => $this->IdCamaIngreso,
             'CodigoCamaIngreso' => null,
         ];
@@ -55,7 +72,7 @@ class AtencionEmergenciaDetalleResource extends JsonResource
         return [
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
             'IdFormaPago' => $this->IdFormaPago,
-            'CodigoPrestacion' => $this->CodigoPrestacion,
+            'CodigoPrestacion' => $this->datosAdicionales->FuaCodigoPrestacion,
             // 'numero_afiliacion_sis' => $this->numero_afiliacion_sis,
             'IdSiasis' => $this->datosAdicionales->IdSiaSis,
             'CodigoEstablAdscripcion' => $this->datosAdicionales->CodigoEstablAdscripcion,
@@ -67,10 +84,10 @@ class AtencionEmergenciaDetalleResource extends JsonResource
         return [
             'IdTipoReferenciaOrigen' => $this->datosAdicionales->IdTipoReferenciaOrigen,
             'NroReferenciaOrigen' => $this->datosAdicionales->NroReferenciaOrigen,
-            'CodigoEstablecimientoOrigen' => null,
-            'NombreEstablecimientoOrigen' => null,
+            'referenciaOservicio' => $this->datosAdicionales->referenciaOservicio,
+            'CodigoEstablecimientoOrigen' => needle($this->datosAdicionales->establecimientoOrigen)->Codigo,
+            'NombreEstablecimientoOrigen' => needle($this->datosAdicionales->establecimientoOrigen)->Nombre,
             'IdEstablecimientoOrigen' => $this->datosAdicionales->IdEstablecimientoOrigen,
-            'IdServicioReferencia' => '$this->IdServicioReferencia',
             'NombreMedicoReferencia' => null,
             'CodigoMedicoReferencia' => null,
         ];

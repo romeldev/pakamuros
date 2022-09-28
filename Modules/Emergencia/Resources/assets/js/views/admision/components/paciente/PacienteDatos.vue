@@ -341,8 +341,10 @@ export default {
                 this.form.paciente.datos.IdTipoEdad = null
             }
 
-            this.form.registro.IdTipoEdad = this.form.paciente.datos.IdTipoEdad
-            this.form.registro.Edad = this.form.paciente.datos.Edad
+            if(!this.form.registro.IdAtencion){
+                this.form.registro.IdTipoEdad = this.form.paciente.datos.IdTipoEdad
+                this.form.registro.Edad = this.form.paciente.datos.Edad
+            }
         }
     }
 }

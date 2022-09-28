@@ -161,7 +161,7 @@ class AdmisionEmergenciaAgregar
     {
         $this->agregarPaciente();
         $this->agregarPacienteSunasa(); //NOTE: no se incluye en el proceso de registro emergencia
-        
+
 
         $this->agregarCuentaAtencion();
         // 'Agregar atencion
@@ -254,7 +254,7 @@ class AdmisionEmergenciaAgregar
 
             // dd($this->atencionDatosAdicionales->FuaCodigoPrestacion);
             // dd('atencionDatosAdicionales', $this->atencionDatosAdicionales->toArray());
-            
+
             if( $this->atencionDatosAdicionales->IdSiaSis > 0){
                 $x = Auditoria::AgregarV(auth()->id(), "A", $this->atencion->IdCuentaAtencion, "FUA", 1345, deviceName(), "Cod.Prestacion FUA: ".$this->atencionDatosAdicionales->FuaCodigoPrestacion." N° Cuenta: ".$this->atencion->IdCuentaAtencion);
             }
@@ -371,7 +371,7 @@ class AdmisionEmergenciaAgregar
                     // End If
                 }
             }
-            
+
             $error = $this->paciente->verificarRepetidos();
             if($error==null){
                 $this->paciente->save();
@@ -784,6 +784,14 @@ class AdmisionEmergenciaAgregar
         $this->atencionEmergencia->IdTipoVehiculo = $request['causas.IdTipoVehiculo'];
         $this->atencionEmergencia->IdUbicacionLesionado = $request['causas.IdUbicacionLesionado'];
 
+        $this->atencionEmergencia->idEstadoLlegada = $request['registro.idEstadoLlegada']; //NOTE: propio
+        $this->atencionEmergencia->comoLlego = $request['registro.comoLlego']; //NOTE: propio
+        $this->atencionEmergencia->tipoAtencion = $request['registro.tipoAtencion'];
+
+        dd($this->atencionEmergencia->toArray());
+
+
+
         // 'PJLLE 20022017 (columnas no existe en version jaen: esto se usa en la anmnesis)
         // .TiempoEnfermedad = Me.txtTE.Text
         // .MotivoConsulta = Me.txtMC.Text
@@ -842,14 +850,13 @@ class AdmisionEmergenciaAgregar
 
         // '.TieneNecropsia = IIf(Me.chkSeRealizoNecropsia.Value, True, False)
         $this->atencionDatosAdicionales->HuboInfeccionIntraHospitalaria = false;
-        $this->atencionDatosAdicionales->NroReferenciaOrigen = $request['referencia.NroReferenciaOrigen'];
+        $this->atencionDatosAdicionales->NroReferenciaOrigen = $request['referencia.NroReferenciaOrigen']; //propio
+        $this->atencionDatosAdicionales->referenciaOservicio = $request['referencia.referenciaOservicio']; //propio
 
         // '.NroReferenciaDestino = txtReferenciaD.Text
 
         $this->atencionDatosAdicionales->DireccionDomicilio = $request['paciente.ubigeo.DireccionDomicilio'];
-        $this->atencionDatosAdicionales->NombreAcompaniante = $request['NombreAcompaniante'];
-
-
+        $this->atencionDatosAdicionales->NombreAcompaniante = $request['registro.NombreAcompaniante'];
 
         if( $this->miOpcion == sghOpciones::sghAgregar || $this->miOpcion == sghOpciones::sghModificar){
            if( $request['financiamiento.IdFuenteFinanciamiento'] == sghFuenteFinanciamiento::sghFFSIS) {
@@ -858,7 +865,7 @@ class AdmisionEmergenciaAgregar
                 $lcSIScodigo = null;
                 $lcCodigoEstablecimientoAdscripcionSIS = null;
 
-              
+
 
                 $sisFiliacion = ReglasSISgalenhos::SisFiliacionesDevuelveKEY(
                     $this->paciente->ApellidoPaterno,
@@ -1195,18 +1202,18 @@ class AdmisionEmergenciaAgregar
         }else{
             $atencionEstablecimiento = $atenciones->first();
             $atencionServicio = $atenciones->where('IdServicioIngreso', $IdServicio)->first();
-    
+
             switch ($atencionEstablecimiento->IdTipoCondicionAlEstab) {
                 case sghTipoCondicion::sghTipoCondicionNuevo:
                     switch ($atencionEstablecimiento->IdTipoCondicionAlServicio) {
                         case sghTipoCondicion::sghTipoCondicionNuevo:          //'N,N
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso) ) {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-    
+
                                 if( $atencionServicio == null) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
-    
+
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                         $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
                                     } else {
@@ -1215,7 +1222,7 @@ class AdmisionEmergenciaAgregar
                                 }
                             } else {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
-    
+
                                 if( $atencionServicio == null) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
@@ -1230,15 +1237,15 @@ class AdmisionEmergenciaAgregar
                         case sghTipoCondicion::sghTipoCondicionReingresante:   //'N,R
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-    
+
                                 if( $atencionServicio == null) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
                                 }
                             } else {
+
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
-    
                                 if( $atencionServicio == null) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
@@ -1249,11 +1256,11 @@ class AdmisionEmergenciaAgregar
                         case sghTipoCondicion::sghTipoCondicionContinuador:    //'N,C
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-    
+
                                 if( $atencionServicio == null) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
-    
+
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                         $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
                                     } else {
@@ -1262,7 +1269,7 @@ class AdmisionEmergenciaAgregar
                                 }
                             } else {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
-    
+
                                 if( $atencionServicio == null) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
@@ -1280,11 +1287,11 @@ class AdmisionEmergenciaAgregar
                     switch ($atencionEstablecimiento->IdTipoCondicionAlServicio) {
                         case sghTipoCondicion::sghTipoCondicionNuevo:          //'R,N
                             $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-    
+
                             if( $atencionServicio == null) {
                                 $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                             } else {
-    
+
                                 if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
                                 } else {
@@ -1294,7 +1301,7 @@ class AdmisionEmergenciaAgregar
                             break;
                         case sghTipoCondicion::sghTipoCondicionReingresante:   //'R,R
                             $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-    
+
                             if( $atencionServicio == null) {
                                 $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                             } else {
@@ -1303,11 +1310,11 @@ class AdmisionEmergenciaAgregar
                             break;
                         case sghTipoCondicion::sghTipoCondicionContinuador:    //'R,C
                             $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-    
+
                             if( $atencionServicio == null) {
                                 $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                             } else {
-    
+
                                 if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
                                 } else {
@@ -1322,11 +1329,11 @@ class AdmisionEmergenciaAgregar
                         case sghTipoCondicion::sghTipoCondicionNuevo:          //'C,N
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-    
+
                                 if( $atencionServicio == null) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
-    
+
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                         $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
                                     } else {
@@ -1335,11 +1342,11 @@ class AdmisionEmergenciaAgregar
                                 }
                             } else {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
-    
+
                                 if( $atencionServicio == null) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
-    
+
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                         $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
                                     } else {
@@ -1351,7 +1358,7 @@ class AdmisionEmergenciaAgregar
                         case sghTipoCondicion::sghTipoCondicionReingresante:   //'C,R
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-    
+
                                 if( $atencionServicio == null) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
@@ -1359,7 +1366,7 @@ class AdmisionEmergenciaAgregar
                                 }
                             } else {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
-    
+
                                 if( $atencionServicio == null) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
@@ -1370,11 +1377,11 @@ class AdmisionEmergenciaAgregar
                         case sghTipoCondicion::sghTipoCondicionContinuador:    //'C,C
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
-    
+
                                 if( $atencionServicio == null) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
-    
+
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                         $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
                                     } else {
@@ -1383,11 +1390,11 @@ class AdmisionEmergenciaAgregar
                                 }
                             } else {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
-    
+
                                 if( $atencionServicio == null) {
                                     $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
                                 } else {
-    
+
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                         $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
                                     } else {

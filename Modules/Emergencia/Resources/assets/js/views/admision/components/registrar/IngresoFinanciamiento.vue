@@ -29,6 +29,7 @@
                         :error-messages="form.errors.get('financiamiento.IdFormaPago')"
                     ></v-select>
                 </v-col>
+
                 <!-- financiamiento.CodigoPrestacion -->
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
@@ -69,13 +70,39 @@ export default {
         return {
             financiamientoTipos: [],
             sisServicios: [],
+
+            justOpenEdit: false,
+        }
+    },
+
+    computed: {
+        modoEdicion() {
+            return this.form.registro.IdAtencion? true: false
+        }
+    },
+
+    watch: {
+        'form.registro.IdAtencion': {
+            immediate: true,
+            handler(value) {
+                if(value) {
+                    this.justOpenEdit = true
+                }else {
+                    this.justOpenEdit = false
+                }
+            }
         }
     },
 
     methods: {
-        async changeFuenteFinanciamiento() {
-            this.financiamientoTipos = []
+        changeFuenteFinanciamiento() {
             this.form.financiamiento.IdFormaPago = null
+            this.form.financiamiento.CodigoPrestacion = null
+            this.getTiposFinanciamientos()
+        },
+
+        async getTiposFinanciamientos(){
+            this.financiamientoTipos = []
             try {
                 const params = {
                     service: 'getTiposFinanciamientosTarifaSeleccionarPorPlan',
@@ -87,8 +114,6 @@ export default {
                 if(this.form.financiamiento.IdFuenteFinanciamiento==3) {
                     await this.getSisServicios()
                 }
-
-                console.log(this.financiamientoTipos);
             } catch (error) {
                 console.error(error.message)
             }
@@ -117,13 +142,12 @@ export default {
             }
         },
 
-
         calEdadYYYYMMDD(){
             const horaNac = this.form.paciente.datos.HoraNacimiento
             const fechaNac = this.form.paciente.datos.FechaNacimiento
             const fechaHoraNac = horaNac? fechaNac+' '+horaNac: fechaNac
             let age = this.calEdad(fechaHoraNac)
-            console.log({age})
+            // console.log({age})
             let YYYYMMDD = age? [ ('0000'+age.years).slice(-4), ('00'+age.months).slice(-2), ('00'+age.days).slice(-2)].join(""): "00000000"
             // console.log('YYYYMMDD', YYYYMMDD)
             return YYYYMMDD
@@ -161,7 +185,7 @@ export default {
             // const hours = this.$moment().diff(date, 'hours',false);
         },
 
-        
+
     }
 }
 </script>

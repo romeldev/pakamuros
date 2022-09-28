@@ -96,4 +96,19 @@ class Atencion extends ModelSIGH {
     {
         return $this->hasOne(FactOrdenServicio::class, ['IdPaciente', 'IdCuentaAtencion'], ['IdPaciente', 'IdCuentaAtencion']);
     }
+
+    public function medicoIngreso()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedicoIngreso', 'IdMedico');
+    }
+
+    public function servicioIngreso()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicioIngreso', 'IdServicio');
+    }
+
+    public function servicioEgreso()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicioEgreso', 'IdServicio');
+    }
 }

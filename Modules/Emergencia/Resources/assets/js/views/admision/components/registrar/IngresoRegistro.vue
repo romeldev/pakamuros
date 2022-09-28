@@ -97,7 +97,7 @@
                 <!-- registro.NombreMedicoIngreso (IdMedicoIngreso) -->
                 <v-col cols="8">
                     <v-text-field dense
-                        label="Medico"
+                        :label="`Medico ${form.registro.IdMedicoIngreso}`"
                         v-model="form.registro.NombreMedicoIngreso"
                         hide-details="auto"
                         :error="form.errors.has('registro.IdMedicoIngreso')"
@@ -150,7 +150,7 @@
                 <!-- registro.RecienNacido -->
                 <v-col cols="4">
                     <v-checkbox dense
-                        label="¿Recien nacido?"
+                        label="¿RN?"
                         v-model="form.registro.RecienNacido"
                         hide-details="auto"
                         :error="form.errors.has('registro.RecienNacido')"
@@ -175,39 +175,48 @@
                     </v-text-field>
                 </v-col>
 
-                <!-- registro.ComoLLego -->
+                <!-- registro.comoLLego -->
                 <v-col cols="6">
                     <v-select dense
                         :items="comoLlegoOpciones"
                         label="Como LLegó"
-                        v-model="form.registro.ComoLLego"
+                        v-model="form.registro.comoLLego"
                         hide-details="auto"
-                        :error="form.errors.has('registro.ComoLLego')"
-                        :error-messages="form.errors.get('registro.ComoLLego')"
+                        :error="form.errors.has('registro.comoLLego')"
+                        :error-messages="form.errors.get('registro.comoLLego')"
                     ></v-select>
                 </v-col>
-                <!-- registro.tipo_atencion -->
+                <!-- registro.tipoAtencion -->
                 <v-col cols="6">
                     <v-select dense
                         :items="tipoAtencionOpciones"
                         label="Tipo Atención"
-                        v-model="form.registro.tipo_atencion"
+                        v-model="form.registro.tipoAtencion"
                         hide-details="auto"
-                        :error="form.errors.has('registro.tipo_atencion')"
-                        :error-messages="form.errors.get('registro.tipo_atencion')"
+                        :error="form.errors.has('registro.tipoAtencion')"
+                        :error-messages="form.errors.get('registro.tipoAtencion')"
                     ></v-select>
                 </v-col>
-                <!-- registro.EstadoLLego -->
+                <!-- registro.idEstadoLlegada -->
                 <v-col cols="6">
                     <v-select dense
                         :items="estadoOpciones"
-                        label="registro.EstadoLLego"
-                        v-model="form.registro.EstadoLLego"
+                        label="registro.idEstadoLlegada"
+                        v-model="form.registro.idEstadoLlegada"
                         hide-details="auto"
-                        :error="form.errors.has('registro.EstadoLLego')"
-                        :error-messages="form.errors.get('registro.EstadoLLego')"
+                        :error="form.errors.has('registro.idEstadoLlegada')"
+                        :error-messages="form.errors.get('registro.idEstadoLlegada')"
                     ></v-select>
                 </v-col>
+                <!-- <v-col cols="12">
+                    <v-text-field dense
+                        label="Acompañante"
+                        v-model="form.registro.NombreAcompaniante"
+                        hide-details="auto"
+                        :error="form.errors.has('registro.NombreAcompaniante')"
+                        :error-messages="form.errors.get('registro.NombreAcompaniante')"
+                    ></v-text-field>
+                </v-col> -->
             </v-row>
         </v-card-text>
 
@@ -230,21 +239,21 @@ export default {
     data() {
         return {
             comoLlegoOpciones: [
-                { value: 1, text: 'Caminando' },
-                { value: 2, text: 'Silla de Ruedas' },
-                { value: 3, text: 'Camilla' },
-                { value: 4, text: 'Otros' },
+                { value: '1', text: 'Caminando' },
+                { value: '2', text: 'Silla de Ruedas' },
+                { value: '3', text: 'Camilla' },
+                { value: '4', text: 'Otros' },
             ],
 
             tipoAtencionOpciones: [
-                { value: 'Emergencia', text: 'Emergencia' },
-                { value: 'Urgencia', text: 'Urgencia' },
+                { value: '1', text: 'Emergencia' },
+                { value: '2', text: 'Urgencia' },
             ],
 
             estadoOpciones: [
-                { value: 1, text: 'Despierto' },
-                { value: 2, text: 'Etílico' },
-                { value: 3, text: 'Inconciente' },
+                { value: '1', text: 'Despierto' },
+                { value: '2', text: 'Etílico' },
+                { value: '3', text: 'Inconciente' },
             ],
         }
     },
@@ -255,8 +264,10 @@ export default {
     },
 
     methods: {
+
+
+
         openBuscarCama() {
-            let servicioTipoId = '2'
             let servicioId = this.form.registro.IdServicioIngreso
             this.$refs.buscarCama.openForm(servicioTipoId, servicioId)
         },
@@ -277,7 +288,7 @@ export default {
 
 
         handleOrigen() {
-            
+
             this.$emit('changeOrigen')
         },
 
