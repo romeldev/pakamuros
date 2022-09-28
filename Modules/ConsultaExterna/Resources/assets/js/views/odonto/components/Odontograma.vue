@@ -111,6 +111,7 @@ import DienteInfIzq from "./catalogo/dientes/DienteInfIzq.vue";
 import ModalDiente from "./ModalDiente.vue";
 import { mapMutations, mapActions } from "vuex";
 export default {
+  name: "Odontograma",
   props: {
     tipo: { type: String, default: "ambos" },
     newDientes: { type: Array, default: () => new Array() },
@@ -124,6 +125,7 @@ export default {
     DienteInfIzq,
   },
   data: () => ({
+    leaded: false,
     odontograma: new Object(),
   }),
   computed: {
@@ -135,14 +137,30 @@ export default {
     },
   },
   watch: {
-    newDientes() {
-      this.updateDientes({
-        odontograma: this.odontograma,
-        dientes: this.newDientes,
-      });
+    /*newDientes() {
+
+      if (this.leaded) {
+        //console.log("WATHC ODONTO", this.odontograma);
+        this.updateDientes({
+          odontograma: this.odontograma,
+          dientes: this.newDientes,
+        });
+      }
+    },*/
+    newDientes: {
+      handler() {
+        if (this.leaded) {
+          this.updateDientes({
+            odontograma: this.odontograma,
+            dientes: this.newDientes,
+          });
+        }
+      },
+      inmmediate: true,
+      deep: true,
     },
   },
-  async created() {
+  async mounted() {
     await this.init();
   },
   methods: {
@@ -156,6 +174,7 @@ export default {
     }),
     async init() {
       this.odontograma = await this.loadOdontograma();
+      this.leaded = true;
     },
     selectDiente(diente, condiciones, posicion = "sup") {
       if (this.disabled) return;

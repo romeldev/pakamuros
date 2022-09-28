@@ -4,9 +4,11 @@ namespace Modules\ConsultaExterna\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\Especialista;
 use Modules\ConsultaExterna\Http\Resources\Odonto\EvaluacionResource;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
+use Modules\ConsultaExterna\Models\Odonto\CondicionDiente;
 use Modules\ConsultaExterna\Models\Odonto\Evaluacion;
 use Modules\ConsultaExterna\Models\Odonto\Odontograma;
 
@@ -48,6 +50,26 @@ class AtencionOdontologicaController extends Controller
 
     public function store(Request $request)
     {
-        $evaluacion = Evaluacion::create($request->all());
+        DB::beginTransaction();
+        try {
+            $evaluacion = Evaluacion::create($request->all());
+            $dientesIni = $request->dientesIniciales;
+            foreach ($dientesIni as $key => $diente) {
+                foreach ($diente['condiciones'] as $key => $condicion) {
+                    CondicionDiente::create([
+                        'evaluacion_id' => $evaluacion->id,
+                        'diente_id' => $diente['id'],
+                        'seccion_id' => $condicion['seccion_id'],
+                        'condicion_id' => $condicion['condicion_id'],
+                        'estado' => $condicion['estado']
+                    ]);
+                }
+            }
+            DB::commit();
+            return new EvaluacionResource($evaluacion);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
     }
 }

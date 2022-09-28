@@ -14,6 +14,27 @@ class EvaluacionResource extends JsonResource
      */
     public function toArray($request)
     {
+        return [
+            'id' => $this->id,
+            'atencion_id' => $this->atencion_id,
+            'paciente_id' => $this->paciente_id,
+            'paciente_text' => $this->paciente->FullName,
+            'paciente' => $this->paciente,
+            'paciente_hc' => $this->paciente_hc,
+            'etapa_vida_id' => $this->etapa_vida_id,
+            'etapa_vida' => $this->etapa_vida,
+            'fecha_estimada_parto' => $this->fecha_estimada_parto,
+            'cpn' => $this->cpn,
+            'edad_gestacional' => $this->edad_gestacional,
+            'especialista_id' => $this->especialista_id,
+            'especialista' => $this->especialista,
+            'especialista_text' => $this->especialista->FullName,
+            'dientesIniciales' => $this->dientesIniciales->groupBy('diente_id')->map(function ($item) {
+                return new PreProcDienteResource($item);
+            }),
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+        ];
         return parent::toArray($request);
     }
 }

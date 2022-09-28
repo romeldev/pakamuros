@@ -39,7 +39,7 @@ class ExamResource extends JsonResource
             "fecha_creacion_text"    => $this->fecha_creacion_text,
             "empleado_abrev"    => $this->empleado_abrev,
             "subexamenes"    => $this->subexamenes,
-            "empleado_valido"    => $this->empleado_valido,
+            "empleado_valido"    => $this->empleadoValido,
             "empleado_verifico"    => $this->empleado_verifico,
             "pruebas"    =>  PruebaResource::collection($this->pruebas),
             "area_laboratorio"    => $this->area_laboratorio,

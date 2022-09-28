@@ -36,43 +36,6 @@ export const odontoMod = {
         }
     },
     actions: {
-        GET_CONDICIONES({ commit }, { cudrante, dienteId }) {
-            let cuadrante = cudrante
-                .replace("_der", "")
-                .replace("_izq", "");
-            return state.odontograma[cuadrante].find(
-                (diente) => diente.id === dienteId
-            ).condiciones;
-        },
-        PROCESS_ODONTOGRAMA({ commit }, value) {
-            let odonto = new Object();
-            Object.keys(value).forEach(function (key) {
-                odonto[key] = value[key].map((diente) => new DienteClass(diente))
-            });
-            return odonto;
-        },
-        PROCESS_CONDICIONES_DIENTE(state, { odontograma, diente }) {
-            let cuadrante = diente.cuadrante_text
-                .replace("_der", "")
-                .replace("_izq", "");
-            let index = odontograma[cuadrante].findIndex(
-                (item) => item.id == diente.id
-            );
-            odontograma[cuadrante][index].condiciones = diente.condiciones;
-            return odontograma;
-        },
-        PROCESS_CONDICIONES_DIENTES({ commit, state, dispatch }, { odontograma, dientes }) {
-            dientes.forEach((diente) => {
-                let cuadrante = diente.cuadrante_text
-                    .replace("_der", "")
-                    .replace("_izq", "");
-                let index = odontograma[cuadrante].findIndex(
-                    (item) => item.id == diente.id
-                );
-                odontograma[cuadrante][index].condiciones = diente.condiciones;
-            });
-            return odontograma;
-        },
         async REQUEST_ODONTOGRAMA({ commit, state, dispatch }) {
             try {
                 let resp = await axios.get('/ce/common', { params: { service: 'getOdontograma' } })
@@ -89,6 +52,54 @@ export const odontoMod = {
             }
             return odontograma
         },
+        GET_CONDICIONES({ commit }, { cudrante, dienteId }) {
+            let cuadrante = cudrante
+                .replace("_der", "")
+                .replace("_izq", "");
+            return state.odontograma[cuadrante].find(
+                (diente) => diente.id === dienteId
+            ).condiciones;
+        },
+        PROCESS_ODONTOGRAMA({ commit }, value) {
+            let odonto = new Object();
+            Object.keys(value).forEach(function (key) {
+                odonto[key] = value[key].map((diente) => new DienteClass(diente))
+            });
+            return odonto;
+        },
+        PROCESS_DIENTES_RAW({ commit }, dientes) {
+            return dientes.map((diente) => new DienteClass(diente))
+        },
+        PROCESS_CONDICIONES_DIENTE(state, { odontograma, diente }) {
+            let cuadrante = diente.cuadrante_text
+                .replace("_der", "")
+                .replace("_izq", "");
+            let index = odontograma[cuadrante].findIndex(
+                (item) => item.id == diente.id
+            );
+            odontograma[cuadrante][index].condiciones = diente.condiciones;
+            return odontograma;
+        },
+        PROCESS_CONDICIONES_DIENTES({ commit, state, dispatch }, { odontograma, dientes }) {
+            //console.log('PROCESS_CONDICIONES_DIENTES',dientes);
+            dientes.forEach((diente) => {
+                let cuadrante = diente.cuadrante_text
+                    .replace("_der", "")
+                    .replace("_izq", "");
+                let index = odontograma[cuadrante].findIndex(
+                    (item) => item.id == diente.id
+                );
+                odontograma[cuadrante][index].condiciones = diente.condiciones;
+            });
+            return odontograma;
+        },
+        EXPORT_DIENTES({ commit, state, dispatch }, dientes) {
+            //CONVERT MAP CONDICIONES TO ARRAY
+            return dientes.map((diente) => {
+                diente.condiciones = Array.from(diente.condiciones.values());
+                return diente;
+            });
+        }
     },
     getters: {
         GET_ODONTOGRAMA(state) {

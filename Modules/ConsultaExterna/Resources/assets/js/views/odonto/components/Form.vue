@@ -156,18 +156,18 @@
                   :items="meta['especialistas']"
                   hide-details="auto"
                   label="Cirujano Dentista"
-                  v-model="paciente.especialista_id"
+                  v-model="form.especialista_id"
                 ></v-autocomplete>
               </div>
             </div>
           </v-card-text>
         </v-tab-item>
-        <v-tab-item>
+        <v-tab-item eager>
           <div class="row">
             <div class="col-md-6 text-center">
               <span>ODONTOGRAMA INICIAL</span>
               <odontograma
-                :newDientes="form.newdientesIniciales"
+                :newDientes="form.dientesIniciales"
                 @updated="updateDientesIniciales"
               ></odontograma>
             </div>
@@ -194,7 +194,7 @@ export default {
     tab: 0,
     icon: "mdi-clipboard-list",
     title: "FICHA DE EVALUACIÓN ODONTOLOGICA",
-    dialog: true,
+    dialog: false,
     dialogWidth: "50rem",
     metaService: "getMetaCRUDOdonto", //si es null no hace request
     meta: [],
@@ -206,10 +206,13 @@ export default {
     action: "create",
     condiciones: null,
     tipo: "ambos",
+    dientesIniciales: new Array(),
     form: new Form({
       id: null,
-      newdientesIniciales: new Array(),
+      dientesIniciales: new Array(),
+      exportdientesIniciales: new Array(),
       newdientes: new Array(),
+      exportientes: new Array(),
       atencion_id: null,
       paciente_id: null,
       paciente_hc: null,
@@ -256,6 +259,10 @@ export default {
       this.form.cpn = null;
       this.form.edad_gestacional = null;
     },
+    tab(val) {
+      let dientesIniciales = new Array(...this.form.dientesIniciales);
+      this.form.dientesIniciales = dientesIniciales;
+    },
   },
   async created() {
     await this.loadOdontograma();
@@ -265,6 +272,8 @@ export default {
     ...mapActions({
       loadOdontograma: "odontoMod/LOAD_ODONTOGRAMA",
       update: "odontoMod/PROCESS_CONDICIONES_DIENTE",
+      exportDientes: "odontoMod/EXPORT_DIENTES",
+      processDientesRaw: "odontoMod/PROCESS_DIENTES_RAW",
     }),
     ...mapMutations({
       setOdontograma: "odontoMod/SET_ODONTOGRAMA",
@@ -276,13 +285,16 @@ export default {
     async openForm(data) {
       this.form.clear();
       this.form.reset();
-      await this.getMeta();
+      //await this.getMeta();
       this.action = data.action;
       this.dialog = true;
-      this.form.dientes = await this.loadOdontograma();
+      //this.form.dientes = await this.loadOdontograma();
       if (data.item) {
-        this.item = data.item.examenPreDonacion;
-        this.form.innerAssignForm(this.item);
+        //convert object to array
+        let dientesIniciales = Object.values(data.item.dientesIniciales);
+        dientesIniciales = await this.processDientesRaw(dientesIniciales);
+        this.form.innerAssignForm(data.item);
+        this.form.dientesIniciales = new Array(...dientesIniciales);
       }
     },
     async getMeta() {
@@ -309,6 +321,8 @@ export default {
           !confirm("¿Realmente desea eliminar el registro?")
         )
           return;
+        await this.exportDientes(this.form.dientesIniciales);
+        await this.exportDientes(this.form.newdientes);
         const { data } = await this.form.req(
           `/${this.apiResource}`,
           this.action
@@ -366,16 +380,16 @@ export default {
       this.form.newdientes = newdientes;
     },
     async updateDientesIniciales(diente) {
-      let index = this.form.newdientesIniciales.findIndex(
+      let index = this.form.dientesIniciales.findIndex(
         (x) => x.id === diente.id
       );
-      let newdientesIniciales = new Array(...this.form.newdientesIniciales);
+      let dientesIniciales = new Array(...this.form.dientesIniciales);
       if (index !== -1) {
-        newdientesIniciales[index] = diente;
+        dientesIniciales[index] = diente;
       } else {
-        newdientesIniciales.push(diente);
+        dientesIniciales.push(diente);
       }
-      this.form.newdientesIniciales = newdientesIniciales;
+      this.form.dientesIniciales = dientesIniciales;
     },
     removeItem(index) {
       this.form.diagnosticos.splice(index, 1);
@@ -389,6 +403,7 @@ export default {
       this.form.edad = data.paciente.Edad;
       this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
       this.form.paciente_id = data.paciente.IdPaciente;
+      this.form.paciente_hc = data.paciente.NroHistoriaClinica;
     },
     cleared() {
       this.form.clear();
