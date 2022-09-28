@@ -29,12 +29,11 @@ class ExamenController extends Controller
             ->get()->groupBy('areaLaboratorio.Nombre');
             return $agrupados;
         });
-        $temp = ExamGrupedResource::collection($examenes);
-        //dd($temp);
+        //$temp = ExamGrupedResource::collection($examenes);
         $created_at = DB::table('OrdenesLaboratorio')->where('IdOrdenLaboratorio',$request->IdOrdenLaboratorio)->pluck('FechaCreacion')->first();
 
         if (!$examenes->isEmpty()) {
-            return ['status' => 200, 'message' => 'OK', 'examenes' => $temp,'created_at' => $created_at];
+            return ['status' => 200, 'message' => 'OK', 'examenes' => $examenes,'created_at' => $created_at];
         } else {
             return ['status' => 200, 'message' => 'OK', 'examenes' => $examenes];
         }
