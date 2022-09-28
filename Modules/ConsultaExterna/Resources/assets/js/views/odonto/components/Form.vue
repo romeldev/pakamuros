@@ -167,6 +167,7 @@
             <div class="col-md-6 text-center">
               <span>ODONTOGRAMA INICIAL</span>
               <odontograma
+                ref="odontogramaInicial"
                 :newDientes="form.dientesIniciales"
                 @updated="updateDientesIniciales"
               ></odontograma>
@@ -174,6 +175,7 @@
             <div class="col-md-6 text-center">
               <span>ODONTOGRAMA ACTUAL</span>
               <odontograma
+                ref="odontogramaActual"
                 :newDientes="form.newdientes"
                 @updated="updateDientes"
               ></odontograma>
@@ -281,6 +283,9 @@ export default {
     cleanForm() {
       this.form.clear();
       this.form.reset();
+      this.form.dientesIniciales = new Array();
+      this.$refs.odontogramaInicial.init();
+      this.$refs.odontogramaActual.init();
     },
     async openForm(data) {
       this.form.clear();

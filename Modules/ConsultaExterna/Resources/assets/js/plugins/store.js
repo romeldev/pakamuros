@@ -16,11 +16,12 @@ export const odontoMod = {
             state.sync = value;
         },
         SET_ODONTOGRAMA(state, value) {
-            Object.keys(value).forEach(function (key) {
+            state.odontograma = value;
+            /*Object.keys(value).forEach(function (key) {
                 state.odontograma[key] = value[key].map(
                     (diente) => new DienteClass(diente)
                 )
-            });
+            });*/
         },
         SET_CUADRANTE(state, { cuadrante, value }) {
             state.odontograma[cuadrante] = value;
@@ -38,8 +39,13 @@ export const odontoMod = {
     actions: {
         async REQUEST_ODONTOGRAMA({ commit, state, dispatch }) {
             try {
+                if (state.sync) {
+                    return Object.assign({}, state.odontograma);
+                }
                 let resp = await axios.get('/ce/common', { params: { service: 'getOdontograma' } })
-                return dispatch('PROCESS_ODONTOGRAMA', resp.data.odontograma);
+                commit('SET_ODONTOGRAMA', resp.data.odontograma)
+                commit('SET_SYNC', true)
+                return Object.assign({}, state.odontograma);
             } catch (error) {
                 return null;
             }
@@ -47,8 +53,7 @@ export const odontoMod = {
         async LOAD_ODONTOGRAMA({ commit, state, dispatch }) {
             let odontograma = await dispatch('REQUEST_ODONTOGRAMA');
             if (odontograma) {
-                commit('SET_ODONTOGRAMA', odontograma);
-                commit('SET_SYNC', true);
+                odontograma = await dispatch('PROCESS_ODONTOGRAMA', odontograma);
             }
             return odontograma
         },
@@ -82,6 +87,7 @@ export const odontoMod = {
         },
         PROCESS_CONDICIONES_DIENTES({ commit, state, dispatch }, { odontograma, dientes }) {
             //console.log('PROCESS_CONDICIONES_DIENTES',dientes);
+            odontograma = Object.assign({}, odontograma);
             dientes.forEach((diente) => {
                 let cuadrante = diente.cuadrante_text
                     .replace("_der", "")
