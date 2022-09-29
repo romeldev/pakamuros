@@ -78,4 +78,25 @@ class Condicion extends Model
     {
         return $this->hasMany(Condicion::class, 'parent_id');
     }
+
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Modules\ConsultaExterna\Http\Resources\Odonto\DienteCondResource
+     * @return String
+     */
+    public function getTextClass($cond)
+    {
+        return $cond->texto_class ?? ($cond->tiene_estado ? ($cond->estado ? 'blue--text' : 'red--text') : null);
+    }
+
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Modules\ConsultaExterna\Http\Resources\Odonto\DienteCondResource
+     * @return String
+     */
+    public function getClasses($cond){
+        return "$cond->clave". ($cond->tiene_estado ? ($cond->estado ? ' svg-blue' : ' svg-red') : '');
+    }
 }

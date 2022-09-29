@@ -19,7 +19,14 @@ class EvaluacionResource extends JsonResource
             'atencion_id' => $this->atencion_id,
             'paciente_id' => $this->paciente_id,
             'paciente_text' => $this->paciente->FullName,
-            'paciente' => $this->paciente,
+            'edad_text' => $this->edad_text,
+            'paciente' => [
+                'ApellidosNombres' => $this->paciente->FullName,
+                'FechaNacimientoText' => dateFormat($this->paciente->FechaNacimiento, 'Y-m-d'),
+                'tipoDocIdentidad' => needle($this->paciente->TipoDocIdentidad)->Descripcion,
+                'NroDocumento' => $this->paciente->NroDocumento,
+                'Telefono' => $this->paciente->Telefono,
+            ],
             'paciente_hc' => $this->paciente_hc,
             'etapa_vida_id' => $this->etapa_vida_id,
             'etapa_vida' => $this->etapa_vida,
@@ -32,6 +39,7 @@ class EvaluacionResource extends JsonResource
             'dientesIniciales' => $this->dientesIniciales->groupBy('diente_id')->map(function ($item) {
                 return new PreProcDienteResource($item);
             }),
+            'fecha_ultimo_tratamiento' => dateFormat($this->fecha_ultimo_tratamiento) ,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

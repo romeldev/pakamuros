@@ -34,7 +34,7 @@
                   :errorMessages="form.errors.get('atencion_id')"
                   ref="nroCuentaRef"
                   @selected="cargaSearchNroCuenta($event)"
-                  @cleared="cleared"
+                  @cleared="cleanForm"
                 ></SearchNroCuenta>
               </div>
               <div class="col-sm-6">
@@ -57,8 +57,8 @@
                   hide-details="auto"
                   label="EDAD"
                   v-model="form.edad_text"
-                  :error="form.errors.has('edad')"
-                  :error-messages="form.errors.get('edad')"
+                  :error="form.errors.has('edad_text')"
+                  :error-messages="form.errors.get('edad_text')"
                 ></v-text-field>
               </div>
               <div class="col-sm-3">
@@ -88,10 +88,10 @@
                   outlined
                   hide-details="auto"
                   label="N° HC"
-                  v-model="paciente.NroHistoriaClinica"
+                  v-model="form.paciente_hc"
                   readonly
-                  :error="form.errors.has('NroHistoriaClinica')"
-                  :error-messages="form.errors.get('NroHistoriaClinica')"
+                  :error="form.errors.has('paciente_hc')"
+                  :error-messages="form.errors.get('paciente_hc')"
                 ></v-text-field>
               </div>
               <div class="col-sm-3">
@@ -125,7 +125,9 @@
                   type="date"
                   hide-details="auto"
                   label="Fecha Est. Parto"
-                  v-model="paciente.fecha_estimada_parto"
+                  v-model="form.fecha_estimada_parto"
+                  :error="form.errors.has('fecha_estimada_parto')"
+                  :error-messages="form.errors.get('fecha_estimada_parto')"
                 ></v-text-field>
               </div>
               <div class="col-sm-3" v-if="esGestante">
@@ -135,8 +137,9 @@
                   type="number"
                   hide-details="auto"
                   label="CPN(N°)"
-                  v-model="paciente.cpn"
-                  readonly
+                  v-model="form.cpn"
+                  :error="form.errors.has('cpn')"
+                  :error-messages="form.errors.get('cpn')"
                 ></v-text-field>
               </div>
               <div class="col-sm-3" v-if="esGestante">
@@ -145,11 +148,12 @@
                   outlined
                   hide-details="auto"
                   label="Edad Gestacional"
-                  v-model="paciente.edad_gestacional"
-                  readonly
+                  v-model="form.edad_gestacional"
+                  :error="form.errors.has('edad_gestacional')"
+                  :error-messages="form.errors.get('edad_gestacional')"
                 ></v-text-field>
               </div>
-              <div class="col-sm-3">
+              <div class="col-sm-6">
                 <v-autocomplete
                   dense
                   outlined
@@ -157,14 +161,16 @@
                   hide-details="auto"
                   label="Cirujano Dentista"
                   v-model="form.especialista_id"
+                  :error="form.errors.has('especialista_id')"
+                  :error-messages="form.errors.get('especialista_id')"
                 ></v-autocomplete>
               </div>
             </div>
           </v-card-text>
         </v-tab-item>
         <v-tab-item eager>
-          <div class="row">
-            <div class="col-md-6 text-center">
+          <div class="row justify-content-around">
+            <div class="col-auto text-center">
               <span>ODONTOGRAMA INICIAL</span>
               <odontograma
                 ref="odontogramaInicial"
@@ -172,7 +178,7 @@
                 @updated="updateDientesIniciales"
               ></odontograma>
             </div>
-            <div class="col-md-6 text-center">
+            <div v-show="!isStore" class="col-auto text-center">
               <span>ODONTOGRAMA ACTUAL</span>
               <odontograma
                 ref="odontogramaActual"
@@ -212,36 +218,23 @@ export default {
     form: new Form({
       id: null,
       dientesIniciales: new Array(),
-      exportdientesIniciales: new Array(),
       newdientes: new Array(),
-      exportientes: new Array(),
       atencion_id: null,
       paciente_id: null,
       paciente_hc: null,
-      especialista_id: null,
       etapa_vida_id: null,
       fecha_estimada_parto: null,
+      edad_text: null,
       cpn: null,
       edad_gestacional: null,
+      especialista_id: null,
     }),
     paciente: new Form({
-      IdPaciente: null,
-      FechaNacimientoText: null,
-      NroHistoriaClinica: null,
-      Telefono: null,
       ApellidosNombres: null,
+      FechaNacimientoText: null,
       tipoDocIdentidad: null,
       NroDocumento: null,
-      DireccionDomicilio: null,
-      Edad: null,
-      TipoEdad: null,
-    }),
-    atencion: new Form({
-      IdAtencion: null,
-      FechaAtencion: null,
-      NroAtencion: null,
-      IdPaciente: null,
-      ApellidosNombres: null,
+      Telefono: null,
     }),
     RespHeaders: [
       { text: "CIE10", value: "CodigoCIE10", sortable: false },
@@ -252,6 +245,9 @@ export default {
   computed: {
     readonly() {
       return this.action === "delete" || this.action === "show";
+    },
+    isStore() {
+      return this.action === "create";
     },
   },
   watch: {
@@ -284,8 +280,11 @@ export default {
       this.form.clear();
       this.form.reset();
       this.form.dientesIniciales = new Array();
+      this.paciente.clear();
+      this.paciente.reset();
       this.$refs.odontogramaInicial.init();
       this.$refs.odontogramaActual.init();
+      this.$refs.nroCuentaRef.nroCuenta = null;
     },
     async openForm(data) {
       this.form.clear();
@@ -293,12 +292,12 @@ export default {
       //await this.getMeta();
       this.action = data.action;
       this.dialog = true;
-      //this.form.dientes = await this.loadOdontograma();
       if (data.item) {
-        //convert object to array
         let dientesIniciales = Object.values(data.item.dientesIniciales);
         dientesIniciales = await this.processDientesRaw(dientesIniciales);
+        this.$refs.nroCuentaRef.nroCuenta = data.item.atencion_id;
         this.form.innerAssignForm(data.item);
+        this.paciente.innerAssignForm(data.item.paciente);
         this.form.dientesIniciales = new Array(...dientesIniciales);
       }
     },
@@ -371,8 +370,8 @@ export default {
       return success;
     },
     closeForm() {
-      this.dialog = false;
       this.cleanForm();
+      this.dialog = false;
     },
     async updateDientes(diente) {
       let index = this.form.newdientes.findIndex((x) => x.id === diente.id);
@@ -396,25 +395,13 @@ export default {
       }
       this.form.dientesIniciales = dientesIniciales;
     },
-    removeItem(index) {
-      this.form.diagnosticos.splice(index, 1);
-    },
     cargaSearchNroCuenta(data) {
       this.paciente.innerAssignForm(data.paciente);
       //this.atencion.innerAssignForm(data.atencion);
-      this.form.servicio_id = data.atencion.IdServicioIngreso;
       this.form.atencion_id = data.atencion.IdAtencion;
-      this.form.tipo_edad_id = data.paciente.IdTipoEdad;
-      this.form.edad = data.paciente.Edad;
-      this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
+      this.form.edad_text = data.paciente.Edad + " " + data.paciente.TipoEdad;
       this.form.paciente_id = data.paciente.IdPaciente;
       this.form.paciente_hc = data.paciente.NroHistoriaClinica;
-    },
-    cleared() {
-      this.form.clear();
-      this.form.reset();
-      this.paciente.clear();
-      this.paciente.reset();
     },
   },
 };

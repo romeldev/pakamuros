@@ -1,0 +1,84 @@
+<?php
+
+namespace Modules\ConsultaExterna\Http\Controllers\Odonto;
+
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\BancoSangre\Models\Especialista;
+use Modules\ConsultaExterna\Http\Resources\Odonto\EvaluacionResource;
+use Modules\ConsultaExterna\Models\Odonto\Condicion;
+use Modules\ConsultaExterna\Models\Odonto\CondicionDiente;
+use Modules\ConsultaExterna\Models\Odonto\Evaluacion;
+use Modules\ConsultaExterna\Models\Odonto\Odontograma;
+
+class EvaluacionController extends Controller
+{
+    public function filter(Request $request)
+    {
+        $data = [];
+        $data['especialistas'] = Especialista::DisplaySelect();
+        $data['condiciones'] = Condicion::DisplaySelect();
+        return response()->json($data);
+    }
+
+    public function records(Request $request)
+    {
+        $raw = $this->getRecords();
+        return EvaluacionResource::collection($raw->paginate());
+    }
+
+    private function getRecords()
+    {
+        $query = Evaluacion::query()->orderBy('fecha_ultimo_tratamiento', 'desc');
+
+        return $query;
+    }
+
+    public function print(Evaluacion $evaluacion)
+    {
+        $request = $evaluacion->request;
+        $odonto = Odontograma::first();
+        $data['odontograma'] =  $odonto->original_dientes;
+        $data['evaluacion'] = ((new EvaluacionResource($evaluacion))->response()->getData(true))['data'];
+        //dd($data['evaluacion']['dientesIniciales'][15]['preProcCond']);
+        $pdf = snappy([
+            "title" => "ORDEN HOSPIZACION",
+            "page-size" => "Legal",
+            "margin-top" => "10mm",
+            "margin-right" => "0mm",
+            "margin-bottom" => "0mm",
+            "margin-left" => "0mm"
+        ]);
+        //$pdf->loadHeaderView('pdf.common.header_landscape');
+        //return view('pdf.consulta_externa.odonto.demo', $data);
+        $pdf->loadView('pdf.consulta_externa.odonto.demo', $data);
+        return $pdf->stream();
+        //return view('pdf.consulta_externa.odonto.demo');
+    }
+
+    public function store(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $evaluacion = Evaluacion::create($request->all());
+            $dientesIni = $request->dientesIniciales;
+            foreach ($dientesIni as $key => $diente) {
+                foreach ($diente['condiciones'] as $key => $condicion) {
+                    CondicionDiente::create([
+                        'evaluacion_id' => $evaluacion->id,
+                        'diente_id' => $diente['id'],
+                        'seccion_id' => $condicion['seccion_id'],
+                        'condicion_id' => $condicion['condicion_id'],
+                        'estado' => $condicion['estado']
+                    ]);
+                }
+            }
+            DB::commit();
+            return new EvaluacionResource($evaluacion);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+}

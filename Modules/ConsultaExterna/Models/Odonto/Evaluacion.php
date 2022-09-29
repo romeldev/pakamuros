@@ -19,9 +19,18 @@ class Evaluacion extends Model
         'paciente_hc',
         'etapa_vida_id',
         'fecha_estimada_parto',
+        'edad_text',
         'cpn',
         'edad_gestacional',
         'especialista_id',
+        'fecha_ultimo_tratamiento'
+    ];
+
+    protected $casts = [
+        'fecha_estimada_parto' => 'date:d-m-Y',
+        'etapa_vida_id' => 'integer',
+        'especialista_id' => 'integer',
+        'paciente_id' => 'integer',
     ];
 
     public function etapaVida()
@@ -46,6 +55,6 @@ class Evaluacion extends Model
 
     public function dientesIniciales()
     {
-        return $this->hasMany(CondicionDiente::class, 'evaluacion_id')->with('diente','condicion');
+        return $this->hasMany(CondicionDiente::class, 'evaluacion_id')->with('diente', 'condicion');
     }
 }

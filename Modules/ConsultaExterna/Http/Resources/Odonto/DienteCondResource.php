@@ -15,6 +15,7 @@ class DienteCondResource extends JsonResource
     public function toArray($request)
     {
         $cond = $this->condicion;
+        $cond->estado = $this->estado;
         return [
             'condicion_clave' => $cond->clave,
             'condicion_id' => $cond->id,
@@ -28,6 +29,8 @@ class DienteCondResource extends JsonResource
             'texto' => $cond->texto,
             'texto_class' => $cond->texto_class,
             'tiene_estado' => $cond->tiene_estado,
+            'getTextClass' => $cond->getTextClass($cond),
+            'getClasses' => $cond->getClasses($cond),
         ];
         return parent::toArray($request);
     }

@@ -47,7 +47,7 @@ class Diente extends Model
 
     public function getTransformSvgAttribute()
     {
-        $cuadrante = str_replace( '_infante', "",$this->cuadrante_text);
+        $cuadrante = str_replace('_infante', "", $this->cuadrante_text);
         switch ($cuadrante) {
             case "sup_izq":
                 return "scale(-1,1)";
@@ -58,5 +58,56 @@ class Diente extends Model
             default:
                 return "";
         }
+    }
+
+    public function getComponentNameAttribute()
+    {
+        $cuadrante = str_replace('_infante', "", $this->cuadrante_text);
+        switch ($cuadrante) {
+            case "sup_izq":
+                return "DienteSupIzq";
+            case "sup_der":
+                return "DienteSupDer";
+            case "inf_der":
+                return "DienteInfDer";
+            case "inf_izq":
+                return "DienteInfIzq";
+            default:
+                return "";
+        }
+    }
+
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Modules\ConsultaExterna\Http\Resources\Odonto\DienteCondResource
+     * @return String
+     */
+    public function getCondText($condiciones)
+    {
+        $text = [];
+        foreach ($condiciones as $condicion) {
+            array_push($text, $condicion['texto']);
+        }
+        //REMOVE DUPLICATES
+        $text = array_unique($text);
+        return implode(', ', $text);
+    }
+
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Modules\ConsultaExterna\Http\Resources\Odonto\DienteCondResource
+     * @return String
+     */
+    public function getClassText($condiciones)
+    {
+        $text = "";
+        foreach ($condiciones as $condicion) {
+            if ($condicion['getTextClass']) {
+                $text = $condicion['getTextClass'];
+            }
+        }
+        return $text;
     }
 }

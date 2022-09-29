@@ -16,16 +16,15 @@ Route::group(['prefix' => 'ce'], function () {
     Route::get('common', 'CommonController@index');
 
     // ATENCIONES
-    Route::group(['prefix' => 'atencion'], function () {
+    Route::group(['prefix' => 'atencion', 'namespace' => 'Odonto'], function () {
 
         // ATENCIONES ODONTOLOGICAS - CONSULTA EXTERNA
         Route::group(['prefix' => 'odonto'], function () {
-            Route::post('', 'AtencionOdontologicaController@store');
-            Route::get('filter', 'AtencionOdontologicaController@filter');
-            Route::get('records', 'AtencionOdontologicaController@records');
-            Route::get('print', 'AtencionOdontologicaController@print');
-            Route::get('{type}', 'AtencionOdontologicaController@download');
+            Route::post('', 'EvaluacionController@store');
+            Route::get('filter', 'EvaluacionController@filter');
+            Route::get('records', 'EvaluacionController@records');
+            Route::get('print/{evaluacion}', 'EvaluacionController@print');
+            Route::get('{type}', 'EvaluacionController@download');
         });
-
     });
 });

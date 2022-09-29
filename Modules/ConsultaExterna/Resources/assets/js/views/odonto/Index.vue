@@ -58,9 +58,9 @@
             </template>
             <v-list dense>
               <v-list-item @click="print(item)">
-                <v-list-item-title class="success--text">
-                  <v-icon left x-small color="success"> mdi-printer </v-icon>
-                  GENERAR ORDEN
+                <v-list-item-title class="error--text">
+                  <v-icon left x-small color="error"> mdi-printer </v-icon>
+                  GENERAR PDF
                 </v-list-item-title>
               </v-list-item>
               <v-list-item @click="edit(item)">
@@ -123,16 +123,28 @@ export default {
         value: "paciente_text",
       },
       {
+        text: "Edad",
+        align: "start",
+        sortable: false,
+        value: "edad_text",
+      },
+      {
         text: "Especialista",
         align: "start",
         sortable: false,
         value: "especialista_text",
       },
       {
+        text: "Ult.Tratamiento",
+        align: "start",
+        sortable: false,
+        value: "fecha_ultimo_tratamiento",
+      },
+      {
         text: "Reg.",
         align: "start",
         sortable: false,
-        value: "created_at",
+        value: "fecha_ultimo_tratamiento",
       },
       {
         text: "",
@@ -159,7 +171,7 @@ export default {
       }
     },
     edit(item) {
-      let data = { action: "create", item: item };
+      let data = { action: "edit", item: item };
       this.$refs.frmRef.openForm(data);
     },
   },
