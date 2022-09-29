@@ -2,6 +2,8 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
+
 class FactOrdenServicioPago extends ModelSIGH {
 
     use \Awobaz\Compoships\Compoships;

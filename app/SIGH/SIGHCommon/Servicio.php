@@ -2,6 +2,10 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
+use App\SIGH\SIGHMaster\Especialidad;
+use App\SIGH\SIGHMaster\TipoServicio;
+
 class Servicio extends ModelSIGH {
 
     protected $table = 'Servicios';
@@ -41,4 +45,14 @@ class Servicio extends ModelSIGH {
         'emergenciaCorrelativo',
         'NoUsaMensajeTexto',
     ];
+
+    public function tipoServicio()
+    {
+        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio');
+    }
+
+    public function especialidad()
+    {
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');
+    }
 }

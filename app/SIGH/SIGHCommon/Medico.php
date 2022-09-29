@@ -2,6 +2,8 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
+
 class Medico extends ModelSIGH {
 
     protected $table = 'Medicos';

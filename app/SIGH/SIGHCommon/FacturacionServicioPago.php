@@ -2,6 +2,8 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
+
 class FacturacionServicioPago extends ModelSIGH {
 
     protected $table = 'FacturacionServicioPagos';

@@ -2,6 +2,8 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
+
 class SunasaPacienteHistorico extends ModelSIGH {
 
     protected $table = 'SunasaPacientesHistoricos';

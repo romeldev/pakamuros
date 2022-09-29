@@ -2,6 +2,7 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
 use App\Services\Procedure;
 use sghTipoNumeracionDeNroHistoria;
 

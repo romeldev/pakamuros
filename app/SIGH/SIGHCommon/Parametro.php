@@ -2,6 +2,8 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
+
 class Parametro extends ModelSIGH {
 
     protected $table = 'parametros';

@@ -4,7 +4,7 @@ namespace Modules\Emergencia\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class AtencionEmergenciaDetalleResource extends JsonResource
+class AtencionDetalleResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

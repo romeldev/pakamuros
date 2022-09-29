@@ -16,6 +16,7 @@ use App\SIGH\SIGHCommon\Paciente;
 use App\SIGH\SIGHCommon\PacienteDatosAdd;
 use App\SIGH\SIGHCommon\HistoriaClinica;
 use App\SIGH\SIGHCommon\Medico;
+use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHCommon\Ubigeo;
 use App\SIGH\SIGHGalen\AdmisionEmergenciaAgregar;
 use App\SIGH\SIGHNegocios\ReglasAdminision;
@@ -33,42 +34,31 @@ class TestController extends Controller
 
     public function index(Request $request)
     {
-        
-    //     SELECT
-    //     dbo.Atenciones.IdTipoServicio,
-    //     dbo.Atenciones.IdPaciente,
-    //     dbo.Atenciones.IdAtencion,
-    //     dbo.Atenciones.IdCuentaAtencion,
-    //     dbo.Pacientes.ApellidoPaterno,
-    //     dbo.Pacientes.ApellidoMaterno,
-    //     dbo.Pacientes.PrimerNombre,
-    //     dbo.Pacientes.SegundoNombre,
-    //     dbo.Pacientes.NroHistoriaClinica,
-    //     dbo.Pacientes.FechaNacimiento AS FecNacim,
-    //     CONVERT(char(10), dbo.Atenciones.FechaIngreso, 103) AS FechaIngreso,
-    //     dbo.Atenciones.HoraIngreso,
-    //     CONVERT(char(10), dbo.Atenciones.FechaEgreso, 103) AS FechaEgreso,
-    //     dbo.Atenciones.HoraEgreso,
-    //     dbo.Servicios.Nombre AS ServicioActual,
-    //     dbo.Atenciones.Edad AS Edad,
-    //     dbo.Pacientes.IdTipoNumeracion,
-    //     dbo.Atenciones.IdServicioIngreso,
-    //     dbo.TiposNumeracionHistoria.Descripcion AS TipoNumeracion,
-    //     CONVERT(
-    //         char(10),
-    //         dbo.Atenciones.FechaEgresoAdministrativo,
-    //         103
-    //     ) AS FechaEgresoAdministrativo,
-    //     dbo.Atenciones.HoraEgresoAdministrativo,
-    //     dbo.FuentesFinanciamiento.Descripcion AS [Plan],
-    //     dbo.Atenciones.idEstadoAtencion,
-    //     dbo.atenciones.idMedicoEgreso
-    // FROM
-    //     dbo.Atenciones
-    //     LEFT OUTER JOIN dbo.FuentesFinanciamiento ON dbo.Atenciones.idFuenteFinanciamiento = dbo.FuentesFinanciamiento.IdFuenteFinanciamiento
-    //     LEFT OUTER JOIN dbo.Servicios ON dbo.Atenciones.IdServicioEgreso = dbo.Servicios.IdServicio
-    //     LEFT OUTER JOIN dbo.Pacientes ON dbo.Atenciones.IdPaciente = dbo.Pacientes.IdPaciente
-    //     LEFT OUTER JOIN dbo.TiposNumeracionHistoria ON dbo.Pacientes.IdTipoNumeracion = dbo.TiposNumeracionHistoria.IdTipoNumeracion    
+
+
+        $data = Procedure::DevuelveServiciosDelHospitalFiltro('(2,4) ORDER BY dbo.TiposServicio.Descripcion,dbo.Servicios.Nombre');
+
+        dd($data);
+        $servicios = Servicio::with('tipoServicio')->whereIn('IdTipoServicio', [2, 4])
+        ->join('TiposServicio', 'TiposServicio.IdTipoServicio', 'Servicios.IdTipoServicio')
+        ->orderBy('Nombre')
+        // ->orderBy('TiposServicio.Descripcion')
+        ->select('Servicios.IdServicio')
+        ->get();
+
+        $servicios = $servicios->map(function($servicio){
+            $descrip = implode(" - ", [
+                $servicio->Nombre,
+                $servicio->especialidad->Nombre,
+                $servicio->tipoServicio->Descripcion
+            ]);
+            return [
+                'IdServicio' => $servicio->IdServicio,
+                'DservicioHosp' => $descrip,
+            ];
+        });
+
+        dd($servicios->toArray());
     }
 
 

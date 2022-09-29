@@ -2,6 +2,7 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 

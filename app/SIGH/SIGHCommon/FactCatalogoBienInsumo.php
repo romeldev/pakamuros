@@ -2,6 +2,8 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
+
 class FactCatalogoBienInsumo extends ModelSIGH {
 
     protected $table = 'FactCatalogoBienesInsumos';

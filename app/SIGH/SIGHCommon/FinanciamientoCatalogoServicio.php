@@ -2,6 +2,7 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
 
 //TODO no existe tabla
 class FinanciamientoCatalogoServicio extends ModelSIGH {

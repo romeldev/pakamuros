@@ -2,6 +2,8 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
+
 class Paciente extends ModelSIGH {
 
     protected $table = 'Pacientes';
@@ -91,6 +93,11 @@ class Paciente extends ModelSIGH {
     public function historia()
     {
         return $this->belongsTo(HistoriaClinica::class, 'NroHistoriaClinica', 'NroHistoriaClinica');
+    }
+
+    public function tipoNumeracionHistoria()
+    {
+        return $this->belongsTo(TipoNumeracionHistoria::class, 'IdTipoNumeracion', 'IdTipoNumeracion');
     }
 
     public function datosAdicionales()

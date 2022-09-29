@@ -52,6 +52,13 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
+    public function getMetaAdmisionIndex($request)
+    {
+        $data['servicios'] = Procedure::DevuelveServiciosDelHospitalFiltro('(2,4) ORDER BY dbo.TiposServicio.Descripcion,dbo.Servicios.Nombre');
+        return response()->json($data);
+    }
+
+
     public function getMetaDinamicCuasasEM($request)
     {
         $datasets = $request->datasets;
@@ -92,4 +99,7 @@ class CommonController extends Controller
         }
         return response()->json($data);
     }
+
+
+    
 }

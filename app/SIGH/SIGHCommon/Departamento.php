@@ -2,6 +2,7 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Departamento extends ModelSIGH {

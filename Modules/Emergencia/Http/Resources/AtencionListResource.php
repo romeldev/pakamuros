@@ -16,14 +16,15 @@ class AtencionListResource extends JsonResource
     {
         return [
             'IdAtencion' => $this->IdAtencion,
+            'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'Paciente' => $this->paciente->ApellidosNombres,
             'NroHistoriaClinica' => $this->paciente->NroHistoriaClinica,
             'FechaNacimiento' => $this->paciente->FechaNacimiento,
             'FechaIngreso' => $this->FechaIngreso,
             'FechaEgreso' => $this->FechaEgreso,
             'ServicioActual' => $this->servicioIngreso->Nombre,
-            'TipoNumeracion' => $this->paciente->IdTipoNumeracion,
-            'Plan' => $this->IdFormaPago,
+            'TipoNumeracion' => $this->paciente->tipoNumeracionHistoria->Descripcion,
+            'Plan' => $this->fuenteFinanciamiento->Descripcion,
         ];
     }
 }

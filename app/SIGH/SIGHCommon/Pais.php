@@ -2,6 +2,8 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\Models\ModelSIGH;
+
 class Pais extends ModelSIGH {
 
     protected $table = 'Paises';
