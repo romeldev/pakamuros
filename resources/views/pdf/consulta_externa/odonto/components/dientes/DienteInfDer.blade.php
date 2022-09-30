@@ -145,4 +145,10 @@ $cond = needle($customDiente)->preProcCond;
     @if (needle($cond)->corona)
         <polygon points="10,40 50,40 50,80 10,80" class="svg-corona {{ needle(needle($cond)->corona)->getClasses }}" />
     @endif
+    @if (needle($cond)->diastema)
+        <g>
+            <path class="svg-diastema" d="M0 35 C 10 50, 10 75, 0 90"></path>
+            <path class="svg-diastema" d="M20 35 C 10 50, 10 75, 20 90"></path>
+        </g>
+    @endif
 </svg>

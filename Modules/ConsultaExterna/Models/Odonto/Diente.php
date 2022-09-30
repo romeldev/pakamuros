@@ -77,6 +77,10 @@ class Diente extends Model
         }
     }
 
+    public function getNameAttribute(){
+        return $this->cuadrante . $this->posicion;
+    }
+
     /**
      * Transform the resource into an array.
      *

@@ -1,29 +1,13 @@
-@switch($diente->ComponentName)
-    @case('DienteSupIzq')
-        @include('pdf.consulta_externa.odonto.components.dientes.DienteSupIzq', [
-            'diente' => $diente,
-            'customDiente' => $customDiente,
-        ])
-    @break
-
-    @case('DienteSupDer')
-        @include('pdf.consulta_externa.odonto.components.dientes.DienteSupDer', [
-            'diente' => $diente,
-            'customDiente' => $customDiente,
-        ])
-    @break
-
-    @case('DienteInfDer')
-        @include('pdf.consulta_externa.odonto.components.dientes.DienteInfDer', [
-            'diente' => $diente,
-            'customDiente' => $customDiente,
-        ])
-    @break
-
-    @case('DienteInfIzq')
-        @include('pdf.consulta_externa.odonto.components.dientes.DienteInfIzq', [
-            'diente' => $diente,
-            'customDiente' => $customDiente,
-        ])
-    @break
-@endswitch
+<div class="odonto-col-end">
+    <div class="align-self-end">
+        <strong class="info-text-xs {{ needle($customDiente)->getClassText }}">{{ needle($customDiente)->getCondText }}
+        </strong>
+    </div>
+    <div class="align-self-end">
+        <strong class="info-text-xs">{{ $diente->Name }}</strong>
+    </div>
+    @include("pdf.consulta_externa.odonto.components.dientes.$diente->ComponentName", [
+        'diente' => $diente,
+        'customDiente' => $customDiente,
+    ])
+</div>

@@ -35,13 +35,13 @@ class EvaluacionController extends Controller
         return $query;
     }
 
-    public function print(Evaluacion $evaluacion)
+    public function print(Evaluacion $evaluacion, Request $request)
     {
-        $request = $evaluacion->request;
+        //$request = $evaluacion->request;
         $odonto = Odontograma::first();
         $data['odontograma'] =  $odonto->original_dientes;
         $data['evaluacion'] = ((new EvaluacionResource($evaluacion))->response()->getData(true))['data'];
-        //dd($data['evaluacion']['dientesIniciales'][15]['preProcCond']);
+        //dd($data['evaluacion']['dientesIniciales'][15]);
         $pdf = snappy([
             "title" => "ORDEN HOSPIZACION",
             "page-size" => "Legal",
@@ -51,7 +51,9 @@ class EvaluacionController extends Controller
             "margin-left" => "0mm"
         ]);
         //$pdf->loadHeaderView('pdf.common.header_landscape');
-        //return view('pdf.consulta_externa.odonto.demo', $data);
+        if ($request->view) {
+            return view('pdf.consulta_externa.odonto.demo', $data);
+        }
         $pdf->loadView('pdf.consulta_externa.odonto.demo', $data);
         return $pdf->stream();
         //return view('pdf.consulta_externa.odonto.demo');
