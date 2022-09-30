@@ -11,8 +11,8 @@
                         hide-details="auto"
                         return-object
                         append-icon="mdi-magnify"
-                        :error="formT.errors.has('formT.IdMedicoOrdena')"
-                        :error-messages="formT.errors.get('formT.IdMedicoOrdena')"
+                        :error="formT.errors.has('IdMedicoOrdena')"
+                        :error-messages="formT.errors.get('IdMedicoOrdena')"
                     ></v-autocomplete>
                 </v-col>
 
@@ -26,8 +26,8 @@
                         return-object
                         append-icon="mdi-magnify"
                         @change="getMedicosRecepcion()"
-                        :error="formT.errors.has('formT.IdServicioRecepcion')"
-                        :error-messages="formT.errors.get('formT.IdServicioRecepcion')"
+                        :error="formT.errors.has('IdServicioRecepcion')"
+                        :error-messages="formT.errors.get('IdServicioRecepcion')"
                     ></v-autocomplete>
                 </v-col>
 
@@ -40,8 +40,8 @@
                         hide-details="auto"
                         return-object
                         append-icon="mdi-magnify"
-                        :error="formT.errors.has('formT.IdMedicoRecepcion')"
-                        :error-messages="formT.errors.get('formT.IdMedicoRecepcion')"
+                        :error="formT.errors.has('IdMedicoRecepcion')"
+                        :error-messages="formT.errors.get('IdMedicoRecepcion')"
                     ></v-autocomplete>
                 </v-col>
 
@@ -54,8 +54,8 @@
                         hide-details="auto"
                         return-object
                         append-icon="mdi-magnify"
-                        :error="formT.errors.has('formT.IdCama')"
-                        :error-messages="formT.errors.get('formT.IdCama')"
+                        :error="formT.errors.has('IdCama')"
+                        :error-messages="formT.errors.get('IdCama')"
                     ></v-autocomplete>
                 </v-col>
 
@@ -68,9 +68,18 @@
                         hide-details="auto"
                         append-outer-icon="mdi-plus"
                         @click:append-outer="addTransferencia()"
-                        :error="formT.errors.has('formT.FechaRecepcion')"
-                        :error-messages="formT.errors.get('formT.FechaRecepcion')"
-                    ></v-text-field>
+                        :error="formT.errors.has('FechaRecepcion')"
+                        :error-messages="formT.errors.get('FechaRecepcion')"
+                    >
+                        <template #append-outer>
+                            <v-btn icon small title="Agregar"
+                                :loading="validating"
+                                @click="addTransferencia()"
+                            >
+                                <v-icon>mdi-plus</v-icon>
+                            </v-btn>
+                        </template>
+                    </v-text-field>
                 </v-col>
              
 
@@ -95,6 +104,8 @@
 export default {
     data() {
         return {
+            validating: false,
+
             items: [],
 
             headers: [
@@ -137,8 +148,6 @@ export default {
     methods: {
         async addTransferencia() {
             const validate = await this.validateAgregarTransferencia();
-
-            console.log('validate', this.formT.data())
             if(validate) {
                 this.transferencias.push({
 
@@ -177,6 +186,7 @@ export default {
 
         async validateAgregarTransferencia() {
             try {
+                this.validating = true
                 const formData = {
                     IdMedicoOrdena: this.formT.MedicoOrdena? this.formT.MedicoOrdena.IdMedico: null,
                     IdServicioRecepcion: this.formT.ServicioRecepcion? this.formT.ServicioRecepcion.IdServicio: null,
@@ -191,10 +201,14 @@ export default {
                 }
                 return true
             } catch (error) {
-                console.log(error.response)
-                this.$toast('error', error.message)
+                if(error.response && error.response.status != 422){
+                    this.$toast('error', error.message)
+                }
+                console.log('form errors', this.formT.errors)
                 return false
-            } 
+            } finally {
+                this.validating = false
+            }
         },
 
         //API

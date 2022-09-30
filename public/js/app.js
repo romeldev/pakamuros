@@ -22967,9 +22967,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
+      validating: false,
       items: [],
       headers: [{
         text: 'F.Transf',
@@ -23025,7 +23035,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
               case 2:
                 validate = _context.sent;
-                console.log('validate', _this.formT.data());
 
                 if (validate) {
                   _this.transferencias.push({
@@ -23040,7 +23049,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   });
                 }
 
-              case 5:
+              case 4:
               case "end":
                 return _context.stop();
             }
@@ -23138,46 +23147,54 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context5.prev = _context5.next) {
               case 0:
                 _context5.prev = 0;
+                _this5.validating = true;
                 formData = {
                   IdMedicoOrdena: _this5.formT.MedicoOrdena ? _this5.formT.MedicoOrdena.IdMedico : null,
                   IdServicioRecepcion: _this5.formT.ServicioRecepcion ? _this5.formT.ServicioRecepcion.IdServicio : null,
                   IdMedicoRecepcion: _this5.formT.MedicoRecepcion ? _this5.formT.MedicoRecepcion.IdMedico : null,
                   FechaRecepcion: _this5.formT.FechaRecepcion
                 };
-                _context5.next = 4;
+                _context5.next = 5;
                 return _this5.formT.post('/emergencia/admision/validate-agregar-transf', {
                   data: formData
                 });
 
-              case 4:
+              case 5:
                 _yield$_this5$formT$p = _context5.sent;
                 data = _yield$_this5$formT$p.data;
 
                 if (!(data.status == false)) {
-                  _context5.next = 8;
+                  _context5.next = 9;
                   break;
                 }
 
                 return _context5.abrupt("return", false);
 
-              case 8:
+              case 9:
                 return _context5.abrupt("return", true);
 
-              case 11:
-                _context5.prev = 11;
+              case 12:
+                _context5.prev = 12;
                 _context5.t0 = _context5["catch"](0);
-                console.log(_context5.t0.response);
 
-                _this5.$toast('error', _context5.t0.message);
+                if (_context5.t0.response && _context5.t0.response.status != 422) {
+                  _this5.$toast('error', _context5.t0.message);
+                }
 
+                console.log('form errors', _this5.formT.errors);
                 return _context5.abrupt("return", false);
 
-              case 16:
+              case 17:
+                _context5.prev = 17;
+                _this5.validating = false;
+                return _context5.finish(17);
+
+              case 20:
               case "end":
                 return _context5.stop();
             }
           }
-        }, _callee5, null, [[0, 11]]);
+        }, _callee5, null, [[0, 12, 17, 20]]);
       }))();
     },
     //API
@@ -175056,10 +175073,8 @@ var render = function() {
                       "hide-details": "auto",
                       "return-object": "",
                       "append-icon": "mdi-magnify",
-                      error: _vm.formT.errors.has("formT.IdMedicoOrdena"),
-                      "error-messages": _vm.formT.errors.get(
-                        "formT.IdMedicoOrdena"
-                      )
+                      error: _vm.formT.errors.has("IdMedicoOrdena"),
+                      "error-messages": _vm.formT.errors.get("IdMedicoOrdena")
                     },
                     model: {
                       value: _vm.formT.MedicoOrdena,
@@ -175085,9 +175100,9 @@ var render = function() {
                       "hide-details": "auto",
                       "return-object": "",
                       "append-icon": "mdi-magnify",
-                      error: _vm.formT.errors.has("formT.IdServicioRecepcion"),
+                      error: _vm.formT.errors.has("IdServicioRecepcion"),
                       "error-messages": _vm.formT.errors.get(
-                        "formT.IdServicioRecepcion"
+                        "IdServicioRecepcion"
                       )
                     },
                     on: {
@@ -175119,9 +175134,9 @@ var render = function() {
                       "hide-details": "auto",
                       "return-object": "",
                       "append-icon": "mdi-magnify",
-                      error: _vm.formT.errors.has("formT.IdMedicoRecepcion"),
+                      error: _vm.formT.errors.has("IdMedicoRecepcion"),
                       "error-messages": _vm.formT.errors.get(
-                        "formT.IdMedicoRecepcion"
+                        "IdMedicoRecepcion"
                       )
                     },
                     model: {
@@ -175148,8 +175163,8 @@ var render = function() {
                       "hide-details": "auto",
                       "return-object": "",
                       "append-icon": "mdi-magnify",
-                      error: _vm.formT.errors.has("formT.IdCama"),
-                      "error-messages": _vm.formT.errors.get("formT.IdCama")
+                      error: _vm.formT.errors.has("IdCama"),
+                      "error-messages": _vm.formT.errors.get("IdCama")
                     },
                     model: {
                       value: _vm.formT.IdCama,
@@ -175174,16 +175189,42 @@ var render = function() {
                       label: "Medico Recibe",
                       "hide-details": "auto",
                       "append-outer-icon": "mdi-plus",
-                      error: _vm.formT.errors.has("formT.FechaRecepcion"),
-                      "error-messages": _vm.formT.errors.get(
-                        "formT.FechaRecepcion"
-                      )
+                      error: _vm.formT.errors.has("FechaRecepcion"),
+                      "error-messages": _vm.formT.errors.get("FechaRecepcion")
                     },
                     on: {
                       "click:append-outer": function($event) {
                         return _vm.addTransferencia()
                       }
                     },
+                    scopedSlots: _vm._u([
+                      {
+                        key: "append-outer",
+                        fn: function() {
+                          return [
+                            _c(
+                              "v-btn",
+                              {
+                                attrs: {
+                                  icon: "",
+                                  small: "",
+                                  title: "Agregar",
+                                  loading: _vm.validating
+                                },
+                                on: {
+                                  click: function($event) {
+                                    return _vm.addTransferencia()
+                                  }
+                                }
+                              },
+                              [_c("v-icon", [_vm._v("mdi-plus")])],
+                              1
+                            )
+                          ]
+                        },
+                        proxy: true
+                      }
+                    ]),
                     model: {
                       value: _vm.formT.FechaRecepcion,
                       callback: function($$v) {
@@ -296332,8 +296373,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })
