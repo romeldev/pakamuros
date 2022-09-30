@@ -33,6 +33,12 @@ class WKHtmlToPDF
         return $this->snappy;
     }
 
+    public function loadHeaderView($view, $data = [])
+    {
+        $this->snappy->setOption('header-html', View::make($view, $data)->render());
+        return $this;
+    }
+
     public function loadHTML($view)
     {
         return $this->snappy->loadHTML($view->render());

@@ -42,18 +42,20 @@ class EvaluacionController extends Controller
         $data['odontograma'] =  $odonto->original_dientes;
         $data['evaluacion'] = ((new EvaluacionResource($evaluacion))->response()->getData(true))['data'];
         //dd($data['evaluacion']['dientesIniciales'][15]);
+        //dd($data['evaluacion']);
         $pdf = snappy([
-            "title" => "ORDEN HOSPIZACION",
+            "title" => "FICHA EVALUCIÓN ODNOTOLÓGICA",
             "page-size" => "Legal",
-            "margin-top" => "10mm",
-            "margin-right" => "0mm",
+            "margin-top" => "25mm",
             "margin-bottom" => "0mm",
-            "margin-left" => "0mm"
+            "margin-right" => "4mm",
+            "margin-left" => "4mm",
         ]);
         //$pdf->loadHeaderView('pdf.common.header_landscape');
         if ($request->view) {
             return view('pdf.consulta_externa.odonto.demo', $data);
         }
+        $pdf->loadHeaderView('pdf.common.snappy.header_landscape');
         $pdf->loadView('pdf.consulta_externa.odonto.demo', $data);
         return $pdf->stream();
         //return view('pdf.consulta_externa.odonto.demo');

@@ -1,37 +1,152 @@
 <html lang="es">
 
 <head>
-    <!-- Scripts -->
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <!-- Scripts
     <script src="{{ asset('js/app.js') }}" defer></script>
+    -->
     <!-- Styles -->
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/style_pdf_print.css') }}" rel="stylesheet">
 </head>
 @php
-$dientesIniciales = $evaluacion['dientesIniciales'];
+$evaluacion = needle($evaluacion);
+$paciente = needle($evaluacion->paciente);
+$dientesIniciales = $evaluacion->dientesIniciales;
 //dd($dientesIniciales, $odontograma);
 @endphp
 
 <body>
-    <div id="app">
-        <div>
-            <table width="100%">
-                <tr>
-                    <td class="pr-2">
-                        @include('pdf.consulta_externa.odonto.components.odontograma', [
-                            'odontograma' => $odontograma,
-                            'dientes' => $dientesIniciales,
-                        ])
-                    </td>
-                    <td class="px-2">
-                        @include('pdf.consulta_externa.odonto.components.odontograma', [
-                            'odontograma' => $odontograma,
-                            'dientes' => $dientesIniciales,
-                        ])
-                    </td>
-                </tr>
-            </table>
-        </div>
-    </div>
+    <img id="watermark" src="{{ asset('img/hosp-svg.jpg') }}" />
+    <table width="100%" class="mt-3">
+        <tr>
+            <td>
+                <b>NOMBRES Y APELLIDOS:</b> {{ $evaluacion->paciente_text }}
+            </td>
+            <td>
+                <b>EDAD:</b> {{ $evaluacion->edad_text }}
+            </td>
+            <td>
+                <b>HC:</b> {{ $evaluacion->paciente_hc }}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <b>FECHA NACIMIENTO:</b> {{ $paciente->FechaNacimientoText }}
+            </td>
+            <td>
+                <b> {{ $paciente->tipoDocIdentidad }} : </b> {{ $paciente->NroDocumento }}
+            </td>
+            <td>
+                <b>TELÉFONO:</b> {{ $paciente->Telefono }}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <b>ETAPA DE VIDA: </b> {{ $evaluacion->etapa_vida_text }}
+            </td>
+        </tr>
+        @if ($evaluacion->etapa_vida_id == 5)
+            <tr>
+                <td>
+                    <b>FECHA ESTIMADA PARTO: </b>{{ $evaluacion->fecha_estimada_parto }}
+                </td>
+                <td>
+                    <b>CPN (N°): </b>{{ $evaluacion->cpn }}
+                </td>
+                <td>
+                    <b>EDAD GESTACIONAL: </b>{{ $evaluacion->edad_gestacional }}
+                </td>
+            </tr>
+        @endif
+        <tr>
+            <td colspan="3">
+                <b>CIRUJANO DENTISTA: </b> {{ $evaluacion->especialista_text }}
+            </td>
+        </tr>
+    </table>
+    <table width="100%" class="mt-3">
+        <thead>
+            <tr>
+                <th colspan="2" class="text-center border-none">EXAMEN ODONTOLÓGICO</th>
+            </tr>
+            <tr>
+                <th width="50%" class="text-center border-none">
+                    <span>ODONTOGRAMA INICIAL</span>
+                </th>
+                <th width="50%" class="text-center border-none">
+                    <span>ODONTOGRAMA FINAL</span>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="pr-2">
+                    @include('pdf.consulta_externa.odonto.components.odontograma', [
+                        'odontograma' => $odontograma,
+                        'dientes' => $dientesIniciales,
+                    ])
+                </td>
+                <td class="px-2">
+                    @include('pdf.consulta_externa.odonto.components.odontograma', [
+                        'odontograma' => $odontograma,
+                        'dientes' => $dientesIniciales,
+                    ])
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table width="45%" class="mt-3">
+        <thead>
+            <tr>
+                <th>CARIADO</th>
+                <th>PERDIDO</th>
+                <th>OBTURADO</th>
+                <th>INDICE CPOD/ceod</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="border-box">
+                <td class="border-box text-center">0</td>
+                <td class="border-box text-center">0</td>
+                <td class="border-box text-center">0</td>
+                <td class="border-box text-center">0</td>
+            </tr>
+        </tbody>
+    </table>
+    <table width="100%" class="mt-3">
+        <tr>
+            <td>
+                <table width="50%">
+                    <thead>
+                        <tr>
+                            <th colspan="4">
+                                RIESGO DE CARIES
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                Experiencia de caries
+                            </td>
+                            <td>
+                                Menor a 2 superficies cariadas
+                            </td>
+                            <td>
+                                2 a 6 superficies cariadas
+                            </td>
+                            <td>
+                                Mayor a 6 supeficies cariadas
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </table>
 </body>
 
 </html>
@@ -72,51 +187,42 @@ $dientesIniciales = $evaluacion['dientesIniciales'];
         justify-content: center;
     }
 
-    /*ALIGNT CHILDS TO END*/
-    .odonto-col-end {
-        /* wkhtmltopdf uses this one */
-        display: -webkit-inline-box !important;
-        display: flex !important;
-        -webkit-box-orient: vertical !important;
-        -webkit-flex-direction: column !important;
-        flex-direction: column !important;
-        /* wkhtmltopdf uses this one */
-        -webkit-box-pack: justify !important;
-        justify-content: flex-end !important;
+    .odonto-table {
+        display: table;
     }
 
-
-    .odonto-col-end>div {
-        margin-bottom: 0 !important;
-        -webkit-align-self: flex-end !important;
-        align-self: flex-end;
-        -webkit-justify-content: space-between;
-        justify-content: space-between;
+    .odonto-table-row {
+        display: table-row;
+        height: 10px;
     }
 
-    .odonto-col>div:last-child {
-        margin-bottom: 0 !important;
-        -webkit-align-self: flex-end;
-        align-self: flex-end;
-        -webkit-justify-content: space-between;
-        justify-content: space-between;
+    .odonto-table-col {
+        display: table-cell;
     }
-
-
-    /*
-    .diente-with {
-        width: 50px;
-        height: 50px;
-        border: 1px solid black;
-        margin: 2px;
-        padding: 2px;
-        text-align: center;
-        vertical-align: middle;
-        line-height: 50px;
-    }*/
 
     svg {
         width: 40;
         height: 100;
+    }
+
+    .red--text {
+        color: red !important
+    }
+
+    .blue--text {
+        color: blue !important
+    }
+
+    /*CENTER IMAGE*/
+    #watermark {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 55rem;
+        height: 30rem;
+        margin-top: -20rem;
+        margin-left: -28rem;
+        z-index: -1000;
+        opacity: 0.1;
     }
 </style>

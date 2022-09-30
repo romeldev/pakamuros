@@ -1,13 +1,43 @@
-<div class="odonto-col-end">
-    <div class="align-self-end">
-        <strong class="info-text-xs {{ needle($customDiente)->getClassText }}">{{ needle($customDiente)->getCondText }}
-        </strong>
+@php
+$isSup = str_contains($diente->cuadrante_text, 'sup');
+@endphp
+
+@if ($isSup)
+    <div class="odonto-table">
+        <div class="odonto-table-col">
+            <div class="odonto-table-row">
+                <strong
+                    class="info-text-xs {{ needle($customDiente)->getClassText }}">{{ needle($customDiente)->getCondText }}
+                </strong>
+            </div>
+            <div class="odonto-table-row">
+                <strong class="info-text-xs">{{ $diente->Name }}</strong>
+            </div>
+            <div class="odonto-table-row">
+                @include("pdf.consulta_externa.odonto.components.dientes.$diente->ComponentName", [
+                    'diente' => $diente,
+                    'customDiente' => $customDiente,
+                ])
+            </div>
+        </div>
     </div>
-    <div class="align-self-end">
-        <strong class="info-text-xs">{{ $diente->Name }}</strong>
+@else
+    <div class="odonto-table">
+        <div class="odonto-table-col">
+            <div class="odonto-table-row">
+                @include("pdf.consulta_externa.odonto.components.dientes.$diente->ComponentName", [
+                    'diente' => $diente,
+                    'customDiente' => $customDiente,
+                ])
+            </div>
+            <div class="odonto-table-row">
+                <strong class="info-text-xs">{{ $diente->Name }}</strong>
+            </div>
+            <div class="odonto-table-row">
+                <strong
+                    class="info-text-xs {{ needle($customDiente)->getClassText }}">{{ needle($customDiente)->getCondText }}
+                </strong>
+            </div>
+        </div>
     </div>
-    @include("pdf.consulta_externa.odonto.components.dientes.$diente->ComponentName", [
-        'diente' => $diente,
-        'customDiente' => $customDiente,
-    ])
-</div>
+@endif

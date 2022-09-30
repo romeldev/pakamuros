@@ -148,7 +148,7 @@ $cond = needle($customDiente)->preProcCond;
     @if (needle($cond)->diastema)
         <g>
             <path class="svg-diastema" d="M0 35 C 10 50, 10 75, 0 90"></path>
-            <path class="svg-diastema" d="M20 35 C 10 50, 10 75, 20 90"></path>
+            <path class="svg-diastema" d="M16 35 C 6 50, 6 75, 16 90"></path>
         </g>
     @endif
 </svg>

@@ -29,7 +29,7 @@ class EvaluacionResource extends JsonResource
             ],
             'paciente_hc' => $this->paciente_hc,
             'etapa_vida_id' => $this->etapa_vida_id,
-            'etapa_vida' => $this->etapa_vida,
+            'etapa_vida_text' => $this->etapaVida->nombre,
             'fecha_estimada_parto' => $this->fecha_estimada_parto,
             'cpn' => $this->cpn,
             'edad_gestacional' => $this->edad_gestacional,

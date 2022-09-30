@@ -161,7 +161,7 @@ if ($diente->id == 16) {
     @if (needle($cond)->diastema)
         <g>
             <path class="svg-diastema" d="M0 55 C 10 70, 10 95, 0 110"></path>
-            <path class="svg-diastema" d="M20 55 C 10 70, 10 95, 20 110"></path>
+            <path class="svg-diastema" d="M16 55 C 6 70, 6 95, 16 110"></path>
         </g>
     @endif
 </svg>
