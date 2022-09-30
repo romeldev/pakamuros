@@ -5,6 +5,7 @@ namespace Modules\Emergencia\Http\Controllers;
 use App\Services\Procedure;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 
 class CommonController extends Controller
 {
@@ -20,13 +21,13 @@ class CommonController extends Controller
 
     public function getMetaAdmisionRegistro($request)
     {
-        $data['servicio_tipos'] = Procedure::TiposServicioSeleccionarDeEmergencia(); 
+        $data['servicio_tipos'] = Procedure::TiposServicioSeleccionarDeEmergencia();
         $data['origen_tipos'] = Procedure::TiposOrigenAtencionSeleccionarViasDeConsultoriosEmergencia();
         $data['fuentes_financiamiento'] = Procedure::FuentesFinanciamientoSegunFiltro('UtilizadoEn=2 or UtilizadoEn=3');
-        $data['gravedad_opciones'] = Procedure::TiposGravedadAtencionSeleccionarTodos(); 
-        $data['referencia_tipos'] = Procedure::TiposReferenciaSeleccionarTodos(); 
-        $data['causas_externas_morbilidad'] = Procedure::EmergenciaCausaExternaMorbilidadSeleccionarTodos(); 
-        $data['referencia_servicios'] = Procedure::SuSalud_upsSeleccionarTodos(); 
+        $data['gravedad_opciones'] = Procedure::TiposGravedadAtencionSeleccionarTodos();
+        $data['referencia_tipos'] = Procedure::TiposReferenciaSeleccionarTodos();
+        $data['causas_externas_morbilidad'] = Procedure::EmergenciaCausaExternaMorbilidadSeleccionarTodos();
+        $data['referencia_servicios'] = Procedure::SuSalud_upsSeleccionarTodos();
 
 
         // para la informacion del paciente
@@ -48,7 +49,7 @@ class CommonController extends Controller
 
     public function getTiposFinanciamientosTarifaSeleccionarPorPlan($request)
     {
-        $data['financiamiento_tipos'] = Procedure::TiposFinanciamientosTarifaSeleccionarPorPlan($request->IdFuenteFinanciamiento); 
+        $data['financiamiento_tipos'] = Procedure::TiposFinanciamientosTarifaSeleccionarPorPlan($request->IdFuenteFinanciamiento);
         return response()->json($data);
     }
 
@@ -100,6 +101,76 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
+    public function getMedicosPorEspecialidad($request)
+    {
+        $query = DB::connection('sqlsrv_sigh')->table('Medicos')
+        ->leftJoin('Empleados', 'Medicos.IdEmpleado', 'Empleados.IdEmpleado')
+        ->leftJoin('MedicosEspecialidad', 'Medicos.IdMedico', 'MedicosEspecialidad.IdMedico')
+        ->leftJoin('Especialidades', 'MedicosEspecialidad.IdEspecialidad', 'Especialidades.IdEspecialidad');
 
-    
+        if($request->IdEspecialidad) $query->where('MedicosEspecialidad.IdEspecialidad', $request->IdEspecialidad);
+
+        $data = $query->select(
+            'Medicos.IdMedico',
+            'Empleados.CodigoPlanilla',
+            'Empleados.ApellidoPaterno',
+            'Empleados.ApellidoMaterno',
+            'Empleados.Nombres',
+            'Especialidades.Nombre as Especialidad',
+		    'Medicos.Colegiatura',
+            'Empleados.esActivo'
+        )
+        ->orderBy('Empleados.ApellidoPaterno')
+        ->orderBy('Empleados.ApellidoMaterno')
+        ->orderBy('Empleados.Nombres')
+        ->get();
+        return response()->json($data);
+    }
+
+    public function getServiciosPorTipoServicio($request)
+    {
+        $query = DB::connection('sqlsrv_sigh')->table('Servicios')
+        ->leftJoin('Especialidades', 'Servicios.IdEspecialidad', 'Especialidades.IdEspecialidad')
+        ->leftJoin('DepartamentosHospital', 'Especialidades.IdDepartamento', 'DepartamentosHospital.IdDepartamento')
+        ->where('Servicios.idEstado', 1);
+
+        if($request->IdTipoServicio) $query->where('Servicios.IdTipoServicio', $request->IdTipoServicio);
+
+        $data = $query->select(
+            'Servicios.IdServicio',
+            'Servicios.Codigo',
+            'Servicios.Nombre',
+            'Especialidades.IdEspecialidad',
+            'Especialidades.Nombre as Especialidad',
+            'Servicios.CodigoServicioHIS',
+        )
+        ->orderBy('Servicios.Nombre')
+        ->orderBy('Especialidades.Nombre')
+        ->get();
+        return response()->json($data);
+    }
+
+    public function getCamasPorTipoServicio($request)
+    {
+        $query = DB::connection('sqlsrv_sigh')->table('Servicios')
+        ->leftJoin('Especialidades', 'Servicios.IdEspecialidad', 'Especialidades.IdEspecialidad')
+        ->leftJoin('DepartamentosHospital', 'Especialidades.IdDepartamento', 'DepartamentosHospital.IdDepartamento')
+        ->where('Servicios.idEstado', 1);
+
+        if($request->IdTipoServicio) $query->where('Servicios.IdTipoServicio', $request->IdTipoServicio);
+
+        $data = $query->select(
+            'Servicios.IdServicio',
+            'Servicios.Codigo',
+            'Servicios.Nombre',
+            'Especialidades.IdEspecialidad',
+            'Especialidades.Nombre as Especialidad',
+            'Servicios.CodigoServicioHIS',
+        )
+        ->orderBy('Servicios.Nombre')
+        ->orderBy('Especialidades.Nombre')
+        ->get();
+        return response()->json($data);
+    }
+
 }

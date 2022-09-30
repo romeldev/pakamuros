@@ -96,6 +96,7 @@ class AdmisionEmergenciaAgregar
         $this->completarDatosAtencion();
 
 
+
         // CARGA DATOS DE DIAGNOSTICOS DE INGRESO (TODO: falta implementar)
         $this->cargarDatosDiagnosticos(sghTiposDiagnostico::sghHospitalizacionIngreso, $this->diagnosticosIngreso);
         // dd($this->diagnosticosIngreso);
@@ -105,6 +106,7 @@ class AdmisionEmergenciaAgregar
 
         // CARGA DATOS DE DIAGNOSTICOS DE COMPLICACIONES
         $this->cargarDatosDiagnosticoComplicaciones(); //es ocupacion cama
+
 
         // CARGA DATOS DE TRANSFERENCIAS (TODO: implementar cuando hace transferencias de camas)
         // $this->cargarDatosTransferencia(
@@ -131,7 +133,6 @@ class AdmisionEmergenciaAgregar
 
         // CARGA DATOS DE ATENCIONES DE EMERGENCIA
         $this->cargarAtencionEmergencia();
-
 
         // CARGAR SUNASA PACIENTE (TODO: analizar)
         // Me.UcPacientesSunasa1.CargarDatosAlObjetoDatos oDoSunasaPacientesHistoricos
@@ -162,13 +163,9 @@ class AdmisionEmergenciaAgregar
         $this->agregarPaciente();
         $this->agregarPacienteSunasa(); //NOTE: no se incluye en el proceso de registro emergencia
 
-
         $this->agregarCuentaAtencion();
         // 'Agregar atencion
         $this->agregarAtencion();
-
-
-
 
         // 'Agregar solicitud de prestamo (historiaSolicitada)
         $this->agregarSolicitudPrestamo();
@@ -263,6 +260,8 @@ class AdmisionEmergenciaAgregar
         // dd([
         //     'cuentaAtencion' => $this->cuentaAtencion->toArray(),
         // ]);
+
+        return $this->atencion->IdAtencion;
     }
 
     // GUARDAR DATOS FUNCIONES
@@ -787,9 +786,6 @@ class AdmisionEmergenciaAgregar
         $this->atencionEmergencia->idEstadoLlegada = $request['registro.idEstadoLlegada']; //NOTE: propio
         $this->atencionEmergencia->comoLlego = $request['registro.comoLlego']; //NOTE: propio
         $this->atencionEmergencia->tipoAtencion = $request['registro.tipoAtencion'];
-
-        dd($this->atencionEmergencia->toArray());
-
 
 
         // 'PJLLE 20022017 (columnas no existe en version jaen: esto se usa en la anmnesis)

@@ -15,4 +15,11 @@ export default [
         name: "emer.admision",
         component: require('@moduleEmer/views/admision/components/registrar/Index').default,
     },
+
+    {
+        path: "/spa/emergencia/example",
+        name: "emer.admision",
+        component: require('@moduleEmer/views/admision/Example').default,
+    },
+
 ];

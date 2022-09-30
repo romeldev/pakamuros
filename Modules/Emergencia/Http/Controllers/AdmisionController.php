@@ -32,6 +32,13 @@ class AdmisionController extends Controller
 {
     public function atenciones(Request $request)
     {
+        $data = Atencion::allEmergencia($request);
+        return response()->json($data);
+        // return response()->json(['data' => $data]);
+    }
+
+    public function atencionesOld(Request $request)
+    {
         $Fecha = $request->Fecha;
         $NroCuenta = $request->NroCuenta;
         $NroDocumento = $request->NroDocumento;
@@ -44,13 +51,14 @@ class AdmisionController extends Controller
             'paciente.tipoNumeracionHistoria',
             'servicioIngreso',
             'fuenteFinanciamiento'
-        ])->join('Pacientes', 'Pacientes.IdPaciente', 'Atenciones.IdPaciente');
+        ]);
+        // ->join('Pacientes', 'Pacientes.IdPaciente', 'Atenciones.IdPaciente');
 
         $query->whereIn('idTipoServicio', [2, 4]);
         $query->where('EsPacienteExterno', '<>', 1);
 
         $query->whereHas('paciente', function ($query) use($NroDocumento, $NroHistoria, $Apellidos){
-            $Apellidos = str_replace(" ","", $Apellidos);
+
             $query->where('IdDocIdentidad', 1);
             if($NroDocumento) $query->where('NroDocumento', $NroDocumento);
             if($NroHistoria) $query->where('NroHistoriaClinica', $NroHistoria);
@@ -64,11 +72,12 @@ class AdmisionController extends Controller
 
         $query->where('IdServicioEgreso', $IdServicioEgreso);
 
+
         $query->orderBy('FechaIngreso', 'desc')
-            ->orderBy('HoraIngreso', 'desc')
-            ->orderBy('Pacientes.ApellidoPaterno')
-            ->orderBy('Pacientes.ApellidoMaterno')
-            ->orderBy('Pacientes.PrimerNombre');
+            ->orderBy('HoraIngreso', 'desc');
+            // ->orderBy('Pacientes.ApellidoPaterno')
+            // ->orderBy('Pacientes.ApellidoMaterno')
+            // ->orderBy('Pacientes.PrimerNombre');
 
         $data = $query->paginate(10);
 
@@ -103,13 +112,13 @@ class AdmisionController extends Controller
             $miOpcion = sghOpciones::sghAgregar;
             $IdTipoServicio = $request['registro.IdTipoServicio'];
 
-            $admin = new AtencionDetalleResource($miOpcion, $IdTipoServicio);
+            $admin = new AdmisionEmergenciaAgregar($miOpcion, $IdTipoServicio);
             $admin->cargarDatos();
-            $admin->agregarDatos();
-            // dd('para guardar');
-            DB::connection('sqlsrv_sigh')->commit();
-            dd('guardado!');
+            $IdAtencion = $admin->agregarDatos();
+            return response()->json('Datos Guardados!');
 
+            DB::connection('sqlsrv_sigh')->commit();
+            return response()->json('Datos Guardados!');
         } catch (\Exception $e) {
             DB::connection('sqlsrv_sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -140,5 +149,18 @@ class AdmisionController extends Controller
 
         $data = $request->all();
         return response()->json($data);
+    }
+
+    public function validateAddTransf(Request $request)
+    {
+
+        $request->validate([
+            'IdMedicoOrdena' => 'required',
+            'IdServicioRecepcion' => 'required',
+            'IdMedicoRecepcion' => 'required',
+            'FechaRecepcion' => 'required|date_format:Y-m-d\TH:i',
+        ]);
+
+        return response()->noContent();
     }
 }

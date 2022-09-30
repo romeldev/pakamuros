@@ -194,7 +194,7 @@ export default {
                     IdTipoEdad: null,
                     RecienNacido: false,
                     comoLLego: '1', // Caminando
-                    tipoAtencion: 'Emergencia',
+                    tipoAtencion: '1',
                     idEstadoLlegada: '1', // Despierto
                     IdCamaIngreso: null,
                     CodigoCamaIngreso: null,
@@ -307,20 +307,20 @@ export default {
                         IdProvinciaDomicilio: null,
                         IdDistritoDomicilio: null,
                         IdCentroPobladoDomicilio: null,
-                        IdPaisDomicilio: 166,
+                        IdPaisDomicilio: '166',
                         DireccionDomicilio: null,
                         // IdProcedencia
                         IdDepartamentoProcedencia: 6,
                         IdProvinciaProcedencia: null,
                         IdDistritoProcedencia: null,
                         IdCentroPobladoProcedencia: null,
-                        IdPaisProcedencia: 166,
+                        IdPaisProcedencia: '166',
                         // nacimiento
                         IdDepartamentoNacimiento: 6,
                         IdProvinciaNacimiento: null,
                         IdDistritoNacimiento: null,
                         IdCentroPobladoNacimiento: null,
-                        IdPaisNacimiento: 166,
+                        IdPaisNacimiento: '166',
                     }
                 }
             }),
@@ -349,7 +349,7 @@ export default {
                 departamentos: [],
             },
 
-            action: 'new', //new|edit|delete 
+            action: 'new', //new|edit|delete
         }
     },
 
@@ -375,7 +375,6 @@ export default {
     },
 
     methods: {
-
         openForm(action='new', atencion=null) {
             this.action = action
             this.form.clear()
@@ -443,15 +442,13 @@ export default {
             }
         },
 
-
-
         async onRegister() {
             try {
                 if(this.calEdadEnAnios() > 130 && !confirm('La edad es mayor a 130 años es correcto?') ) return
-
                 this.saving = true
                 const {data} = await this.form.post('/emergencia/admision/registrar')
-
+                this.$toast('success', 'Ingreso Registrado!')
+                this.$emit('submited', { action: 'create', atencion: null })
             } catch (error) {
                 if(error.response && error.response.status==422) {
                     const errors = error.response.data.errors

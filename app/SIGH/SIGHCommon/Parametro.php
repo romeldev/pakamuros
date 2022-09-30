@@ -19,4 +19,14 @@ class Parametro extends ModelSIGH {
         'Descripcion',
         'Grupo',
     ];
+
+    public static function select($IdParametro, $print=false)
+    {
+        $parametro = Parametro::find($IdParametro);
+
+        if($print){
+            dd($parametro->toArray());
+        }
+        return $parametro? strtoupper($parametro->ValorTexto): null;
+    }
 }

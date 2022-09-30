@@ -33,3 +33,14 @@ FROM
     LEFT OUTER JOIN dbo.Servicios ON dbo.Atenciones.IdServicioEgreso = dbo.Servicios.IdServicio
     LEFT OUTER JOIN dbo.Pacientes ON dbo.Atenciones.IdPaciente = dbo.Pacientes.IdPaciente
     LEFT OUTER JOIN dbo.TiposNumeracionHistoria ON dbo.Pacientes.IdTipoNumeracion = dbo.TiposNumeracionHistoria.IdTipoNumeracion
+
+WHERE dbo.Pacientes.idDocIdentidad=1
+    and dbo.Pacientes.NroDocumento =''72918104''
+    and dbo.Atenciones.IdServicioEgreso =249 
+    and dbo.Atenciones.idTipoServicio in (2,4) and dbo.atenciones.EsPacienteExterno<>1
+order by 
+    Atenciones.FechaIngreso desc,
+    Atenciones.HoraIngreso desc,
+    Pacientes.ApellidoPaterno,
+    Pacientes.ApellidoMaterno,
+    Pacientes.PrimerNombre'

@@ -17,7 +17,7 @@
                 </v-col>
                 <!-- registro.IdOrigenAtencion -->
                 <v-col cols="6">
-                    <v-select dense
+                    <v-select dense clearable
                         :items="origenTipos"
                         item-value="IdOrigenAtencion"
                         item-text="DescripcionLarga"
@@ -97,7 +97,7 @@
                 <!-- registro.NombreMedicoIngreso (IdMedicoIngreso) -->
                 <v-col cols="8">
                     <v-text-field dense
-                        :label="`Medico ${form.registro.IdMedicoIngreso}`"
+                        :label="`Medico ${form.registro.IdMedicoIngreso||''}`"
                         v-model="form.registro.NombreMedicoIngreso"
                         hide-details="auto"
                         :error="form.errors.has('registro.IdMedicoIngreso')"
