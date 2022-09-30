@@ -1009,6 +1009,7 @@ class AdmisionEmergenciaAgregar
         $this->pacienteDatosAdd = $this->paciente->datosAdicionales?? new PacienteDatosAdd();
         $this->pacienteDatosAdd->idPaciente = $request['paciente.datos.IdPaciente'];
         $this->pacienteDatosAdd->FNacimientoCalculada = false; // TODO: 'IIf(chkSinFechaNacimiento.Value = 1, True, False)';
+        
     }
 
     public function cargarDatosAtencion()
