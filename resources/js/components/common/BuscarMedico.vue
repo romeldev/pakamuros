@@ -19,37 +19,37 @@
                             <v-col cols="2">
                                 <v-text-field dense outlined
                                     label="Codigo"
-                                    v-model="form.codigo_planilla"
+                                    v-model="form.CodigoPlanilla"
                                     hide-details="auto"
-                                    :error="form.errors.has('codigo_planilla')"
-                                    :error-message="form.errors.get('codigo_planilla')"
+                                    :error="form.errors.has('CodigoPlanilla')"
+                                    :error-message="form.errors.get('CodigoPlanilla')"
                                 ></v-text-field>
                             </v-col>
                             <v-col cols="2">
                                 <v-text-field dense outlined
                                     label="Ap.Paterno"
-                                    v-model="form.ap_paterno"
+                                    v-model="form.ApellidoPaterno"
                                     hide-details="auto"
-                                    :error="form.errors.has('ap_paterno')"
-                                    :error-message="form.errors.get('ap_paterno')"
+                                    :error="form.errors.has('ApellidoPaterno')"
+                                    :error-message="form.errors.get('ApellidoPaterno')"
                                 ></v-text-field>
                             </v-col>
                             <v-col cols="2">
                                 <v-text-field dense outlined
                                     label="Ap.Materno"
-                                    v-model="form.ap_materno"
+                                    v-model="form.ApellidoMaterno"
                                     hide-details="auto"
-                                    :error="form.errors.has('ap_materno')"
-                                    :error-message="form.errors.get('ap_materno')"
+                                    :error="form.errors.has('ApellidoMaterno')"
+                                    :error-message="form.errors.get('ApellidoMaterno')"
                                 ></v-text-field>
                             </v-col>
                             <v-col cols="4">
                                 <v-text-field dense outlined
                                     label="Nombres"
-                                    v-model="form.nombres"
+                                    v-model="form.Nombres"
                                     hide-details="auto"
-                                    :error="form.errors.has('nombres')"
-                                    :error-message="form.errors.get('nombres')"
+                                    :error="form.errors.has('Nombres')"
+                                    :error-message="form.errors.get('Nombres')"
                                 ></v-text-field>
                             </v-col>
 
@@ -107,10 +107,11 @@ export default {
             loading: false,
             dialog: false,
             form: new Form({
-                codigo_planilla: null,
-                ap_paterno: null,
-                ap_materno: null,
-                nombres: null,
+                IdEspecialidad: null,
+                CodigoPlanilla: null,
+                ApellidoPaterno: null,
+                ApellidoMaterno: null,
+                Nombres: null,
             }),
 
             headers: [
@@ -123,8 +124,6 @@ export default {
                 { value: 'Colegiatura', text: 'Colegiatura' },
                 { value: 'esActivo', text: 'Activo', align: 'center' },
             ],
-
-            IdEspecialidad: null,
 
             items: [],
         }
@@ -139,13 +138,12 @@ export default {
         },
 
         openForm(IdEspecialidad=null) {
-            this.IdEspecialidad = IdEspecialidad
+            this.form.IdEspecialidad = IdEspecialidad
             this.buscar()
             this.dialog = true
         },
 
         closeForm() {
-            this.IdEspecialidad = null
             this.clearForm();
             this.dialog = false
         },
@@ -161,7 +159,6 @@ export default {
                 this.loading = true
                 this.items = []
                 const params = {
-                    IdEspecialidad: this.IdEspecialidad,
                     ...this.form.data()
                 }
                 const {data} = await this.form.get('/buscar/medicos', {params})

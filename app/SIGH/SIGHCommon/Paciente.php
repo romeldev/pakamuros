@@ -109,6 +109,10 @@ class Paciente extends ModelSIGH {
         return $this->hasOne(SunasaPacienteHistorico::class, 'idPaciente', 'IdPaciente');
     }
 
+    public function sunasa() {
+        return $this->hasOne(SunasaPacienteHistorico::class, 'idPaciente', 'IdPaciente');
+    }
+
     public function verificarRepetidos()
     {
         $otroPaciente = Paciente::where([

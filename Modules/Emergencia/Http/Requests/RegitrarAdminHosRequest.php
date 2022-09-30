@@ -5,6 +5,7 @@ namespace Modules\Emergencia\Http\Requests;
 use App\Models\Configuracion\FactCatalogoServicios;
 use App\Services\Parametros;
 use App\Services\Procedure;
+use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\FactCatalogoServicio;
 use App\SIGH\SIGHCommon\Parametro;
 use App\SIGH\SIGHCommon\Servicio;
@@ -17,6 +18,8 @@ use sghTipoServicio;
 
 class RegitrarAdminHosRequest extends FormRequest
 {
+
+    public $editMode = false;
     /**
      * Determina si el usuario tiene autorización
      * @return bool
@@ -32,12 +35,13 @@ class RegitrarAdminHosRequest extends FormRequest
      */
     public function rules()
     {
+        $this->editMode = $this['registro.IdAtencion']? true: false;
+
         $rules = [];
 
         $pacienteRules = $this->pacienteRules();
 
         $rules = array_merge($rules, $pacienteRules);
-
 
         //  VALIDA DATOS DE LA CUENTA DE ATENCION
         $rules['registro.IdMedicoIngreso'] = ['required'];
@@ -56,7 +60,8 @@ class RegitrarAdminHosRequest extends FormRequest
 
         $rules['financiamiento.IdFormaPago'] = ['required'];
 
-        if( Parametros::SeleccionaFilaParametro('342') == "N") {
+
+        if( Parametros::SeleccionaFilaParametro('342') == "N" && $this->editMode) {
             $rules['causas.IdCausaExternaMorbilidad'] = ['required'];
         }
 
@@ -100,7 +105,6 @@ class RegitrarAdminHosRequest extends FormRequest
         if($this['registro.IdTipoServicio'] == sghTipoServicio::sghEmergenciaConsultorios){
             // $rules['registro.IdOrigenAtencion'] = ['required'];
             $rules['registro.IdTipoGravedad'] = ['required'];
-            $rules['causas.IdCausaExternaMorbilidad'] = ['required'];
         }
 
         // TODO:: analizar recuperar parametro $ml_sis
@@ -145,7 +149,7 @@ class RegitrarAdminHosRequest extends FormRequest
             }
 
             if($IdDocIdentidad==1) {
-                $IdPaciente = $this['paciente.datos.IdPaciente']?? 'NULL'; 
+                $IdPaciente = $this['paciente.datos.IdPaciente']?? 'NULL';
 
                 $rules['paciente.historia.NroDocumento'] = ['digits:8', "unique:sqlsrv_sigh.Pacientes,NroDocumento,$IdPaciente,IdPaciente,IdDocIdentidad,$IdDocIdentidad"];
             }
@@ -232,18 +236,54 @@ class RegitrarAdminHosRequest extends FormRequest
                 // 'Si tiene algun servicio del dpto de cirugia , ginecologia y obstetricia
 
 
-                // 'Valida la infeccion intrahospitalaria
+
 
             });
         }
 
     }
 
+    public function HuboDiagnosticoInfeccionAlIngreso()
+    {
+        $infeccion = false;
+
+        if(isset($this->DiagnosticosIngreso[0])){
+            $diagnosticos = collect($this->DiagnosticosIngreso);
+            foreach($diagnosticos as $diagnostico)
+            {
+                if(($diagnostico['IdClasificacionDx']?? null)==2) //diagnostico de ingreso
+                {
+                    $diagnosticoIntra = Diagnostico::where('IdDiagnostico', $diagnostico['IdDiagnostico'])->where('Intrahospitalario', true)->first();
+                    $infeccion = $diagnostico!=null;
+                }
+            }
+        }
+        return $infeccion;
+    }
+
+    Function HayDiagnosticosInfeccionAlEgreso()
+    {
+        $infeccion = false;
+
+        if(isset($this->DiagnosticosIngreso[0]))
+        {
+            foreach($this->DiagnosticosIngreso as $diagnostico)
+            {
+                if(($diagnostico['IdClasificacionDx']?? null)!=3) //diagnostico de egreso
+                {
+                    $diagnosticoIntra = Diagnostico::where('IdDiagnostico', $diagnostico['IdDiagnostico'])->where('Intrahospitalario', true)->first();
+                    $infeccion = $diagnostico!=null;
+                }
+            }
+        }
+        return $infeccion;
+    }
+
     public function validarCamaDisponible()
     {
         $errors = null;
 
-        if( $this->miOpcion == sghOpciones::sghModificar && $this->mo_NroServiciosQuePasoElPaciente == 1)
+        if( $this->editMode && $this->mo_NroServiciosQuePasoElPaciente == 1)
         {
             $camas = Procedure::CamasSeleccionarDisponibilidadPorServicioUbicacionActual($this['registro.IdServicioIngreso']);
             $NroHistoriaClinica = $this['paciente.historia.NroHistoriaClinica'];

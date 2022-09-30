@@ -7,6 +7,7 @@ use App\SIGH\SIGHCommon\Diagnostico;
 use Illuminate\Http\Request;
 use App\Models\SisFiliacion;
 use App\SIGH\SIGHCommon\Paciente;
+use Illuminate\Support\Facades\DB;
 
 class BuscarController extends Controller
 {
@@ -175,22 +176,49 @@ class BuscarController extends Controller
 
     public function searchMedicos(Request $request)
     {
-        $lcFiltro = "";
-        $conditions = [];
+        $query = DB::connection('sigh')->table('Medicos')
+        ->leftJoin('Empleados', 'Medicos.IdEmpleado', 'Empleados.IdEmpleado')
+        ->leftJoin('MedicosEspecialidad', 'Medicos.IdMedico', 'MedicosEspecialidad.IdMedico')
+        ->leftJoin('Especialidades', 'MedicosEspecialidad.IdEspecialidad', 'Especialidades.IdEspecialidad')
+        ->select(
+            'Medicos.IdMedico',
+            'Empleados.CodigoPlanilla',
+            'Empleados.ApellidoPaterno',
+            'Empleados.ApellidoMaterno',
+            'Empleados.Nombres',
+            'Especialidades.Nombre as Especialidad',
+            'Medicos.Colegiatura',
+            'Empleados.esActivo'
+        );
 
-        if($request->IdEspecialidad) $conditions[] = "MedicosEspecialidad.IdEspecialidad = $request->IdEspecialidad";
-        if($request->codigo_planilla) $conditions[] = "Empleados.CodigoPlanilla = ''$request->codigo_planilla''";
-        if($request->ap_paterno) $conditions[] = "Empleados.ApellidoPaterno like ''$request->ap_paterno%''";
-        if($request->ap_materno) $conditions[] = "Empleados.ApellidoMaterno like ''$request->ap_materno%''";
-        if($request->nombres) $conditions[] = "Empleados.Nombres like ''%$request->nombres%''";
+        if($request->IdEspecialidad) $query->where('MedicosEspecialidad.IdEspecialidad', $request->IdEspecialidad);
+        if($request->CodigoPlanilla) $query->where('Empleados.CodigoPlanilla', 'like', "%$request->CodigoPlanilla%");
+        if($request->ApellidoPaterno) $query->where('Empleados.ApellidoPaterno', 'like', "%$request->ApellidoPaterno%");
+        if($request->ApellidoMaterno) $query->where('Empleados.ApellidoMaterno', 'like', "%$request->ApellidoMaterno%");
+        if($request->Nombres) $query->where('Empleados.Nombres', 'like', "%$request->Nombres%");
 
-        if(count($conditions)){
-            $lcFiltro .= "' where ". implode(" and ", $conditions);
-            $lcFiltro .= " order by Empleados.ApellidoPaterno, Empleados.ApellidoMaterno, Empleados.Nombres'";
-        }
+        $data = $query->orderBy('Empleados.ApellidoPaterno')
+            ->orderBy('Empleados.ApellidoMaterno')
+            ->orderBy('Empleados.Nombres')
+            ->get();
 
-        $data = Procedure::MedicosFiltrar($lcFiltro);
         return response()->json($data);
+
+        // $lcFiltro = "";
+        // $conditions = [];
+        // if($request->IdEspecialidad) $conditions[] = "MedicosEspecialidad.IdEspecialidad = $request->IdEspecialidad";
+        // if($request->codigo_planilla) $conditions[] = "Empleados.CodigoPlanilla = ''$request->codigo_planilla''";
+        // if($request->ap_paterno) $conditions[] = "Empleados.ApellidoPaterno like ''$request->ap_paterno%''";
+        // if($request->ap_materno) $conditions[] = "Empleados.ApellidoMaterno like ''$request->ap_materno%''";
+        // if($request->nombres) $conditions[] = "Empleados.Nombres like ''%$request->nombres%''";
+
+        // if(count($conditions)){
+        //     $lcFiltro .= "' where ". implode(" and ", $conditions);
+        //     $lcFiltro .= " order by Empleados.ApellidoPaterno, Empleados.ApellidoMaterno, Empleados.Nombres'";
+        // }
+
+        // $data = Procedure::MedicosFiltrar($lcFiltro);
+        // return response()->json($data);
     }
 
     public function searchEstablecimientos(Request $request)

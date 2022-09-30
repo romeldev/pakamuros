@@ -173,4 +173,21 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
+
+    public function validarInfeccionIntrahos($request)
+    {
+        // 1. Verificamos que el diagnostico de ingreso no tenga infeccion
+        // 2. Verificamos que el dianostico de egreso tenga infeccion
+        // 3. si cumple 1 y 2 entonces se produce una infeccion intrahospitalaria
+        $diagnosticosIngreso = isset($request->diagnosticosIngreso[0])? $request->diagnosticosIngreso: [];
+
+        $diagnosticosEgreso = isset($request->diagnosticosEgreso[0])? $request->diagnosticosEgreso: [];
+
+        
+        
+
+
+        // 'Valida la infeccion intrahospitalaria
+    }
+
 }

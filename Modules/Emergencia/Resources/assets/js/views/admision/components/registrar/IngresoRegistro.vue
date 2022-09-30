@@ -208,7 +208,7 @@
                         :error-messages="form.errors.get('registro.idEstadoLlegada')"
                     ></v-select>
                 </v-col>
-                <!-- <v-col cols="12">
+                <v-col cols="12">
                     <v-text-field dense
                         label="Acompañante"
                         v-model="form.registro.NombreAcompaniante"
@@ -216,7 +216,7 @@
                         :error="form.errors.has('registro.NombreAcompaniante')"
                         :error-messages="form.errors.get('registro.NombreAcompaniante')"
                     ></v-text-field>
-                </v-col> -->
+                </v-col>
             </v-row>
         </v-card-text>
 

@@ -125,6 +125,28 @@ class AdmisionController extends Controller
         }
     }
 
+    public function modificar(RegitrarAdminHosRequest $request, Atencion $atecion)
+    {
+        // RegitrarAdminHosRequest = validarDatosObligatorios() + validarReglas()
+        DB::connection('sqlsrv_sigh')->beginTransaction();
+        try {
+            $miOpcion = sghOpciones::sghAgregar;
+            $IdTipoServicio = $request['registro.IdTipoServicio'];
+
+            $admin = new AdmisionEmergenciaAgregar($miOpcion, $IdTipoServicio);
+            $admin->cargarDatos();
+            $IdAtencion = $admin->agregarDatos();
+            return response()->json('Datos Guardados!');
+
+            DB::connection('sqlsrv_sigh')->commit();
+            return response()->json('Datos Guardados!');
+        } catch (\Exception $e) {
+            DB::connection('sqlsrv_sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+
     public function registrarOld(Request $request)
     {
         $miOpcion = sghOpciones::sghAgregar;
@@ -163,4 +185,6 @@ class AdmisionController extends Controller
 
         return response()->noContent();
     }
+
+
 }

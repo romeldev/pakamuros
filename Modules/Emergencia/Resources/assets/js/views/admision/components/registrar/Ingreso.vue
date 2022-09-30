@@ -129,7 +129,8 @@
             </v-card-text>
 
             <v-card-actions>
-                <v-btn color="primary" @click="onRegister()">Registrar</v-btn>
+                <v-btn color="primary" @click="onStore()" v-if="action=='create'">Registrar</v-btn>
+                <v-btn color="success" @click="onUpdate()" v-if="action=='edit'">Actualizar</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -169,9 +170,12 @@ export default {
             form: new Form({
                 //variables de control
                 PacienteNuevo: false,
+                UsoWebReniec: false,
                 //atencion datos adicionales
 
                 DiagnosticosIngreso: [],
+
+                ocupaciones: [],
 
                 registro: {
                     IdAtencion: null,
@@ -288,6 +292,7 @@ export default {
                         NombrePadre: null,
                         Edad: null,
                         IdTipoEdad: null,
+                        Observacion: null,
                     },
 
                     // Datos de la madre o tutor
@@ -349,7 +354,7 @@ export default {
                 departamentos: [],
             },
 
-            action: 'new', //new|edit|delete
+            action: 'create', //new|edit|delete
         }
     },
 
@@ -358,6 +363,7 @@ export default {
     },
 
     computed: {
+
         pacienteApellidosNombres() {
             return [
                 this.form.paciente.datos.ApellidoPaterno,
@@ -375,13 +381,13 @@ export default {
     },
 
     methods: {
-        openForm(action='new', atencion=null) {
+        openForm(action='create', atencion=null) {
             this.action = action
             this.form.clear()
             this.form.reset()
             this.dialog = true
 
-            if(action=='new'){
+            if(action=='create'){
                 this.tab = 0
                 this.tab2 = 0
             }else {
@@ -404,7 +410,7 @@ export default {
         async getAtencion(IdAtencion) {
             try {
                 this.loadingMeta = true
-                const { data } = await this.form.get(`/emergencia/admision/atenciones/${IdAtencion}`)
+                const { data } = await this.form.get(`/emergencia/atenciones/${IdAtencion}`)
                 this.form.fill(data)
 
 
@@ -442,11 +448,37 @@ export default {
             }
         },
 
-        async onRegister() {
+        async onStore() {
             try {
                 if(this.calEdadEnAnios() > 130 && !confirm('La edad es mayor a 130 años es correcto?') ) return
                 this.saving = true
-                const {data} = await this.form.post('/emergencia/admision/registrar')
+                const {data} = await this.form.post('/emergencia/atenciones')
+                return;
+                this.$toast('success', 'Ingreso Registrado!')
+                this.$emit('submited', { action: 'create', atencion: null })
+            } catch (error) {
+                if(error.response && error.response.status==422) {
+                    const errors = error.response.data.errors
+                    const messages = Object.keys(errors).map(key => errors[key])
+                    const messageError = messages.join("<br>")
+                    this.$toast('error', messageError)
+                }
+
+                if(!error.response && (error.reponse && error.response.status!=422) ) {
+                    this.$toast('error', error.message)
+                }
+            } finally {
+                this.saving = false
+            }
+        },
+
+        async onUpdate() {
+            try {
+                if(this.calEdadEnAnios() > 130 && !confirm('La edad es mayor a 130 años es correcto?') ) return
+                this.saving = true
+                const IdAtencion = this.form.registro.IdAtencion
+                const {data} = await this.form.put(`/emergencia/atenciones/${IdAtencion}`)
+                return;
                 this.$toast('success', 'Ingreso Registrado!')
                 this.$emit('submited', { action: 'create', atencion: null })
             } catch (error) {

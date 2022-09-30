@@ -23,10 +23,17 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/admision/atenciones/{IdAtencion}', 'AdmisionController@show');
     Route::get('/admision/meta', 'AdmisionController@metaData');
     Route::get('/admision/buscar-paciente', 'AdmisionController@buscarPaciente');
-    Route::post('/admision/registrar', 'AdmisionController@registrar');
+
+
+    Route::get('/atenciones', 'AtencionController@index');
+    Route::get('/atenciones/{id}', 'AtencionController@show');
+    Route::post('/atenciones', 'AtencionController@store');
+    Route::put('/atenciones/{id}', 'AtencionController@update');
 
 
 
 
     Route::post('/admision/validate-agregar-transf', 'AdmisionController@validateAddTransf');
+
+    Route::post('/admision/validar-infeccion-intrahos', 'AdmisionController@validarInfeccionIntrahos');
 });

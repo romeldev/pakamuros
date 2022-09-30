@@ -182,4 +182,9 @@ class Atencion extends ModelSIGH {
     {
         return $this->belongsTo(Servicio::class, 'IdServicioEgreso', 'IdServicio');
     }
+
+    public function estancias(): HasMany
+    {
+        return $this->hasMany(EstanciaHospitalaria::class, 'IdAtencion', 'IdAtencion');
+    }
 }

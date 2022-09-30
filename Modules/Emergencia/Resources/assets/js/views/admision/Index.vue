@@ -5,7 +5,7 @@
                 <v-col cols="12" class="d-flex">
                     Admision de Emergencia
                     <v-spacer></v-spacer>
-                    <v-btn color="primary" @click="openAdmisionIngreso('new', null)">
+                    <v-btn color="primary" @click="openAdmisionIngreso('create', null)">
                         <v-icon left>mdi-plus</v-icon>
                         Nuevo
                     </v-btn>
@@ -96,7 +96,7 @@
             </v-row>
         </v-card-title>
 
-        
+
 
         <v-card-text class="px-0">
             <v-data-table dense
@@ -218,7 +218,7 @@ export default {
             this.getData()
         },
 
-        openAdmisionIngreso(action='new', item='null') {
+        openAdmisionIngreso(action='create', item='null') {
             this.$refs.adminisionIngreso.openForm(action, item)
         },
 
@@ -242,7 +242,7 @@ export default {
                     page: this.options.page,
                     itemsPerPage: this.options.itemsPerPage,
                 }
-                const {data} = await this.form.get('/emergencia/admision/atenciones', {params})
+                const {data} = await this.form.get('/emergencia/atenciones', {params})
 
                 this.items = data.data
                 this.totalItems = data.total

@@ -83,6 +83,13 @@ class Autogenerado {
         return $sTemp . $this->mod10($sTemp) . $this->fechaNacimiento->format('H:i');
     }
 
+    public static function DevuelvePrimeryCuartoCaracter($str, &$c1, &$c4)
+    {
+        $auto = new Autogenerado("", "", "", "", "", "", now()->format('Y-m-d'));
+
+        return $auto->get14C($str, $c1, $c4);
+    }
+
     private function get14C($str, &$c1, &$c4, $dev=false)
     {
         $str = strtoupper(trim($str));

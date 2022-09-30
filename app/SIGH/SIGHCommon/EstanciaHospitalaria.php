@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
+use Carbon\Carbon;
 
 class EstanciaHospitalaria extends ModelSIGH {
 
@@ -28,8 +29,31 @@ class EstanciaHospitalaria extends ModelSIGH {
         'IdDiagnosticoTrasferencia',
     ];
 
+    protected $casts = [
+        'FechaOcupacion' => 'date',
+        'FechaDesocupacion' => 'date',
+    ];
+
     public static function ActualizarEstanciaHospitalaria()
     {
         dd('EstanciaHospitalaria.php ActualizarEstanciaHospitalaria');
+    }
+
+
+    public function calDiasEstancia()
+    {
+        try {
+            if($this->FechaOcupacion && $this->HoraOcupacion && $this->FechaDesocupacion && $this->HoraDesocupacion) {
+                $horaFechaOcupacion = Carbon::parse($this->FechaOcupacion->format('d-m-Y').' '.$this->HoraOcupacion);
+                $horaFechaDesocupacion = Carbon::parse($this->FechaDesocupacion->format('d-m-Y').' '.$this->HoraDesocupacion);
+                $horas = $horaFechaDesocupacion->diffInHours($horaFechaOcupacion);
+                $dias = number_format($horas/24, 3);
+                return $dias;
+            }
+            return 0;
+        } catch (\Exception $e) {
+            return 0;
+        }
+        
     }
 }
