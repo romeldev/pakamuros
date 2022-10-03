@@ -25,7 +25,7 @@
                         hide-details="auto"
                         return-object
                         append-icon="mdi-magnify"
-                        @change="getMedicosRecepcion()"
+                        @change="changeServicioRecepcion()"
                         :error="formT.errors.has('IdServicioRecepcion')"
                         :error-messages="formT.errors.get('IdServicioRecepcion')"
                     ></v-autocomplete>
@@ -48,14 +48,14 @@
                 <!-- Cama -->
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
-                        :items="camas"
-                        label="Medico Recibe"
-                        v-model="formT.IdCama"
+                        :items="camasRecepcion"
+                        label="Nro Cama"
+                        v-model="formT.CamaRecepcion"
                         hide-details="auto"
                         return-object
                         append-icon="mdi-magnify"
-                        :error="formT.errors.has('IdCama')"
-                        :error-messages="formT.errors.get('IdCama')"
+                        :error="formT.errors.has('IdCapaRecepcion')"
+                        :error-messages="formT.errors.get('IdCapaRecepcion')"
                     ></v-autocomplete>
                 </v-col>
 
@@ -120,20 +120,18 @@ export default {
             medicosOrigen: [],
             medicosRecepcion: [],
             serviciosRecepcion: [],
+            camasRecepcion: [],
 
             formT: new Form({
                 MedicoOrdena: null,
                 ServicioRecepcion: null,
                 MedicoRecepcion: null,
                 FechaRecepcion: this.$moment().format('YYYY-MM-DDThh:mm'),
-                Cama: null
+                CamaRecepcion: null
             }),
 
             transferencias: [],
-
             errors: [],
-
-            camas: [],
         }
     },
 
@@ -172,12 +170,7 @@ export default {
         },
 
         async getMedicosRecepcion() { //  listar solo medicos que son del servicio de recepcion
-            this.formT.MedicoRecepcion = null
-            if(this.formT.ServicioRecepcion) {
-                this.medicosRecepcion = await this.getMedicosPorEspecialidad(this.formT.ServicioRecepcion.IdEspecialidad);
-            }else {
-                this.medicosRecepcion = []
-            }
+            
         },
 
         async getServiciosRecepcion(){ // servicios por tipo de servicio = 2 Consultorios de emergencia
@@ -208,6 +201,44 @@ export default {
                 return false
             } finally {
                 this.validating = false
+            }
+        },
+
+        async changeServicioRecepcion() {
+            this.formT.MedicoRecepcion = null
+            this.formT.CamaRecepcion = null
+            if(this.formT.ServicioRecepcion) {
+                this.medicosRecepcion = await this.getMedicosPorEspecialidad(this.formT.ServicioRecepcion.IdEspecialidad);
+                this.camasRecepcion = await this.getCamasPorServicio(this.formT.ServicioRecepcion.IdServicio)
+            }else {
+                this.medicosRecepcion = []
+                this.camasRecepcion = []
+            }
+        },
+
+        //API
+        async getCamasPorServicio(IdServicio){ // servicios por tipo de servicio = 2 Consultorios de emergencia
+            try {
+                const params = {
+                    service: 'getCamasPorServicio',
+                    IdServicio,
+                }
+                const {data} = await this.formT.get('/emergencia/common', {params})
+                return data.camas.map(x => {
+                    const disabled = x.Estado=='Ocupada' //estado ocupada
+
+                    const paciente = disabled? [x.ApellidoPaterno, x.ApellidoMaterno, x.PrimerNombre, x.SegundoNombre].join(" "): ""
+                    const text = disabled? `${x.Codigo} Ocupado: ${paciente}`: x.Codigo
+                    return {
+                        ...x,
+                        value: x.IdCama,
+                        text: text.trim(),
+                        disabled: disabled,
+                    }
+                })
+            } catch (error) {
+                this.$toast('error', error.message)
+                return []
             }
         },
 
@@ -251,28 +282,6 @@ export default {
                 this.$toast('error', error.message)
             }
         },
-
-        //API
-        async getCamasPorServicio(IdServicio) { // listar solo los son del servicio de ingreso (previo)
-            try {
-                const params = {
-                    service: 'getCamasPorServicio',
-                    IdEspecialidad,
-                }
-                const {data} = await this.formT.get('/emergencia/common', {params})
-                this.camas = data.map(x => {
-                    const fullname = [x.ApellidoPaterno, x.ApellidoMaterno, x.Nombres].join(" ");
-                    return { ...x,
-                        value: x.IdCama,
-                        text: `${x.Descripcion} - cama`,
-                    }
-                })
-            } catch (error) {
-                this.$toast('error', error.message)
-            }
-        },
-
-
         
     }
 }

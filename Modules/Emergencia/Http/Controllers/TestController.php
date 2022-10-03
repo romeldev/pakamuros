@@ -34,14 +34,11 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $estancia = new EstanciaHospitalaria();
-        $estancia->FechaOcupacion = '2022-09-15';
-        $estancia->HoraOcupacion = '13:00';
-        $estancia->FechaDesocupacion = 0;
-        $estancia->HoraDesocupacion = 0;
-        // $estancia->FechaDesocupacion = '2022-09-30';
-        // $estancia->HoraDesocupacion = '15:54';
-        dd($estancia->calDiasEstancia());
+        $paciente = Paciente::find(77185);
+
+        $paciente->PrimerNombre = "Jamer";
+
+        dd($paciente->PrimerNombre, $paciente->getOriginal('PrimerNombre'));
     }
 
 

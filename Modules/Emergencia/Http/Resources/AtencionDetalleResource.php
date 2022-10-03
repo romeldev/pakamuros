@@ -20,7 +20,7 @@ class AtencionDetalleResource extends JsonResource
             'referencia' => $this->referencia(),
             'paciente' => $this->paciente(),
             'causas' => $this->causas(),
-            'DiagnosticosIngreso' => $this->atencionDiagnosticos->map(function($x) {
+            'DiagnosticosIngreso' => $this->diagnosticos->map(function($x) {
                 return [
                     'IdAtencionDiagnostico' => $x->IdAtencionDiagnostico,
                     'IdAtencion' => $x->IdAtencion,

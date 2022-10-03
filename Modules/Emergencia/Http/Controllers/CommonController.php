@@ -150,29 +150,12 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getCamasPorTipoServicio($request)
+    public function getCamasPorServicio($request)
     {
-        $query = DB::connection('sqlsrv_sigh')->table('Servicios')
-        ->leftJoin('Especialidades', 'Servicios.IdEspecialidad', 'Especialidades.IdEspecialidad')
-        ->leftJoin('DepartamentosHospital', 'Especialidades.IdDepartamento', 'DepartamentosHospital.IdDepartamento')
-        ->where('Servicios.idEstado', 1);
-
-        if($request->IdTipoServicio) $query->where('Servicios.IdTipoServicio', $request->IdTipoServicio);
-
-        $data = $query->select(
-            'Servicios.IdServicio',
-            'Servicios.Codigo',
-            'Servicios.Nombre',
-            'Especialidades.IdEspecialidad',
-            'Especialidades.Nombre as Especialidad',
-            'Servicios.CodigoServicioHIS',
-        )
-        ->orderBy('Servicios.Nombre')
-        ->orderBy('Especialidades.Nombre')
-        ->get();
+        // $data['camas'] = Procedure::CamasSeleccionarPorServicioUbicacionActual($request->IdServicio);
+        $data['camas'] = Procedure::CamasSeleccionarDisponibilidadPorServicioUbicacionActual($request->IdServicio);
         return response()->json($data);
     }
-
 
     public function validarInfeccionIntrahos($request)
     {

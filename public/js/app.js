@@ -23059,16 +23059,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       medicosOrigen: [],
       medicosRecepcion: [],
       serviciosRecepcion: [],
+      camasRecepcion: [],
       formT: new Form({
         MedicoOrdena: null,
         ServicioRecepcion: null,
         MedicoRecepcion: null,
         FechaRecepcion: this.$moment().format('YYYY-MM-DDThh:mm'),
-        Cama: null
+        CamaRecepcion: null
       }),
       transferencias: [],
-      errors: [],
-      camas: []
+      errors: []
     };
   },
   mounted: function mounted() {
@@ -23135,34 +23135,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee2);
       }))();
     },
-    getMedicosRecepcion: function getMedicosRecepcion() {
-      var _this3 = this;
+    getMedicosRecepcion: function getMedicosRecepcion() {//  listar solo medicos que son del servicio de recepcion
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
           while (1) {
             switch (_context3.prev = _context3.next) {
               case 0:
-                //  listar solo medicos que son del servicio de recepcion
-                _this3.formT.MedicoRecepcion = null;
-
-                if (!_this3.formT.ServicioRecepcion) {
-                  _context3.next = 7;
-                  break;
-                }
-
-                _context3.next = 4;
-                return _this3.getMedicosPorEspecialidad(_this3.formT.ServicioRecepcion.IdEspecialidad);
-
-              case 4:
-                _this3.medicosRecepcion = _context3.sent;
-                _context3.next = 8;
-                break;
-
-              case 7:
-                _this3.medicosRecepcion = [];
-
-              case 8:
               case "end":
                 return _context3.stop();
             }
@@ -23171,7 +23150,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     getServiciosRecepcion: function getServiciosRecepcion() {
-      var _this4 = this;
+      var _this3 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
@@ -23179,10 +23158,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context4.prev = _context4.next) {
               case 0:
                 _context4.next = 2;
-                return _this4.getServiciosPorTipoServicio(2);
+                return _this3.getServiciosPorTipoServicio(2);
 
               case 2:
-                _this4.serviciosRecepcion = _context4.sent;
+                _this3.serviciosRecepcion = _context4.sent;
 
               case 3:
               case "end":
@@ -23193,31 +23172,31 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     validateAgregarTransferencia: function validateAgregarTransferencia() {
-      var _this5 = this;
+      var _this4 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
-        var formData, _yield$_this5$formT$p, data;
+        var formData, _yield$_this4$formT$p, data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
                 _context5.prev = 0;
-                _this5.validating = true;
+                _this4.validating = true;
                 formData = {
-                  IdMedicoOrdena: _this5.formT.MedicoOrdena ? _this5.formT.MedicoOrdena.IdMedico : null,
-                  IdServicioRecepcion: _this5.formT.ServicioRecepcion ? _this5.formT.ServicioRecepcion.IdServicio : null,
-                  IdMedicoRecepcion: _this5.formT.MedicoRecepcion ? _this5.formT.MedicoRecepcion.IdMedico : null,
-                  FechaRecepcion: _this5.formT.FechaRecepcion
+                  IdMedicoOrdena: _this4.formT.MedicoOrdena ? _this4.formT.MedicoOrdena.IdMedico : null,
+                  IdServicioRecepcion: _this4.formT.ServicioRecepcion ? _this4.formT.ServicioRecepcion.IdServicio : null,
+                  IdMedicoRecepcion: _this4.formT.MedicoRecepcion ? _this4.formT.MedicoRecepcion.IdMedico : null,
+                  FechaRecepcion: _this4.formT.FechaRecepcion
                 };
                 _context5.next = 5;
-                return _this5.formT.post('/emergencia/admision/validate-agregar-transf', {
+                return _this4.formT.post('/emergencia/admision/validate-agregar-transf', {
                   data: formData
                 });
 
               case 5:
-                _yield$_this5$formT$p = _context5.sent;
-                data = _yield$_this5$formT$p.data;
+                _yield$_this4$formT$p = _context5.sent;
+                data = _yield$_this4$formT$p.data;
 
                 if (!(data.status == false)) {
                   _context5.next = 9;
@@ -23234,15 +23213,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context5.t0 = _context5["catch"](0);
 
                 if (_context5.t0.response && _context5.t0.response.status != 422) {
-                  _this5.$toast('error', _context5.t0.message);
+                  _this4.$toast('error', _context5.t0.message);
                 }
 
-                console.log('form errors', _this5.formT.errors);
+                console.log('form errors', _this4.formT.errors);
                 return _context5.abrupt("return", false);
 
               case 17:
                 _context5.prev = 17;
-                _this5.validating = false;
+                _this4.validating = false;
                 return _context5.finish(17);
 
               case 20:
@@ -23253,60 +23232,53 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee5, null, [[0, 12, 17, 20]]);
       }))();
     },
-    //API
-    getServiciosPorTipoServicio: function getServiciosPorTipoServicio(IdTipoServicio) {
-      var _this6 = this;
+    changeServicioRecepcion: function changeServicioRecepcion() {
+      var _this5 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
-        var params, _yield$_this6$formT$g, data;
-
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
           while (1) {
             switch (_context6.prev = _context6.next) {
               case 0:
-                _context6.prev = 0;
-                params = {
-                  service: 'getServiciosPorTipoServicio',
-                  IdTipoServicio: IdTipoServicio
-                };
-                _context6.next = 4;
-                return _this6.formT.get('/emergencia/common', {
-                  params: params
-                });
+                _this5.formT.MedicoRecepcion = null;
+                _this5.formT.CamaRecepcion = null;
 
-              case 4:
-                _yield$_this6$formT$g = _context6.sent;
-                data = _yield$_this6$formT$g.data;
-                return _context6.abrupt("return", data.map(function (x) {
-                  var fullname = [x.ApellidoPaterno, x.ApellidoMaterno, x.Nombres].join(" ");
-                  return _objectSpread(_objectSpread({}, x), {}, {
-                    value: x.IdServicio,
-                    text: "".concat(x.Codigo, " - ").concat(x.Nombre)
-                  });
-                }));
+                if (!_this5.formT.ServicioRecepcion) {
+                  _context6.next = 11;
+                  break;
+                }
 
-              case 9:
-                _context6.prev = 9;
-                _context6.t0 = _context6["catch"](0);
+                _context6.next = 5;
+                return _this5.getMedicosPorEspecialidad(_this5.formT.ServicioRecepcion.IdEspecialidad);
 
-                _this6.$toast('error', _context6.t0.message);
+              case 5:
+                _this5.medicosRecepcion = _context6.sent;
+                _context6.next = 8;
+                return _this5.getCamasPorServicio(_this5.formT.ServicioRecepcion.IdServicio);
 
-                return _context6.abrupt("return", []);
+              case 8:
+                _this5.camasRecepcion = _context6.sent;
+                _context6.next = 13;
+                break;
+
+              case 11:
+                _this5.medicosRecepcion = [];
+                _this5.camasRecepcion = [];
 
               case 13:
               case "end":
                 return _context6.stop();
             }
           }
-        }, _callee6, null, [[0, 9]]);
+        }, _callee6);
       }))();
     },
     //API
-    getMedicosPorEspecialidad: function getMedicosPorEspecialidad(IdEspecialidad) {
-      var _this7 = this;
+    getCamasPorServicio: function getCamasPorServicio(IdServicio) {
+      var _this6 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
-        var params, _yield$_this7$formT$g, data;
+        var params, _yield$_this6$formT$g, data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
           while (1) {
@@ -23314,22 +23286,26 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 0:
                 _context7.prev = 0;
                 params = {
-                  service: 'getMedicosPorEspecialidad',
-                  IdEspecialidad: IdEspecialidad
+                  service: 'getCamasPorServicio',
+                  IdServicio: IdServicio
                 };
                 _context7.next = 4;
-                return _this7.formT.get('/emergencia/common', {
+                return _this6.formT.get('/emergencia/common', {
                   params: params
                 });
 
               case 4:
-                _yield$_this7$formT$g = _context7.sent;
-                data = _yield$_this7$formT$g.data;
-                return _context7.abrupt("return", data.map(function (x) {
-                  var fullname = [x.ApellidoPaterno, x.ApellidoMaterno, x.Nombres].join(" ");
+                _yield$_this6$formT$g = _context7.sent;
+                data = _yield$_this6$formT$g.data;
+                return _context7.abrupt("return", data.camas.map(function (x) {
+                  var disabled = x.Estado == 'Ocupada'; //estado ocupada
+
+                  var paciente = disabled ? [x.ApellidoPaterno, x.ApellidoMaterno, x.PrimerNombre, x.SegundoNombre].join(" ") : "";
+                  var text = disabled ? "".concat(x.Codigo, " Ocupado: ").concat(paciente) : x.Codigo;
                   return _objectSpread(_objectSpread({}, x), {}, {
-                    value: x.IdMedico,
-                    text: "".concat(x.CodigoPlanilla, " - ").concat(fullname)
+                    value: x.IdCama,
+                    text: text.trim(),
+                    disabled: disabled
                   });
                 }));
 
@@ -23337,9 +23313,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context7.prev = 9;
                 _context7.t0 = _context7["catch"](0);
 
-                _this7.$toast('error', _context7.t0.message);
+                _this6.$toast('error', _context7.t0.message);
 
-              case 12:
+                return _context7.abrupt("return", []);
+
+              case 13:
               case "end":
                 return _context7.stop();
             }
@@ -23348,11 +23326,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     //API
-    getCamasPorServicio: function getCamasPorServicio(IdServicio) {
-      var _this8 = this;
+    getServiciosPorTipoServicio: function getServiciosPorTipoServicio(IdTipoServicio) {
+      var _this7 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8() {
-        var params, _yield$_this8$formT$g, data;
+        var params, _yield$_this7$formT$g, data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
           while (1) {
@@ -23360,39 +23338,85 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 0:
                 _context8.prev = 0;
                 params = {
-                  service: 'getCamasPorServicio',
-                  IdEspecialidad: IdEspecialidad
+                  service: 'getServiciosPorTipoServicio',
+                  IdTipoServicio: IdTipoServicio
                 };
                 _context8.next = 4;
-                return _this8.formT.get('/emergencia/common', {
+                return _this7.formT.get('/emergencia/common', {
                   params: params
                 });
 
               case 4:
-                _yield$_this8$formT$g = _context8.sent;
-                data = _yield$_this8$formT$g.data;
-                _this8.camas = data.map(function (x) {
+                _yield$_this7$formT$g = _context8.sent;
+                data = _yield$_this7$formT$g.data;
+                return _context8.abrupt("return", data.map(function (x) {
                   var fullname = [x.ApellidoPaterno, x.ApellidoMaterno, x.Nombres].join(" ");
                   return _objectSpread(_objectSpread({}, x), {}, {
-                    value: x.IdCama,
-                    text: "".concat(x.Descripcion, " - cama")
+                    value: x.IdServicio,
+                    text: "".concat(x.Codigo, " - ").concat(x.Nombre)
                   });
-                });
-                _context8.next = 12;
-                break;
+                }));
 
               case 9:
                 _context8.prev = 9;
                 _context8.t0 = _context8["catch"](0);
 
-                _this8.$toast('error', _context8.t0.message);
+                _this7.$toast('error', _context8.t0.message);
 
-              case 12:
+                return _context8.abrupt("return", []);
+
+              case 13:
               case "end":
                 return _context8.stop();
             }
           }
         }, _callee8, null, [[0, 9]]);
+      }))();
+    },
+    //API
+    getMedicosPorEspecialidad: function getMedicosPorEspecialidad(IdEspecialidad) {
+      var _this8 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee9() {
+        var params, _yield$_this8$formT$g, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee9$(_context9) {
+          while (1) {
+            switch (_context9.prev = _context9.next) {
+              case 0:
+                _context9.prev = 0;
+                params = {
+                  service: 'getMedicosPorEspecialidad',
+                  IdEspecialidad: IdEspecialidad
+                };
+                _context9.next = 4;
+                return _this8.formT.get('/emergencia/common', {
+                  params: params
+                });
+
+              case 4:
+                _yield$_this8$formT$g = _context9.sent;
+                data = _yield$_this8$formT$g.data;
+                return _context9.abrupt("return", data.map(function (x) {
+                  var fullname = [x.ApellidoPaterno, x.ApellidoMaterno, x.Nombres].join(" ");
+                  return _objectSpread(_objectSpread({}, x), {}, {
+                    value: x.IdMedico,
+                    text: "".concat(x.CodigoPlanilla, " - ").concat(fullname)
+                  });
+                }));
+
+              case 9:
+                _context9.prev = 9;
+                _context9.t0 = _context9["catch"](0);
+
+                _this8.$toast('error', _context9.t0.message);
+
+              case 12:
+              case "end":
+                return _context9.stop();
+            }
+          }
+        }, _callee9, null, [[0, 9]]);
       }))();
     }
   }
@@ -175203,7 +175227,7 @@ var render = function() {
                     },
                     on: {
                       change: function($event) {
-                        return _vm.getMedicosRecepcion()
+                        return _vm.changeServicioRecepcion()
                       }
                     },
                     model: {
@@ -175254,20 +175278,20 @@ var render = function() {
                   _c("v-autocomplete", {
                     attrs: {
                       dense: "",
-                      items: _vm.camas,
-                      label: "Medico Recibe",
+                      items: _vm.camasRecepcion,
+                      label: "Nro Cama",
                       "hide-details": "auto",
                       "return-object": "",
                       "append-icon": "mdi-magnify",
-                      error: _vm.formT.errors.has("IdCama"),
-                      "error-messages": _vm.formT.errors.get("IdCama")
+                      error: _vm.formT.errors.has("IdCapaRecepcion"),
+                      "error-messages": _vm.formT.errors.get("IdCapaRecepcion")
                     },
                     model: {
-                      value: _vm.formT.IdCama,
+                      value: _vm.formT.CamaRecepcion,
                       callback: function($$v) {
-                        _vm.$set(_vm.formT, "IdCama", $$v)
+                        _vm.$set(_vm.formT, "CamaRecepcion", $$v)
                       },
-                      expression: "formT.IdCama"
+                      expression: "formT.CamaRecepcion"
                     }
                   })
                 ],
@@ -296469,8 +296493,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

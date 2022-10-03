@@ -22,8 +22,11 @@ class Cama extends ModelSIGH {
         'Y',
     ];
 
-    public static function ActualizarIdPaciente()
-    {
-        dd('Cama.php ActualizarIdPaciente');
+
+    public static function ActualizarIdPaciente($IdPaciente, $IdCama=null) {
+        Cama::where('IdPaciente', $IdPaciente)->update('IdPaciente', null);
+        if($IdCama) {
+            Cama::find('IdCama', $IdCama)->update('IdPaciente', $IdPaciente);
+        }
     }
 }

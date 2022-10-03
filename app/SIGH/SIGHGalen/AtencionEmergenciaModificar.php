@@ -10,6 +10,7 @@ use App\SIGH\SIGHCommon\AtencionDiagnostico;
 use App\SIGH\SIGHCommon\AtencionEmergencia;
 use App\SIGH\SIGHCommon\Auditoria;
 use App\SIGH\SIGHCommon\Autogenerado;
+use App\SIGH\SIGHCommon\Cama;
 use App\SIGH\SIGHCommon\CuentaAtencion;
 use App\SIGH\SIGHCommon\EstanciaHospitalaria;
 use App\SIGH\SIGHCommon\HistoriaClinica;
@@ -72,6 +73,8 @@ class AtencionEmergenciaModificar
 
     public $editMode; //ctrl
 
+    public bool $pacienteNuevo = false;
+
     public function __construct()
     {
 
@@ -122,14 +125,140 @@ class AtencionEmergenciaModificar
 
     public function actualizar()
     {
-        
+        $this->agregarPaciente();
     }
 
-    public function getIdServicioUltimaTransferencia()
+    // FUNCIONES DE GUARDADO
+    public function agregarPaciente()
     {
-        $ultimaOcupacion = isset($this->request['ocupaciones'][0])? $this->request['ocupaciones'][0]: null;
-        return $ultimaOcupacion? $ultimaOcupacion['IdServicio']: 0;
+        $IdTipoNumeracionAnterior = $this->historia->getOriginal('IdTipoNumeracion');
+        $lIdHistoriaAnterior = $this->historia->getOriginal('HistoriaAnterior');
+        $lIdTipoNumeracionAnterior = $this->historia->getOriginal('TipoNumeracion');
+
+        // 'Agregar historia clinica (Si es tenia historia temporal y ahora tiene historia definitiva)
+        if(in_array($IdTipoNumeracionAnterior, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada])){
+            if( $IdTipoNumeracionAnterior ==sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual) {
+                $this->historia->save();
+            }
+        }else if(in_array($this->historia->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada])){
+            // 'Si era temporal y ahora es definitiva => Genera y agrega la historia
+            
+            if( $this->historia->IdTipoNumeracion != sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual){
+                $this->historia->NroHistoriaClinica = HistoriaClinica::GenerarNroHistoria($this->paciente->IdTipoNumeracion);
+            }
+
+            if( $this->historia->NroHistoriaClinica == 0 && $this->historia->IdTipoNumeracion == sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada){
+                throw new \Exception("No se pudo generar el nro de de historia clinica reciclada", 501);
+            }
+            
+            $this->paciente->NroHistoriaClinica = $this->historia->NroHistoriaClinica;
+            $this->historia->NroHistoriaClinicaAnterior = $lIdHistoriaAnterior;
+            $this->historia->IdTipoNumeracionAnterior = $lIdTipoNumeracionAnterior;
+            $this->historia.save();
+        }
+
+        // 'Modificar paciente
+        $this->paciente->save();
+
+        // 'Modificar solicitud de prestamo
+        if( in_array( $this->historia->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada]) ) {
+            // InicializarPrestamoAutomaticoHosp oDoAtencion, oDOPaciente, oDOHistoriaSolicitada, False
+            // NOTE: se corrige ya que se esta llamando la funcion de prestamo de hospitalizacion
+            $historiaSolicitada = $this->inicializarPrestamoAutomaticoEmerg($this->atencion, $this->paciente, $this->pacienteNuevo);
+            if( $this->atencion->IdEstadoAtencion == sghEstadoTabla::sghAnulado){
+                $historiaSolicitada->delete();
+            }else{
+                $historiaSolicitada->save();
+            }
+        }
+
+        // 'Sunasa
+        // TODO: seguimiento a parametro NuevoSeguro
+        if( $this->sunasa->NuevoSeguro==true){ //NuevoSeguro no tiene columna en DB
+            $this->sunasa->idPaciente = $this->IdPaciente;
+            $this->sunasa->save();
+        }else{
+            $this->sunasa->save();
+        }
+
+        // 'Modificar atencion
+    //     ml_idAtencion = oDoAtencion.idAtencion
+        $this->atencion->IdPaciente = $this->paciente->IdPaciente;
+
+        // TODO: AtencionesDatosAltaMedica-> procedimiento no existe en DB 
+    //     Set oRsTmp3 = oAtencion.ObtenerDatosAltaMedica(ml_idAtencion)
+    //     'oDoAtencion.fechaEgreso = IIf(IsNull(oRsTmp3!fechaEgreso), NULO, oRsTmp3!fechaEgreso)
+    //     If Not (IsNull(oRsTmp3!iddestinoatencion)) Then
+    //         oDoAtencion.fechaEgreso = oRsTmp3!fechaEgreso
+    //     End If
+
+        $oRsTmp3 = (object)[];
+        
+        $this->atencion->IdDestinoAtencion = $oRsTmp3->IdDestinoAtencion;
+        $this->atencion->IdMedicoEgreso = $oRsTmp3->IdMedicoEgreso;
+        $this->atencion->HoraEgreso = $oRsTmp3->HoraEgreso;
+        $this->atencion->IdCondicionAlta = $oRsTmp3->IdCondicionAlta;
+        $this->atencion->IdTipoAlta = $oRsTmp3->IdTipoAlta;
+    //    'oDoAtencion.IdServicioEgreso = IIf(IsNull(oRsTmp3!IdServicioEgreso), 0, oRsTmp3!IdServicioEgreso)
+    //    ' IIf(IsNull(oRecordset.Fields!segundoNombre), ""
+        $this->atencion->IdCamaEgreso = $oRsTmp3->IdCamaEgreso;
+        $this->atencion->save();
+
+        // Auditoria::AgregarV(auth()->id(), "M", $this->atencion->IdAtencion, "Atenciones", '0', deviceName(), 'lcObservacionesAuditoria');
+        
+
+        if( $this->atencion->FechaEgreso) {
+            $this->cuentaAtencion->IdEstado = sghEstadoCuenta::sghConAltaMedica;
+        }
+
+        $this->cuentaAtencion->FechaCreacion = $this->atencion->FechaIngreso." ".$this->atencion->HoraIngreso;
+        // $this->cuentaAtencion->FechaModificacion = now(); // Note: oclumna no existe en db
+        $this->cuentaAtencion->save();
+
+        if( $this->atencion->IdEstadoAtencion == sghEstadoTabla::sghAnulado){
+            // 'Eliminar Id paciente de las camas ocupadas
+            if( $this->atencion->IdTipoServicio == sghTipoServicio::sghHospitalizacion || $this->atencion->IdTipoServicio == sghTipoServicio::sghEmergenciaObservacion){
+                Cama::where('IdPaciente', $this->atencion->IdPaciente)->update('IdPaciente', null);
+
+                Cama::ActualizarIdPaciente($this->atencion->IdPaciente, null);
+
+            }
+        }else{
+            Cama::ActualizarIdPaciente($this->atencion->IdPaciente, $this->atencion->IdCamaIngreso);
+        }
+
+        // 'Agregar diagnosticos
+        if(!$this->atencion->IdTipoalta) {
+            // oAtencionesDx.ActualizarDiagnosticosAtencion(oDiagnosticos, oDoAtencion.idAtencion)
+            // exec AtencionesDiagnosticosEliminarXIdAtencion
+            // AtencionDiagnostico::where('IdAtencion', $this->atencion->IdAtencion)->detele();
+            // foreach exec AtencionesDiagnosticosAgregar
+            $this->atencion->diagnosticos()->delete();
+            $this->atencion->diagnosticos->saveMany( $this->diagnosticosIngreso );
+        }
+
+        // 'Modificar estancias hospitalaria solo si la cuenta aun esta abierta
+        if($this->cuentaAtencion->IdEstado == sghEstadoCuenta::sghAbierto || 'lcUltimoCodigoDeServicioTransferido' != ""){
+            // If Not oEstanciaHospitalaria.ActualizarEstanciaHospitalaria(oOcupaciones, oDoAtencion) Then
+        }
+
+        // 'Actualizar ocupacion o desocupacion de cama
+        if( $this->tencion->IdTipoServicio == sghTipoServicio::sghHospitalizacion || 'lbElServicioEsObservacionDeEmergencia' == true ){
+            $IdCama = $this->ObtenerUltimaCamaOcupada($this->atencion->IdCamaIngreso, $this->ocupaciones, $this->cuentaAtencion->IdEstado);
+            Cama::ActualizarIdPaciente($this->atencion->IdPaciente, $IdCama);
+        }
+
+        // 'Agregar nacimientos
+        $this->atencion->nacimientos()->delete();
+        $this->atencion->nacimientos()->saveMany($this->nacimientos);
+
+
+        // 'Modifica la causa externa de morbilidad para los pacientes de emergencia
+        if( $this->atencion->IdTipoServicio == sghTipoServicio::sghEmergenciaConsultorios || $this->atencion->IdTipoServicio == sghTipoServicio::sghEmergenciaObservacion){
+            $this->atencionEmergencia->save();
+        }
     }
+    
 
     // FUNCIONES DE CARGA DE DATOS
     public function cargarAtencion()
@@ -212,6 +341,7 @@ class AtencionEmergenciaModificar
     public function cargarPaciente()
     {
         $IdPaciente = $this->request['paciente.datos.IdPaciente'];
+        $this->pacienteNuevo = !$IdPaciente;
         $this->paciente = $IdPaciente? Paciente::find($IdPaciente): new Paciente();
 
         $this->paciente->ApellidoPaterno = $this->request['paciente.datos.ApellidoPaterno'];
@@ -584,6 +714,67 @@ class AtencionEmergenciaModificar
     }
 
     // FUNCTIONS HELPER
+
+    public function obtenerUltimaCamaOcupada(int $IdCamaIngreso, array $ocupaciones, int $EstadoCuenta)
+    {
+        $IdUltimaCama = null;
+
+        if( $EstadoCuenta != 1){
+            // 'No hay camas ocupadas por el paciente
+            $IdUltimaCama = null;
+        }else{
+            // 'por defecto se considera la cama de ingreso
+            $IdUltimaCama = $IdCamaIngreso;
+            
+            // 'Y en el caso haya transferencias
+            foreach( $ocupaciones as $ocupacion){
+                $IdUltimaCama = $ocupacion->IdCama;
+            }
+        }
+
+        return $IdUltimaCama;
+    }
+
+    public function inicializarPrestamoAutomaticoEmerg(Atencion $atencion, Paciente $paciente, bool $pacienteNuevo): HistoriaSolicitada
+    {
+        $historiaSolicitada = new HistoriaSolicitada();
+        $historiaSolicitada->IdPaciente = $this->paciente->IdPaciente;
+        $historiaSolicitada->FechaSolicitud = now()->format('d-m-Y');
+        $historiaSolicitada->HoraSolicitud = now()->format('H:i');
+        $historiaSolicitada->FechaRequerida = $this->atencion->FechaIngreso;
+        $historiaSolicitada->HoraRequerida = $this->atencion->HoraIngreso;
+        $historiaSolicitada->IdMotivo = 1;
+        $historiaSolicitada->IdServicio = $this->atencion->IdServicioIngreso;
+        $historiaSolicitada->Observacion = "ADMISION EMERGENCIA: " . ($pacienteNuevo? "PACIENTE NUEVO": "") . " Fecha Ingreso: ".$this->atencion->FechaIngreso;
+        $historiaSolicitada->IdAtencion = $this->atencion->IdAtencion;
+        return $historiaSolicitada;
+    }
+
+    public function inicializarPrestamoAutomaticoHosp(Atencion $atencion, Paciente $paciente, bool $pacienteNuevo): HistoriaSolicitada
+    {
+        $historiaSolicitada = new HistoriaSolicitada();
+        $historiaSolicitada->IdPaciente = $paciente->IdPaciente;
+        $historiaSolicitada->FechaSolicitud = now()->format('d-m-Y');
+        $historiaSolicitada->HoraSolicitud = now()->format('H:i');
+        $historiaSolicitada->FechaRequerida = $atencion->FechaIngreso;
+        $historiaSolicitada->HoraRequerida = $atencion->HoraIngreso;
+        $historiaSolicitada->IdMotivo = 1;
+        $historiaSolicitada->IdServicio = $atencion->IdServicioIngreso;
+        $historiaSolicitada->Observacion = "ADMISION EMERGENCIA: " . ($pacienteNuevo? "PACIENTE NUEVO": "") . " Fecha Ingreso: ".$this->atencion->FechaIngreso;
+        $historiaSolicitada->IdAtencion = $this->atencion->IdAtencion;
+        return $historiaSolicitada;
+
+
+        // Dim oBuscaHistoriaSolicitada As New SIGHNegocios.ReglasArchivoClinico
+        // Dim oRsTmp As New ADODB.Recordset
+        // Set oRsTmp = oBuscaHistoriaSolicitada.HistoriasSolicitadasSeleccionarPorIdAtencion(oDoAtencion.idAtencion)
+        // If oRsTmp.RecordCount > 0 Then
+        //     oDOHistoriaSolicitada.IdHistoriaSolicitada = oRsTmp.Fields!IdHistoriaSolicitada
+        // End If
+        // Set oRsTmp = Nothing
+        // Set oBuscaHistoriaSolicitada = Nothing
+    }
+
     public function ActualizaTipoYnroDocumentoDelPaciente(Paciente &$paciente){
         
         if( !$paciente->NroDocumento || $paciente->IdDocIdentidad == "8" || $paciente->IdDocIdentidad == "9"){
@@ -609,4 +800,9 @@ class AtencionEmergenciaModificar
         }
     }
 
+    public function getIdServicioUltimaTransferencia()
+    {
+        $ultimaOcupacion = isset($this->request['ocupaciones'][0])? $this->request['ocupaciones'][0]: null;
+        return $ultimaOcupacion? $ultimaOcupacion['IdServicio']: 0;
+    }
 }

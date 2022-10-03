@@ -163,6 +163,18 @@ class Atencion extends ModelSIGH {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
     }
 
+    // @alias
+    public function diagnosticos(): HasMany
+    {
+        return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    // @alias
+    public function nacimientos(): HasMany
+    {
+        return $this->hasMany(AtencionNacimiento::class, 'IdAtencion', 'IdAtencion');
+    }
+
     public function factOrdenServicio()
     {
         return $this->hasOne(FactOrdenServicio::class, ['IdPaciente', 'IdCuentaAtencion'], ['IdPaciente', 'IdCuentaAtencion']);
