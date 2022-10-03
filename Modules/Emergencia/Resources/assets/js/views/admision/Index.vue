@@ -21,7 +21,7 @@
                     <v-row>
                         <!-- IdServicio -->
                         <v-col cols="12" sm="4" md="3" lg="2">
-                            <v-select dense
+                            <v-select dense clearable
                                 :items="meta.servicios"
                                 item-value="IdServicio"
                                 item-text="DservicioHosp"

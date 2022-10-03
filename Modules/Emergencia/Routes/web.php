@@ -30,10 +30,7 @@ Route::prefix('emergencia')->group(function() {
     Route::post('/atenciones', 'AtencionController@store');
     Route::put('/atenciones/{id}', 'AtencionController@update');
 
-
-
-
-    Route::post('/admision/validate-agregar-transf', 'AdmisionController@validateAddTransf');
+    Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
 
     Route::post('/admision/validar-infeccion-intrahos', 'AdmisionController@validarInfeccionIntrahos');
 });

@@ -1,15 +1,15 @@
 <template>
     <div>
-        <IngresoTransferencia />
+        <IngresoOcupaciones />
     </div>
 </template>
 
 <script>
-import IngresoTransferencia from './components/registrar/IngresoTransferencias.vue'
+import IngresoOcupaciones from './components/registrar/IngresoOcupaciones.vue'
 
 export default {
     components: {
-        IngresoTransferencia,
+        IngresoOcupaciones,
     },
 
 

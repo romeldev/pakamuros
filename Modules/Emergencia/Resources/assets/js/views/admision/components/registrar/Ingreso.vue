@@ -67,15 +67,19 @@
                                     <v-tab key="paciente">
                                         2.1 Registro
                                     </v-tab>
-                                    <v-tab key="ingreso">
-                                        2.2 Causas externas morbilidad
+                                    <v-tab key="transferencias" v-if="action!='create'">
+                                        2.2. Transferencias
+                                    </v-tab>
+                                    <v-tab key="causasEM">
+                                        2.3 Causas externas morbilidad
                                     </v-tab>
                                 </v-tabs>
                                 <v-tabs-items v-model="tab2">
+                                    <!-- 2.1 Registro -->
                                     <v-tab-item>
-                                        <v-row class="pt-3 mx-3">
+                                        <v-row class="pt-3 mx-1">
                                             <v-col cols="6">
-                                                <IngresoRegistro :form="form"
+                                                <IngresoRegistro :form="form" 
                                                     :servicio-tipos="meta.servicio_tipos"
                                                     :origen-tipos="meta.origen_tipos"
                                                     :gravedad-opciones="meta.gravedad_opciones"
@@ -103,15 +107,26 @@
                                                     </v-col>
                                                 </v-row>
                                             </v-col>
-
                                             <v-col cols="12">
                                                 <IngresoDiagnosticos :form="form"/>
                                             </v-col>
                                         </v-row>
                                     </v-tab-item>
 
+                                    <!-- 2.2 Transferencias -->
+                                    <v-tab-item v-if="action!='create'">
+                                        <v-row class="pt-3 mx-1">
+                                            <v-col cols="12">
+                                                <IngresoOcupaciones
+                                                    :form="form"
+                                                />
+                                            </v-col>
+                                        </v-row>
+                                    </v-tab-item>
+
+                                    <!-- 2.3 Causas externas morbilidad -->
                                     <v-tab-item>
-                                        <v-row class="pt-3">
+                                        <v-row class="pt-3 mx-1">
                                             <v-col cols="12">
                                                 <IngresoCausasEM :form="form"
                                                     :causas-externas-morbilidad="meta.causas_externas_morbilidad"
@@ -127,7 +142,6 @@
                     </v-col>
                 </v-row>
             </v-card-text>
-
             <v-card-actions>
                 <v-btn color="primary" @click="onStore()" v-if="action=='create'">Registrar</v-btn>
                 <v-btn color="success" @click="onUpdate()" v-if="action=='edit'">Actualizar</v-btn>
@@ -143,7 +157,7 @@ import IngresoReferOrigen from './IngresoReferOrigen.vue'
 import IngresoDiagnosticos from './IngresoDiagnosticos.vue'
 import IngresoCausasEM from './IngresoCausasEM.vue'
 import IngresoPaciente from './IngresoPaciente.vue'
-import { parse } from 'path'
+import IngresoOcupaciones from './IngresoOcupaciones.vue'
 
 export default {
 
@@ -154,6 +168,7 @@ export default {
         IngresoDiagnosticos,
         IngresoCausasEM,
         IngresoPaciente,
+        IngresoOcupaciones,
     },
 
     data() {
@@ -176,6 +191,7 @@ export default {
                 DiagnosticosIngreso: [],
 
                 ocupaciones: [],
+                estancias: [],
 
                 registro: {
                     IdAtencion: null,
@@ -206,7 +222,7 @@ export default {
                     NombreAcompaniante: null, //adicionales
 
                     //variables de control de proceso
-                    IdEspecialidad: null,
+                    IdEspecialidadMedico: null,
                     IdProductoServicio: null,
                 },
 

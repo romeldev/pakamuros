@@ -32,7 +32,56 @@ class AtencionDetalleResource extends JsonResource
                     'Descripcion' => $x->diagnostico->Descripcion,
                 ];
             }),
+
+            'estancias' => $this->estancias(),
+            'ocupaciones' => $this->ocupaciones(),
         ];
+    }
+
+    public function ocupaciones()
+    {
+        return $this->estancias->where('IdCama', '<>', $this->IdCama)->map(function($estancia) {
+            return [
+                'IdServicio' => $estancia->IdServicio,
+                'CodigoServicio' => $estancia->servicio->Codigo,
+                'NombreServicio' => $estancia->servicio->Nombre,
+                'IdMedicoOrdenaOrigen' => $estancia->IdMedicoOrdenaOrigen,
+                'NombreMedico' => $estancia->medicoOrdenaOrigen? $estancia->medicoOrdenaOrigen->empleado->apellidosNombres: null,
+                'FechaOcupacion' => $estancia->FechaOcupacion->format('Y-m-d'),
+                'HoraOcupacion' => $estancia->HoraOcupacion,
+                'FechaDesocupacion' => $estancia->FechaDesocupacion,
+                'HoraDesocupacion' => $estancia->HoraDesocupacion,
+                'IdCama' => $estancia->IdCama,
+                'CodigoCama' => $estancia->cama? $estancia->cama->Codigo: null,
+                'IdMedicoOrdena' => $estancia->IdMedicoOrdena,
+                'NombreMedicoOrdena' => $estancia->medicoOrdena? $estancia->medicoOrdena->empleado->apellidosNombres: null, // medico que recibe
+                // IdDiagnostico: null,
+                // IdDiagDescripcion: null,
+            ];
+        })->toArray();
+    }
+
+    public function estancias()
+    {
+        return $this->estancias->map(function($estancia) {
+            return [
+                'IdServicio' => $estancia->IdServicio,
+                'CodigoServicio' => $estancia->servicio->Codigo,
+                'NombreServicio' => $estancia->servicio->Nombre,
+                'IdMedicoOrdenaOrigen' => $estancia->IdMedicoOrdenaOrigen,
+                'NombreMedico' => $estancia->medicoOrdenaOrigen? $estancia->medicoOrdenaOrigen->empleado->apellidosNombres: null,
+                'FechaOcupacion' => $estancia->FechaOcupacion,
+                'HoraOcupacion' => $estancia->HoraOcupacion,
+                'FechaDesocupacion' => $estancia->FechaDesocupacion,
+                'HoraDesocupacion' => $estancia->HoraDesocupacion,
+                'IdCama' => $estancia->IdCama,
+                'CodigoCama' => $estancia->cama? $estancia->cama->Codigo: null,
+                'IdMedicoOrdena' => $estancia->IdMedicoOrdena,
+                'NombreMedicoOrdena' => $estancia->medicoOrdena? $estancia->medicoOrdena->empleado->apellidosNombres: null, // medico que recibe
+                // IdDiagnostico: null,
+                // IdDiagDescripcion: null,
+            ];
+        });
     }
 
     public function registro()
@@ -64,6 +113,10 @@ class AtencionDetalleResource extends JsonResource
             'idEstadoLlegada' => $this->atencionEmergencia->idEstadoLlegada,
             'IdCamaIngreso' => $this->IdCamaIngreso,
             'CodigoCamaIngreso' => null,
+            'IdEspecialidadMedico' => $this->IdEspecialidadMedico,
+            'IdServicioEgreso' => $this->IdServicioEgreso,
+            'IdEspecialidadIngreso' => $this->servicioIngreso->IdEspecialidad,
+            'IdEspecialidadEgreso' => $this->servicioEgreso? $this->servicioEgreso->IdEspecialidad: null,
         ];
     }
 

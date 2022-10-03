@@ -10,7 +10,6 @@ class Cama extends ModelSIGH {
     protected $primaryKey = 'IdCama';
 
     protected $fillable = [
-        'IdCama',
         'Codigo',
         'IdServicioPropietario',
         'IdServicioUbicacionActual',

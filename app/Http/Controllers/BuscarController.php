@@ -158,19 +158,29 @@ class BuscarController extends Controller
 
     public function searchServicios(Request $request)
     {
-        // exec ServiciosFiltrar ' where  Servicios.IdTipoServicio = 2 and  Servicios.Codigo = ''2438'' and  Servicios.Nombre like ''%TOPICO%'' and  Servicios.idEstado=1  order by Servicios.Nombre, Especialidades.Nombre'
+        // $data = Procedure::ServiciosFiltrar($lcFiltro);
 
-        $conditions = [];
-        if($request->id_tipo_servicio) $conditions[] = "Servicios.IdTipoServicio = $request->id_tipo_servicio";
-        if($request->codigo) $conditions[] = "Servicios.Codigo = '$request->codigo'";
-        if($request->nombre) $conditions[] = "Servicios.Nombre like \"%$request->nombre%\"";
+        $query = DB::connection('sigh')->table('Servicios')
+        ->leftJoin('Especialidades', 'Servicios.IdEspecialidad', 'Especialidades.IdEspecialidad')
+        ->leftJoin('DepartamentosHospital', 'Especialidades.IdDepartamento', 'DepartamentosHospital.IdDepartamento')
+        ->select(
+            'Servicios.IdServicio',
+            'Servicios.Codigo',
+            'Servicios.Nombre',
+            'Especialidades.Nombre as Especialidad',
+            'Especialidades.IdEspecialidad',
+            'Servicios.CodigoServicioHIS',
+            'Servicios.EsObservacionEmergencia'
+        );
 
-        $lcFiltro = "";
-        if(count($conditions)){
-            $lcFiltro .= " where ". implode(" and ", $conditions);
-            $lcFiltro .= " and  Servicios.idEstado=1  order by Servicios.Nombre, Especialidades.Nombre";
-        }
-        $data = Procedure::ServiciosFiltrar($lcFiltro);
+        if($request->IdTipoServicio) $query->where('Servicios.IdTipoServicio', $request->IdTipoServicio);
+        if($request->Codigo) $query->where('Servicios.Codigo', $request->Codigo);
+        if($request->Nombre) $query->where('Servicios.Nombre', 'like', "%$request->Nombre%");
+
+        $data = $query->orderBy('Servicios.Nombre')
+        ->orderBy('Especialidades.Nombre')
+        ->get();
+
         return response()->json($data);
     }
 
@@ -270,7 +280,42 @@ class BuscarController extends Controller
 
     public function searchCamasDisponibles(Request $request)
     {
-        $data = Procedure::CamasSeleccionarDisponibilidadPorServicioUbicacionActual($request->servicio_id);
+        // $data = Procedure::CamasSeleccionarDisponibilidadPorServicioUbicacionActual($request->servicio_id);
+        // select
+        //     IdCama,
+        //     Codigo,
+        //     EstadosCama.Descripcion as Estado,
+        //     Pacientes.ApellidoPaterno,
+        //     Pacientes.ApellidoMaterno,
+        //     Pacientes.PrimerNombre,
+        //     Pacientes.SegundoNombre,
+        //     Pacientes.NroHistoriaClinica
+        // from Camas
+        //     left join EstadosCama on Camas.IdEstadoCama = EstadosCama.IdEstadoCama
+        //     left join Pacientes on Camas.IdPaciente = Pacientes.IdPaciente
+        // where
+        //     IdServicioPropietario  = @IdServicio
+
+
+        $query = DB::connection('sigh')->table('Camas')
+        ->leftJoin('EstadosCama', 'Camas.IdEstadoCama', 'EstadosCama.IdEstadoCama')
+        ->leftJoin('Pacientes', 'Camas.IdPaciente', 'Pacientes.IdPaciente')
+        ->select(
+            'Camas.IdCama',
+            'Camas.Codigo',
+            'Camas.IdEstadoCama',
+            'EstadosCama.Descripcion as EstadoDescripcion',
+            'Pacientes.ApellidoPaterno',
+            'Pacientes.ApellidoMaterno',
+            'Pacientes.PrimerNombre',
+            'Pacientes.SegundoNombre',
+            'Pacientes.NroHistoriaClinica',
+        );
+
+        if($request->IdServicio) $query->where('IdServicioPropietario', $request->IdServicio);
+
+        $data = $query->get();
+
         return response()->json($data);
     }
 }

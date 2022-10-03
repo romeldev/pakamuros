@@ -96,6 +96,7 @@
 
                 <!-- registro.NombreMedicoIngreso (IdMedicoIngreso) -->
                 <v-col cols="8">
+                    IdEspecialidadMedico:  {{ form.registro.IdEspecialidadMedico }}
                     <v-text-field dense
                         :label="`Medico ${form.registro.IdMedicoIngreso||''}`"
                         v-model="form.registro.NombreMedicoIngreso"
@@ -310,7 +311,7 @@ export default {
 
         openBuscarMedico() {
             // const servicioId = '38'
-            this.$refs.buscarMedico.openForm(this.form.registro.IdEspecialidad)
+            this.$refs.buscarMedico.openForm(this.form.registro.IdEspecialidadMedico)
         },
 
         handleBuscarMedico(item) {
@@ -334,10 +335,10 @@ export default {
                     IdServicio: item.IdServicio,
                 }
                 const {data} = await axios.get('/common', {params})
-                this.form.registro.IdEspecialidad = data.servicio.IdEspecialidad
+                this.form.registro.IdEspecialidadMedico = data.servicio.IdEspecialidad
                 this.form.registro.IdProductoServicio = data.servicio.IdProducto
             } catch (error) {
-                this.form.registro.IdEspecialidad = null
+                this.form.registro.IdEspecialidadMedico = null
                 this.form.registro.IdProductoServicio = null
                 this.$toast('error', 'No se pudo cargar datos del servicio para obtener la especialidad')
             }

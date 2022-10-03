@@ -1009,7 +1009,7 @@ class AdmisionEmergenciaAgregar
         $this->pacienteDatosAdd = $this->paciente->datosAdicionales?? new PacienteDatosAdd();
         $this->pacienteDatosAdd->idPaciente = $request['paciente.datos.IdPaciente'];
         $this->pacienteDatosAdd->FNacimientoCalculada = false; // TODO: 'IIf(chkSinFechaNacimiento.Value = 1, True, False)';
-        
+
     }
 
     public function cargarDatosAtencion()
@@ -1018,7 +1018,7 @@ class AdmisionEmergenciaAgregar
         $this->atencion = new Atencion();
 
         // $this->atencion->IdAtencion = $request['IdAtencion'];    // manage eloquent
-        $this->atencion->IdEspecialidadMedico = $request['registro.IdEspecialidad'];
+        $this->atencion->IdEspecialidadMedico = $request['registro.IdEspecialidadMedico'];
         $this->atencion->IdMedicoIngreso = $request['registro.IdMedicoIngreso'];
         $this->atencion->IdMedicoEgreso = 0;
         $this->atencion->IdServicioIngreso = $request['registro.IdServicioIngreso'];

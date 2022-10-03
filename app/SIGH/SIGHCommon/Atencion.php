@@ -61,7 +61,7 @@ class Atencion extends ModelSIGH {
     ];
 
     public static function allEmergencia($request) {
-        
+
         $query = DB::connection('sqlsrv_sigh')
         ->table('Atenciones')
         ->join('FuentesFinanciamiento', 'Atenciones.idFuenteFinanciamiento', 'FuentesFinanciamiento.IdFuenteFinanciamiento')
@@ -91,9 +91,10 @@ class Atencion extends ModelSIGH {
             'Atenciones.FechaEgresoAdministrativo',
             'Atenciones.HoraEgresoAdministrativo',
             'FuentesFinanciamiento.Descripcion AS Plan',
-            'Atenciones.idEstadoAtencion',
-            'Atenciones.idMedicoEgreso'
-            );
+            'Atenciones.IdEstadoAtencion',
+            'Atenciones.IdMedicoEgreso',
+            'Atenciones.IdEspecialidadMedico',
+        );
 
         $query->where('Pacientes.IdDocIdentidad', 1)
         ->whereIn('Atenciones.IdTipoServicio', [2,4])
@@ -105,6 +106,8 @@ class Atencion extends ModelSIGH {
         if($request->NroHistoria) $query->where('Pacientes.NroHistoriaClinica', $request->NroHistoria);
         if($request->Fecha) $query->whereDate('Atenciones.FechaIngreso', $request->Fecha);
         if($request->NroCuenta) $query->where('Atenciones.IdCuentaAtencion', $request->NroCuenta);
+
+
         if($request->Apellidos) {
             $Apellidos = str_replace(" ","", $request->Apellidos);
             $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$Apellidos%'");
@@ -117,6 +120,10 @@ class Atencion extends ModelSIGH {
             ->orderBy('Pacientes.ApellidoPaterno')
             ->orderBy('Pacientes.ApellidoMaterno')
             ->orderBy('Pacientes.PrimerNombre');
+
+
+
+        // dd($query->toSql());
 
 
         $data = $query->paginate($itemsPerPage);

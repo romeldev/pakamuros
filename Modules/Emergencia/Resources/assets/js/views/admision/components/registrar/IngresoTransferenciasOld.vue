@@ -93,6 +93,11 @@
                         disable-sort
                         hide-default-footer
                     >
+                        <template v-slot:[`item.actions`]="{ item }" >
+                            <v-btn icon @click="removeTransf(item)" title="Quitar">
+                                <v-icon>mdi-delete</v-icon>
+                            </v-btn>
+                        </template>
                     </v-data-table>
                 </v-col>
             </v-row>

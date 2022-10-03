@@ -23,25 +23,26 @@
                                     item-value="IdTipoServicio"
                                     item-text="DescripcionLarga"
                                     label="Tipo de Servicio"
-                                    v-model="servicioTipoId"
+                                    v-model="form.IdTipoServicio"
                                     hide-details="auto"
-                                    :error="form.errors.has('tipo_servicio_id')"
-                                    :error-message="form.errors.get('tipo_servicio_id')"
+                                    :error="form.errors.has('IdTipoServicio')"
+                                    :error-message="form.errors.get('IdTipoServicio')"
                                     :disabled="bloqueoTipoServicio"
                                     @change="getServiciosPorTipoServicio()"
                                 ></v-select>
                             </v-col>
-                            <!-- servicio_id -->
+                            <!-- IdServicio -->
                             <v-col cols="4">
                                 <v-select dense outlined
                                     :items="servicios"
                                     item-value="IdServicio"
                                     item-text="DescripcionLarga"
                                     label="Servicio"
-                                    v-model="form.servicio_id"
+                                    v-model="form.IdServicio"
                                     hide-details="auto"
-                                    :error="form.errors.has('servicio_id')"
-                                    :error-message="form.errors.get('servicio_id')"
+                                    :error="form.errors.has('IdServicio')"
+                                    :error-message="form.errors.get('IdServicio')"
+                                    :disabled="bloqueoServicio"
                                 ></v-select>
                             </v-col>
 
@@ -99,13 +100,14 @@ export default {
             loading: false,
             dialog: false,
             form: new Form({
-                servicio_id: null,
+                IdTipoServicio: null,
+                IdServicio: null,
             }),
 
             headers: [
                 { value: 'actions', text: '' },
                 { value: 'Codigo', text: 'Codigo Cama' },
-                { value: 'Estado', text: 'Estado' },
+                { value: 'EstadoDescripcion', text: 'Estado' },
                 { value: 'ApellidoMaterno', text: 'Ap.Paterno' },
                 { value: 'ApellidoPaterno', text: 'Ap.Materno' },
                 { value: 'SegundoNombre', text: '1er Nombre' },
@@ -113,8 +115,8 @@ export default {
                 { value: 'Historia', text: 'Historia' },
             ],
 
-            servicioTipoId: null,
             bloqueoTipoServicio: false,
+            bloqueoServicio: false,
 
             items: [],
             servicioTipos: [],
@@ -131,34 +133,46 @@ export default {
             this.$emit('selected', item)
         },
 
-        async openForm(servicioTipoId=null, servicioId=null) {
-            console.log({servicioTipoId, servicioId})
-            this.dialog = true
-            if(servicioTipoId) {
-                this.servicioTipoId = servicioTipoId
-                this.bloqueoTipoServicio = true
-                await this.getServiciosPorTipoServicio()
-            }
+        async openForm(IdTipoServicio=null, IdServicio=null){
+            this.form.IdTipoServicio = IdTipoServicio+"" 
+            this.form.IdServicio = IdServicio+""
+            this.bloqueoTipoServicio = !!IdTipoServicio
+            this.bloqueoServicio = !!IdServicio
 
-            if(servicioId) {
-                this.form.servicio_id = servicioId
-                this.buscar()
+            if( this.form.IdServicio) {
+                this.getServiciosPorTipoServicio()
             }
+            this.dialog = true
+            this.buscar()
         },
 
         closeForm() {
-            this.servicioTipoId = null
             this.clearForm();
             this.dialog = false
         },
 
         clearForm() {
-            if(this.bloqueoTipoServicio==false) {
-                this.servicioTipoId = null
-            }
             this.form.clear()
             this.form.reset()
             this.items = []
+        },
+
+        async getServiciosPorTipoServicio() {
+            try {
+                this.items = []
+                this.form.servicio_id = null
+                this.loading = true
+                const params = {
+                    IdTipoServicio: this.form.IdTipoServicio,
+                    service: 'getServiciosPorTipoServicio'
+                }
+                const {data} = await this.form.get('/common', {params})
+                this.servicios = data.servicios
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
         },
 
         async getServicioTipos() {
@@ -177,30 +191,11 @@ export default {
             }
         },
 
-        async getServiciosPorTipoServicio() {
-            try {
-                this.items = []
-                this.form.servicio_id = null
-                this.loading = true
-                const params = {
-                    servicio_tipo_id: this.servicioTipoId,
-                    service: 'getServiciosPorTipoServicio'
-                }
-                const {data} = await this.form.get('/common', {params})
-                this.servicios = data.servicios
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
-        },
-
         async buscar() {
             try {
                 this.loading = true
                 this.items = []
                 const params = {
-                    servicio_id: this.servicioTipoId,
                     ...this.form.data()
                 }
                 const {data} = await this.form.get('/buscar/camas-disponibles', {params})

@@ -173,18 +173,4 @@ class AdmisionController extends Controller
         return response()->json($data);
     }
 
-    public function validateAddTransf(Request $request)
-    {
-
-        $request->validate([
-            'IdMedicoOrdena' => 'required',
-            'IdServicioRecepcion' => 'required',
-            'IdMedicoRecepcion' => 'required',
-            'FechaRecepcion' => 'required|date_format:Y-m-d\TH:i',
-        ]);
-
-        return response()->noContent();
-    }
-
-
 }

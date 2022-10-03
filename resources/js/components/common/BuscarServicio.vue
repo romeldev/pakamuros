@@ -20,33 +20,33 @@
                             <v-col cols="2">
                                 <v-text-field dense outlined
                                     label="Codigo"
-                                    v-model="form.codigo"
+                                    v-model="form.Codigo"
                                     hide-details="auto"
-                                    :error="form.errors.has('codigo')"
-                                    :error-message="form.errors.get('codigo')"
+                                    :error="form.errors.has('Codigo')"
+                                    :error-message="form.errors.get('Codigo')"
                                 ></v-text-field>
                             </v-col>
-                            <!-- nombre -->
+                            <!-- Nombre -->
                             <v-col cols="4">
                                 <v-text-field dense outlined
                                     label="Nombres"
-                                    v-model="form.nombre"
+                                    v-model="form.Nombre"
                                     hide-details="auto"
-                                    :error="form.errors.has('nombre')"
-                                    :error-message="form.errors.get('nombre')"
+                                    :error="form.errors.has('Nombre')"
+                                    :error-message="form.errors.get('Nombre')"
                                 ></v-text-field>
                             </v-col>
-                            <!-- id_tipo_servicio -->
+                            <!-- IdTipoServicio -->
                             <v-col cols="4">
                                 <v-select dense outlined
                                     :items="servicioTipos"
                                     item-value="IdTipoServicio"
                                     item-text="DescripcionLarga"
                                     label="Tipo de Servicio"
-                                    v-model="idTipoServicio"
+                                    v-model="form.IdTipoServicio"
                                     hide-details="auto"
-                                    :error="form.errors.has('id_tipo_servicio')"
-                                    :error-message="form.errors.get('id_tipo_servicio')"
+                                    :error="form.errors.has('IdTipoServicio')"
+                                    :error-message="form.errors.get('IdTipoServicio')"
                                     :disabled="bloqueoTipoServicio"
                                 ></v-select>
                             </v-col>
@@ -105,8 +105,9 @@ export default {
             loading: false,
             dialog: false,
             form: new Form({
-                codigo: null,
-                nombre: null,
+                IdTipoServicio: null,
+                Codigo: null,
+                Nombre: null,
             }),
 
             headers: [
@@ -116,12 +117,11 @@ export default {
                 { value: 'Especialidad', text: 'Especialidad' },
             ],
 
-            idTipoServicio: null,
             bloqueoTipoServicio: false,
 
             items: [],
 
-            idTipoServicio: null,
+            IdTipoServicio: null,
             servicioTipos: [],
             servicioTipos: [],
         }
@@ -136,24 +136,21 @@ export default {
             this.$emit('selected', item)
         },
 
-        openForm(idTipoServicio=null) {
-            if(idTipoServicio) {
-                this.idTipoServicio = idTipoServicio
-                this.bloqueoTipoServicio = true
-            }
+        openForm(IdTipoServicio=null) {
+            this.bloqueoTipoServicio = !!IdTipoServicio
+            this.form.IdTipoServicio = IdTipoServicio+""
             this.buscar()
             this.dialog = true
         },
 
         closeForm() {
-            this.idTipoServicio = null
             this.clearForm();
             this.dialog = false
         },
 
         clearForm() {
             if(this.bloqueoTipoServicio==false) {
-                this.idTipoServicio = null
+                this.IdTipoServicio = null
             }
             this.form.clear()
             this.form.reset()
@@ -181,7 +178,6 @@ export default {
                 this.loading = true
                 this.items = []
                 const params = {
-                    id_tipo_servicio: this.idTipoServicio,
                     ...this.form.data()
                 }
                 const {data} = await this.form.get('/buscar/servicios', {params})

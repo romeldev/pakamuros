@@ -34,12 +34,6 @@ class EstanciaHospitalaria extends ModelSIGH {
         'FechaDesocupacion' => 'date',
     ];
 
-    public static function ActualizarEstanciaHospitalaria()
-    {
-        dd('EstanciaHospitalaria.php ActualizarEstanciaHospitalaria');
-    }
-
-
     public function calDiasEstancia()
     {
         try {
@@ -55,5 +49,25 @@ class EstanciaHospitalaria extends ModelSIGH {
             return 0;
         }
         
+    }
+
+    public function servicio()
+    {
+        return $this->belongsTo(servicio::class, 'IdServicio', 'IdServicio');
+    }
+
+    public function medicoOrdena()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedicoOrdena', 'IdMedico');
+    }
+
+    public function medicoOrdenaOrigen()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedicoOrdenaOrigen', 'IdMedico');
+    }
+
+    public function cama()
+    {
+        return $this->belongsTo(Cama::class, 'IdCama', 'IdCama');
     }
 }

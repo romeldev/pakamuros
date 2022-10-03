@@ -8,6 +8,7 @@ use App\SIGH\SIGHGalen\AtencionEmergenciaModificar;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Http\Requests\AgregarTransferenciaRequest;
 use Modules\Emergencia\Http\Requests\RegitrarAdminHosRequest;
 use Modules\Emergencia\Http\Resources\AtencionDetalleResource;
 
@@ -65,6 +66,9 @@ class AtencionController extends Controller
             'historiaSolicitada',
             'atencionDiagnosticos.diagnostico',
             'factOrdenServicio',
+            'estancias' => function($query) {
+                return $query->with(['cama', 'medicoOrdena.empleado', 'medicoOrdenaOrigen.empleado']);
+            }
         ])->find($IdAtencion);
 
         // $factOrdenServicio = FactOrdenServicio::with([
@@ -80,5 +84,12 @@ class AtencionController extends Controller
     public function destroy($id)
     {
         dd('destroy', $id);
+    }
+
+
+    public function validateAddTransf(AgregarTransferenciaRequest $request)
+    {
+        $ocupaciones = AgregarTransferenciaRequest::orderedOcupaciones($request->ocupaciones);
+        return response()->json(['ocupaciones' => $ocupaciones ]);
     }
 }
