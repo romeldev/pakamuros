@@ -28,7 +28,7 @@ $dientesIniciales = $evaluacion->dientesIniciales;
 //dd($dientesIniciales, $odontograma);
 @endphp
 
-<body onload="subst()">
+<body  onload="subst()">
     <img id="watermark" src="{{ asset('img/hosp-svg.jpg') }}" />
     <table width="100%" class="mt-3">
         <tr>
@@ -93,7 +93,7 @@ $dientesIniciales = $evaluacion->dientesIniciales;
         </thead>
         <tbody>
             <tr>
-                <td class="pr-2 odontograma-container">
+                <td class="pr-2">
                     @include('pdf.consulta_externa.odonto.components.odontograma', [
                         'odontograma' => $odontograma,
                         'dientes' => $dientesIniciales,
@@ -215,19 +215,6 @@ $dientesIniciales = $evaluacion->dientesIniciales;
         width: 40;
         height: 100;
     }
-
-    .odontograma-container {
-        float: left;
-        position: relative;
-    }
-
-    .svg-container {
-        float: left;
-        background-color: #F00;
-        display: inline-block;
-        position: absolute;
-    }
-
     .red--text {
         color: red !important
     }

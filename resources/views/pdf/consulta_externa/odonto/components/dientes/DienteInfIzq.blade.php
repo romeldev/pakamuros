@@ -1,7 +1,7 @@
 @php
 $cond = needle($customDiente)->preProcCond;
 @endphp
-<svg viewBox="0 0 53 140" class="{{ $diente->transform_svg }}">
+<svg viewBox="0 0 53 160" class="{{ $diente->transform_svg }}">
     <!--START RAIZ-->
     @switch(needle($diente->tipoRaiz)->clave)
         @case('raiz_tipo_1')

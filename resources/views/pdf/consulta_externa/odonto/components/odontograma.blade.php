@@ -2,6 +2,9 @@
     @php
         // dd($odontograma);
     @endphp
+   <!-- <svg viewBox="0 0 500 200" class="svg-container">
+        <line class="svg-pieza-dentaria-ausente" x1="0" y1="100" x2="500" y2="100"></line>
+    </svg>-->
     <div class="odonto-row text-center">
         @foreach ($odontograma['sup'] as $diente)
             <div class="diente-with">
@@ -42,7 +45,4 @@
             </div>
         @endforeach
     </div>
-    <svg viewBox="0 0 500 200" class="svg-container">
-        <line class="svg-pieza-dentaria-ausente" x1="0" y1="100" x2="500" y2="100"></line>
-    </svg>
 </center>
