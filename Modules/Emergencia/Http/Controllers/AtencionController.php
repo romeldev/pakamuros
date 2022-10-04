@@ -43,11 +43,11 @@ class AtencionController extends Controller
 
     public function update(RegitrarAdminHosRequest $request, $id)
     {
-        $atencion = Atencion::find($id);
         DB::connection('sqlsrv_sigh')->beginTransaction();
         try {
-            $admin = new AtencionEmergenciaModificar();
-            $admin->procesar($request, $atencion);
+            $admin = new AtencionEmergenciaModificar($request, $id);
+            $admin->cargar();
+            $admin->agregar();
             return response()->json('Datos Guardados!');
 
             DB::connection('sqlsrv_sigh')->commit();

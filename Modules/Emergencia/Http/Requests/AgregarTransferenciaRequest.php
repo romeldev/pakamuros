@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Requests;
 
 use App\SIGH\SIGHCommon\Atencion;
+use App\SIGH\SIGHCommon\Servicio;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\DB;
@@ -29,14 +30,17 @@ class AgregarTransferenciaRequest extends FormRequest
             'IdMedicoOrdena' => 'required',
             'IdServicioRecepcion' => 'required',
             'IdMedicoRecepcion' => 'required',
-            'FechaRecepcion' => 'required', 'date_format:Y-m-d\TH:i', "before_or_equal:now",
-            'Cama'
+            'FechaHoraRecepcion' => ['required', 'date_format:Y-m-d\TH:i', "before_or_equal:now"],
 
             'IdAtencion' => 'required',
             'FechaIngreso' => 'required',
             'HoraIngreso' => 'required',
             'IdServicioIngreso' => 'required',
         ];
+
+        if($this->EsObservacionEmergencia){
+            $rules['IdCamaRecepcion'] = 'required';
+        }
 
         return $rules;
     }
@@ -45,15 +49,16 @@ class AgregarTransferenciaRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                $atencion = $this->IdAtencion? Atencion::find($this->IdAtencion): null;
+                // $atencion = $this->IdAtencion? Atencion::find($this->IdAtencion): null;
                 $ocupaciones = self::orderedOcupaciones($this->ocupaciones);
+                $servicioRecepcion = Servicio::find($this->IdServicioRecepcion);
 
-                $fechaServicioActual = $this->calFechaServicioActual($this->FechaIngreso.' '.$this->HoraIngreso, $ocupaciones);
+                $fechaHoraServicioActual = $this->calFechaServicioActual($this->FechaIngreso.' '.$this->HoraIngreso, $ocupaciones);
+                $fechaHoraServicioActual = Carbon::parse($fechaHoraServicioActual);
+                $fechaHoraRecepcion = Carbon::parse($this->FechaHoraRecepcion);
 
-                $fechaServicioActual = Carbon::parse($fechaServicioActual);
-                $fechaRecepcion = Carbon::parse($this->FechaRecepcion);
-                if( $fechaRecepcion->lte($fechaServicioActual) ){
-                    $validator->errors()->add('FechaRecepcion', "La fecha de transferencia debe ser mayor a la fecha del servicio actual ". $fechaServicioActual->format('d/m/Y H:i'));
+                if( $fechaHoraRecepcion->lte($fechaHoraServicioActual) ){
+                    $validator->errors()->add('FechaHoraRecepcion', "La fecha de transferencia debe ser mayor a la fecha del servicio actual ". $fechaHoraServicioActual->format('d/m/Y H:i'));
                 }
 
                 $IdServicioActual = $this->calIdServicioActual($this->IdServicioIngreso, $ocupaciones);
@@ -62,22 +67,44 @@ class AgregarTransferenciaRequest extends FormRequest
                     $validator->errors()->add('IdServicioRecepcion', "El Paciente ya se encuentra en este servicio");
                 }
 
-                // if($atencion){
-                //     $fechaServicioActual = $this->calFechaServicioActual($this->FechaIngreso, $ocupaciones);
-                //     // dd($fechaServicioActual);
-                //     $rules['FechaRecepcion'] = ['required', 'date_format:Y-m-d\TH:i', "after:$fechaServicioActual", "before_or_equal:now" ];
-
-                //     $IdServicioActual = $this->calIdServicioActual($this->IdServicioIngreso, $ocupaciones);
-
-                //     //validar que el servicio transferido sea distinto al actual
-                //     $rules['IdServicioRecepcion'] = ['required', 'not_in:'.$IdServicioActual];
-                // }else {
-                //     $rules['FechaRecepcion'] = ['required', 'date_format:Y-m-d\TH:i', "before_or_equal:now" ];
-                //     $rules['IdServicioRecepcion'] = ['required'];
-                // }
-
+                if( $errors = $this->validaEdadMaximaYSexoSegunServicioHosp($servicioRecepcion) ){
+                    foreach($errors as $key => $message) $validator->errors()->add($key, $message);
+                }
             });
         }
+
+    }
+
+    private function validaEdadMaximaYSexoSegunServicioHosp($servicio)
+    {
+        $errors = null;
+        // 1A, 2M, 3D, 4H
+        $edadDiasFactores = [1 => 365, 2 => 30, 3 => 1, 4 => 0];
+        $factor = $edadDiasFactores[$this->IdTipoEdad]?? 0;
+
+        $edadEnDias = $this->Edad * $factor;
+
+        // dd([
+        //     'IdTipoEdad' => $this->IdTipoEdad,
+        //     'Edad' => $this->Edad,
+        //     'edadEnDias' => $edadEnDias,
+        //     'EdadMinima' => $servicio->MinimaEdad,
+        //     'maximaEdad' => $servicio->maximaEdad,
+        // ]);
+
+        if( !($edadEnDias >= $servicio->MinimaEdad && $edadEnDias <= $servicio->maximaEdad)) {
+            $errors['IdServicioRecepcion'] = "La edad del paciente no aplica en este servicio";
+        }
+
+        if( $servicio->soloTipoSexo!=3 && $servicio->soloTipoSexo!=$this->IdTipoSexo ) {
+            $errors['IdServicioRecepcion'] = "La sexo del paciente no aplica en este servicio";
+        }
+
+        return $errors;
+    }
+
+    private function validarSexoServicio($servicio)
+    {
 
     }
 
@@ -133,6 +160,7 @@ class AgregarTransferenciaRequest extends FormRequest
     {
         return [
             'IdServicioRecepcion.not_in' => 'El paciente ya se encuentra en este servicio',
+            'FechaRecepcion.before_or_equal' => 'La fecha de transferencia no puede ser mayor que la fecha actual',
         ];
     }
 }

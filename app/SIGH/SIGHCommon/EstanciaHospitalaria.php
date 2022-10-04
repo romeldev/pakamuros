@@ -24,9 +24,9 @@ class EstanciaHospitalaria extends ModelSIGH {
         'Secuencia',
         'IdEstanciaHospitalaria',
         'LlegoAlServicio',
-        'IdProducto',
+        'idProducto',
         'IdMedicoOrdenaOrigen',
-        'IdDiagnosticoTrasferencia',
+        // 'IdDiagnosticoTrasferencia',
     ];
 
     protected $casts = [

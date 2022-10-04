@@ -22019,6 +22019,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     form: {
@@ -22058,14 +22063,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         MedicoOrdena: null,
         ServicioRecepcion: null,
         MedicoRecepcion: null,
-        FechaRecepcion: this.$moment().format('YYYY-MM-DDTHH:mm'),
-        CamaRecepcion: null
+        CamaRecepcion: null,
+        FechaHoraRecepcion: null
       }),
       errors: [],
       busarMedicoRecepcion: false
     };
   },
-  mounted: function mounted() {},
+  mounted: function mounted() {
+    this.clearForm();
+  },
   computed: {
     _ocupaciones: function _ocupaciones() {
       return this.form.ocupaciones || [];
@@ -22103,6 +22110,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   methods: {
+    clearForm: function clearForm() {
+      this.form2.reset();
+      this.form2.clear();
+      this.form2.FechaHoraRecepcion = this.$moment().format('YYYY-MM-DDTHH:mm');
+    },
     removeTransf: function removeTransf(item, index) {
       this.form.ocupaciones.splice(index, 1);
     },
@@ -22194,19 +22206,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                     NombreServicio: _this.form2.ServicioRecepcion.Nombre,
                     IdMedicoOrdena: _this.form2.MedicoRecepcion.IdMedico,
                     NombreMedicoOrdena: [_this.form2.MedicoRecepcion.ApellidoPaterno, _this.form2.MedicoRecepcion.ApellidoMaterno, _this.form2.MedicoRecepcion.Nombres].join(" "),
-                    idMedicoOrdenaOrigen: _this.form2.MedicoOrdena.IdMedico,
+                    IdMedicoOrdenaOrigen: _this.form2.MedicoOrdena.IdMedico,
                     NombreMedico: [_this.form2.MedicoOrdena.ApellidoPaterno, _this.form2.MedicoOrdena.ApellidoMaterno, _this.form2.MedicoOrdena.Nombres].join(" "),
-                    FechaOcupacion: _this.$moment(_this.form2.FechaRecepcion).format('YYYY-MM-DD'),
-                    HoraOcupacion: _this.$moment(_this.form2.FechaRecepcion).format('HH:mm'),
+                    FechaOcupacion: _this.$moment(_this.form2.FechaHoraRecepcion).format('YYYY-MM-DD'),
+                    HoraOcupacion: _this.$moment(_this.form2.FechaHoraRecepcion).format('HH:mm'),
                     FechaDesocupacion: null,
                     HoraDesocupacion: null,
                     IdCama: _this.form2.CamaRecepcion ? _this.form2.CamaRecepcion.IdCama : null,
                     CodigoCama: _this.form2.CamaRecepcion ? _this.form2.CamaRecepcion.Codigo : null,
                     IdDiagnostico: null,
                     IdDiagDescripcion: null
-                  }); // this.form2.reset()
-                  // this.form2.FechaRecepcion = this.$moment().format('YYYY-MM-DDTHH:mm')
-
+                  });
                 }
 
               case 4:
@@ -22228,30 +22238,36 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context2.prev = _context2.next) {
               case 0:
                 _context2.prev = 0;
+                console.log('this.form2.ServicioRecepcion', _this2.form2.ServicioRecepcion);
                 _this2.validating = true;
                 formData = {
                   IdMedicoOrdena: _this2.form2.MedicoOrdena ? _this2.form2.MedicoOrdena.IdMedico : null,
                   IdServicioRecepcion: _this2.form2.ServicioRecepcion ? _this2.form2.ServicioRecepcion.IdServicio : null,
                   IdMedicoRecepcion: _this2.form2.MedicoRecepcion ? _this2.form2.MedicoRecepcion.IdMedico : null,
-                  FechaRecepcion: _this2.form2.FechaRecepcion,
-                  IdCamaRecepcion: _this2.form2.CamaRecepcion ? ocupaciones : _this2.form.ocupaciones,
+                  FechaHoraRecepcion: _this2.form2.FechaHoraRecepcion,
+                  IdCamaRecepcion: _this2.form2.CamaRecepcion ? _this2.form2.CamaRecepcion.IdCama : null,
+                  EsObservacionEmergencia: _this2.form2.ServicioRecepcion ? _this2.form2.ServicioRecepcion.EsObservacionEmergencia == 1 : false,
+                  ocupaciones: _this2.form.ocupaciones,
                   IdAtencion: _this2.form.registro.IdAtencion,
                   IdServicioIngreso: _this2.form.registro.IdServicioIngreso,
                   FechaIngreso: _this2.form.registro.FechaIngreso,
-                  HoraIngreso: _this2.form.registro.HoraIngreso
+                  HoraIngreso: _this2.form.registro.HoraIngreso,
+                  Edad: _this2.form.registro.Edad,
+                  IdTipoEdad: _this2.form.registro.IdTipoEdad,
+                  IdTipoSexo: _this2.form.paciente.IdTipoSexo
                 };
-                _context2.next = 5;
+                _context2.next = 6;
                 return _this2.form2.post('/emergencia/atenciones/validate-agregar-transf', {
                   data: formData
                 });
 
-              case 5:
+              case 6:
                 _yield$_this2$form2$p = _context2.sent;
                 data = _yield$_this2$form2$p.data;
                 return _context2.abrupt("return", true);
 
-              case 10:
-                _context2.prev = 10;
+              case 11:
+                _context2.prev = 11;
                 _context2.t0 = _context2["catch"](0);
 
                 if (_context2.t0.response && _context2.t0.response.status != 422) {
@@ -22260,17 +22276,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
                 return _context2.abrupt("return", false);
 
-              case 14:
-                _context2.prev = 14;
+              case 15:
+                _context2.prev = 15;
                 _this2.validating = false;
-                return _context2.finish(14);
+                return _context2.finish(15);
 
-              case 17:
+              case 18:
               case "end":
                 return _context2.stop();
             }
           }
-        }, _callee2, null, [[0, 10, 14, 17]]);
+        }, _callee2, null, [[0, 11, 15, 18]]);
       }))();
     },
     //API
@@ -174222,38 +174238,35 @@ var render = function() {
                 1
               ),
               _vm._v(" "),
-              _vm.requiereCama
-                ? _c(
-                    "v-col",
-                    { attrs: { cols: "12", sm: "6" } },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          dense: "",
-                          items: _vm.camasRecepcion,
-                          label: "Nro Cama",
-                          value: _vm.form2.CamaRecepcion
-                            ? _vm.form2.CamaRecepcion.Codigo
-                            : "",
-                          "hide-details": "auto",
-                          "return-object": "",
-                          "append-icon": "mdi-magnify",
-                          error: _vm.form2.errors.has("IdCapaRecepcion"),
-                          "error-messages": _vm.form2.errors.get(
-                            "IdCapaRecepcion"
-                          ),
-                          readonly: ""
-                        },
-                        on: {
-                          "click:append": function($event) {
-                            return _vm.openBuscarCama()
-                          }
-                        }
-                      })
-                    ],
-                    1
-                  )
-                : _vm._e(),
+              _c(
+                "v-col",
+                { attrs: { cols: "12", sm: "6" } },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      dense: "",
+                      items: _vm.camasRecepcion,
+                      label: "Nro Cama",
+                      value: _vm.form2.CamaRecepcion
+                        ? _vm.form2.CamaRecepcion.Codigo
+                        : "",
+                      "hide-details": "auto",
+                      "return-object": "",
+                      "append-icon": "mdi-magnify",
+                      error: _vm.form2.errors.has("IdCamaRecepcion"),
+                      "error-messages": _vm.form2.errors.get("IdCamaRecepcion"),
+                      readonly: "",
+                      disabled: !_vm.requiereCama
+                    },
+                    on: {
+                      "click:append": function($event) {
+                        return _vm.openBuscarCama()
+                      }
+                    }
+                  })
+                ],
+                1
+              ),
               _vm._v(" "),
               _c(
                 "v-col",
@@ -174263,51 +174276,19 @@ var render = function() {
                     attrs: {
                       dense: "",
                       type: "datetime-local",
-                      label: "Medico Recibe",
+                      label: "FH.Recepcion",
                       "hide-details": "auto",
-                      "append-outer-icon": "mdi-plus",
-                      error: _vm.form2.errors.has("FechaRecepcion"),
-                      "error-messages": _vm.form2.errors.get("FechaRecepcion")
+                      error: _vm.form2.errors.has("FechaHoraRecepcion"),
+                      "error-messages": _vm.form2.errors.get(
+                        "FechaHoraRecepcion"
+                      )
                     },
-                    on: {
-                      "click:append-outer": function($event) {
-                        return _vm.addTransferencia()
-                      }
-                    },
-                    scopedSlots: _vm._u([
-                      {
-                        key: "append-outer",
-                        fn: function() {
-                          return [
-                            _c(
-                              "v-btn",
-                              {
-                                attrs: {
-                                  icon: "",
-                                  small: "",
-                                  title: "Agregar",
-                                  loading: _vm.validating
-                                },
-                                on: {
-                                  click: function($event) {
-                                    return _vm.addTransferencia()
-                                  }
-                                }
-                              },
-                              [_c("v-icon", [_vm._v("mdi-plus")])],
-                              1
-                            )
-                          ]
-                        },
-                        proxy: true
-                      }
-                    ]),
                     model: {
-                      value: _vm.form2.FechaRecepcion,
+                      value: _vm.form2.FechaHoraRecepcion,
                       callback: function($$v) {
-                        _vm.$set(_vm.form2, "FechaRecepcion", $$v)
+                        _vm.$set(_vm.form2, "FechaHoraRecepcion", $$v)
                       },
-                      expression: "form2.FechaRecepcion"
+                      expression: "form2.FechaHoraRecepcion"
                     }
                   })
                 ],
@@ -174316,13 +174297,58 @@ var render = function() {
               _vm._v(" "),
               _c(
                 "v-col",
+                { staticClass: "text-right", attrs: { cols: "12", sm: "6" } },
+                [
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { outlined: "", small: "", title: "Agregar" },
+                      on: {
+                        click: function($event) {
+                          return _vm.clearForm()
+                        }
+                      }
+                    },
+                    [
+                      _c("v-icon", { attrs: { left: "" } }, [
+                        _vm._v("mdi-broom")
+                      ]),
+                      _vm._v("\n                    Limiar\n                ")
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: {
+                        color: "primary",
+                        small: "",
+                        title: "Agregar",
+                        loading: _vm.validating
+                      },
+                      on: {
+                        click: function($event) {
+                          return _vm.addTransferencia()
+                        }
+                      }
+                    },
+                    [
+                      _c("v-icon", { attrs: { left: "" } }, [
+                        _vm._v("mdi-plus")
+                      ]),
+                      _vm._v("\n                    Agregar\n                ")
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
                 { attrs: { cols: "12" } },
                 [
-                  _vm._v(
-                    "\n                " +
-                      _vm._s(_vm.form.ocupaciones) +
-                      "\n                "
-                  ),
                   _c("v-data-table", {
                     attrs: {
                       headers: _vm.headers,
@@ -296530,8 +296556,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

@@ -75,27 +75,26 @@ class AtencionEmergenciaModificar
 
     public bool $pacienteNuevo = false;
 
-    public function __construct()
-    {
-
-    }
-
-    public function procesar($request, $atencion=null)
+    public function __construct($request, $IdAtencion=null)
     {
         $this->request = $request;
+        $this->atencion = $IdAtencion? Atencion::find($IdAtencion): new Atencion();
 
-        if($atencion==null){
+        if($this->atencion==null){
             $this->editMode = false;
-            $this->atencion = new Atencion();
+            $this->atencionEmergencia = new AtencionEmergencia();
             $this->cuentaAtencion = new CuentaAtencion();
             $this->atencionDatosAdicionales = new AtencionDatosAdicionales();
         }else {
             $this->editMode = true;
-            $this->atencion = $atencion;
-            $this->cuentaAtencion = $atencion->cuentaAtencion;
+            $this->atencionEmergencia = $this->atencion->atencionEmergencia;
+            $this->cuentaAtencion = $this->atencion->cuentaAtencion;
             $this->atencionDatosAdicionales = $this->atencion->datosAdicionales;
         }
+    }
 
+    public function cargar()
+    {
         // dd($this->cuentaAtencion->toArray());
 
         // CARGA DATOS DE LA CUENTA ATENCION
@@ -117,13 +116,13 @@ class AtencionEmergenciaModificar
         // CARGA DATOS DE DIAGNOSTICOS DE NACIMIENTO    TODO: estudiar proceso
 
         // CARGA DATOS DE TRANSFERENCIAS    TODO: falta analizar variables de control
-        // $this->cargarTransferencias();
+        $this->cargarTransferencias();
 
         // CARGA DATOS DE ATENCIONES DE EMERGENCIA
         $this->cargarAtencionEmergencia();
     }
 
-    public function actualizar()
+    public function agregar()
     {
         $this->agregarPaciente();
     }
@@ -159,6 +158,9 @@ class AtencionEmergenciaModificar
 
         // 'Modificar paciente
         $this->paciente->save();
+
+        dd('paciente', $this->paciente->toArray());
+
 
         // 'Modificar solicitud de prestamo
         if( in_array( $this->historia->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada]) ) {
@@ -522,6 +524,9 @@ class AtencionEmergenciaModificar
 
     public function cargarTransferencias()
     {
+
+        
+
         // oOcupacionCamas As Collection,
         // oDOOcupacionIngreso As DOEstanciaHospitalaria,
         // sFechaEgreso As String,
@@ -554,7 +559,8 @@ class AtencionEmergenciaModificar
         $ocupacionAnterior = $this->ocupacionIngreso; //temporal
 
         $ocupaciones = isset($this->request['ocupaciones'][0])? $this->request['ocupaciones']: [];
-        
+        $ocupaciones = collect($ocupaciones)->reverse();
+
         foreach($ocupaciones as $row)
         {
             $secuencia++;
@@ -563,21 +569,23 @@ class AtencionEmergenciaModificar
             $ocupacionAnterior->DiasEstancia = $ocupacionAnterior->calDiasEstancia();
         
             $ocupacion = new EstanciaHospitalaria();
-            $ocupacion->IdEstanciaHospitalaria = 0;
+            $ocupacion->Secuencia = $secuencia;
+            // $ocupacion->IdEstanciaHospitalaria = 0;
             $ocupacion->IdServicio = $row['IdServicio'];
             $ocupacion->IdMedicoOrdena = $row['IdMedicoOrdena'];
-            $ocupacion->idMedicoOrdenaOrigen = $row['IdMedicoOrdenaOrigen']?? null;
+            $ocupacion->IdMedicoOrdenaOrigen = $row['idMedicoOrdenaOrigen']?? null;
             // 'carlos ramirez 05092016
-            $ocupacion->IdDiagnosticoTrasferencia = $row['IdDiagnostico']?? null;
+            // $ocupacion->IdDiagnosticoTrasferencia = $row['IdDiagnostico']?? null; // NOTE: no existe en db jaen
             // 'fin carlos 05092016
-            $ocupacion->Secuencia = $secuencia;
             $ocupacion->FechaOcupacion = $row['FechaOcupacion']?? null;
             $ocupacion->HoraOcupacion = $row['HoraOcupacion']?? null;
             $ocupacion->FechaDesocupacion = null;
             $ocupacion->HoraDesocupacion = null;
             $ocupacion->IdCama = $row['IdCama']?? null;
-            $ocupacion->IdFacturacionServicio = 0;
-            $ocupacion->DiasEstancia = 0;
+            $ocupacion->IdFacturacionServicio = null;
+            $ocupacion->DiasEstancia = null;
+
+            dd('primera ocupacion', $ocupacion->toArray());
 
             if( 'lnSecuenciaTransferido' == $secuencia){
                 $ocupacion->LlegoAlServicio = 'lnLlegoAlServicioTransferido';
@@ -620,7 +628,7 @@ class AtencionEmergenciaModificar
         $this->atencionEmergencia->idEstadoLlegada = $this->request['registro.idEstadoLlegada']; //NOTE: propio
         $this->atencionEmergencia->comoLlego = $this->request['registro.comoLlego']; //NOTE: propio
         $this->atencionEmergencia->tipoAtencion = $this->request['registro.tipoAtencion'];
-        
+
         // 'PJLLE 20022017
         // .TiempoEnfermedad = Me.txtTE.Text
         // .MotivoConsulta = Me.txtMC.Text

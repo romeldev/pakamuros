@@ -46,7 +46,7 @@
                 </v-col>
 
                 <!-- Cama -->
-                <v-col cols="12" sm="6" v-if="requiereCama">
+                <v-col cols="12" sm="6">
                     <v-text-field dense
                         :items="camasRecepcion"
                         label="Nro Cama"
@@ -54,40 +54,45 @@
                         hide-details="auto"
                         return-object
                         append-icon="mdi-magnify"
-                        :error="form2.errors.has('IdCapaRecepcion')"
-                        :error-messages="form2.errors.get('IdCapaRecepcion')"
+                        :error="form2.errors.has('IdCamaRecepcion')"
+                        :error-messages="form2.errors.get('IdCamaRecepcion')"
                         @click:append="openBuscarCama()"
                         readonly
+                        :disabled="!requiereCama" 
                     ></v-text-field>
                 </v-col>
 
-                <!-- FechaRecepcion -->
+                <!-- FechaHoraRecepcion -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense
                         type="datetime-local"
-                        label="Medico Recibe"
-                        v-model="form2.FechaRecepcion"
+                        label="FH.Recepcion"
+                        v-model="form2.FechaHoraRecepcion"
                         hide-details="auto"
-                        append-outer-icon="mdi-plus"
-                        @click:append-outer="addTransferencia()"
-                        :error="form2.errors.has('FechaRecepcion')"
-                        :error-messages="form2.errors.get('FechaRecepcion')"
-                    >
-                        <template #append-outer>
-                            <v-btn icon small title="Agregar"
-                                :loading="validating"
-                                @click="addTransferencia()"
-                            >
-                                <v-icon>mdi-plus</v-icon>
-                            </v-btn>
-                        </template>
-                    </v-text-field>
+                        :error="form2.errors.has('FechaHoraRecepcion')"
+                        :error-messages="form2.errors.get('FechaHoraRecepcion')"
+                    ></v-text-field>
                 </v-col>
 
+                <v-col cols="12" sm="6" class="text-right">
+                    <v-btn outlined small title="Agregar"
+                        @click="clearForm()"
+                    >
+                        <v-icon left>mdi-broom</v-icon>
+                        Limiar
+                    </v-btn>
+
+                    <v-btn color="primary" small title="Agregar"
+                        :loading="validating"
+                        @click="addTransferencia()"
+                    >
+                        <v-icon left>mdi-plus</v-icon>
+                        Agregar
+                    </v-btn>
+                </v-col>
 
                 <!-- form.ocupaciones -->
                 <v-col cols="12">
-                    {{ form.ocupaciones }}
                     <v-data-table
                         :headers="headers"
                         :items="form.ocupaciones"
@@ -147,8 +152,8 @@ export default {
                 MedicoOrdena: null,
                 ServicioRecepcion: null,
                 MedicoRecepcion: null,
-                FechaRecepcion: this.$moment().format('YYYY-MM-DDTHH:mm'),
-                CamaRecepcion: null
+                CamaRecepcion: null,
+                FechaHoraRecepcion: null,
             }),
 
             errors: [],
@@ -158,11 +163,10 @@ export default {
     },
 
     mounted() {
-
+        this.clearForm()
     },
 
     computed: {
-
         _ocupaciones() {
             return this.form.ocupaciones || []
         },
@@ -203,7 +207,12 @@ export default {
 
     methods: {
 
-    
+        clearForm() {
+            this.form2.reset()
+            this.form2.clear()
+            this.form2.FechaHoraRecepcion = this.$moment().format('YYYY-MM-DDTHH:mm')
+        },
+
         removeTransf(item, index) {
             this.form.ocupaciones.splice(index, 1)
         },
@@ -284,11 +293,11 @@ export default {
                     IdMedicoOrdena: this.form2.MedicoRecepcion.IdMedico,
                     NombreMedicoOrdena: [ this.form2.MedicoRecepcion.ApellidoPaterno, this.form2.MedicoRecepcion.ApellidoMaterno, this.form2.MedicoRecepcion.Nombres ].join(" "),
                     
-                    idMedicoOrdenaOrigen: this.form2.MedicoOrdena.IdMedico,
+                    IdMedicoOrdenaOrigen: this.form2.MedicoOrdena.IdMedico,
                     NombreMedico: [ this.form2.MedicoOrdena.ApellidoPaterno, this.form2.MedicoOrdena.ApellidoMaterno, this.form2.MedicoOrdena.Nombres ].join(" "),
                     
-                    FechaOcupacion: this.$moment(this.form2.FechaRecepcion).format('YYYY-MM-DD'), 
-                    HoraOcupacion: this.$moment(this.form2.FechaRecepcion).format('HH:mm'), 
+                    FechaOcupacion: this.$moment(this.form2.FechaHoraRecepcion).format('YYYY-MM-DD'), 
+                    HoraOcupacion: this.$moment(this.form2.FechaHoraRecepcion).format('HH:mm'), 
 
                     FechaDesocupacion: null,
                     HoraDesocupacion: null,
@@ -299,27 +308,32 @@ export default {
                     IdDiagnostico: null,
                     IdDiagDescripcion: null,
                 })
-
-                // this.form2.reset()
-                // this.form2.FechaRecepcion = this.$moment().format('YYYY-MM-DDTHH:mm')
             }
         },
 
         async validateAgregarTransferencia() {
             try {
+
+                console.log('this.form2.ServicioRecepcion', this.form2.ServicioRecepcion)
                 this.validating = true
                 const formData = {
                     IdMedicoOrdena: this.form2.MedicoOrdena? this.form2.MedicoOrdena.IdMedico: null,
                     IdServicioRecepcion: this.form2.ServicioRecepcion? this.form2.ServicioRecepcion.IdServicio: null,
                     IdMedicoRecepcion: this.form2.MedicoRecepcion? this.form2.MedicoRecepcion.IdMedico: null,
-                    FechaRecepcion: this.form2.FechaRecepcion,
-                    IdCamaRecepcion: this.form2.CamaRecepcion?
+                    FechaHoraRecepcion: this.form2.FechaHoraRecepcion,
+                    IdCamaRecepcion: this.form2.CamaRecepcion? this.form2.CamaRecepcion.IdCama: null,
+
+                    EsObservacionEmergencia: this.form2.ServicioRecepcion? this.form2.ServicioRecepcion.EsObservacionEmergencia==1: false,
+                    
                     ocupaciones: this.form.ocupaciones,
 
                     IdAtencion: this.form.registro.IdAtencion,
                     IdServicioIngreso: this.form.registro.IdServicioIngreso,
                     FechaIngreso: this.form.registro.FechaIngreso,
                     HoraIngreso: this.form.registro.HoraIngreso,
+                    Edad: this.form.registro.Edad,
+                    IdTipoEdad: this.form.registro.IdTipoEdad,
+                    IdTipoSexo: this.form.paciente.IdTipoSexo,
                 }
 
                 const {data} = await this.form2.post('/emergencia/atenciones/validate-agregar-transf', {data: formData})
