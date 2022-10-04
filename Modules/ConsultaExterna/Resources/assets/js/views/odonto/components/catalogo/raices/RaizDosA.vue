@@ -1,7 +1,7 @@
 <template>
   <g>
-    <polygon points="30,60 37,25 45,60" class="svg-raiz_dotted" />
-    <polygon points="17,60 25,25 35,60" class="svg-raiz" />
+    <polygon points="30,80 37,45 45,80" class="svg-raiz_dotted" />
+    <polygon points="17,80 25,45 35,80" class="svg-raiz" />
   </g>
 </template>
 

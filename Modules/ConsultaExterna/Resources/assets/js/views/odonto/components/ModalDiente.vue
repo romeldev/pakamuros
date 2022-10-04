@@ -13,7 +13,7 @@
                 <div class="col-12">
                   <v-autocomplete
                     v-model="condicion"
-                    :items="meta.condiciones"
+                    :items="condicionesRaw"
                     label="Condicion"
                     hide-details
                     dense
@@ -74,7 +74,7 @@
 </template>
 
 <script>
-import { mapMutations } from "vuex";
+import { mapMutations, mapActions, mapState } from "vuex";
 import DienteSupDer from "./catalogo/dientes/DienteSupDer.vue";
 import DienteSupIzq from "./catalogo/dientes/DienteSupIzq.vue";
 import DienteInfDer from "./catalogo/dientes/DienteInfDer.vue";
@@ -109,9 +109,13 @@ export default {
     ],
   }),
   computed: {
+    ...mapState({
+      condicionesRaw: (state) => state.odontoMod.condiciones,
+      seccionesRaw: (state) => state.odontoMod.secciones,
+    }),
     tieneEstado() {
-      if (this.meta["condiciones"]) {
-        let condicion = this.meta["condiciones"].find(
+      if (this.condicionesRaw) {
+        let condicion = this.condicionesRaw.find(
           (item) => item.value === this.condicion
         );
         if (condicion) {
@@ -156,11 +160,14 @@ export default {
     },
   },
   created() {
-    this.getMeta();
+    //this.getMeta();
   },
   methods: {
     ...mapMutations({
       updateDiente: "odontoMod/SET_CONDICIONES_DIENTE",
+    }),
+    ...mapActions({
+      insertCondicion: "odontoMod/INSERT_CONDICION_DIENTE",
     }),
     openModal(data) {
       this.show = true;
@@ -178,21 +185,28 @@ export default {
       this.condiciones = new Map();
       this.show = false;
     },
-    seccionSelected(seccion) {
+    async seccionSelected(seccion) {
       if (!this.condicion) return;
-      let metaCondicion = this.meta["condiciones"].find(
+      let metaCondicion = this.condicionesRaw.find(
         (item) => item.value === this.condicion
       );
-      let metaSeccion = this.meta["secciones"].find(
+      let metaSeccion = this.seccionesRaw.find(
         (item) => item.clave === seccion
       );
       if (metaSeccion) {
         metaCondicion.seccion_id = metaSeccion.id;
         metaCondicion.seccion_clave = metaSeccion.clave;
       }
-      this.insertCondicion(seccion, metaCondicion);
+      metaCondicion.estado = this.estado;
+      //this.insertCondicion(seccion, metaCondicion);
+      let alter = await this.insertCondicion({
+        condiciones: this.condiciones,
+        condicion: metaCondicion,
+        seccion: seccion,
+      });
+      this.condiciones = new Map(alter);
     },
-    insertCondicion(seccion, condicion) {
+    insertCondicionOld(seccion, condicion) {
       condicion = new DienteCondicionClass(condicion);
       condicion.estado = this.estado;
       //if (condicion.tiene_estado && this.estado == null) return;

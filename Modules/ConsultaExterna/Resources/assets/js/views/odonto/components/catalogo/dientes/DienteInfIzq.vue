@@ -1,25 +1,28 @@
 <template>
-  <svg viewBox="0 0 53 140">
+  <svg viewBox="0 0 53 160">
+    <text x="23" y="152">
+      <slot>16</slot>
+    </text>
     <!--START RAIZ-->
     <RaizUno
       v-if="'raiz_tipo_1' == raiz.clave"
-      transform="scale(1 -1) translate(0 -140)"
+      transform="scale(1 -1) translate(0 -160)"
     ></RaizUno>
     <RaizDos
       v-else-if="'raiz_tipo_2' == raiz.clave"
-      transform="scale(1 -1) translate(0 -140)"
+      transform="scale(1 -1) translate(0 -160)"
     ></RaizDos>
     <RaizTres
       v-else-if="'raiz_tipo_3' == raiz.clave"
-      transform="scale(1 -1) translate(0 -140)"
+      transform="scale(1 -1) translate(0 -160)"
     ></RaizTres>
     <RaizDosA
       v-else-if="'raiz_tipo_2_b' == raiz.clave"
-      transform="scale(1 -1) translate(0 -140)"
+      transform="scale(1 -1) translate(0 -160)"
     ></RaizDosA>
     <RaizDosB
       v-else-if="'raiz_tipo_2_a' == raiz.clave"
-      transform="scale(1 -1) translate(0 -140)"
+      transform="scale(1 -1) translate(0 -160)"
     ></RaizDosB>
     <!--END RAIZ-->
     <g @click="$emit('seccionClick', 'cara_int')">
@@ -63,69 +66,84 @@
       @seccionClick="$emit('seccionClick', $event)"
       v-if="oclusal.clave == 'oclusal_tipo_1d1m'"
       :condiciones="condiciones"
-      transform="translate(0 -20)"
+      transform="translate(0 -40)"
     ></OcluTipoUnoA>
     <OcluTipoUnoB
       @seccionClick="$emit('seccionClick', $event)"
       v-else-if="oclusal.clave == 'oclusal_tipo_1v1p'"
       :condiciones="condiciones"
-      transform="translate(0 -20)"
+      transform="translate(0 -40)"
     ></OcluTipoUnoB>
     <OcluTipoTres
       @seccionClick="$emit('seccionClick', $event)"
       v-else-if="oclusal.clave == 'oclusal_tipo_2v1p'"
       :condiciones="condiciones"
-      transform="translate(0 -20)"
+      transform="translate(0 -40)"
     ></OcluTipoTres>
     <OcluTipoCuatro
       @seccionClick="$emit('seccionClick', $event)"
       v-else-if="oclusal.clave == 'oclusal_tipo_4'"
       :condiciones="condiciones"
-      transform="translate(0 -20)"
+      transform="translate(0 -40)"
     ></OcluTipoCuatro>
     <OcluTipoCincoA
       v-else-if="oclusal.clave == 'oclusal_tipo_5_2v3p'"
       :condiciones="condiciones"
-      transform="translate(0 -20)"
+      transform="translate(0 -40)"
       @seccionClick="$emit('seccionClick', $event)"
     ></OcluTipoCincoA>
     <OcluTipoCincoB
       v-else-if="oclusal.clave == 'oclusal_tipo_5_2v2P_1m'"
       :condiciones="condiciones"
-      transform="translate(0 -20)"
+      transform="translate(0 -40)"
       @seccionClick="$emit('seccionClick', $event)"
     ></OcluTipoCincoB>
     <OcluTipoCincoC
       v-else-if="oclusal.clave == 'oclusal_tipo_5_1d_2v2P'"
       :condiciones="condiciones"
-      transform="translate(0 -20)"
+      transform="translate(0 -40)"
       @seccionClick="$emit('seccionClick', $event)"
     ></OcluTipoCincoC>
     <!-- CONDICIONES -->
     <Corona
       v-if="condiciones.has('corona')"
-      transform="translate(0 -20)"
+      transform="translate(0 -40)"
       :class="[needle(condiciones.get('corona')).getClasses]"
       @seccionClick="$emit('seccionClick', $event)"
     ></Corona>
     <Diastema
       v-if="condiciones.has('diastema')"
-      transform="translate(0 -20)"
+      transform="translate(0 -40)"
       :class="[needle(condiciones.get('diastema')).getClasses]"
       @seccionClick="$emit('seccionClick', $event)"
     ></Diastema>
     <Fusion
       v-if="condiciones.has('fusion')"
-      transform="translate(0 129)"
+      transform="translate(0 135)"
       :class="[needle(condiciones.get('fusion')).getClasses]"
       @seccionClick="$emit('seccionClick', $event)"
     ></Fusion>
     <PiezaAusente
       v-if="condiciones.has('pieza_dentaria_ausente')"
-      transform="translate(0 -20)"
+      transform="translate(0 -40)"
       :class="[needle(condiciones.get('pieza_dentaria_ausente')).getClasses]"
       @seccionClick="$emit('seccionClick', $event)"
     ></PiezaAusente>
+    <ApaOrtoFijo
+      v-if="condiciones.has('apa_ort_fijo')"
+      transform="translate(0 100)"
+      :class="[needle(condiciones.get('apa_ort_fijo')).getClasses]"
+    ></ApaOrtoFijo>
+    <ApaOrtoRem
+      v-if="condiciones.has('apa_ort_removible')"
+      transform="scale(1 -1) translate(0 -160)"
+      :class="[needle(condiciones.get('apa_ort_removible')).getClasses]"
+    ></ApaOrtoRem>
+    <EspigoMunon
+      class="svg-espigo-munon"
+      transform="scale(1 -1) translate(0 -160)"
+      :class="[needle(condiciones.get('espigo_munon')).getClasses]"
+    ></EspigoMunon>
   </svg>
 </template>
 
@@ -146,6 +164,9 @@ import Corona from "../condiciones/corona.vue";
 import Diastema from "../condiciones/diastema.vue";
 import Fusion from "../condiciones/fusion.vue";
 import PiezaAusente from "../condiciones/piezaAusente.vue";
+import ApaOrtoFijo from "../condiciones/apaOrtoFijo.vue";
+import ApaOrtoRem from "../condiciones/apaOrtoRem.vue";
+import EspigoMunon from "../condiciones/espigoMunon.vue";
 export default {
   name: "Diente",
   props: {
@@ -170,6 +191,9 @@ export default {
     Diastema,
     Fusion,
     PiezaAusente,
+    ApaOrtoFijo,
+    ApaOrtoRem,
+    EspigoMunon,
   },
   methods: {
     getClass(condiciones) {

@@ -1,5 +1,8 @@
 <template>
-  <svg viewBox="0 0 53 140">
+  <svg viewBox="0 0 53 160">
+    <text x="23" y="17">
+        <slot>16</slot>
+    </text>
     <!--START RAIZ-->
     <RaizUno v-if="'raiz_tipo_1' == raiz.clave"></RaizUno>
     <RaizDos v-else-if="'raiz_tipo_2' == raiz.clave"></RaizDos>
@@ -9,39 +12,39 @@
     <!--END RAIZ-->
     <g @click="$emit('seccionClick', 'cara_ves')">
       <polygon
-        points="10,60 20,70 40,70 50,60"
+        points="10,80 20,90 40,90 50,80"
         value="cara_ves"
         class="svg-diente"
         :class="[needle(condiciones.get('cara_ves')).getClasses]"
       />
-      <text x="28" y="67" class="svg-text-sm">V</text>
+      <text x="28" y="87" class="svg-text-sm">V</text>
     </g>
     <g @click="$emit('seccionClick', 'cara_med')">
       <polygon
-        points="50,60 50,100 40,90 40,70"
+        points="50,80 50,120 40,110 40,90"
         value="cara_med"
         class="svg-diente"
         :class="[needle(condiciones.get('cara_med')).getClasses]"
       />
-      <text x="43" y="80" class="svg-text-sm">M</text>
+      <text x="43" y="100" class="svg-text-sm">M</text>
     </g>
     <g @click="$emit('seccionClick', 'cara_int')">
       <polygon
-        points="50,100 10,100 20,90 40,90"
+        points="50,120 10,120 20,110 40,110"
         value="cara_int"
         class="svg-diente"
         :class="[needle(condiciones.get('cara_int')).getClasses]"
       />
-      <text x="29" y="97" class="svg-text-sm">P</text>
+      <text x="29" y="117" class="svg-text-sm">P</text>
     </g>
     <g @click="$emit('seccionClick', 'cara_dis')">
       <polygon
-        points="10,60 10,100 20,90 20,70"
+        points="10,80 10,120 20,110 20,90"
         value="cara_dis"
         class="svg-diente"
         :class="[needle(condiciones.get('cara_dis')).getClasses]"
       />
-      <text x="13" y="80" class="svg-text-sm">D</text>
+      <text x="13" y="100" class="svg-text-sm">D</text>
     </g>
     <!-- Start Oclusales-->
     <OcluTipoUnoA
@@ -100,6 +103,18 @@
       :class="[needle(condiciones.get('pieza_dentaria_ausente')).getClasses]"
       @seccionClick="$emit('seccionClick', $event)"
     ></PiezaAusente>
+    <ApaOrtoFijo
+      v-if="condiciones.has('apa_ort_fijo')"
+      :class="[needle(condiciones.get('apa_ort_fijo')).getClasses]"
+    ></ApaOrtoFijo>
+    <ApaOrtoRem
+      v-if="condiciones.has('apa_ort_removible')"
+      :class="[needle(condiciones.get('apa_ort_removible')).getClasses]"
+    ></ApaOrtoRem>
+    <EspigoMunon
+      class="svg-espigo-munon"
+      :class="[needle(condiciones.get('espigo_munon')).getClasses]"
+    ></EspigoMunon>
   </svg>
 </template>
 
@@ -120,6 +135,9 @@ import Corona from "../condiciones/corona.vue";
 import Diastema from "../condiciones/diastema.vue";
 import Fusion from "../condiciones/fusion.vue";
 import PiezaAusente from "../condiciones/piezaAusente.vue";
+import ApaOrtoFijo from "../condiciones/apaOrtoFijo.vue";
+import ApaOrtoRem from "../condiciones/apaOrtoRem.vue";
+import EspigoMunon from "../condiciones/espigoMunon.vue";
 export default {
   name: "Diente",
   props: {
@@ -144,6 +162,9 @@ export default {
     Diastema,
     Fusion,
     PiezaAusente,
+    ApaOrtoFijo,
+    ApaOrtoRem,
+    EspigoMunon
   },
   methods: {
     getClass(condiciones) {

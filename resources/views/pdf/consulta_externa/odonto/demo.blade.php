@@ -9,6 +9,17 @@
     <!-- Styles -->
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <link href="{{ asset('css/style_pdf_print.css') }}" rel="stylesheet">
+    <script>
+        function subst() {
+            var vars = {};
+            var x = document.getElementsByClassName('odonto-row');
+            var y = document.getElementsByClassName('svg-container');
+            //set width of svg-container
+            for (var i = 0; i < x.length; i++) {
+                x[i].style.width = x[0].clientWidth;
+            }
+        }
+    </script>
 </head>
 @php
 $evaluacion = needle($evaluacion);
@@ -17,7 +28,7 @@ $dientesIniciales = $evaluacion->dientesIniciales;
 //dd($dientesIniciales, $odontograma);
 @endphp
 
-<body>
+<body onload="subst()">
     <img id="watermark" src="{{ asset('img/hosp-svg.jpg') }}" />
     <table width="100%" class="mt-3">
         <tr>
@@ -82,7 +93,7 @@ $dientesIniciales = $evaluacion->dientesIniciales;
         </thead>
         <tbody>
             <tr>
-                <td class="pr-2">
+                <td class="pr-2 odontograma-container">
                     @include('pdf.consulta_externa.odonto.components.odontograma', [
                         'odontograma' => $odontograma,
                         'dientes' => $dientesIniciales,
@@ -203,6 +214,18 @@ $dientesIniciales = $evaluacion->dientesIniciales;
     svg {
         width: 40;
         height: 100;
+    }
+
+    .odontograma-container {
+        float: left;
+        position: relative;
+    }
+
+    .svg-container {
+        float: left;
+        background-color: #F00;
+        display: inline-block;
+        position: absolute;
     }
 
     .red--text {

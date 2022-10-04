@@ -43,6 +43,8 @@ class CommonController extends Controller
         $data = [];
         $odonto = Odontograma::first();
         $data['odontograma'] =  $odonto->default_dientes;
+        $data['condiciones'] = Condicion::DisplaySelect();
+        $data['secciones'] = TipoSeccionDental::get();
 
         return $data;
     }

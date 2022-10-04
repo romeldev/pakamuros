@@ -10,16 +10,16 @@ class DienteClass {
         this.tipo_raiz = tipo_raiz;
         let tempCond = new Map();
         condiciones.forEach((elem) => {
-            if (elem.seccion_id) {
-                tempCond.set(elem.seccion_clave, new CondicionClass(elem));
-            } else {
+            if (elem.no_seccion) {
                 tempCond.set(elem.condicion_clave, new CondicionClass(elem));
+            } else {
+                tempCond.set(elem.seccion_clave, new CondicionClass(elem));
             }
         });
         this.condiciones = tempCond;
     }
 
-    get getCondicionesArray(){
+    get getCondicionesArray() {
         let array = [];
         this.condiciones.forEach((cond) => {
             array.push(cond);

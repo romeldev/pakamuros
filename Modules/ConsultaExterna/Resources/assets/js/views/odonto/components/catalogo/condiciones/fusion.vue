@@ -1,9 +1,9 @@
 <template>
   <ellipse
     cx="30"
-    cy="5.5"
-    rx="10"
-    ry="5"
+    cy="12"
+    rx="15"
+    ry="10"
     class="svg-fusion"
     @click="$emit('seccionClick', 'fusion')"
   />

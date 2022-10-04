@@ -164,4 +164,28 @@ if ($diente->id == 16) {
             <path class="svg-diastema" d="M16 55 C 6 70, 6 95, 16 110"></path>
         </g>
     @endif
+    @if (needle($cond)->apa_ort_fijo)
+        <g  class="svg-corona {{ needle(needle($cond)->apa_ort_fijo)->getClasses }}">
+            <line x1="0" y1="8" x2="53" y2="8"></line>
+            <polygon style="fill:#fff!important;" points="20,1 35,1 35,15 20,15" />
+            <polygon style="fill:#000!important;" points="27,7 28,7 28,8 27,8" />
+        </g>
+    @endif
+    @if (needle($cond)->apa_ort_removible)
+        <g class="svg-corona {{ needle(needle($cond)->apa_ort_removible)->getClasses }}">
+            <polyline points="0,20 28,2 53,20" />
+        </g>
+    @endif
+    @if (needle($cond)->fusion)
+        <ellipse cx="30" cy="8" rx="10" ry="5"
+            class="{{ needle(needle($cond)->fusion)->getClasses }}" />
+    @endif
+    @if (needle($cond)->pieza_dentaria_ausente)
+        <g  class="{{ needle(needle($cond)->pieza_dentaria_ausente)->getClasses }}">
+            <line x1="5" y1="55" x2="55" y2="100">
+            </line>
+            <line x1="55" y1="55" x2="5" y2="100">
+            </line>
+        </g>
+    @endif
 </svg>

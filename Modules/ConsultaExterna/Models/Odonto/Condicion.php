@@ -97,6 +97,9 @@ class Condicion extends Model
      * @return String
      */
     public function getClasses($cond){
-        return "$cond->clave". ($cond->tiene_estado ? ($cond->estado ? ' svg-blue' : ' svg-red') : '');
+        $claveRaw = $cond->clave;
+        $clave = str_replace('_', '-', $claveRaw);
+        $clave = 'svg-' . $clave;
+        return "$clave". ($cond->tiene_estado ? ($cond->estado ? ' svg-blue' : ' svg-red') : '');
     }
 }

@@ -84,6 +84,7 @@
 
 <script>
 import OdontoForm from "./components/Form.vue";
+import { mapMutations, mapActions } from "vuex";
 export default {
   components: { OdontoForm },
   data: () => ({
@@ -154,8 +155,12 @@ export default {
         width: "5",
       },
     ];
+    this.loadOdontograma();
   },
   methods: {
+    ...mapActions({
+      loadOdontograma: "odontoMod/LOAD_ODONTOGRAMA",
+    }),
     print(orden) {
       window.open(`/${this.apiResource}/print/${orden.id}`, "_blank");
     },

@@ -11,9 +11,6 @@
           <strong class="info-text-xs" :class="[i.getClassText]">{{
             i.getCondText
           }}</strong>
-          <strong class="info-text-xs">{{
-            `${i.cuadrante}${i.posicion}`
-          }}</strong>
           <component
             :is="i.getComponentName"
             :id="`${i.cuadrante}${i.posicion}`"
@@ -21,7 +18,8 @@
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
             class="svg-hover"
-          ></component>
+            >{{ `${i.cuadrante}${i.posicion}` }}
+          </component>
         </div>
       </div>
     </div>
@@ -36,9 +34,6 @@
           <strong class="info-text-xs" :class="[i.getClassText]">{{
             i.getCondText
           }}</strong>
-          <strong class="info-text-xs">{{
-            `${i.cuadrante}${i.posicion}`
-          }}</strong>
           <component
             :is="i.getComponentName"
             :id="`${i.cuadrante}${i.posicion}`"
@@ -46,7 +41,8 @@
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
             class="svg-hover"
-          ></component>
+            >{{ `${i.cuadrante}${i.posicion}` }}
+          </component>
         </div>
       </div>
     </div>
@@ -65,10 +61,8 @@
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
             class="svg-hover"
-          ></component>
-          <strong class="info-text-xs">{{
-            `${i.cuadrante}${i.posicion}`
-          }}</strong>
+            >{{ `${i.cuadrante}${i.posicion}` }}
+          </component>
           <strong class="info-text-xs" :class="[i.getClassText]">{{
             i.getCondText
           }}</strong>
@@ -90,10 +84,8 @@
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
             class="svg-hover"
-          ></component>
-          <strong class="info-text-xs">{{
-            `${i.cuadrante}${i.posicion}`
-          }}</strong>
+            >{{ `${i.cuadrante}${i.posicion}` }}
+          </component>
           <strong class="info-text-xs" :class="[i.getClassText]">{{
             i.getCondText
           }}</strong>
@@ -116,6 +108,7 @@ export default {
     tipo: { type: String, default: "ambos" },
     newDientes: { type: Array, default: () => new Array() },
     disabled: { type: Boolean, default: false },
+    openModal: { type: Boolean, default: true },
   },
   components: {
     ModalDiente,
@@ -178,11 +171,16 @@ export default {
     },
     selectDiente(diente, condiciones, posicion = "sup") {
       if (this.disabled) return;
-      this.$refs.refDiente.openModal({
-        posicion: posicion,
+      let data = {
         diente: diente,
         condiciones: condiciones,
-      });
+        posicion: posicion,
+      };
+      if (this.openModal) {
+        this.$refs.refDiente.openModal(data);
+      } else {
+        this.$emit("dienteSelected", data);
+      }
     },
   },
 };

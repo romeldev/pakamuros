@@ -18,6 +18,8 @@ class CreateCeOdontEvaluacionesTable extends Migration
             $table->unsignedBigInteger('atencion_id');
             $table->unsignedBigInteger('paciente_id');
             $table->unsignedBigInteger('paciente_hc');
+            $table->unsignedBigInteger('riesgo_caries_ini_id')->nullable();
+            $table->unsignedBigInteger('riesgo_caries_fin_id')->nullable();
             $table->foreignId('etapa_vida_id')->constrained('ce_etapas_vida');
             $table->date('fecha_estimada_parto')->nullable();
             $table->string('edad_text',20)->nullable();

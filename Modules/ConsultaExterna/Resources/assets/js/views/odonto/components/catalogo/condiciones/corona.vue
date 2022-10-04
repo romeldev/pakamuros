@@ -1,6 +1,6 @@
 <template>
   <polygon
-    points="10,60 50,60 50,100 10,100"
+    points="10,80 50,80 50,120 10,120"
     class="svg-corona"
     @click="$emit('seccionClick', 'corona')"
   />

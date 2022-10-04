@@ -116,9 +116,10 @@ class CreateCeOdontCondicionesTable extends Migration
                         'nombre' => 'TEMPORAL',
                         'clave' => null,
                         'texto' => 'CT',
+                        'texto_class' => 'red--text',
                         'especial' => true,
                         'no_seccion' => true,
-                        'tiene_estado' => true,
+                        'tiene_estado' => false,
                     ],
                 ]
             ],
@@ -160,7 +161,7 @@ class CreateCeOdontCondicionesTable extends Migration
             ],
             [
                 'nombre' => 'ESPIGO-MUÑON',
-                'clave' => 'espigo_muñon',
+                'clave' => 'espigo_munon',
                 'no_seccion' => true,
                 'tiene_estado' => true,
             ],

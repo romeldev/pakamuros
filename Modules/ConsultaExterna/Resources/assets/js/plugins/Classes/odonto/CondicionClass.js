@@ -16,7 +16,9 @@ class DienteCondicionClass {
     }
 
     get getClasses() {
-        return `${this.condicion_clave} ${this.tiene_estado ? (this.estado ? 'svg-blue' : 'svg-red') : ''}`;
+        let condicion_clave = this.condicion_clave.replace(/_/g, '-');
+        condicion_clave = 'svg-' + condicion_clave;
+        return `${condicion_clave} ${this.tiene_estado ? (this.estado ? 'svg-blue' : 'svg-red') : ''}`;
     }
 
     get getTextoClass() {

@@ -9,6 +9,8 @@ export const odontoMod = {
             sup_infante: [],
             inf_infante: [],
         },
+        condiciones: [],
+        secciones: [],
         sync: false
     }),
     mutations: {
@@ -22,6 +24,12 @@ export const odontoMod = {
                     (diente) => new DienteClass(diente)
                 )
             });*/
+        },
+        SET_CONDICIONES(state, value) {
+            state.condiciones = value;
+        },
+        SET_SECCIONES(state, value) {
+            state.secciones = value;
         },
         SET_CUADRANTE(state, { cuadrante, value }) {
             state.odontograma[cuadrante] = value;
@@ -44,6 +52,8 @@ export const odontoMod = {
                 }
                 let resp = await axios.get('/ce/common', { params: { service: 'getOdontograma' } })
                 commit('SET_ODONTOGRAMA', resp.data.odontograma)
+                commit('SET_CONDICIONES', resp.data.condiciones)
+                commit('SET_SECCIONES', resp.data.secciones)
                 commit('SET_SYNC', true)
                 return Object.assign({}, state.odontograma);
             } catch (error) {
@@ -99,10 +109,54 @@ export const odontoMod = {
             });
             return odontograma;
         },
+        async INSERT_CONDICION_DIENTE({ commit, state, dispatch }, { condiciones, condicion, seccion }) {
+            condicion = new CondicionClass(condicion);
+            //if (condicion.tiene_estado && this.estado == null) return;
+            if (condicion.no_seccion) {
+                seccion = condicion.condicion_clave;
+                condicion.seccion_clave = null;
+            }
+            let tieneSpecial = false;
+            condiciones.forEach((value, key) => {
+                if (value.especial) {
+                    tieneSpecial = true;
+                }
+            });
+            if (!tieneSpecial || condicion.especial || condicion.mixed) {
+                if (!condiciones.has(seccion)) {
+                    await dispatch('RM_COND_NO_ESPECIALES', { condiciones: condiciones, condicion: condicion });
+                    condiciones.set(seccion, condicion);
+                } else {
+                    if (condicion.id === condiciones.get(seccion).id) {
+                        await dispatch('RM_COND', { condiciones: condiciones, seccion: seccion });
+                    } else {
+                        await dispatch('RM_COND', { condiciones: condiciones, seccion: seccion });
+                        await dispatch('RM_COND_NO_ESPECIALES', { condiciones: condiciones, condicion: condicion });
+                        condiciones.set(seccion, condicion);
+                    }
+                }
+                //asign new map
+                return condiciones;
+            }
+        },
+        RM_COND_NO_ESPECIALES({ commit, state, dispatch }, { condiciones, condicion }) {
+            if (condicion.especial) {
+                condiciones.forEach((value, key) => {
+                    if (!value.especial || !value.mixed) {
+                        condiciones.delete(key);
+                    }
+                });
+            }
+            return condiciones;
+        },
+        RM_COND({ }, { condiciones, seccion }) {
+            condiciones.delete(seccion);
+            return condiciones;
+        },
         EXPORT_DIENTES({ commit, state, dispatch }, dientes) {
             //CONVERT MAP CONDICIONES TO ARRAY
             return dientes.map((diente) => {
-                diente.condiciones = Array.from(diente.condiciones.values());
+                diente.condicionesExport = Array.from(diente.condiciones.values());
                 return diente;
             });
         }
@@ -110,6 +164,12 @@ export const odontoMod = {
     getters: {
         GET_ODONTOGRAMA(state) {
             return state.odontograma;
+        },
+        GET_CONDICIONES(state) {
+            return [...state.condiciones];
+        },
+        GET_SECCIONES(state) {
+            return [...state.secciones];
         },
     }
 }

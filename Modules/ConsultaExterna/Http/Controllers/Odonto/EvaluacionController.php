@@ -68,13 +68,14 @@ class EvaluacionController extends Controller
             $evaluacion = Evaluacion::create($request->all());
             $dientesIni = $request->dientesIniciales;
             foreach ($dientesIni as $key => $diente) {
-                foreach ($diente['condiciones'] as $key => $condicion) {
+                foreach ($diente['condicionesExport'] as $key => $condicion) {
+                    $condicion = needle($condicion);
                     CondicionDiente::create([
                         'evaluacion_id' => $evaluacion->id,
                         'diente_id' => $diente['id'],
-                        'seccion_id' => $condicion['seccion_id'],
-                        'condicion_id' => $condicion['condicion_id'],
-                        'estado' => $condicion['estado']
+                        'seccion_id' => $condicion->seccion_id,
+                        'condicion_id' => $condicion->condicion_id,
+                        'estado' => $condicion->estado
                     ]);
                 }
             }

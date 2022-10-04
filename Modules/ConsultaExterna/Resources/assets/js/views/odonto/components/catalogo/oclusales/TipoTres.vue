@@ -1,19 +1,19 @@
 <template>
   <g>
     <polygon
-      points="20,70 30,70 30,80 20,80"
+      points="20,90 30,90 30,100 20,100"
       class="svg-diente"
       :class="[needle(condiciones.get('oclusal_a')).getClasses]"
       @click="$emit('seccionClick', 'oclusal_a')"
     />
     <polygon
-      points="30,70 40,70 40,80 30,80"
+      points="30,90 40,90 40,100 30,100"
       class="svg-diente"
       :class="[needle(condiciones.get('oclusal_b')).getClasses]"
       @click="$emit('seccionClick', 'oclusal_b')"
     />
     <polygon
-      points="20,80 40,80 40,90 20,90"
+      points="20,100 40,100 40,110 20,110"
       class="svg-diente"
       :class="[needle(condiciones.get('oclusal_c')).getClasses]"
       @click="$emit('seccionClick', 'oclusal_c')"

@@ -170,21 +170,54 @@
         </v-tab-item>
         <v-tab-item eager>
           <div class="row justify-content-around">
+            <div class="col-12">
+              <div class="row">
+                <div class="col-auto">
+                  <v-autocomplete
+                    v-model="condicion"
+                    :items="condiciones"
+                    label="Condicion"
+                    hide-details
+                    dense
+                    clearable
+                    outlined
+                  ></v-autocomplete>
+                </div>
+                <div class="col-auto" v-if="tieneEstado">
+                  <div class="form-check">
+                    <input
+                      id="flexCheckChecked"
+                      class="form-check-input"
+                      type="checkbox"
+                      checked
+                      v-model="estado"
+                    />
+                    <label class="form-check-label" for="flexCheckChecked">
+                      <strong for="flexCheckChecked">
+                        {{ estado ? "BUEN ESTADO" : "MAL ESTADO" }}
+                      </strong>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="col-auto text-center">
               <span>ODONTOGRAMA INICIAL</span>
-              <odontograma
+              <Odontograma
                 ref="odontogramaInicial"
                 :newDientes="form.dientesIniciales"
+                :openModal="dienteModal"
                 @updated="updateDientesIniciales"
-              ></odontograma>
+                @dienteSelected="dienteSelectedIni"
+              ></Odontograma>
             </div>
             <div v-show="!isStore" class="col-auto text-center">
               <span>ODONTOGRAMA ACTUAL</span>
-              <odontograma
+              <Odontograma
                 ref="odontogramaActual"
                 :newDientes="form.newdientes"
                 @updated="updateDientes"
-              ></odontograma>
+              ></Odontograma>
             </div>
           </div>
         </v-tab-item>
@@ -194,7 +227,7 @@
 </template>
 <script>
 import Odontograma from "./Odontograma.vue";
-import { mapMutations, mapActions } from "vuex";
+import { mapMutations, mapActions, mapState } from "vuex";
 export default {
   props: { apiResource: { type: String } },
   components: { Odontograma },
@@ -202,7 +235,7 @@ export default {
     tab: 0,
     icon: "mdi-clipboard-list",
     title: "FICHA DE EVALUACIÓN ODONTOLOGICA",
-    dialog: false,
+    dialog: true,
     dialogWidth: "50rem",
     metaService: "getMetaCRUDOdonto", //si es null no hace request
     meta: [],
@@ -210,9 +243,11 @@ export default {
     loading: false,
     saving: false,
     esGestante: false,
+    dienteModal: true,
     item: null,
     action: "create",
-    condiciones: null,
+    condicion: null,
+    estado: true,
     tipo: "ambos",
     dientesIniciales: new Array(),
     form: new Form({
@@ -243,6 +278,24 @@ export default {
     ],
   }),
   computed: {
+    ...mapState({
+      condicionesRaw: (state) => state.odontoMod.condiciones,
+      secciones: (state) => state.odontoMod.secciones,
+    }),
+    condiciones() {
+      return this.condicionesRaw.filter((c) => c.no_seccion || c.header);
+    },
+    tieneEstado() {
+      if (this.condiciones) {
+        let condicion = this.condiciones.find(
+          (item) => item.value === this.condicion
+        );
+        if (condicion) {
+          return condicion.tiene_estado;
+        }
+      }
+      return false;
+    },
     readonly() {
       return this.action === "delete" || this.action === "show";
     },
@@ -261,6 +314,9 @@ export default {
       let dientesIniciales = new Array(...this.form.dientesIniciales);
       this.form.dientesIniciales = dientesIniciales;
     },
+    condicion(val) {
+      this.dienteModal = val == null;
+    },
   },
   async created() {
     await this.loadOdontograma();
@@ -272,11 +328,13 @@ export default {
       update: "odontoMod/PROCESS_CONDICIONES_DIENTE",
       exportDientes: "odontoMod/EXPORT_DIENTES",
       processDientesRaw: "odontoMod/PROCESS_DIENTES_RAW",
+      insertCondicion: "odontoMod/INSERT_CONDICION_DIENTE",
     }),
     ...mapMutations({
       setOdontograma: "odontoMod/SET_ODONTOGRAMA",
     }),
     cleanForm() {
+      this.condicion = null;
       this.form.clear();
       this.form.reset();
       this.form.dientesIniciales = new Array();
@@ -389,9 +447,9 @@ export default {
       );
       let dientesIniciales = new Array(...this.form.dientesIniciales);
       if (index !== -1) {
-        dientesIniciales[index] = diente;
+        dientesIniciales[index] = new DienteClass(diente);
       } else {
-        dientesIniciales.push(diente);
+        dientesIniciales.push(new DienteClass(diente));
       }
       this.form.dientesIniciales = dientesIniciales;
     },
@@ -402,6 +460,22 @@ export default {
       this.form.edad_text = data.paciente.Edad + " " + data.paciente.TipoEdad;
       this.form.paciente_id = data.paciente.IdPaciente;
       this.form.paciente_hc = data.paciente.NroHistoriaClinica;
+    },
+    async dienteSelectedIni(data) {
+      if (!this.condicion) return;
+      let diente = data.diente;
+      let metaCondicion = this.condiciones.find(
+        (item) => item.value === this.condicion
+      );
+      metaCondicion.estado = this.estado;
+      let alter = await this.insertCondicion({
+        condiciones: data.condiciones,
+        condicion: metaCondicion,
+        seccion: null,
+      });
+      diente.condiciones = new Map(alter);
+      this.updateDientesIniciales(diente);
+      //this.condiciones = new Map(alter);
     },
   },
 };
