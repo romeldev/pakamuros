@@ -8,7 +8,7 @@ if ($diente->id == 16) {
 @endphp
 <svg viewBox="0 0 53 160" class="{{ $diente->transform_svg }}">
     <text x="23" y="17">
-        {{ "$diente->cuadrante $diente->posicion" }}
+        {{ $diente->Name }}
     </text>
     <!--START RAIZ-->
     @switch(needle($diente->tipoRaiz)->clave)
@@ -168,14 +168,14 @@ if ($diente->id == 16) {
         </g>
     @endif
     @if (needle($cond)->apa_ort_fijo)
-        <g class="svg-corona {{ needle(needle($cond)->apa_ort_fijo)->getClasses }}">
+        <g class="{{ needle(needle($cond)->apa_ort_fijo)->getClasses }}">
             <line x1="0" y1="28" x2="53" y2="28"></line>
             <polygon style="fill:#fff!important;" points="20,21 35,21 35,35 20,35" />
             <polygon style="fill:#000!important;" points="27,27 28,27 28,28 27,28" />
         </g>
     @endif
     @if (needle($cond)->apa_ort_removible)
-        <g class="svg-corona {{ needle(needle($cond)->apa_ort_removible)->getClasses }}">
+        <g class="{{ needle(needle($cond)->apa_ort_removible)->getClasses }}">
             <polyline points="0,40 28,22 53,40" />
         </g>
     @endif
@@ -189,6 +189,14 @@ if ($diente->id == 16) {
             </line>
             <line x1="55" y1="75" x2="5" y2="120">
             </line>
+        </g>
+    @endif
+    @if (needle($cond)->espigo_munon)
+        <g  class="{{ needle(needle($cond)->espigo_munon)->getClasses }}">
+            <polygon points="20,90 40,90 40,110 20,110" />
+            <line x1="30" y1="90" x2="20" y2="45"></line>
+            <line x1="30" y1="90" x2="30" y2="45"></line>
+            <line x1="30" y1="90" x2="40" y2="45"></line>
         </g>
     @endif
 </svg>

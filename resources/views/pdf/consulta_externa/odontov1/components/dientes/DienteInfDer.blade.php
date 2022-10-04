@@ -1,0 +1,154 @@
+@php
+$cond = needle($customDiente)->preProcCond;
+@endphp
+<svg viewBox="0 0 53 140" class="{{ $diente->transform_svg }}">
+    <!--START RAIZ-->
+    @switch(needle($diente->tipoRaiz)->clave)
+        @case('raiz_tipo_1')
+            <g value="raiz_uno">
+                <polygon points="15,80 30,115 45,80" class="svg-raiz" />
+            </g>
+        @break
+
+        @case('raiz_tipo_2')
+            <g value="raiz_dos">
+                <polygon points="25,80 35,115 50,80" class="svg-raiz" />
+                <polygon points="10,80 20,115 35,80" class="svg-raiz" />
+            </g>
+        @break
+
+        @case('raiz_tipo_2_a')
+            <g value="raiz_dos_a">
+                <polygon points="30,80 37,115 45,80" class="svg-raiz_dotted" />
+                <polygon points="17,80 25,115 35,80" class="svg-raiz" />
+            </g>
+        @break
+
+        @default
+            <g value="raiz_tres">
+                <polygon points="15,80 30,115 45,80" class="svg-raiz" />
+                <polygon points="10,80 20,115 30,80 40,115 50,80" class="svg-raiz" />
+            </g>
+    @endswitch
+    <!--DIENTE-->
+    <g>
+        <polygon points="10,40 50,40 40,50 20,50" value="cara_int"
+            class="svg-diente {{ needle(needle($cond)->cara_int)->getClasses }}" />
+        <text x="28" y="47" class="svg-text-sm">L</text>
+    </g>
+    <g>
+        <polygon points="50,40 50,80 40,70 40,50" value="cara_med"
+            class="svg-diente {{ needle(needle($cond)->cara_med)->getClasses }}" />
+        <text x="43" y="62" class="svg-text-sm">M</text>
+    </g>
+    <g>
+        <polygon points="50,80 10,80 20,70 40,70" value="cara_ves"
+            class="svg-diente {{ needle(needle($cond)->cara_ves)->getClasses }}" />
+        <text x="28" y="77" class="svg-text-sm">V</text>
+    </g>
+    <g>
+        <polygon points="10,80 20,70 20,50 10,40" value="cara_dis"
+            class="svg-diente {{ needle(needle($cond)->cara_dis)->getClasses }}" />
+        <text x="12" y="63" class="svg-text-sm">D</text>
+    </g>
+    <!--OCLUSALES-->
+    @switch(needle($diente->tipoOclusal)->clave)
+        @case('oclusal_tipo_1d1m')
+            <g>
+                <polygon points="20,50 30,50 30,70 20,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_a)->getClasses }}" />
+                <polygon points="30,50 40,50 40,70 30,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_b)->getClasses }}" />
+            </g>
+        @break
+
+        @case('oclusal_tipo_1v1p')
+            <g>
+                <polygon points="20,50 40,50 40,60 20,60"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_a)->getClasses }}" />
+                <polygon points="20,60 40,60 40,70 20,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_b)->getClasses }}" />
+            </g>
+        @break
+
+        @case('oclusal_tipo_2v1p')
+            <g>
+                <polygon points="20,50 30,50 30,60 20,60"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_a)->getClasses }}" />
+                <polygon points="30,50 40,50 40,60 30,60"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_b)->getClasses }}" />
+                <polygon points="20,60 40,60 40,70 20,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_c)->getClasses }}" />
+            </g>
+        @break
+
+        @case('oclusal_tipo_4')
+            <g>
+                <polygon points="20,50 30,50 30,60 20,60"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_a)->getClasses }}" />
+                <polygon points="30,50 40,50 40,60 30,60"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_b)->getClasses }}" />
+                <polygon points="20,60 30,60 30,70 20,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_c)->getClasses }}" />
+                <polygon points="30,60 40,60 40,70 30,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_d)->getClasses }}" />
+            </g>
+        @break
+
+        @case('oclusal_tipo_5_2v3p')
+            <g>
+                <polygon points="20,50 30,50 30,60 20,60"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_a)->getClasses }}"></polygon>
+                <polygon points="30,50 40,50 40,60 30,60"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_b)->getClasses }}" />
+                <!--inferior-->
+                <polygon points="20,60 26,60 26,70 20,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_c)->getClasses }}" />
+                <polygon points="26,60 34,60 34,70 26,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_d)->getClasses }}" />
+                <polygon points="34,60 40,60 40,70 34,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_e)->getClasses }}" />
+            </g>
+        @break
+
+        @case('oclusal_tipo_5_1d_2v2P')
+            <g>
+                <polygon points="20,50 26,50 26,70 20,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_a)->getClasses }}" />
+                <polygon points="26,50 33,50 33,60 26,60"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_d)->getClasses }}" />
+                <polygon points="33,50 40,50 40,60 33,60"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_e)->getClasses }}" />
+                <polygon points="26,60 33,60 33,70 26,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_b)->getClasses }}" />
+                <polygon points="33,60 40,60 40,70 33,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_c)->getClasses }}" />
+            </g>
+        @break
+
+        @case('oclusal_tipo_5_2v2P_1m')
+            <g>
+                <polygon points="20,50 27,50 27,60 20,60"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_d)->getClasses }}" />
+                <polygon points="27,50 34,50 34,60 27,60"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_e)->getClasses }}" />
+                <polygon points="34,50 40,50 40,70 34,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_c)->getClasses }}" />
+                <polygon points="20,60 27,60 27,70 20,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_a)->getClasses }}" />
+                <polygon points="27,60 34,60 34,70 27,70"
+                    class="svg-diente {{ needle(needle($cond)->oclusal_b)->getClasses }}" />
+            </g>
+        @break
+    @endswitch
+    <!--CONDICIONES-->
+    @if (needle($cond)->corona)
+        <polygon points="10,40 50,40 50,80 10,80" class="svg-corona {{ needle(needle($cond)->corona)->getClasses }}" />
+    @endif
+    @if (needle($cond)->diastema)
+        <g>
+            <path class="svg-diastema" d="M0 35 C 10 50, 10 75, 0 90"></path>
+            <path class="svg-diastema" d="M16 35 C 6 50, 6 75, 16 90"></path>
+        </g>
+    @endif
+</svg>

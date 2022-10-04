@@ -139,8 +139,8 @@
 
 .svg-pieza-dentaria-ausente{
     fill: none !important;
-    stroke: blue;
     stroke-width: 0.2rem;
+    stroke: blue;
 }
 
 .svg-diastema{

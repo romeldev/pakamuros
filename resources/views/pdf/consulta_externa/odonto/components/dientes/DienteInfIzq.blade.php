@@ -2,6 +2,9 @@
 $cond = needle($customDiente)->preProcCond;
 @endphp
 <svg viewBox="0 0 53 160" class="{{ $diente->transform_svg }}">
+    <text x="23" y="152">
+      {{$diente->Name}}
+    </text>
     <!--START RAIZ-->
     @switch(needle($diente->tipoRaiz)->clave)
         @case('raiz_tipo_1')
@@ -152,19 +155,33 @@ $cond = needle($customDiente)->preProcCond;
         </g>
     @endif
     @if (needle($cond)->apa_ort_fijo)
-        <g  class="svg-corona {{ needle(needle($cond)->apa_ort_fijo)->getClasses }}">
+        <g  class="{{ needle(needle($cond)->apa_ort_fijo)->getClasses }}">
             <line x1="0" y1="128" x2="53" y2="128"></line>
             <polygon style="fill:#fff!important;" points="20,121 35,121 35,135 20,135" />
             <polygon style="fill:#000!important;" points="27,127 28,127 28,128 27,128" />
         </g>
     @endif
     @if (needle($cond)->apa_ort_removible)
-        <g class="svg-corona {{ needle(needle($cond)->apa_ort_removible)->getClasses }}">
+        <g class="{{ needle(needle($cond)->apa_ort_removible)->getClasses }}">
             <polyline points="0,115 28,137 53,115" />
         </g>
     @endif
     @if (needle($cond)->fusion)
-        <ellipse cx="30" cy="133" rx="10" ry="5"
+        <ellipse cx="30" cy="148" rx="15" ry="10"
             class="{{ needle(needle($cond)->fusion)->getClasses }}" />
+    @endif
+    @if (needle($cond)->pieza_dentaria_ausente)
+        <g  class="{{ needle(needle($cond)->pieza_dentaria_ausente)->getClasses }}">
+            <polyline points="5,35 55,80" />
+            <polyline points="55,35 5,80" />
+        </g>
+    @endif
+    @if (needle($cond)->espigo_munon)
+        <g  class="{{ needle(needle($cond)->espigo_munon)->getClasses }}">
+            <polygon points="20,50 40,50 40,70 20,70" />
+            <line x1="30" y1="70" x2="20" y2="115"></line>
+            <line x1="30" y1="70" x2="30" y2="115"></line>
+            <line x1="30" y1="70" x2="40" y2="115"></line>
+        </g>
     @endif
 </svg>

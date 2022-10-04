@@ -1,5 +1,10 @@
 @php
-$cond = (object) needle($customDiente)->preProcCond;
+$cond = needle($customDiente)->preProcCond;
+@endphp
+@php
+if ($diente->id == 16) {
+    //dd(needle($customDiente)->preProcCond, needle($cond)->oclusal_c);
+}
 @endphp
 <svg viewBox="0 0 53 140" class="{{ $diente->transform_svg }}">
     <!--START RAIZ-->
@@ -17,15 +22,15 @@ $cond = (object) needle($customDiente)->preProcCond;
             </g>
         @break
 
-        @case('raiz_tipo_2_a')
-            <g value="raiz_dos_a">
+        @case('raiz_tipo_2_b')
+            <g value="raiz_dos_b">
                 <polygon points="30,60 37,25 45,60" class="svg-raiz_dotted" />
                 <polygon points="17,60 25,25 35,60" class="svg-raiz" />
             </g>
         @break
 
-        @case('raiz_tipo_2_b')
-            <g value="raiz_dos_b">
+        @case('raiz_tipo_2_a')
+            <g value="raiz_dos_a">
                 <polygon points="17,60 25,25 35,60" class="svg-raiz_dotted" />
                 <polygon points="30,60 37,25 45,60" class="svg-raiz" />
             </g>
@@ -44,19 +49,19 @@ $cond = (object) needle($customDiente)->preProcCond;
         <text x="28" y="67" class="svg-text-sm">V</text>
     </g>
     <g>
-        <polygon points="50,60 50,100 40,90 40,70" value="cara_med"
-            class="svg-diente {{ needle(needle($cond)->cara_med)->getClasses }}" />
-        <text x="43" y="80" class="svg-text-sm">M</text>
-    </g>
-    <g>
-        <polygon points="10,60 10,100 20,90 20,70" value="cara_dis"
+        <polygon points="50,60 50,100 40,90 40,70" value="cara_dis"
             class="svg-diente {{ needle(needle($cond)->cara_dis)->getClasses }}" />
-        <text x="13" y="80" class="svg-text-sm">D</text>
+        <text x="43" y="80" class="svg-text-sm">D</text>
     </g>
     <g>
         <polygon points="50,100 10,100 20,90 40,90" value="cara_int"
             class="svg-diente {{ needle(needle($cond)->cara_int)->getClasses }}" />
         <text x="29" y="97" class="svg-text-sm">P</text>
+    </g>
+    <g>
+        <polygon points="10,60 10,100 20,90 20,70" value="cara_med"
+            class="svg-diente {{ needle(needle($cond)->cara_med)->getClasses }}" />
+        <text x="13" y="80" class="svg-text-sm">M</text>
     </g>
     <!--OCLUSALES-->
     @switch(needle($diente->tipoOclusal)->clave)
@@ -157,30 +162,6 @@ $cond = (object) needle($customDiente)->preProcCond;
         <g>
             <path class="svg-diastema" d="M0 55 C 10 70, 10 95, 0 110"></path>
             <path class="svg-diastema" d="M16 55 C 6 70, 6 95, 16 110"></path>
-        </g>
-    @endif
-    @if (needle($cond)->apa_ort_fijo)
-        <g class="{{ needle(needle($cond)->apa_ort_fijo)->getClasses }}">
-            <line x1="0" y1="8" x2="53" y2="8"></line>
-            <polygon style="fill:#fff!important;" points="20,1 35,1 35,15 20,15" />
-            <polygon style="fill:#000!important;" points="27,7 28,7 28,8 27,8" />
-        </g>
-    @endif
-    @if (needle($cond)->apa_ort_removible)
-        <g class="{{ needle(needle($cond)->apa_ort_removible)->getClasses }}">
-            <polyline points="0,20 28,2 53,20" />
-        </g>
-    @endif
-    @if (needle($cond)->fusion)
-        <ellipse cx="30" cy="8" rx="10" ry="5"
-            class="{{ needle(needle($cond)->fusion)->getClasses }}" />
-    @endif
-    @if (needle($cond)->pieza_dentaria_ausente)
-        <g  class="{{ needle(needle($cond)->pieza_dentaria_ausente)->getClasses }}">
-            <line x1="5" y1="55" x2="55" y2="100">
-            </line>
-            <line x1="55" y1="55" x2="5" y2="100">
-            </line>
         </g>
     @endif
 </svg>

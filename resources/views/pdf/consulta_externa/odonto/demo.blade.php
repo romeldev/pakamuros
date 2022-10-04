@@ -16,7 +16,7 @@
             var y = document.getElementsByClassName('svg-container');
             //set width of svg-container
             for (var i = 0; i < x.length; i++) {
-                x[i].style.width = x[0].clientWidth;
+                y[i].style.width = x[0].clientWidth;
             }
         }
     </script>
@@ -28,7 +28,7 @@ $dientesIniciales = $evaluacion->dientesIniciales;
 //dd($dientesIniciales, $odontograma);
 @endphp
 
-<body  onload="subst()">
+<body onload="subst()">
     <img id="watermark" src="{{ asset('img/hosp-svg.jpg') }}" />
     <table width="100%" class="mt-3">
         <tr>
@@ -213,8 +213,9 @@ $dientesIniciales = $evaluacion->dientesIniciales;
 
     svg {
         width: 40;
-        height: 100;
+        height: 120;
     }
+
     .red--text {
         color: red !important
     }
@@ -234,5 +235,11 @@ $dientesIniciales = $evaluacion->dientesIniciales;
         margin-left: -28rem;
         z-index: -1000;
         opacity: 0.1;
+    }
+
+    .svg-pieza-dentaria-ausente {
+        fill: none !important;
+        stroke-width: 0.5rem !important;
+        stroke: blue;
     }
 </style>
