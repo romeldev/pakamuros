@@ -86,4 +86,30 @@ class EvaluacionController extends Controller
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
+
+    public function update(Evaluacion $evaluacion, Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $dientesIni = $request->newdientes;
+            $dientesIni = $request->dientesIniciales;
+            foreach ($dientesIni as $key => $diente) {
+                foreach ($diente['condicionesExport'] as $key => $condicion) {
+                    $condicion = needle($condicion);
+                    CondicionDiente::create([
+                        'evaluacion_id' => $evaluacion->id,
+                        'diente_id' => $diente['id'],
+                        'seccion_id' => $condicion->seccion_id,
+                        'condicion_id' => $condicion->condicion_id,
+                        'estado' => $condicion->estado
+                    ]);
+                }
+            }
+            DB::commit();
+            return new EvaluacionResource($evaluacion);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
 }

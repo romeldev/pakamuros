@@ -21,6 +21,7 @@ Route::group(['prefix' => 'ce'], function () {
         // ATENCIONES ODONTOLOGICAS - CONSULTA EXTERNA
         Route::group(['prefix' => 'odonto'], function () {
             Route::post('', 'EvaluacionController@store');
+            Route::put('/{evaluacion}', 'EvaluacionController@update');
             Route::get('filter', 'EvaluacionController@filter');
             Route::get('records', 'EvaluacionController@records');
             Route::get('print/{evaluacion}', 'EvaluacionController@print');

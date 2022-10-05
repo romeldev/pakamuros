@@ -142,7 +142,7 @@ export const odontoMod = {
         RM_COND_NO_ESPECIALES({ commit, state, dispatch }, { condiciones, condicion }) {
             if (condicion.especial) {
                 condiciones.forEach((value, key) => {
-                    if (!value.especial || !value.mixed) {
+                    if (!value.mixed) {
                         condiciones.delete(key);
                     }
                 });

@@ -216,7 +216,9 @@
               <Odontograma
                 ref="odontogramaActual"
                 :newDientes="form.newdientes"
+                :openModal="dienteModal"
                 @updated="updateDientes"
+                @dienteSelected="dienteSelected"
               ></Odontograma>
             </div>
           </div>
@@ -435,9 +437,9 @@ export default {
       let index = this.form.newdientes.findIndex((x) => x.id === diente.id);
       let newdientes = new Array(...this.form.newdientes);
       if (index !== -1) {
-        newdientes[index] = diente;
+        newdientes[index] = new DienteClass(diente);
       } else {
-        newdientes.push(diente);
+        newdientes.push(new DienteClass(diente));
       }
       this.form.newdientes = newdientes;
     },
@@ -475,6 +477,22 @@ export default {
       });
       diente.condiciones = new Map(alter);
       this.updateDientesIniciales(diente);
+      //this.condiciones = new Map(alter);
+    },
+    async dienteSelected(data) {
+      if (!this.condicion) return;
+      let diente = data.diente;
+      let metaCondicion = this.condiciones.find(
+        (item) => item.value === this.condicion
+      );
+      metaCondicion.estado = this.estado;
+      let alter = await this.insertCondicion({
+        condiciones: data.condiciones,
+        condicion: metaCondicion,
+        seccion: null,
+      });
+      diente.condiciones = new Map(alter);
+      this.updateDientes(diente);
       //this.condiciones = new Map(alter);
     },
   },
