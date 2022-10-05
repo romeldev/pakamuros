@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\AgregarTransferenciaRequest;
 use Modules\Emergencia\Http\Requests\RegitrarAdminHosRequest;
 use Modules\Emergencia\Http\Resources\AtencionDetalleResource;
+use sghOpciones;
 
 class AtencionController extends Controller
 {
@@ -32,7 +33,6 @@ class AtencionController extends Controller
             $admin->cargarDatos();
             $IdAtencion = $admin->agregarDatos();
             return response()->json('Datos Guardados!');
-
             DB::connection('sqlsrv_sigh')->commit();
             return response()->json('Datos Guardados!');
         } catch (\Exception $e) {

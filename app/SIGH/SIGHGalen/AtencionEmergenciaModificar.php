@@ -124,6 +124,9 @@ class AtencionEmergenciaModificar
 
     public function agregar()
     {
+
+        dd('agregar paciente');
+        
         $this->agregarPaciente();
     }
 
@@ -153,7 +156,7 @@ class AtencionEmergenciaModificar
             $this->paciente->NroHistoriaClinica = $this->historia->NroHistoriaClinica;
             $this->historia->NroHistoriaClinicaAnterior = $lIdHistoriaAnterior;
             $this->historia->IdTipoNumeracionAnterior = $lIdTipoNumeracionAnterior;
-            $this->historia.save();
+            $this->historia->save();
         }
 
         // 'Modificar paciente

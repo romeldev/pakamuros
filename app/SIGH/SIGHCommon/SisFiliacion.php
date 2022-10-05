@@ -29,10 +29,11 @@ class SisFiliacion extends ModelEXT {
         'DocumentoNumero',
         'MotivoBaja',
         'FbajaOK',
+        'canal',
     ];
 
     protected $casts = [
-        'AfiliacionFecha' => 'datetime',
-        'Fnacimiento' => 'datetime',
+        'AfiliacionFecha' => 'date',
+        'Fnacimiento' => 'date',
     ];
 }

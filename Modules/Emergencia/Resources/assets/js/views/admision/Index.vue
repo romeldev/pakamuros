@@ -115,7 +115,7 @@
                     {{ item.FechaNacimiento | moment('L') }}
                 </template>
                 <template v-slot:[`item.FechaIngreso`]="{ item }">
-                    {{ item.FechaIngreso | moment('L LT') }}
+                    {{ item.FechaIngreso | moment('DD/MM/YYYY HH:mm') }}
                 </template>
                 <template v-slot:[`item.FechaEgreso`]="{ item }">
                     {{ item.FechaEgreso!=null? ($moment(item.FechaEgreso).format('L')): '' }}

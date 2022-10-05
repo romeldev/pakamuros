@@ -1,6 +1,6 @@
 <template>
     <v-row class="mx-3">
-        <v-col cols="12"  class="d-flex" v-if="action=='new'">
+        <v-col cols="12"  class="d-flex" v-if="action=='create'">
             <BuscarPaciente
                 ref="buscarPaciente"
                 @selected="handleBuscarPaciente"

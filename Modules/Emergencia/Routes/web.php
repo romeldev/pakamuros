@@ -33,4 +33,13 @@ Route::prefix('emergencia')->group(function() {
     Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
 
     Route::post('/admision/validar-infeccion-intrahos', 'AdmisionController@validarInfeccionIntrahos');
+
+
+
+    Route::get('/transferencias', 'TransferenciaController@index');
+    Route::post('/transferencias', 'TransferenciaController@store');
+    Route::delete('/transferencias/{IdEstancia}', 'TransferenciaController@destroy');
+
+    Route::post('/transferencias/{IdEstancia}/recibir', 'TransferenciaController@recibir');
+
 });

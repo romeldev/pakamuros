@@ -3,7 +3,7 @@
         <v-card-text>
             <v-row>
                 <!-- registro.IdTipoServicio -->
-                <v-col cols="6">
+                <v-col cols="12">
                     <v-select dense clearable
                         :items="servicioTipos"
                         item-value="IdTipoServicio"
@@ -16,7 +16,7 @@
                     ></v-select>
                 </v-col>
                 <!-- registro.IdOrigenAtencion -->
-                <v-col cols="6">
+                <v-col cols="12">
                     <v-select dense clearable
                         :items="origenTipos"
                         item-value="IdOrigenAtencion"
@@ -59,7 +59,7 @@
                 </v-col>
 
                 <!-- registro.FechaIngreso -->
-                <v-col cols="4">
+                <v-col cols="8">
                     <v-text-field dense
                         type="date"
                         label="Ingr.Fecha"
@@ -80,23 +80,9 @@
                         :error-messages="form.errors.get('registro.HoraIngreso')"
                     ></v-text-field>
                 </v-col>
-                <!-- registro.IdTipoGravedad -->
-                <v-col cols="4">
-                    <v-select dense
-                        :items="gravedadOpciones"
-                        item-value="IdTipoGravedad"
-                        item-text="DESCRIPCION"
-                        label="Gravedad"
-                        v-model="form.registro.IdTipoGravedad"
-                        hide-details="auto"
-                        :error="form.errors.has('registro.IdTipoGravedad')"
-                        :error-messages="form.errors.get('registro.IdTipoGravedad')"
-                    ></v-select>
-                </v-col>
 
                 <!-- registro.NombreMedicoIngreso (IdMedicoIngreso) -->
                 <v-col cols="8">
-                    IdEspecialidadMedico:  {{ form.registro.IdEspecialidadMedico }}
                     <v-text-field dense
                         :label="`Medico ${form.registro.IdMedicoIngreso||''}`"
                         v-model="form.registro.NombreMedicoIngreso"
@@ -176,39 +162,21 @@
                     </v-text-field>
                 </v-col>
 
-                <!-- registro.comoLLego -->
-                <v-col cols="6">
+                <!-- registro.IdTipoGravedad -->
+                <v-col cols="12">
                     <v-select dense
-                        :items="comoLlegoOpciones"
-                        label="Como LLegó"
-                        v-model="form.registro.comoLLego"
+                        :items="gravedadOpciones"
+                        item-value="IdTipoGravedad"
+                        item-text="DescripcionLarga"
+                        label="Gravedad"
+                        v-model="form.registro.IdTipoGravedad"
                         hide-details="auto"
-                        :error="form.errors.has('registro.comoLLego')"
-                        :error-messages="form.errors.get('registro.comoLLego')"
+                        :error="form.errors.has('registro.IdTipoGravedad')"
+                        :error-messages="form.errors.get('registro.IdTipoGravedad')"
                     ></v-select>
                 </v-col>
-                <!-- registro.tipoAtencion -->
-                <v-col cols="6">
-                    <v-select dense
-                        :items="tipoAtencionOpciones"
-                        label="Tipo Atención"
-                        v-model="form.registro.tipoAtencion"
-                        hide-details="auto"
-                        :error="form.errors.has('registro.tipoAtencion')"
-                        :error-messages="form.errors.get('registro.tipoAtencion')"
-                    ></v-select>
-                </v-col>
-                <!-- registro.idEstadoLlegada -->
-                <v-col cols="6">
-                    <v-select dense
-                        :items="estadoOpciones"
-                        label="registro.idEstadoLlegada"
-                        v-model="form.registro.idEstadoLlegada"
-                        hide-details="auto"
-                        :error="form.errors.has('registro.idEstadoLlegada')"
-                        :error-messages="form.errors.get('registro.idEstadoLlegada')"
-                    ></v-select>
-                </v-col>
+
+                <!-- NombreAcompaniante -->
                 <v-col cols="12">
                     <v-text-field dense
                         label="Acompañante"

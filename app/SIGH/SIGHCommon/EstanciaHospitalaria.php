@@ -11,28 +11,35 @@ class EstanciaHospitalaria extends ModelSIGH {
     protected $primaryKey = 'IdEstanciaHospitalaria';
 
     protected $fillable = [
-        'DiasEstancia',
-        'IdAtencion',
-        'IdFacturacionServicio',
-        'IdMedicoOrdena',
-        'IdCama',
-        'IdServicio',
-        'HoraDesocupacion',
-        'FechaDesocupacion',
-        'HoraOcupacion',
-        'FechaOcupacion',
         'Secuencia',
-        'IdEstanciaHospitalaria',
+        'FechaOcupacion',
+        'HoraOcupacion',
+        'FechaDesocupacion',
+        'HoraDesocupacion',
+        'IdServicio',
+        'IdCama',
+        'DiasEstancia',
+        'IdMedicoOrdena',
+        'IdFacturacionServicio',
+        'IdAtencion',
         'LlegoAlServicio',
         'idProducto',
         'IdMedicoOrdenaOrigen',
-        // 'IdDiagnosticoTrasferencia',
+        'IdDiagnostico',
+        'IdUsuarioAuditoria',
     ];
 
     protected $casts = [
         'FechaOcupacion' => 'date',
         'FechaDesocupacion' => 'date',
+        'LlegoAlServicio' => 'boolean'
     ];
+
+    public function getFechaHoraOcupacionAttribute()
+    {
+        $fechaHora = $this->FechaOcupacion->format('d-m-Y').' '.$this->HoraOcupacion;
+        return Carbon::parse($fechaHora);
+    }
 
     public function calDiasEstancia()
     {
@@ -70,4 +77,35 @@ class EstanciaHospitalaria extends ModelSIGH {
     {
         return $this->belongsTo(Cama::class, 'IdCama', 'IdCama');
     }
+
+    public function diagnostico()
+    {
+        return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico');
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function ocuparCama()
+    {
+        if($this->IdCama) {
+            $this->cama()->update([
+                'IdPaciente' => $this->atencion->IdPaciente,
+                'IdEstadoCama' => 3,
+            ]);
+        }
+    }
+
+    public function desocuparCama()
+    {
+        if($this->IdCama) {
+            $this->cama()->update([
+                'IdPaciente' => null,
+                'IdEstadoCama' => 1,
+            ]);
+        }
+    }
+
 }

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class AtencionDiagnostico extends ModelSIGH {
 
     protected $table = 'AtencionesDiagnosticos';
+    
     protected $primaryKey = 'IdAtencionDiagnostico';
 
     protected $fillable = [

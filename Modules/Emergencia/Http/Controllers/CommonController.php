@@ -153,7 +153,47 @@ class CommonController extends Controller
     public function getCamasPorServicio($request)
     {
         // $data['camas'] = Procedure::CamasSeleccionarPorServicioUbicacionActual($request->IdServicio);
-        $data['camas'] = Procedure::CamasSeleccionarDisponibilidadPorServicioUbicacionActual($request->IdServicio);
+        // $data['camas'] = Procedure::CamasSeleccionarDisponibilidadPorServicioUbicacionActual($request->IdServicio);
+
+
+        // select
+        //     IdCama,
+        //     Codigo,
+        //     EstadosCama.Descripcion as Estado,
+        //     tc.Descripcion,
+        //     Pacientes.ApellidoPaterno,
+        //     Pacientes.ApellidoMaterno,
+        //     Pacientes.PrimerNombre,
+        //     Pacientes.SegundoNombre as SegundoNombre
+        //     Pacientes.NroHistoriaClinica
+
+        // from Camas
+        //     left join EstadosCama on Camas.IdEstadoCama = EstadosCama.IdEstadoCama
+        //     left join Pacientes on Camas.IdPaciente = Pacientes.IdPaciente
+        //     left join TiposCama tc  on tc.IdTipoCama=camas.IdTiposCama
+        // where IdServicioPropietario = @IdServicio
+
+        $query = DB::connection('sigh')->table('Camas')
+        ->leftJoin('EstadosCama', 'Camas.IdEstadoCama', 'EstadosCama.IdEstadoCama')
+        ->leftJoin('Pacientes', 'Camas.IdPaciente', 'Pacientes.IdPaciente')
+        ->leftJoin('TiposCama as tc', 'tc.IdTipoCama', 'Camas.IdTiposCama');
+
+        if($request->IdServicio) $query->where('IdServicioPropietario', $request->IdServicio);
+        
+        $data = $query->select(
+            'IdCama',
+            'Codigo',
+            'Camas.IdEstadoCama',
+            'EstadosCama.Descripcion as Estado',
+            'tc.Descripcion',
+            'Pacientes.ApellidoPaterno',
+            'Pacientes.ApellidoMaterno',
+            'Pacientes.PrimerNombre',
+            'Pacientes.SegundoNombre as SegundoNombre',
+            'Pacientes.NroHistoriaClinica'
+        )
+        ->get();
+
         return response()->json($data);
     }
 
@@ -171,6 +211,25 @@ class CommonController extends Controller
 
 
         // 'Valida la infeccion intrahospitalaria
+    }
+
+    public function getDiagnosticos()
+    {
+        $query = DB::connection('sigh')->table('Diagnosticos')->where('EsActivo', 1);
+
+        $data = $query->select(
+            'IdDiagnostico',
+            'CodigoCIEsinPto',
+            'Descripcion',
+            'CodigoCIE10',
+            // 'CodigoCIE9',
+            // 'EsActivo',
+            'FechaInicioVigencia',
+        )
+        ->orderBy('Descripcion')
+        ->orderBy('CodigoCIE2004')
+        ->get();
+        return response()->json($data);
     }
 
 }

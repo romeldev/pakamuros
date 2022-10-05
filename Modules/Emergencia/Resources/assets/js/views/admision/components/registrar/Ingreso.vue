@@ -79,7 +79,7 @@
                                     <v-tab-item>
                                         <v-row class="pt-3 mx-1">
                                             <v-col cols="6">
-                                                <IngresoRegistro :form="form" 
+                                                <IngresoRegistro :form="form"
                                                     :servicio-tipos="meta.servicio_tipos"
                                                     :origen-tipos="meta.origen_tipos"
                                                     :gravedad-opciones="meta.gravedad_opciones"
@@ -213,9 +213,6 @@ export default {
                     Edad: null,
                     IdTipoEdad: null,
                     RecienNacido: false,
-                    comoLLego: '1', // Caminando
-                    tipoAtencion: '1',
-                    idEstadoLlegada: '1', // Despierto
                     IdCamaIngreso: null,
                     CodigoCamaIngreso: null,
 
@@ -390,7 +387,7 @@ export default {
         },
 
         title() {
-            if(this.action=='new') return 'Agregar Adminision de Emergencia'
+            if(this.action=='create') return 'Agregar Adminision de Emergencia'
             if(this.action=='edit') return 'Modificar Adminision de Emergencia '+this.pacienteApellidosNombres
             if(this.action=='delete') return 'Eliminar Adminision de Emergencia '+this.pacienteApellidosNombres
         },
@@ -469,7 +466,7 @@ export default {
                 if(this.calEdadEnAnios() > 130 && !confirm('La edad es mayor a 130 años es correcto?') ) return
                 this.saving = true
                 const {data} = await this.form.post('/emergencia/atenciones')
-                return;
+                // return;
                 this.$toast('success', 'Ingreso Registrado!')
                 this.$emit('submited', { action: 'create', atencion: null })
             } catch (error) {
