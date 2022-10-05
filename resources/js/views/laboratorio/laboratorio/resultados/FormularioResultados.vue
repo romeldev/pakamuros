@@ -149,8 +149,12 @@
                                 <tr>
                                   <th class="text-left">Descripción</th>
                                   <th class="text-left">Resultado</th>
-                                  <th class="text-left" width="15%">
-                                    Adicional
+                                  <th
+                                    v-if="examen.clave_e == 10124"
+                                    class="text-left"
+                                    width="15%"
+                                  >
+                                    MIC
                                   </th>
                                   <th class="text-left">Resul. Previos</th>
                                   <th class="text-left">Val. Refer.</th>
@@ -239,7 +243,7 @@
                                       required
                                     ></textarea>
                                   </td>
-                                  <td>
+                                  <td v-if="examen.clave_e == 10124">
                                     <input
                                       v-model="input.adicional"
                                       type="text"
