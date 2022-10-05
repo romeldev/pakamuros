@@ -16,7 +16,7 @@
             var y = document.getElementsByClassName('svg-container');
             //set width of svg-container
             for (var i = 0; i < x.length; i++) {
-                y[i].style.width = x[0].clientWidth;
+                //y[i].style.width = x[0].clientWidth;
             }
         }
     </script>
@@ -235,11 +235,5 @@ $dientesIniciales = $evaluacion->dientesIniciales;
         margin-left: -28rem;
         z-index: -1000;
         opacity: 0.1;
-    }
-
-    .svg-pieza-dentaria-ausente {
-        fill: none !important;
-        stroke-width: 0.5rem !important;
-        stroke: blue;
     }
 </style>
