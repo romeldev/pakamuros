@@ -809,6 +809,7 @@ class OrdenLaboratorioController extends Controller
                 }
                 $temp_prueba->Resultado = $resultado;
                 $temp_prueba->Metodo = $prueba['Metodo'];
+                $temp_prueba->adicional = $prueba['adicional'];
                 $temp_prueba->save();
             }
         }

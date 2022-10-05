@@ -80,7 +80,8 @@ class Prueba extends Model
         'DatosCombo',
         'clave_p',
         'tiene_val_ref_det',
-        'val_ref_det'
+        'val_ref_det',
+        'adicional',
     ];
 
 

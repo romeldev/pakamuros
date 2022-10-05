@@ -127,6 +127,9 @@
                                     <th class="sub-title text-left">
                                         ANTIBIOTICOS
                                     </th>
+                                    <th width="8%" class="sub-title text-left">
+                                        MIC
+                                    </th>
                                     <th width="8%" class="sub-title text-center border-box">
                                         S
                                     </th>
@@ -143,6 +146,9 @@
                                     <tr>
                                         <td>
                                             {{ $prueba1['Descripcion'] }}
+                                        </td>
+                                        <td>
+                                            {{ $prueba1['adicional'] }}
                                         </td>
                                         <td width="8%" class="aspa text-center border-box">
                                             {{ $prueba1['Resultado'] == 'SENSIBLE' ? 'X' : '' }}

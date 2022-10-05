@@ -1,318 +1,306 @@
 <template>
-  <v-card class="d-flex flex-wrap mt-3" flat tile>
-    <v-row justify="center">
-      <div v-for="(subexamen, index_s) in examenes" :key="index_s">
-        <v-card
-          class="mb-4 ml-2"
-          elevation="0"
-          outlined
-          :key="index_s"
-          :width="subexamen.pruebas.divide().length > 1 ? '95vw' : '47vw'"
-        >
-          <v-card-title>{{ subexamen.Descripcion }} </v-card-title>
-          <v-card-title>
-            <v-row>
-              <v-col cols="auto">
+  <div class="row">
+    <div
+      v-for="(subexamen, index_s) in examenes"
+      :key="index_s"
+      :class="subexamen.pruebas.divide().length > 1 ? 'col-12' : 'col-6'"
+    >
+      <v-card class="mb-4" elevation="0" outlined :key="index_s">
+        <v-card-title>{{ subexamen.Descripcion }} </v-card-title>
+        <v-card-title>
+          <v-row>
+            <v-col cols="auto">
+              <v-text-field
+                :disabled="
+                  deshabilitarInput(subexamen.HoraTomaPrueba, subexamen)
+                "
+                name="txtFecha"
+                label="FECHA DE TOMA DE MUESTRA"
+                hide-details
+                dense
+                outlined
+                type="date"
+                v-model="subexamen.FechaTomaPrueba"
+                append-outer-icon="mdi-google-downasaur"
+                @click:append-outer="
+                  () => {
+                    subexamen.FechaTomaPrueba = addDateNow();
+                  }
+                "
+              ></v-text-field>
+            </v-col>
+            <v-col cols="auto">
+              <div style="width: 15rem">
                 <v-text-field
+                  type="time"
+                  outlined
+                  hide-details
+                  dense
                   :disabled="
                     deshabilitarInput(subexamen.HoraTomaPrueba, subexamen)
                   "
-                  name="txtFecha"
-                  label="FECHA DE TOMA DE MUESTRA"
-                  hide-details
-                  dense
-                  outlined
-                  type="date"
-                  v-model="subexamen.FechaTomaPrueba"
+                  label="HORA DE TOMA DE MUESTRA"
+                  v-model="subexamen.HoraTomaPrueba"
                   append-outer-icon="mdi-google-downasaur"
-                  @click:append-outer="
-                    () => {
-                      subexamen.FechaTomaPrueba = addDateNow();
-                    }
-                  "
+                  @click:append-outer="subexamen.HoraTomaPrueba = addTimeNow()"
                 ></v-text-field>
-              </v-col>
-              <v-col cols="auto">
-                <div style="width: 15rem">
-                  <v-text-field
-                    type="time"
-                    outlined
-                    hide-details
-                    dense
-                    :disabled="
-                      deshabilitarInput(subexamen.HoraTomaPrueba, subexamen)
-                    "
-                    label="HORA DE TOMA DE MUESTRA"
-                    v-model="subexamen.HoraTomaPrueba"
-                    append-outer-icon="mdi-google-downasaur"
-                    @click:append-outer="
-                      subexamen.HoraTomaPrueba = addTimeNow()
-                    "
-                  ></v-text-field>
-                </div>
-              </v-col>
-              <v-col cols="auto">
-                <v-autocomplete
-                  dense
-                  hide-details
-                  outlined
-                  :disabled="
-                    deshabilitarInput(subexamen.TipoMuestra, subexamen)
-                  "
-                  label="TIPO DE MUESTRA"
-                  v-model="subexamen.TipoMuestra"
-                  :items="tiposMuestras"
-                  auto-select-first
-                >
-                </v-autocomplete>
-              </v-col>
-            </v-row>
-          </v-card-title>
-          <v-card-text>
-            <table width="98%">
-              <tr>
-                <td
-                  v-for="(col, index_col) in subexamen.pruebas.divide()"
-                  :key="index_col"
-                >
-                  <v-simple-table>
-                    <template v-slot:default>
-                      <thead>
-                        <tr>
-                          <th class="text-left">Descripción</th>
-                          <th class="text-left">Resultado</th>
-                          <th class="text-left">Resul. Previos</th>
-                          <th class="text-left">Val. Refer.</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr
-                          v-for="(input, index_in) in col"
-                          :key="index_in"
-                          :class="checkInput(input)"
+              </div>
+            </v-col>
+            <v-col cols="auto">
+              <v-autocomplete
+                dense
+                hide-details
+                outlined
+                :disabled="deshabilitarInput(subexamen.TipoMuestra, subexamen)"
+                label="TIPO DE MUESTRA"
+                v-model="subexamen.TipoMuestra"
+                :items="tiposMuestras"
+                auto-select-first
+              >
+              </v-autocomplete>
+            </v-col>
+          </v-row>
+        </v-card-title>
+        <v-card-text>
+          <table width="100%">
+            <tr>
+              <td
+                v-for="(col, index_col) in subexamen.pruebas.divide()"
+                :key="index_col"
+              >
+                <table  width="100%">
+                  <thead>
+                    <tr>
+                      <th class="text-left">Descripción</th>
+                      <th class="text-left">Resultado</th>
+                      <th class="text-left" width="15%">Adicional</th>
+                      <th class="text-left">Resul. Previos</th>
+                      <th class="text-left">Val. Refer.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      v-for="(input, index_in) in col"
+                      :key="index_in"
+                      :class="checkInput(input)"
+                    >
+                      <td>
+                        <div
+                          class="text-wrap"
+                          style="width: 6rem; font-size: 0.7rem"
                         >
-                          <td>
-                            <div
-                              class="text-wrap"
-                              style="width: 6rem; font-size: 0.7rem"
-                            >
-                              {{ input.Descripcion }}
-                            </div>
-                          </td>
-                          <td>
-                            <v-text-field
-                              v-if="input.TipoCampo == 'number'"
-                              type="number"
-                              :disabled="
-                                deshabilitarInput(input.Resultado, subexamen)
-                              "
-                              v-model="input.Resultado"
-                              :rules="[(value) => !!value || 'requerido.']"
-                            ></v-text-field>
-                            <v-text-field
-                              v-if="input.TipoCampo == 'string'"
-                              type="text"
-                              :disabled="
-                                deshabilitarInput(input.Resultado, subexamen)
-                              "
-                              v-model="input.Resultado"
-                              :rules="[(value) => !!value || 'requerido.']"
-                            ></v-text-field>
+                          {{ input.Descripcion }}
+                        </div>
+                      </td>
+                      <td>
+                        <v-text-field
+                          v-if="input.TipoCampo == 'number'"
+                          type="number"
+                          :disabled="
+                            deshabilitarInput(input.Resultado, subexamen)
+                          "
+                          v-model="input.Resultado"
+                          :rules="[(value) => !!value || 'requerido.']"
+                        ></v-text-field>
+                        <v-text-field
+                          v-if="input.TipoCampo == 'string'"
+                          type="text"
+                          :disabled="
+                            deshabilitarInput(input.Resultado, subexamen)
+                          "
+                          v-model="input.Resultado"
+                          :rules="[(value) => !!value || 'requerido.']"
+                        ></v-text-field>
 
-                            <select
-                              v-if="input.TipoCampo == 'combo'"
-                              class="custom-select"
-                              :disabled="
-                                deshabilitarInput(input.Resultado, subexamen)
-                              "
-                              v-model="input.Resultado"
-                            >
-                              <option selected value="">
-                                Seleccione resultado...
-                              </option>
-                              <option
-                                v-for="(value, index_val) in input.DatosCombo"
-                                :key="index_val"
-                              >
-                                {{ value }}
-                              </option>
-                            </select>
-                            <textarea
-                              class="form-control"
-                              rows="6"
-                              :disabled="
-                                deshabilitarInput(input.Resultado, subexamen)
-                              "
-                              v-model="input.Resultado"
-                              v-if="input.TipoCampo == 'text'"
-                              placeholder="Ingrese resultado"
-                              required
-                            ></textarea>
-                          </td>
-                          <td>
-                            {{ input.previos_res }}
-                          </td>
-                          <td v-show="false">
-                            {{ searchPreviousResul(input) }}
-                          </td>
-                          <td>
-                            <div style="font-size: 0.7rem">
-                              <div v-if="input.TieneValorReferencial">
-                                {{ getValorReferencial(input) }}
-                              </div>
-                              <ul type="”A”" v-if="checkParentRef(input)">
-                                <li
-                                  v-for="(vrd, ivr) in input.parentvalrefdet
-                                    .val_ref_det"
-                                  :key="ivr"
-                                  v-text="formatRefDet(vrd)"
-                                />
-                              </ul>
-                            </div>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </template>
-                  </v-simple-table>
-                </td>
-              </tr>
-            </table>
-          </v-card-text>
-          <v-card-actions>
-            <textarea
-              class="form-control"
-              rows="4"
-              :disabled="deshabilitarInput(subexamen.Comentarios, subexamen)"
-              v-model="subexamen.Comentarios"
-              placeholder="Comentario"
-            ></textarea>
-          </v-card-actions>
-          <v-card-actions class="my-0 py-0">
-            <v-chip
-              class="ma-2"
-              :color="
-                subexamen.empleado_valido === null ? 'error' : 'green darken-3'
-              "
-              outlined
-              label
-            >
-              <v-icon left>
-                {{
-                  subexamen.empleado_valido === null
-                    ? "mdi-close-octagon-outline"
-                    : "mdi-book-check-outline"
-                }}
-              </v-icon>
+                        <select
+                          v-if="input.TipoCampo == 'combo'"
+                          class="custom-select"
+                          :disabled="
+                            deshabilitarInput(input.Resultado, subexamen)
+                          "
+                          v-model="input.Resultado"
+                        >
+                          <option selected value="">
+                            Seleccione resultado...
+                          </option>
+                          <option
+                            v-for="(value, index_val) in input.DatosCombo"
+                            :key="index_val"
+                          >
+                            {{ value }}
+                          </option>
+                        </select>
+                        <textarea
+                          class="form-control"
+                          rows="6"
+                          :disabled="
+                            deshabilitarInput(input.Resultado, subexamen)
+                          "
+                          v-model="input.Resultado"
+                          v-if="input.TipoCampo == 'text'"
+                          placeholder="Ingrese resultado"
+                          required
+                        ></textarea>
+                      </td>
+                      <td>
+                        <input v-model="input.adicional" type="text" class="form-control" >
+                      </td>
+                      <td>
+                        {{ input.previos_res }}
+                      </td>
+                      <td v-show="false">
+                        {{ searchPreviousResul(input) }}
+                      </td>
+                      <td>
+                        <div style="font-size: 0.7rem">
+                          <div v-if="input.TieneValorReferencial">
+                            {{ getValorReferencial(input) }}
+                          </div>
+                          <ul type="”A”" v-if="checkParentRef(input)">
+                            <li
+                              v-for="(vrd, ivr) in input.parentvalrefdet
+                                .val_ref_det"
+                              :key="ivr"
+                              v-text="formatRefDet(vrd)"
+                            />
+                          </ul>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </v-card-text>
+        <v-card-actions>
+          <textarea
+            class="form-control"
+            rows="4"
+            :disabled="deshabilitarInput(subexamen.Comentarios, subexamen)"
+            v-model="subexamen.Comentarios"
+            placeholder="Comentario"
+          ></textarea>
+        </v-card-actions>
+        <v-card-actions class="my-0 py-0">
+          <v-chip
+            class="ma-2"
+            :color="
+              subexamen.empleado_valido === null ? 'error' : 'green darken-3'
+            "
+            outlined
+            label
+          >
+            <v-icon left>
               {{
                 subexamen.empleado_valido === null
-                  ? "Validacion pendiente"
-                  : `Validado por: ${subexamen.empleado_valido.ApellidoPaterno} ${subexamen.empleado_valido.ApellidoMaterno} ${subexamen.empleado_valido.Nombres} `
+                  ? "mdi-close-octagon-outline"
+                  : "mdi-book-check-outline"
               }}
-            </v-chip>
-            <v-spacer />
-            <v-btn
-              v-if="
-                subexamen.empleado_valido === null &&
-                verificarInputsExamen(subexamen)
-              "
-              class="mr-2"
-              color="primary"
-              @click="saveExamen(subexamen)"
-              :disabled="loadingGuardar"
-              :loading="loadingGuardar"
-            >
-              Guardar
-            </v-btn>
-            <v-btn
-              v-if="
-                cargos('Validar resultados (Laboratorio)') &&
-                subexamen.empleado_valido === null &&
-                verificarInputsExamen(subexamen)
-              "
-              color="success"
-              outlined
-              :loading="loadingValidar"
-              @click="validar(subexamen)"
-              class="white--text mr-2"
-              title="Verifica que el resultado es correcto"
-              >Validar</v-btn
-            >
-            <v-btn
-              v-if="
-                cargos('Verificar resultados (Laboratorio)') &&
-                verificarInputsExamen(subexamen) &&
-                subexamen.empleado_verifico === null
-              "
-              color="primary"
-              outlined
-              :loading="loadingValidar"
-              @click="verificar(subexamen)"
-              class="white--text mr-2"
-              title="Verifica que el resultado es correcto"
-              >Verificar</v-btn
-            >
-          </v-card-actions>
-          <v-card-actions
+            </v-icon>
+            {{
+              subexamen.empleado_valido === null
+                ? "Validacion pendiente"
+                : `Validado por: ${subexamen.empleado_valido.ApellidoPaterno} ${subexamen.empleado_valido.ApellidoMaterno} ${subexamen.empleado_valido.Nombres} `
+            }}
+          </v-chip>
+          <v-spacer />
+          <v-btn
             v-if="
-              subexamen.FechaValidacion != null ||
-              subexamen.FechaVerificacion != null
+              subexamen.empleado_valido === null &&
+              verificarInputsExamen(subexamen)
             "
-            class="my-0 py-0"
+            class="mr-2"
+            color="primary"
+            @click="saveExamen(subexamen)"
+            :disabled="loadingGuardar"
+            :loading="loadingGuardar"
           >
-            <v-chip
-              color="green darken-3"
-              outlined
-              label
-              class="ma-2"
-              v-if="subexamen.FechaValidacion != null"
-            >
+            Guardar
+          </v-btn>
+          <v-btn
+            v-if="
+              cargos('Validar resultados (Laboratorio)') &&
+              subexamen.empleado_valido === null &&
+              verificarInputsExamen(subexamen)
+            "
+            color="success"
+            outlined
+            :loading="loadingValidar"
+            @click="validar(subexamen)"
+            class="white--text mr-2"
+            title="Verifica que el resultado es correcto"
+            >Validar</v-btn
+          >
+          <v-btn
+            v-if="
+              cargos('Verificar resultados (Laboratorio)') &&
+              verificarInputsExamen(subexamen) &&
+              subexamen.empleado_verifico === null
+            "
+            color="primary"
+            outlined
+            :loading="loadingValidar"
+            @click="verificar(subexamen)"
+            class="white--text mr-2"
+            title="Verifica que el resultado es correcto"
+            >Verificar</v-btn
+          >
+        </v-card-actions>
+        <v-card-actions
+          v-if="
+            subexamen.FechaValidacion != null ||
+            subexamen.FechaVerificacion != null
+          "
+          class="my-0 py-0"
+        >
+          <v-chip
+            color="green darken-3"
+            outlined
+            label
+            class="ma-2"
+            v-if="subexamen.FechaValidacion != null"
+          >
+            {{ `Fecha y hora de validación: ${formatearFechaHora(subexamen)}` }}
+          </v-chip>
+        </v-card-actions>
+        <v-card-actions v-if="subexamen.FechaVerificacion" class="my-0 py-0">
+          <v-chip
+            class="ma-2"
+            :color="
+              subexamen.empleado_verifico === null ? 'error' : 'indigo darken-3'
+            "
+            outlined
+            label
+          >
+            <v-icon left>
               {{
-                `Fecha y hora de validación: ${formatearFechaHora(subexamen)}`
-              }}
-            </v-chip>
-          </v-card-actions>
-          <v-card-actions v-if="subexamen.FechaVerificacion" class="my-0 py-0">
-            <v-chip
-              class="ma-2"
-              :color="
                 subexamen.empleado_verifico === null
-                  ? 'error'
-                  : 'indigo darken-3'
-              "
-              outlined
-              label
-            >
-              <v-icon left>
-                {{
-                  subexamen.empleado_verifico === null
-                    ? "mdi-close-octagon-outline"
-                    : "mdi-book-check-outline"
-                }}
-              </v-icon>
-              {{
-                subexamen.empleado_verifico === null
-                  ? "Verificacion pendiente"
-                  : `Verificado por: ${subexamen.empleado_verifico.ApellidoPaterno} ${subexamen.empleado_verifico.ApellidoMaterno} ${subexamen.empleado_verifico.Nombres} `
+                  ? "mdi-close-octagon-outline"
+                  : "mdi-book-check-outline"
               }}
-            </v-chip>
-          </v-card-actions>
-          <v-card-actions v-if="subexamen.FechaVerificacion" class="my-0 py-0">
-            <v-chip
-              color="indigo darken-3"
-              outlined
-              label
-              class="ma-2"
-              v-if="subexamen.FechaVerificacion"
-            >
-              {{
-                `Fecha y hora de verificacion: ${subexamen.FechaVerificacion}`
-              }}
-            </v-chip>
-          </v-card-actions>
-        </v-card>
-      </div>
-    </v-row>
-  </v-card>
+            </v-icon>
+            {{
+              subexamen.empleado_verifico === null
+                ? "Verificacion pendiente"
+                : `Verificado por: ${subexamen.empleado_verifico.ApellidoPaterno} ${subexamen.empleado_verifico.ApellidoMaterno} ${subexamen.empleado_verifico.Nombres} `
+            }}
+          </v-chip>
+        </v-card-actions>
+        <v-card-actions v-if="subexamen.FechaVerificacion" class="my-0 py-0">
+          <v-chip
+            color="indigo darken-3"
+            outlined
+            label
+            class="ma-2"
+            v-if="subexamen.FechaVerificacion"
+          >
+            {{ `Fecha y hora de verificacion: ${subexamen.FechaVerificacion}` }}
+          </v-chip>
+        </v-card-actions>
+      </v-card>
+    </div>
+  </div>
 </template>
 
 <script>
@@ -322,7 +310,7 @@ export default {
     Paciente: { type: Object / Array },
     action: { type: String },
     createdAt: { type: String },
-    streamVal: { type: Object, required: true},
+    streamVal: { type: Object, required: true },
   },
   data: () => ({
     loading: true,
