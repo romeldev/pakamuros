@@ -1,0 +1,20 @@
+<?php
+
+namespace App\SIGH\SIGHMaster;
+
+use App\Models\ModelSIGH;
+
+class Sexo extends ModelSIGH {
+
+    protected $table = 'TiposSexo';
+    
+    protected $primaryKey = 'IdTipoSexo';
+
+    protected $fillable = [
+        'Descripcion',
+    ];
+
+    protected $casts = [
+        'IdTipoSexo' => 'integer'
+    ];
+}

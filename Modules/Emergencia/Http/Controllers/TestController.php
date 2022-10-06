@@ -20,6 +20,7 @@ use App\SIGH\SIGHCommon\Medico;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHCommon\Ubigeo;
 use App\SIGH\SIGHGalen\AdmisionEmergenciaAgregar;
+use App\SIGH\SIGHMaster\Idioma;
 use App\SIGH\SIGHNegocios\ReglasAdminision;
 use App\SIGH\SIGHSis\ReglasSISgalenhos;
 use App\User;
@@ -38,23 +39,9 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $params = [
-            'TipoDocumento' => 1,
-            'NroDocumento' => '72918104',
-            'Disa' => null,
-            'TipoFormato' => null,
-            'NroContrato' => null,
-            'Correlativo' => null,
-        ];
+        $idiomas = Idioma::all()->select(['IdIdioma', 'Lengua']);
 
-        $data = SISFiliacionService::consulta(1, $params);
-
-        $IdError = $data['IdError']?? -1;
-
-        if($IdError==0){
-            $filiacion = SISFiliacionService::registraActualiza($data);
-            dd($filiacion->toArray());
-        }
+        dd($idiomas);
     }
 
     public function consultaSIS(Request $request)

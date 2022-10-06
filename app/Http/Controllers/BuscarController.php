@@ -2,15 +2,31 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\BuscarUbigeoResource;
 use App\Services\Procedure;
 use App\SIGH\SIGHCommon\Diagnostico;
 use Illuminate\Http\Request;
 use App\Models\SisFiliacion;
 use App\SIGH\SIGHCommon\Paciente;
+use App\SIGH\SIGHMaster\Distrito;
 use Illuminate\Support\Facades\DB;
 
 class BuscarController extends Controller
 {
+
+    public function searchUbigeo(Request $request)
+    {
+        $search = trim($request->search);
+
+        $data = [];
+
+        if($search!=""){
+            $data = Distrito::with(['provincia.departamento'])->where('Nombre', 'like', "$search%")->get();
+        }
+
+        return BuscarUbigeoResource::collection($data);
+    }
+    
     public function searchPaciente(Request $request)
     {
         $rules['tipo_busqueda'] = 'required';

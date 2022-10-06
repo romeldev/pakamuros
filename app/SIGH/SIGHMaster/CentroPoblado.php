@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SIGH\SIGHCommon;
+namespace App\SIGH\SIGHMaster;
 
 use App\Models\ModelSIGH;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,7 +11,6 @@ class CentroPoblado extends ModelSIGH {
     protected $primaryKey = 'IdCentroPoblado';
 
     protected $fillable = [
-        'IdCentroPoblado',
         'Nombre',
         'IdDistrito',
     ];

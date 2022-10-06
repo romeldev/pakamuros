@@ -174,7 +174,7 @@ class CommonController extends Controller
         return response()->json($data);
     }
     private function getCentrosPobladosPorDistrito($request) {
-        $data['centros_poblados'] = Procedure::CentrosPobladosSeleccionarPorDistrito($request->distrito_id);
+        $data['centros_poblados'] = Procedure::CentrosPobladosSeleccionarPorDistrito($request->IdDistrito);
         return response()->json($data);
     }
     private function getServiciosPorTipoServicio($request) {

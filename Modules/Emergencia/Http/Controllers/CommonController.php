@@ -3,6 +3,18 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Procedure;
+use App\SIGH\SIGHMaster\CentroPoblado;
+use App\SIGH\SIGHMaster\DocIdentidad;
+use App\SIGH\SIGHMaster\Edad;
+use App\SIGH\SIGHMaster\EstadoCivil;
+use App\SIGH\SIGHMaster\Etnia;
+use App\SIGH\SIGHMaster\GradoInstruccion;
+use App\SIGH\SIGHMaster\Idioma;
+use App\SIGH\SIGHMaster\NumeracionHistoria;
+use App\SIGH\SIGHMaster\Ocupacion;
+use App\SIGH\SIGHMaster\Pais;
+use App\SIGH\SIGHMaster\Procedencia;
+use App\SIGH\SIGHMaster\Sexo;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -44,6 +56,23 @@ class CommonController extends Controller
         $data['paises'] = Procedure::PaisesSeleccionarTodos();
         $data['departamentos'] = Procedure::DepartamentosSeleccionarTodos();
 
+        return response()->json($data);
+    }
+
+    public function getMetaPacienteForm($request)
+    {
+        $data['documentos'] = DocIdentidad::all(['IdDocIdentidad', 'Descripcion']); 
+        $data['sexos'] = Sexo::all(['IdTipoSexo', 'Descripcion']); 
+        $data['etnias'] = Etnia::all(['codetni', 'desetni']); 
+        $data['idiomas'] = Idioma::all(['IdIdioma', 'Lengua']); 
+        $data['edades'] = Edad::all(['IdTipoEdad', 'Descripcion']); 
+        $data['civiles'] = EstadoCivil::get(['IdEstadoCivil', 'Descripcion']); 
+        $data['instrucciones'] = GradoInstruccion::all(['IdGradoInstruccion', 'Descripcion']); 
+        $data['procedencias'] = Procedencia::all('IdProcedencia', 'Descripcion');
+        $data['ocupaciones'] = Ocupacion::all('IdTipoOcupacion', 'descripcion');
+        $data['numeraciones'] = NumeracionHistoria::all('IdTipoNumeracion', 'Descripcion');
+
+        $data['paises'] = Pais::all('IdPais', 'Nombre');
         return response()->json($data);
     }
 

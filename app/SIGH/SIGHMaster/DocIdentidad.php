@@ -1,0 +1,23 @@
+<?php
+
+namespace App\SIGH\SIGHMaster;
+
+use App\Models\ModelSIGH;
+
+class DocIdentidad extends ModelSIGH {
+
+    protected $table = 'TiposDocIdentidad';
+    
+    protected $primaryKey = 'IdDocIdentidad';
+
+    protected $fillable = [
+        'Descripcion',
+        'CodigoSUNASA',
+        'CodigoHIS',
+        'CodigoSIS',
+    ];
+
+    protected $casts = [
+        'IdDocIdentidad' => 'integer'
+    ];
+}
