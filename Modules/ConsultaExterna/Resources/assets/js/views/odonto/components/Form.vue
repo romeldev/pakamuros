@@ -21,6 +21,7 @@
       >
         <v-tab>DATOS PERSONALES</v-tab>
         <v-tab>ODONTOGRAMA</v-tab>
+        <v-tab :disabled="isStore">TRATAMIENTOS</v-tab>
       </v-tabs>
     </template>
     <template v-slot:body>
@@ -166,6 +167,9 @@
                 ></v-autocomplete>
               </div>
             </div>
+            <div class="row">
+              <div class="col">RIESGO DE CARIES</div>
+            </div>
           </v-card-text>
         </v-tab-item>
         <v-tab-item eager>
@@ -207,6 +211,7 @@
                 ref="odontogramaInicial"
                 :newDientes="form.dientesIniciales"
                 :openModal="dienteModal"
+                :disabled="!isStore"
                 @updated="updateDientesIniciales"
                 @dienteSelected="dienteSelectedIni"
               ></Odontograma>
@@ -217,11 +222,15 @@
                 ref="odontogramaActual"
                 :newDientes="form.newdientes"
                 :openModal="dienteModal"
+                disabled
                 @updated="updateDientes"
                 @dienteSelected="dienteSelected"
               ></Odontograma>
             </div>
           </div>
+        </v-tab-item>
+        <v-tab-item>
+          <Tratamiento :evaluacionId="form.id"></Tratamiento>
         </v-tab-item>
       </v-tabs-items>
     </template>
@@ -229,10 +238,11 @@
 </template>
 <script>
 import Odontograma from "./Odontograma.vue";
+import Tratamiento from "./tratamientos/Index.vue";
 import { mapMutations, mapActions, mapState } from "vuex";
 export default {
   props: { apiResource: { type: String } },
-  components: { Odontograma },
+  components: { Odontograma, Tratamiento },
   data: () => ({
     tab: 0,
     icon: "mdi-clipboard-list",

@@ -66,7 +66,7 @@ export default {
     },
     filters: {
       type: Object,
-      required: true,
+      required: false,
     },
   },
   data() {

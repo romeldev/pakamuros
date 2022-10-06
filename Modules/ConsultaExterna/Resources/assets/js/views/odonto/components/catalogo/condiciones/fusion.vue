@@ -1,8 +1,8 @@
 <template>
   <ellipse
-    cx="30"
+    cx="26"
     cy="12"
-    rx="15"
+    rx="25"
     ry="10"
     class="svg-fusion"
     @click="$emit('seccionClick', 'fusion')"

@@ -44,7 +44,7 @@ class EvaluacionController extends Controller
         //dd($data['evaluacion']['dientesIniciales'][15]);
         //dd($data['evaluacion']);
         $pdf = snappy([
-            "title" => "FICHA EVALUCIÓN ODNOTOLÓGICA",
+            "title" => "FICHA EVALUCIÓN ODONTOLÓGICA",
             "page-size" => "Legal",
             "margin-top" => "25mm",
             "margin-bottom" => "0mm",

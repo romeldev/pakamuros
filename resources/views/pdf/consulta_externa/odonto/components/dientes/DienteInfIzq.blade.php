@@ -167,8 +167,12 @@ $cond = needle($customDiente)->preProcCond;
         </g>
     @endif
     @if (needle($cond)->fusion)
-        <ellipse cx="30" cy="148" rx="15" ry="10"
+        <ellipse cx="30" cy="148" rx="23" ry="10"
             class="{{ needle(needle($cond)->fusion)->getClasses }}" />
+    @endif
+    @if (needle($cond)->geminacion)
+        <ellipse cx="30" cy="148" rx="15" ry="10"
+            class="{{ needle(needle($cond)->geminacion)->getClasses }}" />
     @endif
     @if (needle($cond)->pieza_dentaria_ausente)
         <g  class="{{ needle(needle($cond)->pieza_dentaria_ausente)->getClasses }}">
@@ -182,6 +186,39 @@ $cond = needle($customDiente)->preProcCond;
             <line x1="30" y1="70" x2="20" y2="115"></line>
             <line x1="30" y1="70" x2="30" y2="115"></line>
             <line x1="30" y1="70" x2="40" y2="115"></line>
+        </g>
+    @endif
+    @if (needle($cond)->edentulos)
+        <g class="{{ needle(needle($cond)->edentulos)->getClasses }}">
+            <line x1="0" y1="60" x2="53" y2="60" class="svg-blue"></line>
+        </g>
+    @endif
+    @if (needle($cond)->pieza_dentaria_erupcion)
+        <g class="svg-blue {{ needle(needle($cond)->pieza_dentaria_erupcion)->getClasses }}">
+            <polyline points="25,100 40,90 20,85 45,80 15,70 50,60 30,50 30,60" />
+            <polyline points="30,50 40,45" />
+        </g>
+    @endif
+    @if (needle($cond)->pieza_dentaria_extruida)
+        <g class="svg-blue {{ needle(needle($cond)->pieza_dentaria_extruida)->getClasses }}">
+            <line x1="30" y1="10" x2="30" y2="40"></line>
+            <polyline points="20,20 30,10 40,20"></polyline>
+        </g>
+    @endif
+    @if (needle($cond)->pieza_dentaria_intruida)
+        <g class="svg-blue {{ needle(needle($cond)->pieza_dentaria_intruida)->getClasses }}">
+            <line x1="30" y1="10" x2="30" y2="40"></line>
+            <polyline points="20,30 30,40 40,30"></polyline>
+        </g>
+    @endif
+    @if (needle($cond)->pulpotomia)
+        <g  class="{{ needle(needle($cond)->pulpotomia)->getClasses }}">
+            <polygon points="20,50 40,50 40,70 20,70" />
+        </g>
+    @endif
+    @if (needle($cond)->tratamiento_conducto)
+        <g class="{{ needle(needle($cond)->tratamiento_conducto)->getClasses }}">
+            <line x1="30" y1="60" x2="30" y2="110"></line>
         </g>
     @endif
 </svg>

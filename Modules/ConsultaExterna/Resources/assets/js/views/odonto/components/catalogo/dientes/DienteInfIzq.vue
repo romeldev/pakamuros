@@ -123,6 +123,12 @@
       :class="[needle(condiciones.get('fusion')).getClasses]"
       @seccionClick="$emit('seccionClick', $event)"
     ></Fusion>
+    <Geminacion
+      transform="translate(0 135)"
+      v-if="condiciones.has('geminacion')"
+      :class="[needle(condiciones.get('geminacion')).getClasses]"
+      @seccionClick="$emit('seccionClick', $event)"
+    ></Geminacion>
     <PiezaAusente
       v-if="condiciones.has('pieza_dentaria_ausente')"
       transform="translate(0 -40)"
@@ -140,10 +146,41 @@
       :class="[needle(condiciones.get('apa_ort_removible')).getClasses]"
     ></ApaOrtoRem>
     <EspigoMunon
+      v-if="condiciones.has('espigo_munon')"
       class="svg-espigo-munon"
       transform="scale(1 -1) translate(0 -160)"
       :class="[needle(condiciones.get('espigo_munon')).getClasses]"
     ></EspigoMunon>
+    <Edentulo
+      v-if="condiciones.has('edentulos')"
+      :class="[needle(condiciones.get('edentulos')).getClasses]"
+      transform="translate(0 -40)"
+    ></Edentulo>
+    <PiezaErupcion
+      v-if="condiciones.has('pieza_dentaria_erupcion')"
+      :class="[needle(condiciones.get('pieza_dentaria_erupcion')).getClasses]"
+      transform="scale(1 -1) translate(0 -160)"
+    ></PiezaErupcion>
+    <PiezaExtruida
+      transform="scale(1 -1) translate(0 -160)"
+      v-if="condiciones.has('pieza_dentaria_extruida')"
+      :class="[needle(condiciones.get('pieza_dentaria_extruida')).getClasses]"
+    ></PiezaExtruida>
+    <PiezaIntruida
+      transform="scale(1 -1) translate(0 -160)"
+      v-if="condiciones.has('pieza_dentaria_intruida')"
+      :class="[needle(condiciones.get('pieza_dentaria_intruida')).getClasses]"
+    ></PiezaIntruida>
+    <Pulpotomia
+      transform="scale(1 -1) translate(0 -160)"
+      v-if="condiciones.has('pulpotomia')"
+      :class="[needle(condiciones.get('pulpotomia')).getClasses]"
+    ></Pulpotomia>
+    <TratamientoConducto
+      transform="translate(0 10)"
+      v-if="condiciones.has('tratamiento_conducto')"
+      :class="[needle(condiciones.get('tratamiento_conducto')).getClasses]"
+    ></TratamientoConducto>
   </svg>
 </template>
 
@@ -160,13 +197,7 @@ import OcluTipoCuatro from "../oclusales/TipoCuatro.vue";
 import OcluTipoCincoA from "../oclusales/TipoCincoA.vue";
 import OcluTipoCincoB from "../oclusales/TipoCincoB.vue";
 import OcluTipoCincoC from "../oclusales/TipoCincoC.vue";
-import Corona from "../condiciones/corona.vue";
-import Diastema from "../condiciones/diastema.vue";
-import Fusion from "../condiciones/fusion.vue";
-import PiezaAusente from "../condiciones/piezaAusente.vue";
-import ApaOrtoFijo from "../condiciones/apaOrtoFijo.vue";
-import ApaOrtoRem from "../condiciones/apaOrtoRem.vue";
-import EspigoMunon from "../condiciones/espigoMunon.vue";
+import condComp from "../condiciones";
 export default {
   name: "Diente",
   props: {
@@ -187,13 +218,7 @@ export default {
     OcluTipoCincoA,
     OcluTipoCincoB,
     OcluTipoCincoC,
-    Corona,
-    Diastema,
-    Fusion,
-    PiezaAusente,
-    ApaOrtoFijo,
-    ApaOrtoRem,
-    EspigoMunon,
+    ...condComp,
   },
   methods: {
     getClass(condiciones) {
