@@ -17,9 +17,14 @@ export default [
     },
 
     {
+        path: "/spa/emergencia/paciente",
+        name: "emer.paciente",
+        component: require('@moduleEmer/views/paciente/Index').default,
+    },
+
+    {
         path: "/spa/emergencia/example",
         name: "emer.admision",
         component: require('@moduleEmer/views/admision/Example').default,
     },
-
 ];

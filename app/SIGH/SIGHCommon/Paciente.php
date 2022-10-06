@@ -7,23 +7,19 @@ use App\Models\ModelSIGH;
 class Paciente extends ModelSIGH {
 
     protected $table = 'Pacientes';
+    
     protected $primaryKey = 'IdPaciente';
 
     protected $fillable = [
-        'IdPaisNacimiento',
-        'ApellidoMaterno',
-        'DireccionDomicilio',
-        'Observacion',
-        'IdTipoNumeracion',
-        'IdPaisProcedencia',
-        'IdPaciente',
         'ApellidoPaterno',
+        'ApellidoMaterno',
         'PrimerNombre',
         'SegundoNombre',
         'TercerNombre',
         'FechaNacimiento',
         'NroDocumento',
         'Telefono',
+        'DireccionDomicilio',
         'Autogenerado',
         'IdTipoSexo',
         'IdProcedencia',
@@ -31,13 +27,17 @@ class Paciente extends ModelSIGH {
         'IdEstadoCivil',
         'IdDocIdentidad',
         'IdTipoOcupacion',
+        'IdCentroPobladoNacimiento',
         'IdCentroPobladoDomicilio',
         'NombrePadre',
         'NombreMadre',
-        'IdPaisDomicilio',
         'NroHistoriaClinica',
-        'IdCentroPobladoNacimiento',
+        'IdTipoNumeracion',
         'IdCentroPobladoProcedencia',
+        'Observacion',
+        'IdPaisDomicilio',
+        'IdPaisProcedencia',
+        'IdPaisNacimiento',
         'IdDistritoProcedencia',
         'IdDistritoDomicilio',
         'IdDistritoNacimiento',
@@ -61,12 +61,12 @@ class Paciente extends ModelSIGH {
 
     protected $casts = [
         'FechaNacimiento' => 'datetime',
-        
+
         'IdCentroPobladoDomicilio' => 'integer',
         'IdCentroPobladoNacimiento' => 'integer',
         'IdCentroPobladoProcedencia' => 'integer',
     ];
-    
+
 
     public function getApellidosNombresAttribute()
     {
