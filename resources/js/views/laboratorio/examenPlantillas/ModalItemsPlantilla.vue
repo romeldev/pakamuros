@@ -170,10 +170,12 @@ export default {
       this.itemsSelected.forEach((element) => {
         items.push(element.IdPrueba);
       });
+      let id = this.$store.getters.GET_USER_ID;
       axios
         .post(`/api/examen-plantillas/sincronizarItems`, {
           IdExamenPlantilla: this.searchParam,
           ItemsPlantilla: items,
+          IdUsuario: id,
         })
         .then(({ data }) => {
           this.modalState = false;

@@ -129,11 +129,12 @@ class ExamenPlantillaController extends Controller
         try {
             $examenplantillas = ExamenPlantilla::find($request['IdExamenPlantilla']);
             $examenplantillas->pruebas()->sync($request['ItemsPlantilla']);
-
-            return ['status' => 200, 'message' => 'Items sincronizados'];
-        } catch (\Throwable $th) {
             Cache::forget('OL.ExamePlantillaListarSelect');
-            return ['status' => 200, 'message' => $th];
+            Auditoria::Registrar($request['IdUsuario'], 'ExamenPlantillas', 'SYNC', $request['IdExamenPlantilla'],json_encode($request['ItemsPlantilla']));
+            return ['status' => 200, 'message' => 'Items sincronizados'];
+        } catch (\Exception $th) {
+            Cache::forget('OL.ExamePlantillaListarSelect');
+            return ['status' => 500, 'message' => $th];
         }
     }
 
