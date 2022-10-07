@@ -3,18 +3,24 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Procedure;
-use App\SIGH\SIGHMaster\CentroPoblado;
+use App\SIGH\SIGHMaster\CausaEM;
 use App\SIGH\SIGHMaster\DocIdentidad;
 use App\SIGH\SIGHMaster\Edad;
 use App\SIGH\SIGHMaster\EstadoCivil;
 use App\SIGH\SIGHMaster\Etnia;
+use App\SIGH\SIGHMaster\FuenteFinanciamiento;
 use App\SIGH\SIGHMaster\GradoInstruccion;
+use App\SIGH\SIGHMaster\Gravedad;
 use App\SIGH\SIGHMaster\Idioma;
 use App\SIGH\SIGHMaster\NumeracionHistoria;
 use App\SIGH\SIGHMaster\Ocupacion;
+use App\SIGH\SIGHMaster\OrigenAtencion;
 use App\SIGH\SIGHMaster\Pais;
 use App\SIGH\SIGHMaster\Procedencia;
 use App\SIGH\SIGHMaster\Sexo;
+use App\SIGH\SIGHMaster\SuSaludUPS;
+use App\SIGH\SIGHMaster\TipoReferencia;
+use App\SIGH\SIGHMaster\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -59,15 +65,27 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
+    public function getMetaAtencionForm($request)
+    {
+        $data['servicioTipos'] = TipoServicio::whereIn('IdTipoServicio', [2, 4])->get();
+        $data['origenes'] = OrigenAtencion::where('IdTipoServicio', 2)->get(['IdOrigenAtencion', 'Descripcion']);
+        $data['financiamientos'] = FuenteFinanciamiento::where('UtilizadoEn', 2)->orWhere('UtilizadoEn', 3)->get(['IdFuenteFinanciamiento', 'Descripcion']);
+        $data['gravedades'] = Gravedad::get();
+        $data['referenciaTipos'] = TipoReferencia::get();
+        $data['causasEM'] = CausaEM::get(['IdCausaExternaMorbilidad', 'Descripcion']);
+        $data['refServicios'] = SuSaludUPS::get();
+        return response()->json($data);
+    }
+
     public function getMetaPacienteForm($request)
     {
-        $data['documentos'] = DocIdentidad::all(['IdDocIdentidad', 'Descripcion']); 
-        $data['sexos'] = Sexo::all(['IdTipoSexo', 'Descripcion']); 
-        $data['etnias'] = Etnia::all(['codetni', 'desetni']); 
-        $data['idiomas'] = Idioma::all(['IdIdioma', 'Lengua']); 
-        $data['edades'] = Edad::all(['IdTipoEdad', 'Descripcion']); 
-        $data['civiles'] = EstadoCivil::get(['IdEstadoCivil', 'Descripcion']); 
-        $data['instrucciones'] = GradoInstruccion::all(['IdGradoInstruccion', 'Descripcion']); 
+        $data['documentos'] = DocIdentidad::all(['IdDocIdentidad', 'Descripcion']);
+        $data['sexos'] = Sexo::all(['IdTipoSexo', 'Descripcion']);
+        $data['etnias'] = Etnia::all(['codetni', 'desetni']);
+        $data['idiomas'] = Idioma::all(['IdIdioma', 'Lengua']);
+        $data['edades'] = Edad::all(['IdTipoEdad', 'Descripcion']);
+        $data['civiles'] = EstadoCivil::get(['IdEstadoCivil', 'Descripcion']);
+        $data['instrucciones'] = GradoInstruccion::all(['IdGradoInstruccion', 'Descripcion']);
         $data['procedencias'] = Procedencia::all('IdProcedencia', 'Descripcion');
         $data['ocupaciones'] = Ocupacion::all('IdTipoOcupacion', 'descripcion');
         $data['numeraciones'] = NumeracionHistoria::all('IdTipoNumeracion', 'Descripcion');
@@ -208,7 +226,7 @@ class CommonController extends Controller
         ->leftJoin('TiposCama as tc', 'tc.IdTipoCama', 'Camas.IdTiposCama');
 
         if($request->IdServicio) $query->where('IdServicioPropietario', $request->IdServicio);
-        
+
         $data = $query->select(
             'IdCama',
             'Codigo',
@@ -235,8 +253,8 @@ class CommonController extends Controller
 
         $diagnosticosEgreso = isset($request->diagnosticosEgreso[0])? $request->diagnosticosEgreso: [];
 
-        
-        
+
+
 
 
         // 'Valida la infeccion intrahospitalaria

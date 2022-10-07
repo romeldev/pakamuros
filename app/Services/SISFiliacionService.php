@@ -12,34 +12,29 @@ class SISFiliacionService {
     public static function registraActualiza($data): SisFiliacion
     {
         $sisFiliacion = SisFiliacion::find($data['IdNumReg'])?? new SisFiliacion();
-
         $sisFiliacion->idSiasis = $data['IdNumReg'];
         $sisFiliacion->Codigo = $data['Tabla'];
         $sisFiliacion->AfiliacionDisa = $data['Disa'];
         $sisFiliacion->AfiliacionTipoFormato = $data['TipoFormato'];
         $sisFiliacion->AfiliacionNroFormato = $data['NroContrato'];
-        // $sisFiliacion->AfiliacionNroIntegrante = null;
-        // $sisFiliacion->DocumentoTipo = $data['TipoDocumento'];
-        // $sisFiliacion->CodigoEstablAdscripcion = $data['EESS'];
-        // $sisFiliacion->AfiliacionFecha = Carbon::createFromFormat('Ymd', $data['FecAfiliacion'])->format('d-m-Y');    // 20211213
+        $sisFiliacion->AfiliacionNroIntegrante = null;
+        $sisFiliacion->DocumentoTipo = $data['TipoDocumento'];
+        $sisFiliacion->CodigoEstablAdscripcion = $data['EESS'];
+        $sisFiliacion->AfiliacionFecha = Carbon::createFromFormat('Ymd', $data['FecAfiliacion'])->format('d-m-Y');    // 20211213
         $sisFiliacion->Paterno = $data['ApePaterno'];
         $sisFiliacion->Materno = $data['ApeMaterno'];
         $sisFiliacion->Pnombre = $data['Nombres'];
-        // $sisFiliacion->Onombres = null;
-        // $sisFiliacion->Genero = $data['Genero'];
-        // $sisFiliacion->Fnacimiento = Carbon::createFromFormat('Ymd', $data['FecNacimiento'])->format('d-m-Y');     // 19950815
-        // $sisFiliacion->IdDistritoDomicilio = $data['IdUbigeo'];
-        // $sisFiliacion->Estado = $data['Estado'];
-        // $sisFiliacion->Fbaja = null;
-        // $sisFiliacion->DocumentoNumero = $data['NroDocumento'];
-        // $sisFiliacion->MotivoBaja = null;
-        // $sisFiliacion->FbajaOK = null;
-        // $sisFiliacion->canal = null;
+        $sisFiliacion->Onombres = null;
+        $sisFiliacion->Genero = $data['Genero'];
+        $sisFiliacion->Fnacimiento = Carbon::createFromFormat('Ymd', $data['FecNacimiento'])->format('d-m-Y');     // 19950815
+        $sisFiliacion->IdDistritoDomicilio = $data['IdUbigeo'];
+        $sisFiliacion->Estado = $data['Estado']=='ACTIVO';
+        $sisFiliacion->Fbaja = null;
+        $sisFiliacion->DocumentoNumero = $data['NroDocumento'];
+        $sisFiliacion->MotivoBaja = null;
+        $sisFiliacion->FbajaOK = null;
+        $sisFiliacion->canal = null;
         $sisFiliacion->save();
-        dd($sisFiliacion->toArray());
-
-
-
         return $sisFiliacion;
         // "IdError" => "0"
         // "Resultado" => "DATOS EXITOSOS"

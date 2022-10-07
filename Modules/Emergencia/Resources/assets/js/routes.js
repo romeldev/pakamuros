@@ -12,19 +12,25 @@ export default [
 
     {
         path: "/spa/emergencia/admision/registrar",
-        name: "emer.admision",
+        name: "emer.registrar",
         component: require('@moduleEmer/views/admision/components/registrar/Index').default,
     },
 
-    {
-        path: "/spa/emergencia/paciente",
-        name: "emer.paciente",
-        component: require('@moduleEmer/views/paciente/Index').default,
+    {   //OK
+        path: "/spa/emergencia/pacientes",
+        name: "emer.pacientes",
+        component: require('@moduleEmer/views/pacientes/Index').default,
+    },
+
+    {   //OK
+        path: "/spa/emergencia/atenciones",
+        name: "emer.atenciones",
+        component: require('@moduleEmer/views/atenciones/Index').default,
     },
 
     {
         path: "/spa/emergencia/example",
-        name: "emer.admision",
+        name: "emer.example",
         component: require('@moduleEmer/views/admision/Example').default,
     },
 ];

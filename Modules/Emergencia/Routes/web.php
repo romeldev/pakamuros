@@ -25,15 +25,10 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/admision/buscar-paciente', 'AdmisionController@buscarPaciente');
 
 
-    Route::get('/atenciones', 'AtencionController@index');
-    Route::get('/atenciones/{id}', 'AtencionController@show');
-    Route::post('/atenciones', 'AtencionController@store');
-    Route::put('/atenciones/{id}', 'AtencionController@update');
+    Route::apiResource('/atenciones', 'AtencionController');
 
     Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
-
     Route::post('/admision/validar-infeccion-intrahos', 'AdmisionController@validarInfeccionIntrahos');
-
 
 
     Route::get('/transferencias', 'TransferenciaController@index');
@@ -41,5 +36,10 @@ Route::prefix('emergencia')->group(function() {
     Route::delete('/transferencias/{IdEstancia}', 'TransferenciaController@destroy');
 
     Route::post('/transferencias/{IdEstancia}/recibir', 'TransferenciaController@recibir');
+
+
+    //OK
+    Route::apiResource('/pacientes', 'PacienteController');
+    Route::get('/pacientes/buscar/reniec-local', 'PacienteController@buscarReniecLocal');
 
 });

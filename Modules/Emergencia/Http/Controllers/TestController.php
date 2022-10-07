@@ -39,16 +39,14 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $idiomas = Idioma::all()->select(['IdIdioma', 'Lengua']);
-
-        dd($idiomas);
+        $this->consultaSIS($request);
     }
 
     public function consultaSIS(Request $request)
     {
         $params = [
             'TipoDocumento' => 1,
-            'NroDocumento' => '45721251',
+            'NroDocumento' => '72918104',
             'Disa' => null,
             'TipoFormato' => null,
             'NroContrato' => null,
@@ -57,9 +55,11 @@ class TestController extends Controller
 
         $data = SISFiliacionService::consulta(1, $params);
 
+
         $IdError = $data['IdError']?? null;
 
-        if($IdError==null){
+
+        if($IdError==0){
             SISFiliacionService::registraActualiza($data);
         }
     }

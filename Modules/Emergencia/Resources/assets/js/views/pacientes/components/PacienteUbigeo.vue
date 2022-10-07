@@ -229,6 +229,21 @@ export default {
     },
 
     methods: {
+
+        async autoloadCP() {
+            if( this.form.IdDistritoDomicilio ) {
+                this.domicilioCentrosPoblados = await this.getCentrosPobladosPorDistrito(this.form.IdDistritoDomicilio)
+            }
+
+            if( this.form.IdDistritoProcedencia ) {
+                this.procedenciaCentrosPoblados = await this.getCentrosPobladosPorDistrito(this.form.IdDistritoProcedencia)
+            }
+
+            if( this.form.IdDistritoNacimiento ) {
+                this.nacimientoCentrosPoblados = await this.getCentrosPobladosPorDistrito(this.form.IdDistritoNacimiento)
+            }
+        },
+
         async getCentrosPobladosPorDistrito(IdDistrito) {
             try {
                 const params = { service: 'getCentrosPobladosPorDistrito', IdDistrito }

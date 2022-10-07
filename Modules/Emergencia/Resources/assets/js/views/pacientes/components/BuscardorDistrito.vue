@@ -16,7 +16,16 @@
         ref="autocomplete"
         append-icon="mdi-close"
         @click:append="handleChange('close', null)"
-    ></v-autocomplete>
+    >
+        <template v-slot:item="{item}">
+            <template>
+                <v-list-item-content>
+                <v-list-item-title>{{ item.NombreDistrito }}</v-list-item-title>
+                <v-list-item-subtitle>{{ item.NombreProvincia }} - {{ item.NombreDepartamento }}  </v-list-item-subtitle>
+                </v-list-item-content>
+            </template>
+        </template>
+    </v-autocomplete>
 </div>
 </template>
 
@@ -25,7 +34,7 @@ export default {
     data() {
         return {
             items: [],
-            
+
             search: null,
 
             ubigeo: null,

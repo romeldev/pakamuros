@@ -1,0 +1,179 @@
+<template>
+    <v-card outlined>
+        <v-card-title>
+            <v-row>
+                <v-col cols="12" class="d-flex">
+                    <v-icon left>{{icon}}</v-icon>
+                        {{ title }}
+                        <v-spacer></v-spacer>
+                        <v-btn color="primary" small @click="clickCrud('create', null, null)">
+                            <v-icon left>mdi-plus</v-icon>
+                            Nuevo
+                    </v-btn>
+                </v-col>
+
+                <!-- fitro -->
+                <v-col cols="12">
+                    <v-row>
+                        <!-- NroDocumento -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-text-field dense
+                                type="search"
+                                label="N° Documento"
+                                v-model="form.NroDocumento"
+                                hide-details="auto"
+                                :error="form.errors.has('NroDocumento')"
+                                :error-messages="form.errors.get('NroDocumento')"
+                                @search="getData()"
+                            ></v-text-field>
+                        </v-col>
+
+                        <!-- NroHistoriaClinica -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-text-field dense
+                                type="search"
+                                label="N° Historia"
+                                v-model="form.NroHistoriaClinica"
+                                hide-details="auto"
+                                :error="form.errors.has('NroHistoriaClinica')"
+                                :error-messages="form.errors.get('NroHistoriaClinica')"
+                                @search="getData()"
+                            ></v-text-field>
+                        </v-col>
+
+                        <!-- AppelidosNombres -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-text-field dense
+                                type="search"
+                                label="Apellidos"
+                                v-model="form.AppelidosNombres"
+                                hide-details="auto"
+                                :error="form.errors.has('AppelidosNombres')"
+                                :error-messages="form.errors.get('AppelidosNombres')"
+                                @search="getData()"
+                            ></v-text-field>
+                        </v-col>
+                    </v-row>
+                </v-col>
+            </v-row>
+        </v-card-title>
+
+        <v-card-text>
+
+            <v-data-table dense
+                :headers="headers"
+                :items="items"
+                disable-sort
+                disable-filtering
+                :loading="loading"
+                :options.sync="options"
+                :server-items-length="totalItems"
+            >
+                <template v-slot:[`item.FechaNacimiento`]="{ item }" >
+                    {{ item.FechaNacimiento | moment('DD/MM/YYYY HH:mm') }}
+                </template>
+                <template v-slot:[`item.actions`]="{ item, index }" >
+                    <v-btn @click="clickCrud('edit', item, index )" icon small>
+                        <v-icon small>mdi-pencil</v-icon>
+                    </v-btn>
+                </template>
+            </v-data-table>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+export default {
+    data() {
+        return {
+            icon: 'mdi-account-box',
+            title: 'PACIENTES',
+            loading: false,
+
+            form: new Form({
+                NroDocumento: null,
+                NroHistoriaClinica: null,
+                AppelidosNombres: null,
+            }),
+
+            headers: [
+                { text: 'Historia', value: 'NroHistoriaClinica' },
+                { text: 'Paciente', value: 'ApellidosNombres' },
+                { text: 'Documento', value: 'NroDocumento' },
+                { text: 'Ficha Familiar', value: 'FichaFamiliar' },
+                { text: 'F.Nacimiento', value: 'FechaNacimiento' },
+                { text: 'Tipo', value: 'DescripcionTipoNumeracion' },
+                { text: '', value: 'actions' },
+            ],
+
+            items: [],
+
+            meta: { },
+
+            options: {
+                page: 1,
+                itemsPerPage: 5,
+            },
+            totalItems: 0,
+        }
+    },
+
+    watch: {
+      options: {
+        handler () {
+          this.getData()
+        },
+        deep: true,
+      },
+    },
+
+    mounted() {
+        // this.getData()
+    },
+
+    methods: {
+        clickCrud(action='create', item=null, index=null) {
+            this.$emit('click:crud', {action, item, index})
+        },
+
+        clearFiltro() {
+            this.form.clear()
+            this.form.reset()
+            this.options.page = 1
+            this.getData()
+        },
+
+        async getData() {
+            try {
+                this.loading = true
+                const params = {
+                    ...this.form.data(),
+                    page: this.options.page,
+                    itemsPerPage: this.options.itemsPerPage,
+                }
+                const {data} = await this.form.get('/emergencia/pacientes', {params})
+                this.items = data.data
+                this.totalItems = data.total
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        },
+
+        updateItem({action, item, index}){
+            console.log(action, item, index)
+            if(action=='edit'){
+                const index = this.items.findIndex(x => x.IdPaciente==item.IdPaciente)
+                this.items.splice(index, 1, item)
+            }else{
+                this.clearFiltro()
+            }
+        }
+    }
+}
+</script>
+
+<style>
+
+</style>

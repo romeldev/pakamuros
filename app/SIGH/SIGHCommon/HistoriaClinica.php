@@ -9,13 +9,14 @@ use sghTipoNumeracionDeNroHistoria;
 class HistoriaClinica extends ModelSIGH {
 
     protected $table = 'HistoriasClinicas';
-    protected $primaryKey = 'IdPaciente';
+    protected $primaryKey = 'NroHistoriaClinica';
+    public $incrementing = false;
 
     protected $fillable = [
+        // 'NroHistoriaClinica',
         'IdTipoNumeracionAnterior',
         'NroHistoriaClinicaAnterior',
         'IdTipoNumeracion',
-        'NroHistoriaClinica',
         'FechaCreacion',
         'FechaPasoAPasivo',
         'IdTipoHistoria',

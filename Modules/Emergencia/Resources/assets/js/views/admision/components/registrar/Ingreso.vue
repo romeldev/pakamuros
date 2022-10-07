@@ -215,7 +215,6 @@ export default {
                     RecienNacido: false,
                     IdCamaIngreso: null,
                     CodigoCamaIngreso: null,
-
                     NombreAcompaniante: null, //adicionales
 
                     //variables de control de proceso
@@ -229,8 +228,6 @@ export default {
                     IdFormaPago: null,
                     CodigoPrestacion: null,
                     numero_afiliacion_sis: null,
-
-
                     IdSiaSis: null,
                     CodigoEstablAdscripcion: null,
                 },

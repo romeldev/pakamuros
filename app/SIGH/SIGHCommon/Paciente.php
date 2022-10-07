@@ -3,11 +3,13 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
+use App\SIGH\SIGHMaster\Distrito;
+use sghTipoNumeracionDeNroHistoria;
 
 class Paciente extends ModelSIGH {
 
     protected $table = 'Pacientes';
-    
+
     protected $primaryKey = 'IdPaciente';
 
     protected $fillable = [
@@ -61,10 +63,28 @@ class Paciente extends ModelSIGH {
 
     protected $casts = [
         'FechaNacimiento' => 'datetime',
-
         'IdCentroPobladoDomicilio' => 'integer',
         'IdCentroPobladoNacimiento' => 'integer',
         'IdCentroPobladoProcedencia' => 'integer',
+
+        'IdTipoSexo' => 'integer',
+        'IdProcedencia' => 'integer',
+        'IdGradoInstruccion' => 'integer',
+        'IdEstadoCivil' => 'integer',
+        'IdDocIdentidad' => 'integer',
+        'IdTipoOcupacion' => 'integer',
+        'IdCentroPobladoNacimiento' => 'integer',
+        'IdCentroPobladoDomicilio' => 'integer',
+        'IdTipoNumeracion' => 'integer',
+        'IdCentroPobladoProcedencia' => 'integer',
+        'IdPaisDomicilio' => 'integer',
+        'IdPaisProcedencia' => 'integer',
+        'IdPaisNacimiento' => 'integer',
+        'IdDistritoProcedencia' => 'integer',
+        'IdDistritoDomicilio' => 'integer',
+        'IdDistritoNacimiento' => 'integer',
+        'IdEtnia' => 'integer',
+        'IdIdioma' => 'integer',
     ];
 
 
@@ -113,6 +133,21 @@ class Paciente extends ModelSIGH {
         return $this->hasOne(SunasaPacienteHistorico::class, 'idPaciente', 'IdPaciente');
     }
 
+    public function distritoDomicilio()
+    {
+        return $this->belongsTo(Distrito::class, 'IdDistritoDomicilio', 'IdDistrito');
+    }
+
+    public function distritoProcedencia()
+    {
+        return $this->belongsTo(Distrito::class, 'IdDistritoProcedencia', 'IdDistrito');
+    }
+
+    public function distritoNacimiento()
+    {
+        return $this->belongsTo(Distrito::class, 'IdDistritoNacimiento', 'IdDistrito');
+    }
+
     public function verificarRepetidos()
     {
         $otroPaciente = Paciente::where([
@@ -134,5 +169,174 @@ class Paciente extends ModelSIGH {
             }
         }
         return null;
+    }
+
+    public function saveData($request)
+    {
+        // DATOS HISTORIA
+        $this->IdDocIdentidad = $request['IdDocIdentidad'];
+        $this->NroDocumento = $request['NroDocumento'];
+        $this->NroHistoriaClinica = $request['NroHistoriaClinica'];
+        $this->IdTipoNumeracion = $request['IdTipoNumeracion'];
+
+        // DATOS PACIENTE
+        $this->ApellidoPaterno = $request['ApellidoPaterno'];
+        $this->ApellidoMaterno = $request['ApellidoMaterno'];
+        $this->PrimerNombre = $request['PrimerNombre'];
+        $this->SegundoNombre = $request['SegundoNombre'];
+        $this->TercerNombre = $request['TercerNombre'];
+        $this->FechaNacimiento = $request['FechaNacimiento'];
+        $this->IdTipoSexo = $request['IdTipoSexo'];
+        $this->NroOrdenHijo = $request['NroOrdenHijo'];
+        $this->IdEtnia = $request['IdEtnia'];
+        $this->IdIdioma = $request['IdIdioma'];
+        $this->Observacion = $request['Observacion'];
+        $this->IdEstadoCivil = $request['IdEstadoCivil'];
+        $this->IdGradoInstruccion = $request['IdGradoInstruccion'];
+        $this->Telefono = $request['Telefono'];
+        $this->IdProcedencia = $request['IdProcedencia'];
+        $this->IdTipoOcupacion = $request['IdTipoOcupacion'];
+        $this->Email = $request['Email'];
+        $this->NombrePadre = $request['NombrePadre'];
+
+        // DATOS MADRE TUTOR
+        $this->madreTipoDocumento = $request['madreTipoDocumento'];
+        $this->madreDocumento = $request['madreDocumento'];
+        $this->madreApellidoPaterno = $request['madreApellidoPaterno'];
+        $this->madreApellidoMaterno = $request['madreApellidoMaterno'];
+        $this->madrePrimerNombre = $request['madrePrimerNombre'];
+        $this->madreSegundoNombre = $request['madreSegundoNombre'];
+
+        // DATOS UBIGEO
+        $this->IdPaisDomicilio = $request['IdPaisDomicilio'];
+        $this->IdDistritoDomicilio = $request['IdDistritoDomicilio'];
+        $this->IdCentroPobladoDomicilio = $request['IdCentroPobladoDomicilio'];
+        $this->DireccionDomicilio = $request['DireccionDomicilio'];
+
+        $this->IdPaisProcedencia = $request['IdPaisProcedencia'];
+        $this->IdDistritoProcedencia = $request['IdDistritoProcedencia'];
+        $this->IdCentroPobladoProcedencia = $request['IdCentroPobladoProcedencia'];
+
+        $this->IdPaisNacimiento = $request['IdPaisNacimiento'];
+        $this->IdDistritoNacimiento = $request['IdDistritoNacimiento'];
+        $this->IdCentroPobladoNacimiento = $request['IdCentroPobladoNacimiento'];
+        $this->save();
+
+        // DATOS ADICIONALES
+        $datosAdicionales = $this->saveDatosAdicionales();
+
+        // HISTORIA CLINICA
+        $historia = $this->saveHistoria($request);
+
+        // SUNASA
+        $sunasa = $this->saveSunasa($request);
+
+        Auditoria::AgregarV(auth()->id(), "A", $this->IdPaciente, "Pacientes", "0", deviceName(), "");      // 'ListBarItems.idListItem
+        // dd([
+        //     'paciente' => $this->toArray(),
+        //     'historia' => $historia->toArray(),
+        //     'datosAdicionales' => $datosAdicionales->toArray(),
+        //     'sunasa' => $sunasa->toArray(),
+        // ]);
+        return $this;
+    }
+
+    public function saveDatosAdicionales()
+    {
+        $datosAdicionales = $this->datosAdicionales?? new PacienteDatosAdd();
+        $datosAdicionales->idPaciente = $this->IdPaciente;
+        $datosAdicionales->FNacimientoCalculada = 0;
+        $datosAdicionales->save();
+        return $datosAdicionales;
+    }
+
+    public function saveHistoria($request)
+    {
+        $historia = $this->historia?? new HistoriaClinica();
+        $historia->IdPaciente = $this->IdPaciente;
+
+        $historia->IdTipoNumeracion  = $this->IdTipoNumeracion;
+        if( $historia->IdTipoNumeracion != sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual){
+            if( Parametro::select(287) == "S"){ //'Requerimiento INSNSB, Actualizado por FCV 30032015
+                $historia->NroHistoriaClinica = $this->NroDocumento;
+            }else{
+                $historia->NroHistoriaClinica = GeneradorNroHistoriaClinica::GenerarNroHistoria($this->IdTipoNumeracion);
+            }
+        }
+
+        if( $historia->IdTipoNumeracion == sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada){
+            throw new \Exception("La opcion de Historias Recicladas aun no esta implementada", 501);
+        }
+
+        $historia->FechaCreacion = $request->FechaCreacion?? now();
+        $historia->FechaPasoAPasivo = 0;
+        $historia->IdEstadoHistoria = 1;
+        $historia->idTipoHistoria = 1;
+        $historia->save();
+
+        if( in_array($historia->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada]) ){
+            $historia->save();
+        }else {
+            throw new Exception("No se guarda historia para el tipo de numeracion", 500);
+        }
+
+        // Actualiza NroHistoria en el paciente
+        $this->NroHistoriaClinica = $historia->NroHistoriaClinica;
+        $this->save();
+        return $historia;
+    }
+
+    public function saveSunasa($request)
+    {
+        $sunasa = $this->sunasa?? new SunasaPacienteHistorico();
+
+        $sunasa->idPaciente = $this->IdPaciente;
+
+        $sunasa->AnteriorIdTipoDocumentoAsegurado = $request['sunasa.DocumentoAnterior'];
+        $sunasa->AnteriorNroDocumentoAsegurado = $request['sunasa.NroDocumentoAnterior'];
+        $sunasa->ApellidoCasada = $request['sunasa.ApellidoCasada'];
+        $sunasa->CodigoEstablecimientoIAFA = $request['sunasa.CodigoEstablecimientoIAFA'];
+        $sunasa->CodigoEstablecimientoRENAES = $request['sunasa.CodigoEstablecimientoRENAES'];
+        $sunasa->CodigoIAFA = $request['sunasa.CodigoIAFA'];
+        $sunasa->DNIusarioOperacion = $request['sunasa.DNIusarioOperacion'];
+        $sunasa->EstadoDelSeguro = $request['sunasa.EstadoDelSeguro'];
+
+        $sunasa->FechaEnvio = $request['sunasa.FechaEnvio'];
+        $sunasa->FechaFinalAfiliacion = $request['sunasa.FechaFinalAfiliacion'];
+        $sunasa->FechaInicioAfiliacion = $request['sunasa.FechaInicioAfiliacion'];
+
+        $sunasa->IdAfiliacion = $request['sunasa.IdAfiliacion'];
+        $sunasa->idOperacion = $request['sunasa.idOperacion'];
+        $sunasa->idPaisTitular = $request['sunasa.idPaisTitular'];
+        $sunasa->idParentesco = $request['sunasa.idParentesco'];
+        $sunasa->idRegimen = $request['sunasa.idRegimen'];
+        $sunasa->idTipoDocumentoTitular = $request['sunasa.idTipoDocumentoTitular'];
+        $sunasa->NroCarnetIdentidad = $request['sunasa.NroCarnetIdentidad'];
+        $sunasa->NroDocumentoTitular = $request['sunasa.NroDocumentoTitular'];
+
+        if( trim($request['sunasa.ProductoPlan1'])!="" && trim($request['sunasa.ProductoPlan2'])!="" ){
+            $sunasa->ProductoYplan = substr("     ".$request['sunasa.ProductoPlan1'], -3) . $request['sunasa.ProductoPlan2'];
+        }
+
+        $sunasa->RUCempleador = $request['sunasa.RUCempleador'];
+
+        if( trim($request['sunasa.NroAfiliacion1'])!="" && trim($request['sunasa.NroAfiliacion2'])!="" && trim($request['sunasa.NroAfiliacion3'])!="" ){
+            $sunasa->SisNroAfiliacion = $request['sunasa.NroAfiliacion1'].'-'.$request['sunasa.NroAfiliacion2'].'-'.$request['sunasa.NroAfiliacion3'];
+        }
+
+        $sunasa->SisSepelioDni = $request['sunasa.SisSepelioDni'];
+        $sunasa->SisSepelioFnacimiento = $request['sunasa.SisSepelioFnacimiento'];
+        $sunasa->SisSepelioSexo = $request['sunasa.SisSepelioSexo'];
+        $sunasa->ValidacionRegIdentidad = $request['sunasa.ValidacionRegIdentidad'];
+
+        $sunasa->YaNoTieneSeguro = true;
+        // .NuevoSeguro = chkNuevoSeguro.Value      'No se graba en la BD
+        // If mi_Opcion = sghModificar Then
+        //    If mb_YaNoTieneSeguroUltimoRegistroGrabado = False And chkNoTieneSeguro.Value = 1 Then
+        //       .NuevoSeguro = True
+        //    End If
+        // End If
+        $sunasa->save();
+        return $sunasa;
     }
 }

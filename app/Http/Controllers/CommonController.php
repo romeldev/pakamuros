@@ -20,6 +20,7 @@ use App\Models\Paciente;
 use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
+use App\SIGH\SIGHMaster\CentroPoblado as SIGHMasterCentroPoblado;
 use Illuminate\Http\Request;
 use Modules\BancoSangre\Models\TiposDonante;
 use sghTipoEstados;
@@ -174,7 +175,9 @@ class CommonController extends Controller
         return response()->json($data);
     }
     private function getCentrosPobladosPorDistrito($request) {
-        $data['centros_poblados'] = Procedure::CentrosPobladosSeleccionarPorDistrito($request->IdDistrito);
+        // Procedure::CentrosPobladosSeleccionarPorDistrito($request->IdDistrito);
+        $data['centros_poblados'] = SIGHMasterCentroPoblado::where('IdDistrito', $request->IdDistrito)
+            ->get(['IdCentroPoblado', 'Nombre']);
         return response()->json($data);
     }
     private function getServiciosPorTipoServicio($request) {

@@ -49,7 +49,6 @@ class AtencionController extends Controller
             $admin->cargar();
             $admin->agregar();
             return response()->json('Datos Guardados!');
-
             DB::connection('sqlsrv_sigh')->commit();
             return response()->json('Datos Guardados!');
         } catch (\Exception $e) {

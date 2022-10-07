@@ -7,10 +7,13 @@ use App\Models\ModelSIGH;
 class PacienteDatosAdd extends ModelSIGH {
 
     protected $table = 'PacientesDatosAdicionales';
+
     protected $primaryKey = 'idPaciente';
 
+    public $incrementing = false;
+
     protected $fillable = [
-        'idPaciente',
+        // 'idPaciente',
         'antecedentes',
         'antecedAlergico',
         'antecedObstetrico',
@@ -20,7 +23,7 @@ class PacienteDatosAdd extends ModelSIGH {
         'FNacimientoCalculada',
     ];
 
-    
+
     public static function DatosPersonalesAgregar()
     {
         dd('PacienteDatosAdd.php > DatosPersonalesAgregar()');

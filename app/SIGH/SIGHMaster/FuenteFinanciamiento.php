@@ -1,16 +1,16 @@
 <?php
 
-namespace App\SIGH\SIGHCommon;
+namespace App\SIGH\SIGHMaster;
 
 use App\Models\ModelSIGH;
 
 class FuenteFinanciamiento extends ModelSIGH {
 
     protected $table = 'FuentesFinanciamiento';
+
     protected $primaryKey = 'IdFuenteFinanciamiento';
 
     protected $fillable = [
-        'IdFuenteFinanciamiento',
         'Descripcion',
         'IdTipoFinanciamiento',
         'idTipoConceptoFarmacia',
@@ -21,10 +21,6 @@ class FuenteFinanciamiento extends ModelSIGH {
         'CodigoHIS',
         'idTipoFinanciador',
         'codigo',
-        'CuentaParaUnidosis',
-        'usadoEnFUnidosis',
-        'TieneEPS',
-        'MontoMaximo',
-        'MontoMaxAlerta',
+        'esActivo',
     ];
 }

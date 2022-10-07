@@ -1,6 +1,6 @@
 <template>
     <v-dialog v-model="dialog" scrollable width="700">
-        <v-card>
+        <v-card :loading="loading">
             <v-card-title>
                 <v-icon>{{icon}}</v-icon>
                 {{ title }}
@@ -39,9 +39,13 @@
                                             hide-details="auto"
                                             :error="form.errors.has('NroDocumento')"
                                             :error-messages="form.errors.get('NroDocumento')"
+                                            append-icon="mdi-magnify"
+                                            @click:append="searchPaciente()"
+                                            @keyup.enter="searchPaciente()"
+                                            :loading="searching"
+                                            :disabled="searching"
                                         ></v-text-field>
                                     </v-col>
-                                    
 
                                     <!-- IdTipoNumeracion -->
                                     <v-col cols="12" sm="6" md="4">
@@ -55,6 +59,7 @@
                                             hide-details="auto"
                                             :error="form.errors.has('IdTipoNumeracion')"
                                             :error-messages="form.errors.get('IdTipoNumeracion')"
+                                            :disabled="!isNew"
                                         ></v-select>
                                     </v-col>
                                     <!-- NroHistoriaClinica -->
@@ -152,7 +157,7 @@
                                                     :error-messages="form.errors.get('TercerNombre')"
                                                 ></v-text-field>
                                             </v-col>
-                                            
+
                                             <!-- IdTipoSexo -->
                                             <v-col cols="12" sm="6">
                                                 <v-select dense
@@ -229,12 +234,13 @@
                                                     disabled
                                                 ></v-text-field>
                                             </v-col>
+
                                             <!-- IdTipoEdad -->
                                             <v-col cols="12" sm="6">
                                                 <v-select dense
                                                     :items="meta.edades"
                                                     item-value="IdTipoEdad"
-                                                    item-text="DescripcionLarga"
+                                                    item-text="Descripcion"
                                                     label="T.Edad"
                                                     v-model="form.IdTipoEdad"
                                                     hide-details="auto"
@@ -242,6 +248,17 @@
                                                     :error-messages="form.errors.get('IdTipoEdad')"
                                                     disabled
                                                 ></v-select>
+                                            </v-col>
+
+                                            <!-- Observacion -->
+                                            <v-col cols="12">
+                                                <v-textarea dense rows="1"
+                                                    label="Observacion"
+                                                    v-model="form.Observacion"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Observacion')"
+                                                    :error-messages="form.errors.get('Observacion')"
+                                                ></v-textarea>
                                             </v-col>
 
                                         </v-row>
@@ -419,12 +436,30 @@
                         <v-card outlined>
                             <!-- <v-card-subtitle>DATOS UBIGEO</v-card-subtitle> -->
                             <v-card-text>
-                                <PacienteUbigeo :paises="meta.paises" :form="form" />
+                                <PacienteUbigeo ref="pacienteUbigeo" :paises="meta.paises" :form="form" />
                             </v-card-text>
                         </v-card>
                     </v-col>
                 </v-row>
             </v-card-text>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="primary"
+                    @click="onSubmit()"
+                    v-if="action=='create'"
+                    :loading="saving"
+                >Crear</v-btn>
+                <v-btn color="success"
+                    @click="onSubmit()"
+                    v-if="action=='edit'"
+                    :loading="saving"
+                >Actualizar</v-btn>
+                <v-btn color="error"
+                    @click="onSubmit()"
+                    v-if="action=='delete'"
+                    :loading="saving"
+                >Eliminar</v-btn>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -439,19 +474,22 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-cube',
+            icon: 'mdi-account-box-multiple',
             title: 'Paciente',
             dialog: false,
             saving: false,
+            loading: false,
 
-            tabUbigeo: 0, 
+            tabUbigeo: 0,
 
             form: new Form({
+                IdPaciente: null,
+
                 // DATOS HISTORIA
-                IdDocIdentidad: null,
+                IdDocIdentidad: 1, // DNI
                 NroDocumento: null,
                 NroHistoriaClinica: null,
-                IdTipoNumeracion: null,
+                IdTipoNumeracion: 1, // Automatica
 
                 // DATOS PACIENTE
                 ApellidoPaterno: null,
@@ -499,8 +537,9 @@ export default {
                 NombreDistritoProcedencia: null,
                 NombreDistritoNacimiento: null,
 
-                
-
+                FechaCreacion: null,
+                Edad: null,
+                IdTipoEdad: null,
                 // NombreMadre: null,
                 // FichaFamiliar: null,
                 // GrupoSanguineo: null,
@@ -538,29 +577,117 @@ export default {
             showBuscadorDistritoDomicilio: false,
             showBuscadorDistritoProcedencia: false,
             showBuscadorDistritoNacimiento: false,
+
+            IdPacinete: null,
+
+            index: null,
+            action: null,
+            searching: false,
         }
+    },
+
+    watch: {
+        'form.FechaNacimiento': {
+            immediate: true,
+            handler(value) {
+                this.calEdad(value)
+            }
+        },
     },
 
     computed: {
         esHistoriaManual() {
             return this.form.IdTipoNumeracion=='2'
+        },
+
+        isNew() {
+            return this.action==='create'
         }
     },
 
     mounted() {
-        this.openForm({action: 'create', item: null, index: null})
+        // this.openForm({action: 'create', item: null, index: null})
         this.getMeta()
     },
 
     methods: {
+
+        async searchPaciente() {
+            try {
+                this.searching = true
+                const params = {
+                    IdDocIdentidad: this.form.IdDocIdentidad,
+                    NroDocumento: this.form.NroDocumento,
+                }
+
+                const {data} = await this.form.get('/emergencia/pacientes/buscar/reniec-local', {params})
+                console.log(data)
+
+                if(!data.status) {
+                    this.$toast('warning', 'No se encontraron resultados')
+                    return
+                }
+
+                if(data.source=='LOCAL') {
+                    this.$toast('warning', 'Ya existe un paciente con el mismo tipo y numero de documento')
+                    return
+                }
+
+                // setear formulario con los datos de reniec
+                const persona = data.data
+                this.form.ApellidoPaterno = persona.ApellidoPaterno
+                this.form.ApellidoMaterno = persona.ApellidoMaterno
+                this.form.PrimerNombre = persona.Nombres
+                this.form.IdTipoSexo = persona.IdTipoSexo
+                this.form.FechaNacimiento = persona.FechaNacimiento
+                this.form.DireccionDomicilio = persona.DireccionDomicilio
+                this.form.IdDistritoDomicilio = persona.IdDistritoDomicilio
+                this.form.IdPaisDomicilio = persona.IdPaisDomicilio
+                this.form.NombreDistritoDomicilio = persona.Distrito
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.searching = false
+            }
+        },
+
+        calEdad(fechaHora) {
+            this.form.Edad = null
+            this.form.IdTipoEdad = null
+            if(!fechaHora) return
+
+            const years = this.$moment().diff(fechaHora, 'years',false);
+            const months = this.$moment().diff(fechaHora, 'months',false);
+            const days = this.$moment().diff(fechaHora, 'days',false);
+            const hours = this.$moment().diff(fechaHora, 'hours',false);
+
+            if(years > 0) {
+                this.form.Edad = years
+                this.form.IdTipoEdad = 1
+            }else if( months > 0){
+                this.form.Edad = months
+                this.form.IdTipoEdad = 2
+            }else if( days > 0) {
+                this.form.Edad = days
+                this.form.IdTipoEdad = 3
+            }else {
+                this.form.Edad = hours
+                this.form.IdTipoEdad = 4
+            }
+        },
+
         openForm({action='create', item=null, index=null}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
+            this.index = index
 
             if(action!='create'){
-                this.getData()
+                this.IdPaciente = item.IdPaciente
+                this.getItem()
+            }else{
+                this.form.FechaCreacion = this.$moment().format('YYYY-MM-DD')
             }
         },
 
@@ -580,11 +707,42 @@ export default {
             }
         },
 
+        async getItem() {
+            try {
+                this.loading = true
+                const {data} = await this.form.get(`/emergencia/pacientes/${this.IdPaciente}`)
+                const item = data.data
+                item.FechaCreacion = this.$moment(item.FechaCreacion).format('YYYY-MM-DD')
+                item.FechaNacimiento = this.$moment(item.FechaNacimiento).format('YYYY-MM-DD')
+                this.form.fill(item)
+                this.$refs.pacienteUbigeo.autoloadCP()
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        },
+
         async onSubmit() {
             try {
                 this.saving = true
-                const {data} = await this.form.post('/emergencia/pacientes')
-                this.form.fill(data)
+                this.form.clear()
+
+                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST'? `/emergencia/pacientes`: `/emergencia/pacientes/${this.IdPaciente}`
+                const {data} = await this.form.submit(method, url)
+
+                if( this.action== 'create'){
+                    this.$toast('success', 'Paciente Registrado!')
+                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                }else if( this.action== 'edit'){
+                    this.$toast('success', 'Paciente Actualizado!')
+                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                }else if( this.action== 'delete'){
+                    this.$toast('info', 'Paciente Eliminado!')
+                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                }
+                this.closeForm()
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
