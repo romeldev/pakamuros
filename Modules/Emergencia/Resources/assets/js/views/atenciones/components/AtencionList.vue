@@ -4,7 +4,8 @@
             <v-row>
                 <v-col cols="12" class="d-flex">
                     <v-icon left>{{icon}}</v-icon>
-                        {{ title }}
+                        {{ title }} 
+                        <v-icon @click="getData()">mdi-magnify</v-icon>
                         <v-spacer></v-spacer>
                         <v-btn color="primary" small @click="clickCrud('create', null, null)">
                             <v-icon left>mdi-plus</v-icon>
@@ -129,7 +130,7 @@ export default {
 
     mounted() {
         // this.getData()
-        this.clickCrud('create', null, null)
+        // this.clickCrud('create', null, null)
     },
 
     methods: {

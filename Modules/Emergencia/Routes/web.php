@@ -25,7 +25,8 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/admision/buscar-paciente', 'AdmisionController@buscarPaciente');
 
 
-    Route::apiResource('/atenciones', 'AtencionController');
+    // Route::apiResource('/atenciones', 'AtencionController');
+    Route::apiResource('/atenciones', 'AtencionController2');
 
     Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
     Route::post('/admision/validar-infeccion-intrahos', 'AdmisionController@validarInfeccionIntrahos');
@@ -41,5 +42,6 @@ Route::prefix('emergencia')->group(function() {
     //OK
     Route::apiResource('/pacientes', 'PacienteController');
     Route::get('/pacientes/buscar/reniec-local', 'PacienteController@buscarReniecLocal');
+    Route::get('/pacientes/{paciente}/show-in-atencion', 'PacienteController@showInAtencion');
 
 });

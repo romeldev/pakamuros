@@ -4,11 +4,19 @@
             <v-row>
                 <v-col cols="12" class="d-flex">
                     <v-icon left>{{icon}}</v-icon>
-                        {{ title }}
-                        <v-spacer></v-spacer>
-                        <v-btn color="primary" small @click="clickCrud('create', null, null)">
-                            <v-icon left>mdi-plus</v-icon>
-                            Nuevo
+                    {{ title }}
+                    <v-spacer></v-spacer>
+                    <v-btn color="primary"
+                        small
+                        @click="clickCrud('create', null, null)"
+                        v-if="!selector"
+                    >
+                        <v-icon left>mdi-plus</v-icon>
+                        Nuevo
+                    </v-btn>
+
+                    <v-btn @click="$emit('click:close')" icon v-else>
+                        <v-icon>mdi-close</v-icon>
                     </v-btn>
                 </v-col>
 
@@ -61,7 +69,7 @@
         <v-card-text>
 
             <v-data-table dense
-                :headers="headers"
+                :headers="_headers"
                 :items="items"
                 disable-sort
                 disable-filtering
@@ -77,6 +85,11 @@
                         <v-icon small>mdi-pencil</v-icon>
                     </v-btn>
                 </template>
+                <template v-slot:[`item.selector`]="{ item }" >
+                    <v-btn @click="$emit('click:select', {item} )" icon small>
+                        <v-icon small>mdi-cursor-pointer</v-icon>
+                    </v-btn>
+                </template>
             </v-data-table>
         </v-card-text>
     </v-card>
@@ -84,6 +97,10 @@
 
 <script>
 export default {
+    props: {
+        selector: { type: Boolean },
+    },
+
     data() {
         return {
             icon: 'mdi-account-box',
@@ -103,7 +120,6 @@ export default {
                 { text: 'Ficha Familiar', value: 'FichaFamiliar' },
                 { text: 'F.Nacimiento', value: 'FechaNacimiento' },
                 { text: 'Tipo', value: 'DescripcionTipoNumeracion' },
-                { text: '', value: 'actions' },
             ],
 
             items: [],
@@ -129,6 +145,20 @@ export default {
 
     mounted() {
         // this.getData()
+
+
+    },
+
+    computed: {
+        _headers() {
+            let newHeaders = this.headers
+            if( this.selector ){
+                newHeaders.unshift({ text: '', value: 'selector' })
+            }else{
+                newHeaders.push({ text: '', value: 'actions' })
+            }
+            return newHeaders
+        }
     },
 
     methods: {

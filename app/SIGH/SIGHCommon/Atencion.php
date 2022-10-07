@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
+use App\SIGH\SIGHMaster\FuenteFinanciamiento;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
@@ -16,42 +17,39 @@ class Atencion extends ModelSIGH {
     protected $primaryKey = 'IdAtencion';
 
     protected $fillable = [
-        //'PisoDomicilio',
-        'HoraIngreso',
-        'FechaIngreso',
-        'IdTipoServicio',
         'IdPaciente',
-        'IdAtencion',
-        'IdTipoCondicionALEstab',
-        'FechaEgresoAdministrativo',
-        'IdCamaEgreso',
-        'IdCamaIngreso',
-        'IdServicioEgreso',
-        'IdTipoAlta',
-        'IdCondicionAlta',
-        'IdTipoEdad',
-        'IdOrigenAtencion',
-        'IdDestinoAtencion',
-        'HoraEgresoAdministrativo',
-        'IdTipoCondicionAlServicio',
-        'HoraEgreso',
-        'FechaEgreso',
-        'IdMedicoEgreso',
         'Edad',
-        'IdEspecialidadMedico',
-        'IdMedicoIngreso',
+        'FechaIngreso',
+        'HoraIngreso',
+        'IdDestinoAtencion',
+        'IdTipoCondicionAlServicio',
+        'IdTipoCondicionALEstab',
         'IdServicioIngreso',
+        'IdMedicoIngreso',
+        'IdEspecialidadMedico',
+        'IdMedicoEgreso',
+        'FechaEgreso',
+        'HoraEgreso',
+        'IdOrigenAtencion',
+        'FechaEgresoAdministrativo',
+        'HoraEgresoAdministrativo',
+        'IdCondicionAlta',
+        'IdTipoAlta',
+        'IdServicioEgreso',
+        'IdCamaIngreso',
+        'IdCamaEgreso',
         'IdTipoGravedad',
+        'IdTipoEdad',
         'IdCuentaAtencion',
-        //'IdComprobantePago',
+        'IdTipoServicio',
         'IdFormaPago',
         'idFuenteFinanciamiento',
-        'IdEstadoAtencion',
+        'idEstadoAtencion',
         'EsPacienteExterno',
-        'idSunasaPacienteHistorico'
-        //'RecomendacionesyTratamiento',
-        //'Pronostico',
-        //'EnfermedadActual'
+        'idSunasaPacienteHistorico',
+        'FyHInicioI',
+        'FyHFinal',
+        'idCondicionMaterna',
     ];
 
     protected $casts = [

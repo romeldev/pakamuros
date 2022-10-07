@@ -234,10 +234,6 @@ class RegitrarAdminHosRequest extends FormRequest
                 }
 
                 // 'Si tiene algun servicio del dpto de cirugia , ginecologia y obstetricia
-
-
-
-
             });
         }
 

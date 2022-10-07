@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\PacienteRequest;
+use Modules\Emergencia\Http\Resources\PacienteDetalleAtencionResource;
 use Modules\Emergencia\Http\Resources\PacienteDetalleResource;
 use Modules\Emergencia\Http\Resources\PacienteResource;
 use sghTipoNumeracionDeNroHistoria;
@@ -52,6 +53,11 @@ class PacienteController extends Controller
     public function show(Paciente $paciente)
     {
         return new PacienteDetalleResource($paciente);
+    }
+
+    public function showInAtencion(Paciente $paciente)
+    {
+        return new PacienteDetalleAtencionResource($paciente);
     }
 
     public function update(PacienteRequest $request, Paciente $paciente)

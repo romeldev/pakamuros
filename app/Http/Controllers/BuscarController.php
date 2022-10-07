@@ -6,8 +6,9 @@ use App\Http\Resources\BuscarUbigeoResource;
 use App\Services\Procedure;
 use App\SIGH\SIGHCommon\Diagnostico;
 use Illuminate\Http\Request;
-use App\Models\SisFiliacion;
+use App\Services\SISFiliacionService;
 use App\SIGH\SIGHCommon\Paciente;
+use App\SIGH\SIGHCommon\SisFiliacion;
 use App\SIGH\SIGHMaster\Distrito;
 use Illuminate\Support\Facades\DB;
 
@@ -331,6 +332,39 @@ class BuscarController extends Controller
         if($request->IdServicio) $query->where('IdServicioPropietario', $request->IdServicio);
 
         $data = $query->get();
+
+        return response()->json($data);
+    }
+
+    public function searchPacienteSIS(Request $request)
+    {
+        $request->validate([
+            'IdPaciente' => 'required'
+        ]);
+
+        $paciente = Paciente::find($request->IdPaciente);
+        $filiacion = null;
+        $sisData = null;
+
+        if($paciente){
+            $params = [
+                'TipoDocumento' => $paciente->IdDocIdentidad,
+                'NroDocumento' => $paciente->NroDocumento,
+                'Disa' => null,
+                'TipoFormato' => null,
+                'NroContrato' => null,
+                'Correlativo' => null,
+            ];
+    
+            $sisData = SISFiliacionService::consulta(1, $params);
+            if($sisData['IdError']==='0'){
+                $filiacion = SisFiliacion::registraActualiza($sisData);
+            }
+        }
+
+        $data['paciente'] = $paciente;
+        $data['sisData'] = $sisData;
+        $data['filiacion'] = $filiacion;
 
         return response()->json($data);
     }

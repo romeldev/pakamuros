@@ -13,7 +13,16 @@
 
                 <v-row>
                     <v-col cols="12">
-                        <AtencionPaciente ref="atencionPaciente" />
+                        <AtencionPaciente ref="atencionPaciente"
+                            :paciente.sync="paciente"
+                            @change:paciente="handleChangePaciente"
+                        />
+
+                        <div class="v-messages theme--light error--text" role="alert" v-if="form.errors.has('IdPaciente')">
+                            <div class="v-messages__wrapper">
+                                <div class="v-messages__message">{{ form.errors.get('IdPaciente') }}</div>
+                            </div>
+                        </div>
                     </v-col>
 
                     <v-col cols="12" sm="6">
@@ -173,57 +182,12 @@
                         <v-row>
                             <!-- financiamiento -->
                             <v-col cols="12">
-                                <v-card outlined>
-                                    <v-card-subtitle>
-                                        FINANCIAMIENTO
-                                    </v-card-subtitle>
-                                    <v-card-text>
-                                        <v-row>
-                                            <!-- IdFuenteFinanciamiento -->
-                                            <v-col cols="12">
-                                                <v-select dense
-                                                    :items="meta.financiamientos"
-                                                    item-value="IdFuenteFinanciamiento"
-                                                    item-text="Descripcion"
-                                                    label="Fte. Financiam/IAFA"
-                                                    v-model="form.IdFuenteFinanciamiento"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('IdFuenteFinanciamiento')"
-                                                    :error-messages="form.errors.get('IdFuenteFinanciamiento')"
-                                                    @change="changeFuenteFinanciamiento()"
-                                                ></v-select>
-                                            </v-col>
-                                            <!-- IdFormaPago -->
-                                            <v-col cols="12">
-                                                <v-select dense
-                                                    :items="financiamientoTipos"
-                                                    item-value="idTipoFinanciamiento"
-                                                    item-text="Descripcion"
-                                                    label="Producto/Plan"
-                                                    v-model="form.IdFormaPago"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('IdFormaPago')"
-                                                    :error-messages="form.errors.get('IdFormaPago')"
-                                                ></v-select>
-                                            </v-col>
-
-                                            <!-- CodigoPrestacion -->
-                                            <v-col cols="12">
-                                                <v-autocomplete dense
-                                                    :items="sisServicios"
-                                                    item-value="dServicioCodigo"
-                                                    item-text="text"
-                                                    label="Cod.Prestacion (SIS)"
-                                                    v-model="form.CodigoPrestacion"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('CodigoPrestacion')"
-                                                    :error-messages="form.errors.get('CodigoPrestacion')"
-                                                    :disabled="form.IdFuenteFinanciamiento!=3"
-                                                ></v-autocomplete>
-                                            </v-col>
-                                        </v-row>
-                                    </v-card-text>
-                                </v-card>
+                                <AtencionFinanciamiento
+                                    ref="atencionFinanciamiento"
+                                    :form="form"
+                                    :meta="meta"
+                                    :paciente="paciente"
+                                />
                             </v-col>
 
                             <!-- referencia -->
@@ -312,10 +276,12 @@
 
 <script>
 import AtencionPaciente from './AtencionPaciente.vue'
+import AtencionFinanciamiento from './AtencionFinanciamiento.vue'
 
 export default {
     components: {
         AtencionPaciente,
+        AtencionFinanciamiento,
     },
 
     data() {
@@ -328,6 +294,8 @@ export default {
 
             IdAtencion: null,
             form: new Form({
+                IdPaciente: null,
+                idSiasis: null,
                 // ATENCION
                 IdAtencion: null,
                 IdTipoServicio: 2,
@@ -339,7 +307,7 @@ export default {
                 IdTipoEdad: null,
                 RecienNacido: null,
                 IdCamaIngreso: null,
-                IdTipoGravedad: null,
+                IdTipoGravedad: 1,
                 NombreAcompaniante: null,
 
                 // FINANCIAMIENTO
@@ -384,17 +352,15 @@ export default {
 
             medicosIngreso: [],
             camasIngreso: [],
-            financiamientoTipos: [],
-            sisServicios: [],
 
             index: null,
             action: null,
             searching: false,
 
             paciente: {
-                FechaNacimiento: '1995-08-15',
-                HoraNacimiento: '08:30',
-                IdTipoSexo: 1,
+                IdPaciente: null,
+                FechaNacimiento: null,
+                IdTipoSexo: null,
             }
         }
     },
@@ -406,6 +372,13 @@ export default {
     },
 
     watch: {
+        // 'paciente': {
+        //     deep: true,
+        //     handler(value){
+        //         this.form.IdPaciente = value.IdPaciente
+        //     }
+        // },
+
         'form.IdServicioIngreso': {
             handler(value){
                 if(value){
@@ -422,14 +395,23 @@ export default {
 
     mounted() {
         this.getMeta()
-        console.log('this.$refs.atencionPaciente', this.$refs.atencionPaciente)
-
         this.$nextTick(() => {
             this.$refs.atencionPaciente.loadData(1)
         })
     },
 
     methods: {
+
+        handleChangePaciente(paciente) {
+            // console.log('handleChangePaciente', paciente)
+            this.form.IdFuenteFinanciamiento = null,
+            this.form.IdFormaPago = null,
+            this.form.IdPaciente = paciente.IdPaciente
+            this.form.Edad = paciente.Edad,
+            this.form.IdTipoEdad = paciente.IdTipoEdad,
+            this.$refs.atencionFinanciamiento.getAfiliacion(paciente.IdPaciente)
+        },
+
         handleServicioIngreso() {
             this.form.IdMedicoIngreso = null
             this.form.IdCama = null
@@ -501,54 +483,6 @@ export default {
             this.form.NombreEstablecimientoOrigen = null
         },
 
-        changeFuenteFinanciamiento() {
-            this.form.IdFormaPago = null
-            this.form.CodigoPrestacion = null
-            this.getTiposFinanciamientos()
-
-            if(this.form.IdFuenteFinanciamiento==3) {
-                this.getSisServicios()
-            }
-        },
-
-        async getTiposFinanciamientos(){
-            this.financiamientoTipos = []
-            try {
-                const params = {
-                    service: 'getTiposFinanciamientosTarifaSeleccionarPorPlan',
-                    IdFuenteFinanciamiento: this.form.IdFuenteFinanciamiento
-                }
-                const {data} = await axios.get('/emergencia/common', {params})
-                this.financiamientoTipos = data.financiamiento_tipos
-
-                
-            } catch (error) {
-                console.error(error.message)
-            }
-        },
-
-        async getSisServicios() {
-            this.sisServicios = [];
-            try {
-                const params = {
-                    service: 'getSisServicios',
-                    edadYYYYMMDD: this.calEdadYYYYMMDD(this.paciente.FechaNacimiento, this.paciente.HoraNacimiento),
-                    IdTipoSexo: this.paciente.IdTipoSexo,
-                    IdFuenteFinanciamiento: this.form.IdFuenteFinanciamiento
-                }
-                const {data} = await axios.get('/common', {params})
-                this.sisServicios = data.servicios.map( item => {
-                    return {
-                        ...item,
-                        text: item.dServicioCodigo+'- '+item.dServicio
-                    }
-                })
-            } catch (error) {
-                console.log(error.message)
-                this.$toast('error', 'No se pudo recuperar los servicios SIS')
-            }
-        },
-
         openForm({action='create', item=null, index=null}){
             this.form.clear()
             this.form.reset()
@@ -602,6 +536,7 @@ export default {
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/atenciones`: `/emergencia/atenciones/${this.IdPaciente}`
                 const {data} = await this.form.submit(method, url)
+                return;
 
                 if( this.action== 'create'){
                     this.$toast('success', 'Atencion Registrada!')
@@ -621,39 +556,7 @@ export default {
             }
         },
 
-        calEdadYYYYMMDD(fechaNac, horaNac){
-            const fechaHoraNac = horaNac? fechaNac+' '+horaNac: fechaNac
-            let age = this.calEdad(fechaHoraNac)
-            let YYYYMMDD = age? [ ('0000'+age.years).slice(-4), ('00'+age.months).slice(-2), ('00'+age.days).slice(-2)].join(""): "00000000"
-            return YYYYMMDD
-        },
-
-        calEdad(date, inputFormat=null) {
-            if(!date) return null
-
-            // date = this.$moment(date, inputFormat)
-            date = this.$moment(date)
-            let now = this.$moment()
-
-            let years = now.diff(date, 'year');
-            date.add(years, 'years');
-
-            let months = now.diff(date, 'months');
-            date.add(months, 'months');
-
-            let days = now.diff(date, 'days');
-            date.add(days, 'days');
-
-            let hours = now.diff(date, 'hours');
-            date.add(hours, 'hours');
-
-            let minutes = now.diff(date, 'minutes');
-            date.add(minutes, 'minutes');
-
-            let seconds = now.diff(date, 'seconds');
-
-            return {years, months, days, hours, minutes, seconds}
-        },
+        
     }
 }
 </script>

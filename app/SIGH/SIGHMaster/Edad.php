@@ -6,6 +6,11 @@ use App\Models\ModelSIGH;
 
 class Edad extends ModelSIGH {
 
+    const YEARS = 1;
+    const MONTHS = 2;
+    const DAYS = 3;
+    const HOURS = 4;
+
     protected $table = 'TiposEdad';
     
     protected $primaryKey = 'IdTipoEdad';
@@ -20,4 +25,14 @@ class Edad extends ModelSIGH {
     protected $casts = [
         'IdTipoEdad' => 'integer'
     ];
+
+    public static function factorDias(): array
+    {
+        return [
+            self::YEARS => 365, 
+            self::MONTHS => 30, 
+            self::DAYS => 1, 
+            self::HOURS => 0
+        ];
+    }
 }

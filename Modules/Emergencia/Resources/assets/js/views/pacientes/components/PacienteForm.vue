@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" scrollable width="700">
+    <v-dialog v-model="dialog" scrollable width="700" persistent>
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon>{{icon}}</v-icon>

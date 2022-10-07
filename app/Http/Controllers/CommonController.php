@@ -210,4 +210,6 @@ class CommonController extends Controller
         $data['servicios'] = ProcedureSIS::SisServiciosSeleccionarPorFiltro($filtro);
         return response()->json($data);
     }
+
+    
 }

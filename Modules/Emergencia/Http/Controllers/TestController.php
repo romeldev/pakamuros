@@ -18,6 +18,7 @@ use App\SIGH\SIGHCommon\PacienteDatosAdd;
 use App\SIGH\SIGHCommon\HistoriaClinica;
 use App\SIGH\SIGHCommon\Medico;
 use App\SIGH\SIGHCommon\Servicio;
+use App\SIGH\SIGHCommon\SisFiliacion;
 use App\SIGH\SIGHCommon\Ubigeo;
 use App\SIGH\SIGHGalen\AdmisionEmergenciaAgregar;
 use App\SIGH\SIGHMaster\Idioma;
@@ -39,7 +40,11 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $this->consultaSIS($request);
+        // $this->consultaSIS($request);
+
+        $paciente = Paciente::find(1);
+
+        dd($paciente->IdTipoEdad, $paciente->Edad, $paciente->EdadText);
     }
 
     public function consultaSIS(Request $request)
@@ -60,7 +65,7 @@ class TestController extends Controller
 
 
         if($IdError==0){
-            SISFiliacionService::registraActualiza($data);
+            SisFiliacion::registraActualiza($data);
         }
     }
 }

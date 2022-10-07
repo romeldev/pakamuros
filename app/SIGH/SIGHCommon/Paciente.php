@@ -4,6 +4,12 @@ namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
 use App\SIGH\SIGHMaster\Distrito;
+use App\SIGH\SIGHMaster\Edad;
+use App\SIGH\SIGHMaster\EstadoCivil;
+use App\SIGH\SIGHMaster\Etnia;
+use App\SIGH\SIGHMaster\Idioma;
+use App\SIGH\SIGHMaster\Ocupacion;
+use App\SIGH\SIGHMaster\Sexo;
 use sghTipoNumeracionDeNroHistoria;
 
 class Paciente extends ModelSIGH {
@@ -90,13 +96,71 @@ class Paciente extends ModelSIGH {
 
     public function getApellidosNombresAttribute()
     {
-        return implode(" ", [
+        return trim(implode(" ", [
             $this->ApellidoPaterno,
             $this->ApellidoMaterno,
             $this->PrimerNombre,
             $this->SeguroSegundo,
-        ]);
+        ]));
     }
+
+    public function getEdadTextAttribute()
+    {
+        $IdTipoEdad = $this->IdTipoEdad;
+        $Edad = $this->Edad;
+
+        if($IdTipoEdad == Edad::YEARS) {
+            return "$Edad años";
+        }else if($IdTipoEdad == Edad::MONTHS) {
+            return "$Edad meses";
+        }else if($IdTipoEdad == Edad::DAYS) {
+            return "$Edad dias";
+        }else if($IdTipoEdad == Edad::HOURS) {
+            return "$Edad horas";
+        }
+        return null;
+    }
+
+    public function getIdTipoEdadAttribute()
+    {
+        if(!$this->FechaNacimiento) return null;
+        $years = $this->FechaNacimiento->diff(now())->format('%y');
+        if($years > 0){
+            return Edad::YEARS;
+        }else{
+            $months = $this->FechaNacimiento->diff(now())->format('%m');
+            if($months > 0) {
+                return Edad::MONTHS;
+            }else {
+                $days = $this->FechaNacimiento->diff(now())->format('%d');
+                if($days > 0) {
+                    return Edad::DAYS;
+                }else {
+                    return Edad::HOURS;
+                }
+            }
+        }
+    }
+
+    public function getEdadAttribute()
+    {
+        if(!$this->FechaNacimiento) return null;
+
+        $IdTipoEdad = $this->IdTipoEdad;
+
+        if($IdTipoEdad == Edad::YEARS) {
+            return $this->FechaNacimiento->diff(now())->format('%y');
+        }else if($IdTipoEdad == Edad::MONTHS) {
+            return $this->FechaNacimiento->diff(now())->format('%m');
+        }else if($IdTipoEdad == Edad::DAYS) {
+            return $this->FechaNacimiento->diff(now())->format('%d');
+        }else if($IdTipoEdad == Edad::HOURS) {
+            return $this->FechaNacimiento->diff(now())->format('%h');
+        }
+        
+        return null;
+    }
+
 
     public function makeAutogenerado()
     {
@@ -146,6 +210,31 @@ class Paciente extends ModelSIGH {
     public function distritoNacimiento()
     {
         return $this->belongsTo(Distrito::class, 'IdDistritoNacimiento', 'IdDistrito');
+    }
+
+    public function sexo()
+    {
+        return $this->belongsTo(Sexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
+    }
+
+    public function etnia()
+    {
+        return $this->belongsTo(Etnia::class, 'IdEtnia', 'codetni')->withDefault();
+    }
+
+    public function idioma()
+    {
+        return $this->belongsTo(Idioma::class, 'IdIdioma', 'IdIdioma')->withDefault();
+    }
+
+    public function estadoCivil()
+    {
+        return $this->belongsTo(EstadoCivil::class, 'IdEstadoCivil', 'IdEstadoCivil')->withDefault();
+    }
+
+    public function ocupacion()
+    {
+        return $this->belongsTo(Ocupacion::class, 'IdTipoOcupacion', 'IdTipoOcupacion')->withDefault();
     }
 
     public function verificarRepetidos()
@@ -226,7 +315,9 @@ class Paciente extends ModelSIGH {
         $datosAdicionales = $this->saveDatosAdicionales();
 
         // HISTORIA CLINICA
-        $historia = $this->saveHistoria($request);
+        if(!$this->IdPaciente){
+            $historia = $this->saveHistoria($request);
+        }
 
         // SUNASA
         $sunasa = $this->saveSunasa($request);
