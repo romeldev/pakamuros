@@ -86,7 +86,7 @@
 
 /*CONDICIONES DENTALES*/
 
-svg * {
+svg .svg-odonto-container * {
     stroke-width: 4px;
 }
 

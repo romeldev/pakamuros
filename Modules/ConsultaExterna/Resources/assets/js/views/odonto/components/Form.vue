@@ -227,6 +227,9 @@
                 @dienteSelected="dienteSelected"
               ></Odontograma>
             </div>
+            <div class="col-auto text-center">
+              <RiesgoCariesForm></RiesgoCariesForm>
+            </div>
           </div>
         </v-tab-item>
         <v-tab-item>
@@ -239,10 +242,11 @@
 <script>
 import Odontograma from "./Odontograma.vue";
 import Tratamiento from "./tratamientos/Index.vue";
+import RiesgoCariesForm from "./RiesgoCariesForm.vue";
 import { mapMutations, mapActions, mapState } from "vuex";
 export default {
   props: { apiResource: { type: String } },
-  components: { Odontograma, Tratamiento },
+  components: { Odontograma, Tratamiento, RiesgoCariesForm },
   data: () => ({
     tab: 0,
     icon: "mdi-clipboard-list",

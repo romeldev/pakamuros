@@ -1,7 +1,7 @@
 @php
 $cond = needle($customDiente)->preProcCond;
 @endphp
-<svg viewBox="0 0 53 160" class="{{ $diente->transform_svg }}">
+<svg viewBox="0 0 53 160" class="svg-odonto-container {{ $diente->transform_svg }}">
     <text x="23" y="152">
       {{$diente->Name}}
     </text>

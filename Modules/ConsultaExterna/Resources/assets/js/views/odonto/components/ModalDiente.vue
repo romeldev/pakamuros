@@ -47,7 +47,7 @@
                         :oclusal="form.tipo_oclusal"
                         :condiciones="condiciones"
                         @seccionClick="seccionSelected"
-                        class="svg-hover"
+                        class="svg-hover svg-odonto-container"
                       ></component>
                     </div>
                   </div>

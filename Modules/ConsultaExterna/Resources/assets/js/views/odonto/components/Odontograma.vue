@@ -17,7 +17,7 @@
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
-            class="svg-hover"
+            class="svg-hover svg-odonto-container"
             >{{ `${i.cuadrante}${i.posicion}` }}
           </component>
         </div>
@@ -40,7 +40,7 @@
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
-            class="svg-hover"
+            class="svg-hover svg-odonto-container"
             >{{ `${i.cuadrante}${i.posicion}` }}
           </component>
         </div>
@@ -60,7 +60,7 @@
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
-            class="svg-hover"
+            class="svg-hover svg-odonto-container"
             >{{ `${i.cuadrante}${i.posicion}` }}
           </component>
           <strong class="info-text-xs" :class="[i.getClassText]">{{
@@ -83,7 +83,7 @@
             :raiz="i.tipo_raiz"
             :oclusal="i.tipo_oclusal"
             :condiciones="i.condiciones"
-            class="svg-hover"
+            class="svg-hover svg-odonto-container"
             >{{ `${i.cuadrante}${i.posicion}` }}
           </component>
           <strong class="info-text-xs" :class="[i.getClassText]">{{
