@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Procedure;
+use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHMaster\CausaEM;
 use App\SIGH\SIGHMaster\DocIdentidad;
 use App\SIGH\SIGHMaster\Edad;
@@ -73,7 +74,8 @@ class CommonController extends Controller
         $data['gravedades'] = Gravedad::get();
         $data['referenciaTipos'] = TipoReferencia::get();
         $data['causasEM'] = CausaEM::get(['IdCausaExternaMorbilidad', 'Descripcion']);
-        $data['refServicios'] = SuSaludUPS::get();
+        $data['servicios'] = Servicio::where('IdTipoServicio', 2)->get(['IdServicio', 'IdEspecialidad', 'Codigo', 'Nombre', 'EsObservacionEmergencia']);
+        $data['edades'] = Edad::get(['IdTipoEdad', 'Descripcion']);
         return response()->json($data);
     }
 

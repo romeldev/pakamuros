@@ -187,7 +187,7 @@ export default {
 
         async openForm() {
             this.dialog = true
-            await this.buscar()
+            // await this.buscar()
             this.selectDefaultDepartamento()
         },
 

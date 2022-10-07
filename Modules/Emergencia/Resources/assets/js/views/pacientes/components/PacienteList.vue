@@ -153,7 +153,7 @@ export default {
                 }
                 const {data} = await this.form.get('/emergencia/pacientes', {params})
                 this.items = data.data
-                this.totalItems = data.total
+                this.totalItems = data.meta.total
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
