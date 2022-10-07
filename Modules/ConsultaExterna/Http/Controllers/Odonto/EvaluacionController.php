@@ -41,7 +41,7 @@ class EvaluacionController extends Controller
         $odonto = Odontograma::first();
         $data['odontograma'] =  $odonto->original_dientes;
         $data['evaluacion'] = ((new EvaluacionResource($evaluacion))->response()->getData(true))['data'];
-        //dd($data['evaluacion']['dientesIniciales'][15]);
+        //dd($data['evaluacion']['dientesIniciales']);
         //dd($data['evaluacion']);
         $pdf = snappy([
             "title" => "FICHA EVALUCIÓN ODONTOLÓGICA",

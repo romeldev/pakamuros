@@ -196,7 +196,7 @@ if ($diente->id == 16) {
         </g>
     @endif
     @if (needle($cond)->espigo_munon)
-        <g  class="{{ needle(needle($cond)->espigo_munon)->getClasses }}">
+        <g class="{{ needle(needle($cond)->espigo_munon)->getClasses }}">
             <polygon points="20,90 40,90 40,110 20,110" />
             <line x1="30" y1="90" x2="20" y2="45"></line>
             <line x1="30" y1="90" x2="30" y2="45"></line>
@@ -226,6 +226,19 @@ if ($diente->id == 16) {
             <polyline points="20,130 30,120 40,130"></polyline>
         </g>
     @endif
+    @if (needle($cond)->pieza_dentaria_clavija)
+        <g class="svg-blue {{ needle(needle($cond)->pieza_dentaria_clavija)->getClasses }}">
+            <polygon points="18,40 30,20 42,40" />
+        </g>
+    @endif
+    @if (needle($cond)->pieza_dentaria_supernumeraria)
+        <g class="svg-blue {{ needle(needle($cond)->pieza_dentaria_supernumeraria)->getClasses }}">
+            <circle cx="10" cy="60" r="10" />
+            <text x="5" y="65">
+                S
+            </text>
+        </g>
+    @endif
     @if (needle($cond)->pulpotomia)
         <g class="{{ needle(needle($cond)->pulpotomia)->getClasses }}">
             <polygon points="20,90 40,90 40,110 20,110" />
@@ -234,6 +247,40 @@ if ($diente->id == 16) {
     @if (needle($cond)->tratamiento_conducto)
         <g class="{{ needle(needle($cond)->tratamiento_conducto)->getClasses }}">
             <line x1="30" y1="50" x2="30" y2="100"></line>
+        </g>
+    @endif
+    @if (needle($cond)->frac_dental_corona)
+        <g class="{{ needle(needle($cond)->frac_dental_corona)->getClasses }}">
+            <line x1="10" y1="100" x2="50" y2="80"></line>
+        </g>
+    @endif
+    @if (needle($cond)->frac_dental_raiz)
+        <g class="{{ needle(needle($cond)->frac_dental_raiz)->getClasses }}">
+            <line x1="10" y1="90" x2="30" y2="50"></line>
+        </g>
+    @endif
+    @if (needle($cond)->protesis_dental_parcial_fija)
+        <g class="{{ needle(needle($cond)->protesis_dental_parcial_fija)->getClasses }}">
+            <line x1="0" y1="24" x2="53" y2="24"></line>
+            <line x1="30" y1="24" x2="30" y2="35"></line>
+        </g>
+    @endif
+    @if (needle($cond)->protesis_dental_completa)
+        <g class="{{ needle(needle($cond)->protesis_dental_completa)->getClasses }}">
+            <line x1="0" y1="24" x2="53" y2="24"></line>
+            <line x1="0" y1="32" x2="53" y2="32"></line>
+        </g>
+    @endif
+    @if (needle($cond)->protesis_dental_parcial_removible)
+        <g class="{{ needle(needle($cond)->protesis_dental_parcial_removible)->getClasses }}">
+            <line x1="0" y1="24" x2="53" y2="24"></line>
+            <line x1="0" y1="32" x2="53" y2="32"></line>
+        </g>
+    @endif
+    @if (needle($cond)->sellantes)
+        <g class="{{ needle(needle($cond)->sellantes)->getClasses }}">
+            <line x1="20" y1="100" x2="40" y2="100"></line>
+            <line x1="30" y1="90" x2="30" y2="110"></line>
         </g>
     @endif
 </svg>

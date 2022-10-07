@@ -181,6 +181,50 @@
       v-if="condiciones.has('tratamiento_conducto')"
       :class="[needle(condiciones.get('tratamiento_conducto')).getClasses]"
     ></TratamientoConducto>
+    <FractCorona
+      transform="translate(0 -20)"
+      v-if="condiciones.has('frac_dental_corona')"
+      :class="[needle(condiciones.get('frac_dental_corona')).getClasses]"
+    ></FractCorona>
+    <FractRaiz
+      transform="translate(15 20)"
+      v-if="condiciones.has('frac_dental_raiz')"
+      :class="[needle(condiciones.get('frac_dental_raiz')).getClasses]"
+    ></FractRaiz>
+    <ProtesisParcialFija
+      transform="scale(1 -1) translate(0 -160)"
+      v-if="condiciones.has('protesis_dental_parcial_fija')"
+      :class="[
+        needle(condiciones.get('protesis_dental_parcial_fija')).getClasses,
+      ]"
+    ></ProtesisParcialFija>
+    <ProtesisCompleta
+      transform="translate(0 100)"
+      v-if="condiciones.has('protesis_dental_completa')"
+      :class="[needle(condiciones.get('protesis_dental_completa')).getClasses]"
+    ></ProtesisCompleta>
+    <ProtesisParcialRem
+      transform="translate(0 100)"
+      v-if="condiciones.has('protesis_dental_parcial_removible')"
+      :class="[
+        needle(condiciones.get('protesis_dental_parcial_removible')).getClasses,
+      ]"
+    ></ProtesisParcialRem>
+    <PiezaClavija
+      transform="scale(1 -1) translate(0 -160)"
+      v-if="condiciones.has('pieza_dentaria_clavija')"
+      :class="[needle(condiciones.get('pieza_dentaria_clavija')).getClasses]"
+    ></PiezaClavija>
+    <PiezaSupernumeraria
+      transform="translate(0 40)"
+      v-if="condiciones.has('pieza_dentaria_supernumeraria')"
+      :class="[needle(condiciones.get('pieza_dentaria_supernumeraria')).getClasses]"
+    ></PiezaSupernumeraria>
+    <Sellantes
+      transform="translate(0 -40)"
+      v-if="condiciones.has('sellantes')"
+      :class="[needle(condiciones.get('sellantes')).getClasses]"
+    ></Sellantes>
   </svg>
 </template>
 

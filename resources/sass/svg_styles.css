@@ -174,3 +174,26 @@ svg * {
     stroke: #ff0000;
     stroke-width: 4px!important;
 }
+.svg-frac-dental-corona{
+    stroke: #ff0000;
+}
+.svg-frac-dental-raiz{
+    stroke: #ff0000;
+}
+.svg-protesis-dental-parcial-removible *{
+    stroke-width: 2px!important;
+}
+.svg-superficie-desgastada{
+    stroke: #ff0000;
+    stroke-width: 4px!important;
+    stroke-dasharray: 5, 5;
+}
+.svg-pieza-dentaria-clavija{
+    fill: none;
+    stroke: blue;
+}
+.svg-pieza-dentaria-supernumeraria *{
+    fill: none;
+    stroke-width: 1px!important;
+    stroke: blue;
+}

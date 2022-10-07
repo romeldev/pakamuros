@@ -145,6 +145,44 @@
       v-if="condiciones.has('tratamiento_conducto')"
       :class="[needle(condiciones.get('tratamiento_conducto')).getClasses]"
     ></TratamientoConducto>
+    <FractCorona
+      v-if="condiciones.has('frac_dental_corona')"
+      :class="[needle(condiciones.get('frac_dental_corona')).getClasses]"
+    ></FractCorona>
+    <FractRaiz
+      v-if="condiciones.has('frac_dental_raiz')"
+      :class="[needle(condiciones.get('frac_dental_raiz')).getClasses]"
+    ></FractRaiz>
+    <ProtesisParcialFija
+      v-if="condiciones.has('protesis_dental_parcial_fija')"
+      :class="[
+        needle(condiciones.get('protesis_dental_parcial_fija')).getClasses,
+      ]"
+    ></ProtesisParcialFija>
+    <ProtesisCompleta
+      v-if="condiciones.has('protesis_dental_completa')"
+      :class="[needle(condiciones.get('protesis_dental_completa')).getClasses]"
+    ></ProtesisCompleta>
+    <ProtesisParcialRem
+      v-if="condiciones.has('protesis_dental_parcial_removible')"
+      :class="[
+        needle(condiciones.get('protesis_dental_parcial_removible')).getClasses,
+      ]"
+    ></ProtesisParcialRem>
+    <PiezaClavija
+      v-if="condiciones.has('pieza_dentaria_clavija')"
+      :class="[needle(condiciones.get('pieza_dentaria_clavija')).getClasses]"
+    ></PiezaClavija>
+    <PiezaSupernumeraria
+      v-if="condiciones.has('pieza_dentaria_supernumeraria')"
+      :class="[
+        needle(condiciones.get('pieza_dentaria_supernumeraria')).getClasses,
+      ]"
+    ></PiezaSupernumeraria>
+    <Sellantes
+      v-if="condiciones.has('sellantes')"
+      :class="[needle(condiciones.get('sellantes')).getClasses]"
+    ></Sellantes>
   </svg>
 </template>
 
@@ -162,6 +200,7 @@ import OcluTipoCincoA from "../oclusales/TipoCincoA.vue";
 import OcluTipoCincoB from "../oclusales/TipoCincoB.vue";
 import OcluTipoCincoC from "../oclusales/TipoCincoC.vue";
 import condComp from "../condiciones";
+import FractCorona from "../condiciones/FractCorona.vue";
 export default {
   name: "Diente",
   props: {
@@ -182,6 +221,7 @@ export default {
     OcluTipoCincoA,
     OcluTipoCincoB,
     OcluTipoCincoC,
+    FractCorona,
     ...condComp,
   },
   methods: {

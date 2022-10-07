@@ -175,8 +175,22 @@ class CreateCeOdontCondicionesTable extends Migration
             [
                 'nombre' => 'FRACTURA DENTAL',
                 'clave' => 'frac_dental',
-                'no_seccion' => true,
-                'texto_class' => 'red--text',
+                'childs' => [
+                    [
+                        'nombre' => 'CORONA',
+                        'clave' => 'corona',
+                        'mixed' => true,
+                        'no_seccion' => true,
+                        'texto_class' => 'red--text',
+                    ],
+                    [
+                        'nombre' => 'RAIZ',
+                        'clave' => 'raiz',
+                        'no_seccion' => true,
+                        'mixed' => true,
+                        'texto_class' => 'red--text',
+                    ],
+                ]
             ],
             [
                 'nombre' => 'FUSION',
@@ -195,6 +209,7 @@ class CreateCeOdontCondicionesTable extends Migration
                 'clave' => 'giroversion',
                 'no_seccion' => true,
                 'mixed' => true,
+                'activo' => false,
             ],
             [
                 'nombre' => 'IMPACTACION',
@@ -412,15 +427,8 @@ class CreateCeOdontCondicionesTable extends Migration
                         'mixed' => true,
                     ],
                     [
-                        'nombre' => 'COMPLETA SUPERIOR',
-                        'clave' => 'completa_superior',
-                        'tiene_estado' => true,
-                        'no_seccion' => true,
-                        'mixed' => true,
-                    ],
-                    [
-                        'nombre' => 'COMPLETA INFERIOR',
-                        'clave' => 'completa_superior',
+                        'nombre' => 'COMPLETA',
+                        'clave' => 'completa',
                         'tiene_estado' => true,
                         'no_seccion' => true,
                         'mixed' => true,
@@ -489,13 +497,15 @@ class CreateCeOdontCondicionesTable extends Migration
             [
                 'nombre' => 'SELLANTES',
                 'clave' => 'sellantes',
+                'no_seccion' => true,
                 'tiene_estado' => true,
                 'texto' => 'S'
             ],
             [
                 'nombre' => 'SUPERFICIE DESGASTADA',
                 'clave' => 'superficie_desgastada',
-                'texto' => 'DES'
+                'texto' => 'DES',
+                'texto_class' => 'red--text',
             ],
             [
                 'nombre' => 'TRATAMIENTO DE CONDUCTO',
@@ -521,6 +531,7 @@ class CreateCeOdontCondicionesTable extends Migration
                 'clave' => 'transposicion_dentaria',
                 'no_seccion' => true,
                 'mixed' => true,
+                'activo' => false,
             ],
 
         ];
@@ -550,6 +561,7 @@ class CreateCeOdontCondicionesTable extends Migration
         $new->texto_class  = $texto_class;
         $new->clave        = $clave;
         $new->texto        = $texto;
+        $new->activo        = needle($tratamiento)->activo ?? True;
         $new->save();
         if (isset($tratamiento['childs'])) {
             foreach ($tratamiento['childs'] as $child) {
