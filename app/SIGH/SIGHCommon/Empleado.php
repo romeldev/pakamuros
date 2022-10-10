@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
+use App\SIGH\SIGHMaster\TipoEmpleado;
 
 class Empleado extends ModelSIGH {
 
@@ -41,5 +42,10 @@ class Empleado extends ModelSIGH {
     public function getApellidosNombresAttribute()
     {
         return implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]);
+    }
+
+    public function tipoEmpleado()
+    {
+        return $this->belongsTo(TipoEmpleado::class, 'IdTipoEmpleado', 'IdTipoEmpleado');
     }
 }

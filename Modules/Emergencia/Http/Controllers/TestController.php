@@ -42,6 +42,10 @@ class TestController extends Controller
     {
         // $this->consultaSIS($request);
 
+        $x = Procedure::HistoriaClinicaEsNueva('72195', '1');
+
+        dd($x);
+
         $paciente = Paciente::find(1);
 
         dd($paciente->IdTipoEdad, $paciente->Edad, $paciente->EdadText);

@@ -5,7 +5,9 @@
                 <v-col cols="12" class="d-flex">
                     <v-icon left>{{icon}}</v-icon>
                         {{ title }} 
-                        <v-icon @click="getData()">mdi-magnify</v-icon>
+                        <v-btn icon class="ml-3" :loading="loading">
+                            <v-icon @click="getData()">mdi-magnify</v-icon>
+                        </v-btn>
                         <v-spacer></v-spacer>
                         <v-btn color="primary" small @click="clickCrud('create', null, null)">
                             <v-icon left>mdi-plus</v-icon>
@@ -16,6 +18,32 @@
                 <!-- fitro -->
                 <v-col cols="12">
                     <v-row>
+                        <!-- Fecha -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-text-field dense clearable
+                                type="date"
+                                label="Fecha"
+                                v-model="form.Fecha"
+                                hide-details="auto"
+                                :error="form.errors.has('Fecha')"
+                                :error-messages="form.errors.get('Fecha')"
+                                @change="getData()"
+                            ></v-text-field>
+                        </v-col>
+
+                        <!-- NroCuenta -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-text-field dense
+                                type="search"
+                                label="N° Cuenta"
+                                v-model="form.NroCuenta"
+                                hide-details="auto"
+                                :error="form.errors.has('NroCuenta')"
+                                :error-messages="form.errors.get('NroCuenta')"
+                                @search="getData()"
+                            ></v-text-field>
+                        </v-col>
+
                         <!-- NroDocumento -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
@@ -42,18 +70,32 @@
                             ></v-text-field>
                         </v-col>
 
-                        <!-- AppelidosNombres -->
+                        <!-- ApellidosNombres -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 type="search"
                                 label="Apellidos"
-                                v-model="form.AppelidosNombres"
+                                v-model="form.ApellidosNombres"
                                 hide-details="auto"
-                                :error="form.errors.has('AppelidosNombres')"
-                                :error-messages="form.errors.get('AppelidosNombres')"
+                                :error="form.errors.has('ApellidosNombres')"
+                                :error-messages="form.errors.get('ApellidosNombres')"
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
+
+                        <!-- IdServicio -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-select dense
+                                type="search"
+                                label="Servicio"
+                                v-model="form.IdServicio"
+                                hide-details="auto"
+                                :error="form.errors.has('IdServicio')"
+                                :error-messages="form.errors.get('IdServicio')"
+                                @search="getData()"
+                            ></v-select>
+                        </v-col>
+
                     </v-row>
                 </v-col>
             </v-row>
@@ -70,8 +112,11 @@
                 :options.sync="options"
                 :server-items-length="totalItems"
             >
-                <template v-slot:[`item.FechaNacimiento`]="{ item }" >
-                    {{ item.FechaNacimiento | moment('DD/MM/YYYY HH:mm') }}
+                <template v-slot:[`item.FechaIngreso`]="{ item }" >
+                    {{ item.FechaIngreso | moment('DD/MM/YYYY') }}
+                </template>
+                <template v-slot:[`item.FechaEgreso`]="{ item }" >
+                    {{ item.FechaEgreso? ( $moment(item.FechaEgreso).format('DD/MM/YYYY')): '' }}
                 </template>
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="clickCrud('edit', item, index )" icon small>
@@ -92,18 +137,38 @@ export default {
             loading: false,
 
             form: new Form({
+                // Fecha: this.$moment().format('YYYY-MM-DD'),
+                Fecha: null,
+                NroCuenta: null,
                 NroDocumento: null,
                 NroHistoriaClinica: null,
-                AppelidosNombres: null,
+                ApellidosNombres: null,
+                IdServicio: null,
             }),
 
+            // headers: [
+            //     { text: 'Historia', value: 'NroHistoriaClinica' },
+            //     { text: 'Paciente', value: 'ApellidosNombres' },
+            //     { text: 'Documento', value: 'NroDocumento' },
+            //     { text: 'Ficha Familiar', value: 'FichaFamiliar' },
+            //     { text: 'F.Nacimiento', value: 'FechaNacimiento' },
+            //     { text: 'Tipo', value: 'DescripcionTipoNumeracion' },
+            //     { text: '', value: 'actions' },
+            // ],
+
             headers: [
+                { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
+                { text: 'Paciente', value: 'Paciente' },
                 { text: 'Historia', value: 'NroHistoriaClinica' },
-                { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Documento', value: 'NroDocumento' },
-                { text: 'Ficha Familiar', value: 'FichaFamiliar' },
-                { text: 'F.Nacimiento', value: 'FechaNacimiento' },
-                { text: 'Tipo', value: 'DescripcionTipoNumeracion' },
+                // { text: 'F.Nacimiento', value: 'FechaNacimiento' },
+                { text: 'F.Ingreso', value: 'FechaIngreso' },
+                { text: 'F.Egreso', value: 'FechaEgreso' },
+                { text: 'Servicio Actual', value: 'ServicioActual' },
+                { text: 'Pago Consulta', value: 'text' },
+                { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
+                // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
+                { text: 'Plan', value: 'Plan' },
+                { text: 'Usuario', value: 'text' },
                 { text: '', value: 'actions' },
             ],
 

@@ -21,7 +21,7 @@ class ReglasFacturacion
     public static function ObtenerCodigoDeConsultaDeEmergencia()
     {
         $parametro = Parametro::firstWhere(['Tipo'=>'Facturacion', 'codigo'=> 'CONSULTA_EMERGENCIA']);   
-        return $parametro? $parametro->ValorInt: null;
+        return $parametro? $parametro->ValorInt: 0;
     }
 
     public static function CatalogoServiciosHospSeleccionarPorId($IdCatalogoServicio, $IdTipoFinanciamiento)

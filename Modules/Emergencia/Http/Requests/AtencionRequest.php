@@ -100,7 +100,7 @@ class AtencionRequest extends FormRequest
         }
 
         if( $servicio->soloTipoSexo!=3 && $servicio->soloTipoSexo!=$this->IdTipoSexo ) {
-            $errors['IdServicioIngreso'][] = "La sexo del paciente no aplica en este servicio";
+            $errors['IdServicioIngreso'][] = "El sexo del paciente no aplica en este servicio";
         }
 
         return $errors;

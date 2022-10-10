@@ -33,6 +33,8 @@ class ReglasComunes {
     )
     {
 
+        // dd($FechaIngreso);
+
         // $atenciones = Procedure::TiposCondicionPacienteCondicionAlEstablecimientoYservicio('50439', '24-09-2022', '13');
         $atenciones = Procedure::TiposCondicionPacienteCondicionAlEstablecimientoYservicio($IdPaciente, Format($FechaIngreso, 'd-m-Y'), $IdAtencion);
         $atenciones = collect($atenciones);

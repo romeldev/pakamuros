@@ -249,6 +249,14 @@
                             </v-col>
                         </v-row>
                     </v-col>
+
+                    <v-col cols="12">
+                        <AtencionCausasEM
+                            ref="atencionCausasEM"
+                            :form="form"
+                            :causas-em="meta.causasEM"
+                        />
+                    </v-col>
                 </v-row>
 
             </v-card-text>
@@ -277,11 +285,13 @@
 <script>
 import AtencionPaciente from './AtencionPaciente.vue'
 import AtencionFinanciamiento from './AtencionFinanciamiento.vue'
+import AtencionCausasEM from './AtencionCausasEM.vue'
 
 export default {
     components: {
         AtencionPaciente,
         AtencionFinanciamiento,
+        AtencionCausasEM,
     },
 
     data() {
@@ -305,6 +315,7 @@ export default {
                 IdMedicoIngreso: null,
                 Edad: null,
                 IdTipoEdad: null,
+                IdTipoSexo: null,
                 RecienNacido: null,
                 IdCamaIngreso: null,
                 IdTipoGravedad: 1,
@@ -328,18 +339,25 @@ export default {
                 //control
                 IdEspecialidad: null,
                 EsObservacionEmergencia: null,
+
+                // Causas externas de morvilidad
+                IdCausaExternaMorbilidad: null,
+                IdLugarEvento: null,
+                IdTipoEvento: null,
+                IdSeguridad: null,
+                IdRelacionAgresorVictima: null,
+                IdClaseAccidente: null,
+                IdTipoVehiculo: null,
+                IdTipoTransporte: null,
+                IdUbicacionLesionado: null,
+                IdPosicionLesionadoALAB: null,
+                IdGrupoOcupacionalALAB: null,
+                IdTipoAgenteAGAN: null,
             }),
 
             actions: 'create',
 
             meta: {
-                // servicioTipos: [],
-                // origenTipos: [],
-                // servicios: [],
-                // edades: [],
-                // financiamientos: [],
-                // referenciaTipos: [],
-
                 servicioTipos: [],  //OK
                 origenes: [],       //OK
                 financiamientos: [],//OK
@@ -395,20 +413,21 @@ export default {
 
     mounted() {
         this.getMeta()
-        this.$nextTick(() => {
-            this.$refs.atencionPaciente.loadData(1)
-        })
+        // this.$nextTick(() => {
+        //     this.$refs.atencionPaciente.loadData(1)
+        // })
     },
 
     methods: {
 
         handleChangePaciente(paciente) {
             // console.log('handleChangePaciente', paciente)
-            this.form.IdFuenteFinanciamiento = null,
-            this.form.IdFormaPago = null,
+            this.form.IdFuenteFinanciamiento = null
+            this.form.IdFormaPago = null
             this.form.IdPaciente = paciente.IdPaciente
-            this.form.Edad = paciente.Edad,
-            this.form.IdTipoEdad = paciente.IdTipoEdad,
+            this.form.Edad = paciente.Edad
+            this.form.IdTipoEdad = paciente.IdTipoEdad
+            this.form.IdTipoSexo = paciente.IdTipoSexo
             this.$refs.atencionFinanciamiento.getAfiliacion(paciente.IdPaciente)
         },
 

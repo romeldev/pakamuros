@@ -7,7 +7,10 @@ use App\Models\ModelSIGH;
 class AtencionDatosAdicionales extends ModelSIGH {
 
     protected $table = 'AtencionesDatosAdicionales';
+
     protected $primaryKey = 'idAtencion';
+
+    public $incrementing = false;
 
     protected $fillable = [
         'DireccionDomicilio',

@@ -9,7 +9,7 @@ use App\SIGH\SIGHCommon\Servicio;
 class Procedure
 {
 	public static function DB() {
-		return DB::connection('sqlsrv_sigh');
+		return DB::connection('sigh');
 	}
 
 	public static function FarmMovimientoSeleccionarPorFechasCabecera($FechaInicial, $HoraInicial, $FechaFinal, $HoraFinal, $TodasFarmacias, $IdAlmacen) {
@@ -1319,8 +1319,14 @@ class Procedure
 	}
 
 	public static function HistoriaClinicaEsNueva($nroHistoriaClinica, $idTipoNumeracion) {
-		$data = self::DB()->select("EXEC HistoriaClinicaEsNueva ?,?", [$nroHistoriaClinica, $idTipoNumeracion]);
-		return $data;
+
+		$sql = "
+		DECLARE @esNueva VARCHAR
+		EXEC HistoriaClinicaEsNueva @esNueva output, ?, ?
+		SELECT @esNueva AS esNueva
+		";
+		$data = self::DB()->select($sql, [$nroHistoriaClinica, $idTipoNumeracion]);
+		return $data[0]->esNueva;
 	}
 
 	public static function his_tabetniaSeleccionarTodos() {
@@ -17669,7 +17675,38 @@ class Procedure
 	}
 
 	public static function FactOrdenServicioPagosPorIdAtencion($idAtencion) {
-		$data = self::DB()->select("EXEC FactOrdenServicioPagosPorIdAtencion ?", [$idAtencion]);
+
+		// SELECT
+		// 	dbo.FactOrdenServicioPagos.idOrdenPago,
+		// 	dbo.FactOrdenServicio.IdCuentaAtencion,
+		// 	dbo.FactOrdenServicio.FechaCreacion, 
+		// 	dbo.Atenciones.IdAtencion,
+		// 	dbo.FactOrdenServicio.IdPuntoCarga,
+		// 	dbo.FactOrdenServicioPagos.idOrden 
+		// FROM dbo.FactOrdenServicio
+		// 	INNER JOIN dbo.Atenciones ON dbo.FactOrdenServicio.IdCuentaAtencion = dbo.Atenciones.IdCuentaAtencion
+		// 	INNER JOIN dbo.FactOrdenServicioPagos ON dbo.FactOrdenServicio.IdOrden = dbo.FactOrdenServicioPagos.idOrden
+		// WHERE dbo.Atenciones.IdAtencion = @idAtencion
+		// AND dbo.FactOrdenServicio.IdEstadoFacturacion = 1
+		// ORDER BY dbo.FactOrdenServicio.FechaCreacion
+
+		$data = self::DB()->table('FactOrdenServicio')
+		->leftJoin('Atenciones', 'FactOrdenServicio.IdCuentaAtencion', 'Atenciones.IdCuentaAtencion')
+		->leftJoin('FactOrdenServicioPagos', 'FactOrdenServicio.IdOrden', 'FactOrdenServicioPagos.idOrden')
+		->where('Atenciones.IdAtencion', $idAtencion)
+		->where('FactOrdenServicio.IdEstadoFacturacion', 1)
+		->select(
+			'FactOrdenServicioPagos.idOrdenPago',
+			'FactOrdenServicio.IdCuentaAtencion',
+			'FactOrdenServicio.FechaCreacion', 
+			'Atenciones.IdAtencion',
+			'FactOrdenServicio.IdPuntoCarga',
+			'FactOrdenServicioPagos.idOrden',
+		)
+		->orderBy('FactOrdenServicio.FechaCreacion')
+		->get();
+
+		// $data = self::DB()->select("EXEC FactOrdenServicioPagosPorIdAtencion ?", [$idAtencion]);
 		return $data;
 	}
 
