@@ -3459,7 +3459,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_
 
 
 // module
-exports.push([module.i, "\ntd[data-v-7040bbca] {\r\n  color: black;\r\n  font-family: Helvetica, Arial, sans-serif;\n}\r\n", ""]);
+exports.push([module.i, "\ntd[data-v-7040bbca] {\n  color: black;\n  font-family: Helvetica, Arial, sans-serif;\n}\n", ""]);
 
 // exports
 

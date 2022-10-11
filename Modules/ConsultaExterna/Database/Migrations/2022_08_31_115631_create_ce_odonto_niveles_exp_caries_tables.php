@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\ConsultaExterna\Models\Odonto\NivelExpCaries;
 
 class CreateCeOdontoNivelesExpCariesTables extends Migration
 {
@@ -13,11 +14,16 @@ class CreateCeOdontoNivelesExpCariesTables extends Migration
      */
     public function up()
     {
-        Schema::create('ce_odonto_niveles_exp_caries', function (Blueprint $table) {
+        Schema::create('ce_odont_niveles_exp_caries', function (Blueprint $table) {
             $table->id();
             $table->string('nombre', 50)->nullable();
             $table->boolean('activo')->default(true);
         });
+        NivelExpCaries::insert([
+            ['nombre' => 'Menor a 2 superficies cariadas'],
+            ['nombre' => '2 a 6 superficies cariadas'],
+            ['nombre' => 'Mayor a 6 superficies cariadas'],
+        ]);
     }
 
     /**
@@ -27,6 +33,6 @@ class CreateCeOdontoNivelesExpCariesTables extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ce_odonto_niveles_exp_caries');
+        Schema::dropIfExists('ce_odont_niveles_exp_caries');
     }
 }

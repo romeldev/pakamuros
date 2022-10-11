@@ -7,7 +7,12 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
 use Modules\ConsultaExterna\Models\Odonto\EtapaVida;
+use Modules\ConsultaExterna\Models\Odonto\NivelConsAzucar;
+use Modules\ConsultaExterna\Models\Odonto\NivelEstadoHigiene;
+use Modules\ConsultaExterna\Models\Odonto\NivelExpCaries;
+use Modules\ConsultaExterna\Models\Odonto\NivelRiesgoCaries;
 use Modules\ConsultaExterna\Models\Odonto\Odontograma;
+use Modules\ConsultaExterna\Models\Odonto\PlantillaIndHigOralSimp;
 use Modules\ConsultaExterna\Models\Odonto\TipoSeccionDental;
 
 class CommonController extends Controller
@@ -35,6 +40,20 @@ class CommonController extends Controller
         $data['etapas_vida'] = EtapaVida::DisplaySelect();
         $data['especialistas'] = User::DisplaySelect();
 
+        return $data;
+    }
+
+    private function getMetaCRUDRiesgoCaries($request)
+    {
+        $data = [];
+        $data['nivel_exp_caries'] = NivelExpCaries::DisplaySelect();
+        $data['nivel_cons_azucar'] = NivelConsAzucar::DisplaySelect();
+        $data['nivel_estado_hig'] = NivelEstadoHigiene::DisplaySelect();
+        $data['nivel_riesgo_caries'] = NivelRiesgoCaries::DisplaySelect();
+        $indHigOralIni = PlantillaIndHigOralSimp::where('plantilla_nro', '1')->Display();
+        $indHigOralFin = PlantillaIndHigOralSimp::where('plantilla_nro', '2')->Display();
+        $data['indice_hig_oral_ini'] = $indHigOralIni;
+        $data['indice_hig_oral_fin'] = $indHigOralFin;
         return $data;
     }
 

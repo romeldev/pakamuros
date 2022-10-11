@@ -22,6 +22,7 @@ Route::group(['prefix' => 'ce'], function () {
         Route::group(['prefix' => 'odonto'], function () {
             Route::post('', 'EvaluacionController@store');
             Route::put('/{evaluacion}', 'EvaluacionController@update');
+            Route::post('/{evaluacion}', 'EvaluacionController@crudResource');
             Route::get('filter', 'EvaluacionController@filter');
             Route::get('records', 'EvaluacionController@records');
             Route::get('print/{evaluacion}', 'EvaluacionController@print');

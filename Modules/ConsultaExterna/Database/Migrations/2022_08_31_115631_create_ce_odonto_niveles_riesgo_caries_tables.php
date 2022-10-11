@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\ConsultaExterna\Models\Odonto\NivelRiesgoCaries;
 
 class CreateCeOdontoNivelesRiesgoCariesTables extends Migration
 {
@@ -13,11 +14,16 @@ class CreateCeOdontoNivelesRiesgoCariesTables extends Migration
      */
     public function up()
     {
-        Schema::create('ce_odonto_niveles_riesgo_caries', function (Blueprint $table) {
+        Schema::create('ce_odont_niveles_riesgo_caries', function (Blueprint $table) {
             $table->id();
             $table->string('nombre', 50)->nullable();
             $table->boolean('activo')->default(true);
         });
+        NivelRiesgoCaries::insert([
+            ['nombre' => 'Bajo'],
+            ['nombre' => 'Moderado'],
+            ['nombre' => 'Alto'],
+        ]);
     }
 
     /**
@@ -27,6 +33,6 @@ class CreateCeOdontoNivelesRiesgoCariesTables extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ce_odonto_niveles_riesgo_caries');
+        Schema::dropIfExists('ce_odont_niveles_riesgo_caries');
     }
 }

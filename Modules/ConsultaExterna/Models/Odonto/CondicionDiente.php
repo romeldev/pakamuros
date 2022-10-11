@@ -11,6 +11,7 @@ class CondicionDiente extends Model
 
     protected $fillable = [
         "evaluacion_id",
+        "tratamiento_id",
         "diente_id",
         "seccion_id",
         "condicion_id",
@@ -18,7 +19,12 @@ class CondicionDiente extends Model
     ];
 
     protected $casts = [
-        "estado" => "boolean"
+        "estado" => "boolean",
+        "evaluacion_id" => "integer",
+        "tratamiento_id" => "integer",
+        "diente_id" => "integer",
+        "seccion_id" => "integer",
+        "condicion_id" => "integer"
     ];
 
     public function evaluacion()
@@ -33,11 +39,16 @@ class CondicionDiente extends Model
 
     public function seccion()
     {
-        return $this->belongsTo(TipoSeccionDental::class,'seccion_id');
+        return $this->belongsTo(TipoSeccionDental::class, 'seccion_id');
     }
 
     public function condicion()
     {
         return $this->belongsTo(Condicion::class);
+    }
+
+    public function scopeWhereIsOnlyEvaluacion($query)
+    {
+        return $query->whereNull('tratamiento_id');
     }
 }

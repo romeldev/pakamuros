@@ -220,20 +220,44 @@
               <span>ODONTOGRAMA ACTUAL</span>
               <Odontograma
                 ref="odontogramaActual"
-                :newDientes="form.newdientes"
+                :newDientes="form.dientesActuales"
                 :openModal="dienteModal"
-                disabled
-                @updated="updateDientes"
+                @updated="updateDientesActuales"
                 @dienteSelected="dienteSelected"
               ></Odontograma>
             </div>
-            <div class="col-auto text-center">
-              <RiesgoCariesForm></RiesgoCariesForm>
+            <div class="col-md-6 text-center">
+              <strong>INICIAL</strong>
+              <RiesgoCariesForm
+                :evaluacionId="form.id"
+                :consAzucarId.sync="form.riesgo_caries_ini.cons_azucar_id"
+                :estadoHigieneId.sync="form.riesgo_caries_ini.estado_higiene_id"
+                :expCariesId.sync="form.riesgo_caries_ini.exp_caries_id"
+                :nivelRiesgoId.sync="form.riesgo_caries_ini.nivel_riesgo_id"
+                :indicepb.sync="form.riesgo_caries_ini.indice_pb"
+                :indicepc.sync="form.riesgo_caries_ini.indice_pc"
+                :ihos.sync="form.riesgo_caries_ini.iho_s"
+                :indiceHigOral.sync="form.riesgo_caries_ini.indice_hig_oral"
+              ></RiesgoCariesForm>
+            </div>
+            <div v-show="!isStore" class="col-md-6 text-center">
+              <strong>FINAL</strong>
+              <RiesgoCariesForm
+                :evaluacionId="form.id"
+                :consAzucarId.sync="form.riesgo_caries_fin.cons_azucar_id"
+                :estadoHigieneId.sync="form.riesgo_caries_fin.estado_higiene_id"
+                :expCariesId.sync="form.riesgo_caries_fin.exp_caries_id"
+                :nivelRiesgoId.sync="form.riesgo_caries_fin.nivel_riesgo_id"
+                :indicepb.sync="form.riesgo_caries_fin.indice_pb"
+                :indicepc.sync="form.riesgo_caries_fin.indice_pc"
+                :ihos.sync="form.riesgo_caries_fin.iho_s"
+                :indiceHigOral.sync="form.riesgo_caries_fin.indice_hig_oral"
+              ></RiesgoCariesForm>
             </div>
           </div>
         </v-tab-item>
         <v-tab-item>
-          <Tratamiento :evaluacionId="form.id"></Tratamiento>
+          <Tratamiento></Tratamiento>
         </v-tab-item>
       </v-tabs-items>
     </template>
@@ -251,7 +275,7 @@ export default {
     tab: 0,
     icon: "mdi-clipboard-list",
     title: "FICHA DE EVALUACIÓN ODONTOLOGICA",
-    dialog: true,
+    dialog: false,
     dialogWidth: "50rem",
     metaService: "getMetaCRUDOdonto", //si es null no hace request
     meta: [],
@@ -269,7 +293,7 @@ export default {
     form: new Form({
       id: null,
       dientesIniciales: new Array(),
-      newdientes: new Array(),
+      dientesActuales: new Array(),
       atencion_id: null,
       paciente_id: null,
       paciente_hc: null,
@@ -279,6 +303,30 @@ export default {
       cpn: null,
       edad_gestacional: null,
       especialista_id: null,
+      riesgo_caries_ini: {
+        id: null,
+        evaluacion_id: null,
+        cons_azucar_id: null,
+        estado_higiene_id: null,
+        exp_caries_id: null,
+        nivel_riesgo_id: null,
+        indice_pb: null,
+        indice_pc: null,
+        iho_s: null,
+        indice_hig_oral: [],
+      },
+      riesgo_caries_fin: {
+        id: null,
+        evaluacion_id: null,
+        cons_azucar_id: null,
+        estado_higiene_id: null,
+        exp_caries_id: null,
+        nivel_riesgo_id: null,
+        indice_pb: null,
+        indice_pc: null,
+        iho_s: null,
+        indice_hig_oral: [],
+      },
     }),
     paciente: new Form({
       ApellidosNombres: null,
@@ -359,20 +407,46 @@ export default {
       this.$refs.odontogramaInicial.init();
       this.$refs.odontogramaActual.init();
       this.$refs.nroCuentaRef.nroCuenta = null;
+      this.tab = 0;
     },
     async openForm(data) {
       this.form.clear();
       this.form.reset();
+      //this.form.riesgo_caries_ini.indice_hig_oral = this.meta['indice_hig_oral_ini'];
+      //this.form.riesgo_caries_fin.indice_hig_oral = this.meta['indice_hig_oral_fin'];
       //await this.getMeta();
       this.action = data.action;
       this.dialog = true;
       if (data.item) {
+        this.getEvaluacionCRUD(data.item.id);
+        /*
         let dientesIniciales = Object.values(data.item.dientesIniciales);
         dientesIniciales = await this.processDientesRaw(dientesIniciales);
+        let dientesActuales = Object.values(data.item.dientesActuales);
+        dientesActuales = await this.processDientesRaw(dientesActuales);
         this.$refs.nroCuentaRef.nroCuenta = data.item.atencion_id;
         this.form.innerAssignForm(data.item);
         this.paciente.innerAssignForm(data.item.paciente);
         this.form.dientesIniciales = new Array(...dientesIniciales);
+        this.form.dientesActuales = new Array(...dientesActuales);*/
+      }
+    },
+    async getEvaluacionCRUD(id) {
+      if (!id) return;
+      try {
+        const { data } = await axios.post(`/ce/atencion/odonto/${id}`);
+        let evalu = data.data;
+        let dientesIniciales = Object.values(evalu.dientesIniciales);
+        dientesIniciales = await this.processDientesRaw(dientesIniciales);
+        let dientesActuales = Object.values(evalu.dientesActuales);
+        dientesActuales = await this.processDientesRaw(dientesActuales);
+        this.$refs.nroCuentaRef.nroCuenta = evalu.atencion_id;
+        this.form.innerAssignForm(evalu);
+        this.paciente.innerAssignForm(evalu.paciente);
+        this.form.dientesIniciales = new Array(...dientesIniciales);
+        this.form.dientesActuales = new Array(...dientesActuales);
+      } catch (error) {
+        this.$toast('getEvaluacionCRUD', "danger");
       }
     },
     async getMeta() {
@@ -400,7 +474,7 @@ export default {
         )
           return;
         await this.exportDientes(this.form.dientesIniciales);
-        await this.exportDientes(this.form.newdientes);
+        await this.exportDientes(this.form.dientesActuales);
         const { data } = await this.form.req(
           `/${this.apiResource}`,
           this.action
@@ -447,15 +521,17 @@ export default {
       this.cleanForm();
       this.dialog = false;
     },
-    async updateDientes(diente) {
-      let index = this.form.newdientes.findIndex((x) => x.id === diente.id);
-      let newdientes = new Array(...this.form.newdientes);
+    async updateDientesActuales(diente) {
+      let index = this.form.dientesActuales.findIndex(
+        (x) => x.id === diente.id
+      );
+      let newdientes = new Array(...this.form.dientesActuales);
       if (index !== -1) {
         newdientes[index] = new DienteClass(diente);
       } else {
         newdientes.push(new DienteClass(diente));
       }
-      this.form.newdientes = newdientes;
+      this.form.dientesActuales = newdientes;
     },
     async updateDientesIniciales(diente) {
       let index = this.form.dientesIniciales.findIndex(
@@ -506,7 +582,7 @@ export default {
         seccion: null,
       });
       diente.condiciones = new Map(alter);
-      this.updateDientes(diente);
+      this.updateDientesActuales(diente);
       //this.condiciones = new Map(alter);
     },
   },
