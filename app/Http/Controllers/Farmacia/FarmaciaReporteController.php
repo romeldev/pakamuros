@@ -360,7 +360,7 @@ class FarmaciaReporteController extends Controller
         $resources['filtrosTexto'] = $filtrosTexto;
 
         return commonExport()
-            ->resources($resources, 'excel.farmacia.SaldoAlmacenAgrupado')
+            ->resources($resources, 'excel.Farmacia.SaldoAlmacenAgrupado')
             ->download('SALDO ALMACEN' . Carbon::now() . '.xlsx');
     }
 }
