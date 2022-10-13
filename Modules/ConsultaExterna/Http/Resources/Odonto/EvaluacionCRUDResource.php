@@ -44,7 +44,7 @@ class EvaluacionCRUDResource extends JsonResource
             }),
             'fecha_ultimo_tratamiento' => dateFormat($this->fecha_ultimo_tratamiento),
             'riesgo_caries_ini' => new RiesgoCariesResource($this->riesgoCariesInicial),
-            'riesgo_caries_fin' => isset($this->riesgoCariesInicial) ? new  RiesgoCariesResource($this->riesgoCariesFinal) : ['indice_hig_oral' => []],
+            'riesgo_caries_fin' => new  RiesgoCariesResource($this->riesgoCariesFinal),
             'lastTratamiento' => $this->lastTratamiento,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

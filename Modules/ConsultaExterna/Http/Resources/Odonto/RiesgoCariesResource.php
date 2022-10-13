@@ -14,17 +14,18 @@ class RiesgoCariesResource extends JsonResource
      */
     public function toArray($request)
     {
+        //dd($this->experienciaCaries);
         return [
             'id' => $this->id,
             'evaluacion_id' => $this->evaluacion_id,
             'cons_azucar_id' => $this->cons_azucar_id,
-            //'cons_azucar_text' => $this->consumoAzucar->nombre,
+            'cons_azucar_text' => needle($this->consumoAzucar)->nombre,
             'estado_higiene_id' => $this->estado_higiene_id,
-            //'estado_higiene_text' => $this->estadoHigiene->nombre,
+            'estado_higiene_text' => isset($this->estadoHigiene) ? $this->estadoHigiene->nombre . ' (' . $this->estadoHigiene->rango . ')'  : null,
             'exp_caries_id' => $this->exp_caries_id,
-            // 'exp_caries_text' => $this->experienciaCaries->nombre,
+            'exp_caries_text' => needle($this->experienciaCaries)->nombre,
             'nivel_riesgo_id' => $this->nivel_riesgo_id,
-            //  'nivel_riesgo_text' => $this->nivelRiesgo->nombre,
+            'nivel_riesgo_text' => needle($this->nivelRiesgo)->nombre,
             'indice_pb' => $this->indice_pb,
             'indice_pc' => $this->indice_pc,
             'iho_s' => $this->iho_s,

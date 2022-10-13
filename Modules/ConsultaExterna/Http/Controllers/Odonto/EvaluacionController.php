@@ -52,7 +52,7 @@ class EvaluacionController extends Controller
         //dd($data['evaluacion']);
         $pdf = snappy([
             "title" => "FICHA EVALUCIÓN ODONTOLÓGICA",
-            "page-size" => "Legal",
+            "page-size" => "A4",
             "margin-top" => "25mm",
             "margin-bottom" => "0mm",
             "margin-right" => "4mm",
@@ -98,7 +98,7 @@ class EvaluacionController extends Controller
             $evaluacion->riesgo_caries_fin_id = $riesgoCaries->id;
             $evaluacion->save();
             $dientesIni = $request->dientesActuales;
-            $this->storeCondicionesDientes($dientesIni, $evaluacion->id,666);
+           // $this->storeCondicionesDientes($dientesIni, $evaluacion->id,666);
             DB::commit();
             return new EvaluacionResource($evaluacion);
         } catch (\Throwable $th) {

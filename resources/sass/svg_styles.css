@@ -3,7 +3,11 @@
 }
 
 .svg-fill-gray {
-    fill: #dddd !important;
+    fill: rgba(184, 180, 180, 0.867) !important;
+}
+
+.svg-fill-black {
+    fill: black !important;
 }
 
 .svg-diente {
@@ -90,6 +94,14 @@
 .svg-red {
     fill: #ff0000;
     stroke: red;
+}
+
+.svg-stroke-black {
+    stroke: black;
+}
+
+.svg-all-stroke-black * {
+    stroke: black;
 }
 
 .svg-text-heavy {

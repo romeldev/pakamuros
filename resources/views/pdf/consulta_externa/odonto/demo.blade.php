@@ -25,6 +25,10 @@
 $evaluacion = needle($evaluacion);
 $paciente = needle($evaluacion->paciente);
 $dientesIniciales = $evaluacion->dientesIniciales;
+$riesgoCariesIni = needle($evaluacion->riesgo_caries_ini);
+$indiceHigOralIni = $riesgoCariesIni->indice_hig_oral;
+$riesgoCariesFin = needle($evaluacion->riesgo_caries_fin);
+$indiceHigOralFin = $riesgoCariesFin->indice_hig_oral;
 //dd($dientesIniciales, $odontograma);
 @endphp
 
@@ -127,34 +131,29 @@ $dientesIniciales = $evaluacion->dientesIniciales;
             </tr>
         </tbody>
     </table>
-    <table width="100%" class="mt-3">
+    <table width="100%">
+        <tr>
+            <td class="text-center border-none" width="50%">
+                <b>
+                    RIESGO DE CARIES INICIAL
+                </b>
+            </td>
+            <td class="text-center border-none">
+                <b>
+                    RIESGO DE CARIES FINAL
+                </b>
+            </td>
+        </tr>
         <tr>
             <td>
-                <table width="50%">
-                    <thead>
-                        <tr>
-                            <th colspan="4">
-                                RIESGO DE CARIES
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>
-                                Experiencia de caries
-                            </td>
-                            <td>
-                                Menor a 2 superficies cariadas
-                            </td>
-                            <td>
-                                2 a 6 superficies cariadas
-                            </td>
-                            <td>
-                                Mayor a 6 supeficies cariadas
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                @include('pdf.consulta_externa.odonto.components.riesgoCaries', [
+                    'riesgoCaries' => $riesgoCariesIni,
+                ])
+            </td>
+            <td>
+                @include('pdf.consulta_externa.odonto.components.riesgoCaries', [
+                    'riesgoCaries' => $riesgoCariesFin,
+                ])
             </td>
         </tr>
     </table>
@@ -214,6 +213,11 @@ $dientesIniciales = $evaluacion->dientesIniciales;
     svg {
         width: 40;
         height: 120;
+    }
+
+
+    .svg-200 {
+        width: 200 !important;
     }
 
     .red--text {

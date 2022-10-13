@@ -32,6 +32,26 @@ class RiesgoCaries extends Model
         return $this->hasMany(IndHigOralSimp::class, 'riesgo_caries_id');
     }
 
+    public function consumoAzucar()
+    {
+        return $this->belongsTo(NivelConsAzucar::class, 'cons_azucar_id');
+    }
+
+    public function estadoHigiene()
+    {
+        return $this->belongsTo(NivelEstadoHigiene::class, 'estado_higiene_id');
+    }
+
+    public function experienciaCaries()
+    {
+        return $this->belongsTo(NivelExpCaries::class, 'exp_caries_id');
+    }
+
+    public function nivelRiesgo()
+    {
+        return $this->belongsTo(NivelRiesgoCaries::class, 'nivel_riesgo_id');
+    }
+
     public static function storeOrUpdate($data)
     {
         $riesgoCaries = self::find($data['id']);
