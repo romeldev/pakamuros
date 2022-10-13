@@ -17,6 +17,7 @@ class DienteCondResource extends JsonResource
         $cond = $this->condicion;
         $cond->estado = $this->estado;
         return [
+            'dienteCondicion_id' => $this->id,
             'evaluacion_id' => $this->evaluacion_id,
             'tratamiento_id' => $this->tratamiento_id,
             'condicion_clave' => $cond->clave,

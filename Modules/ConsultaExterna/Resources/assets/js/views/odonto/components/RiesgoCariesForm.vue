@@ -210,7 +210,7 @@
           </td>
         </tr>
         <tr>
-          <td>IHO-s</td>
+          <td width="15%" >IHO-s</td>
           <td>
             <input
               v-bind:value="ihos"

@@ -1,6 +1,6 @@
 <template>
   <c-simple-data-table
-    :apiResource="apiResource"
+    :apiResource="apiResourceWithId"
     :headers="headers"
     :donwload.sync="donwload"
     ref="dataRef"
@@ -41,7 +41,7 @@ export default {
     },
   },
   data: () => ({
-    apiResource: "consulta-externa.odonto",
+    apiResource: `ce/atencion/odonto/tratamiento`,
     donwload: false,
     headers: [
       { text: "PACIENTE", value: "paciente" },
@@ -52,6 +52,11 @@ export default {
       { text: "ACCIONES", value: "actions", sortable: false },
     ],
   }),
+  computed: {
+    apiResourceWithId() {
+      return `${this.apiResource}/${this.evaluacionId}`;
+    },
+  },
 };
 </script>
 

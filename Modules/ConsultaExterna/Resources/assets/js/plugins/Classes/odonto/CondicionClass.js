@@ -1,5 +1,6 @@
 class DienteCondicionClass {
-    constructor({ seccion_id, condicion_id, condicion_clave, seccion_clave, texto_class, no_seccion, especial, group, mixed, text, texto, tiene_estado, value, estado }) {
+    constructor({ dienteCondicion_id, seccion_id, condicion_id, condicion_clave, seccion_clave, texto_class, no_seccion, especial, group, mixed, text, texto, tiene_estado, value, estado }) {
+        this.dienteCondicion_id = dienteCondicion_id;
         this.seccion_id = seccion_id;
         this.condicion_id = condicion_id || value;
         this.no_seccion = no_seccion;

@@ -257,7 +257,7 @@
           </div>
         </v-tab-item>
         <v-tab-item>
-          <Tratamiento></Tratamiento>
+          <Tratamiento :evaluacionId="form.id"></Tratamiento>
         </v-tab-item>
       </v-tabs-items>
     </template>
@@ -412,23 +412,10 @@ export default {
     async openForm(data) {
       this.form.clear();
       this.form.reset();
-      //this.form.riesgo_caries_ini.indice_hig_oral = this.meta['indice_hig_oral_ini'];
-      //this.form.riesgo_caries_fin.indice_hig_oral = this.meta['indice_hig_oral_fin'];
-      //await this.getMeta();
       this.action = data.action;
       this.dialog = true;
       if (data.item) {
         this.getEvaluacionCRUD(data.item.id);
-        /*
-        let dientesIniciales = Object.values(data.item.dientesIniciales);
-        dientesIniciales = await this.processDientesRaw(dientesIniciales);
-        let dientesActuales = Object.values(data.item.dientesActuales);
-        dientesActuales = await this.processDientesRaw(dientesActuales);
-        this.$refs.nroCuentaRef.nroCuenta = data.item.atencion_id;
-        this.form.innerAssignForm(data.item);
-        this.paciente.innerAssignForm(data.item.paciente);
-        this.form.dientesIniciales = new Array(...dientesIniciales);
-        this.form.dientesActuales = new Array(...dientesActuales);*/
       }
     },
     async getEvaluacionCRUD(id) {

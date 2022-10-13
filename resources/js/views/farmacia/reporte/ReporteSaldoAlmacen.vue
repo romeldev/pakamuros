@@ -76,6 +76,10 @@
                                 label="No mostrar Lote / Fecha de Vencimiento"
                                 v-model="parametros.mostrar_detalle"
                             ></v-checkbox>
+                            <v-checkbox
+                                label="Consolidado"
+                                v-model="parametros.consolidado"
+                            ></v-checkbox>
 
                             <v-btn type="submit" color="primary" block>
                                 Generar reporte
@@ -104,6 +108,7 @@ export default {
         parametros: {
             tipo_orden: false,
             mostrar_detalle: false,
+            consolidado: false,
             almacenSeleccionadoReporte: -1
         }
     }),
@@ -238,6 +243,7 @@ export default {
 
             query = query + `almacen=${p.almacenSeleccionadoReporte}` + '&';
             query = query + `orden=${p.tipo_orden ? 1 : 0}` + '&';
+            query = query + `consolidado=${p.consolidado ? 1 : 0}` + '&';
             query = query + `detalle=${p.mostrar_detalle ? 1 : 0}`;
             window.open(
                 `/farmacia/reporte/saldo_almacen/${query}`,

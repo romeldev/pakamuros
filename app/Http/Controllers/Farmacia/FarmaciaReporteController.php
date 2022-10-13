@@ -30,7 +30,7 @@ class FarmaciaReporteController extends Controller
         $periodo = $anio . $mes . $dia;
         $detalles = IciDiario::where('PERIODO', $periodo)->get();
         return Excel::download(new IciDiarioExport($detalles, $periodo), "ICIDIARIO-$periodo.xlsx");
-//        return view('excel.Farmacia.IciDiario', compact('detalles', 'periodo'));
+        //        return view('excel.Farmacia.IciDiario', compact('detalles', 'periodo'));
     }
 
     public function reporte_ici_mensual(Request $request)
@@ -57,47 +57,50 @@ class FarmaciaReporteController extends Controller
         $almacen = $request->almacen;
         $orden = $request->orden;
         $detalle = $request->detalle;
+        $filtrosTexto = $this->getNombreAlmacen($almacen);
+        $filtrosTexto .= " - Orden: " . ($orden == 0 ? 'por código' : 'por nombre');
+
+        if ($request->consolidado === "1") {
+            return $this->reporte_consolidado($almacen, $orden, $filtrosTexto);
+        }
+
         $detalles = DB::connection("sqlsrv_sigh")->select("exec FarmDevuelveSaldosConSinLotesPorAlmacen ?, ?, ?, '0'", [$almacen, $orden, $detalle]);
         $detalles = collect($detalles);
         $fecha = date("dmY");
 
-        $filtrosTexto = $this->getNombreAlmacen($almacen);
-        $filtrosTexto .= " - Orden: " . ($orden == 0 ? 'por código' : 'por nombre');
+
 
         if ($detalle === "1") {
             foreach ($detalles as $detalle) {
-                $detalle->Precio = (double)$detalle->Precio;
+                $detalle->Precio = (float)$detalle->Precio;
                 $detalle->cantidad = (int)$detalle->cantidad;
                 $detalle->StockMinimo = (int)$detalle->StockMinimo;
             }
             return Excel::download(new SaldoAlmacenGeneralExport($detalles, $filtrosTexto), "SALDOALMACEN-GENERAL-$fecha.xlsx");
         } else {
             foreach ($detalles as $detalle) {
-                $detalle->Precio = (double)$detalle->Precio;
+                $detalle->Precio = (float)$detalle->Precio;
                 $fecha = new Carbon($detalle->FechaVencimiento);
                 $detalle->FechaVencimiento = $fecha->format('d-m-Y');
                 $detalle->CantidadLote = (int)$detalle->CantidadLote;
             }
             return Excel::download(new SaldoAlmacenDetalleExport($detalles, $filtrosTexto), "SALDOALMACEN-DETALLE-$fecha.xlsx");
         }
-
     }
 
     public function reporte_saldo_almacen_componentes(Request $request)
     {
         $solicitud = $request->solicitud;
         switch ($solicitud) {
-            // Retorna lista de almacenes para combobox
-            case 'combo_almacenes':
-                {
+                // Retorna lista de almacenes para combobox
+            case 'combo_almacenes': {
                     $respuestas = DB::connection("sqlsrv_sigh")->select("exec farmAlmacenSeleccionarTodosMenosExternos");
                     return $respuestas;
                 }
                 break;
 
-            // Retorna listado de producto con el stock total del establecimiento
-            case 'lista_total':
-                {
+                // Retorna listado de producto con el stock total del establecimiento
+            case 'lista_total': {
                     $respuestas = DB::connection("sqlsrv_sigh")->select("exec SaldoTotalDelEstablecimiento");
                     foreach ($respuestas as $respuesta) {
                         $respuesta->SaldoTotal = (int)$respuesta->SaldoTotal;
@@ -106,39 +109,36 @@ class FarmaciaReporteController extends Controller
                 }
                 break;
 
-            // Retorna listado de productos existente en cada uno de los almacenes
-            case 'lista_codigo':
-                {
+                // Retorna listado de productos existente en cada uno de los almacenes
+            case 'lista_codigo': {
                     $idProducto = $request->codigo;
                     $respuestas = DB::connection("sqlsrv_sigh")->select("exec SaldoDetalladoPorItemSeleccionarPorCodigo ?", [$idProducto]);
                     foreach ($respuestas as $respuesta) {
                         $respuesta->cantidad = (int)$respuesta->cantidad;
-                        $respuesta->PrecPond = (double)$respuesta->PrecPond;
-                        $respuesta->Importe = (double)$respuesta->Importe;
+                        $respuesta->PrecPond = (float)$respuesta->PrecPond;
+                        $respuesta->Importe = (float)$respuesta->Importe;
                     }
                     return $respuestas;
                 }
                 break;
-            // Retorna listado de productos con stock por id de almacen
-            case 'lista_almacen':
-                {
+                // Retorna listado de productos con stock por id de almacen
+            case 'lista_almacen': {
                     $almacen = $request->almacen;
                     $respuestas = DB::connection("sqlsrv_sigh")->select("exec SaldoTotalPorAlmacen ?", [$almacen]);
                     foreach ($respuestas as $respuesta) {
-                        $respuesta->SaldoTotal = (double)$respuesta->SaldoTotal;
+                        $respuesta->SaldoTotal = (float)$respuesta->SaldoTotal;
                     }
                     return $respuestas;
                 }
                 break;
-            // Retorna listado de lotes por un almacen y id de producto especifico
-            case 'lista_codigo_almacen':
-                {
+                // Retorna listado de lotes por un almacen y id de producto especifico
+            case 'lista_codigo_almacen': {
                     $almacen = $request->almacen;
                     $idProducto = $request->id_producto;
                     $respuestas = DB::connection("sqlsrv_sigh")->select("exec farmSaldoDetalladoPorIdProductoIdAlmacen ?, ?", [$almacen, $idProducto]);
                     foreach ($respuestas as $respuesta) {
                         $respuesta->Cantidad = (int)$respuesta->Cantidad;
-                        $respuesta->Precio = (double)$respuesta->Cantidad;
+                        $respuesta->Precio = (float)$respuesta->Cantidad;
                         $fecha = new Carbon($respuesta->FechaVencimiento);
                         $respuesta->FechaVencimiento = $fecha->format('d-m-Y');
                     }
@@ -194,7 +194,7 @@ class FarmaciaReporteController extends Controller
             // Formatear fechas para columnas
             foreach ($tempCabecera as $itemCabecera) {
                 if (!in_array($itemCabecera, ["cantidad_total", "precio_total"])) {
-                    $fechaCorta = ($tipo === "web")?date("d-m-Y", strtotime($itemCabecera)):date("d", strtotime($itemCabecera));
+                    $fechaCorta = ($tipo === "web") ? date("d-m-Y", strtotime($itemCabecera)) : date("d", strtotime($itemCabecera));
                     foreach ($respuestas as $respuesta) {
                         $respuesta->$fechaCorta = $respuesta->$itemCabecera;
                         unset($respuesta->$itemCabecera);
@@ -208,7 +208,6 @@ class FarmaciaReporteController extends Controller
                 } else {
                     $cabecera[] = ["text" => ($itemCabecera == "cantidad_total") ? "CANT. TOT." : "PREC. TOT.", "value" => $itemCabecera];
                 }
-
             }
         }
 
@@ -220,16 +219,13 @@ class FarmaciaReporteController extends Controller
     {
         $solicitud = $request->solicitud;
 
-        switch ($solicitud)
-        {
-            case 'combo-perfil':
-            {
-                $perfiles = FactCatalogoPaquete::getPerfilesReporteConsumo();
-                return $perfiles;
-            }
-            break;
-            case 'listado-consumo':
-                {
+        switch ($solicitud) {
+            case 'combo-perfil': {
+                    $perfiles = FactCatalogoPaquete::getPerfilesReporteConsumo();
+                    return $perfiles;
+                }
+                break;
+            case 'listado-consumo': {
                     // Parametros de consulta
                     $idPaciente = $request->IdPaciente;
                     $idAtencion = $request->IdAtencion;
@@ -238,8 +234,7 @@ class FarmaciaReporteController extends Controller
                     return $this->reporte_consumo_paciente_data($idPaciente, $idAtencion, $fechaInicio, null, $fechaFin, null, 'web');
                 }
                 break;
-            case 'listado-perfil':
-                {
+            case 'listado-perfil': {
                     // Parametros de consulta
                     $idPaciente = $request->IdPaciente;
                     $idAtencion = $request->IdAtencion;
@@ -265,15 +260,13 @@ class FarmaciaReporteController extends Controller
     private function getCabeceraReporteConsumoDiagnostico($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin)
     {
         $datosCabeceraReporte = array();
-        $datosCabeceraReporte["filtro"] = ($idAtencion == null or $idAtencion == 0)?"Por paciente, Fecha inicio: $fechaInicio - Fecha fin: $fechaFin":" Por N° de cuenta";
+        $datosCabeceraReporte["filtro"] = ($idAtencion == null or $idAtencion == 0) ? "Por paciente, Fecha inicio: $fechaInicio - Fecha fin: $fechaFin" : " Por N° de cuenta";
 
-        if ($idAtencion == null or $idAtencion == 0)
-        {
+        if ($idAtencion == null or $idAtencion == 0) {
             $datosCabeceraReporte["paciente"] = PacienteController::descripcionCorta($idPaciente)->descrip_paciente;
-        } else
-        {
+        } else {
             $peticion = AtencionController::descripcionCorta($idAtencion);
-            $datosCabeceraReporte["paciente"] = $peticion->descrip_paciente.'<br>'.$peticion->descrip_cuenta;
+            $datosCabeceraReporte["paciente"] = $peticion->descrip_paciente . '<br>' . $peticion->descrip_cuenta;
         }
 
         return $datosCabeceraReporte;
@@ -303,51 +296,71 @@ class FarmaciaReporteController extends Controller
         $pdf = new MPDFClass(["margin_top" => 20, "format" => "A4", "title" => "Reporte de consumo por paciente", "orientation" => "landscape"]);
 
         // AGREGAR PÁGINAS
-        $mesesReporte = ($idAtencion == 0)?$this->relacionMesesPorPaciente($idPaciente, $fechaInicio, $fechaFin):$this->relacionMesesPorCuenta($idAtencion);
+        $mesesReporte = ($idAtencion == 0) ? $this->relacionMesesPorPaciente($idPaciente, $fechaInicio, $fechaFin) : $this->relacionMesesPorCuenta($idAtencion);
         $pdf->loadHeaderView('pdf.farmacia.header_landscape', compact('datosEncabezadoPdf'));
 
-        foreach ($mesesReporte as $key => $mesReporte)
-        {
-            $mesDescripcion = $mesReporte->descrip_mes.' '.$mesReporte->anio;
+        foreach ($mesesReporte as $key => $mesReporte) {
+            $mesDescripcion = $mesReporte->descrip_mes . ' ' . $mesReporte->anio;
             $listadoConsumo = $this->reporte_consumo_paciente_data($idPaciente, $idAtencion, $mesReporte->fecha_inicio, $horaInicio, $mesReporte->fecha_fin, $horaFin);
             $datosEncabezadoConsumo = $listadoConsumo["cabecera"];
             $listadoConsumo = $listadoConsumo["listado"];
 
-            if($key == 0)
-            {
+            if ($key == 0) {
                 $pdf->loadView('pdf.farmacia.consumo_paciente', compact('datosCabeceraReporte', 'datosEncabezadoConsumo', 'listadoConsumo', 'mesDescripcion'));
-            }
-            else
-            {
+            } else {
                 $pdf->addView('pdf.farmacia.consumo_paciente', compact('datosCabeceraReporte', 'datosEncabezadoConsumo', 'listadoConsumo', 'mesDescripcion'), [], true);
             }
         }
 
         // Agregar hoja de perfil
-        if(isset($idPerfil) and $idPerfil!="null" and $idPerfil!=null)
-        {
+        if (isset($idPerfil) and $idPerfil != "null" and $idPerfil != null) {
             $listadoPerfil = $this->reporte_consumo_paciente_perfil($idPaciente, $idAtencion, $fechaInicio, $fechaFin, $idPerfil);
-            $pdf->addView('pdf.farmacia.consumo_paciente_perfil', compact( 'datosCabeceraReporte','listadoPerfil'), [], true);
+            $pdf->addView('pdf.farmacia.consumo_paciente_perfil', compact('datosCabeceraReporte', 'listadoPerfil'), [], true);
         }
 
         $pdf->stream();
 
         // Generar Pdf de consumo
-//        return view('pdf.farmacia.consumo_paciente', compact('datosCabeceraReporte','datosEncabezadoPdf', 'datosEncabezadoConsumo', 'listadoConsumo'));
-
-
+        //        return view('pdf.farmacia.consumo_paciente', compact('datosCabeceraReporte','datosEncabezadoPdf', 'datosEncabezadoConsumo', 'listadoConsumo'));
 
     }
 
+    public function reporte_consolidado($almacen, $orden, $filtrosTexto)
+    {
+        $query = DB::connection("sqlsrv_sigh")->table('farmSaldo as s')
+            ->select(
+                "s.idAlmacen",
+                "s.idProducto",
+                "s.Precio",
+                "i.Codigo",
+                "i.Nombre",
+                "s.cantidad",
+                "i.StockMinimo",
+                "s.IdTipoSalidaBienInsumo",
+                "i.TipoProducto",
+                "i.FormaFarmaceutica",
+                "i.PrecioDistribucion",
+                "a.descripcion as Almacen",
+            )
+            ->join('FactCatalogoBienesInsumos as i', 's.idProducto', '=', 'i.IdProducto', 'left outer')
+            ->join('farmAlmacen as a', 's.idAlmacen', '=', 'a.idAlmacen', 'left outer')
+            ->where("s.cantidad", "!=", 0);
 
+        if ($almacen != '-1') {
+            $query->where('s.IdAlmacen', $almacen);
+        }
+        if ($orden == 0) {
+            $query->orderBy('i.Codigo', 'asc');
+        } else {
+            $query->orderBy('s.Nombre', 'asc');
+        }
+        $data = $query->get();
+        $data = $data->groupBy('Codigo');
+        $resources['detalles'] = $data;
+        $resources['filtrosTexto'] = $filtrosTexto;
 
-
-
-
-
-
-
-
-
-
+        return commonExport()
+            ->resources($resources, 'excel.farmacia.SaldoAlmacenAgrupado')
+            ->download('SALDO ALMACEN' . Carbon::now() . '.xlsx');
+    }
 }
