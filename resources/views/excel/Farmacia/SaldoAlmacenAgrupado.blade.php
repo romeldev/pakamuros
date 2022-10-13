@@ -22,6 +22,8 @@ $filtrosTexto = $resources['filtrosTexto'];
         <tr>
             <th style="font-weight: bold;">Farmacia</th>
             <th style="font-weight: bold;">CÓDIGO</th>
+            <th style="font-weight: bold;">LOTE</th>
+            <th style="font-weight: bold;">F.VENC.</th>
             <th style="font-weight: bold;">PRODUCTO</th>
             <th style="font-weight: bold;">FORMA_FARMACEUTICA</th>
             <th style="font-weight: bold;">STOCK MÍNIMO</th>
@@ -40,17 +42,19 @@ $filtrosTexto = $resources['filtrosTexto'];
             @endphp
             @foreach ($item as $detalle)
                 @php
-                    $cant += $detalle->cantidad;
-                    $subTotal = $detalle->cantidad * $detalle->Precio;
+                    $cant += $detalle->Cantidad;
+                    $subTotal = $detalle->Cantidad * $detalle->Precio;
                     $total += $subTotal;
                 @endphp
                 <tr>
                     <td>{{ $detalle->Almacen }}</td>
                     <td>{{ $detalle->Codigo }}</td>
+                    <td>{{ $detalle->Lote }}</td>
+                    <td>{{ $detalle->FechaVencimiento }}</td>
                     <td>{{ $detalle->Nombre }}</td>
                     <td>{{ $detalle->FormaFarmaceutica }}</td>
                     <td>{{ $detalle->StockMinimo }}</td>
-                    <td>{{ $detalle->cantidad }}</td>
+                    <td>{{ $detalle->Cantidad }}</td>
                     <td>{{ $detalle->PrecioDistribucion }}</td>
                     <td>{{ $subTotal }}</td>
                     <td>{{ $detalle->IdTipoSalidaBienInsumo == 1 ? 'VENTA' : 'INTERSAN' }}</td>
@@ -60,6 +64,8 @@ $filtrosTexto = $resources['filtrosTexto'];
             <tr>
                 <td>{{ $detalle->Almacen }}</td>
                 <td>{{ $detalle->Codigo }}</td>
+                <td>-</td>
+                <td>-</td>
                 <td>{{ $detalle->Nombre }}</td>
                 <td>{{ $detalle->FormaFarmaceutica }}</td>
                 <td>{{ $detalle->StockMinimo }}</td>

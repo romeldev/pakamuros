@@ -327,14 +327,16 @@ class FarmaciaReporteController extends Controller
 
     public function reporte_consolidado($almacen, $orden, $filtrosTexto)
     {
-        $query = DB::connection("sqlsrv_sigh")->table('farmSaldo as s')
+        $query = DB::connection("sqlsrv_sigh")->table('farmSaldoDetallado as d')
             ->select(
                 "s.idAlmacen",
                 "s.idProducto",
-                "s.Precio",
+                "d.Precio",
+                "d.Lote",
+                "d.FechaVencimiento",
                 "i.Codigo",
                 "i.Nombre",
-                "s.cantidad",
+                "d.Cantidad",
                 "i.StockMinimo",
                 "s.IdTipoSalidaBienInsumo",
                 "i.TipoProducto",
@@ -342,9 +344,10 @@ class FarmaciaReporteController extends Controller
                 "i.PrecioDistribucion",
                 "a.descripcion as Almacen",
             )
+            ->join('farmSaldo as s', 'd.idProducto', '=', 's.idProducto', 'left outer')
             ->join('FactCatalogoBienesInsumos as i', 's.idProducto', '=', 'i.IdProducto', 'left outer')
             ->join('farmAlmacen as a', 's.idAlmacen', '=', 'a.idAlmacen', 'left outer')
-            ->where("s.cantidad", "!=", 0);
+            ->where("d.Cantidad", "!=", 0);
 
         if ($almacen != '-1') {
             $query->where('s.IdAlmacen', $almacen);
@@ -356,6 +359,7 @@ class FarmaciaReporteController extends Controller
         }
         $data = $query->get();
         $data = $data->groupBy('Codigo');
+        //dd($data['00056']);
         $resources['detalles'] = $data;
         $resources['filtrosTexto'] = $filtrosTexto;
 
