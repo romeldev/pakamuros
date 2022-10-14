@@ -7,10 +7,10 @@ use App\Models\ModelSIGH;
 class Diagnostico extends ModelSIGH {
 
     protected $table = 'Diagnosticos';
+
     protected $primaryKey = 'IdDiagnostico';
 
     protected $fillable = [
-        'IdDiagnostico',
         'CodigoCIE2004',
         'Descripcion',
         'IdCapitulo',
@@ -32,4 +32,23 @@ class Diagnostico extends ModelSIGH {
         'FechaInicioVigencia',
         'EsActivo',
     ];
+
+    protected $casts = [
+        'IdCapitulo' => 'integer',
+        'IdGrupo' => 'integer',
+        'IdCategoria' => 'integer',
+        'IdTipoSexo' => 'integer',
+        'FechaInicioVigencia' => 'datetime',
+    ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->OrderBy('Descripcion')->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdDiagnostico,
+                'text' => $item->Descripcion,
+                'CodigoCIE10'  => $item->CodigoCIE10
+            ];
+        });
+    }
 }

@@ -73,6 +73,16 @@ class AtencionDatosAdicionales extends ModelSIGH {
         // 'NroExpediente', // GR 0402018
     ];
 
+    protected $casts = [
+        'IdSiaSis' => 'integer',
+        'IdTipoReferenciaOrigen' => 'integer',
+        'IdTipoReferenciaDestino' => 'integer',
+        'IdEstablecimientoOrigen' => 'integer',
+        'IdEstablecimientoDestino' => 'integer',
+        'IdEstablecimientoNoMinsaOrigen' => 'integer',
+        'IdEstablecimientoNoMinsaDestino' => 'integer',
+        'IdMedicoRespNacimiento' => 'integer',
+    ];
 
     public function establecimientoOrigen()
     {

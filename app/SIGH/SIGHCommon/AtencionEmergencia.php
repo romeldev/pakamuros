@@ -7,6 +7,7 @@ use App\Models\ModelSIGH;
 class AtencionEmergencia extends ModelSIGH {
 
     protected $table = 'AtencionesEmergencia';
+    
     protected $primaryKey = 'IdAtencionEmergencia';
 
     protected $fillable = [
@@ -23,9 +24,19 @@ class AtencionEmergencia extends ModelSIGH {
         'IdPosicionLesionadoALAB',
         'IdGrupoOcupacionalALAB',
         'IdTipoAgenteAGAN',
-        'idEstadoLlegada',
-        'comoLlego',
-        'tipoAtencion',
+        'Motivo',
+        'TE',
+        'Relato',
+        'Antecedentes',
+        'EFGeneral',
+        'EFRespiratorio',
+        'EFCardiovascular',
+        'EFAbdomen',
+        'EFNeurologico',
+        'EFGentouriano',
+        'EFLocomotor',
+        'Otros',
+        'Evolucion',
     ];
 
 }

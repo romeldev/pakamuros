@@ -3,6 +3,9 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Procedure;
+use App\SIGH\SIGHCommon\Cama;
+use App\SIGH\SIGHCommon\Empleado;
+use App\SIGH\SIGHCommon\MedicoEspecialidad;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHMaster\CausaEM;
 use App\SIGH\SIGHMaster\DocIdentidad;
@@ -158,7 +161,6 @@ class CommonController extends Controller
         ->leftJoin('Especialidades', 'MedicosEspecialidad.IdEspecialidad', 'Especialidades.IdEspecialidad');
 
         if($request->IdEspecialidad) $query->where('MedicosEspecialidad.IdEspecialidad', $request->IdEspecialidad);
-
         $data = $query->select(
             'Medicos.IdMedico',
             'Empleados.CodigoPlanilla',
@@ -173,6 +175,28 @@ class CommonController extends Controller
         ->orderBy('Empleados.ApellidoMaterno')
         ->orderBy('Empleados.Nombres')
         ->get();
+
+        $data = $data->map(function($item) {
+            $item->IdMedico = (int) $item->IdMedico;
+            return $item;
+        });
+
+        // $query = MedicoEspecialidad::with(['medico.empleado', 'especialidad']);
+        // if($request->IdEspecialidad) $query->where('IdEspecialidad', $request->IdEspecialidad);
+        // $data = $query->get();
+        // $data = $data->map(function($item) {
+        //     return [
+        //         'IdMedico' => $item->medico->IdMedico,
+        //         'Colegiatura' => $item->medico->Colegiatura,
+        //         'CodigoPlanilla' => $item->medico->empleado->CodigoPlanilla,
+        //         'ApellidoPaterno' => $item->medico->empleado->ApellidoPaterno,
+        //         'ApellidoMaterno' => $item->medico->empleado->ApellidoMaterno,
+        //         'Nombres' => $item->medico->empleado->Nombres,
+        //         'esActivo' => $item->medico->empleado->esActivo,
+        //         'Especialidad' => $item->especialidad->Nombre,
+        //     ];
+        // })->sortBy(['ApellidoPaterno', 'ApellidoMaterno', 'Nombres']);
+
         return response()->json($data);
     }
 
@@ -222,26 +246,52 @@ class CommonController extends Controller
         //     left join TiposCama tc  on tc.IdTipoCama=camas.IdTiposCama
         // where IdServicioPropietario = @IdServicio
 
-        $query = DB::connection('sigh')->table('Camas')
-        ->leftJoin('EstadosCama', 'Camas.IdEstadoCama', 'EstadosCama.IdEstadoCama')
-        ->leftJoin('Pacientes', 'Camas.IdPaciente', 'Pacientes.IdPaciente')
-        ->leftJoin('TiposCama as tc', 'tc.IdTipoCama', 'Camas.IdTiposCama');
+        // $query = DB::connection('sigh')->table('Camas')
+        // ->leftJoin('EstadosCama', 'Camas.IdEstadoCama', 'EstadosCama.IdEstadoCama')
+        // ->leftJoin('Pacientes', 'Camas.IdPaciente', 'Pacientes.IdPaciente')
+        // ->leftJoin('TiposCama as tc', 'tc.IdTipoCama', 'Camas.IdTiposCama');
+
+        // if($request->IdServicio) $query->where('IdServicioPropietario', $request->IdServicio);
+
+        // $data = $query->select(
+        //     'IdCama',
+        //     'Codigo',
+        //     'Camas.IdEstadoCama',
+        //     'EstadosCama.Descripcion as Estado',
+        //     'tc.Descripcion',
+        //     'Pacientes.IdPaciente',
+        //     'Pacientes.ApellidoPaterno',
+        //     'Pacientes.ApellidoMaterno',
+        //     'Pacientes.PrimerNombre',
+        //     'Pacientes.SegundoNombre as SegundoNombre',
+        //     'Pacientes.NroHistoriaClinica'
+        // )
+        // ->get();
+
+
+        $query = Cama::with(['estadoCama', 'tipoCama', 'paciente']);
 
         if($request->IdServicio) $query->where('IdServicioPropietario', $request->IdServicio);
 
-        $data = $query->select(
-            'IdCama',
-            'Codigo',
-            'Camas.IdEstadoCama',
-            'EstadosCama.Descripcion as Estado',
-            'tc.Descripcion',
-            'Pacientes.ApellidoPaterno',
-            'Pacientes.ApellidoMaterno',
-            'Pacientes.PrimerNombre',
-            'Pacientes.SegundoNombre as SegundoNombre',
-            'Pacientes.NroHistoriaClinica'
-        )
-        ->get();
+        $data = $query->get();
+
+
+        $data = $data->map(function($cama) {
+            return [
+                'IdCama' => $cama->IdCama,
+                'Codigo' => $cama->Codigo,
+                'IdEstadoCama' => $cama->IdEstadoCama,
+                'Estado' => $cama->estadoCama->Descripcion,
+                'Descripcion' => $cama->tipoCama->Descripcion,
+                'IdPaciente' => $cama->IdPaciente,
+                'ApellidoPaterno' => needle($cama->paciente)->ApellidoPaterno,
+                'ApellidoMaterno' => needle($cama->paciente)->ApellidoMaterno,
+                'PrimerNombre' => needle($cama->paciente)->PrimerNombre,
+                'SegundoNombre' => needle($cama->paciente)->SegundoNombre,
+                'NroHistoriaClinica' => needle($cama->paciente)->NroHistoriaClinica,
+            ];
+        });
+
 
         return response()->json($data);
     }

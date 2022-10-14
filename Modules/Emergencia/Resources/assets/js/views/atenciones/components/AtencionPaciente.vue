@@ -10,7 +10,7 @@
 
         <PacienteForm eager ref="pacienteForm" @submited="handlePacienteForm"/>
 
-        <v-card outlined>
+        <v-card outlined :loading="loading">
 
             <v-card-title>
                 <v-chip icon color="info" @click="openFormPaciente('edit', IdPaciente)" v-if="paciente.IdPaciente">
@@ -53,9 +53,6 @@
             </v-card-text>
 
         </v-card>
-
-        
-
     </div>
 </template>
 
@@ -79,6 +76,8 @@ export default {
             dialogPacienteList: false,
             dialogPacienteForm: false,
             IdPaciente: null,
+
+            loading: false,
         }
     },
 
@@ -108,6 +107,7 @@ export default {
 
         async getPaciente(IdPaciente){
             try {
+                this.loading = true
                 const { data } = await axios.get(`/emergencia/pacientes/${IdPaciente}/show-in-atencion`)
                 // this.paciente = data.data
                 this.IdPaciente = data.data.IdPaciente
@@ -115,6 +115,8 @@ export default {
                 this.$emit('update:paciente', data.data)
             } catch (error) {
                 this.$toast('error', error.message)
+            } finally {
+                this.loading = false
             }
         },
 

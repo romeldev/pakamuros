@@ -1,0 +1,34 @@
+<?php
+
+namespace App\SIGH\SIGHCommon;
+
+use App\Models\ModelSIGH;
+use App\SIGH\SIGHMaster\Especialidad;
+
+class MedicoEspecialidad extends ModelSIGH {
+
+    protected $table = 'MedicosEspecialidad';
+    
+    protected $primaryKey = 'IdMedicoEspecialidad';
+
+    protected $fillable = [
+        'IdEspecialidad',
+        'IdMedico',
+    ];
+
+    protected $casts = [
+        'IdEspecialidad' => 'integer',
+        'IdMedico' => 'integer',
+    ];
+
+    public function especialidad()
+    {
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');
+    }
+
+    public function medico()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico');
+    }
+
+}

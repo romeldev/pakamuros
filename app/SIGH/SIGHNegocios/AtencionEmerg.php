@@ -45,7 +45,6 @@ class AtencionEmerg {
 
         $this->paciente = Paciente::find($request->IdPaciente);
 
-
         $this->financiamientoGeneraPago = ReglasFacturacion::TiposFinanciamientoGeneraReciboPago($request->IdFormaPago); 
 
 
@@ -127,7 +126,7 @@ class AtencionEmerg {
 
         $atencionDatosAdicionales->RecienNacido = $this->request->RecienNacido == 1;
         $atencionDatosAdicionales->HuboInfeccionIntraHospitalaria = false;
-        $atencionDatosAdicionales->nroReferenciaOrigen = $this->request->NroReferenciaOrigen;
+        $atencionDatosAdicionales->NroReferenciaOrigen = $this->request->NroReferenciaOrigen;
         $atencionDatosAdicionales->DireccionDomicilio = $this->paciente->DireccionDomicilio;
         $atencionDatosAdicionales->NombreAcompaniante = $this->request->NombreAcompaniante;
 
@@ -173,7 +172,7 @@ class AtencionEmerg {
 
     public function saveCausasEM()
     {
-        $atencionEmergencia = new AtencionEmergencia(); //NOTE: actualizar modelo db
+        $atencionEmergencia = new AtencionEmergencia();
         $atencionEmergencia->IdAtencion = $this->atencion->IdAtencion;
         $atencionEmergencia->IdCausaExternaMorbilidad = $this->request->IdCausaExternaMorbilidad;
         $atencionEmergencia->IdClaseAccidente = $this->request->IdClaseAccidente;
@@ -239,7 +238,10 @@ class AtencionEmerg {
         $ocupacion->DiasEstancia = 0;
         $ocupacion->IdFacturacionServicio = null;
         $ocupacion->LlegoAlServicio = true;
-        $ocupacion->save();
+        // $ocupacion->save();
+
+        $this->atencion->estancias()->save($ocupacion);
+
         // dd('ocupacion', $ocupacion->toArray());
     }
 
@@ -265,7 +267,7 @@ class AtencionEmerg {
             }
 
             // 'Crear orden de servicio
-            $factOrdenServicio = new FactOrdenServicio(); //NOTE: compara model db
+            $factOrdenServicio = new FactOrdenServicio();
             $factOrdenServicio->FechaCreacion = now();
             $factOrdenServicio->IdCuentaAtencion = $this->atencion->IdCuentaAtencion;
             $factOrdenServicio->IdServicioPaciente = $this->atencion->IdServicioIngreso;
@@ -282,7 +284,7 @@ class AtencionEmerg {
           
             if( $this->financiamientoGeneraPago){
                 // '***********Contado ***********
-                $factOrdenServicioPago = new FactOrdenServicioPago();   //NOTE: comparar model db
+                $factOrdenServicioPago = new FactOrdenServicioPago();
                 $factOrdenServicioPago->FechaCreacion = $factOrdenServicio->FechaCreacion;
                 $factOrdenServicioPago->IdEstadoFacturacion = 1;   //'Registrado
                 $factOrdenServicioPago->idOrden = $factOrdenServicio->IdOrden;
@@ -293,7 +295,7 @@ class AtencionEmerg {
             }
 
             // 'Despachos
-            $facturacionServicioDespacho = new FacturacionServicioDespacho(); //NOTE: compara model db
+            $facturacionServicioDespacho = new FacturacionServicioDespacho();
             $facturacionServicioDespacho->cantidad = 1;
             $facturacionServicioDespacho->idOrden = $factOrdenServicio->IdOrden;
             $facturacionServicioDespacho->IdProducto = $lnIdServicio;

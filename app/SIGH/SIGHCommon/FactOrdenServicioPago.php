@@ -8,8 +8,8 @@ class FactOrdenServicioPago extends ModelSIGH {
 
     use \Awobaz\Compoships\Compoships;
 
-
     protected $table = 'FactOrdenServicioPagos';
+
     protected $primaryKey = 'idOrdenPago';
 
     protected $fillable = [

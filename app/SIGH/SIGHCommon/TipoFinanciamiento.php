@@ -10,7 +10,6 @@ class TipoFinanciamiento extends ModelSIGH {
     protected $primaryKey = 'IdTipoFinanciamiento';
 
     protected $fillable = [
-        'IdTipoFinanciamiento',
         'Descripcion',
         'esOficina',
         'esSalida',

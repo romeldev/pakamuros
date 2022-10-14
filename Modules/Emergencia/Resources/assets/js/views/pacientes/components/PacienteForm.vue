@@ -2,7 +2,7 @@
     <v-dialog v-model="dialog" scrollable width="700" persistent>
         <v-card :loading="loading">
             <v-card-title>
-                <v-icon>{{icon}}</v-icon>
+                <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
@@ -474,7 +474,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-account-box-multiple',
+            icon: 'mdi-folder-account-outline',
             title: 'Paciente',
             dialog: false,
             saving: false,
@@ -731,7 +731,7 @@ export default {
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/pacientes`: `/emergencia/pacientes/${this.IdPaciente}`
                 const {data} = await this.form.submit(method, url)
-
+                return
                 if( this.action== 'create'){
                     this.$toast('success', 'Paciente Registrado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })

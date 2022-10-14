@@ -23,26 +23,31 @@
                                     <!-- CodigoCIE2004 -->
                                     <v-col cols="12" sm="5">
                                         <v-text-field dense outlined
+                                            type="search"
                                             label="Codigo"
                                             v-model="form.CodigoCIE2004"
                                             hide-details="auto"
                                             :error="form.errors.has('CodigoCIE2004')"
                                             :error-messages="form.errors.get('CodigoCIE2004')"
+                                            @search="getData()"
                                         ></v-text-field>
                                     </v-col>
                                     <v-col cols="12" sm="5">
                                         <v-text-field dense outlined
+                                            type="search"
                                             label="Descripcion"
                                             v-model="form.Descripcion"
                                             hide-details="auto"
                                             :error="form.errors.has('Descripcion')"
                                             :error-messages="form.errors.get('Descripcion')"
+                                            @search="getData()"
+                                            ref="descripcion"
                                         ></v-text-field>
                                     </v-col>
                             
                                     <v-col cols="2">
                                         <v-btn-toggle dense>
-                                            <v-btn @click="buscar()">
+                                            <v-btn @click="getData()">
                                                 <v-icon>mdi-magnify</v-icon>
                                             </v-btn>
 
@@ -119,8 +124,12 @@ export default {
         },
 
         openForm() {
-            this.buscar()
+            // this.buscar()
             this.dialog = true
+
+            setTimeout(() => {
+                this.$refs.descripcion.focus();
+            }, 200)
         },
 
         closeForm() {
@@ -131,10 +140,10 @@ export default {
         clearForm() {
             this.form.clear()
             this.form.reset()
-            this.items = []
+            // this.items = []
         },
 
-        async buscar() {
+        async getData() {
             try {
                 this.loading = true
                 this.items = []

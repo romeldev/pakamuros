@@ -1,0 +1,141 @@
+<template>
+    <v-dialog
+        v-model="dialog"
+        persistent
+        scrollable
+        width="900"
+        :fullscreen="$vuetify.breakpoint.xsOnly"
+    >
+        <v-card>
+            <v-card-title>
+                <v-icon v-if="icon" left>{{ icon }}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-text-field solo dense single-line
+                    type="search"
+                    label="Buscar..."
+                    v-model="search"
+                    hide-details="auto"
+                    :error="form.errors.has('search')"
+                    :error-message="form.errors.get('search')"
+                ></v-text-field>
+            </v-card-title>
+            <v-card-text class="px-0 pb-0">
+                    <v-data-table  dense
+                        :fixed-header="!$vuetify.breakpoint.xsOnly"
+                        :height="!$vuetify.breakpoint.xsOnly ?'320px': 'auto'"
+
+                        :headers="headers"
+                        :items="items"
+                        :loading="loading"
+                        :search="search"
+                        disable-sort
+                        disable-pagination
+                        hide-default-footer
+                        item-key="IdProducto"
+                        v-model="selected"
+                        show-select
+                    >
+                        <template v-slot:[`item.actions`]="{ item }" >
+                            <v-btn icon @click="selectItem(item)" title="Seleccionar">
+                                <v-icon>mdi-cursor-pointer</v-icon>
+                            </v-btn>
+                        </template>
+
+                    </v-data-table>
+            </v-card-text>
+
+            <v-card-actions>
+                <b>{{ selected.length }} Seleccionados</b>
+                <v-spacer></v-spacer>
+                <v-btn text @click="closeForm()">Cancelar</v-btn>
+                <v-btn text color="primary"
+                    @click="$emit('click:agregar', { items: selected})"
+                    :disabled="selected.length==0"
+                >
+                    <v-icon left>mdi-plus</v-icon>
+                    Agregar
+                </v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
+</template>
+
+<script>
+export default {
+    data() {
+        return {
+            icon: 'mdi-cube',
+            title: 'Buscar Procedimientos',
+            loading: false,
+            dialog: false,
+            search: "",
+            form: new Form({
+                IdPuntoCarga: null,
+                IdCuentaAtencion: null,
+            }),
+
+            headers: [
+                { value: 'Codigo', text: 'CODIGO' },
+                { value: 'Nombre', text: 'NOMBRE' },
+                { value: 'idEstado', text: 'IDESTADO', align: 'center' },
+            ],
+
+            selected: [],
+
+            items: [],
+        }
+    },
+
+    methods: {
+        selectItem(item) {
+            this.$emit('selected', item)
+        },
+
+        openForm(IdPuntoCarga, IdCuentaAtencion=null) {
+            this.form.IdPuntoCarga = IdPuntoCarga
+            this.form.IdCuentaAtencion = IdCuentaAtencion
+            this.selected = []
+            this.dialog = true
+            this.buscar()
+        },
+
+        closeForm() {
+            this.clearForm();
+            this.dialog = false
+        },
+
+        clearForm() {
+            this.form.clear()
+            this.form.reset()
+            this.items = []
+        },
+
+        async buscar() {
+            try {
+                this.loading = true
+                this.items = []
+                const params = {
+                    ...this.form.data()
+                }
+                const {data} = await this.form.get('/buscar/procedimientos', {params})
+
+                this.items = data.procedimientos.map( x => {
+                    x.IdProducto = parseInt(x.IdProducto)
+                    return x;
+                })
+
+               
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        }
+    }
+}
+</script>
+
+<style>
+
+</style>

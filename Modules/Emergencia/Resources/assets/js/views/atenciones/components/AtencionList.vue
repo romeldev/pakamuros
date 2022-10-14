@@ -102,7 +102,6 @@
         </v-card-title>
 
         <v-card-text>
-
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -122,14 +121,36 @@
                     <v-btn @click="clickCrud('edit', item, index )" icon small>
                         <v-icon small>mdi-pencil</v-icon>
                     </v-btn>
+
+                    <v-btn color="info" outlined x-small
+                        v-if="item.LlegoAlServicio"
+                        @click="openTransferencia('create', item)"
+                    >
+                        Iniciar Transf.
+                    </v-btn>
+
+                    <v-btn color="orange" outlined x-small
+                        v-if="!item.LlegoAlServicio"
+                        @click="clickCrud('edit', item, index )"
+                    >
+                        Recibir Transf.
+                    </v-btn>
                 </template>
             </v-data-table>
         </v-card-text>
+
+        <TransferenciaForm ref="transferenciaForm" />
     </v-card>
 </template>
 
 <script>
+import TransferenciaForm from './TransferenciaForm.vue'
+
 export default {
+    components: {
+        TransferenciaForm,
+    },
+
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
@@ -146,16 +167,6 @@ export default {
                 IdServicio: null,
             }),
 
-            // headers: [
-            //     { text: 'Historia', value: 'NroHistoriaClinica' },
-            //     { text: 'Paciente', value: 'ApellidosNombres' },
-            //     { text: 'Documento', value: 'NroDocumento' },
-            //     { text: 'Ficha Familiar', value: 'FichaFamiliar' },
-            //     { text: 'F.Nacimiento', value: 'FechaNacimiento' },
-            //     { text: 'Tipo', value: 'DescripcionTipoNumeracion' },
-            //     { text: '', value: 'actions' },
-            // ],
-
             headers: [
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
                 { text: 'Paciente', value: 'Paciente' },
@@ -164,6 +175,7 @@ export default {
                 { text: 'F.Ingreso', value: 'FechaIngreso' },
                 { text: 'F.Egreso', value: 'FechaEgreso' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
+                { text: 'Llego AS', value: 'LlegoAlServicio' },
                 { text: 'Pago Consulta', value: 'text' },
                 { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
                 // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
@@ -199,6 +211,11 @@ export default {
     },
 
     methods: {
+
+        openTransferencia(action='create', atencion) {
+            this.$refs.transferenciaForm.openForm({action, atencion})
+        },
+
         clickCrud(action='create', item=null, index=null) {
             this.$emit('click:crud', {action, item, index})
         },

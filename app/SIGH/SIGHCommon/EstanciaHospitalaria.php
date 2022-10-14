@@ -32,7 +32,17 @@ class EstanciaHospitalaria extends ModelSIGH {
     protected $casts = [
         'FechaOcupacion' => 'date',
         'FechaDesocupacion' => 'date',
-        'LlegoAlServicio' => 'boolean'
+        'LlegoAlServicio' => 'boolean',
+
+        'IdServicio' => 'integer',
+        'IdCama' => 'integer',
+        'IdMedicoOrdena' => 'integer',
+        'IdFacturacionServicio' => 'integer',
+        'IdAtencion' => 'integer',
+        'idProducto' => 'integer',
+        'IdMedicoOrdenaOrigen' => 'integer',
+        'IdDiagnostico' => 'integer',
+        'IdUsuarioAuditoria' => 'integer',
     ];
 
     public function getFechaHoraOcupacionAttribute()
@@ -55,7 +65,7 @@ class EstanciaHospitalaria extends ModelSIGH {
         } catch (\Exception $e) {
             return 0;
         }
-        
+
     }
 
     public function servicio()

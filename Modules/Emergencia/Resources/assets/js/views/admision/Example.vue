@@ -1,23 +1,25 @@
 <template>
-    <div>
-        <Transferencias />
+    <div class="mt-5">
+        <input type="text" value="texto de prueba" class="input-row">
+        <br>
+        <br>
+        <ResourceList ref="resourceList" @click:crud="$refs.resourceForm.openForm($event)" />
+        <ResourceForm ref="resourceForm" @submited="$refs.resourceList.updateItem($event)" />
     </div>
 </template>
 
 <script>
-// import IngresoOcupaciones from './components/registrar/IngresoOcupaciones.vue'
-import Transferencias from './components/registrar/Transferencias.vue'
+import ResourceForm from '../atenciones/components/Receta/RecetaForm.vue'
+import ResourceList from '../atenciones/components/Receta/RecetaList.vue'
 
 export default {
     components: {
-        // IngresoOcupaciones,
-        Transferencias,
+        ResourceForm,
+        ResourceList,
     },
-
-
 }
 </script>
 
-<style>
-
+<style scoped>
+    
 </style>

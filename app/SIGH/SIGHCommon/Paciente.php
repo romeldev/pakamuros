@@ -91,6 +91,7 @@ class Paciente extends ModelSIGH {
         'IdDistritoNacimiento' => 'integer',
         'IdEtnia' => 'integer',
         'IdIdioma' => 'integer',
+        'madreTipoDocumento' => 'integer',
     ];
 
 
@@ -157,7 +158,7 @@ class Paciente extends ModelSIGH {
         }else if($IdTipoEdad == Edad::HOURS) {
             return $this->FechaNacimiento->diff(now())->format('%h');
         }
-        
+
         return null;
     }
 
@@ -262,6 +263,7 @@ class Paciente extends ModelSIGH {
 
     public function saveData($request)
     {
+        $new = !$this->IdPaciente;
         // DATOS HISTORIA
         $this->IdDocIdentidad = $request['IdDocIdentidad'];
         $this->NroDocumento = $request['NroDocumento'];
@@ -309,20 +311,25 @@ class Paciente extends ModelSIGH {
         $this->IdPaisNacimiento = $request['IdPaisNacimiento'];
         $this->IdDistritoNacimiento = $request['IdDistritoNacimiento'];
         $this->IdCentroPobladoNacimiento = $request['IdCentroPobladoNacimiento'];
+        $this->Autogenerado = $this->makeAutogenerado();
+
         $this->save();
 
         // DATOS ADICIONALES
         $datosAdicionales = $this->saveDatosAdicionales();
 
         // HISTORIA CLINICA
-        if(!$this->IdPaciente){
-            $historia = $this->saveHistoria($request);
-        }
+
+        dd($this->paciente->NroHistoriaClinica);
+
+        if($new || !$this->paciente->historia)  $historia = $this->saveHistoria($request);
 
         // SUNASA
         $sunasa = $this->saveSunasa($request);
 
+
         Auditoria::AgregarV(auth()->id(), "A", $this->IdPaciente, "Pacientes", "0", deviceName(), "");      // 'ListBarItems.idListItem
+
         // dd([
         //     'paciente' => $this->toArray(),
         //     'historia' => $historia->toArray(),
@@ -343,7 +350,11 @@ class Paciente extends ModelSIGH {
 
     public function saveHistoria($request)
     {
+        dd('guardar historia');
+
         $historia = $this->historia?? new HistoriaClinica();
+        // dd('historia', $historia->toArray());
+
         $historia->IdPaciente = $this->IdPaciente;
 
         $historia->IdTipoNumeracion  = $this->IdTipoNumeracion;
@@ -351,7 +362,7 @@ class Paciente extends ModelSIGH {
             if( Parametro::select(287) == "S"){ //'Requerimiento INSNSB, Actualizado por FCV 30032015
                 $historia->NroHistoriaClinica = $this->NroDocumento;
             }else{
-                $historia->NroHistoriaClinica = GeneradorNroHistoriaClinica::GenerarNroHistoria($this->IdTipoNumeracion);
+                $historia->NroHistoriaClinica = GeneradorNroHistoriaClinica::generate($this->IdTipoNumeracion);
             }
         }
 
@@ -363,10 +374,14 @@ class Paciente extends ModelSIGH {
         $historia->FechaPasoAPasivo = 0;
         $historia->IdEstadoHistoria = 1;
         $historia->idTipoHistoria = 1;
-        $historia->save();
 
-        if( in_array($historia->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada]) ){
+        if( in_array($historia->IdTipoNumeracion, [
+            sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual,
+            sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica,
+            sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada
+        ])){
             $historia->save();
+            // dd('historia', $historia->toArray());
         }else {
             throw new Exception("No se guarda historia para el tipo de numeracion", 500);
         }

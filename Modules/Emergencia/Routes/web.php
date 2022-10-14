@@ -17,19 +17,22 @@ Route::prefix('emergencia')->group(function() {
 
     Route::get('/test', 'TestController@index');
 
-    Route::get('/admision/meta-ingreso', 'AdmisionController@metaIngreso');
+    Route::get('/admision/meta-ingreso', 'AtencionControllerOId@metaIngreso');
 
-    Route::get('/admision/atenciones', 'AdmisionController@atenciones');
-    Route::get('/admision/atenciones/{IdAtencion}', 'AdmisionController@show');
-    Route::get('/admision/meta', 'AdmisionController@metaData');
-    Route::get('/admision/buscar-paciente', 'AdmisionController@buscarPaciente');
+    Route::get('/admision/atenciones', 'AtencionControllerOId@atenciones');
+    Route::get('/admision/atenciones/{IdAtencion}', 'AtencionControllerOId@show');
+    Route::get('/admision/meta', 'AtencionControllerOId@metaData');
+    Route::get('/admision/buscar-paciente', 'AtencionControllerOId@buscarPaciente');
 
 
-    // Route::apiResource('/atenciones', 'AtencionController');
-    Route::apiResource('/atenciones', 'AtencionController2');
+    Route::apiResource('/atenciones', 'AtencionController')->parameters([
+        'atenciones' => 'atencion'
+    ]);
+
+    Route::get('/atenciones/{atencion}/en-receta', 'AtencionController@showEnReceta');
 
     Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
-    Route::post('/admision/validar-infeccion-intrahos', 'AdmisionController@validarInfeccionIntrahos');
+    Route::post('/admision/validar-infeccion-intrahos', 'AtencionControllerOId@validarInfeccionIntrahos');
 
 
     Route::get('/transferencias', 'TransferenciaController@index');
@@ -43,5 +46,13 @@ Route::prefix('emergencia')->group(function() {
     Route::apiResource('/pacientes', 'PacienteController');
     Route::get('/pacientes/buscar/reniec-local', 'PacienteController@buscarReniecLocal');
     Route::get('/pacientes/{paciente}/show-in-atencion', 'PacienteController@showInAtencion');
+
+    //RECETA
+    Route::get('/recetas', 'RecetaController@index');
+    Route::post('/recetas', 'RecetaController@store');
+    Route::put('/recetas', 'RecetaController@update');
+
+    Route::get('/recetas/header/meta', 'RecetaController@getHeaderMeta');
+
 
 });

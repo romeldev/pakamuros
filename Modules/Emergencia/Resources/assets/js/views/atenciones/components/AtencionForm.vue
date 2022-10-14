@@ -2,7 +2,7 @@
     <v-dialog v-model="dialog" scrollable width="700">
         <v-card :loading="loading">
             <v-card-title>
-                <v-icon>{{icon}}</v-icon>
+                <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
@@ -10,7 +10,6 @@
                 </v-btn>
             </v-card-title>
             <v-card-text>
-
                 <v-row>
                     <v-col cols="12">
                         <AtencionPaciente ref="atencionPaciente"
@@ -97,6 +96,7 @@
                                             hide-details="auto"
                                             :error="form.errors.has('IdMedicoIngreso')"
                                             :error-messages="form.errors.get('IdMedicoIngreso')"
+                                            :loading="loadingMedicos"
                                         >
                                         </v-autocomplete>
                                     </v-col>
@@ -141,11 +141,12 @@
                                     <v-col cols="12" v-if="form.EsObservacionEmergencia==1">
                                         <v-select dense
                                             :items="camasIngreso"
-                                            :label="`Cama ${form.camasIngreso||''}`"
+                                            :label="`Cama ${form.IdCamaIngreso||''}`"
                                             v-model="form.IdCamaIngreso"
                                             hide-details="auto"
                                             :error="form.errors.has('IdCamaIngreso')"
                                             :error-messages="form.errors.get('IdCamaIngreso')"
+                                            :loading="loadingCamas"
                                         ></v-select>
                                     </v-col>
 
@@ -226,7 +227,7 @@
                                                 ></v-text-field>
                                             </v-col>
 
-                                            
+
                                             <!-- NombreEstablecimientoOrigen (IdEstablecimientoOrigen) -->
                                             <v-col cols="12">
                                                 <v-text-field dense
@@ -305,7 +306,6 @@ export default {
             IdAtencion: null,
             form: new Form({
                 IdPaciente: null,
-                idSiasis: null,
                 // ATENCION
                 IdAtencion: null,
                 IdTipoServicio: 2,
@@ -333,7 +333,7 @@ export default {
                 IdTipoReferenciaOrigen: null,
                 NroReferenciaOrigen: null,
                 IdEstablecimientoOrigen: null,
-                
+
                 NombreEstablecimientoOrigen: null,
 
                 //control
@@ -354,6 +354,9 @@ export default {
                 IdGrupoOcupacionalALAB: null,
                 IdTipoAgenteAGAN: null,
             }),
+
+            servicioIngreso: null,
+
 
             actions: 'create',
 
@@ -379,7 +382,10 @@ export default {
                 IdPaciente: null,
                 FechaNacimiento: null,
                 IdTipoSexo: null,
-            }
+            },
+
+            loadingMedicos: false,
+            loadingCamas: false,
         }
     },
 
@@ -389,27 +395,6 @@ export default {
         }
     },
 
-    watch: {
-        // 'paciente': {
-        //     deep: true,
-        //     handler(value){
-        //         this.form.IdPaciente = value.IdPaciente
-        //     }
-        // },
-
-        'form.IdServicioIngreso': {
-            handler(value){
-                if(value){
-                    const servicio = this.meta.servicios.find(x => x.IdServicio == value)
-                    this.form.IdEspecialidad = servicio.IdEspecialidad
-                    this.form.EsObservacionEmergencia = servicio.EsObservacionEmergencia
-                }else{
-                    this.form.IdEspecialidad = null
-                    this.form.EsObservacionEmergencia = null
-                }
-            }
-        }
-    },
 
     mounted() {
         this.getMeta()
@@ -419,32 +404,37 @@ export default {
     },
 
     methods: {
-
         handleChangePaciente(paciente) {
             // console.log('handleChangePaciente', paciente)
-            this.form.IdFuenteFinanciamiento = null
-            this.form.IdFormaPago = null
-            this.form.IdPaciente = paciente.IdPaciente
-            this.form.Edad = paciente.Edad
-            this.form.IdTipoEdad = paciente.IdTipoEdad
-            this.form.IdTipoSexo = paciente.IdTipoSexo
-            this.$refs.atencionFinanciamiento.getAfiliacion(paciente.IdPaciente)
+            if(this.action=='create'){
+                this.form.IdFuenteFinanciamiento = null
+                this.form.IdFormaPago = null
+                this.form.IdPaciente = paciente.IdPaciente
+                this.form.Edad = paciente.Edad
+                this.form.IdTipoEdad = paciente.IdTipoEdad
+                this.form.IdTipoSexo = paciente.IdTipoSexo
+                this.$refs.atencionFinanciamiento.getAfiliacion(paciente.IdPaciente)
+            }
         },
 
         handleServicioIngreso() {
             this.form.IdMedicoIngreso = null
             this.form.IdCama = null
 
-            this.getMedicosPorServicio()
-
             const servicio = this.meta.servicios.find(x => x.IdServicio == this.form.IdServicioIngreso)
+            this.form.IdEspecialidad = servicio.IdEspecialidad
+            this.form.EsObservacionEmergencia = servicio.EsObservacionEmergencia
+
+            this.getMedicosPorEspecialidad()
+
             if(servicio.EsObservacionEmergencia==1){
                 this.getCamasPorServicio()
             }
         },
 
-        async getMedicosPorServicio() {
+        async getMedicosPorEspecialidad() {
             try {
+                this.loadingMedicos = true
                 this.medicosIngreso = []
 
                 const params = {
@@ -462,11 +452,14 @@ export default {
                 })
             } catch (error) {
                 this.$toast('error', error.message)
+            } finally {
+                this.loadingMedicos = false
             }
         },
 
         async getCamasPorServicio() {
             try {
+                this.loadingCamas = true
                 this.camasIngreso = []
                 const params = {
                     service: 'getCamasPorServicio',
@@ -475,7 +468,7 @@ export default {
                 const {data} = await this.form.get('/emergencia/common', {params})
 
                 this.camasIngreso = data.map( x => {
-                    const disabled = x.IdEstadoCama!=1
+                    const disabled = x.IdPaciente==this.form.IdPaciente? false: (x.IdEstadoCama!=1)
                     const paciente = disabled? [x.ApellidoPaterno, x.ApellidoMaterno, x.PrimerNombre].join(" "): ""
                     return {
                         ...x,
@@ -486,10 +479,12 @@ export default {
                 })
             } catch (error) {
                 this.$toast('error', error.message)
+            } finally {
+                this.loadingCamas = false
             }
         },
 
-        handleBuscarEstablecimiento(establecimiento){   
+        handleBuscarEstablecimiento(establecimiento){
             this.form.IdEstablecimientoOrigen = establecimiento.IdEstablecimiento
             this.form.NombreEstablecimientoOrigen = establecimiento.codigo+' - '+establecimiento.Nombre
             this.$refs.buscarEstablecimiento.closeForm()
@@ -520,6 +515,7 @@ export default {
         closeForm(){
             this.form.clear()
             this.form.reset()
+            this.paciente = {}
             this.dialog = false
         },
 
@@ -538,8 +534,16 @@ export default {
                 this.loading = true
                 const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}`)
                 const item = data.data
-                // item.FechaCreacion = this.$moment(item.FechaCreacion).format('YYYY-MM-DD')
+                item.FechaHoraIngreso = this.$moment(item.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm')
                 this.form.fill(item)
+                this.$refs.atencionPaciente.getPaciente(this.form.IdPaciente)
+
+                this.$refs.atencionFinanciamiento.getTiposFinanciamientos()
+                if(this.form.IdFuenteFinanciamiento==3) this.$refs.atencionFinanciamiento.getSisServicios()
+
+                this.getMedicosPorEspecialidad()
+                if(this.form.EsObservacionEmergencia==1) this.getCamasPorServicio()
+
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -555,7 +559,7 @@ export default {
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/atenciones`: `/emergencia/atenciones/${this.IdPaciente}`
                 const {data} = await this.form.submit(method, url)
-                return;
+                // return;
 
                 if( this.action== 'create'){
                     this.$toast('success', 'Atencion Registrada!')
@@ -575,7 +579,7 @@ export default {
             }
         },
 
-        
+
     }
 }
 </script>

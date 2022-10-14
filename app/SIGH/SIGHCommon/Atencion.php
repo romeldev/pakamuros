@@ -7,6 +7,7 @@ use App\SIGH\SIGHMaster\FuenteFinanciamiento;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class Atencion extends ModelSIGH {
@@ -56,76 +57,61 @@ class Atencion extends ModelSIGH {
         'FechaIngreso' => 'datetime',
         'FechaEgresoAdministrativo' => 'datetime',
         'FechaEgreso' => 'datetime',
+
+        'IdPaciente' => 'integer',
+
+        'IdDestinoAtencion' => 'integer',
+        'IdTipoCondicionAlServicio' => 'integer',
+        'IdTipoCondicionALEstab' => 'integer',
+        'IdServicioIngreso' => 'integer',
+        'IdMedicoIngreso' => 'integer',
+        'IdEspecialidadMedico' => 'integer',
+        'IdMedicoEgreso' => 'integer',
+
+        'IdOrigenAtencion' => 'integer',
+
+        'IdCondicionAlta' => 'integer',
+        'IdTipoAlta' => 'integer',
+        'IdServicioEgreso' => 'integer',
+        'IdCamaIngreso' => 'integer',
+        'IdCamaEgreso' => 'integer',
+        'IdTipoGravedad' => 'integer',
+        'IdTipoEdad' => 'integer',
+        'IdCuentaAtencion' => 'integer',
+        'IdTipoServicio' => 'integer',
+        'IdFormaPago' => 'integer',
+        'idFuenteFinanciamiento' => 'integer',
+        'idEstadoAtencion' => 'integer',
+
+        'idSunasaPacienteHistorico' => 'integer',
+        'idCondicionMaterna' => 'integer',
     ];
 
-    public static function allEmergencia($request) {
+    public function solicitudesProcedimientos()
+    {
+        return $this->hasMany(SolicitudProcedimiento::class, 'IdCuenta', 'IdCuentaAtencion');
+    }
 
-        $query = DB::connection('sqlsrv_sigh')
-        ->table('Atenciones')
-        ->join('FuentesFinanciamiento', 'Atenciones.idFuenteFinanciamiento', 'FuentesFinanciamiento.IdFuenteFinanciamiento')
-        ->join('Servicios', 'Atenciones.IdServicioEgreso', 'Servicios.IdServicio')
-        ->join('Pacientes', 'Atenciones.IdPaciente', 'Pacientes.IdPaciente')
-        ->join('TiposNumeracionHistoria', 'Pacientes.IdTipoNumeracion', 'TiposNumeracionHistoria.IdTipoNumeracion')
+    public function recetas()
+    {
+        return $this->hasMany(Receta::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function recetaGrupos()
+    {
+        return $this->recetas()->with(['servicio', 'medico.empleado'])
+        ->groupBy('idMedicoReceta')
+        ->groupBy('idCuentaAtencion')
+        ->groupBy('idServicioReceta')
+        ->groupBy('FechaReceta')
         ->select(
-            'Atenciones.IdTipoServicio',
-            'Atenciones.IdPaciente',
-            'Atenciones.IdAtencion',
-            'Atenciones.IdCuentaAtencion',
-            'Pacientes.ApellidoPaterno',
-            'Pacientes.ApellidoMaterno',
-            'Pacientes.PrimerNombre',
-            'Pacientes.SegundoNombre',
-            'Pacientes.NroHistoriaClinica',
-            'Pacientes.FechaNacimiento',
-            'Atenciones.FechaIngreso',
-            'Atenciones.HoraIngreso',
-            'Atenciones.FechaEgreso',
-            'Atenciones.HoraEgreso',
-            'Servicios.Nombre AS ServicioActual',
-            'Atenciones.Edad AS Edad',
-            'Pacientes.IdTipoNumeracion',
-            'Atenciones.IdServicioIngreso',
-            'TiposNumeracionHistoria.Descripcion AS TipoNumeracion',
-            'Atenciones.FechaEgresoAdministrativo',
-            'Atenciones.HoraEgresoAdministrativo',
-            'FuentesFinanciamiento.Descripcion AS Plan',
-            'Atenciones.IdEstadoAtencion',
-            'Atenciones.IdMedicoEgreso',
-            'Atenciones.IdEspecialidadMedico',
-        );
-
-        $query->where('Pacientes.IdDocIdentidad', 1)
-        ->whereIn('Atenciones.IdTipoServicio', [2,4])
-        ->where('Atenciones.EsPacienteExterno', '<>', 1);
-
-
-        if($request->IdServicio) $query->where('Atenciones.IdServicioEgreso', $request->IdServicio);
-        if($request->NroDocumento) $query->where('Pacientes.NroDocumento', $request->NroDocumento);
-        if($request->NroHistoria) $query->where('Pacientes.NroHistoriaClinica', $request->NroHistoria);
-        if($request->Fecha) $query->whereDate('Atenciones.FechaIngreso', $request->Fecha);
-        if($request->NroCuenta) $query->where('Atenciones.IdCuentaAtencion', $request->NroCuenta);
-
-
-        if($request->Apellidos) {
-            $Apellidos = str_replace(" ","", $request->Apellidos);
-            $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$Apellidos%'");
-        }
-
-        $itemsPerPage = $request->itemsPerPage?? 10;
-
-        $query->orderBy('Atenciones.FechaIngreso', 'desc')
-            ->orderBy('Atenciones.HoraIngreso', 'desc')
-            ->orderBy('Pacientes.ApellidoPaterno')
-            ->orderBy('Pacientes.ApellidoMaterno')
-            ->orderBy('Pacientes.PrimerNombre');
-
-
-
-        // dd($query->toSql());
-
-
-        $data = $query->paginate($itemsPerPage);
-        return $data;
+            'idMedicoReceta',
+            'idCuentaAtencion',
+            'idServicioReceta',
+            'FechaReceta'
+        )
+        ->orderBy('FechaReceta', 'desc')
+        ->get();
     }
 
     public function tipoFinanciamiento()
@@ -204,4 +190,16 @@ class Atencion extends ModelSIGH {
     {
         return $this->hasMany(EstanciaHospitalaria::class, 'IdAtencion', 'IdAtencion');
     }
+
+    public function ultimaEstancia()
+    {
+        return $this->hasOne(EstanciaHospitalaria::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+    }
+
+    public function getFechaHoraIngresoAttribute()
+    {
+        $fechaHora = Carbon::parse($this->FechaIngreso->format('d-m-Y').' '.$this->HoraIngreso);
+        return $fechaHora;
+    }
+
 }

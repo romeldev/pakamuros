@@ -9,8 +9,11 @@ use Illuminate\Http\Request;
 use App\Services\SISFiliacionService;
 use App\SIGH\SIGHCommon\Paciente;
 use App\SIGH\SIGHCommon\SisFiliacion;
+use App\SIGH\SIGHMaster\CatalogoBienInsumoHosp;
+use App\SIGH\SIGHMaster\CatalogoServicioHosp;
 use App\SIGH\SIGHMaster\Distrito;
 use Illuminate\Support\Facades\DB;
+use sghPuntosCargaBasicos;
 
 class BuscarController extends Controller
 {
@@ -27,7 +30,7 @@ class BuscarController extends Controller
 
         return BuscarUbigeoResource::collection($data);
     }
-    
+
     public function searchPaciente(Request $request)
     {
         $rules['tipo_busqueda'] = 'required';
@@ -355,7 +358,7 @@ class BuscarController extends Controller
                 'NroContrato' => null,
                 'Correlativo' => null,
             ];
-    
+
             $sisData = SISFiliacionService::consulta(1, $params);
             if($sisData['IdError']==='0'){
                 $filiacion = SisFiliacion::registraActualiza($sisData);
@@ -368,4 +371,197 @@ class BuscarController extends Controller
 
         return response()->json($data);
     }
+
+    public function searchProcedimientos(Request $request)
+    {
+        $request->validate([
+            'IdPuntoCarga' => 'required',
+            // 'IdCuentaAtencion' => 'required'
+        ]);
+
+        $data = DB::connection('sigh')->select(
+            'exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular ?, ?',
+            [$request->IdPuntoCarga, $request->IdCuentaAtencion?? 0]
+        );
+
+        // exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular 21,13
+
+        return response()->json(['procedimientos' => $data]);
+    }
+
+    public function searchPaquetes(Request $request)
+    {
+        $request->validate([
+            'IdPuntoCarga' => 'required',
+        ]);
+
+        $data = DB::connection('sigh')->select(
+            'exec FactCatalogoPaquetexPtoCarga ?',
+            [$request->IdPuntoCarga]
+        );
+
+        return response()->json(['paquetes' => $data]);
+    }
+
+    public function searchPaqueteDetalles(Request $request, $IdPaquete)
+    {
+        // $items = DB::connection('sigh')->select(
+        //     'exec FacturacionCatalogoPaquetesXpaquete ?',
+        //     [$IdPaquete]
+        // );
+
+        $items = DB::connection('sigh')->table('FacturacionCatalogoPaquetes')
+            ->where('IdFactPaquete', $IdPaquete)
+            ->select([
+                'Cantidad',
+                'Precio',
+                'Importe',
+                'idPuntoCarga',
+                'idProducto',
+                DB::raw("
+                    case
+                        FacturacionCatalogoPaquetes.idPuntoCarga
+                        when 5 then (
+                            select FactCatalogoBienesInsumos.Codigo
+                            from FactCatalogoBienesInsumos
+                            where FactCatalogoBienesInsumos.IdProducto = FacturacionCatalogoPaquetes.IdProducto
+                        )
+                        else (
+                            select FactCatalogoServicios.Codigo
+                            from FactCatalogoServicios
+                            where FactCatalogoServicios.IdProducto = dbo.FacturacionCatalogoPaquetes.IdProducto
+                        )
+                    end as Codigo
+                "),
+                DB::raw("
+                    case
+                        FacturacionCatalogoPaquetes.idPuntoCarga
+                        when 5 then (
+                            select FactCatalogoBienesInsumos.nombre
+                            from FactCatalogoBienesInsumos
+                            where FactCatalogoBienesInsumos.idProducto = FacturacionCatalogoPaquetes.idProducto
+                        )
+                        else (
+                            select FactCatalogoServicios.nombre
+                            from FactCatalogoServicios
+                            where FactCatalogoServicios.idProducto = FacturacionCatalogoPaquetes.idProducto
+                        )
+                    end as Descripcion
+                ")
+            ])
+            ->get();
+
+        return response()->json(['items' => $items]);
+    }
+
+    public function searchMedicamentos()
+    {
+        $data = DB::connection('sigh')->table('farmSaldo')
+            ->leftJoin('farmAlmacen', 'farmSaldo.idAlmacen', 'farmAlmacen.idAlmacen')
+            ->leftJoin('FactCatalogoBienesInsumos', 'farmSaldo.idProducto', 'FactCatalogoBienesInsumos.IdProducto')
+            ->where('farmSaldo.cantidad', '>', 0)
+            ->where('farmAlmacen.idTipoLocales', 'F')
+            ->orderBy('FactCatalogoBienesInsumos.Nombre')
+            ->select([
+                'FactCatalogoBienesInsumos.IdProducto',
+                'FactCatalogoBienesInsumos.Codigo',
+                'FactCatalogoBienesInsumos.Nombre',
+            ])
+            ->distinct()
+            ->get();
+
+        return response()->json(['items' => $data]);
+    }
+
+    public function searchMedicamentosPrecios(Request $request)
+    {
+        $request->validate([
+            'IdTipoFinanciamiento' => 'required',
+            'IdItems' => 'required|min:1|array',
+            'IdPuntoCarga' => 'required',
+        ]);
+
+        if($request->IdPuntoCarga == sghPuntosCargaBasicos::sghPtoCargaFarmacia){
+            $items = CatalogoBienInsumoHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+            ->whereIn('IdProducto', $request->IdItems)
+            ->get();
+        }else {
+            $items = CatalogoServicioHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+            ->whereIn('IdProducto', $request->IdItems)
+            ->get();
+        }
+
+        return response()->json(['items' => $items]);
+    }
+
+    public function searchMedicamentosSaldos(Request $request)
+    {
+        $request->validate([
+            'IdProductos' => 'required|min:1|array',
+        ]);
+
+        $items = DB::connection('sigh')->table('farmAlmacen')
+            ->rightJoin('farmSaldo', 'farmAlmacen.idAlmacen', 'farmSaldo.idAlmacen')
+            ->where([
+                'farmAlmacen.idTipoSuministro' => '01',
+                'farmAlmacen.idEstado' => 1,
+                'farmAlmacen.idTipoLocales' => 'F',
+            ])
+            ->whereIn('farmSaldo.idProducto', $request->IdProductos)
+            ->orderBy('farmAlmacen.idAlmacen')
+            ->get();
+
+        return response()->json(['items' => $items]);
+    }
+
+
+    public function searchMedicamentosPreciosSaldos(Request $request)
+    {
+        $request->validate([
+            'IdTipoFinanciamiento' => 'required',
+            'IdItems' => 'required|min:1|array',
+            'IdPuntoCarga' => 'required',
+        ]);
+
+        if($request->IdPuntoCarga == sghPuntosCargaBasicos::sghPtoCargaFarmacia){
+            $precios = CatalogoBienInsumoHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+            ->whereIn('IdProducto', $request->IdItems)
+            ->get();
+
+            $saldos = DB::connection('sigh')->table('farmAlmacen')
+                ->rightJoin('farmSaldo', 'farmAlmacen.idAlmacen', 'farmSaldo.idAlmacen')
+                ->where([
+                    'farmAlmacen.idTipoSuministro' => '01',
+                    'farmAlmacen.idEstado' => 1,
+                    'farmAlmacen.idTipoLocales' => 'F',
+                ])
+                ->whereIn('farmSaldo.idProducto', $request->IdItems)
+                ->orderBy('farmAlmacen.idAlmacen')
+                ->select([
+                    'farmAlmacen.idAlmacen',
+                    'farmAlmacen.descripcion',
+                    'farmAlmacen.idTipoLocales',
+                    'farmAlmacen.idTipoSuministro',
+                    'farmAlmacen.idEstado',
+                    'farmSaldo.IdProducto',
+                    'farmSaldo.cantidad',
+                    'farmSaldo.Precio'
+                ])
+                ->get();
+        }else {
+            $precios = CatalogoServicioHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+            ->whereIn('IdProducto', $request->IdItems)
+            ->get();
+
+            $saldos = [];
+        }
+
+
+
+        return response()->json([
+            'precios' => $precios,
+            'saldos' => $saldos,
+        ]);
+    }
+
 }

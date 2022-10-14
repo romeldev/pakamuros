@@ -103,7 +103,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-account-box',
+            icon: 'mdi-folder-account-outline',
             title: 'PACIENTES',
             loading: false,
 

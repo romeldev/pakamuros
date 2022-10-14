@@ -9,6 +9,7 @@ use App\SIGH\SIGHMaster\TipoServicio;
 class Servicio extends ModelSIGH {
 
     protected $table = 'Servicios';
+    
     protected $primaryKey = 'IdServicio';
 
     protected $fillable = [
@@ -44,6 +45,13 @@ class Servicio extends ModelSIGH {
         'MaxCuposAdicionales',
         'emergenciaCorrelativo',
         'NoUsaMensajeTexto',
+    ];
+
+    protected $casts = [
+        'IdEspecialidad' => 'integer',
+        'IdTipoServicio' => 'integer',
+        'IdProducto' => 'integer',
+        'idEstado' => 'integer',
     ];
 
     public function tipoServicio()

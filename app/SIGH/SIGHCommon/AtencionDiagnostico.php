@@ -8,11 +8,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class AtencionDiagnostico extends ModelSIGH {
 
     protected $table = 'AtencionesDiagnosticos';
-    
+
     protected $primaryKey = 'IdAtencionDiagnostico';
 
     protected $fillable = [
-        'IdAtencionDiagnostico',
         'IdAtencion',
         'IdClasificacionDx',
         'IdDiagnostico',
@@ -20,6 +19,13 @@ class AtencionDiagnostico extends ModelSIGH {
         'labConfHIS',
         'GrupoHIS',
         'SubGrupoHIS',
+    ];
+
+    protected $casts = [
+        'IdAtencion' => 'integer',
+        'IdClasificacionDx' => 'integer',
+        'IdDiagnostico' => 'integer',
+        'IdSubclasificacionDx' => 'integer',
     ];
 
     public function insertar()

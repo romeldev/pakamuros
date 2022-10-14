@@ -41,6 +41,7 @@ class PacienteController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $paciente = (new Paciente())->saveData($request);
+            // dd('paciente creado', $paciente);
             // return new PacienteResource($paciente);
             DB::connection('sigh')->commit();
             return new PacienteResource($paciente);

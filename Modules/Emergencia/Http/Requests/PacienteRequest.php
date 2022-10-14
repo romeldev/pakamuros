@@ -39,7 +39,7 @@ class PacienteRequest extends FormRequest
             $rules['NroHistoriaClinica'] = 'required_if:IdTipoNumeracion,2';
         }
 
-        if($this->FechaCreacion) $rules['FechaCreacion'] = ['date', 'before_or_equal:now'];
+        // if($this->FechaCreacion) $rules['FechaCreacion'] = ['date', 'before_or_equal:now'];
 
         if( !$this->nn ) {
 
@@ -110,7 +110,9 @@ class PacienteRequest extends FormRequest
         $errors = null;
         if( in_array($this->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada])) {
             // rsPacientes = mo_AdminAdmision.PacientesObtenerConElMismoNroHistoriaDefinitiva(oDOPaciente)
+
             $NroHistoriaClinica = GeneradorNroHistoriaClinica::nextNumero($this->IdTipoNumeracion);
+
             $IdPaciente = $this->IdPaciente;
 
             $pacienteExiste = Paciente::whereIn('IdTipoNumeracion', [1,2,3])
@@ -120,6 +122,7 @@ class PacienteRequest extends FormRequest
 
             if($pacienteExiste) {
                 $nombrePaciente = implode(" ", [
+                    $pacienteExiste->IdPaciente,
                     $pacienteExiste->ApellidoPaterno,
                     $pacienteExiste->ApellidoMaterno,
                     $pacienteExiste->PrimerNombre,

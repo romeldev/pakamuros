@@ -200,7 +200,6 @@ class CommonController extends Controller
     }
 
     private function getSisServicios($request) {
-
         $idSexo = 0;
         if($request['IdTipoSexo']==1) $idSexo = 1;
         if($request['IdTipoSexo']==2) $idSexo = 0;
@@ -210,6 +209,4 @@ class CommonController extends Controller
         $data['servicios'] = ProcedureSIS::SisServiciosSeleccionarPorFiltro($filtro);
         return response()->json($data);
     }
-
-    
 }

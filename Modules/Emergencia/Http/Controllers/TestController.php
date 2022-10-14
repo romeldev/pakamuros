@@ -11,16 +11,25 @@ use App\SIGH\SIGHCommon\Atencion;
 use App\SIGH\SIGHCommon\AtencionDatosAdicionales;
 use App\SIGH\SIGHCommon\AtencionDiagnostico;
 use App\SIGH\SIGHCommon\AtencionEmergencia;
+use App\SIGH\SIGHCommon\Cama;
+use App\SIGH\SIGHCommon\CamaMovimiento;
 use App\SIGH\SIGHCommon\CuentaAtencion;
 use App\SIGH\SIGHCommon\EstanciaHospitalaria;
+use App\SIGH\SIGHCommon\FarmSaldo;
+use App\SIGH\SIGHCommon\GeneradorNroHistoriaClinica;
 use App\SIGH\SIGHCommon\Paciente;
 use App\SIGH\SIGHCommon\PacienteDatosAdd;
 use App\SIGH\SIGHCommon\HistoriaClinica;
 use App\SIGH\SIGHCommon\Medico;
+use App\SIGH\SIGHCommon\MedicoEspecialidad;
+use App\SIGH\SIGHCommon\Receta;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHCommon\SisFiliacion;
 use App\SIGH\SIGHCommon\Ubigeo;
 use App\SIGH\SIGHGalen\AdmisionEmergenciaAgregar;
+use App\SIGH\SIGHMaster\CatalogoPaquete;
+use App\SIGH\SIGHMaster\CatalogoServicioHosp;
+use App\SIGH\SIGHMaster\Especialidad;
 use App\SIGH\SIGHMaster\Idioma;
 use App\SIGH\SIGHNegocios\ReglasAdminision;
 use App\SIGH\SIGHSis\ReglasSISgalenhos;
@@ -40,15 +49,73 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // $this->consultaSIS($request);
+        DB::connection('sigh')->beginTransaction();
+        try {
 
-        $x = Procedure::HistoriaClinicaEsNueva('72195', '1');
+            // dd( $itemQuery->toSql() );
 
-        dd($x);
+            DB::connection('sigh')->commit();
+            dd('ok');
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            dd($e->getMessage());
+        }
+    }
 
-        $paciente = Paciente::find(1);
 
-        dd($paciente->IdTipoEdad, $paciente->Edad, $paciente->EdadText);
+    public function generateCamasPorObservacion()
+    {
+        $servicios = Servicio::where([
+            'IdTipoServicio' => 2,
+            'EsObservacionEmergencia' => true,
+        ])->get();
+
+        // dd($servicios->pluck('Nombre')->toArray());
+
+        $codes = range('A', 'Z');
+
+        $dataCamas = [];
+        foreach($servicios as $key => $servicio)
+        {
+            $numCamas = rand(3, 5);
+            $code = $codes[$key];
+            for ($i=1; $i <= $numCamas; $i++) {
+                $num = substr('000'.$i, -3);
+                $cama = Cama::create([
+                    'Codigo' => $code.$num,
+                    'IdServicioPropietario' => $servicio->IdServicio,
+                    'IdServicioUbicacionActual' => $servicio->IdServicio,
+                    'IdTiposCama' => 1,
+                    'IdEstadoCama' => 1
+                ]);
+
+                $cama->movimientos()->save(new CamaMovimiento([
+                    'idServicio' => $servicio->IdServicio,
+                    'FechaIngreso' => now(),
+                ]));
+            }
+
+        }
+    }
+    public function generateMedicosEpecialidad()
+    {
+        $medicos = Medico::all();
+        $especialidades = Especialidad::all();
+
+        $especialidadMedicos = [];
+        foreach($especialidades as $especialidad)
+        {
+            $numMedicos = $medicos->random(rand(1, 5));
+
+            foreach($numMedicos as $medico) {
+                $especialidadMedicos[] = [
+                    'IdEspecialidad' => $especialidad->IdEspecialidad,
+                    'IdMedico' => $medico->IdMedico,
+                ];
+            }
+        }
+
+        MedicoEspecialidad::insert($especialidadMedicos);
     }
 
     public function consultaSIS(Request $request)
