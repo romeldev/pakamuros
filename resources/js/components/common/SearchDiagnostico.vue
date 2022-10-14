@@ -8,7 +8,7 @@
       label="CODIGO CIE10"
       hide-details="auto"
       clearable
-      append-icon="mdi-account-search-outline"
+      append-icon="mdi-magnify"
       clear-icon="mdi-close-circle"
       @click:append="buscarInterfaz"
       @click:clear="limpiarVista"

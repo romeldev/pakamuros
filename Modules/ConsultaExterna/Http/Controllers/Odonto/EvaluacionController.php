@@ -48,22 +48,19 @@ class EvaluacionController extends Controller
         $odonto = Odontograma::first();
         $data['odontograma'] =  $odonto->original_dientes;
         $data['evaluacion'] = ((new EvaluacionCRUDResource($evaluacion))->response()->getData(true))['data'];
-        //dd($data['evaluacion']['dientesIniciales']);
-        //dd($data['evaluacion']);
         $pdf = snappy([
             "title" => "FICHA EVALUCIÓN ODONTOLÓGICA",
             "page-size" => "A4",
             "margin-top" => "25mm",
             "margin-bottom" => "0mm",
-            "margin-right" => "4mm",
-            "margin-left" => "4mm",
+            "margin-right" => "6mm",
+            "margin-left" => "6mm",
         ]);
-        //$pdf->loadHeaderView('pdf.common.header_landscape');
         if ($request->view) {
-            return view('pdf.consulta_externa.odonto.demo', $data);
+            return view('pdf.consulta_externa.odonto.evaluacion', $data);
         }
         $pdf->loadHeaderView('pdf.common.snappy.header_landscape');
-        $pdf->loadView('pdf.consulta_externa.odonto.demo', $data);
+        $pdf->loadView('pdf.consulta_externa.odonto.evaluacion', $data);
         return $pdf->stream();
     }
 
@@ -80,7 +77,7 @@ class EvaluacionController extends Controller
             $evaluacion->riesgo_caries_fin_id = $riesgoCariesFin->id;
             $evaluacion->save();
             $dientesIni = $request->dientesIniciales;
-            $this->storeCondicionesDientes($dientesIni, $evaluacion->id);
+            CondicionDiente::storeCondicionesDientes($dientesIni, $evaluacion->id);
             DB::commit();
             return new EvaluacionResource($evaluacion);
         } catch (\Throwable $th) {
@@ -97,30 +94,13 @@ class EvaluacionController extends Controller
             $riesgoCaries = RiesgoCaries::storeOrUpdate($riesgoCariesRaw);
             $evaluacion->riesgo_caries_fin_id = $riesgoCaries->id;
             $evaluacion->save();
-            $dientesIni = $request->dientesActuales;
+            //$dientesIni = $request->dientesActuales;
            // $this->storeCondicionesDientes($dientesIni, $evaluacion->id,666);
             DB::commit();
             return new EvaluacionResource($evaluacion);
         } catch (\Throwable $th) {
             DB::rollBack();
             return response()->json(['error' => $th->getMessage()], 500);
-        }
-    }
-
-    private function storeCondicionesDientes($dientes, $evaluacionId, $tratamientoId = null)
-    {
-        foreach ($dientes as $key => $diente) {
-            foreach ($diente['condicionesExport'] as $key => $condicion) {
-                $condicion = needle($condicion);
-                CondicionDiente::create([
-                    'evaluacion_id' => $evaluacionId,
-                    'tratamiento_id' => $tratamientoId,
-                    'diente_id' => $diente['id'],
-                    'seccion_id' => $condicion->seccion_id,
-                    'condicion_id' => $condicion->condicion_id,
-                    'estado' => $condicion->estado
-                ]);
-            }
         }
     }
 }

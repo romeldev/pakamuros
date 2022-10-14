@@ -185,7 +185,12 @@ svg .svg-odonto-container * {
 
 .svg-pieza-dentaria-intruida {
     fill: none !important;
+    stroke-width: 4px;
     stroke-linejoin: round;
+}
+
+.svg-sellantes {
+    stroke-width: 4px;
 }
 
 /*
@@ -202,10 +207,12 @@ svg .svg-odonto-container * {
 
 .svg-frac-dental-corona {
     stroke: #ff0000;
+    stroke-width: 4px !important;
 }
 
 .svg-frac-dental-raiz {
     stroke: #ff0000;
+    stroke-width: 4px !important;
 }
 
 .svg-protesis-dental-parcial-removible * {

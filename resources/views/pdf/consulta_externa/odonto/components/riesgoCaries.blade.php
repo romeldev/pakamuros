@@ -83,10 +83,11 @@
                     </td>
                 </tr>
                 @php
-                    $countRecords = count($indiceHigOralIni);
+                    $indiceHigOral = $riesgoCaries->indice_hig_oral;
+                    $countRecords = count($indiceHigOral);
                     //dividing array in to two array
-                    $table1 = array_slice($indiceHigOralIni, 0, $countRecords / 2 + 0.5);
-                    $table2 = array_slice($indiceHigOralIni, $countRecords / 2 + 0.5, $countRecords);
+                    $table1 = array_slice($indiceHigOral, 0, $countRecords / 2 + 0.5);
+                    $table2 = array_slice($indiceHigOral, $countRecords / 2 + 0.5, $countRecords);
                     $newTable = [];
                     foreach ($table1 as $key => $value) {
                         $newTable[] = [$value, $table2[$key]];

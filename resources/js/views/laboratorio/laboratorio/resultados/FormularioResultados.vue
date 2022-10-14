@@ -250,11 +250,16 @@
                                       class="form-control"
                                     />
                                   </td>
-                                  <td>
+                                  <td v-if="!isNull(input.previos_res)">
                                     {{ input.previos_res }}
                                   </td>
-                                  <td v-show="false">
-                                    {{ searchPreviousResul(input) }}
+                                  <td v-else>
+                                    <v-btn
+                                      icon
+                                      @click="searchPreviousResul(input)"
+                                    >
+                                      <v-icon>mdi-eye-off</v-icon>
+                                    </v-btn>
                                   </td>
                                   <td>
                                     <div style="font-size: 0.7rem">

@@ -8,6 +8,7 @@ class RiesgoCaries extends Model
 {
 
     protected $table = "ce_odont_riesgos_caries";
+    protected $dateFormat = "d-m-Y H:i:s";
 
     protected $fillable = [
         "evaluacion_id",

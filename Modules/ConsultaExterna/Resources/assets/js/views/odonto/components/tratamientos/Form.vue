@@ -19,12 +19,13 @@
             outlined
             hide-details="auto"
             label="Edad"
-            v-model="form.edad"
+            readonly
+            v-model="form.edad_text"
             :error="form.errors.has('edad')"
             :error-messages="form.errors.get('edad')"
           ></v-text-field>
         </div>
-        <div class="col-md-2">
+        <div class="col-sm-2">
           <v-text-field
             dense
             outlined
@@ -35,7 +36,7 @@
             :error-messages="form.errors.get('peso')"
           ></v-text-field>
         </div>
-        <div class="col-md-2">
+        <div class="col-sm-2">
           <v-text-field
             dense
             outlined
@@ -46,19 +47,19 @@
             :error-messages="form.errors.get('talla')"
           ></v-text-field>
         </div>
-        <div class="col-md-3">
+        <div class="col-sm-3">
           <v-text-field
             dense
             outlined
             shaped
             hide-details="auto"
-            label="Pres. Artterial"
+            label="P.A."
             v-model="form.presion_arterial"
             :error="form.errors.has('presion_arterial')"
             :error-messages="form.errors.get('presion_arterial')"
           ></v-text-field>
         </div>
-        <div class="col-md-3">
+        <div class="col-sm-3">
           <v-text-field
             dense
             outlined
@@ -69,14 +70,88 @@
             :error-messages="form.errors.get('temperatura')"
           ></v-text-field>
         </div>
+        <div class="col-12">
+          <v-text-field
+            dense
+            outlined
+            hide-details="auto"
+            label="Motivo Atención"
+            v-model="form.motivo_atencion"
+            :error="form.errors.has('motivo_atencion')"
+            :error-messages="form.errors.get('motivo_atencion')"
+          ></v-text-field>
+        </div>
+        <div class="col-6">
+          <search-diagnostico
+            @selected="cargaDiagnostico($event)"
+          ></search-diagnostico>
+        </div>
+        <div class="col-12">
+          <c-slim-data-table
+            :respHeaders.sync="RespHeaders"
+            :items="form.diagnosticos"
+          ></c-slim-data-table>
+        </div>
+        <div class="col-12">
+          <div class="row">
+            <div class="col-auto">
+              <v-autocomplete
+                v-model="condicion"
+                :items="condiciones"
+                label="Condicion"
+                hide-details
+                dense
+                clearable
+                outlined
+              ></v-autocomplete>
+            </div>
+            <div class="col-auto" v-if="tieneEstado">
+              <div class="form-check">
+                <input
+                  id="flexCheckChecked"
+                  class="form-check-input"
+                  type="checkbox"
+                  checked
+                  v-model="estado"
+                />
+                <label class="form-check-label" for="flexCheckChecked">
+                  <strong for="flexCheckChecked">
+                    {{ estado ? "BUEN ESTADO" : "MAL ESTADO" }}
+                  </strong>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <Odontograma
+            ref="odontogramaRef"
+            :newDientes="form.dientes"
+            :openModal="dienteModal"
+            @updated="updateDientes"
+            @dienteSelected="dienteSelected"
+          ></Odontograma>
+        </div>
       </div>
     </template>
   </CResourceForm>
 </template>
 <script>
+import Odontograma from "../Odontograma";
+import { mapActions, mapState } from "vuex";
 export default {
   name: "OdontoTratamientosForm",
+  props: {
+    evaluacionId: {
+      type: Number,
+      required: false,
+    },
+  },
+  components: {
+    Odontograma,
+  },
   data: () => ({
+    apiResource: "ce/atencion/odonto/tratamiento",
     icon: "mdi-tooth",
     title: "FICHA DE TRATAMIENTO",
     dialog: false,
@@ -84,16 +159,65 @@ export default {
     saving: false,
     metaService: "getMetaCRUDOdonto", //si es null no hace request
     meta: [],
+    condicion: null,
+    estado: true,
+    dienteModal: true,
     action: "create",
     form: new Form({
-        edad: null,
-        peso: null,
-        talla: null,
-        temperatura: null,
-        presion_arterial: null,
+      id: null,
+      evaluacion_id: null,
+      edad: null,
+      tipo_edad_id: null,
+      edad_text: null,
+      peso: null,
+      talla: null,
+      temperatura: null,
+      presion_arterial: null,
+      motivo_atencion: null,
+      diagnosticos: [],
+      dientes: [],
     }),
+    RespHeaders: [
+      { text: "CIE10", value: "CodigoCIE10", sortable: false },
+      { text: "Nombre", value: "Descripcion", sortable: false },
+      { text: "", value: "actions", sortable: false, width: "5rem" },
+    ],
   }),
+  computed: {
+    ...mapState({
+      condicionesRaw: (state) => state.odontoMod.condiciones,
+      secciones: (state) => state.odontoMod.secciones,
+    }),
+    apiResourceWithId() {
+      return `${this.apiResource}/${this.evaluacionId}`;
+    },
+    condiciones() {
+      return this.condicionesRaw.filter((c) => c.no_seccion || c.header);
+    },
+    tieneEstado() {
+      if (this.condiciones) {
+        let condicion = this.condiciones.find(
+          (item) => item.value === this.condicion
+        );
+        if (condicion) {
+          return condicion.tiene_estado;
+        }
+      }
+      return false;
+    },
+  },
+  watch: {
+    condicion(val) {
+      this.dienteModal = val == null;
+    },
+  },
   methods: {
+    ...mapActions({
+      update: "odontoMod/PROCESS_CONDICIONES_DIENTE",
+      exportDientes: "odontoMod/EXPORT_DIENTES",
+      processDientesRaw: "odontoMod/PROCESS_DIENTES_RAW",
+      insertCondicion: "odontoMod/INSERT_CONDICION_DIENTE",
+    }),
     closeForm() {
       this.dialog = false;
     },
@@ -101,8 +225,15 @@ export default {
       this.form.clear();
       this.form.reset();
       this.action = data.action;
+      this.form.evaluacion_id = this.evaluacionId;
+      let edad = data.paciente.Edad;
+      this.form.edad_text = `${edad.Edad} ${edad.TipoEdad}`;
+      this.form.edad = edad.Edad;
+      this.form.tipo_edad_id = edad.IdTipoEdad;
       this.dialog = true;
       if (data.item) {
+      } else {
+        this.getLastTratamiento();
       }
     },
     async submit(data) {
@@ -115,10 +246,9 @@ export default {
           !confirm("¿Realmente desea eliminar el registro?")
         )
           return;
-        await this.exportDientes(this.form.dientesIniciales);
-        await this.exportDientes(this.form.dientesActuales);
+        await this.exportDientes(this.form.dientes);
         const { data } = await this.form.req(
-          `/${this.apiResource}`,
+          `/${this.apiResourceWithId}`,
           this.action
         );
 
@@ -158,6 +288,52 @@ export default {
         this.saving = false;
       }
       return success;
+    },
+    async getLastTratamiento() {
+      if (!this.evaluacionId) return;
+      try {
+        const { data } = await axios.post(`/${this.apiResourceWithId}/last`);
+        console.log(data);
+        let dientes = Object.values(data);
+        dientes = await this.processDientesRaw(dientes);
+        this.form.dientes = new Array(...dientes);
+      } catch (error) {
+        Toastr.error("getEvaluacionCRUD");
+      }
+    },
+    cargaDiagnostico(data) {
+      let temp = {
+        IdDiagnostico: data.IdDiagnostico,
+        CodigoCIE10: data.CodigoCIE10,
+        Descripcion: data.Descripcion,
+      };
+      this.form.diagnosticos.push(temp);
+    },
+    async updateDientes(diente) {
+      let index = this.form.dientes.findIndex((x) => x.id === diente.id);
+      let newdientes = new Array(...this.form.dientes);
+      if (index !== -1) {
+        newdientes[index] = new DienteClass(diente);
+      } else {
+        newdientes.push(new DienteClass(diente));
+      }
+      this.form.dientes = newdientes;
+    },
+    async dienteSelected(data) {
+      if (!this.condicion) return;
+      let diente = data.diente;
+      let metaCondicion = this.condiciones.find(
+        (item) => item.value === this.condicion
+      );
+      metaCondicion.estado = this.estado;
+      let alter = await this.insertCondicion({
+        condiciones: data.condiciones,
+        condicion: metaCondicion,
+        seccion: null,
+      });
+      diente.condiciones = new Map(alter);
+      this.updateDientes(diente);
+      //this.condiciones = new Map(alter);
     },
   },
 };

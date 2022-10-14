@@ -267,7 +267,7 @@ export default {
         });
         this.meta = data;
       } catch (error) {
-        this.$toast(params.service, "danger");
+        Toastr.error(params.service);
       }
     },
     async submit(data) {

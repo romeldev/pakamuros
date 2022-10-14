@@ -51,4 +51,23 @@ class CondicionDiente extends Model
     {
         return $query->whereNull('tratamiento_id');
     }
+
+    public static function storeCondicionesDientes($dientes, $evaluacionId, $tratamientoId = null)
+    {
+        $condiciones = [];
+        foreach ($dientes as $key => $diente) {
+            foreach ($diente['condicionesExport'] as $key => $condicion) {
+                $condicion = needle($condicion);
+                $condiciones[] = CondicionDiente::create([
+                    'evaluacion_id' => $evaluacionId,
+                    'tratamiento_id' => $tratamientoId,
+                    'diente_id' => $diente['id'],
+                    'seccion_id' => $condicion->seccion_id,
+                    'condicion_id' => $condicion->condicion_id,
+                    'estado' => $condicion->estado
+                ]);
+            }
+        }
+        return $condiciones;
+    }
 }

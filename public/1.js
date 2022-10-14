@@ -806,8 +806,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 14:
                 _context2.prev = 14;
                 _context2.t0 = _context2["catch"](4);
-
-                _this2.$toast(params.service, "danger");
+                Toastr.error(params.service);
 
               case 17:
               case "end":
@@ -1187,8 +1186,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 13:
                 _context2.prev = 13;
                 _context2.t0 = _context2["catch"](4);
-
-                _this2.$toast(params.service, "danger");
+                Toastr.error(params.service);
 
               case 16:
               case "end":
@@ -1546,8 +1544,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 13:
                 _context2.prev = 13;
                 _context2.t0 = _context2["catch"](4);
-
-                _this2.$toast(params.service, "danger");
+                Toastr.error(params.service);
 
               case 16:
               case "end":
@@ -2262,8 +2259,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 11:
                 _context2.prev = 11;
                 _context2.t0 = _context2["catch"](2);
-
-                _this3.$toast(params.service, "danger");
+                Toastr.error(params.service);
 
               case 14:
               case "end":
@@ -2736,8 +2732,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 11:
                 _context2.prev = 11;
                 _context2.t0 = _context2["catch"](2);
-
-                _this2.$toast(params.service, "danger");
+                Toastr.error(params.service);
 
               case 14:
               case "end":
@@ -3400,8 +3395,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 9:
                 _context.prev = 9;
                 _context.t0 = _context["catch"](0);
-
-                _this.$toast(params.service, "danger");
+                Toastr.error(params.service);
 
               case 12:
               case "end":

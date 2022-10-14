@@ -68,12 +68,18 @@
                 v-for="(col, index_col) in subexamen.pruebas.divide()"
                 :key="index_col"
               >
-                <table  width="100%">
+                <table width="100%">
                   <thead>
                     <tr>
                       <th class="text-left">Descripción</th>
                       <th class="text-left">Resultado</th>
-                      <th v-if="subexamen.clave_e == 10124" class="text-left" width="15%">MIC</th>
+                      <th
+                        v-if="subexamen.clave_e == 10124"
+                        class="text-left"
+                        width="15%"
+                      >
+                        MIC
+                      </th>
                       <th class="text-left">Resul. Previos</th>
                       <th class="text-left">Val. Refer.</th>
                     </tr>
@@ -142,14 +148,20 @@
                           required
                         ></textarea>
                       </td>
-                      <td  v-if="subexamen.clave_e == 10124" >
-                        <input v-model="input.adicional" type="text" class="form-control" >
+                      <td v-if="subexamen.clave_e == 10124">
+                        <input
+                          v-model="input.adicional"
+                          type="text"
+                          class="form-control"
+                        />
                       </td>
-                      <td>
+                      <td v-if="!isNull(input.previos_res)">
                         {{ input.previos_res }}
                       </td>
-                      <td v-show="false">
-                        {{ searchPreviousResul(input) }}
+                      <td v-else>
+                        <v-btn icon @click="searchPreviousResul(input)">
+                          <v-icon>mdi-eye-off</v-icon>
+                        </v-btn>
                       </td>
                       <td>
                         <div style="font-size: 0.7rem">

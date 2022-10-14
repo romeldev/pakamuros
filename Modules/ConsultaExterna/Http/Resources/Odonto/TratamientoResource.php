@@ -14,6 +14,23 @@ class TratamientoResource extends JsonResource
      */
     public function toArray($request)
     {
+        return [
+            'id' => $this->id,
+            'edad' => $this->edad,
+            'tipo_edad_id' => $this->tipo_edad_id,
+            'peso' => $this->peso,
+            'talla' => $this->talla,
+            'temperatura' => $this->temperatura,
+            'presion_arterial' => $this->presion_arterial,
+            'evaluacion_id' => $this->evaluacion_id,
+            'plan_tratamiento_id' => $this->plan_tratamiento_id,
+            'motivo_atencion' => $this->motivo_atencion,
+            'diagnotico_id' => $this->diagnotico_id,
+            'especialista_id' => $this->especialista_id,
+            'especialista' => $this->especialista,
+            'especialista_text' => $this->especialista->FullName,
+            'fecha' => $this->created_at->format('d-m-Y'),
+        ];
         return parent::toArray($request);
     }
 }

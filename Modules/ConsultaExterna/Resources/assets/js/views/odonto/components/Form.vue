@@ -221,6 +221,7 @@
               <Odontograma
                 ref="odontogramaActual"
                 :newDientes="form.dientesActuales"
+                disabled
                 :openModal="dienteModal"
                 @updated="updateDientesActuales"
                 @dienteSelected="dienteSelected"
@@ -257,7 +258,10 @@
           </div>
         </v-tab-item>
         <v-tab-item>
-          <Tratamiento :evaluacionId="form.id"></Tratamiento>
+          <Tratamiento
+            :evaluacionId="form.id"
+            :paciente="paciente"
+          ></Tratamiento>
         </v-tab-item>
       </v-tabs-items>
     </template>
@@ -334,6 +338,7 @@ export default {
       tipoDocIdentidad: null,
       NroDocumento: null,
       Telefono: null,
+      Edad: null,
     }),
     RespHeaders: [
       { text: "CIE10", value: "CodigoCIE10", sortable: false },
@@ -433,7 +438,7 @@ export default {
         this.form.dientesIniciales = new Array(...dientesIniciales);
         this.form.dientesActuales = new Array(...dientesActuales);
       } catch (error) {
-        this.$toast('getEvaluacionCRUD', "danger");
+        Toastr.error("getEvaluacionCRUD");
       }
     },
     async getMeta() {
@@ -447,7 +452,7 @@ export default {
         this.meta = data;
         //this.setOdontograma(data.odontograma);
       } catch (error) {
-        this.$toast(params.service, "danger");
+        Toastr.error(params.service);
       }
     },
     async submit(data) {

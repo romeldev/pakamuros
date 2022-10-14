@@ -18,8 +18,8 @@ class EvaluacionCRUDResource extends JsonResource
             return new PreProcDienteResource($item);
         });
         $lastTratamiento = $this->lastTratamiento;
-        $dientesActuales = (isset($lastTratamiento['condDientesActuales'])) ?
-        $lastTratamiento->condDientesActuales->groupBy('diente_id')->map(function ($item) {
+        $dientesActuales = (isset($lastTratamiento['condDientes'])) ?
+        $lastTratamiento->condDientes->groupBy('diente_id')->map(function ($item) {
             return new PreProcDienteResource($item);
         }) : $dientesIni;
         return [
@@ -34,6 +34,7 @@ class EvaluacionCRUDResource extends JsonResource
                 'tipoDocIdentidad' => needle($this->paciente->TipoDocIdentidad)->Descripcion,
                 'NroDocumento' => $this->paciente->NroDocumento,
                 'Telefono' => $this->paciente->Telefono,
+                'Edad' => $this->paciente->Edad,
             ],
             'paciente_hc' => $this->paciente_hc,
             'etapa_vida_id' => $this->etapa_vida_id,
@@ -45,9 +46,7 @@ class EvaluacionCRUDResource extends JsonResource
             'especialista' => $this->especialista,
             'especialista_text' => $this->especialista->FullName,
             'dientesIniciales' => $dientesIni,
-            'dientesActuales' => isset() $this->dientesIniciales->groupBy('diente_id')->map(function ($item) {
-                return new PreProcDienteResource($item);
-            }),
+            'dientesActuales' => $dientesActuales,
             'fecha_ultimo_tratamiento' => dateFormat($this->fecha_ultimo_tratamiento),
             'riesgo_caries_ini' => new RiesgoCariesResource($this->riesgoCariesInicial),
             'riesgo_caries_fin' => new  RiesgoCariesResource($this->riesgoCariesFinal),

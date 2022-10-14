@@ -7,11 +7,23 @@
       </v-toolbar-title>
       <v-spacer></v-spacer>
       <v-btn
-        color="primary"
-        @click="$refs.formRef.openForm({ action: 'create' })"
+        color="success"
+        @click="$refs.dataRef.getRecordsByFilter()"
         outlined
-        ><v-icon>mdi-plus-circle-outline</v-icon>NUEVO</v-btn
+        ><v-icon>mdi-refresh</v-icon>ACTUALIZAR
+      </v-btn>
+      <v-btn
+        color="primary"
+        @click="
+          $refs.formRef.openForm({
+            action: 'create',
+            paciente: paciente,
+          })
+        "
+        outlined
       >
+        <v-icon>mdi-plus-circle-outline </v-icon>NUEVO
+      </v-btn>
     </v-card-title>
     <v-card-text>
       <c-simple-data-table
@@ -54,7 +66,7 @@
         </template>
       </c-simple-data-table>
     </v-card-text>
-    <Form ref="formRef"></Form>
+    <Form ref="formRef" :evaluacionId="evaluacionId"></Form>
   </v-card>
 </template>
 
@@ -65,15 +77,17 @@ export default {
   props: {
     evaluacionId: {
       type: Number,
-      required: false,
+    },
+    paciente: {
+      type: Object,
     },
   },
   data: () => ({
     apiResource: `ce/atencion/odonto/tratamiento`,
     donwload: false,
     headers: [
-      { text: "PACIENTE", value: "paciente" },
-      { text: "MEDICO", value: "medico" },
+      { text: "MOTIVO", value: "motivo_atencion" },
+      { text: "ESPECIALISTA", value: "especialista_text" },
       { text: "FECHA", value: "fecha" },
       { text: "ESTADO", value: "estado" },
       { text: "TIPO", value: "tipo" },

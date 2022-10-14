@@ -90,7 +90,7 @@ export default {
     meta: [],
     posicion: "sup",
     estado: true,
-    condicion: 26,
+    condicion: 28,
     show: false,
     condiciones: new Map(),
     form: new Form({
@@ -259,7 +259,7 @@ export default {
         });
         this.meta = data;
       } catch (error) {
-        this.$toast(params.service, "danger");
+        Toastr.error(params.service);
       }
     },
     saveForm() {

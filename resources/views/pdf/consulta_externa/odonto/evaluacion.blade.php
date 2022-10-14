@@ -25,10 +25,9 @@
 $evaluacion = needle($evaluacion);
 $paciente = needle($evaluacion->paciente);
 $dientesIniciales = $evaluacion->dientesIniciales;
+$dientesActuales = $evaluacion->dientesActuales;
 $riesgoCariesIni = needle($evaluacion->riesgo_caries_ini);
-$indiceHigOralIni = $riesgoCariesIni->indice_hig_oral;
 $riesgoCariesFin = needle($evaluacion->riesgo_caries_fin);
-$indiceHigOralFin = $riesgoCariesFin->indice_hig_oral;
 //dd($dientesIniciales, $odontograma);
 @endphp
 
@@ -106,7 +105,7 @@ $indiceHigOralFin = $riesgoCariesFin->indice_hig_oral;
                 <td class="px-2">
                     @include('pdf.consulta_externa.odonto.components.odontograma', [
                         'odontograma' => $odontograma,
-                        'dientes' => $dientesIniciales,
+                        'dientes' => $dientesActuales,
                     ])
                 </td>
             </tr>

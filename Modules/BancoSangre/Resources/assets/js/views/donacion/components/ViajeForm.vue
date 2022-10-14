@@ -121,7 +121,7 @@ export default {
         const { data } = await this.form.get(`/bancosangre/common`, { params });
         this.meta = data;
       } catch (error) {
-        this.$toast(params.service, "danger");
+        Toastr.error(params.service);
       }
     },
     add() {

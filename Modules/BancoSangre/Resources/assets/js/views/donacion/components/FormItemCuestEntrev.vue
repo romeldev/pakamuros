@@ -145,7 +145,7 @@ export default {
         this.meta = data;
         this.item.respuestasEntrevistador = data.preguntas;
       } catch (error) {
-        this.$toast(params.service, "danger");
+        Toastr.error(params.service);
       }
     },
     async submit(data) {
