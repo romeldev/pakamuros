@@ -28,6 +28,7 @@ class EvaluacionCRUDResource extends JsonResource
             'paciente_id' => $this->paciente_id,
             'paciente_text' => $this->paciente->FullName,
             'edad_text' => $this->edad_text,
+            'telefono' => $this->telefono,
             'paciente' => [
                 'ApellidosNombres' => $this->paciente->FullName,
                 'FechaNacimientoText' => dateFormat($this->paciente->FechaNacimiento, 'Y-m-d'),

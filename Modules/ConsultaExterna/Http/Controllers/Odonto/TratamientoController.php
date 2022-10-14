@@ -5,6 +5,7 @@ namespace Modules\ConsultaExterna\Http\Controllers\Odonto;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\ConsultaExterna\Http\Requests\Odonto\TratamientoRequest;
 use Modules\ConsultaExterna\Http\Resources\Odonto\PreProcDienteResource;
 use Modules\ConsultaExterna\Http\Resources\Odonto\TratamientoResource;
 use Modules\ConsultaExterna\Models\Odonto\CondicionDiente;
@@ -20,7 +21,7 @@ class TratamientoController extends Controller
         return TratamientoResource::collection($records);
     }
 
-    public function store(Request $request, Evaluacion $evaluacion)
+    public function store(TratamientoRequest $request, Evaluacion $evaluacion)
     {
         DB::beginTransaction();
         try {

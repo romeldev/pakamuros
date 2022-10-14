@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\Especialista;
+use Modules\ConsultaExterna\Http\Requests\Odonto\EvaluacionRequest;
 use Modules\ConsultaExterna\Http\Resources\Odonto\EvaluacionCRUDResource;
 use Modules\ConsultaExterna\Http\Resources\Odonto\EvaluacionResource;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
@@ -64,7 +65,7 @@ class EvaluacionController extends Controller
         return $pdf->stream();
     }
 
-    public function store(Request $request)
+    public function store(EvaluacionRequest $request)
     {
         DB::beginTransaction();
         try {
@@ -86,7 +87,7 @@ class EvaluacionController extends Controller
         }
     }
 
-    public function update(Evaluacion $evaluacion, Request $request)
+    public function update(Evaluacion $evaluacion, EvaluacionRequest $request)
     {
         DB::beginTransaction();
         try {

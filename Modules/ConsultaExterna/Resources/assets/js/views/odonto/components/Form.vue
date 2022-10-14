@@ -101,10 +101,9 @@
                   outlined
                   hide-details="auto"
                   label="Telefono"
-                  v-model="paciente.Telefono"
-                  readonly
-                  :error="form.errors.has('Telefono')"
-                  :error-messages="form.errors.get('Telefono')"
+                  v-model="form.telefono"
+                  :error="form.errors.has('telefono')"
+                  :error-messages="form.errors.get('telefono')"
                 ></v-text-field>
               </div>
               <div class="col-sm-3">
@@ -304,6 +303,7 @@ export default {
       etapa_vida_id: null,
       fecha_estimada_parto: null,
       edad_text: null,
+      telefono: null,
       cpn: null,
       edad_gestacional: null,
       especialista_id: null,
@@ -538,12 +538,14 @@ export default {
       this.form.dientesIniciales = dientesIniciales;
     },
     cargaSearchNroCuenta(data) {
+      let paciente = data.paciente;
       this.paciente.innerAssignForm(data.paciente);
       //this.atencion.innerAssignForm(data.atencion);
       this.form.atencion_id = data.atencion.IdAtencion;
-      this.form.edad_text = data.paciente.Edad + " " + data.paciente.TipoEdad;
-      this.form.paciente_id = data.paciente.IdPaciente;
-      this.form.paciente_hc = data.paciente.NroHistoriaClinica;
+      this.form.edad_text = paciente.Edad + " " + paciente.TipoEdad;
+      this.form.paciente_id = paciente.IdPaciente;
+      this.form.paciente_hc = paciente.NroHistoriaClinica;
+      this.form.telefono = paciente.Telefono;
     },
     async dienteSelectedIni(data) {
       if (!this.condicion) return;

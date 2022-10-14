@@ -17,9 +17,8 @@ class CreateCeOdontoMedicamentoTratamientoTable extends Migration
             $table->id();
             $table->foreignId('tratamiento_id')->nullable()->constrained('ce_odont_tratamientos');
             $table->foreignId('medicamento_id');
-            $table->float('dosis')->nullable();
+            $table->string('dosis',30)->nullable();
             $table->string('frecuencia', 100)->nullable();
-            $table->timestamps();
         });
     }
 

@@ -21,7 +21,6 @@ class Tratamiento extends Model
         "evaluacion_id",
         "plan_tratamiento_id",
         "motivo_atencion",
-        "diagnotico_id",
         "especialista_id",
     ];
 

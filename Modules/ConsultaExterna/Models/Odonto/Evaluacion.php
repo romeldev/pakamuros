@@ -22,6 +22,7 @@ class Evaluacion extends Model
         'etapa_vida_id',
         'fecha_estimada_parto',
         'edad_text',
+        'telefono',
         'cpn',
         'edad_gestacional',
         'especialista_id',

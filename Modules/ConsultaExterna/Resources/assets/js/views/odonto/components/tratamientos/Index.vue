@@ -91,7 +91,7 @@ export default {
       { text: "FECHA", value: "fecha" },
       { text: "ESTADO", value: "estado" },
       { text: "TIPO", value: "tipo" },
-      { text: "ACCIONES", value: "actions", sortable: false },
+      { text: "ACCIONES", value: "actions", sortable: false,width: "8rem" },
     ],
   }),
   computed: {

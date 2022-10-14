@@ -23,6 +23,7 @@ class CreateCeOdontEvaluacionesTable extends Migration
             $table->foreignId('etapa_vida_id')->constrained('ce_etapas_vida');
             $table->date('fecha_estimada_parto')->nullable();
             $table->string('edad_text',20)->nullable();
+            $table->string('telefono',15)->nullable();
             $table->string('cpn',20)->nullable();
             $table->string('edad_gestacional',20)->nullable();
             $table->dateTime('fecha_ultimo_tratamiento')->useCurrent();

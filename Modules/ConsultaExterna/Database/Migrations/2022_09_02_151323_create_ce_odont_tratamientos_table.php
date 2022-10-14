@@ -24,7 +24,6 @@ class CreateCeOdontTratamientosTable extends Migration
             $table->foreignId('evaluacion_id')->nullable()->constrained('ce_odont_evaluaciones');
             $table->foreignId('plan_tratamiento_id')->nullable()->constrained('ce_odonto_tipos_tratamientos');
             $table->string('motivo_atencion', 100)->nullable();
-            $table->unsignedBigInteger('diagnotico_id')->nullable();
             $table->unsignedBigInteger('especialista_id')->nullable();
             $table->timestamps();
         });
