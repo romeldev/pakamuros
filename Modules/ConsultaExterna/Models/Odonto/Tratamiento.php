@@ -31,7 +31,7 @@ class Tratamiento extends Model
         return $this->belongsTo(Evaluacion::class);
     }
 
-    public function dientesActuales()
+    public function condDientesActuales()
     {
         return $this->hasMany(CondicionDiente::class, 'tratamiento_id')->with('diente', 'condicion');
     }

@@ -355,7 +355,7 @@ class FarmaciaReporteController extends Controller
         if ($orden == 0) {
             $query->orderBy('i.Codigo', 'asc');
         } else {
-            $query->orderBy('s.Nombre', 'asc');
+            $query->orderBy('i.Nombre', 'asc');
         }
         $data = $query->get();
         $data = $data->groupBy('Codigo');

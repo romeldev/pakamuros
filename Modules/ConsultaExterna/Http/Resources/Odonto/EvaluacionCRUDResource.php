@@ -14,6 +14,14 @@ class EvaluacionCRUDResource extends JsonResource
      */
     public function toArray($request)
     {
+        $dientesIni = $this->dientesIniciales->groupBy('diente_id')->map(function ($item) {
+            return new PreProcDienteResource($item);
+        });
+        $lastTratamiento = $this->lastTratamiento;
+        $dientesActuales = (isset($lastTratamiento['condDientesActuales'])) ?
+        $lastTratamiento->condDientesActuales->groupBy('diente_id')->map(function ($item) {
+            return new PreProcDienteResource($item);
+        }) : $dientesIni;
         return [
             'id' => $this->id,
             'atencion_id' => $this->atencion_id,
@@ -36,10 +44,8 @@ class EvaluacionCRUDResource extends JsonResource
             'especialista_id' => $this->especialista_id,
             'especialista' => $this->especialista,
             'especialista_text' => $this->especialista->FullName,
-            'dientesIniciales' => $this->dientesIniciales->groupBy('diente_id')->map(function ($item) {
-                return new PreProcDienteResource($item);
-            }),
-            'dientesActuales' => $this->dientesIniciales->groupBy('diente_id')->map(function ($item) {
+            'dientesIniciales' => $dientesIni,
+            'dientesActuales' => isset() $this->dientesIniciales->groupBy('diente_id')->map(function ($item) {
                 return new PreProcDienteResource($item);
             }),
             'fecha_ultimo_tratamiento' => dateFormat($this->fecha_ultimo_tratamiento),
