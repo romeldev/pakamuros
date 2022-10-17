@@ -156,6 +156,131 @@ $riesgoCariesFin = needle($evaluacion->riesgo_caries_fin);
             </td>
         </tr>
     </table>
+    <div style="page-break-before: always;"></div>
+    <img id="watermark" src="{{ asset('img/hosp-svg.jpg') }}" />
+    <table width="100%" class="mt-3">
+        <tr>
+            <td>
+                <b>NOMBRES Y APELLIDOS:</b> {{ $evaluacion->paciente_text }}
+            </td>
+            <td>
+                <b>EDAD:</b> {{ $evaluacion->edad_text }}
+            </td>
+            <td>
+                <b>HC:</b> {{ $evaluacion->paciente_hc }}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <b>FECHA NACIMIENTO:</b> {{ $paciente->FechaNacimientoText }}
+            </td>
+            <td>
+                <b> {{ $paciente->tipoDocIdentidad }} : </b> {{ $paciente->NroDocumento }}
+            </td>
+            <td>
+                <b>TELÉFONO:</b> {{ $paciente->Telefono }}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <b>ETAPA DE VIDA: </b> {{ $evaluacion->etapa_vida_text }}
+            </td>
+        </tr>
+        @if ($evaluacion->etapa_vida_id == 5)
+            <tr>
+                <td>
+                    <b>FECHA ESTIMADA PARTO: </b>{{ $evaluacion->fecha_estimada_parto }}
+                </td>
+                <td>
+                    <b>CPN (N°): </b>{{ $evaluacion->cpn }}
+                </td>
+                <td>
+                    <b>EDAD GESTACIONAL: </b>{{ $evaluacion->edad_gestacional }}
+                </td>
+            </tr>
+        @endif
+        <tr>
+            <td colspan="3">
+                <b>CIRUJANO DENTISTA: </b> {{ $evaluacion->especialista_text }}
+            </td>
+        </tr>
+    </table>
+    <table width="100%" class="mt-3">
+        <thead>
+            <tr>
+                <th colspan="2" class="text-center border-none">EXAMEN ODONTOLÓGICO</th>
+            </tr>
+            <tr>
+                <th width="50%" class="text-center border-none">
+                    <span>ODONTOGRAMA INICIAL</span>
+                </th>
+                <th width="50%" class="text-center border-none">
+                    <span>ODONTOGRAMA FINAL</span>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="pr-2">
+                    @include('pdf.consulta_externa.odonto.components.odontograma', [
+                        'odontograma' => $odontograma,
+                        'dientes' => $dientesIniciales,
+                    ])
+                </td>
+                <td class="px-2">
+                    @include('pdf.consulta_externa.odonto.components.odontograma', [
+                        'odontograma' => $odontograma,
+                        'dientes' => $dientesActuales,
+                    ])
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table width="45%" class="mt-3">
+        <thead>
+            <tr>
+                <th>CARIADO</th>
+                <th>PERDIDO</th>
+                <th>OBTURADO</th>
+                <th>INDICE CPOD/ceod</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="border-box">
+                <td class="border-box text-center">0</td>
+                <td class="border-box text-center">0</td>
+                <td class="border-box text-center">0</td>
+                <td class="border-box text-center">0</td>
+            </tr>
+        </tbody>
+    </table>
+    <table width="100%">
+        <tr>
+            <td class="text-center border-none" width="50%">
+                <b>
+                    RIESGO DE CARIES INICIAL
+                </b>
+            </td>
+            <td class="text-center border-none">
+                <b>
+                    RIESGO DE CARIES FINAL
+                </b>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                @include('pdf.consulta_externa.odonto.components.riesgoCaries', [
+                    'riesgoCaries' => $riesgoCariesIni,
+                ])
+            </td>
+            <td>
+                @include('pdf.consulta_externa.odonto.components.riesgoCaries', [
+                    'riesgoCaries' => $riesgoCariesFin,
+                ])
+            </td>
+        </tr>
+    </table>
 </body>
 
 </html>

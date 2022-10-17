@@ -58,8 +58,12 @@ class WKHtmlToPDF
      * @param array $mergeData
      * @return Pdf
      */
-    public function loadView($view, $data = [], $mergeData = [])
+    public function loadView($view, $data = [], $mergeData = [], $pagebreak = false)
     {
+        if ($pagebreak) {
+            $this->snappy->loadHTML('<div style="page-break-before: always;"></div>');
+        }
+
         return $this->snappy->loadView($view, $data, $mergeData);
     }
 
