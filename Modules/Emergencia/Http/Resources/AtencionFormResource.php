@@ -19,6 +19,7 @@ class AtencionFormResource extends JsonResource
             
             // ATENCION
             'IdAtencion' => $this->IdAtencion,
+            'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdServicioIngreso' => $this->IdServicioIngreso,

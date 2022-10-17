@@ -4,10 +4,10 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Procedure;
 use App\SIGH\SIGHCommon\Cama;
+use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\Empleado;
 use App\SIGH\SIGHCommon\MedicoEspecialidad;
 use App\SIGH\SIGHCommon\Servicio;
-use App\SIGH\SIGHMaster\CausaEM;
 use App\SIGH\SIGHMaster\DocIdentidad;
 use App\SIGH\SIGHMaster\Edad;
 use App\SIGH\SIGHMaster\EstadoCivil;
@@ -25,6 +25,18 @@ use App\SIGH\SIGHMaster\Sexo;
 use App\SIGH\SIGHMaster\SuSaludUPS;
 use App\SIGH\SIGHMaster\TipoReferencia;
 use App\SIGH\SIGHMaster\TipoServicio;
+use App\SIGH\SIGHModels\Emergencia\CausaExternaMorbilidad;
+use App\SIGH\SIGHModels\Emergencia\ClaseAccidente;
+use App\SIGH\SIGHModels\Emergencia\GrupoOcupacionalALAB;
+use App\SIGH\SIGHModels\Emergencia\LugarEvento;
+use App\SIGH\SIGHModels\Emergencia\PosicionLesionadoALAB;
+use App\SIGH\SIGHModels\Emergencia\RelacionAgresorVictima;
+use App\SIGH\SIGHModels\Emergencia\Seguridad;
+use App\SIGH\SIGHModels\Emergencia\TipoAgenteAGAN;
+use App\SIGH\SIGHModels\Emergencia\TipoEvento;
+use App\SIGH\SIGHModels\Emergencia\TipoTransporte;
+use App\SIGH\SIGHModels\Emergencia\TipoVehiculo;
+use App\SIGH\SIGHModels\Emergencia\UbicacionLesionado;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -76,7 +88,7 @@ class CommonController extends Controller
         $data['financiamientos'] = FuenteFinanciamiento::where('UtilizadoEn', 2)->orWhere('UtilizadoEn', 3)->get(['IdFuenteFinanciamiento', 'Descripcion']);
         $data['gravedades'] = Gravedad::get();
         $data['referenciaTipos'] = TipoReferencia::get();
-        $data['causasEM'] = CausaEM::get(['IdCausaExternaMorbilidad', 'Descripcion']);
+        $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
         $data['servicios'] = Servicio::where('IdTipoServicio', 2)->get(['IdServicio', 'IdEspecialidad', 'Codigo', 'Nombre', 'EsObservacionEmergencia']);
         $data['edades'] = Edad::get(['IdTipoEdad', 'Descripcion']);
         return response()->json($data);
@@ -117,38 +129,40 @@ class CommonController extends Controller
         $datasets = $request->datasets;
         $data = [];
 
+        // EmergenciaLugarEventoSeleccionarTodos
+
         if( in_array('lugar_evento_list', $datasets)) {
-            $data['lugar_evento_list'] = Procedure::EmergenciaLugarEventoSeleccionarTodos();
+            $data['lugar_evento_list'] = LugarEvento::displaySelect();
         }
         if( in_array('tipo_evento_list', $datasets)) {
-            $data['tipo_evento_list'] = Procedure::EmergenciaTipoEventoSeleccionarTodos();
+            $data['tipo_evento_list'] = TipoEvento::displaySelect();
         }
         if( in_array('seguridad_list', $datasets)) {
-            $data['seguridad_list'] = Procedure::EmergenciaSeguridadSeleccionarTodos();
+            $data['seguridad_list'] = Seguridad::displaySelect();
         }
         if( in_array('relacion_agresor_victima_list', $datasets)) {
-            $data['relacion_agresor_victima_list'] = Procedure::EmergenciaRelacionAgresorVictimaSeleccionarTodos();
+            $data['relacion_agresor_victima_list'] = RelacionAgresorVictima::displaySelect();
         }
         if( in_array('clase_accidente_list', $datasets)) {
-            $data['clase_accidente_list'] = Procedure::EmergenciaClaseAccidenteSeleccionarTodos();
+            $data['clase_accidente_list'] = ClaseAccidente::displaySelect();
         }
         if( in_array('tipo_vehiculo_list', $datasets)) {
-            $data['tipo_vehiculo_list'] = Procedure::EmergenciaTipoVehiculoSeleccionarTodos();
+            $data['tipo_vehiculo_list'] = TipoVehiculo::displaySelect();
         }
         if( in_array('tipo_transporte_list', $datasets)) {
-            $data['tipo_transporte_list'] = Procedure::EmergenciaTipoTransporteSeleccionarTodos();
+            $data['tipo_transporte_list'] = TipoTransporte::displaySelect();
         }
         if( in_array('ubicacion_lesionado_list', $datasets)) {
-            $data['ubicacion_lesionado_list'] = Procedure::EmergenciaUbicacionLesionadoSeleccionarTodos();
+            $data['ubicacion_lesionado_list'] = UbicacionLesionado::displaySelect();
         }
         if( in_array('posicion_lesionado_alab_list', $datasets)) {
-            $data['posicion_lesionado_alab_list'] = Procedure::EmergenciaPosicionLesionadoALABSeleccionarTodos();
+            $data['posicion_lesionado_alab_list'] = PosicionLesionadoALAB::displaySelect();
         }
         if( in_array('grupo_ocupacional_alab_list', $datasets)) {
-            $data['grupo_ocupacional_alab_list'] = Procedure::EmergenciaGrupoOcupacionalALABSeleccionarTodos();
+            $data['grupo_ocupacional_alab_list'] = GrupoOcupacionalALAB::displaySelect();
         }
         if( in_array('tipo_agente_agan_list', $datasets)) {
-            $data['tipo_agente_agan_list'] = Procedure::EmergenciaTipoAgenteAGANSeleccionarTodos();
+            $data['tipo_agente_agan_list'] = TipoAgenteAGAN::displaySelect();
         }
         return response()->json($data);
     }
@@ -331,4 +345,14 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
+
+    public function getMetaAtencionDiagnosticoForm($request)
+    {
+        $data['diagnosticos'] = Diagnostico::where('EsActivo', true)->displaySelect();
+        $data['tipos'] = [
+            [ 'value' => 1, 'text' => 'Presuntivo' ],
+            [ 'value' => 2, 'text' => 'Definitivo' ],
+        ]; 
+        return response()->json($data);
+    }
 }

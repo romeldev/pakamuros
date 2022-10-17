@@ -4,6 +4,9 @@ namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
 use App\SIGH\SIGHMaster\FuenteFinanciamiento;
+use App\SIGH\SIGHMaster\Gravedad;
+use App\SIGH\SIGHMaster\OrigenAtencion;
+use App\SIGH\SIGHMaster\TipoServicio;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
@@ -87,6 +90,31 @@ class Atencion extends ModelSIGH {
         'idCondicionMaterna' => 'integer',
     ];
 
+    public function getIdTipoFinanciamientoAttribute()
+    {
+        return $this->IdFormaPago;
+    }
+
+    public function setIdTipoFinanciamientoAttribute($value)
+    {
+        $this->attributes['IdFormaPago'] = $value;
+    }
+
+    public function origen()
+    {
+        return $this->belongsTo(OrigenAtencion::class, 'IdOrigenAtencion', 'IdOrigenAtencion')->withDefault();
+    }
+
+    public function tipoServicio()
+    {
+        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio')->withDefault();
+    }
+
+    public function gravedad()
+    {
+        return $this->belongsTo(Gravedad::class, 'IdTipoGravedad', 'IdTipoGravedad')->withDefault();
+    }
+
     public function solicitudesProcedimientos()
     {
         return $this->hasMany(SolicitudProcedimiento::class, 'IdCuenta', 'IdCuentaAtencion');
@@ -116,17 +144,17 @@ class Atencion extends ModelSIGH {
 
     public function tipoFinanciamiento()
     {
-        return $this->belongsTo(TipoFinanciamiento::class, 'IdFormaPago', 'IdTipoFinanciamiento');
+        return $this->belongsTo(TipoFinanciamiento::class, 'IdFormaPago', 'IdTipoFinanciamiento')->withDefault();
     }
 
     public function fuenteFinanciamiento()
     {
-        return $this->belongsTo(FuenteFinanciamiento::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
+        return $this->belongsTo(FuenteFinanciamiento::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento')->withDefault();
     }
 
     public function datosAdicionales()
     {
-        return $this->hasOne(AtencionDatosAdicionales::class, 'idAtencion', 'IdAtencion');
+        return $this->hasOne(AtencionDatosAdicionales::class, 'idAtencion', 'IdAtencion')->withDefault();
     }
 
     public function paciente(): BelongsTo
@@ -134,19 +162,25 @@ class Atencion extends ModelSIGH {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
     }
 
+    // TODO: deprecated
     public function cuentaAtencion(): BelongsTo
     {
-        return $this->belongsTo(CuentaAtencion::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+        return $this->belongsTo(CuentaAtencion::class, 'IdCuentaAtencion', 'IdCuentaAtencion')->withDefault();
+    }
+
+    public function cuenta(): BelongsTo
+    {
+        return $this->belongsTo(CuentaAtencion::class, 'IdCuentaAtencion', 'IdCuentaAtencion')->withDefault();
     }
 
     public function historiaSolicitada(): HasOne
     {
-        return $this->hasOne(HistoriaSolicitada::class, 'IdAtencion', 'IdAtencion');
+        return $this->hasOne(HistoriaSolicitada::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function atencionEmergencia(): HasOne
     {
-        return $this->hasOne(AtencionEmergencia::class, 'IdAtencion', 'IdAtencion');
+        return $this->hasOne(AtencionEmergencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function atencionDiagnosticos(): HasMany
@@ -166,9 +200,15 @@ class Atencion extends ModelSIGH {
         return $this->hasMany(AtencionNacimiento::class, 'IdAtencion', 'IdAtencion');
     }
 
+    //TODO: deprecated
     public function factOrdenServicio()
     {
         return $this->hasOne(FactOrdenServicio::class, ['IdPaciente', 'IdCuentaAtencion'], ['IdPaciente', 'IdCuentaAtencion']);
+    }
+
+    public function ordenesServicios()
+    {
+        return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
 
     public function medicoIngreso()
@@ -188,12 +228,12 @@ class Atencion extends ModelSIGH {
 
     public function estancias(): HasMany
     {
-        return $this->hasMany(EstanciaHospitalaria::class, 'IdAtencion', 'IdAtencion');
+        return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function ultimaEstancia()
     {
-        return $this->hasOne(EstanciaHospitalaria::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
     }
 
     public function getFechaHoraIngresoAttribute()

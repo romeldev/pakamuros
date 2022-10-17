@@ -4,12 +4,14 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Classes\RENIEC;
 use App\SIGH\SIGHCommon\Paciente;
+use App\SIGH\SIGHNegocios\PacienteAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\PacienteRequest;
 use Modules\Emergencia\Http\Resources\PacienteDetalleAtencionResource;
 use Modules\Emergencia\Http\Resources\PacienteDetalleResource;
+use Modules\Emergencia\Http\Resources\PacienteInfoResource;
 use Modules\Emergencia\Http\Resources\PacienteResource;
 use sghTipoNumeracionDeNroHistoria;
 
@@ -32,7 +34,6 @@ class PacienteController extends Controller
             ->orderBy('PrimerNombre')
             ->paginate($itemsPerPage);
 
-
         return PacienteResource::collection($data);
     }
 
@@ -40,7 +41,8 @@ class PacienteController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $paciente = (new Paciente())->saveData($request);
+            $paciente = new PacienteAdmin();
+            $paciente->saveData($request);
             // dd('paciente creado', $paciente);
             // return new PacienteResource($paciente);
             DB::connection('sigh')->commit();
@@ -54,6 +56,11 @@ class PacienteController extends Controller
     public function show(Paciente $paciente)
     {
         return new PacienteDetalleResource($paciente);
+    }
+
+    public function info(Paciente $paciente)
+    {
+        return new PacienteInfoResource($paciente);
     }
 
     public function showInAtencion(Paciente $paciente)

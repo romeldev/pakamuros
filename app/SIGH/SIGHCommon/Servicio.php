@@ -52,6 +52,7 @@ class Servicio extends ModelSIGH {
         'IdTipoServicio' => 'integer',
         'IdProducto' => 'integer',
         'idEstado' => 'integer',
+        'EsObservacionEmergencia' => 'boolean',
     ];
 
     public function tipoServicio()

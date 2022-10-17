@@ -3,7 +3,13 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }}
+                {{ title }} 
+                <v-chip small color="success" outlined
+                    v-if="form.IdCuentaAtencion"
+                    class="ml-3"
+                >
+                    CTA: {{form.IdCuentaAtencion}}
+                </v-chip>
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -308,6 +314,7 @@ export default {
                 IdPaciente: null,
                 // ATENCION
                 IdAtencion: null,
+                IdCuentaAtencion: null,
                 IdTipoServicio: 2,
                 IdOrigenAtencion: null,
                 IdServicioIngreso: null,
@@ -386,6 +393,8 @@ export default {
 
             loadingMedicos: false,
             loadingCamas: false,
+
+            jotPaciente: false, //solo una ves
         }
     },
 
@@ -407,8 +416,10 @@ export default {
         handleChangePaciente(paciente) {
             // console.log('handleChangePaciente', paciente)
             if(this.action=='create'){
+                this.form.idSiasis = null
                 this.form.IdFuenteFinanciamiento = null
                 this.form.IdFormaPago = null
+                
                 this.form.IdPaciente = paciente.IdPaciente
                 this.form.Edad = paciente.Edad
                 this.form.IdTipoEdad = paciente.IdTipoEdad
@@ -419,7 +430,7 @@ export default {
 
         handleServicioIngreso() {
             this.form.IdMedicoIngreso = null
-            this.form.IdCama = null
+            this.form.IdCamaIngreso = null
 
             const servicio = this.meta.servicios.find(x => x.IdServicio == this.form.IdServicioIngreso)
             this.form.IdEspecialidad = servicio.IdEspecialidad
@@ -544,6 +555,9 @@ export default {
                 this.getMedicosPorEspecialidad()
                 if(this.form.EsObservacionEmergencia==1) this.getCamasPorServicio()
 
+
+                if(this.form.IdCausaExternaMorbilidad) this.$refs.atencionCausasEM.loadDataSelects()
+
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -557,9 +571,9 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/atenciones`: `/emergencia/atenciones/${this.IdPaciente}`
+                const url = method=='POST'? `/emergencia/atenciones`: `/emergencia/atenciones/${this.IdAtencion}`
                 const {data} = await this.form.submit(method, url)
-                // return;
+                // return
 
                 if( this.action== 'create'){
                     this.$toast('success', 'Atencion Registrada!')

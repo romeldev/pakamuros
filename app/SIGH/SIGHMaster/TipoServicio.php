@@ -7,6 +7,7 @@ use App\Models\ModelSIGH;
 class TipoServicio extends ModelSIGH {
 
     protected $table = 'TiposServicio';
+    
     protected $primaryKey = 'IdTipoServicio';
 
     protected $fillable = [

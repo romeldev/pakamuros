@@ -92,7 +92,8 @@ class RecetaController extends Controller
             'recetaVias' => RecetaVia::displaySelect(),
             'recetaDosis' => RecetaDosis::displaySelect(),
             'diagnosticos' => Diagnostico::whereIn('IdDiagnostico', $atencion->diagnosticos->pluck('IdDiagnostico')->toArray())->displaySelect(),
-            'almacenes' => DB::connection('sigh')->select('exec LitarFarmxTipoSErvicioyServicio ?, ?', [2, 129]),
+            // 'almacenes' => DB::connection('sigh')->select('exec LitarFarmxTipoSErvicioyServicio ?, ?', [2, 129]),
+            'almacenes' => [],
         ];
 
         return response()->json($data);

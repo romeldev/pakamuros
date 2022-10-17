@@ -14,10 +14,13 @@ class AtencionResource extends JsonResource
      */
     public function toArray($request)
     {
+        $ultimaEstancia = $this->estancias->sortByDesc('Secuencia')->first();
+
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdTipoServicio' => $this->IdTipoServicio,
+            'IdPaciente' => $this->IdPaciente,
             'Paciente' => $this->paciente->ApellidosNombres,
             'NroHistoriaClinica' => $this->paciente->NroHistoriaClinica,
             'FechaNacimiento' => $this->paciente->FechaNacimiento,
@@ -30,14 +33,9 @@ class AtencionResource extends JsonResource
 
             'TipoNumeracion' => $this->paciente->tipoNumeracionHistoria->Descripcion,
             'Plan' => $this->fuenteFinanciamiento->Descripcion,
-            'LlegoAlServicio' => $this->calLLegoAlServicio($this->estancias),
             'NroEstancias' => count($this->estancias),
+            'LlegoAlServicio' => $ultimaEstancia->LlegoAlServicio,
+            'IdUltimaEstancia' => $ultimaEstancia->IdEstanciaHospitalaria,
         ];
-    }
-
-    public function calLLegoAlServicio($estancias)
-    {
-        $ultimaEstancia = $estancias->sortByDesc('Secuencia')->first();
-        return $ultimaEstancia->LlegoAlServicio;
     }
 }

@@ -33,25 +33,10 @@ class CuentaAtencion extends ModelSIGH {
     ];
 
 
-    public function insertar()
+    public function orderServicioAdmisionEmergencia()
     {
-        $data = [
-            'TotalPorPagar' => $this->TotalPorPagar,
-            'IdEstado' => $this->IdEstado,
-            'TotalPagado' => $this->TotalPagado,
-            'TotalAsegurado' => $this->TotalAsegurado,
-            'TotalExonerado' => $this->TotalExonerado,
-            'HoraCierre' => $this->HoraCierre,
-            'FechaCierre' => $this->FechaCierre,
-            'HoraApertura' => $this->HoraApertura,
-            'FechaApertura' => $this->FechaApertura,
-            'IdPaciente' => $this->IdPaciente,
-            'IdUsuarioCrea' => $this->IdUsuarioCrea,
-            'FechaCreacion' => $this->FechaCreacion,
-        ];
-        // dd($data);
-        $cuentaAtencion = CuentaAtencion::create($data);
-        Auditoria::Agregar(auth()->id() ,'A', $cuentaAtencion->IdCuentaAtencion,'FacturacionCuentasAtencion');
-        return $cuentaAtencion;
+        return $this->hasOne(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion')
+            ->where('IdPuntoCarga', 10)
+            ->withDefault(['IdPuntoCarga' => 10]);
     }
 }

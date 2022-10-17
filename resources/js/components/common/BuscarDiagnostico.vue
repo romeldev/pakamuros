@@ -20,15 +20,15 @@
                         <v-row class="pt-3">
                             <v-col cols="12">
                                 <v-row>
-                                    <!-- CodigoCIE2004 -->
+                                    <!-- Codigo -->
                                     <v-col cols="12" sm="5">
                                         <v-text-field dense outlined
                                             type="search"
                                             label="Codigo"
-                                            v-model="form.CodigoCIE2004"
+                                            v-model="form.Codigo"
                                             hide-details="auto"
-                                            :error="form.errors.has('CodigoCIE2004')"
-                                            :error-messages="form.errors.get('CodigoCIE2004')"
+                                            :error="form.errors.has('Codigo')"
+                                            :error-messages="form.errors.get('Codigo')"
                                             @search="getData()"
                                         ></v-text-field>
                                     </v-col>
@@ -51,7 +51,7 @@
                                                 <v-icon>mdi-magnify</v-icon>
                                             </v-btn>
 
-                                            <v-btn @click="clearForm()">
+                                            <v-btn @click="clearFiltro()">
                                                 <v-icon>mdi-broom</v-icon>
                                             </v-btn>
                                         </v-btn-toggle>
@@ -68,9 +68,11 @@
                         <v-data-table
                             :headers="headers"
                             :items="items"
-                            :loading="loading"
                             disable-filtering
                             disable-sort
+                            :loading="loading"
+                            :options.sync="options"
+                            :server-items-length="totalItems"
                         >
                             <template v-slot:[`item.esActivo`]="{ item }" >
                                 <v-icon color="success" small
@@ -101,18 +103,33 @@ export default {
             loading: false,
             dialog: false,
             form: new Form({
-                CodigoCIE2004: null,
+                Codigo: null,
                 Descripcion: null,
             }),
 
             headers: [
                 { value: 'actions', text: '' },
-                { value: 'CodigoCIE2004', text: 'CIE-10' },
+                { value: 'CodigoCIE10', text: 'CIE-10' },
                 { value: 'Descripcion', text: 'Descripcion' },
             ],
 
             items: [],
+
+            options: {
+                page: 1,
+                itemsPerPage: 10,
+            },
+            totalItems: 0,
         }
+    },
+
+    watch: {
+        options: {
+            deep: true,
+            handler () {
+                this.getData()
+            },
+        },
     },
 
     mounted() {
@@ -124,34 +141,36 @@ export default {
         },
 
         openForm() {
-            // this.buscar()
             this.dialog = true
-
             setTimeout(() => {
                 this.$refs.descripcion.focus();
             }, 200)
         },
 
         closeForm() {
-            this.clearForm();
+            // this.clearForm();
             this.dialog = false
         },
 
-        clearForm() {
+        clearFiltro() {
             this.form.clear()
             this.form.reset()
-            // this.items = []
+            this.options.page = 1
+            this.getData()
         },
 
         async getData() {
             try {
                 this.loading = true
-                this.items = []
+                // this.items = []
                 const params = {
-                    ...this.form.data()
+                    ...this.form.data(),
+                    page: this.options.page,
+                    itemsPerPage: this.options.itemsPerPage,
                 }
                 const {data} = await this.form.get('/buscar/diagnosticos', {params})
-                this.items = data
+                this.items = data.data
+                this.totalItems = data.total
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

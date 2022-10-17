@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
+use App\SIGH\SIGHCommon\Atencion;
 use App\SIGH\SIGHCommon\Cama;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHMaster\Edad;
@@ -72,6 +73,16 @@ class AtencionRequest extends FormRequest
     {
         $errors = null;
 
+        $changePaciente = false;
+
+        if($this->IdAtencion){
+            $atencion = Atencion::find($this->IdAtencion);
+            $beforeIdPaciente = $atencion->IdPaciente;
+            $changePaciente = $beforeIdPaciente!=$this->IdPaciente;
+        } 
+
+        // dd($beforeIdPaciente, $this->IdPaciente);
+
         if($servicio->EsObservacionEmergencia==1) {
             if(!$this->IdCamaIngreso){
                 $errors['IdCamaIngreso'][] = 'La cama de ingreso es requerida';
@@ -80,8 +91,12 @@ class AtencionRequest extends FormRequest
 
         if($this->IdCamaIngreso) {
             $cama = Cama::find($this->IdCamaIngreso);
-            if( $cama && $cama->IdEstadoCama!=1 && $cama->IdPaciente!=$this->IdPaciente ){
-                $errors['IdCamaIngreso'][] = 'La cama de no esta disponible';
+
+            // si el paciente cambia no se valida la cama ya que en la actualizacion de datos se liberara
+            if($changePaciente==false){
+                if( $cama && $cama->IdEstadoCama!=1 && $cama->IdPaciente!=$this->IdPaciente ){
+                    $errors['IdCamaIngreso'][] = 'La cama de no esta disponible';
+                }
             }
         }
 

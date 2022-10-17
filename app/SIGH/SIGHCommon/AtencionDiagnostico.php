@@ -28,22 +28,6 @@ class AtencionDiagnostico extends ModelSIGH {
         'IdSubclasificacionDx' => 'integer',
     ];
 
-    public function insertar()
-    {
-        $data = [
-            'IdSubclasificacionDx' => $this->IdSubclasificacionDx,
-            'IdClasificacionDx' => $this->IdClasificacionDx,
-            'IdDiagnostico' => $this->IdDiagnostico,
-            'IdAtencion' => $this->IdAtencion,
-            'labConfHIS' => $this->labConfHIS,
-            'GrupoHIS' => $this->GrupoHIS,
-            'SubGrupoHIS' => $this->SubGrupoHIS,
-        ];
-        // dd($data);
-        $diagnostico = AtencionDiagnostico::create($data);
-        return $diagnostico;
-    }
-
     public function diagnostico(): BelongsTo
     {
         return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico');

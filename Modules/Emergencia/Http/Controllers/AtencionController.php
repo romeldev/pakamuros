@@ -3,15 +3,20 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\SIGH\SIGHCommon\Atencion;
+use App\SIGH\SIGHCommon\AtencionEmergencia;
+use App\SIGH\SIGHNegocios\AtencionAdmin;
 use App\SIGH\SIGHNegocios\AtencionEmerg;
 use App\SIGH\SIGHNegocios\ReporteCaja;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\AtencionRequest;
+use Modules\Emergencia\Http\Resources\AnamnesisResource;
 use Modules\Emergencia\Http\Resources\AtencionEnRecetaResource;
 use Modules\Emergencia\Http\Resources\AtencionFormResource;
+use Modules\Emergencia\Http\Resources\AtencionInfoResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
+use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 
 class AtencionController extends Controller
 {
@@ -23,7 +28,7 @@ class AtencionController extends Controller
             'Paciente.tipoNumeracionHistoria',
             'estancias'
         ])
-        ->where('IdTipoServicio', [2, 4])
+        ->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);
 
         if($Fecha = $request->Fecha){
@@ -32,6 +37,9 @@ class AtencionController extends Controller
 
         if($IdServicio = $request->IdServicio){
             $query->where('IdServicioEgreso', $IdServicio);
+        }
+        if($NroCuenta = $request->NroCuenta){
+            $query->where('IdCuentaAtencion', $NroCuenta);
         }
 
         if($NroDocumento = $request->NroDocumento){
@@ -58,9 +66,11 @@ class AtencionController extends Controller
             });
         }
 
+        $itemsPerPage = $request->itemsPerPage?? -1;
+
         $data = $query->orderBy('FechaIngreso', 'desc')
         ->orderBy('HoraIngreso', 'desc')
-        ->paginate(10);
+        ->paginate($itemsPerPage);
 
         return AtencionResource::collection($data);
     }
@@ -69,9 +79,11 @@ class AtencionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $atencionEmerg = new AtencionEmerg();
-            $atencionEmerg->registrar($request);
-            $atencion = $atencionEmerg->atencion;
+            // $atencionEmerg = new AtencionEmerg();
+            // $atencionEmerg->registrar($request);
+            // $atencion = $atencionEmerg->atencion;
+            $atencion = new AtencionAdmin();
+            $atencion->saveData($request);
 
             // dd('atencion creada', $atencion->toArray());
             // $lcApP = $atencionEmerg->verSiTieneServicioAutomaticoPorEstancia();
@@ -113,14 +125,14 @@ class AtencionController extends Controller
         }
     }
 
-    public function update(AtencionRequest $request, Atencion $atencion)
+    public function update(AtencionRequest $request, AtencionAdmin $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-
-            return response()->json('Datos Guardados!');
+            $atencion->saveData($request);
+            // return new AtencionResource($atencion);
             DB::connection('sigh')->commit();
-            return response()->json('Datos Guardados!');
+            return new AtencionResource($atencion);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -138,11 +150,57 @@ class AtencionController extends Controller
         dd('destroy', $id);
     }
 
+    public function info(Atencion $atencion)
+    {
+        return new AtencionInfoResource($atencion);
+    }
+
+    public function infoEstancias(Atencion $atencion)
+    {
+        $estancias = $atencion->estancias()
+        ->with(['servicio', 'medicoOrdena.empleado'])
+        ->orderBy('Secuencia', 'desc')->get();
+        return EstanciasInfoResource::collection($estancias);
+    }
+
     public function showEnReceta(Atencion $atencion)
     {
         $data = new AtencionEnRecetaResource($atencion);
         return $data;
     }
 
+    // ANAMNESIS
+    public function getAnamnesis($IdAtencion)
+    {
+        $atencionEmergencia = AtencionEmergencia::firstWhere('IdAtencion', $IdAtencion);
+        return new AnamnesisResource($atencionEmergencia);
+    }
+
+    public function saveAnamnesis(Request $request, $IdAtencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $atencionEmergencia = AtencionEmergencia::firstWhere('IdAtencion', $IdAtencion);
+            $atencionEmergencia->TiempoEnfermedad = $request->TiempoEnfermedad;
+            $atencionEmergencia->MotivoConsulta = $request->MotivoConsulta;
+            $atencionEmergencia->Relato = $request->Relato;
+            $atencionEmergencia->Antecedentes = $request->Antecedentes;
+            $atencionEmergencia->EFGeneral = $request->EFGeneral;
+            $atencionEmergencia->EFRespiratorio = $request->EFRespiratorio;
+            $atencionEmergencia->EFCardiovascular = $request->EFCardiovascular;
+            $atencionEmergencia->EFAbdomen = $request->EFAbdomen;
+            $atencionEmergencia->EFNeurologico = $request->EFNeurologico;
+            $atencionEmergencia->EFGenitorurinario = $request->EFGenitorurinario;
+            $atencionEmergencia->EFLocomotor = $request->EFLocomotor;
+            $atencionEmergencia->EFOtros = $request->EFOtros;
+            $atencionEmergencia->Evolucion = $request->Evolucion;
+            $atencionEmergencia->save();
+            DB::connection('sigh')->commit();
+            return new AnamnesisResource($atencionEmergencia);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
 
 }

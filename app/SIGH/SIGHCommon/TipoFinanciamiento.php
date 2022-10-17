@@ -7,6 +7,7 @@ use App\Models\ModelSIGH;
 class TipoFinanciamiento extends ModelSIGH {
 
     protected $table = 'TiposFinanciamiento';
+
     protected $primaryKey = 'IdTipoFinanciamiento';
 
     protected $fillable = [
@@ -22,5 +23,9 @@ class TipoFinanciamiento extends ModelSIGH {
         'GeneraPago',
         'idTipoConcepto',
         'PorcPrecio',
+    ];
+
+    protected $casts = [
+        'esFuenteFinanciamiento' => 'boolean',
     ];
 }

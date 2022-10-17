@@ -114,41 +114,71 @@
                 <template v-slot:[`item.FechaIngreso`]="{ item }" >
                     {{ item.FechaIngreso | moment('DD/MM/YYYY') }}
                 </template>
+
                 <template v-slot:[`item.FechaEgreso`]="{ item }" >
                     {{ item.FechaEgreso? ( $moment(item.FechaEgreso).format('DD/MM/YYYY')): '' }}
+                </template>
+
+                <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
+                    <!-- {{ item.LlegoAlServicio }} -->
+                    <v-icon color="green" v-if="item.LlegoAlServicio" small>mdi-check</v-icon>
+                    <!-- ({{ item.NroEstancias }}) -->
                 </template>
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="clickCrud('edit', item, index )" icon small>
                         <v-icon small>mdi-pencil</v-icon>
                     </v-btn>
 
-                    <v-btn color="info" outlined x-small
-                        v-if="item.LlegoAlServicio"
-                        @click="openTransferencia('create', item)"
-                    >
-                        Iniciar Transf.
-                    </v-btn>
+                    <v-menu top>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn color="info" dark small outlined
+                                v-bind="attrs"
+                                v-on="on"
+                            >
+                                Opciones
+                            </v-btn>
+                        </template>
 
-                    <v-btn color="orange" outlined x-small
-                        v-if="!item.LlegoAlServicio"
-                        @click="clickCrud('edit', item, index )"
-                    >
-                        Recibir Transf.
-                    </v-btn>
+                        <v-list>
+                            <v-list-item @click="clickCrud('edit', item, index )">
+                                <v-list-item-title>Admision</v-list-item-title>
+                            </v-list-item>
+                            
+                            <v-list-item @click="openEstanciaForm('create', item, index)"
+                                v-if="item.LlegoAlServicio"
+                            >
+                                <v-list-item-title>Iniciar Transferencia.</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="openEstanciaForm('receive', item, index)"
+                                v-if="!item.LlegoAlServicio"
+                            >
+                                <v-list-item-title>Recibir Transferencia.</v-list-item-title>
+                            </v-list-item>
+
+                            <v-list-item @click="$router.push({name: 'emer.consulta', params: { id: item.IdAtencion }, query: { p: item.IdPaciente } })">
+                                <v-list-item-title>Consulta Medica</v-list-item-title>
+                            </v-list-item>
+
+                            <v-list-item @click="$router.push({name: 'emer.estancias', params: { id: item.IdAtencion } })">
+                                <v-list-item-title>Estancias</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+                        
                 </template>
             </v-data-table>
         </v-card-text>
 
-        <TransferenciaForm ref="transferenciaForm" />
+        <EstanciaForm ref="EstanciaForm" @submit="handleEstanciaForm" />
     </v-card>
 </template>
 
 <script>
-import TransferenciaForm from './TransferenciaForm.vue'
+import EstanciaForm from './../../../components/Estancia/EstanciaForm.vue'
 
 export default {
     components: {
-        TransferenciaForm,
+        EstanciaForm,
     },
 
     data() {
@@ -193,16 +223,20 @@ export default {
                 itemsPerPage: 5,
             },
             totalItems: 0,
+
+            index: null,
+
+            estanciaAction: null,
         }
     },
 
     watch: {
-      options: {
-        handler () {
-          this.getData()
+        options: {
+            deep: true,
+            handler () {
+                this.getData()
+            },
         },
-        deep: true,
-      },
     },
 
     mounted() {
@@ -211,9 +245,24 @@ export default {
     },
 
     methods: {
+        openConsultaForm(item, index) {
+            alert('Abrir formulario de consulta')
+        },
 
-        openTransferencia(action='create', atencion) {
-            this.$refs.transferenciaForm.openForm({action, atencion})
+        async openEstanciaForm(action='create', item, index) {
+            this.index = index
+            this.estanciaAction = action
+            const estancia = await this.getEstancia(item.IdUltimaEstancia)
+            const config = {
+                IdTipoServicio: estancia.IdTipoServicio,
+                IdEspecialidad: estancia.IdEspecialidad,
+                IdAtencion: item.IdAtencion,
+            }
+            this.$refs.EstanciaForm.openForm({action, item: estancia, index: null, config})
+        },
+
+        handleEstanciaForm(data) {
+            console.log('handleEstanciaForm', data)
         },
 
         clickCrud(action='create', item=null, index=null) {
@@ -237,7 +286,7 @@ export default {
                 }
                 const {data} = await this.form.get('/emergencia/atenciones', {params})
                 this.items = data.data
-                this.totalItems = data.total
+                this.totalItems = data.meta.total
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -253,7 +302,20 @@ export default {
             }else{
                 this.clearFiltro()
             }
-        }
+        },
+
+        async getEstancia(IdEstancia) {
+            try {
+                this.loadingEstancia = true
+                const {data} = await this.form.get(`/emergencia/estancias/${IdEstancia}`)
+                return data.data
+            } catch (error) {
+                this.$toast('error', error.message)
+                return null
+            } finally {
+                this.loadingEstancia = false
+            }
+        },
     }
 }
 </script>

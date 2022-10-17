@@ -28,6 +28,18 @@ export default [
         component: require('@moduleEmer/views/atenciones/Index').default,
     },
 
+    {   //OK
+        path: "/spa/emergencia/atenciones/:id/estancias",
+        name: "emer.estancias",
+        component: require('@moduleEmer/views/estancias').default,
+    },
+
+    {   //OK
+        path: "/spa/emergencia/atenciones/:id/consulta",
+        name: "emer.consulta",
+        component: require('@moduleEmer/views/consulta').default,
+    },
+
     {
         path: "/spa/emergencia/example",
         name: "emer.example",

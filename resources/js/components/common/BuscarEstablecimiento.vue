@@ -51,7 +51,7 @@
 
                             <!-- departamento_id -->
                             <v-col cols="4">
-                                <v-select dense outlined
+                                <v-autocomplete dense outlined
                                     :items="departamentos"
                                     item-value="IdDepartamento"
                                     item-text="Nombre"
@@ -61,12 +61,12 @@
                                     :error="form.errors.has('departamento_id')"
                                     :error-message="form.errors.get('departamento_id')"
                                     @change="getProvincias()"
-                                ></v-select>
+                                ></v-autocomplete>
                             </v-col>
 
                             <!-- provincia_id -->
                             <v-col cols="4">
-                                <v-select dense outlined
+                                <v-autocomplete dense outlined
                                     :items="provincias"
                                     item-value="IdProvincia"
                                     item-text="Nombre"
@@ -77,12 +77,12 @@
                                     :error-message="form.errors.get('provincia_id')"
                                     :disabled="bloqueoTipoServicio"
                                     @change="getDistritos()"
-                                ></v-select>
+                                ></v-autocomplete>
                             </v-col>
 
                             <!-- distrito_id -->
                             <v-col cols="4">
-                                <v-select dense outlined
+                                <v-autocomplete dense outlined
                                     :items="distritos"
                                     item-value="IdDistrito"
                                     item-text="Nombre"
@@ -92,7 +92,7 @@
                                     :error="form.errors.has('distrito_id')"
                                     :error-message="form.errors.get('distrito_id')"
                                     :disabled="bloqueoTipoServicio"
-                                ></v-select>
+                                ></v-autocomplete>
                             </v-col>
                         </v-row>
                     </v-col>

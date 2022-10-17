@@ -1,12 +1,16 @@
 <template>
     <v-card outlined>
-        <v-card-title>
+        <v-card-subtitle class="d-flex py-2">
             <v-icon left v-if="icon">{{ icon }}</v-icon>
             {{ title }}
-            <v-btn small color="primary" class="ml-3" @click="clickCrud('create')" :disabled="loading">
+            <v-spacer></v-spacer>
+            <v-btn small color="primary" class="ml-3" text
+                @click="clickCrud('create')"
+                :disabled="loading"
+            >
                 <v-icon small left>mdi-plus</v-icon> Nueva
             </v-btn>
-        </v-card-title>
+        </v-card-subtitle>
         <v-card-text>
             <v-data-table dense
                 :headers="headers"
@@ -35,9 +39,8 @@
 export default {
     data() {
         return {
-            icon: 'mdi-cube',
+            icon: 'mdi-file-document-multiple-outline',
             title: 'RECETAS',
-            IdAtencion: 12,
             loading: false,
 
             headers: [
@@ -46,8 +49,6 @@ export default {
                 { text: 'Medico', value: 'NombreMedico' },
                 { text: '', value: 'actions', align: 'right' },
             ],
-
-            IdAtencion: 12,
 
             form: new Form({
                 IdAtencion: null,
@@ -59,11 +60,13 @@ export default {
                 ServicioActual: null,
                 RecetaGrupos: [],
             }),
+
+            IdAtencion: null,
         }
     },
 
     mounted() {
-        this.getData()
+        // this.getData(123)
     },
 
     computed: {
@@ -84,13 +87,13 @@ export default {
                     NombreServicio: this.form.ServicioActual,
                     Paciente: this.form.Paciente,
                 }
-                console.log(item)
             }
 
             this.$emit('click:crud', {action, item, index})
         },
 
-        async getData() {
+        async getData(IdAtencion) {
+            this.IdAtencion = IdAtencion
             try {
                 this.loading = true
                 const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}/en-receta`)
@@ -101,6 +104,8 @@ export default {
                 this.loading = false
             }
         },
+
+        
     }
 }
 </script>

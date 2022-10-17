@@ -6,8 +6,6 @@
                 <v-col cols="12" sm="6">
                     <v-select dense clearable
                         :items="causasEm"
-                        item-value="IdCausaExternaMorbilidad"
-                        item-text="Descripcion"
                         label="Causa externa de morbilidad"
                         v-model="form.IdCausaExternaMorbilidad"
                         hide-details="auto"
@@ -21,8 +19,6 @@
                     <v-select dense
                         label="Lugar del evento"
                         :items="meta.lugar_evento_list"
-                        item-value="IdLugarEvento"
-                        item-text="DescripcionLarga"
                         v-model="form.IdLugarEvento"
                         hide-details="auto"
                         :error="form.errors.has('IdLugarEvento')"
@@ -33,8 +29,6 @@
                 <v-col cols="12" sm="6" v-if="tipo_evento_show">
                     <v-select dense
                         :items="meta.tipo_evento_list"
-                        item-value="IdTipoEvento"
-                        item-text="DescripcionLarga"
                         label="Tipo de evento"
                         v-model="form.IdTipoEvento"
                         hide-details="auto"
@@ -46,8 +40,6 @@
                 <v-col cols="12" sm="6" v-if="seguridad_show">
                     <v-select dense
                         :items="meta.seguridad_list"
-                        item-value="IdSeguridad"
-                        item-text="DescripcionLarga"
                         label="IdSeguridad"
                         v-model="form.IdSeguridad"
                         hide-details="auto"
@@ -59,8 +51,6 @@
                 <v-col cols="12" sm="6" v-if="relacion_agresor_victima_show">
                     <v-select dense
                         :items="meta.relacion_agresor_victima_list"
-                        item-value="IdRelacionAgresorVictima"
-                        item-text="DescripcionLarga"
                         label="Relacion agresor victima"
                         v-model="form.IdRelacionAgresorVictima"
                         hide-details="auto"
@@ -72,8 +62,6 @@
                 <v-col cols="12" sm="6" v-if="clase_accidente_show">
                     <v-select dense
                         :items="meta.clase_accidente_list"
-                        item-value="IdClaseAccidente"
-                        item-text="DescripcionLarga"
                         label="Clase de accidente"
                         v-model="form.IdClaseAccidente"
                         hide-details="auto"
@@ -85,8 +73,6 @@
                 <v-col cols="12" sm="6" v-if="clase_accidente_show">
                     <v-select dense
                         :items="meta.tipo_vehiculo_list"
-                        item-value="IdTipoVehiculo"
-                        item-text="DescripcionLarga"
                         label="Tipo de vehiculo"
                         v-model="form.IdTipoVehiculo"
                         hide-details="auto"
@@ -98,8 +84,6 @@
                 <v-col cols="12" sm="6" v-if="tipo_transporte_show">
                     <v-select dense
                         :items="meta.tipo_transporte_list"
-                        item-value="IdTipoTransporte"
-                        item-text="DescripcionLarga"
                         label="Tipo de transporte"
                         v-model="form.IdTipoTransporte"
                         hide-details="auto"
@@ -111,8 +95,6 @@
                 <v-col cols="12" sm="6" v-if="ubicacion_lesionado_show">
                     <v-select dense
                         :items="meta.ubicacion_lesionado_list"
-                        item-value="IdUbicacionLesionado"
-                        item-text="DescripcionLarga"
                         label="Ubicación del lesionado"
                         v-model="form.IdUbicacionLesionado"
                         hide-details="auto"
@@ -124,8 +106,6 @@
                 <v-col cols="12" sm="6" v-if="posicion_lesionado_alab_show">
                     <v-select dense
                         :items="meta.posicion_lesionado_alab_list"
-                        item-value="IdPosicionLesionadoALAB"
-                        item-text="DescripcionLarga"
                         label="Posición del lesionado ALAB"
                         v-model="form.IdPosicionLesionadoALAB"
                         hide-details="auto"
@@ -137,8 +117,6 @@
                 <v-col cols="12" sm="6" v-if="grupo_ocupacional_alab_show">
                     <v-select dense
                         :items="meta.grupo_ocupacional_alab_list"
-                        item-value="IdGrupoOcupacionalALAB"
-                        item-text="DescripcionLarga"
                         label="Grupo ocupacional ALAB"
                         v-model="form.IdGrupoOcupacionalALAB"
                         hide-details="auto"
@@ -150,8 +128,6 @@
                 <v-col cols="12" sm="6" v-if="tipo_agente_agan_show">
                     <v-select dense
                         :items="meta.tipo_agente_agan_list"
-                        item-value="IdTipoAgenteAGAN"
-                        item-text="DescripcionLarga"
                         label="Tipo de agente ALAB"
                         v-model="form.IdTipoAgenteAGAN"
                         hide-details="auto"
@@ -226,70 +202,72 @@ export default {
 
         handleCausasEM() {
             // if( this.servicioTipoId == this.sghEmergenciaConsultorios || this.servicioTipoId == this.sghEmergenciaObservacion){
-            
-                let causaEM = parseInt(this.form.IdCausaExternaMorbilidad)
-
-                this.metaRequire = []
-
                 this.clearCausasEM()
-
-                this.lugar_evento_show = false
-                if([1, 2, 3, 4, 5, 6, 7, 8, 9].includes(causaEM)) {
-                    this.lugar_evento_show = true
-                    this.metaRequire.push('lugar_evento_list')
-                }
-
-                this.tipo_evento_show = false
-                if([1, 2, 3, 5, 6, 7, 8, 9].includes(causaEM)) {
-                    this.tipo_evento_show = true
-                    this.metaRequire.push('tipo_evento_list')
-                }
-
-                this.seguridad_show = false
-                if([2, 3, 5, 6, 7, 8, 9].includes(causaEM)) {
-                    this.seguridad_show = true
-                    this.metaRequire.push('seguridad_list')
-                }
-
-                this.relacion_agresor_victima_show = false
-                if([1].includes(causaEM)) {
-                    this.relacion_agresor_victima_show = true
-                    this.metaRequire.push('relacion_agresor_victima_list')
-                }
-
-                this.clase_accidente_show = false
-                this.tipo_vehiculo_show = false
-                this.tipo_transporte_show = false
-                this.ubicacion_lesionado_show = false
-                if([2, 3].includes(causaEM)) {
-                    this.clase_accidente_show = true
-                    this.tipo_vehiculo_show = true
-                    this.tipo_transporte_show = true
-                    this.ubicacion_lesionado_show = true
-
-                    this.metaRequire.push('clase_accidente_list')
-                    this.metaRequire.push('tipo_vehiculo_list')
-                    this.metaRequire.push('tipo_transporte_list')
-                    this.metaRequire.push('ubicacion_lesionado_list')
-                }
-
-                this.posicion_lesionado_alab_show = false
-                this.grupo_ocupacional_alab_show = false
-                if([5].includes(causaEM)) {
-                    this.posicion_lesionado_alab_show = true
-                    this.grupo_ocupacional_alab_show = true
-                    this.metaRequire.push('posicion_lesionado_alab_list')
-                    this.metaRequire.push('grupo_ocupacional_alab_list')
-                }
-
-                this.tipo_agente_agan_show = false
-                if([6].includes(causaEM)) {
-                    this.tipo_agente_agan_show = true
-                    this.metaRequire.push('tipo_agente_agan_list')
-                }
-
-                this.getMetaDinamic()
+                this.loadDataSelects()
             // }
+        },
+
+        loadDataSelects() {
+            let causaEM = this.form.IdCausaExternaMorbilidad
+
+            this.metaRequire = []
+
+            this.lugar_evento_show = false
+            if([1, 2, 3, 4, 5, 6, 7, 8, 9].includes(causaEM)) {
+                this.lugar_evento_show = true
+                this.metaRequire.push('lugar_evento_list')
+            }
+
+            this.tipo_evento_show = false
+            if([1, 2, 3, 5, 6, 7, 8, 9].includes(causaEM)) {
+                this.tipo_evento_show = true
+                this.metaRequire.push('tipo_evento_list')
+            }
+
+            this.seguridad_show = false
+            if([2, 3, 5, 6, 7, 8, 9].includes(causaEM)) {
+                this.seguridad_show = true
+                this.metaRequire.push('seguridad_list')
+            }
+
+            this.relacion_agresor_victima_show = false
+            if([1].includes(causaEM)) {
+                this.relacion_agresor_victima_show = true
+                this.metaRequire.push('relacion_agresor_victima_list')
+            }
+
+            this.clase_accidente_show = false
+            this.tipo_vehiculo_show = false
+            this.tipo_transporte_show = false
+            this.ubicacion_lesionado_show = false
+            if([2, 3].includes(causaEM)) {
+                this.clase_accidente_show = true
+                this.tipo_vehiculo_show = true
+                this.tipo_transporte_show = true
+                this.ubicacion_lesionado_show = true
+
+                this.metaRequire.push('clase_accidente_list')
+                this.metaRequire.push('tipo_vehiculo_list')
+                this.metaRequire.push('tipo_transporte_list')
+                this.metaRequire.push('ubicacion_lesionado_list')
+            }
+
+            this.posicion_lesionado_alab_show = false
+            this.grupo_ocupacional_alab_show = false
+            if([5].includes(causaEM)) {
+                this.posicion_lesionado_alab_show = true
+                this.grupo_ocupacional_alab_show = true
+                this.metaRequire.push('posicion_lesionado_alab_list')
+                this.metaRequire.push('grupo_ocupacional_alab_list')
+            }
+
+            this.tipo_agente_agan_show = false
+            if([6].includes(causaEM)) {
+                this.tipo_agente_agan_show = true
+                this.metaRequire.push('tipo_agente_agan_list')
+            }
+
+            this.getMetaDinamic()
         },
 
         async getMetaDinamic() {

@@ -86,7 +86,7 @@
                                         ></v-text-field>
                                     </v-col>
                                     <!-- nn -->
-                                    <v-col cols="12" sm="6" md="4">
+                                    <!-- <v-col cols="12" sm="6" md="4">
                                         <v-checkbox dense
                                             label="No Identificado"
                                             v-model="form.nn"
@@ -94,7 +94,7 @@
                                             :error="form.errors.has('nn')"
                                             :error-messages="form.errors.get('nn')"
                                         ></v-checkbox>
-                                    </v-col>
+                                    </v-col> -->
                                 </v-row>
                             </v-card-text>
                         </v-card>
@@ -550,9 +550,6 @@ export default {
                 // Sectorista: null,
             }),
 
-            actions: 'create',
-
-
             meta: {
                 documentos: [],
                 sexos: [],
@@ -731,7 +728,7 @@ export default {
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/pacientes`: `/emergencia/pacientes/${this.IdPaciente}`
                 const {data} = await this.form.submit(method, url)
-                return
+                // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Paciente Registrado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })

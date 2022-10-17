@@ -279,21 +279,27 @@ class BuscarController extends Controller
 
     public function searchDiagnosticos(Request $request)
     {
-        // $request->validate([
-        //     'CodigoCIE2004' => 'required_without_all:Descripcion',
-        //     'Descripcion' => 'required_without_all:CodigoCIE2004',
-        // ]);
-
         $query = Diagnostico::where('EsActivo', 1)
         ->whereNotNull('DescripcionMINSA');
 
-        if($request->CodigoCIE2004) $conditions[] = $query->where('CodigoCIE2004', 'like', "%$request->CodigoCIE2004%");
-        if($request->Descripcion) $conditions[] = $query->where('Descripcion', 'like', "%$request->Descripcion%");
+        if($request->Codigo) $query->where('CodigoCIE10', 'like', "%$request->Codigo%");
+        if($request->Descripcion) $query->where('Descripcion', 'like', "%$request->Descripcion%");
+
+        $itemsPerPage = $request->itemsPerPage?? -1;
+
 
         $data = $query->orderBy('Descripcion')
         ->orderBy('CodigoCIE2004')
-        ->select('IdDiagnostico', 'CodigoCIE2004', 'Descripcion', 'CodigoCIE10', 'CodigoCIE9', 'EsActivo', 'FechaInicioVigencia')
-        ->get();
+        ->select(
+            'IdDiagnostico',
+            'CodigoCIE2004',
+            'Descripcion',
+            'CodigoCIE10',
+            'CodigoCIE9',
+            'EsActivo',
+            'FechaInicioVigencia'
+        )
+        ->paginate($itemsPerPage);
 
         return response()->json($data);
     }

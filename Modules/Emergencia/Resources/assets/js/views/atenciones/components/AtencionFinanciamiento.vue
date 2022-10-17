@@ -94,10 +94,16 @@ export default {
                     this.getTiposFinanciamientos()
                     this.getSisServicios()
                 }else {
+                    // this.form.idSiasis = null
+                    // this.form.IdFuenteFinanciamiento = null
+                    // this.form.IdFormaPago = null
                     this.$toast('warning', 'El paciente no tiene filiacion SIS')
                 }
             } catch (error) {
-                console.log(error.message)
+                // this.form.idSiasis = null
+                // this.form.IdFuenteFinanciamiento = null
+                // this.form.IdFormaPago = null
+                // // console.log(error.message)
                 this.$toast('error', 'No se pudo recuperar los servicios SIS')
             } finally {
                 this.loadingAfiliacion = false

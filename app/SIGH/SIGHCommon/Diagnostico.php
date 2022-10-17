@@ -47,7 +47,8 @@ class Diagnostico extends ModelSIGH {
             return [
                 'value' => $item->IdDiagnostico,
                 'text' => $item->Descripcion,
-                'CodigoCIE10'  => $item->CodigoCIE10
+                'CodigoCIE10'  => $item->CodigoCIE10,
+                'text2'  => $item->CodigoCIE10.' - '.$item->Descripcion,
             ];
         });
     }

@@ -36,7 +36,7 @@
 
         <!-- <v-card-text class="px-0 py-0" v-if="items.length>0"> -->
 
-        <v-card tile flat >
+        <v-card tile flat v-if="items.length>0">
             <table width="100%" border="1">
                 <thead>
                     <tr>

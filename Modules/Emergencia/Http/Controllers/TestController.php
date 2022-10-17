@@ -31,6 +31,7 @@ use App\SIGH\SIGHMaster\CatalogoPaquete;
 use App\SIGH\SIGHMaster\CatalogoServicioHosp;
 use App\SIGH\SIGHMaster\Especialidad;
 use App\SIGH\SIGHMaster\Idioma;
+use App\SIGH\SIGHMaster\Procedencia;
 use App\SIGH\SIGHNegocios\ReglasAdminision;
 use App\SIGH\SIGHSis\ReglasSISgalenhos;
 use App\User;
@@ -52,7 +53,9 @@ class TestController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
 
-            // dd( $itemQuery->toSql() );
+            $atencion = Atencion::with('datosAdicionales')->find('328586');
+
+            
 
             DB::connection('sigh')->commit();
             dd('ok');
@@ -62,6 +65,28 @@ class TestController extends Controller
         }
     }
 
+    public function getAtencionFull()
+    {
+        // $IdCuenta = '328614'; // ROMEL
+        $IdCuenta = '328615'; // MARUJA
+        // $IdCuenta = '328616'; // LIAM
+
+        $atencion = Atencion::where('IdCuentaAtencion', $IdCuenta)
+        ->with([
+            'cuenta',
+            'paciente',
+            'estancias.cama',
+            'atencionEmergencia',
+            'datosAdicionales',
+            'historiaSolicitada',
+            'diagnosticos',
+            'ordenesServicios.pago.factPagos',
+            'ordenesServicios.despachos',
+            'ordenesServicios.factFinanciamientos',
+        ])
+        ->first();
+        dd($atencion->toArray());
+    }
 
     public function generateCamasPorObservacion()
     {

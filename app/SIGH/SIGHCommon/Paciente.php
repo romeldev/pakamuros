@@ -4,11 +4,14 @@ namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
 use App\SIGH\SIGHMaster\Distrito;
+use App\SIGH\SIGHMaster\DocIdentidad;
 use App\SIGH\SIGHMaster\Edad;
 use App\SIGH\SIGHMaster\EstadoCivil;
 use App\SIGH\SIGHMaster\Etnia;
+use App\SIGH\SIGHMaster\GradoInstruccion;
 use App\SIGH\SIGHMaster\Idioma;
 use App\SIGH\SIGHMaster\Ocupacion;
+use App\SIGH\SIGHMaster\Procedencia;
 use App\SIGH\SIGHMaster\Sexo;
 use sghTipoNumeracionDeNroHistoria;
 
@@ -162,7 +165,6 @@ class Paciente extends ModelSIGH {
         return null;
     }
 
-
     public function makeAutogenerado()
     {
         return Autogenerado::make(
@@ -177,7 +179,7 @@ class Paciente extends ModelSIGH {
 
     public function historia()
     {
-        return $this->belongsTo(HistoriaClinica::class, 'NroHistoriaClinica', 'NroHistoriaClinica');
+        return $this->belongsTo(HistoriaClinica::class, 'NroHistoriaClinica', 'NroHistoriaClinica')->withDefault();
     }
 
     public function tipoNumeracionHistoria()
@@ -185,9 +187,14 @@ class Paciente extends ModelSIGH {
         return $this->belongsTo(TipoNumeracionHistoria::class, 'IdTipoNumeracion', 'IdTipoNumeracion');
     }
 
+    public function docIdentidad()
+    {
+        return $this->belongsTo(DocIdentidad::class, 'IdDocIdentidad', 'IdDocIdentidad');
+    }
+
     public function datosAdicionales()
     {
-        return $this->hasOne(PacienteDatosAdd::class, 'idPaciente', 'IdPaciente');
+        return $this->hasOne(PacienteDatosAdd::class, 'idPaciente', 'IdPaciente')->withDefault();
     }
 
     public function sunasaPacienteHistorico() {
@@ -195,22 +202,22 @@ class Paciente extends ModelSIGH {
     }
 
     public function sunasa() {
-        return $this->hasOne(SunasaPacienteHistorico::class, 'idPaciente', 'IdPaciente');
+        return $this->hasOne(SunasaPacienteHistorico::class, 'idPaciente', 'IdPaciente')->withDefault();
     }
 
     public function distritoDomicilio()
     {
-        return $this->belongsTo(Distrito::class, 'IdDistritoDomicilio', 'IdDistrito');
+        return $this->belongsTo(Distrito::class, 'IdDistritoDomicilio', 'IdDistrito')->withDefault();
     }
 
     public function distritoProcedencia()
     {
-        return $this->belongsTo(Distrito::class, 'IdDistritoProcedencia', 'IdDistrito');
+        return $this->belongsTo(Distrito::class, 'IdDistritoProcedencia', 'IdDistrito')->withDefault();
     }
 
     public function distritoNacimiento()
     {
-        return $this->belongsTo(Distrito::class, 'IdDistritoNacimiento', 'IdDistrito');
+        return $this->belongsTo(Distrito::class, 'IdDistritoNacimiento', 'IdDistrito')->withDefault();
     }
 
     public function sexo()
@@ -236,6 +243,16 @@ class Paciente extends ModelSIGH {
     public function ocupacion()
     {
         return $this->belongsTo(Ocupacion::class, 'IdTipoOcupacion', 'IdTipoOcupacion')->withDefault();
+    }
+
+    public function procedencia()
+    {
+        return $this->belongsTo(Procedencia::class, 'IdProcedencia', 'IdProcedencia')->withDefault();
+    }
+
+    public function gradoInstruccion()
+    {
+        return $this->belongsTo(GradoInstruccion::class, 'IdGradoInstruccion', 'IdGradoInstruccion')->withDefault();
     }
 
     public function verificarRepetidos()
@@ -319,10 +336,7 @@ class Paciente extends ModelSIGH {
         $datosAdicionales = $this->saveDatosAdicionales();
 
         // HISTORIA CLINICA
-
-        dd($this->paciente->NroHistoriaClinica);
-
-        if($new || !$this->paciente->historia)  $historia = $this->saveHistoria($request);
+        if($new || !$this->historia)  $historia = $this->saveHistoria($request);
 
         // SUNASA
         $sunasa = $this->saveSunasa($request);

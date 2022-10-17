@@ -135,12 +135,12 @@ export default {
     },
 
     watch: {
-      options: {
-        handler () {
-          this.getData()
+        options: {
+            deep: true,
+            handler () {
+                this.getData()
+            },
         },
-        deep: true,
-      },
     },
 
     mounted() {
