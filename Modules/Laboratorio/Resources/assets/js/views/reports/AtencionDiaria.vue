@@ -19,6 +19,7 @@
         :headers="headers"
         :filters="filters"
         :donwload.sync="donwload"
+        height="60vh"
         ref="dataRef"
       >
         <template slot="actions" slot-scope="{ item }">
@@ -120,10 +121,16 @@ export default {
         value: "Edad",
       },
       {
-        text: "FechaCreacion",
+        text: "F.C.Orden",
         align: "start",
         sortable: false,
-        value: "FechaCreacion",
+        value: "OlFechaCreacion",
+      },
+      {
+        text: "F.C.Examen",
+        align: "start",
+        sortable: false,
+        value: "ExFechaCreacion",
       },
       {
         text: "TipoSeguro",

@@ -3,9 +3,7 @@
 namespace Modules\Laboratorio\Http\Controllers\Reports;
 
 use App\Classes\MPDFClass;
-use App\Exports\Laboratorio\ProductionPerServiceExport;
 use App\Helpers\PeriodoHelper;
-use App\Models\OrdenLaboratorio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -26,19 +24,20 @@ class AtencionDiariaController extends Controller
     }
     public function getRecords($request)
     {
-        $periodo = (new PeriodoHelper($request))->getPeriod('Y-m-d');
+        $periodo = (new PeriodoHelper($request))->getPeriod('Y-m-d H:i:s');
         $d_start = $periodo->start;
         $d_end = $periodo->end;
         $query = DB::table('Examenes as exam')
             ->selectRaw("exam.IdOrdenLaboratorio, ol.TipoReferencia,ol.EstadoImpresion,ol.NroDocumento,ol.NroHistoriaClinica,ol.ApellidosNombres,ol.id_atencion,
-            ol.Sexo,ol.Edad, ol.FechaCreacion,ol.TipoSeguro,ol.IdProcedencia,ol.DescripcionProcedencia,ts.Descripcion AS TIPO_SERVICIO,
+            ol.Sexo,ol.Edad,ol.FechaCreacion as OlFechaCreacion, exam.FechaCreacion as ExFechaCreacion,ol.TipoSeguro,ol.IdProcedencia,ol.DescripcionProcedencia,ts.Descripcion AS TIPO_SERVICIO,
             ol.IdServicio,ol.DescripcionServicio,ol.DescripcionMedicoTratante,exam.Descripcion AS examen,al.Nombre AS area_lab")
             ->join('AreasLaboratorio AS al', 'exam.IdAreaLaboratorio', '=', 'al.IdAreaLaboratorio')
             ->join('OrdenesLaboratorio AS ol', 'exam.IdOrdenLaboratorio', '=', 'ol.IdOrdenLaboratorio')
             ->join(DB::Raw("SIGH.dbo.Servicios AS s"), 'ol.IdServicio', '=', 's.IdServicio')
             ->join(DB::Raw("SIGH.dbo.TiposServicio AS ts"), 's.IdTipoServicio', '=', 'ts.IdTipoServicio')
             ->whereNull('exam.examen_id')
-            ->whereBetween(DB::Raw("CONVERT(date, exam.FechaCreacion)"), [$d_start, $d_end])
+            ->whereRaw("exam.FechaCreacion BETWEEN {ts'$d_start'} AND {ts'$d_end'}")
+            //->whereBetween(DB::Raw("CONVERT(date, exam.FechaCreacion)"), [$d_start, $d_end])
             ->orderBy('ol.FechaCreacion', 'DESC')
             ->orderBy('ol.ApellidosNombres', 'DESC')
             ->orderBy('al.Nombre', 'DESC');
