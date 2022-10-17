@@ -62,6 +62,7 @@ class AtencionAdmin extends Atencion {
         // 'Agregar atencion
         $this->saveAtencion();
 
+
         // 'Agregar solicitud de prestamo
         $this->saveSolicitudPrestamo();
 
@@ -75,6 +76,8 @@ class AtencionAdmin extends Atencion {
 
         // 'Agregar estancia en el servicio (y cama si es requerido)
         $this->saveEstanciaIngreso();
+
+
 
         $this->saveSoloEmergencia();
         // dd('atencion success', $this->toArray());
@@ -134,8 +137,8 @@ class AtencionAdmin extends Atencion {
             if($this->beforeIdTipoFinanciamiento != $this->IdTipoFinanciamiento) {
 
 
-                $t1 = 0;                
-                $t2 = 0;                
+                $t1 = 0;
+                $t2 = 0;
                 $t3 = 0;
 
                 if($factOrdenServicioPago = FactOrdenServicioPago::firstWhere('idOrden', $factOrdenServicio->IdOrden)){
@@ -189,14 +192,20 @@ class AtencionAdmin extends Atencion {
                 'idOrden' => $factOrdenServicio->IdOrden,
                 'idProducto' => $IdServicio,
             ]);
-            
+            // $facturacionServicioFinanciamiento = new FacturacionServicioFinanciamiento();
+
+
+
+            $facturacionServicioFinanciamiento->idOrden = $factOrdenServicio->IdOrden;
+            $facturacionServicioFinanciamiento->idProducto = $IdServicio;
             $facturacionServicioFinanciamiento->idFuenteFinanciamiento = $IdFuenteFinanciamiento;
             $facturacionServicioFinanciamiento->IdTipoFinanciamiento = $IdTipoFinanciamiento;
             $facturacionServicioFinanciamiento->CantidadFinanciada = 1;
-            $facturacionServicioFinanciamiento->FechaAutoriza = now();
+            $facturacionServicioFinanciamiento->FechaAutoriza = now()->format('d-m-Y');
             $facturacionServicioFinanciamiento->IdUsuarioAutoriza = auth()->id();
             $facturacionServicioFinanciamiento->PrecioFinanciado = $PrecioUnitario;
             $facturacionServicioFinanciamiento->TotalFinanciado = $PrecioUnitario;
+            $facturacionServicioFinanciamiento->idEstadoFacturacion = 1;
             $facturacionServicioFinanciamiento->save();
             // dd('facturacionServicioFinanciamiento', $facturacionServicioFinanciamiento->toArray());
         }
@@ -266,16 +275,16 @@ class AtencionAdmin extends Atencion {
         $this->IdCamaEgreso = $this->request->IdServicioIngreso;
         $this->IdCondicionAlta = 0;
         $this->IdServicioEgreso = $this->request->IdServicioIngreso;
-            
+
         $this->IdTipoAlta = 0;
         $this->validaPrioridad = true;
         if( $this->request->IdTipoGravedad == $this->IdTipoGravedad){
             $this->validaPrioridad = false;
         }
-        
+
         $this->IdTipoGravedad = $this->request->IdTipoGravedad;
         $this->IdFormaPago = $this->request->IdFormaPago;
-        $this->idFuenteFinanciamiento = $this->request->IdFuenteFinanciamiento; 
+        $this->idFuenteFinanciamiento = $this->request->IdFuenteFinanciamiento;
         $this->IdEstadoAtencion = 1;
         $this->save();
         // dd('atencion', $this->toArray());
@@ -342,7 +351,7 @@ class AtencionAdmin extends Atencion {
         $this->atencionEmergencia->save();
         // dd('atencionEmergencia', $this->atencionEmergencia->toArray());
         return $this->atencionEmergencia;
-    } 
+    }
 
     public function saveDatosAdicionales()
     {
@@ -398,7 +407,7 @@ class AtencionAdmin extends Atencion {
             $lnAfiliacionSIS4 = null;
             $lcSIScodigo = null;
             $lcCodigoEstablecimientoAdscripcionSIS = null;
-            
+
             $sisFiliacion = ReglasSISgalenhos::SisFiliacionesDevuelveKEY(
                 $this->paciente->ApellidoPaterno,
                 $this->paciente->ApellidoMaterno,
@@ -427,7 +436,7 @@ class AtencionAdmin extends Atencion {
         // $this->datosAdicionales->idAtencion = $this->atencion->IdAtencion;
         // $this->datosAdicionales->NroExpediente = $this->request->NroExpediente; //NOTE: no implementado en la vista
         $this->datosAdicionales->save();
-        
+
         if( $this->datosAdicionales->IdSiaSis > 0){
             Auditoria::AgregarV(auth()->id(), "A", $this->IdCuentaAtencion, "FUA", 1345, deviceName(), "Cod.Prestacion FUA: ".$this->datosAdicionales->FuaCodigoPrestacion." N° Cuenta: ".$this->IdCuentaAtencion);
         }

@@ -45,24 +45,33 @@ use sghTipoEstados;
 use sghTipoServicio;
 
 use Illuminate\Support\Facades\Http;
+use Modules\Emergencia\Models\Triaje;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        DB::connection('sigh')->beginTransaction();
-        try {
+        $data = Triaje::all();
+        Triaje::create([
+            'motivo_consulta',
+            'tiempo_enfermedad',
+            'relato',
+            'antecedentes',
+            'ef_general',
+            'ef_respiratorio',
+            'ef_ardiovascular',
+            'ef_abdomen',
+            'ef_neurologico',
+            'ef_genitorurinario',
+            'ef_locomotor',
+            'ef_otros',
+            'evolucion',
 
-            $atencion = Atencion::with('datosAdicionales')->find('328586');
-
-            
-
-            DB::connection('sigh')->commit();
-            dd('ok');
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            dd($e->getMessage());
-        }
+            'tipo_servicio_id',
+            'paciente_id',
+            'medico_id',
+        ]);
+        dd($data);
     }
 
     public function getAtencionFull()

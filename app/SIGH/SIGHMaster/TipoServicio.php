@@ -15,4 +15,14 @@ class TipoServicio extends ModelSIGH {
         'Abreviatura',
         'Color',
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdTipoServicio,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
 }

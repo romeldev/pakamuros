@@ -40,6 +40,12 @@ export default [
         component: require('@moduleEmer/views/consulta').default,
     },
 
+    {   //OK
+        path: "/spa/emergencia/triajes",
+        name: "emer.triajes",
+        component: require('@moduleEmer/views/triajes').default,
+    },
+
     {
         path: "/spa/emergencia/example",
         name: "emer.example",

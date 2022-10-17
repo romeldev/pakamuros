@@ -8,6 +8,7 @@ class Diente extends Model
 {
 
     protected $table = "ce_odont_dientes";
+    
     public $timestamps = false;
 
     protected $fillable = [

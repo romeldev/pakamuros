@@ -21,6 +21,7 @@ use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
 use App\SIGH\SIGHMaster\CentroPoblado as SIGHMasterCentroPoblado;
+use App\SIGH\SIGHMaster\TipoServicio;
 use Illuminate\Http\Request;
 use Modules\BancoSangre\Models\TiposDonante;
 use sghTipoEstados;
@@ -209,4 +210,6 @@ class CommonController extends Controller
         $data['servicios'] = ProcedureSIS::SisServiciosSeleccionarPorFiltro($filtro);
         return response()->json($data);
     }
+
+
 }

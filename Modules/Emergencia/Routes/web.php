@@ -37,8 +37,6 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@getAnamnesis');
     Route::post('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@saveAnamnesis');
 
-    
-
 
     Route::get('/atenciones/{atencion}/en-receta', 'AtencionController@showEnReceta');
 
@@ -74,6 +72,10 @@ Route::prefix('emergencia')->group(function() {
     Route::apiResource('/estancias', 'EstanciaController')->parameters([
         'estancias' => 'estancia'
     ])->only(['index', 'store', 'show', 'destroy']);
-
     Route::put('/estancias/{estancia}/receive', 'EstanciaController@receive');
+
+
+    // TRIAJES
+    Route::apiResource('/triajes', 'TriajeController');
+
 });

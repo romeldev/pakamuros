@@ -167,6 +167,29 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
+    public function getMedicosPorEspecialidad2($request)
+    {
+        $data = MedicoEspecialidad::where('IdEspecialidad', $request->IdEspecialidad)
+            ->with(['medico.empleado', 'especialidad'])
+            ->get();
+
+        $items = $data->map(function($me) {
+            return [
+                'IdEmpleados' => $me->medico->empleado->IdEmpleado,
+                'Paciente' => $me->medico->empleado->ApellidosNombres,
+                'EsActivo' => $me->medico->empleado->esActivo,
+                'CodigoPlanilla' => $me->medico->empleado->CodigoPlanilla,
+                'IdMedico' => $me->IdMedico,
+                'Colegiatura' => $me->medico->Colegiatura,
+                'Especialidad' => $me->especialidad->Nombre,
+            ];
+        });
+        
+        $items = $items->sortBy('Paciente');
+
+        return response()->json(['items' => $items]);
+    }
+
     public function getMedicosPorEspecialidad($request)
     {
         $query = DB::connection('sqlsrv_sigh')->table('Medicos')
@@ -176,6 +199,7 @@ class CommonController extends Controller
 
         if($request->IdEspecialidad) $query->where('MedicosEspecialidad.IdEspecialidad', $request->IdEspecialidad);
         $data = $query->select(
+            'Empleados.IdEmpleado',
             'Medicos.IdMedico',
             'Empleados.CodigoPlanilla',
             'Empleados.ApellidoPaterno',
@@ -211,6 +235,12 @@ class CommonController extends Controller
         //     ];
         // })->sortBy(['ApellidoPaterno', 'ApellidoMaterno', 'Nombres']);
 
+        return response()->json($data);
+    }
+
+    public function getTipoServicios()
+    {
+        $data['tipo_servicios'] = TipoServicio::displaySelect();
         return response()->json($data);
     }
 
