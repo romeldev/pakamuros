@@ -2,6 +2,8 @@
 
 namespace Modules\ConsultaExterna\Models\Odonto;
 
+use App\Models\Configuracion\FactCatalogoServicios;
+use App\Models\Diagnostico;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 
@@ -44,5 +46,14 @@ class Tratamiento extends Model
     public function especialista()
     {
         return $this->belongsTo(User::class,'especialista_id');
+    }
+
+    public function diagnosticos()
+    {
+        return $this->belongsToMany(Diagnostico::class, 'SISJAEN.dbo.ce_odont_diagnostico_tratamiento', 'tratamiento_id', 'diagnostico_id');
+    }
+
+    public function factCatTratamientos(){
+        return $this->belongsToMany(FactCatalogoServicios::class, 'SISJAEN.dbo.ce_odont_factcattratamiento_tratamiento', 'tratamiento_id', 'factcattratamiento_id');
     }
 }

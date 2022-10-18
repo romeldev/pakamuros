@@ -9,7 +9,9 @@ use Modules\ConsultaExterna\Http\Requests\Odonto\TratamientoRequest;
 use Modules\ConsultaExterna\Http\Resources\Odonto\PreProcDienteResource;
 use Modules\ConsultaExterna\Http\Resources\Odonto\TratamientoResource;
 use Modules\ConsultaExterna\Models\Odonto\CondicionDiente;
+use Modules\ConsultaExterna\Models\Odonto\DiagnosticoTratamiento;
 use Modules\ConsultaExterna\Models\Odonto\Evaluacion;
+use Modules\ConsultaExterna\Models\Odonto\FactCatTratamientoTratamiento;
 use Modules\ConsultaExterna\Models\Odonto\Tratamiento;
 
 class TratamientoController extends Controller
@@ -25,11 +27,25 @@ class TratamientoController extends Controller
     {
         DB::beginTransaction();
         try {
+            $diagnosticos = $request->diagnosticos;
+            $tratamientos = $request->tratamientos;
             $userId = auth()->user()->IdEmpleado;
             $request->merge(['especialista_id' => $userId]);
             $tratamiento = new Tratamiento($request->all());
             $tratamiento->evaluacion()->associate($evaluacion);
             $tratamiento->save();
+            foreach ($diagnosticos as $key => $value) {
+                DiagnosticoTratamiento::create([
+                    'diagnostico_id' => $value['IdDiagnostico'],
+                    'tratamiento_id' => $tratamiento->id,
+                ]);
+            }
+            foreach ($tratamientos as $key => $value) {
+                FactCatTratamientoTratamiento::create([
+                    'factcattratamiento_id' => $value['IdProducto'],
+                    'tratamiento_id' => $tratamiento->id,
+                ]);
+            }
             $dientes = $request->dientes;
             CondicionDiente::storeCondicionesDientes($dientes, $evaluacion->id, $tratamiento->id);
 
@@ -48,9 +64,9 @@ class TratamientoController extends Controller
             return new PreProcDienteResource($item);
         });
         $dientesActuales = (isset($lastTratamiento['condDientes'])) ?
-        $lastTratamiento->condDientes->groupBy('diente_id')->map(function ($item) {
-            return new PreProcDienteResource($item);
-        }) : $dientesIni;
+            $lastTratamiento->condDientes->groupBy('diente_id')->map(function ($item) {
+                return new PreProcDienteResource($item);
+            }) : $dientesIni;
         return $dientesActuales;
     }
 }

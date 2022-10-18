@@ -155,11 +155,15 @@
                           class="form-control"
                         />
                       </td>
-                      <td v-if="!isNull(input.previos_res)">
+                      <td v-if="input.in_sync">
                         {{ input.previos_res }}
                       </td>
                       <td v-else>
-                        <v-btn icon @click="searchPreviousResul(input)">
+                        <v-btn
+                          tabindex="-100"
+                          icon
+                          @click="searchPreviousResul(input)"
+                        >
                           <v-icon>mdi-eye-off</v-icon>
                         </v-btn>
                       </td>
@@ -358,7 +362,6 @@ export default {
       if (input.clave_p == null) return true;
       if (input.previos_res != null) return true;
       if (input.in_sync) return true;
-      input.in_sync = true;
       this.streamVal.total += 1;
       axios
         .get(
@@ -366,6 +369,7 @@ export default {
           { cancelToken: this.streamVal.cancelToken.token }
         )
         .then(({ data }) => {
+          input.in_sync = true;
           input.previos_res = data.respuesta;
           this.streamVal.loaded += 1;
         });

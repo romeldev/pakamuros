@@ -29,6 +29,16 @@ class TratamientoResource extends JsonResource
             'especialista_id' => $this->especialista_id,
             'especialista' => $this->especialista,
             'especialista_text' => $this->especialista->FullName,
+            'diagnosticos' => $this->diagnosticos,
+            //'diagnosticos_text' => $this->diagnosticos->implode('Descripcion', ', '),
+            //IMPLDODE DIAGNOSTICOS WITH DESCRIPTION AND CODIGOCIE10
+            'diagnosticos_text' => $this->diagnosticos->map(function ($item) {
+                return $item->Descripcion . ' (' . $item->CodigoCIE10 . ')';
+            })->implode(', '),
+            'tratamientos' => $this->factCatTratamientos,
+            'tratamientos_text' => $this->factCatTratamientos->map(function ($item) {
+                return $item->Nombre . ' (' . $item->Codigo . ')';
+            })->implode(', '),
             'fecha' => $this->created_at->format('d-m-Y'),
         ];
         return parent::toArray($request);

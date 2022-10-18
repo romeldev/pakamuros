@@ -92,6 +92,23 @@
             :items="form.diagnosticos"
           ></c-slim-data-table>
         </div>
+        <div v-if="form.errors.has('diagnosticos')" class="col-12">
+          <span class="red--text">*{{ form.errors.get("diagnosticos") }}</span>
+        </div>
+        <div class="col-6">
+          <search-tratamiento
+            @selected="cargaTratamiento($event)"
+          ></search-tratamiento>
+        </div>
+        <div class="col-12">
+          <c-slim-data-table
+            :respHeaders.sync="RespHeaderTratamientos"
+            :items="form.tratamientos"
+          ></c-slim-data-table>
+        </div>
+        <div v-if="form.errors.has('tratamientos')" class="col-12">
+          <span class="red--text">*{{ form.errors.get("tratamientos") }}</span>
+        </div>
         <div class="col-12">
           <div class="row">
             <div class="col-auto">
@@ -175,11 +192,17 @@ export default {
       presion_arterial: null,
       motivo_atencion: null,
       diagnosticos: [],
+      tratamientos: [],
       dientes: [],
     }),
     RespHeaders: [
       { text: "CIE10", value: "CodigoCIE10", sortable: false },
       { text: "Nombre", value: "Descripcion", sortable: false },
+      { text: "", value: "actions", sortable: false, width: "5rem" },
+    ],
+    RespHeaderTratamientos: [
+      { text: "CIE10", value: "Codigo", sortable: false },
+      { text: "Nombre", value: "Nombre", sortable: false },
       { text: "", value: "actions", sortable: false, width: "5rem" },
     ],
   }),
@@ -308,6 +331,14 @@ export default {
         Descripcion: data.Descripcion,
       };
       this.form.diagnosticos.push(temp);
+    },
+    cargaTratamiento(data) {
+      let temp = {
+        IdProducto: data.IdProducto,
+        Codigo: data.Codigo,
+        Nombre: data.Nombre,
+      };
+      this.form.tratamientos.push(temp);
     },
     async updateDientes(diente) {
       let index = this.form.dientes.findIndex((x) => x.id === diente.id);

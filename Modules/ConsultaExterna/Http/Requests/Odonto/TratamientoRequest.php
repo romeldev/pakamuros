@@ -23,6 +23,8 @@ class TratamientoRequest extends FormRequest
             "evaluacion_id" => "required|numeric",
             "plan_tratamiento_id" => "nullable|numeric",
             "motivo_atencion" => "required",
+            "diagnosticos" => "required|array|min:1",
+            "tratamientos" => "required|array|min:1",
             "diagnotico_id" => "nullable",
             "especialista_id" => "nullable",
         ];

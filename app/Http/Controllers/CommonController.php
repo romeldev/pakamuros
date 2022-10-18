@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Classes\RENIEC;
 use App\Http\Resources\CAtencionResource;
 use App\Http\Resources\CDiagnosticoResource;
+use App\Http\Resources\CTratamientoResource;
 use App\Http\Resources\Farm\InsumosResource;
 use App\Http\Resources\PacienteResource;
 use App\Models\Admision\CentroPoblado;
@@ -14,11 +15,13 @@ use App\Models\Admision\TipoEstadoCivil;
 use App\Models\Admision\TipoOcupacion;
 use App\Models\Atencion;
 use App\Models\Auditoria;
+use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Diagnostico;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Paciente;
 use App\Models\TipoSexo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\TiposDonante;
 
 class CommonController extends Controller
@@ -142,11 +145,24 @@ class CommonController extends Controller
         $diagnosticos = Diagnostico::OrderBy('Descripcion');
         if ($tipoBusqueda == 'CodigoCIE10') {
             if (!isset($request->valorBusqueda)) throw new \Exception("INGRESE CODIGO CIE", 422);
-
-            $diagnosticos = $diagnosticos->where('CodigoCIE10', '=', $valorBusqueda);
+            $diagnosticos = $diagnosticos->where(DB::raw("LTRIM(RTRIM(CodigoCIE10))"), 'like', $valorBusqueda);
         } else {
             $diagnosticos = $diagnosticos->where($tipoBusqueda, 'like', $valorBusqueda);
         }
         return  CDiagnosticoResource::collection($diagnosticos->paginate($request->per_page));
+    }
+
+    private function getTratamientos($request)
+    {
+        $tipoBusqueda = isset($request->tipBusqueda) ? $request->tipBusqueda : 'Codigo';
+        $valorBusqueda = $request->valorBusqueda ?? "%%";
+        $diagnosticos = FactCatalogoServicios::OrderBy('Nombre');
+        if ($tipoBusqueda == 'Codigo') {
+            if (!isset($request->valorBusqueda)) throw new \Exception("INGRESE CODIGO", 422);
+            $diagnosticos = $diagnosticos->where(DB::raw("LTRIM(RTRIM(Codigo))"), 'like', $valorBusqueda);
+        } else {
+            $diagnosticos = $diagnosticos->where($tipoBusqueda, 'like', $valorBusqueda);
+        }
+        return  CTratamientoResource::collection($diagnosticos->paginate($request->per_page));
     }
 }
