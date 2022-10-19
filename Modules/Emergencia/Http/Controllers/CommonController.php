@@ -8,6 +8,8 @@ use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\Empleado;
 use App\SIGH\SIGHCommon\MedicoEspecialidad;
 use App\SIGH\SIGHCommon\Servicio;
+use App\SIGH\SIGHCommon\Tarifa;
+use App\SIGH\SIGHCommon\TipoFinanciamiento;
 use App\SIGH\SIGHMaster\DocIdentidad;
 use App\SIGH\SIGHMaster\Edad;
 use App\SIGH\SIGHMaster\EstadoCivil;
@@ -84,36 +86,44 @@ class CommonController extends Controller
     public function getMetaAtencionForm($request)
     {
         $data['servicioTipos'] = TipoServicio::whereIn('IdTipoServicio', [2, 4])->get();
-        $data['origenes'] = OrigenAtencion::where('IdTipoServicio', 2)->get(['IdOrigenAtencion', 'Descripcion']);
-        $data['financiamientos'] = FuenteFinanciamiento::where('UtilizadoEn', 2)->orWhere('UtilizadoEn', 3)->get(['IdFuenteFinanciamiento', 'Descripcion']);
-        $data['gravedades'] = Gravedad::get();
+        $data['origenes'] = OrigenAtencion::where('IdTipoServicio', 2)->displaySelect();
+        $data['financiamientos'] = FuenteFinanciamiento::where(['UtilizadoEn' => 2])->orWhere('UtilizadoEn', 3)->displaySelect();
+        $data['gravedades'] = Gravedad::displaySelect();
         $data['referenciaTipos'] = TipoReferencia::get();
         $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
+        $data['edades'] = Edad::displaySelect();
         $data['servicios'] = Servicio::where('IdTipoServicio', 2)->get(['IdServicio', 'IdEspecialidad', 'Codigo', 'Nombre', 'EsObservacionEmergencia']);
-        $data['edades'] = Edad::get(['IdTipoEdad', 'Descripcion']);
         return response()->json($data);
     }
 
     public function getMetaPacienteForm($request)
     {
-        $data['documentos'] = DocIdentidad::all(['IdDocIdentidad', 'Descripcion']);
-        $data['sexos'] = Sexo::all(['IdTipoSexo', 'Descripcion']);
-        $data['etnias'] = Etnia::all(['codetni', 'desetni']);
-        $data['idiomas'] = Idioma::all(['IdIdioma', 'Lengua']);
-        $data['edades'] = Edad::all(['IdTipoEdad', 'Descripcion']);
-        $data['civiles'] = EstadoCivil::get(['IdEstadoCivil', 'Descripcion']);
-        $data['instrucciones'] = GradoInstruccion::all(['IdGradoInstruccion', 'Descripcion']);
-        $data['procedencias'] = Procedencia::all('IdProcedencia', 'Descripcion');
-        $data['ocupaciones'] = Ocupacion::all('IdTipoOcupacion', 'descripcion');
-        $data['numeraciones'] = NumeracionHistoria::all('IdTipoNumeracion', 'Descripcion');
-
-        $data['paises'] = Pais::all('IdPais', 'Nombre');
+        $data['documentos'] = DocIdentidad::displaySelect();
+        $data['sexos'] = Sexo::displaySelect();
+        $data['etnias'] = Etnia::displaySelect();
+        $data['idiomas'] = Idioma::displaySelect();
+        $data['edades'] = Edad::displaySelect();
+        $data['civiles'] = EstadoCivil::displaySelect();
+        $data['instrucciones'] = GradoInstruccion::displaySelect();
+        $data['procedencias'] = Procedencia::displaySelect();
+        $data['ocupaciones'] = Ocupacion::displaySelect();
+        $data['numeraciones'] = NumeracionHistoria::displaySelect();
+        $data['paises'] = Pais::displaySelect();
         return response()->json($data);
     }
 
     public function getTiposFinanciamientosTarifaSeleccionarPorPlan($request)
     {
-        $data['financiamiento_tipos'] = Procedure::TiposFinanciamientosTarifaSeleccionarPorPlan($request->IdFuenteFinanciamiento);
+        // $data['financiamiento_tipos'] = Procedure::TiposFinanciamientosTarifaSeleccionarPorPlan($request->IdFuenteFinanciamiento);
+
+        // $data['financiamiento_tipos'] = TipoFinanciamiento::whereHas('tarifas', function($query) use($request){
+        //     return $query->where('idFuenteFinanciamiento', $request->IdFuenteFinanciamiento);
+        // })->get();
+
+        $data['financiamiento_tipos'] = Tarifa::with('tipoFinanciamiento')
+            ->where('idFuenteFinanciamiento', $request->IdFuenteFinanciamiento)
+            ->get();
+
         return response()->json($data);
     }
 
@@ -184,7 +194,7 @@ class CommonController extends Controller
                 'Especialidad' => $me->especialidad->Nombre,
             ];
         });
-        
+
         $items = $items->sortBy('Paciente');
 
         return response()->json(['items' => $items]);
@@ -382,7 +392,49 @@ class CommonController extends Controller
         $data['tipos'] = [
             [ 'value' => 1, 'text' => 'Presuntivo' ],
             [ 'value' => 2, 'text' => 'Definitivo' ],
-        ]; 
+        ];
+        return response()->json($data);
+    }
+
+    public function getMetaTriajeForm($request) {
+
+        $IdTipoServicio = $request->IdTipoServicio;
+        $IdServicioIngreso = $request->IdServicioIngreso;
+
+        $data['edades'] = Edad::displaySelect();
+        $data['sexos'] = Sexo::displaySelect();
+        $data['gravedades'] = Gravedad::displaySelect();
+
+        if($IdTipoServicio){
+            $data['origenes'] = OrigenAtencion::where('IdTipoServicio', $IdTipoServicio)->displaySelect();
+            $data['servicios'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->displaySelect();
+        }else{
+            $data['origenes'] = [];
+            $data['servicios'] = [];
+        }
+
+        if($IdServicioIngreso && $servicio = Servicio::find($IdServicioIngreso)){
+
+            $medicosEspecialidad = MedicoEspecialidad::where('IdEspecialidad', $servicio->IdEspecialidad)
+                    ->with(['medico.empleado', 'especialidad'])
+                    ->get();
+
+            $items = $medicosEspecialidad->map(function($me) {
+                return [
+                    'IdEmpleado' => $me->medico->empleado->IdEmpleado,
+                    'Empleado' => $me->medico->empleado->ApellidosNombres,
+                    'EsActivo' => $me->medico->empleado->esActivo,
+                    'CodigoPlanilla' => $me->medico->empleado->CodigoPlanilla,
+                    'IdMedico' => $me->IdMedico,
+                    'Colegiatura' => $me->medico->Colegiatura,
+                    'Especialidad' => $me->especialidad->Nombre,
+                ];
+            });
+            $data['medicos'] = $items;
+        }else{
+            $data['medicos'] = [];
+        }
+
         return response()->json($data);
     }
 }

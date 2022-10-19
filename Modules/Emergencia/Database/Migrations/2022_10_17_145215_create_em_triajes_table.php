@@ -15,37 +15,34 @@ class CreateEmTriajesTable extends Migration
     {
         Schema::create('em_triajes', function (Blueprint $table) {
             $table->id();
+            $table->integer('tipo')->nullable(); // preadmin, atencion, visita
+            
 
-            $table->string('sv_presion')->nullable();
-            $table->string('sv_temp')->nullable();
-            $table->string('sv_peso')->nullable();
-            $table->string('sv_talla')->nullable();
-            $table->string('sv_pulso')->nullable();
-            $table->string('sv_sato2')->nullable();
-            $table->string('sv_fc')->nullable();
-            $table->string('sv_fr')->nullable();
-
-            $table->text('motivo_consulta')->nullable();
-            $table->text('tiempo_enfermedad')->nullable();
-            $table->text('relato')->nullable();
-            $table->text('antecedentes')->nullable();
-            $table->text('ef_general')->nullable();
-            $table->text('ef_respiratorio')->nullable();
-            $table->text('ef_ardiovascular')->nullable();
-            $table->text('ef_abdomen')->nullable();
-            $table->text('ef_neurologico')->nullable();
-            $table->text('ef_genitorurinario')->nullable();
-            $table->text('ef_locomotor')->nullable();
-            $table->text('ef_otros')->nullable();
-            $table->text('evolucion')->nullable();
+            $table->string('presion')->nullable();
+            $table->string('temp')->nullable();
+            $table->string('peso')->nullable();
+            $table->string('talla')->nullable();
+            $table->string('pulso')->nullable();
+            $table->string('sato2')->nullable();
+            $table->string('fc')->nullable();
+            $table->string('fr')->nullable();
 
             $table->foreignId('tipo_servicio_id')->nullable();
             $table->foreignId('servicio_id')->nullable();
+            $table->foreignId('origen_id')->nullable();
+            $table->foreignId('gravedad_id')->nullable();
             $table->foreignId('empleado_id')->nullable();
-            $table->foreignId('paciente_id')->nullable();
-            $table->foreignId('atencion_id')->nullable();
-            $table->foreignId('visita_id')->nullable();
+            $table->foreignId('servicio_id_envio')->nullable();
 
+            $table->boolean('paciente_nuevo')->nullable();
+            $table->foreignId('paciente_id')->nullable();
+            $table->foreignId('tipo_edad_id')->nullable();
+            $table->integer('edad')->nullable();
+            $table->foreignId('sexo_id')->nullable();
+
+            $table->foreignId('anamnesis_id')->nullable();
+            $table->foreignId('atencion_id')->nullable();   //atencion
+            $table->foreignId('visita_id')->nullable();     //visita
             $table->timestamps();
         });
     }

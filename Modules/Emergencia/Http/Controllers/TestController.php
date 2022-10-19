@@ -25,6 +25,8 @@ use App\SIGH\SIGHCommon\MedicoEspecialidad;
 use App\SIGH\SIGHCommon\Receta;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHCommon\SisFiliacion;
+use App\SIGH\SIGHCommon\Tarifa;
+use App\SIGH\SIGHCommon\TipoFinanciamiento;
 use App\SIGH\SIGHCommon\Ubigeo;
 use App\SIGH\SIGHGalen\AdmisionEmergenciaAgregar;
 use App\SIGH\SIGHMaster\CatalogoPaquete;
@@ -51,27 +53,16 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $data = Triaje::all();
-        Triaje::create([
-            'motivo_consulta',
-            'tiempo_enfermedad',
-            'relato',
-            'antecedentes',
-            'ef_general',
-            'ef_respiratorio',
-            'ef_ardiovascular',
-            'ef_abdomen',
-            'ef_neurologico',
-            'ef_genitorurinario',
-            'ef_locomotor',
-            'ef_otros',
-            'evolucion',
+        $tarifas = Tarifa::with(['fuenteFinanciamiento', 'tipoFinanciamiento'])->get();
 
-            'tipo_servicio_id',
-            'paciente_id',
-            'medico_id',
-        ]);
-        dd($data);
+        $tipos = TipoFinanciamiento::whereHas('tarifas', function($query){
+            return $query->where('idFuenteFinanciamiento', 1);
+        })->get();
+
+        // $tipos = TipoFinanciamiento::with('tarifas')->get();
+
+        dd($tipos->toArray());
+
     }
 
     public function getAtencionFull()
@@ -133,6 +124,8 @@ class TestController extends Controller
     }
     public function generateMedicosEpecialidad()
     {
+        MedicoEspecialidad::query()->delete();
+
         $medicos = Medico::all();
         $especialidades = Especialidad::all();
 

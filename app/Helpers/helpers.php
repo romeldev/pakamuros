@@ -5,6 +5,7 @@ use App\Classes\WKHtmlToPDF;
 use App\Helpers\Needle;
 use App\Helpers\PeriodoHelper;
 use App\Models\Auditoria;
+use App\SIGH\SIGHCommon\Parametro;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
@@ -118,4 +119,20 @@ if (!function_exists('dbNow')) {
 function deviceName()
 {
     return 'browser';
+}
+
+
+function parametroClass()
+{
+    return Parametro::class;
+}
+
+function parametro($IdParametro, $onlyValue=true)
+{
+    $parametro = Parametro::find($IdParametro);
+
+    if($onlyValue){
+        return $parametro? $parametro->ValorTexto: null;
+    }
+    return $parametro;
 }

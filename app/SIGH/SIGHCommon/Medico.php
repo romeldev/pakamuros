@@ -19,6 +19,10 @@ class Medico extends ModelSIGH {
         'egresado',
     ];
 
+    protected $casts = [
+        'IdEmpleado' => 'integer',
+    ];
+
     public function empleado()
     {
         return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado');

@@ -7,7 +7,7 @@ use App\Models\ModelSIGH;
 class EstadoCivil extends ModelSIGH {
 
     protected $table = 'TiposEstadoCivil';
-    
+
     protected $primaryKey = 'IdEstadoCivil';
 
     protected $fillable = [
@@ -19,4 +19,14 @@ class EstadoCivil extends ModelSIGH {
     protected $casts = [
         'IdEstadoCivil' => 'integer'
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEstadoCivil,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
 }

@@ -2,175 +2,125 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Models\SisFiliacion;
-use App\Services\Parametros;
-use App\Services\Procedure;
 use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\AtencionDatosAdicionales;
-use App\SIGH\SIGHCommon\AtencionDiagnostico;
-use App\SIGH\SIGHCommon\AtencionEmergencia;
-use App\SIGH\SIGHCommon\CuentaAtencion;
-use App\SIGH\SIGHCommon\FactOrdenServicio;
-use App\SIGH\SIGHCommon\HistoriaClinica;
-use App\SIGH\SIGHCommon\Paciente;
-use App\SIGH\SIGHCommon\PacienteDatosAdd;
-use App\SIGH\SIGHGalen\AdmisionEmergenciaAgregar;
-use App\SIGH\SIGHGalen\AdmisionHospDetalle;
-use App\SIGH\SIGHNegocios\ReglasAdmision;
-use Illuminate\Contracts\Support\Renderable;
+use App\SIGH\SIGHNegocios\AtencionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Emergencia\Http\Requests\RegitrarAdminHosRequest;
-use Modules\Emergencia\Http\Resources\AtencionDetalleResource;
-use Modules\Emergencia\Http\Resources\AtencionListResource;
-use sghOpciones;
-use sghTipoAccionEmergenciaYHospitalizacion;
-use sghTipoServicio;
+use Modules\Emergencia\Http\Requests\AtencionRequest;
+use Modules\Emergencia\Http\Resources\AtencionFormResource;
+use Modules\Emergencia\Http\Resources\AtencionResource;
+// use Barryvdh\DomPDF\Facade\Pdf;
 
 class AdmisionController extends Controller
 {
-    public function atenciones(Request $request)
+    public function index(Request $request)
     {
-        $data = Atencion::allEmergencia($request);
-        return response()->json($data);
-        // return response()->json(['data' => $data]);
-    }
-
-    public function atencionesOld(Request $request)
-    {
-        $Fecha = $request->Fecha;
-        $NroCuenta = $request->NroCuenta;
-        $NroDocumento = $request->NroDocumento;
-        $IdServicioEgreso = $request->IdServicio;
-        $NroHistoria = $request->NroHistoria;
-        $Apellidos = $request->Apellidos;
-
-
         $query = Atencion::with([
-            'paciente.tipoNumeracionHistoria',
-            'servicioIngreso',
-            'fuenteFinanciamiento'
-        ]);
-        // ->join('Pacientes', 'Pacientes.IdPaciente', 'Atenciones.IdPaciente');
+            'FuenteFinanciamiento',
+            'ServicioEgreso',
+            'Paciente.tipoNumeracion',
+            'estancias'
+        ])
+        ->where('IdTipoServicio', [2, 4]) //emergencia
+        ->where('EsPacienteExterno', '<>', 1);
 
-        $query->whereIn('idTipoServicio', [2, 4]);
-        $query->where('EsPacienteExterno', '<>', 1);
+        if($Fecha = $request->Fecha){
+            $query->whereDate('FechaIngreso', $Fecha);
+        }
 
-        $query->whereHas('paciente', function ($query) use($NroDocumento, $NroHistoria, $Apellidos){
+        if($IdServicio = $request->IdServicio){
+            $query->where('IdServicioEgreso', $IdServicio);
+        }
+        if($NroCuenta = $request->NroCuenta){
+            $query->where('IdCuentaAtencion', $NroCuenta);
+        }
 
-            $query->where('IdDocIdentidad', 1);
-            if($NroDocumento) $query->where('NroDocumento', $NroDocumento);
-            if($NroHistoria) $query->where('NroHistoriaClinica', $NroHistoria);
-            if($Apellidos) $query->whereRaw(DB::raw("CONCAT(ApellidoPaterno, ApellidoMaterno,PrimerNombre) like '%$Apellidos%'"));
-            return $query;
-        });
+        if($NroDocumento = $request->NroDocumento){
+            $query->whereHas('paciente', function($query) use($NroDocumento){
+                return $query->where([
+                    'IdDocIdentidad' => 1,
+                    'NroDocumento' => $NroDocumento,
+                ]);
+            });
+        }
 
+        if($NroHistoriaClinica = $request->NroHistoriaClinica){
+            $query->whereHas('paciente', function($query) use($NroHistoriaClinica){
+                return $query->where([
+                    'NroHistoriaClinica' => $NroHistoriaClinica,
+                ]);
+            });
+        }
 
-        if($NroCuenta) $query->where('IdCuentaAtencion', $NroCuenta);
-        if($Fecha) $query->whereDate('FechaIngreso', $Fecha);
+        if($ApellidosNombres = $request->ApellidosNombres){
+            $ApellidosNombres = str_replace(" ", "", $ApellidosNombres);
+            $query->whereHas('paciente', function($query) use($ApellidosNombres){
+                return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
+            });
+        }
 
-        $query->where('IdServicioEgreso', $IdServicioEgreso);
+        $itemsPerPage = $request->itemsPerPage?? -1;
 
+        $data = $query->orderBy('FechaIngreso', 'desc')
+        ->orderBy('HoraIngreso', 'desc')
+        ->paginate($itemsPerPage);
 
-        $query->orderBy('FechaIngreso', 'desc')
-            ->orderBy('HoraIngreso', 'desc');
-            // ->orderBy('Pacientes.ApellidoPaterno')
-            // ->orderBy('Pacientes.ApellidoMaterno')
-            // ->orderBy('Pacientes.PrimerNombre');
-
-        $data = $query->paginate(10);
-
-        return AtencionListResource::collection($data);
+        return AtencionResource::collection($data);
     }
 
-    public function show($IdAtencion)
+    public function store(AtencionRequest $request)
     {
-        $atencion = Atencion::with([
-            'paciente.historia',
-            'cuentaAtencion',
-            'historiaSolicitada',
-            'atencionDiagnosticos.diagnostico',
-            'factOrdenServicio',
-        ])->find($IdAtencion);
-
-        $factOrdenServicio = FactOrdenServicio::with([
-            'factOrdenServicioPago.facturacionServicioPagos',
-            'facturacionServicioDespachos',
-            'facturacionServicioFinanciamiento'
-        ])->find($atencion->factOrdenServicio->IdOrden);
-
-        $data = new AtencionDetalleResource($atencion);
-        return response()->json($data);
-    }
-
-    public function registrar(RegitrarAdminHosRequest $request)
-    {
-        // RegitrarAdminHosRequest = validarDatosObligatorios() + validarReglas()
-        DB::connection('sqlsrv_sigh')->beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
-            $miOpcion = sghOpciones::sghAgregar;
-            $IdTipoServicio = $request['registro.IdTipoServicio'];
-
-            $admin = new AdmisionEmergenciaAgregar($miOpcion, $IdTipoServicio);
-            $admin->cargarDatos();
-            $IdAtencion = $admin->agregarDatos();
-            return response()->json('Datos Guardados!');
-
-            DB::connection('sqlsrv_sigh')->commit();
-            return response()->json('Datos Guardados!');
+            $atencion = new AtencionAdmin();
+            $atencion->saveData($request);
+            // return new AtencionResource($atencion);
+            DB::connection('sigh')->commit();
+            return new AtencionResource($atencion);
         } catch (\Exception $e) {
-            DB::connection('sqlsrv_sigh')->rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function modificar(RegitrarAdminHosRequest $request, Atencion $atecion)
+    public function update(AtencionRequest $request, AtencionAdmin $atencion)
     {
-        // RegitrarAdminHosRequest = validarDatosObligatorios() + validarReglas()
-        DB::connection('sqlsrv_sigh')->beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
-            $miOpcion = sghOpciones::sghAgregar;
-            $IdTipoServicio = $request['registro.IdTipoServicio'];
-
-            $admin = new AdmisionEmergenciaAgregar($miOpcion, $IdTipoServicio);
-            $admin->cargarDatos();
-            $IdAtencion = $admin->agregarDatos();
-            return response()->json('Datos Guardados!');
-
-            DB::connection('sqlsrv_sigh')->commit();
-            return response()->json('Datos Guardados!');
+            $atencion->saveData($request);
+            // return new AtencionResource($atencion);
+            DB::connection('sigh')->commit();
+            return new AtencionResource($atencion);
         } catch (\Exception $e) {
-            DB::connection('sqlsrv_sigh')->rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-
-    public function registrarOld(Request $request)
+    public function show(Atencion $atencion)
     {
-        $miOpcion = sghOpciones::sghAgregar;
-        $IdTipoServicio = $request['registro.IdTipoServicio'];
-
-        $admisionHospDetalle = new AdmisionHospDetalle(
-            $miOpcion,
-            $IdTipoServicio,
-        );
-
-        $admisionHospDetalle->validarDatosObligatorios($request);
-
-        $admisionHospDetalle->cargarDatosAlObjetosDeDatos($request);
-
-        $admisionHospDetalle->validarReglas($request);
-
-        // ValidarDiasInternamiento (blank)
-        $admisionHospDetalle->AgregarDatos();
-
-        dd('validacon ok');
-
-
-        $data = $request->all();
-        return response()->json($data);
+        $data = new AtencionFormResource($atencion);
+        return $data;
     }
 
+    public function destroy($id)
+    {
+        dd('destroy', $id);
+    }
+
+    public function bill(Atencion $atencion)
+    {
+        $data['atencion'] = $atencion;
+        $view = view('emergencia::tickets.bill', compact('atencion'));
+        // return $view;
+
+        $factor = 2.845;
+        $customPaper = [ 0, 0, 80*$factor, 140*$factor ];
+
+        $pdf = \App::make('dompdf.wrapper');
+        $pdf->setPaper($customPaper);
+        $pdf->loadHTML($view);
+        return $pdf->stream();
+    }
 }

@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
+use App\SIGH\SIGHMaster\EstadoAtencion;
 use App\SIGH\SIGHMaster\FuenteFinanciamiento;
 use App\SIGH\SIGHMaster\Gravedad;
 use App\SIGH\SIGHMaster\OrigenAtencion;
@@ -11,13 +12,13 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\DB;
 
 class Atencion extends ModelSIGH {
 
     use \Awobaz\Compoships\Compoships;
 
     protected $table = 'Atenciones';
+
     protected $primaryKey = 'IdAtencion';
 
     protected $fillable = [
@@ -90,6 +91,7 @@ class Atencion extends ModelSIGH {
         'idCondicionMaterna' => 'integer',
     ];
 
+
     public function getIdTipoFinanciamientoAttribute()
     {
         return $this->IdFormaPago;
@@ -103,6 +105,11 @@ class Atencion extends ModelSIGH {
     public function origen()
     {
         return $this->belongsTo(OrigenAtencion::class, 'IdOrigenAtencion', 'IdOrigenAtencion')->withDefault();
+    }
+
+    public function estado()
+    {
+        return $this->belongsTo(EstadoAtencion::class, 'idEstadoAtencion', 'IdEstadoAtencion')->withDefault();
     }
 
     public function tipoServicio()

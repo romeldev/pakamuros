@@ -1,19 +1,68 @@
-SELECT
-    dbo.farmAlmacen.idAlmacen,
-    dbo.farmAlmacen.descripcion,
-    dbo.farmAlmacen.idTipoLocales,
-    dbo.farmAlmacen.idTipoSuministro,
-    dbo.farmAlmacen.idEstado,
-    dbo.farmSaldo.idProducto,
-    dbo.farmSaldo.cantidad,
-    dbo.farmSaldo.Precio
-FROM
-    dbo.farmAlmacen
-    RIGHT OUTER JOIN dbo.farmSaldo ON dbo.farmAlmacen.idAlmacen = dbo.farmSaldo.idAlmacen
-WHERE
-    (dbo.farmAlmacen.idTipoSuministro = '01')
-    AND (dbo.farmAlmacen.idEstado = 1)
-    AND (dbo.farmAlmacen.idTipoLocales = 'F')
-    and dbo.farmSaldo.idProducto = @IdProducto
-order by
-    dbo.farmAlmacen.idAlmacen
+exec sp_reset_connection
+go
+exec TiposFinanciamientosTarifaSeleccionarPorPlan 0
+go
+exec sp_reset_connection
+go
+exec TiposFinanciamientoSeleccionarPorId 0
+go
+exec SunasaPacientesHistoricosSeleccionarPorIdPaciente 0
+go
+exec sp_reset_connection
+go
+exec ServiciosSeleccionarPorId 0
+go
+exec sp_reset_connection
+go
+exec ParametrosSeleccionarPorId 302
+go
+exec sp_reset_connection
+go
+exec RetornaFechaServidorSQL 
+go
+exec sp_reset_connection
+go
+exec ParametrosSeleccionarPorId 273
+go
+exec sp_reset_connection
+go
+exec ParametrosSeleccionarPorId 325
+go
+exec sp_reset_connection
+go
+exec TipoFormatoSIS 
+go
+exec sp_reset_connection
+go
+exec TiposFinanciamientosTarifaSeleccionarPorPlan 0
+go
+exec sp_reset_connection
+go
+exec TiposFinanciamientoSeleccionarPorId 0
+go
+exec SunasaPacientesHistoricosSeleccionarPorIdPaciente 0
+go
+exec sp_reset_connection
+go
+exec ServiciosSeleccionarPorId 0
+go
+exec sp_reset_connection
+go
+exec ParametrosSeleccionarPorId 302
+go
+exec sp_reset_connection
+go
+exec RetornaFechaServidorSQL 
+go
+exec sp_reset_connection
+go
+exec ParametrosSeleccionarPorId 273
+go
+exec sp_reset_connection
+go
+exec ParametrosSeleccionarPorId 325
+go
+exec sp_reset_connection
+go
+exec TipoFormatoSIS 
+go

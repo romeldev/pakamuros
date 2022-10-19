@@ -7,7 +7,7 @@ use App\Models\ModelSIGH;
 class Procedencia extends ModelSIGH {
 
     protected $table = 'TiposProcedencia';
-    
+
     protected $primaryKey = 'IdProcedencia';
 
     protected $fillable = [
@@ -17,4 +17,14 @@ class Procedencia extends ModelSIGH {
     protected $casts = [
         'IdProcedencia' => 'integer'
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdProcedencia,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
 }

@@ -23,4 +23,14 @@ class FuenteFinanciamiento extends ModelSIGH {
         'codigo',
         'esActivo',
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdFuenteFinanciamiento,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
 }

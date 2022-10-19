@@ -7,7 +7,7 @@ use App\Models\ModelSIGH;
 class DocIdentidad extends ModelSIGH {
 
     protected $table = 'TiposDocIdentidad';
-    
+
     protected $primaryKey = 'IdDocIdentidad';
 
     protected $fillable = [
@@ -20,4 +20,14 @@ class DocIdentidad extends ModelSIGH {
     protected $casts = [
         'IdDocIdentidad' => 'integer'
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdDocIdentidad,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
 }

@@ -31,7 +31,7 @@ class AtencionResource extends JsonResource
             'IdEspecialidadActual' => $this->servicioEgreso->IdEspecialidad,
             'ServicioActual' => $this->servicioEgreso->Nombre,
 
-            'TipoNumeracion' => $this->paciente->tipoNumeracionHistoria->Descripcion,
+            'TipoNumeracion' => $this->paciente->tipoNumeracion->Descripcion,
             'Plan' => $this->fuenteFinanciamiento->Descripcion,
             'NroEstancias' => count($this->estancias),
             'LlegoAlServicio' => $ultimaEstancia->LlegoAlServicio,

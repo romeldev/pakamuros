@@ -28,4 +28,9 @@ class TipoFinanciamiento extends ModelSIGH {
     protected $casts = [
         'esFuenteFinanciamiento' => 'boolean',
     ];
+
+    public function tarifas()
+    {
+        return $this->hasMany(Tarifa::class, 'idTipoFinanciamiento', 'IdTipoFinanciamiento');
+    }
 }

@@ -25,7 +25,7 @@ class AtencionController extends Controller
         $query = Atencion::with([
             'FuenteFinanciamiento',
             'ServicioEgreso',
-            'Paciente.tipoNumeracionHistoria',
+            'Paciente.tipoNumeracion',
             'estancias'
         ])
         ->where('IdTipoServicio', [2, 4]) //emergencia

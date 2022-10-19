@@ -23,12 +23,12 @@ class MedicoEspecialidad extends ModelSIGH {
 
     public function especialidad()
     {
-        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
     }
 
     public function medico()
     {
-        return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico');
+        return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico')->withDefault();
     }
 
 }

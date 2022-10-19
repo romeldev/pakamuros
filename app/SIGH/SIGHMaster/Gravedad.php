@@ -13,4 +13,14 @@ class Gravedad extends ModelSIGH {
     protected $fillable = [
         'Descripcion',
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdTipoGravedad,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
 }

@@ -55,6 +55,16 @@ class Servicio extends ModelSIGH {
         'EsObservacionEmergencia' => 'boolean',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdServicio,
+                'text'  => $item->Nombre
+            ];
+        });
+    }
+
     public function tipoServicio()
     {
         return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio');

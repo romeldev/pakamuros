@@ -29,6 +29,11 @@ Route::prefix('emergencia')->group(function() {
         'atenciones' => 'atencion'
     ]);
 
+    Route::apiResource('/admisiones', 'AdmisionController')->parameters([
+        'admisiones' => 'atencion'
+    ]);
+    Route::get('/admisiones/{atencion}/bill', 'AdmisionController@bill');
+
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');
     Route::get('/atenciones/{atencion}/info-estancias', 'AtencionController@infoEstancias');
 

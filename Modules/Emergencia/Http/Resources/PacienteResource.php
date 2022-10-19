@@ -22,7 +22,7 @@ class PacienteResource extends JsonResource
             'ApellidosNombres' => $this->ApellidosNombres,
             'NroHistoriaClinica' => $this->NroHistoriaClinica,
             'IdTipoNumeracion' => $this->IdTipoNumeracion,
-            'DescripcionTipoNumeracion' => needle($this->tipoNumeracionHistoria)->Descripcion,
+            'DescripcionTipoNumeracion' => $this->tipoNumeracion->Descripcion,
         ];
     }
 }

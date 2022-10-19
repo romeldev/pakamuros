@@ -10,8 +10,17 @@ class Pais extends ModelSIGH {
     protected $primaryKey = 'IdPais';
 
     protected $fillable = [
-        'IdPais',
         'Codigo',
         'Nombre',
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdPais,
+                'text'  => $item->Nombre
+            ];
+        });
+    }
 }

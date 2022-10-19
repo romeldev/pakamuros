@@ -19,4 +19,14 @@ class OrigenAtencion extends ModelSIGH {
         'TipoServicioHosp',
         'id_origenAseguradoSIS',
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdOrigenAtencion,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
 }

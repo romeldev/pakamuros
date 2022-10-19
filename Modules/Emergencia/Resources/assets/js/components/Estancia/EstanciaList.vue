@@ -57,7 +57,7 @@ export default {
     data() {
         return {
             icon: 'mdi-swap-horizontal',
-            title: 'TRANSFERENCIAS | ESTANCIAS',
+            title: '',
             loading: false,
 
             form: new Form({

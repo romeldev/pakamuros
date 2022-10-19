@@ -10,9 +10,9 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\PacienteRequest;
 use Modules\Emergencia\Http\Resources\PacienteDetalleAtencionResource;
-use Modules\Emergencia\Http\Resources\PacienteDetalleResource;
 use Modules\Emergencia\Http\Resources\PacienteInfoResource;
 use Modules\Emergencia\Http\Resources\PacienteResource;
+use Modules\Emergencia\Http\Resources\PacienteShowResource;
 use sghTipoNumeracionDeNroHistoria;
 
 class PacienteController extends Controller
@@ -20,7 +20,7 @@ class PacienteController extends Controller
     public function index(Request $request)
     {
         $itemsPerPage = $request->itemsPerPage?? 10;
-        $query = Paciente::with(['historia', 'tipoNumeracionHistoria']);
+        $query = Paciente::with(['historia', 'tipoNumeracion']);
 
         if($request->NroDocumento) $query->where('NroDocumento', $request->NroDocumento);
         if($request->NroHistoriaClinica) $query->where('NroHistoriaClinica', $request->NroHistoriaClinica);
@@ -55,7 +55,7 @@ class PacienteController extends Controller
 
     public function show(Paciente $paciente)
     {
-        return new PacienteDetalleResource($paciente);
+        return new PacienteShowResource($paciente);
     }
 
     public function info(Paciente $paciente)

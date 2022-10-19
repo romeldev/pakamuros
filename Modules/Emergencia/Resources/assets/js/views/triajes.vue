@@ -1,7 +1,17 @@
 <template>
     <div class="pt-3">
-        <ResourceList ref="resourceList" @click:crud="$refs.resourceForm.openForm($event)" />
-        <ResourceForm ref="resourceForm" @submited="$refs.resourceList.updateItem($event)" />
+        <ResourceList
+            ref="resourceList"
+            @click:crud="$refs.resourceForm.openForm($event)"
+            :IdTipoServicio="IdTipoServicio"
+            :IdServicioIngreso="IdServicioIngreso"
+        />
+        <ResourceForm
+            ref="resourceForm"
+            @submited="$refs.resourceList.updateItem($event)"
+            :IdTipoServicio="IdTipoServicio"
+            :IdServicioIngreso="IdServicioIngreso"
+        />
     </div>
 </template>
 
@@ -13,6 +23,13 @@ export default {
     components: {
         ResourceForm,
         ResourceList,
+    },
+
+    data() {
+        return {
+            IdTipoServicio: 2,
+            IdServicioIngreso: 299,
+        }
     },
 
     methods: {

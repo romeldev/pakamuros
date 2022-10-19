@@ -2326,7 +2326,7 @@ __webpack_require__.r(__webpack_exports__);
     icon: "mdi-file-document-outline",
     title: "Admision",
     to: {
-      name: "emer.admision"
+      name: "emer.admisiones"
     },
     clave: "AdmisionConsultorioEmerg"
   }, {
@@ -2343,6 +2343,13 @@ __webpack_require__.r(__webpack_exports__);
       name: "emer.atenciones"
     },
     clave: "AdmisionConsultorioEmerg"
+  }, {
+    icon: "mdi-stethoscope",
+    title: "Triajes",
+    to: {
+      name: "emer.triajes"
+    },
+    clave: "TriajeE"
   }, {
     icon: "mdi-file-document-outline",
     title: "Órdenes médicas",

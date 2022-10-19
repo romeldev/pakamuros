@@ -12,11 +12,10 @@ class Edad extends ModelSIGH {
     const HOURS = 4;
 
     protected $table = 'TiposEdad';
-    
+
     protected $primaryKey = 'IdTipoEdad';
 
     protected $fillable = [
-        'IdTipoEdad',
         'Codigo',
         'Descripcion',
         'tipoEdadSEM',
@@ -26,12 +25,22 @@ class Edad extends ModelSIGH {
         'IdTipoEdad' => 'integer'
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdTipoEdad,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
+
     public static function factorDias(): array
     {
         return [
-            self::YEARS => 365, 
-            self::MONTHS => 30, 
-            self::DAYS => 1, 
+            self::YEARS => 365,
+            self::MONTHS => 30,
+            self::DAYS => 1,
             self::HOURS => 0
         ];
     }
