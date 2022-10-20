@@ -26,60 +26,96 @@
                                             item-value="IdEmpleado"
                                             item-text="Empleado"
                                             label="Profesional de la Salud"
-                                            v-model="form.empleado_id"
+                                            v-model="form.IdEmpleado"
                                             hide-details="auto"
-                                            :error="form.errors.has('empleado_id')"
-                                            :error-messages="form.errors.get('empleado_id')"
+                                            :error="form.errors.has('IdEmpleado')"
+                                            :error-messages="form.errors.get('IdEmpleado')"
                                         ></v-autocomplete>
                                     </v-col>
 
-                                    <!-- servicio_id_envio -->
+                                    <!-- IdServicioEnvio -->
                                     <v-col cols="12" sm="6">
                                         <v-select dense
                                             :items="meta.servicios"
                                             label="Enviar a Servicio"
-                                            v-model="form.servicio_id_envio"
+                                            v-model="form.IdServicioEnvio"
                                             hide-details="auto"
-                                            :error="form.errors.has('servicio_id_envio')"
-                                            :error-messages="form.errors.get('servicio_id_envio')"
+                                            :error="form.errors.has('IdServicioEnvio')"
+                                            :error-messages="form.errors.get('IdServicioEnvio')"
                                         ></v-select>
                                     </v-col>
 
-                                    <!-- origen_id -->
+                                    <!-- IdOrigenAtencion -->
                                     <v-col cols="12" sm="6">
                                         <v-select dense
                                             :items="meta.origenes"
                                             label="Origen"
-                                            v-model="form.origen_id"
+                                            v-model="form.IdOrigenAtencion"
                                             hide-details="auto"
-                                            :error="form.errors.has('origen_id')"
-                                            :error-messages="form.errors.get('origen_id')"
+                                            :error="form.errors.has('IdOrigenAtencion')"
+                                            :error-messages="form.errors.get('IdOrigenAtencion')"
                                         ></v-select>
                                     </v-col>
 
-                                    <!-- gravedad_id -->
+                                    <!-- IdTipoGravedad -->
                                     <v-col cols="12" sm="6">
                                         <v-select dense
                                             :items="meta.gravedades"
                                             label="Gravedad"
-                                            v-model="form.gravedad_id"
+                                            v-model="form.IdTipoGravedad"
                                             hide-details="auto"
-                                            :error="form.errors.has('gravedad_id')"
-                                            :error-messages="form.errors.get('gravedad_id')"
+                                            :error="form.errors.has('IdTipoGravedad')"
+                                            :error-messages="form.errors.get('IdTipoGravedad')"
                                         ></v-select>
                                     </v-col>
 
-                                    <!-- edad -->
+                                    <!-- IdDocIdentidad -->
+                                    <v-col cols="12" sm="6">
+                                        <v-select dense
+                                            :items="meta.documentosIdentidad"
+                                            label="Tipo Documento"
+                                            v-model="form.IdDocIdentidad"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdDocIdentidad')"
+                                            :error-messages="form.errors.get('IdDocIdentidad')"
+                                        ></v-select>
+                                    </v-col>
+                                    <!-- NroDocumento -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense type="search"
+                                            label="N° Documento"
+                                            v-model="form.NroDocumento"
+                                            hide-details="auto"
+                                            :error="form.errors.has('NroDocumento')"
+                                            :error-messages="form.errors.get('NroDocumento')"
+                                            append-icon="mdi-magnify"
+                                            @click:append="buscarPaciente()"
+                                            @search="buscarPaciente()"
+                                            :disabled="loadingBuscarPaciente"
+                                        ></v-text-field>
+                                    </v-col>
+                                    <!-- ApellidosNombres -->
+                                    <v-col cols="12">
+                                        <v-text-field dense
+                                            label="Apellidos y Nombres"
+                                            v-model="form.ApellidosNombres"
+                                            hide-details="auto"
+                                            :error="form.errors.has('ApellidosNombres')"
+                                            :error-messages="form.errors.get('ApellidosNombres')"
+                                        ></v-text-field>
+                                    </v-col>
+
+                                    <!-- Edad -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense
                                             label="Edad"
-                                            v-model="form.edad"
+                                            v-model="form.Edad"
                                             hide-details="auto"
-                                            :error="form.errors.has('edad')"
-                                            :error-messages="form.errors.get('edad')"
+                                            :error="form.errors.has('Edad')"
+                                            :error-messages="form.errors.get('Edad')"
                                         >
                                             <template slot="append-outer">
-                                                <select v-model="form.tipo_edad_id">
+                                                <select v-model="form.IdTipoEdad">
                                                     <option
                                                         v-for="(item, key) in meta.edades"
                                                         :key="key"
@@ -91,61 +127,55 @@
                                         </v-text-field>
                                     </v-col>
 
-                                    <!-- sexo_id -->
+                                    <!-- IdTipoSexo -->
                                     <v-col cols="12" sm="6">
                                         <v-select dense
                                             :items="meta.sexos"
                                             label="Sexo"
-                                            v-model="form.sexo_id"
+                                            v-model="form.IdTipoSexo"
                                             hide-details="auto"
-                                            :error="form.errors.has('sexo_id')"
-                                            :error-messages="form.errors.get('sexo_id')"
+                                            :error="form.errors.has('IdTipoSexo')"
+                                            :error-messages="form.errors.get('IdTipoSexo')"
                                         ></v-select>
                                     </v-col>
 
-                                    <!-- paciente_nuevo -->
-                                    <v-col cols="12" sm="6">
-                                        <v-checkbox dense 
-                                            label="Paciente Nuevo"
-                                            v-model="form.paciente_nuevo"
+                                    <!-- IdMotivoAtencion -->
+                                    <v-col cols="12">
+                                        <v-autocomplete dense clearable
+                                            :items="meta.motivosAtencion"
+                                            label="Motivo Atencion"
+                                            v-model="form.IdMotivoAtencion"
                                             hide-details="auto"
-                                            :error="form.errors.has('paciente_nuevo')"
-                                            :error-messages="form.errors.get('paciente_nuevo')"
-                                            :append-icon="form.paciente_nuevo? '': 'mdi-magnify'"
-                                            @click:append="openBuscarPaciente"
-                                            @change="changePacienteNuevo"
-                                        ></v-checkbox>
+                                            :error="form.errors.has('IdMotivoAtencion')"
+                                            :error-messages="form.errors.get('IdMotivoAtencion')"
+                                        ></v-autocomplete>
                                     </v-col>
 
-                                    <v-col cols="12" class="pt-0" v-if="!this.form.paciente_nuevo">
-                                        <v-card outlined :loading="loadingPaciente">
-                                            <v-card-text>
-                                                <v-row no-gutters>
-                                                    <v-col cols="12">
-                                                        <b>
-                                                            Paciente: {{paciente.ApellidosNombres}} <br>
-                                                        </b>
-                                                    </v-col>
-                                                    <v-col cols="12" sm="6">
-                                                        Documento: {{paciente.NroDocumento}} <br>
-                                                        Historia: {{paciente.NroHistoriaClinica}} <br>
-                                                        Edad: {{paciente.EdadText}} <br>
-                                                        Sexo: {{paciente.Sexo}} <br>
-                                                    </v-col>
-                                                    <v-col cols="12" sm="6">
-                                                        Etnia: {{paciente.Etnia}} <br>
-                                                        Idioma: {{paciente.Idioma}} <br>
-                                                        EstadoCivil: {{paciente.EstadoCivil}} <br>
-                                                        Ocupacion: {{paciente.Ocupacion}} <br>
-                                                    </v-col>
-                                                </v-row>
-                                            </v-card-text>
-                                        </v-card>
-                                        <div class="v-messages theme--light error--text" role="alert" v-if="form.errors.has('paciente_id')">
-                                            <div class="v-messages__wrapper">
-                                                <div class="v-messages__message">{{ form.errors.get('paciente_id') }}</div>
-                                            </div>
-                                        </div>
+                                    <!-- DiagnosticoIngreso -->
+                                    <v-col cols="12">
+                                        <v-text-field dense
+                                            label="Diagnostico"
+                                            v-model="form.DiagnosticoIngreso"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdDiagnosticoIngreso')"
+                                            :error-messages="form.errors.get('IdDiagnosticoIngreso')"
+                                            readonly
+                                            append-icon="mdi-magnify"
+                                            @click:append="openBuscarDiagnostico"
+                                            @keyup.enter="openBuscarDiagnostico"
+                                        ></v-text-field>
+                                    </v-col>
+
+                                    <!-- IdSubClasificacionDx -->
+                                    <v-col cols="12" sm="6">
+                                        <v-select dense
+                                            :items="meta.subClasificacionesDx"
+                                            label="Tipo DX"
+                                            v-model="form.IdSubClasificacionDx"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdSubClasificacionDx')"
+                                            :error-messages="form.errors.get('IdSubClasificacionDx')"
+                                        ></v-select>
                                     </v-col>
 
                                 </v-row>
@@ -153,6 +183,7 @@
                         </v-card>
                     </v-col>
 
+                    <!-- TRIAJE y ANAMNESIS -->
                     <v-col cols="12">
                         <v-card outlined>
                             <v-tabs v-model="tab" background-color="info" dark>
@@ -166,243 +197,10 @@
 
                             <v-tabs-items v-model="tab">
                                 <v-tab-item value="tab-triaje">
-                                    <v-card flat>
-                                        <v-card-text>
-                                            <v-row>
-                                                <!-- presion -->
-                                                <v-col cols="12" sm="6" md="4">
-                                                    <v-text-field dense
-                                                        label="Presion"
-                                                        v-model="form.presion"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('presion')"
-                                                        :error-messages="form.errors.get('presion')"
-                                                    ></v-text-field>
-                                                </v-col>
-                                                <!-- temp -->
-                                                <v-col cols="12" sm="6" md="4">
-                                                    <v-text-field dense
-                                                        label="Temperatura"
-                                                        v-model="form.temp"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('temp')"
-                                                        :error-messages="form.errors.get('temp')"
-                                                        suffix="°C"
-                                                    ></v-text-field>
-                                                </v-col>
-                                                <!-- peso -->
-                                                <v-col cols="12" sm="6" md="4">
-                                                    <v-text-field dense
-                                                        label="Peso"
-                                                        v-model="form.peso"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('peso')"
-                                                        :error-messages="form.errors.get('peso')"
-                                                        suffix="Kg"
-                                                    ></v-text-field>
-                                                </v-col>
-                                                <!-- talla -->
-                                                <v-col cols="12" sm="6" md="4">
-                                                    <v-text-field dense
-                                                        label="Talla"
-                                                        v-model="form.talla"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('talla')"
-                                                        :error-messages="form.errors.get('talla')"
-                                                        suffix="cm"
-                                                    ></v-text-field>
-                                                </v-col>
-                                                <!-- pulso -->
-                                                <v-col cols="12" sm="6" md="4">
-                                                    <v-text-field dense
-                                                        label="Pulso"
-                                                        v-model="form.pulso"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('pulso')"
-                                                        :error-messages="form.errors.get('pulso')"
-                                                    ></v-text-field>
-                                                </v-col>
-                                                <!-- sato2 -->
-                                                <v-col cols="12" sm="6" md="4">
-                                                    <v-text-field dense
-                                                        label="SATO2"
-                                                        v-model="form.sato2"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('sato2')"
-                                                        :error-messages="form.errors.get('sato2')"
-                                                        suffix="%"
-                                                    ></v-text-field>
-                                                </v-col>
-                                                <!-- fc -->
-                                                <v-col cols="12" sm="6" md="4">
-                                                    <v-text-field dense
-                                                        label="FR"
-                                                        v-model="form.fc"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('fc')"
-                                                        :error-messages="form.errors.get('fc')"
-                                                    ></v-text-field>
-                                                </v-col>
-                                                <!-- fr -->
-                                                <v-col cols="12" sm="6" md="4">
-                                                    <v-text-field dense
-                                                        label="FR"
-                                                        v-model="form.fr"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('fr')"
-                                                        :error-messages="form.errors.get('fr')"
-                                                    ></v-text-field>
-                                                </v-col>
-                                            </v-row>
-                                        </v-card-text>
-                                    </v-card>
+                                    <Triaje :form="form"/>
                                 </v-tab-item>
                                 <v-tab-item value="tab-anamnesis">
-                                    <v-card flat>
-                                        <v-card-text>
-                                            <v-card flat>
-                                                <v-card-text>
-                                                    <v-row>
-                                                        <v-col cols="12" sm="6">
-                                                            <v-textarea dense rows="3"
-                                                                label="Motivo de Consulta"
-                                                                v-model="form.anamnesis.motivo_consulta"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.motivo_consulta')"
-                                                                :error-messages="form.errors.get('anamnesis.motivo_consulta')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6">
-                                                            <v-textarea dense rows="3"
-                                                                label="Tiempo de Enfermedad"
-                                                                v-model="form.anamnesis.tiempo_enfermedad"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.tiempo_enfermedad')"
-                                                                :error-messages="form.errors.get('anamnesis.tiempo_enfermedad')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6">
-                                                            <v-textarea dense rows="3"
-                                                                label="Relato"
-                                                                v-model="form.anamnesis.relato"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.relato')"
-                                                                :error-messages="form.errors.get('anamnesis.relato')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" sm="6">
-                                                            <v-textarea dense rows="3"
-                                                                label="Atencedentes"
-                                                                v-model="form.anamnesis.antecedentes"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.antecedentes')"
-                                                                :error-messages="form.errors.get('anamnesis.antecedentes')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                    </v-row>
-                                                </v-card-text>
-                                            </v-card>
-
-                                            <!-- Examen Fisico -->
-                                            <v-card class="mb-3" outlined>
-                                                <v-card-subtitle>Examen Fisico</v-card-subtitle>
-                                                <v-card-text>
-                                                    <v-row>
-                                                        <v-col cols="12" lg="6">
-                                                            <v-textarea dense rows="1"
-                                                                label="General"
-                                                                v-model="form.anamnesis.ef_general"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.ef_general')"
-                                                                :error-messages="form.errors.get('anamnesis.ef_general')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" lg="6">
-                                                            <v-textarea dense rows="1"
-                                                                label="Respiratorio"
-                                                                v-model="form.anamnesis.ef_respiratorio"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.ef_respiratorio')"
-                                                                :error-messages="form.errors.get('anamnesis.ef_respiratorio')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" lg="6">
-                                                            <v-textarea dense rows="1"
-                                                                label="Cardiovascular"
-                                                                v-model="form.anamnesis.ef_cardiovascular"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.ef_cardiovascular')"
-                                                                :error-messages="form.errors.get('anamnesis.ef_cardiovascular')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" lg="6">
-                                                            <v-textarea dense rows="1"
-                                                                label="Abdomen"
-                                                                v-model="form.anamnesis.ef_abdomen"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.ef_abdomen')"
-                                                                :error-messages="form.errors.get('anamnesis.ef_abdomen')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" lg="6">
-                                                            <v-textarea dense rows="1"
-                                                                label="Neurologico"
-                                                                v-model="form.anamnesis.ef_neurologico"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.ef_neurologico')"
-                                                                :error-messages="form.errors.get('anamnesis.ef_neurologico')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" lg="6">
-                                                            <v-textarea dense rows="1"
-                                                                label="Genitorurinario"
-                                                                v-model="form.anamnesis.ef_genitorurinario"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.ef_genitorurinario')"
-                                                                :error-messages="form.errors.get('anamnesis.ef_genitorurinario')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" lg="6">
-                                                            <v-textarea dense rows="1"
-                                                                label="Locomotor"
-                                                                v-model="form.anamnesis.ef_locomotor"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.ef_locomotor')"
-                                                                :error-messages="form.errors.get('anamnesis.ef_locomotor')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                        <v-col cols="12" lg="6">
-                                                            <v-textarea dense rows="1"
-                                                                label="Otros"
-                                                                v-model="form.anamnesis.ef_otros"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.ef_otros')"
-                                                                :error-messages="form.errors.get('anamnesis.ef_otros')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                    </v-row>
-                                                </v-card-text>
-                                            </v-card>
-
-                                            <!-- anamnesis.evolucion -->
-                                            <v-card class="mb-0" outlined>
-                                                <!-- <v-card-subtitle>anamnesis.evolucion</v-card-subtitle> -->
-                                                <v-card-text>
-                                                    <v-row>
-                                                        <v-col cols="12">
-                                                            <v-textarea dense rows="3"
-                                                                label="Evolucion"
-                                                                v-model="form.anamnesis.evolucion"
-                                                                hide-details="auto"
-                                                                :error="form.errors.has('anamnesis.evolucion')"
-                                                                :error-messages="form.errors.get('anamnesis.evolucion')"
-                                                            ></v-textarea>
-                                                        </v-col>
-                                                    </v-row>
-                                                </v-card-text>
-                                            </v-card>
-                                        </v-card-text>
-                                    </v-card>
+                                    <Anamnesis :form="form"/>
                                 </v-tab-item>
                             </v-tabs-items>
                         </v-card>
@@ -428,22 +226,16 @@
                 >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
-
-        <BuscarPaciente eager
-            ref="BuscarPaciente"
-            @click:select="handleSelectPaciente"
-        />
+        <BuscarDiagnostico ref="BuscarDiagnostico" @click:select="handleBuscarDiagnostico" />
     </v-dialog>
 </template>
 
 <script>
-
-import BuscarPaciente from './BuscarPaciente.vue'
+import Triaje from './Triaje.vue'
+import Anamnesis from './Anamnesis.vue'
 
 export default {
-    components: {
-        BuscarPaciente
-    },
+
     props: {
         IdTipoServicio: {
             type: Number,
@@ -453,6 +245,11 @@ export default {
             type: Number,
             require: true
         },
+    },
+
+    components: {
+        Triaje,
+        Anamnesis,
     },
 
     data() {
@@ -465,104 +262,66 @@ export default {
             tab: 'tab-triaje',
 
             form: new Form({
-                origen_id: null,
-                servicio_id_envio: null,
-                paciente_nuevo: true,
-                tipo_edad_id: 1,
-                edad: null,
-                sexo_id: null,
-
-                id: null,
-                tipo: 1, //'PREADMIN'
-                tipo_servicio_id: this.IdTipoServicio,
-                servicio_id: this.IdServicioIngreso,
-                servicio_id_envio: null,
-                empleado_id: null,
-                paciente_id: null,
-                atencion_id: null,
-                visita_id: null,
-
+                Id: null,
                 //SIGNOS VITALES
-                presion: null,
-                temp: null,
-                peso: null,
-                talla: null,
-                pulso: null,
-                sato2: null,
-                fc: null,
-                fr: null,
+                Tipo: 1, //'PREADMIN'
+                Presion: null,
+                Temp: null,
+                Peso: null,
+                Talla: null,
+                Pulso: null,
+                Sato2: null,
+                Fc: null,
+                Fr: null,
+
+                // DATOS ATENCION
+                IdTipoServicio: this.IdTipoServicio,
+                IdServicio: this.IdServicioIngreso,
+                IdServicioEnvio: null,
+                IdOrigenAtencion: null,
+                IdTipoGravedad: null,
+                IdEmpleado: null,
+                IdMotivoAtencion: null,
+                IdDiagnosticoIngreso: null,
+                IdTipoDiagnostico: null,
+                DiagnosticoIngreso: null,
+                IdSubClasificacionDx: null,
+
+                IdAtencion: null,
+                IdVisita: null,
+
+                // PACIENTE
+                // SinHistoria: true,
+                // IdPaciente: null,
+                IdDocIdentidad: 1, //DNI
+                NroDocumento: null,
+                ApellidosNombres: null,
+                IdTipoEdad: 1,
+                IdTipoSexo: null,
+                Edad: null,
+
+                ApellidoPaterno: null,
+                ApellidoMaterno: null,
+                PrimerNombre: null,
+                SegundoNombre: null,
 
                 // ANAMNESIS
-                anamnesis: {
-                    motivo_consulta: null,
-                    tiempo_enfermedad: null,
-                    relato: null,
-                    antecedentes: null,
-                    ef_general: null,
-                    ef_respiratorio: null,
-                    ef_cardiovascular: null,
-                    ef_abdomen: null,
-                    ef_neurologico: null,
-                    ef_genitorurinario: null,
-                    ef_locomotor: null,
-                    ef_otros: null,
-                    evolucion: null,
-                }
-            }),
-            form: new Form({
-                origen_id: null,
-                servicio_id_envio: null,
-                paciente_nuevo: true,
-                tipo_edad_id: 1,
-                edad: null,
-                sexo_id: null,
-                gravedad_id: null,
-
-                id: null,
-                tipo: 1, //'PREADMIN'
-                tipo_servicio_id: this.IdTipoServicio,
-                servicio_id: this.IdServicioIngreso,
-                servicio_id_envio: null,
-                empleado_id: null,
-                paciente_id: null,
-                atencion_id: null,
-                visita_id: null,
-
-                //SIGNOS VITALES
-                presion: null,
-                temp: null,
-                peso: null,
-                talla: null,
-                pulso: null,
-                sato2: null,
-                fc: null,
-                fr: null,
-
-                // ANAMNESIS
-                anamnesis: {
-                    motivo_consulta: null,
-                    tiempo_enfermedad: null,
-                    relato: null,
-                    antecedentes: null,
-                    ef_general: null,
-                    ef_respiratorio: null,
-                    ef_cardiovascular: null,
-                    ef_abdomen: null,
-                    ef_neurologico: null,
-                    ef_genitorurinario: null,
-                    ef_locomotor: null,
-                    ef_otros: null,
-                    evolucion: null,
-                }
+                MotivoConsulta: null,
+                TiempoEnfermedad: null,
+                Relato: null,
+                Antecedentes: null,
+                EFGeneral: null,
+                EFRespiratorio: null,
+                EFCardiovascular: null,
+                EFAbdomen: null,
+                EFNeurologico: null,
+                EFGenitorurinario: null,
+                EFLocomotor: null,
+                EFOtros: null,
+                Evolucion: null,
             }),
 
             paciente: {},
-
-            serviciosEnvio: [],
-
-            servicios: [],
-            medicos: [],
-            tipo_servicios: [],
 
             meta: {
                 origenes: [],
@@ -571,11 +330,14 @@ export default {
                 gravedades: [],
                 servicios: [],
                 medicos: [],
+                motivosAtencion: [],
+                documentosIdentidad: [],
+                subClasificacionesDx: [],
             },
 
             loadingMeta: false,
             loadedMeta: false,
-            loadingPaciente: false,
+            loadingBuscarPaciente: false,
 
             index: null,
             action: null,
@@ -587,38 +349,15 @@ export default {
     },
 
     methods: {
-        changePacienteNuevo(value) {
-            if(value==true){
-                this.paciente = {}
-                this.form.paciente_id = null
-            }
+        openBuscarDiagnostico() {
+            this.$refs.BuscarDiagnostico.openForm()
         },
 
-        async openBuscarPaciente() {
-            this.$refs.BuscarPaciente.openForm()
-        },
-
-        handleSelectPaciente({item}) {
-            // console.log('handleSelectPaciente', item)
-            this.$refs.BuscarPaciente.closeForm()
-            this.form.paciente_id = item.IdPaciente
-            this.paciente = item
-
-            if( this.action=='create'){
-                this.form.edad = item.Edad
-                this.form.tipo_edad_id = item.IdTipoEdad
-            }
-        },
-
-        handleChangePaciente(paciente) {
-            // console.log('handleChangePaciente', paciente)
-            this.form.paciente_id = paciente.IdPaciente
-        },
-
-        changeTipoServicio() {
-            this.form.servicio_id = null
-            this.form.medico_id = null
-            this.getServiciosPorTipoServicio()
+        handleBuscarDiagnostico(data){
+            // console.log('handleBuscarDiagnostico', data)
+            this.form.IdDiagnosticoIngreso = data.IdDiagnostico
+            this.form.DiagnosticoIngreso = data.CodigoCIE10+' - '+data.Descripcion
+            this.$refs.BuscarDiagnostico.closeForm()
         },
 
         async openForm({action='create', item=null, index=null}){
@@ -629,15 +368,6 @@ export default {
 
             if(action!='create'){
                 this.form.fill(item)
-                if(this.form.paciente_id){
-                    
-                    this.$nextTick( async () => {
-                        this.loadingPaciente = true
-                        this.paciente = await this.$refs.BuscarPaciente.getItem(this.form.paciente_id)
-                        this.loadingPaciente = false
-                    });
-
-                }
             }
 
             if(!this.loadedMeta) this.getMeta()
@@ -654,37 +384,23 @@ export default {
             this.paciente = {}
         },
 
-        async getTipoServicios() {
-            try {
-                this.loadingTipoServicios = true
-                const params = { service: 'getTipoServicios' }
-                const {data} = await this.form.get('/emergencia/common', {params})
-                this.tipo_servicios = data.tipo_servicios
-                this.loadedTipoServicios = true
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingTipoServicios = false
-            }
-        },
-
         async onSubmit() {
             try {
                 this.saving = true
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/triajes`: `/emergencia/triajes/${this.form.id}`
+                const url = method=='POST'? `/emergencia/triajes`: `/emergencia/triajes/${this.form.Id}`
                 const {data} = await this.form.submit(method, url)
-                return
+                // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Diagnostico Registrado!')
+                    this.$toast('success', 'Triaje Registrado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Diagnostico Actualizado!')
+                    this.$toast('success', 'Triaje Actualizado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Diagnostico Eliminado!')
+                    this.$toast('info', 'Triaje Eliminado!')
                     this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
                 }
                 this.closeForm()
@@ -703,7 +419,8 @@ export default {
                 const params = {
                     service: 'getMetaTriajeForm',
                     IdTipoServicio: this.IdTipoServicio,
-                    IdServicioIngreso: this.IdServicioIngreso, 
+                    IdServicioIngreso: this.IdServicioIngreso,
+                    IdClasificacionDx: 2,
                 }
                 const {data} = await this.form.get('/emergencia/common', {params})
                 this.meta = data
@@ -712,6 +429,37 @@ export default {
                 this.$toast('error', error.message)
             } finally {
                 this.loadingMeta = false
+            }
+        },
+
+        async buscarPaciente() {
+            try {
+                this.loadingBuscarPaciente = true
+
+                const params = {
+                    IdDocIdentidad: this.form.IdDocIdentidad,
+                    NroDocumento: this.form.NroDocumento,
+                }
+
+                const { data } = await this.form.get('/buscar/persona', {params})
+                const paciente = data.data
+
+                if(paciente){
+                    this.form.Edad = paciente.Edad
+                    this.form.IdTipoEdad = paciente.IdTipoEdad
+                    this.form.IdTipoSexo = paciente.IdTipoSexo
+                    this.form.ApellidosNombres = [paciente.ApellidoPaterno, paciente.ApellidoMaterno, paciente.PrimerNombre, paciente.SegundoNombre].join(" ")
+                }else{
+                    this.form.Edad = null
+                    this.form.IdTipoEdad = 1
+                    this.form.IdTipoSexo = null
+                    this.form.ApellidosNombres = null
+                    this.$toast('warning', 'Sin resultados')
+                }
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingBuscarPaciente = false
             }
         },
     }

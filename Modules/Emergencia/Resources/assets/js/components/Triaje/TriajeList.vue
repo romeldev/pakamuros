@@ -18,75 +18,51 @@
 
                 <v-col cols="12">
                     <v-row>
-                        <!-- triaje_id -->
+                        <!-- Id -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 type="search"
                                 label="ID Triaje"
-                                v-model="form.triaje_id"
+                                v-model="form.Id"
                                 hide-details="auto"
-                                :error="form.errors.has('triaje_id')"
-                                :error-messages="form.errors.get('triaje_id')"
+                                :error="form.errors.has('Id')"
+                                :error-messages="form.errors.get('Id')"
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
-                        <!-- nro_documento -->
+                        <!-- NroDocumento -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 type="search"
-                                label="Documento"
-                                v-model="form.nro_documento"
+                                label="N° Documento"
+                                v-model="form.NroDocumento"
                                 hide-details="auto"
-                                :error="form.errors.has('nro_documento')"
-                                :error-messages="form.errors.get('nro_documento')"
+                                :error="form.errors.has('NroDocumento')"
+                                :error-messages="form.errors.get('NroDocumento')"
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
-                        <!-- ap_paterno -->
+                        <!-- ApellidosNombres -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 type="search"
-                                label="Ap.Paterno"
-                                v-model="form.ap_paterno"
+                                label="Paciente"
+                                v-model="form.ApellidosNombres"
                                 hide-details="auto"
-                                :error="form.errors.has('ap_paterno')"
-                                :error-messages="form.errors.get('ap_paterno')"
+                                :error="form.errors.has('ApellidosNombres')"
+                                :error-messages="form.errors.get('ApellidosNombres')"
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
-                        <!-- ap_materno -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
-                                type="search"
-                                label="Ap.Materno"
-                                v-model="form.ap_materno"
-                                hide-details="auto"
-                                :error="form.errors.has('ap_materno')"
-                                :error-messages="form.errors.get('ap_materno')"
-                                @search="getData()"
-                            ></v-text-field>
-                        </v-col>
-                        <!-- historia -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
-                                type="search"
-                                label="Historia"
-                                v-model="form.historia"
-                                hide-details="auto"
-                                :error="form.errors.has('v')"
-                                :error-messages="form.errors.get('historia')"
-                                @search="getData()"
-                            ></v-text-field>
-                        </v-col>
-                        <!-- fecha -->
+                        <!-- Fecha -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense clearable
                                 type="date"
                                 label="Fecha"
-                                v-model="form.fecha"
+                                v-model="form.Fecha"
                                 hide-details="auto"
                                 :error="form.errors.has('v')"
-                                :error-messages="form.errors.get('fecha')"
+                                :error-messages="form.errors.get('Fecha')"
                                 @change="getData()"
                             ></v-text-field>
                         </v-col>
@@ -102,8 +78,9 @@
                 disable-sort
                 disable-filtering
                 disable-pagination
-                hide-default-footer
                 :loading="loading"
+                :options.sync="options"
+                :server-items-length="totalItems"
                 mobile-breakpoint="0"
             >
                 <template v-slot:[`item.created_at`]="{ item }" >
@@ -125,6 +102,17 @@
 
 <script>
 export default {
+    props: {
+        IdTipoServicio: {
+            type: Number,
+            require: true
+        },
+        IdServicioIngreso: {
+            type: Number,
+            require: true
+        },
+    },
+
     data() {
         return {
             icon: 'mdi-stethoscope',
@@ -134,20 +122,20 @@ export default {
             loading: false,
 
             form: new Form({
-                triaje_id: null,
-                nro_documento: null,
-                ap_paterno: null,
-                ap_materno: null,
-                historia: null,
-                fecha: this.$moment().format('YYYY-MM-DD'),
+                Id: null,
+                IdTipoServicio: this.IdTipoServicio,
+                NroDocumento: null,
+                ApellidosNombres: null,
+                Fecha: this.$moment().format('YYYY-MM-DD'),
             }),
 
             headers: [
-                { text: 'ID', value: 'id' },
+                { text: 'ID', value: 'Id' },
                 { text: 'Fecha', value: 'created_at' },
-                { text: 'Paciente', value: 'paciente' },
-                { text: 'Historia', value: 'historia' },
-                { text: 'Documento', value: 'nro_documento' },
+                { text: 'Documento', value: 'NroDocumento' },
+                { text: 'Paciente', value: 'ApellidosNombres' },
+                { text: 'Envio a Servicio', value: 'ServicioEnvio' },
+                { text: 'Responsable', value: 'EmpleaId' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -193,11 +181,11 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    tipo_servicio_id: 2,
                     ...this.form.data(),
                 }
                 const {data} = await this.form.get('/emergencia/triajes', {params})
                 this.items = data.data
+                this.totalItems = data.meta.total
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -207,10 +195,10 @@ export default {
 
         updateItem({action, item, index}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.id==item.id)
+                const index = this.items.findIndex(x => x.Id==item.Id)
                 this.items.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.id==item.id)
+                const index = this.items.findIndex(x => x.Id==item.Id)
                 this.items.splice(index, 1)
             }else{
                 this.items.push(item)

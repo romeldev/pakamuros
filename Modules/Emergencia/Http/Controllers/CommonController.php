@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Models\Configuracion\TiposFinanciamiento;
 use App\Services\Procedure;
 use App\SIGH\SIGHCommon\Cama;
 use App\SIGH\SIGHCommon\Diagnostico;
@@ -24,6 +25,7 @@ use App\SIGH\SIGHMaster\OrigenAtencion;
 use App\SIGH\SIGHMaster\Pais;
 use App\SIGH\SIGHMaster\Procedencia;
 use App\SIGH\SIGHMaster\Sexo;
+use App\SIGH\SIGHMaster\SubClasificacionDx;
 use App\SIGH\SIGHMaster\SuSaludUPS;
 use App\SIGH\SIGHMaster\TipoReferencia;
 use App\SIGH\SIGHMaster\TipoServicio;
@@ -31,6 +33,7 @@ use App\SIGH\SIGHModels\Emergencia\CausaExternaMorbilidad;
 use App\SIGH\SIGHModels\Emergencia\ClaseAccidente;
 use App\SIGH\SIGHModels\Emergencia\GrupoOcupacionalALAB;
 use App\SIGH\SIGHModels\Emergencia\LugarEvento;
+use App\SIGH\SIGHModels\Emergencia\MotivoAtencion;
 use App\SIGH\SIGHModels\Emergencia\PosicionLesionadoALAB;
 use App\SIGH\SIGHModels\Emergencia\RelacionAgresorVictima;
 use App\SIGH\SIGHModels\Emergencia\Seguridad;
@@ -87,7 +90,7 @@ class CommonController extends Controller
     {
         $data['servicioTipos'] = TipoServicio::whereIn('IdTipoServicio', [2, 4])->get();
         $data['origenes'] = OrigenAtencion::where('IdTipoServicio', 2)->displaySelect();
-        $data['financiamientos'] = FuenteFinanciamiento::where(['UtilizadoEn' => 2])->orWhere('UtilizadoEn', 3)->displaySelect();
+        $data['financiamientos'] = FuenteFinanciamiento::where('esActivo', 1)->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')->displaySelect();
         $data['gravedades'] = Gravedad::displaySelect();
         $data['referenciaTipos'] = TipoReferencia::get();
         $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
@@ -116,13 +119,16 @@ class CommonController extends Controller
     {
         // $data['financiamiento_tipos'] = Procedure::TiposFinanciamientosTarifaSeleccionarPorPlan($request->IdFuenteFinanciamiento);
 
-        // $data['financiamiento_tipos'] = TipoFinanciamiento::whereHas('tarifas', function($query) use($request){
-        //     return $query->where('idFuenteFinanciamiento', $request->IdFuenteFinanciamiento);
-        // })->get();
+        // $data['financiamiento_tipos'] = Tarifa::with('tipoFinanciamiento')
+        //     ->where('idFuenteFinanciamiento', $request->IdFuenteFinanciamiento)
+        //     ->get()
+        //     ->map(function($item) {
+        //         return $item->tipoFinanciamiento;
+        //     });
 
-        $data['financiamiento_tipos'] = Tarifa::with('tipoFinanciamiento')
-            ->where('idFuenteFinanciamiento', $request->IdFuenteFinanciamiento)
-            ->get();
+        $data['financiamiento_tipos'] = TipoFinanciamiento::whereHas('tarifas', function($query) use ($request){
+                return $query->where('idFuenteFinanciamiento', $request->IdFuenteFinanciamiento);
+            })->get();
 
         return response()->json($data);
     }
@@ -404,6 +410,10 @@ class CommonController extends Controller
         $data['edades'] = Edad::displaySelect();
         $data['sexos'] = Sexo::displaySelect();
         $data['gravedades'] = Gravedad::displaySelect();
+        $data['motivosAtencion'] = MotivoAtencion::displaySelect();
+        $data['documentosIdentidad'] = DocIdentidad::displaySelect();
+
+        $data['subClasificacionesDx'] = SubClasificacionDx::where('IdClasificacionDx', $request->IdClasificacionDx)->displaySelect();
 
         if($IdTipoServicio){
             $data['origenes'] = OrigenAtencion::where('IdTipoServicio', $IdTipoServicio)->displaySelect();

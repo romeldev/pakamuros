@@ -3,8 +3,11 @@
 namespace Modules\Emergencia\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\Empleado;
 use App\SIGH\SIGHCommon\Paciente;
+use App\SIGH\SIGHCommon\Servicio;
+use App\SIGH\SIGHMaster\SubClasificacionDx;
 
 class Triaje extends ModelBase {
 
@@ -23,56 +26,95 @@ class Triaje extends ModelBase {
     const TIPO_VISITA = 3;
 
     protected $fillable = [
-        //SIGNOS VITALES
-        'anamnesis_id',
-        'tipo', //triaje_ingreso, triaje_consulta, triaje_visita
-        'presion',
-        'temp',
-        'peso',
-        'talla',
-        'pulso',
-        'sato2',
-        'fc',
-        'fr',
-        'tipo_servicio_id',
-        'servicio_id',
-        'empleado_id',
-        'paciente_id',
-        'atencion_id',
-        'visita_id',
+        // SIGNOS VITALES
+        'Tipo',
+        'Presion',
+        'Temp',
+        'Peso',
+        'Talla',
+        'Pulso',
+        'Sato2',
+        'Fc',
+        'Fr',
 
+        // DATOS ATENCION
+        'IdTipoServicio',
+        'IdServicio',
+        'IdServicioEnvio',
+        'IdOrigenAtencion',
+        'IdTipoGravedad',
+        'IdEmpleado',
+        'IdMotivoAtencion',
+        'IdDiagnosticoIngreso',
+        'IdSubClasificacionDx',
+
+        // PACIENTE
+        'SinHistoria',
+        'IdPaciente',
+        'IdDocIdentidad',
+        'NroDocumento',
+        'ApellidosNombres',
+        'IdTipoEdad',
+        'IdTipoSexo',
+        'Edad',
+
+        'IdAnamnesis',
+        'IdAtencion',
+        'IdVisita',
+
+        // ANAMNESIS
+        'MotivoConsulta',
+        'TiempoEnfermedad',
+        'Relato',
+        'Antecedentes',
+        'EFGeneral',
+        'EFRespiratorio',
+        'EFCardiovascular',
+        'EFAbdomen',
+        'EFNeurologico',
+        'EFGenitorurinario',
+        'EFLocomotor',
+        'EFOtros',
+        'Evolucion',
     ];
 
     protected $casts = [
-        'anamnesis_id' => 'integer',
-        'tipo_servicio_id' => 'integer',
-        'servicio_id' => 'integer',
-        'empleado_id' => 'integer',
-        'paciente_id' => 'integer',
-        'atencion_id' => 'integer',
-        'visita_id' => 'integer',
-
-        'servicio_id_envio' => 'integer',
-        'origen_id' => 'integer',
-        'gravedad_id' => 'integer',
-        'edad' => 'integer',
-        'tipo_edad_id' => 'integer',
-        'sexo_id' => 'integer',
+        'IdTipoServicio' => 'integer',
+        'IdServicio' => 'integer',
+        'IdServicioEnvio' => 'integer',
+        'IdOrigenAtencion' => 'integer',
+        'IdTipoGravedad' => 'integer',
+        'IdEmpleado' => 'integer',
+        'IdDiagnosticoIngreso' => 'integer',
+        'IdSubClasificacionDx' => 'integer',
+        'IdMotivoAtencion' => 'integer',
+        'IdPaciente' => 'integer',
+        'IdDocIdentidad' => 'integer',
+        'IdTipoEdad' => 'integer',
+        'IdTipoSexo' => 'integer',
+        'IdAnamnesis' => 'integer',
+        'IdAtencion' => 'integer',
+        'IdVisita' => 'integer',
     ];
 
-    public function paciente()
+    public function servicioEnvio()
     {
-        return $this->belongsTo(Paciente::class, 'paciente_id', 'IdPaciente')->withDefault();
+        return $this->belongsTo(Servicio::class, 'IdServicioEnvio', 'IdServicio')->withDefault();
     }
 
     public function empleado()
     {
-        return $this->belongsTo(Empleado::class, 'empleado_id', 'IdEmpleado')->withDefault();
+        return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
     }
 
-    public function anamnesis()
+    public function diagnosticoIngreso()
     {
-        return $this->belongsTo(Anamnesis::class, 'anamnesis_id', 'id')->withDefault();
+        return $this->belongsTo(Diagnostico::class, 'IdDiagnosticoIngreso', 'IdDiagnostico')->withDefault();
+    }
+
+    public function subClasificacionDiagnostico()
+    {
+        return $this->belongsTo(SubClasificacionDx::class, 'IdSubClasificacionDx', 'IdSubclasificacionDx')->withDefault();
     }
 
     public function deleteData()
@@ -83,61 +125,59 @@ class Triaje extends ModelBase {
 
     public function saveData($request)
     {
-        // guardar anamnesis
-        $this->saveAnamnesis($request);
+        // SIGNOS VITALES
+        $this->Tipo = $request->Tipo;
+        $this->Presion = $request->Presion;
+        $this->Temp = $request->Temp;
+        $this->Peso = $request->Peso;
+        $this->Talla = $request->Talla;
+        $this->Pulso = $request->Pulso;
+        $this->Sato2 = $request->Sato2;
+        $this->Fc = $request->Fc;
+        $this->Fr = $request->Fr;
 
-        $this->tipo = $request->tipo;
-        $this->presion = $request->presion;
-        $this->temp = $request->temp;
-        $this->peso = $request->peso;
-        $this->talla = $request->talla;
-        $this->pulso = $request->pulso;
-        $this->sato2 = $request->sato2;
-        $this->fc = $request->fc;
-        $this->fr = $request->fr;
-        $this->tipo_servicio_id = $request->tipo_servicio_id;
-        $this->servicio_id = $request->servicio_id;
-        $this->empleado_id = $request->empleado_id;
-        $this->paciente_id = $request->paciente_id;
-        $this->atencion_id = $request->atencion_id;
-        $this->visita_id = $request->visita_id;
-        $this->anamnesis_id = $this->anamnesis->id;
+        // DATOS ATENCION
+        $this->IdTipoServicio = $request->IdTipoServicio;
+        $this->IdServicio = $request->IdServicio;
+        $this->IdServicioEnvio = $request->IdServicioEnvio;
+        $this->IdOrigenAtencion = $request->IdOrigenAtencion;
+        $this->IdTipoGravedad = $request->IdTipoGravedad;
+        $this->IdEmpleado = $request->IdEmpleado;
+        $this->IdMotivoAtencion = $request->IdMotivoAtencion;
+        $this->IdDiagnosticoIngreso = $request->IdDiagnosticoIngreso;
+        $this->IdSubClasificacionDx = $request->IdSubClasificacionDx;
 
-        $this->servicio_id_envio = $request->servicio_id_envio;
-        $this->origen_id = $request->origen_id;
-        $this->gravedad_id = $request->gravedad_id;
-        $this->edad = $request->edad;
-        $this->tipo_edad_id = $request->tipo_edad_id;
-        $this->sexo_id = $request->sexo_id;
+        // PACIENTE
+        // $this->SinHistoria = $request->SinHistoria,
+        // $this->IdPaciente = $request->IdPaciente,
+        $this->IdDocIdentidad = $request->IdDocIdentidad;
+        $this->NroDocumento = $request->NroDocumento;
+        $this->ApellidosNombres = $request->ApellidosNombres;
+        $this->IdTipoEdad = $request->IdTipoEdad;
+        $this->IdTipoSexo = $request->IdTipoSexo;
+        $this->Edad = $request->Edad;
 
-        // dd($this->toArray());
+        // 'IdAnamnesis',
+        // 'IdAtencion',
+        // 'IdVisita',
+
+        // ANAMNESIS
+        $this->MotivoConsulta = $request->MotivoConsulta;
+        $this->TiempoEnfermedad = $request->TiempoEnfermedad;
+        $this->Relato = $request->Relato;
+        $this->Antecedentes = $request->Antecedentes;
+        $this->EFGeneral = $request->EFGeneral;
+        $this->EFRespiratorio = $request->EFRespiratorio;
+        $this->EFCardiovascular = $request->EFCardiovascular;
+        $this->EFAbdomen = $request->EFAbdomen;
+        $this->EFNeurologico = $request->EFNeurologico;
+        $this->EFGenitorurinario = $request->EFGenitorurinario;
+        $this->EFLocomotor = $request->EFLocomotor;
+        $this->EFOtros = $request->EFOtros;
+        $this->Evolucion = $request->Evolucion;
+
         $this->save();
+        // dd('triaje', $this->toArray());
         return $this;
-    }
-
-    public function saveAnamnesis($request)
-    {
-        $this->anamnesis->tipo = $request['tipo'];
-        $this->anamnesis->motivo_consulta = $request['anamnesis.motivo_consulta'];
-        $this->anamnesis->tiempo_enfermedad = $request['anamnesis.tiempo_enfermedad'];
-        $this->anamnesis->relato = $request['anamnesis.relato'];
-        $this->anamnesis->antecedentes = $request['anamnesis.antecedentes'];
-        $this->anamnesis->ef_general = $request['anamnesis.ef_general'];
-        $this->anamnesis->ef_respiratorio = $request['anamnesis.ef_respiratorio'];
-        $this->anamnesis->ef_cardiovascular = $request['anamnesis.ef_cardiovascular'];
-        $this->anamnesis->ef_abdomen = $request['anamnesis.ef_abdomen'];
-        $this->anamnesis->ef_neurologico = $request['anamnesis.ef_neurologico'];
-        $this->anamnesis->ef_genitorurinario = $request['anamnesis.ef_genitorurinario'];
-        $this->anamnesis->ef_locomotor = $request['anamnesis.ef_locomotor'];
-        $this->anamnesis->ef_otros = $request['anamnesis.ef_otros'];
-        $this->anamnesis->evolucion = $request['anamnesis.evolucion'];
-        $this->anamnesis->tipo_servicio_id = $request['anamnesis.tipo_servicio_id'];
-        $this->anamnesis->servicio_id = $request['servicio_id'];
-        $this->anamnesis->empleado_id = $request['empleado_id'];
-        $this->anamnesis->paciente_id = $request['paciente_id'];
-        $this->anamnesis->atencion_id = $request['atencion_id'];
-        $this->anamnesis->visita_id = $request['visita_id'];
-        $this->anamnesis->save();
-        return $this->anamnesis;
     }
 }

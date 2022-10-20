@@ -44,4 +44,10 @@ class Edad extends ModelSIGH {
             self::HOURS => 0
         ];
     }
+
+    public static function convertToDays($IdTipoEdad, $Edad)
+    {
+        $factor = Edad::factorDias()[$IdTipoEdad]?? 0;
+        return $Edad * $factor;
+    }
 }

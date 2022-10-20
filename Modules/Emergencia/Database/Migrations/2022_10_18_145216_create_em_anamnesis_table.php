@@ -15,27 +15,27 @@ class CreateEmAnamnesisTable extends Migration
     {
         Schema::create('em_anamnesis', function (Blueprint $table) {
             $table->id();
-            $table->integer('tipo')->nullable();
-            $table->text('motivo_consulta')->nullable();
-            $table->text('tiempo_enfermedad')->nullable();
-            $table->text('relato')->nullable();
-            $table->text('antecedentes')->nullable();
-            $table->text('ef_general')->nullable();
-            $table->text('ef_respiratorio')->nullable();
-            $table->text('ef_cardiovascular')->nullable();
-            $table->text('ef_abdomen')->nullable();
-            $table->text('ef_neurologico')->nullable();
-            $table->text('ef_genitorurinario')->nullable();
-            $table->text('ef_locomotor')->nullable();
-            $table->text('ef_otros')->nullable();
-            $table->text('evolucion')->nullable();
+            $table->integer('Tipo')->nullable();
+            $table->text('MotivoConsulta')->nullable();
+            $table->text('TiempoEnfermedad')->nullable();
+            $table->text('Relato')->nullable();
+            $table->text('Antecedentes')->nullable();
+            $table->text('EFGeneral')->nullable();
+            $table->text('EFRespiratorio')->nullable();
+            $table->text('EFCardiovascular')->nullable();
+            $table->text('EFAbdomen')->nullable();
+            $table->text('EFNeurologico')->nullable();
+            $table->text('EFGenitorurinario')->nullable();
+            $table->text('EFLocomotor')->nullable();
+            $table->text('EFOtros')->nullable();
+            $table->text('Evolucion')->nullable();
 
-            $table->foreignId('tipo_servicio_id')->nullable();
-            $table->foreignId('servicio_id')->nullable();
-            $table->foreignId('empleado_id')->nullable();
-            $table->foreignId('paciente_id')->nullable();
-            $table->foreignId('atencion_id')->nullable();
-            $table->foreignId('visita_id')->nullable();
+            $table->foreignId('IdTipoServicio')->nullable();
+            $table->foreignId('IdServicio')->nullable();
+            $table->foreignId('IdEmpleado')->nullable();
+            $table->foreignId('IdPaciente')->nullable();
+            $table->foreignId('IdAtencion')->nullable();
+            $table->foreignId('IdVisita')->nullable();
             $table->timestamps();
         });
     }

@@ -14,6 +14,9 @@
                 >
                     CTA: {{form.IdCuentaAtencion}}
                 </v-chip>
+
+                <BuscarTriaje ref="BuscarTriaje" />
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -245,6 +248,7 @@ import AdmisionPaciente from './AdmisionPaciente.vue'
 import AtencionFinanciamiento from './AdmisionFinanciamiento.vue'
 import AtencionCausasEM from './AdmisionCausasEM.vue'
 import AdmisionReferencia from './AdmisionReferencia.vue'
+import BuscarTriaje from './BuscarTriaje.vue'
 
 export default {
     components: {
@@ -252,6 +256,7 @@ export default {
         AtencionFinanciamiento,
         AtencionCausasEM,
         AdmisionReferencia,
+        BuscarTriaje,
     },
 
     data() {

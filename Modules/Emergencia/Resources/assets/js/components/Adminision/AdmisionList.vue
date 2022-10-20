@@ -188,6 +188,7 @@ export default {
             index: null,
 
             estanciaAction: null,
+
         }
     },
 

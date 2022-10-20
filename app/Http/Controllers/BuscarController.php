@@ -18,6 +18,28 @@ use sghPuntosCargaBasicos;
 class BuscarController extends Controller
 {
 
+    public function searchPersona(Request $request)
+    {
+        $request->validate([
+            'IdDocIdentidad' => 'required',
+            'NroDocumento' => 'required',
+        ]);
+
+        // consulta en base de datos local
+        $paciente = Paciente::where([
+            'IdDocIdentidad' => $request->IdDocIdentidad,
+            'NroDocumento' => $request->NroDocumento,
+        ])->first();
+
+        $paciente && $paciente->append(['Edad', 'IdTipoEdad']);
+
+        if($paciente==null && $request->IdDocIdentidad==1) { //SOLO DNI
+            //consulta en otros servicios por numero de dni
+        }
+
+        return response()->json(['data' => $paciente]);
+    }
+
     public function searchUbigeo(Request $request)
     {
         $search = trim($request->search);

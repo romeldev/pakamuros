@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
+use App\SIGH\SIGHMaster\Edad;
 use App\SIGH\SIGHMaster\Especialidad;
 use App\SIGH\SIGHMaster\TipoServicio;
 
@@ -73,5 +74,37 @@ class Servicio extends ModelSIGH {
     public function especialidad()
     {
         return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');
+    }
+
+
+    public function validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad)
+    {
+        $errors = null;
+        $edadEnDias = Edad::convertToDays($IdTipoEdad, $Edad);
+        // dd([
+        //     'IdTipoSexo' => $IdTipoSexo,
+        //     'IdTipoEdad' => $IdTipoEdad,
+        //     'Edad' => $Edad,
+        //     'edadEnDias' => $edadEnDias,
+
+        //     '_MinimaEdad' => $this->MinimaEdad,
+        //     '_maximaEdad' => $this->maximaEdad,
+        //     '_soloTipoSexo' => $this->soloTipoSexo,
+        // ]);
+
+        if( trim($this->soloTipoSexo)!='' && $this->soloTipoSexo!=3 ){
+            if($this->soloTipoSexo != $IdTipoSexo) {
+                $errors[] = "El Sexo del paciente no aplica en este servicio";
+            }
+        }
+
+        if($this->MinimaEdad && $edadEnDias < $this->MinimaEdad) {
+            $errors[] = "La edad(-) del paciente no aplica en este servicio";
+        }
+        if($this->maximaEdad && $edadEnDias > $this->maximaEdad) {
+            $errors[] = "La edad(+) del paciente no aplica en este servicio";
+        }
+
+        return $errors;
     }
 }

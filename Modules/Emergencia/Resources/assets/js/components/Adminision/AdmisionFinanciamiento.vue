@@ -9,7 +9,7 @@
                 v-if="this.form.IdPaciente"
             >
                 SIS
-                <!-- <v-icon small>mdi-magnify</v-icon>SIS -->
+                <v-icon small>mdi-magnify</v-icon>SIS
             </v-btn>
         </v-card-subtitle>
         <v-card-text>
@@ -29,12 +29,13 @@
                 <!-- IdFormaPago -->
                 <v-col cols="12">
                     <v-select dense
-                        :items="financiamientoTipos"
+                        :items="tiposFinanciamiento"
                         :label="`Producto/Plan ${form.IdFormaPago||''}`"
                         v-model="form.IdFormaPago"
                         hide-details="auto"
                         :error="form.errors.has('IdFormaPago')"
                         :error-messages="form.errors.get('IdFormaPago')"
+                        :loading="loadingTiposFinanciamiento"
                     ></v-select>
                 </v-col>
 
@@ -67,10 +68,11 @@ export default {
 
     data() {
         return {
-            financiamientoTipos: [],
+            tiposFinanciamiento: [],
             sisServicios: [],
 
             loadingAfiliacion: false,
+            loadingTiposFinanciamiento: false
         }
     },
 
@@ -141,22 +143,28 @@ export default {
         },
 
         async getTiposFinanciamientos(){
-            this.financiamientoTipos = []
+            this.tiposFinanciamiento = []
             try {
+                this.loadingTiposFinanciamiento = true
                 const params = {
                     service: 'getTiposFinanciamientosTarifaSeleccionarPorPlan',
                     IdFuenteFinanciamiento: this.form.IdFuenteFinanciamiento
                 }
                 const {data} = await axios.get('/emergencia/common', {params})
-                this.financiamientoTipos = data.financiamiento_tipos.map( x => {
+
+
+                this.tiposFinanciamiento = data.financiamiento_tipos.map( x => {
+                    console.log(x)
                     return {
                         ...x,
-                        value: parseInt(x.idTipoFinanciamiento),
+                        value: parseInt(x.IdTipoFinanciamiento),
                         text: x.Descripcion,
                     }
                 })
             } catch (error) {
                 console.error(error.message)
+            } finally {
+                this.loadingTiposFinanciamiento = false
             }
         },
 

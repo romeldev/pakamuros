@@ -2,6 +2,9 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
+use App\SIGH\SIGHCommon\Diagnostico;
+use App\SIGH\SIGHCommon\Servicio;
+use App\SIGH\SIGHMaster\Edad;
 use Illuminate\Foundation\Http\FormRequest;
 
 class TriajeRequest extends FormRequest
@@ -22,45 +25,51 @@ class TriajeRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'tipo' => 'required',
-            'presion' => 'required',
-            'temp' => 'required',
-            'peso' => 'required',
-            'talla' => 'required',
-            'pulso' => 'required',
-            // 'sato2' => 'required',
-            // 'fc' => 'required',
-            // 'fr' => 'required',
+            // SIGNOS VITALES
+            'Tipo' => 'required',
+            'Presion' => 'required',
+            'Temp' => 'required',
+            'Peso' => 'required',
+            'Talla' => 'required',
+            'Pulso' => 'required',
+            // 'Sato2' => 'required',
+            // 'Fc' => 'required',
+            // 'Fr' => 'required',
 
-            'anamnesis.motivo_consulta' => 'required',
-            'anamnesis.tiempo_enfermedad' => 'required',
-            'anamnesis.relato' => 'required',
-            'anamnesis.antecedentes' => 'required',
-            // 'anamnesis.ef_general' => 'required',
-            // 'anamnesis.ef_respiratorio' => 'required',
-            // 'anamnesis.ef_ardiovascular' => 'required',
-            // 'anamnesis.ef_abdomen' => 'required',
-            // 'anamnesis.ef_neurologico' => 'required',
-            // 'anamnesis.ef_genitorurinario' => 'required',
-            // 'anamnesis.ef_locomotor' => 'required',
-            // 'ef_otros' => 'required',
-            // 'evolucion' => 'required',
+            'IdTipoServicio' => 'required',
+            'IdServicio' => 'required',
+            'IdServicioEnvio' => 'required',
+            'IdOrigenAtencion' => 'required',
+            'IdTipoGravedad' => 'required',
+            'IdEmpleado' => 'required',
+            'IdDiagnosticoIngreso' => 'required',
+            'IdSubClasificacionDx' => 'required',
+            // 'IdMotivoAtencion' => 'required',
 
-            'tipo_servicio_id' => 'required',
-            'empleado_id' => 'required',
-            'servicio_id' => 'required',
-            // 'atencion_id' => 'required',
-            // 'visita_id' => 'required',
+            // PACIENTE
+            'IdDocIdentidad' => 'required',
+            'NroDocumento' => 'required|numeric',
+            'ApellidosNombres' => 'required',
+            'IdTipoEdad' => 'required',
+            'IdTipoSexo' => 'required',
+            'Edad' => 'required|integer',
 
-            'servicio_id_envio' => 'required',
-            'origen_id' => 'required',
-            'gravedad_id' => 'required',
-            'edad' => 'required|integer|gte:0',
-            'tipo_edad_id' => 'required',
-            'sexo_id' => 'required',
-
-            'paciente_id' => 'required_if:paciente_nuevo,false',
+            // ANAMNESIS
+            'MotivoConsulta' => 'required',
+            'TiempoEnfermedad' => 'required',
+            'Relato' => 'required',
+            'Antecedentes' => 'required',
+            // 'EFGeneral' => 'required',
+            // 'EFRespiratorio' => 'required',
+            // 'EFCardiovascular' => 'required',
+            // 'EFAbdomen' => 'required',
+            // 'EFNeurologico' => 'required',
+            // 'EFGenitorurinario' => 'required',
+            // 'EFLocomotor' => 'required',
+            // 'EFOtros' => 'required',
+            // 'Evolucion' => 'required',
         ];
+
         return $rules;
     }
 
@@ -68,17 +77,18 @@ class TriajeRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                // if( $errors = $this->validarAlgo($atencion, $servicio) ){
-                //     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
-                // }
+                $servicio = Servicio::find($this->IdServicioEnvio);
+                $diagnostico = Diagnostico::find($this->IdDiagnosticoIngreso);
+
+                if( $errors = $servicio->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad)){
+                    foreach($errors as $key => $message) $validator->errors()->add('IdServicioEnvio', $message);
+                }
+
+                if( $errors = $diagnostico->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
+                    foreach($errors as $key => $message) $validator->errors()->add('IdDiagnosticoIngreso', $message);
+                }
             });
         }
     }
 
-    public function validarAlgo(Atencion $atencion, Servicio $servicio)
-    {
-        $errors = null;
-
-        return $errors;
-    }
 }

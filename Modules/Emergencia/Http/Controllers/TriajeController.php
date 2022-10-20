@@ -15,29 +15,17 @@ class TriajeController extends Controller
     public function index(Request $request)
     {
         $request->validate([
-            'tipo_servicio_id' => 'required'
+            'IdTipoServicio' => 'required'
         ]);
-        
+
         $itemsPerPage = $request->itemsPerPage?? -1;
-        
-        $query = Triaje::with(['paciente', 'empleado'])->where('tipo_servicio_id', $request->tipo_servicio_id);
 
-        if( $request->triaje_id ) $query->where('id', $request->triaje_id);
-        if( $request->fecha ) $query->whereDate('created_at', $request->fecha);
+        $query = Triaje::with(['diagnosticoIngreso', 'servicioEnvio', 'empleado'])->where('IdTipoServicio', $request->IdTipoServicio);
 
-        $hayFiltroPaciente = $request->nro_documento || $request->historia || $request->ap_paterno || $request->ap_materno;
-        $pacienteIds = [];
-        if($hayFiltroPaciente) {
-            $queryPacientes = Paciente::query();
-            if( $request->nro_documento ) $queryPacientes->where('NroDocumento', $request->nro_documento);
-            if( $request->historia ) $queryPacientes->where('NroHistoriaClinica', $request->historia);
-            if( $request->ap_paterno ) $queryPacientes->where('ApellidoPaterno', $request->ap_paterno);
-            if( $request->ap_materno ) $queryPacientes->where('ApellidoMaterno', $request->ap_materno);
-            $pacienteIds = $queryPacientes->select('IdPaciente')->get()->pluck('IdPaciente');
-        }
-        
-        if( count($pacienteIds) ) $query->whereIn('paciente_id', $pacienteIds);
-
+        $request->Id && $query->where('id', $request->Id);
+        $request->Fecha && $query->whereDate('created_at', $request->Fecha);
+        $request->NroDocumento && $query->where('NroDocumento', $request->NroDocumento);
+        $request->ApellidosNombres && $query->where('ApellidosNombres', 'like', "%$request->ApellidosNombres%");
 
         $data = $query->orderBy('created_at', 'desc')->paginate($itemsPerPage);
 
@@ -59,9 +47,16 @@ class TriajeController extends Controller
         }
     }
 
-    public function show(Triaje $triaje)
+    public function show(Triaje $IdTriaje)
     {
-        return new TriajeResource($triaje);
+        if($triaje = Triaje::find($IdTriaje)){
+            return new TriajeResource($triaje);
+        }else{
+            return response()->json(['data' => null]);
+        }
+
+
+        // return new TriajeResource($triaje);
     }
 
     public function update(TriajeRequest $request, Triaje $triaje)

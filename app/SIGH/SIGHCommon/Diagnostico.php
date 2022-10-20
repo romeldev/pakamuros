@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
+use App\SIGH\SIGHMaster\Edad;
 
 class Diagnostico extends ModelSIGH {
 
@@ -51,5 +52,36 @@ class Diagnostico extends ModelSIGH {
                 'text2'  => $item->CodigoCIE10.' - '.$item->Descripcion,
             ];
         });
+    }
+
+    public function getCodigoNombreAttribute()
+    {
+        return trim($this->CodigoCIE10).' - '.$this->Descripcion;
+    }
+
+    public function validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad)
+    {
+        $errors = null;
+        $edadEnDias = Edad::convertToDays($IdTipoEdad, $Edad);
+        // dd([
+        //     'IdTipoSexo' => $IdTipoSexo,
+        //     'IdTipoEdad' => $IdTipoEdad,
+        //     'edadEnDias' => $edadEnDias,
+        //     '_EdadMinDias' => $this->EdadMinDias,
+        //     '_EdadMaxDias' => $this->EdadMaxDias,
+        //     '_IdTipoSexo' => $this->IdTipoSexo,
+        // ]);
+
+        if($this->EdadMinDias && $edadEnDias < $this->EdadMinDias) {
+            $errors[] = "La edad(-) del paciente no aplica en este diagnostico";
+        }
+        if($this->EdadMaxDias && $edadEnDias > $this->EdadMaxDias) {
+            $errors[] = "La edad(+) del paciente no aplica en este diagnostico";
+        }
+        if($this->IdTipoSexo && $IdTipoSexo != $this->IdTipoSexo) {
+            $errors[] = "El Sexo del paciente no aplica en este diagnostico";
+        }
+
+        return $errors;
     }
 }

@@ -80,7 +80,7 @@
                                 >mdi-check</v-icon>
                             </template>
 
-                            <template v-slot:[`item.actions`]="{ item }" >
+                            <template v-slot:[`item.select`]="{ item }" >
                                 <v-btn icon @click="selectItem(item)" title="Seleccionar">
                                     <v-icon>mdi-cursor-pointer</v-icon>
                                 </v-btn>
@@ -108,8 +108,8 @@ export default {
             }),
 
             headers: [
-                { value: 'actions', text: '' },
-                { value: 'CodigoCIE10', text: 'CIE-10' },
+                { value: 'select', text: '', width: '40', align: 'center' },
+                { value: 'CodigoCIE10', text: 'CIE-10' , width: '80', align: 'center' },
                 { value: 'Descripcion', text: 'Descripcion' },
             ],
 
@@ -137,7 +137,7 @@ export default {
 
     methods: {
         selectItem(item) {
-            this.$emit('selected', item)
+            this.$emit('click:select', item)
         },
 
         openForm() {

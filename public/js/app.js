@@ -3217,6 +3217,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue":
+/*!***************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue ***!
+  \***************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _BuscarTriaje_vue_vue_type_template_id_47841e79___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BuscarTriaje.vue?vue&type=template&id=47841e79& */ "./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue?vue&type=template&id=47841e79&");
+/* harmony import */ var _BuscarTriaje_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BuscarTriaje.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _BuscarTriaje_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _BuscarTriaje_vue_vue_type_template_id_47841e79___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _BuscarTriaje_vue_vue_type_template_id_47841e79___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarTriaje_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarTriaje.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarTriaje_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue?vue&type=template&id=47841e79&":
+/*!**********************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue?vue&type=template&id=47841e79& ***!
+  \**********************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarTriaje_vue_vue_type_template_id_47841e79___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarTriaje.vue?vue&type=template&id=47841e79& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue?vue&type=template&id=47841e79&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarTriaje_vue_vue_type_template_id_47841e79___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarTriaje_vue_vue_type_template_id_47841e79___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./Modules/Emergencia/Resources/assets/js/components/Anamnesis/Index.vue":
 /*!*******************************************************************************!*\
   !*** ./Modules/Emergencia/Resources/assets/js/components/Anamnesis/Index.vue ***!
@@ -4600,17 +4669,17 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue":
-/*!*************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue ***!
-  \*************************************************************************************/
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue":
+/*!********************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue ***!
+  \********************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _BuscarPaciente_vue_vue_type_template_id_a1705492___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BuscarPaciente.vue?vue&type=template&id=a1705492& */ "./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue?vue&type=template&id=a1705492&");
-/* harmony import */ var _BuscarPaciente_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BuscarPaciente.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue?vue&type=script&lang=js&");
+/* harmony import */ var _Anamnesis_vue_vue_type_template_id_4580b56b___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Anamnesis.vue?vue&type=template&id=4580b56b& */ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=template&id=4580b56b&");
+/* harmony import */ var _Anamnesis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Anamnesis.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -4620,9 +4689,9 @@ __webpack_require__.r(__webpack_exports__);
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _BuscarPaciente_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _BuscarPaciente_vue_vue_type_template_id_a1705492___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _BuscarPaciente_vue_vue_type_template_id_a1705492___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _Anamnesis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Anamnesis_vue_vue_type_template_id_4580b56b___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Anamnesis_vue_vue_type_template_id_4580b56b___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
   null,
@@ -4632,38 +4701,107 @@ var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue"
+component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue?vue&type=script&lang=js&":
-/*!**************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue?vue&type=script&lang=js& ***!
-  \**************************************************************************************************************/
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarPaciente_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarPaciente.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarPaciente_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Anamnesis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Anamnesis.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Anamnesis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue?vue&type=template&id=a1705492&":
-/*!********************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue?vue&type=template&id=a1705492& ***!
-  \********************************************************************************************************************/
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=template&id=4580b56b&":
+/*!***************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=template&id=4580b56b& ***!
+  \***************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarPaciente_vue_vue_type_template_id_a1705492___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarPaciente.vue?vue&type=template&id=a1705492& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue?vue&type=template&id=a1705492&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarPaciente_vue_vue_type_template_id_a1705492___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Anamnesis_vue_vue_type_template_id_4580b56b___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Anamnesis.vue?vue&type=template&id=4580b56b& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=template&id=4580b56b&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Anamnesis_vue_vue_type_template_id_4580b56b___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarPaciente_vue_vue_type_template_id_a1705492___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Anamnesis_vue_vue_type_template_id_4580b56b___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue":
+/*!*****************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue ***!
+  \*****************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Triaje_vue_vue_type_template_id_bf194eba___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Triaje.vue?vue&type=template&id=bf194eba& */ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue?vue&type=template&id=bf194eba&");
+/* harmony import */ var _Triaje_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Triaje.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Triaje_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Triaje_vue_vue_type_template_id_bf194eba___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Triaje_vue_vue_type_template_id_bf194eba___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Triaje_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Triaje.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Triaje_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue?vue&type=template&id=bf194eba&":
+/*!************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue?vue&type=template&id=bf194eba& ***!
+  \************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Triaje_vue_vue_type_template_id_bf194eba___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Triaje.vue?vue&type=template&id=bf194eba& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue?vue&type=template&id=bf194eba&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Triaje_vue_vue_type_template_id_bf194eba___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Triaje_vue_vue_type_template_id_bf194eba___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -20380,6 +20518,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     form: {
@@ -20394,9 +20533,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   data: function data() {
     return {
-      financiamientoTipos: [],
+      tiposFinanciamiento: [],
       sisServicios: [],
-      loadingAfiliacion: false
+      loadingAfiliacion: false,
+      loadingTiposFinanciamiento: false
     };
   },
   methods: {
@@ -20534,40 +20674,47 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context3.prev = _context3.next) {
               case 0:
-                _this3.financiamientoTipos = [];
+                _this3.tiposFinanciamiento = [];
                 _context3.prev = 1;
+                _this3.loadingTiposFinanciamiento = true;
                 params = {
                   service: 'getTiposFinanciamientosTarifaSeleccionarPorPlan',
                   IdFuenteFinanciamiento: _this3.form.IdFuenteFinanciamiento
                 };
-                _context3.next = 5;
+                _context3.next = 6;
                 return axios.get('/emergencia/common', {
                   params: params
                 });
 
-              case 5:
+              case 6:
                 _yield$axios$get3 = _context3.sent;
                 data = _yield$axios$get3.data;
-                _this3.financiamientoTipos = data.financiamiento_tipos.map(function (x) {
+                _this3.tiposFinanciamiento = data.financiamiento_tipos.map(function (x) {
+                  console.log(x);
                   return _objectSpread(_objectSpread({}, x), {}, {
-                    value: parseInt(x.idTipoFinanciamiento),
+                    value: parseInt(x.IdTipoFinanciamiento),
                     text: x.Descripcion
                   });
                 });
-                _context3.next = 13;
+                _context3.next = 14;
                 break;
 
-              case 10:
-                _context3.prev = 10;
+              case 11:
+                _context3.prev = 11;
                 _context3.t0 = _context3["catch"](1);
                 console.error(_context3.t0.message);
 
-              case 13:
+              case 14:
+                _context3.prev = 14;
+                _this3.loadingTiposFinanciamiento = false;
+                return _context3.finish(14);
+
+              case 17:
               case "end":
                 return _context3.stop();
             }
           }
-        }, _callee3, null, [[1, 10]]);
+        }, _callee3, null, [[1, 11, 14, 17]]);
       }))();
     },
     calEdadYYYYMMDD: function calEdadYYYYMMDD(fechaNac, horaNac) {
@@ -20622,6 +20769,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _AdmisionFinanciamiento_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./AdmisionFinanciamiento.vue */ "./Modules/Emergencia/Resources/assets/js/components/Adminision/AdmisionFinanciamiento.vue");
 /* harmony import */ var _AdmisionCausasEM_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./AdmisionCausasEM.vue */ "./Modules/Emergencia/Resources/assets/js/components/Adminision/AdmisionCausasEM.vue");
 /* harmony import */ var _AdmisionReferencia_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./AdmisionReferencia.vue */ "./Modules/Emergencia/Resources/assets/js/components/Adminision/AdmisionReferencia.vue");
+/* harmony import */ var _BuscarTriaje_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./BuscarTriaje.vue */ "./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue");
 
 
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
@@ -20876,6 +21024,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+
 
 
 
@@ -20885,7 +21037,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     AdmisionPaciente: _AdmisionPaciente_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     AtencionFinanciamiento: _AdmisionFinanciamiento_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     AtencionCausasEM: _AdmisionCausasEM_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
-    AdmisionReferencia: _AdmisionReferencia_vue__WEBPACK_IMPORTED_MODULE_4__["default"]
+    AdmisionReferencia: _AdmisionReferencia_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
+    BuscarTriaje: _BuscarTriaje_vue__WEBPACK_IMPORTED_MODULE_5__["default"]
   },
   data: function data() {
     return {
@@ -21922,6 +22075,121 @@ __webpack_require__.r(__webpack_exports__);
       this.form.IdEstablecimientoOrigen = establecimiento.IdEstablecimiento;
       this.form.NombreEstablecimientoOrigen = establecimiento.codigo + ' - ' + establecimiento.Nombre;
       this.$refs.buscarEstablecimiento.closeForm();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      form: new Form({
+        IdTriaje: null
+      }),
+      loading: false
+    };
+  },
+  methods: {
+    getTriaje: function getTriaje() {
+      var _this = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var _yield$_this$form$get, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                if (_this.form.IdTriaje) {
+                  _context.next = 4;
+                  break;
+                }
+
+                _this.$toast('error', 'Ingrese el codigo de triaje');
+
+                _this.form.errors.set('IdTriaje', 'Ingrese el codigo de triaje');
+
+                return _context.abrupt("return");
+
+              case 4:
+                _context.prev = 4;
+                _this.loading = true;
+                _context.next = 8;
+                return _this.form.get("/emergencia/triajes/".concat(_this.form.IdTriaje));
+
+              case 8:
+                _yield$_this$form$get = _context.sent;
+                data = _yield$_this$form$get.data;
+                console.log(data.data);
+                _context.next = 16;
+                break;
+
+              case 13:
+                _context.prev = 13;
+                _context.t0 = _context["catch"](4);
+
+                _this.$toast('error', _context.t0.message);
+
+              case 16:
+                _context.prev = 16;
+                _this.loading = false;
+                return _context.finish(16);
+
+              case 19:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee, null, [[4, 13, 16, 19]]);
+      }))();
     }
   }
 });
@@ -27823,29 +28091,77 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue?vue&type=script&lang=js&":
-/*!**********************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue?vue&type=script&lang=js& ***!
-  \**********************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
-
-
-function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
-
-function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
-
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -27934,179 +28250,123 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 /* harmony default export */ __webpack_exports__["default"] = ({
-  data: function data() {
-    return {
-      icon: 'mdi-folder-account-outline',
-      title: 'BUSCAR PACIENTE',
-      dialog: false,
-      loading: false,
-      loadingItem: false,
-      form: new Form({
-        NroDocumento: null,
-        NroHistoriaClinica: null,
-        ApellidosNombres: null
-      }),
-      headers: [{
-        value: 'select',
-        text: ''
-      }, {
-        value: 'NroHistoriaClinica',
-        text: 'Historia'
-      }, {
-        value: 'NroDocumento',
-        text: 'Documento'
-      }, {
-        value: 'ApellidosNombres',
-        text: 'Paciente'
-      }, {
-        value: 'FechaNacimiento',
-        text: 'F.Nacimiento'
-      }],
-      items: [],
-      options: {
-        page: 1,
-        itemsPerPage: 10
-      },
-      totalItems: 0,
-      initLoad: false
-    };
-  },
-  watch: {
-    options: {
-      deep: true,
-      handler: function handler() {
-        if (!this.initLoad) {
-          this.loadAtInit = true;
-        } else {
-          this.getData();
-        }
-      }
+  props: {
+    form: {
+      type: Object,
+      "default": function _default() {}
     }
-  },
-  methods: {
-    onSelect: function onSelect(item) {
-      var _this = this;
+  }
+});
 
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-        var paciente;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
-          while (1) {
-            switch (_context.prev = _context.next) {
-              case 0:
-                _context.next = 2;
-                return _this.getItem(item.IdPaciente);
+/***/ }),
 
-              case 2:
-                paciente = _context.sent;
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
 
-                _this.$emit('click:select', {
-                  item: paciente
-                });
-
-              case 4:
-              case "end":
-                return _context.stop();
-            }
-          }
-        }, _callee);
-      }))();
-    },
-    openForm: function openForm() {
-      this.dialog = true;
-    },
-    closeForm: function closeForm() {
-      this.form.clear();
-      this.form.reset();
-      this.dialog = false;
-      this.totalItems = 0;
-      this.options.page = 1;
-      this.items = [];
-    },
-    getItem: function getItem(IdPaciente) {
-      var _this2 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-        var _yield$_this2$form$ge, data;
-
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
-          while (1) {
-            switch (_context2.prev = _context2.next) {
-              case 0:
-                _context2.prev = 0;
-                _this2.loadingItem = true;
-                _context2.next = 4;
-                return _this2.form.get("/emergencia/pacientes/".concat(IdPaciente));
-
-              case 4:
-                _yield$_this2$form$ge = _context2.sent;
-                data = _yield$_this2$form$ge.data;
-                return _context2.abrupt("return", data.data);
-
-              case 9:
-                _context2.prev = 9;
-                _context2.t0 = _context2["catch"](0);
-
-                _this2.$toast('error', 'No se pudo recuperar la informacion del paciente');
-
-                return _context2.abrupt("return", null);
-
-              case 13:
-                _context2.prev = 13;
-                _this2.loadingItem = false;
-                return _context2.finish(13);
-
-              case 16:
-              case "end":
-                return _context2.stop();
-            }
-          }
-        }, _callee2, null, [[0, 9, 13, 16]]);
-      }))();
-    },
-    getData: function getData() {
-      var _this3 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var params, _yield$_this3$form$ge, data;
-
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
-          while (1) {
-            switch (_context3.prev = _context3.next) {
-              case 0:
-                _context3.prev = 0;
-                _this3.loading = true;
-                params = _objectSpread({}, _this3.form.data());
-                _context3.next = 5;
-                return _this3.form.get('/emergencia/pacientes', {
-                  params: params
-                });
-
-              case 5:
-                _yield$_this3$form$ge = _context3.sent;
-                data = _yield$_this3$form$ge.data;
-                _this3.items = data.data;
-                _this3.totalItems = data.meta.total;
-                _context3.next = 14;
-                break;
-
-              case 11:
-                _context3.prev = 11;
-                _context3.t0 = _context3["catch"](0);
-
-                _this3.$toast('error', _context3.t0.message);
-
-              case 14:
-                _context3.prev = 14;
-                _this3.loading = false;
-                return _context3.finish(14);
-
-              case 17:
-              case "end":
-                return _context3.stop();
-            }
-          }
-        }, _callee3, null, [[0, 11, 14, 17]]);
-      }))();
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    form: {
+      type: Object,
+      "default": function _default() {}
     }
   }
 });
@@ -28124,458 +28384,249 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _BuscarPaciente_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BuscarPaciente.vue */ "./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue");
+/* harmony import */ var _Triaje_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Triaje.vue */ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue");
+/* harmony import */ var _Anamnesis_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Anamnesis.vue */ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue");
 
 
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  components: {
-    BuscarPaciente: _BuscarPaciente_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
-  },
   props: {
     IdTipoServicio: {
       type: Number,
@@ -28586,181 +28637,136 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       require: true
     }
   },
+  components: {
+    Triaje: _Triaje_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    Anamnesis: _Anamnesis_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+  },
   data: function data() {
-    var _Form, _Form2, _ref;
-
-    return _ref = {
+    return {
       icon: 'mdi-stethoscope',
       title: 'TRIAJE',
       dialog: false,
       saving: false,
       loading: false,
       tab: 'tab-triaje',
-      form: new Form((_Form = {
-        origen_id: null,
-        servicio_id_envio: null,
-        paciente_nuevo: true,
-        tipo_edad_id: 1,
-        edad: null,
-        sexo_id: null,
-        id: null,
-        tipo: 1,
+      form: new Form({
+        Id: null,
+        //SIGNOS VITALES
+        Tipo: 1,
         //'PREADMIN'
-        tipo_servicio_id: this.IdTipoServicio,
-        servicio_id: this.IdServicioIngreso
-      }, _defineProperty(_Form, "servicio_id_envio", null), _defineProperty(_Form, "empleado_id", null), _defineProperty(_Form, "paciente_id", null), _defineProperty(_Form, "atencion_id", null), _defineProperty(_Form, "visita_id", null), _defineProperty(_Form, "presion", null), _defineProperty(_Form, "temp", null), _defineProperty(_Form, "peso", null), _defineProperty(_Form, "talla", null), _defineProperty(_Form, "pulso", null), _defineProperty(_Form, "sato2", null), _defineProperty(_Form, "fc", null), _defineProperty(_Form, "fr", null), _defineProperty(_Form, "anamnesis", {
-        motivo_consulta: null,
-        tiempo_enfermedad: null,
-        relato: null,
-        antecedentes: null,
-        ef_general: null,
-        ef_respiratorio: null,
-        ef_cardiovascular: null,
-        ef_abdomen: null,
-        ef_neurologico: null,
-        ef_genitorurinario: null,
-        ef_locomotor: null,
-        ef_otros: null,
-        evolucion: null
-      }), _Form))
-    }, _defineProperty(_ref, "form", new Form((_Form2 = {
-      origen_id: null,
-      servicio_id_envio: null,
-      paciente_nuevo: true,
-      tipo_edad_id: 1,
-      edad: null,
-      sexo_id: null,
-      gravedad_id: null,
-      id: null,
-      tipo: 1,
-      //'PREADMIN'
-      tipo_servicio_id: this.IdTipoServicio,
-      servicio_id: this.IdServicioIngreso
-    }, _defineProperty(_Form2, "servicio_id_envio", null), _defineProperty(_Form2, "empleado_id", null), _defineProperty(_Form2, "paciente_id", null), _defineProperty(_Form2, "atencion_id", null), _defineProperty(_Form2, "visita_id", null), _defineProperty(_Form2, "presion", null), _defineProperty(_Form2, "temp", null), _defineProperty(_Form2, "peso", null), _defineProperty(_Form2, "talla", null), _defineProperty(_Form2, "pulso", null), _defineProperty(_Form2, "sato2", null), _defineProperty(_Form2, "fc", null), _defineProperty(_Form2, "fr", null), _defineProperty(_Form2, "anamnesis", {
-      motivo_consulta: null,
-      tiempo_enfermedad: null,
-      relato: null,
-      antecedentes: null,
-      ef_general: null,
-      ef_respiratorio: null,
-      ef_cardiovascular: null,
-      ef_abdomen: null,
-      ef_neurologico: null,
-      ef_genitorurinario: null,
-      ef_locomotor: null,
-      ef_otros: null,
-      evolucion: null
-    }), _Form2))), _defineProperty(_ref, "paciente", {}), _defineProperty(_ref, "serviciosEnvio", []), _defineProperty(_ref, "servicios", []), _defineProperty(_ref, "medicos", []), _defineProperty(_ref, "tipo_servicios", []), _defineProperty(_ref, "meta", {
-      origenes: [],
-      edades: [],
-      sexos: [],
-      gravedades: [],
-      servicios: [],
-      medicos: []
-    }), _defineProperty(_ref, "loadingMeta", false), _defineProperty(_ref, "loadedMeta", false), _defineProperty(_ref, "loadingPaciente", false), _defineProperty(_ref, "index", null), _defineProperty(_ref, "action", null), _ref;
+        Presion: null,
+        Temp: null,
+        Peso: null,
+        Talla: null,
+        Pulso: null,
+        Sato2: null,
+        Fc: null,
+        Fr: null,
+        // DATOS ATENCION
+        IdTipoServicio: this.IdTipoServicio,
+        IdServicio: this.IdServicioIngreso,
+        IdServicioEnvio: null,
+        IdOrigenAtencion: null,
+        IdTipoGravedad: null,
+        IdEmpleado: null,
+        IdMotivoAtencion: null,
+        IdDiagnosticoIngreso: null,
+        IdTipoDiagnostico: null,
+        DiagnosticoIngreso: null,
+        IdSubClasificacionDx: null,
+        IdAtencion: null,
+        IdVisita: null,
+        // PACIENTE
+        // SinHistoria: true,
+        // IdPaciente: null,
+        IdDocIdentidad: 1,
+        //DNI
+        NroDocumento: null,
+        ApellidosNombres: null,
+        IdTipoEdad: 1,
+        IdTipoSexo: null,
+        Edad: null,
+        ApellidoPaterno: null,
+        ApellidoMaterno: null,
+        PrimerNombre: null,
+        SegundoNombre: null,
+        // ANAMNESIS
+        MotivoConsulta: null,
+        TiempoEnfermedad: null,
+        Relato: null,
+        Antecedentes: null,
+        EFGeneral: null,
+        EFRespiratorio: null,
+        EFCardiovascular: null,
+        EFAbdomen: null,
+        EFNeurologico: null,
+        EFGenitorurinario: null,
+        EFLocomotor: null,
+        EFOtros: null,
+        Evolucion: null
+      }),
+      paciente: {},
+      meta: {
+        origenes: [],
+        edades: [],
+        sexos: [],
+        gravedades: [],
+        servicios: [],
+        medicos: [],
+        motivosAtencion: [],
+        documentosIdentidad: [],
+        subClasificacionesDx: []
+      },
+      loadingMeta: false,
+      loadedMeta: false,
+      loadingBuscarPaciente: false,
+      index: null,
+      action: null
+    };
   },
   mounted: function mounted() {// this.openForm('create')
   },
   methods: {
-    changePacienteNuevo: function changePacienteNuevo(value) {
-      if (value == true) {
-        this.paciente = {};
-        this.form.paciente_id = null;
-      }
+    openBuscarDiagnostico: function openBuscarDiagnostico() {
+      this.$refs.BuscarDiagnostico.openForm();
     },
-    openBuscarPaciente: function openBuscarPaciente() {
+    handleBuscarDiagnostico: function handleBuscarDiagnostico(data) {
+      // console.log('handleBuscarDiagnostico', data)
+      this.form.IdDiagnosticoIngreso = data.IdDiagnostico;
+      this.form.DiagnosticoIngreso = data.CodigoCIE10 + ' - ' + data.Descripcion;
+      this.$refs.BuscarDiagnostico.closeForm();
+    },
+    openForm: function openForm(_ref) {
       var _this = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var _ref$action, action, _ref$item, item, _ref$index, index;
+
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                _this.$refs.BuscarPaciente.openForm();
+                _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$index = _ref.index, index = _ref$index === void 0 ? null : _ref$index;
 
-              case 1:
+                _this.form.clear();
+
+                _this.form.reset();
+
+                _this.dialog = true;
+                _this.action = action;
+
+                if (action != 'create') {
+                  _this.form.fill(item);
+                }
+
+                if (!_this.loadedMeta) _this.getMeta();
+
+              case 7:
               case "end":
                 return _context.stop();
             }
           }
         }, _callee);
-      }))();
-    },
-    handleSelectPaciente: function handleSelectPaciente(_ref2) {
-      var item = _ref2.item;
-      // console.log('handleSelectPaciente', item)
-      this.$refs.BuscarPaciente.closeForm();
-      this.form.paciente_id = item.IdPaciente;
-      this.paciente = item;
-
-      if (this.action == 'create') {
-        this.form.edad = item.Edad;
-        this.form.tipo_edad_id = item.IdTipoEdad;
-      }
-    },
-    handleChangePaciente: function handleChangePaciente(paciente) {
-      // console.log('handleChangePaciente', paciente)
-      this.form.paciente_id = paciente.IdPaciente;
-    },
-    changeTipoServicio: function changeTipoServicio() {
-      this.form.servicio_id = null;
-      this.form.medico_id = null;
-      this.getServiciosPorTipoServicio();
-    },
-    openForm: function openForm(_ref3) {
-      var _this2 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var _ref3$action, action, _ref3$item, item, _ref3$index, index;
-
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
-          while (1) {
-            switch (_context3.prev = _context3.next) {
-              case 0:
-                _ref3$action = _ref3.action, action = _ref3$action === void 0 ? 'create' : _ref3$action, _ref3$item = _ref3.item, item = _ref3$item === void 0 ? null : _ref3$item, _ref3$index = _ref3.index, index = _ref3$index === void 0 ? null : _ref3$index;
-
-                _this2.form.clear();
-
-                _this2.form.reset();
-
-                _this2.dialog = true;
-                _this2.action = action;
-
-                if (action != 'create') {
-                  _this2.form.fill(item);
-
-                  if (_this2.form.paciente_id) {
-                    _this2.$nextTick( /*#__PURE__*/_asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-                      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
-                        while (1) {
-                          switch (_context2.prev = _context2.next) {
-                            case 0:
-                              _this2.loadingPaciente = true;
-                              _context2.next = 3;
-                              return _this2.$refs.BuscarPaciente.getItem(_this2.form.paciente_id);
-
-                            case 3:
-                              _this2.paciente = _context2.sent;
-                              _this2.loadingPaciente = false;
-
-                            case 5:
-                            case "end":
-                              return _context2.stop();
-                          }
-                        }
-                      }, _callee2);
-                    })));
-                  }
-                }
-
-                if (!_this2.loadedMeta) _this2.getMeta();
-
-              case 7:
-              case "end":
-                return _context3.stop();
-            }
-          }
-        }, _callee3);
       }))();
     },
     closeForm: function closeForm() {
@@ -28773,31 +28779,172 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.tab = 'tab-triaje';
       this.paciente = {};
     },
-    getTipoServicios: function getTipoServicios() {
+    onSubmit: function onSubmit() {
+      var _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var method, url, _yield$_this2$form$su, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.prev = 0;
+                _this2.saving = true;
+
+                _this2.form.clear();
+
+                method = _this2.action == 'edit' ? 'PUT' : _this2.action == 'delete' ? 'DELETE' : 'POST';
+                url = method == 'POST' ? "/emergencia/triajes" : "/emergencia/triajes/".concat(_this2.form.Id);
+                _context2.next = 7;
+                return _this2.form.submit(method, url);
+
+              case 7:
+                _yield$_this2$form$su = _context2.sent;
+                data = _yield$_this2$form$su.data;
+
+                // return
+                if (_this2.action == 'create') {
+                  _this2.$toast('success', 'Triaje Registrado!');
+
+                  _this2.$emit('submited', {
+                    action: _this2.action,
+                    item: data.data,
+                    index: _this2.index
+                  });
+                } else if (_this2.action == 'edit') {
+                  _this2.$toast('success', 'Triaje Actualizado!');
+
+                  _this2.$emit('submited', {
+                    action: _this2.action,
+                    item: data.data,
+                    index: _this2.index
+                  });
+                } else if (_this2.action == 'delete') {
+                  _this2.$toast('info', 'Triaje Eliminado!');
+
+                  _this2.$emit('submited', {
+                    action: _this2.action,
+                    item: _this2.form.data(),
+                    index: _this2.index
+                  });
+                }
+
+                _this2.closeForm();
+
+                _context2.next = 16;
+                break;
+
+              case 13:
+                _context2.prev = 13;
+                _context2.t0 = _context2["catch"](0);
+
+                _this2.$toast('error', _context2.t0.message);
+
+              case 16:
+                _context2.prev = 16;
+                _this2.saving = false;
+                return _context2.finish(16);
+
+              case 19:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[0, 13, 16, 19]]);
+      }))();
+    },
+    getMeta: function getMeta() {
       var _this3 = this;
 
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
         var params, _yield$_this3$form$ge, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
+          while (1) {
+            switch (_context3.prev = _context3.next) {
+              case 0:
+                _context3.prev = 0;
+                _this3.loadingMeta = true;
+                _this3.medicosIngreso = [];
+                params = {
+                  service: 'getMetaTriajeForm',
+                  IdTipoServicio: _this3.IdTipoServicio,
+                  IdServicioIngreso: _this3.IdServicioIngreso,
+                  IdClasificacionDx: 2
+                };
+                _context3.next = 6;
+                return _this3.form.get('/emergencia/common', {
+                  params: params
+                });
+
+              case 6:
+                _yield$_this3$form$ge = _context3.sent;
+                data = _yield$_this3$form$ge.data;
+                _this3.meta = data;
+                _this3.loadedMeta = true;
+                _context3.next = 15;
+                break;
+
+              case 12:
+                _context3.prev = 12;
+                _context3.t0 = _context3["catch"](0);
+
+                _this3.$toast('error', _context3.t0.message);
+
+              case 15:
+                _context3.prev = 15;
+                _this3.loadingMeta = false;
+                return _context3.finish(15);
+
+              case 18:
+              case "end":
+                return _context3.stop();
+            }
+          }
+        }, _callee3, null, [[0, 12, 15, 18]]);
+      }))();
+    },
+    buscarPaciente: function buscarPaciente() {
+      var _this4 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
+        var params, _yield$_this4$form$ge, data, paciente;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
           while (1) {
             switch (_context4.prev = _context4.next) {
               case 0:
                 _context4.prev = 0;
-                _this3.loadingTipoServicios = true;
+                _this4.loadingBuscarPaciente = true;
                 params = {
-                  service: 'getTipoServicios'
+                  IdDocIdentidad: _this4.form.IdDocIdentidad,
+                  NroDocumento: _this4.form.NroDocumento
                 };
                 _context4.next = 5;
-                return _this3.form.get('/emergencia/common', {
+                return _this4.form.get('/buscar/persona', {
                   params: params
                 });
 
               case 5:
-                _yield$_this3$form$ge = _context4.sent;
-                data = _yield$_this3$form$ge.data;
-                _this3.tipo_servicios = data.tipo_servicios;
-                _this3.loadedTipoServicios = true;
+                _yield$_this4$form$ge = _context4.sent;
+                data = _yield$_this4$form$ge.data;
+                paciente = data.data;
+
+                if (paciente) {
+                  _this4.form.Edad = paciente.Edad;
+                  _this4.form.IdTipoEdad = paciente.IdTipoEdad;
+                  _this4.form.IdTipoSexo = paciente.IdTipoSexo;
+                  _this4.form.ApellidosNombres = [paciente.ApellidoPaterno, paciente.ApellidoMaterno, paciente.PrimerNombre, paciente.SegundoNombre].join(" ");
+                } else {
+                  _this4.form.Edad = null;
+                  _this4.form.IdTipoEdad = 1;
+                  _this4.form.IdTipoSexo = null;
+                  _this4.form.ApellidosNombres = null;
+
+                  _this4.$toast('warning', 'Sin resultados');
+                }
+
                 _context4.next = 14;
                 break;
 
@@ -28805,11 +28952,11 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                 _context4.prev = 11;
                 _context4.t0 = _context4["catch"](0);
 
-                _this3.$toast('error', _context4.t0.message);
+                _this4.$toast('error', _context4.t0.message);
 
               case 14:
                 _context4.prev = 14;
-                _this3.loadingTipoServicios = false;
+                _this4.loadingBuscarPaciente = false;
                 return _context4.finish(14);
 
               case 17:
@@ -28818,100 +28965,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
             }
           }
         }, _callee4, null, [[0, 11, 14, 17]]);
-      }))();
-    },
-    onSubmit: function onSubmit() {
-      var _this4 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
-        var method, url, _yield$_this4$form$su, data;
-
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
-          while (1) {
-            switch (_context5.prev = _context5.next) {
-              case 0:
-                _context5.prev = 0;
-                _this4.saving = true;
-
-                _this4.form.clear();
-
-                method = _this4.action == 'edit' ? 'PUT' : _this4.action == 'delete' ? 'DELETE' : 'POST';
-                url = method == 'POST' ? "/emergencia/triajes" : "/emergencia/triajes/".concat(_this4.form.id);
-                _context5.next = 7;
-                return _this4.form.submit(method, url);
-
-              case 7:
-                _yield$_this4$form$su = _context5.sent;
-                data = _yield$_this4$form$su.data;
-                return _context5.abrupt("return");
-
-              case 14:
-                _context5.prev = 14;
-                _context5.t0 = _context5["catch"](0);
-
-                _this4.$toast('error', _context5.t0.message);
-
-              case 17:
-                _context5.prev = 17;
-                _this4.saving = false;
-                return _context5.finish(17);
-
-              case 20:
-              case "end":
-                return _context5.stop();
-            }
-          }
-        }, _callee5, null, [[0, 14, 17, 20]]);
-      }))();
-    },
-    getMeta: function getMeta() {
-      var _this5 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
-        var params, _yield$_this5$form$ge, data;
-
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
-          while (1) {
-            switch (_context6.prev = _context6.next) {
-              case 0:
-                _context6.prev = 0;
-                _this5.loadingMeta = true;
-                _this5.medicosIngreso = [];
-                params = {
-                  service: 'getMetaTriajeForm',
-                  IdTipoServicio: _this5.IdTipoServicio,
-                  IdServicioIngreso: _this5.IdServicioIngreso
-                };
-                _context6.next = 6;
-                return _this5.form.get('/emergencia/common', {
-                  params: params
-                });
-
-              case 6:
-                _yield$_this5$form$ge = _context6.sent;
-                data = _yield$_this5$form$ge.data;
-                _this5.meta = data;
-                _this5.loadedMeta = true;
-                _context6.next = 15;
-                break;
-
-              case 12:
-                _context6.prev = 12;
-                _context6.t0 = _context6["catch"](0);
-
-                _this5.$toast('error', _context6.t0.message);
-
-              case 15:
-                _context6.prev = 15;
-                _this5.loadingMeta = false;
-                return _context6.finish(15);
-
-              case 18:
-              case "end":
-                return _context6.stop();
-            }
-          }
-        }, _callee6, null, [[0, 12, 15, 18]]);
       }))();
     }
   }
@@ -29044,58 +29097,47 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    IdTipoServicio: {
+      type: Number,
+      require: true
+    },
+    IdServicioIngreso: {
+      type: Number,
+      require: true
+    }
+  },
   data: function data() {
     return {
       icon: 'mdi-stethoscope',
       title: 'TRIAJES',
       loading: false,
       form: new Form({
-        triaje_id: null,
-        nro_documento: null,
-        ap_paterno: null,
-        ap_materno: null,
-        historia: null,
-        fecha: this.$moment().format('YYYY-MM-DD')
+        Id: null,
+        IdTipoServicio: this.IdTipoServicio,
+        NroDocumento: null,
+        ApellidosNombres: null,
+        Fecha: this.$moment().format('YYYY-MM-DD')
       }),
       headers: [{
         text: 'ID',
-        value: 'id'
+        value: 'Id'
       }, {
         text: 'Fecha',
         value: 'created_at'
       }, {
-        text: 'Paciente',
-        value: 'paciente'
-      }, {
-        text: 'Historia',
-        value: 'historia'
-      }, {
         text: 'Documento',
-        value: 'nro_documento'
+        value: 'NroDocumento'
+      }, {
+        text: 'Paciente',
+        value: 'ApellidosNombres'
+      }, {
+        text: 'Envio a Servicio',
+        value: 'ServicioEnvio'
+      }, {
+        text: 'Responsable',
+        value: 'EmpleaId'
       }, {
         text: '',
         value: 'actions',
@@ -29154,9 +29196,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.IdAtencion = IdAtencion;
                 _context.prev = 1;
                 _this.loading = true;
-                params = _objectSpread({
-                  tipo_servicio_id: 2
-                }, _this.form.data());
+                params = _objectSpread({}, _this.form.data());
                 _context.next = 6;
                 return _this.form.get('/emergencia/triajes', {
                   params: params
@@ -29166,26 +29206,27 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _yield$_this$form$get = _context.sent;
                 data = _yield$_this$form$get.data;
                 _this.items = data.data;
-                _context.next = 14;
+                _this.totalItems = data.meta.total;
+                _context.next = 15;
                 break;
 
-              case 11:
-                _context.prev = 11;
+              case 12:
+                _context.prev = 12;
                 _context.t0 = _context["catch"](1);
 
                 _this.$toast('error', _context.t0.message);
 
-              case 14:
-                _context.prev = 14;
+              case 15:
+                _context.prev = 15;
                 _this.loading = false;
-                return _context.finish(14);
+                return _context.finish(15);
 
-              case 17:
+              case 18:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, null, [[1, 11, 14, 17]]);
+        }, _callee, null, [[1, 12, 15, 18]]);
       }))();
     },
     updateItem: function updateItem(_ref) {
@@ -29195,13 +29236,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
       if (action == 'edit') {
         var _index = this.items.findIndex(function (x) {
-          return x.id == item.id;
+          return x.Id == item.Id;
         });
 
         this.items.splice(_index, 1, item);
       } else if (action == 'delete') {
         var _index2 = this.items.findIndex(function (x) {
-          return x.id == item.id;
+          return x.Id == item.Id;
         });
 
         this.items.splice(_index2, 1);
@@ -36102,11 +36143,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         Descripcion: null
       }),
       headers: [{
-        value: 'actions',
-        text: ''
+        value: 'select',
+        text: '',
+        width: '40',
+        align: 'center'
       }, {
         value: 'CodigoCIE10',
-        text: 'CIE-10'
+        text: 'CIE-10',
+        width: '80',
+        align: 'center'
       }, {
         value: 'Descripcion',
         text: 'Descripcion'
@@ -36130,7 +36175,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   mounted: function mounted() {},
   methods: {
     selectItem: function selectItem(item) {
-      this.$emit('selected', item);
+      this.$emit('click:select', item);
     },
     openForm: function openForm() {
       var _this = this;
@@ -177054,7 +177099,14 @@ var render = function() {
                     }
                   }
                 },
-                [_vm._v("\n            SIS\n            ")]
+                [
+                  _vm._v("\n            SIS\n            "),
+                  _c("v-icon", { attrs: { small: "" } }, [
+                    _vm._v("mdi-magnify")
+                  ]),
+                  _vm._v("SIS\n        ")
+                ],
+                1
               )
             : _vm._e()
         ],
@@ -177108,11 +177160,12 @@ var render = function() {
                   _c("v-select", {
                     attrs: {
                       dense: "",
-                      items: _vm.financiamientoTipos,
+                      items: _vm.tiposFinanciamiento,
                       label: "Producto/Plan " + (_vm.form.IdFormaPago || ""),
                       "hide-details": "auto",
                       error: _vm.form.errors.has("IdFormaPago"),
-                      "error-messages": _vm.form.errors.get("IdFormaPago")
+                      "error-messages": _vm.form.errors.get("IdFormaPago"),
+                      loading: _vm.loadingTiposFinanciamiento
                     },
                     model: {
                       value: _vm.form.IdFormaPago,
@@ -177231,6 +177284,8 @@ var render = function() {
                     ]
                   )
                 : _vm._e(),
+              _vm._v(" "),
+              _c("BuscarTriaje", { ref: "BuscarTriaje" }),
               _vm._v(" "),
               _c("v-spacer"),
               _vm._v(" "),
@@ -178647,6 +178702,65 @@ var render = function() {
         ],
         1
       )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue?vue&type=template&id=47841e79&":
+/*!****************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Adminision/BuscarTriaje.vue?vue&type=template&id=47841e79& ***!
+  \****************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c("v-text-field", {
+        staticClass: "ml-3",
+        attrs: {
+          solo: "",
+          type: "search",
+          filled: "",
+          rounded: "",
+          dense: "",
+          placeholder: "N° Triaje",
+          "append-icon": "mdi-magnify",
+          "hide-details": "auto",
+          error: _vm.form.errors.has("IdTriaje"),
+          "error-messages": _vm.form.errors.get("IdTriaje")
+        },
+        on: {
+          search: function($event) {
+            return _vm.getTriaje()
+          },
+          "click:append": function($event) {
+            return _vm.getTriaje()
+          }
+        },
+        model: {
+          value: _vm.form.IdTriaje,
+          callback: function($$v) {
+            _vm.$set(_vm.form, "IdTriaje", $$v)
+          },
+          expression: "form.IdTriaje"
+        }
+      })
     ],
     1
   )
@@ -184422,10 +184536,10 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue?vue&type=template&id=a1705492&":
-/*!**************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Triaje/BuscarPaciente.vue?vue&type=template&id=a1705492& ***!
-  \**************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=template&id=4580b56b&":
+/*!*********************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=template&id=4580b56b& ***!
+  \*********************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -184438,173 +184552,124 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-dialog",
-    {
-      attrs: {
-        scrollable: "",
-        width: "900",
-        persistent: "",
-        fullscreen: _vm.$vuetify.breakpoint.smAndDown
-      },
-      model: {
-        value: _vm.dialog,
-        callback: function($$v) {
-          _vm.dialog = $$v
-        },
-        expression: "dialog"
-      }
-    },
+    "v-card",
+    { attrs: { flat: "" } },
     [
       _c(
-        "v-card",
+        "v-card-text",
         [
           _c(
-            "v-card-title",
+            "v-card",
+            { attrs: { flat: "" } },
             [
               _c(
-                "v-row",
+                "v-card-text",
                 [
                   _c(
-                    "v-col",
-                    { staticClass: "d-flex", attrs: { cols: "12" } },
+                    "v-row",
                     [
-                      _c("v-icon", { attrs: { left: "" } }, [
-                        _vm._v(_vm._s(_vm.icon))
-                      ]),
-                      _vm._v(
-                        "\n                    " +
-                          _vm._s(_vm.title) +
-                          "\n                    "
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", sm: "6" } },
+                        [
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "3",
+                              label: "Motivo de Consulta",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("MotivoConsulta"),
+                              "error-messages": _vm.form.errors.get(
+                                "MotivoConsulta"
+                              )
+                            },
+                            model: {
+                              value: _vm.form.MotivoConsulta,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "MotivoConsulta", $$v)
+                              },
+                              expression: "form.MotivoConsulta"
+                            }
+                          })
+                        ],
+                        1
                       ),
-                      _c("v-spacer"),
                       _vm._v(" "),
                       _c(
-                        "v-btn",
-                        {
-                          attrs: { icon: "" },
-                          on: {
-                            click: function($event) {
-                              return _vm.closeForm()
-                            }
-                          }
-                        },
-                        [_c("v-icon", [_vm._v("mdi-close")])],
-                        1
-                      )
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-col",
-                    { attrs: { cols: "12" } },
-                    [
-                      _c(
-                        "v-row",
+                        "v-col",
+                        { attrs: { cols: "12", sm: "6" } },
                         [
-                          _c(
-                            "v-col",
-                            { attrs: { cols: "12", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  type: "search",
-                                  label: "N° Documento",
-                                  "hide-details": "auto",
-                                  error: _vm.form.errors.has("NroDocumento"),
-                                  "error-messages": _vm.form.errors.get(
-                                    "NroDocumento"
-                                  )
-                                },
-                                on: {
-                                  search: function($event) {
-                                    return _vm.getData()
-                                  }
-                                },
-                                model: {
-                                  value: _vm.form.NroDocumento,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.form, "NroDocumento", $$v)
-                                  },
-                                  expression: "form.NroDocumento"
-                                }
-                              })
-                            ],
-                            1
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "v-col",
-                            { attrs: { cols: "12", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  type: "search",
-                                  label: "N° Historia",
-                                  "hide-details": "auto",
-                                  error: _vm.form.errors.has(
-                                    "NroHistoriaClinica"
-                                  ),
-                                  "error-messages": _vm.form.errors.get(
-                                    "NroHistoriaClinica"
-                                  )
-                                },
-                                on: {
-                                  search: function($event) {
-                                    return _vm.getData()
-                                  }
-                                },
-                                model: {
-                                  value: _vm.form.NroHistoriaClinica,
-                                  callback: function($$v) {
-                                    _vm.$set(
-                                      _vm.form,
-                                      "NroHistoriaClinica",
-                                      $$v
-                                    )
-                                  },
-                                  expression: "form.NroHistoriaClinica"
-                                }
-                              })
-                            ],
-                            1
-                          ),
-                          _vm._v(" "),
-                          _c(
-                            "v-col",
-                            { attrs: { cols: "12", sm: "6", md: "4" } },
-                            [
-                              _c("v-text-field", {
-                                attrs: {
-                                  dense: "",
-                                  type: "search",
-                                  label: "Apellidos",
-                                  "hide-details": "auto",
-                                  error: _vm.form.errors.has(
-                                    "AppelidosNombres"
-                                  ),
-                                  "error-messages": _vm.form.errors.get(
-                                    "AppelidosNombres"
-                                  )
-                                },
-                                on: {
-                                  search: function($event) {
-                                    return _vm.getData()
-                                  }
-                                },
-                                model: {
-                                  value: _vm.form.AppelidosNombres,
-                                  callback: function($$v) {
-                                    _vm.$set(_vm.form, "AppelidosNombres", $$v)
-                                  },
-                                  expression: "form.AppelidosNombres"
-                                }
-                              })
-                            ],
-                            1
-                          )
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "3",
+                              label: "Tiempo de Enfermedad",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("TiempoEnfermedad"),
+                              "error-messages": _vm.form.errors.get(
+                                "TiempoEnfermedad"
+                              )
+                            },
+                            model: {
+                              value: _vm.form.TiempoEnfermedad,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "TiempoEnfermedad", $$v)
+                              },
+                              expression: "form.TiempoEnfermedad"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", sm: "6" } },
+                        [
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "3",
+                              label: "Relato",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("Relato"),
+                              "error-messages": _vm.form.errors.get("Relato")
+                            },
+                            model: {
+                              value: _vm.form.Relato,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "Relato", $$v)
+                              },
+                              expression: "form.Relato"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", sm: "6" } },
+                        [
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "3",
+                              label: "Atencedentes",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("Antecedentes"),
+                              "error-messages": _vm.form.errors.get(
+                                "Antecedentes"
+                              )
+                            },
+                            model: {
+                              value: _vm.form.Antecedentes,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "Antecedentes", $$v)
+                              },
+                              expression: "form.Antecedentes"
+                            }
+                          })
                         ],
                         1
                       )
@@ -184619,80 +184684,513 @@ var render = function() {
           ),
           _vm._v(" "),
           _c(
-            "v-card-text",
-            { staticClass: "pa-0" },
+            "v-card",
+            { staticClass: "mb-3", attrs: { outlined: "" } },
             [
-              _c("v-data-table", {
-                attrs: {
-                  headers: _vm.headers,
-                  items: _vm.items,
-                  "disable-filtering": "",
-                  "disable-pagination": "",
-                  "disable-sort": "",
-                  loading: _vm.loading,
-                  options: _vm.options,
-                  "server-items-length": _vm.totalItems,
-                  "mobile-breakpoint": "0"
-                },
-                on: {
-                  "update:options": function($event) {
-                    _vm.options = $event
-                  }
-                },
-                scopedSlots: _vm._u(
-                  [
-                    {
-                      key: "item.FechaNacimiento",
-                      fn: function(ref) {
-                        var item = ref.item
-                        return [
-                          _vm._v(
-                            "\n                    " +
-                              _vm._s(
-                                _vm._f("moment")(
-                                  item.FechaNacimiento,
-                                  "DD/MM/YYYY HH:mm"
-                                )
-                              ) +
-                              "\n                "
-                          )
-                        ]
-                      }
-                    },
-                    {
-                      key: "item.select",
-                      fn: function(ref) {
-                        var item = ref.item
-                        return [
-                          _c(
-                            "v-btn",
-                            {
-                              attrs: {
-                                icon: "",
-                                small: "",
-                                disabled: _vm.loadingItem
-                              },
-                              on: {
-                                click: function($event) {
-                                  return _vm.onSelect(item)
-                                }
-                              }
+              _c("v-card-subtitle", [_vm._v("Examen Fisico")]),
+              _vm._v(" "),
+              _c(
+                "v-card-text",
+                [
+                  _c(
+                    "v-row",
+                    [
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", lg: "6" } },
+                        [
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "1",
+                              label: "General",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("EFGeneral"),
+                              "error-messages": _vm.form.errors.get("EFGeneral")
                             },
-                            [
-                              _c("v-icon", { attrs: { small: "" } }, [
-                                _vm._v("mdi-cursor-pointer")
-                              ])
-                            ],
-                            1
-                          )
-                        ]
-                      }
+                            model: {
+                              value: _vm.form.EFGeneral,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "EFGeneral", $$v)
+                              },
+                              expression: "form.EFGeneral"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", lg: "6" } },
+                        [
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "1",
+                              label: "Respiratorio",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("EFRespiratorio"),
+                              "error-messages": _vm.form.errors.get(
+                                "EFRespiratorio"
+                              )
+                            },
+                            model: {
+                              value: _vm.form.EFRespiratorio,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "EFRespiratorio", $$v)
+                              },
+                              expression: "form.EFRespiratorio"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", lg: "6" } },
+                        [
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "1",
+                              label: "Cardiovascular",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("EFCardiovascular"),
+                              "error-messages": _vm.form.errors.get(
+                                "EFCardiovascular"
+                              )
+                            },
+                            model: {
+                              value: _vm.form.EFCardiovascular,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "EFCardiovascular", $$v)
+                              },
+                              expression: "form.EFCardiovascular"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", lg: "6" } },
+                        [
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "1",
+                              label: "Abdomen",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("EFAbdomen"),
+                              "error-messages": _vm.form.errors.get("EFAbdomen")
+                            },
+                            model: {
+                              value: _vm.form.EFAbdomen,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "EFAbdomen", $$v)
+                              },
+                              expression: "form.EFAbdomen"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", lg: "6" } },
+                        [
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "1",
+                              label: "Neurologico",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("EFNeurologico"),
+                              "error-messages": _vm.form.errors.get(
+                                "EFNeurologico"
+                              )
+                            },
+                            model: {
+                              value: _vm.form.EFNeurologico,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "EFNeurologico", $$v)
+                              },
+                              expression: "form.EFNeurologico"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", lg: "6" } },
+                        [
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "1",
+                              label: "Genitorurinario",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("EFGenitorurinario"),
+                              "error-messages": _vm.form.errors.get(
+                                "EFGenitorurinario"
+                              )
+                            },
+                            model: {
+                              value: _vm.form.EFGenitorurinario,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "EFGenitorurinario", $$v)
+                              },
+                              expression: "form.EFGenitorurinario"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", lg: "6" } },
+                        [
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "1",
+                              label: "Locomotor",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("EFLocomotor"),
+                              "error-messages": _vm.form.errors.get(
+                                "EFLocomotor"
+                              )
+                            },
+                            model: {
+                              value: _vm.form.EFLocomotor,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "EFLocomotor", $$v)
+                              },
+                              expression: "form.EFLocomotor"
+                            }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12", lg: "6" } },
+                        [
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "1",
+                              label: "Otros",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("EFOtros"),
+                              "error-messages": _vm.form.errors.get("EFOtros")
+                            },
+                            model: {
+                              value: _vm.form.EFOtros,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "EFOtros", $$v)
+                              },
+                              expression: "form.EFOtros"
+                            }
+                          })
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-card",
+            { staticClass: "mb-0", attrs: { outlined: "" } },
+            [
+              _c(
+                "v-card-text",
+                [
+                  _c(
+                    "v-row",
+                    [
+                      _c(
+                        "v-col",
+                        { attrs: { cols: "12" } },
+                        [
+                          _c("v-textarea", {
+                            attrs: {
+                              dense: "",
+                              rows: "3",
+                              label: "Evolucion",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("Evolucion"),
+                              "error-messages": _vm.form.errors.get("Evolucion")
+                            },
+                            model: {
+                              value: _vm.form.Evolucion,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "Evolucion", $$v)
+                              },
+                              expression: "form.Evolucion"
+                            }
+                          })
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue?vue&type=template&id=bf194eba&":
+/*!******************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Triaje/Triaje.vue?vue&type=template&id=bf194eba& ***!
+  \******************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-card",
+    { attrs: { flat: "" } },
+    [
+      _c(
+        "v-card-text",
+        [
+          _c(
+            "v-row",
+            [
+              _c(
+                "v-col",
+                { attrs: { cols: "12", sm: "6", md: "4" } },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      dense: "",
+                      label: "Presion",
+                      "hide-details": "auto",
+                      error: _vm.form.errors.has("Presion"),
+                      "error-messages": _vm.form.errors.get("Presion")
+                    },
+                    model: {
+                      value: _vm.form.Presion,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "Presion", $$v)
+                      },
+                      expression: "form.Presion"
                     }
-                  ],
-                  null,
-                  true
-                )
-              })
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                { attrs: { cols: "12", sm: "6", md: "4" } },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      dense: "",
+                      label: "Temperatura",
+                      "hide-details": "auto",
+                      error: _vm.form.errors.has("Temp"),
+                      "error-messages": _vm.form.errors.get("Temp"),
+                      suffix: "°C"
+                    },
+                    model: {
+                      value: _vm.form.Temp,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "Temp", $$v)
+                      },
+                      expression: "form.Temp"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                { attrs: { cols: "12", sm: "6", md: "4" } },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      dense: "",
+                      label: "Peso",
+                      "hide-details": "auto",
+                      error: _vm.form.errors.has("Peso"),
+                      "error-messages": _vm.form.errors.get("Peso"),
+                      suffix: "Kg"
+                    },
+                    model: {
+                      value: _vm.form.Peso,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "Peso", $$v)
+                      },
+                      expression: "form.Peso"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                { attrs: { cols: "12", sm: "6", md: "4" } },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      dense: "",
+                      label: "Talla",
+                      "hide-details": "auto",
+                      error: _vm.form.errors.has("Talla"),
+                      "error-messages": _vm.form.errors.get("Talla"),
+                      suffix: "cm"
+                    },
+                    model: {
+                      value: _vm.form.Talla,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "Talla", $$v)
+                      },
+                      expression: "form.Talla"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                { attrs: { cols: "12", sm: "6", md: "4" } },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      dense: "",
+                      label: "Pulso",
+                      "hide-details": "auto",
+                      error: _vm.form.errors.has("Pulso"),
+                      "error-messages": _vm.form.errors.get("Pulso")
+                    },
+                    model: {
+                      value: _vm.form.Pulso,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "Pulso", $$v)
+                      },
+                      expression: "form.Pulso"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                { attrs: { cols: "12", sm: "6", md: "4" } },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      dense: "",
+                      label: "SATO2",
+                      "hide-details": "auto",
+                      error: _vm.form.errors.has("Sato2"),
+                      "error-messages": _vm.form.errors.get("Sato2"),
+                      suffix: "%"
+                    },
+                    model: {
+                      value: _vm.form.Sato2,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "Sato2", $$v)
+                      },
+                      expression: "form.Sato2"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                { attrs: { cols: "12", sm: "6", md: "4" } },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      dense: "",
+                      label: "FR",
+                      "hide-details": "auto",
+                      error: _vm.form.errors.has("Fc"),
+                      "error-messages": _vm.form.errors.get("Fc")
+                    },
+                    model: {
+                      value: _vm.form.Fc,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "Fc", $$v)
+                      },
+                      expression: "form.Fc"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                { attrs: { cols: "12", sm: "6", md: "4" } },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      dense: "",
+                      label: "FR",
+                      "hide-details": "auto",
+                      error: _vm.form.errors.has("Fr"),
+                      "error-messages": _vm.form.errors.get("Fr")
+                    },
+                    model: {
+                      value: _vm.form.Fr,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "Fr", $$v)
+                      },
+                      expression: "form.Fr"
+                    }
+                  })
+                ],
+                1
+              )
             ],
             1
           )
@@ -184815,22 +185313,22 @@ var render = function() {
                                           label: "Profesional de la Salud",
                                           "hide-details": "auto",
                                           error: _vm.form.errors.has(
-                                            "empleado_id"
+                                            "IdEmpleado"
                                           ),
                                           "error-messages": _vm.form.errors.get(
-                                            "empleado_id"
+                                            "IdEmpleado"
                                           )
                                         },
                                         model: {
-                                          value: _vm.form.empleado_id,
+                                          value: _vm.form.IdEmpleado,
                                           callback: function($$v) {
                                             _vm.$set(
                                               _vm.form,
-                                              "empleado_id",
+                                              "IdEmpleado",
                                               $$v
                                             )
                                           },
-                                          expression: "form.empleado_id"
+                                          expression: "form.IdEmpleado"
                                         }
                                       })
                                     ],
@@ -184848,22 +185346,22 @@ var render = function() {
                                           label: "Enviar a Servicio",
                                           "hide-details": "auto",
                                           error: _vm.form.errors.has(
-                                            "servicio_id_envio"
+                                            "IdServicioEnvio"
                                           ),
                                           "error-messages": _vm.form.errors.get(
-                                            "servicio_id_envio"
+                                            "IdServicioEnvio"
                                           )
                                         },
                                         model: {
-                                          value: _vm.form.servicio_id_envio,
+                                          value: _vm.form.IdServicioEnvio,
                                           callback: function($$v) {
                                             _vm.$set(
                                               _vm.form,
-                                              "servicio_id_envio",
+                                              "IdServicioEnvio",
                                               $$v
                                             )
                                           },
-                                          expression: "form.servicio_id_envio"
+                                          expression: "form.IdServicioEnvio"
                                         }
                                       })
                                     ],
@@ -184881,18 +185379,22 @@ var render = function() {
                                           label: "Origen",
                                           "hide-details": "auto",
                                           error: _vm.form.errors.has(
-                                            "origen_id"
+                                            "IdOrigenAtencion"
                                           ),
                                           "error-messages": _vm.form.errors.get(
-                                            "origen_id"
+                                            "IdOrigenAtencion"
                                           )
                                         },
                                         model: {
-                                          value: _vm.form.origen_id,
+                                          value: _vm.form.IdOrigenAtencion,
                                           callback: function($$v) {
-                                            _vm.$set(_vm.form, "origen_id", $$v)
+                                            _vm.$set(
+                                              _vm.form,
+                                              "IdOrigenAtencion",
+                                              $$v
+                                            )
                                           },
-                                          expression: "form.origen_id"
+                                          expression: "form.IdOrigenAtencion"
                                         }
                                       })
                                     ],
@@ -184910,22 +185412,130 @@ var render = function() {
                                           label: "Gravedad",
                                           "hide-details": "auto",
                                           error: _vm.form.errors.has(
-                                            "gravedad_id"
+                                            "IdTipoGravedad"
                                           ),
                                           "error-messages": _vm.form.errors.get(
-                                            "gravedad_id"
+                                            "IdTipoGravedad"
                                           )
                                         },
                                         model: {
-                                          value: _vm.form.gravedad_id,
+                                          value: _vm.form.IdTipoGravedad,
                                           callback: function($$v) {
                                             _vm.$set(
                                               _vm.form,
-                                              "gravedad_id",
+                                              "IdTipoGravedad",
                                               $$v
                                             )
                                           },
-                                          expression: "form.gravedad_id"
+                                          expression: "form.IdTipoGravedad"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { attrs: { cols: "12", sm: "6" } },
+                                    [
+                                      _c("v-select", {
+                                        attrs: {
+                                          dense: "",
+                                          items: _vm.meta.documentosIdentidad,
+                                          label: "Tipo Documento",
+                                          "hide-details": "auto",
+                                          error: _vm.form.errors.has(
+                                            "IdDocIdentidad"
+                                          ),
+                                          "error-messages": _vm.form.errors.get(
+                                            "IdDocIdentidad"
+                                          )
+                                        },
+                                        model: {
+                                          value: _vm.form.IdDocIdentidad,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.form,
+                                              "IdDocIdentidad",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "form.IdDocIdentidad"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { attrs: { cols: "12", sm: "6" } },
+                                    [
+                                      _c("v-text-field", {
+                                        attrs: {
+                                          dense: "",
+                                          type: "search",
+                                          label: "N° Documento",
+                                          "hide-details": "auto",
+                                          error: _vm.form.errors.has(
+                                            "NroDocumento"
+                                          ),
+                                          "error-messages": _vm.form.errors.get(
+                                            "NroDocumento"
+                                          ),
+                                          "append-icon": "mdi-magnify",
+                                          disabled: _vm.loadingBuscarPaciente
+                                        },
+                                        on: {
+                                          "click:append": function($event) {
+                                            return _vm.buscarPaciente()
+                                          },
+                                          search: function($event) {
+                                            return _vm.buscarPaciente()
+                                          }
+                                        },
+                                        model: {
+                                          value: _vm.form.NroDocumento,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.form,
+                                              "NroDocumento",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "form.NroDocumento"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { attrs: { cols: "12" } },
+                                    [
+                                      _c("v-text-field", {
+                                        attrs: {
+                                          dense: "",
+                                          label: "Apellidos y Nombres",
+                                          "hide-details": "auto",
+                                          error: _vm.form.errors.has(
+                                            "ApellidosNombres"
+                                          ),
+                                          "error-messages": _vm.form.errors.get(
+                                            "ApellidosNombres"
+                                          )
+                                        },
+                                        model: {
+                                          value: _vm.form.ApellidosNombres,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.form,
+                                              "ApellidosNombres",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "form.ApellidosNombres"
                                         }
                                       })
                                     ],
@@ -184943,17 +185553,17 @@ var render = function() {
                                             dense: "",
                                             label: "Edad",
                                             "hide-details": "auto",
-                                            error: _vm.form.errors.has("edad"),
+                                            error: _vm.form.errors.has("Edad"),
                                             "error-messages": _vm.form.errors.get(
-                                              "edad"
+                                              "Edad"
                                             )
                                           },
                                           model: {
-                                            value: _vm.form.edad,
+                                            value: _vm.form.Edad,
                                             callback: function($$v) {
-                                              _vm.$set(_vm.form, "edad", $$v)
+                                              _vm.$set(_vm.form, "Edad", $$v)
                                             },
-                                            expression: "form.edad"
+                                            expression: "form.Edad"
                                           }
                                         },
                                         [
@@ -184969,9 +185579,9 @@ var render = function() {
                                                       name: "model",
                                                       rawName: "v-model",
                                                       value:
-                                                        _vm.form.tipo_edad_id,
+                                                        _vm.form.IdTipoEdad,
                                                       expression:
-                                                        "form.tipo_edad_id"
+                                                        "form.IdTipoEdad"
                                                     }
                                                   ],
                                                   on: {
@@ -184992,7 +185602,7 @@ var render = function() {
                                                         })
                                                       _vm.$set(
                                                         _vm.form,
-                                                        "tipo_edad_id",
+                                                        "IdTipoEdad",
                                                         $event.target.multiple
                                                           ? $$selectedVal
                                                           : $$selectedVal[0]
@@ -185035,17 +185645,112 @@ var render = function() {
                                           items: _vm.meta.sexos,
                                           label: "Sexo",
                                           "hide-details": "auto",
-                                          error: _vm.form.errors.has("sexo_id"),
+                                          error: _vm.form.errors.has(
+                                            "IdTipoSexo"
+                                          ),
                                           "error-messages": _vm.form.errors.get(
-                                            "sexo_id"
+                                            "IdTipoSexo"
                                           )
                                         },
                                         model: {
-                                          value: _vm.form.sexo_id,
+                                          value: _vm.form.IdTipoSexo,
                                           callback: function($$v) {
-                                            _vm.$set(_vm.form, "sexo_id", $$v)
+                                            _vm.$set(
+                                              _vm.form,
+                                              "IdTipoSexo",
+                                              $$v
+                                            )
                                           },
-                                          expression: "form.sexo_id"
+                                          expression: "form.IdTipoSexo"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { attrs: { cols: "12" } },
+                                    [
+                                      _c("v-autocomplete", {
+                                        attrs: {
+                                          dense: "",
+                                          clearable: "",
+                                          items: _vm.meta.motivosAtencion,
+                                          label: "Motivo Atencion",
+                                          "hide-details": "auto",
+                                          error: _vm.form.errors.has(
+                                            "IdMotivoAtencion"
+                                          ),
+                                          "error-messages": _vm.form.errors.get(
+                                            "IdMotivoAtencion"
+                                          )
+                                        },
+                                        model: {
+                                          value: _vm.form.IdMotivoAtencion,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.form,
+                                              "IdMotivoAtencion",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "form.IdMotivoAtencion"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
+                                    { attrs: { cols: "12" } },
+                                    [
+                                      _c("v-text-field", {
+                                        attrs: {
+                                          dense: "",
+                                          label: "Diagnostico",
+                                          "hide-details": "auto",
+                                          error: _vm.form.errors.has(
+                                            "IdDiagnosticoIngreso"
+                                          ),
+                                          "error-messages": _vm.form.errors.get(
+                                            "IdDiagnosticoIngreso"
+                                          ),
+                                          readonly: "",
+                                          "append-icon": "mdi-magnify"
+                                        },
+                                        on: {
+                                          "click:append":
+                                            _vm.openBuscarDiagnostico,
+                                          keyup: function($event) {
+                                            if (
+                                              !$event.type.indexOf("key") &&
+                                              _vm._k(
+                                                $event.keyCode,
+                                                "enter",
+                                                13,
+                                                $event.key,
+                                                "Enter"
+                                              )
+                                            ) {
+                                              return null
+                                            }
+                                            return _vm.openBuscarDiagnostico(
+                                              $event
+                                            )
+                                          }
+                                        },
+                                        model: {
+                                          value: _vm.form.DiagnosticoIngreso,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.form,
+                                              "DiagnosticoIngreso",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "form.DiagnosticoIngreso"
                                         }
                                       })
                                     ],
@@ -185056,236 +185761,35 @@ var render = function() {
                                     "v-col",
                                     { attrs: { cols: "12", sm: "6" } },
                                     [
-                                      _c("v-checkbox", {
+                                      _c("v-select", {
                                         attrs: {
                                           dense: "",
-                                          label: "Paciente Nuevo",
+                                          items: _vm.meta.subClasificacionesDx,
+                                          label: "Tipo DX",
                                           "hide-details": "auto",
                                           error: _vm.form.errors.has(
-                                            "paciente_nuevo"
+                                            "IdSubClasificacionDx"
                                           ),
                                           "error-messages": _vm.form.errors.get(
-                                            "paciente_nuevo"
-                                          ),
-                                          "append-icon": _vm.form.paciente_nuevo
-                                            ? ""
-                                            : "mdi-magnify"
-                                        },
-                                        on: {
-                                          "click:append":
-                                            _vm.openBuscarPaciente,
-                                          change: _vm.changePacienteNuevo
+                                            "IdSubClasificacionDx"
+                                          )
                                         },
                                         model: {
-                                          value: _vm.form.paciente_nuevo,
+                                          value: _vm.form.IdSubClasificacionDx,
                                           callback: function($$v) {
                                             _vm.$set(
                                               _vm.form,
-                                              "paciente_nuevo",
+                                              "IdSubClasificacionDx",
                                               $$v
                                             )
                                           },
-                                          expression: "form.paciente_nuevo"
+                                          expression:
+                                            "form.IdSubClasificacionDx"
                                         }
                                       })
                                     ],
                                     1
-                                  ),
-                                  _vm._v(" "),
-                                  !this.form.paciente_nuevo
-                                    ? _c(
-                                        "v-col",
-                                        {
-                                          staticClass: "pt-0",
-                                          attrs: { cols: "12" }
-                                        },
-                                        [
-                                          _c(
-                                            "v-card",
-                                            {
-                                              attrs: {
-                                                outlined: "",
-                                                loading: _vm.loadingPaciente
-                                              }
-                                            },
-                                            [
-                                              _c(
-                                                "v-card-text",
-                                                [
-                                                  _c(
-                                                    "v-row",
-                                                    {
-                                                      attrs: {
-                                                        "no-gutters": ""
-                                                      }
-                                                    },
-                                                    [
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: { cols: "12" }
-                                                        },
-                                                        [
-                                                          _c("b", [
-                                                            _vm._v(
-                                                              "\n                                                        Paciente: " +
-                                                                _vm._s(
-                                                                  _vm.paciente
-                                                                    .ApellidosNombres
-                                                                ) +
-                                                                " "
-                                                            ),
-                                                            _c("br")
-                                                          ])
-                                                        ]
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            sm: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _vm._v(
-                                                            "\n                                                    Documento: " +
-                                                              _vm._s(
-                                                                _vm.paciente
-                                                                  .NroDocumento
-                                                              ) +
-                                                              " "
-                                                          ),
-                                                          _c("br"),
-                                                          _vm._v(
-                                                            "\n                                                    Historia: " +
-                                                              _vm._s(
-                                                                _vm.paciente
-                                                                  .NroHistoriaClinica
-                                                              ) +
-                                                              " "
-                                                          ),
-                                                          _c("br"),
-                                                          _vm._v(
-                                                            "\n                                                    Edad: " +
-                                                              _vm._s(
-                                                                _vm.paciente
-                                                                  .EdadText
-                                                              ) +
-                                                              " "
-                                                          ),
-                                                          _c("br"),
-                                                          _vm._v(
-                                                            "\n                                                    Sexo: " +
-                                                              _vm._s(
-                                                                _vm.paciente
-                                                                  .Sexo
-                                                              ) +
-                                                              " "
-                                                          ),
-                                                          _c("br")
-                                                        ]
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            sm: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _vm._v(
-                                                            "\n                                                    Etnia: " +
-                                                              _vm._s(
-                                                                _vm.paciente
-                                                                  .Etnia
-                                                              ) +
-                                                              " "
-                                                          ),
-                                                          _c("br"),
-                                                          _vm._v(
-                                                            "\n                                                    Idioma: " +
-                                                              _vm._s(
-                                                                _vm.paciente
-                                                                  .Idioma
-                                                              ) +
-                                                              " "
-                                                          ),
-                                                          _c("br"),
-                                                          _vm._v(
-                                                            "\n                                                    EstadoCivil: " +
-                                                              _vm._s(
-                                                                _vm.paciente
-                                                                  .EstadoCivil
-                                                              ) +
-                                                              " "
-                                                          ),
-                                                          _c("br"),
-                                                          _vm._v(
-                                                            "\n                                                    Ocupacion: " +
-                                                              _vm._s(
-                                                                _vm.paciente
-                                                                  .Ocupacion
-                                                              ) +
-                                                              " "
-                                                          ),
-                                                          _c("br")
-                                                        ]
-                                                      )
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _vm.form.errors.has("paciente_id")
-                                            ? _c(
-                                                "div",
-                                                {
-                                                  staticClass:
-                                                    "v-messages theme--light error--text",
-                                                  attrs: { role: "alert" }
-                                                },
-                                                [
-                                                  _c(
-                                                    "div",
-                                                    {
-                                                      staticClass:
-                                                        "v-messages__wrapper"
-                                                    },
-                                                    [
-                                                      _c(
-                                                        "div",
-                                                        {
-                                                          staticClass:
-                                                            "v-messages__message"
-                                                        },
-                                                        [
-                                                          _vm._v(
-                                                            _vm._s(
-                                                              _vm.form.errors.get(
-                                                                "paciente_id"
-                                                              )
-                                                            )
-                                                          )
-                                                        ]
-                                                      )
-                                                    ]
-                                                  )
-                                                ]
-                                              )
-                                            : _vm._e()
-                                        ],
-                                        1
-                                      )
-                                    : _vm._e()
+                                  )
                                 ],
                                 1
                               )
@@ -185354,334 +185858,7 @@ var render = function() {
                               _c(
                                 "v-tab-item",
                                 { attrs: { value: "tab-triaje" } },
-                                [
-                                  _c(
-                                    "v-card",
-                                    { attrs: { flat: "" } },
-                                    [
-                                      _c(
-                                        "v-card-text",
-                                        [
-                                          _c(
-                                            "v-row",
-                                            [
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: {
-                                                    cols: "12",
-                                                    sm: "6",
-                                                    md: "4"
-                                                  }
-                                                },
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      dense: "",
-                                                      label: "Presion",
-                                                      "hide-details": "auto",
-                                                      error: _vm.form.errors.has(
-                                                        "presion"
-                                                      ),
-                                                      "error-messages": _vm.form.errors.get(
-                                                        "presion"
-                                                      )
-                                                    },
-                                                    model: {
-                                                      value: _vm.form.presion,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.form,
-                                                          "presion",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression: "form.presion"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: {
-                                                    cols: "12",
-                                                    sm: "6",
-                                                    md: "4"
-                                                  }
-                                                },
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      dense: "",
-                                                      label: "Temperatura",
-                                                      "hide-details": "auto",
-                                                      error: _vm.form.errors.has(
-                                                        "temp"
-                                                      ),
-                                                      "error-messages": _vm.form.errors.get(
-                                                        "temp"
-                                                      ),
-                                                      suffix: "°C"
-                                                    },
-                                                    model: {
-                                                      value: _vm.form.temp,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.form,
-                                                          "temp",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression: "form.temp"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: {
-                                                    cols: "12",
-                                                    sm: "6",
-                                                    md: "4"
-                                                  }
-                                                },
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      dense: "",
-                                                      label: "Peso",
-                                                      "hide-details": "auto",
-                                                      error: _vm.form.errors.has(
-                                                        "peso"
-                                                      ),
-                                                      "error-messages": _vm.form.errors.get(
-                                                        "peso"
-                                                      ),
-                                                      suffix: "Kg"
-                                                    },
-                                                    model: {
-                                                      value: _vm.form.peso,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.form,
-                                                          "peso",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression: "form.peso"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: {
-                                                    cols: "12",
-                                                    sm: "6",
-                                                    md: "4"
-                                                  }
-                                                },
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      dense: "",
-                                                      label: "Talla",
-                                                      "hide-details": "auto",
-                                                      error: _vm.form.errors.has(
-                                                        "talla"
-                                                      ),
-                                                      "error-messages": _vm.form.errors.get(
-                                                        "talla"
-                                                      ),
-                                                      suffix: "cm"
-                                                    },
-                                                    model: {
-                                                      value: _vm.form.talla,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.form,
-                                                          "talla",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression: "form.talla"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: {
-                                                    cols: "12",
-                                                    sm: "6",
-                                                    md: "4"
-                                                  }
-                                                },
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      dense: "",
-                                                      label: "Pulso",
-                                                      "hide-details": "auto",
-                                                      error: _vm.form.errors.has(
-                                                        "pulso"
-                                                      ),
-                                                      "error-messages": _vm.form.errors.get(
-                                                        "pulso"
-                                                      )
-                                                    },
-                                                    model: {
-                                                      value: _vm.form.pulso,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.form,
-                                                          "pulso",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression: "form.pulso"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: {
-                                                    cols: "12",
-                                                    sm: "6",
-                                                    md: "4"
-                                                  }
-                                                },
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      dense: "",
-                                                      label: "SATO2",
-                                                      "hide-details": "auto",
-                                                      error: _vm.form.errors.has(
-                                                        "sato2"
-                                                      ),
-                                                      "error-messages": _vm.form.errors.get(
-                                                        "sato2"
-                                                      ),
-                                                      suffix: "%"
-                                                    },
-                                                    model: {
-                                                      value: _vm.form.sato2,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.form,
-                                                          "sato2",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression: "form.sato2"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: {
-                                                    cols: "12",
-                                                    sm: "6",
-                                                    md: "4"
-                                                  }
-                                                },
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      dense: "",
-                                                      label: "FR",
-                                                      "hide-details": "auto",
-                                                      error: _vm.form.errors.has(
-                                                        "fc"
-                                                      ),
-                                                      "error-messages": _vm.form.errors.get(
-                                                        "fc"
-                                                      )
-                                                    },
-                                                    model: {
-                                                      value: _vm.form.fc,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.form,
-                                                          "fc",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression: "form.fc"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              ),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-col",
-                                                {
-                                                  attrs: {
-                                                    cols: "12",
-                                                    sm: "6",
-                                                    md: "4"
-                                                  }
-                                                },
-                                                [
-                                                  _c("v-text-field", {
-                                                    attrs: {
-                                                      dense: "",
-                                                      label: "FR",
-                                                      "hide-details": "auto",
-                                                      error: _vm.form.errors.has(
-                                                        "fr"
-                                                      ),
-                                                      "error-messages": _vm.form.errors.get(
-                                                        "fr"
-                                                      )
-                                                    },
-                                                    model: {
-                                                      value: _vm.form.fr,
-                                                      callback: function($$v) {
-                                                        _vm.$set(
-                                                          _vm.form,
-                                                          "fr",
-                                                          $$v
-                                                        )
-                                                      },
-                                                      expression: "form.fr"
-                                                    }
-                                                  })
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      )
-                                    ],
-                                    1
-                                  )
-                                ],
+                                [_c("Triaje", { attrs: { form: _vm.form } })],
                                 1
                               ),
                               _vm._v(" "),
@@ -185689,689 +185866,7 @@ var render = function() {
                                 "v-tab-item",
                                 { attrs: { value: "tab-anamnesis" } },
                                 [
-                                  _c(
-                                    "v-card",
-                                    { attrs: { flat: "" } },
-                                    [
-                                      _c(
-                                        "v-card-text",
-                                        [
-                                          _c(
-                                            "v-card",
-                                            { attrs: { flat: "" } },
-                                            [
-                                              _c(
-                                                "v-card-text",
-                                                [
-                                                  _c(
-                                                    "v-row",
-                                                    [
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            sm: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "3",
-                                                              label:
-                                                                "Motivo de Consulta",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.motivo_consulta"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.motivo_consulta"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .motivo_consulta,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "motivo_consulta",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.motivo_consulta"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            sm: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "3",
-                                                              label:
-                                                                "Tiempo de Enfermedad",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.tiempo_enfermedad"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.tiempo_enfermedad"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .tiempo_enfermedad,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "tiempo_enfermedad",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.tiempo_enfermedad"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            sm: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "3",
-                                                              label: "Relato",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.relato"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.relato"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .relato,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "relato",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.relato"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            sm: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "3",
-                                                              label:
-                                                                "Atencedentes",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.antecedentes"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.antecedentes"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .antecedentes,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "antecedentes",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.antecedentes"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      )
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-card",
-                                            {
-                                              staticClass: "mb-3",
-                                              attrs: { outlined: "" }
-                                            },
-                                            [
-                                              _c("v-card-subtitle", [
-                                                _vm._v("Examen Fisico")
-                                              ]),
-                                              _vm._v(" "),
-                                              _c(
-                                                "v-card-text",
-                                                [
-                                                  _c(
-                                                    "v-row",
-                                                    [
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            lg: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "1",
-                                                              label: "General",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.ef_general"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.ef_general"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .ef_general,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "ef_general",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.ef_general"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            lg: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "1",
-                                                              label:
-                                                                "Respiratorio",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.ef_respiratorio"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.ef_respiratorio"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .ef_respiratorio,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "ef_respiratorio",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.ef_respiratorio"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            lg: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "1",
-                                                              label:
-                                                                "Cardiovascular",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.ef_cardiovascular"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.ef_cardiovascular"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .ef_cardiovascular,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "ef_cardiovascular",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.ef_cardiovascular"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            lg: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "1",
-                                                              label: "Abdomen",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.ef_abdomen"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.ef_abdomen"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .ef_abdomen,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "ef_abdomen",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.ef_abdomen"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            lg: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "1",
-                                                              label:
-                                                                "Neurologico",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.ef_neurologico"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.ef_neurologico"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .ef_neurologico,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "ef_neurologico",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.ef_neurologico"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            lg: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "1",
-                                                              label:
-                                                                "Genitorurinario",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.ef_genitorurinario"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.ef_genitorurinario"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .ef_genitorurinario,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "ef_genitorurinario",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.ef_genitorurinario"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            lg: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "1",
-                                                              label:
-                                                                "Locomotor",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.ef_locomotor"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.ef_locomotor"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .ef_locomotor,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "ef_locomotor",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.ef_locomotor"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      ),
-                                                      _vm._v(" "),
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: {
-                                                            cols: "12",
-                                                            lg: "6"
-                                                          }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "1",
-                                                              label: "Otros",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.ef_otros"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.ef_otros"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .ef_otros,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "ef_otros",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.ef_otros"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      )
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-card",
-                                            {
-                                              staticClass: "mb-0",
-                                              attrs: { outlined: "" }
-                                            },
-                                            [
-                                              _c(
-                                                "v-card-text",
-                                                [
-                                                  _c(
-                                                    "v-row",
-                                                    [
-                                                      _c(
-                                                        "v-col",
-                                                        {
-                                                          attrs: { cols: "12" }
-                                                        },
-                                                        [
-                                                          _c("v-textarea", {
-                                                            attrs: {
-                                                              dense: "",
-                                                              rows: "3",
-                                                              label:
-                                                                "Evolucion",
-                                                              "hide-details":
-                                                                "auto",
-                                                              error: _vm.form.errors.has(
-                                                                "anamnesis.evolucion"
-                                                              ),
-                                                              "error-messages": _vm.form.errors.get(
-                                                                "anamnesis.evolucion"
-                                                              )
-                                                            },
-                                                            model: {
-                                                              value:
-                                                                _vm.form
-                                                                  .anamnesis
-                                                                  .evolucion,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.form
-                                                                    .anamnesis,
-                                                                  "evolucion",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "form.anamnesis.evolucion"
-                                                            }
-                                                          })
-                                                        ],
-                                                        1
-                                                      )
-                                                    ],
-                                                    1
-                                                  )
-                                                ],
-                                                1
-                                              )
-                                            ],
-                                            1
-                                          )
-                                        ],
-                                        1
-                                      )
-                                    ],
-                                    1
-                                  )
+                                  _c("Anamnesis", { attrs: { form: _vm.form } })
                                 ],
                                 1
                               )
@@ -186447,10 +185942,9 @@ var render = function() {
         1
       ),
       _vm._v(" "),
-      _c("BuscarPaciente", {
-        ref: "BuscarPaciente",
-        attrs: { eager: "" },
-        on: { "click:select": _vm.handleSelectPaciente }
+      _c("BuscarDiagnostico", {
+        ref: "BuscarDiagnostico",
+        on: { "click:select": _vm.handleBuscarDiagnostico }
       })
     ],
     1
@@ -186545,8 +186039,8 @@ var render = function() {
                               type: "search",
                               label: "ID Triaje",
                               "hide-details": "auto",
-                              error: _vm.form.errors.has("triaje_id"),
-                              "error-messages": _vm.form.errors.get("triaje_id")
+                              error: _vm.form.errors.has("Id"),
+                              "error-messages": _vm.form.errors.get("Id")
                             },
                             on: {
                               search: function($event) {
@@ -186554,11 +186048,11 @@ var render = function() {
                               }
                             },
                             model: {
-                              value: _vm.form.triaje_id,
+                              value: _vm.form.Id,
                               callback: function($$v) {
-                                _vm.$set(_vm.form, "triaje_id", $$v)
+                                _vm.$set(_vm.form, "Id", $$v)
                               },
-                              expression: "form.triaje_id"
+                              expression: "form.Id"
                             }
                           })
                         ],
@@ -186573,11 +186067,11 @@ var render = function() {
                             attrs: {
                               dense: "",
                               type: "search",
-                              label: "Documento",
+                              label: "N° Documento",
                               "hide-details": "auto",
-                              error: _vm.form.errors.has("nro_documento"),
+                              error: _vm.form.errors.has("NroDocumento"),
                               "error-messages": _vm.form.errors.get(
-                                "nro_documento"
+                                "NroDocumento"
                               )
                             },
                             on: {
@@ -186586,11 +186080,11 @@ var render = function() {
                               }
                             },
                             model: {
-                              value: _vm.form.nro_documento,
+                              value: _vm.form.NroDocumento,
                               callback: function($$v) {
-                                _vm.$set(_vm.form, "nro_documento", $$v)
+                                _vm.$set(_vm.form, "NroDocumento", $$v)
                               },
-                              expression: "form.nro_documento"
+                              expression: "form.NroDocumento"
                             }
                           })
                         ],
@@ -186605,11 +186099,11 @@ var render = function() {
                             attrs: {
                               dense: "",
                               type: "search",
-                              label: "Ap.Paterno",
+                              label: "Paciente",
                               "hide-details": "auto",
-                              error: _vm.form.errors.has("ap_paterno"),
+                              error: _vm.form.errors.has("ApellidosNombres"),
                               "error-messages": _vm.form.errors.get(
-                                "ap_paterno"
+                                "ApellidosNombres"
                               )
                             },
                             on: {
@@ -186618,73 +186112,11 @@ var render = function() {
                               }
                             },
                             model: {
-                              value: _vm.form.ap_paterno,
+                              value: _vm.form.ApellidosNombres,
                               callback: function($$v) {
-                                _vm.$set(_vm.form, "ap_paterno", $$v)
+                                _vm.$set(_vm.form, "ApellidosNombres", $$v)
                               },
-                              expression: "form.ap_paterno"
-                            }
-                          })
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "v-col",
-                        { attrs: { cols: "12", sm: "6", md: "4" } },
-                        [
-                          _c("v-text-field", {
-                            attrs: {
-                              dense: "",
-                              type: "search",
-                              label: "Ap.Materno",
-                              "hide-details": "auto",
-                              error: _vm.form.errors.has("ap_materno"),
-                              "error-messages": _vm.form.errors.get(
-                                "ap_materno"
-                              )
-                            },
-                            on: {
-                              search: function($event) {
-                                return _vm.getData()
-                              }
-                            },
-                            model: {
-                              value: _vm.form.ap_materno,
-                              callback: function($$v) {
-                                _vm.$set(_vm.form, "ap_materno", $$v)
-                              },
-                              expression: "form.ap_materno"
-                            }
-                          })
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "v-col",
-                        { attrs: { cols: "12", sm: "6", md: "4" } },
-                        [
-                          _c("v-text-field", {
-                            attrs: {
-                              dense: "",
-                              type: "search",
-                              label: "Historia",
-                              "hide-details": "auto",
-                              error: _vm.form.errors.has("v"),
-                              "error-messages": _vm.form.errors.get("historia")
-                            },
-                            on: {
-                              search: function($event) {
-                                return _vm.getData()
-                              }
-                            },
-                            model: {
-                              value: _vm.form.historia,
-                              callback: function($$v) {
-                                _vm.$set(_vm.form, "historia", $$v)
-                              },
-                              expression: "form.historia"
+                              expression: "form.ApellidosNombres"
                             }
                           })
                         ],
@@ -186703,7 +186135,7 @@ var render = function() {
                               label: "Fecha",
                               "hide-details": "auto",
                               error: _vm.form.errors.has("v"),
-                              "error-messages": _vm.form.errors.get("fecha")
+                              "error-messages": _vm.form.errors.get("Fecha")
                             },
                             on: {
                               change: function($event) {
@@ -186711,11 +186143,11 @@ var render = function() {
                               }
                             },
                             model: {
-                              value: _vm.form.fecha,
+                              value: _vm.form.Fecha,
                               callback: function($$v) {
-                                _vm.$set(_vm.form, "fecha", $$v)
+                                _vm.$set(_vm.form, "Fecha", $$v)
                               },
-                              expression: "form.fecha"
+                              expression: "form.Fecha"
                             }
                           })
                         ],
@@ -186745,9 +186177,15 @@ var render = function() {
               "disable-sort": "",
               "disable-filtering": "",
               "disable-pagination": "",
-              "hide-default-footer": "",
               loading: _vm.loading,
+              options: _vm.options,
+              "server-items-length": _vm.totalItems,
               "mobile-breakpoint": "0"
+            },
+            on: {
+              "update:options": function($event) {
+                _vm.options = $event
+              }
             },
             scopedSlots: _vm._u(
               [
@@ -195313,7 +194751,7 @@ var render = function() {
                               }
                             },
                             {
-                              key: "item.actions",
+                              key: "item.select",
                               fn: function(ref) {
                                 var item = ref.item
                                 return [

@@ -15,59 +15,62 @@ class TriajeResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => $this->id,
-            'anamnesis_id' => $this->anamnesis_id,
-            'tipo' => $this->tipo,
-            'presion' => $this->presion,
-            'temp' => $this->temp,
-            'peso' => $this->peso,
-            'talla' => $this->talla,
-            'pulso' => $this->pulso,
-            'sato2' => $this->sato2,
-            'fc' => $this->fc,
-            'fr' => $this->fr,
-            'tipo_servicio_id' => $this->tipo_servicio_id,
-            'servicio_id' => $this->servicio_id,
-            'empleado_id' => $this->empleado_id,
-            'paciente_id' => $this->paciente_id,
-            'atencion_id' => $this->atencion_id,
-            'visita_id' => $this->visita_id,
+            'Id' => $this->id,
+            'Tipo' => $this->Tipo,
+            'Presion' => $this->Presion,
+            'Temp' => $this->Temp,
+            'Peso' => $this->Peso,
+            'Talla' => $this->Talla,
+            'Pulso' => $this->Pulso,
+            'Sato2' => $this->Sato2,
+            'Fc' => $this->Fc,
+            'Fr' => $this->Fr,
+
+            // DATOS ATENCION
+            'IdTipoServicio' => $this->IdTipoServicio,
+            'IdServicio' => $this->IdServicio,
+            'IdServicioEnvio' => $this->IdServicioEnvio,
+            'IdOrigenAtencion' => $this->IdOrigenAtencion,
+            'IdTipoGravedad' => $this->IdTipoGravedad,
+            'IdEmpleado' => $this->IdEmpleado,
+            'IdMotivoAtencion' => $this->IdMotivoAtencion,
+            'IdDiagnosticoIngreso' => $this->IdDiagnosticoIngreso,
+            'IdSubClasificacionDx' => $this->IdSubClasificacionDx,
+
+            // PACIENTE
+            'SinHistoria' => $this->SinHistoria,
+            'IdDocIdentidad' => $this->IdDocIdentidad,
+            'NroDocumento' => $this->NroDocumento,
+            'ApellidosNombres' => $this->ApellidosNombres,
+            'IdPaciente' => $this->IdPaciente,
+            'IdTipoEdad' => $this->IdTipoEdad,
+            'IdTipoSexo' => $this->IdTipoSexo,
+            'Edad' => $this->Edad,
+
+            'IdAnamnesis' => $this->IdAnamnesis,
+            'IdAtencion' => $this->IdAtencion,
+            'IdVisita' => $this->IdVisita,
+
+            // ANAMNESIS
+            'MotivoConsulta' => $this->MotivoConsulta,
+            'TiempoEnfermedad' => $this->TiempoEnfermedad,
+            'Relato' => $this->Relato,
+            'Antecedentes' => $this->Antecedentes,
+            'EFGeneral' => $this->EFGeneral,
+            'EFRespiratorio' => $this->EFRespiratorio,
+            'EFCardiovascular' => $this->EFCardiovascular,
+            'EFAbdomen' => $this->EFAbdomen,
+            'EFNeurologico' => $this->EFNeurologico,
+            'EFGenitorurinario' => $this->EFGenitorurinario,
+            'EFLocomotor' => $this->EFLocomotor,
+            'EFOtros' => $this->EFOtros,
+            'Evolucion' => $this->Evolucion,
             'created_at' => $this->created_at,
 
-            'servicio_id_envio' => $this->servicio_id_envio,
-            'origen_id' => $this->origen_id,
-            'gravedad_id' => $this->gravedad_id,
-            'edad' => $this->edad,
-            'tipo_edad_id' => $this->tipo_edad_id,
-            'sexo_id' => $this->sexo_id,
-
-            'paciente_nuevo' => $this->paciente_id==null,
-
-
-            
-            //RELACIONES
-            
-            'empleado' => $this->Empleado->ApellidosNombres,
-            'paciente' => $this->Paciente->ApellidosNombres,
-            
-            'nro_documento' => $this->Paciente->NroDocumento,
-            'historia' => $this->Paciente->NroHistoriaClinica,
-
-            'anamnesis' => [
-                'motivo_consulta' => $this->anamnesis->motivo_consulta,
-                'tiempo_enfermedad' => $this->anamnesis->tiempo_enfermedad,
-                'relato' => $this->anamnesis->relato,
-                'antecedentes' => $this->anamnesis->antecedentes,
-                'ef_general' => $this->anamnesis->ef_general,
-                'ef_respiratorio' => $this->anamnesis->ef_respiratorio,
-                'ef_ardiovascular' => $this->anamnesis->ef_ardiovascular,
-                'ef_abdomen' => $this->anamnesis->ef_abdomen,
-                'ef_neurologico' => $this->anamnesis->ef_neurologico,
-                'ef_genitorurinario' => $this->anamnesis->ef_genitorurinario,
-                'ef_locomotor' => $this->anamnesis->ef_locomotor,
-                'ef_otros' => $this->anamnesis->ef_otros,
-                'evolucion' => $this->anamnesis->evolucion,
-            ]
+            // RELACIONES
+            'ServicioEnvio' => $this->servicioEnvio->Nombre,
+            'Empleado' => $this->empleado->ApellidosNombres,
+            'DiagnosticoIngreso' => $this->diagnosticoIngreso->CodigoNombre,
         ];
     }
 }
