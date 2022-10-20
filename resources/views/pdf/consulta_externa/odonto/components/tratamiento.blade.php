@@ -1,7 +1,7 @@
 @php
 $tratamiento = needle($tratamiento);
 @endphp
-<table width="100%" class="mt-3">
+<table width="100%" class="mt-3 tbl-unbreaker">
     <tbody class="border-box">
         <tr>
             <td colspan="5"></td>

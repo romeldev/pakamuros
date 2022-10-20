@@ -1,3 +1,7 @@
+:root {
+    --svg-color-red: rgb(255, 0, 200);
+}
+
 .svg-fill-white {
     fill: white;
 }
@@ -43,12 +47,12 @@
   }*/
 
 .svg-diente:hover {
-    stroke: red;
+    stroke: rgb(255, 0, 200);
     stroke-width: 2px !important;
 }
 
 .svg-text-select:hover~polygon {
-    stroke: red;
+    stroke: rgb(255, 0, 200);
     stroke-width: 2px;
 }
 
@@ -92,12 +96,12 @@
 }
 
 .svg-red {
-    fill: #ff0000;
-    stroke: red;
+    fill: rgb(255, 0, 200);
+    stroke: rgb(255, 0, 200);
 }
 
 .svg-stroke-black {
-    stroke: black;
+    stroke: black !important;
 }
 
 .svg-all-stroke-black * {
@@ -147,7 +151,7 @@ svg .svg-odonto-container * {
 }
 
 .svg-lesion-caries-dental {
-    fill: #ff0000;
+    fill: rgb(255, 0, 200);
     stroke: #000000;
     stroke-width: 1px !important;
 }
@@ -201,17 +205,17 @@ svg .svg-odonto-container * {
 
 .svg-restauracion-temporal {
     fill: none;
-    stroke: #ff0000;
+    stroke: rgb(255, 0, 200);
     stroke-width: 4px !important;
 }
 
 .svg-frac-dental-corona {
-    stroke: #ff0000;
+    stroke: rgb(255, 0, 200);
     stroke-width: 4px !important;
 }
 
 .svg-frac-dental-raiz {
-    stroke: #ff0000;
+    stroke: rgb(255, 0, 200);
     stroke-width: 4px !important;
 }
 
@@ -220,7 +224,7 @@ svg .svg-odonto-container * {
 }
 
 .svg-superficie-desgastada {
-    stroke: #ff0000;
+    stroke: rgb(255, 0, 200);
     stroke-width: 4px !important;
     stroke-dasharray: 5, 5;
 }

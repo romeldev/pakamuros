@@ -34,21 +34,11 @@ class TratamientoController extends Controller
             $tratamiento = new Tratamiento($request->all());
             $tratamiento->evaluacion()->associate($evaluacion);
             $tratamiento->save();
-            foreach ($diagnosticos as $key => $value) {
-                DiagnosticoTratamiento::create([
-                    'diagnostico_id' => $value['IdDiagnostico'],
-                    'tratamiento_id' => $tratamiento->id,
-                ]);
-            }
-            foreach ($tratamientos as $key => $value) {
-                FactCatTratamientoTratamiento::create([
-                    'factcattratamiento_id' => $value['IdProducto'],
-                    'tratamiento_id' => $tratamiento->id,
-                ]);
-            }
+            $tratamiento->syncDiagnosticos($diagnosticos);
+            $tratamiento->syncFactCatTratamientos($tratamientos);
             $dientes = $request->dientes;
             CondicionDiente::storeCondicionesDientes($dientes, $evaluacion->id, $tratamiento->id);
-
+            auditStore('ce_odont_tratamientos','Registrar', $tratamiento->id, $tratamiento->toJson(), false);
             DB::commit();
             return new TratamientoResource($tratamiento);
         } catch (\Throwable $th) {

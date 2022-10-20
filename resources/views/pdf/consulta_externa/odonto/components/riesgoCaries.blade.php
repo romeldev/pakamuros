@@ -71,7 +71,7 @@
                         <b>PIEZAS</b>
                     </td>
                     <td width="20%" rowspan="2" class="border-box text-center">
-                        <b>PLACA CALIFICADA**</b>
+                        <b>PLACA CALCIFICADA**</b>
                     </td>
                 </tr>
                 <tr>

@@ -9,12 +9,15 @@
     }"
     :items-per-page="perPage"
   >
+    <template v-for="head in respHeaders" v-slot:[`item.${head.value}`]="{ item, index }">
+      <slot :name="head.value" :item="item" :index="index">{{ item[head.value] }}</slot>
+    </template>
     <template v-slot:item.actions="{ item, index }">
-      <v-btn icon @click="removeItem(index)" small
-        ><v-icon color="error">mdi-minus-circle-outline</v-icon></v-btn
-      >
-    </template></v-data-table
-  >
+      <v-btn icon @click="removeItem(index)" small>
+        <v-icon color="error">mdi-minus-circle-outline</v-icon>
+      </v-btn>
+    </template>
+  </v-data-table>
 </template>
 <script>
 export default {

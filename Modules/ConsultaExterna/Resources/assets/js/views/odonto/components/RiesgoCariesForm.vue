@@ -6,7 +6,9 @@
         @input="$emit('update:expCariesId', $event)"
         :items="meta['nivel_exp_caries']"
         label="Experiencia de caries"
-        hide-details
+        hide-details="auto"
+        :error="errors.has('riesgo_caries_ini.exp_caries_id')"
+        :error-messages="errors.get('riesgo_caries_ini.exp_caries_id')"
         dense
         clearable
         outlined
@@ -18,7 +20,9 @@
         v-on:input="$emit('update:consAzucarId', $event)"
         :items="meta['nivel_cons_azucar']"
         label="Consumo de Azúcares"
-        hide-details
+        hide-details="auto"
+        :error="errors.has('riesgo_caries_ini.cons_azucar_id')"
+        :error-messages="errors.get('riesgo_caries_ini.cons_azucar_id')"
         dense
         clearable
         outlined
@@ -30,7 +34,9 @@
         v-on:input="$emit('update:estadoHigieneId', $event)"
         :items="meta['nivel_estado_hig']"
         label="Estado de Higiene(IHO-s)"
-        hide-details
+        hide-details="auto"
+        :error="errors.has('riesgo_caries_ini.estado_higiene_id')"
+        :error-messages="errors.get('riesgo_caries_ini.estado_higiene_id')"
         dense
         clearable
         outlined
@@ -42,7 +48,9 @@
         v-on:input="$emit('update:nivelRiesgoId', $event)"
         :items="meta['nivel_riesgo_caries']"
         label="Riesgo de Caries"
-        hide-details
+        hide-details="auto"
+        :error="errors.has('riesgo_caries_ini.nivel_riesgo_id')"
+        :error-messages="errors.get('riesgo_caries_ini.nivel_riesgo_id')"
         dense
         clearable
         outlined
@@ -146,7 +154,9 @@
             </td>
             <td rowspan="2" class="border-box text-center">PLACA BLANCA *</td>
             <td colspan="2" class="border-box text-center">PIEZAS</td>
-            <td rowspan="2" class="border-box text-center">PLACA CALIFICADA **</td>
+            <td rowspan="2" class="border-box text-center">
+              PLACA CALCIFICADA **
+            </td>
           </tr>
           <tr>
             <td>D</td>
@@ -160,10 +170,22 @@
                     <tr :key="key">
                       <template v-if="item.tipo_pieza == 'D'">
                         <td>
-                          <input
+                          <v-text-field
+                            dense
+                            flat
                             v-model="item.resultado"
+                            hide-details="auto"
+                            :error="
+                              errors.has(
+                                `riesgo_caries_ini.indice_hig_oral.${key}.resultado`
+                              )
+                            "
+                            :error-messages="
+                              errors.get(
+                                `riesgo_caries_ini.indice_hig_oral.${key}.resultado`
+                              )
+                            "
                             type="text"
-                            class="form-control"
                             pattern="[0-3]*"
                           />
                         </td>
@@ -172,10 +194,26 @@
                       <template v-if="item.tipo_pieza == 'P'">
                         <td class="no-index">{{ item.pieza }}</td>
                         <td>
-                          <input
+                          <v-text-field
+                            dense
+                            flat
                             v-model="item.resultado"
+                            hide-details="auto"
+                            :error="
+                              errors.has(
+                                `riesgo_caries_ini.indice_hig_oral.${
+                                  key + 5
+                                }.resultado`
+                              )
+                            "
+                            :error-messages="
+                              errors.get(
+                                `riesgo_caries_ini.indice_hig_oral.${
+                                  key + 5
+                                }.resultado`
+                              )
+                            "
                             type="text"
-                            class="form-control"
                             pattern="[0-3]*"
                           />
                         </td>
@@ -192,39 +230,52 @@
         <tr>
           <td width="30%" colspan="2">INDICE DE PB Y PC</td>
           <td>
-            <input
+            <v-text-field
+              dense
+              flat
               v-bind:value="indicepb"
-              v-on:input="$emit('update:indicepb',$event.target.value)"
+              v-on:input="$emit('update:indicepb', $event)"
+              hide-details="auto"
+              :error="errors.has('riesgo_caries_ini.indice_pb')"
+              :error-messages="errors.get('riesgo_caries_ini.indice_pb')"
               type="text"
-              class="form-control"
+              pattern="[0-3]*"
+              class="mr-4"
             />
           </td>
           <td colspan="2"></td>
           <td>
-            <input
+            <v-text-field
+              class="ml-4"
+              dense
+              flat
               v-bind:value="indicepc"
-              v-on:input="$emit('update:indicepc',$event.target.value)"
+              v-on:input="$emit('update:indicepc', $event)"
+              hide-details="auto"
+              :error="errors.has('riesgo_caries_ini.indice_pc')"
+              :error-messages="errors.get('riesgo_caries_ini.indice_pc')"
               type="text"
-              class="form-control"
+              pattern="[0-3]*"
             />
           </td>
         </tr>
         <tr>
-          <td width="15%" >IHO-s</td>
+          <td width="15%">IHO-s</td>
           <td>
-            <input
+            <v-text-field
+              dense
+              flat
               v-bind:value="ihos"
-              v-on:input="$emit('update:ihos',$event.target.value)"
+              v-on:input="$emit('update:ihos', $event)"
+              hide-details="auto"
+              :error="errors.has('riesgo_caries_ini.iho_s')"
+              :error-messages="errors.get('riesgo_caries_ini.iho_s')"
               type="text"
-              class="form-control"
+              pattern="[0-3]*"
             />
           </td>
-          <td colspan="2">
-            *Aplica a grupo de niño
-          </td>
-          <td colspan="2">
-            **A partir de adolescente
-          </td>
+          <td colspan="2">*Aplica a grupo de niño</td>
+          <td colspan="2">**A partir de adolescente</td>
         </tr>
       </table>
     </div>
@@ -234,14 +285,15 @@
 <script>
 export default {
   props: {
+    errors: {},
     evaluacionId: { type: Number },
     consAzucarId: { type: Number },
     estadoHigieneId: { type: Number },
     expCariesId: { type: Number },
     nivelRiesgoId: { type: Number },
-    indicepb: { type: Number/String },
-    indicepc: { type: Number/String },
-    ihos: { type: Number/String },
+    indicepb: { type: Number / String },
+    indicepc: { type: Number / String },
+    ihos: { type: Number / String },
     indiceHigOral: { type: Array },
     tipo: { type: String, default: "ini" },
   },

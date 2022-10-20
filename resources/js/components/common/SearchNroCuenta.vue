@@ -39,7 +39,7 @@ export default {
   components: {},
   props: {
     error: { type: Boolean, default: false },
-    errorMessages: { type: Array, default: () => Array() },
+    errorMessages: { type: Array/String, default: () => Array() },
     dialogWidth: { type: String, default: "80rem" },
     apiResource: { type: String, default: "/common" },
     metaService: { type: String, default: "getAtencionesByNroCuenta" },

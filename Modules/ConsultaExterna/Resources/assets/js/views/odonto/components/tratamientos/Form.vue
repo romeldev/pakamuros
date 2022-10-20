@@ -90,7 +90,20 @@
           <c-slim-data-table
             :respHeaders.sync="RespHeaders"
             :items="form.diagnosticos"
-          ></c-slim-data-table>
+          >
+            <template slot="clasificacion" slot-scope="{ item, index }">
+              <v-select
+                :items="meta['subclasificacionDiagnostico']"
+                v-model="item.clasificacion_id"
+                :error="
+                  form.errors.has(`diagnosticos.${index}.clasificacion_id`)
+                "
+                :label="isNull(item.clasificacion_id) ? 'seleccione' : null"
+                dense
+                hide-details
+              ></v-select>
+            </template>
+          </c-slim-data-table>
         </div>
         <div v-if="form.errors.has('diagnosticos')" class="col-12">
           <span class="red--text">*{{ form.errors.get("diagnosticos") }}</span>
@@ -104,7 +117,22 @@
           <c-slim-data-table
             :respHeaders.sync="RespHeaderTratamientos"
             :items="form.tratamientos"
-          ></c-slim-data-table>
+          >
+            <template slot="diagnostico" slot-scope="{ item, index }">
+              <v-select
+                :items="form.diagnosticos"
+                item-text="CodigoCIE10"
+                item-value="diagnostico_id"
+                v-model="item.diagnostico_id"
+                :error="
+                  form.errors.has(`tratamientos.${index}.diagnostico_id`)
+                "
+                :label="isNull(item.diagnostico_id) ? 'seleccione' : null"
+                dense
+                hide-details
+              ></v-select>
+            </template>
+          </c-slim-data-table>
         </div>
         <div v-if="form.errors.has('tratamientos')" class="col-12">
           <span class="red--text">*{{ form.errors.get("tratamientos") }}</span>
@@ -196,12 +224,19 @@ export default {
       dientes: [],
     }),
     RespHeaders: [
-      { text: "CIE10", value: "CodigoCIE10", sortable: false },
+      { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "5rem" },
       { text: "Nombre", value: "Descripcion", sortable: false },
+      {
+        text: "Clasificación",
+        value: "clasificacion",
+        sortable: false,
+        width: "10rem",
+      },
       { text: "", value: "actions", sortable: false, width: "5rem" },
     ],
     RespHeaderTratamientos: [
-      { text: "CIE10", value: "Codigo", sortable: false },
+      { text: "CIE10", value: "diagnostico", sortable: false, width: "10rem" },
+      { text: "Codigo", value: "Codigo", sortable: false, width: "5rem" },
       { text: "Nombre", value: "Nombre", sortable: false },
       { text: "", value: "actions", sortable: false, width: "5rem" },
     ],
@@ -233,6 +268,9 @@ export default {
     condicion(val) {
       this.dienteModal = val == null;
     },
+  },
+  created(){
+    this.getMeta();
   },
   methods: {
     ...mapActions({
@@ -312,11 +350,24 @@ export default {
       }
       return success;
     },
+    async getMeta() {
+      if (!this.metaService) return;
+      if (this.meta.length != 0) return;
+      try {
+        const params = { service: this.metaService };
+        const { data } = await this.form.get(`/ce/common`, {
+          params,
+        });
+        this.meta = data;
+        //this.setOdontograma(data.odontograma);
+      } catch (error) {
+        Toastr.error(params.service);
+      }
+    },
     async getLastTratamiento() {
       if (!this.evaluacionId) return;
       try {
         const { data } = await axios.post(`/${this.apiResourceWithId}/last`);
-        console.log(data);
         let dientes = Object.values(data);
         dientes = await this.processDientesRaw(dientes);
         this.form.dientes = new Array(...dientes);
@@ -326,7 +377,8 @@ export default {
     },
     cargaDiagnostico(data) {
       let temp = {
-        IdDiagnostico: data.IdDiagnostico,
+        clasificacion_id: null,
+        diagnostico_id: data.IdDiagnostico,
         CodigoCIE10: data.CodigoCIE10,
         Descripcion: data.Descripcion,
       };
@@ -334,7 +386,8 @@ export default {
     },
     cargaTratamiento(data) {
       let temp = {
-        IdProducto: data.IdProducto,
+        diagnostico_id: null,
+        factcattratamiento_id: data.IdProducto,
         Codigo: data.Codigo,
         Nombre: data.Nombre,
       };

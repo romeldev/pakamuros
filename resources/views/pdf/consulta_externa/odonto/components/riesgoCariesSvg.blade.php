@@ -13,7 +13,7 @@
         1
     </text>
     <g id="svgdientethre">
-        <path transform="translate(126 0)" class="svg-diastema" style="stroke-width: 2px; stroke-dasharray: 5, 5"
+        <path transform="translate(126 0)" class="svg-stroke-black" style="fill:none; stroke-width: 2px; stroke-dasharray: 5, 5"
             d="M60,40 C60,20 20,20 20,40">
         </path>
         <path transform="translate(126 0)" class="svg-fill-gray"
@@ -28,9 +28,9 @@
     </text>
     <g>
         <use xlink:href="#svgdientethre" transform="translate(63 0)" />
-        <path transform="translate(189 0)" class="svg-diastema" d="M60,40 C60,20 20,20 20,40">
+        <path transform="translate(189 0)" class="svg-stroke-black" d="M60,40 C60,20 20,20 20,40" style="fill:none; stroke-width: 4px">
         </path>
-        <path class="svg-fill-gray" stroke-dasharray="2, 5" transform="translate(189 0)"
+        <path class="svg-fill-gray svg-stroke-black" stroke-dasharray="2, 5" transform="translate(189 0)"
             d="M20,130 L65,130 Q70,130 70,125 C70,80 10,80 10,120 Q10,130 15,130 Z" />
     </g>
     <text x="35" y="155" class="svg-text-heavy" transform="translate(189 0)">

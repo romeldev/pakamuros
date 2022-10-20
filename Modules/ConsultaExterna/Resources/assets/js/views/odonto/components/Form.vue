@@ -165,9 +165,91 @@
                   :error-messages="form.errors.get('especialista_id')"
                 ></v-autocomplete>
               </div>
-            </div>
-            <div class="row">
-              <div class="col">RIESGO DE CARIES</div>
+              <div class="col-12">
+                <div class="row">
+                  <div class="col-md-3">
+                    <v-textarea
+                      dense
+                      outlined
+                      hide-details="auto"
+                      label="Observaciones"
+                      v-model="form.observaciones"
+                      :error="form.errors.has('observaciones')"
+                      :error-messages="form.errors.get('observaciones')"
+                    ></v-textarea>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="row">
+                      <div class="col-12">
+                        <search-diagnostico
+                          @selected="cargaDiagnostico($event)"
+                        ></search-diagnostico>
+                      </div>
+                      <div class="col-12">
+                        <c-slim-data-table
+                          :respHeaders.sync="RespHeaderDiag"
+                          :items="form.diagnosticos"
+                        >
+                        <template slot="clasificacion" slot-scope="{ item, index }">
+                            <v-select
+                              :items="meta['subclasificacionDiagnostico']"
+                              v-model="item.clasificacion_id"
+                              :error="form.errors.has(`diagnosticos.${index}.clasificacion_id`)"
+                              :label="isNull(item.clasificacion_id) ? 'seleccione' : null"
+                              dense
+                              hide-details
+                            ></v-select>
+                          </template>
+                        </c-slim-data-table>
+                      </div>
+                      <div
+                        v-if="form.errors.has('diagnosticos')"
+                        class="col-12"
+                      >
+                        <span class="red--text"
+                          >*{{ form.errors.get("diagnosticos") }}</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-5">
+                    <div class="row">
+                      <div class="col-12">
+                        <search-tratamiento
+                          @selected="cargaTratamiento($event)"
+                        ></search-tratamiento>
+                      </div>
+                      <div class="col-12">
+                        <c-slim-data-table
+                          :respHeaders.sync="RespHeaders"
+                          :items="form.factCatTratamientos"
+                        >
+                          <template slot="diagnostico" slot-scope="{ item, index }">
+                            <v-select
+                              :items="form.diagnosticos"
+                              item-text="CodigoCIE10"
+                              item-value="diagnostico_id"
+                              v-model="item.diagnostico_id"
+                              :error="form.errors.has(`factCatTratamientos.${index}.diagnostico_id`)"
+                              :label="isNull(item.diagnostico_id) ? 'seleccione' : null"
+                              dense
+                              hide-details
+                            ></v-select>
+                          </template>
+                        </c-slim-data-table>
+                      </div>
+                      <div
+                        v-if="form.errors.has('factCatTratamientos')"
+                        class="col-12"
+                      >
+                        <span class="red--text"
+                          >*{{ form.errors.get("factCatTratamientos") }}</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </v-card-text>
         </v-tab-item>
@@ -229,6 +311,7 @@
             <div class="col-md-6 text-center">
               <strong>INICIAL</strong>
               <RiesgoCariesForm
+                :errors="form.errors"
                 :evaluacionId="form.id"
                 :consAzucarId.sync="form.riesgo_caries_ini.cons_azucar_id"
                 :estadoHigieneId.sync="form.riesgo_caries_ini.estado_higiene_id"
@@ -243,6 +326,7 @@
             <div v-show="!isStore" class="col-md-6 text-center">
               <strong>FINAL</strong>
               <RiesgoCariesForm
+                :errors="form.errors"
                 :evaluacionId="form.id"
                 :consAzucarId.sync="form.riesgo_caries_fin.cons_azucar_id"
                 :estadoHigieneId.sync="form.riesgo_caries_fin.estado_higiene_id"
@@ -307,6 +391,7 @@ export default {
       cpn: null,
       edad_gestacional: null,
       especialista_id: null,
+      observaciones: null,
       riesgo_caries_ini: {
         id: null,
         evaluacion_id: null,
@@ -331,6 +416,8 @@ export default {
         iho_s: null,
         indice_hig_oral: [],
       },
+      diagnosticos: [],
+      factCatTratamientos: [],
     }),
     paciente: new Form({
       ApellidosNombres: null,
@@ -340,9 +427,16 @@ export default {
       Telefono: null,
       Edad: null,
     }),
-    RespHeaders: [
-      { text: "CIE10", value: "CodigoCIE10", sortable: false },
+    RespHeaderDiag: [
+      { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "5rem" },
       { text: "Nombre", value: "Descripcion", sortable: false },
+      { text: "Clasificación", value: "clasificacion", sortable: false, width: "10rem" },
+      { text: "", value: "actions", sortable: false, width: "5rem" },
+    ],
+    RespHeaders: [
+      { text: "CIE10", value: "diagnostico", sortable: false, width: "10rem" },
+      { text: "Codigo", value: "Codigo", sortable: false, width: "5rem" },
+      { text: "Nombre", value: "Nombre", sortable: false },
       { text: "", value: "actions", sortable: false, width: "5rem" },
     ],
   }),
@@ -578,6 +672,24 @@ export default {
       diente.condiciones = new Map(alter);
       this.updateDientesActuales(diente);
       //this.condiciones = new Map(alter);
+    },
+    cargaDiagnostico(data) {
+      let temp = {
+        clasificacion_id: null,
+        diagnostico_id: data.IdDiagnostico,
+        CodigoCIE10: data.CodigoCIE10,
+        Descripcion: data.Descripcion,
+      };
+      this.form.diagnosticos.push(temp);
+    },
+    cargaTratamiento(data) {
+      let temp = {
+        diagnostico_id: null,
+        factcattratamiento_id: data.IdProducto,
+        Codigo: data.Codigo,
+        Nombre: data.Nombre,
+      };
+      this.form.factCatTratamientos.push(temp);
     },
   },
 };

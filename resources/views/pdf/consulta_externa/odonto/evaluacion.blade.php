@@ -29,6 +29,9 @@ $dientesActuales = $evaluacion->dientesActuales;
 $riesgoCariesIni = needle($evaluacion->riesgo_caries_ini);
 $riesgoCariesFin = needle($evaluacion->riesgo_caries_fin);
 $tratamientos = $evaluacion->tratamientos;
+$factCatTratamientos = collect($evaluacion->factCatTratamientos);
+$factCatTratamientosGroped = $factCatTratamientos->groupBy('diagnostico_text');
+//dd($factCatTratamientosGroped);
 //dd($dientesIniciales, $odontograma);
 @endphp
 
@@ -157,20 +160,40 @@ $tratamientos = $evaluacion->tratamientos;
             </td>
         </tr>
     </table>
-    <div style="page-break-before: always;"></div>
-    <table width="100%">
-        <thead>
-            <tr>
-                <td class="text-center">
-                    <h3> <b>HOJA DE TRATAMIENTO ODONTOLÓGICO</b> </h3>
-                </td>
-            </tr>
-        </thead>
+    <table width="100%" class="mt-3">
+        <tbody>
+            @foreach ($factCatTratamientosGroped as $diag => $factCatTratamientos)
+                <tr>
+                    <td class="border-bottom-1">
+                        <b>DIAGNÓSTICO: </b> {{ $diag }} ({{$factCatTratamientos[0]['CodigoCIE10']}})
+                    </td>
+                </tr>
+                <tr>
+                    <td class="border-none">
+                        <b>TRATAMIENTOS: </b>
+                        @foreach ($factCatTratamientos as $factCatTratamiento)
+                        ({{ $factCatTratamiento['Codigo'] }}) {{ $factCatTratamiento['Nombre'] }} ,
+                        @endforeach
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
     </table>
-    @foreach ($tratamientos as $tratamiento)
-        @include('pdf.consulta_externa.odonto.components.tratamiento')
-    @endforeach
-
+    @if (count($tratamientos) > 0)
+        <div style="page-break-before: always;"></div>
+        <table width="100%">
+            <thead>
+                <tr>
+                    <td class="text-center">
+                        <h3> <b>HOJA DE TRATAMIENTO ODONTOLÓGICO</b> </h3>
+                    </td>
+                </tr>
+            </thead>
+        </table>
+        @foreach ($tratamientos as $tratamiento)
+            @include('pdf.consulta_externa.odonto.components.tratamiento')
+        @endforeach
+    @endif
 </body>
 
 </html>
@@ -235,7 +258,7 @@ $tratamientos = $evaluacion->tratamientos;
     }
 
     .red--text {
-        color: red !important
+        color: rgb(255, 0, 200) !important
     }
 
     .blue--text {

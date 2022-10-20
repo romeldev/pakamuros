@@ -14,6 +14,7 @@ class TratamientoResource extends JsonResource
      */
     public function toArray($request)
     {
+        $tratamientos = $this->odontoFactCatTratamientos;
         return [
             'id' => $this->id,
             'edad' => $this->edad,
@@ -29,15 +30,29 @@ class TratamientoResource extends JsonResource
             'especialista_id' => $this->especialista_id,
             'especialista' => $this->especialista,
             'especialista_text' => $this->especialista->FullName,
-            'diagnosticos' => $this->diagnosticos,
+            'diagnosticos' => $this->odontodiagnosticos->map(function ($item) {
+                return [
+                    'diagnostico_id' => $item->diagnostico_id,
+                    'clasificacion_id' => $item->clasificacion_id,
+                    'Descripcion' => $item->diagnostico->Descripcion,
+                    'CodigoCIE10' => $item->diagnostico->CodigoCIE10,
+                ];
+            }),
             //'diagnosticos_text' => $this->diagnosticos->implode('Descripcion', ', '),
             //IMPLDODE DIAGNOSTICOS WITH DESCRIPTION AND CODIGOCIE10
-            'diagnosticos_text' => $this->diagnosticos->map(function ($item) {
-                return $item->Descripcion . ' (' . $item->CodigoCIE10 . ')';
+            'diagnosticos_text' => $this->odontodiagnosticos->map(function ($item) {
+                return $item->diagnostico->Descripcion . ' (' . $item->diagnostico->CodigoCIE10 . ')';
             })->implode(', '),
-            'tratamientos' => $this->factCatTratamientos,
-            'tratamientos_text' => $this->factCatTratamientos->map(function ($item) {
-                return $item->Nombre . ' (' . $item->Codigo . ')';
+            'factCatTratamientos' => $tratamientos->map(function ($item) {
+                return [
+                    'factcattratamiento_id' => $item->factcattratamiento_id,
+                    'diagnostico_id' => $item->diagnostico_id,
+                    'Nombre' => $item->factcattratamiento->Nombre,
+                    'Codigo' => $item->factcattratamiento->Codigo,
+                ];
+            }),
+            'tratamientos_text' => $tratamientos->map(function ($item) {
+                return $item->factcattratamiento->Nombre . ' (' . $item->factcattratamiento->Codigo . ')';
             })->implode(', '),
             'fecha' => $this->created_at->format('d-m-Y'),
         ];

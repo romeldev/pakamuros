@@ -14,14 +14,15 @@ class EvaluacionCRUDResource extends JsonResource
      */
     public function toArray($request)
     {
+        $tratamientos = $this->odontoFactCatTratamientos;
         $dientesIni = $this->dientesIniciales->groupBy('diente_id')->map(function ($item) {
             return new PreProcDienteResource($item);
         });
         $lastTratamiento = $this->lastTratamiento;
         $dientesActuales = (isset($lastTratamiento['condDientes'])) ?
-        $lastTratamiento->condDientes->groupBy('diente_id')->map(function ($item) {
-            return new PreProcDienteResource($item);
-        }) : $dientesIni;
+            $lastTratamiento->condDientes->groupBy('diente_id')->map(function ($item) {
+                return new PreProcDienteResource($item);
+            }) : $dientesIni;
         return [
             'id' => $this->id,
             'atencion_id' => $this->atencion_id,
@@ -51,7 +52,27 @@ class EvaluacionCRUDResource extends JsonResource
             'fecha_ultimo_tratamiento' => dateFormat($this->fecha_ultimo_tratamiento),
             'riesgo_caries_ini' => new RiesgoCariesResource($this->riesgoCariesInicial),
             'riesgo_caries_fin' => new  RiesgoCariesResource($this->riesgoCariesFinal),
-            'tratamientos' => TratamientoResource::collection($this->tratamientos) ,
+            'tratamientos' => TratamientoResource::collection($this->tratamientos),
+            'factCatTratamientos' => $tratamientos->map(function ($item) {
+                return [
+                    'factcattratamiento_id' => $item->factcattratamiento_id,
+                    'Nombre' => $item->factcattratamiento->Nombre,
+                    'Codigo' => $item->factcattratamiento->Codigo,
+                    'diagnostico_id' => $item->diagnostico_id,
+                    'clasificacion_id' => $item->clasificacion_id,
+                    'diagnostico_text' => $item->diagnostico->Descripcion,
+                    'CodigoCIE10' => $item->diagnostico->CodigoCIE10,
+                ];
+            }),
+            'diagnosticos' => $this->odontodiagnosticos->map(function ($item) {
+                return [
+                    'diagnostico_id' => $item->diagnostico_id,
+                    'clasificacion_id' => $item->clasificacion_id,
+                    'Descripcion' => $item->diagnostico->Descripcion,
+                    'CodigoCIE10' => $item->diagnostico->CodigoCIE10,
+                ];
+            }),
+            'observaciones' => $this->observaciones,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

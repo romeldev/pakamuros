@@ -3,21 +3,22 @@
     <v-dialog v-model="showModal" persistent :max-width="dialogWidth">
       <v-card>
         <v-card-title>
-          <h6>BUSCAR DIAGÓSTICO</h6>
+          <h6>BUSCAR TRATAMIENTO</h6>
         </v-card-title>
         <v-card-text class="pb-0">
-          <v-row>
-            <v-col sm="3">
+          <div class="row">
+            <div class="col-md-3">
               <v-select
                 dense
                 outlined
                 label="Tip. Busq. Diagnóstico"
                 v-model="tipBusqueda"
+                hide-details
                 :items="tiposBusquedas"
                 persistent-hint
               ></v-select>
-            </v-col>
-            <v-col cols="9">
+            </div>
+            <div class="col-md-9">
               <v-text-field
                 dense
                 outlined
@@ -25,11 +26,12 @@
                 :rules="reglaNull"
                 v-model="valorBusqueda"
                 append-icon="mdi-magnify"
+                hide-details
                 @click:append="getRecordsByFilter(true)"
                 v-on:keyup.enter="getRecordsByFilter(true)"
               ></v-text-field>
-            </v-col>
-          </v-row>
+            </div>
+          </div>
 
           <v-data-table
             :headers="headers"
@@ -124,6 +126,7 @@ export default {
         align: "start",
         sortable: false,
         value: "Codigo",
+        width: "5rem"
       },
       { text: "Nombre", value: "Nombre" },
       { text: "", value: "actions", sortable: false, width: "5rem" },

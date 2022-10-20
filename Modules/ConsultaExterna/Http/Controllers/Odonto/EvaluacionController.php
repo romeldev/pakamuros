@@ -12,7 +12,6 @@ use Modules\ConsultaExterna\Http\Resources\Odonto\EvaluacionResource;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
 use Modules\ConsultaExterna\Models\Odonto\CondicionDiente;
 use Modules\ConsultaExterna\Models\Odonto\Evaluacion;
-use Modules\ConsultaExterna\Models\Odonto\IndHigOralSimp;
 use Modules\ConsultaExterna\Models\Odonto\Odontograma;
 use Modules\ConsultaExterna\Models\Odonto\RiesgoCaries;
 
@@ -26,22 +25,58 @@ class EvaluacionController extends Controller
         return response()->json($data);
     }
 
+    public function store(EvaluacionRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $riesgoCariesIniRaw = $request->riesgo_caries_ini;
+            $riesgoCariesFinRaw = $request->riesgo_caries_fin;
+            $factCatTratamientosRaw = $request->factCatTratamientos;
+            $riesgoCariesIni = RiesgoCaries::storeOrUpdate($riesgoCariesIniRaw);
+            $riesgoCariesFin = RiesgoCaries::storeOrUpdate($riesgoCariesFinRaw);
+            $evaluacion = Evaluacion::create($request->all());
+            //dd($factCatTratamientos);
+            $evaluacion->syncDiagnosticos($request->diagnosticos);
+            $evaluacion->syncFactCatTratamientos($factCatTratamientosRaw);
+            $evaluacion->riesgo_caries_ini_id = $riesgoCariesIni->id;
+            $evaluacion->riesgo_caries_fin_id = $riesgoCariesFin->id;
+            $evaluacion->save();
+            $dientesIni = $request->dientesIniciales;
+            CondicionDiente::storeCondicionesDientes($dientesIni, $evaluacion->id);
+            auditStore('ce_odont_evaluaciones','Registrar', $evaluacion->id,$evaluacion->toJson(), false);
+            DB::commit();
+            return new EvaluacionCRUDResource($evaluacion);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
+    public function update(Evaluacion $evaluacion, EvaluacionRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $riesgoCariesRaw = $request->riesgo_caries_fin;
+            $factCatTratamientos = $request->factCatTratamientos;
+            $riesgoCaries = RiesgoCaries::storeOrUpdate($riesgoCariesRaw);
+            $evaluacion->riesgo_caries_fin_id = $riesgoCaries->id;
+            $evaluacion->observaciones = $request->observaciones;
+            $evaluacion->save();
+            $evaluacion->syncFactCatTratamientos($factCatTratamientos);
+            //$dientesIni = $request->dientesActuales;
+           // $this->storeCondicionesDientes($dientesIni, $evaluacion->id,666);
+            auditStore('ce_odont_evaluaciones','Actualizar', $evaluacion->id,json_encode($riesgoCaries), false);
+            DB::commit();
+            return new EvaluacionCRUDResource($evaluacion);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
     public function crudResource(Evaluacion $evaluacion)
     {
         return new EvaluacionCRUDResource($evaluacion);
-    }
-
-    public function records(Request $request)
-    {
-        $raw = $this->getRecords();
-        return EvaluacionResource::collection($raw->paginate());
-    }
-
-    private function getRecords()
-    {
-        $query = Evaluacion::query()->orderBy('fecha_ultimo_tratamiento', 'desc');
-
-        return $query;
     }
 
     public function print(Evaluacion $evaluacion, Request $request)
@@ -66,43 +101,16 @@ class EvaluacionController extends Controller
         return $pdf->stream();
     }
 
-    public function store(EvaluacionRequest $request)
+    public function records(Request $request)
     {
-        DB::beginTransaction();
-        try {
-            $riesgoCariesIniRaw = $request->riesgo_caries_ini;
-            $riesgoCariesFinRaw = $request->riesgo_caries_fin;
-            $riesgoCariesIni = RiesgoCaries::storeOrUpdate($riesgoCariesIniRaw);
-            $riesgoCariesFin = RiesgoCaries::storeOrUpdate($riesgoCariesFinRaw);
-            $evaluacion = Evaluacion::create($request->all());
-            $evaluacion->riesgo_caries_ini_id = $riesgoCariesIni->id;
-            $evaluacion->riesgo_caries_fin_id = $riesgoCariesFin->id;
-            $evaluacion->save();
-            $dientesIni = $request->dientesIniciales;
-            CondicionDiente::storeCondicionesDientes($dientesIni, $evaluacion->id);
-            DB::commit();
-            return new EvaluacionResource($evaluacion);
-        } catch (\Throwable $th) {
-            DB::rollBack();
-            return response()->json(['error' => $th->getMessage()], 500);
-        }
+        $raw = $this->getRecords();
+        return EvaluacionResource::collection($raw->paginate());
     }
 
-    public function update(Evaluacion $evaluacion, EvaluacionRequest $request)
+    private function getRecords()
     {
-        DB::beginTransaction();
-        try {
-            $riesgoCariesRaw = $request->riesgo_caries_fin;
-            $riesgoCaries = RiesgoCaries::storeOrUpdate($riesgoCariesRaw);
-            $evaluacion->riesgo_caries_fin_id = $riesgoCaries->id;
-            $evaluacion->save();
-            //$dientesIni = $request->dientesActuales;
-           // $this->storeCondicionesDientes($dientesIni, $evaluacion->id,666);
-            DB::commit();
-            return new EvaluacionResource($evaluacion);
-        } catch (\Throwable $th) {
-            DB::rollBack();
-            return response()->json(['error' => $th->getMessage()], 500);
-        }
+        $query = Evaluacion::query()->orderBy('fecha_ultimo_tratamiento', 'desc');
+
+        return $query;
     }
 }

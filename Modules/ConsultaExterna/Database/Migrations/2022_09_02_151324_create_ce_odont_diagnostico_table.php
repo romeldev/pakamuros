@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateCeOdontDiagnosticoTratamientoTable extends Migration
+class CreateCeOdontDiagnosticoTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,12 @@ class CreateCeOdontDiagnosticoTratamientoTable extends Migration
      */
     public function up()
     {
-        Schema::create('ce_odont_diagnostico_tratamiento', function (Blueprint $table) {
+        Schema::create('ce_odont_diagnosticos', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('evaluacion_id')->nullable()->constrained('ce_odont_evaluaciones');
             $table->foreignId('tratamiento_id')->nullable()->constrained('ce_odont_tratamientos');
             $table->foreignId('diagnostico_id');
+            $table->foreignId('clasificacion_id');
         });
     }
 
@@ -27,6 +29,6 @@ class CreateCeOdontDiagnosticoTratamientoTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ce_odont_diagnostico_tratamiento');
+        Schema::dropIfExists('ce_odont_diagnosticos');
     }
 }

@@ -28,6 +28,7 @@ class CreateCeOdontEvaluacionesTable extends Migration
             $table->string('edad_gestacional',20)->nullable();
             $table->dateTime('fecha_ultimo_tratamiento')->useCurrent();
             $table->unsignedBigInteger('especialista_id');
+            $table->text('observaciones')->nullable();
 
             $table->timestamps();
         });

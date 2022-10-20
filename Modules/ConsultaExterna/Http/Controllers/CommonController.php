@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
+use App\Models\Configuracion\SubclasificacionDiagnostico;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -39,6 +40,7 @@ class CommonController extends Controller
         $data['condiciones'] = Condicion::DisplaySelect();
         $data['etapas_vida'] = EtapaVida::DisplaySelect();
         $data['especialistas'] = User::DisplaySelect();
+        $data['subclasificacionDiagnostico'] = SubclasificacionDiagnostico::WhereClasificacionIn([1])->DisplaySelect();
 
         return $data;
     }
