@@ -68,9 +68,12 @@ class TriajeResource extends JsonResource
             'created_at' => $this->created_at,
 
             // RELACIONES
-            'ServicioEnvio' => $this->servicioEnvio->Nombre,
             'Empleado' => $this->empleado->ApellidosNombres,
             'DiagnosticoIngreso' => $this->diagnosticoIngreso->CodigoNombre,
+
+            'ServicioEnvio' => $this->servicioEnvio->Nombre,
+            'EsObservacionEmergencia' => $this->servicioEnvio->EsObservacionEmergencia,
+            'IdEspecialidad' => $this->servicioEnvio->IdEspecialidad,
         ];
     }
 }

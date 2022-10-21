@@ -33,7 +33,6 @@
                     ></v-text-field>
                 </v-col>
 
-
                 <!-- NombreEstablecimientoOrigen (IdEstablecimientoOrigen) -->
                 <v-col cols="12">
                     <v-text-field dense
@@ -47,7 +46,7 @@
                         append-icon="mdi-magnify"
                         @click:append="$refs.buscarEstablecimiento.openForm()"
                     ></v-text-field>
-                    <BuscarEstablecimiento ref="buscarEstablecimiento" @selected="handleBuscarEstablecimiento" />
+                    <BuscarEstablecimiento ref="buscarEstablecimiento" @click:select="handleBuscarEstablecimiento" />
                 </v-col>
             </v-row>
         </v-card-text>
@@ -74,9 +73,9 @@ export default {
     },
 
     methods: {
-        handleBuscarEstablecimiento(establecimiento){
-            this.form.IdEstablecimientoOrigen = establecimiento.IdEstablecimiento
-            this.form.NombreEstablecimientoOrigen = establecimiento.codigo+' - '+establecimiento.Nombre
+        handleBuscarEstablecimiento({item}){
+            this.form.IdEstablecimientoOrigen = item.IdEstablecimiento
+            this.form.NombreEstablecimientoOrigen = item.Codigo+' - '+item.Nombre
             this.$refs.buscarEstablecimiento.closeForm()
         },
     }

@@ -19,7 +19,7 @@ class PacienteController extends Controller
 {
     public function index(Request $request)
     {
-        $itemsPerPage = $request->itemsPerPage?? 10;
+        $itemsPerPage = $request->itemsPerPage?? -1;
         $query = Paciente::with(['historia', 'tipoNumeracion']);
 
         if($request->NroDocumento) $query->where('NroDocumento', $request->NroDocumento);

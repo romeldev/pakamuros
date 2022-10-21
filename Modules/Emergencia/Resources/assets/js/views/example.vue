@@ -1,18 +1,19 @@
 <template>
     <div>
-        example.vue
-        <v-btn @click="printInvoice()">printInvoice</v-btn>
+        <v-btn @click="click()">CLICK</v-btn>
+
+        <BuscarEstablecimiento ref="BuscarEstablecimiento" />
     </div>
 </template>
 
 <script>
+
 export default {
 
 
     methods: {
-        printInvoice() {
-            const url = `/emergencia/atenciones/123/print-ticket`
-            window.open(url,'_blank');
+        click() {
+            this.$refs.BuscarEstablecimiento.openForm()
         },
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Services\Procedure;
 use App\SIGH\SIGHCommon\Diagnostico;
@@ -12,6 +13,7 @@ use App\SIGH\SIGHCommon\SisFiliacion;
 use App\SIGH\SIGHMaster\CatalogoBienInsumoHosp;
 use App\SIGH\SIGHMaster\CatalogoServicioHosp;
 use App\SIGH\SIGHMaster\Distrito;
+use App\SIGH\SIGHMaster\Establecimiento;
 use Illuminate\Support\Facades\DB;
 use sghPuntosCargaBasicos;
 
@@ -275,28 +277,29 @@ class BuscarController extends Controller
 
     public function searchEstablecimientos(Request $request)
     {
-        // exec EstablecimientosFiltrar
-        // where  Establecimientos.Codigo = ''04210''
-        // and  Establecimientos.Nombre like ''%Gral%''
-        // and  Establecimientos.IdDistrito = 60801
-        // and  Departamentos.IdDepartamento = 6
-        // and  Provincias.IdProvincia = 608
+        $itemsPerPage = $request->itemsPerPage?? -1;
 
-        $lcFiltro = "";
-        $conditions = [];
+        $query = Establecimiento::with(['distrito.provincia.departamento']);
 
-        if($request->codigo) $conditions[] = "Establecimientos.Codigo = \"$request->codigo\"";
-        if($request->nombre) $conditions[] = "Establecimientos.Nombre like \"%$request->nombre%\"";
-        if($request->distrito_id) $conditions[] = "Establecimientos.IdDistrito = $request->distrito_id";
-        if($request->provincia_id) $conditions[] = "Provincias.IdProvincia = $request->provincia_id";
-        if($request->departamento_id) $conditions[] = "Departamentos.IdDepartamento = $request->departamento_id";
+        $request->Codigo && $query->where('Codigo', $request->codigo);
+        $request->Nombre && $query->where('Nombre', 'like', "%$request->Nombre%");
+        $request->IdDistrito && $query->where('IdDistrito', $request->IdDistrito);
 
-        if(count($conditions)){
-            $lcFiltro .= " where ". implode(" and ", $conditions);
+        if($request->IdProvincia) {
+            $query->whereHas('distrito', function($query) use($request) {
+                return $query->where('IdProvincia', $request->IdProvincia);
+            });
         }
 
-        $data = Procedure::EstablecimientosFiltrar($lcFiltro);
-        return response()->json($data);
+        if($request->IdDepartamento) {
+            $query->whereHas('distrito.provincia', function($query) use($request) {
+                return $query->where('IdDepartamento', $request->IdDepartamento);
+            });
+        }
+
+        // $data = $query->paginate($itemsPerPage);
+        $data = $query->paginate($itemsPerPage);
+        return BuscarEstablecimientoResource::collection($data);
     }
 
     public function searchDiagnosticos(Request $request)
@@ -583,9 +586,6 @@ class BuscarController extends Controller
 
             $saldos = [];
         }
-
-
-
         return response()->json([
             'precios' => $precios,
             'saldos' => $saldos,

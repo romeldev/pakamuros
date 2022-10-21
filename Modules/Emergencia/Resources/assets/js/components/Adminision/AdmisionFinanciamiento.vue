@@ -8,7 +8,6 @@
                 :loading="loadingAfiliacion"
                 v-if="this.form.IdPaciente"
             >
-                SIS
                 <v-icon small>mdi-magnify</v-icon>SIS
             </v-btn>
         </v-card-subtitle>
@@ -154,7 +153,6 @@ export default {
 
 
                 this.tiposFinanciamiento = data.financiamiento_tipos.map( x => {
-                    console.log(x)
                     return {
                         ...x,
                         value: parseInt(x.IdTipoFinanciamiento),

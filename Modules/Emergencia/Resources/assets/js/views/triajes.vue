@@ -33,6 +33,14 @@ export default {
     },
 
     async mounted() {
+
+        // this.$store.dispatch('emergencia/repo/buscarPacientePorDocumento', {NroDocumento: '72918104'})
+        // this.$store.dispatch('emergencia/repo/getMedicosPorServicio', {IdServicio: '37'})
+        // this.$store.dispatch('emergencia/repo/getMedicosPorEspecialidad', {IdEspecialidad: '1'})
+
+        // this.$store.dispatch('repo/ubigeo/departamentos')
+        this.$store.dispatch('repo/ubigeo/provincias', {IdDepartamento: 1})
+
     },
 
     methods: {

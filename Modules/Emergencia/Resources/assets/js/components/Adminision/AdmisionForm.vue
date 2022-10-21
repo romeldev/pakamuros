@@ -1,26 +1,37 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="700"
+        scrollable width="900"
+        persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
         <v-card :loading="loading">
             <v-card-title>
-                <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }}
-                <v-chip small color="success" outlined
-                    v-if="form.IdCuentaAtencion"
-                    class="ml-3"
-                >
-                    CTA: {{form.IdCuentaAtencion}}
-                </v-chip>
 
-                <BuscarTriaje ref="BuscarTriaje" />
+                <v-row>
+                    <v-col cols="12" class="d-flex">
+                        <v-icon left v-if="icon">{{icon}}</v-icon>
+                        {{ title }}
+                        <v-chip small color="success" outlined
+                            v-if="form.IdCuentaAtencion"
+                            class="ml-3"
+                        >
+                            CTA: {{form.IdCuentaAtencion}}
+                        </v-chip>
 
-                <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
+                        <BuscarTriaje
+                            ref="BuscarTriaje"
+                            @loaded="handleBuscarTriaje"
+                            :form="form"
+                            :paciente.sync="paciente"
+                        />
+
+                        <v-spacer></v-spacer>
+                        <v-btn icon @click="closeForm()">
+                            <v-icon>mdi-close</v-icon>
+                        </v-btn>
+                    </v-col>
+                </v-row>
             </v-card-title>
             <v-card-text>
                 <v-row>
@@ -134,9 +145,8 @@
                                         </v-text-field>
                                     </v-col>
 
-
                                     <!-- RecienNacido -->
-                                    <v-col cols="4">
+                                    <!-- <v-col cols="4">
                                         <v-checkbox dense
                                             label="¿RN?"
                                             v-model="form.RecienNacido"
@@ -144,7 +154,7 @@
                                             :error="form.errors.has('RecienNacido')"
                                             :error-messages="form.errors.get('RecienNacido')"
                                         ></v-checkbox>
-                                    </v-col>
+                                    </v-col> -->
 
                                     <!-- IdCamaIngreso -->
                                     <v-col cols="12" v-if="form.EsObservacionEmergencia==1">
@@ -163,8 +173,6 @@
                                     <v-col cols="12">
                                         <v-select dense
                                             :items="meta.gravedades"
-                                            item-value="IdTipoGravedad"
-                                            item-text="Descripcion"
                                             label="Gravedad"
                                             v-model="form.IdTipoGravedad"
                                             hide-details="auto"
@@ -250,6 +258,8 @@ import AtencionCausasEM from './AdmisionCausasEM.vue'
 import AdmisionReferencia from './AdmisionReferencia.vue'
 import BuscarTriaje from './BuscarTriaje.vue'
 
+import { mapActions } from 'vuex'
+
 export default {
     components: {
         AdmisionPaciente,
@@ -269,6 +279,8 @@ export default {
 
             IdAtencion: null,
             form: new Form({
+                TieneTriaje: false,
+                IdTriaje: null,
                 IdPaciente: null,
                 // ATENCION
                 IdAtencion: null,
@@ -322,7 +334,6 @@ export default {
 
             servicioIngreso: null,
 
-
             actions: 'create',
 
             meta: {
@@ -343,11 +354,7 @@ export default {
             action: null,
             searching: false,
 
-            paciente: {
-                IdPaciente: null,
-                FechaNacimiento: null,
-                IdTipoSexo: null,
-            },
+            paciente: {},
 
             loadingMedicos: false,
             loadingCamas: false,
@@ -361,18 +368,63 @@ export default {
     },
 
     methods: {
-        handleChangePaciente(paciente) {
-            // console.log('handleChangePaciente', paciente)
+        ...mapActions({
+            getMedicosPorServicio2: 'emergencia/repo/getMedicosPorServicio',
+            getCamasPorSercicio2: 'emergencia/repo/getCamasPorSercicio',
+        }),
+
+        async handleBuscarTriaje({item}) {
+            if(item==null) {
+                this.TieneTriaje = false
+                return false
+            }
+
+            this.form.clear()
+            this.form.reset()
+            this.paciente = {}
+            this.form.TieneTriaje = true
+            this.form.IdTriaje = item.Id
+            this.form.FechaHoraIngreso = this.$moment().format('YYYY-MM-DDTHH:mm')
+            this.form.IdOrigenAtencion = item.IdOrigenAtencion
+            this.form.IdServicioIngreso = item.IdServicioEnvio
+            this.form.IdTipoGravedad = item.IdTipoGravedad
+
+            this.form.IdEspecialidad = item.IdEspecialidad
+            this.form.EsObservacionEmergencia = item.EsObservacionEmergencia
+
+            this.getMedicosPorEspecialidad()
+
+            if(this.form.EsObservacionEmergencia==1) this.getCamasPorServicio()
+
+            // const paciente = await this.$store.dispatch('repo/main/pacientePorDocumento', {
+            //     IdDocIdentidad: item.IdDocIdentidad,
+            //     NroDocumento: item.NroDocumento,
+            // })
+
+            this.$store.dispatch('repo/main/pacientePorDocumento', {
+                IdDocIdentidad: item.IdDocIdentidad,
+                NroDocumento: item.NroDocumento,
+            }).then(paciente => {
+                if( paciente ){
+                    this.form.IdPaciente = paciente.IdPaciente
+                    this.$refs.AdmisionPaciente.getPaciente(this.form.IdPaciente)
+                }
+            })
+        },
+
+        handleChangePaciente({item}) {
+            // console.log('handleChangePaciente', item)
             if(this.action=='create'){
+                this.paciente = item
                 this.form.idSiasis = null
                 this.form.IdFuenteFinanciamiento = null
                 this.form.IdFormaPago = null
 
-                this.form.IdPaciente = paciente.IdPaciente
-                this.form.Edad = paciente.Edad
-                this.form.IdTipoEdad = paciente.IdTipoEdad
-                this.form.IdTipoSexo = paciente.IdTipoSexo
-                this.$refs.AtencionFinanciamiento.getAfiliacion(paciente.IdPaciente)
+                this.form.IdPaciente = item.IdPaciente
+                this.form.Edad = item.Edad
+                this.form.IdTipoEdad = item.IdTipoEdad
+                this.form.IdTipoSexo = item.IdTipoSexo
+                this.$refs.AtencionFinanciamiento.getAfiliacion(item.IdPaciente)
             }
         },
 
@@ -396,17 +448,14 @@ export default {
                 this.loadingMedicos = true
                 this.medicosIngreso = []
 
-                const params = {
-                    service: 'getMedicosPorEspecialidad',
+                const items = await this.$store.dispatch('repo/main/medicosPorEspecialidad', {
                     IdEspecialidad: this.form.IdEspecialidad
-                }
-                const {data} = await this.form.get('/emergencia/common', {params})
+                })
 
-                this.medicosIngreso = data.map( x => {
+                this.medicosIngreso = items.map( x => {
                     return {
-                        ...x,
                         value: x.IdMedico,
-                        text: [x.ApellidoPaterno, x.ApellidoMaterno, x.Nombres].join(" ")
+                        text: x.Empleado
                     }
                 })
             } catch (error) {
@@ -424,9 +473,13 @@ export default {
                     service: 'getCamasPorServicio',
                     IdServicio: this.form.IdServicioIngreso
                 }
-                const {data} = await this.form.get('/emergencia/common', {params})
+                // const {data} = await this.form.get('/emergencia/common', {params})
 
-                this.camasIngreso = data.map( x => {
+                const items = await this.$store.dispatch('repo/main/camasPorServicio', {
+                    IdServicio: this.form.IdServicioIngreso
+                })
+
+                this.camasIngreso = items.map( x => {
                     const disabled = x.IdPaciente==this.form.IdPaciente? false: (x.IdEstadoCama!=1)
                     const paciente = disabled? [x.ApellidoPaterno, x.ApellidoMaterno, x.PrimerNombre].join(" "): ""
                     return {
@@ -443,7 +496,6 @@ export default {
             }
         },
 
-
         handleOrigen() {
             this.form.IdTipoReferenciaOrigen = null
             this.form.NroReferenciaOrigen = null
@@ -454,6 +506,7 @@ export default {
         openForm({action='create', item=null, index=null}){
             this.form.clear()
             this.form.reset()
+
             this.dialog = true
             this.action = action
             this.index = index
@@ -464,6 +517,12 @@ export default {
             }else{
                 this.form.FechaHoraIngreso = this.$moment().format('YYYY-MM-DDTHH:mm')
             }
+
+
+            this.$nextTick( () => {
+                this.$refs.BuscarTriaje.form.reset()
+                this.$refs.BuscarTriaje.form.clear()
+            })
         },
 
         closeForm(){
@@ -535,8 +594,6 @@ export default {
                 this.saving = false
             }
         },
-
-
     }
 }
 </script>

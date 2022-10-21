@@ -13,6 +13,19 @@ export default {
     },
 
     actions: {
+        fetchRepo( store, params ) {
+            return new Promise((resolve, reject) => {
+                axios.get(`/repo`, {params})
+                .then( ({data}) => {
+                    resolve(data.data)
+                    return data.data
+                }, err => {
+                    reject(err)
+                    return null
+                })
+            })
+        },
+
         fetchPaciente({ getters, commit, dispatch }, {IdPaciente}) {
             return new Promise((resolve, reject) => {
                 axios.get(`/emergencia/pacientes/${IdPaciente}`)
@@ -26,7 +39,7 @@ export default {
             })
         },
 
-        buscarPacientePorDocumento({ getters, commit, dispatch }, {NroDocumento, IdDocIdentidad=1}) {
+        buscarPacientePorDocumento({ dispatch }, {NroDocumento, IdDocIdentidad=1}) {
             return dispatch('fetchRepo', {
                 service: 'buscarPacientePorDocumento',
                 IdDocIdentidad,
@@ -34,17 +47,25 @@ export default {
             })
         },
 
-        fetchRepo( store, params ) {
-            return new Promise((resolve, reject) => {
-                axios.get(`/repo`, {params})
-                .then( ({data}) => {
-                    resolve(data.data)
-                    return data.data
-                }, err => {
-                    reject(err)
-                    return null
-                })
+        getMedicosPorEspecialidad({ dispatch }, {IdEspecialidad}) {
+            return dispatch('fetchRepo', {
+                service: 'getMedicosPorEspecialidad',
+                IdEspecialidad,
             })
-        }
+        },
+
+        getMedicosPorServicio({ dispatch }, {IdServicio}) {
+            return dispatch('fetchRepo', {
+                service: 'getMedicosPorServicio',
+                IdServicio,
+            })
+        },
+
+        getCamasPorServicio({ dispatch }, {IdServicio}) {
+            return dispatch('fetchRepo', {
+                service: 'getCamasPorServicio',
+                IdServicio,
+            })
+        },
     },
 }

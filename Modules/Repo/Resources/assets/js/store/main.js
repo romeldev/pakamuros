@@ -1,0 +1,59 @@
+export default {
+    namespaced: true,
+    state: {
+
+    },
+    getters: {
+
+    },
+    mutations: {
+
+    },
+    actions: {
+        fetch( store, params ) {
+            return new Promise((resolve, reject) => {
+                axios.get(`/repo/main`, {params})
+                .then( ({data}) => {
+                    resolve(data.data)
+                    return data.data
+                }, err => {
+                    reject(err)
+                    return null
+                })
+            })
+        },
+
+        paciente({ dispatch }, {IdPaciente}) {
+            return dispatch('fetch', {
+                resource: 'paciente',
+                IdPaciente,
+            })
+        },
+
+        pacientePorDocumento({ dispatch }, {NroDocumento, IdDocIdentidad=1}) {
+            return dispatch('fetch', {
+                resource: 'pacientePorDocumento',
+                IdDocIdentidad,
+                NroDocumento,
+            })
+        },
+        medicosPorEspecialidad({ dispatch }, {IdEspecialidad}) {
+            return dispatch('fetch', {
+                resource: 'medicosPorEspecialidad',
+                IdEspecialidad,
+            })
+        },
+        medicosPorServicio({ dispatch }, {IdServicio}) {
+            return dispatch('fetch', {
+                resource: 'medicosPorServicio',
+                IdServicio,
+            })
+        },
+        camasPorServicio({ dispatch }, {IdServicio}) {
+            return dispatch('fetch', {
+                resource: 'camasPorServicio',
+                IdServicio,
+            })
+        },
+    },
+}
