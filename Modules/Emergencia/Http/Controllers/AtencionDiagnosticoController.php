@@ -1,0 +1,79 @@
+<?php
+
+namespace Modules\Emergencia\Http\Controllers;
+
+use App\SIGH\SIGHCommon\AtencionDiagnostico;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Http\Requests\AtencionDiagnosticoRequest;
+use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
+
+class AtencionDiagnosticoController extends Controller
+{
+    public function index(Request $request)
+    {
+        $request->validate([
+            'IdAtencion' => 'required'
+        ]);
+
+        $data = AtencionDiagnostico::with(['diagnostico'])
+            ->where('IdAtencion', $request->IdAtencion)->get();
+
+        return AtencionDiagnosticoResource::collection($data);
+    }
+
+    public function store(AtencionDiagnosticoRequest $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $atencionDiagnostico = new AtencionDiagnostico();
+            $atencionDiagnostico->IdAtencion = $request->IdAtencion;
+            $atencionDiagnostico->IdDiagnostico = $request->IdDiagnostico;
+            $atencionDiagnostico->IdClasificacionDx = $request->IdClasificacionDx;
+            $atencionDiagnostico->GrupoHIS = 0;
+            $atencionDiagnostico->SubGrupoHIS = 0;
+            $atencionDiagnostico->save();
+            // return new AtencionDiagnosticoResource($atencionDiagnostico);
+            DB::connection('sigh')->commit();
+            return new AtencionDiagnosticoResource($atencionDiagnostico);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function show(AtencionDiagnosticoRequest $atencionDiagnostico)
+    {
+        return new AtencionDiagnosticoResource($atencionDiagnostico);
+    }
+
+    public function update(AtencionDiagnosticoRequest $request, AtencionDiagnostico $atencionDiagnostico)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $atencionDiagnostico->IdDiagnostico = $request->IdDiagnostico;
+            $atencionDiagnostico->save();
+            // return new AtencionDiagnosticoResource($atencionDiagnostico);
+            DB::connection('sigh')->commit();
+            return new AtencionDiagnosticoResource($atencionDiagnostico);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function destroy(AtencionDiagnostico $atencionDiagnostico)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $deleted = $atencionDiagnostico->delete();
+            // return response()->json([ 'deleted' => $deleted ]);
+            DB::connection('sigh')->commit();
+            return response()->json([ 'deleted' => $deleted ]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+}

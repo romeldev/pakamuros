@@ -1,0 +1,450 @@
+<?php
+
+namespace Modules\Emergencia\Http\Controllers;
+
+use App\Models\Configuracion\TiposFinanciamiento;
+use App\Services\Procedure;
+use App\SIGH\SIGHCommon\Cama;
+use App\SIGH\SIGHCommon\Diagnostico;
+use App\SIGH\SIGHCommon\Empleado;
+use App\SIGH\SIGHCommon\MedicoEspecialidad;
+use App\SIGH\SIGHCommon\Servicio;
+use App\SIGH\SIGHCommon\Tarifa;
+use App\SIGH\SIGHCommon\TipoFinanciamiento;
+use App\SIGH\SIGHMaster\DocIdentidad;
+use App\SIGH\SIGHMaster\Edad;
+use App\SIGH\SIGHMaster\EstadoCivil;
+use App\SIGH\SIGHMaster\Etnia;
+use App\SIGH\SIGHMaster\FuenteFinanciamiento;
+use App\SIGH\SIGHMaster\GradoInstruccion;
+use App\SIGH\SIGHMaster\Gravedad;
+use App\SIGH\SIGHMaster\Idioma;
+use App\SIGH\SIGHMaster\NumeracionHistoria;
+use App\SIGH\SIGHMaster\Ocupacion;
+use App\SIGH\SIGHMaster\OrigenAtencion;
+use App\SIGH\SIGHMaster\Pais;
+use App\SIGH\SIGHMaster\Procedencia;
+use App\SIGH\SIGHMaster\Sexo;
+use App\SIGH\SIGHMaster\SubClasificacionDx;
+use App\SIGH\SIGHMaster\SuSaludUPS;
+use App\SIGH\SIGHMaster\TipoReferencia;
+use App\SIGH\SIGHMaster\TipoServicio;
+use App\SIGH\SIGHModels\Emergencia\CausaExternaMorbilidad;
+use App\SIGH\SIGHModels\Emergencia\ClaseAccidente;
+use App\SIGH\SIGHModels\Emergencia\GrupoOcupacionalALAB;
+use App\SIGH\SIGHModels\Emergencia\LugarEvento;
+use App\SIGH\SIGHModels\Emergencia\MotivoAtencion;
+use App\SIGH\SIGHModels\Emergencia\PosicionLesionadoALAB;
+use App\SIGH\SIGHModels\Emergencia\RelacionAgresorVictima;
+use App\SIGH\SIGHModels\Emergencia\Seguridad;
+use App\SIGH\SIGHModels\Emergencia\TipoAgenteAGAN;
+use App\SIGH\SIGHModels\Emergencia\TipoEvento;
+use App\SIGH\SIGHModels\Emergencia\TipoTransporte;
+use App\SIGH\SIGHModels\Emergencia\TipoVehiculo;
+use App\SIGH\SIGHModels\Emergencia\UbicacionLesionado;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+
+class CommonController extends Controller
+{
+    public function index(Request $request)
+    {
+        $func = $request->service;
+        try {
+            return $this->$func($request);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function getMetaAdmisionRegistro($request)
+    {
+        $data['servicio_tipos'] = Procedure::TiposServicioSeleccionarDeEmergencia();
+        $data['origen_tipos'] = Procedure::TiposOrigenAtencionSeleccionarViasDeConsultoriosEmergencia();
+        $data['fuentes_financiamiento'] = Procedure::FuentesFinanciamientoSegunFiltro('UtilizadoEn=2 or UtilizadoEn=3');
+        $data['gravedad_opciones'] = Procedure::TiposGravedadAtencionSeleccionarTodos();
+        $data['referencia_tipos'] = Procedure::TiposReferenciaSeleccionarTodos();
+        $data['causas_externas_morbilidad'] = Procedure::EmergenciaCausaExternaMorbilidadSeleccionarTodos();
+        $data['referencia_servicios'] = Procedure::SuSalud_upsSeleccionarTodos();
+
+
+        // para la informacion del paciente
+        $data['documento_tipos'] = Procedure::TiposDocIdentidadSeleccionarTodos();
+        $data['historia_tipos'] = Procedure::TiposNumeracionHistoriaSeleccionarTodos();
+        $data['sexo_tipos'] = Procedure::TiposSexoSeleccionarTodos();
+        $data['etnias'] = Procedure::EtniaHISseleccionarTodos();
+        $data['idiomas'] = Procedure::TiposIdiomasSeleccionarTodos();
+        $data['estados_civiles'] = Procedure::TiposEstadoCivilTodos();
+        $data['instruccion_grados'] = Procedure::TiposGradoInstruccionTodos();
+        $data['procedencia_tipos'] = Procedure::TiposProcedenciaTodos();
+        $data['ocupaciones'] = Procedure::TiposOcupacionTodos();
+        $data['edad_tipos'] = Procedure::TiposEdadSeleccionarTodos();
+        $data['paises'] = Procedure::PaisesSeleccionarTodos();
+        $data['departamentos'] = Procedure::DepartamentosSeleccionarTodos();
+
+        return response()->json($data);
+    }
+
+    public function getMetaAtencionForm($request)
+    {
+        $data['servicioTipos'] = TipoServicio::whereIn('IdTipoServicio', [2, 4])->get();
+        $data['origenes'] = OrigenAtencion::where('IdTipoServicio', 2)->displaySelect();
+        $data['financiamientos'] = FuenteFinanciamiento::where('esActivo', 1)->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')->displaySelect();
+        $data['gravedades'] = Gravedad::displaySelect();
+        $data['referenciaTipos'] = TipoReferencia::get();
+        $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
+        $data['edades'] = Edad::displaySelect();
+        $data['servicios'] = Servicio::where('IdTipoServicio', 2)->get(['IdServicio', 'IdEspecialidad', 'Codigo', 'Nombre', 'EsObservacionEmergencia']);
+        return response()->json($data);
+    }
+
+    public function getMetaPacienteForm($request)
+    {
+        $data['documentos'] = DocIdentidad::displaySelect();
+        $data['sexos'] = Sexo::displaySelect();
+        $data['etnias'] = Etnia::displaySelect();
+        $data['idiomas'] = Idioma::displaySelect();
+        $data['edades'] = Edad::displaySelect();
+        $data['civiles'] = EstadoCivil::displaySelect();
+        $data['instrucciones'] = GradoInstruccion::displaySelect();
+        $data['procedencias'] = Procedencia::displaySelect();
+        $data['ocupaciones'] = Ocupacion::displaySelect();
+        $data['numeraciones'] = NumeracionHistoria::displaySelect();
+        $data['paises'] = Pais::displaySelect();
+        return response()->json($data);
+    }
+
+    public function getTiposFinanciamientosTarifaSeleccionarPorPlan($request)
+    {
+        // $data['financiamiento_tipos'] = Procedure::TiposFinanciamientosTarifaSeleccionarPorPlan($request->IdFuenteFinanciamiento);
+
+        // $data['financiamiento_tipos'] = Tarifa::with('tipoFinanciamiento')
+        //     ->where('idFuenteFinanciamiento', $request->IdFuenteFinanciamiento)
+        //     ->get()
+        //     ->map(function($item) {
+        //         return $item->tipoFinanciamiento;
+        //     });
+
+        $data['financiamiento_tipos'] = TipoFinanciamiento::whereHas('tarifas', function($query) use ($request){
+                return $query->where('idFuenteFinanciamiento', $request->IdFuenteFinanciamiento);
+            })->get();
+
+        return response()->json($data);
+    }
+
+    public function getMetaAdmisionIndex($request)
+    {
+        $data['servicios'] = Procedure::DevuelveServiciosDelHospitalFiltro('(2,4) ORDER BY dbo.TiposServicio.Descripcion,dbo.Servicios.Nombre');
+        return response()->json($data);
+    }
+
+
+    public function getMetaDinamicCuasasEM($request)
+    {
+        $datasets = $request->datasets;
+        $data = [];
+
+        // EmergenciaLugarEventoSeleccionarTodos
+
+        if( in_array('lugar_evento_list', $datasets)) {
+            $data['lugar_evento_list'] = LugarEvento::displaySelect();
+        }
+        if( in_array('tipo_evento_list', $datasets)) {
+            $data['tipo_evento_list'] = TipoEvento::displaySelect();
+        }
+        if( in_array('seguridad_list', $datasets)) {
+            $data['seguridad_list'] = Seguridad::displaySelect();
+        }
+        if( in_array('relacion_agresor_victima_list', $datasets)) {
+            $data['relacion_agresor_victima_list'] = RelacionAgresorVictima::displaySelect();
+        }
+        if( in_array('clase_accidente_list', $datasets)) {
+            $data['clase_accidente_list'] = ClaseAccidente::displaySelect();
+        }
+        if( in_array('tipo_vehiculo_list', $datasets)) {
+            $data['tipo_vehiculo_list'] = TipoVehiculo::displaySelect();
+        }
+        if( in_array('tipo_transporte_list', $datasets)) {
+            $data['tipo_transporte_list'] = TipoTransporte::displaySelect();
+        }
+        if( in_array('ubicacion_lesionado_list', $datasets)) {
+            $data['ubicacion_lesionado_list'] = UbicacionLesionado::displaySelect();
+        }
+        if( in_array('posicion_lesionado_alab_list', $datasets)) {
+            $data['posicion_lesionado_alab_list'] = PosicionLesionadoALAB::displaySelect();
+        }
+        if( in_array('grupo_ocupacional_alab_list', $datasets)) {
+            $data['grupo_ocupacional_alab_list'] = GrupoOcupacionalALAB::displaySelect();
+        }
+        if( in_array('tipo_agente_agan_list', $datasets)) {
+            $data['tipo_agente_agan_list'] = TipoAgenteAGAN::displaySelect();
+        }
+        return response()->json($data);
+    }
+
+    public function getMedicosPorEspecialidad2($request)
+    {
+        $data = MedicoEspecialidad::where('IdEspecialidad', $request->IdEspecialidad)
+            ->with(['medico.empleado', 'especialidad'])
+            ->get();
+
+        $items = $data->map(function($me) {
+            return [
+                'IdEmpleados' => $me->medico->empleado->IdEmpleado,
+                'Paciente' => $me->medico->empleado->ApellidosNombres,
+                'EsActivo' => $me->medico->empleado->esActivo,
+                'CodigoPlanilla' => $me->medico->empleado->CodigoPlanilla,
+                'IdMedico' => $me->IdMedico,
+                'Colegiatura' => $me->medico->Colegiatura,
+                'Especialidad' => $me->especialidad->Nombre,
+            ];
+        });
+
+        $items = $items->sortBy('Paciente');
+
+        return response()->json(['items' => $items]);
+    }
+
+    public function getMedicosPorEspecialidad($request)
+    {
+        $query = DB::connection('sqlsrv_sigh')->table('Medicos')
+        ->leftJoin('Empleados', 'Medicos.IdEmpleado', 'Empleados.IdEmpleado')
+        ->leftJoin('MedicosEspecialidad', 'Medicos.IdMedico', 'MedicosEspecialidad.IdMedico')
+        ->leftJoin('Especialidades', 'MedicosEspecialidad.IdEspecialidad', 'Especialidades.IdEspecialidad');
+
+        if($request->IdEspecialidad) $query->where('MedicosEspecialidad.IdEspecialidad', $request->IdEspecialidad);
+        $data = $query->select(
+            'Empleados.IdEmpleado',
+            'Medicos.IdMedico',
+            'Empleados.CodigoPlanilla',
+            'Empleados.ApellidoPaterno',
+            'Empleados.ApellidoMaterno',
+            'Empleados.Nombres',
+            'Especialidades.Nombre as Especialidad',
+		    'Medicos.Colegiatura',
+            'Empleados.esActivo'
+        )
+        ->orderBy('Empleados.ApellidoPaterno')
+        ->orderBy('Empleados.ApellidoMaterno')
+        ->orderBy('Empleados.Nombres')
+        ->get();
+
+        $data = $data->map(function($item) {
+            $item->IdMedico = (int) $item->IdMedico;
+            return $item;
+        });
+
+        // $query = MedicoEspecialidad::with(['medico.empleado', 'especialidad']);
+        // if($request->IdEspecialidad) $query->where('IdEspecialidad', $request->IdEspecialidad);
+        // $data = $query->get();
+        // $data = $data->map(function($item) {
+        //     return [
+        //         'IdMedico' => $item->medico->IdMedico,
+        //         'Colegiatura' => $item->medico->Colegiatura,
+        //         'CodigoPlanilla' => $item->medico->empleado->CodigoPlanilla,
+        //         'ApellidoPaterno' => $item->medico->empleado->ApellidoPaterno,
+        //         'ApellidoMaterno' => $item->medico->empleado->ApellidoMaterno,
+        //         'Nombres' => $item->medico->empleado->Nombres,
+        //         'esActivo' => $item->medico->empleado->esActivo,
+        //         'Especialidad' => $item->especialidad->Nombre,
+        //     ];
+        // })->sortBy(['ApellidoPaterno', 'ApellidoMaterno', 'Nombres']);
+
+        return response()->json($data);
+    }
+
+    public function getTipoServicios()
+    {
+        $data['tipo_servicios'] = TipoServicio::displaySelect();
+        return response()->json($data);
+    }
+
+    public function getServiciosPorTipoServicio($request)
+    {
+        $query = DB::connection('sqlsrv_sigh')->table('Servicios')
+        ->leftJoin('Especialidades', 'Servicios.IdEspecialidad', 'Especialidades.IdEspecialidad')
+        ->leftJoin('DepartamentosHospital', 'Especialidades.IdDepartamento', 'DepartamentosHospital.IdDepartamento')
+        ->where('Servicios.idEstado', 1);
+
+        if($request->IdTipoServicio) $query->where('Servicios.IdTipoServicio', $request->IdTipoServicio);
+
+        $data = $query->select(
+            'Servicios.IdServicio',
+            'Servicios.Codigo',
+            'Servicios.Nombre',
+            'Especialidades.IdEspecialidad',
+            'Especialidades.Nombre as Especialidad',
+            'Servicios.CodigoServicioHIS',
+        )
+        ->orderBy('Servicios.Nombre')
+        ->orderBy('Especialidades.Nombre')
+        ->get();
+        return response()->json($data);
+    }
+
+    public function getCamasPorServicio($request)
+    {
+        // $data['camas'] = Procedure::CamasSeleccionarPorServicioUbicacionActual($request->IdServicio);
+        // $data['camas'] = Procedure::CamasSeleccionarDisponibilidadPorServicioUbicacionActual($request->IdServicio);
+
+
+        // select
+        //     IdCama,
+        //     Codigo,
+        //     EstadosCama.Descripcion as Estado,
+        //     tc.Descripcion,
+        //     Pacientes.ApellidoPaterno,
+        //     Pacientes.ApellidoMaterno,
+        //     Pacientes.PrimerNombre,
+        //     Pacientes.SegundoNombre as SegundoNombre
+        //     Pacientes.NroHistoriaClinica
+
+        // from Camas
+        //     left join EstadosCama on Camas.IdEstadoCama = EstadosCama.IdEstadoCama
+        //     left join Pacientes on Camas.IdPaciente = Pacientes.IdPaciente
+        //     left join TiposCama tc  on tc.IdTipoCama=camas.IdTiposCama
+        // where IdServicioPropietario = @IdServicio
+
+        // $query = DB::connection('sigh')->table('Camas')
+        // ->leftJoin('EstadosCama', 'Camas.IdEstadoCama', 'EstadosCama.IdEstadoCama')
+        // ->leftJoin('Pacientes', 'Camas.IdPaciente', 'Pacientes.IdPaciente')
+        // ->leftJoin('TiposCama as tc', 'tc.IdTipoCama', 'Camas.IdTiposCama');
+
+        // if($request->IdServicio) $query->where('IdServicioPropietario', $request->IdServicio);
+
+        // $data = $query->select(
+        //     'IdCama',
+        //     'Codigo',
+        //     'Camas.IdEstadoCama',
+        //     'EstadosCama.Descripcion as Estado',
+        //     'tc.Descripcion',
+        //     'Pacientes.IdPaciente',
+        //     'Pacientes.ApellidoPaterno',
+        //     'Pacientes.ApellidoMaterno',
+        //     'Pacientes.PrimerNombre',
+        //     'Pacientes.SegundoNombre as SegundoNombre',
+        //     'Pacientes.NroHistoriaClinica'
+        // )
+        // ->get();
+
+
+        $query = Cama::with(['estadoCama', 'tipoCama', 'paciente']);
+
+        if($request->IdServicio) $query->where('IdServicioPropietario', $request->IdServicio);
+
+        $data = $query->get();
+
+
+        $data = $data->map(function($cama) {
+            return [
+                'IdCama' => $cama->IdCama,
+                'Codigo' => $cama->Codigo,
+                'IdEstadoCama' => $cama->IdEstadoCama,
+                'Estado' => $cama->estadoCama->Descripcion,
+                'Descripcion' => $cama->tipoCama->Descripcion,
+                'IdPaciente' => $cama->IdPaciente,
+                'ApellidoPaterno' => needle($cama->paciente)->ApellidoPaterno,
+                'ApellidoMaterno' => needle($cama->paciente)->ApellidoMaterno,
+                'PrimerNombre' => needle($cama->paciente)->PrimerNombre,
+                'SegundoNombre' => needle($cama->paciente)->SegundoNombre,
+                'NroHistoriaClinica' => needle($cama->paciente)->NroHistoriaClinica,
+            ];
+        });
+
+
+        return response()->json($data);
+    }
+
+    public function validarInfeccionIntrahos($request)
+    {
+        // 1. Verificamos que el diagnostico de ingreso no tenga infeccion
+        // 2. Verificamos que el dianostico de egreso tenga infeccion
+        // 3. si cumple 1 y 2 entonces se produce una infeccion intrahospitalaria
+        $diagnosticosIngreso = isset($request->diagnosticosIngreso[0])? $request->diagnosticosIngreso: [];
+
+        $diagnosticosEgreso = isset($request->diagnosticosEgreso[0])? $request->diagnosticosEgreso: [];
+
+
+
+
+
+        // 'Valida la infeccion intrahospitalaria
+    }
+
+    public function getDiagnosticos()
+    {
+        $query = DB::connection('sigh')->table('Diagnosticos')->where('EsActivo', 1);
+
+        $data = $query->select(
+            'IdDiagnostico',
+            'CodigoCIEsinPto',
+            'Descripcion',
+            'CodigoCIE10',
+            // 'CodigoCIE9',
+            // 'EsActivo',
+            'FechaInicioVigencia',
+        )
+        ->orderBy('Descripcion')
+        ->orderBy('CodigoCIE2004')
+        ->get();
+        return response()->json($data);
+    }
+
+
+    public function getMetaAtencionDiagnosticoForm($request)
+    {
+        $data['diagnosticos'] = Diagnostico::where('EsActivo', true)->displaySelect();
+        $data['tipos'] = [
+            [ 'value' => 1, 'text' => 'Presuntivo' ],
+            [ 'value' => 2, 'text' => 'Definitivo' ],
+        ];
+        return response()->json($data);
+    }
+
+    public function getMetaTriajeForm($request) {
+
+        $IdTipoServicio = $request->IdTipoServicio;
+        $IdServicioIngreso = $request->IdServicioIngreso;
+
+        $data['edades'] = Edad::displaySelect();
+        $data['sexos'] = Sexo::displaySelect();
+        $data['gravedades'] = Gravedad::displaySelect();
+        $data['motivosAtencion'] = MotivoAtencion::displaySelect();
+        $data['documentosIdentidad'] = DocIdentidad::displaySelect();
+
+        $data['subClasificacionesDx'] = SubClasificacionDx::where('IdClasificacionDx', $request->IdClasificacionDx)->displaySelect();
+
+        if($IdTipoServicio){
+            $data['origenes'] = OrigenAtencion::where('IdTipoServicio', $IdTipoServicio)->displaySelect();
+            $data['servicios'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->displaySelect();
+        }else{
+            $data['origenes'] = [];
+            $data['servicios'] = [];
+        }
+
+        if($IdServicioIngreso && $servicio = Servicio::find($IdServicioIngreso)){
+
+            $medicosEspecialidad = MedicoEspecialidad::where('IdEspecialidad', $servicio->IdEspecialidad)
+                    ->with(['medico.empleado', 'especialidad'])
+                    ->get();
+
+            $items = $medicosEspecialidad->map(function($me) {
+                return [
+                    'IdEmpleado' => $me->medico->empleado->IdEmpleado,
+                    'Empleado' => $me->medico->empleado->ApellidosNombres,
+                    'EsActivo' => $me->medico->empleado->esActivo,
+                    'CodigoPlanilla' => $me->medico->empleado->CodigoPlanilla,
+                    'IdMedico' => $me->IdMedico,
+                    'Colegiatura' => $me->medico->Colegiatura,
+                    'Especialidad' => $me->especialidad->Nombre,
+                ];
+            });
+            $data['medicos'] = $items;
+        }else{
+            $data['medicos'] = [];
+        }
+
+        return response()->json($data);
+    }
+}

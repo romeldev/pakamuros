@@ -145,7 +145,8 @@ class AuthenticateController extends Controller
     public function update(PassUserUpdateRequest $request)
     {
         $session_id = Session::getId();
-        $user = User::where('session_id', $session_id)->first();
+        // $user = User::where('session_id', $session_id)->first();
+        $user = auth()->user();
         $user->password = bcrypt($request->pass);
         //dd($request->pass);
         $user->save();

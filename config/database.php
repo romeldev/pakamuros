@@ -109,6 +109,19 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
         ],
+        'sigh' => [
+            'driver' => 'sqlsrv',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_HOST_SIGH', 'localhost'),
+            'port' => env('DB_PORT_SIGH', '1433'),
+            'database' => env('DB_DATABASE_SIGH', 'forge'),
+            'username' => env('DB_USERNAME_SIGH', 'forge'),
+            'password' => env('DB_PASSWORD_SIGH', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+        ],
+
         'sqlsrv_sigh' => [
             'driver' => 'sqlsrv',
             'url' => env('DATABASE_URL'),

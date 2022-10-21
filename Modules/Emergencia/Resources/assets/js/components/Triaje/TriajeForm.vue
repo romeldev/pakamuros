@@ -1,0 +1,471 @@
+<template>
+    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+        <v-card :loading="loading">
+            <v-card-title>
+                <v-icon left v-if="icon">{{icon}}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn icon @click="closeForm()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <!-- INFO -->
+                    <v-col cols="12">
+                        <v-card outlined>
+                            <v-card-subtitle>
+                                INFORMACION GENERAL
+                            </v-card-subtitle>
+                            <v-card-text>
+                                <v-row>
+                                    <!-- medico_id -->
+                                    <v-col cols="12" sm="6">
+                                        <v-autocomplete dense
+                                            :items="meta.medicos"
+                                            item-value="IdEmpleado"
+                                            item-text="Empleado"
+                                            label="Profesional de la Salud"
+                                            v-model="form.IdEmpleado"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdEmpleado')"
+                                            :error-messages="form.errors.get('IdEmpleado')"
+                                        ></v-autocomplete>
+                                    </v-col>
+
+                                    <!-- IdServicioEnvio -->
+                                    <v-col cols="12" sm="6">
+                                        <v-select dense
+                                            :items="meta.servicios"
+                                            label="Enviar a Servicio"
+                                            v-model="form.IdServicioEnvio"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdServicioEnvio')"
+                                            :error-messages="form.errors.get('IdServicioEnvio')"
+                                        ></v-select>
+                                    </v-col>
+
+                                    <!-- IdOrigenAtencion -->
+                                    <v-col cols="12" sm="6">
+                                        <v-select dense
+                                            :items="meta.origenes"
+                                            label="Origen"
+                                            v-model="form.IdOrigenAtencion"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdOrigenAtencion')"
+                                            :error-messages="form.errors.get('IdOrigenAtencion')"
+                                        ></v-select>
+                                    </v-col>
+
+                                    <!-- IdTipoGravedad -->
+                                    <v-col cols="12" sm="6">
+                                        <v-select dense
+                                            :items="meta.gravedades"
+                                            label="Gravedad"
+                                            v-model="form.IdTipoGravedad"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdTipoGravedad')"
+                                            :error-messages="form.errors.get('IdTipoGravedad')"
+                                        ></v-select>
+                                    </v-col>
+
+                                    <!-- IdDocIdentidad -->
+                                    <v-col cols="12" sm="6">
+                                        <v-select dense
+                                            :items="meta.documentosIdentidad"
+                                            label="Tipo Documento"
+                                            v-model="form.IdDocIdentidad"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdDocIdentidad')"
+                                            :error-messages="form.errors.get('IdDocIdentidad')"
+                                        ></v-select>
+                                    </v-col>
+                                    <!-- NroDocumento -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense type="search"
+                                            label="N° Documento"
+                                            v-model="form.NroDocumento"
+                                            hide-details="auto"
+                                            :error="form.errors.has('NroDocumento')"
+                                            :error-messages="form.errors.get('NroDocumento')"
+                                            append-icon="mdi-magnify"
+                                            @click:append="buscarPaciente()"
+                                            @search="buscarPaciente()"
+                                            :disabled="loadingBuscarPaciente"
+                                        ></v-text-field>
+                                    </v-col>
+                                    <!-- ApellidosNombres -->
+                                    <v-col cols="12">
+                                        <v-text-field dense
+                                            label="Apellidos y Nombres"
+                                            v-model="form.ApellidosNombres"
+                                            hide-details="auto"
+                                            :error="form.errors.has('ApellidosNombres')"
+                                            :error-messages="form.errors.get('ApellidosNombres')"
+                                        ></v-text-field>
+                                    </v-col>
+
+                                    <!-- Edad -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense
+                                            label="Edad"
+                                            v-model="form.Edad"
+                                            hide-details="auto"
+                                            :error="form.errors.has('Edad')"
+                                            :error-messages="form.errors.get('Edad')"
+                                        >
+                                            <template slot="append-outer">
+                                                <select v-model="form.IdTipoEdad">
+                                                    <option
+                                                        v-for="(item, key) in meta.edades"
+                                                        :key="key"
+                                                        :value="item.value"
+                                                        v-html="item.text"
+                                                    ></option>
+                                                </select>
+                                            </template>
+                                        </v-text-field>
+                                    </v-col>
+
+                                    <!-- IdTipoSexo -->
+                                    <v-col cols="12" sm="6">
+                                        <v-select dense
+                                            :items="meta.sexos"
+                                            label="Sexo"
+                                            v-model="form.IdTipoSexo"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdTipoSexo')"
+                                            :error-messages="form.errors.get('IdTipoSexo')"
+                                        ></v-select>
+                                    </v-col>
+
+                                    <!-- IdMotivoAtencion -->
+                                    <v-col cols="12">
+                                        <v-autocomplete dense clearable
+                                            :items="meta.motivosAtencion"
+                                            label="Motivo Atencion"
+                                            v-model="form.IdMotivoAtencion"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdMotivoAtencion')"
+                                            :error-messages="form.errors.get('IdMotivoAtencion')"
+                                        ></v-autocomplete>
+                                    </v-col>
+
+                                    <!-- DiagnosticoIngreso -->
+                                    <v-col cols="12">
+                                        <v-text-field dense
+                                            label="Diagnostico"
+                                            v-model="form.DiagnosticoIngreso"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdDiagnosticoIngreso')"
+                                            :error-messages="form.errors.get('IdDiagnosticoIngreso')"
+                                            readonly
+                                            append-icon="mdi-magnify"
+                                            @click:append="openBuscarDiagnostico"
+                                            @keyup.enter="openBuscarDiagnostico"
+                                        ></v-text-field>
+                                    </v-col>
+
+                                    <!-- IdSubClasificacionDx -->
+                                    <v-col cols="12" sm="6">
+                                        <v-select dense
+                                            :items="meta.subClasificacionesDx"
+                                            label="Tipo DX"
+                                            v-model="form.IdSubClasificacionDx"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdSubClasificacionDx')"
+                                            :error-messages="form.errors.get('IdSubClasificacionDx')"
+                                        ></v-select>
+                                    </v-col>
+
+                                </v-row>
+                            </v-card-text>
+                        </v-card>
+                    </v-col>
+
+                    <!-- TRIAJE y ANAMNESIS -->
+                    <v-col cols="12">
+                        <v-card outlined>
+                            <v-tabs v-model="tab" background-color="info" dark>
+                                <v-tab href="#tab-triaje">
+                                    Triaje
+                                </v-tab>
+                                <v-tab href="#tab-anamnesis">
+                                    Anamnesis
+                                </v-tab>
+                            </v-tabs>
+
+                            <v-tabs-items v-model="tab">
+                                <v-tab-item value="tab-triaje">
+                                    <Triaje :form="form"/>
+                                </v-tab-item>
+                                <v-tab-item value="tab-anamnesis">
+                                    <Anamnesis :form="form"/>
+                                </v-tab-item>
+                            </v-tabs-items>
+                        </v-card>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="primary"
+                    @click="onSubmit()"
+                    v-if="action=='create'"
+                    :loading="saving"
+                >Crear</v-btn>
+                <v-btn color="success"
+                    @click="onSubmit()"
+                    v-if="action=='edit'"
+                    :loading="saving"
+                >Actualizar</v-btn>
+                <v-btn color="error"
+                    @click="onSubmit()"
+                    v-if="action=='delete'"
+                    :loading="saving"
+                >Eliminar</v-btn>
+            </v-card-actions>
+        </v-card>
+        <BuscarDiagnostico ref="BuscarDiagnostico" @click:select="handleBuscarDiagnostico" />
+    </v-dialog>
+</template>
+
+<script>
+import Triaje from './Triaje.vue'
+import Anamnesis from './Anamnesis.vue'
+
+export default {
+
+    props: {
+        IdTipoServicio: {
+            type: Number,
+            require: true
+        },
+        IdServicioIngreso: {
+            type: Number,
+            require: true
+        },
+    },
+
+    components: {
+        Triaje,
+        Anamnesis,
+    },
+
+    data() {
+        return {
+            icon: 'mdi-stethoscope',
+            title: 'TRIAJE',
+            dialog: false,
+            saving: false,
+            loading: false,
+            tab: 'tab-triaje',
+
+            form: new Form({
+                Id: null,
+                //SIGNOS VITALES
+                Tipo: 1, //'PREADMIN'
+                Presion: null,
+                Temp: null,
+                Peso: null,
+                Talla: null,
+                Pulso: null,
+                Sato2: null,
+                Fc: null,
+                Fr: null,
+
+                // DATOS ATENCION
+                IdTipoServicio: this.IdTipoServicio,
+                IdServicio: this.IdServicioIngreso,
+                IdServicioEnvio: null,
+                IdOrigenAtencion: null,
+                IdTipoGravedad: null,
+                IdEmpleado: null,
+                IdMotivoAtencion: null,
+                IdDiagnosticoIngreso: null,
+                IdTipoDiagnostico: null,
+                DiagnosticoIngreso: null,
+                IdSubClasificacionDx: null,
+
+                IdAtencion: null,
+                IdVisita: null,
+
+                // PACIENTE
+                // SinHistoria: true,
+                // IdPaciente: null,
+                IdDocIdentidad: 1, //DNI
+                NroDocumento: null,
+                ApellidosNombres: null,
+                IdTipoEdad: 1,
+                IdTipoSexo: null,
+                Edad: null,
+
+                ApellidoPaterno: null,
+                ApellidoMaterno: null,
+                PrimerNombre: null,
+                SegundoNombre: null,
+
+                // ANAMNESIS
+                MotivoConsulta: null,
+                TiempoEnfermedad: null,
+                Relato: null,
+                Antecedentes: null,
+                EFGeneral: null,
+                EFRespiratorio: null,
+                EFCardiovascular: null,
+                EFAbdomen: null,
+                EFNeurologico: null,
+                EFGenitorurinario: null,
+                EFLocomotor: null,
+                EFOtros: null,
+                Evolucion: null,
+            }),
+
+            paciente: {},
+
+            meta: {
+                origenes: [],
+                edades: [],
+                sexos: [],
+                gravedades: [],
+                servicios: [],
+                medicos: [],
+                motivosAtencion: [],
+                documentosIdentidad: [],
+                subClasificacionesDx: [],
+            },
+
+            loadingMeta: false,
+            loadedMeta: false,
+            loadingBuscarPaciente: false,
+
+            index: null,
+            action: null,
+        }
+    },
+
+    mounted() {
+        // this.openForm('create')
+    },
+
+    methods: {
+        openBuscarDiagnostico() {
+            this.$refs.BuscarDiagnostico.openForm()
+        },
+
+        handleBuscarDiagnostico(data){
+            // console.log('handleBuscarDiagnostico', data)
+            this.form.IdDiagnosticoIngreso = data.IdDiagnostico
+            this.form.DiagnosticoIngreso = data.CodigoCIE10+' - '+data.Descripcion
+            this.$refs.BuscarDiagnostico.closeForm()
+        },
+
+        async openForm({action='create', item=null, index=null}){
+            this.form.clear()
+            this.form.reset()
+            this.dialog = true
+            this.action = action
+
+            if(action!='create'){
+                this.form.fill(item)
+            }
+
+            if(!this.loadedMeta) this.getMeta()
+        },
+
+        closeForm(){
+            this.form.clear()
+            this.form.reset()
+            this.action = null
+            this.item = null
+            this.index = null
+            this.dialog = false
+            this.tab = 'tab-triaje'
+            this.paciente = {}
+        },
+
+        async onSubmit() {
+            try {
+                this.saving = true
+                this.form.clear()
+
+                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST'? `/emergencia/triajes`: `/emergencia/triajes/${this.form.Id}`
+                const {data} = await this.form.submit(method, url)
+                // return
+                if( this.action== 'create'){
+                    this.$toast('success', 'Triaje Registrado!')
+                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                }else if( this.action== 'edit'){
+                    this.$toast('success', 'Triaje Actualizado!')
+                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                }else if( this.action== 'delete'){
+                    this.$toast('info', 'Triaje Eliminado!')
+                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                }
+                this.closeForm()
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                this.medicosIngreso = []
+
+                const params = {
+                    service: 'getMetaTriajeForm',
+                    IdTipoServicio: this.IdTipoServicio,
+                    IdServicioIngreso: this.IdServicioIngreso,
+                    IdClasificacionDx: 2,
+                }
+                const {data} = await this.form.get('/emergencia/common', {params})
+                this.meta = data
+                this.loadedMeta = true
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+
+        async buscarPaciente() {
+            try {
+                this.loadingBuscarPaciente = true
+
+                const params = {
+                    IdDocIdentidad: this.form.IdDocIdentidad,
+                    NroDocumento: this.form.NroDocumento,
+                }
+
+                const { data } = await this.form.get('/buscar/persona', {params})
+                const paciente = data.data
+
+                if(paciente){
+                    this.form.Edad = paciente.Edad
+                    this.form.IdTipoEdad = paciente.IdTipoEdad
+                    this.form.IdTipoSexo = paciente.IdTipoSexo
+                    this.form.ApellidosNombres = [paciente.ApellidoPaterno, paciente.ApellidoMaterno, paciente.PrimerNombre, paciente.SegundoNombre].join(" ")
+                }else{
+                    this.form.Edad = null
+                    this.form.IdTipoEdad = 1
+                    this.form.IdTipoSexo = null
+                    this.form.ApellidosNombres = null
+                    this.$toast('warning', 'Sin resultados')
+                }
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingBuscarPaciente = false
+            }
+        },
+    }
+}
+</script>
+
+<style>
+
+</style>

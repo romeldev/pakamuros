@@ -20,9 +20,15 @@ use App\Models\Diagnostico;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Paciente;
 use App\Models\TipoSexo;
+use App\Services\Procedure;
+use App\Services\ProcedureSIS;
+use App\SIGH\SIGHMaster\CentroPoblado as SIGHMasterCentroPoblado;
+use App\SIGH\SIGHMaster\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\TiposDonante;
+use sghTipoEstados;
+use sghTipoServicio;
 
 class CommonController extends Controller
 {
@@ -152,17 +158,60 @@ class CommonController extends Controller
         return  CDiagnosticoResource::collection($diagnosticos->paginate($request->per_page));
     }
 
-    private function getTratamientos($request)
-    {
-        $tipoBusqueda = isset($request->tipBusqueda) ? $request->tipBusqueda : 'Codigo';
-        $valorBusqueda = $request->valorBusqueda ?? "%%";
-        $diagnosticos = FactCatalogoServicios::OrderBy('Nombre');
-        if ($tipoBusqueda == 'Codigo') {
-            if (!isset($request->valorBusqueda)) throw new \Exception("INGRESE CODIGO", 422);
-            $diagnosticos = $diagnosticos->where(DB::raw("LTRIM(RTRIM(Codigo))"), 'like', $valorBusqueda);
-        } else {
-            $diagnosticos = $diagnosticos->where($tipoBusqueda, 'like', $valorBusqueda);
-        }
-        return  CTratamientoResource::collection($diagnosticos->paginate($request->per_page));
+    private function getServicioTipos() {
+        $data['servicio_tipos'] = Procedure::TiposServicioSeleccionarTodos();
+        return response()->json($data);
     }
+
+    private function getDepartamentos() {
+        $data['departamentos'] = Procedure::DepartamentosSeleccionarTodos();
+        return response()->json($data);
+    }
+
+    private function getProvinciasPorDepartamento($request) {
+        $data['provincias'] = Procedure::ProvinciasSeleccionarPorDepartamento($request->departamento_id);
+        return response()->json($data);
+    }
+
+    private function getDistritosPorProvincia($request) {
+        $data['distritos'] = Procedure::DistritosSeleccionarPorProvincia($request->provincia_id);
+        return response()->json($data);
+    }
+    private function getCentrosPobladosPorDistrito($request) {
+        // Procedure::CentrosPobladosSeleccionarPorDistrito($request->IdDistrito);
+        $data['centros_poblados'] = SIGHMasterCentroPoblado::where('IdDistrito', $request->IdDistrito)
+            ->get(['IdCentroPoblado', 'Nombre']);
+        return response()->json($data);
+    }
+    private function getServiciosPorTipoServicio($request) {
+        $conditions = [];
+        if( $request->tipo_estado == sghTipoEstados::sghFiltraAnuladosYactivos) $conditions[] = " idEstado=$request->tipo_estado";
+        if( $request->servicio_tipo_id == sghTipoServicio::sghEmergenciaConsultorios) $conditions[] = " EsObservacionEmergencia=1";
+        $filter = "";
+        if(count($conditions)) $filter .= implode(" and ", $conditions);
+        $data['servicios'] = Procedure::ServiciosSeleccionarPorTipoV2debb(2, $filter);
+        return response()->json($data);
+    }
+    private function getTiposFormatoSIS($request) {
+        $data['tipo_formatos'] = ProcedureSIS::TipoFormatoSIS();
+        return response()->json($data);
+    }
+
+    private function getServicioPorId($request) {
+        $data['servicio'] = Procedure::ServiciosSeleccionarPorId($request->IdServicio);
+        return response()->json($data);
+    }
+
+    private function getSisServicios($request) {
+        $idSexo = 0;
+        if($request['IdTipoSexo']==1) $idSexo = 1;
+        if($request['IdTipoSexo']==2) $idSexo = 0;
+        $edad = $request['edadYYYYMMDD']?? '00000000';
+
+        $filtro = "and ser_Hosp='N'  and (rc01_idSexo='2' or rc01_idSexo='$idSexo') and ('$edad'>=rc01_edadMin  and '$edad'<= rc01_edadMax)";
+        $data['servicios'] = ProcedureSIS::SisServiciosSeleccionarPorFiltro($filtro);
+        return response()->json($data);
+    }
+
+
 }

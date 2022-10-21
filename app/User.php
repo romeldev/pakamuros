@@ -35,6 +35,11 @@ class User extends Authenticatable
         'Consultar' => 'boolean',
     ];
 
+    public function getIdAttribute()
+    {
+        return $this->IdEmpleado;
+    }
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

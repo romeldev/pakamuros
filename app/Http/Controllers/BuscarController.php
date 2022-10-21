@@ -1,0 +1,595 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Resources\BuscarUbigeoResource;
+use App\Services\Procedure;
+use App\SIGH\SIGHCommon\Diagnostico;
+use Illuminate\Http\Request;
+use App\Services\SISFiliacionService;
+use App\SIGH\SIGHCommon\Paciente;
+use App\SIGH\SIGHCommon\SisFiliacion;
+use App\SIGH\SIGHMaster\CatalogoBienInsumoHosp;
+use App\SIGH\SIGHMaster\CatalogoServicioHosp;
+use App\SIGH\SIGHMaster\Distrito;
+use Illuminate\Support\Facades\DB;
+use sghPuntosCargaBasicos;
+
+class BuscarController extends Controller
+{
+
+    public function searchPersona(Request $request)
+    {
+        $request->validate([
+            'IdDocIdentidad' => 'required',
+            'NroDocumento' => 'required',
+        ]);
+
+        // consulta en base de datos local
+        $paciente = Paciente::where([
+            'IdDocIdentidad' => $request->IdDocIdentidad,
+            'NroDocumento' => $request->NroDocumento,
+        ])->first();
+
+        $paciente && $paciente->append(['Edad', 'IdTipoEdad']);
+
+        if($paciente==null && $request->IdDocIdentidad==1) { //SOLO DNI
+            //consulta en otros servicios por numero de dni
+        }
+
+        return response()->json(['data' => $paciente]);
+    }
+
+    public function searchUbigeo(Request $request)
+    {
+        $search = trim($request->search);
+
+        $data = [];
+
+        if($search!=""){
+            $data = Distrito::with(['provincia.departamento'])->where('Nombre', 'like', "$search%")->get();
+        }
+
+        return BuscarUbigeoResource::collection($data);
+    }
+
+    public function searchPaciente(Request $request)
+    {
+        $rules['tipo_busqueda'] = 'required';
+
+        if( $request->tipo_busqueda == 'nombres_apellidos'){
+            $rules['apellido_paterno'] = 'required_without_all:apellido_materno,primer_nombre,segundo_nombre';
+            $rules['apellido_materno'] = 'required_without_all:apellido_paterno,primer_nombre,segundo_nombre';
+            $rules['primer_nombre'] = 'required_without_all:apellido_materno,apellido_paterno,segundo_nombre';
+            $rules['segundo_nombre'] = 'required_without_all:apellido_materno,primer_nombre,apellido_paterno';
+        }else if( $request->tipo_busqueda == 'sis'){
+            // $rules['afiliacion_codigo'] = 'required';
+            $rules['afiliacion_tipo'] = 'required';
+            $rules['afiliacion_formato'] = 'required';
+            $rules['afiliacion_contrato'] = 'required';
+            // $rules['afiliacion_correlativo'] = 'required';
+        }else {
+            $rules['numero_dni'] = 'required_if:tipo_busqueda,dni';
+            $rules['numero_historia'] = 'required_if:tipo_busqueda,historia';
+        }
+
+        $request->validate($rules);
+
+
+        $result = [];
+
+        if($request->tipo_busqueda=='dni'){
+            $result = Paciente::where([
+                'IdDocIdentidad' => 1,
+                'NroDocumento' => $request->numero_dni,
+            ])->get();
+        }
+
+        if($request->tipo_busqueda=='historia'){
+            $result = Paciente::whereIn('IdTipoNumeracion', [1,2,3])
+                ->where('NroHistoriaClinica', $request->numero_historia)->get();
+        }
+
+        if($request->tipo_busqueda=='nombres_apellidos'){
+            // $result = Procedure::PacientesFiltrarTodosSoloHistoriasDefinit_rap(...$params);
+
+            $query = Paciente::whereHas('HistoriaClinica', function($query){
+                        return $query->where('IdEstadoHistoria', 1);
+                    })
+                    ->whereIn('IdTipoNumeracion', [1, 2, 3] );
+
+            if($request->numero_historia) $query->where('NroHistoriaClinica', $request->numero_historia);
+            if($request->numero_dni) $query->where('NroDocumento', $request->numero_dni)->where('IdDocIdentidad', 1);
+            if($request->apellido_paterno) $query->where('ApellidoPaterno', 'like', "%$request->apellido_paterno%");
+            if($request->apellido_materno) $query->where('ApellidoMaterno', 'like', "%$request->apellido_materno%");
+            if($request->primer_nombre) $query->where('PrimerNombre', 'like', "%$request->primer_nombre%");
+            if($request->segundo_nombre) $query->where('SegundoNombre', 'like', "%$request->segundo_nombre%");
+
+            $query->orderBy('ApellidoPaterno');
+            $query->orderBy('ApellidoMaterno');
+            $query->orderBy('PrimerNombre');
+            $query->orderBy('SegundoNombre');
+            $result = $query->limit(10)->get();
+        }
+
+        if($request->tipo_busqueda=='sis'){
+            try {
+                // dd([
+                //     $request->afiliacion_codigo,    //ejm: 160
+                //     $request->afiliacion_tipo,      //ejm: 7
+                //     $request->afiliacion_formato,   //ejm: 2
+                //     $request->afiliacion_contrato,  //ejm: <dni>
+                //     $request->afiliacion_correlativo
+                // ]);
+
+                $asegurado = SisFiliacion::buscarAsegurados(
+                    $request->afiliacion_codigo,    //ejm: 160
+                    $request->afiliacion_tipo,      //ejm: 7
+                    $request->afiliacion_formato,   //ejm: 2
+                    $request->afiliacion_contrato,  //ejm: <dni>
+                    $request->afiliacion_correlativo
+                );
+
+                SisFiliacion::registrarActualizarAsegurado($asegurado);
+
+                if($asegurado){
+                    $result = [ $this->formatAsegurado($asegurado)];
+                }
+
+            } catch (Exception $e) {
+                $result = [];
+            }
+        }
+
+        if($request->tipo_busqueda=='sis_dni'){
+            // try {
+            //     if ($asegurado = SisFiliacion::buscarAseguradosDocIdent($docType, $nroDoc)) {
+            //         $rpta = ['status' => 200, 'message' => 'OK', 'asegurado' => $asegurado];
+            //         return $rpta;
+            //     } else {
+            //         return ['status' => 200, 'message' => 'Asegurado no encontrado en SIS'];
+            //     }
+            // } catch (Exception $e) {
+            //     return ['status' => 500, 'message' => $e->getMessage()];
+            // }
+
+
+            // try {
+            //     if ($asegurado = SisFiliacion::buscarAsegurados($disa, $codTabla, $tipoFormato, $nroContrato, $correlativo)) {
+            //         $oAsegurado = $this->registrarActualizarAsegurado($asegurado);
+            //         return response()->json(['status' => 200, 'message' => 'OK', 'asegurado' => $oAsegurado]);
+
+            //     } else {
+            //         return ['status' => 200, 'message' => 'Búsqueda no ha arrojado resultados'];
+            //     }
+            // } catch (Exception $e) {
+            //     return ['status' => 500, 'message' => $e->getMessage()];
+            // }
+
+        }
+
+        return response()->json(['data' => $result]);
+    }
+
+    private function formatAsegurado($asegurado)
+    {
+        $oAsegurado = SisFiliacion::find($asegurado[0]) ?? new SisFiliacion();
+
+        $item = (object) [];
+        $item->IdSiasis = $asegurado[0];
+        $item->Codigo = $asegurado[1];
+        $item->AfiliacionDisa = $asegurado[2];
+        $item->AfiliacionTipoFormato = $asegurado[3];
+        $item->AfiliacionNroFormato = $asegurado[4];
+        $item->AfiliacionNroIntegrante = strlen($asegurado[5]) == 0 ? null : $asegurado[5];
+        $item->IdDocIdentidad = $asegurado[6];
+        $item->CodigoEstablAdscripcion = $asegurado[7];
+        $item->AfiliacionFecha = $asegurado[8];
+        $item->ApellidoPaterno = $asegurado[9];
+        $item->ApellidoMaterno = $asegurado[10];
+        $item->PrimerNombre = $asegurado[11];
+        $item->SegundoNombre = $asegurado[12];
+        $item->IdTipoSexo = $asegurado[13]==1? "1": "2";
+        $item->FechaNacimiento = $asegurado[14];
+        $item->IdDistritoDomicilio = $asegurado[15];
+        $item->Estado = $asegurado[16];
+        $item->Fbaja = $asegurado[17];
+        $item->NroDocumento = ($oAsegurado->DocumentoTipo == "1") ? (strlen($asegurado[18]) > 0 ? $asegurado[18] : $oAsegurado->AfiliacionNroFormato) : null;
+        return (array) $item;
+    }
+
+    public function searchServicios(Request $request)
+    {
+        // $data = Procedure::ServiciosFiltrar($lcFiltro);
+
+        $query = DB::connection('sigh')->table('Servicios')
+        ->leftJoin('Especialidades', 'Servicios.IdEspecialidad', 'Especialidades.IdEspecialidad')
+        ->leftJoin('DepartamentosHospital', 'Especialidades.IdDepartamento', 'DepartamentosHospital.IdDepartamento')
+        ->select(
+            'Servicios.IdServicio',
+            'Servicios.Codigo',
+            'Servicios.Nombre',
+            'Especialidades.Nombre as Especialidad',
+            'Especialidades.IdEspecialidad',
+            'Servicios.CodigoServicioHIS',
+            'Servicios.EsObservacionEmergencia'
+        );
+
+        if($request->IdTipoServicio) $query->where('Servicios.IdTipoServicio', $request->IdTipoServicio);
+        if($request->Codigo) $query->where('Servicios.Codigo', $request->Codigo);
+        if($request->Nombre) $query->where('Servicios.Nombre', 'like', "%$request->Nombre%");
+
+        $data = $query->orderBy('Servicios.Nombre')
+        ->orderBy('Especialidades.Nombre')
+        ->get();
+
+        return response()->json($data);
+    }
+
+    public function searchMedicos(Request $request)
+    {
+        $query = DB::connection('sigh')->table('Medicos')
+        ->leftJoin('Empleados', 'Medicos.IdEmpleado', 'Empleados.IdEmpleado')
+        ->leftJoin('MedicosEspecialidad', 'Medicos.IdMedico', 'MedicosEspecialidad.IdMedico')
+        ->leftJoin('Especialidades', 'MedicosEspecialidad.IdEspecialidad', 'Especialidades.IdEspecialidad')
+        ->select(
+            'Medicos.IdMedico',
+            'Empleados.CodigoPlanilla',
+            'Empleados.ApellidoPaterno',
+            'Empleados.ApellidoMaterno',
+            'Empleados.Nombres',
+            'Especialidades.Nombre as Especialidad',
+            'Medicos.Colegiatura',
+            'Empleados.esActivo'
+        );
+
+        if($request->IdEspecialidad) $query->where('MedicosEspecialidad.IdEspecialidad', $request->IdEspecialidad);
+        if($request->CodigoPlanilla) $query->where('Empleados.CodigoPlanilla', 'like', "%$request->CodigoPlanilla%");
+        if($request->ApellidoPaterno) $query->where('Empleados.ApellidoPaterno', 'like', "%$request->ApellidoPaterno%");
+        if($request->ApellidoMaterno) $query->where('Empleados.ApellidoMaterno', 'like', "%$request->ApellidoMaterno%");
+        if($request->Nombres) $query->where('Empleados.Nombres', 'like', "%$request->Nombres%");
+
+        $data = $query->orderBy('Empleados.ApellidoPaterno')
+            ->orderBy('Empleados.ApellidoMaterno')
+            ->orderBy('Empleados.Nombres')
+            ->get();
+
+        return response()->json($data);
+
+        // $lcFiltro = "";
+        // $conditions = [];
+        // if($request->IdEspecialidad) $conditions[] = "MedicosEspecialidad.IdEspecialidad = $request->IdEspecialidad";
+        // if($request->codigo_planilla) $conditions[] = "Empleados.CodigoPlanilla = ''$request->codigo_planilla''";
+        // if($request->ap_paterno) $conditions[] = "Empleados.ApellidoPaterno like ''$request->ap_paterno%''";
+        // if($request->ap_materno) $conditions[] = "Empleados.ApellidoMaterno like ''$request->ap_materno%''";
+        // if($request->nombres) $conditions[] = "Empleados.Nombres like ''%$request->nombres%''";
+
+        // if(count($conditions)){
+        //     $lcFiltro .= "' where ". implode(" and ", $conditions);
+        //     $lcFiltro .= " order by Empleados.ApellidoPaterno, Empleados.ApellidoMaterno, Empleados.Nombres'";
+        // }
+
+        // $data = Procedure::MedicosFiltrar($lcFiltro);
+        // return response()->json($data);
+    }
+
+    public function searchEstablecimientos(Request $request)
+    {
+        // exec EstablecimientosFiltrar
+        // where  Establecimientos.Codigo = ''04210''
+        // and  Establecimientos.Nombre like ''%Gral%''
+        // and  Establecimientos.IdDistrito = 60801
+        // and  Departamentos.IdDepartamento = 6
+        // and  Provincias.IdProvincia = 608
+
+        $lcFiltro = "";
+        $conditions = [];
+
+        if($request->codigo) $conditions[] = "Establecimientos.Codigo = \"$request->codigo\"";
+        if($request->nombre) $conditions[] = "Establecimientos.Nombre like \"%$request->nombre%\"";
+        if($request->distrito_id) $conditions[] = "Establecimientos.IdDistrito = $request->distrito_id";
+        if($request->provincia_id) $conditions[] = "Provincias.IdProvincia = $request->provincia_id";
+        if($request->departamento_id) $conditions[] = "Departamentos.IdDepartamento = $request->departamento_id";
+
+        if(count($conditions)){
+            $lcFiltro .= " where ". implode(" and ", $conditions);
+        }
+
+        $data = Procedure::EstablecimientosFiltrar($lcFiltro);
+        return response()->json($data);
+    }
+
+    public function searchDiagnosticos(Request $request)
+    {
+        $query = Diagnostico::where('EsActivo', 1)
+        ->whereNotNull('DescripcionMINSA');
+
+        if($request->Codigo) $query->where('CodigoCIE10', 'like', "%$request->Codigo%");
+        if($request->Descripcion) $query->where('Descripcion', 'like', "%$request->Descripcion%");
+
+        $itemsPerPage = $request->itemsPerPage?? -1;
+
+
+        $data = $query->orderBy('Descripcion')
+        ->orderBy('CodigoCIE2004')
+        ->select(
+            'IdDiagnostico',
+            'CodigoCIE2004',
+            'Descripcion',
+            'CodigoCIE10',
+            'CodigoCIE9',
+            'EsActivo',
+            'FechaInicioVigencia'
+        )
+        ->paginate($itemsPerPage);
+
+        return response()->json($data);
+    }
+
+    public function searchCamasDisponibles(Request $request)
+    {
+        // $data = Procedure::CamasSeleccionarDisponibilidadPorServicioUbicacionActual($request->servicio_id);
+        // select
+        //     IdCama,
+        //     Codigo,
+        //     EstadosCama.Descripcion as Estado,
+        //     Pacientes.ApellidoPaterno,
+        //     Pacientes.ApellidoMaterno,
+        //     Pacientes.PrimerNombre,
+        //     Pacientes.SegundoNombre,
+        //     Pacientes.NroHistoriaClinica
+        // from Camas
+        //     left join EstadosCama on Camas.IdEstadoCama = EstadosCama.IdEstadoCama
+        //     left join Pacientes on Camas.IdPaciente = Pacientes.IdPaciente
+        // where
+        //     IdServicioPropietario  = @IdServicio
+
+
+        $query = DB::connection('sigh')->table('Camas')
+        ->leftJoin('EstadosCama', 'Camas.IdEstadoCama', 'EstadosCama.IdEstadoCama')
+        ->leftJoin('Pacientes', 'Camas.IdPaciente', 'Pacientes.IdPaciente')
+        ->select(
+            'Camas.IdCama',
+            'Camas.Codigo',
+            'Camas.IdEstadoCama',
+            'EstadosCama.Descripcion as EstadoDescripcion',
+            'Pacientes.ApellidoPaterno',
+            'Pacientes.ApellidoMaterno',
+            'Pacientes.PrimerNombre',
+            'Pacientes.SegundoNombre',
+            'Pacientes.NroHistoriaClinica',
+        );
+
+        if($request->IdServicio) $query->where('IdServicioPropietario', $request->IdServicio);
+
+        $data = $query->get();
+
+        return response()->json($data);
+    }
+
+    public function searchPacienteSIS(Request $request)
+    {
+        $request->validate([
+            'IdPaciente' => 'required'
+        ]);
+
+        $paciente = Paciente::find($request->IdPaciente);
+        $filiacion = null;
+        $sisData = null;
+
+        if($paciente){
+            $params = [
+                'TipoDocumento' => $paciente->IdDocIdentidad,
+                'NroDocumento' => $paciente->NroDocumento,
+                'Disa' => null,
+                'TipoFormato' => null,
+                'NroContrato' => null,
+                'Correlativo' => null,
+            ];
+
+            $sisData = SISFiliacionService::consulta(1, $params);
+            if($sisData['IdError']==='0'){
+                $filiacion = SisFiliacion::registraActualiza($sisData);
+            }
+        }
+
+        $data['paciente'] = $paciente;
+        $data['sisData'] = $sisData;
+        $data['filiacion'] = $filiacion;
+
+        return response()->json($data);
+    }
+
+    public function searchProcedimientos(Request $request)
+    {
+        $request->validate([
+            'IdPuntoCarga' => 'required',
+            // 'IdCuentaAtencion' => 'required'
+        ]);
+
+        $data = DB::connection('sigh')->select(
+            'exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular ?, ?',
+            [$request->IdPuntoCarga, $request->IdCuentaAtencion?? 0]
+        );
+
+        // exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular 21,13
+
+        return response()->json(['procedimientos' => $data]);
+    }
+
+    public function searchPaquetes(Request $request)
+    {
+        $request->validate([
+            'IdPuntoCarga' => 'required',
+        ]);
+
+        $data = DB::connection('sigh')->select(
+            'exec FactCatalogoPaquetexPtoCarga ?',
+            [$request->IdPuntoCarga]
+        );
+
+        return response()->json(['paquetes' => $data]);
+    }
+
+    public function searchPaqueteDetalles(Request $request, $IdPaquete)
+    {
+        // $items = DB::connection('sigh')->select(
+        //     'exec FacturacionCatalogoPaquetesXpaquete ?',
+        //     [$IdPaquete]
+        // );
+
+        $items = DB::connection('sigh')->table('FacturacionCatalogoPaquetes')
+            ->where('IdFactPaquete', $IdPaquete)
+            ->select([
+                'Cantidad',
+                'Precio',
+                'Importe',
+                'idPuntoCarga',
+                'idProducto',
+                DB::raw("
+                    case
+                        FacturacionCatalogoPaquetes.idPuntoCarga
+                        when 5 then (
+                            select FactCatalogoBienesInsumos.Codigo
+                            from FactCatalogoBienesInsumos
+                            where FactCatalogoBienesInsumos.IdProducto = FacturacionCatalogoPaquetes.IdProducto
+                        )
+                        else (
+                            select FactCatalogoServicios.Codigo
+                            from FactCatalogoServicios
+                            where FactCatalogoServicios.IdProducto = dbo.FacturacionCatalogoPaquetes.IdProducto
+                        )
+                    end as Codigo
+                "),
+                DB::raw("
+                    case
+                        FacturacionCatalogoPaquetes.idPuntoCarga
+                        when 5 then (
+                            select FactCatalogoBienesInsumos.nombre
+                            from FactCatalogoBienesInsumos
+                            where FactCatalogoBienesInsumos.idProducto = FacturacionCatalogoPaquetes.idProducto
+                        )
+                        else (
+                            select FactCatalogoServicios.nombre
+                            from FactCatalogoServicios
+                            where FactCatalogoServicios.idProducto = FacturacionCatalogoPaquetes.idProducto
+                        )
+                    end as Descripcion
+                ")
+            ])
+            ->get();
+
+        return response()->json(['items' => $items]);
+    }
+
+    public function searchMedicamentos()
+    {
+        $data = DB::connection('sigh')->table('farmSaldo')
+            ->leftJoin('farmAlmacen', 'farmSaldo.idAlmacen', 'farmAlmacen.idAlmacen')
+            ->leftJoin('FactCatalogoBienesInsumos', 'farmSaldo.idProducto', 'FactCatalogoBienesInsumos.IdProducto')
+            ->where('farmSaldo.cantidad', '>', 0)
+            ->where('farmAlmacen.idTipoLocales', 'F')
+            ->orderBy('FactCatalogoBienesInsumos.Nombre')
+            ->select([
+                'FactCatalogoBienesInsumos.IdProducto',
+                'FactCatalogoBienesInsumos.Codigo',
+                'FactCatalogoBienesInsumos.Nombre',
+            ])
+            ->distinct()
+            ->get();
+
+        return response()->json(['items' => $data]);
+    }
+
+    public function searchMedicamentosPrecios(Request $request)
+    {
+        $request->validate([
+            'IdTipoFinanciamiento' => 'required',
+            'IdItems' => 'required|min:1|array',
+            'IdPuntoCarga' => 'required',
+        ]);
+
+        if($request->IdPuntoCarga == sghPuntosCargaBasicos::sghPtoCargaFarmacia){
+            $items = CatalogoBienInsumoHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+            ->whereIn('IdProducto', $request->IdItems)
+            ->get();
+        }else {
+            $items = CatalogoServicioHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+            ->whereIn('IdProducto', $request->IdItems)
+            ->get();
+        }
+
+        return response()->json(['items' => $items]);
+    }
+
+    public function searchMedicamentosSaldos(Request $request)
+    {
+        $request->validate([
+            'IdProductos' => 'required|min:1|array',
+        ]);
+
+        $items = DB::connection('sigh')->table('farmAlmacen')
+            ->rightJoin('farmSaldo', 'farmAlmacen.idAlmacen', 'farmSaldo.idAlmacen')
+            ->where([
+                'farmAlmacen.idTipoSuministro' => '01',
+                'farmAlmacen.idEstado' => 1,
+                'farmAlmacen.idTipoLocales' => 'F',
+            ])
+            ->whereIn('farmSaldo.idProducto', $request->IdProductos)
+            ->orderBy('farmAlmacen.idAlmacen')
+            ->get();
+
+        return response()->json(['items' => $items]);
+    }
+
+
+    public function searchMedicamentosPreciosSaldos(Request $request)
+    {
+        $request->validate([
+            'IdTipoFinanciamiento' => 'required',
+            'IdItems' => 'required|min:1|array',
+            'IdPuntoCarga' => 'required',
+        ]);
+
+        if($request->IdPuntoCarga == sghPuntosCargaBasicos::sghPtoCargaFarmacia){
+            $precios = CatalogoBienInsumoHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+            ->whereIn('IdProducto', $request->IdItems)
+            ->get();
+
+            $saldos = DB::connection('sigh')->table('farmAlmacen')
+                ->rightJoin('farmSaldo', 'farmAlmacen.idAlmacen', 'farmSaldo.idAlmacen')
+                ->where([
+                    'farmAlmacen.idTipoSuministro' => '01',
+                    'farmAlmacen.idEstado' => 1,
+                    'farmAlmacen.idTipoLocales' => 'F',
+                ])
+                ->whereIn('farmSaldo.idProducto', $request->IdItems)
+                ->orderBy('farmAlmacen.idAlmacen')
+                ->select([
+                    'farmAlmacen.idAlmacen',
+                    'farmAlmacen.descripcion',
+                    'farmAlmacen.idTipoLocales',
+                    'farmAlmacen.idTipoSuministro',
+                    'farmAlmacen.idEstado',
+                    'farmSaldo.IdProducto',
+                    'farmSaldo.cantidad',
+                    'farmSaldo.Precio'
+                ])
+                ->get();
+        }else {
+            $precios = CatalogoServicioHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+            ->whereIn('IdProducto', $request->IdItems)
+            ->get();
+
+            $saldos = [];
+        }
+
+
+
+        return response()->json([
+            'precios' => $precios,
+            'saldos' => $saldos,
+        ]);
+    }
+
+}

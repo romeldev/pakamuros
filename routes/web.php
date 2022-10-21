@@ -92,6 +92,27 @@ Route::group(['prefix' => 'hc','namespace' => 'HC'], function () {
     });
 });
 
+
+
+Route::group(['prefix' => 'buscar'], function () {
+    Route::get('medicos', 'BuscarController@searchMedicos');
+    Route::get('servicios', 'BuscarController@searchServicios');
+    Route::get('establecimientos', 'BuscarController@searchEstablecimientos');
+    Route::get('camas-disponibles', 'BuscarController@searchCamasDisponibles');
+    Route::get('diagnosticos', 'BuscarController@searchDiagnosticos');
+    Route::get('paciente', 'BuscarController@searchPaciente');
+    Route::get('ubigeo', 'BuscarController@searchUbigeo');
+    Route::get('paciente-sis', 'BuscarController@searchPacienteSIS');
+    Route::get('medicamentos', 'BuscarController@searchMedicamentos');
+    Route::get('procedimientos', 'BuscarController@searchProcedimientos');
+    Route::get('paquetes', 'BuscarController@searchPaquetes');
+    Route::get('paquetes/{IdPaquete}', 'BuscarController@searchPaqueteDetalles');
+    Route::get('medicamentos/precios', 'BuscarController@searchMedicamentosPrecios');
+    Route::get('medicamentos/saldos', 'BuscarController@searchMedicamentosSaldos');
+    Route::get('medicamentos/precios-saldos', 'BuscarController@searchMedicamentosPreciosSaldos');
+    Route::get('persona', 'BuscarController@searchPersona');
+});
+
 Route::get('common','CommonController@index');
 /*
 Route::get('/test', function ()

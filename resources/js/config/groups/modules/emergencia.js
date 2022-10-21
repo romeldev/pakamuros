@@ -6,8 +6,26 @@ export default {
         {
             icon: "mdi-file-document-outline",
             title: "Admision",
-            to: {name: "emer.admision"},
+            to: {name: "emer.admisiones"},
             clave: "AdmisionConsultorioEmerg",
+        },
+        {
+            icon: "mdi-folder-account-outline",
+            title: "Pacientes",
+            to: {name: "emer.pacientes"},
+            clave: "PacienteEmerg",
+        },
+        {
+            icon: "mdi-file-document-outline",
+            title: "Atenciones",
+            to: {name: "emer.atenciones"},
+            clave: "AdmisionConsultorioEmerg",
+        },
+        {
+            icon: "mdi-stethoscope",
+            title: "Triajes",
+            to: {name: "emer.triajes"},
+            clave: "TriajeE",
         },
         {
             icon: "mdi-file-document-outline",

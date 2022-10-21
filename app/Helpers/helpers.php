@@ -6,6 +6,7 @@ use App\Exports\CommonExport;
 use App\Helpers\Needle;
 use App\Helpers\PeriodoHelper;
 use App\Models\Auditoria;
+use App\SIGH\SIGHCommon\Parametro;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
@@ -98,6 +99,43 @@ if (!function_exists('auditStore')) {
     {
         return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
     }
+}
+
+if (!function_exists('dbNow')) {
+    function nowDB($format=null, $conn=null)
+    {
+        $conn = $conn?? 'sqlsrv_sigh';
+        $datetime = \DB::connection($conn)->select('select CURRENT_TIMESTAMP as datetime')[0]->datetime;
+        $now =  \Carbon\Carbon::parse($datetime);
+
+        if($format){
+            return $now->format($format);
+        }else{
+            return $now;
+        }
+    }
+}
+
+
+function deviceName()
+{
+    return 'browser';
+}
+
+
+function parametroClass()
+{
+    return Parametro::class;
+}
+
+function parametro($IdParametro, $onlyValue=true)
+{
+    $parametro = Parametro::find($IdParametro);
+
+    if($onlyValue){
+        return $parametro? $parametro->ValorTexto: null;
+    }
+    return $parametro;
 }
 
 if (!function_exists('commonExport')) {
