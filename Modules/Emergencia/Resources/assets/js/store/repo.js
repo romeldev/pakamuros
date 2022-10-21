@@ -1,26 +1,50 @@
-export const repo = {
+export default {
+    namespaced: true,
+
     state: {
-        user: null,
+        appname: 'demo',
     },
     getters: {
-        GET_USER: (state) => state.user
+        GET_APPNAME: (state) => state.appname
     },
 
     mutations: {
-        SET_LOGS(state, value) {
-            state.logs = JSON.stringify(value);
-        },
-        SET_ADD_LOG(state, value) {
-            let _logs = JSON.parse(state.logs);
-            _logs.push(value);
-            state.logs = JSON.stringify(_logs);
-        },
+
     },
 
     actions: {
-        getPaciente({ getters, commit, dispatch }) {
-            new Promise
+        fetchPaciente({ getters, commit, dispatch }, {IdPaciente}) {
+            return new Promise((resolve, reject) => {
+                axios.get(`/emergencia/pacientes/${IdPaciente}`)
+                .then( ({data}) => {
+                    resolve(data.data)
+                    return data.data
+                }, err => {
+                    reject(err)
+                    return null
+                })
+            })
         },
-    },
 
+        buscarPacientePorDocumento({ getters, commit, dispatch }, {NroDocumento, IdDocIdentidad=1}) {
+            return dispatch('fetchRepo', {
+                service: 'buscarPacientePorDocumento',
+                IdDocIdentidad,
+                NroDocumento,
+            })
+        },
+
+        fetchRepo( store, params ) {
+            return new Promise((resolve, reject) => {
+                axios.get(`/repo`, {params})
+                .then( ({data}) => {
+                    resolve(data.data)
+                    return data.data
+                }, err => {
+                    reject(err)
+                    return null
+                })
+            })
+        }
+    },
 }

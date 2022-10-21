@@ -1,14 +1,638 @@
-<<<<<<< HEAD
+/* cyrillic-ext */
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 400;
+    src: url(/fonts/XRXI3I6Li01BKofiOc5wtlZ2di8HDLshdTk3j77e.woff2?933ce739a9af22a5d81064f4bef393d3) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  /* cyrillic */
+  @font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 400;
+    src: url(/fonts/XRXI3I6Li01BKofiOc5wtlZ2di8HDLshdTA3j77e.woff2?798821867175699e0b60180cf4ff943b) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  /* vietnamese */
+  @font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 400;
+    src: url(/fonts/XRXI3I6Li01BKofiOc5wtlZ2di8HDLshdTs3j77e.woff2?f739d15611ab8b3e237887490498ae97) format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+  }
+  /* latin-ext */
+  @font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 400;
+    src: url(/fonts/XRXI3I6Li01BKofiOc5wtlZ2di8HDLshdTo3j77e.woff2?7753fedfc65249bf821eb3309dfb3130) format('woff2');
+    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 400;
+    src: url(/fonts/XRXI3I6Li01BKofiOc5wtlZ2di8HDLshdTQ3jw.woff2?aacf0f4f8b5d693087b4d8ac6c86d2ae) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+/* cyrillic-ext */
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100;
+    src: url(/fonts/KFOkCnqEu92Fr1MmgVxFIzIFKw.woff2?29547e4823946bcd1e8c30ac31dfa7ef) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  /* cyrillic */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100;
+    src: url(/fonts/KFOkCnqEu92Fr1MmgVxMIzIFKw.woff2?4f18a79f04379b289911c0113c2a447a) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  /* greek-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100;
+    src: url(/fonts/KFOkCnqEu92Fr1MmgVxEIzIFKw.woff2?e1342abeed9ac6cb48cb1d7e32c86d2f) format('woff2');
+    unicode-range: U+1F00-1FFF;
+  }
+  /* greek */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100;
+    src: url(/fonts/KFOkCnqEu92Fr1MmgVxLIzIFKw.woff2?31003a41f1d97bc61e65f4c3c3fe6de0) format('woff2');
+    unicode-range: U+0370-03FF;
+  }
+  /* vietnamese */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100;
+    src: url(/fonts/KFOkCnqEu92Fr1MmgVxHIzIFKw.woff2?99a3869b942a37571d4e0761ac2a72e7) format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+  }
+  /* latin-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100;
+    src: url(/fonts/KFOkCnqEu92Fr1MmgVxGIzIFKw.woff2?cde68d64494f01d356db8e6369371916) format('woff2');
+    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100;
+    src: url(/fonts/KFOkCnqEu92Fr1MmgVxIIzI.woff2?603b8950590bf833546eee7cbc79944a) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  /* cyrillic-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 300;
+    src: url(/fonts/KFOlCnqEu92Fr1MmSU5fCRc4EsA.woff2?d04413353a32aed8a0db452373452870) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  /* cyrillic */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 300;
+    src: url(/fonts/KFOlCnqEu92Fr1MmSU5fABc4EsA.woff2?9b9ec29522d1bf8924ccc2d917e1807b) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  /* greek-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 300;
+    src: url(/fonts/KFOlCnqEu92Fr1MmSU5fCBc4EsA.woff2?c2be5367fbf0e1066261fd78eb103f4a) format('woff2');
+    unicode-range: U+1F00-1FFF;
+  }
+  /* greek */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 300;
+    src: url(/fonts/KFOlCnqEu92Fr1MmSU5fBxc4EsA.woff2?dcdaee374d5bbeab0a5ed5c8cf39a6cd) format('woff2');
+    unicode-range: U+0370-03FF;
+  }
+  /* vietnamese */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 300;
+    src: url(/fonts/KFOlCnqEu92Fr1MmSU5fCxc4EsA.woff2?48c684d99330969e3ce90b9e9da2d698) format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+  }
+  /* latin-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 300;
+    src: url(/fonts/KFOlCnqEu92Fr1MmSU5fChc4EsA.woff2?716871ec15f054ec158445180fe280e1) format('woff2');
+    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 300;
+    src: url(/fonts/KFOlCnqEu92Fr1MmSU5fBBc4.woff2?b9c29351c46f3e8c8631c4002457f48a) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  /* cyrillic-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    src: url(/fonts/KFOmCnqEu92Fr1Mu72xKOzY.woff2?c00467dc3792a8ab586955a3faefcac9) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  /* cyrillic */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    src: url(/fonts/KFOmCnqEu92Fr1Mu5mxKOzY.woff2?d9ac47c7e500fb7083b8d595eaf6fe12) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  /* greek-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    src: url(/fonts/KFOmCnqEu92Fr1Mu7mxKOzY.woff2?35de3738b76d249ed060dd3d0f9286be) format('woff2');
+    unicode-range: U+1F00-1FFF;
+  }
+  /* greek */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    src: url(/fonts/KFOmCnqEu92Fr1Mu4WxKOzY.woff2?28668857bef1b85c5748a482cf9b74af) format('woff2');
+    unicode-range: U+0370-03FF;
+  }
+  /* vietnamese */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    src: url(/fonts/KFOmCnqEu92Fr1Mu7WxKOzY.woff2?ca3b09b62fda648a4511700413313fd0) format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+  }
+  /* latin-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    src: url(/fonts/KFOmCnqEu92Fr1Mu7GxKOzY.woff2?87ace20058325aa069320aa4af875dff) format('woff2');
+    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    src: url(/fonts/KFOmCnqEu92Fr1Mu4mxK.woff2?15d9f621c3bd1599f0169dcf0bd5e63e) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  /* cyrillic-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    src: url(/fonts/KFOlCnqEu92Fr1MmEU9fCRc4EsA.woff2?2742d81afb69e902e4513dc7cdda0a7f) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  /* cyrillic */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    src: url(/fonts/KFOlCnqEu92Fr1MmEU9fABc4EsA.woff2?7b08b9e11fc6b8a8a1398b357e874144) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  /* greek-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    src: url(/fonts/KFOlCnqEu92Fr1MmEU9fCBc4EsA.woff2?e7b7001dff6c14165abdc0fefdecae06) format('woff2');
+    unicode-range: U+1F00-1FFF;
+  }
+  /* greek */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    src: url(/fonts/KFOlCnqEu92Fr1MmEU9fBxc4EsA.woff2?53f395eb854a40e978706b1082570e42) format('woff2');
+    unicode-range: U+0370-03FF;
+  }
+  /* vietnamese */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    src: url(/fonts/KFOlCnqEu92Fr1MmEU9fCxc4EsA.woff2?7cda2cfee99d697daf8c14819d9004eb) format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+  }
+  /* latin-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    src: url(/fonts/KFOlCnqEu92Fr1MmEU9fChc4EsA.woff2?e36fccd06262bef92e7a9841e2202225) format('woff2');
+    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    src: url(/fonts/KFOlCnqEu92Fr1MmEU9fBBc4.woff2?3a44e06eb954b96aa043227f3534189d) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  /* cyrillic-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    src: url(/fonts/KFOlCnqEu92Fr1MmWUlfCRc4EsA.woff2?e0bc9313fdde7851c88c901baf3c2b5c) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  /* cyrillic */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    src: url(/fonts/KFOlCnqEu92Fr1MmWUlfABc4EsA.woff2?6f112ec2b932ee12379442c42853244e) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  /* greek-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    src: url(/fonts/KFOlCnqEu92Fr1MmWUlfCBc4EsA.woff2?2953af0021626d3c3078b17590118908) format('woff2');
+    unicode-range: U+1F00-1FFF;
+  }
+  /* greek */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    src: url(/fonts/KFOlCnqEu92Fr1MmWUlfBxc4EsA.woff2?3f8b2aa43c439ca2c8930c198320c231) format('woff2');
+    unicode-range: U+0370-03FF;
+  }
+  /* vietnamese */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    src: url(/fonts/KFOlCnqEu92Fr1MmWUlfCxc4EsA.woff2?cdaab83619fcacd4027a77c99dd51e69) format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+  }
+  /* latin-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    src: url(/fonts/KFOlCnqEu92Fr1MmWUlfChc4EsA.woff2?deb26e9b1a25438118e5d39d741ae6b6) format('woff2');
+    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    src: url(/fonts/KFOlCnqEu92Fr1MmWUlfBBc4.woff2?e9f5aaf547f165386cd313b995dddd8e) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  /* cyrillic-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 900;
+    src: url(/fonts/KFOlCnqEu92Fr1MmYUtfCRc4EsA.woff2?83ddac844cd7f981cf6b455b959d3ede) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  /* cyrillic */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 900;
+    src: url(/fonts/KFOlCnqEu92Fr1MmYUtfABc4EsA.woff2?164a322c3a8ec10a523be51659d36c73) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  /* greek-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 900;
+    src: url(/fonts/KFOlCnqEu92Fr1MmYUtfCBc4EsA.woff2?19d1156848d47fd3eee7c60fcd3effa1) format('woff2');
+    unicode-range: U+1F00-1FFF;
+  }
+  /* greek */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 900;
+    src: url(/fonts/KFOlCnqEu92Fr1MmYUtfBxc4EsA.woff2?b6fcbac32149e03f24afc9ddce02b093) format('woff2');
+    unicode-range: U+0370-03FF;
+  }
+  /* vietnamese */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 900;
+    src: url(/fonts/KFOlCnqEu92Fr1MmYUtfCxc4EsA.woff2?6f623ab6fb9356a3f9c38af021f48892) format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+  }
+  /* latin-ext */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 900;
+    src: url(/fonts/KFOlCnqEu92Fr1MmYUtfChc4EsA.woff2?e4de912dacec9bf5c6b3cf0a3fe55c06) format('woff2');
+    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 900;
+    src: url(/fonts/KFOlCnqEu92Fr1MmYUtfBBc4.woff2?b20371a6daf29d4a1f2e85dbbf40fb20) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+:root {
+    --svg-color-red: rgb(255, 0, 200);
+}
+
+.svg-fill-white {
+    fill: white;
+}
+
+.svg-fill-gray {
+    fill: rgba(184, 180, 180, 0.867) !important;
+}
+
+.svg-fill-black {
+    fill: black !important;
+}
+
+.svg-diente {
+    fill: white;
+    stroke: black;
+    stroke-width: 1px !important;
+    stroke-linejoin: round;
+    cursor: pointer;
+}
+
+.svg-raiz {
+    fill: white;
+    stroke: black;
+    stroke-width: 1px;
+}
+
+.svg-raiz_dotted {
+    fill: white;
+    stroke: black;
+    stroke-width: 1px;
+    stroke-dasharray: 5, 5;
+}
+
+.svg-ausente {
+    fill: none;
+    opacity: 0;
+}
+
+/*
+  .svg-hover *:hover{
+    stroke: red;
+    stroke-width: 2px;
+  }*/
+
+.svg-diente:hover {
+    stroke: rgb(255, 0, 200);
+    stroke-width: 2px !important;
+}
+
+.svg-text-select:hover~polygon {
+    stroke: rgb(255, 0, 200);
+    stroke-width: 2px;
+}
+
+.magnify:hover {
+    transform: scale(1.5);
+    transition: 0.5s;
+}
+
+.odonto-container {
+    justify-content: center;
+    display: flex;
+}
+
+.diente-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.diente-with {
+    width: 2rem !important;
+}
+
+
+.svg-text-select {
+    cursor: pointer;
+    -webkit-user-select: contain;
+       -moz-user-select: contain;
+        -ms-user-select: element;
+            user-select: contain;
+}
+
+.svg-text-sm {
+    font-size: 0.4rem;
+}
+
+.svg-text-xm {
+    font-size: 0.2rem;
+}
+
+.svg-blue {
+    fill: blue;
+    stroke: blue;
+}
+
+.svg-red {
+    fill: rgb(255, 0, 200);
+    stroke: rgb(255, 0, 200);
+}
+
+.svg-stroke-black {
+    stroke: black !important;
+}
+
+.svg-all-stroke-black * {
+    stroke: black;
+}
+
+.svg-text-heavy {
+    font: bold 30px sans-serif;
+}
+
+/*CONDICIONES DENTALES*/
+
+svg .svg-odonto-container * {
+    stroke-width: 4px;
+}
+
+.svg-geminacion {
+    fill: none !important;
+    stroke: blue;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+    stroke-width: 4px;
+}
+
+.svg-fusion {
+    fill: none !important;
+    stroke: blue;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+    stroke-width: 4px;
+}
+
+.svg-corona {
+    fill: none !important;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+    stroke-width: 4px;
+}
+
+.svg-pieza-dentaria-ausente {
+    fill: blue !important;
+    stroke-width: 4px;
+    stroke: blue;
+}
+
+.svg-diastema {
+    fill: none !important;
+    stroke: blue;
+    stroke-width: 4px;
+}
+
+.svg-lesion-caries-dental {
+    fill: rgb(255, 0, 200);
+    stroke: #000000;
+    stroke-width: 1px !important;
+}
+
+.svg-apa-ort-fijo {
+    fill: none !important;
+    stroke-width: 4px;
+}
+
+.svg-apa-ort-removible {
+    fill: none !important;
+    stroke-width: 4px;
+}
+
+.svg-espigo-munon {
+    fill: none !important;
+    stroke-width: 4px;
+}
+
+.svg-edentulos {
+    stroke-width: 4px;
+}
+
+.svg-pieza-dentaria-erupcion {
+    fill: none !important;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+}
+
+.svg-pieza-dentaria-extruida {
+    fill: none !important;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+}
+
+.svg-pieza-dentaria-intruida {
+    fill: none !important;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+}
+
+.svg-sellantes {
+    stroke-width: 4px;
+}
+
+/*
+.svg-tratamiento-conducto {
+    stroke-width: 4px;
+}
+*/
+
+.svg-restauracion-temporal {
+    fill: none;
+    stroke: rgb(255, 0, 200);
+    stroke-width: 4px !important;
+}
+
+.svg-frac-dental-corona {
+    stroke: rgb(255, 0, 200);
+    stroke-width: 4px !important;
+}
+
+.svg-frac-dental-raiz {
+    stroke: rgb(255, 0, 200);
+    stroke-width: 4px !important;
+}
+
+.svg-protesis-dental-parcial-removible * {
+    stroke-width: 2px !important;
+}
+
+.svg-superficie-desgastada {
+    stroke: rgb(255, 0, 200);
+    stroke-width: 4px !important;
+    stroke-dasharray: 5, 5;
+}
+
+.svg-pieza-dentaria-clavija {
+    fill: none;
+    stroke: blue;
+}
+
+.svg-pieza-dentaria-supernumeraria * {
+    fill: none;
+    stroke-width: 1px !important;
+    stroke: blue;
+}
 /*!
-=======
-@import url(https://fonts.googleapis.com/css?family=Nunito);@import url(https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900);:root{--svg-color-red:#ff00c8}.svg-fill-white{fill:#fff}.svg-fill-gray{fill:rgba(184,180,180,.867)!important}.svg-fill-black{fill:#000!important}.svg-diente{fill:#fff;stroke:#000;stroke-width:1px!important;stroke-linejoin:round;cursor:pointer}.svg-raiz,.svg-raiz_dotted{fill:#fff;stroke:#000;stroke-width:1px}.svg-raiz_dotted{stroke-dasharray:5,5}.svg-ausente{fill:none;opacity:0}.svg-diente:hover{stroke:#ff00c8;stroke-width:2px!important}.svg-text-select:hover~polygon{stroke:#ff00c8;stroke-width:2px}.magnify:hover{transform:scale(1.5);transition:.5s}.diente-container,.odonto-container{justify-content:center;display:flex}.diente-container{flex-direction:column}.diente-with{width:2rem!important}.svg-text-select{cursor:pointer;-webkit-user-select:contain;-moz-user-select:contain;-ms-user-select:element;user-select:contain}.svg-text-sm{font-size:.4rem}.svg-text-xm{font-size:.2rem}.svg-blue{fill:#00f;stroke:#00f}.svg-red{fill:#ff00c8;stroke:#ff00c8}.svg-stroke-black{stroke:#000!important}.svg-all-stroke-black *{stroke:#000}.svg-text-heavy{font:700 30px sans-serif}svg .svg-odonto-container *{stroke-width:4px}.svg-fusion,.svg-geminacion{stroke:#00f;stroke-width:4px}.svg-corona,.svg-fusion,.svg-geminacion{fill:none!important;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.svg-corona{stroke-width:4px}.svg-pieza-dentaria-ausente{fill:#00f!important;stroke-width:4px;stroke:#00f}.svg-diastema{fill:none!important;stroke:#00f;stroke-width:4px}.svg-lesion-caries-dental{fill:#ff00c8;stroke:#000;stroke-width:1px!important}.svg-apa-ort-fijo,.svg-apa-ort-removible,.svg-espigo-munon{fill:none!important;stroke-width:4px}.svg-edentulos{stroke-width:4px}.svg-pieza-dentaria-erupcion,.svg-pieza-dentaria-extruida,.svg-pieza-dentaria-intruida{fill:none!important;stroke-width:4px;stroke-linejoin:round}.svg-sellantes{stroke-width:4px}.svg-restauracion-temporal{fill:none}.svg-frac-dental-corona,.svg-frac-dental-raiz,.svg-restauracion-temporal{stroke:#ff00c8;stroke-width:4px!important}.svg-protesis-dental-parcial-removible *{stroke-width:2px!important}.svg-superficie-desgastada{stroke:#ff00c8;stroke-width:4px!important;stroke-dasharray:5,5}.svg-pieza-dentaria-clavija{fill:none;stroke:#00f}.svg-pieza-dentaria-supernumeraria *{fill:none;stroke-width:1px!important;stroke:#00f}/*!
->>>>>>> dd5bc16798fd3903b84a947cb61bcab772fd2d92
  * Toastify js 1.9.3
  * https://github.com/apvarun/toastify-js
  * @license MIT licensed
  *
  * Copyright (C) 2018 Varun A P
-<<<<<<< HEAD
  */
 
 .toastify {
@@ -176,9 +800,20 @@ legend {
   -o-border-image: initial !important;
      border-image: initial !important;
 }
-=======
- */.toastify{padding:12px 20px;color:#fff;display:inline-block;box-shadow:0 3px 6px -1px rgba(0,0,0,.12),0 10px 36px -4px rgba(77,96,232,.3);background:linear-gradient(135deg,#73a5ff,#5477f5);position:fixed;opacity:0;transition:all .4s cubic-bezier(.215,.61,.355,1);border-radius:2px;cursor:pointer;text-decoration:none;max-width:calc(50% - 20px);z-index:2147483647}.toastify.on{opacity:1}.toast-close{opacity:.4;padding:0 5px}.toastify-right{right:15px}.toastify-left{left:15px}.toastify-top{top:-150px}.toastify-bottom{bottom:-150px}.toastify-rounded{border-radius:25px}.toastify-avatar{width:1.5em;height:1.5em;margin:-7px 5px;border-radius:2px}.toastify-center{margin-left:auto;margin-right:auto;left:0;right:0;max-width:-webkit-fit-content;max-width:fit-content;max-width:-moz-fit-content}@media only screen and (max-width:360px){.toastify-left,.toastify-right{margin-left:auto;margin-right:auto;left:0;right:0;max-width:-webkit-fit-content;max-width:-moz-fit-content;max-width:fit-content}}@-webkit-keyframes chartjs-render-animation{0%{opacity:.99}to{opacity:1}}@keyframes chartjs-render-animation{0%{opacity:.99}to{opacity:1}}.chartjs-render-monitor{-webkit-animation:chartjs-render-animation 1ms;animation:chartjs-render-animation 1ms}.chartjs-size-monitor,.chartjs-size-monitor-expand,.chartjs-size-monitor-shrink{position:absolute;direction:ltr;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1}.chartjs-size-monitor-expand>div{position:absolute;width:1000000px;height:1000000px;left:0;top:0}.chartjs-size-monitor-shrink>div{position:absolute;width:200%;height:200%;left:0;top:0}@charset "UTF-8";fieldset{display:block;-webkit-margin-start:2px!important;margin-inline-start:2px!important;-webkit-margin-end:2px!important;margin-inline-end:2px!important;-webkit-padding-before:.35em!important;padding-block-start:.35em!important;-webkit-padding-start:.75em!important;padding-inline-start:.75em!important;-webkit-padding-end:.75em!important;padding-inline-end:.75em!important;-webkit-padding-after:.625em!important;padding-block-end:.625em!important;min-inline-size:-webkit-min-content!important;min-inline-size:-moz-min-content!important;min-inline-size:min-content!important;border:1px groove threedface!important;-o-border-image:initial!important;border-image:initial!important;width:100%}legend{font-size:14px;display:block!important;-webkit-padding-start:2px!important;padding-inline-start:2px!important;-webkit-padding-end:2px!important;padding-inline-end:2px!important;border:initial none!important;border-color:initial!important;-o-border-image:initial!important;border-image:initial!important}.info-text-sm{height:1rem;font-size:.75rem}.info-text-xs{height:1rem;font-size:.5rem}.info-text-lg{font-size:1.5rem}
->>>>>>> dd5bc16798fd3903b84a947cb61bcab772fd2d92
+
+.info-text-sm {
+  height: 1rem;
+  font-size: 0.75rem;
+}
+
+.info-text-xs {
+  height: 1rem;
+  font-size: 0.5rem;
+}
+
+.info-text-lg {
+  font-size: 1.5rem;
+}
 
 /*!
  * Bootstrap v4.6.0 (https://getbootstrap.com/)

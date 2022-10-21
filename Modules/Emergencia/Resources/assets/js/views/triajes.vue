@@ -32,6 +32,9 @@ export default {
         }
     },
 
+    async mounted() {
+    },
+
     methods: {
         getData(IdAtencion) {
             this.$refs.resourceList.getData(IdAtencion)

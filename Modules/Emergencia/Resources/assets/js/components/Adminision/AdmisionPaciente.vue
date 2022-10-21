@@ -106,9 +106,13 @@ export default {
         },
 
         async getPaciente(IdPaciente){
+            console.log('getPaciente', IdPaciente)
+
             try {
                 this.loading = true
                 const { data } = await axios.get(`/emergencia/pacientes/${IdPaciente}/show-in-atencion`)
+
+                console.log('data paciente', data.data)
                 // this.paciente = data.data
                 this.IdPaciente = data.data.IdPaciente
                 this.$emit('change:paciente', data.data)
