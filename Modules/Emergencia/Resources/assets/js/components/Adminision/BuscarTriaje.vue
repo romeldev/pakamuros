@@ -29,6 +29,8 @@
 </template>
 
 <script>
+import { mapActions } from 'vuex'
+
 export default {
     data() {
         return {
@@ -39,7 +41,12 @@ export default {
             loading: false
         }
     },
+
     methods: {
+        ...mapActions({
+            buscarPacientePorDocumento: 'emergencia/repo/buscarPacientePorDocumento',
+        }),
+
         async getTriaje(){
             if( !this.form.IdTriaje ){
                 this.$toast('error', 'Ingrese el codigo de triaje')
@@ -55,9 +62,16 @@ export default {
                 this.form.IdServicioIngreso = triaje.IdServicio
                 this.form.IdTipoGravedad = triaje.IdTipoGravedad
 
-                //buscar al paciente por tipo de documento
+                //buscar si el paciente tiene historia y cargar en automatico
+                const paciente = await this.buscarPacientePorDocumento({
+                    IdDocIdentidad: triaje.IdDocIdentidad,
+                    NroDocumento: triaje.NroDocumento,
+                })
 
-
+                if( paciente ){
+                    this.form.IdPaciente = paciente.IdPaciente
+                    this.$refs.AdmisionPaciente.getPaciente(paciente.IdPaciente)
+                }
             } catch (error) {
                 if(error.response.status==404){
                     this.$toast('error', 'No se encontro el triaje')
@@ -67,10 +81,6 @@ export default {
             } finally {
                 this.loading = false
             }
-        },
-
-        async getPaciente() {
-
         },
     }
 }

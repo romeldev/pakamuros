@@ -113,6 +113,8 @@ Route::group(['prefix' => 'buscar'], function () {
     Route::get('persona', 'BuscarController@searchPersona');
 });
 
+Route::get('repo','RepoController@index');
+
 Route::get('common','CommonController@index');
 /*
 Route::get('/test', function ()
