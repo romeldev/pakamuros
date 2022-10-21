@@ -47,16 +47,15 @@ class TriajeController extends Controller
         }
     }
 
-    public function show(Triaje $IdTriaje)
+    public function show(Triaje $triaje)
     {
-        if($triaje = Triaje::find($IdTriaje)){
-            return new TriajeResource($triaje);
-        }else{
-            return response()->json(['data' => null]);
-        }
+        // if($triaje = Triaje::find($IdTriaje)){
+        //     return new TriajeResource($triaje);
+        // }else{
+        //     return response()->json(['data' => null]);
+        // }
 
-
-        // return new TriajeResource($triaje);
+        return new TriajeResource($triaje);
     }
 
     public function update(TriajeRequest $request, Triaje $triaje)

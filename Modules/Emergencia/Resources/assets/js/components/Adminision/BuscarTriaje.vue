@@ -50,13 +50,28 @@ export default {
             try {
                 this.loading = true
                 const {data} = await this.form.get(`/emergencia/triajes/${this.form.IdTriaje}`)
-                console.log(data.data)
+                const triaje = data.data
+                this.form.IdOrigenAtencion = triaje.IdOrigenAtencion
+                this.form.IdServicioIngreso = triaje.IdServicio
+                this.form.IdTipoGravedad = triaje.IdTipoGravedad
+
+                //buscar al paciente por tipo de documento
+
+
             } catch (error) {
-                this.$toast('error', error.message)
+                if(error.response.status==404){
+                    this.$toast('error', 'No se encontro el triaje')
+                }else {
+                    this.$toast('error', error.message)
+                }
             } finally {
                 this.loading = false
             }
-        }
+        },
+
+        async getPaciente() {
+
+        },
     }
 }
 </script>

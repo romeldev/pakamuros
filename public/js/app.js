@@ -22142,7 +22142,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var _this = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-        var _yield$_this$form$get, data;
+        var _yield$_this$form$get, data, triaje;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
@@ -22168,27 +22168,33 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 8:
                 _yield$_this$form$get = _context.sent;
                 data = _yield$_this$form$get.data;
-                console.log(data.data);
-                _context.next = 16;
+                triaje = data.data;
+                _this.form.IdOrigenAtencion = triaje.IdOrigenAtencion;
+                _this.form.IdServicioIngreso = triaje.IdServicio;
+                _context.next = 18;
                 break;
 
-              case 13:
-                _context.prev = 13;
+              case 15:
+                _context.prev = 15;
                 _context.t0 = _context["catch"](4);
 
-                _this.$toast('error', _context.t0.message);
+                if (_context.t0.response.status == 404) {
+                  _this.$toast('error', 'No se encontro el triaje');
+                } else {
+                  _this.$toast('error', _context.t0.message);
+                }
 
-              case 16:
-                _context.prev = 16;
+              case 18:
+                _context.prev = 18;
                 _this.loading = false;
-                return _context.finish(16);
+                return _context.finish(18);
 
-              case 19:
+              case 21:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, null, [[4, 13, 16, 19]]);
+        }, _callee, null, [[4, 15, 18, 21]]);
       }))();
     }
   }
