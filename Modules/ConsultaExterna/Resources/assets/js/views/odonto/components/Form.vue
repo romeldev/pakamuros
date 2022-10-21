@@ -331,94 +331,98 @@
               ></Odontograma>
             </div>
             <div class="col-md-6 text-center">
-              <table width="100%">
-                <thead>
-                  <tr>
-                    <th class="border-box">CARIADO</th>
-                    <th class="border-box">PERDIDO</th>
-                    <th class="border-box">OBTURADO</th>
-                    <th class="border-box">INDICE CPOD/ceod</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="border-box">
-                      <v-text-field
-                        dense
-                        flat
-                        v-model="form.cariados"
-                        hide-details="auto"
-                        :error="form.errors.has('')"
-                        :error-messages="form.errors.get('')"
-                        type="text"
-                      />
-                    </td>
-                    <td class="border-box">
-                      <v-text-field
-                        dense
-                        flat
-                        v-model="form.perdidos"
-                        hide-details="auto"
-                        :error="form.errors.has('')"
-                        :error-messages="form.errors.get('')"
-                        type="text"
-                      />
-                    </td>
-                    <td class="border-box">
-                      <v-text-field
-                        dense
-                        flat
-                        v-model="form.obturados"
-                        hide-details="auto"
-                        :error="form.errors.has('')"
-                        :error-messages="form.errors.get('')"
-                        type="text"
-                      />
-                    </td>
-                    <td class="border-box">
-                      <v-text-field
-                        dense
-                        flat
-                        v-model="form.indice_cpod_ceod"
-                        hide-details="auto"
-                        :error="form.errors.has('')"
-                        :error-messages="form.errors.get('')"
-                        type="text"
-                      />
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+              <div class="row">
+                <div class="col-md-3">
+                  <v-text-field
+                    dense
+                    flat
+                    outlined
+                    v-model="form.cariados"
+                    label="Cariados"
+                    hide-details="auto"
+                    :error="form.errors.has('cariados')"
+                    :error-messages="form.errors.get('cariados')"
+                    type="text"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <v-text-field
+                    dense
+                    flat
+                    outlined
+                    v-model="form.perdidos"
+                    label="Perdidos"
+                    hide-details="auto"
+                    :error="form.errors.has('perdidos')"
+                    :error-messages="form.errors.get('perdidos')"
+                    type="text"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <v-text-field
+                    dense
+                    flat
+                    outlined
+                    v-model="form.obturados"
+                    label="Obturados"
+                    hide-details="auto"
+                    :error="form.errors.has('obturados')"
+                    :error-messages="form.errors.get('obturados')"
+                    type="text"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <v-text-field
+                    dense
+                    flat
+                    outlined
+                    v-model="form.indice_cpod_ceod"
+                    label="CPOD/CEOD"
+                    hide-details="auto"
+                    :error="form.errors.has('indice_cpod_ceod')"
+                    :error-messages="form.errors.get('indice_cpod_ceod')"
+                    type="text"
+                  />
+                </div>
+              </div>
               <strong class="mt-3">INICIAL</strong>
-              <RiesgoCariesForm
-                tipo="ini"
-                :errors="form.errors"
-                :evaluacionId="form.id"
-                :consAzucarId.sync="form.riesgo_caries_ini.cons_azucar_id"
-                :estadoHigieneId.sync="form.riesgo_caries_ini.estado_higiene_id"
-                :expCariesId.sync="form.riesgo_caries_ini.exp_caries_id"
-                :nivelRiesgoId.sync="form.riesgo_caries_ini.nivel_riesgo_id"
-                :indicepb.sync="form.riesgo_caries_ini.indice_pb"
-                :indicepc.sync="form.riesgo_caries_ini.indice_pc"
-                :ihos.sync="form.riesgo_caries_ini.iho_s"
-                :indiceHigOral.sync="form.riesgo_caries_ini.indice_hig_oral"
-              ></RiesgoCariesForm>
+              <div class="col-12">
+                <RiesgoCariesForm
+                  tipo="ini"
+                  :errors="form.errors"
+                  :evaluacionId="form.id"
+                  :consAzucarId.sync="form.riesgo_caries_ini.cons_azucar_id"
+                  :estadoHigieneId.sync="
+                    form.riesgo_caries_ini.estado_higiene_id
+                  "
+                  :expCariesId.sync="form.riesgo_caries_ini.exp_caries_id"
+                  :nivelRiesgoId.sync="form.riesgo_caries_ini.nivel_riesgo_id"
+                  :indicepb.sync="form.riesgo_caries_ini.indice_pb"
+                  :indicepc.sync="form.riesgo_caries_ini.indice_pc"
+                  :ihos.sync="form.riesgo_caries_ini.iho_s"
+                  :indiceHigOral.sync="form.riesgo_caries_ini.indice_hig_oral"
+                ></RiesgoCariesForm>
+              </div>
             </div>
             <div v-show="!isStore" class="col-md-6 text-center">
               <strong>FINAL</strong>
-              <RiesgoCariesForm
-                tipo="fin"
-                :errors="form.errors"
-                :evaluacionId="form.id"
-                :consAzucarId.sync="form.riesgo_caries_fin.cons_azucar_id"
-                :estadoHigieneId.sync="form.riesgo_caries_fin.estado_higiene_id"
-                :expCariesId.sync="form.riesgo_caries_fin.exp_caries_id"
-                :nivelRiesgoId.sync="form.riesgo_caries_fin.nivel_riesgo_id"
-                :indicepb.sync="form.riesgo_caries_fin.indice_pb"
-                :indicepc.sync="form.riesgo_caries_fin.indice_pc"
-                :ihos.sync="form.riesgo_caries_fin.iho_s"
-                :indiceHigOral.sync="form.riesgo_caries_fin.indice_hig_oral"
-              ></RiesgoCariesForm>
+              <div class="col-12">
+                <RiesgoCariesForm
+                  tipo="fin"
+                  :errors="form.errors"
+                  :evaluacionId="form.id"
+                  :consAzucarId.sync="form.riesgo_caries_fin.cons_azucar_id"
+                  :estadoHigieneId.sync="
+                    form.riesgo_caries_fin.estado_higiene_id
+                  "
+                  :expCariesId.sync="form.riesgo_caries_fin.exp_caries_id"
+                  :nivelRiesgoId.sync="form.riesgo_caries_fin.nivel_riesgo_id"
+                  :indicepb.sync="form.riesgo_caries_fin.indice_pb"
+                  :indicepc.sync="form.riesgo_caries_fin.indice_pc"
+                  :ihos.sync="form.riesgo_caries_fin.iho_s"
+                  :indiceHigOral.sync="form.riesgo_caries_fin.indice_hig_oral"
+                ></RiesgoCariesForm>
+              </div>
             </div>
           </div>
         </v-tab-item>

@@ -60,7 +60,7 @@
       <table width="100%">
         <tbody>
           <tr>
-            <td rowspan="7" width="30%">
+            <td rowspan="7" width="25%">
               <div class="svg-view">
                 <svg viewBox="0 0 260 160">
                   <g id="svgdienteone">
@@ -375,7 +375,7 @@ input:invalid {
 }
 
 .svg-view {
-  width: 14rem !important;
+  width: 10rem !important;
 }
 
 svg * {
