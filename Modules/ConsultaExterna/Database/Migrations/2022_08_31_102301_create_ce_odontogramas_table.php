@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\ConsultaExterna\Models\Odonto\Odontograma;
 
 class CreateCeOdontogramasTable extends Migration
 {
@@ -19,6 +20,9 @@ class CreateCeOdontogramasTable extends Migration
             $table->boolean('activo')->default(true);
             $table->timestamps();
         });
+        Odontograma::insert([
+            ['user_id' => 738, 'activo' => true],
+        ]);
     }
 
     /**

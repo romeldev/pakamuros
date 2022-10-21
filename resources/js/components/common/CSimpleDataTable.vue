@@ -7,6 +7,7 @@
       :loading="loading_submit"
       loading-text="Cargando..."
       class="elevation-1"
+      :height="height ? height : 'auto'"
       disable-pagination
       :hide-default-footer="true"
     >
@@ -66,8 +67,12 @@ export default {
     },
     filters: {
       type: Object,
-      required: true,
+      required: false,
     },
+    height: {
+        type: String,
+        required: false,
+    }
   },
   data() {
     return {
@@ -104,9 +109,9 @@ export default {
       if (newSearch) {
         this.pagination.current_page = 1;
       }
-      this.loading_submit =  true;
+      this.loading_submit = true;
       await this.getRecords();
-      this.loading_submit =  false;
+      this.loading_submit = false;
     },
     getRecords() {
       let url = `/${this.apiResource}/records?`;

@@ -75,6 +75,7 @@ class ExamenPlantillaController extends Controller
             'Descripcion'                => $request['Descripcion'],
             'IdAreaLaboratorio'          => $request['IdAreaLaboratorio'],
             'Estado'                     => $request['Estado'],
+            'confidencial'               => $request['confidencial'],
             'child'                      => $request['child'],
             'codigo'                     => $request['codigo'],
             'prioridad'                  => $request['prioridad'],
@@ -104,6 +105,7 @@ class ExamenPlantillaController extends Controller
         $examen->Descripcion        = $request['Descripcion'];
         $examen->IdAreaLaboratorio  = $request['IdAreaLaboratorio'];
         $examen->Estado             = $request['Estado'];
+        $examen->confidencial       = $request['confidencial'];
         $examen->child              = $request['child'];
         $examen->codigo             = $request['codigo'];
         $examen->prioridad          = $request['prioridad'];
@@ -127,11 +129,12 @@ class ExamenPlantillaController extends Controller
         try {
             $examenplantillas = ExamenPlantilla::find($request['IdExamenPlantilla']);
             $examenplantillas->pruebas()->sync($request['ItemsPlantilla']);
-
-            return ['status' => 200, 'message' => 'Items sincronizados'];
-        } catch (\Throwable $th) {
             Cache::forget('OL.ExamePlantillaListarSelect');
-            return ['status' => 200, 'message' => $th];
+            Auditoria::Registrar($request['IdUsuario'], 'ExamenPlantillas', 'SYNC', $request['IdExamenPlantilla'],json_encode($request['ItemsPlantilla']));
+            return ['status' => 200, 'message' => 'Items sincronizados'];
+        } catch (\Exception $th) {
+            Cache::forget('OL.ExamePlantillaListarSelect');
+            return ['status' => 500, 'message' => $th];
         }
     }
 

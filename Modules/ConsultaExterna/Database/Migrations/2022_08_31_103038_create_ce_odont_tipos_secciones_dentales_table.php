@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\ConsultaExterna\Models\TipoSeccionDental;
+use Modules\ConsultaExterna\Models\Odonto\TipoSeccionDental;
 
 class CreateCeOdontTiposSeccionesDentalesTable extends Migration
 {
@@ -45,20 +45,20 @@ class CreateCeOdontTiposSeccionesDentalesTable extends Migration
                     'clave' => 'oclusal_e',
                 ],
                 [
-                    'nombre' => 'CARA SUPERIOR',
-                    'clave' => 'cara_superior',
+                    'nombre' => 'CARA VESTIBULAR',
+                    'clave' => 'cara_ves',
                 ],
                 [
-                    'nombre' => 'CARA INFERIOR',
-                    'clave' => 'cara_inferior',
+                    'nombre' => 'CARA INTERNA',
+                    'clave' => 'cara_int',
                 ],
                 [
-                    'nombre' => 'CARA DERECHA',
-                    'clave' => 'cara_derecha',
+                    'nombre' => 'CARA DISTAL',
+                    'clave' => 'cara_dis',
                 ],
                 [
-                    'nombre' => 'CARA IZQUIERDA',
-                    'clave' => 'cara_izquierda',
+                    'nombre' => 'CARA MEDIAL',
+                    'clave' => 'cara_med',
                 ],
             ]
         );
@@ -71,6 +71,6 @@ class CreateCeOdontTiposSeccionesDentalesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ce_odont_tipos_secciones');
+        Schema::dropIfExists('ce_odont_tipos_secciones_dentales');
     }
 }

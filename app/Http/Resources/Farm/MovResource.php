@@ -29,9 +29,12 @@ class MovResource extends JsonResource
             'cantidad'  => $this->Cantidad,
             'precio'  => moneyFormat($this->Precio),
             'total'  => moneyFormat($this->Total),
+            'codigo' => $this->Codigo,
             'insumoName' => $this->insumo,
             'origen' => $this->origen,
             'destino' => $this->destino,
+            'prescriptor' => $this->prescriptor,
+            'servicioIngreso' => $this->servicioIngreso,
             'estado' => $this->idEstadoMovimiento == 1 ? ['nombre' => 'ACTIVO', 'color' => 'success'] : ['nombre' => 'ANULADO', 'color' => 'error'],
         ];
         return parent::toArray($request);

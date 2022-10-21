@@ -16,15 +16,22 @@ Route::group(['prefix' => 'ce'], function () {
     Route::get('common', 'CommonController@index');
 
     // ATENCIONES
-    Route::group(['prefix' => 'atencion'], function () {
+    Route::group(['prefix' => 'atencion', 'namespace' => 'Odonto'], function () {
 
         // ATENCIONES ODONTOLOGICAS - CONSULTA EXTERNA
-        Route::group(['prefix' => 'odontologica'], function () {
-            Route::get('filter', 'AtencionOdontologicaController@filter');
-            Route::get('records', 'AtencionOdontologicaController@records');
-            Route::get('{type}', 'AtencionOdontologicaController@download');
-            Route::get('print/{atencion}', 'ZebraPrinterController@print')->middleware('auth');
+        Route::group(['prefix' => 'odonto'], function () {
+            Route::group(['prefix' => 'tratamiento'], function () {
+                Route::get('{evaluacion}/records', 'TratamientoController@records');
+                Route::post('{evaluacion}/last', 'TratamientoController@lastCondDental');
+                Route::post('{evaluacion}', 'TratamientoController@store');
+            });
+            Route::post('', 'EvaluacionController@store');
+            Route::put('/{evaluacion}', 'EvaluacionController@update');
+            Route::post('/{evaluacion}', 'EvaluacionController@crudResource');
+            Route::get('filter', 'EvaluacionController@filter');
+            Route::get('records', 'EvaluacionController@records');
+            Route::get('print/{evaluacion}', 'EvaluacionController@print');
+            Route::get('{type}', 'EvaluacionController@download');
         });
-
     });
 });

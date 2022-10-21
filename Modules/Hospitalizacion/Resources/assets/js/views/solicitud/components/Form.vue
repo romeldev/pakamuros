@@ -19,6 +19,7 @@
             :errorMessages="form.errors.get('atencion_id')"
             ref="nroCuentaRef"
             @selected="cargaSearchNroCuenta($event)"
+            @cleared="cleared"
           ></search-nro-cuenta>
         </div>
         <div class="col-sm-9">
@@ -162,6 +163,9 @@
             :items="form.diagnosticos"
           ></c-slim-data-table>
         </div>
+        <div v-if="form.errors.has('diagnosticos')" class="col-12">
+          <span class="red--text">*{{ form.errors.get("diagnosticos") }}</span>
+        </div>
       </div>
     </template>
   </c-resource-form>
@@ -175,7 +179,7 @@ export default {
   components: { SearchNroCuenta, CSlimDataTable },
   data: () => ({
     icon: "mdi-clipboard-list",
-    title: "ORDEN DE HOSPITALIZACIÓN",
+    title: "SOLICITUD DE HOSPITALIZACIÓN",
     dialog: false,
     dialogWidth: "60rem",
     metaService: "getMetaCRUDOrdenHosp", //si es null no hace request
@@ -263,7 +267,7 @@ export default {
         });
         this.meta = data;
       } catch (error) {
-        this.$toast(params.service, "danger");
+        Toastr.error(params.service);
       }
     },
     async submit(data) {
@@ -342,6 +346,14 @@ export default {
     },
     removeItem(index) {
       this.form.diagnosticos.splice(index, 1);
+    },
+    cleared() {
+      this.form.clear();
+      this.form.reset();
+      this.paciente.clear();
+      this.paciente.reset();
+      this.atencion.clear();
+      this.atencion.reset();
     },
   },
 };

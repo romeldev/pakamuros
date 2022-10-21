@@ -51,8 +51,8 @@ class MovimientoController extends Controller
         $date_end = $periodo->end;
         $query = DB::connection('sqlsrv_sigh')->table('farmMovimientoDetalle')
             ->selectRaw("
-              farmMovimientoDetalle.* ,TC.Concepto as tipoConcepto, FO.descripcion AS origen, FD.descripcion AS destino, INS.Nombre as insumo,
-              FM.idEstadoMovimiento, FM.DocumentoNumero AS nroDoc,
+              farmMovimientoDetalle.* ,TC.Concepto as tipoConcepto, FO.descripcion AS origen, FD.descripcion AS destino,
+              INS.Codigo , INS.Nombre as insumo, FM.idEstadoMovimiento, FM.DocumentoNumero AS nroDoc,
               CASE WHEN PV.ApellidoPaterno IS NOT NULL THEN
                         CONCAT(PV.ApellidoPaterno, ' ',PV.ApellidoMaterno, ' ',PV.PrimerNombre, ' ', PV.SegundoNombre)
                    WHEN PNI.ApellidoPaterno IS NOT NULL THEN
@@ -70,6 +70,14 @@ class MovimientoController extends Controller
                    WHEN [FMV].idCuentaAtencion IS NOT NULL THEN
                         [FMV].idCuentaAtencion
               END AS idCuentaAtencion,
+              CASE WHEN [FMNI].idCuentaAtencion IS NOT NULL THEN
+                        [FMNISER].Nombre
+                   WHEN [FMV].idCuentaAtencion IS NOT NULL THEN
+                        [FMVSER].Nombre
+              END AS servicioIngreso,
+              CASE WHEN [FMVMED].IdEmpleado IS NOT NULL THEN
+                        CONCAT(FMVMEDEMP.ApellidoPaterno, ' ',FMVMEDEMP.ApellidoMaterno, ' ',FMVMEDEMP.Nombres)
+              END AS prescriptor,
               FM.fechaCreacion
             ")
             // ->with(['movimiento.venta', 'insumo'])
@@ -85,11 +93,17 @@ class MovimientoController extends Controller
                 $join->on('FM.MovNumero', '=', 'FMV.movNumero');
                 $join->on('FM.MovTipo', '=', 'FMV.movTipo');
             })
+            ->leftJoin('Atenciones as FMVAT', 'FMV.idCuentaAtencion', '=', 'FMVAT.IdCuentaAtencion')
+            ->leftJoin('Servicios as FMVSER', 'FMVAT.IdServicioIngreso', '=', 'FMVSER.IdServicio')
+            ->leftJoin('Medicos as FMVMED', 'FMV.idPrescriptor', '=', 'FMVMED.IdMedico')
+            ->leftJoin('Empleados as FMVMEDEMP', 'FMVMED.IdEmpleado', '=', 'FMVMEDEMP.IdEmpleado')
             ->leftJoin('Pacientes AS PV', 'FMV.idPaciente', '=', 'PV.IdPaciente')
             ->leftJoin('farmMovimientoNotaIngreso AS FMNI', function ($join) {
                 $join->on('FM.MovNumero', '=', 'FMNI.MovNumero');
                 $join->on('FM.MovTipo', '=', 'FMNI.MovTipo');
             })
+            ->leftJoin('Atenciones as FMNIAT', 'FMNI.idCuentaAtencion', '=', 'FMNIAT.IdCuentaAtencion')
+            ->leftJoin('Servicios as FMNISER', 'FMNIAT.IdServicioIngreso', '=', 'FMNISER.IdServicio')
             ->leftJoin('Pacientes AS PNI', 'FMNI.idPaciente', '=', 'PNI.IdPaciente')
             ->leftJoin('farmTipoCompra AS TCNI', 'FMNI.idTipoCompra', '=', 'TCNI.idTipoCompra')
             //INTERVENCIONES SANITARIAS | PROGRAMAS

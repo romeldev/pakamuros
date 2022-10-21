@@ -70,4 +70,9 @@ export default [
         name: "laboratorio.reportes.produccion.diaria",
         component: require('@viewsModuleLaboratorio/reports/ProduccionDiaria.vue').default
     },
+    {
+        path: "/spa/laboratorio/reportes/atencion-diaria",
+        name: "lb.reportes.atencion.diaria",
+        component: require('@viewsModuleLaboratorio/reports/AtencionDiaria.vue').default
+    },
 ];

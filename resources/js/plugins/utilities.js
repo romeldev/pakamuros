@@ -3,5 +3,9 @@ export default {
         Vue.prototype.isNull = function (value) {
             return value == null;
         }
+        Vue.prototype.needle = function (value) {
+            if (!value) return new Object();
+            return value;
+        }
     }
 }

@@ -126,6 +126,10 @@ table {
     padding-bottom: 10px;
 }
 
+.border-none {
+    border: none !important;
+}
+
 .border-box {
     border: thin solid #333;
 }

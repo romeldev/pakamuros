@@ -31,6 +31,7 @@ class PacienteResource extends JsonResource
             'SegundoNombre' => $this->SegundoNombre,
             'TercerNombre' => $this->TercerNombre,
             'FechaNacimiento' => $this->FechaNacimiento,
+            'FechaNacimientoText' => dateFormat($this->FechaNacimiento,'Y-m-d'),
             'NroDocumento' => $this->NroDocumento,
             'tipoDocIdentidad' => needle($this->TipoDocIdentidad)->Descripcion,
             'Telefono' => $this->Telefono,

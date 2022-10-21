@@ -8,7 +8,7 @@
       label="CODIGO CIE10"
       hide-details="auto"
       clearable
-      append-icon="mdi-account-search-outline"
+      append-icon="mdi-magnify"
       clear-icon="mdi-close-circle"
       @click:append="buscarInterfaz"
       @click:clear="limpiarVista"
@@ -29,7 +29,7 @@ export default {
   props: {
     dialogWidth: { type: String, default: "80rem" },
     apiResource: { type: String, default: "/common" },
-    metaService: { type: String, default: "getdiagnosticos" },
+    metaService: { type: String, default: "getDiagnosticos" },
   },
   data: () => ({
     // Interfaz

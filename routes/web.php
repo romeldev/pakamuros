@@ -17,7 +17,7 @@ DB::listen(function($e){
 });*/
 
 //Paginas
-//Route::get('resultados', 'Resultados\PageController@index');
+Route::get('resultados', 'Resultados\PageController@index');
 Route::get('/', 'HomeController@welcome')->middleware('guest');
 Route::post('me/activity-log','HomeController@activity');
 Route::post('me/activity-log-sgp','HomeController@activityINSGP');
@@ -30,7 +30,7 @@ Route::group(['prefix' => 'laboratorio','namespace' => 'Laboratorio'], function 
     Route::get('orden/resultado/exportar/{orden}', 'OrdenLaboratorioController@ExportPDF')->middleware('auth');
     Route::get('orden/resultado/exportar/{orden}/{area}', 'OrdenLaboratorioController@ExportPDFPorArea')->middleware('auth');
     Route::get('orden/resultado/custom-reports', 'OrdenLaboratorioController@CustomReports')->middleware('auth');
-//    Route::get('orden/resultado/revisar/{orden}', 'OrdenLaboratorioController@visualizarResultadosPDF');
+    Route::get('orden/resultado/revisar/{orden}', 'OrdenLaboratorioController@visualizarResultadosPDF');
     Route::get('orden/informe/custom-reports', 'OrdenLaboratorioController@ExportExcel')->middleware('auth');
     Route::get('prueba/{orden}', 'OrdenLaboratorioController@prueba');
     Route::get('reports/orden/resultados/area-servicio/custom-reports', 'ReportsController@ResultadosPorAreaServicio')->middleware('auth');

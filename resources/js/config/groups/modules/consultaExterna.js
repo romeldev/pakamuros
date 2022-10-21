@@ -9,5 +9,11 @@ export default {
             to: {name: "ce.atencion_medica"},
             clave: "AtencionesCE",
         },
+        {
+            icon: "mdi-tooth-outline",
+            title: "Odontología",
+            to: {name: "ce.odonto"},
+            clave: "AdmisionCE",
+        },
     ],
 };

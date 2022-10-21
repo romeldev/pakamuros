@@ -11,8 +11,9 @@ import { config } from './config';
 import { lab } from './lab';
 import { notification } from './notification';
 import { log } from './log';
+import { odontoMod } from '@moduleCE/plugins/store';
 const dataState = new createPersistedState({
-    paths: ['auth.user','auth.cargos','auth.items','auth.groups','auth.reportPermissions','lab.paciente','lab.pruebaOrden','config.env','log.logs'],
+    paths: ['auth.user', 'auth.cargos', 'auth.items', 'auth.groups', 'auth.reportPermissions', 'lab.paciente', 'lab.pruebaOrden', 'config.env', 'log.logs'],
     storage: {
         getItem: (key) => ls.get(key),
         setItem: (key, value) => ls.set(key, value),
@@ -26,7 +27,8 @@ export default new Vuex.Store({
         config,
         lab,
         notification,
-        log
+        log,
+        odontoMod: odontoMod,
     },
     plugins: [dataState],
 });

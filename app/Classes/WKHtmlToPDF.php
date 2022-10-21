@@ -33,6 +33,12 @@ class WKHtmlToPDF
         return $this->snappy;
     }
 
+    public function loadHeaderView($view, $data = [])
+    {
+        $this->snappy->setOption('header-html', View::make($view, $data)->render());
+        return $this;
+    }
+
     public function loadHTML($view)
     {
         return $this->snappy->loadHTML($view->render());
@@ -52,8 +58,12 @@ class WKHtmlToPDF
      * @param array $mergeData
      * @return Pdf
      */
-    public function loadView($view, $data = [], $mergeData = [])
+    public function loadView($view, $data = [], $mergeData = [], $pagebreak = false)
     {
+        if ($pagebreak) {
+            $this->snappy->loadHTML('<div style="page-break-before: always;"></div>');
+        }
+
         return $this->snappy->loadView($view, $data, $mergeData);
     }
 

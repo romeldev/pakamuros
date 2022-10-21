@@ -2,6 +2,7 @@
 
 use App\Classes\MPDFClass;
 use App\Classes\WKHtmlToPDF;
+use App\Exports\CommonExport;
 use App\Helpers\Needle;
 use App\Helpers\PeriodoHelper;
 use App\Models\Auditoria;
@@ -94,7 +95,7 @@ if (!function_exists('perdiodohelper')) {
 }
 
 if (!function_exists('auditStore')) {
-    function auditStore($tabla, $accion, $id, $detalle,bool $showDetails = true, $userId = null)
+    function auditStore($tabla, $accion = 'Registrar', $id, $detalle,bool $showDetails = true, $userId = null)
     {
         return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
     }
@@ -135,4 +136,11 @@ function parametro($IdParametro, $onlyValue=true)
         return $parametro? $parametro->ValorTexto: null;
     }
     return $parametro;
+}
+
+if (!function_exists('commonExport')) {
+    function commonExport()
+    {
+        return new CommonExport();
+    }
 }

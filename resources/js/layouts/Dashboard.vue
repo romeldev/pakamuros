@@ -286,6 +286,13 @@ export default {
               clave: "ID_LabProduccion",
               color: "",
             },
+            {
+              icon: "mdi-file-pdf",
+              title: "Atenciones Diarias",
+              to: { name: "lb.reportes.atencion.diaria" },
+              clave: "ID_LabProduccion",
+              color: "",
+            },
           ],
         },
 

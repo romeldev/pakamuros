@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Classes\RENIEC;
 use App\Http\Resources\CAtencionResource;
 use App\Http\Resources\CDiagnosticoResource;
+use App\Http\Resources\CTratamientoResource;
 use App\Http\Resources\Farm\InsumosResource;
 use App\Http\Resources\PacienteResource;
 use App\Models\Admision\CentroPoblado;
@@ -14,6 +15,7 @@ use App\Models\Admision\TipoEstadoCivil;
 use App\Models\Admision\TipoOcupacion;
 use App\Models\Atencion;
 use App\Models\Auditoria;
+use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Diagnostico;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Paciente;
@@ -23,6 +25,7 @@ use App\Services\ProcedureSIS;
 use App\SIGH\SIGHMaster\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\SIGHMaster\TipoServicio;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\TiposDonante;
 use sghTipoEstados;
 use sghTipoServicio;
@@ -148,8 +151,7 @@ class CommonController extends Controller
         $diagnosticos = Diagnostico::OrderBy('Descripcion');
         if ($tipoBusqueda == 'CodigoCIE10') {
             if (!isset($request->valorBusqueda)) throw new \Exception("INGRESE CODIGO CIE", 422);
-
-            $diagnosticos = $diagnosticos->where('CodigoCIE10', '=', $valorBusqueda);
+            $diagnosticos = $diagnosticos->where(DB::raw("LTRIM(RTRIM(CodigoCIE10))"), 'like', $valorBusqueda);
         } else {
             $diagnosticos = $diagnosticos->where($tipoBusqueda, 'like', $valorBusqueda);
         }

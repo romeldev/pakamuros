@@ -53,7 +53,7 @@ return [
             'image-quality' => null,
             'license' => null,
             'log-level' => null,
-            'lowquality' => true,
+            'lowquality' => false,
             'manpage' => null,
             'margin-bottom' => 15,
             'margin-left' => 15,

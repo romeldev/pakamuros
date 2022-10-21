@@ -118,3 +118,21 @@ Object.defineProperty(Object.prototype, 'inner_assign', {
         return that;
     }
 });
+
+/**CONVERT ARRAY INTO NEW MAP */
+Object.defineProperty(Array.prototype, 'intoMap', {
+    value: function () {
+        var that = this;
+        var map = new Map();
+        that.map(function (item, index) {
+            map.set(item, index);
+        }
+        );
+        return map;
+    }
+});
+Object.defineProperty(Map.prototype, 'intoMap', {
+    value: function () {
+        return this;
+    }
+});

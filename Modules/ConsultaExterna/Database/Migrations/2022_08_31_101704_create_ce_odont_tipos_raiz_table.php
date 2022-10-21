@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\ConsultaExterna\Models\TipoRaiz;
+use Modules\ConsultaExterna\Models\Odonto\TipoRaiz;
 
 class CreateCeOdontTiposRaizTable extends Migration
 {
@@ -24,8 +24,8 @@ class CreateCeOdontTiposRaizTable extends Migration
         TipoRaiz::insert([
             ['nombre' => 'raiz_tipo_1', 'clave' => 'raiz_tipo_1'],
             ['nombre' => 'raiz_tipo_2', 'clave' => 'raiz_tipo_2'],
-            ['nombre' => 'raiz_tipo_2_A', 'clave' => 'raiz_tipo_2_A'],
-            ['nombre' => 'raiz_tipo_2_B', 'clave' => 'raiz_tipo_2_B'],
+            ['nombre' => 'raiz_tipo_2_A', 'clave' => 'raiz_tipo_2_a'],
+            ['nombre' => 'raiz_tipo_2_B', 'clave' => 'raiz_tipo_2_b'],
             ['nombre' => 'raiz_tipo_3', 'clave' => 'raiz_tipo_3'],
         ]);
     }

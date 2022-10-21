@@ -136,12 +136,15 @@
                                     <th width="8%" class="sub-title text-center border-box">
                                         R
                                     </th>
+                                    <th width="15%" class="sub-title text-center">
+                                        MIC
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($table1 as $t1key => $prueba1)
                                     <tr>
-                                        <td>
+                                        <td class="border-bottom">
                                             {{ $prueba1['Descripcion'] }}
                                         </td>
                                         <td width="8%" class="aspa text-center border-box">
@@ -152,6 +155,9 @@
                                         </td>
                                         <td width="8%" class="aspa text-center border-box">
                                             {{ $prueba1['Resultado'] == 'RESISTENTE' ? 'X' : '' }}
+                                        </td>
+                                        <td class="border-box">
+                                            {{ $prueba1['adicional'] }}
                                         </td>
                                     </tr>
                                 @endforeach
@@ -174,12 +180,15 @@
                                     <th width="8%" class="sub-title text-center border-box">
                                         R
                                     </th>
+                                    <th width="15%" class="sub-title text-center">
+                                        MIC
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($table2 as $t2key => $prueba2)
                                     <tr>
-                                        <td>
+                                        <td class="border-bottom">
                                             {{ $prueba2['Descripcion'] }}
                                         </td>
                                         <td width="8%" class="aspa text-center border-box">
@@ -190,6 +199,9 @@
                                         </td>
                                         <td width="8%" class="aspa text-center border-box">
                                             {{ $prueba2['Resultado'] == 'RESISTENTE' ? 'X' : '' }}
+                                        </td>
+                                        <td class="border-box">
+                                            {{ $prueba1['adicional'] }}
                                         </td>
                                     </tr>>
                                 @endforeach

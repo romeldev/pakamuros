@@ -21,6 +21,13 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
             });
         });
 
+        //Atenciones de laboratorio
+        Route::group(['prefix' => 'atenciones'], function () {
+            Route::get('filter', 'AtencionDiariaController@filter');
+            Route::get('records', 'AtencionDiariaController@records');
+            Route::get('excel', 'AtencionDiariaController@excel');
+        });
+
         Route::get('consolidado-mensual-by-paciente', 'ConsolidadoMensualController@ConsolidadoExamenesPaciente');
         Route::get('consumo_cuenta', 'ConsumoCuenta@ConsumoCuenta');
     });

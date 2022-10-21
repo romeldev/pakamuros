@@ -14,6 +14,7 @@ class MPDFClass
 
     protected $mpdf;
     protected $config = [];
+    protected $buffer = [];
 
     public function __construct($config = [])
     {
@@ -91,6 +92,7 @@ class MPDFClass
 	 */
 	public function loadHTML($html)
 	{
+        array_push($this->buffer, $html);
 		return $this->mpdf->WriteHTML($html);
 	}
 
@@ -131,6 +133,11 @@ class MPDFClass
         return $this->mpdf->SetHTMLFooter(View::make($view, $data, $mergeData)->render());
     }
 
+    public function SetFooter($footer)
+    {
+        return $this->mpdf->SetFooter($footer);
+    }
+
 	/**
 	 * Load a View and convert to HTML
 	 *
@@ -141,7 +148,7 @@ class MPDFClass
 	 */
 	public function loadView($view, $data = [], $mergeData = [])
 	{
-		return $this->mpdf->WriteHTML(View::make($view, $data, $mergeData)->render());
+        return $this->loadHTML(View::make($view, $data, $mergeData)->render());
 	}
 	/**
 	 * Load a View and convert to HTML
@@ -160,13 +167,13 @@ class MPDFClass
         if ($long_int > 0) {
             for ($i = 0; $i < $long_int; $i++) {
                 $temp_html = substr($html, ($i * 100000), 99999);
-                $this->mpdf->WriteHTML($temp_html);
+                $this->loadHTML($temp_html);
             }
             //Last block
             $temp_html = substr($html, ($i * 100000), ($long_html - ($i * 100000)));
-            $this->mpdf->WriteHTML($temp_html);
+            $this->loadHTML($temp_html);
         } else {
-            $this->mpdf->WriteHTML($html);
+            $this->loadHTML($html);
         }
         return $this->mpdf;
 	}
@@ -184,7 +191,7 @@ class MPDFClass
         if ($pagebreak) {
             $this->mpdf->WriteHTML('<pagebreak>');
         }
-		return $this->mpdf->WriteHTML(View::make($view, $data, $mergeData)->render());
+        return $this->loadHTML(View::make($view, $data, $mergeData)->render());
 	}
 
     /**
@@ -228,6 +235,34 @@ class MPDFClass
     public function stream($filename = 'document.pdf')
     {
         return $this->mpdf->Output($filename, 'I');
+    }
+
+    /**
+     * Return a response with the PDF to show in the browser
+     *
+     * @param string $filename
+     * @return \Symfony\Component\HttpFoundation\Response
+     */
+    public function streamTicket($filename = 'document.pdf')
+    {
+        //get page numbers
+        $nb = $this->mpdf->page;
+        //get page height
+        $h = $this->mpdf->h;
+        //get page width
+        $w = $this->mpdf->w;
+        //get orientation
+        $orientation = $this->mpdf->CurOrientation;
+        //set dinamic height
+       $this->mpdf->_setPageSize(array($w, $h * $nb),$orientation);
+        //remove page content
+        $newMpd = new MPDFClass(['format'=>array($w, $h * $nb)]);
+        //load buffer pages
+        foreach ($this->buffer as $html) {
+            $newMpd->loadHTML($html);
+        }
+
+        return $newMpd->mpdf->Output($filename, 'I');
     }
 
 }

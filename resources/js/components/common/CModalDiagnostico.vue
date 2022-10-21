@@ -126,7 +126,7 @@ export default {
         value: "CodigoCIE10",
       },
       { text: "Nombre", value: "Descripcion" },
-      { text: "", value: "actions", sortable: false },
+      { text: "", value: "actions", sortable: false, width: "5rem" },
     ];
 
     this.footerProps = {
