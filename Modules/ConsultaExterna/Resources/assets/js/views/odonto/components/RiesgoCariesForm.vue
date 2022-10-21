@@ -321,7 +321,6 @@ export default {
         return this.indiceHigOral;
       },
       set(value) {
-        console.log("set value", value);
         this.$emit("input", value);
       },
     },

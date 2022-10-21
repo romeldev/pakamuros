@@ -311,6 +311,7 @@
             <div class="col-md-6 text-center">
               <strong>INICIAL</strong>
               <RiesgoCariesForm
+                tipo="ini"
                 :errors="form.errors"
                 :evaluacionId="form.id"
                 :consAzucarId.sync="form.riesgo_caries_ini.cons_azucar_id"
@@ -326,6 +327,7 @@
             <div v-show="!isStore" class="col-md-6 text-center">
               <strong>FINAL</strong>
               <RiesgoCariesForm
+                tipo="fin"
                 :errors="form.errors"
                 :evaluacionId="form.id"
                 :consAzucarId.sync="form.riesgo_caries_fin.cons_azucar_id"
