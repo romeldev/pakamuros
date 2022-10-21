@@ -158,6 +158,20 @@ class CommonController extends Controller
         return  CDiagnosticoResource::collection($diagnosticos->paginate($request->per_page));
     }
 
+    private function getTratamientos($request)
+    {
+        $tipoBusqueda = isset($request->tipBusqueda) ? $request->tipBusqueda : 'Codigo';
+        $valorBusqueda = $request->valorBusqueda ?? "%%";
+        $diagnosticos = FactCatalogoServicios::OrderBy('Nombre');
+        if ($tipoBusqueda == 'Codigo') {
+            if (!isset($request->valorBusqueda)) throw new \Exception("INGRESE CODIGO", 422);
+            $diagnosticos = $diagnosticos->where(DB::raw("LTRIM(RTRIM(Codigo))"), 'like', $valorBusqueda);
+        } else {
+            $diagnosticos = $diagnosticos->where($tipoBusqueda, 'like', $valorBusqueda);
+        }
+        return  CTratamientoResource::collection($diagnosticos->paginate($request->per_page));
+    }
+
     private function getServicioTipos() {
         $data['servicio_tipos'] = Procedure::TiposServicioSeleccionarTodos();
         return response()->json($data);
