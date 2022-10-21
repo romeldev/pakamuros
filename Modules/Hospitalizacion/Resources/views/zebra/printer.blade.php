@@ -27,7 +27,7 @@
                     width="100" height="40" style="vertical-align:bottom" />
             </td>
             <td class="pl-3">
-                RIESGO VIDA:
+                RIESGO DE CAIDAS:
             </td>
             @if ($data['is_estancia'])
                 <td rowspan="4">
