@@ -26,6 +26,9 @@
                 <img src={{ 'data:image/png;base64,' . DNS1D::getBarcodePNG($data['nroDoc'], 'C128') }} alt="barcode"
                     width="100" height="40" style="vertical-align:bottom" />
             </td>
+            <td class="pl-3">
+                RIESGO VIDA:
+            </td>
             @if ($data['is_estancia'])
                 <td rowspan="4">
                     <div style="position:absolute; bottom: 0; rotate: -90; text-align: center; width: 25mm; right: 150px;">
@@ -36,6 +39,9 @@
         </tr>
         <tr>
             <td colspan="2" class="pl-2 f-14"><strong>{{ $data['paciente_text'] }}</strong> </td>
+            <td class="pl-3">
+                <input type="checkbox" name="alto" id="alto"> ALTO
+            </td>
         </tr>
         <tr>
             <td class="pl-2 f-13">F. NAC:
@@ -47,6 +53,9 @@
             <td class="f-14" colspan="2">
                 HC. {{ $data['hc'] }}
             </td>
+            <td class="pl-3">
+                <input type="checkbox" name="alto" id="alto"> MEDIO
+            </td>
         </tr>
         <tr>
             <td class="pl-2 f-13">
@@ -54,6 +63,9 @@
             </td>
             <td class="f-13" colspan="3">
                 F. / H. INGRESO: {{ $data['fechaHoraIngreso'] }}
+            </td>
+            <td class="pl-3">
+                <input type="checkbox" name="alto" id="alto"> BAJO
             </td>
         </tr>
     </table>

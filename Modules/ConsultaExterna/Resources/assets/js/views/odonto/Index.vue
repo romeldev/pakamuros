@@ -159,7 +159,7 @@ export default {
   },
   methods: {
     ...mapActions({
-      loadOdontograma: "odontoMod/LOAD_ODONTOGRAMA",
+      loadOdontograma: "ceStore/odonto/LOAD_ODONTOGRAMA",
     }),
     print(orden) {
       window.open(`/${this.apiResource}/print/${orden.id}`, "_blank");

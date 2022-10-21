@@ -1,5 +1,5 @@
-import DienteClass from "./Classes/odonto/DienteClass";
-import CondicionClass from "./Classes/odonto/CondicionClass";
+import DienteClass from "../plugins/Classes/odonto/DienteClass";
+import CondicionClass from "../plugins/Classes/odonto/CondicionClass";
 export default {
     namespaced: true,
     state: () => ({

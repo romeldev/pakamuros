@@ -29,6 +29,10 @@ class CreateCeOdontEvaluacionesTable extends Migration
             $table->dateTime('fecha_ultimo_tratamiento')->useCurrent();
             $table->unsignedBigInteger('especialista_id');
             $table->text('observaciones')->nullable();
+            $table->tinyInteger('cariados')->default(0);
+            $table->tinyInteger('perdidos')->default(0);
+            $table->tinyInteger('obturados')->default(0);
+            $table->tinyInteger('indice_cpod_ceod')->default(0);
 
             $table->timestamps();
         });
