@@ -3,10 +3,10 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\SIGH\SIGHMaster\SubClasificacionDx;
+
 
 class AtencionDiagnostico extends ModelSIGH {
-
     protected $table = 'AtencionesDiagnosticos';
 
     protected $primaryKey = 'IdAtencionDiagnostico';
@@ -28,8 +28,13 @@ class AtencionDiagnostico extends ModelSIGH {
         'IdSubclasificacionDx' => 'integer',
     ];
 
-    public function diagnostico(): BelongsTo
+    public function diagnostico()
     {
-        return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico');
+        return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico')->withDefault();
+    }
+
+    public function subClasificacionDx()
+    {
+        return $this->belongsTo(SubClasificacionDx::class, 'IdSubclasificacionDx', 'IdSubclasificacionDx')->withDefault();
     }
 }

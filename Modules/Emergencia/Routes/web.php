@@ -33,6 +33,8 @@ Route::prefix('emergencia')->group(function() {
         'admisiones' => 'atencion'
     ]);
     Route::get('/admisiones/{atencion}/bill', 'AdmisionController@bill');
+    Route::get('/admisiones/{atencion}/historia', 'AdmisionController@historia');
+
 
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');
     Route::get('/atenciones/{atencion}/info-estancias', 'AtencionController@infoEstancias');
@@ -82,5 +84,7 @@ Route::prefix('emergencia')->group(function() {
 
     // TRIAJES
     Route::apiResource('/triajes', 'TriajeController');
+
+
 
 });

@@ -106,8 +106,8 @@ import OcluTipoCuatro from "./oclusales/TipoCuatro.vue";
 import OcluTipoCincoA from "./oclusales/TipoCincoA.vue";
 import OcluTipoCincoB from "./oclusales/TipoCincoB.vue";
 import OcluTipoCincoC from "./oclusales/TipoCincoC.vue";
-import Corona from "./condiciones/corona.vue";
-import Diastema from "./condiciones/diastema.vue";
+import Corona from "./condiciones/Corona.vue";
+import Diastema from "./condiciones/Diastema.vue";
 export default {
   name: "Diente",
   props: {

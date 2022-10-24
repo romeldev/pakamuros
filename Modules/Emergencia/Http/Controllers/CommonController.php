@@ -394,11 +394,10 @@ class CommonController extends Controller
 
     public function getMetaAtencionDiagnosticoForm($request)
     {
-        $data['diagnosticos'] = Diagnostico::where('EsActivo', true)->displaySelect();
-        $data['tipos'] = [
-            [ 'value' => 1, 'text' => 'Presuntivo' ],
-            [ 'value' => 2, 'text' => 'Definitivo' ],
-        ];
+        // $data['diagnosticos'] = Diagnostico::where('EsActivo', true)->displaySelect();
+        $scQuery = SubClasificacionDx::query();
+        $request->IdClasificacionDx && $scQuery->where('IdClasificacionDx', $request->IdClasificacionDx);
+        $data['subClasificacionesDiagnostico'] = $scQuery->displaySelect();
         return response()->json($data);
     }
 

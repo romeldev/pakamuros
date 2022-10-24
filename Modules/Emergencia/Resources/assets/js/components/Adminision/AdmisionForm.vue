@@ -7,7 +7,6 @@
     >
         <v-card :loading="loading">
             <v-card-title>
-
                 <v-row>
                     <v-col cols="12" class="d-flex">
                         <v-icon left v-if="icon">{{icon}}</v-icon>

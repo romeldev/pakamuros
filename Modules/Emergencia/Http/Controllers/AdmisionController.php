@@ -75,7 +75,7 @@ class AdmisionController extends Controller
         try {
             $atencion = new AtencionAdmin();
             $atencion->saveData($request);
-            // return new AtencionResource($atencion);
+            return new AtencionResource($atencion);
             DB::connection('sigh')->commit();
             return new AtencionResource($atencion);
         } catch (\Exception $e) {
@@ -114,6 +114,21 @@ class AdmisionController extends Controller
         $data['atencion'] = $atencion;
         $view = view('emergencia::tickets.bill', compact('atencion'));
         // return $view;
+
+        $factor = 2.845;
+        $customPaper = [ 0, 0, 80*$factor, 140*$factor ];
+
+        $pdf = \App::make('dompdf.wrapper');
+        $pdf->setPaper($customPaper);
+        $pdf->loadHTML($view);
+        return $pdf->stream();
+    }
+
+    public function historia(Atencion $atencion)
+    {
+        $data['atencion'] = $atencion;
+        $view = view('emergencia::reports.historia.index', compact('atencion'));
+        return $view;
 
         $factor = 2.845;
         $customPaper = [ 0, 0, 80*$factor, 140*$factor ];

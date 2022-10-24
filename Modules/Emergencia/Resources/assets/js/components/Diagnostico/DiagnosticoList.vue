@@ -50,9 +50,9 @@ export default {
             }),
 
             headers: [
-                { text: 'CIE', value: 'CodigoCIE10' },
-                { text: 'Descripcion', value: 'diagnostico' },
-                { text: 'Tipo', value: 'Tipo' },
+                { text: 'Codigo', value: 'Codigo' },
+                { text: 'Descripcion', value: 'Diagnostico' },
+                { text: 'Tipo', value: 'SubClasificacionDx' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 

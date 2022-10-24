@@ -2,9 +2,8 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\Models\Diagnostico;
 use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHMaster\Edad;
+use App\SIGH\SIGHCommon\Diagnostico;
 use Illuminate\Foundation\Http\FormRequest;
 use sghTiposDiagnostico;
 
@@ -28,8 +27,7 @@ class AtencionDiagnosticoRequest extends FormRequest
         $rules = [
             'IdAtencion' => 'required',
             'IdDiagnostico' => 'required',
-            // 'IdTipoDiagnostico' => 'required',
-            'IdClasificacionDx' => 'required',
+            'IdSubclasificacionDx' => 'required',
         ];
 
         return $rules;
@@ -40,10 +38,10 @@ class AtencionDiagnosticoRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
                 $atencion = Atencion::find($this->IdAtencion);
+                $diagnostico = Diagnostico::find($this->IdDiagnostico);
 
-
-                if( $errors = $this->validaEdadYSexoEnDiagnostico($atencion) ){
-                    foreach($errors as $key => $message) $validator->errors()->add($key, $message);
+                if( $errors = $diagnostico->validarSexoYEdad($atencion->paciente->IdTipoSexo, $atencion->IdTipoEdad, $atencion->Edad) ){
+                    foreach($errors as $key => $message) $validator->errors()->add('IdDiagnostico', $message);
                 }
 
                 if( $errors = $this->validaDiagnosticoUnico($atencion) ){
@@ -65,31 +63,6 @@ class AtencionDiagnosticoRequest extends FormRequest
 
         if($diagnosticosIngreso>0){
             $errors['IdDiagnostico'][] = "El diagnostivo ya esta registrado";
-        }
-
-        return $errors;
-    }
-
-    public function validaEdadYSexoEnDiagnostico(Atencion $atencion)
-    {
-        $errors = null;
-        $paciente = $atencion->paciente;
-        $diagnostico = Diagnostico::find($this->IdDiagnostico);
-
-        $factor = Edad::factorDias()[$atencion->IdTipoEdad]?? 0;
-        $atencionEdadDias = $atencion->Edad * $factor;
-        $pacienteIdTipoSexo = $paciente->IdTipoSexo;
-
-        if($diagnostico->IdTipoSexo!==null && $diagnostico->IdTipoSexo != $pacienteIdTipoSexo){
-            $errors['IdDiagnostico'][] = "El sexo del paciente no aplica en este diagnostico";
-        }
-
-        if($diagnostico->EdadMaxDias!==null && $diagnostico->EdadMaxDias < $atencionEdadDias){
-            $errors['IdDiagnostico'][] = "La edad max. del paciente no aplica en este diagnostico";
-        }
-
-        if($diagnostico->EdadMinDias!==null && $diagnostico->EdadMinDias > $atencionEdadDias){
-            $errors['IdDiagnostico'][] = "La edad min. del paciente no aplica en este diagnostico";
         }
 
         return $errors;

@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
+use App\SIGH\SIGHMaster\Edad;
 use App\SIGH\SIGHMaster\EstadoAtencion;
 use App\SIGH\SIGHMaster\FuenteFinanciamiento;
 use App\SIGH\SIGHMaster\Gravedad;
@@ -110,6 +111,11 @@ class Atencion extends ModelSIGH {
     public function estado()
     {
         return $this->belongsTo(EstadoAtencion::class, 'idEstadoAtencion', 'IdEstadoAtencion')->withDefault();
+    }
+
+    public function tipoEdad()
+    {
+        return $this->belongsTo(Edad::class, 'IdTipoEdad', 'IdTipoEdad')->withDefault();
     }
 
     public function tipoServicio()
