@@ -476,6 +476,9 @@ export default {
                 paises: [],
             },
 
+            loadingMeta: false,
+            loadedMeta: false,
+
             procedenciaIgualQueDomicilio: false,
             nacimientoIgualQueDomicilio: false,
 
@@ -511,12 +514,10 @@ export default {
     },
 
     mounted() {
-        // this.openForm({action: 'create', item: null, index: null})
-        this.getMeta()
+        // this.getMeta()
     },
 
     methods: {
-
         async searchPaciente() {
             try {
                 this.searching = true
@@ -588,6 +589,8 @@ export default {
             this.action = action
             this.index = index
 
+            !this.loadedMeta && this.getMeta()
+
             if(action!='create'){
                 this.IdPaciente = item.IdPaciente
                 this.getItem()
@@ -612,11 +615,15 @@ export default {
 
         async getMeta() {
             try {
+                this.loadingMeta = true
                 const params = { service: 'getMetaPacienteForm' }
                 const {data} = await this.form.get('/emergencia/common', {params})
                 this.meta = data
+                this.loadedMeta = true
             } catch (error) {
                 this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
             }
         },
 

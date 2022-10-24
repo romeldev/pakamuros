@@ -1,7 +1,4 @@
 <?php
-
-use App\Classes\RENIEC;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,22 +16,9 @@ DB::listen(function($e){
     echo($e->sql);
 });*/
 
-use Illuminate\Support\Facades\Validator;
 
-Route::get('/consulta-reniec', function(Request $request) {
-    $validator = Validator::make($request->all(), [
-        'dni' => 'required|digits:8',
-    ]);
-    if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-    $persona = (array) RENIEC::searchDNI(request()->dni);
-    if(count($persona)) {
-        $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona ];
-    }else {
-        $data = [ 'status' => false, 'source' => 'RENIEC', 'data' => null ];
-    }
-    return response()->json($data);
-});
+Route::get('/consulta-reniec', 'CommonController@consultaReniecApiExt');
 
 Route::group(['namespace' => 'Laboratorio'], function () {
     Route::group(['prefix' => 'laboratorio'], function () {

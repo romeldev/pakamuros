@@ -26,10 +26,10 @@
                     {{ paciente.ApellidosNombres }}
                 </span>
                 <v-spacer></v-spacer>
-                <v-btn icon @click="openFormPaciente('create')">
+                <v-btn icon @click="openFormPaciente('create')" v-if="action=='create'">
                     <v-icon>mdi-plus</v-icon>
                 </v-btn>
-                <v-btn icon @click="openBuscarPaciente()">
+                <v-btn icon @click="openBuscarPaciente()" v-if="action=='create'">
                     <v-icon>mdi-magnify</v-icon>
                 </v-btn>
             </v-card-title>
@@ -68,7 +68,8 @@ export default {
     },
 
     props: {
-        paciente: { type: Object }
+        paciente: { type: Object },
+        action: { type: String }
     },
 
     data() {

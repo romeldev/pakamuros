@@ -97,6 +97,11 @@ class Triaje extends ModelBase {
         'IdVisita' => 'integer',
     ];
 
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
     public function servicioEnvio()
     {
         return $this->belongsTo(Servicio::class, 'IdServicioEnvio', 'IdServicio')->withDefault();

@@ -38,6 +38,7 @@
                         <AdmisionPaciente ref="AdmisionPaciente"
                             :paciente.sync="paciente"
                             @change:paciente="handleChangePaciente"
+                            :action="action"
                         />
 
                         <div class="v-messages theme--light error--text" role="alert" v-if="form.errors.has('IdPaciente')">
@@ -48,7 +49,6 @@
                     </v-col>
 
                     <v-col cols="12" sm="6">
-
                         <v-card outlined>
                             <v-card-subtitle>
                                 ATENCION
@@ -68,6 +68,7 @@
                                             :error-messages="form.errors.get('IdTipoServicio')"
                                         ></v-select>
                                     </v-col>
+
                                     <!-- IdOrigenAtencion -->
                                     <v-col cols="12">
                                         <v-select dense clearable
@@ -333,7 +334,7 @@ export default {
 
             servicioIngreso: null,
 
-            actions: 'create',
+            action: 'create',
 
             meta: {
                 servicioTipos: [],  //OK
@@ -345,6 +346,9 @@ export default {
                 servicios: [],
                 edades: [],
             },
+
+            loadingMeta: false,
+            loadedMeta: false,
 
             medicosIngreso: [],
             camasIngreso: [],
@@ -363,7 +367,7 @@ export default {
     },
 
     mounted() {
-        this.getMeta()
+        // this.getMeta()
     },
 
     methods: {
@@ -513,6 +517,7 @@ export default {
                 this.form.FechaHoraIngreso = this.$moment().format('YYYY-MM-DDTHH:mm')
             }
 
+            !this.loadedMeta && this.getMeta()
 
             // this.$nextTick( () => {
             //     this.$refs.BuscarTriaje.form.reset()
@@ -529,11 +534,15 @@ export default {
 
         async getMeta() {
             try {
+                this.loadingMeta = true
                 const params = { service: 'getMetaAtencionForm' }
                 const {data} = await this.form.get('/emergencia/common', {params})
                 this.meta = data
+                this.loadedMeta = true
             } catch (error) {
                 this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
             }
         },
 

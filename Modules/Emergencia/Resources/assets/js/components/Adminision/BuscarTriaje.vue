@@ -1,9 +1,10 @@
 <template>
     <div class="d-flex">
-        <v-text-field solo type="search"
+        <v-text-field type="search"
             filled
-            rounded
             dense
+            rounded
+
             class="ml-3"
             placeholder="N° Triaje"
             v-model="form.IdTriaje"
@@ -15,8 +16,8 @@
             @click:append="getTriaje()"
             :loading="loading"
             :disabled="form.TieneTriaje"
+            width="150px"
         ></v-text-field>
-
 
         <v-btn icon class="ml-1"
             v-if="form.TieneTriaje"
@@ -64,7 +65,7 @@ export default {
                 this.$emit('loaded', {item: data.data})
             } catch (error) {
                 if(error.response.status==404){
-                    this.$toast('error', 'No se encontro el triaje')
+                    this.$toast('error', 'No se encontro el triaje', { align: 'center'})
                 }else {
                     this.$toast('error', error.message)
                 }
@@ -77,6 +78,8 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+    /deep/ .v-text-field{
+        width: 150px;
+    }
 </style>

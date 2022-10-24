@@ -13,6 +13,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
+use Modules\Emergencia\Models\Triaje;
 
 class Atencion extends ModelSIGH {
 
@@ -92,7 +93,6 @@ class Atencion extends ModelSIGH {
         'idCondicionMaterna' => 'integer',
     ];
 
-
     public function getIdTipoFinanciamientoAttribute()
     {
         return $this->IdFormaPago;
@@ -101,6 +101,11 @@ class Atencion extends ModelSIGH {
     public function setIdTipoFinanciamientoAttribute($value)
     {
         $this->attributes['IdFormaPago'] = $value;
+    }
+
+    public function triajeIngreso()
+    {
+        return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->where('')->withDefault();
     }
 
     public function origen()
