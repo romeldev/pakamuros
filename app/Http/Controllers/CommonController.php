@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\TiposDonante;
 use sghTipoEstados;
 use sghTipoServicio;
+use Illuminate\Support\Facades\Validator;
 
 class CommonController extends Controller
 {
@@ -216,7 +217,19 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-
-
+    public function consultaReniecApiExt(Request $request) {
+        $validator = Validator::make($request->all(), [
+            'dni' => 'required|digits:8',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+    
+        $persona = (array) RENIEC::searchDNI(request()->dni);
+        if(count($persona)) {
+            $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona ];
+        }else {
+            $data = [ 'status' => false, 'source' => 'RENIEC', 'data' => null ];
+        }
+        return response()->json($data);
+    }
 
 }

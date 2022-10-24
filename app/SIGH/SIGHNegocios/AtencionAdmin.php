@@ -80,6 +80,17 @@ class AtencionAdmin extends Atencion {
 
         // 'Agregar estancia en el servicio (y cama si es requerido)
         $this->saveEstanciaIngreso();
+
+
+        // Agregar Triaje (New)
+
+        $this->saveTriaje();
+    }
+
+    public function saveTriaje()
+    {
+        
+        dd('guardar triaje', $this->triajeIngreso);
     }
 
     public function financiamientoGeneraPago()
