@@ -1,7 +1,5 @@
 <template>
-
-    <div>
-
+    <div class="d-flex">
         <v-text-field solo type="search"
             filled
             rounded
@@ -15,37 +13,43 @@
             :error-messages="form.errors.get('IdTriaje')"
             @search="getTriaje()"
             @click:append="getTriaje()"
+            :loading="loading"
+            :disabled="form.TieneTriaje"
         ></v-text-field>
 
-        <!-- <v-btn small class="ml-3"
-            color="orange"
-            rounded dark depressed
-            @click="$refs.BuscarTriaje.openForm()"
+
+        <v-btn icon class="ml-1"
+            v-if="form.TieneTriaje"
+            @click="removeTriaje"
         >
-            <v-icon left small>mdi-magnify</v-icon>
-            Triaje
-        </v-btn> -->
+            <v-icon>mdi-delete</v-icon>
+        </v-btn>
     </div>
 </template>
 
 <script>
-import { mapActions } from 'vuex'
-
 export default {
+
+    props: {
+        form: { type: Object },
+        paciente: { type: Object },
+    },
+
     data() {
         return {
-            form: new Form({
-                IdTriaje: null,
-            }),
-
+            // form: new Form({
+            //     IdTriaje: null,
+            // }),
             loading: false
         }
     },
 
     methods: {
-        ...mapActions({
-            buscarPacientePorDocumento: 'emergencia/repo/buscarPacientePorDocumento',
-        }),
+        removeTriaje() {
+            this.form.clear()
+            this.form.reset()
+            this.$emit('update:paciente', {})
+        },
 
         async getTriaje(){
             if( !this.form.IdTriaje ){
@@ -57,27 +61,14 @@ export default {
             try {
                 this.loading = true
                 const {data} = await this.form.get(`/emergencia/triajes/${this.form.IdTriaje}`)
-                const triaje = data.data
-                this.form.IdOrigenAtencion = triaje.IdOrigenAtencion
-                this.form.IdServicioIngreso = triaje.IdServicio
-                this.form.IdTipoGravedad = triaje.IdTipoGravedad
-
-                //buscar si el paciente tiene historia y cargar en automatico
-                const paciente = await this.buscarPacientePorDocumento({
-                    IdDocIdentidad: triaje.IdDocIdentidad,
-                    NroDocumento: triaje.NroDocumento,
-                })
-
-                if( paciente ){
-                    this.form.IdPaciente = paciente.IdPaciente
-                    this.$refs.AdmisionPaciente.getPaciente(paciente.IdPaciente)
-                }
+                this.$emit('loaded', {item: data.data})
             } catch (error) {
                 if(error.response.status==404){
                     this.$toast('error', 'No se encontro el triaje')
                 }else {
                     this.$toast('error', error.message)
                 }
+                this.$emit('loaded', {item: null})
             } finally {
                 this.loading = false
             }

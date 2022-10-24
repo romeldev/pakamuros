@@ -128,6 +128,15 @@
                                 :error-messages="form.errors.get('EFLocomotor')"
                             ></v-text-field>
                         </v-col>
+                        <v-col cols="12" lg="6">
+                            <v-text-field dense
+                                label="Otros"
+                                v-model="form.EFOtros"
+                                hide-details="auto"
+                                :error="form.errors.has('EFOtros')"
+                                :error-messages="form.errors.get('EFOtros')"
+                            ></v-text-field>
+                        </v-col>
                     </v-row>
                 </v-card-text>
             </v-card>

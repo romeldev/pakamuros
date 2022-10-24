@@ -14,6 +14,7 @@ import { log } from './log';
 //import { odontoMod } from '@moduleCE/plugins/store';
 import { ceStore } from "@moduleCE/store";
 import { emergencia } from '@moduleEmer/store/index';
+import { repo } from '@moduleRepo/store/index';
 
 const dataState = new createPersistedState({
     paths: ['auth.user', 'auth.cargos', 'auth.items', 'auth.groups', 'auth.reportPermissions', 'lab.paciente', 'lab.pruebaOrden', 'config.env', 'log.logs'],
@@ -33,6 +34,7 @@ export default new Vuex.Store({
         log,
         ceStore,
         emergencia,
+        repo,
     },
     plugins: [dataState],
 });

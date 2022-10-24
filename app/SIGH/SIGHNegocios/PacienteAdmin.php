@@ -12,67 +12,78 @@ class PacienteAdmin extends Paciente {
 
     public $isNew = false;
 
+    public $request;
+
     public function saveData($request)
     {
+        $this->request = $request;
         $this->isNew = !$this->IdPaciente;
         // DATOS HISTORIA
-        $this->IdDocIdentidad = $request['IdDocIdentidad'];
-        $this->NroDocumento = $request['NroDocumento'];
-        $this->NroHistoriaClinica = $request['NroHistoriaClinica'];
-        $this->IdTipoNumeracion = $request['IdTipoNumeracion'];
+        $this->IdDocIdentidad = $this->request['IdDocIdentidad'];
+        $this->NroDocumento = $this->request['NroDocumento'];
+        $this->NroHistoriaClinica = $this->request['NroHistoriaClinica'];
+        $this->IdTipoNumeracion = $this->request['IdTipoNumeracion'];
 
         // DATOS PACIENTE
-        $this->ApellidoPaterno = $request['ApellidoPaterno'];
-        $this->ApellidoMaterno = $request['ApellidoMaterno'];
-        $this->PrimerNombre = $request['PrimerNombre'];
-        $this->SegundoNombre = $request['SegundoNombre'];
-        $this->TercerNombre = $request['TercerNombre'];
-        $this->FechaNacimiento = $request['FechaNacimiento'];
-        $this->IdTipoSexo = $request['IdTipoSexo'];
-        $this->NroOrdenHijo = $request['NroOrdenHijo'];
-        $this->IdEtnia = $request['IdEtnia'];
-        $this->IdIdioma = $request['IdIdioma'];
-        $this->Observacion = $request['Observacion'];
-        $this->IdEstadoCivil = $request['IdEstadoCivil'];
-        $this->IdGradoInstruccion = $request['IdGradoInstruccion'];
-        $this->Telefono = $request['Telefono'];
-        $this->IdProcedencia = $request['IdProcedencia'];
-        $this->IdTipoOcupacion = $request['IdTipoOcupacion'];
-        $this->Email = $request['Email'];
-        $this->NombrePadre = $request['NombrePadre'];
+        $this->ApellidoPaterno = $this->request['ApellidoPaterno'];
+        $this->ApellidoMaterno = $this->request['ApellidoMaterno'];
+        $this->PrimerNombre = $this->request['PrimerNombre'];
+        $this->SegundoNombre = $this->request['SegundoNombre'];
+        $this->TercerNombre = $this->request['TercerNombre'];
+        $this->FechaNacimiento = $this->request['FechaNacimiento'];
+        $this->IdTipoSexo = $this->request['IdTipoSexo'];
+        $this->NroOrdenHijo = $this->request['NroOrdenHijo'];
+        $this->IdEtnia = $this->request['IdEtnia'];
+        $this->IdIdioma = $this->request['IdIdioma'];
+        $this->Observacion = $this->request['Observacion'];
+        $this->IdEstadoCivil = $this->request['IdEstadoCivil'];
+        $this->IdGradoInstruccion = $this->request['IdGradoInstruccion'];
+        $this->Telefono = $this->request['Telefono'];
+        $this->IdProcedencia = $this->request['IdProcedencia'];
+        $this->IdTipoOcupacion = $this->request['IdTipoOcupacion'];
+        $this->Email = $this->request['Email'];
 
-        // DATOS MADRE TUTOR
-        $this->madreTipoDocumento = $request['madreTipoDocumento'];
-        $this->madreDocumento = $request['madreDocumento'];
-        $this->madreApellidoPaterno = $request['madreApellidoPaterno'];
-        $this->madreApellidoMaterno = $request['madreApellidoMaterno'];
-        $this->madrePrimerNombre = $request['madrePrimerNombre'];
-        $this->madreSegundoNombre = $request['madreSegundoNombre'];
+        // DATOS MADRE
+        $this->madreTipoDocumento = $this->request['madreTipoDocumento'];
+        $this->madreDocumento = $this->request['madreDocumento'];
+        $this->madreApellidoPaterno = $this->request['madreApellidoPaterno'];
+        $this->madreApellidoMaterno = $this->request['madreApellidoMaterno'];
+        $this->madrePrimerNombre = $this->request['madrePrimerNombre'];
+        $this->madreSegundoNombre = $this->request['madreSegundoNombre'];
+
+        // DATOS PADRE (new)
+        $this->padreTipoDocumento = $this->request['padreTipoDocumento'];
+        $this->padreDocumento = $this->request['padreDocumento'];
+        $this->padreApellidoPaterno = $this->request['padreApellidoPaterno'];
+        $this->padreApellidoMaterno = $this->request['padreApellidoMaterno'];
+        $this->padrePrimerNombre = $this->request['padrePrimerNombre'];
+        $this->padreSegundoNombre = $this->request['padreSegundoNombre'];
 
         // DATOS UBIGEO
-        $this->IdPaisDomicilio = $request['IdPaisDomicilio'];
-        $this->IdDistritoDomicilio = $request['IdDistritoDomicilio'];
-        $this->IdCentroPobladoDomicilio = $request['IdCentroPobladoDomicilio'];
-        $this->DireccionDomicilio = $request['DireccionDomicilio'];
+        $this->IdPaisDomicilio = $this->request['IdPaisDomicilio'];
+        $this->IdDistritoDomicilio = $this->request['IdDistritoDomicilio'];
+        $this->IdCentroPobladoDomicilio = $this->request['IdCentroPobladoDomicilio'];
+        $this->DireccionDomicilio = $this->request['DireccionDomicilio'];
 
-        $this->IdPaisProcedencia = $request['IdPaisProcedencia'];
-        $this->IdDistritoProcedencia = $request['IdDistritoProcedencia'];
-        $this->IdCentroPobladoProcedencia = $request['IdCentroPobladoProcedencia'];
+        $this->IdPaisProcedencia = $this->request['IdPaisProcedencia'];
+        $this->IdDistritoProcedencia = $this->request['IdDistritoProcedencia'];
+        $this->IdCentroPobladoProcedencia = $this->request['IdCentroPobladoProcedencia'];
 
-        $this->IdPaisNacimiento = $request['IdPaisNacimiento'];
-        $this->IdDistritoNacimiento = $request['IdDistritoNacimiento'];
-        $this->IdCentroPobladoNacimiento = $request['IdCentroPobladoNacimiento'];
+        $this->IdPaisNacimiento = $this->request['IdPaisNacimiento'];
+        $this->IdDistritoNacimiento = $this->request['IdDistritoNacimiento'];
+        $this->IdCentroPobladoNacimiento = $this->request['IdCentroPobladoNacimiento'];
         $this->Autogenerado = $this->makeAutogenerado();
         $this->save();
         // dd('paciente', $this->toArray());
+
         // DATOS ADICIONALES
         $this->saveDatosAdicionales();
 
         // HISTORIA CLINICA
-        if($this->isNew || !$this->historia) $this->saveHistoria($request);
+        if($this->isNew || !$this->historia) $this->saveHistoria();
 
         // SUNASA
-        $this->saveSunasa($request);
+        $this->saveSunasa();
 
         Auditoria::AgregarV(auth()->id(), "A", $this->IdPaciente, "Pacientes", "0", deviceName(), "");      // 'ListBarItems.idListItem
         // dd('atencion success', $this->toArray());
@@ -87,7 +98,7 @@ class PacienteAdmin extends Paciente {
         return $this->datosAdicionales;
     }
 
-    public function saveHistoria($request)
+    public function saveHistoria()
     {
         $this->historia->IdPaciente = $this->IdPaciente;
         $this->historia->IdTipoNumeracion  = $this->IdTipoNumeracion;
@@ -103,7 +114,7 @@ class PacienteAdmin extends Paciente {
             throw new \Exception("La opcion de Historias Recicladas aun no esta implementada", 501);
         }
 
-        $this->historia->FechaCreacion = $request->FechaCreacion?? now();
+        $this->historia->FechaCreacion = $this->request->FechaCreacion?? now();
         $this->historia->FechaPasoAPasivo = 0;
         $this->historia->IdEstadoHistoria = 1;
         $this->historia->idTipoHistoria = 1;
@@ -125,44 +136,42 @@ class PacienteAdmin extends Paciente {
         return $this->historia;
     }
 
-    public function saveSunasa($request)
+    public function saveSunasa()
     {
-        // $this->sunasa->idPaciente = $this->IdPaciente;
+        $this->sunasa->AnteriorIdTipoDocumentoAsegurado = $this->request['sunasa.DocumentoAnterior'];
+        $this->sunasa->AnteriorNroDocumentoAsegurado = $this->request['sunasa.NroDocumentoAnterior'];
+        $this->sunasa->ApellidoCasada = $this->request['sunasa.ApellidoCasada'];
+        $this->sunasa->CodigoEstablecimientoIAFA = $this->request['sunasa.CodigoEstablecimientoIAFA'];
+        $this->sunasa->CodigoEstablecimientoRENAES = $this->request['sunasa.CodigoEstablecimientoRENAES'];
+        $this->sunasa->CodigoIAFA = $this->request['sunasa.CodigoIAFA'];
+        $this->sunasa->DNIusarioOperacion = $this->request['sunasa.DNIusarioOperacion'];
+        $this->sunasa->EstadoDelSeguro = $this->request['sunasa.EstadoDelSeguro'];
+        $this->sunasa->FechaEnvio = $this->request['sunasa.FechaEnvio'];
+        $this->sunasa->FechaFinalAfiliacion = $this->request['sunasa.FechaFinalAfiliacion'];
+        $this->sunasa->FechaInicioAfiliacion = $this->request['sunasa.FechaInicioAfiliacion'];
+        $this->sunasa->IdAfiliacion = $this->request['sunasa.IdAfiliacion'];
+        $this->sunasa->idOperacion = $this->request['sunasa.idOperacion'];
+        $this->sunasa->idPaisTitular = $this->request['sunasa.idPaisTitular'];
+        $this->sunasa->idParentesco = $this->request['sunasa.idParentesco'];
+        $this->sunasa->idRegimen = $this->request['sunasa.idRegimen'];
+        $this->sunasa->idTipoDocumentoTitular = $this->request['sunasa.idTipoDocumentoTitular'];
+        $this->sunasa->NroCarnetIdentidad = $this->request['sunasa.NroCarnetIdentidad'];
+        $this->sunasa->NroDocumentoTitular = $this->request['sunasa.NroDocumentoTitular'];
 
-        $this->sunasa->AnteriorIdTipoDocumentoAsegurado = $request['sunasa.DocumentoAnterior'];
-        $this->sunasa->AnteriorNroDocumentoAsegurado = $request['sunasa.NroDocumentoAnterior'];
-        $this->sunasa->ApellidoCasada = $request['sunasa.ApellidoCasada'];
-        $this->sunasa->CodigoEstablecimientoIAFA = $request['sunasa.CodigoEstablecimientoIAFA'];
-        $this->sunasa->CodigoEstablecimientoRENAES = $request['sunasa.CodigoEstablecimientoRENAES'];
-        $this->sunasa->CodigoIAFA = $request['sunasa.CodigoIAFA'];
-        $this->sunasa->DNIusarioOperacion = $request['sunasa.DNIusarioOperacion'];
-        $this->sunasa->EstadoDelSeguro = $request['sunasa.EstadoDelSeguro'];
-        $this->sunasa->FechaEnvio = $request['sunasa.FechaEnvio'];
-        $this->sunasa->FechaFinalAfiliacion = $request['sunasa.FechaFinalAfiliacion'];
-        $this->sunasa->FechaInicioAfiliacion = $request['sunasa.FechaInicioAfiliacion'];
-        $this->sunasa->IdAfiliacion = $request['sunasa.IdAfiliacion'];
-        $this->sunasa->idOperacion = $request['sunasa.idOperacion'];
-        $this->sunasa->idPaisTitular = $request['sunasa.idPaisTitular'];
-        $this->sunasa->idParentesco = $request['sunasa.idParentesco'];
-        $this->sunasa->idRegimen = $request['sunasa.idRegimen'];
-        $this->sunasa->idTipoDocumentoTitular = $request['sunasa.idTipoDocumentoTitular'];
-        $this->sunasa->NroCarnetIdentidad = $request['sunasa.NroCarnetIdentidad'];
-        $this->sunasa->NroDocumentoTitular = $request['sunasa.NroDocumentoTitular'];
-
-        if( trim($request['sunasa.ProductoPlan1'])!="" && trim($request['sunasa.ProductoPlan2'])!="" ){
-            $this->sunasa->ProductoYplan = substr("     ".$request['sunasa.ProductoPlan1'], -3) . $request['sunasa.ProductoPlan2'];
+        if( trim($this->request['sunasa.ProductoPlan1'])!="" && trim($this->request['sunasa.ProductoPlan2'])!="" ){
+            $this->sunasa->ProductoYplan = substr("     ".$this->request['sunasa.ProductoPlan1'], -3) . $this->request['sunasa.ProductoPlan2'];
         }
 
-        $this->sunasa->RUCempleador = $request['sunasa.RUCempleador'];
+        $this->sunasa->RUCempleador = $this->request['sunasa.RUCempleador'];
 
-        if( trim($request['sunasa.NroAfiliacion1'])!="" && trim($request['sunasa.NroAfiliacion2'])!="" && trim($request['sunasa.NroAfiliacion3'])!="" ){
-            $this->sunasa->SisNroAfiliacion = $request['sunasa.NroAfiliacion1'].'-'.$request['sunasa.NroAfiliacion2'].'-'.$request['sunasa.NroAfiliacion3'];
+        if( trim($this->request['sunasa.NroAfiliacion1'])!="" && trim($this->request['sunasa.NroAfiliacion2'])!="" && trim($this->request['sunasa.NroAfiliacion3'])!="" ){
+            $this->sunasa->SisNroAfiliacion = $this->request['sunasa.NroAfiliacion1'].'-'.$this->request['sunasa.NroAfiliacion2'].'-'.$this->request['sunasa.NroAfiliacion3'];
         }
 
-        $this->sunasa->SisSepelioDni = $request['sunasa.SisSepelioDni'];
-        $this->sunasa->SisSepelioFnacimiento = $request['sunasa.SisSepelioFnacimiento'];
-        $this->sunasa->SisSepelioSexo = $request['sunasa.SisSepelioSexo'];
-        $this->sunasa->ValidacionRegIdentidad = $request['sunasa.ValidacionRegIdentidad'];
+        $this->sunasa->SisSepelioDni = $this->request['sunasa.SisSepelioDni'];
+        $this->sunasa->SisSepelioFnacimiento = $this->request['sunasa.SisSepelioFnacimiento'];
+        $this->sunasa->SisSepelioSexo = $this->request['sunasa.SisSepelioSexo'];
+        $this->sunasa->ValidacionRegIdentidad = $this->request['sunasa.ValidacionRegIdentidad'];
 
         $this->sunasa->YaNoTieneSeguro = true;
         // .NuevoSeguro = chkNuevoSeguro.Value      'No se graba en la BD

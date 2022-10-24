@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHNegocios;
 
 use App\Services\Procedure;
+use App\SIGH\SIGHCommon\Atencion;
 use App\SIGH\SIGHCommon\FactCatalogoBienInsumo;
 use App\SIGH\SIGHCommon\FactCatalogoServicio;
 use sghTipoCondicion;
@@ -24,31 +25,73 @@ class ReglasComunes {
 
 
     public static function TiposCondicionPacienteCondicionAlEstablecimientoYservicio(
-        &$IdCondicionEstablecimiento,
-        &$IdCondicionServicio,
         $FechaIngreso,
         $IdAtencion,
         $IdServicio,
         $IdPaciente
     )
     {
+        $IdCondicionEstablecimiento = 1;
+        $IdCondicionServicio = 1;
 
-        // dd($FechaIngreso);
+        $atenciones = Atencion::where('idEstadoAtencion', '>=', 1)
+            ->where('IdPaciente', $IdPaciente)
+            ->where('IdAtencion', '<>', $IdAtencion)
+            ->whereDate('FechaIngreso', '<=', $FechaIngreso)
+            ->orderBy('FechaIngreso', 'desc')
+            ->orderBy('HoraIngreso', 'desc')
+            ->select([
+                'FechaIngreso',
+                'IdTipoCondicionAlEstab',
+                'IdTipoCondicionAlServicio',
+                'IdServicioIngreso'
+            ])
+            ->get();
 
-        // $atenciones = Procedure::TiposCondicionPacienteCondicionAlEstablecimientoYservicio('50439', '24-09-2022', '13');
-        $atenciones = Procedure::TiposCondicionPacienteCondicionAlEstablecimientoYservicio($IdPaciente, Format($FechaIngreso, 'd-m-Y'), $IdAtencion);
-        $atenciones = collect($atenciones);
+        // $atenciones = Procedure::TiposCondicionPacienteCondicionAlEstablecimientoYservicio($IdPaciente, Format($FechaIngreso, 'd-m-Y'), $IdAtencion);
+        // $atenciones = collect($atenciones);
+
+        $atenciones = Atencion::where('idEstadoAtencion', '>=', 1)
+            ->where('IdPaciente', $IdPaciente)
+            ->where('IdAtencion', '<>', $IdAtencion)
+            ->whereDate('FechaIngreso', '<=', $FechaIngreso)
+            ->orderBy('FechaIngreso', 'desc')
+            ->orderBy('HoraIngreso', 'desc')
+            ->select([
+                'IdAtencion',
+                'FechaIngreso',
+                'idTipoCondicionAlEstab',
+                'idTipoCondicionAlServicio',
+                'IdServicioIngreso'
+            ])
+            ->get();
+
+        // dd([
+        //     'FechaIngreso' => $FechaIngreso,
+        //     'IdAtencion' => $IdAtencion,
+        //     'IdPaciente' => $IdPaciente,
+        //     'atenciones' => $atenciones->toArray(),
+        //     'atenciones2' => $atenciones2->toArray(),
+        // ]);
+
 
         if($atenciones->count()==0){
             $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionNuevo;
             $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
         }else{
             $atencionEstablecimiento = $atenciones->first();
+
             $atencionServicio = $atenciones->where('IdServicioIngreso', $IdServicio)->first();
 
-            switch ($atencionEstablecimiento->IdTipoCondicionAlEstab) {
+            // dd([
+            //     'atencionEstablecimiento' => $atencionEstablecimiento? $atencionEstablecimiento->toArray(): null,
+            //     'atencionServicio' => $atencionServicio? $atencionServicio->toArray(): null,
+            // ]);
+
+            switch ($atencionEstablecimiento->idTipoCondicionAlEstab) {
+
                 case sghTipoCondicion::sghTipoCondicionNuevo:
-                    switch ($atencionEstablecimiento->IdTipoCondicionAlServicio) {
+                    switch ($atencionEstablecimiento->idTipoCondicionAlServicio) {
                         case sghTipoCondicion::sghTipoCondicionNuevo:          //'N,N
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso) ) {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
@@ -127,7 +170,7 @@ class ReglasComunes {
                     }
                     break;
                 case sghTipoCondicion::sghTipoCondicionReingresante:
-                    switch ($atencionEstablecimiento->IdTipoCondicionAlServicio) {
+                    switch ($atencionEstablecimiento->idTipoCondicionAlServicio) {
                         case sghTipoCondicion::sghTipoCondicionNuevo:          //'R,N
                             $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
 
@@ -168,7 +211,7 @@ class ReglasComunes {
                     }
                     break;
                 case sghTipoCondicion::sghTipoCondicionContinuador:
-                    switch ($atencionEstablecimiento->IdTipoCondicionAlServicio) {
+                    switch ($atencionEstablecimiento->idTipoCondicionAlServicio) {
                         case sghTipoCondicion::sghTipoCondicionNuevo:          //'C,N
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
                                 $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
@@ -250,5 +293,10 @@ class ReglasComunes {
                     break;
             }
         }
+
+        return [
+            'IdCondicionEstablecimiento' => $IdCondicionEstablecimiento,
+            'IdCondicionServicio' => $IdCondicionServicio,
+        ];
     }
 }

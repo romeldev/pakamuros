@@ -112,6 +112,11 @@ class FactOrdenServicio extends ModelSIGH {
 
     public function InsertarPrioridadParticular($idPrioridad)
     {
+
+
+
+
+        
         // NOTE: No existe procedimiento en version jaen
         //     On Error GoTo ManejadorDeError
         //     Dim oCommand As New ADODB.Command

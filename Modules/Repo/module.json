@@ -1,0 +1,13 @@
+{
+    "name": "Repo",
+    "alias": "repo",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Repo\\Providers\\RepoServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

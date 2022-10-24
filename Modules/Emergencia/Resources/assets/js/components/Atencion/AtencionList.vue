@@ -126,10 +126,6 @@
                     <!-- ({{ item.NroEstancias }}) -->
                 </template>
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn @click="clickCrud('edit', item, index )" icon small>
-                        <v-icon small>mdi-pencil</v-icon>
-                    </v-btn>
-
                     <v-menu top>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn color="info" dark small outlined
@@ -148,12 +144,12 @@
                             <v-list-item @click="openEstanciaForm('create', item, index)"
                                 v-if="item.LlegoAlServicio"
                             >
-                                <v-list-item-title>Iniciar Transferencia.</v-list-item-title>
+                                <v-list-item-title>Derivar a Servicio.</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="openEstanciaForm('receive', item, index)"
                                 v-if="!item.LlegoAlServicio"
                             >
-                                <v-list-item-title>Recibir Transferencia.</v-list-item-title>
+                                <v-list-item-title>Confirmar Deriv.</v-list-item-title>
                             </v-list-item>
 
                             <v-list-item @click="$router.push({name: 'emer.consulta', params: { id: item.IdAtencion }, query: { p: item.IdPaciente } })">
@@ -212,7 +208,7 @@ export default {
                 // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
                 { text: 'Plan', value: 'Plan' },
                 { text: 'Usuario', value: 'text' },
-                { text: '', value: 'actions' },
+                { text: '', value: 'actions', align: 'center' },
             ],
 
             items: [],

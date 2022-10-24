@@ -106,17 +106,14 @@ export default {
         },
 
         async getPaciente(IdPaciente){
-            console.log('getPaciente', IdPaciente)
-
             try {
                 this.loading = true
-                const { data } = await axios.get(`/emergencia/pacientes/${IdPaciente}/show-in-atencion`)
-
-                console.log('data paciente', data.data)
-                // this.paciente = data.data
-                this.IdPaciente = data.data.IdPaciente
-                this.$emit('change:paciente', data.data)
-                this.$emit('update:paciente', data.data)
+                const paciente = await this.$store.dispatch('repo/main/paciente', {
+                    IdPaciente
+                })
+                this.IdPaciente = paciente.IdPaciente
+                this.$emit('change:paciente', {item: paciente})
+                this.$emit('update:paciente', paciente)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

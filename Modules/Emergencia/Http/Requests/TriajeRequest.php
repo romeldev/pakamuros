@@ -87,8 +87,13 @@ class TriajeRequest extends FormRequest
                 if( $errors = $diagnostico->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
                     foreach($errors as $key => $message) $validator->errors()->add('IdDiagnosticoIngreso', $message);
                 }
+
+                if( $this->IdServicio==$this->IdServicioEnvio ){
+                    $validator->errors()->add('IdServicioEnvio', 'No se puede enviar al mismo servicio');
+                }
             });
         }
     }
+
 
 }

@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
+use App\SIGH\SIGHMaster\Establecimiento;
 
 class AtencionDatosAdicionales extends ModelSIGH {
 

@@ -30,7 +30,7 @@ class AtencionRequest extends FormRequest
         $rules = [
             'IdPaciente' => 'required',
             'IdTipoServicio' => 'required',
-            // 'IdOrigenAtencion' => 'required',
+            'IdOrigenAtencion' => 'required',
             'IdServicioIngreso' => 'required',
             'IdMedicoIngreso' => 'required',
             'IdTipoGravedad' => 'required',

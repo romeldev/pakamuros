@@ -6,17 +6,17 @@ use App\SIGH\SIGHCommon\Atencion;
 use App\SIGH\SIGHCommon\Auditoria;
 use App\SIGH\SIGHCommon\Cama;
 use App\SIGH\SIGHCommon\Estancia;
-use App\SIGH\SIGHCommon\FactOrdenServicio;
-use App\SIGH\SIGHCommon\FactOrdenServicioPago;
-use App\SIGH\SIGHCommon\FacturacionServicioDespacho;
-use App\SIGH\SIGHCommon\FacturacionServicioFinanciamiento;
-use App\SIGH\SIGHCommon\FacturacionServicioPago;
-use App\SIGH\SIGHCommon\TipoFinanciamiento;
 use App\SIGH\SIGHMaster\CatalogoServicio;
 use App\SIGH\SIGHMaster\CatalogoServicioHosp;
+use App\SIGH\SIGHModels\Facturacion\OrdenServicio;
+use App\SIGH\SIGHModels\Facturacion\OrdenServicioPago;
+use App\SIGH\SIGHModels\Facturacion\ServicioDespacho;
+use App\SIGH\SIGHModels\Facturacion\ServicioFinanciamiento;
+use App\SIGH\SIGHModels\Facturacion\ServicioPago;
 use App\SIGH\SIGHSis\ReglasFacturacion;
 use App\SIGH\SIGHSis\ReglasSISgalenhos;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use sghEstadoCuenta;
 use sghFuenteFinanciamiento;
 use sghTipoNumeracionDeNroHistoria;
@@ -71,16 +71,20 @@ class AtencionAdmin extends Atencion {
 
         // '****Actualiza Dato del Recien Nacido (que est� en la Cuenta de la Madre)....tabla: AtencionesNacimiento (ANALIZAR EN ESTE PROCESO)
 
+
+        $this->saveSoloEmergencia(); //debe ir antes que saveDatosAdicionales
+        // dd('atencion success', $this->toArray());
+
         // 'datos adicionales
         $this->saveDatosAdicionales();
 
         // 'Agregar estancia en el servicio (y cama si es requerido)
         $this->saveEstanciaIngreso();
+    }
 
-
-
-        $this->saveSoloEmergencia();
-        // dd('atencion success', $this->toArray());
+    public function financiamientoGeneraPago()
+    {
+        return $this->tipoFinanciamiento->GeneraPago==1;
     }
 
     public function saveSoloEmergencia()
@@ -88,7 +92,6 @@ class AtencionAdmin extends Atencion {
         // servicio de facturacion para emergencia
         $IdServicio = ReglasFacturacion::ObtenerCodigoDeConsultaDeEmergencia();
         $PrecioUnitario = $this->getPrecioServicioEmergencia($IdServicio);
-        $financiamientoGeneraPago = $this->tipoFinanciamiento->GeneraPago==1;
         // dd($this->tipoFinanciamiento);
 
         $IdTipoFinanciamiento = $this->IdFormaPago;
@@ -96,29 +99,29 @@ class AtencionAdmin extends Atencion {
 
 
         // 'Crear orden de servicio
-        $factOrdenServicio = FactOrdenServicio::firstWhere([
+        $ordenServicio = OrdenServicio::firstWhere([
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdPuntoCarga' => 10,   //'Admision de emergencia
-        ])?? new FactOrdenServicio([
+        ])?? new OrdenServicio([
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdPuntoCarga' => 10,
             'FechaCreacion' => now()
         ]);
 
-        $factOrdenServicio->IdServicioPaciente = $this->IdServicioIngreso;
-        $factOrdenServicio->IdEstadoFacturacion = 1;               //'Registrado
-        $factOrdenServicio->IdPaciente = $this->IdPaciente;
-        $factOrdenServicio->idTipoFinanciamiento = $IdTipoFinanciamiento;
-        $factOrdenServicio->idFuenteFinanciamiento = $IdFuenteFinanciamiento;
-        $factOrdenServicio->IdUsuario = auth()->id();
-        $factOrdenServicio->FechaDespacho = $factOrdenServicio->FechaCreacion;
-        $factOrdenServicio->IdUsuarioDespacho = auth()->id();
-        $factOrdenServicio->save();
-        // dd('factOrdenServicio', $factOrdenServicio->toArray());
+        $ordenServicio->IdServicioPaciente = $this->IdServicioIngreso;
+        $ordenServicio->IdEstadoFacturacion = 1;               //'Registrado
+        $ordenServicio->IdPaciente = $this->IdPaciente;
+        $ordenServicio->idTipoFinanciamiento = $IdTipoFinanciamiento;
+        $ordenServicio->idFuenteFinanciamiento = $IdFuenteFinanciamiento;
+        $ordenServicio->IdUsuario = auth()->id();
+        $ordenServicio->FechaDespacho = $ordenServicio->FechaCreacion;
+        $ordenServicio->IdUsuarioDespacho = auth()->id();
+        $ordenServicio->save();
+        // dd('ordenServicio', $ordenServicio->toArray());
 
         // 'Despachos
-        $facturacionServicioDespacho = FacturacionServicioDespacho::updateOrCreate([
-            'idOrden' => $factOrdenServicio->IdOrden,
+        $servicioDespacho = ServicioDespacho::updateOrCreate([
+            'idOrden' => $ordenServicio->IdOrden,
             'IdProducto' => $IdServicio,
         ], [
             'Cantidad' => 1,
@@ -126,12 +129,9 @@ class AtencionAdmin extends Atencion {
             'Total' => $PrecioUnitario,
             'idReceta' => 0,
         ]);
-        // dd('facturacionServicioDespacho', $facturacionServicioDespacho->toArray());
+        // dd('servicioDespacho', $servicioDespacho->toArray());
 
         // TODO: si el financiamiento cambia eliminar las siguientes tablas y crear nuevamente
-
-
-
         if($this->isNew==false){ // modo edicion
             // verificar si a cambiado el tipo financiamiento
             if($this->beforeIdTipoFinanciamiento != $this->IdTipoFinanciamiento) {
@@ -141,73 +141,70 @@ class AtencionAdmin extends Atencion {
                 $t2 = 0;
                 $t3 = 0;
 
-                if($factOrdenServicioPago = FactOrdenServicioPago::firstWhere('idOrden', $factOrdenServicio->IdOrden)){
+                if($factOrdenServicioPago = OrdenServicioPago::firstWhere('idOrden', $ordenServicio->IdOrden)){
                     $t2 = FacturacionServicioPago::where([
                         'idOrdenPago' => $factOrdenServicioPago->idOrdenPago,
                         'idProducto' => $IdServicio,
                     ])->delete();
 
-                    $t1 = FactOrdenServicioPago::where('idOrden', $factOrdenServicio->IdOrden)->delete();
+                    $t1 = OrdenServicioPago::where('idOrden', $ordenServicio->IdOrden)->delete();
                 }
 
-                $t3 = FacturacionServicioFinanciamiento::where([
-                    'idOrden' => $factOrdenServicio->IdOrden,
+                $t3 = ServicioFinanciamiento::where([
+                    'idOrden' => $ordenServicio->IdOrden,
                     'idProducto' => $IdServicio,
                 ])->delete();
                 // dd($t1, $t2, $t3);
             }
         }
 
-        if($financiamientoGeneraPago){
+        if($this->financiamientoGeneraPago()){
             // '***********Contado ***********
-            $factOrdenServicioPago = FactOrdenServicioPago::firstWhere([
-                'idOrden' => $factOrdenServicio->IdOrden
-            ])?? new FactOrdenServicioPago([
-                'idOrden' => $factOrdenServicio->IdOrden,
-                'FechaCreacion' => $factOrdenServicio->FechaCreacion,
+            $ordenServicioPago = OrdenServicioPago::firstWhere([
+                'idOrden' => $ordenServicio->IdOrden
+            ])?? new OrdenServicioPago([
+                'idOrden' => $ordenServicio->IdOrden,
+                'FechaCreacion' => $ordenServicio->FechaCreacion,
             ]);
 
-            $factOrdenServicioPago->IdEstadoFacturacion = 1;   //'Registrado
-            $factOrdenServicioPago->IdUsuario = auth()->id();
-            $factOrdenServicioPago->ImporteExonerado = 0;
-            $factOrdenServicioPago->save();
-            // dd('factOrdenServicioPago', $factOrdenServicioPago->toArray());
+            $ordenServicioPago->IdEstadoFacturacion = 1;   //'Registrado
+            $ordenServicioPago->IdUsuario = auth()->id();
+            $ordenServicioPago->ImporteExonerado = 0;
+            $ordenServicioPago->save();
+            // dd('ordenServicioPago', $ordenServicioPago->toArray());
 
             // '***********Contado ***********
-            $facturacionServicioPago = FacturacionServicioPago::updateOrCreate([
-                'idOrdenPago' => $factOrdenServicioPago->idOrdenPago,
+            $servicioPago = ServicioPago::updateOrCreate([
+                'idOrdenPago' => $ordenServicioPago->idOrdenPago,
                 'idProducto' => $IdServicio,
             ], [
                 'Cantidad' => 1,
                 'Precio' => $PrecioUnitario,
                 'Total' => $PrecioUnitario,
             ]);
-            // dd('facturacionServicioPago', $facturacionServicioPago->toArray());
+            // dd('servicioPago', $servicioPago->toArray());
         }else{
             // '***********Sis,Soat,exoneracion, convenio ***********
-            $facturacionServicioFinanciamiento = FacturacionServicioFinanciamiento::firstWhere([
-                'idOrden' => $factOrdenServicio->IdOrden,
+            $servicioFinanciamiento = ServicioFinanciamiento::firstWhere([
+                'idOrden' => $ordenServicio->IdOrden,
                 'idProducto' => $IdServicio,
-            ])?? new FacturacionServicioFinanciamiento([
-                'idOrden' => $factOrdenServicio->IdOrden,
+            ])?? new ServicioFinanciamiento([
+                'idOrden' => $ordenServicio->IdOrden,
                 'idProducto' => $IdServicio,
             ]);
-            // $facturacionServicioFinanciamiento = new FacturacionServicioFinanciamiento();
 
-
-
-            $facturacionServicioFinanciamiento->idOrden = $factOrdenServicio->IdOrden;
-            $facturacionServicioFinanciamiento->idProducto = $IdServicio;
-            $facturacionServicioFinanciamiento->idFuenteFinanciamiento = $IdFuenteFinanciamiento;
-            $facturacionServicioFinanciamiento->IdTipoFinanciamiento = $IdTipoFinanciamiento;
-            $facturacionServicioFinanciamiento->CantidadFinanciada = 1;
-            $facturacionServicioFinanciamiento->FechaAutoriza = now()->format('d-m-Y');
-            $facturacionServicioFinanciamiento->IdUsuarioAutoriza = auth()->id();
-            $facturacionServicioFinanciamiento->PrecioFinanciado = $PrecioUnitario;
-            $facturacionServicioFinanciamiento->TotalFinanciado = $PrecioUnitario;
-            $facturacionServicioFinanciamiento->idEstadoFacturacion = 1;
-            $facturacionServicioFinanciamiento->save();
-            // dd('facturacionServicioFinanciamiento', $facturacionServicioFinanciamiento->toArray());
+            $servicioFinanciamiento->idOrden = $ordenServicio->IdOrden;
+            $servicioFinanciamiento->idProducto = $IdServicio;
+            $servicioFinanciamiento->idFuenteFinanciamiento = $IdFuenteFinanciamiento;
+            $servicioFinanciamiento->IdTipoFinanciamiento = $IdTipoFinanciamiento;
+            $servicioFinanciamiento->CantidadFinanciada = 1;
+            $servicioFinanciamiento->FechaAutoriza = now()->format('d-m-Y');
+            $servicioFinanciamiento->IdUsuarioAutoriza = auth()->id();
+            $servicioFinanciamiento->PrecioFinanciado = $PrecioUnitario;
+            $servicioFinanciamiento->TotalFinanciado = $PrecioUnitario;
+            $servicioFinanciamiento->idEstadoFacturacion = 1;
+            $servicioFinanciamiento->save();
+            // dd('servicioFinanciamiento', $servicioFinanciamiento->toArray());
         }
     }
 
@@ -250,21 +247,20 @@ class AtencionAdmin extends Atencion {
         $this->IdTipoEdad = $this->request->IdTipoEdad;
         $this->IdPaciente = $this->request->IdPaciente;
 
-        $IdTipoCondicionALEstab = null;
-        $IdTipoCondicionAlServicio = null;
-
         // 'Estos datos llenaran  en el modulo de registro de atenciones
-        ReglasComunes::TiposCondicionPacienteCondicionAlEstablecimientoYservicio(
-            $IdTipoCondicionALEstab,
-            $IdTipoCondicionAlServicio,
+        $condicion = ReglasComunes::TiposCondicionPacienteCondicionAlEstablecimientoYservicio(
             $this->FechaIngreso,
             $this->IdAtencion,
             $this->IdServicioIngreso,
             $this->IdPaciente,
         );
+
+        $IdTipoCondicionALEstab = $condicion['IdCondicionEstablecimiento'];
+        $IdTipoCondicionAlServicio = $condicion['IdCondicionServicio'];
+
         // dd([
-        //     'IdTipoCondicionALEstab' => $IdTipoCondicionALEstab,
-        //     'IdTipoCondicionAlServicio' => $IdTipoCondicionAlServicio,
+        //     '_IdTipoCondicionALEstab' => $IdTipoCondicionALEstab,
+        //     '_IdTipoCondicionAlServicio' => $IdTipoCondicionAlServicio,
         // ]);
 
         $this->IdTipoCondicionALEstab = $IdTipoCondicionALEstab;
@@ -356,33 +352,28 @@ class AtencionAdmin extends Atencion {
     public function saveDatosAdicionales()
     {
         if( $this->IdTipoServicio == sghTipoServicio::sghEmergenciaConsultorios){
-            $factOrdenServicio = new FactOrdenServicio();
-            $factOrdenServicio->FechaCreacion = now();
-            $factOrdenServicio->IdCuentaAtencion = $this->IdCuentaAtencion;
-            $factOrdenServicio->IdServicioPaciente = $this->IdServicioIngreso;
-            $factOrdenServicio->IdEstadoFacturacion = 1;               //'Registrado
-            $factOrdenServicio->IdPaciente = $this->IdPaciente;
-            $factOrdenServicio->IdPuntoCarga = 1;   //'Consumo Servicio
-            $factOrdenServicio->idTipoFinanciamiento = $this->IdFormaPago;             //'(Contado,sis,soat,convenio,exonerado)
-            $factOrdenServicio->idFuenteFinanciamiento = $this->idFuenteFinanciamiento;
-            $factOrdenServicio->IdUsuario = auth()->id();
-            $factOrdenServicio->FechaDespacho = now();
-            $factOrdenServicio->IdUsuarioDespacho = auth()->id();
-            $factOrdenServicio->FechaHoraRealizaCpt = now();
-            // $factOrdenServicio->save();
-            //TODO: no se guarda este modelo, solo se settea para ejecutar los procedimientos alamacenados acontinuacion
 
-
-            $financiamientoGeneraPago = $this->tipoFinanciamiento->GeneraPago==1;
+            $now = now();
+            $ordenServicio = new OrdenServicio();
+            $ordenServicio->FechaCreacion = $now;
+            $ordenServicio->IdCuentaAtencion = $this->IdCuentaAtencion;
+            $ordenServicio->IdServicioPaciente = $this->IdServicioIngreso;
+            $ordenServicio->IdEstadoFacturacion = 1;               //'Registrado
+            $ordenServicio->IdPaciente = $this->IdPaciente;
+            $ordenServicio->IdPuntoCarga = 1;   //'Consumo Servicio
+            $ordenServicio->idTipoFinanciamiento = $this->IdFormaPago;             //'(Contado,sis,soat,convenio,exonerado)
+            $ordenServicio->idFuenteFinanciamiento = $this->idFuenteFinanciamiento;
+            $ordenServicio->IdUsuario = auth()->id();
+            $ordenServicio->FechaDespacho = $now;
+            $ordenServicio->IdUsuarioDespacho = auth()->id();
+            $ordenServicio->FechaHoraRealizaCpt = $now;
+            //NOTE: no se guarda este modelo, solo se settea para ejecutar los procedimientos alamacenados acontinuacion
             // dd('factOrdenServicio', $factOrdenServicio->toArray());
-            if($financiamientoGeneraPago){
-                // dd('exec GenerarEnfermeriaParticular');
-                // TODO: no existe procedimiento en db jaen
-                // oFactOrdenesServicio.InsertarPrioridadParticular(oDoFactOrdenServEmer, oDoAtencion.IdTipoGravedad) Then
+            if($this->financiamientoGeneraPago()){
+                $ordenServicio->InsertarPrioridadParticular($this->IdTipoGravedad);
             }else{
-                // dd('exec FactOrdenServicioAgregarPrioridad');
-                // TODO: no existe procedimiento en db jaen
-                // $Orden = oFactOrdenesServicio.InsertarPrioridad(oDoFactOrdenServEmer, oDoAtencion.IdTipoGravedad)
+                // dd('no genera pago');
+                $ordenServicio->InsertarPrioridad($this->IdTipoGravedad);
             }
         }
 

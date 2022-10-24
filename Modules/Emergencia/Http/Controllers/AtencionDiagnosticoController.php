@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\SIGH\SIGHCommon\AtencionDiagnostico;
+use App\SIGH\SIGHMaster\SubClasificacionDx;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +18,7 @@ class AtencionDiagnosticoController extends Controller
             'IdAtencion' => 'required'
         ]);
 
-        $data = AtencionDiagnostico::with(['diagnostico'])
+        $data = AtencionDiagnostico::with(['diagnostico', 'subClasificacionDx'])
             ->where('IdAtencion', $request->IdAtencion)->get();
 
         return AtencionDiagnosticoResource::collection($data);
@@ -27,10 +28,12 @@ class AtencionDiagnosticoController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            $subClasificacionDx = SubClasificacionDx::find($request->IdSubclasificacionDx);
             $atencionDiagnostico = new AtencionDiagnostico();
             $atencionDiagnostico->IdAtencion = $request->IdAtencion;
             $atencionDiagnostico->IdDiagnostico = $request->IdDiagnostico;
-            $atencionDiagnostico->IdClasificacionDx = $request->IdClasificacionDx;
+            $atencionDiagnostico->IdSubclasificacionDx = $subClasificacionDx->IdSubclasificacionDx;
+            $atencionDiagnostico->IdClasificacionDx = $subClasificacionDx->IdClasificacionDx;
             $atencionDiagnostico->GrupoHIS = 0;
             $atencionDiagnostico->SubGrupoHIS = 0;
             $atencionDiagnostico->save();
@@ -52,7 +55,10 @@ class AtencionDiagnosticoController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            $subClasificacionDx = SubClasificacionDx::find($request->IdSubclasificacionDx);
             $atencionDiagnostico->IdDiagnostico = $request->IdDiagnostico;
+            $atencionDiagnostico->IdSubclasificacionDx = $subClasificacionDx->IdSubclasificacionDx;
+            $atencionDiagnostico->IdClasificacionDx = $subClasificacionDx->IdClasificacionDx;
             $atencionDiagnostico->save();
             // return new AtencionDiagnosticoResource($atencionDiagnostico);
             DB::connection('sigh')->commit();

@@ -9708,22 +9708,7 @@ class Procedure
 	}
 
 	public static function TiposCondicionPacienteCondicionAlEstablecimientoYservicio($IdPaciente, $FechaIngreso, $IdAtencion="") {
-		// $data = self::DB()->select("EXEC TiposCondicionPacienteCondicionAlEstablecimientoYservicio ?,?,?", [$IdPaciente, $ldFechaIngreso, $IdAtencion]);
-		// dd('Procedure.php > TiposCondicionPacienteCondicionAlEstablecimientoYservicio()', $IdPaciente, $FechaIngreso, $IdAtencion );
-		$data = self::DB()->select( $sql = "SELECT
-                FechaIngreso,
-                IdTipoCondicionAlEstab,
-                IdTipoCondicionAlServicio,
-                IdServicioIngreso
-            FROM
-                Atenciones 
-            WHERE IdEstadoAtencion >= 1
-            AND IdPaciente = '$IdPaciente'
-            AND FechaIngreso <= '$FechaIngreso'
-            AND IdAtencion <> '$IdAtencion'
-            AND NOT (IdTipoCondicionALEstab IS NULL)
-            ORDER BY FechaIngreso DESC, HoraIngreso Desc
-        ");
+		$data = self::DB()->select("EXEC TiposCondicionPacienteCondicionAlEstablecimientoYservicio ?,?,?", [$IdPaciente, $FechaIngreso, $IdAtencion]);
 		return $data;
 	}
 

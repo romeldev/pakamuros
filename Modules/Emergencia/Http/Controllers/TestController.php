@@ -35,6 +35,7 @@ use App\SIGH\SIGHMaster\Especialidad;
 use App\SIGH\SIGHMaster\Idioma;
 use App\SIGH\SIGHMaster\Procedencia;
 use App\SIGH\SIGHNegocios\ReglasAdminision;
+use App\SIGH\SIGHNegocios\ReglasComunes;
 use App\SIGH\SIGHSis\ReglasSISgalenhos;
 use App\User;
 use Carbon\Carbon;
@@ -53,39 +54,7 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $tarifas = Tarifa::with(['fuenteFinanciamiento', 'tipoFinanciamiento'])->get();
-
-        $tipos = TipoFinanciamiento::whereHas('tarifas', function($query){
-            return $query->where('idFuenteFinanciamiento', 1);
-        })->get();
-
-        // $tipos = TipoFinanciamiento::with('tarifas')->get();
-
-        dd($tipos->toArray());
-
-    }
-
-    public function getAtencionFull()
-    {
-        // $IdCuenta = '328614'; // ROMEL
-        $IdCuenta = '328615'; // MARUJA
-        // $IdCuenta = '328616'; // LIAM
-
-        $atencion = Atencion::where('IdCuentaAtencion', $IdCuenta)
-        ->with([
-            'cuenta',
-            'paciente',
-            'estancias.cama',
-            'atencionEmergencia',
-            'datosAdicionales',
-            'historiaSolicitada',
-            'diagnosticos',
-            'ordenesServicios.pago.factPagos',
-            'ordenesServicios.despachos',
-            'ordenesServicios.factFinanciamientos',
-        ])
-        ->first();
-        dd($atencion->toArray());
+        $paciente = Paciente::firstWhere('NroDocumento', '27264421');
     }
 
     public function generateCamasPorObservacion()

@@ -11,6 +11,8 @@
 |
 */
 
+use App\Classes\RENIEC;
+
 Route::prefix('emergencia')->group(function() {
 
     Route::get('/common', 'CommonController@index');
@@ -33,6 +35,8 @@ Route::prefix('emergencia')->group(function() {
         'admisiones' => 'atencion'
     ]);
     Route::get('/admisiones/{atencion}/bill', 'AdmisionController@bill');
+    Route::get('/admisiones/{atencion}/historia', 'AdmisionController@historia');
+
 
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');
     Route::get('/atenciones/{atencion}/info-estancias', 'AtencionController@infoEstancias');
@@ -82,5 +86,30 @@ Route::prefix('emergencia')->group(function() {
 
     // TRIAJES
     Route::apiResource('/triajes', 'TriajeController');
+
+
+    Route::get('/usuario-romel', function() {
+        return response()->json([
+            'name' => 'Romel',
+            'phone' => '987654321',
+        ]);
+    });
+
+    Route::get('/consulta-reniec', function() {
+        
+        $persona = (array) RENIEC::searchDNI(request()->dni);
+
+        
+        if(count($persona)) {
+            $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona ];
+        }else {
+            $data = [ 'status' => true, 'source' => null, 'data' => null ];
+        }
+
+        return response()->json($data);
+    });
+
+
+
 
 });

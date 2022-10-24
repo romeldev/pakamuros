@@ -1,25 +1,25 @@
 <template>
-<div>
-    <v-tabs dense v-model="tabUbigeo">
-        <v-tab>Datos domicilio</v-tab>
-        <v-tab>Datos procedencia</v-tab>
-        <v-tab>Datos nacimiento</v-tab>
+<v-card outlined>
+    <v-tabs dense v-model="tab">
+        <v-tab href="#tab-domicilio">Datos domicilio</v-tab>
+        <v-tab href="#tab-procedencia">Datos procedencia</v-tab>
+        <v-tab href="#tab-nacimiento">Datos nacimiento</v-tab>
     </v-tabs>
-    <v-tabs-items v-model="tabUbigeo" class="mt-3">
+    <v-tabs-items v-model="tab" class="p-3">
         <!-- domicilio -->
-        <v-tab-item>
-            <v-row class="py-3">
+        <v-tab-item value="tab-domicilio">
+            <v-row>
                 <!-- IdDistritoDomicilio -->
                 <v-col cols="12" sm="6">
 
                     <BuscardorDistrito
-                        v-if="showBuscadorDistritoDomicilio"
+                        v-show="showBuscadorDistritoDomicilio"
                         ref="buscadorDistritoDomicilio"
-                        @change="handleBuscadorDistritoDomicilio"
+                        @change="handleBuscadorDistrito($event, 'Domicilio')"
                     />
 
                     <v-text-field dense
-                        v-else
+                        v-show="!showBuscadorDistritoDomicilio"
                         :label="`Distrito ${form.IdDistritoDomicilio||''}`"
                         v-model="form.DistritoDomicilio"
                         hide-details="auto"
@@ -27,8 +27,9 @@
                         :error-messages="form.errors.get('IdDistritoDomicilio')"
                         append-icon="mdi-magnify"
                         :prepend-inner-icon="form.IdDistritoDomicilio? 'mdi-close': ''"
-                        @click:append="showBuscadorDistritoDomicilio=true"
-                        @click:prepend-inner="clearDistritoDomicilio()"
+                        @keyup.enter="openBuscarDistrito('Domicilio')"
+                        @click:append="openBuscarDistrito('Domicilio')"
+                        @click:prepend-inner="clearDistrito('Domicilio')"
                         readonly
                     ></v-text-field>
 
@@ -36,7 +37,7 @@
                 <!-- IdCentroPobladoDomicilio -->
                 <v-col cols="12" sm="6">
                     <v-select dense
-                        :items="domicilioCentrosPoblados"
+                        :items="centrosPobladosDomicilio"
                         item-value="IdCentroPoblado"
                         item-text="Nombre"
                         :label="`Centro Poblado ${form.IdCentroPobladoDomicilio||''}`"
@@ -70,14 +71,14 @@
             </v-row>
         </v-tab-item>
         <!-- procedencia -->
-        <v-tab-item>
-            <v-row class="pt-3">
+        <v-tab-item value="tab-procedencia">
+            <v-row>
                 <!-- IdDistritoProcedencia -->
                 <v-col cols="12" sm="6">
                     <buscardor-distrito
                         v-if="showBuscadorDistritoProcedencia"
                         ref="buscadorDistritoProcedencia"
-                        @change="handleBuscadorDistritoProcedencia"
+                        @change="handleBuscadorDistrito($event, 'Procedencia')"
                     />
 
                     <v-text-field dense
@@ -89,15 +90,16 @@
                         :error-messages="form.errors.get('IdDistritoProcedencia')"
                         append-icon="mdi-magnify"
                         :prepend-inner-icon="form.IdDistritoProcedencia? 'mdi-close': ''"
-                        @click:append="showBuscadorDistritoProcedencia=true"
-                        @click:prepend-inner="clearDistritoProcedencia()"
+                        @keyup.enter="openBuscarDistrito('Procedencia')"
+                        @click:append="openBuscarDistrito('Procedencia')"
+                        @click:prepend-inner="clearDistrito('Procedencia')"
                         readonly
                     ></v-text-field>
                 </v-col>
                 <!-- IdCentroPobladoProcedencia -->
                 <v-col cols="12" sm="6">
                     <v-select dense
-                        :items="procedenciaCentrosPoblados"
+                        :items="centrosPobladosProcedencia"
                         item-value="IdCentroPoblado"
                         item-text="Nombre"
                         :label="`Centro Poblado ${form.IdCentroPobladoProcedencia||''}`"
@@ -124,19 +126,20 @@
                         label="Ingual que el domicilio"
                         v-model="procedenciaIgualQueDomicilio"
                         hide-details="auto"
+                        @change="handleIgualDomicilio($event, 'Procedencia')"
                     ></v-checkbox>
                 </v-col>
             </v-row>
         </v-tab-item>
         <!-- nacimiento -->
-        <v-tab-item>
-            <v-row class="pt-3">
+        <v-tab-item value="tab-nacimiento">
+            <v-row>
                 <!-- IdDistritoNacimiento -->
                 <v-col cols="12" sm="6">
                     <buscardor-distrito
                         v-if="showBuscadorDistritoNacimiento"
                         ref="buscadorDistritoNacimiento"
-                        @change="handleBuscadorDistritoNacimiento"
+                        @change="handleBuscadorDistrito($event, 'Nacimiento')"
                     />
 
                     <v-text-field dense
@@ -148,8 +151,9 @@
                         :error-messages="form.errors.get('IdDistritoNacimiento')"
                         append-icon="mdi-magnify"
                         :prepend-inner-icon="form.IdDistritoNacimiento? 'mdi-close': ''"
-                        @click:append="showBuscadorDistritoNacimiento=true"
-                        @click:prepend-inner="clearDistritoNacimiento()"
+                        @keyup.enter="openBuscarDistrito('Nacimiento')"
+                        @click:append="openBuscarDistrito('Nacimiento')"
+                        @click:prepend-inner="clearDistrito('Nacimiento')"
                         readonly
                     ></v-text-field>
                 </v-col>
@@ -158,7 +162,7 @@
                     <v-select dense
                         item-value="IdCentroPoblado"
                         item-text="Nombre"
-                        :items="nacimientoCentrosPoblados"
+                        :items="centrosPobladosNacimiento"
                         :label="`Centro Poblado ${form.IdCentroPobladoNacimiento||''}`"
                         v-model="form.IdCentroPobladoNacimiento"
                         hide-details="auto"
@@ -183,19 +187,19 @@
                         label="Igual que el domicilio"
                         v-model="nacimientoIgualQueDomicilio"
                         hide-details="auto"
+                        @change="handleIgualDomicilio($event, 'Nacimiento')"
                     ></v-checkbox>
                 </v-col>
             </v-row>
         </v-tab-item>
     </v-tabs-items>
-</div>
+</v-card>
 </template>
 
 <script>
 import BuscardorDistrito from './BuscardorDistrito.vue'
 
 export default {
-
     components: {
         BuscardorDistrito,
     },
@@ -207,11 +211,11 @@ export default {
 
     data() {
         return {
-            tabUbigeo: false,
+            tab: 'tab-domicilio',
 
-            domicilioCentrosPoblados: [],
-            procedenciaCentrosPoblados: [],
-            nacimientoCentrosPoblados: [],
+            centrosPobladosDomicilio: [],
+            centrosPobladosProcedencia: [],
+            centrosPobladosNacimiento: [],
 
             procedenciaIgualQueDomicilio: false,
             nacimientoIgualQueDomicilio: false,
@@ -224,17 +228,47 @@ export default {
 
     methods: {
 
+        openBuscarDistrito(context) {
+            this[`showBuscadorDistrito${context}`]=true
+            this.$nextTick(() => {
+                this.$refs[`buscadorDistrito${context}`].$refs.autocomplete2.focus()
+            })
+        },
+
+        clearDistrito(context){
+            this.form[`IdDistrito${context}`] = null
+            this.form[`Distrito${context}`] = null
+            this.form[`IdCentroPoblado${context}`] = null
+            this[`centrosPoblados${context}`] = []
+        },
+
+        handleIgualDomicilio(value, context){
+            if(value==true){
+                this.form[`IdPais${context}`] = this.form.IdPaisDomicilio
+                this.form[`IdDistrito${context}`] = this.form.IdDistritoDomicilio
+                this.form[`IdCentroPoblado${context}`] = this.form.IdCentroPobladoDomicilio
+                this.form[`Distrito${context}`] = this.form.DistritoDomicilio
+                this[`centrosPoblados${context}`] = this.centrosPobladosDomicilio
+            }else {
+                this.form[`IdPais${context}`] = 166
+                this.form[`IdDistrito${context}`] = null
+                this.form[`IdCentroPoblado${context}`] = null
+                this.form[`Distrito${context}`] = null
+                this[`centrosPoblados${context}`] = []
+            }
+        },
+
         async autoloadCP() {
             if( this.form.IdDistritoDomicilio ) {
-                this.domicilioCentrosPoblados = await this.getCentrosPobladosPorDistrito(this.form.IdDistritoDomicilio)
+                this.centrosPobladosDomicilio = await this.getCentrosPobladosPorDistrito(this.form.IdDistritoDomicilio)
             }
 
             if( this.form.IdDistritoProcedencia ) {
-                this.procedenciaCentrosPoblados = await this.getCentrosPobladosPorDistrito(this.form.IdDistritoProcedencia)
+                this.centrosPobladosProcedencia = await this.getCentrosPobladosPorDistrito(this.form.IdDistritoProcedencia)
             }
 
             if( this.form.IdDistritoNacimiento ) {
-                this.nacimientoCentrosPoblados = await this.getCentrosPobladosPorDistrito(this.form.IdDistritoNacimiento)
+                this.centrosPobladosNacimiento = await this.getCentrosPobladosPorDistrito(this.form.IdDistritoNacimiento)
             }
         },
 
@@ -249,62 +283,20 @@ export default {
             }
         },
 
-        async handleBuscadorDistritoDomicilio({action, ubigeo}) {
-            this.showBuscadorDistritoDomicilio = false
+        async handleBuscadorDistrito({action, ubigeo}, context) {
+            console.log(`handleBuscadorDistrito${context}`, action, ubigeo, context)
+            this[`showBuscadorDistrito${context}`] = false
             if( action=='select'){
-                if( this.form.IdDistritoDomicilio != ubigeo.IdDistrito ){
-                    this.form.IdDistritoDomicilio = ubigeo.IdDistrito
-                    this.form.DistritoDomicilio = ubigeo.NombreDistrito
-                    this.form.IdCentroPobladoDomicilio = null
-                    this.domicilioCentrosPoblados = await this.getCentrosPobladosPorDistrito(this.form.IdDistritoDomicilio)
+                if( this.form[`IdDistrito${context}`] != ubigeo.IdDistrito ){
+                    this.form[`IdDistrito${context}`] = ubigeo.IdDistrito
+                    this.form[`Distrito${context}`] = ubigeo.NombreDistrito
+                    this.form[`IdCentroPoblado${context}`] = null
+                    // this[`centrosPoblados${context}`] = await this.getCentrosPobladosPorDistrito(this.form[`IdDistrito${context}`])
+                    this[`centrosPoblados${context}`] = await this.$store.dispatch('repo/ubigeo/centrosPoblados', {
+                        IdDistrito: this.form[`IdDistrito${context}`]
+                    })
                 }
             }
-        },
-
-        async handleBuscadorDistritoProcedencia({action, ubigeo}) {
-            console.log('handleBuscadorDistritoProcedencia', action, ubigeo)
-            this.showBuscadorDistritoProcedencia = false
-            if( action=='select'){
-                if( this.form.IdDistritoProcedencia != ubigeo.IdDistrito ){
-                    this.form.IdDistritoProcedencia = ubigeo.IdDistrito
-                    this.form.DistritoProcedencia = ubigeo.NombreDistrito
-                    this.form.IdCentroPobladoProcedencia = null
-                    this.procedenciaCentrosPoblados = await this.getCentrosPobladosPorDistrito(this.form.IdDistritoProcedencia)
-                }
-            }
-        },
-
-        async handleBuscadorDistritoNacimiento({action, ubigeo}) {
-            this.showBuscadorDistritoNacimiento = false
-            if( action=='select'){
-                if( this.form.IdDistritoNacimiento != ubigeo.IdDistrito ){
-                    this.form.IdDistritoNacimiento = ubigeo.IdDistrito
-                    this.form.DistritoNacimiento = ubigeo.NombreDistrito
-                    this.form.IdCentroPobladoNacimiento = null
-                    this.nacimientoCentrosPoblados = await this.getCentrosPobladosPorDistrito(this.form.IdDistritoNacimiento)
-                }
-            }
-        },
-
-        clearDistritoDomicilio(){
-            this.form.IdDistritoDomicilio = null
-            this.form.DistritoDomicilio = null
-            this.form.IdCentroPobladoDomicilio = null
-            this.domicilioCentrosPoblados = []
-        },
-
-        clearDistritoProcedencia(){
-            this.form.IdDistritoProcedencia = null
-            this.form.DistritoProcedencia = null
-            this.form.IdCentroPobladoProcedencia = null
-            this.procedenciaCentrosPoblados = []
-        },
-
-        clearDistritoNacimiento(){
-            this.form.IdDistritoNacimiento = null
-            this.form.DistritoNacimiento = null
-            this.form.IdCentroPobladoNacimiento = null
-            this.nacimientoCentrosPoblados = []
         },
     }
 }

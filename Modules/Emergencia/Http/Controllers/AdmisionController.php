@@ -123,4 +123,19 @@ class AdmisionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->stream();
     }
+
+    public function historia(Atencion $atencion)
+    {
+        $data['atencion'] = $atencion;
+        $view = view('emergencia::reports.historia.index', compact('atencion'));
+        return $view;
+
+        $factor = 2.845;
+        $customPaper = [ 0, 0, 80*$factor, 140*$factor ];
+
+        $pdf = \App::make('dompdf.wrapper');
+        $pdf->setPaper($customPaper);
+        $pdf->loadHTML($view);
+        return $pdf->stream();
+    }
 }

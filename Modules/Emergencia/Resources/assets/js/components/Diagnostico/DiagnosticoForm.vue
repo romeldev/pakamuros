@@ -13,26 +13,28 @@
                 <v-row>
                     <!-- IdDiagnostico -->
                     <v-col cols="12">
-                        <v-autocomplete dense
+                        <v-text-field dense
                             :items="meta.diagnosticos"
                             item-text="text2"
                             label="Diagnostico"
-                            v-model="form.IdDiagnostico"
+                            :value="`${form.Codigo||''} - ${form.Diagnostico||''}`"
                             hide-details="auto"
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
-                            :loading="loadingMeta"
-                        ></v-autocomplete>
+                            append-icon="mdi-magnify"
+                            @click:append="$refs.BuscarDiagnostico.openForm()"
+                            readonly
+                        ></v-text-field>
                     </v-col>
-                    <!-- IdTipoDiagnostico -->
+                    <!-- IdSubclasificacionDx -->
                     <v-col cols="12">
                         <v-select dense
-                            :items="meta.tipos"
+                            :items="meta.subClasificacionesDiagnostico"
                             label="Tipo"
-                            v-model="form.IdTipoDiagnostico"
+                            v-model="form.IdSubclasificacionDx"
                             hide-details="auto"
-                            :error="form.errors.has('IdTipoDiagnostico')"
-                            :error-messages="form.errors.get('IdTipoDiagnostico')"
+                            :error="form.errors.has('IdSubclasificacionDx')"
+                            :error-messages="form.errors.get('IdSubclasificacionDx')"
                             :loading="loadingMeta"
                         ></v-select>
                     </v-col>
@@ -57,6 +59,8 @@
                 >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
+
+        <BuscarDiagnostico ref="BuscarDiagnostico" @click:select="handleBuscarDiagnostico" />
     </v-dialog>
 </template>
 
@@ -74,28 +78,25 @@ export default {
             form: new Form({
                 IdAtencionDiagnostico: null,
                 IdAtencion: null,
-                IdClasificacionDx: 2,
+                IdClasificacionDx: null,
                 IdDiagnostico: null,
                 IdSubclasificacionDx: null,
                 labConfHIS: null,
                 GrupoHIS: null,
                 SubGrupoHIS: null,
-
                 idOrdenDx: null, // new
-                idTipoDiagnostico: null, // new
+                Diagnostico: null,
+                Codigo: null,
             }),
 
             meta: {
-                tipos: [],
-                diagnosticos: [],
+                subClasificacionesDiagnostico: [],
             },
 
             metaLoaded: false,
 
             index: null,
             action: null,
-
-            // sghTiposDiagnostico.sghHospitalizacionIngreso=2
         }
     },
 
@@ -104,6 +105,14 @@ export default {
     },
 
     methods: {
+        handleBuscarDiagnostico(item) {
+            // console.log('handleBuscarDiagnostico', item)
+            this.$refs.BuscarDiagnostico.closeForm()
+            this.form.IdDiagnostico = item.IdDiagnostico
+            this.form.Diagnostico = item.Descripcion
+            this.form.Codigo = item.CodigoCIE10.trim()
+        },
+
         openForm({action='create', item=null, index=null}){
             this.form.clear()
             this.form.reset()
@@ -131,7 +140,7 @@ export default {
         async getMeta() {
             try {
                 this.loadingMeta = true
-                const params = { service: 'getMetaAtencionDiagnosticoForm' }
+                const params = { service: 'getMetaAtencionDiagnosticoForm', IdClasificacionDx: 2 }
                 const {data} = await this.form.get('/emergencia/common', {params})
                 this.meta = data
                 console.log(this.meta)

@@ -99,7 +99,7 @@
                     @click="onSubmit()"
                     v-if="action=='create'"
                     :loading="saving"
-                >Crear</v-btn>
+                >Aceptar</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"
@@ -115,7 +115,7 @@
                     @click="onReceive()"
                     v-if="action=='receive'"
                     :loading="saving"
-                >RECIBIR TRANSF</v-btn>
+                >CONFIRMAR</v-btn>
             </v-card-actions>
         </v-card>
 
@@ -128,7 +128,8 @@ export default {
     data() {
         return {
             icon: 'mdi-swap-horizontal',
-            title: 'TRANSFERENCIA | ESTANCIA',
+            // title: 'TRANSFERENCIA | ESTANCIA',
+            title: 'DERIVAR A SERVICIO',
             dialog: false,
             saving: false,
             loading: false,

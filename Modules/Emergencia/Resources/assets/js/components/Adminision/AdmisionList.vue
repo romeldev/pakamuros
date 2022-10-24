@@ -132,6 +132,9 @@
                     <v-btn @click="printInvoice(item )" icon small>
                         <v-icon small>mdi-receipt</v-icon>
                     </v-btn>
+                    <v-btn @click="printInvoice(item )" icon small>
+                        <v-icon small>mdi-file</v-icon>
+                    </v-btn>
                 </template>
             </v-data-table>
         </v-card-text>
@@ -209,6 +212,10 @@ export default {
     methods: {
         printInvoice(item) {
             const url = `/emergencia/admisiones/${item.IdAtencion}/bill`
+            window.open(url,'_blank');
+        },
+        printInvoice(item) {
+            const url = `/emergencia/admisiones/${item.IdAtencion}/historia`
             window.open(url,'_blank');
         },
 

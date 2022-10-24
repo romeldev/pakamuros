@@ -53,17 +53,27 @@ class PacienteShowResource extends JsonResource
             'UsoWebReniec' => $this->UsoWebReniec,
             'IdIdioma' => $this->IdIdioma,
             'Email' => $this->Email,
+
+            // DATOS MADRE
+            'madreTipoDocumento' => $this->madreTipoDocumento,
             'madreDocumento' => $this->madreDocumento,
             'madreApellidoPaterno' => $this->madreApellidoPaterno,
             'madreApellidoMaterno' => $this->madreApellidoMaterno,
             'madrePrimerNombre' => $this->madrePrimerNombre,
             'madreSegundoNombre' => $this->madreSegundoNombre,
             'NroOrdenHijo' => $this->NroOrdenHijo,
-            'madreTipoDocumento' => $this->madreTipoDocumento,
             // 'Sector' => $this->Sector,
             // 'Sectorista' => $this->Sectorista,
 
-            //relaciones
+            // DATOS PADRE
+            'padreTipoDocumento' => $this->padreTipoDocumento,
+            'padreDocumento' => $this->padreDocumento,
+            'padreApellidoPaterno' => $this->padreApellidoPaterno,
+            'padreApellidoMaterno' => $this->padreApellidoMaterno,
+            'padrePrimerNombre' => $this->padrePrimerNombre,
+            'padreSegundoNombre' => $this->padreSegundoNombre,
+
+            // RELACIONES
             'CentroPobladoDomicilio' => $this->CentroPobladoDomicilio->Nombre,
             'CentroPobladoNacimiento' => $this->CentroPobladoNacimiento->Nombre,
             'CentroPobladoProcedencia' => $this->CentroPobladoProcedencia->Nombre,

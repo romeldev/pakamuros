@@ -8,7 +8,6 @@
                 :loading="loadingAfiliacion"
                 v-if="this.form.IdPaciente"
             >
-                SIS
                 <v-icon small>mdi-magnify</v-icon>SIS
             </v-btn>
         </v-card-subtitle>
@@ -43,14 +42,13 @@
                 <v-col cols="12">
                     <v-autocomplete dense
                         :items="sisServicios"
-                        item-value="dServicioCodigo"
-                        item-text="text"
                         label="Cod.Prestacion (SIS)"
                         v-model="form.CodigoPrestacion"
                         hide-details="auto"
                         :error="form.errors.has('CodigoPrestacion')"
                         :error-messages="form.errors.get('CodigoPrestacion')"
                         :disabled="form.IdFuenteFinanciamiento!=3"
+                        :loading="loadingServiciosSIS"
                     ></v-autocomplete>
                 </v-col>
             </v-row>
@@ -72,7 +70,8 @@ export default {
             sisServicios: [],
 
             loadingAfiliacion: false,
-            loadingTiposFinanciamiento: false
+            loadingTiposFinanciamiento: false,
+            loadingServiciosSIS: false,
         }
     },
 
@@ -121,24 +120,25 @@ export default {
         },
 
         async getSisServicios() {
-            this.sisServicios = [];
             try {
-                const params = {
-                    service: 'getSisServicios',
-                    edadYYYYMMDD: this.calEdadYYYYMMDD(this.paciente.FechaNacimiento, this.paciente.HoraNacimiento),
+                this.sisServicios = []
+                this.loadingServiciosSIS = true
+                const data = await this.$store.dispatch('repo/main/serviciosSIS', {
                     IdTipoSexo: this.paciente.IdTipoSexo,
-                    IdFuenteFinanciamiento: this.form.IdFuenteFinanciamiento
-                }
-                const {data} = await axios.get('/common', {params})
-                this.sisServicios = data.servicios.map( item => {
+                    Edad: this.calEdadYYYYMMDD(this.paciente.FechaNacimiento, this.paciente.HoraNacimiento),
+                })
+
+                this.sisServicios = data.map( item => {
                     return {
-                        ...item,
+                        value: item.dServicioCodigo, 
                         text: item.dServicioCodigo+'- '+item.dServicio
                     }
                 })
             } catch (error) {
                 console.log(error.message)
                 this.$toast('error', 'No se pudo recuperar los servicios SIS')
+            } finally {
+                this.loadingServiciosSIS = false
             }
         },
 
@@ -146,18 +146,12 @@ export default {
             this.tiposFinanciamiento = []
             try {
                 this.loadingTiposFinanciamiento = true
-                const params = {
-                    service: 'getTiposFinanciamientosTarifaSeleccionarPorPlan',
+                const data = await this.$store.dispatch('repo/main/tiposFinanciamientoPorFuente', {
                     IdFuenteFinanciamiento: this.form.IdFuenteFinanciamiento
-                }
-                const {data} = await axios.get('/emergencia/common', {params})
-
-
-                this.tiposFinanciamiento = data.financiamiento_tipos.map( x => {
-                    console.log(x)
+                })
+                this.tiposFinanciamiento = data.map( x => {
                     return {
-                        ...x,
-                        value: parseInt(x.IdTipoFinanciamiento),
+                        value: x.IdTipoFinanciamiento,
                         text: x.Descripcion,
                     }
                 })

@@ -19,7 +19,7 @@ class PacienteController extends Controller
 {
     public function index(Request $request)
     {
-        $itemsPerPage = $request->itemsPerPage?? 10;
+        $itemsPerPage = $request->itemsPerPage?? -1;
         $query = Paciente::with(['historia', 'tipoNumeracion']);
 
         if($request->NroDocumento) $query->where('NroDocumento', $request->NroDocumento);
@@ -43,7 +43,6 @@ class PacienteController extends Controller
         try {
             $paciente = new PacienteAdmin();
             $paciente->saveData($request);
-            // dd('paciente creado', $paciente);
             // return new PacienteResource($paciente);
             DB::connection('sigh')->commit();
             return new PacienteResource($paciente);
@@ -68,12 +67,12 @@ class PacienteController extends Controller
         return new PacienteDetalleAtencionResource($paciente);
     }
 
-    public function update(PacienteRequest $request, Paciente $paciente)
+    public function update(PacienteRequest $request, PacienteAdmin $paciente)
     {
         DB::connection('sigh')->beginTransaction();
         try {
             $paciente->saveData($request);
-            // return new PacienteResource($paciente);
+            // return new PacienteResource($paciente);s
             DB::connection('sigh')->commit();
             return new PacienteResource($paciente);
         } catch (\Exception $e) {
