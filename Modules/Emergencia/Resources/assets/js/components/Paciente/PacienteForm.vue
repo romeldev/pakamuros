@@ -238,16 +238,7 @@
                                                 ></v-select>
                                             </v-col>
 
-                                            <!-- Observacion -->
-                                            <v-col cols="12">
-                                                <v-textarea dense rows="1"
-                                                    label="Observacion"
-                                                    v-model="form.Observacion"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('Observacion')"
-                                                    :error-messages="form.errors.get('Observacion')"
-                                                ></v-textarea>
-                                            </v-col>
+                                            
 
                                         </v-row>
                                     </v-col>
@@ -321,15 +312,15 @@
                                                     :error-messages="form.errors.get('IdTipoOcupacion')"
                                                 ></v-autocomplete>
                                             </v-col>
-                                            <!-- NombrePadre -->
+                                            <!-- Observacion -->
                                             <v-col cols="12">
-                                                <v-text-field dense
-                                                    label="Nombre del padre"
-                                                    v-model="form.NombrePadre"
+                                                <v-textarea dense rows="1"
+                                                    label="Observacion"
+                                                    v-model="form.Observacion"
                                                     hide-details="auto"
-                                                    :error="form.errors.has('NombrePadre')"
-                                                    :error-messages="form.errors.get('NombrePadre')"
-                                                ></v-text-field>
+                                                    :error="form.errors.has('Observacion')"
+                                                    :error-messages="form.errors.get('Observacion')"
+                                                ></v-textarea>
                                             </v-col>
                                         </v-row>
                                     </v-col>
@@ -337,86 +328,21 @@
                             </v-card-text>
                         </v-card>
                     </v-col>
-                    <!-- DATOS MADRE TUTOR -->
+                    <!-- DATOS MADRE PADRE (TUTOR) -->
                     <v-col cols="12">
-                        <v-card outlined>
-                            <v-card-subtitle>DATOS MADRE</v-card-subtitle>
-                            <v-card-text>
-                                <v-row>
-                                    <!-- madreTipoDocumento -->
-                                    <v-col cols="12" sm="6" md="4">
-                                        <v-select dense
-                                            :items="meta.documentos"
-                                            label="Doc.Tipo"
-                                            v-model="form.madreTipoDocumento"
-                                            hide-details="auto"
-                                            :error="form.errors.has('madreTipoDocumento')"
-                                            :error-messages="form.errors.get('madreTipoDocumento')"
-                                        ></v-select>
-                                    </v-col>
-                                    <!-- madreDocumento -->
-                                    <v-col cols="12" sm="6" md="4">
-                                        <v-text-field dense
-                                            type="number"
-                                            label="Doc.Tipo"
-                                            v-model="form.madreDocumento"
-                                            hide-details="auto"
-                                            :error="form.errors.has('madreDocumento')"
-                                            :error-messages="form.errors.get('madreDocumento')"
-                                        ></v-text-field>
-                                    </v-col>
-                                    <!-- madreApellidoPaterno -->
-                                    <v-col cols="12" sm="6" md="4">
-                                        <v-text-field dense
-                                            label="Ap. Paterno"
-                                            v-model="form.madreApellidoPaterno"
-                                            hide-details="auto"
-                                            :error="form.errors.has('madreApellidoPaterno')"
-                                            :error-messages="form.errors.get('madreApellidoPaterno')"
-                                        ></v-text-field>
-                                    </v-col>
-                                    <!-- madreApellidoMaterno -->
-                                    <v-col cols="12" sm="6" md="4">
-                                        <v-text-field dense
-                                            label="Ap. Materno"
-                                            v-model="form.madreApellidoMaterno"
-                                            hide-details="auto"
-                                            :error="form.errors.has('madreApellidoMaterno')"
-                                            :error-messages="form.errors.get('madreApellidoMaterno')"
-                                        ></v-text-field>
-                                    </v-col>
-                                    <!-- madrePrimerNombre -->
-                                    <v-col cols="12" sm="6" md="4">
-                                        <v-text-field dense
-                                            label="Primer Nombre"
-                                            v-model="form.madrePrimerNombre"
-                                            hide-details="auto"
-                                            :error="form.errors.has('madrePrimerNombre')"
-                                            :error-messages="form.errors.get('madrePrimerNombre')"
-                                        ></v-text-field>
-                                    </v-col>
-                                    <!-- madreSegundoNombre -->
-                                    <v-col cols="12" sm="6" md="4">
-                                        <v-text-field dense
-                                            label="Segundo Nombre"
-                                            v-model="form.madreSegundoNombre"
-                                            hide-details="auto"
-                                            :error="form.errors.has('madreSegundoNombre')"
-                                            :error-messages="form.errors.get('madreSegundoNombre')"
-                                        ></v-text-field>
-                                    </v-col>
-                                </v-row>
-                            </v-card-text>
-                        </v-card>
+                        <PacienteTutor
+                            ref="PacienteTutor"
+                            :form="form"
+                            :documentos="meta.documentos"
+                        />
                     </v-col>
                     <!-- DATOS UBIGEO -->
                     <v-col cols="12">
-                        <v-card outlined>
-                            <!-- <v-card-subtitle>DATOS UBIGEO</v-card-subtitle> -->
-                            <v-card-text>
-                                <PacienteUbigeo ref="pacienteUbigeo" :paises="meta.paises" :form="form" />
-                            </v-card-text>
-                        </v-card>
+                        <PacienteUbigeo
+                            ref="PacienteUbigeo"
+                            :paises="meta.paises"
+                            :form="form"
+                        />
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -444,10 +370,12 @@
 
 <script>
 import PacienteUbigeo from './PacienteUbigeo.vue'
+import PacienteTutor from './PacienteTutor.vue'
 
 export default {
     components: {
         PacienteUbigeo,
+        PacienteTutor,
     },
 
     data() {
@@ -457,8 +385,6 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-
-            tabUbigeo: 0,
 
             form: new Form({
                 IdPaciente: null,
@@ -496,6 +422,14 @@ export default {
                 madreApellidoMaterno: null,
                 madrePrimerNombre: null,
                 madreSegundoNombre: null,
+
+                // DATOS PADRE (new)
+                padreTipoDocumento: null,
+                padreDocumento: null,
+                padreApellidoPaterno: null,
+                padreApellidoMaterno: null,
+                padrePrimerNombre: null,
+                padreSegundoNombre: null,
 
                 // DATOS UBIGEO
                 IdPaisDomicilio: 166,
@@ -541,10 +475,6 @@ export default {
                 numeraciones: [],
                 paises: [],
             },
-
-            domicilioCentrosPoblados: [],
-            procedenciaCentrosPoblados: [],
-            nacimientoCentrosPoblados: [],
 
             procedenciaIgualQueDomicilio: false,
             nacimientoIgualQueDomicilio: false,
@@ -664,6 +594,14 @@ export default {
             }else{
                 this.form.FechaCreacion = this.$moment().format('YYYY-MM-DD')
             }
+
+
+            this.$nextTick(() => {
+                this.$refs.PacienteTutor.tab = 'tab-madre'
+                this.$refs.PacienteUbigeo.tab = 'tab-domicilio'
+                this.$refs.PacienteUbigeo.procedenciaIgualQueDomicilio = false
+                this.$refs.PacienteUbigeo.nacimientoIgualQueDomicilio = false
+            })
         },
 
         closeForm(){
@@ -690,7 +628,7 @@ export default {
                 item.FechaCreacion = this.$moment(item.FechaCreacion).format('YYYY-MM-DD')
                 item.FechaNacimiento = this.$moment(item.FechaNacimiento).format('YYYY-MM-DD')
                 this.form.fill(item)
-                this.$refs.pacienteUbigeo.autoloadCP()
+                this.$refs.PacienteUbigeo.autoloadCP()
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -705,7 +643,7 @@ export default {
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/pacientes`: `/emergencia/pacientes/${this.IdPaciente}`
-                const {data} = await this.form.submit(method, url)
+                const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Paciente Registrado!')

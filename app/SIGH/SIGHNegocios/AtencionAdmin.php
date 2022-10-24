@@ -247,21 +247,20 @@ class AtencionAdmin extends Atencion {
         $this->IdTipoEdad = $this->request->IdTipoEdad;
         $this->IdPaciente = $this->request->IdPaciente;
 
-        $IdTipoCondicionALEstab = null;
-        $IdTipoCondicionAlServicio = null;
-
         // 'Estos datos llenaran  en el modulo de registro de atenciones
-        ReglasComunes::TiposCondicionPacienteCondicionAlEstablecimientoYservicio(
-            $IdTipoCondicionALEstab,
-            $IdTipoCondicionAlServicio,
+        $condicion = ReglasComunes::TiposCondicionPacienteCondicionAlEstablecimientoYservicio(
             $this->FechaIngreso,
             $this->IdAtencion,
             $this->IdServicioIngreso,
             $this->IdPaciente,
         );
+
+        $IdTipoCondicionALEstab = $condicion['IdCondicionEstablecimiento'];
+        $IdTipoCondicionAlServicio = $condicion['IdCondicionServicio'];
+
         // dd([
-        //     'IdTipoCondicionALEstab' => $IdTipoCondicionALEstab,
-        //     'IdTipoCondicionAlServicio' => $IdTipoCondicionAlServicio,
+        //     '_IdTipoCondicionALEstab' => $IdTipoCondicionALEstab,
+        //     '_IdTipoCondicionAlServicio' => $IdTipoCondicionAlServicio,
         // ]);
 
         $this->IdTipoCondicionALEstab = $IdTipoCondicionALEstab;

@@ -122,6 +122,21 @@ return [
             'prefix_indexes' => true,
         ],
 
+
+        'sis' => [
+            'driver' => 'sqlsrv',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_HOST_SIGH_SIS', 'localhost'),
+            'port' => env('DB_PORT_SIGH_SIS', '1433'),
+            'database' => env('DB_DATABASE_SIGH_SIS', 'forge'),
+            'username' => env('DB_USERNAME_SIGH_SIS', 'forge'),
+            'password' => env('DB_PASSWORD_SIGH_SIS', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+        ],
+
+
         'sqlsrv_sigh' => [
             'driver' => 'sqlsrv',
             'url' => env('DATABASE_URL'),

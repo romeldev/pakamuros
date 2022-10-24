@@ -55,5 +55,20 @@ export default {
                 IdServicio,
             })
         },
+
+        tiposFinanciamientoPorFuente({ dispatch }, {IdFuenteFinanciamiento}) {
+            return dispatch('fetch', {
+                resource: 'tiposFinanciamientoPorFuente',
+                IdFuenteFinanciamiento,
+            })
+        },
+
+        serviciosSIS({ dispatch }, {IdTipoSexo, Edad}) {
+            return dispatch('fetch', {
+                resource: 'serviciosSIS',
+                IdTipoSexo,
+                Edad,
+            })
+        },
     },
 }

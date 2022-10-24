@@ -35,6 +35,7 @@ use App\SIGH\SIGHMaster\Especialidad;
 use App\SIGH\SIGHMaster\Idioma;
 use App\SIGH\SIGHMaster\Procedencia;
 use App\SIGH\SIGHNegocios\ReglasAdminision;
+use App\SIGH\SIGHNegocios\ReglasComunes;
 use App\SIGH\SIGHSis\ReglasSISgalenhos;
 use App\User;
 use Carbon\Carbon;
@@ -53,9 +54,7 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        dd('ok');
-
-
+        $paciente = Paciente::firstWhere('NroDocumento', '27264421');
     }
 
     public function generateCamasPorObservacion()

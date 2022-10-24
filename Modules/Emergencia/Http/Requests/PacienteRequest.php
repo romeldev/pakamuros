@@ -86,6 +86,20 @@ class PacienteRequest extends FormRequest
             $rules['IdTipoSexo'] = 'required';
         }
 
+        if($this['padreTipoDocumento'] && $this['padreTipoDocumento']!=0){
+
+            if( $this['padreTipoDocumento']==1 ){
+                $rules['padreDocumento'] = ['required', 'digits:8'];
+            }else {
+                $rules['padreDocumento'] = ['required'];
+            }
+
+            $rules['padreApellidoPaterno'] = ['required'];
+            $rules['padreApellidoMaterno'] = ['required'];
+            $rules['padrePrimerNombre'] = ['required'];
+            // $rules['padreSegundoNombre'] = ['required'];
+        }
+
         return $rules;
     }
 

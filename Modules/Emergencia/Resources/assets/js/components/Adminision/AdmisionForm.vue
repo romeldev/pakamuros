@@ -100,7 +100,7 @@
                                     <v-col cols="12">
                                         <v-text-field dense
                                             type="datetime-local"
-                                            label="Ingr.Fecha"
+                                            label="Fecha Ingr."
                                             v-model="form.FechaHoraIngreso"
                                             hide-details="auto"
                                             :error="form.errors.has('FechaHoraIngreso')"
@@ -373,6 +373,8 @@ export default {
         }),
 
         async handleBuscarTriaje({item}) {
+
+            console.log('handleBuscarTriaje')
             if(item==null) {
                 this.TieneTriaje = false
                 return false
@@ -468,17 +470,11 @@ export default {
             try {
                 this.loadingCamas = true
                 this.camasIngreso = []
-                const params = {
-                    service: 'getCamasPorServicio',
-                    IdServicio: this.form.IdServicioIngreso
-                }
-                // const {data} = await this.form.get('/emergencia/common', {params})
-
-                const items = await this.$store.dispatch('repo/main/camasPorServicio', {
+                const data = await this.$store.dispatch('repo/main/camasPorServicio', {
                     IdServicio: this.form.IdServicioIngreso
                 })
 
-                this.camasIngreso = items.map( x => {
+                this.camasIngreso = data.map( x => {
                     const disabled = x.IdPaciente==this.form.IdPaciente? false: (x.IdEstadoCama!=1)
                     const paciente = disabled? [x.ApellidoPaterno, x.ApellidoMaterno, x.PrimerNombre].join(" "): ""
                     return {
@@ -518,10 +514,10 @@ export default {
             }
 
 
-            this.$nextTick( () => {
-                this.$refs.BuscarTriaje.form.reset()
-                this.$refs.BuscarTriaje.form.clear()
-            })
+            // this.$nextTick( () => {
+            //     this.$refs.BuscarTriaje.form.reset()
+            //     this.$refs.BuscarTriaje.form.clear()
+            // })
         },
 
         closeForm(){

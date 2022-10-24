@@ -75,7 +75,7 @@ class AdmisionController extends Controller
         try {
             $atencion = new AtencionAdmin();
             $atencion->saveData($request);
-            return new AtencionResource($atencion);
+            // return new AtencionResource($atencion);
             DB::connection('sigh')->commit();
             return new AtencionResource($atencion);
         } catch (\Exception $e) {

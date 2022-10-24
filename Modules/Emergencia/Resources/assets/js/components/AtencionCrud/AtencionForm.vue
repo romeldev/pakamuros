@@ -89,7 +89,7 @@
                                     <v-col cols="12">
                                         <v-text-field dense
                                             type="datetime-local"
-                                            label="Ingr.Fecha"
+                                            label="Fecha Ingr."
                                             v-model="form.FechaHoraIngreso"
                                             hide-details="auto"
                                             :error="form.errors.has('FechaHoraIngreso')"

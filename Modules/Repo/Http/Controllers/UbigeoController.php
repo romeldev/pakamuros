@@ -50,7 +50,7 @@ class UbigeoController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function centroPoblados(Request $request)
+    public function centrosPoblados(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'IdDistrito' => 'required',

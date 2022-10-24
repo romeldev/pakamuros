@@ -1,7 +1,7 @@
 <template>
 
 <div>
-    <v-autocomplete solo
+    <v-autocomplete solo eager
         v-model="ubigeo"
         item-value="IdDistrito"
         item-text="NombreDistrito"
@@ -13,7 +13,7 @@
         @change="handleChange('select', $emit)"
         return-object
         hide-details="auto"
-        ref="autocomplete"
+        ref="autocomplete2"
         append-icon="mdi-close"
         @click:append="handleChange('close', null)"
     >
@@ -55,7 +55,7 @@ export default {
 
         handleChange(action) {
             this.$emit('change', {action, ubigeo: this.ubigeo})
-            this.$refs.autocomplete.reset()
+            this.$refs.autocomplete2.reset()
         },
 
         async buscar() {
