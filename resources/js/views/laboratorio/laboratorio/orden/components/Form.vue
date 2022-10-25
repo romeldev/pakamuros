@@ -573,7 +573,7 @@ export default {
         this.form.TipoSeguro = null;
         if (newVal) {
           let temp = this.fuentesFinanciamiento.find(
-            (elem) => (elem.IdFuenteFinanciamiento = this.form.IdTipoSeguro)
+            (elem) => (elem.IdFuenteFinanciamiento == this.form.IdTipoSeguro)
           );
           this.form.TipoSeguro = temp.Descripcion;
         }
@@ -584,7 +584,7 @@ export default {
         this.form.DescripcionProcedencia = null;
         if (newVal) {
           let temp = this.procedencias.find(
-            (elem) => (elem.IdDepartamento = this.form.IdProcedencia)
+            (elem) => (elem.IdDepartamento == this.form.IdProcedencia)
           );
           this.form.DescripcionProcedencia = temp.Nombre;
         }
@@ -595,7 +595,7 @@ export default {
         this.form.DescripcionServicio = null;
         if (newVal) {
           let temp = this.servicios.find(
-            (elem) => (elem.IdServicio = this.form.IdServicio)
+            (elem) => (elem.IdServicio == this.form.IdServicio)
           );
           this.form.DescripcionServicio = temp.Nombre;
         }
@@ -736,6 +736,7 @@ export default {
         .post(`/api/fuentes-financiamiento/listar-select`)
         .then(({ data }) => {
           if (data.message == "OK") {
+            console.log(data.fuentesFinanciamiento);
             this.fuentesFinanciamiento = data.fuentesFinanciamiento;
           } else {
             this.swalMessage(data.message);
