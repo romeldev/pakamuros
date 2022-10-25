@@ -626,6 +626,7 @@ export default {
       this.showDialog = false;
       this.$refs.exmsForm.reset();
       this.step = 1;
+      this.tab = "1";
     },
     cleanForm() {
       this.form.clear();
