@@ -2,23 +2,23 @@
 
 namespace App\Http\Controllers\Laboratorio;
 use App\Http\Controllers\Controller;
+use App\Models\Medico;
 use Illuminate\Support\Facades\DB;
 
 class MedicoController extends Controller
 {
     public function listar()
     {
-        $medicos = DB::connection('sqlsrv_sigh')->table("Medicos as m")
-        ->join("Empleados as e", "e.IdEmpleado", "=", "m.IdEmpleado")
-        //->where('m.carpet_id', 2)
+        $medicos = Medico::join("Empleados as e", "e.IdEmpleado", "=", "Medicos.IdEmpleado")
+        //->where('Medicos.carpet_id', 2)
         ->select(
-            "m.IdMedico",
-            "m.Colegiatura",
-            "m.IdEmpleado",
-            "m.LoteHIS",
-            "m.idColegioHIS",
-            "m.rne",
-            DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres+' - '+m.Colegiatura AS ApellidosNombres")
+            "Medicos.IdMedico",
+            "Medicos.Colegiatura",
+            "Medicos.IdEmpleado",
+            "Medicos.LoteHIS",
+            "Medicos.idColegioHIS",
+            "Medicos.rne",
+            DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres+' - '+Medicos.Colegiatura AS ApellidosNombres")
         )
         ->get();
 

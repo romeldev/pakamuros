@@ -58,6 +58,13 @@ class Paciente extends Model
         return rtrim(strtoupper($full_name));
     }
 
+
+    public function getEdadTextAttribute()
+    {
+        $edad = $this->Edad;
+        return $edad->Edad . ' ' . needle($this->edad)->TipoEdad;
+    }
+
     public function getEdadAttribute()
     {
         $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->y;

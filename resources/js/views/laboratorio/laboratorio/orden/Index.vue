@@ -83,7 +83,7 @@
           :loading="loading"
           v-if="can('OrdenesPatologia', 'Agregar')"
           class="float-right text-xs mr-2"
-          @click="$router.push({ name: 'laboratorio.orden.registro' })"
+          @click="$refs.LabFormRef.openDialog()"
         >
           <i class="fa fa-plus"></i> &nbsp; REGISTRAR
         </v-btn>
@@ -321,6 +321,7 @@
       :showModal.sync="showFormPersonaRecoge"
       :ordenId="idOrdenSelected"
     />
+    <LabForm ref="LabFormRef"></LabForm>
   </v-card>
 </template>
 
@@ -329,12 +330,14 @@ import ModalEditarExamenes from "./ModalEditarExamenes.vue";
 import DialogTipoReporte from "./DialogTipoReporte.vue";
 import DialogCustomReports from "./DialogCustomReports";
 import FormPersonaRecogio from "./FormPersonaRecogio";
+import LabForm from "./components/Form";
 export default {
   components: {
     ModalEditarExamenes,
     DialogTipoReporte,
     DialogCustomReports,
     FormPersonaRecogio,
+    LabForm
   },
   data: () => ({
     showModalEditarExamenes: false,

@@ -28,13 +28,17 @@ class LaboratorioController extends Controller
             $fecha = "";
             $paciente = null;
             $edad = null;
+            $sexo = null;
+            $DireccionDomicilio = null;
             if ($value->NroHistoriaClinica != null) {
                 $paciente = Paciente::firstWhere('NroHistoriaClinica', $value->NroHistoriaClinica);
                 $fecha = $paciente->FechaNacimiento;
-                $edad = $paciente->Edad;
+                $edad = $paciente->EdadText;
                 $full_name .= $paciente->SegundoNombre != null ? " $paciente->SegundoNombre" : '';
                 $full_name .= $paciente->TercerNombre != null ? " $paciente->TercerNombre" : '';
                 $fecha = Carbon::parse($fecha)->format('Y-m-d');
+                $sexo = needle($paciente->TipoSexo)->Descripcion;
+                $DireccionDomicilio = $paciente->DireccionDomicilio;
             }
             return [
                 [
@@ -43,11 +47,15 @@ class LaboratorioController extends Controller
                     'IdPaciente'         => $value->IdPaciente ?? 0,
                     'NroHistoriaClinica' => $value->NroHistoriaClinica ?? 0,
                     'IdCuentaAtencion'   => $value->IdCuentaAtencion,
+                    'IdAtencion'         => $value->IdCuentaAtencion,
                     'FechaNacimiento'    => $fecha,
                     'Edad'               => $edad,
                     'IdTipoSexo'         => $value->NroHistoriaClinica != null ? ($paciente->IdTipoSexo == 2 ? 0 : 1) : 1,
+                    'Sexo'               => $sexo,
                     'serie'              => $value->NroSerie,
                     'nro_doc'            => $value->NroDocumento,
+                    'IdTipoSeguro'       => 1,
+                    'DireccionDomicilio' => $DireccionDomicilio,
                     'ApellidosNombres'   => $value->ApellidoPaterno != null ? $full_name : $value->RazonSocial,
                     'detalles'           => $group
                 ]

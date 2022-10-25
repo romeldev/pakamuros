@@ -27,6 +27,7 @@ class OrdenLaboratorioStoreRequest extends FormRequest
     public function rules()
     {
         $IdEmpleado = $this->request->get('IdEmpleado');
+        $EsExterno = $this->request->get('EsExterno');
         User::Validar($IdEmpleado);
         /**Verificacion de comprobante*/
         $tipo_ref = $this->request->get('TipoReferencia');
@@ -111,6 +112,14 @@ class OrdenLaboratorioStoreRequest extends FormRequest
             'examenes' => ['required'],
             'IdEmpleado' => ['nullable'],
             'EsPrograma' => ['required'],
+            'id_atencion' =>  $EsExterno ? ['nullable'] : ['required'],
+        ];
+    }
+
+    public function attributes()
+    {
+        return [
+            'id_atencion' => 'N° Cuenta',
         ];
     }
 

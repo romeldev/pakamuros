@@ -15,7 +15,7 @@ class ServicioController extends Controller
      */
     public function listar()
     {
-        $servicios = Servicio::select('IdServicio', 'Servicios.Nombre')
+        $servicios = Servicio::select('IdServicio', 'Servicios.Nombre', 'Servicios.IdTipoServicio')
         ->orderBy('Servicios.Nombre')
         ->get();
 
@@ -33,7 +33,7 @@ class ServicioController extends Controller
     public function listarPorIdProcedenciaSelect(Request $request)
     {
         $id = $request->IdDepartamento;
-        $servicios = Servicio::select('IdServicio', 'Servicios.Nombre')
+        $servicios = Servicio::select('IdServicio', 'Servicios.Nombre', 'Servicios.IdTipoServicio')
         ->join('Especialidades', 'Especialidades.IdEspecialidad', '=', 'Servicios.IdEspecialidad')
         ->join('DepartamentosHospital', 'DepartamentosHospital.IdDepartamento', '=', 'Especialidades.IdDepartamento')
         ->orderBy('Servicios.Nombre')

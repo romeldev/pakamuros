@@ -19,6 +19,7 @@ class Atencion extends Model
     protected $casts = [
         'IdServicioIngreso' => 'integer',
         'IdMedicoIngreso' => 'integer',
+        'idFuenteFinanciamiento' => 'integer',
         'IdPaciente' => 'integer',
     ];
 
