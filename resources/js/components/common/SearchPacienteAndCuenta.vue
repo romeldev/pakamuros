@@ -38,6 +38,7 @@
       ref="atencionRef"
       :apiResource="apiAtencionResource"
       :metaService="metaAtencionService"
+      validateEstate
       @selected="cargarAtencion($event)"
     ></c-modal-atencion>
   </div>

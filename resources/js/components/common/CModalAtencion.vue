@@ -39,7 +39,7 @@
                 color="primary"
                 fab
                 x-small
-                dark
+                :disabled="validateEstate ? (item.id_estado_cuenta != 1) : false"
                 @click="addAtencion(item)"
               >
                 <v-icon>mdi-plus</v-icon>
@@ -62,6 +62,7 @@ export default {
     apiResource: { type: String, default: "/common" },
     metaService: { type: String, default: "getAtencionesByPacienteId" },
     dialogWidth: { type: String, default: "200rem" },
+    validateEstate: { type: Boolean, default: false },
   },
   data: () => ({
     showModal: false,
