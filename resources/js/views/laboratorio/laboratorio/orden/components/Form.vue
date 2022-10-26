@@ -74,7 +74,7 @@
                   </v-col>
                 </v-row>
                 <div class="row">
-                  <div class="col-8">
+                  <div class="col-md-8">
                     <div class="row">
                       <div class="col-12">
                         <fieldset>
@@ -251,7 +251,7 @@
                       </div>
                     </div>
                   </div>
-                  <div class="col-4">
+                  <div class="col-md-4">
                     <table width="100%">
                       <thead>
                         <tr>
@@ -736,7 +736,6 @@ export default {
         .post(`/api/fuentes-financiamiento/listar-select`)
         .then(({ data }) => {
           if (data.message == "OK") {
-            console.log(data.fuentesFinanciamiento);
             this.fuentesFinanciamiento = data.fuentesFinanciamiento;
           } else {
             this.swalMessage(data.message);
