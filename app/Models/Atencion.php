@@ -108,7 +108,7 @@ class Atencion extends Model
 
     public function getFuenteFinanciamientoTextAttribute()
     {
-        return $this->fuenteFinanciamiento_sgh->Descripcion;
+        return needle($this->fuenteFinanciamiento)->Descripcion;
     }
 
     public function getServicioIngresoTextAttribute()

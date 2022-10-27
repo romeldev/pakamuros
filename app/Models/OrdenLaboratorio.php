@@ -77,7 +77,7 @@ class OrdenLaboratorio extends Model
 
     public function getEmpleadoAbrevAttribute()
     {
-        return isset($this->empleado->abreviatura) ?  $this->empleado->abreviatura : ($this->getCreationUser())->abreviatura;
+        return isset($this->empleado->abreviatura) ?  $this->empleado->abreviatura : needle($this->getCreationUser())->abreviatura;
     }
 
     /**
@@ -180,7 +180,7 @@ class OrdenLaboratorio extends Model
     }
 
     /** * @return User */
-    public function getCreationUser(): User
+    public function getCreationUser(): ?User
     {
         $user = User::WhereInAuditoria('OrdenesLaboratorio', 'Registrar')
         ->firstWhere('aud.IdReferencial', $this->IdOrdenLaboratorio);
