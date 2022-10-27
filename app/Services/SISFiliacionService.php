@@ -9,7 +9,7 @@ use GuzzleHttp\Psr7\Request;
 
 class SISFiliacionService {
 
-    
+
 
     public static function consulta(int $opcion, array $params)
     {
@@ -24,7 +24,6 @@ class SISFiliacionService {
 
     public function consultaFiliacion(int $opcion, array $params)
     {
-
         $USER = env('SIS_FILIACION_USER');
         $PASS = env('SIS_FILIACION_PASS');
         $DNI = env('SIS_FILIACION_DNI');
@@ -90,7 +89,6 @@ class SISFiliacionService {
                 $config .= "<str$key>$value</str$key>\n";
             }
         }
-
         // dd($config);
 
         $xml = '<?xml version="1.0" encoding="utf-8"?>
@@ -104,9 +102,7 @@ class SISFiliacionService {
             </ConsultarAfiliadoFuaE>
           </soap:Body>
         </soap:Envelope>';
-
         return $xml;
-
 
         return '<?xml version="1.0" encoding="utf-8"?>
         <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">

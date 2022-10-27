@@ -1,19 +1,15 @@
 <template>
     <div>
         <v-btn @click="click()">CLICK</v-btn>
-
-        <BuscarEstablecimiento ref="BuscarEstablecimiento" />
     </div>
 </template>
 
 <script>
 
 export default {
-
-
     methods: {
         click() {
-            this.$refs.BuscarEstablecimiento.openForm()
+            this.$toast('error', 'mensaje de prueba', { position: 'toast-top-full-width'})
         },
     }
 }

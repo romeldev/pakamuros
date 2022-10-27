@@ -33,6 +33,8 @@
                                 :error="form.errors.has('NroDocumento')"
                                 :error-messages="form.errors.get('NroDocumento')"
                                 @search="getData()"
+                                ref="NroDocumento"
+                                autofocus
                             ></v-text-field>
                         </v-col>
 
@@ -170,7 +172,14 @@ export default {
             this.form.clear()
             this.form.reset()
             this.options.page = 1
-            this.getData()
+            this.items = []
+            // this.getData()
+        },
+
+        setFocus(ref) {
+            this.$nextTick( () => {
+                this.$refs[ref].focus()
+            })
         },
 
         async getData() {

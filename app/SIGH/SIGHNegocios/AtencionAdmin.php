@@ -2,6 +2,7 @@
 
 namespace App\SIGH\SIGHNegocios;
 
+use App\Services\Procedure;
 use App\SIGH\SIGHCommon\Atencion;
 use App\SIGH\SIGHCommon\Auditoria;
 use App\SIGH\SIGHCommon\Cama;
@@ -17,6 +18,7 @@ use App\SIGH\SIGHSis\ReglasFacturacion;
 use App\SIGH\SIGHSis\ReglasSISgalenhos;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Models\Triaje;
 use sghEstadoCuenta;
 use sghFuenteFinanciamiento;
 use sghTipoNumeracionDeNroHistoria;
@@ -50,9 +52,7 @@ class AtencionAdmin extends Atencion {
 
         $this->beforeIdTipoFinanciamiento = $this->IdTipoFinanciamiento;
 
-
         // $this->changedPaciente = $this->isNew? false: ($this->beforeIdPaciente!=$this->request->IdPaciente);
-
 
         $this->fechaHoraIngreso = Carbon::parse($this->request->FechaHoraIngreso);
 
@@ -81,16 +81,15 @@ class AtencionAdmin extends Atencion {
         // 'Agregar estancia en el servicio (y cama si es requerido)
         $this->saveEstanciaIngreso();
 
-
         // Agregar Triaje (New)
-
         $this->saveTriaje();
     }
 
     public function saveTriaje()
     {
-        
-        dd('guardar triaje', $this->triajeIngreso);
+        $triaje = Triaje::find($this->request->IdTriaje);
+        $triaje->update(['IdAtencion' => $this->IdAtencion]);
+        // dd('guardar triaje', $triaje->toArray());
     }
 
     public function financiamientoGeneraPago()
@@ -497,5 +496,188 @@ class AtencionAdmin extends Atencion {
         }
         $this->load('estancias');
         return $this->estancias;
+    }
+
+    public static function AtencionesSeleccionarPorIdPaciente($IdPaciente, $IdTipoServicio)
+    {
+        return Atencion::with(['cuenta', 'fuenteFinanciamiento'])->where([
+            'IdPaciente' => $IdPaciente,
+            'IdTipoServicio' => $IdTipoServicio,
+        ])
+        ->orderBy('IdCuentaAtencion', 'desc')
+        ->get();
+    }
+
+    public static function AtencionesSeleccionarPorIdPaciente2($IdPaciente, $IdTipoServicio)
+    {
+        return Procedure::AtencionesSeleccionarPorIdPaciente($IdPaciente, $IdTipoServicio);
+    }
+
+    public static function BuscaSiEstaHospitalizado($IdPaciente, $IdTipoServicioLlamante)
+    {
+        $errors = [];
+        $data = null;
+
+        $EstadosCta = null;
+        $EstadoActual = null;
+        $totalDeuda = null;
+
+        $EstadosCta = [
+            4,  //Pagado
+            5,  //Cerrado
+            9,  //Anulado
+            11, //Pendiente pago seguros
+            13, //Cerrado Automatico
+            14  //Con Alta Adm,deuda y  Garante
+        ];
+
+        $buscaSiEstaHospitalizado = false;
+
+        // 'Hospitalizacion
+        $atenciones = self::AtencionesSeleccionarPorIdPaciente($IdPaciente, 3);
+        // dd('atenciones_ho', $atenciones);
+
+        if($atenciones->count()) {
+            $atencion = $atenciones->last();
+            $estadoActual = $atencion->cuenta->IdEstado;
+
+            if( in_array($estadoActual, $EstadosCta)===false) {
+                $message  = "El paciente tiene una atencion pendiente en Hospitalizacion";
+                $message .= "\nFecha Ingreso: ".$atencion->FechaIngreso->format('d/m/Y')."  Cuenta: ".trim($atencion->IdCuentaAtencion)." ".$atencion->fuenteFinanciamiento->Descripcion;
+                $message .= "\nDebe dar de alta al paciente antes de agregar otra atencion";
+                $data = [
+                    'code' => 'atencion_pendiente_ho',
+                    'message' => $message,
+                ];
+
+                $errors[] = $data;
+                $buscaSiEstaHospitalizado = true;
+            }
+        }
+
+
+        // 'Emergencia -Consultorios
+        $atenciones = self::AtencionesSeleccionarPorIdPaciente($IdPaciente, 2);
+        // dd('atencion_em', $atenciones);
+        if($atenciones->count()){
+            $atencion = $atenciones->last();
+            $estadoActual = $atencion->cuenta->IdEstado;
+
+            if( $estadoActual == 10){ // 'con Alta Medica
+                if($atencion->tipoFinanciamiento->generaReciboPago==false){
+                    $totalDeuda = ReglasFacturacion::RetornaConsumoFarmaciaServiciosPorNroCuenta($atencion->IdCuentaAtencion);
+                    $message  = "El paciente tiene ALTA MEDICA en Consultorio-Emergencia";
+                    $message .= "\nFecha Ingreso: ". $atencion->FechaIngreso->format('d/m/Y')."  Cuenta: ".trim($atencion->IdCuentaAtencion)." - ".$atencion->fuenteFinanciamiento->Descripcion;
+                    $message .= "\n¿Desea realizar otra Admision?";
+                    $errors[] = [
+                        'code' => 'alta_medica_pago',
+                        'message' => $message,
+                    ];
+                    $buscaSiEstaHospitalizado = true;
+                }else {
+                    $totalDeuda = ReglasFacturacion::RetornaTotalPagosPendientesPorNroCuentaDEBB($atencion->IdCuentaAtencion);
+
+                    if($totalDeuda>0){
+                        $message  = "El paciente tiene ALTA MEDICA en Consultorio-Emergencia";
+                        $message .= "\nFecha Ingreso: ". $atencion->FechaIngreso->format('d/m/Y')."  Cuenta: ".trim($atencion->IdCuentaAtencion)." - ".$atencion->fuenteFinanciamiento->Descripcion." - Debe: ".$totalDeuda;
+                        $message .= "\n¿Desea realizar otra Admision?";
+
+                        $data = [
+                            'code' => 'alta_medica_nopago',
+                            'message' => $message,
+                            'deuda' => $totalDeuda,
+                        ];
+                        $errors[] = $data;
+                        $buscaSiEstaHospitalizado = true;
+                    }
+                }
+            }else {
+                // If InStr($EstadosCta, $EstadoActual) = 0 Then
+                if( in_array($estadoActual, $EstadosCta)===false) {
+                    $message  = "El paciente tiene una atencion pendiente en Emergencia-Consultorios";
+                    $message .= "\nFecha Ingreso: ".$atencion->FechaIngreso->format('d/m/Y')."  Cuenta: ".trim($atencion->IdCuentaAtencion)." ".$atencion->fuenteFinanciamiento->Descripcion;
+                    $message .= "\nDebe dar de alta al paciente antes de agregar otra atencion";
+                    $errors[] = [
+                        'code' => 'atencion_pendiente',
+                        'message' => $message,
+                    ];
+                    $buscaSiEstaHospitalizado = true;
+                }
+            }
+        }
+
+        // 'CE
+        // dd( $IdTipoServicioLlamante <> sghTipoServicio::sghConsultaExterna );
+        if( $IdTipoServicioLlamante != sghTipoServicio::sghConsultaExterna){
+            $atenciones = self::AtencionesSeleccionarPorIdPaciente($IdPaciente, 1);
+            if($atenciones->count()){
+                $atencion = $atenciones->last();
+                $estadoActual = $atencion->cuenta->IdEstado;
+
+                if( in_array($estadoActual, $EstadosCta)===false) {
+                    $message  = "El paciente tiene una atencion pendiente en Consultorios Externo";
+                    $message .= "\nFecha Ingreso: ".$atencion->FechaIngreso->format('d/m/Y')."  Cuenta: ".trim($atencion->IdCuentaAtencion)." ".$atencion->fuenteFinanciamiento->Descripcion;
+                    $message .= "\n¿Desea Cerrar la Cuenta?";
+                    $data = [
+                        'code' => 'atencion_pendiente_ce',
+                        'message' => $message,
+                    ];
+
+                    $errors[] = $data;
+                    $buscaSiEstaHospitalizado = true;
+
+                    // If MsgBox("El paciente tiene una atenci�n pendiente en Consultorios Externo" + Chr(13) + "Fecha Ingreso: " & oRsBuscaAtencPac.Fields!FechaIngreso & "  Cuenta: " & Trim(Str(oRsBuscaAtencPac.Fields!IdCuentaAtencion)) & " " & oRsBuscaAtencPac.Fields!dplan & Chr(13) & Chr(13) & "�Desea Cerrar la Cuenta?", vbQuestion + vbYesNo, "Admisi�n") = vbYes Then
+                    //     If mo_ReglasFacturacion.TiposFinanciamientoGeneraReciboPago(oRsBuscaAtencPac.Fields!IdFormaPago, oConexion) = False Then
+                    //         CuentaAtencionPendientePagoSeguros oRsBuscaAtencPac.Fields!IdCuentaAtencion, oRsBuscaAtencPac.Fields!idPaciente, True
+                    //     Else
+                    //         CuentaAtencionCerradoAutomatico oRsBuscaAtencPac.Fields!IdCuentaAtencion, oRsBuscaAtencPac.Fields!idPaciente, True
+                    //     End If
+                    // Else
+                    //     $buscaSiEstaHospitalizado = True
+                    // End If
+                }
+            }
+        }
+
+        return [
+            'data' => $data,
+            'records' => $errors,
+        ];
+        // return $buscaSiEstaHospitalizado;
+    }
+
+    public static function CerrarCuenta($IdCuentaAtencion)
+    {
+        $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuentaAtencion);
+        if( $atencion->tipoFinanciamiento->generaReciboPago==false ){
+            self::CuentaAtencionPendientePagoSeguros($atencion->IdCuentaAtencion, $atencion->IdPaciente, true);
+        }else {
+            self::CuentaAtencionCerradoAutomatico($atencion->IdCuentaAtencion, $atencion->IdPaciente, true);
+        }
+    }
+
+    public static function CuentaAtencionPendientePagoSeguros($IdCuentaAtencion, $IdPaciente, $esConsultaExterna)
+    {
+        // dd('CuentaAtencionPendientePagoSeguros');
+        Procedure::CamasLimpiaIdPaciente($IdPaciente);
+        $totalDeuda = ReglasFacturacion::RetornaConsumoFarmaciaServiciosPorNroCuenta($IdCuentaAtencion);
+        $hora = now()->format('H:i');
+        $cerrarCuenta = Procedure::FacturacionCuentasAtencionPendientePagoSeguro($IdCuentaAtencion, auth()->id(), $hora, $totalDeuda);
+        // dd([
+        //     'totalDeuda' => $totalDeuda,
+        //     'hora' => $hora,
+        //     'limpiarCamas' => $limpiarCamas,
+        //     'cerrarCuenta' => $cerrarCuenta,
+        // ]);
+        return true;
+    }
+
+    public static function CuentaAtencionCerradoAutomatico($IdCuentaAtencion, $IdPaciente)
+    {
+        // dd('CuentaAtencionCerradoAutomatico');
+        Procedure::CamasLimpiaIdPaciente($IdPaciente);
+        $hora = now()->format('H:i');
+        Procedure::FacturacionCuentasAtencionCerradoAutomatico($IdCuentaAtencion, auth()->id(), $hora);
+        return true;
     }
 }

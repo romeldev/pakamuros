@@ -391,7 +391,7 @@ class BuscarController extends Controller
             ];
 
             $sisData = SISFiliacionService::consulta(1, $params);
-            if($sisData['IdError']==='0'){
+            if($sisData && $sisData['IdError']==='0'){
                 $filiacion = SisFiliacion::registraActualiza($sisData);
             }
         }

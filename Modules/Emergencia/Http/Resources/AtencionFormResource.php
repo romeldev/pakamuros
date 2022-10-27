@@ -16,7 +16,7 @@ class AtencionFormResource extends JsonResource
     {
         return [
             'IdPaciente' => $this->IdPaciente,
-            
+
             // ATENCION
             'IdAtencion' => $this->IdAtencion,
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
@@ -45,6 +45,7 @@ class AtencionFormResource extends JsonResource
             'IdTipoReferenciaOrigen' => $this->datosAdicionales->IdTipoReferenciaOrigen,
             'NroReferenciaOrigen' => $this->datosAdicionales->NroReferenciaOrigen,
             'IdEstablecimientoOrigen' => $this->datosAdicionales->IdEstablecimientoOrigen,
+            'IdTriajeIngreso' => $this->triajeIngreso->id,
 
             'NombreEstablecimientoOrigen' => needle($this->datosAdicionales->establecimientoOrigen)->Nombre,
 

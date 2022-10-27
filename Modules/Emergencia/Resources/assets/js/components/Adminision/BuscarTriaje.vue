@@ -4,18 +4,18 @@
             filled
             dense
             rounded
-
-            class="ml-3"
+            class="ml-3 triaje-input"
             placeholder="N° Triaje"
-            v-model="form.IdTriaje"
-            append-icon="mdi-magnify"
+            v-model="form.IdTriajeIngreso"
+            :append-icon="isNew?'mdi-magnify': ''"
             hide-details="auto"
-            :error="form.errors.has('IdTriaje')"
-            :error-messages="form.errors.get('IdTriaje')"
+            :error="form.errors.has('IdTriajeIngreso')"
+            :error-messages="form.errors.get('IdTriajeIngreso')"
             @search="getTriaje()"
             @click:append="getTriaje()"
             :loading="loading"
             :disabled="form.TieneTriaje"
+            :readonly="!isNew"
             width="150px"
         ></v-text-field>
 
@@ -38,10 +38,13 @@ export default {
 
     data() {
         return {
-            // form: new Form({
-            //     IdTriaje: null,
-            // }),
             loading: false
+        }
+    },
+
+    computed: {
+        isNew() {
+            return !this.form.IdAtencion
         }
     },
 
@@ -53,23 +56,20 @@ export default {
         },
 
         async getTriaje(){
-            if( !this.form.IdTriaje ){
-                this.$toast('error', 'Ingrese el codigo de triaje')
-                this.form.errors.set('IdTriaje', 'Ingrese el codigo de triaje')
-                return
-            }
-
             try {
                 this.loading = true
-                const {data} = await this.form.get(`/emergencia/triajes/${this.form.IdTriaje}`)
+                const params = {
+                    IdTriajeIngreso: this.form.IdTriajeIngreso,
+                }
+                const {data} = await this.form.get(`/emergencia/admisiones/consulta/triaje-ingreso`, {params})
                 this.$emit('loaded', {item: data.data})
             } catch (error) {
-                if(error.response.status==404){
-                    this.$toast('error', 'No se encontro el triaje', { align: 'center'})
-                }else {
-                    this.$toast('error', error.message)
-                }
-                this.$emit('loaded', {item: null})
+                // if(error.response.status==404){
+                //     this.$toast('error', 'No se encontro el triaje', { align: 'center'})
+                // }else {
+                //     this.$toast('error', error.message)
+                // }
+                // this.$emit('loaded', {item: null})
             } finally {
                 this.loading = false
             }
@@ -79,7 +79,13 @@ export default {
 </script>
 
 <style scoped>
-    /deep/ .v-text-field{
+    /* /deep/ .v-text-field{
         width: 150px;
+        text-align: center
+    } */
+
+    .triaje-input >>> input {
+        width: 100px;
+        text-align: center
     }
 </style>

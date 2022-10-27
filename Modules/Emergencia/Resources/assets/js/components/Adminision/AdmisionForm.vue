@@ -11,9 +11,9 @@
                     <v-col cols="12" class="d-flex">
                         <v-icon left v-if="icon">{{icon}}</v-icon>
                         {{ title }}
-                        <v-chip small color="success" outlined
+                        <v-chip color="success" outlined
                             v-if="form.IdCuentaAtencion"
-                            class="ml-3"
+                            class="ml-3 mt-1"
                         >
                             CTA: {{form.IdCuentaAtencion}}
                         </v-chip>
@@ -57,7 +57,7 @@
                                 <v-row>
                                     <!-- IdTipoServicio -->
                                     <v-col cols="12">
-                                        <v-select dense clearable
+                                        <v-select dense readonly
                                             :items="meta.servicioTipos"
                                             item-value="IdTipoServicio"
                                             item-text="Descripcion"
@@ -230,6 +230,15 @@
 
             </v-card-text>
             <v-card-actions>
+                <v-alert
+                    dense
+                    border="left"
+                    type="warning"
+                    v-if="deudasText"
+                >
+                    <b>Deudas:</b> {{ deudasText }}
+                </v-alert>
+
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
@@ -280,7 +289,7 @@ export default {
             IdAtencion: null,
             form: new Form({
                 TieneTriaje: false,
-                IdTriaje: null,
+                IdTriajeIngreso: null,
                 IdPaciente: null,
                 // ATENCION
                 IdAtencion: null,
@@ -302,7 +311,6 @@ export default {
                 IdFuenteFinanciamiento: null,
                 IdFormaPago: null,
                 CodigoPrestacion: null,
-
                 IdSiaSis: null,
                 CodigoEstablAdscripcion: null,
 
@@ -345,6 +353,7 @@ export default {
                 causasEM: [],
                 servicios: [],
                 edades: [],
+                tiposFinanciamiento: [],
             },
 
             loadingMeta: false,
@@ -362,12 +371,20 @@ export default {
             loadingMedicos: false,
             loadingCamas: false,
 
-            jotPaciente: false, //solo una ves
+            deudasText: null,
         }
     },
 
     mounted() {
         // this.getMeta()
+    },
+
+    computed: {
+        tieneTriaje() {
+            return !!this.form.IdTriajeIngreso
+        },
+
+
     },
 
     methods: {
@@ -377,18 +394,13 @@ export default {
         }),
 
         async handleBuscarTriaje({item}) {
-
-            console.log('handleBuscarTriaje')
-            if(item==null) {
-                this.TieneTriaje = false
-                return false
-            }
+            if(item==null)  return false
 
             this.form.clear()
             this.form.reset()
             this.paciente = {}
             this.form.TieneTriaje = true
-            this.form.IdTriaje = item.Id
+            this.form.IdTriajeIngreso = item.Id
             this.form.FechaHoraIngreso = this.$moment().format('YYYY-MM-DDTHH:mm')
             this.form.IdOrigenAtencion = item.IdOrigenAtencion
             this.form.IdServicioIngreso = item.IdServicioEnvio
@@ -398,13 +410,9 @@ export default {
             this.form.EsObservacionEmergencia = item.EsObservacionEmergencia
 
             this.getMedicosPorEspecialidad()
+            // this.getMedicosPorServicio()
 
             if(this.form.EsObservacionEmergencia==1) this.getCamasPorServicio()
-
-            // const paciente = await this.$store.dispatch('repo/main/pacientePorDocumento', {
-            //     IdDocIdentidad: item.IdDocIdentidad,
-            //     NroDocumento: item.NroDocumento,
-            // })
 
             this.$store.dispatch('repo/main/pacientePorDocumento', {
                 IdDocIdentidad: item.IdDocIdentidad,
@@ -430,6 +438,8 @@ export default {
                 this.form.IdTipoEdad = item.IdTipoEdad
                 this.form.IdTipoSexo = item.IdTipoSexo
                 this.$refs.AtencionFinanciamiento.getAfiliacion(item.IdPaciente)
+
+                this.getDeudas()
             }
         },
 
@@ -455,6 +465,28 @@ export default {
 
                 const items = await this.$store.dispatch('repo/main/medicosPorEspecialidad', {
                     IdEspecialidad: this.form.IdEspecialidad
+                })
+
+                this.medicosIngreso = items.map( x => {
+                    return {
+                        value: x.IdMedico,
+                        text: x.Empleado
+                    }
+                })
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMedicos = false
+            }
+        },
+
+        async getMedicosPorServicio() {
+            try {
+                this.loadingMedicos = true
+                this.medicosIngreso = []
+
+                const items = await this.$store.dispatch('repo/main/medicosPorServicio', {
+                    IdServicio: this.form.IdServicioIngreso
                 })
 
                 this.medicosIngreso = items.map( x => {
@@ -593,11 +625,29 @@ export default {
                 }
                 this.closeForm()
             } catch (error) {
-                this.$toast('error', error.message)
+                if( !error.response || (error.response && error.response.status!=422)){
+                    this.$toast('error', error.message)
+                }
             } finally {
                 this.saving = false
             }
         },
+
+        async getDeudas() {
+            try {
+                const data = await this.$store.dispatch('repo/fact/deudasAnterioresAtenciones', {
+                    IdPaciente: this.form.IdPaciente,
+                    IdAtencion: this.form.IdAtencion,
+                })
+                this.deudasText = data.deudasText
+                data.messages.forEach(message => {
+                    this.$toast('warning', message, {timeout: 0, clickClose: true})
+                })
+            } catch (error) {
+                console.log(error.message)
+                this.$toast('error', 'No se pudo recuperar deudas')
+            }
+        }
     }
 }
 </script>

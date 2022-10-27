@@ -36,6 +36,9 @@ Route::prefix('emergencia')->group(function() {
     ]);
     Route::get('/admisiones/{atencion}/bill', 'AdmisionController@bill');
     Route::get('/admisiones/{atencion}/historia', 'AdmisionController@historia');
+    Route::get('/admisiones/consulta/triaje-ingreso', 'AdmisionController@consultaTriaje');
+    Route::post('/admisiones/{atencion}/cerrar-cuenta', 'AdmisionController@cerrarCuenta');
+    Route::get('/admisiones/verificar/hospitalizado', 'AdmisionController@verificarHospitalizado');
 
 
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');

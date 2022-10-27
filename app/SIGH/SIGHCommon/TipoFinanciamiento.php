@@ -29,8 +29,23 @@ class TipoFinanciamiento extends ModelSIGH {
         'esFuenteFinanciamiento' => 'boolean',
     ];
 
+    public function getGeneraReciboPagoAttribute()
+    {
+        return $this->GeneraPago==1;
+    }
+
     public function tarifas()
     {
         return $this->hasMany(Tarifa::class, 'idTipoFinanciamiento', 'IdTipoFinanciamiento');
+    }
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdTipoFinanciamiento,
+                'text'  => $item->Descripcion
+            ];
+        });
     }
 }

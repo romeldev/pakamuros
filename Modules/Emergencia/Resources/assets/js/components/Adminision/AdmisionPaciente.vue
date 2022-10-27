@@ -2,13 +2,13 @@
 
     <div>
         <v-dialog v-model="dialogPacienteList" persistent width="700">
-            <PacienteList eager :selector="true" ref="pacienteList"
+            <PacienteList eager :selector="true" ref="PacienteList"
                 @click:select="handleSelectPaciente"
                 @click:close="closeSelectPaciente"
             />
         </v-dialog>
 
-        <PacienteForm eager ref="pacienteForm" @submited="handlePacienteForm"/>
+        <PacienteForm eager ref="PacienteForm" @submited="handlePacienteForm"/>
 
         <v-card outlined :loading="loading">
 
@@ -32,6 +32,10 @@
                 <v-btn icon @click="openBuscarPaciente()" v-if="action=='create'">
                     <v-icon>mdi-magnify</v-icon>
                 </v-btn>
+
+                <v-btn color="error" small @click="cerrarCuenta(2)" title="Cerrar Cuenta">
+                    CC
+                </v-btn>
             </v-card-title>
             <v-card-text v-if="paciente.IdPaciente">
                 <v-row no-gutters>
@@ -53,6 +57,31 @@
             </v-card-text>
 
         </v-card>
+
+        <v-dialog v-model="validarHo.dialog" persistent width="360">
+            <v-card>
+                <v-card-title>
+                    Admision
+                    <v-spacer />
+                    <!-- <v-btn icon>
+                        <v-icon>mdi-close</v-icon>
+                    </v-btn> -->
+                </v-card-title>
+                <v-card-text>
+                    {{ validarHo.message }}
+                </v-card-text>
+                <v-card-actions>
+
+                    <v-btn text @click="confirmDialogValidarHo('cancel')">
+                        Cancelar
+                    </v-btn>
+                    <v-spacer></v-spacer>
+                    <v-btn text color="primary" @click="confirmDialogValidarHo('accept')">
+                        Aceptar
+                    </v-btn>
+                </v-card-actions>
+            </v-card>
+        </v-dialog>
     </div>
 </template>
 
@@ -79,14 +108,40 @@ export default {
             IdPaciente: null,
 
             loading: false,
+            loadingCloseAccount: false,
+            validandoHospitalizado: false,
+
+            validarHo: {
+                dialog: false,
+                message: null,
+                code: null,
+            }
         }
     },
 
     methods: {
-
-        handleSelectPaciente({item}) {
+        async handleSelectPaciente({item}) {
+            const result = await this.validarHospitalizado(item.IdPaciente)
+            if(result && result.data){
+                const data = result.data
+                this.validarHo.dialog = true
+                this.validarHo.message = data.message
+                this.validarHo.code = data.code
+            }
             this.dialogPacienteList = false
             this.getPaciente(item.IdPaciente)
+        },
+
+        confirmDialogValidarHo( confirm ){
+            if( confirm=='accept'){
+                if(this.validarHo.code=='atencion_pendiente_ce'){
+                    alert('cerrando cuenta...');
+                }
+            }
+
+            this.validarHo.dialog = false
+            this.validarHo.message = null
+            this.validarHo.code = null
         },
 
         closeSelectPaciente() {
@@ -95,14 +150,17 @@ export default {
 
         openBuscarPaciente() {
             this.dialogPacienteList = true
+            this.$nextTick( () => {
+                this.$refs.PacienteList.clearFiltro()
+            })
         },
 
         openFormPaciente(action='create', IdPaciente) {
-            this.$refs.pacienteForm.openForm({action, item: {IdPaciente} })
+            this.$refs.PacienteForm.openForm({action, item: {IdPaciente} })
         },
 
         handlePacienteForm({action, item}) {
-            this.$refs.pacienteForm.closeForm()
+            this.$refs.PacienteForm.closeForm()
             this.getPaciente(item.IdPaciente)
         },
 
@@ -128,7 +186,36 @@ export default {
             } catch (error) {
                 this.$toast('error', error.message)
             }
-        }
+        },
+
+        async validarHospitalizado(IdPaciente) {
+            try {
+                this.validandoHospitalizado = true
+                const params = { IdPaciente }
+                const {data} = await axios.get(`/emergencia/admisiones/verificar/hospitalizado`, {params})
+                return data
+            } catch (error) {
+                return null
+                this.$toast('error', error.message)
+            } finally {
+                this.validandoHospitalizado = false
+            }
+        },
+
+        async cerrarCuenta(IdAtencion) {
+            try {
+                this.loadingCloseAccount = true
+
+                const {data} = await axios.post(`/emergencia/admisiones/${IdAtencion}/cerrar-cuenta`, {
+                    IdAtencion: IdAtencion
+                })
+
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingCloseAccount = false
+            }
+        },
     }
 }
 </script>

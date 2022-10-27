@@ -9,6 +9,7 @@
                             <v-icon @click="getData()">mdi-magnify</v-icon>
                         </v-btn>
                         <v-spacer></v-spacer>
+                        <v-btn outlined small @click="consultaSIS()"> Consulta SIS</v-btn>
                         <v-btn color="primary" small @click="clickCrud('create', null, null)">
                             <v-icon left>mdi-plus</v-icon>
                             Nuevo
@@ -210,6 +211,18 @@ export default {
     },
 
     methods: {
+
+        async consultaSIS() {
+            try {
+                const {data} = await this.form.get('/consulta-sis')
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+
+            }
+        },
+
+
         printInvoice(item) {
             const url = `/emergencia/admisiones/${item.IdAtencion}/bill`
             window.open(url,'_blank');

@@ -1,17 +1,32 @@
 SELECT
-    dbo.m_servicios.ser_CodSer AS dServicioCodigo,
-    dbo.m_servicios.ser_Descripcion AS dServicio,
-    dbo.m_servicios.ser_Hosp AS Hosp,
-    rc.rc01_IdSexo,
-    rc.rc01_EdadMin,
-    rc.rc01_EdadMax
+    dbo.FactCatalogoBienesInsumos.Codigo,
+    dbo.FactCatalogoBienesInsumos.Nombre,
+    dbo.Pacientes.NroHistoriaClinica,
+    dbo.Atenciones.IdCuentaAtencion,
+    dbo.Pacientes.ApellidoPaterno,
+    dbo.Pacientes.ApellidoMaterno,
+    dbo.Pacientes.PrimerNombre,
+    dbo.FacturacionCuentasAtencion.IdEstado,
+    dbo.Atenciones.IdTipoServicio,
+    dbo.Atenciones.FechaIngreso,
+    dbo.EstadosCuenta.Descripcion AS DestadoCta,
+    dbo.FacturacionBienesFinanciamientos.*,
+    dbo.farmMovimiento.idEstadoMovimiento
 FROM
-    dbo.a_detallereglasconvenio
-    INNER JOIN dbo.a_serviciosconvenio ON dbo.a_serviciosconvenio.src_IdRCC = dbo.a_detallereglasconvenio.rcc_IdRCC
-    INNER JOIN dbo.a_rc01 rc ON dbo.a_serviciosconvenio.src_IdRegla = rc.rc01_IdRegla
-    INNER JOIN dbo.m_servicios ON dbo.m_servicios.ser_IdServicio = rc.rc01_IdServicio
-WHERE
-    dbo.a_detallereglasconvenio.rcc_IdRCC = '001'
-    AND dbo.a_detallereglasconvenio.rcc_IdConvenio = '0'
-ORDER BY
-    dbo.m_servicios.ser_CodSer
+    dbo.Pacientes
+    RIGHT OUTER JOIN dbo.FacturacionBienesFinanciamientos
+    LEFT OUTER JOIN dbo.EstadosCuenta
+    RIGHT OUTER JOIN dbo.FacturacionCuentasAtencion
+    RIGHT OUTER JOIN dbo.farmMovimientoVentas
+    INNER JOIN dbo.farmMovimiento ON dbo.farmMovimientoVentas.movNumero = dbo.farmMovimiento.MovNumero
+    AND dbo.farmMovimientoVentas.movTipo = dbo.farmMovimiento.MovTipo
+    LEFT OUTER JOIN dbo.Atenciones ON dbo.farmMovimientoVentas.idCuentaAtencion = dbo.Atenciones.IdCuentaAtencion ON dbo.FacturacionCuentasAtencion.IdCuentaAtencion = dbo.Atenciones.IdCuentaAtencion ON dbo.EstadosCuenta.IdEstado = dbo.FacturacionCuentasAtencion.IdEstado ON dbo.FacturacionBienesFinanciamientos.MovNumero = dbo.farmMovimientoVentas.movNumero
+    AND dbo.FacturacionBienesFinanciamientos.MovTipo = dbo.farmMovimientoVentas.movTipo ON dbo.Pacientes.IdPaciente = dbo.farmMovimientoVentas.idPaciente
+    LEFT OUTER JOIN dbo.FactCatalogoBienesInsumos ON dbo.FacturacionBienesFinanciamientos.IdProducto = dbo.FactCatalogoBienesInsumos.IdProducto
+Where dbo.Atenciones.idEstadoAtencion <> 0
+and dbo.Atenciones.idCuentaAtencion = @idCuentaAtencion
+order by
+    dbo.Pacientes.ApellidoPaterno,
+    dbo.Pacientes.ApellidoMaterno,
+    dbo.Pacientes.PrimerNombre,
+    dbo.Pacientes.NroHistoriaClinica

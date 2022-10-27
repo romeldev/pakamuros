@@ -5,7 +5,6 @@ namespace Modules\Emergencia\Models;
 use App\Models\ModelBase;
 use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\Empleado;
-use App\SIGH\SIGHCommon\Paciente;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHMaster\SubClasificacionDx;
 

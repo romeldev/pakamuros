@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Requests;
 
 use App\SIGH\SIGHCommon\Atencion;
 use App\SIGH\SIGHCommon\Cama;
+use App\SIGH\SIGHCommon\Paciente;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHMaster\Edad;
 use Illuminate\Foundation\Http\FormRequest;
@@ -56,13 +57,18 @@ class AtencionRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
                 $servicioIngreso = Servicio::find($this->IdServicioIngreso);
+                $paciente = Paciente::find($this->IdPaciente);
 
-                if( $errors = $this->validarCamaRequeridaYDisponible($servicioIngreso) ){
-                    foreach($errors as $key => $message) $validator->errors()->add($key, $message);
-                }
+                // if( $errors = $this->validarCamaRequeridaYDisponible($servicioIngreso) ){
+                //     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
+                // }
 
-                if( $errors = $this->validaEdadYSexoSegunServicio($servicioIngreso) ){
-                    foreach($errors as $key => $message) $validator->errors()->add($key, $message);
+                // if( $errors = $this->validaEdadYSexoSegunServicio($servicioIngreso) ){
+                //     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
+                // }
+
+                if( $errors = $servicioIngreso->validarSexoYEdad($paciente->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
+                    foreach($errors as $key => $message) $validator->errors()->add('IdServicioIngreso', $message);
                 }
    
             });

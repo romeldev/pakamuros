@@ -115,6 +115,28 @@ Route::group(['prefix' => 'buscar'], function () {
 
 
 Route::get('common','CommonController@index');
+
+
+Route::get('consulta-sis', function() {
+
+    $cmd = 'C:\GalenHos\WebServiceSis\Debug\ProyectoWebService.exe';
+    $output=null;
+    $retval=null;
+    exec($cmd, $output, $retval);
+
+    dd([
+        'cmd' => $cmd,
+        'output' => $output,
+        'retval' => $retval,
+    ]);
+
+
+    // shell_exec('C:\GalenHos\WebServiceSis\Debug\ProyectoWebService.exe');
+
+    return 'ok';
+
+});
+
 /*
 Route::get('/test', function ()
 {

@@ -3,13 +3,12 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
-use App\Services\Procedure;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\DB;
+use App\SIGH\SIGHMaster\EstadoCuenta;
 
 class CuentaAtencion extends ModelSIGH {
 
     protected $table = 'FacturacionCuentasAtencion';
+    
     protected $primaryKey = 'IdCuentaAtencion';
 
     protected $fillable = [
@@ -32,6 +31,10 @@ class CuentaAtencion extends ModelSIGH {
         'FechaCreacion' => 'datetime',
     ];
 
+    public function estado()
+    {
+        return $this->belongsTo(EstadoCuenta::class, 'IdEstado', 'IdEstado')->withDefault();
+    }
 
     public function orderServicioAdmisionEmergencia()
     {

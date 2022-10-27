@@ -105,7 +105,7 @@ class Atencion extends ModelSIGH {
 
     public function triajeIngreso()
     {
-        return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->where('')->withDefault();
+        return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->where('Tipo', 1)->withDefault();
     }
 
     public function origen()

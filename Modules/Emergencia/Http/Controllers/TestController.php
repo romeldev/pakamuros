@@ -34,8 +34,10 @@ use App\SIGH\SIGHMaster\CatalogoServicioHosp;
 use App\SIGH\SIGHMaster\Especialidad;
 use App\SIGH\SIGHMaster\Idioma;
 use App\SIGH\SIGHMaster\Procedencia;
+use App\SIGH\SIGHNegocios\AtencionAdmin;
 use App\SIGH\SIGHNegocios\ReglasAdminision;
 use App\SIGH\SIGHNegocios\ReglasComunes;
+use App\SIGH\SIGHSis\ReglasFacturacion;
 use App\SIGH\SIGHSis\ReglasSISgalenhos;
 use App\User;
 use Carbon\Carbon;
@@ -54,8 +56,42 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $paciente = Paciente::firstWhere('NroDocumento', '27264421');
+        DB::connection('sigh')->beginTransaction();
+        try {
+
+            ReglasFacturacion::DevuelveDeudaPacienteDeAntencionesAnteriores(74095, null);
+
+            $atencion = Atencion::with(['paciente', 'cuenta.estado'])->where('IdTipoServicio', 1)
+                ->whereHas('cuenta', function($query){
+                    return $query->where('IdEstado', 1);
+                })
+                ->first();
+
+
+
+            dd('atencion', $atencion->toArray());
+            // AtencionAdmin::CerrarCuenta($atencion->IdCuentaAtencion);
+
+            // $IdPaciente = 25218; // torres
+            $IdPaciente = 75651;
+            $IdTipoServicio = 2;
+            AtencionAdmin::BuscaSiEstaHospitalizado($IdPaciente, $IdTipoServicio);
+            dd('ok');
+
+            DB::connection('sigh')->commit();
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            dd($e->getMessage());
+        }
+
+
+
+
+
+
+
     }
+
 
     public function generateCamasPorObservacion()
     {
