@@ -39334,6 +39334,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   methods: {
     click: function click() {
@@ -50608,6 +50612,311 @@ __webpack_require__.r(__webpack_exports__);
     xlarge: {
       type: Boolean,
       "default": false
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/ConsultaFiliacionSis.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/ConsultaFiliacionSis.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      icon: 'mdi-card',
+      title: 'CONSULTA AFILIADO SIS',
+      loading: false,
+      dialog: false,
+      form: new Form({
+        TipoBusqueda: 'PorDocumento',
+        // PorFiliacion
+        TipoDocumento: 1,
+        //DNI
+        NroDocumento: null,
+        TipoFormato: '10-8',
+        Disa: null,
+        NroContrato: null,
+        Correlativo: null
+      }),
+      meta: {
+        documentos: [],
+        formatos: []
+      },
+      loadingMeta: false,
+      loadedMeta: false,
+      filiacion: {}
+    };
+  },
+  mounted: function mounted() {
+    this.openForm();
+  },
+  methods: {
+    changeTipoBusqueda: function changeTipoBusqueda() {
+      var TipoBusquedaTmp = this.form.TipoBusqueda;
+      this.form.reset();
+      this.form.clear();
+      this.form.TipoBusqueda = TipoBusquedaTmp;
+    },
+    openForm: function openForm() {
+      this.form.clear();
+      this.form.reset();
+      this.dialog = true;
+      !this.loadedMeta && this.getMeta();
+    },
+    closeForm: function closeForm() {
+      this.dialog = false;
+      this.form.clear();
+      this.form.reset();
+    },
+    getMeta: function getMeta() {
+      var _this = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var params, _yield$_this$form$get, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                _context.prev = 0;
+                _this.loadingMeta = true;
+                params = {
+                  service: 'getMetaConsultaFiliacionSis'
+                };
+                _context.next = 5;
+                return _this.form.get('/common', {
+                  params: params
+                });
+
+              case 5:
+                _yield$_this$form$get = _context.sent;
+                data = _yield$_this$form$get.data;
+                _this.meta = data.data;
+                _this.loadedMeta = true;
+                _context.next = 14;
+                break;
+
+              case 11:
+                _context.prev = 11;
+                _context.t0 = _context["catch"](0);
+
+                _this.$toast('error', _context.t0.message);
+
+              case 14:
+                _context.prev = 14;
+                _this.loadingMeta = false;
+                return _context.finish(14);
+
+              case 17:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee, null, [[0, 11, 14, 17]]);
+      }))();
+    },
+    getData: function getData() {
+      var _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var params, _yield$_this2$form$ge, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.prev = 0;
+
+                _this2.form.clear();
+
+                _this2.loading = true;
+                params = _objectSpread({}, _this2.form.data());
+                _context2.next = 6;
+                return _this2.form.get('/buscar/consulta-filiacion-sis', {
+                  params: params
+                });
+
+              case 6:
+                _yield$_this2$form$ge = _context2.sent;
+                data = _yield$_this2$form$ge.data;
+                _context2.next = 13;
+                break;
+
+              case 10:
+                _context2.prev = 10;
+                _context2.t0 = _context2["catch"](0);
+
+                _this2.$toast('error', _context2.t0.message);
+
+              case 13:
+                _context2.prev = 13;
+                _this2.loading = false;
+                return _context2.finish(13);
+
+              case 16:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[0, 10, 13, 16]]);
+      }))();
     }
   }
 });
@@ -203996,7 +204305,9 @@ var render = function() {
           }
         },
         [_vm._v("CLICK")]
-      )
+      ),
+      _vm._v(" "),
+      _c("ConsultaFiliacionSis", { ref: "ConsultaFiliacionSis" })
     ],
     1
   )
@@ -216551,6 +216862,388 @@ var render = function() {
         "\n  " +
           _vm._s(_vm.isNull(_vm.values.nombre) ? _vm.text : _vm.values.nombre) +
           "\n"
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/ConsultaFiliacionSis.vue?vue&type=template&id=21bc7d35&":
+/*!******************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/ConsultaFiliacionSis.vue?vue&type=template&id=21bc7d35& ***!
+  \******************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-dialog",
+    {
+      attrs: { persistent: "", scrollable: "", width: "500" },
+      model: {
+        value: _vm.dialog,
+        callback: function($$v) {
+          _vm.dialog = $$v
+        },
+        expression: "dialog"
+      }
+    },
+    [
+      _c(
+        "v-card",
+        [
+          _c(
+            "v-card-title",
+            [
+              _vm.icon
+                ? _c("v-icon", { attrs: { left: "" } }, [
+                    _vm._v(_vm._s(_vm.icon))
+                  ])
+                : _vm._e(),
+              _vm._v("\n            " + _vm._s(_vm.title) + "\n            "),
+              _c("v-spacer"),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { icon: "" },
+                  on: {
+                    click: function($event) {
+                      return _vm.closeForm()
+                    }
+                  }
+                },
+                [_c("v-icon", [_vm._v("mdi-close")])],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-card-text",
+            { staticClass: "pt-3" },
+            [
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12" } },
+                    [
+                      _c(
+                        "v-radio-group",
+                        {
+                          attrs: {
+                            row: "",
+                            dense: "",
+                            "hide-details": "auto",
+                            error: _vm.form.errors.has("TipoBusqueda"),
+                            "error-messages": _vm.form.errors.get(
+                              "TipoBusqueda"
+                            )
+                          },
+                          on: { change: _vm.changeTipoBusqueda },
+                          model: {
+                            value: _vm.form.TipoBusqueda,
+                            callback: function($$v) {
+                              _vm.$set(_vm.form, "TipoBusqueda", $$v)
+                            },
+                            expression: "form.TipoBusqueda"
+                          }
+                        },
+                        [
+                          _c("v-radio", {
+                            attrs: {
+                              label: "Por Documento",
+                              value: "PorDocumento",
+                              error: _vm.form.errors.has("PorDocumento"),
+                              "error-messages": _vm.form.errors.get(
+                                "PorDocumento"
+                              )
+                            }
+                          }),
+                          _vm._v(" "),
+                          _c("v-radio", {
+                            attrs: {
+                              label: "Por Filiacion",
+                              value: "PorFiliacion",
+                              error: _vm.form.errors.has("PorFiliacion"),
+                              "error-messages": _vm.form.errors.get(
+                                "PorFiliacion"
+                              )
+                            }
+                          })
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-row",
+                {
+                  directives: [
+                    {
+                      name: "show",
+                      rawName: "v-show",
+                      value: _vm.form.TipoBusqueda == "PorDocumento",
+                      expression: "form.TipoBusqueda=='PorDocumento'"
+                    }
+                  ]
+                },
+                [
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12", sm: "6" } },
+                    [
+                      _c("v-select", {
+                        attrs: {
+                          dense: "",
+                          items: _vm.meta.documentos,
+                          label: "Doc.Identidad",
+                          "hide-details": "auto",
+                          error: _vm.form.errors.has("TipoDocumento"),
+                          "error-messages": _vm.form.errors.get("TipoDocumento")
+                        },
+                        model: {
+                          value: _vm.form.TipoDocumento,
+                          callback: function($$v) {
+                            _vm.$set(_vm.form, "TipoDocumento", $$v)
+                          },
+                          expression: "form.TipoDocumento"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12", sm: "6" } },
+                    [
+                      _c("v-text-field", {
+                        attrs: {
+                          dense: "",
+                          label: "NroDocumento",
+                          "hide-details": "auto",
+                          error: _vm.form.errors.has("NroDocumento"),
+                          "error-messages": _vm.form.errors.get("NroDocumento"),
+                          autofocus: ""
+                        },
+                        model: {
+                          value: _vm.form.NroDocumento,
+                          callback: function($$v) {
+                            _vm.$set(_vm.form, "NroDocumento", $$v)
+                          },
+                          expression: "form.NroDocumento"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-row",
+                {
+                  directives: [
+                    {
+                      name: "show",
+                      rawName: "v-show",
+                      value: _vm.form.TipoBusqueda == "PorFiliacion",
+                      expression: "form.TipoBusqueda=='PorFiliacion'"
+                    }
+                  ]
+                },
+                [
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12" } },
+                    [
+                      _c("v-select", {
+                        attrs: {
+                          dense: "",
+                          items: _vm.meta.formatos,
+                          label: "TipoFormato",
+                          "hide-details": "auto",
+                          error: _vm.form.errors.has("TipoFormato"),
+                          "error-messages": _vm.form.errors.get("TipoFormato")
+                        },
+                        model: {
+                          value: _vm.form.TipoFormato,
+                          callback: function($$v) {
+                            _vm.$set(_vm.form, "TipoFormato", $$v)
+                          },
+                          expression: "form.TipoFormato"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12", sm: "4" } },
+                    [
+                      _c("v-text-field", {
+                        attrs: {
+                          dense: "",
+                          type: "search",
+                          label: "Disa",
+                          "hide-details": "auto",
+                          error: _vm.form.errors.has("Disa"),
+                          "error-messages": _vm.form.errors.get("Disa")
+                        },
+                        on: {
+                          search: function($event) {
+                            return _vm.getData()
+                          }
+                        },
+                        model: {
+                          value: _vm.form.Disa,
+                          callback: function($$v) {
+                            _vm.$set(_vm.form, "Disa", $$v)
+                          },
+                          expression: "form.Disa"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12", sm: "4" } },
+                    [
+                      _c("v-text-field", {
+                        attrs: {
+                          dense: "",
+                          label: "NroContrato",
+                          "hide-details": "auto",
+                          error: _vm.form.errors.has("NroContrato"),
+                          "error-messages": _vm.form.errors.get("NroContrato")
+                        },
+                        model: {
+                          value: _vm.form.NroContrato,
+                          callback: function($$v) {
+                            _vm.$set(_vm.form, "NroContrato", $$v)
+                          },
+                          expression: "form.NroContrato"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12", sm: "4" } },
+                    [
+                      _c("v-text-field", {
+                        attrs: {
+                          dense: "",
+                          label: "Correlativo",
+                          "hide-details": "auto",
+                          error: _vm.form.errors.has("Correlativo"),
+                          "error-messages": _vm.form.errors.get("Correlativo")
+                        },
+                        model: {
+                          value: _vm.form.Correlativo,
+                          callback: function($$v) {
+                            _vm.$set(_vm.form, "Correlativo", $$v)
+                          },
+                          expression: "form.Correlativo"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-row",
+                { attrs: { "no-gutters": "" } },
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "mb-3 d-flex", attrs: { cols: "12" } },
+                    [
+                      _c("v-spacer"),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          staticClass: "mt-3",
+                          attrs: { small: "", color: "primary" },
+                          on: {
+                            click: function($event) {
+                              return _vm.getData()
+                            }
+                          }
+                        },
+                        [
+                          _c("v-icon", { attrs: { left: "" } }, [
+                            _vm._v("mdi-magnify")
+                          ]),
+                          _vm._v(
+                            "\n                        Buscar\n                    "
+                          )
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12" } },
+                    [
+                      _c(
+                        "v-card",
+                        { attrs: { outlined: "" } },
+                        [
+                          _c("v-card-text", [
+                            _vm._v(
+                              "\n                            datos del afiliado..\n                        "
+                            )
+                          ])
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
       )
     ],
     1
@@ -317075,6 +317768,7 @@ var map = {
 	"./CSimpleDataTable.vue": "./resources/js/components/common/CSimpleDataTable.vue",
 	"./CSlimDataTable.vue": "./resources/js/components/common/CSlimDataTable.vue",
 	"./CState.vue": "./resources/js/components/common/CState.vue",
+	"./ConsultaFiliacionSis.vue": "./resources/js/components/common/ConsultaFiliacionSis.vue",
 	"./SearchDiagnostico.vue": "./resources/js/components/common/SearchDiagnostico.vue",
 	"./SearchNroCuenta.vue": "./resources/js/components/common/SearchNroCuenta.vue",
 	"./SearchTratamiento.vue": "./resources/js/components/common/SearchTratamiento.vue"
@@ -318651,6 +319345,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CState_vue_vue_type_template_id_6d298177___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CState_vue_vue_type_template_id_6d298177___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/components/common/ConsultaFiliacionSis.vue":
+/*!*****************************************************************!*\
+  !*** ./resources/js/components/common/ConsultaFiliacionSis.vue ***!
+  \*****************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ConsultaFiliacionSis_vue_vue_type_template_id_21bc7d35___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ConsultaFiliacionSis.vue?vue&type=template&id=21bc7d35& */ "./resources/js/components/common/ConsultaFiliacionSis.vue?vue&type=template&id=21bc7d35&");
+/* harmony import */ var _ConsultaFiliacionSis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ConsultaFiliacionSis.vue?vue&type=script&lang=js& */ "./resources/js/components/common/ConsultaFiliacionSis.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _ConsultaFiliacionSis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ConsultaFiliacionSis_vue_vue_type_template_id_21bc7d35___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _ConsultaFiliacionSis_vue_vue_type_template_id_21bc7d35___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/common/ConsultaFiliacionSis.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/common/ConsultaFiliacionSis.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************!*\
+  !*** ./resources/js/components/common/ConsultaFiliacionSis.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ConsultaFiliacionSis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./ConsultaFiliacionSis.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/ConsultaFiliacionSis.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ConsultaFiliacionSis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/common/ConsultaFiliacionSis.vue?vue&type=template&id=21bc7d35&":
+/*!************************************************************************************************!*\
+  !*** ./resources/js/components/common/ConsultaFiliacionSis.vue?vue&type=template&id=21bc7d35& ***!
+  \************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ConsultaFiliacionSis_vue_vue_type_template_id_21bc7d35___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./ConsultaFiliacionSis.vue?vue&type=template&id=21bc7d35& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/ConsultaFiliacionSis.vue?vue&type=template&id=21bc7d35&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ConsultaFiliacionSis_vue_vue_type_template_id_21bc7d35___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ConsultaFiliacionSis_vue_vue_type_template_id_21bc7d35___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -326921,8 +327684,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

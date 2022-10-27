@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ConsultaFiliacionSisRequest;
 use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Services\Procedure;
@@ -590,6 +591,33 @@ class BuscarController extends Controller
             'precios' => $precios,
             'saldos' => $saldos,
         ]);
+    }
+
+    public function consultaFiliacionSis(ConsultaFiliacionSisRequest $request)
+    {
+        if($request->TipoBusqueda=='PorDocumento'){
+            $params = [
+                'TipoDocumento' => $request->TipoDocumento,
+                'strNroDocumento' => $request->strNroDocumento,
+            ];
+        }else {
+            $params = [
+                'TipoFormato' => explode('-', $request->TipoFormato)[1],
+                'Disa' => $request->Disa,
+                'NroContrato' => $request->NroContrato,
+                'Correlativo' => $request->Correlativo,
+            ];
+        }
+
+        $sisData = SISFiliacionService::consulta(1, $params);
+
+        if($sisData && $sisData['IdError']==='0'){
+            $filiacion = SisFiliacion::registraActualiza($sisData);
+        }else{
+            $filiacion = null;
+        }
+        
+        return response()->json(['data' => $filiacion]);
     }
 
 }

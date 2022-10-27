@@ -111,6 +111,10 @@ Route::group(['prefix' => 'buscar'], function () {
     Route::get('medicamentos/saldos', 'BuscarController@searchMedicamentosSaldos');
     Route::get('medicamentos/precios-saldos', 'BuscarController@searchMedicamentosPreciosSaldos');
     Route::get('persona', 'BuscarController@searchPersona');
+
+    Route::get('consulta-filiacion-sis', 'BuscarController@consultaFiliacionSis');
+
+    
 });
 
 
