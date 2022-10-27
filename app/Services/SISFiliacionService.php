@@ -113,6 +113,7 @@ class SISFiliacionService {
               <strDni>'.$dni.'</strDni>
               <strTipoDocumento>1</strTipoDocumento>
               <strNroDocumento>44434903</strNroDocumento>
+              
               <strDisa></strDisa>
               <strTipoFormato></strTipoFormato>
               <strNroContrato></strNroContrato>
