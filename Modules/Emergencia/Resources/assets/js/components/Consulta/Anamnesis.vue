@@ -23,19 +23,19 @@
                         <v-col cols="12" sm="6">
                             <v-textarea dense rows="3"
                                 label="Motivo de Consulta"
-                                v-model="form.MotivoConsulta"
+                                v-model="form.Motivo"
                                 hide-details="auto"
-                                :error="form.errors.has('MotivoConsulta')"
-                                :error-messages="form.errors.get('MotivoConsulta')"
+                                :error="form.errors.has('Motivo')"
+                                :error-messages="form.errors.get('Motivo')"
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12" sm="6">
                             <v-textarea dense rows="3"
                                 label="Tiempo de Enfermedad"
-                                v-model="form.TiempoEnfermedad"
+                                v-model="form.TE"
                                 hide-details="auto"
-                                :error="form.errors.has('TiempoEnfermedad')"
-                                :error-messages="form.errors.get('TiempoEnfermedad')"
+                                :error="form.errors.has('TE')"
+                                :error-messages="form.errors.get('TE')"
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12" sm="6">
@@ -66,76 +66,76 @@
                 <v-card-text>
                     <v-row>
                         <v-col cols="12" lg="6">
-                            <v-text-field dense
+                            <v-textarea dense rows="2"
                                 label="General"
                                 v-model="form.EFGeneral"
                                 hide-details="auto"
                                 :error="form.errors.has('EFGeneral')"
                                 :error-messages="form.errors.get('EFGeneral')"
-                            ></v-text-field>
+                            ></v-textarea>
                         </v-col>
                         <v-col cols="12" lg="6">
-                            <v-text-field dense
+                            <v-textarea dense rows="2"
                                 label="Respiratorio"
                                 v-model="form.EFRespiratorio"
                                 hide-details="auto"
                                 :error="form.errors.has('EFRespiratorio')"
                                 :error-messages="form.errors.get('EFRespiratorio')"
-                            ></v-text-field>
+                            ></v-textarea>
                         </v-col>
                         <v-col cols="12" lg="6">
-                            <v-text-field dense
+                            <v-textarea dense rows="2"
                                 label="Cardiovascular"
                                 v-model="form.EFCardiovascular"
                                 hide-details="auto"
                                 :error="form.errors.has('EFCardiovascular')"
                                 :error-messages="form.errors.get('EFCardiovascular')"
-                            ></v-text-field>
+                            ></v-textarea>
                         </v-col>
                         <v-col cols="12" lg="6">
-                            <v-text-field dense
+                            <v-textarea dense rows="2"
                                 label="Abdomen"
                                 v-model="form.EFAbdomen"
                                 hide-details="auto"
                                 :error="form.errors.has('EFAbdomen')"
                                 :error-messages="form.errors.get('EFAbdomen')"
-                            ></v-text-field>
+                            ></v-textarea>
                         </v-col>
                         <v-col cols="12" lg="6">
-                            <v-text-field dense
+                            <v-textarea dense rows="2"
                                 label="Neurologico"
                                 v-model="form.EFNeurologico"
                                 hide-details="auto"
                                 :error="form.errors.has('EFNeurologico')"
                                 :error-messages="form.errors.get('EFNeurologico')"
-                            ></v-text-field>
+                            ></v-textarea>
                         </v-col>
                         <v-col cols="12" lg="6">
-                            <v-text-field dense
+                            <v-textarea dense rows="2"
                                 label="Genitorurinario"
-                                v-model="form.EFGenitorurinario"
+                                v-model="form.EFGentouriano"
                                 hide-details="auto"
-                                :error="form.errors.has('EFGenitorurinario')"
-                                :error-messages="form.errors.get('EFGenitorurinario')"
-                            ></v-text-field>
+                                :error="form.errors.has('EFGentouriano')"
+                                :error-messages="form.errors.get('EFGentouriano')"
+                            ></v-textarea>
                         </v-col>
                         <v-col cols="12" lg="6">
-                            <v-text-field dense
+                            <v-textarea dense rows="2"
                                 label="Locomotor"
                                 v-model="form.EFLocomotor"
                                 hide-details="auto"
                                 :error="form.errors.has('EFLocomotor')"
                                 :error-messages="form.errors.get('EFLocomotor')"
-                            ></v-text-field>
+                            ></v-textarea>
                         </v-col>
                         <v-col cols="12" lg="6">
-                            <v-text-field dense
+                            <v-textarea dense rows="2"
                                 label="Otros"
-                                v-model="form.EFOtros"
+                                v-model="form.Otros"
                                 hide-details="auto"
-                                :error="form.errors.has('EFOtros')"
-                                :error-messages="form.errors.get('EFOtros')"
-                            ></v-text-field>
+                                :error="form.errors.has('Otros')"
+                                :error-messages="form.errors.get('Otros')"
+                            ></v-textarea>
                         </v-col>
                     </v-row>
                 </v-card-text>
@@ -174,6 +174,10 @@
 
 <script>
 export default {
+    props: {
+        IdAtencion: { type: Number }
+    },
+
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
@@ -182,8 +186,8 @@ export default {
             saving: false,
 
             form: new Form({
-                MotivoConsulta: null,
-                TiempoEnfermedad: null,
+                Motivo: null,
+                TE: null,
                 Relato: null,
                 Antecedentes: null,
                 EFGeneral: null,
@@ -191,17 +195,15 @@ export default {
                 EFCardiovascular: null,
                 EFAbdomen: null,
                 EFNeurologico: null,
-                EFGenitorurinario: null,
+                EFGentouriano: null,
                 EFLocomotor: null,
-                EFOtros: null,
+                Otros: null,
                 Evolucion: null,
             }),
 
-            IdAtencion: null,
-            
             formDB: new Form({
-                MotivoConsulta: null,
-                TiempoEnfermedad: null,
+                Motivo: null,
+                TE: null,
                 Relato: null,
                 Antecedentes: null,
                 EFGeneral: null,
@@ -209,9 +211,9 @@ export default {
                 EFCardiovascular: null,
                 EFAbdomen: null,
                 EFNeurologico: null,
-                EFGenitorurinario: null,
+                EFGentouriano: null,
                 EFLocomotor: null,
-                EFOtros: null,
+                Otros: null,
                 Evolucion: null,
             })
         }
@@ -243,42 +245,13 @@ export default {
     },
 
     methods: {
-        async getData(IdAtencion) {
-            this.IdAtencion = IdAtencion
+        async getData() {
             try {
                 this.loading = true
                 const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}/anamnesis`)
                 const item = data.data
-                this.formDB.fill(data.data)
-                this.form.fill(data.data)
-
-                // this.form.MotivoConsulta = item.MotivoConsulta
-                // this.form.TiempoEnfermedad = item.TiempoEnfermedad
-                // this.form.Relato = item.Relato
-                // this.form.Antecedentes = item.Antecedentes
-                // this.form.EFGeneral = item.EFGeneral
-                // this.form.EFRespiratorio = item.EFRespiratorio
-                // this.form.EFCardiovascular = item.EFCardiovascular
-                // this.form.EFAbdomen = item.EFAbdomen
-                // this.form.EFNeurologico = item.EFNeurologico
-                // this.form.EFGenitorurinario = item.EFGenitorurinario
-                // this.form.EFLocomotor = item.EFLocomotor
-                // this.form.EFOtros = item.EFOtros
-                // this.form.Evolucion = item.Evolucion
-
-                // this.formDB.MotivoConsulta = item.MotivoConsulta
-                // this.formDB.TiempoEnfermedad = item.TiempoEnfermedad
-                // this.formDB.Relato = item.Relato
-                // this.formDB.Antecedentes = item.Antecedentes
-                // this.formDB.EFGeneral = item.EFGeneral
-                // this.formDB.EFRespiratorio = item.EFRespiratorio
-                // this.formDB.EFCardiovascular = item.EFCardiovascular
-                // this.formDB.EFAbdomen = item.EFAbdomen
-                // this.formDB.EFNeurologico = item.EFNeurologico
-                // this.formDB.EFGenitorurinario = item.EFGenitorurinario
-                // this.formDB.EFLocomotor = item.EFLocomotor
-                // this.formDB.EFOtros = item.EFOtros
-                // this.formDB.Evolucion = item.Evolucion
+                this.formDB.fill(item)
+                this.form.fill(item)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -300,18 +273,6 @@ export default {
                 this.formDB.fill(data.data)
                 this.form.fill(data.data)
                 this.$toast('success', 'Datos Guardados!')
-
-                // if( this.action== 'create'){
-                //     this.$toast('success', 'Receta Registrada!')
-                //     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                // }else if( this.action== 'edit'){
-                //     this.$toast('success', 'Receta Actualizada!')
-                //     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                // }else if( this.action== 'delete'){
-                //     this.$toast('info', 'Receta Eliminada!')
-                //     this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
-                // }
-                // this.closeForm()
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

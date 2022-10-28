@@ -1,22 +1,21 @@
 <template>
     <div>
-        <v-btn @click="click()">CLICK</v-btn>
-
-        <ConsultaFiliacionSis
-             ref="ConsultaFiliacionSis"
+        <Recetas
+             ref="Recetas"
         />
     </div>
 </template>
 
 <script>
+import Recetas from './../components/Receta/Index.vue'
 
 export default {
-    methods: {
-        click() {
+    components: {
+        Recetas
+    },
 
-            
-            this.$toast('error', 'mensaje de prueba', { position: 'toast-top-full-width'})
-        },
+    methods: {
+        
     }
 }
 </script>

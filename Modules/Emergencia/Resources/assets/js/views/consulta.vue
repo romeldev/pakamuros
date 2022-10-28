@@ -25,8 +25,8 @@ export default {
     },
 
     created(){
-        this.IdAtencion = this.$route.params.id || null
-        this.IdPaciente = this.$route.query.p
+        this.IdAtencion = parseInt(this.$route.params.id) || null
+        this.IdPaciente = parseInt(this.$route.query.p)
     },
 
     mounted() {

@@ -17,7 +17,7 @@
                             :items="meta.diagnosticos"
                             item-text="text2"
                             label="Diagnostico"
-                            :value="`${form.Codigo||''} - ${form.Diagnostico||''}`"
+                            :value="_Diagnostico"
                             hide-details="auto"
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
@@ -66,6 +66,10 @@
 
 <script>
 export default {
+    props: {
+        IdAtencion: { type: Number },
+    },
+
     data() {
         return {
             icon: 'mdi-file-eye-outline',
@@ -104,6 +108,16 @@ export default {
 
     },
 
+    computed: {
+        _Diagnostico() {
+            if(this.form.IdDiagnostico){
+                return `${this.form.Codigo} - ${this.form.Diagnostico}`
+            }else {
+                return null
+            }
+        }
+    },
+
     methods: {
         handleBuscarDiagnostico(item) {
             // console.log('handleBuscarDiagnostico', item)
@@ -121,11 +135,11 @@ export default {
 
             if(action!='create'){
                 this.form.fill(item)
-            }else{
-                this.form.IdAtencion = item.IdAtencion
             }
 
-            if(!this.metaLoaded) this.getMeta() 
+            this.form.IdAtencion = item.IdAtencion
+
+            if(!this.metaLoaded) this.getMeta()
         },
 
         closeForm(){

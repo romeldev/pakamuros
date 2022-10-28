@@ -35,6 +35,7 @@
                         item-key="IdProducto"
                         v-model="selected"
                         show-select
+                        mobile-breakpoint="0"
                     >
                         <template v-slot:[`item.actions`]="{ item }" >
                             <v-btn icon @click="selectItem(item)" title="Seleccionar">

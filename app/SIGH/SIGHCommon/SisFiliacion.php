@@ -2,12 +2,13 @@
 
 namespace App\SIGH\SIGHCommon;
 
+use App\SIGH\SIGHMaster\Distrito;
 use Carbon\Carbon;
 
 class SisFiliacion extends ModelEXT {
 
     protected $table = 'SisFiliaciones';
-    
+
     protected $primaryKey = 'idSiasis';
 
     protected $fillable = [
@@ -39,6 +40,39 @@ class SisFiliacion extends ModelEXT {
         'AfiliacionFecha' => 'date',
         'Fnacimiento' => 'date',
     ];
+
+    public function distritoDomicilio()
+    {
+        return $this->belongsTo(Distrito::class, 'IdDistritoDomicilio', 'IdDistrito')->withDefault();
+    }
+
+    public static function registraActualizaOld($asegurado)
+    {
+        $oAsegurado = SisFiliacion::find($asegurado[0]) ?? new SisFiliacion();
+        $oAsegurado->idSiasis = $asegurado[0];
+        $oAsegurado->Codigo = $asegurado[1];
+        $oAsegurado->AfiliacionDisa = $asegurado[2];
+        $oAsegurado->AfiliacionTipoFormato = $asegurado[3];
+        $oAsegurado->AfiliacionNroFormato = $asegurado[4];
+        $oAsegurado->AfiliacionNroIntegrante = strlen($asegurado[5]) == 0 ? null : $asegurado[5];
+        $oAsegurado->DocumentoTipo = $asegurado[6];
+        $oAsegurado->CodigoEstablAdscripcion = $asegurado[7];
+        $oAsegurado->AfiliacionFecha = Carbon::createFromFormat('d/m/Y', $asegurado[8])->format('d-m-Y');
+        $oAsegurado->Paterno = $asegurado[9];
+        $oAsegurado->Materno = $asegurado[10];
+        $oAsegurado->Pnombre = $asegurado[11];
+        $oAsegurado->Onombres = $asegurado[12];
+        $oAsegurado->Genero = $asegurado[13];
+        $oAsegurado->Fnacimiento = Carbon::createFromFormat('d/m/Y', $asegurado[14])->format('d-m-Y');
+        $oAsegurado->IdDistritoDomicilio = $asegurado[15];
+        $oAsegurado->Estado = $asegurado[16];
+        $oAsegurado->Fbaja = $asegurado[17];
+        $oAsegurado->DocumentoNumero = ($oAsegurado->DocumentoTipo == "1") ? (strlen($asegurado[18]) > 0 ? $asegurado[18] : $oAsegurado->AfiliacionNroFormato) : null;
+        $oAsegurado->MotivoBaja = null;
+        $oAsegurado->FbajaOK = null;
+        $oAsegurado->save();
+        return $oAsegurado;
+    }
 
 
     public static function registraActualiza($data): SisFiliacion

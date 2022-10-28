@@ -103,6 +103,16 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdFormaPago'] = $value;
     }
 
+    public function getIdCuentaAttribute()
+    {
+        return $this->IdCuentaAtencion;
+    }
+
+    public function setIdCuentaAttribute($value)
+    {
+        $this->attributes['IdCuentaAtencion'] = $value;
+    }
+
     public function triajeIngreso()
     {
         return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->where('Tipo', 1)->withDefault();
@@ -117,6 +127,8 @@ class Atencion extends ModelSIGH {
     {
         return $this->belongsTo(EstadoAtencion::class, 'idEstadoAtencion', 'IdEstadoAtencion')->withDefault();
     }
+
+
 
     public function tipoEdad()
     {

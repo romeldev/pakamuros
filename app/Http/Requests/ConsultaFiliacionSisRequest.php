@@ -31,10 +31,11 @@ class ConsultaFiliacionSisRequest extends FormRequest
             $rules['TipoDocumento'] = 'required';
             $rules['NroDocumento'] = 'required';
         }else{
+            $rules['Tabla'] = 'required';
             $rules['TipoFormato'] = 'required';
             $rules['Disa'] = 'required';
             $rules['NroContrato'] = 'required';
-            $rules['Correlativo'] = 'required';
+            // $rules['Correlativo'] = 'required';
         }
 
         return $rules;

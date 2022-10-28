@@ -3623,7 +3623,7 @@ class Procedure
 
 	public static function CatalogoBienesInsumosResumenSeleccionarPorFiltro($Filtro, $Order) {
 		$data = self::DB()->select("EXEC CatalogoBienesInsumosResumenSeleccionarPorFiltro ?,?", [$Filtro, $Order]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function ServicioBoletasPorIdPacienteIdCuenta($idPaciente, $idCuentaAtencion) {
@@ -8998,7 +8998,7 @@ class Procedure
 	}
 
 	public static function FacturacionCuentasAtencionCerradoAutomatico($IdCuentaAtencion, $IdUsuarioAuditoria, $lcHoraCierre) {
-		$data = self::DB()->select("EXEC FacturacionCuentasAtencionCerradoAutomatico ?,?,?", [$IdCuentaAtencion, $IdUsuarioAuditoria, $lcHoraCierre]);
+		$data = self::DB()->update("EXEC FacturacionCuentasAtencionCerradoAutomatico ?,?,?", [$IdCuentaAtencion, $IdUsuarioAuditoria, $lcHoraCierre]);
 		return $data;
 	}
 
@@ -9149,7 +9149,7 @@ class Procedure
 
 	public static function farmSaldoTotalesSoloMayoresAcero($Filtro, $Order) {
 		$data = self::DB()->select("EXEC farmSaldoTotalesSoloMayoresAcero ?,?", [$Filtro, $Order]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function FacturacionPaquetesCEporIdPuntoCargaNrocuentaIdEspecialidad($idPuntoCarga, $IdCuentaAtencion, $IdEspecialidad) {

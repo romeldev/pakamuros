@@ -158,49 +158,39 @@ class AdmisionController extends Controller
     public function verificarHospitalizado(Request $request)
     {
         $data = AtencionAdmin::BuscaSiEstaHospitalizado($request->IdPaciente, 2);
-
-
         return response()->json($data);
     }
 
-    public function cerrarCuenta(Request $request, $IdAtencion)
+    public function cerrarCuenta(Request $request, Atencion $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            // 1. Verificamos que la cuenta este abierta
+            $cuenta = $atencion->cuenta;
 
-            if($atencion = Atencion::find($IdAtencion)) {
-                // 1. Verificamos que la cuenta este abierta
-                $cuenta = $atencion->cuenta;
+            $estadosCta = [
+                4,  //Pagado
+                5,  //Cerrado
+                9,  //Anulado
+                11, //Pendiente pago seguros
+                13, //Cerrado Automatico
+                14  //Con Alta Adm,deuda y  Garante
+            ];
 
-                $estadosCta = [
-                    4,  //Pagado
-                    5,  //Cerrado
-                    9,  //Anulado
-                    11, //Pendiente pago seguros
-                    13, //Cerrado Automatico
-                    14  //Con Alta Adm,deuda y  Garante
+            if( in_array($cuenta->IdEstado, $estadosCta)===false) {
+                AtencionAdmin::CerrarCuenta($cuenta->IdCuentaAtencion);
+                $data = [
+                    'status' => true,
+                    'message' => 'Cuenta cerrada'
                 ];
-
-                if( in_array($cuenta->IdEstado, $estadosCta)===false) {
-                    AtencionAdmin::CerrarCuenta($cuenta->IdCuentaAtencion);
-                    $data = [
-                        'status' => true,
-                        'message' => 'Cuenta cerrada'
-                    ];
-                }else {
-                    $data = [
-                        'status' => false,
-                        'message' => 'No se puede cerrar la cuenta con estado "'. $cuenta->estado->Descripcion.'"',
-                    ];
-                }
             }else {
                 $data = [
                     'status' => false,
-                    'message' => 'La atencion no existe',
+                    'message' => 'No se puede cerrar la cuenta con estado "'. $cuenta->estado->Descripcion.'"',
                 ];
             }
 
-            return response()->json(['data' => $data]);
+            // return response()->json(['data' => $data]);
             DB::connection('sigh')->commit();
             return response()->json(['data' => $data]);
         } catch (\Exception $e) {

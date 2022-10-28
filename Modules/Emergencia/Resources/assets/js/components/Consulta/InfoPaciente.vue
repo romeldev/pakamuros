@@ -12,17 +12,13 @@
 
         <v-card-text v-show="expand" class="pa-0">
             <ul class="list-items">
-                <li
-                    v-for="(prop, key) in showProps"
-                    :key="key"
-                >
-                    <span v-if="prop.value=='FechaIngreso'">
-                        casts date
-                    </span>
-                    <span v-else>
-                        {{prop.text}} : {{ item[prop.value]}}
-                    </span>
-                </li>
+                <li>Paciente: {{ paciente.ApellidosNombres }}</li>
+                <li>Documento: {{ paciente.NroDocumento }}</li>
+                <li>Historia: {{ paciente.NroHistoriaClinica }}</li>
+                <li>Edad: {{ paciente.EdadText }}</li>
+                <li>Sexo: {{ paciente.Sexo }}</li>
+                <li>Ocupacion: {{ paciente.Ocupacion }}</li>
+                <li>EstadoCivil: {{ paciente.EstadoCivil }}</li>
             </ul>
         </v-card-text>
     </v-card>
@@ -30,42 +26,17 @@
 
 <script>
 export default {
+
+    props: {
+        paciente: { type: Object, default: () => {} },
+        loading: { type: Boolean, default: false },
+    },
+
     data() {
         return {
             icon: 'mdi-account',
             title: 'PACIENTE',
             expand: true,
-            loading: false,
-
-            item: {},
-
-            showProps: [
-                { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Documento', value: 'NroDocumento' },
-                { text: 'Historia', value: 'NroHistoriaClinica' },
-                { text: 'Edad', value: 'EdadText' },
-                { text: 'Sexo', value: 'Sexo' },
-                { text: 'Ocupacon', value: 'Ocupacion' },
-                { text: 'EstadoCivil', value: 'EstadoCivil' },
-            ],
-        }
-    },
-
-    mounted() {
-        // this.getData('77185')
-    },
-
-    methods: {
-        async getData(IdPaciente) {
-            try {
-                this.loading = true
-                const {data} = await axios.get(`/emergencia/pacientes/${IdPaciente}/info`)
-                this.item = data.data
-            } catch (error) {
-                this.$toast('error', 'No se pudo cargar los datos del paciente')
-            } finally {
-                this.loading = false
-            }
         }
     },
 }

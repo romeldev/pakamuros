@@ -113,12 +113,8 @@
                 :server-items-length="totalItems"
                 mobile-breakpoint="0"
             >
-                <template v-slot:[`item.FechaIngreso`]="{ item }" >
-                    {{ item.FechaIngreso | moment('DD/MM/YYYY') }}
-                </template>
-
-                <template v-slot:[`item.FechaEgreso`]="{ item }" >
-                    {{ item.FechaEgreso? ( $moment(item.FechaEgreso).format('DD/MM/YYYY')): '' }}
+                <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
+                    {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
                 <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
@@ -167,8 +163,7 @@ export default {
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Historia', value: 'NroHistoriaClinica' },
                 // { text: 'F.Nacimiento', value: 'FechaNacimiento' },
-                { text: 'F.Ingreso', value: 'FechaIngreso' },
-                { text: 'F.Egreso', value: 'FechaEgreso' },
+                { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Llego AS', value: 'LlegoAlServicio' },
                 { text: 'Pago Consulta', value: 'text' },

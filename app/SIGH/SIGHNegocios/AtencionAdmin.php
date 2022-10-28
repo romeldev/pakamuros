@@ -70,8 +70,6 @@ class AtencionAdmin extends Atencion {
         $this->saveAtencionEmergencia();
 
         // '****Actualiza Dato del Recien Nacido (que est� en la Cuenta de la Madre)....tabla: AtencionesNacimiento (ANALIZAR EN ESTE PROCESO)
-
-
         $this->saveSoloEmergencia(); //debe ir antes que saveDatosAdicionales
         // dd('atencion success', $this->toArray());
 
@@ -87,9 +85,10 @@ class AtencionAdmin extends Atencion {
 
     public function saveTriaje()
     {
-        $triaje = Triaje::find($this->request->IdTriaje);
-        $triaje->update(['IdAtencion' => $this->IdAtencion]);
-        // dd('guardar triaje', $triaje->toArray());
+        if( $this->request->IdTriaje ){
+            $triaje = Triaje::find($this->request->IdTriaje);
+            $triaje->update(['IdAtencion' => $this->IdAtencion]);
+        }
     }
 
     public function financiamientoGeneraPago()
@@ -247,7 +246,7 @@ class AtencionAdmin extends Atencion {
         $this->IdServicioIngreso = $this->request->IdServicioIngreso;
         $this->IdOrigenAtencion = $this->request->IdOrigenAtencion;
         $this->IdPaciente = $this->request->IdPaciente;
-        $this->IdDestinoAtencion = 0;
+        $this->IdDestinoAtencion = null;
         $this->HoraIngreso = $this->fechaHoraIngreso->format('H:i');
         $this->FechaIngreso = $this->fechaHoraIngreso->format('d-m-Y');
         $this->FechaEgreso = null;
@@ -275,14 +274,14 @@ class AtencionAdmin extends Atencion {
 
         $this->IdTipoCondicionALEstab = $IdTipoCondicionALEstab;
         $this->IdTipoCondicionAlServicio = $IdTipoCondicionAlServicio;
-        $this->FechaEgresoAdministrativo = 0;
+        $this->FechaEgresoAdministrativo = null;
         $this->IdCamaIngreso = $this->request->IdCamaIngreso;
         $this->HoraEgresoAdministrativo = null;
-        $this->IdCamaEgreso = $this->request->IdServicioIngreso;
-        $this->IdCondicionAlta = 0;
+        $this->IdCamaEgreso = null;
+        $this->IdCondicionAlta = null;
         $this->IdServicioEgreso = $this->request->IdServicioIngreso;
 
-        $this->IdTipoAlta = 0;
+        $this->IdTipoAlta = null;
         $this->validaPrioridad = true;
         if( $this->request->IdTipoGravedad == $this->IdTipoGravedad){
             $this->validaPrioridad = false;
@@ -500,12 +499,19 @@ class AtencionAdmin extends Atencion {
 
     public static function AtencionesSeleccionarPorIdPaciente($IdPaciente, $IdTipoServicio)
     {
-        return Atencion::with(['cuenta', 'fuenteFinanciamiento'])->where([
-            'IdPaciente' => $IdPaciente,
-            'IdTipoServicio' => $IdTipoServicio,
-        ])
-        ->orderBy('IdCuentaAtencion', 'desc')
-        ->get();
+        $query = Atencion::with(['cuenta', 'fuenteFinanciamiento'])
+        ->where('IdPaciente', $IdPaciente);
+
+        if( in_array($IdTipoServicio, [1, 3]) ){
+            $query->where('IdTipoServicio', $IdTipoServicio)
+            ->orderBy('FechaIngreso')
+            ->orderBy('HoraIngreso');
+        }else{
+            $query->whereIn('IdTipoServicio', [2, 4])
+            ->orderBy('IdCuentaAtencion', 'desc');
+        }
+        
+        return $query->get();
     }
 
     public static function AtencionesSeleccionarPorIdPaciente2($IdPaciente, $IdTipoServicio)
@@ -536,7 +542,6 @@ class AtencionAdmin extends Atencion {
         // 'Hospitalizacion
         $atenciones = self::AtencionesSeleccionarPorIdPaciente($IdPaciente, 3);
         // dd('atenciones_ho', $atenciones);
-
         if($atenciones->count()) {
             $atencion = $atenciones->last();
             $estadoActual = $atencion->cuenta->IdEstado;
@@ -554,7 +559,6 @@ class AtencionAdmin extends Atencion {
                 $buscaSiEstaHospitalizado = true;
             }
         }
-
 
         // 'Emergencia -Consultorios
         $atenciones = self::AtencionesSeleccionarPorIdPaciente($IdPaciente, 2);
@@ -597,10 +601,11 @@ class AtencionAdmin extends Atencion {
                     $message  = "El paciente tiene una atencion pendiente en Emergencia-Consultorios";
                     $message .= "\nFecha Ingreso: ".$atencion->FechaIngreso->format('d/m/Y')."  Cuenta: ".trim($atencion->IdCuentaAtencion)." ".$atencion->fuenteFinanciamiento->Descripcion;
                     $message .= "\nDebe dar de alta al paciente antes de agregar otra atencion";
-                    $errors[] = [
+                    $data = [
                         'code' => 'atencion_pendiente',
                         'message' => $message,
                     ];
+                    $errors[] = $data;
                     $buscaSiEstaHospitalizado = true;
                 }
             }
@@ -610,6 +615,8 @@ class AtencionAdmin extends Atencion {
         // dd( $IdTipoServicioLlamante <> sghTipoServicio::sghConsultaExterna );
         if( $IdTipoServicioLlamante != sghTipoServicio::sghConsultaExterna){
             $atenciones = self::AtencionesSeleccionarPorIdPaciente($IdPaciente, 1);
+            $atenciones2 = self::AtencionesSeleccionarPorIdPaciente2($IdPaciente, 1);
+
             if($atenciones->count()){
                 $atencion = $atenciones->last();
                 $estadoActual = $atencion->cuenta->IdEstado;
@@ -621,6 +628,8 @@ class AtencionAdmin extends Atencion {
                     $data = [
                         'code' => 'atencion_pendiente_ce',
                         'message' => $message,
+                        'IdAtencion' => $atencion->IdAtencion,
+                        'IdCuenta' => $atencion->IdCuentaAtencion,
                     ];
 
                     $errors[] = $data;
@@ -677,7 +686,8 @@ class AtencionAdmin extends Atencion {
         // dd('CuentaAtencionCerradoAutomatico');
         Procedure::CamasLimpiaIdPaciente($IdPaciente);
         $hora = now()->format('H:i');
-        Procedure::FacturacionCuentasAtencionCerradoAutomatico($IdCuentaAtencion, auth()->id(), $hora);
+        $cerrarCuenta = Procedure::FacturacionCuentasAtencionCerradoAutomatico($IdCuentaAtencion, auth()->id(), $hora);
+        // dd($cerrarCuenta);
         return true;
     }
 }

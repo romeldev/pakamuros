@@ -16,8 +16,8 @@ class AnamnesisResource extends JsonResource
     {
         return [
             'IdAtencion' => $this->IdAtencion,
-            'TiempoEnfermedad' => $this->TiempoEnfermedad,
-            'MotivoConsulta' => $this->MotivoConsulta,
+            'TE' => $this->TE,
+            'Motivo' => $this->Motivo,
             'Relato' => $this->Relato,
             'Antecedentes' => $this->Antecedentes,
             'EFGeneral' => $this->EFGeneral,
@@ -25,9 +25,9 @@ class AnamnesisResource extends JsonResource
             'EFCardiovascular' => $this->EFCardiovascular,
             'EFAbdomen' => $this->EFAbdomen,
             'EFNeurologico' => $this->EFNeurologico,
-            'EFGenitorurinario' => $this->EFGenitorurinario,
+            'EFGentouriano' => $this->EFGentouriano,
             'EFLocomotor' => $this->EFLocomotor,
-            'EFOtros' => $this->EFOtros,
+            'EFOtros' => $this->Otros,
             'Evolucion' => $this->Evolucion,
         ];
     }

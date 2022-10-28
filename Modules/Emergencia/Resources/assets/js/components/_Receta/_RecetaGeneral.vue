@@ -189,8 +189,6 @@ export default {
     },
 
     computed: {
-
-
         esFarmacia() {
             return this.form[this.formKey].IdPuntoCarga==5
         },
@@ -304,7 +302,7 @@ export default {
 
             if(items.length){
                 const loaded = await this.cargarPrecios(this.IdTipoFinanciamiento, items, IdPuntoCarga)
-                
+
                 if(loaded){
                     items.forEach(item => {
                         const itemFound = this.form[keyPunto].detalles.find(x => x.IdItem==item.IdProducto)

@@ -5,17 +5,21 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ConsultaFiliacionSisRequest;
 use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarUbigeoResource;
+use App\Http\Resources\ConsultaFiliacionSisResource;
+use App\Models\SisFiliacion as ModelsSisFiliacion;
 use App\Services\Procedure;
 use App\SIGH\SIGHCommon\Diagnostico;
 use Illuminate\Http\Request;
 use App\Services\SISFiliacionService;
 use App\SIGH\SIGHCommon\Paciente;
 use App\SIGH\SIGHCommon\SisFiliacion;
+use App\SIGH\SIGHMaster\CatalogoBienInsumo;
 use App\SIGH\SIGHMaster\CatalogoBienInsumoHosp;
 use App\SIGH\SIGHMaster\CatalogoServicioHosp;
 use App\SIGH\SIGHMaster\Distrito;
 use App\SIGH\SIGHMaster\Establecimiento;
 use Illuminate\Support\Facades\DB;
+use PHPUnit\Framework\Constraint\IsTrue;
 use sghPuntosCargaBasicos;
 
 class BuscarController extends Controller
@@ -486,22 +490,41 @@ class BuscarController extends Controller
         return response()->json(['items' => $items]);
     }
 
-    public function searchMedicamentos()
+    public function searchMedicamentos(Request $request)
     {
-        $data = DB::connection('sigh')->table('farmSaldo')
-            ->leftJoin('farmAlmacen', 'farmSaldo.idAlmacen', 'farmAlmacen.idAlmacen')
-            ->leftJoin('FactCatalogoBienesInsumos', 'farmSaldo.idProducto', 'FactCatalogoBienesInsumos.IdProducto')
-            ->where('farmSaldo.cantidad', '>', 0)
-            ->where('farmAlmacen.idTipoLocales', 'F')
-            ->orderBy('FactCatalogoBienesInsumos.Nombre')
-            ->select([
-                'FactCatalogoBienesInsumos.IdProducto',
-                'FactCatalogoBienesInsumos.Codigo',
-                'FactCatalogoBienesInsumos.Nombre',
-            ])
-            ->distinct()
-            ->get();
+        $IdFarmacia = $request->IdFarmacia;
 
+        if($IdFarmacia==-1){ //TODOS LOS ITEMS
+            // $data = Procedure::CatalogoBienesInsumosResumenSeleccionarPorFiltro('', ' ORDER BY Nombre');
+            // $query = CatalogoBienInsumo::select(['IdProducto', 'codigo', 'Nombre']);
+            // $request->Medicamento && $query->where('Nombre', 'like', "%$request->Medicamento%");
+            // $data = $query->orderBy('Nombre')->paginate(10);
+
+            $query = DB::connection('sigh')->table('FactCatalogoBienesInsumos');
+            $request->Medicamento && $query->where('Nombre', 'like', "%$request->Medicamento%");
+            $data = $query->orderBy('Nombre')
+                ->select('IdProducto', 'Codigo', 'Nombre')
+                ->paginate(10);
+
+        }else { // SOLO ITEMS CON SALDO
+            // exec farmSaldoTotalesSoloMayoresAcero
+            $query = DB::connection('sigh')->table('farmSaldo')
+                ->leftJoin('farmAlmacen', 'farmSaldo.idAlmacen', 'farmAlmacen.idAlmacen')
+                ->leftJoin('FactCatalogoBienesInsumos', 'farmSaldo.idProducto', 'FactCatalogoBienesInsumos.IdProducto')
+                ->where('farmSaldo.cantidad', '>', 0)
+                ->where('farmAlmacen.idTipoLocales', 'F');
+
+            $IdFarmacia && $query->where('farmAlmacen.idAlmacen', $IdFarmacia);
+            $request->Medicamento && $query->where('FactCatalogoBienesInsumos.Nombre', 'like', "%$request->Medicamento%");
+            $data = $query->orderBy('FactCatalogoBienesInsumos.Nombre')
+                ->select([
+                    'FactCatalogoBienesInsumos.IdProducto',
+                    'FactCatalogoBienesInsumos.Codigo',
+                    'FactCatalogoBienesInsumos.Nombre',
+                ])
+                ->distinct()
+                ->paginate(10);
+        }
         return response()->json(['items' => $data]);
     }
 
@@ -595,29 +618,58 @@ class BuscarController extends Controller
 
     public function consultaFiliacionSis(ConsultaFiliacionSisRequest $request)
     {
+        $filiacion = null;
+        $status = false;
+
         if($request->TipoBusqueda=='PorDocumento'){
             $params = [
                 'TipoDocumento' => $request->TipoDocumento,
-                'strNroDocumento' => $request->strNroDocumento,
+                'NroDocumento' => $request->NroDocumento,
             ];
+
+            $original = SISFiliacionService::consulta(1, $params);
+
+            if($original && $original['IdError']==='0'){
+                $status = true;
+                $filiacion = SisFiliacion::registraActualiza($original);
+            }
         }else {
-            $params = [
-                'TipoFormato' => explode('-', $request->TipoFormato)[1],
-                'Disa' => $request->Disa,
-                'NroContrato' => $request->NroContrato,
-                'Correlativo' => $request->Correlativo,
-            ];
+            $codigoTabla = explode('-', $request->Tabla)[1];
+
+            // $params = [
+            //     'Disa' => $request->Disa,
+            //     'TipoFormato' => $request->TipoFormato,
+            //     'NroContrato' => $request->NroContrato,
+            //     'Correlativo' => $request->Correlativo,
+            // ];
+            // $original = SISFiliacionService::consulta(3, $params);
+
+            // dd(
+            //     $request->Disa,
+            //     $codigoTabla,
+            //     $request->TipoFormato,
+            //     $request->NroContrato,
+            //     null
+            // );
+
+            $original = ModelsSisFiliacion::buscarAsegurados(
+                $request->Disa,
+                $codigoTabla,
+                $request->TipoFormato,
+                $request->NroContrato,
+                null
+            );
+
+            if($original!=null) {
+                $status = true;
+                $filiacion = SisFiliacion::registraActualizaOld($original);
+            }
         }
 
-        $sisData = SISFiliacionService::consulta(1, $params);
-
-        if($sisData && $sisData['IdError']==='0'){
-            $filiacion = SisFiliacion::registraActualiza($sisData);
-        }else{
-            $filiacion = null;
-        }
-        
-        return response()->json(['data' => $filiacion]);
+        return response()->json([
+            'status' => $status,
+            'filiacion' => $status? new ConsultaFiliacionSisResource($filiacion): null,
+        ]);
     }
 
 }

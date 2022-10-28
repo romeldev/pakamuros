@@ -73,10 +73,13 @@
                 <v-card-actions>
 
                     <v-btn text @click="confirmDialogValidarHo('cancel')">
-                        Cancelar
+                        Cerrar
                     </v-btn>
                     <v-spacer></v-spacer>
-                    <v-btn text color="primary" @click="confirmDialogValidarHo('accept')">
+                    <v-btn text color="primary" @click="confirmDialogValidarHo('accept')"
+                        :loading="cerrandoCuenta"
+                        v-if="validarHo.code!='atencion_pendiente'"
+                    >
                         Aceptar
                     </v-btn>
                 </v-card-actions>
@@ -108,13 +111,14 @@ export default {
             IdPaciente: null,
 
             loading: false,
-            loadingCloseAccount: false,
+            cerrandoCuenta: false,
             validandoHospitalizado: false,
 
             validarHo: {
                 dialog: false,
                 message: null,
                 code: null,
+                IdAtencion: null,
             }
         }
     },
@@ -122,20 +126,28 @@ export default {
     methods: {
         async handleSelectPaciente({item}) {
             const result = await this.validarHospitalizado(item.IdPaciente)
+
+
             if(result && result.data){
                 const data = result.data
                 this.validarHo.dialog = true
                 this.validarHo.message = data.message
                 this.validarHo.code = data.code
+                this.validarHo.IdAtencion = data.IdAtencion
+
+                if(data.code=='atencion_pendiente'){
+                    return
+                }
             }
             this.dialogPacienteList = false
             this.getPaciente(item.IdPaciente)
         },
 
-        confirmDialogValidarHo( confirm ){
+        async confirmDialogValidarHo( confirm ){
             if( confirm=='accept'){
                 if(this.validarHo.code=='atencion_pendiente_ce'){
-                    alert('cerrando cuenta...');
+                    // alert('cerrando cuenta...');
+                    await this.cerrarCuenta(this.validarHo.IdAtencion)
                 }
             }
 
@@ -204,8 +216,7 @@ export default {
 
         async cerrarCuenta(IdAtencion) {
             try {
-                this.loadingCloseAccount = true
-
+                this.cerrandoCuenta = true
                 const {data} = await axios.post(`/emergencia/admisiones/${IdAtencion}/cerrar-cuenta`, {
                     IdAtencion: IdAtencion
                 })
@@ -213,7 +224,7 @@ export default {
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
-                this.loadingCloseAccount = false
+                this.cerrandoCuenta = false
             }
         },
     }

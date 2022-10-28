@@ -61,25 +61,26 @@
                             :error="form.errors.has('NroDocumento')"
                             :error-messages="form.errors.get('NroDocumento')"
                             autofocus
+                            @keyup.enter="getData()"
                         ></v-text-field>
                     </v-col>
                 </v-row>
 
                 <v-row v-show="form.TipoBusqueda=='PorFiliacion'">
-                    <!-- TipoFormato -->
+                    <!-- Tabla -->
                     <v-col cols="12">
                         <v-select dense
                             :items="meta.formatos"
-                            label="TipoFormato"
-                            v-model="form.TipoFormato"
+                            label="Tabla"
+                            v-model="form.Tabla"
                             hide-details="auto"
-                            :error="form.errors.has('TipoFormato')"
-                            :error-messages="form.errors.get('TipoFormato')"
+                            :error="form.errors.has('Tabla')"
+                            :error-messages="form.errors.get('Tabla')"
                         ></v-select>
                     </v-col>
-                    
+
                     <!-- Disa -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6">
                         <v-text-field dense
                             type="search"
                             label="Disa"
@@ -87,27 +88,43 @@
                             hide-details="auto"
                             :error="form.errors.has('Disa')"
                             :error-messages="form.errors.get('Disa')"
-                            @search="getData()"
+                            @keyup.enter="getData()"
                         ></v-text-field>
                     </v-col>
-                    <!-- NroContrato -->
-                    <v-col cols="12" sm="4">
+
+                    <!-- TipoFormato -->
+                    <v-col cols="12" sm="6">
                         <v-text-field dense
-                            label="NroContrato"
+                            type="search"
+                            label="Tipo Formato"
+                            v-model="form.TipoFormato"
+                            hide-details="auto"
+                            :error="form.errors.has('TipoFormato')"
+                            :error-messages="form.errors.get('TipoFormato')"
+                            @keyup.enter="getData()"
+                        ></v-text-field>
+                    </v-col>
+
+                    <!-- NroContrato -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense
+                            label="Nro Contrato"
                             v-model="form.NroContrato"
                             hide-details="auto"
                             :error="form.errors.has('NroContrato')"
                             :error-messages="form.errors.get('NroContrato')"
+                            @keyup.enter="getData()"
                         ></v-text-field>
                     </v-col>
                     <!-- Correlativo -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6">
                         <v-text-field dense
                             label="Correlativo"
                             v-model="form.Correlativo"
                             hide-details="auto"
                             :error="form.errors.has('Correlativo')"
                             :error-messages="form.errors.get('Correlativo')"
+                            @keyup.enter="getData()"
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -115,16 +132,16 @@
                 <v-row no-gutters>
                     <v-col cols="12" class="mb-3 d-flex">
                         <v-spacer></v-spacer>
-                        <v-btn small color="primary" class="mt-3" @click="getData()">
+                        <v-btn small color="primary" class="mt-3" @click="getData()" :loading="loading">
                             <v-icon left>mdi-magnify</v-icon>
                             Buscar
                         </v-btn>
                     </v-col>
 
                     <v-col cols="12">
-                        <v-card outlined>
+                        <v-card outlined :loading="loading">
                             <v-card-text>
-                                datos del afiliado..
+                                <pre style="margin-bottom: 0">{{ _filiacion }}</pre>
                             </v-card-text>
                         </v-card>
                     </v-col>
@@ -138,7 +155,7 @@
 export default {
     data() {
         return {
-            icon: 'mdi-card',
+            icon: 'mdi-card-account-details',
             title: 'CONSULTA AFILIADO SIS',
             loading: false,
             dialog: false,
@@ -147,7 +164,9 @@ export default {
                 TipoDocumento: 1, //DNI
                 NroDocumento: null,
 
-                TipoFormato: '10-8',
+                // Tabla: '10-8',
+                Tabla: '8-7',
+                TipoFormato: 2,
                 Disa: null,
                 NroContrato: null,
                 Correlativo: null,
@@ -160,12 +179,37 @@ export default {
             loadingMeta: false,
             loadedMeta: false,
 
-            filiacion: {},
+            sisData: new Form({
+                status: false,
+                filiacion: null,
+            })
         }
     },
 
     mounted() {
         this.openForm()
+    },
+
+    computed: {
+        _filiacion() {
+            if(this.sisData.status){
+                const filiacion = this.sisData.filiacion
+                return {
+                    'Apellido Paterno': filiacion.Paterno,
+                    'Apellido Materno': filiacion.Materno,
+                    'Nombres': [filiacion.Pnombre, filiacion.Onombres].join(' ').trim(),
+                    'Fecha Nacimiento': this.$moment(filiacion.Fnacimiento).format('DD/MM/YYYY'),
+                    'Sexo': filiacion.Genero==1? 'Masculino': 'Femenino',
+                    'Establecimiento': [filiacion.DescEESSUbigeo, '-', filiacion.CodigoEstablAdscripcion].join(' '),
+                    'Seguro': [filiacion.AfiliacionDisa, filiacion.AfiliacionTipoFormato, filiacion.AfiliacionNroFormato].join(' - '),
+                    'IdSiasis': filiacion.idSiasis,
+                    'Codigo': filiacion.Codigo,
+                    'Fecha Afiliacion': this.$moment(filiacion.AfiliacionFecha).format('DD/MM/YYYY'),
+                }
+            }else{
+                return {}
+            }
+        }
     },
 
     methods: {
@@ -208,12 +252,18 @@ export default {
 
         async getData() {
             try {
+                this.sisData.status = false
+                this.sisData.filiacion = null
                 this.form.clear()
                 this.loading = true
                 const params = {
                     ...this.form.data(),
                 }
                 const {data} = await this.form.get('/buscar/consulta-filiacion-sis', {params})
+                this.sisData.fill(data)
+                if( !this.sisData.status ){
+                    this.$toast('warning', 'No se encontraron resultados')
+                }
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

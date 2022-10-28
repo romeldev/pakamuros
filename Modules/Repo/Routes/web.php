@@ -15,4 +15,5 @@ Route::prefix('repo')->group(function() {
     Route::get('/main', 'MainController@index');
     Route::get('/ubigeo', 'UbigeoController@index');
     Route::get('/fact', 'FactController@index');
+    Route::get('/farm', 'FarmController@index');
 });

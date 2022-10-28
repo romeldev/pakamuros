@@ -51,22 +51,22 @@ class Receta extends ModelSIGH {
 
     public function servicio()
     {
-        return $this->belongsTo(Servicio::class, 'idServicioReceta', 'IdServicio');
+        return $this->belongsTo(Servicio::class, 'idServicioReceta', 'IdServicio')->withDefault();
     }
 
     public function medico()
     {
-        return $this->belongsTo(Medico::class, 'idMedicoReceta', 'IdMedico');
+        return $this->belongsTo(Medico::class, 'idMedicoReceta', 'IdMedico')->withDefault();
     }
 
     public function estado()
     {
-        return $this->belongsTo(RecetaEstado::class, 'idEstado', 'idEstado');
+        return $this->belongsTo(RecetaEstado::class, 'idEstado', 'idEstado')->withDefault();
     }
 
     public function puntoCarga()
     {
-        return $this->belongsTo(PuntoCarga::class, 'IdPuntoCarga', 'IdPuntoCarga');
+        return $this->belongsTo(PuntoCarga::class, 'IdPuntoCarga', 'IdPuntoCarga')->withDefault();
     }
 
     public function detalles()

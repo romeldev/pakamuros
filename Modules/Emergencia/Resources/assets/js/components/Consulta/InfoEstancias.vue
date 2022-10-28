@@ -14,7 +14,7 @@
            <v-list class="py-0" dense>
                 <v-list-item-group v-model="itemGroup" color="orange">
                     <v-list-item three-line
-                        v-for="(item, key) in items"
+                        v-for="(item, key) in estancias"
                         :key="key"
                     >
                         <v-list-item-content>
@@ -35,27 +35,18 @@
 
 <script>
 export default {
+    props: {
+        estancias: { type: Array, default: () => [] },
+        loading: { type: Boolean, default: false },
+    },
+
     data() {
+
         return {
             icon: 'mdi-home-thermometer',
             title: 'ESTANCIA',
             expand: true,
-            loading: false,
-
             itemGroup: null,
-
-            items: [],
-
-            showProps: [
-                { text: 'Tipo Servicio', value: 'TipoServicio' },
-                { text: 'Origen', value: 'Origen' },
-                { text: 'Servicio Ingreso', value: 'ServicioIngreso' },
-                { text: 'Medico Ingreso', value: 'MedicoIngreso' },
-                { text: 'Fecha', value: 'FechaHoraIngreso' },
-                { text: 'Gravedad', value: 'Gravedad' },
-                { text: 'Financiamiento', value: 'TipoFinanciamiento' },
-            ],
-
             estancia: null,
         }
     },
@@ -63,7 +54,7 @@ export default {
     watch: {
         itemGroup(value) {
             if( value!=undefined ) {
-                const estanciaTmp = this.items[value]
+                const estanciaTmp = this.estancias[value]
                 if(this.estancia==null || (this.estancia.IdEstanciaHospitalaria != estanciaTmp.IdEstanciaHospitalaria) ){
                     this.estancia = estanciaTmp
                     this.selectEstancia()
@@ -72,33 +63,15 @@ export default {
         }
     },
 
-    mounted() {
-        // this.getData('328586')
-    },
-
-    computed: {
-        _FechaIngreso() {
-            return this.item.FechaHoraIngreso? this.$moment(this.item.FechaHoraIngreso).format('DD/MM/YYYY HH:mm'): '' 
-        }
-    },
 
     methods: {
-        selectEstancia() {
-            console.log('estancia seleccionada')
+        selectFirst() {
+            this.itemGroup = 0
         },
 
-        async getData(IdAtencion) {
-            try {
-                this.loading = true
-                const {data} = await axios.get(`/emergencia/atenciones/${IdAtencion}/info-estancias`)
-                this.items = data.data
-                this.itemGroup = 0
-            } catch (error) {
-                this.$toast('error', 'No se pudo cargar los datos de la admision')
-            } finally {
-                this.loading = false
-            }
-        }
+        selectEstancia() {
+            this.$emit('click:select', {estancia: this.estancia})
+        },
     },
 }
 </script>
