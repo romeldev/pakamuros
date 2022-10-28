@@ -13,7 +13,7 @@ class AddOrigenToHgjFacturacionElectronicaControl extends Migration
      */
     public function up()
     {
-        Schema::connection('sqlsrv_sigh')->table('HGJ_FACTURACION_ELECTRONICA_CONTROL', function (Blueprint $table) {
+        Schema::table('HGJ_FACTURACION_ELECTRONICA_CONTROL', function (Blueprint $table) {
             $table->string('origen')
                 ->after('id')
                 ->default('CAJA')
@@ -28,7 +28,7 @@ class AddOrigenToHgjFacturacionElectronicaControl extends Migration
      */
     public function down()
     {
-        Schema::connection('sqlsrv_sigh')->table('HGJ_FACTURACION_ELECTRONICA_CONTROL', function (Blueprint $table) {
+        Schema::table('HGJ_FACTURACION_ELECTRONICA_CONTROL', function (Blueprint $table) {
             $table->dropColumn('origen');
         });
     }

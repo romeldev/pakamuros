@@ -207,7 +207,7 @@ class IntegracionFacturacionController extends Controller
             $item_codigo_interno = $objDetalle->Codigo;
             $item_descripcion = $objDetalle->Nombre;
             $item_codigo_producto_sunat = null;
-            $item_unidad_de_medida = $objDetalle->EsCPT == 1 ? "ZZ" : "NIU";
+            $item_unidad_de_medida = !empty($objDetalle->idProductoCPT) ? "ZZ" : "NIU";
             $item_cantidad = $objDetalle->Cantidad;
             $item_valor_unitario = $objDetalle->PrecioUnitario;
             $item_codigo_tipo_precio = "01";
@@ -390,9 +390,9 @@ class IntegracionFacturacionController extends Controller
         $totalesRest = array();
         // ######################################################################################
         // Solo enviar si existe un descuento registrado
-//        if ($objComprobante->Exoneraciones > 0.00) {
-//            $totalesRest["total_descuentos"]                = $objComprobante->Exoneraciones;
-//        }
+        //if ($objComprobante->Exoneraciones > 0.00) {
+        //    $totalesRest["total_descuentos"]                = $objComprobante->Exoneraciones;
+        //}
         // ######################################################################################
 
         $totalesRest["total_exportacion"] = 0.00;
@@ -425,7 +425,7 @@ class IntegracionFacturacionController extends Controller
             $item_codigo_interno = $objDetalle->Codigo;
             $item_descripcion = $objDetalle->Nombre;
             $item_codigo_producto_sunat = null;
-            $item_unidad_de_medida = $objDetalle->EsCPT == 1 ? "ZZ" : "NIU";
+            $item_unidad_de_medida = !empty($objDetalle->idProductoCPT) ? "ZZ" : "NIU";
             $item_cantidad = $objDetalle->Cantidad;
             $item_valor_unitario = $objDetalle->PrecioUnitario;
             $item_codigo_tipo_precio = "01";
@@ -627,7 +627,7 @@ class IntegracionFacturacionController extends Controller
         if ($empleado) {
             $key = $empleado->key_fact;
         }
-        $key = $key ?? 'W6HC6ZMAolYDBCl8ZleEulJvTS2hicRV1xToBV0qRVYCmKBgzp';
+        $key = $key ?? $configuracion["key_autorization"] ?? 'W6HC6ZMAolYDBCl8ZleEulJvTS2hicRV1xToBV0qRVYCmKBgzp';
 
         // *****************************************************************
         // *****************************************************************

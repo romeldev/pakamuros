@@ -41,9 +41,9 @@ class CajaComprobantePago extends Model
         "Exoneraciones",
         "Adelantos",
         "idTipoFinanciamiento",
-        "fechaEmision",
+        /*"fechaEmision",
         "DNI",
-        "TieneCredito"
+        "TieneCredito"*/
     ];
 
     public static function detalleComprobante($serie, $correlativo)
@@ -53,5 +53,20 @@ class CajaComprobantePago extends Model
     public static function detalleComprobanteFarmacia($serie, $correlativo)
     {
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$serie', @NroDocumento='$correlativo';");
+    }
+    public function getRUCAttribute($value)
+    {
+        //REMOVE SPACES
+        return strlen(trim($value)) == 11 ? trim($value) : null;
+    }
+    public function getDNIAttribute($value)
+    {
+        //REMOVE SPACES
+        return strlen(trim($value)) == 8 ? trim($value) : null;
+    }
+
+    public function getfechaEmisionAttribute($value)
+    {
+        return $this->FechaCobranza;
     }
 }

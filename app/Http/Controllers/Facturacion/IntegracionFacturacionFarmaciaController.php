@@ -473,7 +473,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
         if ($empleado) {
             $key = $empleado->key_fact;
         }
-        $key = $key ?? 'W6HC6ZMAolYDBCl8ZleEulJvTS2hicRV1xToBV0qRVYCmKBgzp';
+        $key = $key ?? $configuracion["key_autorization"] ?? 'W6HC6ZMAolYDBCl8ZleEulJvTS2hicRV1xToBV0qRVYCmKBgzp';
 
         // *****************************************************************
         // *****************************************************************
