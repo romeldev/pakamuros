@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Medico extends Model
 {
-    protected $connection = 'sqlsrv_sigh';
     protected $table = 'v_medicos';
     public $timestamps = false;
     protected $fillable = [
