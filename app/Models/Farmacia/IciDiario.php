@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class IciDiario extends Model
 {
-    protected $connection   = "sqlsrv_sigh";
+    //protected $connection   = "sqlsrv_sigh";
     protected $table = 'ICI_DIARIO';
     public $incrementing = false;
 
