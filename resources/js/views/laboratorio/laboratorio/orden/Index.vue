@@ -224,8 +224,8 @@
                 >
               </v-list-item>
               <v-list-item @click="downloadInformePaciente(item)">
-                <v-list-item-title class="green--text">
-                  <v-icon color="green" left> mdi-file-pdf </v-icon>
+                <v-list-item-title class="red--text">
+                  <v-icon color="red" left> mdi-file-pdf </v-icon>
                   Reporte completo</v-list-item-title
                 >
               </v-list-item>
