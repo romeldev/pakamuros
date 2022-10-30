@@ -114,6 +114,7 @@ export default {
     },
     cargarPaciente(data) {
       this.paciente = data;
+      this.$emit("onlyPaciente", { paciente: this.paciente });
       this.$refs.atencionRef.openModal(data);
     },
     cargarAtencion(data) {

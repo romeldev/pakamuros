@@ -124,6 +124,7 @@
                                         "
                                         ref="nroCuentaRef"
                                         @selected="cargaSearchNroCuenta($event)"
+                                        @onlyPaciente="cargaOnlyPaciente($event)"
                                         @cleared="cleanForm"
                                       ></SearchPacienteAndCuenta>
                                     </div>
@@ -538,6 +539,7 @@ export default {
   computed: {
     isExterno() {
       this.form.EsExterno = this.tab == "0";
+      return true;
       return this.form.EsExterno;
     },
     textoBotonSiguiente() {
@@ -833,6 +835,12 @@ export default {
       this.form.IdServicio = atencion.IdServicioIngreso;
       this.form.IdProcedencia = atencion.IdTipoServicio;
       this.form.Edad = atencion.EdadText;
+      this.buscarOrdenesPrevias(this.automaticSearchOrdenPrevias);
+    },
+    cargaOnlyPaciente(data) {
+      let paciente = data.paciente;
+      this.form.innerAssignForm(paciente);
+      this.paciente.innerAssignForm(data.paciente);
       this.buscarOrdenesPrevias(this.automaticSearchOrdenPrevias);
     },
     cargarComprobante(data) {
