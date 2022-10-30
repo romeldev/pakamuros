@@ -48,8 +48,8 @@ class CajaController extends Controller
     {
         try {
             $serie          = strtoupper($request->serie);
-            $correlativo    = str_pad($request->correlativo, 8, "0", STR_PAD_LEFT);
-            $comprobante    = CajaComprobantePago::where('NroSerie', $serie)->where('NroDocumento', $correlativo)->first();
+            $correlativo    = str_pad($request->correlativo, 6, "0", STR_PAD_LEFT);
+            $comprobante    = CajaComprobantePago::where('NroSerie', $serie)->where(DB::raw("RTRIM(NroDocumento)"), $correlativo)->first();
 
             if($comprobante)
             {
@@ -76,6 +76,7 @@ class CajaController extends Controller
 
     public function registrarNotaCredito(Request $request)
     {
+
         $idCajero           = $request->IdEmpleado;
         $idGestionCaja      = $request->IdGestionCaja;
         $idComprobantePago  = $request->IdComprobantePago;
@@ -115,6 +116,7 @@ class CajaController extends Controller
                 $cajaDevolucion->montoDevuelto = $objComprobante->Total;
                 $cajaDevolucion->montoTotal = $objComprobante->Total;
                 $cajaDevolucion->idUsuario = $idCajero;
+                $cajaDevolucion->fechaDevolucion = dateFormat(Carbon::now(), 'd-m-Y H:i:s');
                 $cajaDevolucion->motivo = $motivoNota;
                 $cajaDevolucion->IdGestionCaja = $idGestionCaja;
                 $cajaDevolucion->IdEstadoComprobante = $objComprobante->IdEstadoComprobante;

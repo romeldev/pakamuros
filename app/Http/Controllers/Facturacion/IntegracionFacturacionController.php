@@ -55,10 +55,10 @@ class IntegracionFacturacionController extends Controller
 
         if (!empty($objComprobante->RUC)) {
             // Comprobante emitido con factura
-            $objProveedor = Proveedor::where('Ruc', $objComprobante->RUC)->firstOrFail();
+            $objProveedor = needle(Proveedor::where('Ruc', $objComprobante->RUC)->first());
             $cliente["codigo_tipo_documento_identidad"] = "6";
-            $cliente["numero_documento"] = $objProveedor->Ruc;
-            $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial;
+            $cliente["numero_documento"] = $objComprobante->RUC;
+            $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial ?? $objComprobante->RazonSocial;
             $cliente["codigo_pais"] = "PE";
             $cliente["ugibeo"] = "60801";
             $cliente["direccion"] = $objProveedor->direccion;
@@ -316,10 +316,10 @@ class IntegracionFacturacionController extends Controller
 
         if (!empty($objComprobante->RUC)) {
             // Comprobante emitido con factura
-            $objProveedor = Proveedor::where('Ruc', $objComprobante->RUC)->firstOrFail();
+            $objProveedor = needle(Proveedor::where('Ruc', $objComprobante->RUC)->first());
             $cliente["codigo_tipo_documento_identidad"] = "6";
             $cliente["numero_documento"] = $objProveedor->Ruc;
-            $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial;
+            $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial  ?? $objComprobante->RazonSocial;;
             $cliente["codigo_pais"] = "PE";
             $cliente["ugibeo"] = "60801";
             $cliente["direccion"] = $objProveedor->direccion;

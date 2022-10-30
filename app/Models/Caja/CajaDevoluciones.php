@@ -11,7 +11,7 @@ class CajaDevoluciones extends Model
     public $incrementing    = true;
     public $timestamps      = false;
     protected $primaryKey   = "IdGestionCaja";
-    protected $dates        = ["fechaDevolucion"];
+    //protected $dates        = ["fechaDevolucion"];
     protected $fillable = [
         'idComprobantePago',
         'montoDevuelto',
