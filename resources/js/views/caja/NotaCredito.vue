@@ -71,7 +71,7 @@
                 </tr>
                 <tr>
                     <td>URL</td>
-                    <td>{{ comprobante.urlEmisionFactControl }}</td>
+                    <td><a v-if="comprobante.urlEmisionFactControl" :href="comprobante.urlEmisionFactControl" target="_blank">Click aquí</a></td>
                 </tr>
             </table>
         </div>
