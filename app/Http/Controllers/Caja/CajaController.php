@@ -59,6 +59,7 @@ class CajaController extends Controller
                 }
                 else
                 {
+                    return response()->json(['data'=>['comprobante'=>$comprobante] ,'status' => 500, 'message' => "El comprobante ya ha sido anulado/devuelto."]);
                     throw new \Exception("El comprobante ya ha sido anulado/devuelto.");
                 }
             }
@@ -123,6 +124,13 @@ class CajaController extends Controller
                 $cajaDevolucion->notaCreditoNumero = $respuesta->data->number;
                 $cajaDevolucion->external_id = $respuesta->data->external_id;
                 $cajaDevolucion->save();
+
+                $factEmisionControl = HGJFacturacionElectronicaControl::where('idComprobantePago', $idComprobantePago)->first();
+                $factAnulacionControl = $factEmisionControl->replicate();
+                $factAnulacionControl->tipo_operacion = 2;
+                $factAnulacionControl->fecha = dateFormat(Carbon::now(), 'd-m-Y H:i:s');
+                $factAnulacionControl->respuesta = $respuesta;
+                $factAnulacionControl->save();
 
                 return ['status' => 200, 'message' => "Nota de crédito generada satisfactoriamente", 'resultado' => $respuesta];
             }
