@@ -70,12 +70,26 @@
                     <td>{{ comprobante.RazonSocial }}</td>
                 </tr>
                 <tr>
-                    <td>URL</td>
+                    <td>Imprimir formato 50mm</td>
                     <td>
                         <template v-if="comprobante.urlEmisionFactControl">
-                          <a :href="`${comprobante.urlEmisionFactControl}/ticket`" target="_blank">TIKET 80MM</a>
-                          <a :href="`${comprobante.urlEmisionFactControl}/ticket_50`" target="_blank">TIKET 50MM</a>
-                          <a :href="`${comprobante.urlEmisionFactControl}/a4`" target="_blank">A4</a>
+                          <a :href="`${comprobante.urlEmisionFactControl}/ticket_50`" target="_blank">Click aquí</a>
+                        </template>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Imprimir formato 80MM</td>
+                    <td>
+                        <template v-if="comprobante.urlEmisionFactControl">
+                          <a :href="`${comprobante.urlEmisionFactControl}/ticket`" target="_blank">Click aquí</a>
+                        </template>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Imprimir formato A4</td>
+                    <td>
+                        <template v-if="comprobante.urlEmisionFactControl">
+                          <a :href="`${comprobante.urlEmisionFactControl}/a4`" target="_blank">Click aquí</a>
                         </template>
                     </td>
                 </tr>

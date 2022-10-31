@@ -103,7 +103,7 @@ class CajaComprobantePago extends Model
 
     public function facturacionElectronicaEmitida()
     {
-        return $this->hasOne(HGJFacturacionElectronicaControl::class, 'idComprobantePago', 'IdComprobantePago');
+        return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago')->where('tipo_operacion', 1);
     }
     public function facturacionElectronicaAnulada()
     {
