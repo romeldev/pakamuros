@@ -425,6 +425,13 @@ class BuscarController extends Controller
         return response()->json(['procedimientos' => $data]);
     }
 
+    public function searchProcedimientosPreciosSIS(Request $request)
+    {
+        $data = DB::connection('sigh')->select('exec CatalogoServiciosSeleccionarSoloConPreciosEnSIS');
+
+        return response()->json(['procedimientos' => $data]);
+    }
+
     public function searchPaquetes(Request $request)
     {
         $request->validate([

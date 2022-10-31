@@ -64,6 +64,11 @@
 
 <script>
 export default {
+
+    props: {
+        apiResource: { type: String, default: '/buscar/procedimientos' }
+    },
+
     data() {
         return {
             icon: 'mdi-cube',
@@ -119,7 +124,7 @@ export default {
                 const params = {
                     ...this.form.data()
                 }
-                const {data} = await this.form.get('/buscar/procedimientos', {params})
+                const {data} = await this.form.get(this.apiResource, {params})
 
                 this.items = data.procedimientos.map( x => {
                     x.IdProducto = parseInt(x.IdProducto)

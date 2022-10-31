@@ -9,7 +9,7 @@
                             <v-icon @click="getData()">mdi-magnify</v-icon>
                         </v-btn>
                         <v-spacer></v-spacer>
-                        <v-btn outlined small @click="consultaSIS()"> Consulta SIS</v-btn>
+                        <v-btn color="info" small @click="consultaSIS()" class="mr-3"> Consulta SIS</v-btn>
                         <v-btn color="primary" small @click="clickCrud('create', null, null)">
                             <v-icon left>mdi-plus</v-icon>
                             Nuevo
@@ -129,9 +129,9 @@
                     <v-btn @click="printInvoice(item )" icon small>
                         <v-icon small>mdi-receipt</v-icon>
                     </v-btn>
-                    <v-btn @click="printInvoice(item )" icon small>
+                    <!-- <v-btn @click="printInvoice(item )" icon small>
                         <v-icon small>mdi-file</v-icon>
-                    </v-btn>
+                    </v-btn> -->
                 </template>
             </v-data-table>
         </v-card-text>
@@ -217,12 +217,12 @@ export default {
             }
         },
 
-
         printInvoice(item) {
             const url = `/emergencia/admisiones/${item.IdAtencion}/bill`
             window.open(url,'_blank');
         },
-        printInvoice(item) {
+
+        printHistoria(item) {
             const url = `/emergencia/admisiones/${item.IdAtencion}/historia`
             window.open(url,'_blank');
         },

@@ -67,4 +67,10 @@ class RecetaAdmin extends Receta {
         // dd('receta', $this->toArray());
         return $this;
     }
+
+    public function removeData()
+    {
+        $this->detalles()->delete();
+        return $this->delete();
+    }
 }

@@ -57,9 +57,7 @@
                     />
                 </v-tab-item>
                 <v-tab-item value="tab-recetas" eager>
-
                     <pre>{{ _servicioActual }}</pre>
-                    
                     <Recetas ref="Recetas"
                         :IdAtencion="atencion.IdAtencion"
                         :IdCuenta="atencion.IdCuenta"
@@ -69,6 +67,17 @@
                         :IdServicio="_servicioActual.IdServicio"
                         :IdMedico="_servicioActual.IdMedico"
                     />
+
+                    <Solicitudes ref="Solicitudes" class="mt-3"
+                        :IdAtencion="atencion.IdAtencion"
+                        :IdCuenta="atencion.IdCuenta"
+                        :diagnosticos="diagnosticos"
+                        :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+
+                        :IdServicio="_servicioActual.IdServicio"
+                        :IdMedico="_servicioActual.IdMedico"
+                    />
+
                 </v-tab-item>
             </v-tabs-items>
         </v-col>
@@ -82,6 +91,7 @@ import InfoAdmision from './InfoAdmision.vue'
 import Anamnesis from './Anamnesis.vue'
 import Diagnosticos from './Diagnosticos.vue'
 import Recetas from './../Receta/Index.vue'
+import Solicitudes from './../Solicitud/Index.vue'
 
 export default {
     props: {
@@ -95,6 +105,7 @@ export default {
         InfoAdmision,
         Diagnosticos,
         Recetas,
+        Solicitudes,
         Anamnesis,
     },
 

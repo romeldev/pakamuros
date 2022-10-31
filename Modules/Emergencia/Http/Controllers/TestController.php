@@ -50,6 +50,7 @@ use sghTipoEstados;
 use sghTipoServicio;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schema;
 use Modules\Emergencia\Models\Triaje;
 
 class TestController extends Controller

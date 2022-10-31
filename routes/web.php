@@ -113,8 +113,7 @@ Route::group(['prefix' => 'buscar'], function () {
     Route::get('persona', 'BuscarController@searchPersona');
 
     Route::get('consulta-filiacion-sis', 'BuscarController@consultaFiliacionSis');
-
-    
+    Route::get('procedimientos-precios-sis', 'BuscarController@searchProcedimientosPreciosSIS');
 });
 
 

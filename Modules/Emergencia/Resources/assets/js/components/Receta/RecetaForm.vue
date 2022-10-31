@@ -133,6 +133,11 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
+                <v-btn color="error"
+                    @click="onSubmit()"
+                    v-if="action=='delete'"
+                    :loading="saving"
+                >Eliminar</v-btn>
                 <v-btn color="primary"
                     @click="onSubmit()"
                     v-if="action=='create'"
@@ -143,11 +148,6 @@
                     v-if="action=='edit'"
                     :loading="saving"
                 >Actualizar</v-btn>
-                <v-btn color="error"
-                    @click="onSubmit()"
-                    v-if="action=='delete'"
-                    :loading="saving"
-                >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
 
@@ -269,13 +269,6 @@ export default {
     },
 
     methods: {
-        openBuscarProcedimiento() {
-            this.$refs.BuscarProcedimiento.openForm(
-                this.form.IdPunto,
-                this.form.IdCuenta,
-            )
-        },
-
         openBuscarMedicamento() {
             this.$refs.BuscarMedicamento.openForm()
         },
@@ -380,7 +373,7 @@ export default {
             // const addP = await this.addProcedimientos(procedimientos, this.IdPuntoCarga)
             addM && this.$refs.BuscarPaquetes.closeForm()
         },
-        
+
         removeItem(item, index) {
             this.form.detalles.splice(index, 1)
         },
@@ -431,7 +424,6 @@ export default {
             try {
                 this.saving = true
                 this.form.clear()
-
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/recetas`: `/emergencia/recetas/${this.form.IdReceta}`
                 const {data} = await this.form.submit(method, url)
@@ -573,7 +565,7 @@ export default {
             }
             return true
         },
-        
+
     }
 }
 </script>

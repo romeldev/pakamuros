@@ -49,6 +49,13 @@ class Receta extends ModelSIGH {
         ];
     }
 
+    
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
+    }
+
     public function servicio()
     {
         return $this->belongsTo(Servicio::class, 'idServicioReceta', 'IdServicio')->withDefault();

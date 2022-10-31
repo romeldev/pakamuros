@@ -45,15 +45,32 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <!-- <v-btn @click="clickCrud('delete', item, index )" icon small v-if="item.IdServicio==IdServicio">
-                        <v-icon small>mdi-delete</v-icon>
-                    </v-btn> -->
-                    <v-btn @click="clickCrud('show', item, index )" icon small>
-                        <v-icon small>mdi-eye</v-icon>
+                    <v-btn @click="generateTicket(item)" icon small>
+                        <v-icon small>mdi-receipt</v-icon>
                     </v-btn>
-                    <v-btn @click="clickCrud('edit', item, index )" icon small v-if="item.IdServicio==IdServicio">
-                        <v-icon small>mdi-pencil</v-icon>
-                    </v-btn>
+
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small
+                                v-bind="attrs"
+                                v-on="on"
+                            >
+                                 <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list>
+                            <v-list-item @click="clickCrud('show', item, index )">
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item, index )">
+                                <v-list-item-title>Editar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item, index )">
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+
                 </template>
             </v-data-table>
         </v-card-text>
@@ -83,13 +100,13 @@ export default {
             }),
 
             headers: [
-                { text: 'Fecha', value: 'Fecha' },
                 { text: 'Codigo', value: 'IdReceta' },
+                { text: 'Fecha', value: 'Fecha' },
                 { text: 'M', value: 'IdMedico' },
                 { text: 'S', value: 'IdServicio' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Punto', value: 'Punto' },
-                { text: '', value: 'actions', width: 100, align: 'left' },
+                { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
             recetas: [],
@@ -119,6 +136,13 @@ export default {
     },
 
     methods: {
+
+        generateTicket(item) {
+            const url = `/emergencia/recetas/${item.IdReceta}/ticket`
+            window.open(url, 'blank')
+            console.log(url)
+        },
+
         clickCrud(action='create', item=null, index=null, IdPunto=null) {
             if(action=='create'){
                 item = {
@@ -147,8 +171,7 @@ export default {
                 }
                 const {data} = await this.form.get('/emergencia/recetas', {params})
                 this.recetas = data.recetas.map(receta => {
-                    const punto = this.puntosCarga.find(p => p.value == receta.IdPunto) || {}
-                    receta.Punto = punto.text
+                    receta.Punto = this.getPunto(receta.IdPunto).text
                     return receta
                 })
                 this.otrosCpt = data.otrosCpt
@@ -159,16 +182,20 @@ export default {
             }
         },
 
+        getPunto(IdPunto){
+            return this.puntosCarga.find(p => p.value == IdPunto) || {}
+        },
 
         updateItem({action, item, index}){
+            item.Punto = this.getPunto(item.IdPunto).text
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
-                this.items.splice(index, 1, item)
+                const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
+                this.recetas.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
-                this.items.splice(index, 1)
+                const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
+                this.recetas.splice(index, 1)
             }else{
-                this.items.push(item)
+                this.recetas.push(item)
             }
         }
     }

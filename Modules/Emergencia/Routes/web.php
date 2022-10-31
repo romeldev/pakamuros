@@ -71,6 +71,7 @@ Route::prefix('emergencia')->group(function() {
 
     //RECETA
     Route::apiResource('/recetas', 'RecetaController');
+    Route::get('/recetas/{receta}/ticket', 'RecetaController@ticket');
 
     Route::get('/recetas/header/meta', 'RecetaController@getHeaderMeta');
 

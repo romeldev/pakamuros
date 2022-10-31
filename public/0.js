@@ -2339,7 +2339,14 @@ __webpack_require__.r(__webpack_exports__);
   title: "Emergencia",
   items: [{
     icon: "mdi-file-document-outline",
-    title: "Admision",
+    title: "Zebra",
+    to: {
+      name: "hospitalizacion.admision"
+    },
+    clave: "AdmisionConsultorioEmerg"
+  }, {
+    icon: "mdi-file-document-outline",
+    title: "Admision (nueva)",
     to: {
       name: "emer.admisiones"
     },
