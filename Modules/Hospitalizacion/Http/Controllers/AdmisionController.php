@@ -57,7 +57,8 @@ class AdmisionController extends Controller
             })
             ->OrderBy('IdAtencion', 'desc');
         if ($request->tipo_periodo == 'fecha_admision') {
-            $data = $data->whereRaw("CONVERT(DATETIME, CONCAT( CONVERT(varchar, Atenciones.FechaIngreso, 23),' ',Atenciones.HoraIngreso ),102) BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;
+            $data = $data->whereRaw("CONVERT(DATETIME, CONCAT( CONVERT(varchar, Atenciones.FechaIngreso, 23),' ',Atenciones.HoraIngreso collate Modern_Spanish_CI_AS),102)
+            BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;
         } else {
             $data = $data->whereRaw("AUD.FechaHora BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;
         }

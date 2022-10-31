@@ -282,7 +282,6 @@
                             <v-text-field
                               dense
                               flat
-                              readonly
                               v-model="form.id_atencion"
                               hide-details="auto"
                               :error-messages="form.errors.get('id_atencion')"
