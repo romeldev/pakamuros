@@ -8,7 +8,6 @@ class HGJFacturacionElectronicaControl extends Model
     protected $table        = "HGJ_FACTURACION_ELECTRONICA_CONTROL";
     protected $connection   = "sqlsrv";
     public $timestamps      = false;
-    /***demo */
     protected $primaryKey   = "id";
     protected $fillable     = [
         "id",
