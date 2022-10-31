@@ -34,8 +34,7 @@ class ReporteCajaController extends Controller
     private function getCajeros()
     {
         $query = "select IdEmpleado, ApellidoPaterno, ApellidoMaterno, Nombres from SIGH.dbo.Empleados
-                  where IdEmpleado in (select distinct IdCajero from CajaGestion order by
-                  ApellidoPaterno, ApellidoMaterno, Nombres)";
+                  where IdEmpleado in (select distinct IdCajero from CajaGestion)";
         $cajeros = DB::connection("sqlsrv_sigh")->select($query);
         foreach ($cajeros as $cajero) {
             $cajero->id = $cajero->IdEmpleado;
