@@ -46,6 +46,7 @@ class CajaController extends Controller
 
     public function buscarComprobante(Request $request)
     {
+        $configuracion      = app('config')->get('facturacion');
         try {
             $serie          = strtoupper($request->serie);
             $correlativo    = str_pad($request->correlativo, 6, "0", STR_PAD_LEFT);
@@ -55,11 +56,19 @@ class CajaController extends Controller
             {
                 if($comprobante->IdEstadoComprobante == 4)
                 {
+                    $comprobante->append('urlEmisionFactControl');
                     return ['status' => 200, 'message' => "OK", 'resultado' => $comprobante];
                 }
                 else
                 {
-                    return response()->json(['data'=>['comprobante'=>$comprobante] ,'status' => 500, 'message' => "El comprobante ya ha sido anulado/devuelto."]);
+                    $factControl = $comprobante->facturacionElectronicaAnulada;
+                    if ($factControl && $factControl->respuesta) {
+                        $respuesta = json_decode($factControl->respuesta);
+                        // Agregar URL del sitio web
+                        $configuracion      = app('config')->get('facturacion');
+                        $respuesta->url = $configuracion['url'];
+                        return response()->json(['data'=>['respuesta'=>$respuesta] ,'status' => 500, 'message' => "El comprobante ya ha sido anulado/devuelto."]);
+                    }
                     throw new \Exception("El comprobante ya ha sido anulado/devuelto.");
                 }
             }
@@ -129,7 +138,7 @@ class CajaController extends Controller
                 $factAnulacionControl = $factEmisionControl->replicate();
                 $factAnulacionControl->tipo_operacion = 2;
                 $factAnulacionControl->fecha = dateFormat(Carbon::now(), 'd-m-Y H:i:s');
-                $factAnulacionControl->respuesta = $respuesta;
+                $factAnulacionControl->respuesta = json_encode($respuesta);
                 $factAnulacionControl->save();
 
                 return ['status' => 200, 'message' => "Nota de crédito generada satisfactoriamente", 'resultado' => $respuesta];

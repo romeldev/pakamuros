@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models\Facturacion;
+
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
@@ -68,5 +69,44 @@ class CajaComprobantePago extends Model
     public function getfechaEmisionAttribute($value)
     {
         return $this->FechaCobranza;
+    }
+
+    public function getUrlEmisionFactControlAttribute()
+    {
+        $configuracion      = app('config')->get('facturacion');
+        $url = $configuracion['url'];
+        //dd($this);
+        $factControl = $this->facturacionElectronicaEmitida;
+        if ($factControl && $factControl->respuesta) {
+            $respuesta = json_decode($factControl->respuesta);
+            if ($respuesta->success) {
+                return $url . "print/document/{$respuesta->data->external_id}";
+            }
+        }
+
+        return null;
+    }
+    public function getUrlAnulacionFactControlAttribute()
+    {
+        $configuracion      = app('config')->get('facturacion');
+        $url = $configuracion['url'];
+        $factControl = $this->facturacionElectronicaAnulada;
+        if ($factControl && $factControl->respuesta && $factControl->respuesta->success) {
+            $respuesta = json_decode($factControl->respuesta);
+            $url .= $respuesta->data->url;
+
+            return $url . "print/document/{$respuesta->data->url}";
+        }
+
+        return null;
+    }
+
+    public function facturacionElectronicaEmitida()
+    {
+        return $this->hasOne(HGJFacturacionElectronicaControl::class, 'idComprobantePago', 'IdComprobantePago');
+    }
+    public function facturacionElectronicaAnulada()
+    {
+        return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago')->where('tipo_operacion', 2);
     }
 }
