@@ -36,6 +36,7 @@ class ReporteCajaController extends Controller
         $query = "select IdEmpleado, ApellidoPaterno, ApellidoMaterno, Nombres from SIGH.dbo.Empleados
                   where IdEmpleado in (select distinct IdCajero from CajaGestion)";
         $cajeros = DB::connection("sqlsrv_sigh")->select($query);
+        $cajeros = collect($cajeros)->sortByDesc(['ApellidoPaterno','ApellidoMaterno','Nombres']);
         foreach ($cajeros as $cajero) {
             $cajero->id = $cajero->IdEmpleado;
             $cajero->value = strtoupper($cajero->ApellidoPaterno . " " . $cajero->ApellidoMaterno . ", " . $cajero->Nombres);
