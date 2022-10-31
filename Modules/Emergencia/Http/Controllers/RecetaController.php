@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Procedure;
+use App\Services\TicketGenerator;
 use App\SIGH\SIGHCommon\Atencion;
 use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\Medico;
@@ -19,32 +20,26 @@ use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\RecetaRequest;
 use Modules\Emergencia\Http\Resources\RecetaResource;
 
+use Dompdf\Dompdf;
+
 class RecetaController extends Controller
 {
     public function index(Request $request)
     {
         $request->validate([
             'IdCuenta' => 'required',
-            'IdServicio' => 'required',
-            'IdMedico' => 'required',
-            'Fecha' => 'bail|required|date',
         ]);
 
-        $atencion = Atencion::with(['solicitudesProcedimientos.producto'])->where('IdCuentaAtencion', $request->IdCuenta)->first();
+        $atencion = Atencion::with(['solicitudesProcedimientos.producto'])->firstWhere('IdCuentaAtencion', $request->IdCuenta);
 
-        $Fecha = Carbon::parse($request->Fecha)->format('Y-m-d H:i:00.000');
-
-        $recetas = Receta::where([
-                'idCuentaAtencion' => $request->IdCuenta,
-                'idServicioReceta' => $request->IdServicio,
-                'idMedicoReceta' => $request->IdMedico,
-            ])
-            ->whereRaw("FechaReceta = {ts'$Fecha'}")
-            ->with([
-                'puntoCarga',
-                'detalles.diagnostico',
-            ])
-            ->get();
+        $recetas = Receta::with([
+            'detalles.diagnostico',
+            'servicio',
+            'medico',
+            'estado',
+        ])->where('idCuentaAtencion', $request->IdCuenta)
+        ->orderBy('idReceta', 'desc')
+        ->get();
 
         $data['recetas'] = RecetaResource::collection($recetas);
 
@@ -103,47 +98,38 @@ class RecetaController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-
-            $data = (new RecetaAdmin())->saveRecetas(
+            $receta = (new RecetaAdmin())->saveData(
+                $request->IdPunto,
+                now(),
                 $request->IdCuenta,
                 $request->IdServicio,
                 $request->IdMedico,
+                $request->detalles,
             );
-
-            return response()->json([
-                'data' => $data
-            ]);
+            // return new RecetaResource($receta);
             DB::connection('sigh')->commit();
-            return response()->json('Datos Guardados!');
+            return new RecetaResource($receta);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function update(RecetaRequest $request, Receta $receta)
+    public function update(RecetaRequest $request, RecetaAdmin $receta)
     {
-
-        $Fecha = Carbon::parse($request->Fecha)->format('Y-m-d H:i:00.000');
-
-        // $recetas = Receta::where([
-        //     'idCuentaAtencion' => $request->IdCuenta,
-        //     'idServicioReceta' => $request->IdServicio,
-        //     'idMedicoReceta' => $request->IdMedico,
-        // ])
-        // ->whereRaw("FechaReceta = {ts'$Fecha'}")
-        // ->with([
-        //     'puntoCarga',
-        //     'detalles.diagnostico',
-        // ])
-        // ->get();
-
         DB::connection('sigh')->beginTransaction();
         try {
-
-            return response()->json('Datos Guardados!');
+            $receta->saveData(
+                $request->IdPunto,
+                now(),
+                $request->IdCuenta,
+                $request->IdServicio,
+                $request->IdMedico,
+                $request->detalles,
+            );
+            // return new RecetaResource($receta);
             DB::connection('sigh')->commit();
-            return response()->json('Datos Guardados!');
+            return new RecetaResource($receta);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -155,8 +141,24 @@ class RecetaController extends Controller
         return new RecetaResource($receta);
     }
 
-    public function destroy($id)
+    public function destroy(RecetaAdmin $receta)
     {
-
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $receta->removeData();
+            // return response()->json(['deleted' => true]);
+            DB::connection('sigh')->commit();
+            return response()->json(['deleted' => true]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
+
+    public function ticket(Receta $receta)
+    {
+        $view = view('emergencia::tickets.receta', compact('receta'))->render();
+        // return $view;
+        return TicketGenerator::make($view, 80, 90);
+    }    
 }

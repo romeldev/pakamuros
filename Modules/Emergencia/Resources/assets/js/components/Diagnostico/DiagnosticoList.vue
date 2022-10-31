@@ -39,6 +39,10 @@
 
 <script>
 export default {
+    props: {
+        IdAtencion: { type: Number },
+    },
+
     data() {
         return {
             icon: 'mdi-file-eye-outline',
@@ -59,13 +63,7 @@ export default {
             items: [],
 
             meta: {},
-
-            IdAtencion: null,
         }
-    },
-
-    mounted() {
-        // this.getData('328586')
     },
 
     methods: {
@@ -78,8 +76,7 @@ export default {
             this.$emit('click:crud', {action, item, index})
         },
 
-        async getData(IdAtencion) {
-            this.IdAtencion = IdAtencion
+        async getData() {
             try {
                 this.loading = true
                 const params = {
@@ -87,6 +84,7 @@ export default {
                 }
                 const {data} = await this.form.get('/emergencia/atencion-diagnosticos', {params})
                 this.items = data.data
+                this.$emit('refresh:items', this.items)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -104,7 +102,9 @@ export default {
             }else{
                 this.items.push(item)
             }
-        }
+
+            this.$emit('refresh:items', this.items)
+        },
     }
 }
 </script>

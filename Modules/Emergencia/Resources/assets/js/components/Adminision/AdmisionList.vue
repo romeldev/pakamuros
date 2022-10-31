@@ -9,6 +9,7 @@
                             <v-icon @click="getData()">mdi-magnify</v-icon>
                         </v-btn>
                         <v-spacer></v-spacer>
+                        <v-btn color="info" small @click="consultaSIS()" class="mr-3"> Consulta SIS</v-btn>
                         <v-btn color="primary" small @click="clickCrud('create', null, null)">
                             <v-icon left>mdi-plus</v-icon>
                             Nuevo
@@ -112,12 +113,8 @@
                 :server-items-length="totalItems"
                 mobile-breakpoint="0"
             >
-                <template v-slot:[`item.FechaIngreso`]="{ item }" >
-                    {{ item.FechaIngreso | moment('DD/MM/YYYY') }}
-                </template>
-
-                <template v-slot:[`item.FechaEgreso`]="{ item }" >
-                    {{ item.FechaEgreso? ( $moment(item.FechaEgreso).format('DD/MM/YYYY')): '' }}
+                <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
+                    {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
                 <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
@@ -132,9 +129,9 @@
                     <v-btn @click="printInvoice(item )" icon small>
                         <v-icon small>mdi-receipt</v-icon>
                     </v-btn>
-                    <v-btn @click="printInvoice(item )" icon small>
+                    <!-- <v-btn @click="printInvoice(item )" icon small>
                         <v-icon small>mdi-file</v-icon>
-                    </v-btn>
+                    </v-btn> -->
                 </template>
             </v-data-table>
         </v-card-text>
@@ -166,8 +163,7 @@ export default {
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Historia', value: 'NroHistoriaClinica' },
                 // { text: 'F.Nacimiento', value: 'FechaNacimiento' },
-                { text: 'F.Ingreso', value: 'FechaIngreso' },
-                { text: 'F.Egreso', value: 'FechaEgreso' },
+                { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Llego AS', value: 'LlegoAlServicio' },
                 { text: 'Pago Consulta', value: 'text' },
@@ -210,11 +206,23 @@ export default {
     },
 
     methods: {
+
+        async consultaSIS() {
+            try {
+                const {data} = await this.form.get('/consulta-sis')
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+
+            }
+        },
+
         printInvoice(item) {
             const url = `/emergencia/admisiones/${item.IdAtencion}/bill`
             window.open(url,'_blank');
         },
-        printInvoice(item) {
+
+        printHistoria(item) {
             const url = `/emergencia/admisiones/${item.IdAtencion}/historia`
             window.open(url,'_blank');
         },

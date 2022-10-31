@@ -111,10 +111,35 @@ Route::group(['prefix' => 'buscar'], function () {
     Route::get('medicamentos/saldos', 'BuscarController@searchMedicamentosSaldos');
     Route::get('medicamentos/precios-saldos', 'BuscarController@searchMedicamentosPreciosSaldos');
     Route::get('persona', 'BuscarController@searchPersona');
+
+    Route::get('consulta-filiacion-sis', 'BuscarController@consultaFiliacionSis');
+    Route::get('procedimientos-precios-sis', 'BuscarController@searchProcedimientosPreciosSIS');
 });
 
 
 Route::get('common','CommonController@index');
+
+
+Route::get('consulta-sis', function() {
+
+    $cmd = 'C:\GalenHos\WebServiceSis\Debug\ProyectoWebService.exe';
+    $output=null;
+    $retval=null;
+    exec($cmd, $output, $retval);
+
+    dd([
+        'cmd' => $cmd,
+        'output' => $output,
+        'retval' => $retval,
+    ]);
+
+
+    // shell_exec('C:\GalenHos\WebServiceSis\Debug\ProyectoWebService.exe');
+
+    return 'ok';
+
+});
+
 /*
 Route::get('/test', function ()
 {

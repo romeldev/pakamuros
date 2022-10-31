@@ -36,6 +36,9 @@ class AtencionResource extends JsonResource
             'NroEstancias' => count($this->estancias),
             'LlegoAlServicio' => $ultimaEstancia->LlegoAlServicio,
             'IdUltimaEstancia' => $ultimaEstancia->IdEstanciaHospitalaria,
+
+            // CALCULADOS
+            'FechaHoraIngreso' => $this->FechaHoraIngreso,
         ];
     }
 }

@@ -3082,7 +3082,7 @@ class Procedure
 
 	public static function ServicioFinanciamientosPorNroCuenta($idCuentaAtencion) {
 		$data = self::DB()->select("EXEC ServicioFinanciamientosPorNroCuenta ?", [$idCuentaAtencion]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function LabResultadoModificar($idAnalisis, $idOrden, $resultadoAnalisis, $observacionResultado, $idUsuario, $fecha, $IdUsuarioAuditoria) {
@@ -3533,7 +3533,7 @@ class Procedure
 
 	public static function FarmaciaFinanciamientosPorNroCuenta($idCuentaAtencion) {
 		$data = self::DB()->select("EXEC FarmaciaFinanciamientosPorNroCuenta ?", [$idCuentaAtencion]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function FuentesFinanciamientosDevuelveIdTipoConceptoFarmacia($idFuenteFinanciamiento) {
@@ -3623,7 +3623,7 @@ class Procedure
 
 	public static function CatalogoBienesInsumosResumenSeleccionarPorFiltro($Filtro, $Order) {
 		$data = self::DB()->select("EXEC CatalogoBienesInsumosResumenSeleccionarPorFiltro ?,?", [$Filtro, $Order]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function ServicioBoletasPorIdPacienteIdCuenta($idPaciente, $idCuentaAtencion) {
@@ -5557,7 +5557,7 @@ class Procedure
 	}
 
 	public static function CamasLimpiaIdPaciente($lIdPaciente) {
-		$data = self::DB()->select("EXEC CamasLimpiaIdPaciente ?", [$lIdPaciente]);
+		$data = self::DB()->update("EXEC CamasLimpiaIdPaciente ?", [$lIdPaciente]);
 		return $data;
 	}
 
@@ -6813,7 +6813,7 @@ class Procedure
 
 	public static function FacturacionServicioPagosPorCuenta($idCuentaAtencion) {
 		$data = self::DB()->select("EXEC FacturacionServicioPagosPorCuenta ?", [$idCuentaAtencion]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function ServiciosDevuelveIdDepartamento($IdServicio) {
@@ -8998,7 +8998,7 @@ class Procedure
 	}
 
 	public static function FacturacionCuentasAtencionCerradoAutomatico($IdCuentaAtencion, $IdUsuarioAuditoria, $lcHoraCierre) {
-		$data = self::DB()->select("EXEC FacturacionCuentasAtencionCerradoAutomatico ?,?,?", [$IdCuentaAtencion, $IdUsuarioAuditoria, $lcHoraCierre]);
+		$data = self::DB()->update("EXEC FacturacionCuentasAtencionCerradoAutomatico ?,?,?", [$IdCuentaAtencion, $IdUsuarioAuditoria, $lcHoraCierre]);
 		return $data;
 	}
 
@@ -9149,7 +9149,7 @@ class Procedure
 
 	public static function farmSaldoTotalesSoloMayoresAcero($Filtro, $Order) {
 		$data = self::DB()->select("EXEC farmSaldoTotalesSoloMayoresAcero ?,?", [$Filtro, $Order]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function FacturacionPaquetesCEporIdPuntoCargaNrocuentaIdEspecialidad($idPuntoCarga, $IdCuentaAtencion, $IdEspecialidad) {
@@ -10859,7 +10859,7 @@ class Procedure
 
 	public static function FacturacionBienesPagosSeleccionarPorCuenta($idCuentaAtencion) {
 		$data = self::DB()->select("EXEC FacturacionBienesPagosSeleccionarPorCuenta ?", [$idCuentaAtencion]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function Enfermeria_RecDetalleModificarEstadoConcluido($idReceta, $idItem) {
@@ -11294,7 +11294,7 @@ class Procedure
 
 	public static function AtencionesSeleccionarPorIdPaciente($idPaciente, $idTipoServicio) {
 		$data = self::DB()->select("EXEC AtencionesSeleccionarPorIdPaciente ?,?", [$idPaciente, $idTipoServicio]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function HIS_TiposCondicionPaciente() {
@@ -13551,7 +13551,7 @@ class Procedure
 
 	public static function FacturacionCuentasAtencionSeleccionarPorIdPaciente($IdPaciente) {
 		$data = self::DB()->select("EXEC FacturacionCuentasAtencionSeleccionarPorIdPaciente ?", [$IdPaciente]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function TiposCamaEliminar($IdTipoCama, $IdUsuarioAuditoria) {
@@ -14111,7 +14111,7 @@ class Procedure
 
 	public static function CajaComprobantesPagoSeleccionarPagosACuentaPorIdCuenta($idCuentaAtencion, $idProducto) {
 		$data = self::DB()->select("EXEC CajaComprobantesPagoSeleccionarPagosACuentaPorIdCuenta ?,?", [$idCuentaAtencion, $idProducto]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function HIS_DetalleDx_VerificaModificar($IdHisDetalle, $IdCIE, $IdSubClasificacionDX, $CodLAB, $IdUsuarioAuditoria) {
@@ -15201,7 +15201,7 @@ class Procedure
 
 	public static function HistoriasClinicasXIdPaciente($IdPaciente) {
 		$data = self::DB()->select("EXEC HistoriasClinicasXIdPaciente ?", [$IdPaciente]);
-		return $data;
+		return collect($data)->first();
 	}
 
 	public static function CQxEtapasSeleccionarPorId($IdCQxEtapas) {
@@ -17441,7 +17441,7 @@ class Procedure
 
 	public static function AtencionesXidPaciente($lnIdPaciente) {
 		$data = self::DB()->select("EXEC AtencionesXidPaciente ?", [$lnIdPaciente]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function ProveedoresModificar($idProveedor, $Ruc, $RazonSocial, $email, $direccion, $IdUsuarioAuditoria) {
@@ -17595,7 +17595,7 @@ class Procedure
 	}
 
 	public static function FacturacionCuentasAtencionPendientePagoSeguro($IdCuentaAtencion, $IdUsuarioAuditoria, $lcHoraCierre, $lnDeudaPendiente) {
-		$data = self::DB()->select("EXEC FacturacionCuentasAtencionPendientePagoSeguro ?,?,?,?", [$IdCuentaAtencion, $IdUsuarioAuditoria, $lcHoraCierre, $lnDeudaPendiente]);
+		$data = self::DB()->update("EXEC FacturacionCuentasAtencionPendientePagoSeguro ?,?,?,?", [$IdCuentaAtencion, $IdUsuarioAuditoria, $lcHoraCierre, $lnDeudaPendiente]);
 		return $data;
 	}
 
@@ -17664,10 +17664,10 @@ class Procedure
 		// SELECT
 		// 	dbo.FactOrdenServicioPagos.idOrdenPago,
 		// 	dbo.FactOrdenServicio.IdCuentaAtencion,
-		// 	dbo.FactOrdenServicio.FechaCreacion, 
+		// 	dbo.FactOrdenServicio.FechaCreacion,
 		// 	dbo.Atenciones.IdAtencion,
 		// 	dbo.FactOrdenServicio.IdPuntoCarga,
-		// 	dbo.FactOrdenServicioPagos.idOrden 
+		// 	dbo.FactOrdenServicioPagos.idOrden
 		// FROM dbo.FactOrdenServicio
 		// 	INNER JOIN dbo.Atenciones ON dbo.FactOrdenServicio.IdCuentaAtencion = dbo.Atenciones.IdCuentaAtencion
 		// 	INNER JOIN dbo.FactOrdenServicioPagos ON dbo.FactOrdenServicio.IdOrden = dbo.FactOrdenServicioPagos.idOrden
@@ -17683,7 +17683,7 @@ class Procedure
 		->select(
 			'FactOrdenServicioPagos.idOrdenPago',
 			'FactOrdenServicio.IdCuentaAtencion',
-			'FactOrdenServicio.FechaCreacion', 
+			'FactOrdenServicio.FechaCreacion',
 			'Atenciones.IdAtencion',
 			'FactOrdenServicio.IdPuntoCarga',
 			'FactOrdenServicioPagos.idOrden',

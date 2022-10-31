@@ -1,20 +1,21 @@
 <template>
     <div>
-        <v-btn @click="click()">CLICK</v-btn>
-
-        <BuscarEstablecimiento ref="BuscarEstablecimiento" />
+        <Recetas
+             ref="Recetas"
+        />
     </div>
 </template>
 
 <script>
+import Recetas from './../components/Receta/Index.vue'
 
 export default {
-
+    components: {
+        Recetas
+    },
 
     methods: {
-        click() {
-            this.$refs.BuscarEstablecimiento.openForm()
-        },
+        
     }
 }
 </script>

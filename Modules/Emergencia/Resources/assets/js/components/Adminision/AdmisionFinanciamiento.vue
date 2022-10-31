@@ -3,6 +3,7 @@
         <v-card-subtitle class="d-flex">
             FINANCIAMIENTO {{form.idSiasis}}
             <v-spacer></v-spacer>
+
             <v-btn color="info" x-small class="ml-3" rounded outlined
                 @click="getAfiliacion(this.form.IdPaciente)"
                 :loading="loadingAfiliacion"
@@ -37,7 +38,6 @@
                         :loading="loadingTiposFinanciamiento"
                     ></v-select>
                 </v-col>
-
                 <!-- CodigoPrestacion -->
                 <v-col cols="12">
                     <v-autocomplete dense
@@ -74,7 +74,6 @@ export default {
             loadingServiciosSIS: false,
         }
     },
-
     methods: {
 
         async getAfiliacion(IdPaciente) {
@@ -102,7 +101,7 @@ export default {
                 // this.form.idSiasis = null
                 // this.form.IdFuenteFinanciamiento = null
                 // this.form.IdFormaPago = null
-                // // console.log(error.message)
+                console.log(error.message)
                 this.$toast('error', 'No se pudo recuperar los servicios SIS')
             } finally {
                 this.loadingAfiliacion = false
@@ -130,7 +129,7 @@ export default {
 
                 this.sisServicios = data.map( item => {
                     return {
-                        value: item.dServicioCodigo, 
+                        value: item.dServicioCodigo,
                         text: item.dServicioCodigo+'- '+item.dServicio
                     }
                 })

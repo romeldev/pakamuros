@@ -25,8 +25,8 @@ class AtencionEmergencia extends ModelSIGH {
         'IdGrupoOcupacionalALAB',
         'IdTipoAgenteAGAN',
         // ANAMNESIS
-        'Motivo',           // old
-        'TE',               //old
+        'Motivo',
+        'TE',
         'Relato',
         'Antecedentes',
         'EFGeneral',
@@ -34,15 +34,10 @@ class AtencionEmergencia extends ModelSIGH {
         'EFCardiovascular',
         'EFAbdomen',
         'EFNeurologico',
-        'EFGentouriano',    //old
+        'EFGentouriano',
         'EFLocomotor',
-        'Otros',            //old
+        'Otros',
         'Evolucion',
-
-        'TiempoEnfermedad', //new
-        'MotivoConsulta',   //new
-        'EFGenitorurinario',//new
-        'EFOtros',          //new
     ];
 
     protected $casts = [

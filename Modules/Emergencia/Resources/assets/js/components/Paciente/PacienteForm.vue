@@ -549,7 +549,7 @@ export default {
                 this.form.DireccionDomicilio = persona.DireccionDomicilio
                 this.form.IdDistritoDomicilio = persona.IdDistritoDomicilio
                 this.form.IdPaisDomicilio = persona.IdPaisDomicilio
-                this.form.NombreDistritoDomicilio = persona.Distrito
+                this.form.DistritoDomicilio = persona.Distrito
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

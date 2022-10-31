@@ -18,10 +18,19 @@ class RecetaResource extends JsonResource
     {
         return [
             'IdReceta' => $this->idReceta,
+            'IdCuenta' => $this->idCuentaAtencion,
+            'IdServicio' => $this->idServicioReceta,
+            'IdMedico' => $this->idMedicoReceta,
+            'IdPunto' => $this->IdPuntoCarga,
+            'Fecha' => $this->FechaReceta,
+            
             'IdEstado' => $this->idEstado,
-            'IdPuntoCarga' => $this->IdPuntoCarga,
-            'PuntoCarga' => $this->puntoCarga->Descripcion,
-            'detalles' => $this->getDetalles()
+            'detalles' => $this->getDetalles(),
+
+            //RELACIONES
+            'Medico' => $this->medico->empleado->ApellidosNombres,
+            'Servicio' => $this->servicio->Nombre,
+            'Estado' => $this->estado->Estado,
         ];
     }
 

@@ -14,6 +14,7 @@ class AddPadreColumnsToPacientesTable extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('pacientes', function (Blueprint $table) {
+            // dd( !Schema::connection('sigh')->hasColumn('pacientes', 'padreTipoDocumento') );
             $table->integer('padreTipoDocumento')->nullable();
             $table->text('padreDocumento')->nullable();
             $table->text('padreApellidoPaterno')->nullable();

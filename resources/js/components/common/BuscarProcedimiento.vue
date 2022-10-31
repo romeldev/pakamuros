@@ -35,6 +35,7 @@
                         item-key="IdProducto"
                         v-model="selected"
                         show-select
+                        mobile-breakpoint="0"
                     >
                         <template v-slot:[`item.actions`]="{ item }" >
                             <v-btn icon @click="selectItem(item)" title="Seleccionar">
@@ -63,6 +64,11 @@
 
 <script>
 export default {
+
+    props: {
+        apiResource: { type: String, default: '/buscar/procedimientos' }
+    },
+
     data() {
         return {
             icon: 'mdi-cube',
@@ -118,7 +124,7 @@ export default {
                 const params = {
                     ...this.form.data()
                 }
-                const {data} = await this.form.get('/buscar/procedimientos', {params})
+                const {data} = await this.form.get(this.apiResource, {params})
 
                 this.items = data.procedimientos.map( x => {
                     x.IdProducto = parseInt(x.IdProducto)

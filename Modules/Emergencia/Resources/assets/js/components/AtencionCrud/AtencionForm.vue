@@ -219,6 +219,8 @@
 
             </v-card-text>
             <v-card-actions>
+                <span v-if="deudasText">{{ deudasText }}</span>
+
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
@@ -345,7 +347,7 @@ export default {
             loadingMedicos: false,
             loadingCamas: false,
 
-            jotPaciente: false, //solo una ves
+            deudasText: null,
         }
     },
 
@@ -376,6 +378,7 @@ export default {
                 this.form.IdTipoEdad = paciente.IdTipoEdad
                 this.form.IdTipoSexo = paciente.IdTipoSexo
                 this.$refs.atencionFinanciamiento.getAfiliacion(paciente.IdPaciente)
+                
             }
         },
 
@@ -537,6 +540,8 @@ export default {
                 this.saving = false
             }
         },
+
+        
     }
 }
 </script>

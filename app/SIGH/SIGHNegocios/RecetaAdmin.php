@@ -9,56 +9,18 @@ use App\SIGH\SIGHMaster\CatalogoServicioHosp;
 
 class RecetaAdmin extends Receta {
 
-
-    public static function saveRecetas($IdCuenta, $IdServicio, $IdMedico, $FechaReceta=null)
+    public function saveData($IdPuntoCarga, $FechaReceta, $IdCuenta, $IdServicio, $IdMedico, $detalles=[])
     {
-        $FechaReceta = $FechaReceta?? now()->format('d-m-Y H:i');
-        $request = request();
-
-        $recetas = [];
-
-        $recetaKeys = [ 'farmacia', 'anatomia', 'banco', 'ecografiaG', 'ecografiaO', 'farmacia', 'otrosCpt', 'patologia', 'rayos', 'tomografia' ]; // sin farmacia
-
-        foreach($recetaKeys as $recetaKey)
-        {
-            if($request["$recetaKey.IdReceta"] || isset($request["$recetaKey.detalles"][0]) ){
-                $detalles = $request["$recetaKey.detalles"];
-                $IdReceta = $request["$recetaKey.IdReceta"];
-                $IdPuntoCarga = $request["$recetaKey.IdPuntoCarga"];
-    
-                $recetas[]= (new RecetaAdmin)->saveReceta(
-                    $IdReceta,
-                    $IdPuntoCarga,
-                    $FechaReceta,
-                    $IdCuenta,
-                    $IdServicio,
-                    $IdMedico,
-                    $detalles
-                );
-            }
-        }
-
-        return [
-            'IdCuenta' => $IdCuenta,
-            'IdServicio' => $IdServicio,
-            'IdMedico' => $IdMedico,
-            'FechaReceta' => $FechaReceta,
-            'recetas' => $recetas
-        ];
-    }
-
-    public function saveReceta($IdReceta=null, $IdPuntoCarga, $FechaReceta, $IdCuenta, $IdServicio, $IdMedico, $detalles=[])
-    {
-        $receta = $IdReceta? Receta::find($IdReceta): new Receta();
-        $receta->IdPuntoCarga = $IdPuntoCarga;
-        $receta->FechaReceta = $FechaReceta;
-        $receta->idCuentaAtencion = $IdCuenta;
-        $receta->idServicioReceta = $IdServicio; 
-        $receta->idMedicoReceta = $IdMedico;
-        $receta->idEstado = 1; // Registrado
-        $receta->save();
-
+        $isNew = !$this->idReceta;
         $detalles = collect($detalles);
+
+        $this->IdPuntoCarga = $IdPuntoCarga;
+        $this->FechaReceta = $FechaReceta;
+        $this->idCuentaAtencion = $IdCuenta;
+        $this->idServicioReceta = $IdServicio; 
+        $this->idMedicoReceta = $IdMedico;
+        $this->idEstado = 1; // Registrado
+        $this->save();
 
         $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuenta);
 
@@ -69,7 +31,9 @@ class RecetaAdmin extends Receta {
             ->whereIn('IdProducto', $detalles->pluck('IdItem')->toArray())
             ->get();
 
-        if($IdReceta) $receta->detalles()->delete(); //solo en modificar
+        if(!$isNew){ //solo en modificar
+            $x = $this->detalles()->delete();
+        }
 
         $detalles = $detalles->map(function($row) use ($serviciosHos){
             // consulta financiamiento del catalogo
@@ -97,9 +61,16 @@ class RecetaAdmin extends Receta {
             return new RecetaDetalle($body);
         });
 
-        $receta->detalles()->saveMany($detalles);
-        $receta->load('detalles');
-        // dd($receta->toArray());
-        return $receta;
+
+        $this->detalles()->saveMany($detalles);
+        $this->load('detalles');
+        // dd('receta', $this->toArray());
+        return $this;
+    }
+
+    public function removeData()
+    {
+        $this->detalles()->delete();
+        return $this->delete();
     }
 }

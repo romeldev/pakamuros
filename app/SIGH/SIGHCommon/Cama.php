@@ -9,8 +9,11 @@ use App\SIGH\SIGHMaster\TipoCama;
 class Cama extends ModelSIGH {
 
     protected $table = 'camas';
-    
+
     protected $primaryKey = 'IdCama';
+
+    CONST ESTADO_DISPONIBLE = 1;
+    CONST ESTADO_OCUPADA = 3;
 
     protected $fillable = [
         'Codigo',
@@ -51,6 +54,23 @@ class Cama extends ModelSIGH {
     public function tipoCama()
     {
         return $this->belongsTo(TipoCama::class, 'IdTiposCama', 'IdTipoCama');
+    }
+
+    public static function limpiarCamas($IdPaciente)
+    {
+        $camas = Cama::where('IdPaciente', $IdPaciente)->update(['IdEstadoCama' => Cama::ESTADO_DISPONIBLE]);
+        return $camas;
+    }
+
+    public static function ocupar($IdCama, $IdPaciente)
+    {
+        Cama::limpiarCamas($IdPaciente);
+        $cama = Cama::find($IdCama);
+        $cama->update([
+            'IdEstadoCama' => Cama::ESTADO_OCUPADA,
+            'IdPaciente' => $IdPaciente
+        ]);
+        return $cama;
     }
 
     public static function ActualizarIdPaciente($IdPaciente, $IdCama=null) {

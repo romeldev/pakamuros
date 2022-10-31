@@ -12,17 +12,14 @@
 
         <v-card-text v-show="expand" class="pa-0">
             <ul class="list-items">
-                <li
-                    v-for="(prop, key) in showProps"
-                    :key="key"
-                >
-                    <span v-if="prop.value=='FechaHoraIngreso'">
-                        {{prop.text}} {{ _FechaIngreso }}
-                    </span>
-                    <span v-else>
-                        {{prop.text}} : {{ item[prop.value]}}
-                    </span>
-                </li>
+                <li>Cuenta : {{ atencion.IdCuenta }}</li>
+                <li>Tipo Servicio : {{ atencion.TipoServicio }}</li>
+                <li>Origen : {{ atencion.Origen }}</li>
+                <li>Servicion Ingreso : {{ atencion.ServicioIngreso }}</li>
+                <li>Medico Ingreso : {{ atencion.MedicoIngreso }}</li>
+                <li>Fecha : {{ atencion.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}</li>
+                <li>Gravedad : {{ atencion.Gravedad }}</li>
+                <li>Financiamiento : {{ atencion.FuenteFinanciamiento }}</li>
             </ul>
         </v-card-text>
     </v-card>
@@ -30,48 +27,16 @@
 
 <script>
 export default {
+    props: {
+        atencion: { type: Object, default: () => {} },
+        loading: { type: Boolean, default: false },
+    },
+
     data() {
         return {
             icon: 'mdi-file',
             title: 'ADMISION',
             expand: true,
-            loading: false,
-
-            item: { },
-
-            showProps: [
-                { text: 'Tipo Servicio', value: 'TipoServicio' },
-                { text: 'Origen', value: 'Origen' },
-                { text: 'Servicio Ingreso', value: 'ServicioIngreso' },
-                { text: 'Medico Ingreso', value: 'MedicoIngreso' },
-                { text: 'Fecha', value: 'FechaHoraIngreso' },
-                { text: 'Gravedad', value: 'Gravedad' },
-                { text: 'Financiamiento', value: 'TipoFinanciamiento' },
-            ],
-        }
-    },
-
-    mounted() {
-        // this.getData('328586')
-    },
-
-    computed: {
-        _FechaIngreso() {
-            return this.item.FechaHoraIngreso? this.$moment(this.item.FechaHoraIngreso).format('DD/MM/YYYY HH:mm'): '' 
-        }
-    },
-
-    methods: {
-        async getData(IdAtencion) {
-            try {
-                this.loading = true
-                const {data} = await axios.get(`/emergencia/atenciones/${IdAtencion}/info`)
-                this.item = data.data
-            } catch (error) {
-                this.$toast('error', 'No se pudo cargar los datos de la admision')
-            } finally {
-                this.loading = false
-            }
         }
     },
 }

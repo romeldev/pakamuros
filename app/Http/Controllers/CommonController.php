@@ -23,7 +23,10 @@ use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
 use App\SIGH\SIGHMaster\CentroPoblado as SIGHMasterCentroPoblado;
+use App\SIGH\SIGHMaster\DocIdentidad;
 use App\SIGH\SIGHMaster\TipoServicio;
+use App\SIGH\SIGHModels\SIS\TipoDocumento;
+use App\SIGH\SIGHModels\SIS\TipoFormato;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\TiposDonante;
@@ -231,5 +234,22 @@ class CommonController extends Controller
         }
         return response()->json($data);
     }
+
+
+    public function getMetaConsultaFiliacionSis(Request $request) {
+        $data['documentos'] = TipoDocumento::whereIn('ide_IdTipoDocumento', [1,3])->orderBy('ide_IdTipoDocumento')->displaySelect(); 
+        $data['formatos'] = ProcedureSIS::TipoFormatoSIS()->map(function($item, $index) {
+            return [
+                'value' => $index.'-'.$item->lot_IdTablaSiasis,
+                'text' => $item->lot_IdTablaSiasis.' = '.$item->tfrm_Descripcion.' ('.$item->tfrm_Descripcion.')'
+            ];
+        });
+        // $data['formatos'] = TipoFormato::where([
+        //     'tfrm_Atencion' => 'S',
+        //     'tfrm_IdEstado' => 0
+        // ])->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
 
 }

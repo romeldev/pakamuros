@@ -279,7 +279,7 @@ class ProcedureSIS
 
 	public static function TipoFormatoSIS() {
 		$data = self::DB()->select("EXEC TipoFormatoSIS ", []);
-		return $data;
+		return collect($data);
 	}
 
 	public static function EstablecimientosSinRENAESenSIS() {

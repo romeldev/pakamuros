@@ -17,6 +17,7 @@ use Modules\Emergencia\Http\Resources\AtencionFormResource;
 use Modules\Emergencia\Http\Resources\AtencionInfoResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
 use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
+use Modules\Emergencia\Http\Resources\AtencionShowInConsultaResource;
 
 class AtencionController extends Controller
 {
@@ -145,6 +146,11 @@ class AtencionController extends Controller
         return $data;
     }
 
+    public function showInConsulta(Atencion $atencion)
+    {
+        return new AtencionShowInConsultaResource($atencion);
+    }
+
     public function destroy($id)
     {
         dd('destroy', $id);
@@ -181,8 +187,8 @@ class AtencionController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $atencionEmergencia = AtencionEmergencia::firstWhere('IdAtencion', $IdAtencion);
-            $atencionEmergencia->TiempoEnfermedad = $request->TiempoEnfermedad;
-            $atencionEmergencia->MotivoConsulta = $request->MotivoConsulta;
+            $atencionEmergencia->TE = $request->TE;
+            $atencionEmergencia->Motivo = $request->Motivo;
             $atencionEmergencia->Relato = $request->Relato;
             $atencionEmergencia->Antecedentes = $request->Antecedentes;
             $atencionEmergencia->EFGeneral = $request->EFGeneral;
@@ -190,9 +196,9 @@ class AtencionController extends Controller
             $atencionEmergencia->EFCardiovascular = $request->EFCardiovascular;
             $atencionEmergencia->EFAbdomen = $request->EFAbdomen;
             $atencionEmergencia->EFNeurologico = $request->EFNeurologico;
-            $atencionEmergencia->EFGenitorurinario = $request->EFGenitorurinario;
+            $atencionEmergencia->EFGentouriano = $request->EFGentouriano;
             $atencionEmergencia->EFLocomotor = $request->EFLocomotor;
-            $atencionEmergencia->EFOtros = $request->EFOtros;
+            $atencionEmergencia->Otros = $request->Otros;
             $atencionEmergencia->Evolucion = $request->Evolucion;
             $atencionEmergencia->save();
             DB::connection('sigh')->commit();

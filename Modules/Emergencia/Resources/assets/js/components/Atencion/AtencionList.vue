@@ -5,14 +5,14 @@
                 <v-col cols="12" class="d-flex">
                     <v-icon left>{{icon}}</v-icon>
                         {{ title }}
-                        <v-btn icon class="ml-3" :loading="loading">
-                            <v-icon @click="getData()">mdi-magnify</v-icon>
-                        </v-btn>
-                        <v-spacer></v-spacer>
-                        <v-btn color="primary" small @click="clickCrud('create', null, null)">
-                            <v-icon left>mdi-plus</v-icon>
-                            Nuevo
+                    <v-btn icon class="ml-3" :loading="loading">
+                        <v-icon @click="getData()">mdi-magnify</v-icon>
                     </v-btn>
+                    <v-spacer></v-spacer>
+                    <!-- <v-btn color="primary" small @click="clickCrud('create', null, null)">
+                        <v-icon left>mdi-plus</v-icon>
+                        Nuevo
+                    </v-btn> -->
                 </v-col>
 
                 <!-- fitro -->
@@ -112,12 +112,8 @@
                 :server-items-length="totalItems"
                 mobile-breakpoint="0"
             >
-                <template v-slot:[`item.FechaIngreso`]="{ item }" >
-                    {{ item.FechaIngreso | moment('DD/MM/YYYY') }}
-                </template>
-
-                <template v-slot:[`item.FechaEgreso`]="{ item }" >
-                    {{ item.FechaEgreso? ( $moment(item.FechaEgreso).format('DD/MM/YYYY')): '' }}
+                <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
+                    {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
                 <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
@@ -152,7 +148,7 @@
                                 <v-list-item-title>Confirmar Deriv.</v-list-item-title>
                             </v-list-item>
 
-                            <v-list-item @click="$router.push({name: 'emer.consulta', params: { id: item.IdAtencion }, query: { p: item.IdPaciente } })">
+                            <v-list-item @click="$router.push({name: 'emer.consulta', params: { id: item.IdAtencion } })">
                                 <v-list-item-title>Consulta Medica</v-list-item-title>
                             </v-list-item>
 
@@ -199,8 +195,7 @@ export default {
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Historia', value: 'NroHistoriaClinica' },
                 // { text: 'F.Nacimiento', value: 'FechaNacimiento' },
-                { text: 'F.Ingreso', value: 'FechaIngreso' },
-                { text: 'F.Egreso', value: 'FechaEgreso' },
+                { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Llego AS', value: 'LlegoAlServicio' },
                 { text: 'Pago Consulta', value: 'text' },

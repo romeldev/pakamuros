@@ -24,6 +24,8 @@ use App\SIGH\SIGHMaster\Ocupacion;
 use App\SIGH\SIGHMaster\OrigenAtencion;
 use App\SIGH\SIGHMaster\Pais;
 use App\SIGH\SIGHMaster\Procedencia;
+use App\SIGH\SIGHMaster\RecetaDosis;
+use App\SIGH\SIGHMaster\RecetaVia;
 use App\SIGH\SIGHMaster\Sexo;
 use App\SIGH\SIGHMaster\SubClasificacionDx;
 use App\SIGH\SIGHMaster\SuSaludUPS;
@@ -398,6 +400,13 @@ class CommonController extends Controller
         $scQuery = SubClasificacionDx::query();
         $request->IdClasificacionDx && $scQuery->where('IdClasificacionDx', $request->IdClasificacionDx);
         $data['subClasificacionesDiagnostico'] = $scQuery->displaySelect();
+        return response()->json($data);
+    }
+
+    public function getMetaRecetaForm($request)
+    {
+        $data['vias'] = RecetaVia::displaySelect();
+        $data['dosis'] = RecetaDosis::displaySelect();
         return response()->json($data);
     }
 

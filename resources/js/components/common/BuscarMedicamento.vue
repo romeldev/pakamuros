@@ -8,33 +8,55 @@
     >
         <v-card>
             <v-card-title>
-                <v-icon v-if="icon" left>{{ icon }}</v-icon>
-                {{ title }}
-                <v-spacer></v-spacer>
-                <v-text-field solo dense single-line
-                    type="search"
-                    label="Buscar..."
-                    v-model="search"
-                    hide-details="auto"
-                    :error="form.errors.has('search')"
-                    :error-message="form.errors.get('search')"
-                ></v-text-field>
-            </v-card-title>
-            <v-card-text class="px-0 pb-0">
-                <v-data-table  dense
-                    :fixed-header="!$vuetify.breakpoint.xsOnly"
-                    :height="!$vuetify.breakpoint.xsOnly ?'320px': 'auto'"
+                <v-row>
+                    <v-col cols="12" class="pb-0">
+                        <v-icon v-if="icon" left>{{ icon }}</v-icon>
+                            {{ title }}
+                            <v-spacer></v-spacer>
+                    </v-col>
+                    
+                    <v-col cols="12" sm="6">
+                        <v-select solo dense single-line
+                            :items="opcionesFarmacias"
+                            label="Farmacia"
+                            v-model="form.IdFarmacia"
+                            hide-details="auto"
+                            :error="form.errors.has('IdFarmacia')"
+                            :error-message="form.errors.get('IdFarmacia')"
+                            @change="getData()"
+                        ></v-select>
+                    </v-col>
 
+                    <v-col cols="12" sm="6">
+                        <v-text-field solo dense single-line
+                            type="search"
+                            label="Medicamento"
+                            v-model="form.Medicamento"
+                            hide-details="auto"
+                            :error="form.errors.has('Medicamento')"
+                            :error-message="form.errors.get('Medicamento')"
+                            @search="getData()"
+                        ></v-text-field>
+                    </v-col>
+                </v-row>
+            </v-card-title>
+
+            <v-card-text class="px-0 pb-0">
+                <v-data-table dense
+                    :fixed-header="!$vuetify.breakpoint.xsOnly"
+                    :height="!$vuetify.breakpoint.xsOnly ?'350px': 'auto'"
                     :headers="headers"
                     :items="items"
-                    :loading="loading"
-                    :search="search"
                     disable-sort
-                    disable-pagination
-                    hide-default-footer
+                    disable-filtering
+
                     item-key="IdProducto"
                     v-model="selected"
                     show-select
+
+                    :loading="loading"
+                    :options.sync="options"
+                    :server-items-length="totalItems"
                 >
                     <template v-slot:[`item.actions`]="{ item }" >
                         <v-btn icon @click="selectItem(item)" title="Seleccionar">
@@ -57,6 +79,7 @@
                     Agregar
                 </v-btn>
             </v-card-actions>
+
         </v-card>
     </v-dialog>
 </template>
@@ -71,7 +94,8 @@ export default {
             dialog: false,
             search: "",
             form: new Form({
-
+                IdFarmacia: -1, // todos los items
+                Medicamento: null,
             }),
 
             headers: [
@@ -82,18 +106,59 @@ export default {
             selected: [],
 
             items: [],
+            loading: false,
+
+            farmacias: [],
+            loadingFarmacias: false,
+            loadedFarmacias: false,
+
+            getDataAtInit: true,
+
+            options: {
+                page: 1,
+                itemsPerPage: 10,
+            },
+            totalItems: 0,
+        }
+    },
+
+    watch: {
+        options: {
+            deep: true,
+            handler () {
+                this.getData()
+            },
+        },
+    },
+
+    computed: {
+        opcionesFarmacias(){
+            return [
+                { text: 'TODOS LOS ITEMS', value: -1 },
+                { text: 'SOLO ITEMS CON SALDOS', value: 0 },
+                ...this.farmacias
+            ]
         }
     },
 
     methods: {
+
         selectItem(item) {
             this.$emit('selected', item)
         },
 
-        openForm() {
+        async openForm() {
             this.selected = []
             this.dialog = true
-            this.buscar()
+
+            if(!this.loadedFarmacias){
+                this.getFarmacias()
+            }
+
+            // if(this.getDataAtInit){
+            //     this.getData()
+            //     this.getDataAtInit = false
+            // }
         },
 
         closeForm() {
@@ -107,19 +172,34 @@ export default {
             this.items = []
         },
 
-        async buscar() {
+        async getFarmacias() {
             try {
-                this.loading = true
+                this.loadingFarmacias = true
+                const data = await this.$store.dispatch('repo/farm/farmaciasParaRecetas')
+                this.farmacias = data
+                this.loadedFarmacias = true
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingFarmacias = false
+            }
+        },
+
+        async getData() {
+            try {
+                this.selected = []
                 this.items = []
+                this.loading = true
                 const params = {
                     ...this.form.data()
                 }
                 const {data} = await this.form.get('/buscar/medicamentos', {params})
 
-                this.items = data.items.map( x => {
+                this.items = data.items.data.map( x => {
                     x.IdProducto = parseInt(x.IdProducto)
                     return x;
                 })
+                this.totalItems = data.items.total
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

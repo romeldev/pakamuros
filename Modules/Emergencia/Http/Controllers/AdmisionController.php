@@ -10,6 +10,11 @@ use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\AtencionRequest;
 use Modules\Emergencia\Http\Resources\AtencionFormResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
+use Illuminate\Support\Facades\Validator;
+use Modules\Emergencia\Http\Requests\AdmisionConsultaTriajeRequest;
+use Modules\Emergencia\Http\Resources\TriajeResource;
+use Modules\Emergencia\Models\Triaje;
+
 // use Barryvdh\DomPDF\Facade\Pdf;
 
 class AdmisionController extends Controller
@@ -89,7 +94,7 @@ class AdmisionController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $atencion->saveData($request);
-            // return new AtencionResource($atencion);
+            return new AtencionResource($atencion);
             DB::connection('sigh')->commit();
             return new AtencionResource($atencion);
         } catch (\Exception $e) {
@@ -137,5 +142,60 @@ class AdmisionController extends Controller
         $pdf->setPaper($customPaper);
         $pdf->loadHTML($view);
         return $pdf->stream();
+    }
+
+    public function consultaTriaje(AdmisionConsultaTriajeRequest $request)
+    {
+        $triaje = Triaje::where([
+            'id' => $request->IdTriajeIngreso,
+            'Tipo' => Triaje::TIPO_PREADMIN,
+            'IdTipoServicio' => Triaje::TIPO_SERVICIO_EM,
+        ])->first();
+
+        return new TriajeResource($triaje);
+    }
+
+    public function verificarHospitalizado(Request $request)
+    {
+        $data = AtencionAdmin::BuscaSiEstaHospitalizado($request->IdPaciente, 2);
+        return response()->json($data);
+    }
+
+    public function cerrarCuenta(Request $request, Atencion $atencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            // 1. Verificamos que la cuenta este abierta
+            $cuenta = $atencion->cuenta;
+
+            $estadosCta = [
+                4,  //Pagado
+                5,  //Cerrado
+                9,  //Anulado
+                11, //Pendiente pago seguros
+                13, //Cerrado Automatico
+                14  //Con Alta Adm,deuda y  Garante
+            ];
+
+            if( in_array($cuenta->IdEstado, $estadosCta)===false) {
+                AtencionAdmin::CerrarCuenta($cuenta->IdCuentaAtencion);
+                $data = [
+                    'status' => true,
+                    'message' => 'Cuenta cerrada'
+                ];
+            }else {
+                $data = [
+                    'status' => false,
+                    'message' => 'No se puede cerrar la cuenta con estado "'. $cuenta->estado->Descripcion.'"',
+                ];
+            }
+
+            // return response()->json(['data' => $data]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $data]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }

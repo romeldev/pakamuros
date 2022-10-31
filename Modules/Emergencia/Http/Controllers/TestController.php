@@ -34,8 +34,10 @@ use App\SIGH\SIGHMaster\CatalogoServicioHosp;
 use App\SIGH\SIGHMaster\Especialidad;
 use App\SIGH\SIGHMaster\Idioma;
 use App\SIGH\SIGHMaster\Procedencia;
+use App\SIGH\SIGHNegocios\AtencionAdmin;
 use App\SIGH\SIGHNegocios\ReglasAdminision;
 use App\SIGH\SIGHNegocios\ReglasComunes;
+use App\SIGH\SIGHSis\ReglasFacturacion;
 use App\SIGH\SIGHSis\ReglasSISgalenhos;
 use App\User;
 use Carbon\Carbon;
@@ -48,14 +50,23 @@ use sghTipoEstados;
 use sghTipoServicio;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schema;
 use Modules\Emergencia\Models\Triaje;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $paciente = Paciente::firstWhere('NroDocumento', '27264421');
+        DB::connection('sigh')->beginTransaction();
+        try {
+
+            DB::connection('sigh')->commit();
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            dd($e->getMessage());
+        }
     }
+
 
     public function generateCamasPorObservacion()
     {

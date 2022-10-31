@@ -94,6 +94,7 @@ export default {
             ],
 
             headersProducto: [
+                { value: 'idPuntoCarga', text: 'PUNTO' },
                 { value: 'Codigo', text: 'CODIGO' },
                 { value: 'Descripcion', text: 'DESCRIPCION' },
                 { value: 'Cantidad', text: 'CANT' },

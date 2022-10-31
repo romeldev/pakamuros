@@ -5,7 +5,13 @@ export default {
     items: [
         {
             icon: "mdi-file-document-outline",
-            title: "Admision",
+            title: "Zebra",
+            to: { name: "hospitalizacion.admision" },
+            clave: "AdmisionConsultorioEmerg",
+        },
+        {
+            icon: "mdi-file-document-outline",
+            title: "Admision (nueva)",
             to: {name: "emer.admisiones"},
             clave: "AdmisionConsultorioEmerg",
         },

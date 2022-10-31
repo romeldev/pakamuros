@@ -36,10 +36,14 @@ Route::prefix('emergencia')->group(function() {
     ]);
     Route::get('/admisiones/{atencion}/bill', 'AdmisionController@bill');
     Route::get('/admisiones/{atencion}/historia', 'AdmisionController@historia');
+    Route::get('/admisiones/consulta/triaje-ingreso', 'AdmisionController@consultaTriaje');
+    Route::post('/admisiones/{atencion}/cerrar-cuenta', 'AdmisionController@cerrarCuenta');
+    Route::get('/admisiones/verificar/hospitalizado', 'AdmisionController@verificarHospitalizado');
 
 
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');
     Route::get('/atenciones/{atencion}/info-estancias', 'AtencionController@infoEstancias');
+    Route::get('/atenciones/{atencion}/show-in-consulta', 'AtencionController@showInConsulta');
 
 
     // ANAMNESIS
@@ -47,7 +51,6 @@ Route::prefix('emergencia')->group(function() {
     Route::post('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@saveAnamnesis');
 
 
-    Route::get('/atenciones/{atencion}/en-receta', 'AtencionController@showEnReceta');
 
     Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
     Route::post('/admision/validar-infeccion-intrahos', 'AtencionControllerOId@validarInfeccionIntrahos');
@@ -67,9 +70,8 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/pacientes/{paciente}/info', 'PacienteController@info');
 
     //RECETA
-    Route::get('/recetas', 'RecetaController@index');
-    Route::post('/recetas', 'RecetaController@store');
-    Route::put('/recetas', 'RecetaController@update');
+    Route::apiResource('/recetas', 'RecetaController');
+    Route::get('/recetas/{receta}/ticket', 'RecetaController@ticket');
 
     Route::get('/recetas/header/meta', 'RecetaController@getHeaderMeta');
 
