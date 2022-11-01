@@ -34,6 +34,7 @@ use App\SIGH\SIGHMaster\CatalogoServicioHosp;
 use App\SIGH\SIGHMaster\Especialidad;
 use App\SIGH\SIGHMaster\Idioma;
 use App\SIGH\SIGHMaster\Procedencia;
+use App\SIGH\SIGHModels\Emergencia\CatalogoDominio;
 use App\SIGH\SIGHNegocios\AtencionAdmin;
 use App\SIGH\SIGHNegocios\ReglasAdminision;
 use App\SIGH\SIGHNegocios\ReglasComunes;
@@ -59,6 +60,8 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            $dominios = CatalogoDominio::with(['catalogoVariables.valoresCombo'])->get();
+            dd($dominios->toArray());
 
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {
@@ -66,7 +69,6 @@ class TestController extends Controller
             dd($e->getMessage());
         }
     }
-
 
     public function generateCamasPorObservacion()
     {

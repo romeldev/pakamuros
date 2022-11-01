@@ -1,22 +1,19 @@
 <template>
     <div>
-        <Recetas
-             ref="Recetas"
+        <Visitas
+            ref="Visitas"
+            :IdAtencion="5"
         />
     </div>
 </template>
 
 <script>
-import Recetas from './../components/Receta/Index.vue'
+import Visitas from './../components/Visita/Index.vue'
 
 export default {
     components: {
-        Recetas
+        Visitas
     },
-
-    methods: {
-        
-    }
 }
 </script>
 

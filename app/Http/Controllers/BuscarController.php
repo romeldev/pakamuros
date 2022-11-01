@@ -415,11 +415,15 @@ class BuscarController extends Controller
             // 'IdCuentaAtencion' => 'required'
         ]);
 
-        $data = DB::connection('sigh')->select(
-            'exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular ?, ?',
-            [$request->IdPuntoCarga, $request->IdCuentaAtencion?? 0]
-        );
-
+        if($request->IdPuntoCarga==0){
+            $data = DB::connection('sigh')->select('exec CatalogoServiciosSeleccionarSoloConPreciosEnSIS');
+            $data = collect($data)->unique('IdProducto')->values();
+        }else{
+            $data = DB::connection('sigh')->select(
+                'exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular ?, ?',
+                [$request->IdPuntoCarga, $request->IdCuentaAtencion?? 0]
+            );
+        }
         // exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular 21,13
 
         return response()->json(['procedimientos' => $data]);
@@ -428,7 +432,7 @@ class BuscarController extends Controller
     public function searchProcedimientosPreciosSIS(Request $request)
     {
         $data = DB::connection('sigh')->select('exec CatalogoServiciosSeleccionarSoloConPreciosEnSIS');
-
+        $data = collect($data)->unique('IdProducto')->values();
         return response()->json(['procedimientos' => $data]);
     }
 
@@ -582,9 +586,10 @@ class BuscarController extends Controller
         $request->validate([
             'IdTipoFinanciamiento' => 'required',
             'IdItems' => 'required|min:1|array',
-            'IdPuntoCarga' => 'required',
+            // 'IdPuntoCarga' => 'required',
         ]);
 
+        
         if($request->IdPuntoCarga == sghPuntosCargaBasicos::sghPtoCargaFarmacia){
             $precios = CatalogoBienInsumoHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
             ->whereIn('IdProducto', $request->IdItems)

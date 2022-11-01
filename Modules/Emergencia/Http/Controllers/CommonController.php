@@ -31,6 +31,7 @@ use App\SIGH\SIGHMaster\SubClasificacionDx;
 use App\SIGH\SIGHMaster\SuSaludUPS;
 use App\SIGH\SIGHMaster\TipoReferencia;
 use App\SIGH\SIGHMaster\TipoServicio;
+use App\SIGH\SIGHModels\Emergencia\CatalogoDominio;
 use App\SIGH\SIGHModels\Emergencia\CausaExternaMorbilidad;
 use App\SIGH\SIGHModels\Emergencia\ClaseAccidente;
 use App\SIGH\SIGHModels\Emergencia\GrupoOcupacionalALAB;
@@ -453,6 +454,12 @@ class CommonController extends Controller
             $data['medicos'] = [];
         }
 
+        return response()->json($data);
+    }
+
+    public function getMetaVisitaForm($request)
+    {
+        $data['catalogoDominios'] = CatalogoDominio::with(['catalogoVariables.valoresCombo'])->get();
         return response()->json($data);
     }
 }

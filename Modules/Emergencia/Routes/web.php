@@ -69,9 +69,14 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/pacientes/{paciente}/show-in-atencion', 'PacienteController@showInAtencion');
     Route::get('/pacientes/{paciente}/info', 'PacienteController@info');
 
-    //RECETA
+    // RECETA
     Route::apiResource('/recetas', 'RecetaController');
     Route::get('/recetas/{receta}/ticket', 'RecetaController@ticket');
+
+    // SOLICITUDES
+    Route::get('/solicitud-procedimientos', 'SolicitudProcController@index');
+    Route::put('/solicitud-procedimientos', 'SolicitudProcController@update');
+    Route::get('/solicitud-procedimientos/ticket', 'SolicitudProcController@ticket');
 
     Route::get('/recetas/header/meta', 'RecetaController@getHeaderMeta');
 

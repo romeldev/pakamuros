@@ -4,6 +4,9 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
+
+
+
             <v-menu offset-y v-if="showBtnCreate">
                 <template v-slot:activator="{ attrs, on }">
                     <v-btn small text color="primary"
@@ -139,8 +142,7 @@ export default {
 
         generateTicket(item) {
             const url = `/emergencia/recetas/${item.IdReceta}/ticket`
-            window.open(url, 'blank')
-            console.log(url)
+            window.open(url, '_blank')
         },
 
         clickCrud(action='create', item=null, index=null, IdPunto=null) {

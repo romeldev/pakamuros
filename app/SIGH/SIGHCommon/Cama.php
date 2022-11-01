@@ -13,6 +13,7 @@ class Cama extends ModelSIGH {
     protected $primaryKey = 'IdCama';
 
     CONST ESTADO_DISPONIBLE = 1;
+    
     CONST ESTADO_OCUPADA = 3;
 
     protected $fillable = [

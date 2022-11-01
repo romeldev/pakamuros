@@ -1,48 +1,23 @@
 SELECT
-    case
-        dbo.FacturacionCatalogoPaquetes.idPuntoCarga
-        when 5 then (
-            select
-                dbo.FactCatalogoBienesInsumos.Codigo
-            from
-                dbo.FactCatalogoBienesInsumos
-            where
-                dbo.FactCatalogoBienesInsumos.idProducto = dbo.FacturacionCatalogoPaquetes.idProducto
-        )
-        else (
-            select
-                dbo.FactCatalogoServicios.Codigo
-            from
-                dbo.FactCatalogoServicios
-            where
-                dbo.FactCatalogoServicios.idProducto = dbo.FacturacionCatalogoPaquetes.idProducto
-        )
-    end as Codigo,
-    case
-        dbo.FacturacionCatalogoPaquetes.idPuntoCarga
-        when 5 then (
-            select
-                dbo.FactCatalogoBienesInsumos.nombre
-            from
-                dbo.FactCatalogoBienesInsumos
-            where
-                dbo.FactCatalogoBienesInsumos.idProducto = dbo.FacturacionCatalogoPaquetes.idProducto
-        )
-        else (
-            select
-                dbo.FactCatalogoServicios.nombre
-            from
-                dbo.FactCatalogoServicios
-            where
-                dbo.FactCatalogoServicios.idProducto = dbo.FacturacionCatalogoPaquetes.idProducto
-        )
-    end as Descripcion,
-    dbo.FacturacionCatalogoPaquetes.Cantidad,
-    dbo.FacturacionCatalogoPaquetes.Precio,
-    dbo.FacturacionCatalogoPaquetes.Importe,
-    dbo.FacturacionCatalogoPaquetes.idPuntoCarga,
-    dbo.FacturacionCatalogoPaquetes.idProducto
+    dbo.FactCatalogoServicios.IdProducto,
+    dbo.FactCatalogoServicios.Codigo,
+    dbo.FactCatalogoServicios.Nombre,
+    dbo.FactCatalogoServiciosHosp.IdTipoFinanciamiento,
+    dbo.FactCatalogoServicios.EsCPT,
+    dbo.FactCatalogoServiciosHosp.PrecioUnitario,
+    dbo.FactCatalogoServiciosHosp.SeUsaSinPrecio,
+    dbo.FactCatalogoServicios.idEstado
 FROM
-    dbo.FacturacionCatalogoPaquetes
-Where
-    dbo.FacturacionCatalogoPaquetes.IdFactPaquete = @IdFactPaquete
+    dbo.FactCatalogoServicios
+    RIGHT OUTER JOIN dbo.FactCatalogoServiciosHosp ON dbo.FactCatalogoServicios.IdProducto = dbo.FactCatalogoServiciosHosp.IdProducto
+WHERE
+    (
+        dbo.FactCatalogoServiciosHosp.IdTipoFinanciamiento = 2
+    )
+    AND (
+        (dbo.FactCatalogoServiciosHosp.PrecioUnitario > 0)
+        OR (dbo.FactCatalogoServiciosHosp.SeUsaSinPrecio = 1)
+    )
+    AND (dbo.FactCatalogoServicios.EsCPT = 1)
+ORDER BY
+    dbo.FactCatalogoServicios.Nombre

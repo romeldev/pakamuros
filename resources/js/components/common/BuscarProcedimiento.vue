@@ -82,6 +82,7 @@ export default {
             }),
 
             headers: [
+                { value: 'IdProducto', text: 'IdProducto' },
                 { value: 'Codigo', text: 'CODIGO' },
                 { value: 'Nombre', text: 'NOMBRE' },
                 { value: 'idEstado', text: 'IDESTADO', align: 'center' },
@@ -125,13 +126,10 @@ export default {
                     ...this.form.data()
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
-
                 this.items = data.procedimientos.map( x => {
                     x.IdProducto = parseInt(x.IdProducto)
                     return x;
                 })
-
-               
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
