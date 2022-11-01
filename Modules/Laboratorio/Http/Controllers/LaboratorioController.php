@@ -18,7 +18,8 @@ class LaboratorioController extends Controller
     public function BuscarComprobantesPorNroSerie(Request $request)
     {
         $serie = $request->serie;
-        $correlativo = $request->nro_doc;
+        $correlativo    = str_pad($request->nro_doc, 6, "0", STR_PAD_LEFT);
+        //$correlativo = $request->nro_doc;
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion ?,?", [$serie, $correlativo]);
         $resultado = collect($resultado);
         $groups = $resultado->groupBy('idOrdenPago');
