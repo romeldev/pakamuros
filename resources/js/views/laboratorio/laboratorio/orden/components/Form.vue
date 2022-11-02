@@ -613,8 +613,8 @@ export default {
     this.sexos = ["Masculino", "Femenino"];
     this.getMedicos();
     this.getPersonal();
-    this.getProcedencias();
-    //this.getTipoServicios();
+    //this.getProcedencias();
+    this.getTipoServicios();
     this.getFuentesFinanciamiento();
     this.getServicios();
   },
