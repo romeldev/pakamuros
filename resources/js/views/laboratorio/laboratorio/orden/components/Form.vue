@@ -551,7 +551,7 @@ export default {
     servicios() {
       if (this.form.IdProcedencia) {
         return this.serviciosRaw.filter(
-          (servicio) => servicio.IdTipoServicio == this.form.IdProcedencia
+          (servicio) => servicio.IdDepartamento == this.form.IdProcedencia
         );
       } else {
         return [];
@@ -614,6 +614,7 @@ export default {
     this.getMedicos();
     this.getPersonal();
     this.getProcedencias();
+    //this.getTipoServicios();
     this.getFuentesFinanciamiento();
     this.getServicios();
   },
@@ -688,9 +689,31 @@ export default {
           // console.log(error.config);
         });
     },
-    getProcedencias() {
+    getTipoServicios() {
       axios
         .post(`/api/procedencias/listar-select`)
+        .then(({ data }) => {
+          if (data.message == "OK") {
+            this.procedencias = data.procedencias;
+          } else {
+            this.swalMessage(data.message);
+          }
+        })
+        .catch((error) => {
+          if (error.response) {
+            if (error.response.status === 401) {
+            }
+          } else if (error.request) {
+            // console.log(error.request);
+          } else {
+            // console.log("Error", error.message);
+          }
+          // console.log(error.config);
+        });
+    },
+    getProcedencias() {
+      axios
+        .post(`/api/tipos_servicios/listar-select`)
         .then(({ data }) => {
           if (data.message == "OK") {
             this.procedencias = data.procedencias;
