@@ -1,18 +1,17 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Emergencia;
+namespace App\SIGH\SIGHModels\Enfermeria;
 
 use App\Models\ModelSIGH;
 
-class ValorCombo extends ModelSIGH {
+class CatalogoValorCombo extends ModelSIGH {
 
     protected $table = 'Enfermeria_CatalogoValoresCombo';
 
-    protected $primaryKey = 'IdVariable';
+    protected $primaryKey = 'IdValorCombo';
 
     protected $fillable = [
         'IdVariable',
-        'IdValorCombo',
         'ComboTexto',
     ];
 }

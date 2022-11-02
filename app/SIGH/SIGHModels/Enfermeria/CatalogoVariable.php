@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Emergencia;
+namespace App\SIGH\SIGHModels\Enfermeria;
 
 use App\Models\ModelSIGH;
 
@@ -30,6 +30,6 @@ class catalogoVariable extends ModelSIGH {
 
     public function valoresCombo()
     {
-        return $this->hasMany(ValorCombo::class, 'IdVariable', 'IdVariable');
+        return $this->hasMany(CatalogoValorCombo::class, 'IdVariable', 'IdVariable');
     }
 }

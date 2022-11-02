@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Emergencia;
+namespace App\SIGH\SIGHModels\Enfermeria;
 
 use App\Models\ModelSIGH;
 

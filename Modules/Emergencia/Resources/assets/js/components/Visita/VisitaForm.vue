@@ -1,5 +1,9 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent>
+    <v-dialog v-model="dialog"
+        scrollable persistent
+        width="1200"
+        :fullscreen="$vuetify.breakpoint.smAndDown"
+    >
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -12,7 +16,57 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12">
-                        formulario dinamico
+                        datos cuenta paciente
+                    </v-col>
+                    <v-col cols="12">
+                        <Antecedentes :form="form" />
+                    </v-col>
+                    <v-col cols="12">
+                        <v-row>
+                            <v-col cols="12" sm="4">
+                                <v-text-field dense outlined
+                                    label="Fecha de visita"
+                                    v-model="form.FechaHoraVisita"
+                                    hide-details="auto"
+                                    :error="form.errors.has('FechaHoraVisita')"
+                                    :error-messages="form.errors.get('FechaHoraVisita')"
+                                ></v-text-field>
+                            </v-col>
+                            <v-col cols="12" sm="8">
+                                <v-select dense outlined
+                                    :items="empleados"
+                                    label="Profesional de la salud"
+                                    v-model="form.IdEmpleadoEnfermera"
+                                    hide-details="auto"
+                                    :error="form.errors.has('IdEmpleadoEnfermera')"
+                                    :error-messages="form.errors.get('IdEmpleadoEnfermera')"
+                                ></v-select>
+                            </v-col>
+                        </v-row>
+                    </v-col>
+                    <v-col cols="12" sm="8">
+                        <v-row>
+                            <v-col cols="12" class="pb-0">
+                                <v-checkbox dense
+                                    label="Ingresar valoracion del profesional de salud"
+                                    v-model="form.IngresoValoracion"
+                                    hide-details="auto"
+                                    @change="changeIngresoValoracion"
+                                ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12">
+                                <Dominios :form="form" />
+                            </v-col>
+                            <v-col cols="12">
+                                Administracion medicamentos
+                            </v-col>
+                            <v-col cols="12">
+                                Observaciones
+                            </v-col>
+                        </v-row>
+                    </v-col>
+                    <v-col cols="12" sm="4">
+                        <Graficos :IdAtencion="IdAtencion" />
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -39,10 +93,19 @@
 </template>
 
 <script>
-import dominios from  './Dominios.vue'
+import Dominios from  './Dominios.vue'
+import Antecedentes from  './Antecedentes.vue'
+import Graficos from  './Graficos.vue'
+
 export default {
     props: {
         IdAtencion: { type: Number, default: 5 },
+    },
+
+    components: {
+        Dominios,
+        Antecedentes,
+        Graficos,
     },
 
     data() {
@@ -55,15 +118,27 @@ export default {
             loadingMeta: false,
 
             form: new Form({
-                IngresarVarloracion: true,
+                IdEmpleadoEnfermera: null,
+                FechaHoraVisita: null,
+                IngresoValoracion: true,
                 dominios: [],
+                antecedentes: {
+                    quirurgicos: null,
+                    alergias: null,
+                    patologicos: null,
+                    familiares: null,
+                    obstetricos: null,
+                    otros: null,
+                }
             }),
 
             dominios: [],
 
             meta: {
-                catalogoDominios: []
+                dominios: [],
             },
+
+            empleados: [],
 
             metaLoaded: false,
 
@@ -77,17 +152,25 @@ export default {
     },
 
     methods: {
-        openForm({action='create', item=null, index=null}){
+        changeIngresoValoracion() {
+            this.form.dominios = JSON.parse(JSON.stringify(this.meta.dominios))
+        },
+
+        async openForm({action='create', item=null, index=null}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
 
+            if(!this.metaLoaded) await this.getMeta()
+
             if(action!='create'){
                 this.form.fill(item)
+            }else {
+                this.form.FechaHoraVisita = this.$moment().format('YYYY-MM-DD HH:mm')
+                this.form.dominios = JSON.parse(JSON.stringify(this.meta.dominios))
             }
 
-            if(!this.metaLoaded) this.getMeta()
         },
 
         closeForm(){
@@ -104,8 +187,22 @@ export default {
                 this.loadingMeta = true
                 const params = { service: 'getMetaVisitaForm' }
                 const {data} = await this.form.get('/emergencia/common', {params})
-                this.meta = data
-                console.log(this.meta)
+
+                this.meta.dominios =  data.dominios.map( dominio => {
+                    dominio.catalogo_variables = dominio.catalogo_variables.map( variable => {
+                        let Valor = null
+                        if(variable.Tipo=='ValorCombo' && variable.valores_combo.length){
+                            Valor = variable.valores_combo[0].IdValorCombo
+                        }
+
+                        return {
+                            ...variable,
+                            Valor,
+                        }
+                    })
+                    return dominio
+                })
+
                 this.metaLoaded = true
             } catch (error) {
                 this.$toast('error', error.message)
