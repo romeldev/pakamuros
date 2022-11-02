@@ -44,7 +44,7 @@ class LaboratorioController extends Controller
             return [
                 [
                     'idOrdenPago'        => $key, // $key is what we grouped by, it'll be constant by each  group of rows
-                    'NroDocumento'       => strlen($value->DniPaciente) > 1 ? $value->DniPaciente : $value->DNI,
+                    'NroDocumento'       => strlen($value->DniPaciente) > 1 ? $value->DniPaciente : $value->RUC,
                     'IdPaciente'         => $value->IdPaciente ?? 0,
                     'NroHistoriaClinica' => $value->NroHistoriaClinica ?? 0,
                     'IdCuentaAtencion'   => $value->IdCuentaAtencion,
