@@ -14,7 +14,7 @@ class CreateEmTriajesTable extends Migration
     public function up()
     {
         Schema::create('em_triajes', function (Blueprint $table) {
-            $table->id();
+            $table->id('IdTriaje');
             $table->integer('Tipo')->nullable(); // preadmin, atencion, visita
             $table->string('Presion')->nullable();
             $table->string('Temp')->nullable();

@@ -2,7 +2,7 @@
     <div>
         <Visitas
             ref="Visitas"
-            :IdAtencion="5"
+            :IdAtencion="362248"
         />
     </div>
 </template>

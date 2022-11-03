@@ -3,6 +3,10 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
+
+            <v-btn small @click="buildSVData()">
+                generate
+            </v-btn>
             <v-spacer></v-spacer>
             <v-btn color="primary"
                 small text
@@ -14,6 +18,8 @@
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">
+            <pre>{{ atencion.data() }}</pre>
+
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -23,6 +29,9 @@
                 hide-default-footer
                 :loading="loading"
             >
+                <template v-slot:[`item.Fecha`]="{ item }" >
+                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm')}}
+                </template>
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="clickCrud('edit', item, index )" icon small>
                         <v-icon small>mdi-pencil</v-icon>
@@ -53,38 +62,88 @@ export default {
 
             }),
 
+            atencion: {
+                IdAtencion: null,
+                IdCuenta: null,
+                IdPaciente: null,
+                Paciente: null,
+                NroHistoria: null,
+                NroDocumento: null,
+                IdServicioActual: null,
+                ServicioActual: null,
+                LlegoAlServicio: null,
+                IdCama: null,
+                Cama: null,
+            },
+
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
-                { text: 'Descripcion', value: 'Diagnostico' },
-                { text: 'Tipo', value: 'SubClasificacionDx' },
+                { text: 'ID', value: 'IdVisita' },
+                { text: 'Fecha', value: 'Fecha' },
+                { text: 'Servicio', value: 'Servicio' },
+                { text: 'P.Medico', value: 'Empleado' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
             items: [],
 
             meta: {},
+
+            FCardiacaId: 1,
+            FRespiratoriaId: 2,
+            TemperaturaId: 4,
+            PesoId: 5,
+            STO2Id: 6,
+            GlucosaId: 7,
         }
     },
 
+    mounted() {
+        this.getData()
+    },
+
+
+    computed: {
+
+    },
+
     methods: {
+
+        buildSVData(){
+
+            let svData = [
+                this.buildDatasets(this.FCardiacaId)
+            ]
+        },
+
+        buildDatasets(varId) {
+
+            let labels = []
+            let data = []
+            this.items.map(item =>  {
+                //
+                array.forEach(element => {
+
+                });
+                console.log(Object.keys(item.Variables))
+            })
+        },
+
         clickCrud(action='create', item=null, index=null) {
             if(action=='create'){
                 item = {
                     IdAtencion: this.IdAtencion
                 }
             }
-            this.$emit('click:crud', {action, item, index})
+            this.$emit('click:crud', {action, item, index, atencion: this.atencion.data()})
         },
 
         async getData() {
             try {
                 this.loading = true
-                const params = {
-                    IdAtencion: this.IdAtencion,
-                }
-                const {data} = await this.form.get('/emergencia/atencion-diagnosticos', {params})
-                this.items = data.data
-                this.$emit('refresh:items', this.items)
+                const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}/visitas`)
+                this.items = data.items
+                Object.assign(this.atencion, data.atencion)
+                console.log(this.atencion)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -102,7 +161,6 @@ export default {
             }else{
                 this.items.push(item)
             }
-
             this.$emit('refresh:items', this.items)
         },
     }

@@ -93,4 +93,8 @@ Route::prefix('emergencia')->group(function() {
 
     // TRIAJES
     Route::apiResource('/triajes', 'TriajeController');
+
+
+    // VISITAS
+    Route::apiResource('/atenciones/{IdCuenta}/visitas', 'VisitaController');
 });

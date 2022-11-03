@@ -14,4 +14,8 @@ class CatalogoValorCombo extends ModelSIGH {
         'IdVariable',
         'ComboTexto',
     ];
+
+    protected $casts = [
+        'IdVariable' => 'integer'
+    ];
 }

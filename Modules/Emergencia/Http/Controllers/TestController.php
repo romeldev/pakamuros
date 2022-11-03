@@ -35,6 +35,7 @@ use App\SIGH\SIGHMaster\Especialidad;
 use App\SIGH\SIGHMaster\Idioma;
 use App\SIGH\SIGHMaster\Procedencia;
 use App\SIGH\SIGHModels\Emergencia\CatalogoDominio;
+use App\SIGH\SIGHModels\Enfermeria\Visita;
 use App\SIGH\SIGHNegocios\AtencionAdmin;
 use App\SIGH\SIGHNegocios\ReglasAdminision;
 use App\SIGH\SIGHNegocios\ReglasComunes;
@@ -60,8 +61,9 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $dominios = CatalogoDominio::with(['catalogoVariables.valoresCombo'])->get();
-            dd($dominios->toArray());
+            $atencion  = Atencion::with(['visitas.variables', 'visitas.valoresCombo'])->find(362248);
+
+            dd($atencion->visitas->toArray());
 
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {

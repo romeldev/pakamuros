@@ -6,10 +6,12 @@ use App\Models\ModelSIGH;
 
 class Variable extends ModelSIGH {
 
+    use \Awobaz\Compoships\Compoships;
+
     protected $table = 'Enfermeria_Variables';
 
     protected $primaryKey = null;
-    
+
     public $incrementing = false;
 
     protected $fillable = [

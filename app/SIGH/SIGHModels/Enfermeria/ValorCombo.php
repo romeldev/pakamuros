@@ -6,10 +6,12 @@ use App\Models\ModelSIGH;
 
 class ValorCombo extends ModelSIGH {
 
+    use \Awobaz\Compoships\Compoships;
+
     protected $table = 'Enfermeria_ValoresCombo';
 
     protected $primaryKey = null;
-    
+
     public $incrementing = false;
 
     protected $fillable = [

@@ -16,7 +16,7 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12">
-                        datos cuenta paciente
+                        <InfoAtencion :atencion="atencion" />
                     </v-col>
                     <v-col cols="12">
                         <Antecedentes :form="form" />
@@ -25,11 +25,12 @@
                         <v-row>
                             <v-col cols="12" sm="4">
                                 <v-text-field dense outlined
+                                    type="datetime-local"
                                     label="Fecha de visita"
-                                    v-model="form.FechaHoraVisita"
+                                    v-model="form.Fecha"
                                     hide-details="auto"
-                                    :error="form.errors.has('FechaHoraVisita')"
-                                    :error-messages="form.errors.get('FechaHoraVisita')"
+                                    :error="form.errors.has('Fecha')"
+                                    :error-messages="form.errors.get('Fecha')"
                                 ></v-text-field>
                             </v-col>
                             <v-col cols="12" sm="8">
@@ -49,24 +50,30 @@
                             <v-col cols="12" class="pb-0">
                                 <v-checkbox dense
                                     label="Ingresar valoracion del profesional de salud"
-                                    v-model="form.IngresoValoracion"
+                                    v-model="form.IngresoValorizacion"
                                     hide-details="auto"
                                     @change="changeIngresoValoracion"
                                 ></v-checkbox>
                             </v-col>
                             <v-col cols="12">
-                                <Dominios :form="form" />
+                                <Dominios :form="form" ref="Dominios" :dominios="meta.dominios" />
                             </v-col>
                             <v-col cols="12">
                                 Administracion medicamentos
                             </v-col>
                             <v-col cols="12">
-                                Observaciones
+                                <v-textarea dense outlined rows="2"
+                                    label="Observaciones"
+                                    v-model="form.Observaciones"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Observaciones')"
+                                    :error-messages="form.errors.get('Observaciones')"
+                                ></v-textarea>
                             </v-col>
                         </v-row>
                     </v-col>
                     <v-col cols="12" sm="4">
-                        <Graficos :IdAtencion="IdAtencion" />
+                        <!-- <Graficos :IdAtencion="IdAtencion" /> -->
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -96,16 +103,14 @@
 import Dominios from  './Dominios.vue'
 import Antecedentes from  './Antecedentes.vue'
 import Graficos from  './Graficos.vue'
+import InfoAtencion from  './InfoAtencion.vue'
 
 export default {
-    props: {
-        IdAtencion: { type: Number, default: 5 },
-    },
-
     components: {
         Dominios,
         Antecedentes,
         Graficos,
+        InfoAtencion,
     },
 
     data() {
@@ -118,10 +123,18 @@ export default {
             loadingMeta: false,
 
             form: new Form({
-                IdEmpleadoEnfermera: null,
-                FechaHoraVisita: null,
-                IngresoValoracion: true,
-                dominios: [],
+                IdVisita: null,
+                IdCuenta: null,
+                Fecha: null,
+                IdServicio: null,
+                Observaciones: null,
+                IdCama: null,
+                IdEmpleado: null,
+                IngresoValorizacion: true,
+
+                Variables: {
+                },
+
                 antecedentes: {
                     quirurgicos: null,
                     alergias: null,
@@ -131,6 +144,8 @@ export default {
                     otros: null,
                 }
             }),
+
+            atencion: {},
 
             dominios: [],
 
@@ -148,7 +163,7 @@ export default {
     },
 
     mounted() {
-        this.openForm({action: 'create'})
+        // this.openForm({action: 'create'})
     },
 
     methods: {
@@ -156,21 +171,32 @@ export default {
             this.form.dominios = JSON.parse(JSON.stringify(this.meta.dominios))
         },
 
-        async openForm({action='create', item=null, index=null}){
+        async openForm({action='create', item=null, index=null, atencion}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
+            this.atencion = atencion
+            console.log(this.atencion)
+
+            this.$nextTick(() => {
+                this.$refs.Dominios.tab = 0
+            })
 
             if(!this.metaLoaded) await this.getMeta()
 
             if(action!='create'){
                 this.form.fill(item)
-            }else {
-                this.form.FechaHoraVisita = this.$moment().format('YYYY-MM-DD HH:mm')
-                this.form.dominios = JSON.parse(JSON.stringify(this.meta.dominios))
-            }
+                this.form.Fecha = this.$moment(item.Fecha).format('YYYY-MM-DD HH:mm')
 
+                //valores por defecto
+            }else {
+                this.form.Fecha = this.$moment().format('YYYY-MM-DD HH:mm')
+                this.form.IdCuenta = 362248
+                this.form.IdServicio = 129
+                this.form.IdEmpleado = 4343
+                this.form.Variables = this.defaultVariables();
+            }
         },
 
         closeForm(){
@@ -180,6 +206,25 @@ export default {
             this.item = null,
             this.index = null,
             this.dialog = false
+        },
+
+        defaultVariables() {
+            let Variables = {}
+            for(const dominio of this.meta.dominios){
+                for(const cVariable of dominio.catalogo_variables) {
+                    if(cVariable.Tipo=='ValorCheck') {
+                        Variables[`var-${cVariable.IdVariable}`] = false
+                    }else if(cVariable.Tipo=='ValorMultiple') {
+                        Variables[`var-${cVariable.IdVariable}`] = []
+                    }else if(cVariable.Tipo=='ValorCombo') {
+                        const defaultOption = cVariable.valores_combo.length? cVariable.valores_combo[0].IdValorCombo: null
+                        Variables[`var-${cVariable.IdVariable}`] = defaultOption
+                    }else {
+                        Variables[`var-${cVariable.IdVariable}`] = null
+                    }
+                }
+            }
+            return Variables
         },
 
         async getMeta() {
@@ -217,9 +262,9 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/atencion-diagnosticos`: `/emergencia/atencion-diagnosticos/${this.form.IdAtencionDiagnostico}`
+                const url = method=='POST'? `/emergencia/atenciones/${this.form.IdCuenta}/visitas`: `/emergencia/atenciones/${this.form.IdCuenta}/visitas/${this.form.IdVisita}`
                 const {data} = await this.form.submit(method, url)
-                // return
+                return
                 if( this.action== 'create'){
                     this.$toast('success', 'Diagnostico Registrado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })

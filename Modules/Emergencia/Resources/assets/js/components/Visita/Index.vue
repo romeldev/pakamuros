@@ -16,14 +16,7 @@ export default {
     },
 
     props: {
-        IdAtencion: { type: Number, default: 5 },
+        IdAtencion: { type: Number },
     },
-
-    methods: {
-
-        getData(IdAtencion) {
-            this.$refs.resourceList.getData(IdAtencion)
-        }
-    }
 }
 </script>
