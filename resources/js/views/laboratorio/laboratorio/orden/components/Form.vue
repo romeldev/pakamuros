@@ -222,7 +222,7 @@
                     </div>
                     <div class="row">
                       <div class="col-md-6">
-                        <v-select
+                        <v-autocomplete
                           :error-messages="form.errors.get('IdProcedencia')"
                           dense
                           outlined
@@ -234,7 +234,7 @@
                           clearable
                           tabIndex="-3"
                         >
-                        </v-select>
+                        </v-autocomplete>
                       </div>
                       <div class="col-md-6">
                         <v-autocomplete
@@ -554,7 +554,7 @@ export default {
           (servicio) => servicio.IdDepartamento == this.form.IdProcedencia
         );
       } else {
-        return [];
+        return this.serviciosRaw;
       }
     },
   },
@@ -580,6 +580,17 @@ export default {
         }
       },
     },
+    "form.IdMedicoTratante": {
+      handler: function (newVal) {
+        this.form.DescripcionMedicoTratante = null;
+        if (newVal) {
+          let temp = this.medicos.find(
+            (elem) => (elem.IdMedico == this.form.IdMedicoTratante)
+          );
+          this.form.DescripcionMedicoTratante = temp.ApellidosNombres;
+        }
+      },
+    },
     "form.IdProcedencia": {
       handler: function (newVal) {
         this.form.DescripcionProcedencia = null;
@@ -599,6 +610,9 @@ export default {
             (elem) => (elem.IdServicio == this.form.IdServicio)
           );
           this.form.DescripcionServicio = temp.Nombre;
+          if (!this.form.IdProcedencia) {
+            this.form.IdProcedencia = parseInt(temp.IdDepartamento);
+          }
         }
       },
     },
@@ -855,7 +869,7 @@ export default {
       this.form.IdTipoSeguro = atencion.IdFuenteFinanciamiento;
       this.form.id_atencion = atencion.IdAtencion;
       this.form.IdServicio = atencion.IdServicioIngreso;
-      this.form.IdProcedencia = atencion.IdTipoServicio;
+      //this.form.IdProcedencia = atencion.IdTipoServicio;
       this.form.Edad = atencion.EdadText;
       this.buscarOrdenesPrevias(this.automaticSearchOrdenPrevias);
     },
