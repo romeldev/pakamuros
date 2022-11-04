@@ -32,10 +32,6 @@
                 <v-btn icon @click="openBuscarPaciente()" v-if="action=='create'">
                     <v-icon>mdi-magnify</v-icon>
                 </v-btn>
-
-                <v-btn color="error" small @click="cerrarCuenta(2)" title="Cerrar Cuenta">
-                    CC
-                </v-btn>
             </v-card-title>
             <v-card-text v-if="paciente.IdPaciente">
                 <v-row no-gutters>
@@ -126,8 +122,6 @@ export default {
     methods: {
         async handleSelectPaciente({item}) {
             const result = await this.validarHospitalizado(item.IdPaciente)
-
-
             if(result && result.data){
                 const data = result.data
                 this.validarHo.dialog = true

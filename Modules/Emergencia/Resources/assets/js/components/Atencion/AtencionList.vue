@@ -1,107 +1,93 @@
 <template>
     <v-card outlined>
         <v-card-title>
-            <v-row>
-                <v-col cols="12" class="d-flex">
-                    <v-icon left>{{icon}}</v-icon>
-                        {{ title }}
-                    <v-btn icon class="ml-3" :loading="loading">
-                        <v-icon @click="getData()">mdi-magnify</v-icon>
-                    </v-btn>
-                    <v-spacer></v-spacer>
-                    <!-- <v-btn color="primary" small @click="clickCrud('create', null, null)">
-                        <v-icon left>mdi-plus</v-icon>
-                        Nuevo
-                    </v-btn> -->
-                </v-col>
-
-                <!-- fitro -->
-                <v-col cols="12">
-                    <v-row>
-                        <!-- Fecha -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense clearable
-                                type="date"
-                                label="Fecha"
-                                v-model="form.Fecha"
-                                hide-details="auto"
-                                :error="form.errors.has('Fecha')"
-                                :error-messages="form.errors.get('Fecha')"
-                                @change="getData()"
-                            ></v-text-field>
-                        </v-col>
-
-                        <!-- NroCuenta -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
-                                type="search"
-                                label="N° Cuenta"
-                                v-model="form.NroCuenta"
-                                hide-details="auto"
-                                :error="form.errors.has('NroCuenta')"
-                                :error-messages="form.errors.get('NroCuenta')"
-                                @search="getData()"
-                            ></v-text-field>
-                        </v-col>
-
-                        <!-- NroDocumento -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
-                                type="search"
-                                label="N° Documento"
-                                v-model="form.NroDocumento"
-                                hide-details="auto"
-                                :error="form.errors.has('NroDocumento')"
-                                :error-messages="form.errors.get('NroDocumento')"
-                                @search="getData()"
-                            ></v-text-field>
-                        </v-col>
-
-                        <!-- NroHistoriaClinica -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
-                                type="search"
-                                label="N° Historia"
-                                v-model="form.NroHistoriaClinica"
-                                hide-details="auto"
-                                :error="form.errors.has('NroHistoriaClinica')"
-                                :error-messages="form.errors.get('NroHistoriaClinica')"
-                                @search="getData()"
-                            ></v-text-field>
-                        </v-col>
-
-                        <!-- ApellidosNombres -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
-                                type="search"
-                                label="Apellidos"
-                                v-model="form.ApellidosNombres"
-                                hide-details="auto"
-                                :error="form.errors.has('ApellidosNombres')"
-                                :error-messages="form.errors.get('ApellidosNombres')"
-                                @search="getData()"
-                            ></v-text-field>
-                        </v-col>
-
-                        <!-- IdServicio -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-select dense
-                                type="search"
-                                label="Servicio"
-                                v-model="form.IdServicio"
-                                hide-details="auto"
-                                :error="form.errors.has('IdServicio')"
-                                :error-messages="form.errors.get('IdServicio')"
-                                @search="getData()"
-                            ></v-select>
-                        </v-col>
-
-                    </v-row>
-                </v-col>
-            </v-row>
+            <v-icon left>{{icon}}</v-icon>
+                {{ title }}
+            <v-spacer></v-spacer>
         </v-card-title>
 
-        <v-card-text>
+        <v-card-text class="pa-0">
+            <v-row class="pa-3 mb-3">
+                <!-- Fecha -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense clearable
+                        type="date"
+                        label="Fecha"
+                        v-model="form.Fecha"
+                        hide-details="auto"
+                        :error="form.errors.has('Fecha')"
+                        :error-messages="form.errors.get('Fecha')"
+                        @change="getData()"
+                    ></v-text-field>
+                </v-col>
+
+                <!-- NroCuenta -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense
+                        type="search"
+                        label="N° Cuenta"
+                        v-model="form.NroCuenta"
+                        hide-details="auto"
+                        :error="form.errors.has('NroCuenta')"
+                        :error-messages="form.errors.get('NroCuenta')"
+                        @search="getData()"
+                    ></v-text-field>
+                </v-col>
+
+                <!-- NroDocumento -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense
+                        type="search"
+                        label="N° Documento"
+                        v-model="form.NroDocumento"
+                        hide-details="auto"
+                        :error="form.errors.has('NroDocumento')"
+                        :error-messages="form.errors.get('NroDocumento')"
+                        @search="getData()"
+                    ></v-text-field>
+                </v-col>
+
+                <!-- NroHistoriaClinica -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense
+                        type="search"
+                        label="N° Historia"
+                        v-model="form.NroHistoriaClinica"
+                        hide-details="auto"
+                        :error="form.errors.has('NroHistoriaClinica')"
+                        :error-messages="form.errors.get('NroHistoriaClinica')"
+                        @search="getData()"
+                    ></v-text-field>
+                </v-col>
+
+                <!-- ApellidosNombres -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense
+                        type="search"
+                        label="Apellidos"
+                        v-model="form.ApellidosNombres"
+                        hide-details="auto"
+                        :error="form.errors.has('ApellidosNombres')"
+                        :error-messages="form.errors.get('ApellidosNombres')"
+                        @search="getData()"
+                    ></v-text-field>
+                </v-col>
+
+                <!-- IdServicio -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-select dense
+                        type="search"
+                        label="Servicio"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')"
+                        @search="getData()"
+                    ></v-select>
+                </v-col>
+
+            </v-row>
+        
             <v-data-table
                 :headers="headers"
                 :items="items"
@@ -177,7 +163,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ANTENCIONES - EMERGENCIA',
+            title: 'ANTENCIONES DE EMERGENCIA',
             loading: false,
 
             form: new Form({

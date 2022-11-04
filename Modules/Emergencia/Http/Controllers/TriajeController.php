@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\SIGH\SIGHCommon\Paciente;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -20,10 +21,10 @@ class TriajeController extends Controller
 
         $itemsPerPage = $request->itemsPerPage?? -1;
 
-        $query = Triaje::with(['diagnosticoIngreso', 'servicioEnvio', 'empleado'])->where('IdTipoServicio', $request->IdTipoServicio);
+        $query = Triaje::with(['triajeDiagnosticos.diagnostico', 'servicioEnvio', 'empleado'])->where('IdTipoServicio', $request->IdTipoServicio);
 
-        $request->Id && $query->where('id', $request->Id);
-        $request->Fecha && $query->whereDate('created_at', $request->Fecha);
+        $request->IdTriaje && $query->where('IdTriaje', $request->IdTriaje);
+        $request->Fecha && $query->whereDate('created_at', '=', Carbon::parse($request->Fecha)->format('d-m-Y'));
         $request->NroDocumento && $query->where('NroDocumento', $request->NroDocumento);
         $request->ApellidosNombres && $query->where('ApellidosNombres', 'like', "%$request->ApellidosNombres%");
 
@@ -77,7 +78,7 @@ class TriajeController extends Controller
         DB::connection()->beginTransaction();
         try {
             $deleted = $triaje->deleteData();
-            return response()->json([ 'deleted' => $deleted ]);
+            // return response()->json([ 'deleted' => $deleted ]);
             DB::connection()->commit();
             return response()->json([ 'deleted' => $deleted ]);
         } catch (\Exception $e) {

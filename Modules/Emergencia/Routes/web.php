@@ -93,6 +93,8 @@ Route::prefix('emergencia')->group(function() {
 
     // TRIAJES
     Route::apiResource('/triajes', 'TriajeController');
+    Route::get('/triajes/foto/{IdTriaje}', 'TriajeController@foto');
+
 
 
     // VISITAS

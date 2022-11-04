@@ -7,10 +7,13 @@ use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\Empleado;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHMaster\SubClasificacionDx;
+use Illuminate\Support\Facades\Storage;
 
 class Triaje extends ModelBase {
 
     protected $table = "em_triajes";
+
+    protected $primaryKey = 'IdTriaje';
 
     // public $timestamps = false;
 
@@ -39,13 +42,12 @@ class Triaje extends ModelBase {
         // DATOS ATENCION
         'IdTipoServicio',
         'IdServicio',
+        'SeEnviaAServicio',
         'IdServicioEnvio',
         'IdOrigenAtencion',
         'IdTipoGravedad',
         'IdEmpleado',
         'IdMotivoAtencion',
-        'IdDiagnosticoIngreso',
-        'IdSubClasificacionDx',
 
         // PACIENTE
         'SinHistoria',
@@ -75,17 +77,20 @@ class Triaje extends ModelBase {
         'EFLocomotor',
         'EFOtros',
         'Evolucion',
+
+        'IdSiaSis',
+        'CodigoEstablAdscripcion',
+        'Foto',
     ];
 
     protected $casts = [
+        'SeEnviaAServicio' => 'boolean',
         'IdTipoServicio' => 'integer',
         'IdServicio' => 'integer',
         'IdServicioEnvio' => 'integer',
         'IdOrigenAtencion' => 'integer',
         'IdTipoGravedad' => 'integer',
         'IdEmpleado' => 'integer',
-        'IdDiagnosticoIngreso' => 'integer',
-        'IdSubClasificacionDx' => 'integer',
         'IdMotivoAtencion' => 'integer',
         'IdPaciente' => 'integer',
         'IdDocIdentidad' => 'integer',
@@ -95,6 +100,16 @@ class Triaje extends ModelBase {
         'IdAtencion' => 'integer',
         'IdVisita' => 'integer',
     ];
+
+    public function getFotoB64Attribute() {
+
+        if( $this->Foto ){
+            $contents = Storage::disk('local')->get($this->Foto);
+            $base64 = base64_encode($contents);
+            return 'data:image/jpeg;base64,'.$base64;
+        }
+        return null;
+    }
 
     public function atencion()
     {
@@ -111,19 +126,15 @@ class Triaje extends ModelBase {
         return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
     }
 
-    public function diagnosticoIngreso()
+    public function triajeDiagnosticos()
     {
-        return $this->belongsTo(Diagnostico::class, 'IdDiagnosticoIngreso', 'IdDiagnostico')->withDefault();
-    }
-
-    public function subClasificacionDiagnostico()
-    {
-        return $this->belongsTo(SubClasificacionDx::class, 'IdSubClasificacionDx', 'IdSubclasificacionDx')->withDefault();
+        return $this->hasMany(TriajeDiagnostico::class, 'IdTriaje', 'IdTriaje');
     }
 
     public function deleteData()
     {
-        $this->anamnesis()->delete();
+        $this->deleteFoto();
+        $this->triajeDiagnosticos()->delete();
         return $this->delete();
     }
 
@@ -143,13 +154,12 @@ class Triaje extends ModelBase {
         // DATOS ATENCION
         $this->IdTipoServicio = $request->IdTipoServicio;
         $this->IdServicio = $request->IdServicio;
-        $this->IdServicioEnvio = $request->IdServicioEnvio;
+        $this->SeEnviaAServicio = $request->SeEnviaAServicio;
+        $this->IdServicioEnvio = $request->SeEnviaAServicio? $request->IdServicioEnvio: null;
         $this->IdOrigenAtencion = $request->IdOrigenAtencion;
         $this->IdTipoGravedad = $request->IdTipoGravedad;
         $this->IdEmpleado = $request->IdEmpleado;
         $this->IdMotivoAtencion = $request->IdMotivoAtencion;
-        $this->IdDiagnosticoIngreso = $request->IdDiagnosticoIngreso;
-        $this->IdSubClasificacionDx = $request->IdSubClasificacionDx;
 
         // PACIENTE
         // $this->SinHistoria = $request->SinHistoria,
@@ -180,8 +190,48 @@ class Triaje extends ModelBase {
         $this->EFOtros = $request->EFOtros;
         $this->Evolucion = $request->Evolucion;
 
+        $this->IdSiaSis = $request->IdSiaSis;
+        $this->CodigoEstablAdscripcion = $request->CodigoEstablAdscripcion;
+
         $this->save();
+
+        $this->saveFoto($request->Foto);
+
+        $this->saveDiagnosticos($request->diagnosticos);
         // dd('triaje', $this->toArray());
         return $this;
+    }
+
+    public function saveFoto($foto)
+    {
+        $this->deleteFoto();
+        if($foto) {
+            $filepath = "triaje/$this->IdTriaje.png";
+            Storage::disk('local')->put($filepath, file_get_contents($foto));
+            $this->update(['Foto' => $filepath]);
+        }
+    }
+
+    public function deleteFoto()
+    {
+        if( $this->Foto ){
+            $x = Storage::disk('local')->delete($this->Foto);
+        }
+        $this->update(['Foto' => null]);
+    }
+
+    public function saveDiagnosticos($items)
+    {
+        $this->triajeDiagnosticos()->delete();
+
+        $triajeDiagnosticos = collect($items)->map(function($row){
+            return new TriajeDiagnostico([
+                'IdDiagnostico' => $row['IdDiagnostico'],
+                'IdSubclasificacionDx' => $row['IdSubclasificacionDx'],
+            ]);
+        });
+
+        $this->triajeDiagnosticos()->saveMany($triajeDiagnosticos);
+        $this->load('triajeDiagnosticos');
     }
 }

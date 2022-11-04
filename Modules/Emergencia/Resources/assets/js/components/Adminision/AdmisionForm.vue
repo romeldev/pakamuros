@@ -56,7 +56,7 @@
                             <v-card-text>
                                 <v-row>
                                     <!-- IdTipoServicio -->
-                                    <v-col cols="12">
+                                    <!-- <v-col cols="12">
                                         <v-select dense readonly
                                             :items="meta.servicioTipos"
                                             item-value="IdTipoServicio"
@@ -67,11 +67,11 @@
                                             :error="form.errors.has('IdTipoServicio')"
                                             :error-messages="form.errors.get('IdTipoServicio')"
                                         ></v-select>
-                                    </v-col>
+                                    </v-col> -->
 
                                     <!-- IdOrigenAtencion -->
                                     <v-col cols="12">
-                                        <v-select dense clearable
+                                        <v-select dense
                                             :items="meta.origenes"
                                             label="Origen"
                                             v-model="form.IdOrigenAtencion"
@@ -400,7 +400,7 @@ export default {
             this.form.reset()
             this.paciente = {}
             this.form.TieneTriaje = true
-            this.form.IdTriajeIngreso = item.Id
+            this.form.IdTriajeIngreso = item.IdTriaje
             this.form.FechaHoraIngreso = this.$moment().format('YYYY-MM-DDTHH:mm')
             this.form.IdOrigenAtencion = item.IdOrigenAtencion
             this.form.IdServicioIngreso = item.IdServicioEnvio
@@ -463,8 +463,12 @@ export default {
                 this.loadingMedicos = true
                 this.medicosIngreso = []
 
-                const items = await this.$store.dispatch('repo/main/medicosPorEspecialidad', {
-                    IdEspecialidad: this.form.IdEspecialidad
+                // const items = await this.$store.dispatch('repo/main/medicosPorEspecialidad', {
+                //     IdEspecialidad: this.form.IdEspecialidad
+                // })
+
+                const items = await this.$store.dispatch('repo/main/medicosPorServicio', {
+                    IdServicio: this.form.IdServicioIngreso
                 })
 
                 this.medicosIngreso = items.map( x => {

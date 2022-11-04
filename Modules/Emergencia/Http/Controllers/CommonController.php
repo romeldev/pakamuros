@@ -422,7 +422,7 @@ class CommonController extends Controller
         $data['motivosAtencion'] = MotivoAtencion::displaySelect();
         $data['documentosIdentidad'] = DocIdentidad::displaySelect();
 
-        $data['subClasificacionesDx'] = SubClasificacionDx::where('IdClasificacionDx', $request->IdClasificacionDx)->displaySelect();
+        $data['subclasificacionesDx'] = SubClasificacionDx::where('IdClasificacionDx', $request->IdClasificacionDx)->displaySelect();
 
         if($IdTipoServicio){
             $data['origenes'] = OrigenAtencion::where('IdTipoServicio', $IdTipoServicio)->displaySelect();

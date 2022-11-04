@@ -14,10 +14,10 @@ class CreateEmTriajeDiagnosticosTable extends Migration
     public function up()
     {
         Schema::create('em_triaje_diagnosticos', function (Blueprint $table) {
-            $table->foreignId('IdTriaje')->constrained('em_triajes');
+            $table->foreignId('IdTriaje')->constrained('em_triajes', 'IdTriaje');
             $table->foreignId('IdDiagnostico');
-            $table->foreignId('IdClasificacionDx');
             $table->foreignId('IdSubclasificacionDx');
+            $table->primary(['IdTriaje', 'IdDiagnostico']);
         });
     }
 

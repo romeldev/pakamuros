@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Classes\RENIEC;
 use App\Http\Requests\ConsultaFiliacionSisRequest;
 use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarUbigeoResource;
@@ -21,9 +22,27 @@ use App\SIGH\SIGHMaster\Establecimiento;
 use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Constraint\IsTrue;
 use sghPuntosCargaBasicos;
+use Illuminate\Support\Facades\Validator;
+
 
 class BuscarController extends Controller
 {
+    public function personaReniec(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'NroDocumento' => 'required|digits:8',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $result = RENIEC::searchDNI($request->NroDocumento);
+
+        $data = count((array)$result)? $result: null;
+
+        return response()->json([
+            'status' => $data!=null,
+            'data' => $data,
+        ]);
+    }
 
     public function searchPersona(Request $request)
     {
@@ -580,7 +599,6 @@ class BuscarController extends Controller
         return response()->json(['items' => $items]);
     }
 
-
     public function searchMedicamentosPreciosSaldos(Request $request)
     {
         $request->validate([
@@ -589,7 +607,7 @@ class BuscarController extends Controller
             // 'IdPuntoCarga' => 'required',
         ]);
 
-        
+
         if($request->IdPuntoCarga == sghPuntosCargaBasicos::sghPtoCargaFarmacia){
             $precios = CatalogoBienInsumoHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
             ->whereIn('IdProducto', $request->IdItems)

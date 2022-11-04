@@ -62,7 +62,6 @@ class OrdenServicio extends ModelSIGH {
 
     public function InsertarPrioridad($IdPrioridad)
     {
-        
         if($IdPrioridad==1){
             $codigoSIS = '99285';
         }else if($IdPrioridad==2){
@@ -129,8 +128,8 @@ class OrdenServicio extends ModelSIGH {
             // ->join('Atenciones', 'FactOrdenServicio.IdCuentaAtencion', 'Atenciones.IdCuentaAtencion')
             ->join('FacturacionServicioDespacho', 'FacturacionServicioDespacho.idOrden', 'FactOrdenServicio.IdOrden')
             ->join('FactCatalogoServicios', 'FactCatalogoServicios.IdProducto', 'FacturacionServicioDespacho.IdProducto')
-            // ->whereIn('FactCatalogoServicios.codigoSIS', ['062', '063']) // TODO: en nueva version ATENCION POR EMERGENCIA, ATENCION POR EMERGENCIA CON OBSERVACION
-            ->whereIn('FactCatalogoServicios.codigoSIS', ['99281']) // OLD: ATENCION POR EMERGENCIA, ATENCION POR EMERGENCIA CON OBSERVACION
+            ->whereIn('FactCatalogoServicios.codigoSIS', ['062', '063']) // TODO: en nueva version ATENCION POR EMERGENCIA, ATENCION POR EMERGENCIA CON OBSERVACION
+            // ->whereIn('FactCatalogoServicios.codigoSIS', ['99281']) // OLD: ATENCION POR EMERGENCIA, ATENCION POR EMERGENCIA CON OBSERVACION
             ->where('FactOrdenServicio.IdCuentaAtencion', $this->IdCuentaAtencion)
             ->select([
                 'FactOrdenServicio.*',
@@ -225,8 +224,8 @@ class OrdenServicio extends ModelSIGH {
             // ->join('Atenciones', 'FactOrdenServicio.IdCuentaAtencion', 'Atenciones.IdCuentaAtencion')
             ->join('FacturacionServicioDespacho', 'FacturacionServicioDespacho.idOrden', 'FactOrdenServicio.IdOrden')
             ->join('FactCatalogoServicios', 'FactCatalogoServicios.IdProducto', 'FacturacionServicioDespacho.IdProducto')
-            // ->whereIn('FactCatalogoServicios.codigoSIS', ['062', '063']) // TODO: en nueva version ATENCION POR EMERGENCIA, ATENCION POR EMERGENCIA CON OBSERVACION
-            ->whereIn('FactCatalogoServicios.codigoSIS', ['99281']) // OLD: ATENCION POR EMERGENCIA, ATENCION POR EMERGENCIA CON OBSERVACION
+            ->whereIn('FactCatalogoServicios.codigoSIS', ['062', '063']) // TODO: en nueva version ATENCION POR EMERGENCIA, ATENCION POR EMERGENCIA CON OBSERVACION
+            // ->whereIn('FactCatalogoServicios.codigoSIS', ['99281']) // OLD: ATENCION POR EMERGENCIA, ATENCION POR EMERGENCIA CON OBSERVACION
             ->where('FactOrdenServicio.IdCuentaAtencion', $this->IdCuentaAtencion)
             ->select([
                 'FactOrdenServicio.*',
@@ -242,7 +241,7 @@ class OrdenServicio extends ModelSIGH {
             $t3 = OrdenServicioPago::where('idOrden', $IdOrdenB)->delete();
             $t2 = ServicioDespacho::where('idOrden', $IdOrdenB)->delete();
             $t1 = OrdenServicio::where('idOrden', $IdOrdenB)->delete();
-            dd($t1, $t2, $t3, $t4);
+            // dd($t1, $t2, $t3, $t4);
         }
     }
 }

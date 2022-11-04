@@ -24,6 +24,7 @@ class Paciente extends ModelSIGH {
 
     protected $primaryKey = 'IdPaciente';
 
+
     protected $fillable = [
         'ApellidoPaterno',
         'ApellidoMaterno',

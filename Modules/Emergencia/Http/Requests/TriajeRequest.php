@@ -32,18 +32,17 @@ class TriajeRequest extends FormRequest
             'Peso' => 'required',
             'Talla' => 'required',
             'Pulso' => 'required',
+
             // 'Sato2' => 'required',
             // 'Fc' => 'required',
             // 'Fr' => 'required',
 
             'IdTipoServicio' => 'required',
             'IdServicio' => 'required',
-            'IdServicioEnvio' => 'required',
+            'SeEnviaAServicio' => 'required|boolean',
             'IdOrigenAtencion' => 'required',
             'IdTipoGravedad' => 'required',
             'IdEmpleado' => 'required',
-            'IdDiagnosticoIngreso' => 'required',
-            'IdSubClasificacionDx' => 'required',
             // 'IdMotivoAtencion' => 'required',
 
             // PACIENTE
@@ -55,10 +54,10 @@ class TriajeRequest extends FormRequest
             'Edad' => 'required|integer',
 
             // ANAMNESIS
-            'MotivoConsulta' => 'required',
-            'TiempoEnfermedad' => 'required',
-            'Relato' => 'required',
-            'Antecedentes' => 'required',
+            // 'MotivoConsulta' => 'required',
+            // 'TiempoEnfermedad' => 'required',
+            // 'Relato' => 'required',
+            // 'Antecedentes' => 'required',
             // 'EFGeneral' => 'required',
             // 'EFRespiratorio' => 'required',
             // 'EFCardiovascular' => 'required',
@@ -68,7 +67,15 @@ class TriajeRequest extends FormRequest
             // 'EFLocomotor' => 'required',
             // 'EFOtros' => 'required',
             // 'Evolucion' => 'required',
+
+            'diagnosticos' => 'required|array|min:1',
+            'diagnosticos.*.IdDiagnostico' => 'required',
+            'diagnosticos.*.IdSubclasificacionDx' => 'required',
         ];
+
+        if($this->SeEnviaAServicio) {
+            $rules['IdServicioEnvio'] = 'required';
+        }
 
         return $rules;
     }
@@ -77,20 +84,32 @@ class TriajeRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                $servicio = Servicio::find($this->IdServicioEnvio);
-                $diagnostico = Diagnostico::find($this->IdDiagnosticoIngreso);
+                // $diagnostico = Diagnostico::find($this->IdDiagnosticoIngreso);
+                $diagnosticos = Diagnostico::whereIn('IdDiagnostico', collect($this->diagnosticos)->pluck('IdDiagnostico'))->get();
 
-                if( $errors = $servicio->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad)){
-                    foreach($errors as $key => $message) $validator->errors()->add('IdServicioEnvio', $message);
+                foreach($this->diagnosticos as $index => $tDiagnostico)
+                {
+                    $diagnostico = $diagnosticos->firstWhere('IdDiagnostico', $tDiagnostico['IdDiagnostico']);
+
+                    $errors = $diagnostico->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad);
+
+                    if( $errors = $diagnostico->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
+                        foreach($errors as $key => $message) $validator->errors()->add("diagnosticos.$index.IdDiagnostico", $message);
+                    }
                 }
 
-                if( $errors = $diagnostico->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
-                    foreach($errors as $key => $message) $validator->errors()->add('IdDiagnosticoIngreso', $message);
+                if($this->IdServicioEnvio){
+                    $servicio = Servicio::find($this->IdServicioEnvio);
+
+                    if( $errors = $servicio->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad)){
+                        foreach($errors as $key => $message) $validator->errors()->add('IdServicioEnvio', $message);
+                    }
+
+                    if( $this->IdServicio==$this->IdServicioEnvio ){
+                        $validator->errors()->add('IdServicioEnvio', 'No se puede enviar al mismo servicio');
+                    }
                 }
 
-                if( $this->IdServicio==$this->IdServicioEnvio ){
-                    $validator->errors()->add('IdServicioEnvio', 'No se puede enviar al mismo servicio');
-                }
             });
         }
     }

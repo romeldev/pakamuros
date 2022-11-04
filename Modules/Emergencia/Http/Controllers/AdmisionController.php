@@ -25,7 +25,8 @@ class AdmisionController extends Controller
             'FuenteFinanciamiento',
             'ServicioEgreso',
             'Paciente.tipoNumeracion',
-            'estancias'
+            'estancias',
+            'cuenta',
         ])
         ->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);
@@ -147,9 +148,10 @@ class AdmisionController extends Controller
     public function consultaTriaje(AdmisionConsultaTriajeRequest $request)
     {
         $triaje = Triaje::where([
-            'id' => $request->IdTriajeIngreso,
+            'IdTriaje' => $request->IdTriajeIngreso,
             'Tipo' => Triaje::TIPO_PREADMIN,
             'IdTipoServicio' => Triaje::TIPO_SERVICIO_EM,
+            'SeEnviaAServicio' => true,
         ])->first();
 
         return new TriajeResource($triaje);

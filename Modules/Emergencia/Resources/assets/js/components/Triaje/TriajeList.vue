@@ -1,7 +1,6 @@
 <template>
     <v-card outlined>
         <v-card-title>
-
             <v-row>
                 <v-col cols="12" class="d-flex">
                     <v-icon left>{{icon}}</v-icon>
@@ -9,7 +8,7 @@
                     <v-spacer></v-spacer>
                     <v-btn color="primary"
                         small text
-                        @click="clickCrud('create', {IdAtencion: form.IdAtencion}, null)"
+                        @click="clickCrud('create', null, null)"
                     >
                         <v-icon left>mdi-plus</v-icon>
                         Nuevo
@@ -18,18 +17,19 @@
 
                 <v-col cols="12">
                     <v-row>
-                        <!-- Id -->
+                        <!-- IdTriaje -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 type="search"
                                 label="ID Triaje"
-                                v-model="form.Id"
+                                v-model="form.IdTriaje"
                                 hide-details="auto"
-                                :error="form.errors.has('Id')"
-                                :error-messages="form.errors.get('Id')"
+                                :error="form.errors.has('IdTriaje')"
+                                :error-messages="form.errors.get('IdTriaje')"
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
+
                         <!-- NroDocumento -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
@@ -42,6 +42,7 @@
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
+
                         <!-- ApellidosNombres -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
@@ -63,7 +64,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('v')"
                                 :error-messages="form.errors.get('Fecha')"
-                                @change="getData()"
+                                @keyup.enter="getData()"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -85,6 +86,14 @@
             >
                 <template v-slot:[`item.created_at`]="{ item }" >
                     {{ item.created_at | moment('L LT')}}
+                </template>
+                <template v-slot:[`item.ServicioEnvio`]="{ item }" >
+                    <span v-if="item.SeEnviaAServicio">
+                        {{ item.ServicioEnvio }}
+                    </span>
+                    <span v-else>
+                        NO
+                    </span>
                 </template>
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="clickCrud('edit', item, index )" icon small>
@@ -122,7 +131,7 @@ export default {
             loading: false,
 
             form: new Form({
-                Id: null,
+                IdTriaje: null,
                 IdTipoServicio: this.IdTipoServicio,
                 NroDocumento: null,
                 ApellidosNombres: null,
@@ -130,12 +139,12 @@ export default {
             }),
 
             headers: [
-                { text: 'ID', value: 'Id' },
+                { text: 'ID', value: 'IdTriaje' },
                 { text: 'Fecha', value: 'created_at' },
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
                 { text: 'Envio a Servicio', value: 'ServicioEnvio' },
-                { text: 'Responsable', value: 'EmpleaId' },
+                { text: 'Responsable', value: 'Empleado' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -143,11 +152,9 @@ export default {
 
             meta: {},
 
-            IdAtencion: null,
-
             options: {
                 page: 1,
-                itemsPerPage: 5,
+                itemsPerPage: 15,
             },
             totalItems: 0,
         }
@@ -168,16 +175,10 @@ export default {
 
     methods: {
         clickCrud(action='create', item=null, index=null) {
-            if(action=='create'){
-                item = {
-                    IdAtencion: this.IdAtencion
-                }
-            }
             this.$emit('click:crud', {action, item, index})
         },
 
-        async getData(IdAtencion) {
-            this.IdAtencion = IdAtencion
+        async getData() {
             try {
                 this.loading = true
                 const params = {
@@ -195,13 +196,15 @@ export default {
 
         updateItem({action, item, index}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.Id==item.Id)
+                const index = this.items.findIndex(x => x.IdTriaje==item.IdTriaje)
                 this.items.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.Id==item.Id)
-                this.items.splice(index, 1)
+                // const index = this.items.findIndex(x => x.Id==item.Id)
+                // this.items.splice(index, 1)
+                this.getData()
             }else{
-                this.items.push(item)
+                // this.items.push(item)
+                this.getData()
             }
         }
     }

@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
 use App\SIGH\SIGHCommon\Cama;
+use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\MedicoEspecialidad;
 use App\SIGH\SIGHCommon\Paciente;
 use App\SIGH\SIGHCommon\Servicio;
@@ -191,5 +192,19 @@ class MainController extends Controller
         return response()->json(['data' => $data]);
     }
 
-   
+    public function diagnosticoPorCodigo($request)
+    {
+        $validator = Validator::make($request->all(), [
+            'Codigo' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json(['errors'=>$validator->errors()], 422);
+
+        // dd($request->Codigo );
+
+        $item = Diagnostico::firstWhere('CodigoCIE10', $request->Codigo);
+
+        return response()->json(['data' => $item]);
+    }
+
+
 }

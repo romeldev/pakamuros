@@ -47,6 +47,8 @@ class RENIEC
             $persona->IdTipoSexo = (int)$values[17];
             $persona->FechaNacimiento = substr($values[18], 0, 4) . "-" . substr($values[18], 4, 2) . "-" . substr($values[18], 6, 2);
             $persona->Edad = Carbon::parse($persona->FechaNacimiento)->diffInYears(Carbon::now());
+            $persona->IdTipoEdad = 1;
+            $persona->EdadText = $persona->Edad.' años';
         }
         return $persona;
     }

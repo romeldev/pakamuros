@@ -9,5 +9,6 @@ class ModelSIGH extends Model {
 
     protected $connection = 'sigh';
 
-    protected $dateFormat = 'd-m-Y H:i';
+    // protected $dateFormat = 'd-m-Y H:i';
+    protected $dateFormat = 'Y-m-d H:i';
 }

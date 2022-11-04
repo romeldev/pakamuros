@@ -28,13 +28,12 @@ class CreateEmTriajesTable extends Migration
             // DATOS ATENCION
             $table->foreignId('IdTipoServicio')->nullable();
             $table->foreignId('IdServicio')->nullable();
+            $table->boolean('SeEnviaAServicio')->nullable();
             $table->foreignId('IdServicioEnvio')->nullable();
             $table->foreignId('IdOrigenAtencion')->nullable();
             $table->foreignId('IdTipoGravedad')->nullable();
             $table->foreignId('IdEmpleado')->nullable();
             $table->foreignId('IdMotivoAtencion')->nullable();
-            $table->foreignId('IdDiagnosticoIngreso')->nullable();
-            $table->foreignId('IdSubClasificacionDx')->nullable();
 
             // PACIENTE
             $table->boolean('SinHistoria')->nullable();
@@ -65,6 +64,10 @@ class CreateEmTriajesTable extends Migration
             $table->text('EFOtros')->nullable();
             $table->text('Evolucion')->nullable();
 
+
+            $table->string('IdSiaSis')->nullable();
+            $table->string('CodigoEstablAdscripcion')->nullable();
+            $table->text('Foto')->nullable();
             $table->timestamps();
         });
     }

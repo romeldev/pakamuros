@@ -15,7 +15,7 @@ class TriajeResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'Id' => $this->id,
+            'IdTriaje' => $this->IdTriaje,
             'Tipo' => $this->Tipo,
             'Presion' => $this->Presion,
             'Temp' => $this->Temp,
@@ -29,13 +29,12 @@ class TriajeResource extends JsonResource
             // DATOS ATENCION
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdServicio' => $this->IdServicio,
+            'SeEnviaAServicio' => $this->SeEnviaAServicio,
             'IdServicioEnvio' => $this->IdServicioEnvio,
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdTipoGravedad' => $this->IdTipoGravedad,
             'IdEmpleado' => $this->IdEmpleado,
             'IdMotivoAtencion' => $this->IdMotivoAtencion,
-            'IdDiagnosticoIngreso' => $this->IdDiagnosticoIngreso,
-            'IdSubClasificacionDx' => $this->IdSubClasificacionDx,
 
             // PACIENTE
             'SinHistoria' => $this->SinHistoria,
@@ -67,13 +66,27 @@ class TriajeResource extends JsonResource
             'Evolucion' => $this->Evolucion,
             'created_at' => $this->created_at,
 
+            'Foto' => $this->FotoB64,
+
+            'IdSiaSis' => $this->IdSiaSis,
+            'CodigoEstablAdscripcion' => $this->CodigoEstablAdscripcion,
+
             // RELACIONES
             'Empleado' => $this->empleado->ApellidosNombres,
-            'DiagnosticoIngreso' => $this->diagnosticoIngreso->CodigoNombre,
 
             'ServicioEnvio' => $this->servicioEnvio->Nombre,
             'EsObservacionEmergencia' => $this->servicioEnvio->EsObservacionEmergencia,
             'IdEspecialidad' => $this->servicioEnvio->IdEspecialidad,
+
+            'diagnosticos' => $this->triajeDiagnosticos->map(function($item){
+                return [
+                    'IdDiagnostico' => $item->IdDiagnostico,
+                    'IdSubclasificacionDx' => $item->IdSubclasificacionDx,
+                    'Diagnostico' => $item->diagnostico->Descripcion,
+                    'CodigoDiagnostico' => trim($item->diagnostico->CodigoCIE10),
+                ];
+            })
+
         ];
     }
 }

@@ -101,7 +101,11 @@ class AtencionAdmin extends Atencion {
         // servicio de facturacion para emergencia
         $IdServicio = ReglasFacturacion::ObtenerCodigoDeConsultaDeEmergencia();
         $PrecioUnitario = $this->getPrecioServicioEmergencia($IdServicio);
-        // dd($this->tipoFinanciamiento);
+
+        // dd([
+        //     'IdServicio' => $IdServicio,
+        //     'PrecioUnitario' => $PrecioUnitario,
+        // ]);
 
         $IdTipoFinanciamiento = $this->IdFormaPago;
         $IdFuenteFinanciamiento = $this->idFuenteFinanciamiento;
@@ -510,7 +514,7 @@ class AtencionAdmin extends Atencion {
             $query->whereIn('IdTipoServicio', [2, 4])
             ->orderBy('IdCuentaAtencion', 'desc');
         }
-        
+
         return $query->get();
     }
 
