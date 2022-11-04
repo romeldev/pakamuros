@@ -255,6 +255,11 @@ class IntegracionFacturacionController extends Controller
         $adicional_nombreCaja = "Nombre caja: {$objDetalle->nombreCaja}";
         $adicional_usuarioDespacho = "Usuario caja: {$objDetalle->UsuarioDespacho}";
         $comprobanteAPI["informacion_adicional"] = "$adicional_idCajero|$adicional_idCajaGestion|$adicional_nombreCaja|$adicional_usuarioDespacho";
+        if (isset($objComprobante->paciente)) {
+            $adicional_nombrepaciente =  "Nombre Paciente: ".needle($objComprobante->paciente)->FullName;
+            $adicional_docpaciente =  "Doc. Paciente: ".needle($objComprobante->paciente)->NroDocumento;
+            $comprobanteAPI["informacion_adicional"] .= "|$adicional_nombrepaciente|$adicional_docpaciente";
+        }
 
         // Codificar JSON
         $comprobanteAPIJSON = json_encode($comprobanteAPI);

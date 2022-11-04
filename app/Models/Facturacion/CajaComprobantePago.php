@@ -2,6 +2,7 @@
 
 namespace App\Models\Facturacion;
 
+use App\Models\Paciente;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
@@ -108,5 +109,10 @@ class CajaComprobantePago extends Model
     public function facturacionElectronicaAnulada()
     {
         return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago')->where('tipo_operacion', 2);
+    }
+
+    public function paciente()
+    {
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
     }
 }
