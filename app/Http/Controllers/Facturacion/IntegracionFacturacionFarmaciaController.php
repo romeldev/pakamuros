@@ -452,7 +452,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
             $adicional_docpaciente =  "Doc. Paciente: ".needle($objComprobante->paciente)->NroDocumento;
             $comprobanteAPI["informacion_adicional"] .= "|$adicional_nombrepaciente|$adicional_docpaciente";
         }
-        $comprobanteAPI["informacion_adicional"] .= "|$objComprobante->Observaciones";
+        $comprobanteAPI["informacion_adicional"] .= "|Observaciones: $objComprobante->Observaciones";
 
         // ACCIONES ----------------------------------------------------------------------------------------------------
         $acciones = array();
