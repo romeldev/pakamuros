@@ -74,7 +74,7 @@
                       <th class="text-left">Descripción</th>
                       <th class="text-left">Resultado</th>
                       <th
-                        v-if="[10124,10139].includes(parseInt(subexamen.clave_e))"
+                        v-if="subexamen.clave_e == 10124"
                         class="text-left"
                         width="15%"
                       >
@@ -148,7 +148,7 @@
                           required
                         ></textarea>
                       </td>
-                      <td v-if="[10124,10139].includes(parseInt(subexamen.clave_e))">
+                      <td v-if="subexamen.clave_e == 10124">
                         <input
                           v-model="input.adicional"
                           type="text"
