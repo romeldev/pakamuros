@@ -140,10 +140,11 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdTriaje' },
+                { text: 'T.ATENCION', value: 'TipoAtencionText' },
                 { text: 'Fecha', value: 'created_at' },
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Envio a Servicio', value: 'ServicioEnvio' },
+                { text: 'Servicio.Deriv', value: 'Servicio' },
                 { text: 'Responsable', value: 'Empleado' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
@@ -170,7 +171,7 @@ export default {
     },
 
     mounted() {
-        this.getData()
+
     },
 
     methods: {

@@ -163,8 +163,11 @@ class RecetaController extends Controller
 
     public function ticket(Receta $receta)
     {
-        $view = view('emergencia::tickets.receta', compact('receta'))->render();
-        // return $view;
+        $title = $receta->IdPuntoCarga==5? 'RECETA MEDICA': 'SOLICITUD MEDICA';
+        $subTitle = $receta->IdPuntoCarga==5? 'Receta': 'Solicitud';
+
+        $view = view('emergencia::tickets.receta', compact('subTitle', 'title', 'receta'))->render();
+        return $view;
         return TicketGenerator::make($view, 80, 90);
     }
 }

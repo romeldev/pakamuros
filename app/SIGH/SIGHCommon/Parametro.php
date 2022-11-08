@@ -7,10 +7,10 @@ use App\Models\ModelSIGH;
 class Parametro extends ModelSIGH {
 
     protected $table = 'parametros';
+
     protected $primaryKey = 'IdParametro';
 
     protected $fillable = [
-        'IdParametro',
         'Tipo',
         'Codigo',
         'ValorTexto',
@@ -19,6 +19,11 @@ class Parametro extends ModelSIGH {
         'Descripcion',
         'Grupo',
     ];
+
+    protected $casts = [
+        'ValorInt' => 'integer',
+    ];
+
 
     public static function select($IdParametro, $print=false)
     {

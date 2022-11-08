@@ -8,22 +8,22 @@
     >
         <v-row no-gutters>
             <v-col cols="12" sm="4">
-                Cuenta: {{ atencion.IdCuenta }}
+                Cuenta: {{ IdCuenta }}
             </v-col>
             <v-col cols="12" sm="4">
-                Servicio: {{ atencion.ServicioActual }}
+                Servicio: {{ Servicio }}
             </v-col>
             <v-col cols="12" sm="4">
-                Cama: {{ atencion.Cama }}
+                Cama: {{ Cama }}
             </v-col>
             <v-col cols="12" sm="4">
-                Paciente: {{ atencion.Paciente }}
+                Paciente: {{ Paciente.ApellidosNombres }}
             </v-col>
             <v-col cols="12" sm="4">
-                Historia: {{ atencion.NroHistoria }}
+                Historia: {{ Paciente.NroHistoriaClinica }}
             </v-col>
             <v-col cols="12" sm="4">
-                Documento: {{ atencion.NroDocumento }}
+                Documento: {{ Paciente.NroDocumento }}
             </v-col>
         </v-row>
 
@@ -33,7 +33,10 @@
 <script>
 export default {
     props: {
-        atencion: { type: Object },
+        Paciente: { type: Object, default: () => {} },
+        IdCuenta: { type: Number },
+        Cama: { type: String },
+        Servicio: { type: String },
     },
 }
 </script>

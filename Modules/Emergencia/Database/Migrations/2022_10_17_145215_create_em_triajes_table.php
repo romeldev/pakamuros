@@ -26,10 +26,10 @@ class CreateEmTriajesTable extends Migration
             $table->string('Fr')->nullable();
 
             // DATOS ATENCION
+            $table->integer('TipoAtencion')->nullable();
             $table->foreignId('IdTipoServicio')->nullable();
             $table->foreignId('IdServicio')->nullable();
-            $table->boolean('SeEnviaAServicio')->nullable();
-            $table->foreignId('IdServicioEnvio')->nullable();
+            $table->foreignId('IdCama')->nullable();
             $table->foreignId('IdOrigenAtencion')->nullable();
             $table->foreignId('IdTipoGravedad')->nullable();
             $table->foreignId('IdEmpleado')->nullable();
@@ -44,10 +44,7 @@ class CreateEmTriajesTable extends Migration
             $table->foreignId('IdDocIdentidad')->nullable();
             $table->foreignId('NroDocumento')->nullable();
             $table->string('ApellidosNombres')->nullable();
-
-            $table->foreignId('IdAnamnesis')->nullable();
             $table->foreignId('IdAtencion')->nullable();   //atencion
-            $table->foreignId('IdVisita')->nullable();     //visita
 
             // ANAMNESIS
             $table->text('MotivoConsulta')->nullable();
@@ -63,7 +60,6 @@ class CreateEmTriajesTable extends Migration
             $table->text('EFLocomotor')->nullable();
             $table->text('EFOtros')->nullable();
             $table->text('Evolucion')->nullable();
-
 
             $table->string('IdSiaSis')->nullable();
             $table->string('CodigoEstablAdscripcion')->nullable();

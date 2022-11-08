@@ -11,11 +11,11 @@
 
     @include('emergencia::tickets.header')
 
-    <p class="text-center"><strong>ORDEN MEDICA</strong></p>
+    <p class="text-center"><strong>{{ $title }}</strong></p>
     <p class="info">Servicio: {{ $receta->servicio->Nombre }}</p>
     <p class="info">F.Atencion: {{ $receta->atencion->FechaHoraIngreso->format('d/m/Y H:i') }}</p>
     <p class="info">
-        <span>Receta: {{ $receta->idReceta }}</span>
+        <span>{{ $subTitle }}: {{ $receta->idReceta }}</span>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         <span>Cuenta: {{ $receta->idCuentaAtencion }}</span>
     </p>

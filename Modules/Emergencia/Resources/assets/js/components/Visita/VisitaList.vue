@@ -4,8 +4,8 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <v-btn small @click="buildSVData()">
-                generate
+            <v-btn small @click="openGraficos()">
+                DATA SV
             </v-btn>
             <v-spacer></v-spacer>
             <v-btn color="primary"
@@ -18,7 +18,7 @@
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">
-            <pre>{{ atencion.data() }}</pre>
+            <!-- <pre>{{ atencion.data() }}</pre> -->
 
             <v-data-table dense
                 :headers="headers"
@@ -43,11 +43,18 @@
                 </template>
             </v-data-table>
         </v-card-text>
+
+        <Graficos ref="Graficos" />
     </v-card>
 </template>
 
 <script>
+import Graficos from './Graficos.vue'
+
 export default {
+    components: {
+        Graficos
+    },
     props: {
         IdAtencion: { type: Number },
     },
@@ -55,7 +62,7 @@ export default {
     data() {
         return {
             icon: 'mdi-doctor',
-            title: 'VISITAS -  ENFERMERIA',
+            title: 'VISITAS - ENFERMERIA',
             loading: false,
 
             form: new Form({
@@ -66,7 +73,6 @@ export default {
                 IdAtencion: null,
                 IdCuenta: null,
                 IdPaciente: null,
-                Paciente: null,
                 NroHistoria: null,
                 NroDocumento: null,
                 IdServicioActual: null,
@@ -74,6 +80,12 @@ export default {
                 LlegoAlServicio: null,
                 IdCama: null,
                 Cama: null,
+
+                IdMedicoActual: null,
+                IdEmpleadoActual: null,
+                MedicoActual: null,
+
+                Paciente: {},
             },
 
             headers: [
@@ -116,7 +128,6 @@ export default {
         },
 
         buildDatasets(varId) {
-
             let labels = []
             let data = []
             this.items.map(item =>  {
@@ -134,7 +145,7 @@ export default {
                     IdAtencion: this.IdAtencion
                 }
             }
-            this.$emit('click:crud', {action, item, index, atencion: this.atencion.data()})
+            this.$emit('click:crud', {action, item, index, atencion: this.atencion })
         },
 
         async getData() {
@@ -143,7 +154,6 @@ export default {
                 const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}/visitas`)
                 this.items = data.items
                 Object.assign(this.atencion, data.atencion)
-                console.log(this.atencion)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -153,15 +163,19 @@ export default {
 
         updateItem({action, item, index}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
+                const index = this.items.findIndex(x => x.IdVisita==item.IdVisita)
                 this.items.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
+                const index = this.items.findIndex(x => x.IdVisita==item.IdVisita)
                 this.items.splice(index, 1)
             }else{
                 this.items.push(item)
             }
             this.$emit('refresh:items', this.items)
+        },
+
+        openGraficos() {
+            this.$refs.Graficos.openForm(this.IdAtencion)
         },
     }
 }

@@ -19,12 +19,18 @@ class MotivoAtencion extends ModelSIGH {
         'FechaReg',
     ];
 
+    protected $casts = [
+        'IdPrioridadEmergencia' => 'integer',
+        'IdUsuario' => 'integer',
+    ];
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdMotivoAtencionEmergencia,
-                'text'  => $item->Descripcion
+                'text'  => $item->Descripcion,
+                'IdPrioridad' => $item->IdPrioridadEmergencia
             ];
         });
     }

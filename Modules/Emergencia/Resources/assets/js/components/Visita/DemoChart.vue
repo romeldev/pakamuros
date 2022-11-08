@@ -1,10 +1,9 @@
 <template>
     <v-card outlined>
         <canvas :id="id"></canvas>
-
-        <v-card-actions>
+        <!-- <v-card-actions>
             <v-btn @click="addDataDemo()" small text color="primary">Add</v-btn>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
 </template>
 
@@ -12,7 +11,9 @@
 export default {
     props: {
         title: { type: String, default: 'Chart Title' },
-        id: { type: String },
+        id: { type: Number },
+        labels: { type: Array, default: () => [] },
+        values: { type: Array, default: () => [] },
     },
 
     data() {
@@ -22,19 +23,33 @@ export default {
     },
 
     mounted() {
+        console.log(this.labels, this.values)
         this.chart = new Chart(
             document.getElementById(this.id),
             {
+                options: {
+                    tooltips: {
+                        enabled: false
+                    },
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true,
+                                stepSize: 20
+                            }
+                        }]
+                    }
+                },
+
                 type: 'line',
-                options: {},
                 data: {
-                    labels: [],
+                    labels: this.labels,
                     datasets: [{
                         label: this.title,
                         // backgroundColor: 'rgb(255, 99, 132)',
                         borderColor: '#FF5555',
                         lineTension: 0,
-                        data: [],
+                        data: this.values,
                     }],
                 },
             }

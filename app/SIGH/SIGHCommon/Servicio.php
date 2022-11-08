@@ -61,7 +61,8 @@ class Servicio extends ModelSIGH {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdServicio,
-                'text'  => $item->Nombre
+                'text'  => $item->Nombre,
+                'EsObservacionEmergencia' => $item->EsObservacionEmergencia,
             ];
         });
     }

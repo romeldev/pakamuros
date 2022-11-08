@@ -104,7 +104,8 @@
 
                 <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
                     <!-- {{ item.LlegoAlServicio }} -->
-                    <v-icon color="green" v-if="item.LlegoAlServicio" small>mdi-check</v-icon>
+                    <v-icon color="green" v-if="item.LlegoAlServicio" small title="Confirmado">mdi-check</v-icon>
+                    <v-icon color="error" v-else small title="Pendiente">mdi-clock-outline</v-icon>
                     <!-- ({{ item.NroEstancias }}) -->
                 </template>
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -118,27 +119,35 @@
                             </v-btn>
                         </template>
 
-                        <v-list>
-                            <v-list-item @click="clickCrud('edit', item, index )">
-                                <v-list-item-title>Admision</v-list-item-title>
-                            </v-list-item>
-
+                        <v-list dense>
                             <v-list-item @click="openEstanciaForm('create', item, index)"
                                 v-if="item.LlegoAlServicio"
                             >
+                                <v-list-item-icon>
+                                    <v-icon>mdi-swap-horizontal</v-icon>
+                                </v-list-item-icon>
                                 <v-list-item-title>Derivar a Servicio.</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="openEstanciaForm('receive', item, index)"
                                 v-if="!item.LlegoAlServicio"
                             >
+                                <v-list-item-icon>
+                                    <v-icon>mdi-swap-horizontal</v-icon>
+                                </v-list-item-icon>
                                 <v-list-item-title>Confirmar Deriv.</v-list-item-title>
                             </v-list-item>
 
                             <v-list-item @click="$router.push({name: 'emer.consulta', params: { id: item.IdAtencion } })">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-doctor</v-icon>
+                                </v-list-item-icon>
                                 <v-list-item-title>Consulta Medica</v-list-item-title>
                             </v-list-item>
 
                             <v-list-item @click="$router.push({name: 'emer.estancias', params: { id: item.IdAtencion } })">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-home-group</v-icon>
+                                </v-list-item-icon>
                                 <v-list-item-title>Estancias</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -183,8 +192,8 @@ export default {
                 // { text: 'F.Nacimiento', value: 'FechaNacimiento' },
                 { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
-                { text: 'Llego AS', value: 'LlegoAlServicio' },
-                { text: 'Pago Consulta', value: 'text' },
+                { text: 'Llego AS', value: 'LlegoAlServicio', align: 'center' },
+                // { text: 'Pago Consulta', value: 'text' },
                 { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
                 // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
                 { text: 'Plan', value: 'Plan' },

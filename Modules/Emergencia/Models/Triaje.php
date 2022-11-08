@@ -3,9 +3,14 @@
 namespace Modules\Emergencia\Models;
 
 use App\Models\ModelBase;
+use App\Models\TipoSexo;
 use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\Empleado;
 use App\SIGH\SIGHCommon\Servicio;
+use App\SIGH\SIGHMaster\Edad;
+use App\SIGH\SIGHMaster\Gravedad;
+use App\SIGH\SIGHMaster\OrigenAtencion;
+use App\SIGH\SIGHMaster\Sexo;
 use App\SIGH\SIGHMaster\SubClasificacionDx;
 use Illuminate\Support\Facades\Storage;
 
@@ -27,6 +32,12 @@ class Triaje extends ModelBase {
     const TIPO_CONSULTA = 2;
     const TIPO_VISITA = 3;
 
+    const TA_CONSULTA_RAPIDA = 1;
+    const TA_DERIVACION_SERVICIO = 2;
+    const TA_ALTA_DIRECTA = 3;
+
+    
+
     protected $fillable = [
         // SIGNOS VITALES
         'Tipo',
@@ -40,14 +51,15 @@ class Triaje extends ModelBase {
         'Fr',
 
         // DATOS ATENCION
+        'TipoAtencion', // DERIVACION A SERVICIO, ALTA DIRECTA,
         'IdTipoServicio',
         'IdServicio',
-        'SeEnviaAServicio',
-        'IdServicioEnvio',
+        'IdCama',
         'IdOrigenAtencion',
         'IdTipoGravedad',
         'IdEmpleado',
         'IdMotivoAtencion',
+        'IdAtencion',
 
         // PACIENTE
         'SinHistoria',
@@ -58,10 +70,6 @@ class Triaje extends ModelBase {
         'IdTipoEdad',
         'IdTipoSexo',
         'Edad',
-
-        'IdAnamnesis',
-        'IdAtencion',
-        'IdVisita',
 
         // ANAMNESIS
         'MotivoConsulta',
@@ -84,10 +92,8 @@ class Triaje extends ModelBase {
     ];
 
     protected $casts = [
-        'SeEnviaAServicio' => 'boolean',
         'IdTipoServicio' => 'integer',
         'IdServicio' => 'integer',
-        'IdServicioEnvio' => 'integer',
         'IdOrigenAtencion' => 'integer',
         'IdTipoGravedad' => 'integer',
         'IdEmpleado' => 'integer',
@@ -96,10 +102,25 @@ class Triaje extends ModelBase {
         'IdDocIdentidad' => 'integer',
         'IdTipoEdad' => 'integer',
         'IdTipoSexo' => 'integer',
-        'IdAnamnesis' => 'integer',
         'IdAtencion' => 'integer',
-        'IdVisita' => 'integer',
+        'TipoAtencion' => 'integer',
+        'IdCama' => 'integer',
     ];
+
+    public static function tiposAtencion()
+    {
+        return collect([
+            (object) [ 'value' => self::TA_CONSULTA_RAPIDA, 'text' => 'CONSULTA RAPIDA' ],
+            (object) [ 'value' => self::TA_DERIVACION_SERVICIO, 'text' => 'DERIVACION A SERVICIO' ],
+            (object) [ 'value' => self::TA_ALTA_DIRECTA, 'text' => 'ALTA DIRECTA' ],
+        ]);
+    }
+
+    public function getTipoAtencionTextAttribute()
+    {
+        $item = Triaje::tiposAtencion()->firstWhere('value', $this->TipoAtencion);
+        return $item? $item->text: 'Unkonwn';
+    }
 
     public function getFotoB64Attribute() {
 
@@ -116,9 +137,9 @@ class Triaje extends ModelBase {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-    public function servicioEnvio()
+    public function servicio()
     {
-        return $this->belongsTo(Servicio::class, 'IdServicioEnvio', 'IdServicio')->withDefault();
+        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
     }
 
     public function empleado()
@@ -131,6 +152,38 @@ class Triaje extends ModelBase {
         return $this->hasMany(TriajeDiagnostico::class, 'IdTriaje', 'IdTriaje');
     }
 
+    public function origenAtencion()
+    {
+        return $this->belongsTo(OrigenAtencion::class, 'IdOrigenAtencion', 'IdOrigenAtencion')->withDefault();
+    }
+
+    public function tipoGravedad()
+    {
+        return $this->belongsTo(Gravedad::class, 'IdTipoGravedad', 'IdTipoGravedad')->withDefault();
+    }
+
+    public function TipoSexo()
+    {
+        return $this->belongsTo(Sexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
+    }
+
+    public function getEdadTextAttribute()
+    {
+        $IdTipoEdad = $this->IdTipoEdad;
+        $Edad = $this->Edad;
+
+        if($IdTipoEdad == Edad::YEARS) {
+            return "$Edad años";
+        }else if($IdTipoEdad == Edad::MONTHS) {
+            return "$Edad meses";
+        }else if($IdTipoEdad == Edad::DAYS) {
+            return "$Edad dias";
+        }else if($IdTipoEdad == Edad::HOURS) {
+            return "$Edad horas";
+        }
+        return null;
+    }
+
     public function deleteData()
     {
         $this->deleteFoto();
@@ -140,6 +193,20 @@ class Triaje extends ModelBase {
 
     public function saveData($request)
     {
+        // DATOS ATENCION
+        $this->IdTipoServicio = $request->IdTipoServicio;
+        $this->IdOrigenAtencion = $request->IdOrigenAtencion;
+        $this->IdTipoGravedad = $request->IdTipoGravedad;
+        $this->IdEmpleado = $request->IdEmpleado;
+        $this->IdMotivoAtencion = $request->IdMotivoAtencion;
+        $this->TipoAtencion = $request->TipoAtencion;
+        $this->IdServicio = $request->tiposAtencion!=Triaje::TA_ALTA_DIRECTA? $request->IdServicio: null;
+
+        $this->IdCama = null;
+        if($this->IdServicio && $this->servicio->EsObservacionEmergencia){
+            $this->IdCama = $request->IdCama;
+        }
+
         // SIGNOS VITALES
         $this->Tipo = $request->Tipo;
         $this->Presion = $request->Presion;
@@ -150,16 +217,6 @@ class Triaje extends ModelBase {
         $this->Sato2 = $request->Sato2;
         $this->Fc = $request->Fc;
         $this->Fr = $request->Fr;
-
-        // DATOS ATENCION
-        $this->IdTipoServicio = $request->IdTipoServicio;
-        $this->IdServicio = $request->IdServicio;
-        $this->SeEnviaAServicio = $request->SeEnviaAServicio;
-        $this->IdServicioEnvio = $request->SeEnviaAServicio? $request->IdServicioEnvio: null;
-        $this->IdOrigenAtencion = $request->IdOrigenAtencion;
-        $this->IdTipoGravedad = $request->IdTipoGravedad;
-        $this->IdEmpleado = $request->IdEmpleado;
-        $this->IdMotivoAtencion = $request->IdMotivoAtencion;
 
         // PACIENTE
         // $this->SinHistoria = $request->SinHistoria,

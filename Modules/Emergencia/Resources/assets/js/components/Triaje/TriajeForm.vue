@@ -5,6 +5,12 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
+
+                <v-btn color="info" outlined small class="mr-3" @click="openConsultaFiliacion()">
+                    <v-icon left>mdi-magnify</v-icon>
+                    FILIACION
+                </v-btn>
+
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
@@ -33,28 +39,43 @@
                                         ></v-autocomplete>
                                     </v-col>
 
-                                    <!-- SeEnviaAServicio -->
+                                    <!-- TipoAtencion -->
                                     <v-col cols="12" sm="6">
-                                        <v-switch demse inset color="green"
-                                            v-model="form.SeEnviaAServicio"
-                                            label="Se deriva a servicio"
+                                        <v-select dense
+                                            :items="meta.tiposAtencion"
+                                            label="Atencion"
+                                            v-model="form.TipoAtencion"
                                             hide-details="auto"
-                                            :error="form.errors.has('SeEnviaAServicio')"
-                                            :error-messages="form.errors.get('SeEnviaAServicio')"
-                                        ></v-switch>
+                                            :error="form.errors.has('TipoAtencion')"
+                                            :error-messages="form.errors.get('TipoAtencion')"
+                                            @change="changeTipoAtencion"
+                                        ></v-select>
                                     </v-col>
 
-                                    <!-- IdServicioEnvio -->
-                                    <v-col cols="12" v-if="form.SeEnviaAServicio">
+                                    <!-- IdServicio -->
+                                    <v-col cols="12" v-show="seDerivaAServicio">
                                         <v-select dense
                                             :items="meta.servicios"
                                             label="Enviar a Servicio"
-                                            v-model="form.IdServicioEnvio"
+                                            v-model="form.IdServicio"
                                             hide-details="auto"
-                                            :error="form.errors.has('IdServicioEnvio')"
-                                            :error-messages="form.errors.get('IdServicioEnvio')"
-                                        >
-                                        </v-select>
+                                            :error="form.errors.has('IdServicio')"
+                                            :error-messages="form.errors.get('IdServicio')"
+                                            @change="changeServicio"
+                                        ></v-select>
+                                    </v-col>
+
+                                    <!-- IdCama -->
+                                    <v-col cols="12" v-show="servicioRequiereCama">
+                                        <v-select dense
+                                            :items="camas"
+                                            :label="`Cama requerido: ${servicioRequiereCama}`"
+                                            v-model="form.IdCama"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdCama')"
+                                            :error-messages="form.errors.get('IdCama')"
+                                            :loading="loadingCamas"
+                                        ></v-select>
                                     </v-col>
 
                                     <!-- IdOrigenAtencion -->
@@ -81,6 +102,7 @@
                                         ></v-select>
                                     </v-col>
 
+                                    <!-- Paciente -->
                                     <v-col cols="12" sm="8">
                                         <v-row>
                                             <!-- IdDocIdentidad -->
@@ -157,6 +179,7 @@
                                         </v-row>
                                     </v-col>
 
+                                    <!-- Foto -->
                                     <v-col cols="12" sm="4">
                                         <v-card width="150px" class="mx-auto" min-height="200" outlined>
                                             <img v-if="form.Foto" :src="form.Foto"  width="100%">
@@ -180,11 +203,12 @@
                                             :error-messages="form.errors.get('IdMotivoAtencion')"
                                         ></v-autocomplete>
                                     </v-col>
+
                                     <!-- FiliacionSIS -->
                                     <v-col cols="12">
                                         <v-alert outlined color="indigo" class="text-center" prominent border="left" v-if="loadingFiliacion">
                                             <span class="text-h6">
-                                                   Buscando Filiacion SIS... 
+                                                   Buscando Filiacion SIS...
                                                 </span>
                                         </v-alert>
 
@@ -227,10 +251,11 @@
                                     Triaje
                                 </v-tab>
                                 <v-tab href="#tab-diagnosticos">
-                                    <v-icon color="error" left small v-if="form.errors.get(`diagnosticos`)">mdi-alert</v-icon>
+                                    <v-icon color="error" left small v-if="hasErrorDiagnosticos">mdi-alert</v-icon>
                                     Diagnosticos
                                 </v-tab>
                                 <v-tab href="#tab-anamnesis">
+                                    <v-icon color="error" left small v-if="hasErrorAnamnesis">mdi-alert</v-icon>
                                     Anamnesis
                                 </v-tab>
                             </v-tabs>
@@ -250,6 +275,10 @@
                                 </v-tab-item>
                             </v-tabs-items>
                         </v-card>
+                    </v-col>
+
+                    <v-col cols="12">
+                        <Historial ref="Historial"/>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -272,6 +301,7 @@
                 >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
+        <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion" />
         <BuscarDiagnostico ref="BuscarDiagnostico" @click:select="handleBuscarDiagnostico" />
         <Camara ref="Camara" @capture="handleCamara" />
     </v-dialog>
@@ -282,6 +312,7 @@ import Triaje from './Triaje.vue'
 import Anamnesis from './Anamnesis.vue'
 import Diagnosticos from './Diagnosticos.vue'
 import Camara from './Camara.vue'
+import Historial from './Historial.vue'
 
 export default {
 
@@ -301,6 +332,7 @@ export default {
         Anamnesis,
         Diagnosticos,
         Camara,
+        Historial,
     },
 
     data() {
@@ -327,8 +359,8 @@ export default {
 
                 // DATOS ATENCION
                 IdTipoServicio: this.IdTipoServicio,
-                IdServicio: this.IdServicioIngreso,
-                IdServicioEnvio: null,
+                IdServicio: null,
+                IdCama: null,
                 IdOrigenAtencion: null,
                 IdTipoGravedad: null,
                 IdEmpleado: null,
@@ -337,7 +369,6 @@ export default {
                 IdTipoDiagnostico: null,
                 DiagnosticoIngreso: null,
                 IdSubClasificacionDx: null,
-                SeEnviaAServicio: true,
 
                 IdAtencion: null,
                 IdVisita: null,
@@ -378,6 +409,8 @@ export default {
                 CodigoEstablAdscripcion: null,
 
                 Foto: null,
+                TipoAtencion: null, // derivacion a servicio
+                IdCama: null
             }),
 
             filiacion: {
@@ -398,11 +431,16 @@ export default {
                 motivosAtencion: [],
                 documentosIdentidad: [],
                 subclasificacionesDx: [],
+                tiposAtencion: [],
+                IdTriajeEmergencia: null,
             },
 
             loadingMeta: false,
             loadedMeta: false,
             loadingBuscarPaciente: false,
+
+            camas: [],
+            loadingCamas: false,
 
             index: null,
             action: null,
@@ -414,14 +452,68 @@ export default {
     },
 
     computed: {
+        seDerivaAServicio() {
+            return this.form.TipoAtencion == 2
+        },
+
         hasErrorSV() {
             const errors = this.form.errors.errors
             const fields = ['Presion','Temp','Peso','Talla','Pulso']
             return Object.keys(errors).some(e => fields.includes(e))
         },
+
+        hasErrorAnamnesis() {
+            const errors = this.form.errors.errors
+            const fields = ['MotivoConsulta']
+            return Object.keys(errors).some(e => fields.includes(e))
+        },
+
+        hasErrorDiagnosticos() {
+            const errors = this.form.errors.errors
+            const fields = ['diagnosticos']
+            const hasError =  Object.keys(errors).some(e => fields.includes(e))
+            if(hasError) return true
+            return Object.keys(errors).filter( error => error.includes('diagnosticos.')).length > 0
+        },
+
+        servicioRequiereCama() {
+            if(!this.form.IdServicio) return false
+            const servicio = this.meta.servicios.find(x => x.value== this.form.IdServicio)
+            if(!servicio) return false
+            return servicio.EsObservacionEmergencia
+        },
     },
 
     methods: {
+        openConsultaFiliacion() {
+            this.$refs.ConsultaFiliacion.openForm()
+        },
+
+        handleConsultaFiliacion(data) {
+            if(data.status){
+                const filiacion = data.filiacion
+                this.form.IdSiaSis = filiacion.idSiasis
+                this.form.CodigoEstablAdscripcion = filiacion.CodigoEstablAdscripcion
+                this.filiacion = filiacion
+                this.$refs.ConsultaFiliacion.closeForm()
+            }
+        },
+
+        changeTipoAtencion() {
+            this.form.IdServicio = null
+            if(this.form.TipoAtencion==1) { // CONSULTA RAPIDA
+                this.form.IdServicio = this.meta.IdTriajeEmergencia
+            }
+            this.changeServicio()
+        },
+
+        changeServicio() {
+            this.form.IdCama = null
+            this.camas = []
+            if(this.servicioRequiereCama){
+                this.getCamasPorServicio()
+            }
+        },
 
         removeFoto() {
             this.form.Foto = null
@@ -454,12 +546,20 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
+            this.filiacion = {}
 
             if(!this.loadedMeta) await this.getMeta()
 
             if(action!='create'){
-                this.form.fill(item)
+                this.loading = true
+                const {data} = await this.form.get(`/emergencia/triajes/${item.IdTriaje}`)
+                this.loading = false
+                this.form.fill(data.data)
                 this.consultaFiliacionSis()
+
+                if(this.servicioRequiereCama){
+                    this.getCamasPorServicio()
+                }
             }
         },
 
@@ -481,7 +581,7 @@ export default {
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/triajes`: `/emergencia/triajes/${this.form.IdTriaje}`
-                const {data} = await this.form.submit(method, url)
+                const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Triaje Registrado!')
@@ -523,38 +623,43 @@ export default {
             }
         },
 
-        // no usado
-        async buscarPaciente() {
+        async getCamasPorServicio() {
             try {
-                this.loadingBuscarPaciente = true
+                this.loadingCamas = true
+                const data = await this.$store.dispatch('repo/main/camasPorServicio', {
+                    IdServicio: this.form.IdServicio
+                })
 
-                const params = {
-                    IdDocIdentidad: this.form.IdDocIdentidad,
-                    NroDocumento: this.form.NroDocumento,
-                }
-
-                const { data } = await this.form.get('/buscar/persona', {params})
-                const paciente = data.data
-
-                if(paciente){
-                    this.form.Edad = paciente.Edad
-                    this.form.IdTipoEdad = paciente.IdTipoEdad
-                    this.form.IdTipoSexo = paciente.IdTipoSexo
-                    this.form.ApellidosNombres = [paciente.ApellidoPaterno, paciente.ApellidoMaterno, paciente.PrimerNombre, paciente.SegundoNombre].join(" ")
-
-                    this.consultaFiliacionSis()
-
-                }else{
-                    this.form.Edad = null
-                    this.form.IdTipoEdad = 1
-                    this.form.IdTipoSexo = null
-                    this.form.ApellidosNombres = null
-                    this.$toast('warning', 'Sin resultados')
-                }
+                this.camas = data.map( x => {
+                    const disabled = x.IdPaciente==this.form.IdPaciente? false: (x.IdEstadoCama!=1)
+                    const paciente = disabled? [x.ApellidoPaterno, x.ApellidoMaterno, x.PrimerNombre].join(" "): ""
+                    return {
+                        ...x,
+                        value: x.IdCama,
+                        text: x.Codigo+( paciente? ' - '+paciente: ''),
+                        // disabled: disabled
+                    }
+                })
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
-                this.loadingBuscarPaciente = false
+                this.loadingCamas = false
+            }
+        },
+
+        async getData() {
+            try {
+                this.loading = true
+                const params = {
+                    ...this.form.data(),
+                }
+                const {data} = await this.form.get('/emergencia/triajes', {params})
+                this.items = data.data
+                this.totalItems = data.meta.total
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
             }
         },
 

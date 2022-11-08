@@ -16,7 +16,12 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12">
-                        <InfoAtencion :atencion="atencion" />
+                        <InfoAtencion
+                            :Paciente="atencion.Paciente"
+                            :IdCuenta="form.IdCuenta"
+                            :Cama="form.Cama"
+                            :Servicio="form.Servicio"
+                        />
                     </v-col>
                     <v-col cols="12">
                         <Antecedentes :form="form" />
@@ -34,14 +39,15 @@
                                 ></v-text-field>
                             </v-col>
                             <v-col cols="12" sm="8">
-                                <v-select dense outlined
-                                    :items="empleados"
-                                    label="Profesional de la salud"
-                                    v-model="form.IdEmpleadoEnfermera"
+                                <v-autocomplete dense outlined
+                                    :items="medicos"
+                                    :label="`Profesional de la salud (E:${form.IdEmpleado})`"
+                                    v-model="form.IdEmpleado"
                                     hide-details="auto"
-                                    :error="form.errors.has('IdEmpleadoEnfermera')"
-                                    :error-messages="form.errors.get('IdEmpleadoEnfermera')"
-                                ></v-select>
+                                    :error="form.errors.has('IdEmpleado')"
+                                    :error-messages="form.errors.get('IdEmpleado')"
+                                    :loading="loadingMedicos"
+                                ></v-autocomplete>
                             </v-col>
                         </v-row>
                     </v-col>
@@ -59,9 +65,6 @@
                                 <Dominios :form="form" ref="Dominios" :dominios="meta.dominios" />
                             </v-col>
                             <v-col cols="12">
-                                Administracion medicamentos
-                            </v-col>
-                            <v-col cols="12">
                                 <v-textarea dense outlined rows="2"
                                     label="Observaciones"
                                     v-model="form.Observaciones"
@@ -71,9 +74,6 @@
                                 ></v-textarea>
                             </v-col>
                         </v-row>
-                    </v-col>
-                    <v-col cols="12" sm="4">
-                        <!-- <Graficos :IdAtencion="IdAtencion" /> -->
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -102,14 +102,12 @@
 <script>
 import Dominios from  './Dominios.vue'
 import Antecedentes from  './Antecedentes.vue'
-import Graficos from  './Graficos.vue'
 import InfoAtencion from  './InfoAtencion.vue'
 
 export default {
     components: {
         Dominios,
         Antecedentes,
-        Graficos,
         InfoAtencion,
     },
 
@@ -142,7 +140,10 @@ export default {
                     familiares: null,
                     obstetricos: null,
                     otros: null,
-                }
+                },
+
+                Cama: null,
+                Servicio: null,
             }),
 
             atencion: {},
@@ -153,7 +154,8 @@ export default {
                 dominios: [],
             },
 
-            empleados: [],
+            medicos: [],
+            loadingMedicos: false,
 
             metaLoaded: false,
 
@@ -177,7 +179,7 @@ export default {
             this.dialog = true
             this.action = action
             this.atencion = atencion
-            console.log(this.atencion)
+
 
             this.$nextTick(() => {
                 this.$refs.Dominios.tab = 0
@@ -186,17 +188,22 @@ export default {
             if(!this.metaLoaded) await this.getMeta()
 
             if(action!='create'){
-                this.form.fill(item)
-                this.form.Fecha = this.$moment(item.Fecha).format('YYYY-MM-DD HH:mm')
-
+                const itemTmp = JSON.parse(JSON.stringify(item))
+                this.form.fill(itemTmp)
+                this.form.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DD HH:mm')
                 //valores por defecto
             }else {
                 this.form.Fecha = this.$moment().format('YYYY-MM-DD HH:mm')
-                this.form.IdCuenta = 362248
-                this.form.IdServicio = 129
-                this.form.IdEmpleado = 4343
+                this.form.IdCuenta = this.atencion.IdCuenta
+                this.form.IdServicio = this.atencion.IdServicioActual
+                this.form.IdEmpleado = this.atencion.IdEmpleadoActual
+                this.form.IdCama = this.atencion.IdCamaActual
                 this.form.Variables = this.defaultVariables();
+                this.form.Cama = this.atencion.CamaActual;
+                this.form.Servicio = this.atencion.ServicioActual;
             }
+
+            this.getMedicosPorServicio()
         },
 
         closeForm(){
@@ -260,11 +267,10 @@ export default {
             try {
                 this.saving = true
                 this.form.clear()
-
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/atenciones/${this.form.IdCuenta}/visitas`: `/emergencia/atenciones/${this.form.IdCuenta}/visitas/${this.form.IdVisita}`
                 const {data} = await this.form.submit(method, url)
-                return
+                // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Diagnostico Registrado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
@@ -281,7 +287,27 @@ export default {
             } finally {
                 this.saving = false
             }
-        }
+        },
+
+        async getMedicosPorServicio() {
+            try {
+                this.loadingMedicos = true
+                this.medicos = []
+                const items = await this.$store.dispatch('repo/main/medicosPorServicio', {
+                    IdServicio: this.form.IdServicio
+                })
+                this.medicos = items.map( x => {
+                    return {
+                        value: x.IdEmpleado,
+                        text: x.Empleado
+                    }
+                })
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMedicos = false
+            }
+        },
     }
 }
 </script>

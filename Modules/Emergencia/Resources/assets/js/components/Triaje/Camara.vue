@@ -31,7 +31,7 @@
                     @cameras="onCameras"
                     @camera-change="onCameraChange"
                 />
-                
+
             </v-card-text>
             <v-divider></v-divider>
 
@@ -39,7 +39,7 @@
                 <v-btn color="primary" icon @click="onClose()" title="Cerrar">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
-                
+
                 <v-btn color="primary" fab @click="onCapture()" title="Capture">
                     <v-icon>mdi-camera</v-icon>
                 </v-btn>
@@ -83,8 +83,8 @@ export default {
     },
 
     mounted() {
-        console.log('deviceId', this.deviceId)
-        console.log('device', this.device)
+        // console.log('deviceId', this.deviceId)
+        // console.log('device', this.device)
     },
 
     computed: {
@@ -96,7 +96,7 @@ export default {
     watch: {
         camera: function (id) {
             this.deviceId = id;
-            localStorage.setItem('cameraId', id) 
+            localStorage.setItem('cameraId', id)
         },
         devices: function () {
             // Once we have a list select the first one
@@ -135,11 +135,11 @@ export default {
         },
         onStarted(stream) {
             this.start = true
-            console.log("On Started Event", stream);
+            // console.log("On Started Event", stream);
         },
         onStopped(stream) {
             this.start = false
-            console.log("On Stopped Event", stream);
+            // console.log("On Stopped Event", stream);
         },
         onStop() {
             this.$refs.webcam.stop();
@@ -148,16 +148,16 @@ export default {
             this.$refs.webcam.start();
         },
         onError(error) {
-            console.log("On Error Event", error);
+            // console.log("On Error Event", error);
         },
         onCameras(cameras) {
             this.devices = cameras;
-            console.log("On Cameras Event", cameras);
+            // console.log("On Cameras Event", cameras);
         },
         onCameraChange(deviceId) {
             this.deviceId = deviceId;
             this.camera = deviceId;
-            console.log("On Camera Change Event", deviceId);
+            // console.log("On Camera Change Event", deviceId);
         },
     },
 };

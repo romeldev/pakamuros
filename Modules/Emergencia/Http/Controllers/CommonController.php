@@ -8,6 +8,7 @@ use App\SIGH\SIGHCommon\Cama;
 use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\Empleado;
 use App\SIGH\SIGHCommon\MedicoEspecialidad;
+use App\SIGH\SIGHCommon\Parametro;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHCommon\Tarifa;
 use App\SIGH\SIGHCommon\TipoFinanciamiento;
@@ -48,6 +49,7 @@ use App\SIGH\SIGHModels\Emergencia\UbicacionLesionado;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Models\Triaje;
 
 class CommonController extends Controller
 {
@@ -416,11 +418,14 @@ class CommonController extends Controller
         $IdTipoServicio = $request->IdTipoServicio;
         $IdServicioIngreso = $request->IdServicioIngreso;
 
+        $data['tiposAtencion'] = Triaje::tiposAtencion();
+        $data['IdTriajeEmergencia'] = ($p=Parametro::find(600))? $p->ValorInt: 0;
+
         $data['edades'] = Edad::displaySelect();
         $data['sexos'] = Sexo::displaySelect();
         $data['gravedades'] = Gravedad::displaySelect();
         $data['motivosAtencion'] = MotivoAtencion::displaySelect();
-        $data['documentosIdentidad'] = DocIdentidad::displaySelect();
+        $data['documentosIdentidad'] = DocIdentidad::whereIn('IdDocIdentidad', [0,1,2,3,4,11])->displaySelect();
 
         $data['subclasificacionesDx'] = SubClasificacionDx::where('IdClasificacionDx', $request->IdClasificacionDx)->displaySelect();
 

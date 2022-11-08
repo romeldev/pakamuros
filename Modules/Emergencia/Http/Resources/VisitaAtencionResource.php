@@ -19,14 +19,27 @@ class VisitaAtencionResource extends JsonResource
             'IdAtencion' => $this->IdAtencion,
             'IdCuenta' => $this->IdCuenta,
             'IdPaciente' => $this->IdPaciente,
-            'Paciente' => $this->paciente->ApellidosNombres,
             'NroHistoria' => $this->paciente->NroHistoriaClinica,
             'NroDocumento' => $this->paciente->NroDocumento,
-            'IdServicioActual' => $this->ultimaEstancia->servicio->Nombre,
-            'ServicioActual' => $this->ultimaEstancia->IdServicio,
+            'IdServicioActual' => $this->ultimaEstancia->IdServicio,
+            'ServicioActual' => $this->ultimaEstancia->servicio->Nombre,
             'LlegoAlServicio' => $this->ultimaEstancia->LlegoAlServicio,
-            'IdCama' => $this->ultimaEstancia->IdCama,
-            'Cama' => $this->ultimaEstancia->cama->Codigo,
+            // 'IdCamaActual' => $this->ultimaEstancia->IdCama,
+            // 'CamaActual' => $this->ultimaEstancia->cama->Codigo,
+            'IdCamaActual' => 123,
+            'CamaActual' => "cama demo",
+
+            'IdMedicoActual' => $this->ultimaEstancia->IdMedicoOrdena,
+            'IdEmpleadoActual' => $this->ultimaEstancia->medicoOrdena->IdEmpleado,
+            'MedicoActual' => $this->ultimaEstancia->medicoOrdena->Empleado->ApellidosNombres,
+
+            'Paciente' => $this->paciente->only([
+                'ApellidosNombres',
+                'NroHistoriaClinica',
+                'NroDocumento',
+                'EdadText',
+            ]),
+
         ];
     }
 }

@@ -78,6 +78,6 @@
     'normal' => $rootDir . '/lib/fonts/DejaVuSerif',
   ),
   'glyphicons halflings' => array(
-    'normal' => $fontDir . '/glyphicons-halflings-normal_2f3737b47f1bfb1aca936697ee70521c',
+    'normal' => $fontDir . '/glyphicons-halflings-normal_36ff92a34b7ef2620f315945d4369776',
   ),
 ) ?>

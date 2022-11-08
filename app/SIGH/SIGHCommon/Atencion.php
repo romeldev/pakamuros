@@ -129,8 +129,6 @@ class Atencion extends ModelSIGH {
         return $this->belongsTo(EstadoAtencion::class, 'idEstadoAtencion', 'IdEstadoAtencion')->withDefault();
     }
 
-
-
     public function tipoEdad()
     {
         return $this->belongsTo(Edad::class, 'IdTipoEdad', 'IdTipoEdad')->withDefault();

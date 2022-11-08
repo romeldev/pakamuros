@@ -108,7 +108,8 @@ export default {
 
     data() {
         return {
-            tab: 'tab-recetas',
+            // tab: 'tab-recetas',
+            tab: 'tab-anamnesis',
             loading: false,
 
             atencion: new Form({

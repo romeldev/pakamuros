@@ -92,6 +92,7 @@ Route::prefix('emergencia')->group(function() {
 
 
     // TRIAJES
+    Route::get('/triajes/historial', 'TriajeController@historial');
     Route::apiResource('/triajes', 'TriajeController');
     Route::get('/triajes/foto/{IdTriaje}', 'TriajeController@foto');
 
@@ -99,4 +100,5 @@ Route::prefix('emergencia')->group(function() {
 
     // VISITAS
     Route::apiResource('/atenciones/{IdCuenta}/visitas', 'VisitaController');
+    Route::get('/atenciones/{IdCuenta}/visitas/data/sv', 'VisitaController@getDataSV');
 });

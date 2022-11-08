@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\SIGH\SIGHCommon\Atencion;
+use App\SIGH\SIGHModels\Enfermeria\Variable;
 use App\SIGH\SIGHModels\Enfermeria\Visita;
 use App\SIGH\SIGHNegocios\VisitaAdmin;
 use Illuminate\Http\Request;
@@ -45,8 +46,12 @@ class VisitaController extends Controller
         }
     }
 
-    public function show(VisitaRequest $visita)
+    public function show(VisitaRequest $IdCuenta, $IdVisita)
     {
+        $visita = VisitaAdmin::firstWhere([
+            'IdCuentaAtencion' => $IdCuenta,
+            'IdVisita' => $IdVisita,
+        ]);
         return new VisitaResource($visita);
     }
 
@@ -54,10 +59,10 @@ class VisitaController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $visita = VisitaAdmin::firstWhere([
+            $visita = VisitaAdmin::where([
+                'IdCuentaAtencion' => $IdCuenta,
                 'IdVisita' => $IdVisita,
-                'IdCuentaAtencion' => $request->IdCuenta,
-            ]);
+            ])->first();
 
             $visita->saveData($request);
             // return new VisitaResource($visita);
@@ -69,17 +74,51 @@ class VisitaController extends Controller
         }
     }
 
-    public function destroy(VisitaAdmin $visita)
+    public function destroy($IdCuenta, $IdVisita)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $deleted = $visita->delete();
-            return response()->json([ 'deleted' => $deleted ]);
+            $visita = VisitaAdmin::firstWhere([
+                'IdCuentaAtencion' => $IdCuenta,
+                'IdVisita' => $IdVisita,
+            ]);
+            $visita->deleteData();
+            // return response()->json([ 'deleted' => true ]);
             DB::connection('sigh')->commit();
-            return response()->json([ 'deleted' => $deleted ]);
+            return response()->json([ 'deleted' => true ]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function getDataSV($IdCuenta)
+    {
+        $parametros = collect([
+            [ 'IdVariable' => 1, 'Texto' => 'Frec. Cardiaca', 'Ref' => 'chartFC' ],
+            [ 'IdVariable' => 2, 'Texto' => 'Frec. Respiratoria', 'Ref' => 'chartFR' ],
+            [ 'IdVariable' => 4, 'Texto' => 'Temperatura', 'Ref' => 'chartTemp' ],
+            [ 'IdVariable' => 5, 'Texto' => 'Peso', 'Ref' => 'chartPeso' ],
+            [ 'IdVariable' => 6, 'Texto' => 'STO2', 'Ref' => 'chartSto2' ],
+            [ 'IdVariable' => 7, 'Texto' => 'Glucosa', 'Ref' => 'chartGlucosa' ],
+        ]);
+
+        $variables = Variable::where('IdCuentaAtencion', $IdCuenta)
+            ->whereIn('IdVariable', $parametros->pluck('IdVariable')->toArray())
+        ->orderBy('IdVisita')->get();
+
+        $visitasId = $variables->pluck('IdVisita')->unique()->values()->toArray();
+
+        foreach($parametros as $key => $parametro)
+        {
+            $parametro['visitas'] = $visitasId;
+            $parametro['valores'] = $variables->where('IdVariable', $parametro['IdVariable'])->pluck('VariableDato')->toArray();
+            $parametros[$key] = $parametro;
+        }
+
+        return response()->json([
+            'parametros' => $parametros,
+        ]);
+        return $variables;
     }
 }

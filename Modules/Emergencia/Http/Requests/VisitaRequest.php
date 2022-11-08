@@ -29,10 +29,10 @@ class VisitaRequest extends FormRequest
             'IdCuenta' => 'required',
             'Fecha' => 'required|date',
             'IdServicio' => 'required',
-            'Observaciones' => 'required',
-            // 'IdCama' => 'required',
             'IdEmpleado' => 'required',
-            'IngresoValorizacion' => 'required',
+            'IngresoValorizacion' => 'required|boolean',
+            // 'IdCama' => 'required',
+            // 'Observaciones' => 'required',
         ];
 
         foreach($catVariables as $cVariable)

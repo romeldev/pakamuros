@@ -9,7 +9,10 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\TriajeRequest;
 use Modules\Emergencia\Http\Resources\TriajeResource;
+use Modules\Emergencia\Http\Resources\TriajeShowResource;
+use Modules\Emergencia\Http\Resources\TriajeHistorialResource;
 use Modules\Emergencia\Models\Triaje;
+use Illuminate\Support\Facades\Validator;
 
 class TriajeController extends Controller
 {
@@ -21,7 +24,7 @@ class TriajeController extends Controller
 
         $itemsPerPage = $request->itemsPerPage?? -1;
 
-        $query = Triaje::with(['triajeDiagnosticos.diagnostico', 'servicioEnvio', 'empleado'])->where('IdTipoServicio', $request->IdTipoServicio);
+        $query = Triaje::with(['servicio', 'empleado'])->where('IdTipoServicio', $request->IdTipoServicio);
 
         $request->IdTriaje && $query->where('IdTriaje', $request->IdTriaje);
         $request->Fecha && $query->whereDate('created_at', '=', Carbon::parse($request->Fecha)->format('d-m-Y'));
@@ -50,13 +53,7 @@ class TriajeController extends Controller
 
     public function show(Triaje $triaje)
     {
-        // if($triaje = Triaje::find($IdTriaje)){
-        //     return new TriajeResource($triaje);
-        // }else{
-        //     return response()->json(['data' => null]);
-        // }
-
-        return new TriajeResource($triaje);
+        return new TriajeShowResource($triaje);
     }
 
     public function update(TriajeRequest $request, Triaje $triaje)
@@ -85,5 +82,30 @@ class TriajeController extends Controller
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function historial(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdDocIdentidad' => 'required',
+            'NroDocumento' => 'required|numeric',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $triajes = Triaje::where([
+            'IdDocIdentidad' => $request->IdDocIdentidad,
+            'NroDocumento' => $request->NroDocumento,
+        ])
+        ->with([
+            'empleado',
+            'servicio',
+            'triajeDiagnosticos',
+            'origenAtencion',
+            'tipoGravedad',
+        ])
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+        return TriajeShowResource::collection($triajes);
     }
 }

@@ -61,9 +61,8 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $atencion  = Atencion::with(['visitas.variables', 'visitas.valoresCombo'])->find(362248);
-
-            dd($atencion->visitas->toArray());
+            $paciente = Paciente::find(1);
+            // // dd($paciente->only('ApellidoPaterno', 'ApellidoMaterno', 'IdTipoSexo'));
 
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {
