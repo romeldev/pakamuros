@@ -29,11 +29,6 @@ class VisitaResource extends JsonResource
             'Servicio' => $this->servicio->Nombre,
             'Empleado' => $this->empleado->ApellidosNombres,
             'Cama' => $this->Cama->Codigo,
-            // 'ValoresCombo' => $this->ValoresCombo,
-            // 'Variables' => $this->Variables,
-            // 'Variables' => $this->variables->mapWithKeys(function($variable) {
-            //     return [$variable->IdVariable => $variable];
-            // })
             'Variables' => $this->getVariablesObject($this->variables, $this->valoresCombo)
         ];
     }

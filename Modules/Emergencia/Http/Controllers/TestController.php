@@ -23,6 +23,7 @@ use App\SIGH\SIGHCommon\HistoriaClinica;
 use App\SIGH\SIGHCommon\Medico;
 use App\SIGH\SIGHCommon\MedicoEspecialidad;
 use App\SIGH\SIGHCommon\Receta;
+use App\SIGH\SIGHCommon\RecetaDetalleView;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHCommon\SisFiliacion;
 use App\SIGH\SIGHCommon\Tarifa;
@@ -61,8 +62,24 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $paciente = Paciente::find(1);
-            // // dd($paciente->only('ApellidoPaterno', 'ApellidoMaterno', 'IdTipoSexo'));
+            $IdCuenta = 362050;
+            $FechaVisita = now();
+
+            $detalles = RecetaDetalleView::with(['receta.medico.empleado'])
+            ->whereNotNull('CantidadDespachada')
+            ->whereHas('receta', function($query) use($IdCuenta, $FechaVisita) {
+                return $query->where('IdPuntoCarga', 5)
+                    ->whereDate('FechaReceta', '<', $FechaVisita)
+                    ->where('IdEstado', Receta::ESTADO_DESPACHO)
+                    ->where(function($query) use($IdCuenta) {
+                        return $query->where('idCuentaAtencion', $IdCuenta)
+                            ->whereNotNull('idDosisRecetada');
+                    })
+                    ;
+            })
+            ->get();
+
+            dd($detalles->toArray());
 
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {

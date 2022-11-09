@@ -13,14 +13,14 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" sm="6" md="8">
-                        <h5>Atencion</h5>
+                        <h5>Atención</h5>
                         <ul>
                             <li>
-                                <b>Atencion:</b>
+                                <b>Tipo:</b>
                                 <span v-html="triaje.TipoAtencionText" />
                             </li>
                             <!-- atencion derivada a servicio -->
-                            <li v-if="triaje.TipoAtencion==2"> 
+                            <li v-if="triaje.TipoAtencion==2">
                                 <b>Servicio:</b>
                                 <span v-html="triaje.Servicio" />
                             </li>
@@ -66,7 +66,7 @@
                                 <span v-html="`${triaje.Talla} cm`" />
                             </li>
                             <li v-if="triaje.Presion">
-                                <b>Presion:</b>
+                                <b>Presión:</b>
                                 <span v-html="triaje.Presion" />
                             </li>
                             <li v-if="triaje.Pulso">
@@ -74,7 +74,7 @@
                                 <span v-html="triaje.Pulso" />
                             </li>
                             <li v-if="triaje.Sato2">
-                                <b>Saturacion:</b>
+                                <b>Saturación:</b>
                                 <span v-html="`${triaje.Sato2}%`" />
                             </li>
                             <li v-if="triaje.Fr">
@@ -90,7 +90,7 @@
 
                     <br>
                     <v-col cols="12">
-                        <h5>Diagnosticos</h5>
+                        <h5>Diagnósticos</h5>
                         <ul >
                             <li
                                 v-for="(item, key) in _diagnosticos"

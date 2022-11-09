@@ -4,16 +4,17 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Classes\RENIEC;
 use App\SIGH\SIGHCommon\Paciente;
+use App\SIGH\SIGHCommon\PacienteDatosAdd;
 use App\SIGH\SIGHNegocios\PacienteAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\PacienteRequest;
+use Modules\Emergencia\Http\Resources\PacienteAntecedentesResource;
 use Modules\Emergencia\Http\Resources\PacienteDetalleAtencionResource;
 use Modules\Emergencia\Http\Resources\PacienteInfoResource;
 use Modules\Emergencia\Http\Resources\PacienteResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
-use sghTipoNumeracionDeNroHistoria;
 
 class PacienteController extends Controller
 {
@@ -92,6 +93,24 @@ class PacienteController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function getAntecedentes(Request $request, PacienteDatosAdd $paciente)
+    {
+        return new PacienteAntecedentesResource($paciente);
+    }
+
+    public function updateAntecedentes(Request $request, $IdPaciente)
+    {
+        $paciente = PacienteDatosAdd::updateOrCreate(['idPaciente' => $IdPaciente], [
+            'antecedentes' => $request->Otros,
+            'antecedAlergico' => $request->Alergico,
+            'antecedObstetrico' => $request->Obstetrico,
+            'antecedQuirurgico' => $request->Quirurgico,
+            'antecedFamiliar' => $request->Familiar,
+            'antecedPatologico' => $request->Patologico,
+        ]);
+        return new PacienteAntecedentesResource($paciente);
     }
 
     public function buscarReniecLocal(Request $request)

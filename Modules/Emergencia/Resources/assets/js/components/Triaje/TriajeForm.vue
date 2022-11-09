@@ -278,7 +278,10 @@
                     </v-col>
 
                     <v-col cols="12">
-                        <Historial ref="Historial"/>
+                        <Historial ref="Historial"
+                            :IdDocIdentidad="form.IdDocIdentidad"
+                            :NroDocumento="form.NroDocumento"
+                        />
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -548,6 +551,10 @@ export default {
             this.action = action
             this.filiacion = {}
 
+            this.$nextTick( () =>  {
+                this.$refs.Historial.clearItems()
+            })
+
             if(!this.loadedMeta) await this.getMeta()
 
             if(action!='create'){
@@ -555,11 +562,14 @@ export default {
                 const {data} = await this.form.get(`/emergencia/triajes/${item.IdTriaje}`)
                 this.loading = false
                 this.form.fill(data.data)
-                this.consultaFiliacionSis()
 
                 if(this.servicioRequiereCama){
                     this.getCamasPorServicio()
                 }
+
+                this.$nextTick( () =>  {
+                    this.$refs.Historial.getData()
+                })
             }
         },
 
@@ -679,6 +689,7 @@ export default {
                     this.form.IdTipoSexo = persona.IdTipoSexo
                     this.form.ApellidosNombres = [persona.ApellidoMaterno, persona.ApellidoPaterno, persona.Nombres].join(" ")
                     this.consultaFiliacionSis()
+                    this.$refs.Historial.getData()
                 }else {
                     this.toast('warning', 'No se encontraron resultados');
                 }

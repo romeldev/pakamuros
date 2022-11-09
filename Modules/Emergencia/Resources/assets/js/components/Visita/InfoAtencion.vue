@@ -5,6 +5,7 @@
       icon="mdi-vuetify"
       border="left"
       prominent
+      class="mb-0"
     >
         <v-row no-gutters>
             <v-col cols="12" sm="4">
@@ -26,7 +27,6 @@
                 Documento: {{ Paciente.NroDocumento }}
             </v-col>
         </v-row>
-
     </v-alert>
 </template>
 

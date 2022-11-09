@@ -69,6 +69,9 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/pacientes/{paciente}/show-in-atencion', 'PacienteController@showInAtencion');
     Route::get('/pacientes/{paciente}/info', 'PacienteController@info');
 
+    Route::get('/pacientes/{paciente}/antecedentes', 'PacienteController@getAntecedentes');
+    Route::post('/pacientes/{paciente}/antecedentes', 'PacienteController@updateAntecedentes');
+
     // RECETA
     Route::apiResource('/recetas', 'RecetaController');
     Route::get('/recetas/{receta}/ticket', 'RecetaController@ticket');
@@ -101,4 +104,6 @@ Route::prefix('emergencia')->group(function() {
     // VISITAS
     Route::apiResource('/atenciones/{IdCuenta}/visitas', 'VisitaController');
     Route::get('/atenciones/{IdCuenta}/visitas/data/sv', 'VisitaController@getDataSV');
+    Route::get('/atenciones/{IdCuenta}/visitas/admin/medicamentos', 'VisitaController@adminMedicamentos');
+
 });

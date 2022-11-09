@@ -199,9 +199,10 @@ class MainController extends Controller
         ]);
         if ($validator->fails()) return response()->json(['errors'=>$validator->errors()], 422);
 
-        // dd($request->Codigo );
-
-        $item = Diagnostico::firstWhere('CodigoCIE10', $request->Codigo);
+        $item = Diagnostico::where([
+            'CodigoCIE10' => $request->Codigo,
+            'EsActivo' => true,
+        ])->first();
 
         return response()->json(['data' => $item]);
     }

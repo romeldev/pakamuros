@@ -139,9 +139,17 @@
 
                             <v-list-item @click="$router.push({name: 'emer.consulta', params: { id: item.IdAtencion } })">
                                 <v-list-item-icon>
-                                    <v-icon>mdi-doctor</v-icon>
+                                    <v-icon>mdi-clipboard-account-outline</v-icon>
+                                    <!-- <v-icon>mdi-doctor</v-icon> -->
                                 </v-list-item-icon>
                                 <v-list-item-title>Consulta Medica</v-list-item-title>
+                            </v-list-item>
+
+                            <v-list-item @click="openVisitas(item)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-bed</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Visitas Enferm.</v-list-item-title>
                             </v-list-item>
 
                             <v-list-item @click="$router.push({name: 'emer.estancias', params: { id: item.IdAtencion } })">
@@ -158,15 +166,18 @@
         </v-card-text>
 
         <EstanciaForm ref="EstanciaForm" @submit="handleEstanciaForm" />
+        <Visitas ref="Visitas" />
     </v-card>
 </template>
 
 <script>
 import EstanciaForm from './../Estancia/EstanciaForm.vue'
+import Visitas from './../Visita/Index.vue'
 
 export default {
     components: {
         EstanciaForm,
+        Visitas,
     },
 
     data() {
@@ -232,10 +243,9 @@ export default {
     },
 
     methods: {
-        openConsultaForm(item, index) {
-            alert('Abrir formulario de consulta')
+        openVisitas(atencion) {
+            this.$refs.Visitas.openForm(atencion.IdCuentaAtencion)
         },
-
         async openEstanciaForm(action='create', item, index) {
             this.index = index
             this.estanciaAction = action

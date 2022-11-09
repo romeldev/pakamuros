@@ -1,85 +1,57 @@
 <template>
-    <card-set :title="title">
+    <v-card outlined>
+        <v-card-subtitle>
+            {{ title }}
+        </v-card-subtitle>
         <v-card-text>
+            <!-- {{ _antecedentes }} -->
             <v-row>
-                <!-- quirurgicos -->
                 <v-col cols="12" sm="4">
-                    <v-textarea dense outlined rows="2"
-                        label="quirurgicos"
-                        v-model="form.quirurgicos"
-                        hide-details="auto"
-                        :error="form.errors.has('atecedentes.quirurgicos')"
-                        :error-messages="form.errors.get('antecedentes.quirurgicos')"
-                    ></v-textarea>
+                    <b>Quirúrgicos:</b> <br>
+                    <span>{{ _antecedentes.antecedQuirurgico }}</span>
                 </v-col>
-                <!-- alergias -->
                 <v-col cols="12" sm="4">
-                    <v-textarea dense outlined rows="2"
-                        label="alergias"
-                        v-model="form.alergias"
-                        hide-details="auto"
-                        :error="form.errors.has('atecedentes.alergias')"
-                        :error-messages="form.errors.get('antecedentes.alergias')"
-                    ></v-textarea>
+                    <b>Alergias:</b> <br>
+                    <span>{{ _antecedentes.antecedAlergico }}</span>
                 </v-col>
-                <!-- patologicos -->
                 <v-col cols="12" sm="4">
-                    <v-textarea dense outlined rows="2"
-                        label="patologicos"
-                        v-model="form.patologicos"
-                        hide-details="auto"
-                        :error="form.errors.has('atecedentes.patologicos')"
-                        :error-messages="form.errors.get('antecedentes.patologicos')"
-                    ></v-textarea>
+                    <b>Patológicos:</b> <br>
+                    <span>{{ _antecedentes.antecedPatologico }}</span>
                 </v-col>
-                <!-- familiares -->
                 <v-col cols="12" sm="4">
-                    <v-textarea dense outlined rows="2"
-                        label="familiares"
-                        v-model="form.familiares"
-                        hide-details="auto"
-                        :error="form.errors.has('atecedentes.familiares')"
-                        :error-messages="form.errors.get('antecedentes.familiares')"
-                    ></v-textarea>
+                    <b>Familiares:</b> <br>
+                    <span>{{ _antecedentes.antecedFamiliar }}</span>
                 </v-col>
-                <!-- obstetricos -->
                 <v-col cols="12" sm="4">
-                    <v-textarea dense outlined rows="2"
-                        label="obstetricos"
-                        v-model="form.obstetricos"
-                        hide-details="auto"
-                        :error="form.errors.has('atecedentes.obstetricos')"
-                        :error-messages="form.errors.get('antecedentes.obstetricos')"
-                    ></v-textarea>
+                    <b>Obstetricos:</b> <br>
+                    <span>{{ _antecedentes.antecedObstetrico }}</span>
                 </v-col>
-                <!-- otros -->
                 <v-col cols="12" sm="4">
-                    <v-textarea dense outlined rows="2"
-                        label="otros"
-                        v-model="form.otros"
-                        hide-details="auto"
-                        :error="form.errors.has('atecedentes.otros')"
-                        :error-messages="form.errors.get('antecedentes.otros')"
-                    ></v-textarea>
+                    <b>Otros:</b> <br>
+                    <span>{{ _antecedentes.antecedentes }}</span>
                 </v-col>
             </v-row>
         </v-card-text>
-    </card-set>
+    </v-card>
 </template>
 
 <script>
 export default {
     props: {
-        form: { type: Object },
+        Paciente: { type: Object, default: () => {} },
     },
 
     data() {
         return {
-            tab: null,
             title: 'ATECEDENTES',
-
         }
     },
+
+    computed: {
+        _antecedentes() {
+            return this.Paciente.datosAdicionales || {}
+        }
+    }
 }
 </script>
 

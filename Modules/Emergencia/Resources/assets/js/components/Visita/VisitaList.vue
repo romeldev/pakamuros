@@ -1,25 +1,29 @@
 <template>
     <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
+        <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <v-btn small @click="openGraficos()">
-                DATA SV
-            </v-btn>
-            <v-spacer></v-spacer>
-            <v-btn color="primary"
-                small text
+            <v-btn color="primary" small class="ml-3"
                 @click="clickCrud('create', {IdAtencion: form.IdAtencion}, null)"
             >
                 <v-icon left>mdi-plus</v-icon>
-                Nuevo
+                Nueva
             </v-btn>
-        </v-card-subtitle>
+
+            <v-btn small @click="openGraficos()" class="ml-3" v-if="items.length">
+                <v-icon left color="pink">mdi-heart-pulse</v-icon>
+                SV
+            </v-btn>
+
+            <v-spacer></v-spacer>
+            <v-btn icon @click="$emit('click:close')">
+                <v-icon>mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
 
         <v-card-text class="px-0 py-0">
             <!-- <pre>{{ atencion.data() }}</pre> -->
-
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -110,35 +114,10 @@ export default {
     },
 
     mounted() {
-        this.getData()
-    },
-
-
-    computed: {
-
+        // this.getData()
     },
 
     methods: {
-
-        buildSVData(){
-
-            let svData = [
-                this.buildDatasets(this.FCardiacaId)
-            ]
-        },
-
-        buildDatasets(varId) {
-            let labels = []
-            let data = []
-            this.items.map(item =>  {
-                //
-                array.forEach(element => {
-
-                });
-                console.log(Object.keys(item.Variables))
-            })
-        },
-
         clickCrud(action='create', item=null, index=null) {
             if(action=='create'){
                 item = {

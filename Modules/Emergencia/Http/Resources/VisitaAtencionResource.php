@@ -38,8 +38,8 @@ class VisitaAtencionResource extends JsonResource
                 'NroHistoriaClinica',
                 'NroDocumento',
                 'EdadText',
+                'datosAdicionales',
             ]),
-
         ];
     }
 }

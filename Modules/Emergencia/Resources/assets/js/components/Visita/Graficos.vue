@@ -51,7 +51,7 @@ export default {
     data() {
 
         return {
-            icon: 'mdi-cube',
+            icon: 'mdi-heart-pulse',
             title: 'Signos Vitales',
             IdAtencion: null,
             loading: false,

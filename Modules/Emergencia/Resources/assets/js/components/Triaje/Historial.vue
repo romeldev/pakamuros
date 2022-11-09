@@ -3,8 +3,12 @@
         <v-card-subtitle>
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
-            <v-btn icon small @click="getData('1', '72918104')" class="ml-3" :loading="loading">
-                <v-icon>mdi-reload</v-icon>
+            <v-btn icon small class="ml-3"
+                :loading="loading"
+                @click="getData()"
+                v-if="canSearch"
+            >
+                <v-icon small>mdi-reload</v-icon>
             </v-btn>
         </v-card-subtitle>
         <v-card-text>
@@ -39,6 +43,11 @@
 import HistorialDetalle from './HistorialDetalle.vue'
 
 export default {
+    props: {
+        IdDocIdentidad: { type: Number },
+        NroDocumento: { type: String },
+    },
+
     components: {
         HistorialDetalle
     },
@@ -56,10 +65,17 @@ export default {
 
             headers: [
                 { text: 'Fecha', value: 'created_at' },
+                { text: 'Atencion', value: 'TipoAtencionText' },
                 { text: 'Servicio', value: 'Servicio' },
                 { text: 'Prof. Salud', value: 'Empleado' },
                 { text: '', value: 'actions' },
             ],
+        }
+    },
+
+    computed: {
+        canSearch() {
+            return this.isNull(this.NroDocumento)
         }
     },
 
@@ -68,18 +84,32 @@ export default {
             this.$refs.HistorialDetalle.openForm(item)
         },
 
-        async getData(IdDocIdentidad, NroDocumento) {
+        clearItems() {
+            this.items = []
+        },
+
+        async getData() {
+            console.log('getData Historial')
             try {
+                this.items = []
                 this.loading = true
                 const params = {
-                    IdDocIdentidad,
-                    NroDocumento,
+                    IdDocIdentidad: this.IdDocIdentidad,
+                    NroDocumento: this.NroDocumento,
                 }
                 const { data } = await this.form.get('/emergencia/triajes/historial', {params})
                 this.items = data.data
-                console.log(this.items)
             } catch (error) {
-                this.$toast('error', error.message)
+                if(this.form.errors.any()){
+                    let errors = []
+                    Object.values(this.form.errors.all()).forEach(value => {
+                        errors.push(...value)
+                    })
+                    this.$toast('error', errors.join("<br>"))
+                }
+                if(error.response && error.response.status!==422){
+                    this.$toast('error', error.message)
+                }
             } finally {
                 this.loading = false
             }

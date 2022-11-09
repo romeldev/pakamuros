@@ -1,8 +1,12 @@
 <template>
-    <div>
-        <ResourceList :IdAtencion="IdAtencion" ref="resourceList" @click:crud="$refs.resourceForm.openForm($event)" />
-        <ResourceForm :IdAtencion="IdAtencion" ref="resourceForm" @submited="$refs.resourceList.updateItem($event)" />
-    </div>
+    <v-dialog v-model="dialog"
+        scrollable persistent
+        width="600"
+        :fullscreen="$vuetify.breakpoint.smAndDown"
+    >
+        <ResourceList :IdAtencion="IdAtencion" ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)"  @click:close="dialog=false"/>
+        <ResourceForm :IdAtencion="IdAtencion" ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)" />
+    </v-dialog>
 </template>
 
 <script>
@@ -15,8 +19,30 @@ export default {
         ResourceList,
     },
 
-    props: {
-        IdAtencion: { type: Number },
+    data() {
+        return {
+            dialog: false,
+            IdAtencion: null,
+        }
     },
+
+    mounted() {
+        // this.openForm(362248)
+    },
+
+    methods: {
+        handleClickCrud(e) {
+            console.log('this.handleClickCrud', e)
+            // $refs.resourceForm.openForm(e)
+        },
+
+        openForm(IdAtencion) {
+            this.dialog = true
+            this.IdAtencion = IdAtencion
+            this.$nextTick( () => {
+                this.$refs.ResourceList.getData()
+            })
+        }
+    }
 }
 </script>

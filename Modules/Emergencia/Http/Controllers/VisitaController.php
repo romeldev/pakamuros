@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\SIGH\SIGHCommon\Atencion;
+use App\SIGH\SIGHCommon\Receta;
 use App\SIGH\SIGHModels\Enfermeria\Variable;
 use App\SIGH\SIGHModels\Enfermeria\Visita;
 use App\SIGH\SIGHNegocios\VisitaAdmin;
@@ -12,6 +13,8 @@ use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\VisitaRequest;
 use Modules\Emergencia\Http\Resources\VisitaAtencionResource;
 use Modules\Emergencia\Http\Resources\VisitaResource;
+use App\SIGH\SIGHCommon\RecetaDetalleView;
+use Modules\Emergencia\Http\Resources\VisitaMedicamentoResource;
 
 class VisitaController extends Controller
 {
@@ -20,8 +23,8 @@ class VisitaController extends Controller
         $items = Visita::where('IdCuentaAtencion', $IdCuenta)->with([
             'servicio',
             'empleado',
-            'variables.catalogoVariable',
-            'valoresCombo',
+            // 'variables.catalogoVariable',
+            // 'valoresCombo',
         ])->orderBy('FechaHoraVisita', 'desc')->get();
 
         $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuenta);
@@ -120,5 +123,27 @@ class VisitaController extends Controller
             'parametros' => $parametros,
         ]);
         return $variables;
+    }
+
+    public function adminMedicamentos()
+    {
+        $IdCuenta = 362050;
+        $FechaVisita = now();
+
+        $data = RecetaDetalleView::with(['receta.medico.empleado', 'estadoDetalle'])
+        ->whereNotNull('CantidadDespachada')
+        ->whereHas('receta', function($query) use($IdCuenta, $FechaVisita) {
+            return $query->where('IdPuntoCarga', 5)
+                ->whereDate('FechaReceta', '<', $FechaVisita)
+                ->where('IdEstado', Receta::ESTADO_DESPACHO)
+                ->where(function($query) use($IdCuenta) {
+                    return $query->where('idCuentaAtencion', $IdCuenta)
+                        ->whereNotNull('idDosisRecetada');
+                })
+                ;
+        })
+        ->get();
+
+        return VisitaMedicamentoResource::collection($data);
     }
 }

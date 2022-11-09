@@ -24,7 +24,10 @@
                         />
                     </v-col>
                     <v-col cols="12">
-                        <Antecedentes :form="form" />
+                        <PacienteAntecedentes ref="PacienteAntecedentes" />
+                        <v-btn @click="$refs.PacienteAntecedentes.openForm(atencion.IdPaciente)" small color="info">
+                            Antecedentes del Paciente
+                        </v-btn>
                     </v-col>
                     <v-col cols="12">
                         <v-row>
@@ -64,17 +67,31 @@
                             <v-col cols="12">
                                 <Dominios :form="form" ref="Dominios" :dominios="meta.dominios" />
                             </v-col>
+                        </v-row>
+                    </v-col>
+                    <v-col cols="12" sm="4">
+                        <v-row>
+                            <v-col cols="12" class="pb-0">
+                                <label>OBSERVACIONES</label>
+                            </v-col>
                             <v-col cols="12">
-                                <v-textarea dense outlined rows="2"
-                                    label="Observaciones"
+                                <v-textarea dense outlined rows="5"
+                                    label="Ingrese observaciones aqui..."
                                     v-model="form.Observaciones"
                                     hide-details="auto"
                                     :error="form.errors.has('Observaciones')"
                                     :error-messages="form.errors.get('Observaciones')"
+                                    background-color="amber lighten-4"
+                                    color="orange orange-darken-4"
                                 ></v-textarea>
                             </v-col>
                         </v-row>
                     </v-col>
+
+                    <v-col cols="12">
+                        <Medicamentos ref="Medicamentos"/>
+                    </v-col>
+
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -103,12 +120,17 @@
 import Dominios from  './Dominios.vue'
 import Antecedentes from  './Antecedentes.vue'
 import InfoAtencion from  './InfoAtencion.vue'
+import Medicamentos from './Medicamentos.vue'
+import PacienteAntecedentes from './../Paciente/PacienteAntecedentes.vue'
+
 
 export default {
     components: {
         Dominios,
         Antecedentes,
         InfoAtencion,
+        PacienteAntecedentes,
+        Medicamentos,
     },
 
     data() {
