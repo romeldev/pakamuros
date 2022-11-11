@@ -43,11 +43,11 @@
                 :loading="loading"
             >
 
-                <template v-slot:[`item.Fecha`]="{ item }" >
+                <template v-slot:[`item.Fecha`]="{ item }">
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
-                <template v-slot:[`item.actions`]="{ item, index }" >
+                <template v-slot:[`item.actions`]="{ item, index }">
                     <v-btn @click="generateTicket(item)" icon small>
                         <v-icon small>mdi-receipt</v-icon>
                     </v-btn>

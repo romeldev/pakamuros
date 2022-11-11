@@ -242,7 +242,6 @@ export default {
             this.form.reset()
             this.sisData.reset()
             this.dialog = true
-
             !this.loadedMeta && this.getMeta()
         },
 

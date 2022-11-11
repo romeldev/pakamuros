@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Models\Configuracion\TiposFinanciamiento;
 use App\Services\Procedure;
+use App\Services\ProcedureSIS;
 use App\SIGH\SIGHCommon\Cama;
 use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\Empleado;
@@ -95,12 +96,18 @@ class CommonController extends Controller
     {
         $data['servicioTipos'] = TipoServicio::whereIn('IdTipoServicio', [2, 4])->get();
         $data['origenes'] = OrigenAtencion::where('IdTipoServicio', 2)->displaySelect();
-        $data['financiamientos'] = FuenteFinanciamiento::where('esActivo', 1)->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')->displaySelect();
         $data['gravedades'] = Gravedad::displaySelect();
         $data['referenciaTipos'] = TipoReferencia::get();
         $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
         $data['edades'] = Edad::displaySelect();
         $data['servicios'] = Servicio::where('IdTipoServicio', 2)->get(['IdServicio', 'IdEspecialidad', 'Codigo', 'Nombre', 'EsObservacionEmergencia']);
+
+        $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')
+        ->with('tarifas.tipoFinanciamiento')
+        ->displaySelect();
+
+        $data['sisServicios'] = ProcedureSIS::SisServiciosSeleccionarPorFiltro();
+
         return response()->json($data);
     }
 
@@ -419,7 +426,8 @@ class CommonController extends Controller
         $IdServicioIngreso = $request->IdServicioIngreso;
 
         $data['tiposAtencion'] = Triaje::tiposAtencion();
-        $data['IdTriajeEmergencia'] = ($p=Parametro::find(600))? $p->ValorInt: 0;
+        // $data['IdTriajeEmergencia'] = ($p=Parametro::find(600))? $p->ValorInt: 0;
+        $data['IdTriajeEmergencia'] = 245;
 
         $data['edades'] = Edad::displaySelect();
         $data['sexos'] = Sexo::displaySelect();

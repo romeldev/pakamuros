@@ -35,10 +35,14 @@ class TriajeRequest extends FormRequest
             // PACIENTE
             'IdDocIdentidad' => 'required',
             'NroDocumento' => 'required|numeric',
-            'ApellidosNombres' => 'required',
             'IdTipoEdad' => 'required',
             'IdTipoSexo' => 'required',
             'Edad' => 'required|integer',
+
+            'ApellidoPaterno' => 'required',
+            'ApellidoMaterno' => 'required',
+            'Nombres' => 'required',
+
 
             // SIGNOS VITALES
             'Tipo' => 'required',

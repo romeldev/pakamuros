@@ -26,7 +26,7 @@ class AdmisionConsultaTriajeRequest extends FormRequest
         $Tipo = Triaje::TIPO_PREADMIN;
         $IdTipoServicio = Triaje::TIPO_SERVICIO_EM;
         $rules = [
-            'IdTriajeIngreso' => "required|integer|exists:em_triajes,IdTriaje,Tipo,$Tipo,IdTipoServicio,$IdTipoServicio",
+            'IdTriaje' => "required|integer|exists:em_triajes,IdTriaje,Tipo,$Tipo,IdTipoServicio,$IdTipoServicio",
         ];
         return $rules;
     }
@@ -34,9 +34,9 @@ class AdmisionConsultaTriajeRequest extends FormRequest
     public function messages()
     {
         return [
-            'IdTriajeIngreso.required' => 'Ingrese el triaje',
-            'IdTriajeIngreso.exists' => 'El triaje es invalido',
-            'IdTriajeIngreso.integer' => 'Ingrese un numero',
+            'IdTriaje.required' => 'Ingrese el triaje',
+            'IdTriaje.exists' => 'El triaje es invalido',
+            'IdTriaje.integer' => 'Ingrese un numero',
         ];
     }
 
@@ -45,7 +45,7 @@ class AdmisionConsultaTriajeRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
                 if( $errors = $this->validarTriaje() ){
-                    foreach($errors as $key => $message) $validator->errors()->add('IdTriajeIngreso', $message);
+                    foreach($errors as $key => $message) $validator->errors()->add('IdTriaje', $message);
                 }
             });
         }
@@ -54,7 +54,7 @@ class AdmisionConsultaTriajeRequest extends FormRequest
     public function validarTriaje()
     {
         $errors = null;
-        $triaje = Triaje::find($this->IdTriajeIngreso);
+        $triaje = Triaje::find($this->IdTriaje);
 
         if($triaje->IdAtencion){
             $errors[] = 'Triaje usado';

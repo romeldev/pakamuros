@@ -99,7 +99,7 @@ class TriajeController extends Controller
         ->with([
             'empleado',
             'servicio',
-            'triajeDiagnosticos',
+            'triajeDiagnosticos.subclasificacionDx',
             'origenAtencion',
             'tipoGravedad',
         ])

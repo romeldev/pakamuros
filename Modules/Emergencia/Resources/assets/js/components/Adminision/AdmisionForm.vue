@@ -39,6 +39,7 @@
                             :paciente.sync="paciente"
                             @change:paciente="handleChangePaciente"
                             :action="action"
+                            @click:select="handleSelectPaciente"
                         />
 
                         <div class="v-messages theme--light error--text" role="alert" v-if="form.errors.has('IdPaciente')">
@@ -289,7 +290,7 @@ export default {
             IdAtencion: null,
             form: new Form({
                 TieneTriaje: false,
-                IdTriajeIngreso: null,
+                IdTriaje: null,
                 IdPaciente: null,
                 // ATENCION
                 IdAtencion: null,
@@ -347,13 +348,14 @@ export default {
             meta: {
                 servicioTipos: [],  //OK
                 origenes: [],       //OK
-                financiamientos: [],//OK
                 gravedades: [],
                 referenciaTipos: [],
                 causasEM: [],
                 servicios: [],
                 edades: [],
                 tiposFinanciamiento: [],
+                fuentesFinanciamiento: [], // incluye tiposFinanciamiento
+                sisServicios: [],
             },
 
             loadingMeta: false,
@@ -381,17 +383,33 @@ export default {
 
     computed: {
         tieneTriaje() {
-            return !!this.form.IdTriajeIngreso
+            return !!this.form.IdTriaje
         },
-
-
     },
 
     methods: {
-        ...mapActions({
-            getMedicosPorServicio2: 'emergencia/repo/getMedicosPorServicio',
-            getCamasPorSercicio2: 'emergencia/repo/getCamasPorSercicio',
-        }),
+        async handleSelectPaciente({item}) {
+            // console.log('handleSelectPaciente', item)
+            const validar = await this.verificarHospitalizado(item.IdPaciente)
+            if(validar=='error') return
+            if(validar!=null) {
+                if(validar.code == 'atencion_pendiente'){
+                    alert(validar.message) // no se agrega
+                }else if(validar.code == 'alta_medica_nopago' && confirm(validar.message)){
+                    // this.$refs.AdmisionPaciente.closeSelectPaciente()
+                    this.$refs.AdmisionPaciente.getPaciente(item.IdPaciente)
+                }else if(validar.code == 'atencion_pendiente_ce' && confirm(validar.message)){
+                    const cuentaCerrada = await this.cerrarCuenta(validar.IdCuenta)
+                    if(cuentaCerrada) {
+                        // this.$refs.AdmisionPaciente.closeSelectPaciente()
+                        this.$refs.AdmisionPaciente.getPaciente(item.IdPaciente)
+                    }
+                }
+            }else {
+                // this.$refs.AdmisionPaciente.closeSelectPaciente()
+                this.$refs.AdmisionPaciente.getPaciente(item.IdPaciente)
+            }
+        },
 
         async handleBuscarTriaje({item}) {
             if(item==null)  return false
@@ -400,10 +418,10 @@ export default {
             this.form.reset()
             this.paciente = {}
             this.form.TieneTriaje = true
-            this.form.IdTriajeIngreso = item.IdTriaje
+            this.form.IdTriaje = item.IdTriaje
             this.form.FechaHoraIngreso = this.$moment().format('YYYY-MM-DDTHH:mm')
             this.form.IdOrigenAtencion = item.IdOrigenAtencion
-            this.form.IdServicioIngreso = item.IdServicioEnvio
+            this.form.IdServicioIngreso = item.IdServicio
             this.form.IdTipoGravedad = item.IdTipoGravedad
 
             this.form.IdEspecialidad = item.IdEspecialidad
@@ -421,6 +439,19 @@ export default {
                 if( paciente ){
                     this.form.IdPaciente = paciente.IdPaciente
                     this.$refs.AdmisionPaciente.getPaciente(this.form.IdPaciente)
+                }else {
+                    // console.warn('no se encontra el paciente por tipo y numero de documento, se sugiere crear uno nuevo')
+                    const payload = {
+                        IdDocIdentidad: item.IdDocIdentidad,
+                        NroDocumento: item.NroDocumento,
+                        ApellidoMaterno: item.ApellidoMaterno,
+                        ApellidoPaterno: item.ApellidoPaterno,
+                        Nombres: item.Nombres,
+                        IdTipoEdad: item.IdTipoEdad,
+                        Edad: item.Edad,
+                        IdTipoSexo: item.IdTipoSexo,
+                    }
+                    this.$refs.AdmisionPaciente.openFormPaciente('create', null, payload)
                 }
             })
         },
@@ -429,7 +460,7 @@ export default {
             // console.log('handleChangePaciente', item)
             if(this.action=='create'){
                 this.paciente = item
-                this.form.idSiasis = null
+                this.form.IdSiaSis = null
                 this.form.IdFuenteFinanciamiento = null
                 this.form.IdFormaPago = null
 
@@ -565,6 +596,7 @@ export default {
             this.form.clear()
             this.form.reset()
             this.paciente = {}
+            this.deudasText = null
             this.dialog = false
         },
 
@@ -587,12 +619,13 @@ export default {
                 this.loading = true
                 const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}`)
                 const item = data.data
+
+
                 item.FechaHoraIngreso = this.$moment(item.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm')
                 this.form.fill(item)
                 this.$refs.AdmisionPaciente.getPaciente(this.form.IdPaciente)
 
-                this.$refs.AtencionFinanciamiento.getTiposFinanciamientos()
-                if(this.form.IdFuenteFinanciamiento==3) this.$refs.AtencionFinanciamiento.getSisServicios()
+                // if(this.form.IdFuenteFinanciamiento==3) this.$refs.AtencionFinanciamiento.getSisServicios()
 
                 this.getMedicosPorEspecialidad()
                 if(this.form.EsObservacionEmergencia==1) this.getCamasPorServicio()
@@ -651,7 +684,40 @@ export default {
                 console.log(error.message)
                 this.$toast('error', 'No se pudo recuperar deudas')
             }
-        }
+        },
+
+        async verificarHospitalizado(IdPaciente) {
+            try {
+                const params = { IdPaciente }
+                const {data} = await axios.get(`/emergencia/admisiones/verificar/hospitalizado`, {params})
+                return data.data
+            } catch (error) {
+                this.$toast('error', 'Ocurrio un error al verificar paciente hospitalizado')
+                return 'error'
+            } finally {
+                this.validando = false
+            }
+        },
+
+        async cerrarCuenta(IdAtencion) {
+            try {
+                this.cerrandoCuenta = true
+                const {data} = await axios.post(`/emergencia/admisiones/${IdAtencion}/cerrar-cuenta`, {
+                    IdAtencion: IdAtencion
+                })
+
+                if(data.data.status){
+                    this.$toast('info', data.data.message)
+                    return true
+                }
+                return false
+            } catch (error) {
+                this.$toast('error', 'Ocurrio un error al solicitar cerrar la cuenta')
+                return false
+            } finally {
+                this.cerrandoCuenta = false
+            }
+        },
     }
 }
 </script>

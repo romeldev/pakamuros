@@ -152,6 +152,8 @@ class OrdenServicio extends ModelSIGH {
     {
         // exec GenerarEnfermeriaParticular
 
+        $codigoSIS = null;
+
         if($IdPrioridad==1){
             $codigoSIS = '99285';
         }else if($IdPrioridad==2){
@@ -161,6 +163,12 @@ class OrdenServicio extends ModelSIGH {
         }else{ // TODO: esta valor no esta programado en el procedimiento pero como aun asi lo detecta?
             // $codigoSIS = '99282';
         }
+
+
+        // dd([
+        //     'Prioridad' => $IdPrioridad,
+        //     'codigoSIS' => $codigoSIS,
+        // ]);
 
         $cServicio = CatalogoServicio::firstWhere('codigoSIS', $codigoSIS);
         $financiamiento = $cServicio->financiamientos()->where('IdTipoFinanciamiento', $this->idTipoFinanciamiento)->first();

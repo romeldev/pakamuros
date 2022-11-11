@@ -5,21 +5,10 @@ namespace Modules\Emergencia\Http\Controllers;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
 use App\Services\SISFiliacionService;
-use App\SIGH\SIGHCommon\Autogenerado;
-use App\SIGH\SIGHCommon\Departamento;
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\AtencionDatosAdicionales;
-use App\SIGH\SIGHCommon\AtencionDiagnostico;
-use App\SIGH\SIGHCommon\AtencionEmergencia;
+
 use App\SIGH\SIGHCommon\Cama;
 use App\SIGH\SIGHCommon\CamaMovimiento;
-use App\SIGH\SIGHCommon\CuentaAtencion;
-use App\SIGH\SIGHCommon\EstanciaHospitalaria;
-use App\SIGH\SIGHCommon\FarmSaldo;
-use App\SIGH\SIGHCommon\GeneradorNroHistoriaClinica;
-use App\SIGH\SIGHCommon\Paciente;
-use App\SIGH\SIGHCommon\PacienteDatosAdd;
-use App\SIGH\SIGHCommon\HistoriaClinica;
+
 use App\SIGH\SIGHCommon\Medico;
 use App\SIGH\SIGHCommon\MedicoEspecialidad;
 use App\SIGH\SIGHCommon\Receta;
@@ -27,34 +16,12 @@ use App\SIGH\SIGHCommon\RecetaDetalleView;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHCommon\SisFiliacion;
 use App\SIGH\SIGHCommon\Tarifa;
-use App\SIGH\SIGHCommon\TipoFinanciamiento;
-use App\SIGH\SIGHCommon\Ubigeo;
-use App\SIGH\SIGHGalen\AdmisionEmergenciaAgregar;
 use App\SIGH\SIGHMaster\CatalogoPaquete;
-use App\SIGH\SIGHMaster\CatalogoServicioHosp;
 use App\SIGH\SIGHMaster\Especialidad;
-use App\SIGH\SIGHMaster\Idioma;
-use App\SIGH\SIGHMaster\Procedencia;
-use App\SIGH\SIGHModels\Emergencia\CatalogoDominio;
-use App\SIGH\SIGHModels\Enfermeria\Visita;
-use App\SIGH\SIGHNegocios\AtencionAdmin;
-use App\SIGH\SIGHNegocios\ReglasAdminision;
-use App\SIGH\SIGHNegocios\ReglasComunes;
-use App\SIGH\SIGHSis\ReglasFacturacion;
-use App\SIGH\SIGHSis\ReglasSISgalenhos;
-use App\User;
-use Carbon\Carbon;
-use GuzzleHttp\Client;
-use GuzzleHttp\Psr7\Request as Psr7Request;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use sghTipoEstados;
-use sghTipoServicio;
 
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Schema;
-use Modules\Emergencia\Models\Triaje;
 
 class TestController extends Controller
 {
@@ -62,30 +29,36 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $IdCuenta = 362050;
-            $FechaVisita = now();
+            $paquetes = CatalogoPaquete::with(['detalles.producto', 'items'])->get()->append('Precio');
 
-            $detalles = RecetaDetalleView::with(['receta.medico.empleado'])
-            ->whereNotNull('CantidadDespachada')
-            ->whereHas('receta', function($query) use($IdCuenta, $FechaVisita) {
-                return $query->where('IdPuntoCarga', 5)
-                    ->whereDate('FechaReceta', '<', $FechaVisita)
-                    ->where('IdEstado', Receta::ESTADO_DESPACHO)
-                    ->where(function($query) use($IdCuenta) {
-                        return $query->where('idCuentaAtencion', $IdCuenta)
-                            ->whereNotNull('idDosisRecetada');
-                    })
-                    ;
-            })
-            ->get();
-
-            dd($detalles->toArray());
+            dd($paquetes->toArray());
 
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             dd($e->getMessage());
         }
+    }
+
+    public function consultarMedicamentosAdministrados()
+    {
+        $IdCuenta = 362050;
+        $FechaVisita = now();
+
+        $detalles = RecetaDetalleView::with(['receta.medico.empleado'])
+        ->whereNotNull('CantidadDespachada')
+        ->whereHas('receta', function($query) use($IdCuenta, $FechaVisita) {
+            return $query->where('IdPuntoCarga', 5)
+                ->whereDate('FechaReceta', '<', $FechaVisita)
+                ->where('IdEstado', Receta::ESTADO_DESPACHO)
+                ->where(function($query) use($IdCuenta) {
+                    return $query->where('idCuentaAtencion', $IdCuenta)
+                        ->whereNotNull('idDosisRecetada');
+                })
+                ;
+        })
+        ->get();
+        dd($detalles->toArray());
     }
 
     public function generateCamasPorObservacion()

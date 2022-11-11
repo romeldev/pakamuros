@@ -4,11 +4,14 @@ namespace App\SIGH\SIGHNegocios;
 
 use App\Services\Procedure;
 use App\SIGH\SIGHCommon\Atencion;
+use App\SIGH\SIGHCommon\AtencionDiagnostico;
 use App\SIGH\SIGHCommon\Auditoria;
 use App\SIGH\SIGHCommon\Cama;
 use App\SIGH\SIGHCommon\Estancia;
+use App\SIGH\SIGHCommon\SisFiliacion;
 use App\SIGH\SIGHMaster\CatalogoServicio;
 use App\SIGH\SIGHMaster\CatalogoServicioHosp;
+use App\SIGH\SIGHMaster\SubClasificacionDx;
 use App\SIGH\SIGHModels\Facturacion\OrdenServicio;
 use App\SIGH\SIGHModels\Facturacion\OrdenServicioPago;
 use App\SIGH\SIGHModels\Facturacion\ServicioDespacho;
@@ -83,11 +86,30 @@ class AtencionAdmin extends Atencion {
         $this->saveTriaje();
     }
 
+    public function updateData()
+    {
+        
+    }
+
     public function saveTriaje()
     {
         if( $this->request->IdTriaje ){
             $triaje = Triaje::find($this->request->IdTriaje);
             $triaje->update(['IdAtencion' => $this->IdAtencion]);
+
+            // Copiamos los diagnosticos de triaje a la atencion
+            foreach($triaje->triajeDiagnosticos as $triajeDiagnostico)
+            {
+                $subClasificacionDx = SubClasificacionDx::find($triajeDiagnostico->IdSubclasificacionDx);
+                $atencionDiagnostico = new AtencionDiagnostico();
+                $atencionDiagnostico->IdAtencion = $this->IdAtencion;
+                $atencionDiagnostico->IdDiagnostico = $triajeDiagnostico->IdDiagnostico;
+                $atencionDiagnostico->IdSubclasificacionDx = $subClasificacionDx->IdSubclasificacionDx;
+                $atencionDiagnostico->IdClasificacionDx = $subClasificacionDx->IdClasificacionDx;
+                $atencionDiagnostico->GrupoHIS = 0;
+                $atencionDiagnostico->SubGrupoHIS = 0;
+                $atencionDiagnostico->save();
+            }
         }
     }
 
@@ -408,27 +430,30 @@ class AtencionAdmin extends Atencion {
         $this->datosAdicionales->NombreAcompaniante = $this->request->NombreAcompaniante;
 
         if( $this->request->IdFuenteFinanciamiento == sghFuenteFinanciamiento::sghFFSIS){
-            $lnAfiliacionSIS4 = null;
-            $lcSIScodigo = null;
-            $lcCodigoEstablecimientoAdscripcionSIS = null;
-
-            $sisFiliacion = ReglasSISgalenhos::SisFiliacionesDevuelveKEY(
-                $this->paciente->ApellidoPaterno,
-                $this->paciente->ApellidoMaterno,
-                $this->paciente->PrimerNombre,
-                $this->paciente->FechaNacimiento
-            );
-
-            if($sisFiliacion){
-                $lnAfiliacionSIS4 = $sisFiliacion->idSiasis;
-                $lcSIScodigo = $sisFiliacion->Codigo;
-                $lcCodigoEstablecimientoAdscripcionSIS = substr('00000'.$sisFiliacion->CodigoEstablAdscripcion, -5);
+            $filiacion = null;
+            if( $this->request->IdSiaSis){
+                $filiacion = SisFiliacion::find($this->request->IdSiaSis);
+            }else {
+                // si no viene el codigo intentar buscar por datos del paciente
+                $nombres = trim(implode(' ', [$this->paciente->PrimerNombre, $this->paciente->SegundoNombre]));
+                $filiacion = SisFiliacion::query()
+                ->where('Paterno', $this->paciente->ApellidoPaterno)
+                ->where('Materno', $this->paciente->ApellidoMaterno)
+                ->where('Pnombre', $nombres)
+                ->whereDate('Fnacimiento', $this->paciente->FechaNacimiento)
+                ->get();
             }
 
-            $this->datosAdicionales->IdSiaSis = $lnAfiliacionSIS4;
-            $this->datosAdicionales->SisCodigo = $lcSIScodigo;
-            $this->datosAdicionales->FuaCodigoPrestacion = $this->request->CodigoPrestacion;
+            if($filiacion){
+                $this->datosAdicionales->IdSiaSis = $filiacion->idSiasis;
+                $this->datosAdicionales->SisCodigo = $filiacion->Codigo;
+                $codigoEstablecimientoAdscripcionSIS = substr('00000'.$filiacion->CodigoEstablAdscripcion, -5);
+            }else{
+                $this->datosAdicionales->IdSiaSis = 0;
+                $this->datosAdicionales->SisCodigo = null;
+            }
 
+            $this->datosAdicionales->FuaCodigoPrestacion = $this->request->CodigoPrestacion;
             //TODO: este procedimiento no existe en la version anterior
             // $row = Procedure::ObtenerCodPrestacion($request['registroIdServicioIngreso'], $this->atencion->IdAtencion)[0]?? null;
         }else{
@@ -619,7 +644,7 @@ class AtencionAdmin extends Atencion {
         // dd( $IdTipoServicioLlamante <> sghTipoServicio::sghConsultaExterna );
         if( $IdTipoServicioLlamante != sghTipoServicio::sghConsultaExterna){
             $atenciones = self::AtencionesSeleccionarPorIdPaciente($IdPaciente, 1);
-            $atenciones2 = self::AtencionesSeleccionarPorIdPaciente2($IdPaciente, 1);
+            // $atenciones2 = self::AtencionesSeleccionarPorIdPaciente2($IdPaciente, 1);
 
             if($atenciones->count()){
                 $atencion = $atenciones->last();

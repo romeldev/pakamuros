@@ -95,7 +95,7 @@
                             <li
                                 v-for="(item, key) in _diagnosticos"
                                 :key="key"
-                                v-html="`${item.Diagnostico} - ${item.Diagnostico} (${item.IdSubclasificacionDx})`"
+                                v-html="`${item.Diagnostico} - ${item.Diagnostico} (${item.SubclasificacionDx})`"
                             ></li>
                         </ul>
                     </v-col>
@@ -124,7 +124,7 @@
 
                     <!-- Examen Fisico -->
                     <v-col cols="12" sm="6">
-                        <h5>Examen Fisico</h5>
+                        <h5>Examen Físico</h5>
                         <ul>
                             <li v-if="triaje.EFGeneral">
                                 <b>General:</b> <br>
@@ -163,7 +163,7 @@
 
                     <!-- Evolucion -->
                     <v-col cols="12" sm="6">
-                        <h5>Evolucion</h5>
+                        <h5>Evolución</h5>
                         <p v-if="triaje.Evolucion">
                             <span style="white-space: pre-line" v-html="triaje.Evolucion" />
                         </p>

@@ -27,6 +27,9 @@ class TriajeResource extends JsonResource
             // PACIENTE
             'NroDocumento' => $this->NroDocumento,
             'ApellidosNombres' => $this->ApellidosNombres,
+            // 'ApellidoPaterno' => $this->ApellidoPaterno,
+            // 'ApellidoMaterno' => $this->ApellidoMaterno,
+            // 'Nombres' => $this->Nombres,
 
             // RELACIONES
             'Empleado' => $this->empleado->ApellidosNombres,

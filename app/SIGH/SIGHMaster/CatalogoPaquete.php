@@ -29,10 +29,24 @@ class CatalogoPaquete extends ModelSIGH {
         'IdPuntoCarga' => 'integer',
     ];
 
+    public function getPrecioAttribute()
+    {
+        return $this->items->sum('Precio');
+    }
+
+    public function getImporteAttribute()
+    {
+        return $this->items->sum('Importe');
+    }
 
     public function detalles()
     {
         return $this->hasMany(CatalogoPaqueteDetalle::class, 'idFactPaquete', 'idFactPaquete');
+    }
+
+    public function items()
+    {
+        return $this->hasMany(CatalogoPaqueteDetalleV::class, 'idFactPaquete', 'idFactPaquete');
     }
 
 }

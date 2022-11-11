@@ -106,7 +106,7 @@
                                     <v-col cols="12" sm="8">
                                         <v-row>
                                             <!-- IdDocIdentidad -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" sm="6">
                                                 <v-select dense
                                                     :items="meta.documentosIdentidad"
                                                     label="Tipo Documento"
@@ -114,10 +114,11 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdDocIdentidad')"
                                                     :error-messages="form.errors.get('IdDocIdentidad')"
+                                                    @change="changeDocIdentidad"
                                                 ></v-select>
                                             </v-col>
                                             <!-- NroDocumento -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" sm="6">
                                                 <v-text-field dense type="search"
                                                     label="N° Documento"
                                                     v-model="form.NroDocumento"
@@ -132,14 +133,34 @@
                                                 ></v-text-field>
                                             </v-col>
 
-                                            <!-- ApellidosNombres -->
+                                            <!-- ApellidoPaterno -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense
+                                                    label="A.Paterno"
+                                                    v-model="form.ApellidoPaterno"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('ApellidoPaterno')"
+                                                    :error-messages="form.errors.get('ApellidoPaterno')"
+                                                ></v-text-field>
+                                            </v-col>
+                                            <!-- ApellidoMaterno -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense
+                                                    label="A.Materno"
+                                                    v-model="form.ApellidoMaterno"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('ApellidoMaterno')"
+                                                    :error-messages="form.errors.get('ApellidoMaterno')"
+                                                ></v-text-field>
+                                            </v-col>
+                                            <!-- Nombres -->
                                             <v-col cols="12">
                                                 <v-text-field dense
-                                                    label="Apellidos y Nombres"
-                                                    v-model="form.ApellidosNombres"
+                                                    label="Nombres"
+                                                    v-model="form.Nombres"
                                                     hide-details="auto"
-                                                    :error="form.errors.has('ApellidosNombres')"
-                                                    :error-messages="form.errors.get('ApellidosNombres')"
+                                                    :error="form.errors.has('Nombres')"
+                                                    :error-messages="form.errors.get('Nombres')"
                                                 ></v-text-field>
                                             </v-col>
 
@@ -206,7 +227,10 @@
 
                                     <!-- FiliacionSIS -->
                                     <v-col cols="12">
-                                        <v-alert outlined color="indigo" class="text-center" prominent border="left" v-if="loadingFiliacion">
+                                        <v-alert outlined color="indigo" prominent border="left"
+                                            v-if="loadingFiliacion"
+                                            class="mb-0 text-center"
+                                        >
                                             <span class="text-h6">
                                                    Buscando Filiacion SIS...
                                                 </span>
@@ -218,6 +242,7 @@
                                             prominent
                                             border="left"
                                             v-if="filiacion.idSiasis"
+                                            class="mb-0"
                                         >
                                             <v-row no-gutters>
                                                 <v-col cols="12" sm="6">
@@ -349,16 +374,7 @@ export default {
 
             form: new Form({
                 IdTriaje: null,
-                //SIGNOS VITALES
-                Tipo: 1, //'PREADMIN'
-                Presion: null,
-                Temp: null,
-                Peso: null,
-                Talla: null,
-                Pulso: null,
-                Sato2: null,
-                Fc: null,
-                Fr: null,
+
 
                 // DATOS ATENCION
                 IdTipoServicio: this.IdTipoServicio,
@@ -377,11 +393,11 @@ export default {
                 IdVisita: null,
 
                 // PACIENTE
-                // SinHistoria: true,
-                // IdPaciente: null,
                 IdDocIdentidad: 1, //DNI
                 NroDocumento: null,
-                ApellidosNombres: null,
+                ApellidoPaterno: null,
+                ApellidoMaterno: null,
+                Nombres: null,
                 IdTipoEdad: 1,
                 IdTipoSexo: null,
                 Edad: null,
@@ -390,6 +406,17 @@ export default {
                 ApellidoMaterno: null,
                 PrimerNombre: null,
                 SegundoNombre: null,
+
+                //SIGNOS VITALES
+                Tipo: 1, //'PREADMIN'
+                Presion: null,
+                Temp: null,
+                Peso: null,
+                Talla: null,
+                Pulso: null,
+                Sato2: null,
+                Fc: null,
+                Fr: null,
 
                 // ANAMNESIS
                 MotivoConsulta: null,
@@ -516,6 +543,15 @@ export default {
             if(this.servicioRequiereCama){
                 this.getCamasPorServicio()
             }
+        },
+
+        changeDocIdentidad() {
+            this.form.NroDocumento = null
+            this.form.ApellidoPaterno = null
+            this.form.ApellidoMaterno = null
+            this.form.Nombres = null
+            this.filiacion = {}
+            this.$refs.Historial.clearItems()
         },
 
         removeFoto() {
@@ -687,7 +723,9 @@ export default {
                     this.form.Edad = persona.Edad
                     this.form.IdTipoEdad = persona.IdTipoEdad
                     this.form.IdTipoSexo = persona.IdTipoSexo
-                    this.form.ApellidosNombres = [persona.ApellidoMaterno, persona.ApellidoPaterno, persona.Nombres].join(" ")
+                    this.form.ApellidoPaterno = persona.ApellidoPaterno
+                    this.form.ApellidoMaterno = persona.ApellidoMaterno
+                    this.form.Nombres = persona.Nombres
                     this.consultaFiliacionSis()
                     this.$refs.Historial.getData()
                 }else {

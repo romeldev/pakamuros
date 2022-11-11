@@ -15,18 +15,9 @@ class TriajeShowResource extends JsonResource
     public function toArray($request)
     {
         return [
+            // DATOS ATENCION
             'IdTriaje' => $this->IdTriaje,
             'Tipo' => $this->Tipo,
-            'Presion' => $this->Presion,
-            'Temp' => $this->Temp,
-            'Peso' => $this->Peso,
-            'Talla' => $this->Talla,
-            'Pulso' => $this->Pulso,
-            'Sato2' => $this->Sato2,
-            'Fc' => $this->Fc,
-            'Fr' => $this->Fr,
-
-            // DATOS ATENCION
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdServicio' => $this->IdServicio,
             'TipoAtencion' => $this->TipoAtencion,
@@ -37,20 +28,29 @@ class TriajeShowResource extends JsonResource
             'IdTipoGravedad' => $this->IdTipoGravedad,
             'IdEmpleado' => $this->IdEmpleado,
             'IdMotivoAtencion' => $this->IdMotivoAtencion,
+            'IdAtencion' => $this->IdAtencion,
 
             // PACIENTE
             'SinHistoria' => $this->SinHistoria,
             'IdDocIdentidad' => $this->IdDocIdentidad,
             'NroDocumento' => $this->NroDocumento,
-            'ApellidosNombres' => $this->ApellidosNombres,
+            'ApellidoPaterno' => $this->ApellidoPaterno,
+            'ApellidoMaterno' => $this->ApellidoMaterno,
+            'Nombres' => $this->Nombres,
             'IdPaciente' => $this->IdPaciente,
             'IdTipoEdad' => $this->IdTipoEdad,
             'IdTipoSexo' => $this->IdTipoSexo,
             'Edad' => $this->Edad,
 
-            'IdAnamnesis' => $this->IdAnamnesis,
-            'IdAtencion' => $this->IdAtencion,
-            'IdVisita' => $this->IdVisita,
+            // SIGNOS VITALES
+            'Presion' => $this->Presion,
+            'Temp' => $this->Temp,
+            'Peso' => $this->Peso,
+            'Talla' => $this->Talla,
+            'Pulso' => $this->Pulso,
+            'Sato2' => $this->Sato2,
+            'Fc' => $this->Fc,
+            'Fr' => $this->Fr,
 
             // ANAMNESIS
             'MotivoConsulta' => $this->MotivoConsulta,
@@ -87,6 +87,7 @@ class TriajeShowResource extends JsonResource
                     'IdSubclasificacionDx' => $item->IdSubclasificacionDx,
                     'Diagnostico' => $item->diagnostico->Descripcion,
                     'CodigoDiagnostico' => trim($item->diagnostico->CodigoCIE10),
+                    'SubclasificacionDx' => $item->subclasificacionDx->Descripcion,
                 ];
             })
         ];

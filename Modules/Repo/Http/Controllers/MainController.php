@@ -13,8 +13,9 @@ use App\SIGH\SIGHCommon\MedicoEspecialidad;
 use App\SIGH\SIGHCommon\Paciente;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHCommon\TipoFinanciamiento;
-use Illuminate\Support\Facades\DB;
+use App\SIGH\SIGHMaster\CatalogoPaquete;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
+use Modules\Repo\Http\Resources\CatalogoPaqueteResource;
 
 class MainController extends Controller
 {
@@ -205,6 +206,13 @@ class MainController extends Controller
         ])->first();
 
         return response()->json(['data' => $item]);
+    }
+
+
+    public function paquetes($request)
+    {
+        $data = CatalogoPaquete::with(['items'])->get()->append(['Precio', 'Importe']);
+        return CatalogoPaqueteResource::collection($data);
     }
 
 

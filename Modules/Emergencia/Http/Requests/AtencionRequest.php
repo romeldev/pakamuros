@@ -37,6 +37,10 @@ class AtencionRequest extends FormRequest
             'IdTipoGravedad' => 'required',
             'IdFuenteFinanciamiento' => 'required',
             'IdFormaPago' => 'required',
+
+            'IdCausaExternaMorbilidad' => 'required',
+            'IdTipoEdad' => 'required',
+            'Edad' => 'required|integer|gte:0',
         ];
 
         if( in_array($this->IdOrigenAtencion, $refOrigenes) ){
@@ -63,14 +67,10 @@ class AtencionRequest extends FormRequest
                 //     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
                 // }
 
-                // if( $errors = $this->validaEdadYSexoSegunServicio($servicioIngreso) ){
-                //     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
-                // }
-
                 if( $errors = $servicioIngreso->validarSexoYEdad($paciente->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
                     foreach($errors as $key => $message) $validator->errors()->add('IdServicioIngreso', $message);
                 }
-   
+
             });
         }
     }
@@ -85,7 +85,7 @@ class AtencionRequest extends FormRequest
             $atencion = Atencion::find($this->IdAtencion);
             $beforeIdPaciente = $atencion->IdPaciente;
             $changePaciente = $beforeIdPaciente!=$this->IdPaciente;
-        } 
+        }
 
         // dd($beforeIdPaciente, $this->IdPaciente);
 
@@ -104,24 +104,6 @@ class AtencionRequest extends FormRequest
                     $errors['IdCamaIngreso'][] = 'La cama de no esta disponible';
                 }
             }
-        }
-
-        return $errors;
-    }
-
-    public function validaEdadYSexoSegunServicio(Servicio $servicio)
-    {
-        $errors = null;
-        $factor = Edad::factorDias()[$this->IdTipoEdad]?? 0;
-
-        $edadEnDias = $this->Edad * $factor;
-
-        if( !($edadEnDias >= $servicio->MinimaEdad && $edadEnDias <= $servicio->maximaEdad)) {
-            $errors['IdServicioIngreso'][] = "La edad del paciente no aplica en este servicio";
-        }
-
-        if( $servicio->soloTipoSexo!=3 && $servicio->soloTipoSexo!=$this->IdTipoSexo ) {
-            $errors['IdServicioIngreso'][] = "El sexo del paciente no aplica en este servicio";
         }
 
         return $errors;

@@ -15,17 +15,9 @@ class CreateEmTriajesTable extends Migration
     {
         Schema::create('em_triajes', function (Blueprint $table) {
             $table->id('IdTriaje');
-            $table->integer('Tipo')->nullable(); // preadmin, atencion, visita
-            $table->string('Presion')->nullable();
-            $table->string('Temp')->nullable();
-            $table->string('Peso')->nullable();
-            $table->string('Talla')->nullable();
-            $table->string('Pulso')->nullable();
-            $table->string('Sato2')->nullable();
-            $table->string('Fc')->nullable();
-            $table->string('Fr')->nullable();
 
             // DATOS ATENCION
+            $table->integer('Tipo')->nullable(); // preadmin, atencion, visita
             $table->integer('TipoAtencion')->nullable();
             $table->foreignId('IdTipoServicio')->nullable();
             $table->foreignId('IdServicio')->nullable();
@@ -34,6 +26,7 @@ class CreateEmTriajesTable extends Migration
             $table->foreignId('IdTipoGravedad')->nullable();
             $table->foreignId('IdEmpleado')->nullable();
             $table->foreignId('IdMotivoAtencion')->nullable();
+            $table->foreignId('IdAtencion')->nullable();
 
             // PACIENTE
             $table->boolean('SinHistoria')->nullable();
@@ -43,8 +36,19 @@ class CreateEmTriajesTable extends Migration
             $table->foreignId('IdTipoSexo')->nullable();
             $table->foreignId('IdDocIdentidad')->nullable();
             $table->foreignId('NroDocumento')->nullable();
-            $table->string('ApellidosNombres')->nullable();
-            $table->foreignId('IdAtencion')->nullable();   //atencion
+            $table->string('ApellidoPaterno')->nullable();
+            $table->string('ApellidoMaterno')->nullable();
+            $table->string('Nombres')->nullable();
+
+            // SIGNOS VITALES
+            $table->string('Presion')->nullable();
+            $table->string('Temp')->nullable();
+            $table->string('Peso')->nullable();
+            $table->string('Talla')->nullable();
+            $table->string('Pulso')->nullable();
+            $table->string('Sato2')->nullable();
+            $table->string('Fc')->nullable();
+            $table->string('Fr')->nullable();
 
             // ANAMNESIS
             $table->text('MotivoConsulta')->nullable();

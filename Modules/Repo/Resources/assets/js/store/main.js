@@ -84,5 +84,11 @@ export default {
                 Codigo,
             })
         },
+
+        paquetes({ dispatch }) {
+            return dispatch('fetch', {
+                resource: 'paquetes',
+            })
+        },
     },
 }

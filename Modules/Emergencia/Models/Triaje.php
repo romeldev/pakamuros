@@ -36,21 +36,9 @@ class Triaje extends ModelBase {
     const TA_DERIVACION_SERVICIO = 2;
     const TA_ALTA_DIRECTA = 3;
 
-    
-
     protected $fillable = [
-        // SIGNOS VITALES
-        'Tipo',
-        'Presion',
-        'Temp',
-        'Peso',
-        'Talla',
-        'Pulso',
-        'Sato2',
-        'Fc',
-        'Fr',
-
         // DATOS ATENCION
+        'Tipo',
         'TipoAtencion', // DERIVACION A SERVICIO, ALTA DIRECTA,
         'IdTipoServicio',
         'IdServicio',
@@ -70,6 +58,16 @@ class Triaje extends ModelBase {
         'IdTipoEdad',
         'IdTipoSexo',
         'Edad',
+
+        // SIGNOS VITALES
+        'Presion',
+        'Temp',
+        'Peso',
+        'Talla',
+        'Pulso',
+        'Sato2',
+        'Fc',
+        'Fr',
 
         // ANAMNESIS
         'MotivoConsulta',
@@ -120,6 +118,15 @@ class Triaje extends ModelBase {
     {
         $item = Triaje::tiposAtencion()->firstWhere('value', $this->TipoAtencion);
         return $item? $item->text: 'Unkonwn';
+    }
+
+    public function getApellidosNombresAttribute()
+    {
+        return trim(implode(" ", [
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno,
+            $this->Nombres,
+        ]));
     }
 
     public function getFotoB64Attribute() {
@@ -194,6 +201,7 @@ class Triaje extends ModelBase {
     public function saveData($request)
     {
         // DATOS ATENCION
+        $this->IdAtencion = null;
         $this->IdTipoServicio = $request->IdTipoServicio;
         $this->IdOrigenAtencion = $request->IdOrigenAtencion;
         $this->IdTipoGravedad = $request->IdTipoGravedad;
@@ -219,18 +227,14 @@ class Triaje extends ModelBase {
         $this->Fr = $request->Fr;
 
         // PACIENTE
-        // $this->SinHistoria = $request->SinHistoria,
-        // $this->IdPaciente = $request->IdPaciente,
         $this->IdDocIdentidad = $request->IdDocIdentidad;
         $this->NroDocumento = $request->NroDocumento;
-        $this->ApellidosNombres = $request->ApellidosNombres;
         $this->IdTipoEdad = $request->IdTipoEdad;
         $this->IdTipoSexo = $request->IdTipoSexo;
         $this->Edad = $request->Edad;
-
-        // 'IdAnamnesis',
-        // 'IdAtencion',
-        // 'IdVisita',
+        $this->ApellidoPaterno = $request->ApellidoPaterno;
+        $this->ApellidoMaterno = $request->ApellidoMaterno;
+        $this->Nombres = $request->Nombres;
 
         // ANAMNESIS
         $this->MotivoConsulta = $request->MotivoConsulta;
