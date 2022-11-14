@@ -8,5 +8,6 @@
     "Emergencia": true,
     "CentroQuirurgico": true,
     "ConsultaExterna": true,
-    "Repo": true
+    "Repo": true,
+    "Caja": true
 }
