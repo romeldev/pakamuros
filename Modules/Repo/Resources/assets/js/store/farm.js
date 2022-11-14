@@ -28,5 +28,7 @@ export default {
                 resource: 'farmaciasParaRecetas',
             })
         },
+
+        
     },
 }

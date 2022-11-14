@@ -11943,6 +11943,19 @@ __webpack_require__.r(__webpack_exports__);
       return dispatch('fetch', {
         resource: 'paquetes'
       });
+    },
+    preciosSaldosDinamic: function preciosSaldosDinamic(_ref21, _ref22) {
+      var dispatch = _ref21.dispatch;
+      var IdTipoFinanciamiento = _ref22.IdTipoFinanciamiento,
+          Items = _ref22.Items,
+          _ref22$IdFarmacia = _ref22.IdFarmacia,
+          IdFarmacia = _ref22$IdFarmacia === void 0 ? null : _ref22$IdFarmacia;
+      return dispatch('fetch', {
+        resource: 'preciosSaldosDinamic',
+        IdTipoFinanciamiento: IdTipoFinanciamiento,
+        Items: Items,
+        IdFarmacia: IdFarmacia
+      });
     }
   }
 });
@@ -38092,36 +38105,28 @@ __webpack_require__.r(__webpack_exports__);
     return {
       puntosCarga: [{
         value: 5,
-        text: 'Farmacia',
-        hasPack: true
+        text: 'Farmacia'
       }, {
         value: 21,
-        text: 'Rayos X',
-        hasPack: true
+        text: 'Rayos X'
       }, {
         value: 20,
-        text: 'Ecografía General',
-        hasPack: false
+        text: 'Ecografía General'
       }, {
         value: 23,
-        text: 'Ecografía Obstetricia',
-        hasPack: false
+        text: 'Ecografía Obstetricia'
       }, {
         value: 22,
-        text: 'Tomografía',
-        hasPack: true
+        text: 'Tomografía'
       }, {
         value: 3,
-        text: 'Patologia Clinica',
-        hasPack: true
+        text: 'Patologia Clinica'
       }, {
         value: 2,
-        text: 'Anatomia Patologia',
-        hasPack: true
+        text: 'Anatomia Patologia'
       }, {
         value: 11,
-        text: 'Banco Sangre',
-        hasPack: true
+        text: 'Banco Sangre'
       }]
     };
   },
@@ -38425,7 +38430,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }),
       meta: {
         vias: [],
-        dosis: []
+        dosis: [],
+        puntosConPaquetes: []
       },
       metaLoaded: false,
       index: null,
@@ -38471,7 +38477,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return this.form.IdPunto == 5;
     },
     _showAddPack: function _showAddPack() {
-      return this.punto.hasPack;
+      return this.meta.puntosConPaquetes.includes(this.form.IdPunto);
     },
     _cabecera: function _cabecera() {
       return {
@@ -38581,22 +38587,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   methods: {
     getPuntoTitle: function getPuntoTitle(IdPunto) {
-      var _this2 = this;
-
       var punto = this.puntosCarga.find(function (x) {
-        return x.value == _this2.form.IdPunto;
+        return x.value == IdPunto;
       });
       return punto ? punto.text : 'Uknown';
     },
     confirmSave: function confirmSave() {
-      var _this3 = this;
+      var _this2 = this;
 
       // mostrar las recetas extras que se van a generar
       this.extraRecetas = [];
       this.paquetes.forEach(function (paquete) {
         paquete.items.forEach(function (item) {
-          if (item.IdPuntoCarga != _this3.form.IdPunto) {
-            _this3.addItemExtraReceta(item);
+          if (item.IdPuntoCarga != _this2.form.IdPunto) {
+            _this2.addItemExtraReceta(item);
           }
         });
       });
@@ -38619,7 +38623,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           IdPunto: item.IdPuntoCarga,
           IdCuenta: this.form.IdCuenta,
           IdServicio: this.form.IdServicio,
-          IdMedico: this.form.IdServicio,
+          IdMedico: this.form.IdMedico,
           IdEstado: 1,
           Generar: true,
           detalles: [item]
@@ -38860,33 +38864,53 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }]
       }];
     },
+    // OK
     openBuscarMedicamento: function openBuscarMedicamento() {
-      this.$refs.BuscarMedicamento.openForm();
+      this.$refs.BuscarMedicamento.openForm(this.IdTipoFinanciamiento);
     },
+    // OK
     openBuscarProcedimiento: function openBuscarProcedimiento() {
-      this.$refs.BuscarProcedimiento.openForm(this.form.IdPunto, this.form.IdCuenta);
+      this.$refs.BuscarProcedimiento.openForm(this.form.IdPunto, this.form.IdCuenta, this.IdTipoFinanciamiento);
     },
+    // OK
     openBuscarPaquetes: function openBuscarPaquetes() {
-      this.$refs.BuscarPaquetes.openForm(this.form.IdPunto);
+      this.$refs.BuscarPaquetes.openForm(this.form.IdPunto, this.IdTipoFinanciamiento);
     },
-    handleBuscarProcedimiento: function handleBuscarProcedimiento(_ref) {
-      var _this4 = this;
+    // OK
+    handleSelectMedicamento: function handleSelectMedicamento(_ref) {
+      var _this3 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-        var items, add;
+        var item, foundItem;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                items = _ref.items;
-                _context.next = 3;
-                return _this4.addProcedimientos(items, _this4.form.IdPunto);
+                item = _ref.item;
+                // console.log('handleSelectMedicamento', items)
+                foundItem = _this3.form.detalles.find(function (x) {
+                  return x.IdProducto == item.IdProducto;
+                });
 
-              case 3:
-                add = _context.sent;
-                add && _this4.$refs.BuscarProcedimiento.closeForm();
+                if (!foundItem) {
+                  _context.next = 7;
+                  break;
+                }
 
-              case 5:
+                _this3.$toast('warning', "El medicamento ".concat(item.Nombre, " ya fue agregado"), {
+                  position: 'toast-top-center'
+                });
+
+                return _context.abrupt("return");
+
+              case 7:
+                _this3.addItem(item);
+
+                _this3.$toast('info', "El medicamento ".concat(item.Nombre, " agregado!"), {
+                  position: 'toast-top-center'
+                });
+
+              case 9:
               case "end":
                 return _context.stop();
             }
@@ -38894,24 +38918,41 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee);
       }))();
     },
-    handleBuscarMedicamento: function handleBuscarMedicamento(_ref2) {
-      var _this5 = this;
+    // OK
+    handleSelectProcedimiento: function handleSelectProcedimiento(_ref2) {
+      var _this4 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-        var items, add;
+        var item, foundItem;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
           while (1) {
             switch (_context2.prev = _context2.next) {
               case 0:
-                items = _ref2.items;
-                _context2.next = 3;
-                return _this5.addMedicamentos(items, _this5.form.IdPunto);
+                item = _ref2.item;
+                // console.log('handleSelectProcedimiento', items)
+                foundItem = _this4.form.detalles.find(function (x) {
+                  return x.IdProducto == item.IdProducto;
+                });
 
-              case 3:
-                add = _context2.sent;
-                add && _this5.$refs.BuscarMedicamento.closeForm();
+                if (!foundItem) {
+                  _context2.next = 7;
+                  break;
+                }
 
-              case 5:
+                _this4.$toast('warning', "El procedimiento ".concat(item.Nombre, " ya fue agregado"), {
+                  position: 'toast-top-center'
+                });
+
+                return _context2.abrupt("return");
+
+              case 7:
+                _this4.addItem(item);
+
+                _this4.$toast('info', "El procedimiento ".concat(item.Nombre, " agregado!"), {
+                  position: 'toast-top-center'
+                });
+
+              case 9:
               case "end":
                 return _context2.stop();
             }
@@ -38919,59 +38960,61 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee2);
       }))();
     },
-    handleBuscarPaquetes: function handleBuscarPaquetes(data) {
-      var _this6 = this;
+    // OK
+    handleSelectPaquetes: function handleSelectPaquetes(data) {
+      var _this5 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var paquete, items, _iterator, _step, item;
+        var paquete, foundItem, _iterator, _step, item;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
           while (1) {
             switch (_context3.prev = _context3.next) {
               case 0:
-                // console.log('handleBuscarPaquetes', paquete)
-                _this6.$refs.BuscarPaquetes.closeForm();
+                // console.log('handleSelectPaquetes', paquete)
+                paquete = data.item;
+                foundItem = _this5.paquetes.find(function (x) {
+                  return x.IdFactPaquete == paquete.IdFactPaquete;
+                });
 
-                paquete = data.item; // consultar precios y saldos
-
-                _context3.next = 4;
-                return _this6.cargarPreciosDinamic(_this6.IdTipoFinanciamiento, data.item.items);
-
-              case 4:
-                items = _context3.sent;
-
-                if (!(items == 'error')) {
+                if (!foundItem) {
                   _context3.next = 7;
                   break;
                 }
 
+                _this5.$toast('warning', "El paquete ".concat(paquete.Descripcion, " ya fue agregado"), {
+                  position: 'toast-top-center'
+                });
+
                 return _context3.abrupt("return");
 
               case 7:
-                paquete.items = items;
+                _this5.addPack(paquete);
 
-                if (_this6.addPack(paquete)) {
-                  _iterator = _createForOfIteratorHelper(items);
+                _iterator = _createForOfIteratorHelper(paquete.items);
 
-                  try {
-                    for (_iterator.s(); !(_step = _iterator.n()).done;) {
-                      item = _step.value;
-                      item = JSON.parse(JSON.stringify(item));
+                try {
+                  for (_iterator.s(); !(_step = _iterator.n()).done;) {
+                    item = _step.value;
+                    item = JSON.parse(JSON.stringify(item));
 
-                      if (item.IdPuntoCarga == _this6.form.IdPunto) {
-                        _this6.addItem(item);
-                      }
+                    if (item.IdPuntoCarga == _this5.form.IdPunto) {
+                      _this5.addItem(item);
                     }
-                  } catch (err) {
-                    _iterator.e(err);
-                  } finally {
-                    _iterator.f();
                   }
-                } // console.log(this.form.detalles)
-                // console.log(this.paquetes)
+                } catch (err) {
+                  _iterator.e(err);
+                } finally {
+                  _iterator.f();
+                }
 
+                _this5.$toast('info', "El paquete ".concat(paquete.Descripcion, " agregado!"), {
+                  position: 'toast-top-center'
+                });
 
-              case 9:
+                _this5.$refs.BuscarPaquetes.closeForm();
+
+              case 12:
               case "end":
                 return _context3.stop();
             }
@@ -38980,39 +39023,29 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     addPack: function addPack(item) {
-      var foundPack = this.paquetes.find(function (x) {
-        return x.IdFactPaquete == item.IdFactPaquete;
-      });
-
-      if (foundPack) {
-        this.$toast('warning', 'El paquete ya fue agregado');
-        return false;
-      } else {
-        this.paquetes.push(item);
-        return true;
-      }
+      this.paquetes.push(item);
     },
     removePack: function removePack(paquete, index) {
-      var _this7 = this;
+      var _this6 = this;
 
       //eliminar/descontar los items del paquete que estan agregados al detalle
       paquete.items.forEach(function (item) {
-        if (item.IdPuntoCarga == _this7.form.IdPunto) {
-          var indexDetalle = _this7.form.detalles.findIndex(function (x) {
+        if (item.IdPuntoCarga == _this6.form.IdPunto) {
+          var indexDetalle = _this6.form.detalles.findIndex(function (x) {
             return x.IdProducto == item.IdProducto;
           });
 
           if (indexDetalle !== -1) {
-            var detalle = JSON.parse(JSON.stringify(_this7.form.detalles[indexDetalle]));
+            var detalle = JSON.parse(JSON.stringify(_this6.form.detalles[indexDetalle]));
             var cantidadTmp = detalle.Cantidad - item.Cantidad;
 
             if (cantidadTmp > 0) {
               detalle.Cantidad = cantidadTmp; // console.log(`actualizar: ${detalle.Nombre}`)
 
-              _this7.form.detalles.splice(indexDetalle, 1, detalle);
+              _this6.form.detalles.splice(indexDetalle, 1, detalle);
             } else {
               // console.log(`eliminar: ${detalle.Nombre}`)
-              _this7.form.detalles.splice(indexDetalle, 1);
+              _this6.form.detalles.splice(indexDetalle, 1);
             }
           }
         }
@@ -39026,13 +39059,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       });
 
       if (detalleIndex == -1) {
+        var _item$IdDiagnostico;
+
         //TODO: agregar valores por defecto si es farmacia
         if (item.IdPuntoCarga == 5) {
           item.IdVia = 0;
           item.IdDosis = 0;
         }
 
-        item.IdDiagnostico = null;
+        item.IdDiagnostico = (_item$IdDiagnostico = item.IdDiagnostico) !== null && _item$IdDiagnostico !== void 0 ? _item$IdDiagnostico : null;
         this.form.detalles.push(item);
       } else {
         // console.log('aumentar cantidad', item.Nombre)
@@ -39072,138 +39107,139 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.paquetes = [];
     },
     getMeta: function getMeta() {
-      var _this8 = this;
+      var _this7 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
-        var params, _yield$_this8$form$ge, data;
+        var params, _yield$_this7$form$ge, data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
           while (1) {
             switch (_context4.prev = _context4.next) {
               case 0:
                 _context4.prev = 0;
-                _this8.loadingMeta = true;
+                _this7.loadingMeta = true;
                 params = {
                   service: 'getMetaRecetaForm',
                   IdClasificacionDx: 2
                 };
                 _context4.next = 5;
-                return _this8.form.get('/emergencia/common', {
+                return _this7.form.get('/emergencia/common', {
                   params: params
                 });
 
               case 5:
-                _yield$_this8$form$ge = _context4.sent;
-                data = _yield$_this8$form$ge.data;
-                _this8.meta = data;
-                console.log(_this8.meta);
-                _this8.metaLoaded = true;
-                _context4.next = 15;
+                _yield$_this7$form$ge = _context4.sent;
+                data = _yield$_this7$form$ge.data;
+                _this7.meta = data;
+                _this7.metaLoaded = true;
+                _context4.next = 14;
                 break;
 
-              case 12:
-                _context4.prev = 12;
+              case 11:
+                _context4.prev = 11;
                 _context4.t0 = _context4["catch"](0);
 
-                _this8.$toast('error', _context4.t0.message);
+                _this7.$toast('error', _context4.t0.message);
 
-              case 15:
-                _context4.prev = 15;
-                _this8.loadingMeta = false;
-                return _context4.finish(15);
+              case 14:
+                _context4.prev = 14;
+                _this7.loadingMeta = false;
+                return _context4.finish(14);
 
-              case 18:
+              case 17:
               case "end":
                 return _context4.stop();
             }
           }
-        }, _callee4, null, [[0, 12, 15, 18]]);
+        }, _callee4, null, [[0, 11, 14, 17]]);
       }))();
     },
     onSubmit: function onSubmit() {
-      var _this9 = this;
+      var _this8 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
-        var method, url, _yield$_this9$form$su, data;
+        var method, url, _yield$_this8$form$su, data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
-                _this9.dialogExtraRecetas = false;
-                _context5.prev = 1;
-                _this9.saving = true;
+                _this8.dialogExtraRecetas = false;
+                _this8.form.extraRecetas = _this8.extraRecetas;
+                _context5.prev = 2;
+                _this8.saving = true;
 
-                _this9.form.clear();
+                _this8.form.clear();
 
-                method = _this9.action == 'edit' ? 'PUT' : _this9.action == 'delete' ? 'DELETE' : 'POST';
-                url = method == 'POST' ? "/emergencia/recetas" : "/emergencia/recetas/".concat(_this9.form.IdReceta);
-                _context5.next = 8;
-                return _this9.form.submit(method, url);
+                method = _this8.action == 'edit' ? 'PUT' : _this8.action == 'delete' ? 'DELETE' : 'POST';
+                url = method == 'POST' ? "/emergencia/recetas" : "/emergencia/recetas/".concat(_this8.form.IdReceta);
+                _context5.next = 9;
+                return _this8.form.submit(method, url);
 
-              case 8:
-                _yield$_this9$form$su = _context5.sent;
-                data = _yield$_this9$form$su.data;
+              case 9:
+                _yield$_this8$form$su = _context5.sent;
+                data = _yield$_this8$form$su.data;
 
                 // return
-                if (_this9.action == 'create') {
-                  _this9.$toast('success', 'Diagnostico Registrado!');
+                if (_this8.action == 'create') {
+                  _this8.$toast('success', 'Diagnostico Registrado!');
 
-                  _this9.$emit('submited', {
-                    action: _this9.action,
+                  _this8.$emit('submited', {
+                    action: _this8.action,
                     item: data.data,
-                    index: _this9.index
+                    index: _this8.index
                   });
-                } else if (_this9.action == 'edit') {
-                  _this9.$toast('success', 'Diagnostico Actualizado!');
+                } else if (_this8.action == 'edit') {
+                  _this8.$toast('success', 'Diagnostico Actualizado!');
 
-                  _this9.$emit('submited', {
-                    action: _this9.action,
+                  _this8.$emit('submited', {
+                    action: _this8.action,
                     item: data.data,
-                    index: _this9.index
+                    index: _this8.index
                   });
-                } else if (_this9.action == 'delete') {
-                  _this9.$toast('info', 'Diagnostico Eliminado!');
+                } else if (_this8.action == 'delete') {
+                  _this8.$toast('info', 'Diagnostico Eliminado!');
 
-                  _this9.$emit('submited', {
-                    action: _this9.action,
-                    item: _this9.form.data(),
-                    index: _this9.index
+                  _this8.$emit('submited', {
+                    action: _this8.action,
+                    item: _this8.form.data(),
+                    index: _this8.index
                   });
                 }
 
-                _this9.closeForm();
+                _this8.closeForm();
 
-                _context5.next = 18;
+                _context5.next = 19;
                 break;
 
-              case 14:
-                _context5.prev = 14;
-                _context5.t0 = _context5["catch"](1);
+              case 15:
+                _context5.prev = 15;
+                _context5.t0 = _context5["catch"](2);
 
                 if (_context5.t0.response && _context5.t0.response.status == 422) {
-                  _this9.$toast('error', 'Complete toda la informacion requerida en la receta');
+                  _this8.$toast('error', 'Complete toda la informacion requerida en la receta');
                 }
 
                 if (!_context5.t0.response || _context5.t0.response.status != 422) {
-                  _this9.$toast('error', _context5.t0.message);
+                  _this8.$toast('error', _context5.t0.message);
                 }
 
-              case 18:
-                _context5.prev = 18;
-                _this9.saving = false;
-                return _context5.finish(18);
+              case 19:
+                _context5.prev = 19;
+                _this8.saving = false;
+                return _context5.finish(19);
 
-              case 21:
+              case 22:
               case "end":
                 return _context5.stop();
             }
           }
-        }, _callee5, null, [[1, 14, 18, 21]]);
+        }, _callee5, null, [[2, 15, 19, 22]]);
       }))();
     },
+    // no usado
     cargarPreciosDinamic: function cargarPreciosDinamic(IdTipoFinanciamiento, items) {
-      var _this10 = this;
+      var _this9 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
         var _yield$axios$post, data;
@@ -39228,13 +39264,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context6.prev = 8;
                 _context6.t0 = _context6["catch"](0);
 
-                _this10.$toast('error', 'No se pudo consultar precios/saldos dinamicos');
+                _this9.$toast('error', 'No se pudo consultar precios/saldos dinamicos');
 
                 return _context6.abrupt("return", 'error');
 
               case 12:
                 _context6.prev = 12;
-                _this10.loadingPrecios = false;
+                _this9.loadingPrecios = false;
                 return _context6.finish(12);
 
               case 15:
@@ -39247,10 +39283,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     //no usado
     cargarPrecios: function cargarPrecios(IdTipoFinanciamiento, items, IdPuntoCarga) {
-      var _this11 = this;
+      var _this10 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
-        var IdItems, params, _yield$_this11$form$g, data, precios, saldos;
+        var IdItems, params, _yield$_this10$form$g, data, precios, saldos;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
           while (1) {
@@ -39260,20 +39296,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   return x.IdProducto;
                 });
                 _context7.prev = 1;
-                _this11.loadingPrecios = true;
+                _this10.loadingPrecios = true;
                 params = {
                   IdTipoFinanciamiento: IdTipoFinanciamiento,
                   IdItems: IdItems,
                   IdPuntoCarga: IdPuntoCarga
                 };
                 _context7.next = 6;
-                return _this11.form.get('/buscar/medicamentos/precios-saldos', {
+                return _this10.form.get('/buscar/medicamentos/precios-saldos', {
                   params: params
                 });
 
               case 6:
-                _yield$_this11$form$g = _context7.sent;
-                data = _yield$_this11$form$g.data;
+                _yield$_this10$form$g = _context7.sent;
+                data = _yield$_this10$form$g.data;
                 precios = data.precios;
                 saldos = data.saldos;
                 items.map(function (item) {
@@ -39289,9 +39325,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                       return x.IdProducto == item.IdProducto;
                     });
 
-                    if (_this11.IdAlmacen) {
+                    if (_this10.IdAlmacen) {
                       itemSaldos = itemSaldos.filter(function (x) {
-                        return x.idAlmacen == _this11.IdAlmacen;
+                        return x.idAlmacen == _this10.IdAlmacen;
                       });
                     }
 
@@ -39318,13 +39354,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context7.prev = 14;
                 _context7.t0 = _context7["catch"](1);
 
-                _this11.$toast('error', 'No se pudo consultar precios/saldos');
+                _this10.$toast('error', 'No se pudo consultar precios/saldos');
 
                 return _context7.abrupt("return", false);
 
               case 18:
                 _context7.prev = 18;
-                _this11.loadingPrecios = false;
+                _this10.loadingPrecios = false;
                 return _context7.finish(18);
 
               case 21:
@@ -39615,23 +39651,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var action = _ref.action,
           item = _ref.item,
           index = _ref.index;
-      item.Punto = this.getPunto(item.IdPunto).text;
-
-      if (action == 'edit') {
-        var _index = this.recetas.findIndex(function (x) {
-          return x.IdReceta == item.IdReceta;
-        });
-
-        this.recetas.splice(_index, 1, item);
-      } else if (action == 'delete') {
-        var _index2 = this.recetas.findIndex(function (x) {
-          return x.IdReceta == item.IdReceta;
-        });
-
-        this.recetas.splice(_index2, 1);
-      } else {
-        this.recetas.push(item);
-      }
+      this.getData(); // item.Punto = this.getPunto(item.IdPunto).text
+      // if(action=='edit'){
+      //     const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
+      //     this.recetas.splice(index, 1, item)
+      // } else if(action=='delete'){
+      //     const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
+      //     this.recetas.splice(index, 1)
+      // }else{
+      //     this.recetas.push(item)
+      // }
     }
   }
 });
@@ -51832,6 +51861,393 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    var _ref;
+
+    return _ref = {
+      icon: 'mdi-cube',
+      title: 'Buscar Medicamentos',
+      loading: false,
+      dialog: false,
+      search: "",
+      form: new Form({
+        IdFarmacia: -1,
+        // todos los items
+        Medicamento: null
+      }),
+      headers: [{
+        value: 'actions',
+        text: '',
+        align: 'center',
+        width: 60
+      }, {
+        value: 'Codigo',
+        text: 'CODIGO'
+      }, {
+        value: 'Nombre',
+        text: 'NOMBRE'
+      }],
+      items: []
+    }, _defineProperty(_ref, "loading", false), _defineProperty(_ref, "farmacias", []), _defineProperty(_ref, "loadingFarmacias", false), _defineProperty(_ref, "loadedFarmacias", false), _defineProperty(_ref, "getDataAtInit", true), _defineProperty(_ref, "options", {
+      page: 1,
+      itemsPerPage: 10
+    }), _defineProperty(_ref, "totalItems", 0), _defineProperty(_ref, "IdTipoFinanciamiento", null), _defineProperty(_ref, "loadingPrecio", false), _defineProperty(_ref, "selectedIndex", null), _ref;
+  },
+  watch: {
+    options: {
+      deep: true,
+      handler: function handler() {
+        this.getData();
+      }
+    }
+  },
+  computed: {
+    opcionesFarmacias: function opcionesFarmacias() {
+      return [{
+        text: 'TODOS LOS ITEMS',
+        value: -1
+      }, {
+        text: 'SOLO ITEMS CON SALDOS',
+        value: 0
+      }].concat(_toConsumableArray(this.farmacias));
+    }
+  },
+  methods: {
+    selectItem: function selectItem(item, index) {
+      var _this = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var result;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                // consultar precio
+                _this.selectedIndex = index;
+                item.IdPuntoCarga = 5;
+                item.Cantidad = 1;
+                _context.next = 5;
+                return _this.getPrecioStock(item);
+
+              case 5:
+                result = _context.sent;
+
+                if (!(result == 'error')) {
+                  _context.next = 8;
+                  break;
+                }
+
+                return _context.abrupt("return");
+
+              case 8:
+                item = result[0];
+
+                _this.$emit('click:select', {
+                  item: item
+                });
+
+              case 10:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    getPrecioStock: function getPrecioStock() {
+      var _arguments = arguments,
+          _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _len, items, _key, _yield$axios$post, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.prev = 0;
+                _this2.loadingPrecio = true;
+
+                for (_len = _arguments.length, items = new Array(_len), _key = 0; _key < _len; _key++) {
+                  items[_key] = _arguments[_key];
+                }
+
+                _context2.next = 5;
+                return axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
+                  IdTipoFinanciamiento: _this2.IdTipoFinanciamiento,
+                  items: items,
+                  IdFarmacia: _this2.form.IdFarmacia > 0 ? _this2.form.IdFarmacia : null
+                });
+
+              case 5:
+                _yield$axios$post = _context2.sent;
+                data = _yield$axios$post.data;
+                return _context2.abrupt("return", data.data);
+
+              case 10:
+                _context2.prev = 10;
+                _context2.t0 = _context2["catch"](0);
+
+                _this2.$toast('Error', 'No se pudo obtener el precio del medicamento');
+
+                return _context2.abrupt("return", 'error');
+
+              case 14:
+                _context2.prev = 14;
+                _this2.loadingPrecio = false;
+                return _context2.finish(14);
+
+              case 17:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[0, 10, 14, 17]]);
+      }))();
+    },
+    openForm: function openForm(IdTipoFinanciamiento) {
+      var _this3 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
+          while (1) {
+            switch (_context3.prev = _context3.next) {
+              case 0:
+                _this3.dialog = true;
+                _this3.IdTipoFinanciamiento = IdTipoFinanciamiento;
+
+                if (!_this3.loadedFarmacias) {
+                  _this3.getFarmacias();
+                } // if(this.getDataAtInit){
+                //     this.getData()
+                //     this.getDataAtInit = false
+                // }
+
+
+              case 3:
+              case "end":
+                return _context3.stop();
+            }
+          }
+        }, _callee3);
+      }))();
+    },
+    closeForm: function closeForm() {
+      this.clearForm();
+      this.dialog = false;
+    },
+    clearForm: function clearForm() {
+      this.form.clear();
+      this.form.reset(); // this.items = []
+    },
+    getFarmacias: function getFarmacias() {
+      var _this4 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
+        var data;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
+          while (1) {
+            switch (_context4.prev = _context4.next) {
+              case 0:
+                _context4.prev = 0;
+                _this4.loadingFarmacias = true;
+                _context4.next = 4;
+                return _this4.$store.dispatch('repo/farm/farmaciasParaRecetas');
+
+              case 4:
+                data = _context4.sent;
+                _this4.farmacias = data;
+                _this4.loadedFarmacias = true;
+                _context4.next = 12;
+                break;
+
+              case 9:
+                _context4.prev = 9;
+                _context4.t0 = _context4["catch"](0);
+
+                _this4.$toast('error', _context4.t0.message);
+
+              case 12:
+                _context4.prev = 12;
+                _this4.loadingFarmacias = false;
+                return _context4.finish(12);
+
+              case 15:
+              case "end":
+                return _context4.stop();
+            }
+          }
+        }, _callee4, null, [[0, 9, 12, 15]]);
+      }))();
+    },
+    getData: function getData() {
+      var _this5 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
+        var params, _yield$_this5$form$ge, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
+          while (1) {
+            switch (_context5.prev = _context5.next) {
+              case 0:
+                _context5.prev = 0;
+                _this5.items = [];
+                _this5.loading = true;
+                params = _objectSpread(_objectSpread({}, _this5.form.data()), _this5.options);
+                _context5.next = 6;
+                return _this5.form.get('/buscar/medicamentos', {
+                  params: params
+                });
+
+              case 6:
+                _yield$_this5$form$ge = _context5.sent;
+                data = _yield$_this5$form$ge.data;
+                _this5.items = data.items.data.map(function (x) {
+                  x.IdProducto = parseInt(x.IdProducto);
+                  return x;
+                });
+                _this5.totalItems = data.items.total;
+                _context5.next = 15;
+                break;
+
+              case 12:
+                _context5.prev = 12;
+                _context5.t0 = _context5["catch"](0);
+
+                _this5.$toast('error', _context5.t0.message);
+
+              case 15:
+                _context5.prev = 15;
+                _this5.loading = false;
+                return _context5.finish(15);
+
+              case 18:
+              case "end":
+                return _context5.stop();
+            }
+          }
+        }, _callee5, null, [[0, 12, 15, 18]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarMedicamentoOld.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/BuscarMedicamentoOld.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -51866,13 +52282,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }, {
         value: 'Nombre',
         text: 'NOMBRE'
+      }, {
+        value: 'actions',
+        text: ''
       }],
       selected: [],
       items: []
     }, _defineProperty(_ref, "loading", false), _defineProperty(_ref, "farmacias", []), _defineProperty(_ref, "loadingFarmacias", false), _defineProperty(_ref, "loadedFarmacias", false), _defineProperty(_ref, "getDataAtInit", true), _defineProperty(_ref, "options", {
       page: 1,
       itemsPerPage: 10
-    }), _defineProperty(_ref, "totalItems", 0), _ref;
+    }), _defineProperty(_ref, "totalItems", 0), _defineProperty(_ref, "IdTipoFinanciamiento", null), _defineProperty(_ref, "loadingPrecio", false), _defineProperty(_ref, "selectedIndex", null), _ref;
   },
   watch: {
     options: {
@@ -51894,34 +52313,124 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
-    selectItem: function selectItem(item) {
-      this.$emit('selected', item);
-    },
-    openForm: function openForm() {
+    selectItem: function selectItem(item, index) {
       var _this = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var result;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                _this.selected = [];
-                _this.dialog = true;
+                // consultar precio
+                _this.selectedIndex = index;
+                item.IdPuntoCarga = 5;
+                item.Cantidad = 1;
+                _context.next = 5;
+                return _this.getPrecioStock(item);
 
-                if (!_this.loadedFarmacias) {
-                  _this.getFarmacias();
+              case 5:
+                result = _context.sent;
+
+                if (!(result == 'error')) {
+                  _context.next = 8;
+                  break;
+                }
+
+                return _context.abrupt("return");
+
+              case 8:
+                item = result[0];
+
+                _this.$emit('click:select', {
+                  item: item
+                });
+
+              case 10:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    getPrecioStock: function getPrecioStock() {
+      var _arguments = arguments,
+          _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _len, items, _key, _yield$axios$post, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.prev = 0;
+                _this2.loadingPrecio = true;
+
+                for (_len = _arguments.length, items = new Array(_len), _key = 0; _key < _len; _key++) {
+                  items[_key] = _arguments[_key];
+                }
+
+                _context2.next = 5;
+                return axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
+                  IdTipoFinanciamiento: _this2.IdTipoFinanciamiento,
+                  items: items,
+                  IdFarmacia: _this2.form.IdFarmacia > 0 ? _this2.form.IdFarmacia : null
+                });
+
+              case 5:
+                _yield$axios$post = _context2.sent;
+                data = _yield$axios$post.data;
+                return _context2.abrupt("return", data.data);
+
+              case 10:
+                _context2.prev = 10;
+                _context2.t0 = _context2["catch"](0);
+
+                _this2.$toast('Error', 'No se pudo obtener el precio del medicamento');
+
+                return _context2.abrupt("return", 'error');
+
+              case 14:
+                _context2.prev = 14;
+                _this2.loadingPrecio = false;
+                return _context2.finish(14);
+
+              case 17:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[0, 10, 14, 17]]);
+      }))();
+    },
+    openForm: function openForm(IdTipoFinanciamiento) {
+      var _this3 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
+          while (1) {
+            switch (_context3.prev = _context3.next) {
+              case 0:
+                _this3.selected = [];
+                _this3.dialog = true;
+                _this3.IdTipoFinanciamiento = IdTipoFinanciamiento;
+
+                if (!_this3.loadedFarmacias) {
+                  _this3.getFarmacias();
                 } // if(this.getDataAtInit){
                 //     this.getData()
                 //     this.getDataAtInit = false
                 // }
 
 
-              case 3:
+              case 4:
               case "end":
-                return _context.stop();
+                return _context3.stop();
             }
           }
-        }, _callee);
+        }, _callee3);
       }))();
     },
     closeForm: function closeForm() {
@@ -51930,97 +52439,96 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     clearForm: function clearForm() {
       this.form.clear();
-      this.form.reset();
-      this.items = [];
+      this.form.reset(); // this.items = []
     },
     getFarmacias: function getFarmacias() {
-      var _this2 = this;
+      var _this4 = this;
 
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
         var data;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
           while (1) {
-            switch (_context2.prev = _context2.next) {
+            switch (_context4.prev = _context4.next) {
               case 0:
-                _context2.prev = 0;
-                _this2.loadingFarmacias = true;
-                _context2.next = 4;
-                return _this2.$store.dispatch('repo/farm/farmaciasParaRecetas');
+                _context4.prev = 0;
+                _this4.loadingFarmacias = true;
+                _context4.next = 4;
+                return _this4.$store.dispatch('repo/farm/farmaciasParaRecetas');
 
               case 4:
-                data = _context2.sent;
-                _this2.farmacias = data;
-                _this2.loadedFarmacias = true;
-                _context2.next = 12;
+                data = _context4.sent;
+                _this4.farmacias = data;
+                _this4.loadedFarmacias = true;
+                _context4.next = 12;
                 break;
 
               case 9:
-                _context2.prev = 9;
-                _context2.t0 = _context2["catch"](0);
+                _context4.prev = 9;
+                _context4.t0 = _context4["catch"](0);
 
-                _this2.$toast('error', _context2.t0.message);
+                _this4.$toast('error', _context4.t0.message);
 
               case 12:
-                _context2.prev = 12;
-                _this2.loadingFarmacias = false;
-                return _context2.finish(12);
+                _context4.prev = 12;
+                _this4.loadingFarmacias = false;
+                return _context4.finish(12);
 
               case 15:
               case "end":
-                return _context2.stop();
+                return _context4.stop();
             }
           }
-        }, _callee2, null, [[0, 9, 12, 15]]);
+        }, _callee4, null, [[0, 9, 12, 15]]);
       }))();
     },
     getData: function getData() {
-      var _this3 = this;
+      var _this5 = this;
 
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var params, _yield$_this3$form$ge, data;
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
+        var params, _yield$_this5$form$ge, data;
 
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
           while (1) {
-            switch (_context3.prev = _context3.next) {
+            switch (_context5.prev = _context5.next) {
               case 0:
-                _context3.prev = 0;
-                _this3.selected = [];
-                _this3.items = [];
-                _this3.loading = true;
-                params = _objectSpread({}, _this3.form.data());
-                _context3.next = 7;
-                return _this3.form.get('/buscar/medicamentos', {
+                _context5.prev = 0;
+                // this.selected = []
+                _this5.items = [];
+                _this5.loading = true;
+                params = _objectSpread(_objectSpread({}, _this5.form.data()), _this5.options);
+                _context5.next = 6;
+                return _this5.form.get('/buscar/medicamentos', {
                   params: params
                 });
 
-              case 7:
-                _yield$_this3$form$ge = _context3.sent;
-                data = _yield$_this3$form$ge.data;
-                _this3.items = data.items.data.map(function (x) {
+              case 6:
+                _yield$_this5$form$ge = _context5.sent;
+                data = _yield$_this5$form$ge.data;
+                _this5.items = data.items.data.map(function (x) {
                   x.IdProducto = parseInt(x.IdProducto);
                   return x;
                 });
-                _this3.totalItems = data.items.total;
-                _context3.next = 16;
+                _this5.totalItems = data.items.total;
+                _context5.next = 15;
                 break;
 
-              case 13:
-                _context3.prev = 13;
-                _context3.t0 = _context3["catch"](0);
+              case 12:
+                _context5.prev = 12;
+                _context5.t0 = _context5["catch"](0);
 
-                _this3.$toast('error', _context3.t0.message);
+                _this5.$toast('error', _context5.t0.message);
 
-              case 16:
-                _context3.prev = 16;
-                _this3.loading = false;
-                return _context3.finish(16);
+              case 15:
+                _context5.prev = 15;
+                _this5.loading = false;
+                return _context5.finish(15);
 
-              case 19:
+              case 18:
               case "end":
-                return _context3.stop();
+                return _context5.stop();
             }
           }
-        }, _callee3, null, [[0, 13, 16, 19]]);
+        }, _callee5, null, [[0, 12, 15, 18]]);
       }))();
     }
   }
@@ -52375,7 +52883,33 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    diagnosticos: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    }
+  },
   data: function data() {
     return {
       icon: 'mdi-cube',
@@ -52399,11 +52933,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         value: 'Descripcion',
         text: 'DESCRIPCION'
-      }, {
-        value: 'Importe',
-        text: 'IMPORTE',
-        align: 'right'
-      }, {
+      }, // { value: 'Importe', text: 'IMPORTE', align: 'right' },
+      {
         text: '',
         value: 'data-table-expand'
       }],
@@ -52416,22 +52947,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         value: 'Nombre',
         text: 'DESCRIPCION'
-      }, {
-        value: 'Cantidad',
-        text: 'CANT',
-        align: 'right'
-      }, {
-        value: 'Precio',
-        text: 'PRECIO',
-        align: 'right'
-      }, {
-        value: 'Importe',
-        text: 'IMPORTE',
-        align: 'right'
-      }],
+      } // { value: 'Cantidad', text: 'CANT', align: 'right' },
+      // { value: 'Precio', text: 'PRECIO', align: 'right' },
+      // { value: 'Importe', text: 'IMPORTE', align: 'right' },
+      ],
       items: [],
       loadedItems: false,
-      selecting: false
+      IdTipoFinanciamiento: null,
+      loadingPrecio: false,
+      selectedIndex: null,
+      IdDiagnostico: null,
+      ErrorDiagnostico: null
     };
   },
   computed: {
@@ -52441,23 +52967,77 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return this.items.filter(function (x) {
         return x.IdPuntoCarga == _this.form.IdPuntoCarga;
       }); // return this.items
+    },
+    _diagnosticos: function _diagnosticos() {
+      return this.diagnosticos.map(function (x) {
+        return {
+          'value': x.IdDiagnostico,
+          'text': "".concat(x.Codigo, " - ").concat(x.Diagnostico)
+        };
+      });
     }
   },
   methods: {
-    selectItem: function selectItem(item) {
+    ingresaDiagnostico: function ingresaDiagnostico() {
+      this.ErrorDiagnostico = null;
+
+      if (!this.IdDiagnostico) {
+        this.ErrorDiagnostico = 'Seleccione el diagnostico';
+        return false;
+      }
+
+      return true;
+    },
+    selectItem: function selectItem(item, index) {
       var _this2 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var result;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                // console.log('item seleccionado', item)
+                if (!(_this2.ingresaDiagnostico() == false)) {
+                  _context.next = 2;
+                  break;
+                }
+
+                return _context.abrupt("return");
+
+              case 2:
+                item.items = item.items.map(function (x) {
+                  return {
+                    IdProducto: x.IdProducto,
+                    Codigo: x.Codigo,
+                    Nombre: x.Nombre,
+                    Cantidad: x.Cantidad,
+                    IdPuntoCarga: x.IdPuntoCarga,
+                    IdDiagnostico: _this2.IdDiagnostico
+                  };
+                });
+                _this2.selectedIndex = index;
+                item.IdPuntoCarga = _this2.form.IdPuntoCarga;
+                _context.next = 7;
+                return _this2.getPrecioStock(item.items);
+
+              case 7:
+                result = _context.sent;
+
+                if (!(result == 'error')) {
+                  _context.next = 10;
+                  break;
+                }
+
+                return _context.abrupt("return");
+
+              case 10:
+                item.items = result;
+
                 _this2.$emit('click:select', {
                   item: item
                 });
 
-              case 1:
+              case 12:
               case "end":
                 return _context.stop();
             }
@@ -52465,8 +53045,54 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee);
       }))();
     },
-    openForm: function openForm(IdPuntoCarga) {
+    getPrecioStock: function getPrecioStock(items) {
+      var _this3 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _yield$axios$post, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.prev = 0;
+                _this3.loadingPrecio = true;
+                _context2.next = 4;
+                return axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
+                  IdTipoFinanciamiento: _this3.IdTipoFinanciamiento,
+                  items: items,
+                  IdFarmacia: _this3.form.IdFarmacia > 0 ? _this3.form.IdFarmacia : null
+                });
+
+              case 4:
+                _yield$axios$post = _context2.sent;
+                data = _yield$axios$post.data;
+                return _context2.abrupt("return", data.data);
+
+              case 9:
+                _context2.prev = 9;
+                _context2.t0 = _context2["catch"](0);
+
+                _this3.$toast('Error', 'No se pudo obtener precios de items');
+
+                return _context2.abrupt("return", 'error');
+
+              case 13:
+                _context2.prev = 13;
+                _this3.loadingPrecio = false;
+                return _context2.finish(13);
+
+              case 16:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[0, 9, 13, 16]]);
+      }))();
+    },
+    openForm: function openForm(IdPuntoCarga, IdTipoFinanciamiento) {
       this.form.IdPuntoCarga = IdPuntoCarga;
+      this.IdTipoFinanciamiento = IdTipoFinanciamiento;
       this.dialog = true;
 
       if (!this.loadedItems) {
@@ -52480,138 +53106,140 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     clearForm: function clearForm() {
       this.form.clear();
       this.form.reset();
+      this.IdTipoFinanciamiento = null;
+      this.IdDiagnostico = null;
     },
     getData: function getData() {
-      var _this3 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
-          while (1) {
-            switch (_context2.prev = _context2.next) {
-              case 0:
-                _context2.prev = 0;
-                _this3.loading = true;
-                _this3.items = [];
-                _context2.next = 5;
-                return _this3.$store.dispatch('repo/main/paquetes');
-
-              case 5:
-                _this3.items = _context2.sent;
-                _this3.loadedItems = true;
-                _context2.next = 12;
-                break;
-
-              case 9:
-                _context2.prev = 9;
-                _context2.t0 = _context2["catch"](0);
-
-                _this3.$toast('error', 'No se pudo cargar los paquetes');
-
-              case 12:
-                _context2.prev = 12;
-                _this3.loading = false;
-                return _context2.finish(12);
-
-              case 15:
-              case "end":
-                return _context2.stop();
-            }
-          }
-        }, _callee2, null, [[0, 9, 12, 15]]);
-      }))();
-    },
-    // TODO: ya no se usa
-    buscarProductos: function buscarProductos(paquete) {
       var _this4 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var _yield$_this4$form$ge, data;
-
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
           while (1) {
             switch (_context3.prev = _context3.next) {
               case 0:
                 _context3.prev = 0;
-                _this4.loadingPack = true;
-                _context3.next = 4;
-                return _this4.form.get("/buscar/paquetes/".concat(paquete.idFactPaquete));
+                _this4.loading = true;
+                _this4.items = [];
+                _context3.next = 5;
+                return _this4.$store.dispatch('repo/main/paquetes');
 
-              case 4:
-                _yield$_this4$form$ge = _context3.sent;
-                data = _yield$_this4$form$ge.data;
-                paquete.productos = data.items;
-                paquete.productosCargados = true;
-                _context3.next = 13;
+              case 5:
+                _this4.items = _context3.sent;
+                _this4.loadedItems = true;
+                _context3.next = 12;
                 break;
 
-              case 10:
-                _context3.prev = 10;
+              case 9:
+                _context3.prev = 9;
                 _context3.t0 = _context3["catch"](0);
 
-                _this4.$toast('error', _context3.t0.message);
+                _this4.$toast('error', 'No se pudo cargar los paquetes');
 
-              case 13:
-                _context3.prev = 13;
-                _this4.loadingPack = false;
-                return _context3.finish(13);
+              case 12:
+                _context3.prev = 12;
+                _this4.loading = false;
+                return _context3.finish(12);
 
-              case 16:
+              case 15:
               case "end":
                 return _context3.stop();
             }
           }
-        }, _callee3, null, [[0, 10, 13, 16]]);
+        }, _callee3, null, [[0, 9, 12, 15]]);
       }))();
     },
     // TODO: ya no se usa
-    buscar: function buscar() {
+    buscarProductos: function buscarProductos(paquete) {
       var _this5 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
-        var params, _yield$_this5$form$ge, data;
+        var _yield$_this5$form$ge, data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
           while (1) {
             switch (_context4.prev = _context4.next) {
               case 0:
                 _context4.prev = 0;
-                _this5.loading = true;
-                _this5.items = [];
-                params = _objectSpread({}, _this5.form.data());
-                _context4.next = 6;
-                return _this5.form.get('/buscar/paquetes', {
+                _this5.loadingPack = true;
+                _context4.next = 4;
+                return _this5.form.get("/buscar/paquetes/".concat(paquete.idFactPaquete));
+
+              case 4:
+                _yield$_this5$form$ge = _context4.sent;
+                data = _yield$_this5$form$ge.data;
+                paquete.productos = data.items;
+                paquete.productosCargados = true;
+                _context4.next = 13;
+                break;
+
+              case 10:
+                _context4.prev = 10;
+                _context4.t0 = _context4["catch"](0);
+
+                _this5.$toast('error', _context4.t0.message);
+
+              case 13:
+                _context4.prev = 13;
+                _this5.loadingPack = false;
+                return _context4.finish(13);
+
+              case 16:
+              case "end":
+                return _context4.stop();
+            }
+          }
+        }, _callee4, null, [[0, 10, 13, 16]]);
+      }))();
+    },
+    // TODO: ya no se usa
+    buscar: function buscar() {
+      var _this6 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
+        var params, _yield$_this6$form$ge, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
+          while (1) {
+            switch (_context5.prev = _context5.next) {
+              case 0:
+                _context5.prev = 0;
+                _this6.loading = true;
+                _this6.items = [];
+                params = _objectSpread({}, _this6.form.data());
+                _context5.next = 6;
+                return _this6.form.get('/buscar/paquetes', {
                   params: params
                 });
 
               case 6:
-                _yield$_this5$form$ge = _context4.sent;
-                data = _yield$_this5$form$ge.data;
-                _this5.items = data.paquetes.map(function (x) {
+                _yield$_this6$form$ge = _context5.sent;
+                data = _yield$_this6$form$ge.data;
+                _this6.items = data.paquetes.map(function (x) {
                   x.productos = [];
                   x.productosCargados = false;
                   x.idFactPaquete = parseInt(x.idFactPaquete);
                   return x;
                 });
-                _context4.next = 14;
+                _context5.next = 14;
                 break;
 
               case 11:
-                _context4.prev = 11;
-                _context4.t0 = _context4["catch"](0);
+                _context5.prev = 11;
+                _context5.t0 = _context5["catch"](0);
 
-                _this5.$toast('error', _context4.t0.message);
+                _this6.$toast('error', _context5.t0.message);
 
               case 14:
-                _context4.prev = 14;
-                _this5.loading = false;
-                return _context4.finish(14);
+                _context5.prev = 14;
+                _this6.loading = false;
+                return _context5.finish(14);
 
               case 17:
               case "end":
-                return _context4.stop();
+                return _context5.stop();
             }
           }
-        }, _callee4, null, [[0, 11, 14, 17]]);
+        }, _callee5, null, [[0, 11, 14, 17]]);
       }))();
     }
   }
@@ -52705,6 +53333,299 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    apiResource: {
+      type: String,
+      "default": '/buscar/procedimientos'
+    }
+  },
+  data: function data() {
+    return {
+      icon: 'mdi-cube',
+      title: 'Buscar Procedimientos',
+      loading: false,
+      dialog: false,
+      search: "",
+      form: new Form({
+        IdPuntoCarga: null,
+        IdCuentaAtencion: null
+      }),
+      headers: [{
+        value: 'actions',
+        text: '',
+        align: 'center',
+        width: 60
+      }, {
+        value: 'IdProducto',
+        text: 'IdProducto'
+      }, {
+        value: 'Codigo',
+        text: 'CODIGO'
+      }, {
+        value: 'Nombre',
+        text: 'NOMBRE'
+      } // { value: 'idEstado', text: 'IDESTADO', align: 'center' },
+      ],
+      items: [],
+      IdTipoFinanciamiento: null,
+      loadingPrecio: false,
+      selectedIndex: null
+    };
+  },
+  methods: {
+    selectItem: function selectItem(item, index) {
+      var _this = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var result;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                // consultar precio
+                _this.selectedIndex = index;
+                item.IdPuntoCarga = _this.form.IdPuntoCarga;
+                item.Cantidad = 1;
+                _context.next = 5;
+                return _this.getPrecioStock(item);
+
+              case 5:
+                result = _context.sent;
+
+                if (!(result == 'error')) {
+                  _context.next = 8;
+                  break;
+                }
+
+                return _context.abrupt("return");
+
+              case 8:
+                item = result[0];
+
+                _this.$emit('click:select', {
+                  item: item
+                });
+
+              case 10:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    getPrecioStock: function getPrecioStock() {
+      var _arguments = arguments,
+          _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _len, items, _key, _yield$axios$post, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.prev = 0;
+                _this2.loadingPrecio = true;
+
+                for (_len = _arguments.length, items = new Array(_len), _key = 0; _key < _len; _key++) {
+                  items[_key] = _arguments[_key];
+                }
+
+                _context2.next = 5;
+                return axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
+                  IdTipoFinanciamiento: _this2.IdTipoFinanciamiento,
+                  items: items
+                });
+
+              case 5:
+                _yield$axios$post = _context2.sent;
+                data = _yield$axios$post.data;
+                return _context2.abrupt("return", data.data);
+
+              case 10:
+                _context2.prev = 10;
+                _context2.t0 = _context2["catch"](0);
+
+                _this2.$toast('Error', 'No se pudo obtener el precio del procedimiento');
+
+                return _context2.abrupt("return", 'error');
+
+              case 14:
+                _context2.prev = 14;
+                _this2.loadingPrecio = false;
+                return _context2.finish(14);
+
+              case 17:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[0, 10, 14, 17]]);
+      }))();
+    },
+    openForm: function openForm(IdPuntoCarga) {
+      var IdCuentaAtencion = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      var IdTipoFinanciamiento = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
+      this.form.IdPuntoCarga = IdPuntoCarga;
+      this.form.IdCuentaAtencion = IdCuentaAtencion;
+      this.IdTipoFinanciamiento = IdTipoFinanciamiento;
+      this.dialog = true;
+      this.buscar();
+    },
+    closeForm: function closeForm() {
+      this.clearForm();
+      this.dialog = false;
+      this.form.IdTipoFinanciamiento = null;
+    },
+    clearForm: function clearForm() {
+      this.form.clear();
+      this.form.reset();
+      this.items = [];
+    },
+    buscar: function buscar() {
+      var _this3 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
+        var params, _yield$_this3$form$ge, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
+          while (1) {
+            switch (_context3.prev = _context3.next) {
+              case 0:
+                _context3.prev = 0;
+                _this3.loading = true;
+                _this3.items = [];
+                params = _objectSpread({}, _this3.form.data());
+                _context3.next = 6;
+                return _this3.form.get(_this3.apiResource, {
+                  params: params
+                });
+
+              case 6:
+                _yield$_this3$form$ge = _context3.sent;
+                data = _yield$_this3$form$ge.data;
+                _this3.items = data.procedimientos.map(function (x) {
+                  x.IdProducto = parseInt(x.IdProducto);
+                  return x;
+                });
+                _context3.next = 14;
+                break;
+
+              case 11:
+                _context3.prev = 11;
+                _context3.t0 = _context3["catch"](0);
+
+                _this3.$toast('error', _context3.t0.message);
+
+              case 14:
+                _context3.prev = 14;
+                _this3.loading = false;
+                return _context3.finish(14);
+
+              case 17:
+              case "end":
+                return _context3.stop();
+            }
+          }
+        }, _callee3, null, [[0, 11, 14, 17]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarProcedimientoOld.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/BuscarProcedimientoOld.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -52725,6 +53646,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdCuentaAtencion: null
       }),
       headers: [{
+        value: 'actions',
+        text: '',
+        align: 'center',
+        width: 60
+      }, {
         value: 'IdProducto',
         text: 'IdProducto'
       }, {
@@ -52733,23 +53659,113 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         value: 'Nombre',
         text: 'NOMBRE'
-      }, {
-        value: 'idEstado',
-        text: 'IDESTADO',
-        align: 'center'
-      }],
+      } // { value: 'idEstado', text: 'IDESTADO', align: 'center' },
+      ],
       selected: [],
-      items: []
+      items: [],
+      IdTipoFinanciamiento: null,
+      loadingPrecio: false,
+      selectedIndex: null
     };
   },
   methods: {
-    selectItem: function selectItem(item) {
-      this.$emit('selected', item);
+    selectItem: function selectItem(item, index) {
+      var _this = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var result;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                // consultar precio
+                _this.selectedIndex = index;
+                item.IdPuntoCarga = _this.form.IdPuntoCarga;
+                item.Cantidad = 1;
+                _context.next = 5;
+                return _this.getPrecioStock(item);
+
+              case 5:
+                result = _context.sent;
+
+                if (!(result == 'error')) {
+                  _context.next = 8;
+                  break;
+                }
+
+                return _context.abrupt("return");
+
+              case 8:
+                item = result[0];
+
+                _this.$emit('click:select', {
+                  item: item
+                });
+
+              case 10:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }))();
+    },
+    getPrecioStock: function getPrecioStock() {
+      var _arguments = arguments,
+          _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _len, items, _key, _yield$axios$post, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.prev = 0;
+                _this2.loadingPrecio = true;
+
+                for (_len = _arguments.length, items = new Array(_len), _key = 0; _key < _len; _key++) {
+                  items[_key] = _arguments[_key];
+                }
+
+                _context2.next = 5;
+                return axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
+                  IdTipoFinanciamiento: _this2.IdTipoFinanciamiento,
+                  items: items
+                });
+
+              case 5:
+                _yield$axios$post = _context2.sent;
+                data = _yield$axios$post.data;
+                return _context2.abrupt("return", data.data);
+
+              case 10:
+                _context2.prev = 10;
+                _context2.t0 = _context2["catch"](0);
+
+                _this2.$toast('Error', 'No se pudo obtener el precio del procedimiento');
+
+                return _context2.abrupt("return", 'error');
+
+              case 14:
+                _context2.prev = 14;
+                _this2.loadingPrecio = false;
+                return _context2.finish(14);
+
+              case 17:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[0, 10, 14, 17]]);
+      }))();
     },
     openForm: function openForm(IdPuntoCarga) {
       var IdCuentaAtencion = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      var IdTipoFinanciamiento = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
       this.form.IdPuntoCarga = IdPuntoCarga;
       this.form.IdCuentaAtencion = IdCuentaAtencion;
+      this.IdTipoFinanciamiento = IdTipoFinanciamiento;
       this.selected = [];
       this.dialog = true;
       this.buscar();
@@ -52757,6 +53773,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     closeForm: function closeForm() {
       this.clearForm();
       this.dialog = false;
+      this.form.IdTipoFinanciamiento = null;
     },
     clearForm: function clearForm() {
       this.form.clear();
@@ -52764,51 +53781,51 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.items = [];
     },
     buscar: function buscar() {
-      var _this = this;
+      var _this3 = this;
 
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-        var params, _yield$_this$form$get, data;
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
+        var params, _yield$_this3$form$ge, data;
 
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
           while (1) {
-            switch (_context.prev = _context.next) {
+            switch (_context3.prev = _context3.next) {
               case 0:
-                _context.prev = 0;
-                _this.loading = true;
-                _this.items = [];
-                params = _objectSpread({}, _this.form.data());
-                _context.next = 6;
-                return _this.form.get(_this.apiResource, {
+                _context3.prev = 0;
+                _this3.loading = true;
+                _this3.items = [];
+                params = _objectSpread({}, _this3.form.data());
+                _context3.next = 6;
+                return _this3.form.get(_this3.apiResource, {
                   params: params
                 });
 
               case 6:
-                _yield$_this$form$get = _context.sent;
-                data = _yield$_this$form$get.data;
-                _this.items = data.procedimientos.map(function (x) {
+                _yield$_this3$form$ge = _context3.sent;
+                data = _yield$_this3$form$ge.data;
+                _this3.items = data.procedimientos.map(function (x) {
                   x.IdProducto = parseInt(x.IdProducto);
                   return x;
                 });
-                _context.next = 14;
+                _context3.next = 14;
                 break;
 
               case 11:
-                _context.prev = 11;
-                _context.t0 = _context["catch"](0);
+                _context3.prev = 11;
+                _context3.t0 = _context3["catch"](0);
 
-                _this.$toast('error', _context.t0.message);
+                _this3.$toast('error', _context3.t0.message);
 
               case 14:
-                _context.prev = 14;
-                _this.loading = false;
-                return _context.finish(14);
+                _context3.prev = 14;
+                _this3.loading = false;
+                return _context3.finish(14);
 
               case 17:
               case "end":
-                return _context.stop();
+                return _context3.stop();
             }
           }
-        }, _callee, null, [[0, 11, 14, 17]]);
+        }, _callee3, null, [[0, 11, 14, 17]]);
       }))();
     }
   }
@@ -206918,6 +207935,7 @@ var render = function() {
                 ? _c(
                     "v-btn",
                     {
+                      staticClass: "ml-3",
                       attrs: { icon: "", small: "", color: "red" },
                       on: {
                         click: function($event) {
@@ -206935,6 +207953,7 @@ var render = function() {
                 : _c(
                     "v-btn",
                     {
+                      staticClass: "ml-3",
                       attrs: { icon: "", small: "" },
                       on: {
                         click: function($event) {
@@ -206954,7 +207973,8 @@ var render = function() {
                 ? _c(
                     "v-btn",
                     {
-                      attrs: { icon: "", small: "" },
+                      staticClass: "ml-3",
+                      attrs: { icon: "", small: "", title: "Paquetes" },
                       on: {
                         click: function($event) {
                           return _vm.openBuscarPaquetes()
@@ -207661,17 +208681,18 @@ var render = function() {
       _vm._v(" "),
       _c("BuscarMedicamento", {
         ref: "BuscarMedicamento",
-        on: { "click:agregar": _vm.handleBuscarMedicamento }
+        on: { "click:select": _vm.handleSelectMedicamento }
       }),
       _vm._v(" "),
       _c("BuscarProcedimiento", {
         ref: "BuscarProcedimiento",
-        on: { "click:agregar": _vm.handleBuscarProcedimiento }
+        on: { "click:select": _vm.handleSelectProcedimiento }
       }),
       _vm._v(" "),
       _c("BuscarPaquetes", {
         ref: "BuscarPaquetes",
-        on: { "click:select": _vm.handleBuscarPaquetes }
+        attrs: { diagnosticos: _vm.diagnosticos },
+        on: { "click:select": _vm.handleSelectPaquetes }
       })
     ],
     1
@@ -221959,7 +222980,7 @@ var render = function() {
                 [
                   _c(
                     "v-col",
-                    { staticClass: "pb-0", attrs: { cols: "12" } },
+                    { staticClass: "pb-0 d-flex", attrs: { cols: "12" } },
                     [
                       _vm.icon
                         ? _c("v-icon", { attrs: { left: "" } }, [
@@ -221967,11 +222988,244 @@ var render = function() {
                           ])
                         : _vm._e(),
                       _vm._v(
-                        "\n                        " +
+                        "\n                    " +
                           _vm._s(_vm.title) +
-                          "\n                        "
+                          "\n                    "
                       ),
-                      _c("v-spacer")
+                      _c("v-spacer"),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: { icon: "" },
+                          on: {
+                            click: function($event) {
+                              return _vm.closeForm()
+                            }
+                          }
+                        },
+                        [_c("v-icon", [_vm._v("mdi-close")])],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12", sm: "6" } },
+                    [
+                      _c("v-select", {
+                        attrs: {
+                          solo: "",
+                          dense: "",
+                          "single-line": "",
+                          items: _vm.opcionesFarmacias,
+                          label: "Farmacia",
+                          "hide-details": "auto",
+                          error: _vm.form.errors.has("IdFarmacia"),
+                          "error-message": _vm.form.errors.get("IdFarmacia")
+                        },
+                        on: {
+                          change: function($event) {
+                            return _vm.getData()
+                          }
+                        },
+                        model: {
+                          value: _vm.form.IdFarmacia,
+                          callback: function($$v) {
+                            _vm.$set(_vm.form, "IdFarmacia", $$v)
+                          },
+                          expression: "form.IdFarmacia"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12", sm: "6" } },
+                    [
+                      _c("v-text-field", {
+                        attrs: {
+                          solo: "",
+                          dense: "",
+                          "single-line": "",
+                          type: "search",
+                          label: "Medicamento",
+                          "hide-details": "auto",
+                          error: _vm.form.errors.has("Medicamento"),
+                          "error-message": _vm.form.errors.get("Medicamento")
+                        },
+                        on: {
+                          search: function($event) {
+                            return _vm.getData()
+                          }
+                        },
+                        model: {
+                          value: _vm.form.Medicamento,
+                          callback: function($$v) {
+                            _vm.$set(_vm.form, "Medicamento", $$v)
+                          },
+                          expression: "form.Medicamento"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-card-text",
+            { staticClass: "px-0 pb-0" },
+            [
+              _c("v-data-table", {
+                attrs: {
+                  dense: "",
+                  "fixed-header": !_vm.$vuetify.breakpoint.xsOnly,
+                  height: !_vm.$vuetify.breakpoint.xsOnly ? "350px" : "auto",
+                  headers: _vm.headers,
+                  items: _vm.items,
+                  "disable-sort": "",
+                  "disable-filtering": "",
+                  loading: _vm.loading,
+                  options: _vm.options,
+                  "server-items-length": _vm.totalItems
+                },
+                on: {
+                  "update:options": function($event) {
+                    _vm.options = $event
+                  }
+                },
+                scopedSlots: _vm._u(
+                  [
+                    {
+                      key: "item.actions",
+                      fn: function(ref) {
+                        var item = ref.item
+                        var index = ref.index
+                        return [
+                          _c(
+                            "v-btn",
+                            {
+                              attrs: {
+                                icon: "",
+                                title: "Seleccionar",
+                                loading:
+                                  _vm.loadingPrecio &&
+                                  index == _vm.selectedIndex
+                              },
+                              on: {
+                                click: function($event) {
+                                  return _vm.selectItem(item, index)
+                                }
+                              }
+                            },
+                            [_c("v-icon", [_vm._v("mdi-cursor-pointer")])],
+                            1
+                          )
+                        ]
+                      }
+                    }
+                  ],
+                  null,
+                  true
+                )
+              })
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarMedicamentoOld.vue?vue&type=template&id=d139eee4&":
+/*!******************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/BuscarMedicamentoOld.vue?vue&type=template&id=d139eee4& ***!
+  \******************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-dialog",
+    {
+      attrs: {
+        persistent: "",
+        scrollable: "",
+        width: "900",
+        fullscreen: _vm.$vuetify.breakpoint.xsOnly
+      },
+      model: {
+        value: _vm.dialog,
+        callback: function($$v) {
+          _vm.dialog = $$v
+        },
+        expression: "dialog"
+      }
+    },
+    [
+      _c(
+        "v-card",
+        [
+          _c(
+            "v-card-title",
+            [
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "pb-0 d-flex", attrs: { cols: "12" } },
+                    [
+                      _vm.icon
+                        ? _c("v-icon", { attrs: { left: "" } }, [
+                            _vm._v(_vm._s(_vm.icon))
+                          ])
+                        : _vm._e(),
+                      _vm._v(
+                        "\n                    " +
+                          _vm._s(_vm.title) +
+                          "\n                    "
+                      ),
+                      _c("v-spacer"),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: { icon: "" },
+                          on: {
+                            click: function($event) {
+                              return _vm.closeForm()
+                            }
+                          }
+                        },
+                        [_c("v-icon", [_vm._v("mdi-close")])],
+                        1
+                      )
                     ],
                     1
                   ),
@@ -222076,14 +223330,21 @@ var render = function() {
                       key: "item.actions",
                       fn: function(ref) {
                         var item = ref.item
+                        var index = ref.index
                         return [
                           _c(
                             "v-btn",
                             {
-                              attrs: { icon: "", title: "Seleccionar" },
+                              attrs: {
+                                icon: "",
+                                title: "Seleccionar",
+                                loading:
+                                  _vm.loadingPrecio &&
+                                  index == _vm.selectedIndex
+                              },
                               on: {
                                 click: function($event) {
-                                  return _vm.selectItem(item)
+                                  return _vm.selectItem(item, index)
                                 }
                               }
                             },
@@ -222115,19 +223376,6 @@ var render = function() {
               _c("b", [_vm._v(_vm._s(_vm.selected.length) + " Seleccionados")]),
               _vm._v(" "),
               _c("v-spacer"),
-              _vm._v(" "),
-              _c(
-                "v-btn",
-                {
-                  attrs: { text: "" },
-                  on: {
-                    click: function($event) {
-                      return _vm.closeForm()
-                    }
-                  }
-                },
-                [_vm._v("Cancelar")]
-              ),
               _vm._v(" "),
               _c(
                 "v-btn",
@@ -222523,39 +223771,103 @@ var render = function() {
           _c(
             "v-card-title",
             [
-              _vm.icon
-                ? _c("v-icon", { attrs: { left: "" } }, [
-                    _vm._v(_vm._s(_vm.icon))
-                  ])
-                : _vm._e(),
-              _vm._v(
-                "\n            " +
-                  _vm._s(_vm.title) +
-                  "\n\n            P: " +
-                  _vm._s(this.form.IdPuntoCarga) +
-                  "\n            "
-              ),
-              _c("v-spacer"),
-              _vm._v(" "),
-              _c("v-text-field", {
-                attrs: {
-                  solo: "",
-                  dense: "",
-                  "single-line": "",
-                  type: "search",
-                  label: "Buscar...",
-                  "hide-details": "auto",
-                  error: _vm.form.errors.has("search"),
-                  "error-message": _vm.form.errors.get("search")
-                },
-                model: {
-                  value: _vm.search,
-                  callback: function($$v) {
-                    _vm.search = $$v
-                  },
-                  expression: "search"
-                }
-              })
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "pb-0 d-flex", attrs: { cols: "12" } },
+                    [
+                      _vm.icon
+                        ? _c("v-icon", { attrs: { left: "" } }, [
+                            _vm._v(_vm._s(_vm.icon))
+                          ])
+                        : _vm._e(),
+                      _vm._v(
+                        "\n                    " +
+                          _vm._s(_vm.title) +
+                          "\n                    "
+                      ),
+                      _c("v-spacer"),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: { icon: "" },
+                          on: {
+                            click: function($event) {
+                              return _vm.closeForm()
+                            }
+                          }
+                        },
+                        [_c("v-icon", [_vm._v("mdi-close")])],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12", sm: "6" } },
+                    [
+                      _c("v-select", {
+                        attrs: {
+                          solo: "",
+                          dense: "",
+                          "single-line": "",
+                          items: _vm._diagnosticos,
+                          label: "Diagnostico",
+                          "hide-details": "auto",
+                          error: _vm.ErrorDiagnostico != null,
+                          "error-messages": _vm.ErrorDiagnostico
+                        },
+                        model: {
+                          value: _vm.IdDiagnostico,
+                          callback: function($$v) {
+                            _vm.IdDiagnostico = $$v
+                          },
+                          expression: "IdDiagnostico"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12", sm: "6" } },
+                    [
+                      _c("v-text-field", {
+                        attrs: {
+                          solo: "",
+                          dense: "",
+                          "single-line": "",
+                          type: "search",
+                          label: "Buscar",
+                          "hide-details": "auto",
+                          error: _vm.form.errors.has("search"),
+                          "error-message": _vm.form.errors.get("search")
+                        },
+                        on: {
+                          search: function($event) {
+                            return _vm.getData()
+                          }
+                        },
+                        model: {
+                          value: _vm.search,
+                          callback: function($$v) {
+                            _vm.search = $$v
+                          },
+                          expression: "search"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
             ],
             1
           ),
@@ -222598,6 +223910,7 @@ var render = function() {
                       key: "item.select",
                       fn: function(ref) {
                         var item = ref.item
+                        var index = ref.index
                         return [
                           _c(
                             "v-btn",
@@ -222605,12 +223918,14 @@ var render = function() {
                               attrs: {
                                 icon: "",
                                 small: "",
-                                title: "Seleccionar",
-                                disabled: _vm.selecting
+                                loading:
+                                  _vm.loadingPrecio &&
+                                  index == _vm.selectedIndex,
+                                title: "Seleccionar"
                               },
                               on: {
                                 click: function($event) {
-                                  return _vm.selectItem(item)
+                                  return _vm.selectItem(item, index)
                                 }
                               }
                             },
@@ -222704,27 +224019,6 @@ var render = function() {
               })
             ],
             1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-card-actions",
-            [
-              _c("v-spacer"),
-              _vm._v(" "),
-              _c(
-                "v-btn",
-                {
-                  attrs: { text: "" },
-                  on: {
-                    click: function($event) {
-                      return _vm.closeForm()
-                    }
-                  }
-                },
-                [_vm._v("Cancelar")]
-              )
-            ],
-            1
           )
         ],
         1
@@ -222744,6 +224038,189 @@ render._withStripped = true
 /*!*****************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/BuscarProcedimiento.vue?vue&type=template&id=be996132& ***!
   \*****************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-dialog",
+    {
+      attrs: {
+        persistent: "",
+        scrollable: "",
+        width: "900",
+        fullscreen: _vm.$vuetify.breakpoint.xsOnly
+      },
+      model: {
+        value: _vm.dialog,
+        callback: function($$v) {
+          _vm.dialog = $$v
+        },
+        expression: "dialog"
+      }
+    },
+    [
+      _c(
+        "v-card",
+        [
+          _c(
+            "v-card-title",
+            [
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "pb-0 d-flex", attrs: { cols: "12" } },
+                    [
+                      _vm.icon
+                        ? _c("v-icon", { attrs: { left: "" } }, [
+                            _vm._v(_vm._s(_vm.icon))
+                          ])
+                        : _vm._e(),
+                      _vm._v(
+                        "\n                    " +
+                          _vm._s(_vm.title) +
+                          "\n                    "
+                      ),
+                      _c("v-spacer"),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: { icon: "" },
+                          on: {
+                            click: function($event) {
+                              return _vm.closeForm()
+                            }
+                          }
+                        },
+                        [_c("v-icon", [_vm._v("mdi-close")])],
+                        1
+                      )
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { attrs: { cols: "12", sm: "6" } },
+                    [
+                      _c("v-text-field", {
+                        attrs: {
+                          solo: "",
+                          dense: "",
+                          "single-line": "",
+                          type: "search",
+                          label: "Buscar",
+                          "hide-details": "auto",
+                          error: _vm.form.errors.has("search"),
+                          "error-message": _vm.form.errors.get("search")
+                        },
+                        on: {
+                          search: function($event) {
+                            return _vm.getData()
+                          }
+                        },
+                        model: {
+                          value: _vm.search,
+                          callback: function($$v) {
+                            _vm.search = $$v
+                          },
+                          expression: "search"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-card-text",
+            { staticClass: "px-0 pb-0" },
+            [
+              _c("v-data-table", {
+                attrs: {
+                  dense: "",
+                  "fixed-header": !_vm.$vuetify.breakpoint.xsOnly,
+                  height: !_vm.$vuetify.breakpoint.xsOnly ? "360px" : "auto",
+                  headers: _vm.headers,
+                  items: _vm.items,
+                  loading: _vm.loading,
+                  search: _vm.search,
+                  "disable-sort": "",
+                  "disable-pagination": "",
+                  "hide-default-footer": "",
+                  "mobile-breakpoint": "0"
+                },
+                scopedSlots: _vm._u(
+                  [
+                    {
+                      key: "item.actions",
+                      fn: function(ref) {
+                        var item = ref.item
+                        var index = ref.index
+                        return [
+                          _c(
+                            "v-btn",
+                            {
+                              attrs: {
+                                icon: "",
+                                title: "Seleccionar",
+                                loading:
+                                  _vm.loadingPrecio &&
+                                  index == _vm.selectedIndex
+                              },
+                              on: {
+                                click: function($event) {
+                                  return _vm.selectItem(item, index)
+                                }
+                              }
+                            },
+                            [_c("v-icon", [_vm._v("mdi-cursor-pointer")])],
+                            1
+                          )
+                        ]
+                      }
+                    }
+                  ],
+                  null,
+                  true
+                )
+              })
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarProcedimientoOld.vue?vue&type=template&id=bbc8ec20&":
+/*!********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/BuscarProcedimientoOld.vue?vue&type=template&id=bbc8ec20& ***!
+  \********************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -222836,14 +224313,21 @@ var render = function() {
                       key: "item.actions",
                       fn: function(ref) {
                         var item = ref.item
+                        var index = ref.index
                         return [
                           _c(
                             "v-btn",
                             {
-                              attrs: { icon: "", title: "Seleccionar" },
+                              attrs: {
+                                icon: "",
+                                title: "Seleccionar",
+                                loading:
+                                  _vm.loadingPrecio &&
+                                  index == _vm.selectedIndex
+                              },
                               on: {
                                 click: function($event) {
-                                  return _vm.selectItem(item)
+                                  return _vm.selectItem(item, index)
                                 }
                               }
                             },
@@ -326803,9 +328287,11 @@ var map = {
 	"./BuscarDiagnostico.vue": "./resources/js/components/common/BuscarDiagnostico.vue",
 	"./BuscarEstablecimiento.vue": "./resources/js/components/common/BuscarEstablecimiento.vue",
 	"./BuscarMedicamento.vue": "./resources/js/components/common/BuscarMedicamento.vue",
+	"./BuscarMedicamentoOld.vue": "./resources/js/components/common/BuscarMedicamentoOld.vue",
 	"./BuscarMedico.vue": "./resources/js/components/common/BuscarMedico.vue",
 	"./BuscarPaquetes.vue": "./resources/js/components/common/BuscarPaquetes.vue",
 	"./BuscarProcedimiento.vue": "./resources/js/components/common/BuscarProcedimiento.vue",
+	"./BuscarProcedimientoOld.vue": "./resources/js/components/common/BuscarProcedimientoOld.vue",
 	"./BuscarServicio.vue": "./resources/js/components/common/BuscarServicio.vue",
 	"./CActionsButtons.vue": "./resources/js/components/common/CActionsButtons.vue",
 	"./CBasicFilters.vue": "./resources/js/components/common/CBasicFilters.vue",
@@ -327127,6 +328613,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/components/common/BuscarMedicamentoOld.vue":
+/*!*****************************************************************!*\
+  !*** ./resources/js/components/common/BuscarMedicamentoOld.vue ***!
+  \*****************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _BuscarMedicamentoOld_vue_vue_type_template_id_d139eee4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BuscarMedicamentoOld.vue?vue&type=template&id=d139eee4& */ "./resources/js/components/common/BuscarMedicamentoOld.vue?vue&type=template&id=d139eee4&");
+/* harmony import */ var _BuscarMedicamentoOld_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BuscarMedicamentoOld.vue?vue&type=script&lang=js& */ "./resources/js/components/common/BuscarMedicamentoOld.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _BuscarMedicamentoOld_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _BuscarMedicamentoOld_vue_vue_type_template_id_d139eee4___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _BuscarMedicamentoOld_vue_vue_type_template_id_d139eee4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/common/BuscarMedicamentoOld.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/common/BuscarMedicamentoOld.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************!*\
+  !*** ./resources/js/components/common/BuscarMedicamentoOld.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamentoOld_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarMedicamentoOld.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarMedicamentoOld.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamentoOld_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/common/BuscarMedicamentoOld.vue?vue&type=template&id=d139eee4&":
+/*!************************************************************************************************!*\
+  !*** ./resources/js/components/common/BuscarMedicamentoOld.vue?vue&type=template&id=d139eee4& ***!
+  \************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamentoOld_vue_vue_type_template_id_d139eee4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarMedicamentoOld.vue?vue&type=template&id=d139eee4& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarMedicamentoOld.vue?vue&type=template&id=d139eee4&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamentoOld_vue_vue_type_template_id_d139eee4___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamentoOld_vue_vue_type_template_id_d139eee4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./resources/js/components/common/BuscarMedico.vue":
 /*!*********************************************************!*\
   !*** ./resources/js/components/common/BuscarMedico.vue ***!
@@ -327347,6 +328902,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarProcedimiento_vue_vue_type_template_id_be996132___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarProcedimiento_vue_vue_type_template_id_be996132___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/components/common/BuscarProcedimientoOld.vue":
+/*!*******************************************************************!*\
+  !*** ./resources/js/components/common/BuscarProcedimientoOld.vue ***!
+  \*******************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _BuscarProcedimientoOld_vue_vue_type_template_id_bbc8ec20___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BuscarProcedimientoOld.vue?vue&type=template&id=bbc8ec20& */ "./resources/js/components/common/BuscarProcedimientoOld.vue?vue&type=template&id=bbc8ec20&");
+/* harmony import */ var _BuscarProcedimientoOld_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BuscarProcedimientoOld.vue?vue&type=script&lang=js& */ "./resources/js/components/common/BuscarProcedimientoOld.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _BuscarProcedimientoOld_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _BuscarProcedimientoOld_vue_vue_type_template_id_bbc8ec20___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _BuscarProcedimientoOld_vue_vue_type_template_id_bbc8ec20___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/common/BuscarProcedimientoOld.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/common/BuscarProcedimientoOld.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************!*\
+  !*** ./resources/js/components/common/BuscarProcedimientoOld.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarProcedimientoOld_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarProcedimientoOld.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarProcedimientoOld.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarProcedimientoOld_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/common/BuscarProcedimientoOld.vue?vue&type=template&id=bbc8ec20&":
+/*!**************************************************************************************************!*\
+  !*** ./resources/js/components/common/BuscarProcedimientoOld.vue?vue&type=template&id=bbc8ec20& ***!
+  \**************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarProcedimientoOld_vue_vue_type_template_id_bbc8ec20___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarProcedimientoOld.vue?vue&type=template&id=bbc8ec20& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarProcedimientoOld.vue?vue&type=template&id=bbc8ec20&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarProcedimientoOld_vue_vue_type_template_id_bbc8ec20___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarProcedimientoOld_vue_vue_type_template_id_bbc8ec20___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

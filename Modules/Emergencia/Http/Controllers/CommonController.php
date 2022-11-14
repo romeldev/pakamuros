@@ -13,6 +13,7 @@ use App\SIGH\SIGHCommon\Parametro;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHCommon\Tarifa;
 use App\SIGH\SIGHCommon\TipoFinanciamiento;
+use App\SIGH\SIGHMaster\CatalogoPaquete;
 use App\SIGH\SIGHMaster\DocIdentidad;
 use App\SIGH\SIGHMaster\Edad;
 use App\SIGH\SIGHMaster\EstadoCivil;
@@ -417,6 +418,7 @@ class CommonController extends Controller
     {
         $data['vias'] = RecetaVia::displaySelect();
         $data['dosis'] = RecetaDosis::displaySelect();
+        $data['puntosConPaquetes'] = CatalogoPaquete::groupBy('IdPuntoCarga')->select('IdPuntoCarga')->get()->pluck('IdPuntoCarga');
         return response()->json($data);
     }
 

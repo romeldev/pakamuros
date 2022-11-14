@@ -29,6 +29,7 @@ class CatalogoPaquete extends ModelSIGH {
         'IdPuntoCarga' => 'integer',
     ];
 
+
     public function getPrecioAttribute()
     {
         return $this->items->sum('Precio');

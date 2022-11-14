@@ -438,13 +438,11 @@ class BuscarController extends Controller
             $data = DB::connection('sigh')->select('exec CatalogoServiciosSeleccionarSoloConPreciosEnSIS');
             $data = collect($data)->unique('IdProducto')->values();
         }else{
-
-            dd('BuscarController.php > searchProcedimientos()');
-
             $data = DB::connection('sigh')->select(
                 'exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular ?, ?',
                 [$request->IdPuntoCarga, $request->IdCuentaAtencion?? 0]
             );
+            $data = collect($data)->unique('IdProducto')->values();
         }
         // exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular 21,13
 

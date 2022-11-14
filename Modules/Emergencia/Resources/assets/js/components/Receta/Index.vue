@@ -42,14 +42,14 @@ export default {
     data() {
         return {
             puntosCarga: [
-                { value: 5, text: 'Farmacia', hasPack: true },
-                { value: 21, text: 'Rayos X', hasPack: true },
-                { value: 20, text: 'Ecografía General', hasPack: false },
-                { value: 23, text: 'Ecografía Obstetricia', hasPack: false },
-                { value: 22, text: 'Tomografía', hasPack: true },
-                { value: 3, text: 'Patologia Clinica', hasPack: true },
-                { value: 2, text: 'Anatomia Patologia', hasPack: true },
-                { value: 11, text: 'Banco Sangre', hasPack: true },
+                { value: 5, text: 'Farmacia' },
+                { value: 21, text: 'Rayos X' },
+                { value: 20, text: 'Ecografía General' },
+                { value: 23, text: 'Ecografía Obstetricia' },
+                { value: 22, text: 'Tomografía' },
+                { value: 3, text: 'Patologia Clinica' },
+                { value: 2, text: 'Anatomia Patologia' },
+                { value: 11, text: 'Banco Sangre' },
             ]
         }
     },

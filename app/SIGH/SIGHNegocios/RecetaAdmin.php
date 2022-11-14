@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHNegocios;
 
 use App\SIGH\SIGHCommon\Atencion;
+use App\SIGH\SIGHCommon\Parametro;
 use App\SIGH\SIGHCommon\Receta;
 use App\SIGH\SIGHCommon\RecetaDetalle;
 use App\SIGH\SIGHMaster\CatalogoServicioHosp;
@@ -14,12 +15,18 @@ class RecetaAdmin extends Receta {
         $isNew = !$this->idReceta;
         $detalles = collect($detalles);
 
+
+        $diasVigencia = parametro(356)?? 0;
+        $fechaVigencia = $FechaReceta->addDays($diasVigencia);
+        // dd($FechaReceta, $fechaVigencia);
+
         $this->IdPuntoCarga = $IdPuntoCarga;
         $this->FechaReceta = $FechaReceta;
         $this->idCuentaAtencion = $IdCuenta;
-        $this->idServicioReceta = $IdServicio; 
+        $this->idServicioReceta = $IdServicio;
         $this->idMedicoReceta = $IdMedico;
         $this->idEstado = 1; // Registrado
+        $this->fechaVigencia = Parametro::find(356);
         $this->save();
 
         $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuenta);
@@ -40,11 +47,11 @@ class RecetaAdmin extends Receta {
             // $catFin = $serviciosHos->firstWhere('IdProducto', $row['IdItem']);
             // $row['Precio'] = $catFin->PrecioUnitario;
 
-            $saldoActual = $row['saldoActual'] ?? 0;
+            $saldoActual = $row['SaldoActual'] ?? 0;
             $precio = $row['Precio'] ?? 0;
 
             $body = [
-                'idItem' => $row['IdItem'],
+                'idItem' => $row['IdProducto'],
                 'CantidadPedida' => $row['Cantidad'],
                 'Precio' => $precio,
                 'Total' => $precio * $row['Cantidad'],

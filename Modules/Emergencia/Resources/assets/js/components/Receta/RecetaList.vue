@@ -189,16 +189,17 @@ export default {
         },
 
         updateItem({action, item, index}){
-            item.Punto = this.getPunto(item.IdPunto).text
-            if(action=='edit'){
-                const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
-                this.recetas.splice(index, 1, item)
-            } else if(action=='delete'){
-                const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
-                this.recetas.splice(index, 1)
-            }else{
-                this.recetas.push(item)
-            }
+            this.getData()
+            // item.Punto = this.getPunto(item.IdPunto).text
+            // if(action=='edit'){
+            //     const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
+            //     this.recetas.splice(index, 1, item)
+            // } else if(action=='delete'){
+            //     const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
+            //     this.recetas.splice(index, 1)
+            // }else{
+            //     this.recetas.push(item)
+            // }
         }
     }
 }

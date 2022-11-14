@@ -128,12 +128,12 @@ function parametroClass()
     return Parametro::class;
 }
 
-function parametro($IdParametro, $onlyValue=true)
+function parametro($IdParametro, $attribute='ValorTexto')
 {
     $parametro = Parametro::find($IdParametro);
 
-    if($onlyValue){
-        return $parametro? $parametro->ValorTexto: null;
+    if($attribute){
+        return $parametro? $parametro->$attribute: null;
     }
     return $parametro;
 }

@@ -5,13 +5,13 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ _title }}
 
-                <v-btn icon small @click="openBuscarMedicamento()" v-if="_esFarmacia" color="red">
+                <v-btn icon small class="ml-3" @click="openBuscarMedicamento()" v-if="_esFarmacia" color="red">
                     <v-icon small>mdi-plus</v-icon>
                 </v-btn>
-                <v-btn icon small @click="openBuscarProcedimiento()" v-else>
+                <v-btn icon small class="ml-3" @click="openBuscarProcedimiento()" v-else>
                     <v-icon small>mdi-plus</v-icon>
                 </v-btn>
-                <v-btn icon small @click="openBuscarPaquetes()" v-if="_showAddPack">
+                <v-btn icon small class="ml-3" @click="openBuscarPaquetes()" v-if="_showAddPack" title="Paquetes">
                     <v-icon small>mdi-package</v-icon>
                 </v-btn>
 
@@ -210,9 +210,9 @@
             </v-card>
         </v-dialog>
 
-        <BuscarMedicamento ref="BuscarMedicamento" @click:agregar="handleBuscarMedicamento" />
-        <BuscarProcedimiento ref="BuscarProcedimiento" @click:agregar="handleBuscarProcedimiento" />
-        <BuscarPaquetes ref="BuscarPaquetes" @click:select="handleBuscarPaquetes" />
+        <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleSelectMedicamento" />
+        <BuscarProcedimiento ref="BuscarProcedimiento" @click:select="handleSelectProcedimiento" />
+        <BuscarPaquetes ref="BuscarPaquetes" @click:select="handleSelectPaquetes" :diagnosticos="diagnosticos" />
     </v-dialog>
 </template>
 
@@ -251,6 +251,7 @@ export default {
             meta: {
                 vias: [],
                 dosis: [],
+                puntosConPaquetes: [],
             },
             metaLoaded: false,
 
@@ -260,7 +261,7 @@ export default {
             IdPuntoCarga: null,
 
             paquetes: [],
-            
+
             paqueteHeaders: [
                 { value: 'Codigo', text: ' CODIGO' },
                 { value: 'Descripcion', text: 'PAQUETE' },
@@ -291,7 +292,7 @@ export default {
         },
 
         _showAddPack() {
-            return this.punto.hasPack
+            return this.meta.puntosConPaquetes.includes(this.form.IdPunto)
         },
 
         _cabecera() {
@@ -339,7 +340,7 @@ export default {
     methods: {
         getPuntoTitle(IdPunto)
         {
-            const punto =  this.puntosCarga.find(x => x.value == this.form.IdPunto)
+            const punto =  this.puntosCarga.find(x => x.value == IdPunto)
             return punto? punto.text: 'Uknown'
         },
 
@@ -370,7 +371,7 @@ export default {
                     IdPunto: item.IdPuntoCarga,
                     IdCuenta: this.form.IdCuenta,
                     IdServicio: this.form.IdServicio,
-                    IdMedico: this.form.IdServicio,
+                    IdMedico: this.form.IdMedico,
                     IdEstado: 1,
                     Generar: true,
                     detalles: [item]
@@ -635,65 +636,79 @@ export default {
             ]
         },
 
+        // OK
         openBuscarMedicamento() {
-            this.$refs.BuscarMedicamento.openForm()
+            this.$refs.BuscarMedicamento.openForm(this.IdTipoFinanciamiento)
         },
 
+        // OK
         openBuscarProcedimiento() {
             this.$refs.BuscarProcedimiento.openForm(
                 this.form.IdPunto,
                 this.form.IdCuenta,
+                this.IdTipoFinanciamiento
             )
         },
 
+        // OK
         openBuscarPaquetes() {
-            this.$refs.BuscarPaquetes.openForm(this.form.IdPunto)
+            this.$refs.BuscarPaquetes.openForm(this.form.IdPunto, this.IdTipoFinanciamiento)
         },
 
-        async handleBuscarProcedimiento({ items }){
-            // console.log('handleBuscarProcedimiento', items)
-            const add = await this.addProcedimientos(items, this.form.IdPunto)
-            add && this.$refs.BuscarProcedimiento.closeForm()
+        // OK
+        async handleSelectMedicamento({item}){
+            // console.log('handleSelectMedicamento', items)
+            const foundItem = this.form.detalles.find(x => x.IdProducto == item.IdProducto)
+            if(foundItem){
+                this.$toast('warning', `El medicamento ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
+                return
+            }else{
+                this.addItem(item)
+                this.$toast('info', `El medicamento ${item.Nombre} agregado!`, {position: 'toast-top-center'})
+            }
         },
 
-        async handleBuscarMedicamento({ items }){
-            // console.log('handleBuscarMedicamento', items)
-            const add = await this.addMedicamentos(items, this.form.IdPunto)
-            add && this.$refs.BuscarMedicamento.closeForm()
+        // OK
+        async handleSelectProcedimiento({item}){
+            // console.log('handleSelectProcedimiento', items)
+            const foundItem = this.form.detalles.find(x => x.IdProducto == item.IdProducto)
+            if(foundItem){
+                this.$toast('warning', `El procedimiento ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
+                return
+            }else{
+                this.addItem(item)
+                this.$toast('info', `El procedimiento ${item.Nombre} agregado!`, {position: 'toast-top-center'})
+            }
         },
 
-        async handleBuscarPaquetes(data){
-            // console.log('handleBuscarPaquetes', paquete)
-            this.$refs.BuscarPaquetes.closeForm()
+        // OK
+        async handleSelectPaquetes(data){
+            // console.log('handleSelectPaquetes', paquete)
             let paquete = data.item
-            // consultar precios y saldos
-            const items = await this.cargarPreciosDinamic(this.IdTipoFinanciamiento, data.item.items)
-            if( items =='error') return
-            paquete.items = items
 
-            if(this.addPack(paquete)){
-                for(let item of items)
+            const foundItem = this.paquetes.find(x => x.IdFactPaquete == paquete.IdFactPaquete)
+
+            if(foundItem){
+                this.$toast('warning', `El paquete ${paquete.Descripcion} ya fue agregado`, {position: 'toast-top-center'})
+                return
+            }else{
+                this.addPack(paquete)
+
+                for(let item of paquete.items)
                 {
                     item = JSON.parse(JSON.stringify(item))
                     if(item.IdPuntoCarga == this.form.IdPunto){
                         this.addItem(item)
                     }
                 }
-            }
 
-            // console.log(this.form.detalles)
-            // console.log(this.paquetes)
+                this.$toast('info', `El paquete ${paquete.Descripcion} agregado!`, {position: 'toast-top-center'})
+                this.$refs.BuscarPaquetes.closeForm()
+            }
         },
 
         addPack(item) {
-            const foundPack = this.paquetes.find(x => x.IdFactPaquete == item.IdFactPaquete)
-            if(foundPack) {
-                this.$toast('warning', 'El paquete ya fue agregado')
-                return false
-            }else{
-                this.paquetes.push(item)
-                return true
-            }
+            this.paquetes.push(item)
         },
 
         removePack(paquete, index) {
@@ -729,7 +744,7 @@ export default {
                     item.IdVia = 0
                     item.IdDosis = 0
                 }
-                item.IdDiagnostico = null
+                item.IdDiagnostico = item.IdDiagnostico?? null
                 this.form.detalles.push(item)
             }else{
                 // console.log('aumentar cantidad', item.Nombre)
@@ -776,7 +791,6 @@ export default {
                 const params = { service: 'getMetaRecetaForm', IdClasificacionDx: 2 }
                 const {data} = await this.form.get('/emergencia/common', {params})
                 this.meta = data
-                console.log(this.meta)
                 this.metaLoaded = true
             } catch (error) {
                 this.$toast('error', error.message)
@@ -787,14 +801,14 @@ export default {
 
         async onSubmit() {
             this.dialogExtraRecetas = false
-
+            this.form.extraRecetas = this.extraRecetas
             try {
                 this.saving = true
                 this.form.clear()
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/recetas`: `/emergencia/recetas/${this.form.IdReceta}`
                 const {data} = await this.form.submit(method, url)
-                // return
+                return
                 if( this.action== 'create'){
                     this.$toast('success', 'Diagnostico Registrado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
@@ -819,6 +833,7 @@ export default {
             }
         },
 
+        // no usado
         async cargarPreciosDinamic(IdTipoFinanciamiento, items) {
             try {
                 const {data} = await axios.post('/buscar/medicamentos/precios-saldos-dinamic', { IdTipoFinanciamiento, items })

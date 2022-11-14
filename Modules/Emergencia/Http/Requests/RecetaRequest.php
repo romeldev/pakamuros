@@ -36,10 +36,10 @@ class RecetaRequest extends FormRequest
             $rules["detalles.*.IdDosis"] = [ 'required'];
             $rules["detalles.*.IdVia"] = [ 'required'];
         } else if($this->IdPunto==0) {// Otros CPT
-            $rules["detalles.*.IdItem"] = [ 'required' ];
+            $rules["detalles.*.IdProducto"] = [ 'required' ];
             $rules["detalles.*.Cantidad"] = [ 'required', 'integer', 'gt:0' ];
         }else{
-            $rules["detalles.*.IdItem"] = [ 'required' ];
+            $rules["detalles.*.IdProducto"] = [ 'required' ];
             $rules["detalles.*.IdDiagnostico"] = [ 'required' ];
             $rules["detalles.*.Cantidad"] = [ 'required', 'integer', 'gt:0' ];
         }

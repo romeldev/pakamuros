@@ -9,10 +9,14 @@
         <v-card>
             <v-card-title>
                 <v-row>
-                    <v-col cols="12" class="pb-0">
+                    <v-col cols="12" class="pb-0 d-flex">
                         <v-icon v-if="icon" left>{{ icon }}</v-icon>
-                            {{ title }}
-                            <v-spacer></v-spacer>
+                        {{ title }}
+                        <v-spacer></v-spacer>
+
+                        <v-btn icon @click="closeForm()">
+                            <v-icon>mdi-close</v-icon>
+                        </v-btn>
                     </v-col>
                     
                     <v-col cols="12" sm="6">
@@ -49,37 +53,20 @@
                     :items="items"
                     disable-sort
                     disable-filtering
-
-                    item-key="IdProducto"
-                    v-model="selected"
-                    show-select
-
                     :loading="loading"
                     :options.sync="options"
                     :server-items-length="totalItems"
                 >
-                    <template v-slot:[`item.actions`]="{ item }" >
-                        <v-btn icon @click="selectItem(item)" title="Seleccionar">
+                    <template v-slot:[`item.actions`]="{ item, index }" >
+                        <v-btn icon @click="selectItem(item, index)" title="Seleccionar"
+                            :loading="loadingPrecio  && index==selectedIndex"
+                        >
                             <v-icon>mdi-cursor-pointer</v-icon>
                         </v-btn>
                     </template>
 
                 </v-data-table>
             </v-card-text>
-
-            <v-card-actions>
-                <b>{{ selected.length }} Seleccionados</b>
-                <v-spacer></v-spacer>
-                <v-btn text @click="closeForm()">Cancelar</v-btn>
-                <v-btn text color="primary"
-                    @click="$emit('click:agregar', { items: selected})"
-                    :disabled="selected.length==0"
-                >
-                    <v-icon left>mdi-plus</v-icon>
-                    Agregar
-                </v-btn>
-            </v-card-actions>
-
         </v-card>
     </v-dialog>
 </template>
@@ -99,11 +86,10 @@ export default {
             }),
 
             headers: [
+                { value: 'actions', text: '', align: 'center', width: 60 },
                 { value: 'Codigo', text: 'CODIGO' },
                 { value: 'Nombre', text: 'NOMBRE' },
             ],
-
-            selected: [],
 
             items: [],
             loading: false,
@@ -119,6 +105,10 @@ export default {
                 itemsPerPage: 10,
             },
             totalItems: 0,
+
+            IdTipoFinanciamiento: null,
+            loadingPrecio : false,
+            selectedIndex: null,
         }
     },
 
@@ -143,13 +133,37 @@ export default {
 
     methods: {
 
-        selectItem(item) {
-            this.$emit('selected', item)
+        async selectItem(item, index) {
+            // consultar precio
+            this.selectedIndex = index
+            item.IdPuntoCarga = 5
+            item.Cantidad = 1
+            const result = await this.getPrecioStock(item)
+            if(result=='error') return
+            item = result[0]
+            this.$emit('click:select', {item})
         },
 
-        async openForm() {
-            this.selected = []
+        async getPrecioStock( ...items ) {
+            try {
+                this.loadingPrecio = true
+                const {data} = await axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
+                    IdTipoFinanciamiento: this.IdTipoFinanciamiento,
+                    items: items,
+                    IdFarmacia: (this.form.IdFarmacia>0? this.form.IdFarmacia: null)
+                })
+                return data.data
+            } catch (error) {
+                this.$toast('Error', 'No se pudo obtener el precio del medicamento')
+                return 'error'
+            } finally {
+                this.loadingPrecio = false
+            }
+        },
+
+        async openForm(IdTipoFinanciamiento) {
             this.dialog = true
+            this.IdTipoFinanciamiento = IdTipoFinanciamiento
 
             if(!this.loadedFarmacias){
                 this.getFarmacias()
@@ -169,7 +183,7 @@ export default {
         clearForm() {
             this.form.clear()
             this.form.reset()
-            this.items = []
+            // this.items = []
         },
 
         async getFarmacias() {
@@ -187,11 +201,11 @@ export default {
 
         async getData() {
             try {
-                this.selected = []
                 this.items = []
                 this.loading = true
                 const params = {
-                    ...this.form.data()
+                    ...this.form.data(),
+                    ...this.options
                 }
                 const {data} = await this.form.get('/buscar/medicamentos', {params})
 

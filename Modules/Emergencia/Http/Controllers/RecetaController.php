@@ -105,6 +105,20 @@ class RecetaController extends Controller
                     $request->IdMedico,
                     $request->detalles,
                 );
+
+                $extraRecetas = [];
+                if( isset($request->extraRecetas[0])){
+                    foreach($request->extraRecetas as $row) {
+                        $extraRecetas[] = (new RecetaAdmin())->saveData(
+                            $row['IdPunto'],
+                            now(),
+                            $row['IdCuenta'],
+                            $row['IdServicio'],
+                            $row['IdMedico'],
+                            $row['detalles'],
+                        );
+                    }
+                }
             }else {
                 $receta = (new SolicitudProcAdmin())->saveData(
                     now(),

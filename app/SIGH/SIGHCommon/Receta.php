@@ -38,6 +38,7 @@ class Receta extends ModelSIGH {
         'idEstado' => 'integer',
         'idMedicoReceta' => 'integer',
         'FechaReceta' => 'datetime',
+        'fechaVigencia' => 'datetime',
     ];
 
     public static function puntos(): array
