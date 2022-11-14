@@ -15,65 +15,25 @@ class TriajeResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'Id' => $this->id,
-            'Tipo' => $this->Tipo,
-            'Presion' => $this->Presion,
-            'Temp' => $this->Temp,
-            'Peso' => $this->Peso,
-            'Talla' => $this->Talla,
-            'Pulso' => $this->Pulso,
-            'Sato2' => $this->Sato2,
-            'Fc' => $this->Fc,
-            'Fr' => $this->Fr,
-
             // DATOS ATENCION
-            'IdTipoServicio' => $this->IdTipoServicio,
+            'IdTriaje' => $this->IdTriaje,
+            'TipoAtencion' => $this->TipoAtencion,
+            'TipoAtencionText' => $this->TipoAtencionText,
             'IdServicio' => $this->IdServicio,
-            'IdServicioEnvio' => $this->IdServicioEnvio,
-            'IdOrigenAtencion' => $this->IdOrigenAtencion,
-            'IdTipoGravedad' => $this->IdTipoGravedad,
             'IdEmpleado' => $this->IdEmpleado,
-            'IdMotivoAtencion' => $this->IdMotivoAtencion,
-            'IdDiagnosticoIngreso' => $this->IdDiagnosticoIngreso,
-            'IdSubClasificacionDx' => $this->IdSubClasificacionDx,
+            'IdAtencion' => $this->IdAtencion,
+            'created_at' => $this->created_at,
 
             // PACIENTE
-            'SinHistoria' => $this->SinHistoria,
-            'IdDocIdentidad' => $this->IdDocIdentidad,
             'NroDocumento' => $this->NroDocumento,
             'ApellidosNombres' => $this->ApellidosNombres,
-            'IdPaciente' => $this->IdPaciente,
-            'IdTipoEdad' => $this->IdTipoEdad,
-            'IdTipoSexo' => $this->IdTipoSexo,
-            'Edad' => $this->Edad,
-
-            'IdAnamnesis' => $this->IdAnamnesis,
-            'IdAtencion' => $this->IdAtencion,
-            'IdVisita' => $this->IdVisita,
-
-            // ANAMNESIS
-            'MotivoConsulta' => $this->MotivoConsulta,
-            'TiempoEnfermedad' => $this->TiempoEnfermedad,
-            'Relato' => $this->Relato,
-            'Antecedentes' => $this->Antecedentes,
-            'EFGeneral' => $this->EFGeneral,
-            'EFRespiratorio' => $this->EFRespiratorio,
-            'EFCardiovascular' => $this->EFCardiovascular,
-            'EFAbdomen' => $this->EFAbdomen,
-            'EFNeurologico' => $this->EFNeurologico,
-            'EFGenitorurinario' => $this->EFGenitorurinario,
-            'EFLocomotor' => $this->EFLocomotor,
-            'EFOtros' => $this->EFOtros,
-            'Evolucion' => $this->Evolucion,
-            'created_at' => $this->created_at,
+            // 'ApellidoPaterno' => $this->ApellidoPaterno,
+            // 'ApellidoMaterno' => $this->ApellidoMaterno,
+            // 'Nombres' => $this->Nombres,
 
             // RELACIONES
             'Empleado' => $this->empleado->ApellidosNombres,
-            'DiagnosticoIngreso' => $this->diagnosticoIngreso->CodigoNombre,
-
-            'ServicioEnvio' => $this->servicioEnvio->Nombre,
-            'EsObservacionEmergencia' => $this->servicioEnvio->EsObservacionEmergencia,
-            'IdEspecialidad' => $this->servicioEnvio->IdEspecialidad,
+            'Servicio' => $this->servicio->Nombre,
         ];
     }
 }

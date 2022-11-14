@@ -50,7 +50,6 @@ export default {
                 { value: 3, text: 'Patologia Clinica', hasPack: true },
                 { value: 2, text: 'Anatomia Patologia', hasPack: true },
                 { value: 11, text: 'Banco Sangre', hasPack: true },
-                { value: 0, text: 'Otros CPT', hasPack: false },
             ]
         }
     },

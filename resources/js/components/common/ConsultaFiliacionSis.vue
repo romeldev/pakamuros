@@ -147,6 +147,14 @@
                     </v-col>
                 </v-row>
             </v-card-text>
+
+            <v-card-actions v-if="hasFiliacion">
+                <v-spacer></v-spacer>
+                <v-btn text color="success" @click="clickAccept()">
+                    <v-icon left color="success">mdi-check</v-icon>
+                    Aceptar
+                </v-btn>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -187,7 +195,7 @@ export default {
     },
 
     mounted() {
-        this.openForm()
+        // this.openForm()
     },
 
     computed: {
@@ -209,10 +217,19 @@ export default {
             }else{
                 return {}
             }
+        },
+
+        hasFiliacion() {
+            return !!this._filiacion.IdSiasis
         }
     },
 
     methods: {
+
+        clickAccept() {
+            this.$emit('click:accept', this.sisData.data())
+        },
+
         changeTipoBusqueda() {
             const TipoBusquedaTmp = this.form.TipoBusqueda
             this.form.reset()
@@ -223,8 +240,8 @@ export default {
         openForm() {
             this.form.clear()
             this.form.reset()
+            this.sisData.reset()
             this.dialog = true
-
             !this.loadedMeta && this.getMeta()
         },
 
@@ -232,6 +249,7 @@ export default {
             this.dialog = false
             this.form.clear()
             this.form.reset()
+            this.sisData.reset()
         },
 
         async getMeta() {
@@ -259,7 +277,7 @@ export default {
                 const params = {
                     ...this.form.data(),
                 }
-                const {data} = await this.form.get('/buscar/consulta-filiacion-sis', {params})
+                const {data} = await this.form.get('/buscar/filiacion-sis', {params})
                 this.sisData.fill(data)
                 if( !this.sisData.status ){
                     this.$toast('warning', 'No se encontraron resultados')

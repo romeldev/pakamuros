@@ -12,6 +12,11 @@ class Receta extends ModelSIGH {
 
     protected $primaryKey = 'idReceta';
 
+    const ESTADO_ANULADO = 0;
+    const ESTADO_REGISTRO = 1;
+    const ESTADO_DESPACHO = 2;
+    const ESTADO_BOLETA = 3;
+
     protected $fillable = [
         'IdPuntoCarga',
         'FechaReceta',
@@ -49,8 +54,6 @@ class Receta extends ModelSIGH {
         ];
     }
 
-    
-
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
@@ -81,5 +84,8 @@ class Receta extends ModelSIGH {
         return $this->hasMany(RecetaDetalle::class, 'idReceta', 'idReceta');
     }
 
-
+    public function detallesV()
+    {
+        return $this->hasMany(RecetaDetalleView::class, 'idReceta', 'idReceta');
+    }
 }

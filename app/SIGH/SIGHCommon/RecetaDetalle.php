@@ -10,7 +10,9 @@ class RecetaDetalle extends ModelSIGH {
 
     protected $table = 'RecetaDetalle';
 
-    protected $primaryKey = 'idReceta_idItem';
+    protected $primaryKey = null;
+
+    public $incrementing = false;
 
     protected $fillable = [
         'idReceta',     //PK
@@ -47,10 +49,22 @@ class RecetaDetalle extends ModelSIGH {
     public function item()
     {
         if($this->receta->IdPuntoCarga==5) {
-            return $this->belongsTo(CatalogoBienInsumo::class, 'idItem', 'IdProducto');
+            // return $this->belongsTo(CatalogoBienInsumo::class, 'idItem', 'IdProducto');
+            return $this->itemFarm();
         }else {
-            return $this->belongsTo(CatalogoServicio::class, 'idItem', 'IdProducto');
+            return $this->itemServ();
+            // return $this->belongsTo(CatalogoServicio::class, 'idItem', 'IdProducto');
         }
+    }
+
+    public function itemServ()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'idItem', 'IdProducto')->withDefault();
+    }
+
+    public function itemFarm()
+    {
+        return $this->belongsTo(CatalogoBienInsumo::class, 'idItem', 'IdProducto')->withDefault();
     }
 
     public function diagnostico()

@@ -4,6 +4,9 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
+
+
+
             <v-menu offset-y v-if="showBtnCreate">
                 <template v-slot:activator="{ attrs, on }">
                     <v-btn small text color="primary"
@@ -40,11 +43,11 @@
                 :loading="loading"
             >
 
-                <template v-slot:[`item.Fecha`]="{ item }" >
+                <template v-slot:[`item.Fecha`]="{ item }">
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
-                <template v-slot:[`item.actions`]="{ item, index }" >
+                <template v-slot:[`item.actions`]="{ item, index }">
                     <v-btn @click="generateTicket(item)" icon small>
                         <v-icon small>mdi-receipt</v-icon>
                     </v-btn>
@@ -139,8 +142,7 @@ export default {
 
         generateTicket(item) {
             const url = `/emergencia/recetas/${item.IdReceta}/ticket`
-            window.open(url, 'blank')
-            console.log(url)
+            window.open(url, '_blank')
         },
 
         clickCrud(action='create', item=null, index=null, IdPunto=null) {

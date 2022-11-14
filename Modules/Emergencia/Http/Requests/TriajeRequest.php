@@ -4,8 +4,8 @@ namespace Modules\Emergencia\Http\Requests;
 
 use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\Servicio;
-use App\SIGH\SIGHMaster\Edad;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Emergencia\Models\Triaje;
 
 class TriajeRequest extends FormRequest
 {
@@ -25,6 +25,25 @@ class TriajeRequest extends FormRequest
     public function rules()
     {
         $rules = [
+            'TipoAtencion' => [ 'required', 'in:'.Triaje::tiposAtencion()->implode('value', ',') ],
+            'IdTipoServicio' => 'required',
+            'IdOrigenAtencion' => 'required',
+            'IdTipoGravedad' => 'required',
+            'IdEmpleado' => 'required',
+            // 'IdMotivoAtencion' => 'required',
+
+            // PACIENTE
+            'IdDocIdentidad' => 'required',
+            'NroDocumento' => 'required|numeric',
+            'IdTipoEdad' => 'required',
+            'IdTipoSexo' => 'required',
+            'Edad' => 'required|integer',
+
+            'ApellidoPaterno' => 'required',
+            'ApellidoMaterno' => 'required',
+            'Nombres' => 'required',
+
+
             // SIGNOS VITALES
             'Tipo' => 'required',
             'Presion' => 'required',
@@ -34,31 +53,13 @@ class TriajeRequest extends FormRequest
             'Pulso' => 'required',
             // 'Sato2' => 'required',
             // 'Fc' => 'required',
-            // 'Fr' => 'required',
-
-            'IdTipoServicio' => 'required',
-            'IdServicio' => 'required',
-            'IdServicioEnvio' => 'required',
-            'IdOrigenAtencion' => 'required',
-            'IdTipoGravedad' => 'required',
-            'IdEmpleado' => 'required',
-            'IdDiagnosticoIngreso' => 'required',
-            'IdSubClasificacionDx' => 'required',
-            // 'IdMotivoAtencion' => 'required',
-
-            // PACIENTE
-            'IdDocIdentidad' => 'required',
-            'NroDocumento' => 'required|numeric',
-            'ApellidosNombres' => 'required',
-            'IdTipoEdad' => 'required',
-            'IdTipoSexo' => 'required',
-            'Edad' => 'required|integer',
+            'Fr' => 'required',
 
             // ANAMNESIS
             'MotivoConsulta' => 'required',
-            'TiempoEnfermedad' => 'required',
-            'Relato' => 'required',
-            'Antecedentes' => 'required',
+            // 'TiempoEnfermedad' => 'required',
+            // 'Relato' => 'required',
+            // 'Antecedentes' => 'required',
             // 'EFGeneral' => 'required',
             // 'EFRespiratorio' => 'required',
             // 'EFCardiovascular' => 'required',
@@ -68,7 +69,21 @@ class TriajeRequest extends FormRequest
             // 'EFLocomotor' => 'required',
             // 'EFOtros' => 'required',
             // 'Evolucion' => 'required',
+
+            'diagnosticos' => 'required|array|min:1',
+            'diagnosticos.*.IdDiagnostico' => 'required',
+            'diagnosticos.*.IdSubclasificacionDx' => 'required',
         ];
+
+        if( $this->TipoAtencion!= Triaje::TA_ALTA_DIRECTA){
+            $rules['IdServicio'] = 'required';
+
+            if($this->IdServicio && ($servicio = Servicio::find($this->IdServicio))) {
+                if($servicio->EsObservacionEmergencia) {
+                    $rules['IdCama'] = 'required|exists:sigh.camas,IdCama,IdEstadoCama,1';
+                }
+            }
+        }
 
         return $rules;
     }
@@ -77,19 +92,25 @@ class TriajeRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                $servicio = Servicio::find($this->IdServicioEnvio);
-                $diagnostico = Diagnostico::find($this->IdDiagnosticoIngreso);
+                // $diagnostico = Diagnostico::find($this->IdDiagnosticoIngreso);
+                $diagnosticos = Diagnostico::whereIn('IdDiagnostico', collect($this->diagnosticos)->pluck('IdDiagnostico'))->get();
 
-                if( $errors = $servicio->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad)){
-                    foreach($errors as $key => $message) $validator->errors()->add('IdServicioEnvio', $message);
+                foreach($this->diagnosticos as $index => $tDiagnostico)
+                {
+                    $diagnostico = $diagnosticos->firstWhere('IdDiagnostico', $tDiagnostico['IdDiagnostico']);
+
+                    $errors = $diagnostico->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad);
+
+                    if( $errors = $diagnostico->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
+                        foreach($errors as $key => $message) $validator->errors()->add("diagnosticos.$index.IdDiagnostico", $message);
+                    }
                 }
 
-                if( $errors = $diagnostico->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
-                    foreach($errors as $key => $message) $validator->errors()->add('IdDiagnosticoIngreso', $message);
-                }
-
-                if( $this->IdServicio==$this->IdServicioEnvio ){
-                    $validator->errors()->add('IdServicioEnvio', 'No se puede enviar al mismo servicio');
+                if( $this->TipoAtencion!= Triaje::TA_ALTA_DIRECTA){
+                    $servicio = Servicio::find($this->IdServicio);
+                    if( $errors = $servicio->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad)){
+                        foreach($errors as $key => $message) $validator->errors()->add('IdServicio', $message);
+                    }
                 }
             });
         }

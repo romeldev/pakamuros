@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\SIGH\SIGHMaster\Distrito;
+use App\SIGH\SIGHMaster\Establecimiento;
 use Carbon\Carbon;
 
 class SisFiliacion extends ModelEXT {
@@ -10,6 +11,8 @@ class SisFiliacion extends ModelEXT {
     protected $table = 'SisFiliaciones';
 
     protected $primaryKey = 'idSiasis';
+
+    protected $dateFormat = 'Y-m-d H:i';
 
     protected $fillable = [
         'idSiasis',
@@ -37,13 +40,18 @@ class SisFiliacion extends ModelEXT {
     ];
 
     protected $casts = [
-        'AfiliacionFecha' => 'date',
-        'Fnacimiento' => 'date',
+        'AfiliacionFecha' => 'datetime',
+        'Fnacimiento' => 'datetime',
     ];
 
     public function distritoDomicilio()
     {
         return $this->belongsTo(Distrito::class, 'IdDistritoDomicilio', 'IdDistrito')->withDefault();
+    }
+
+    public function establecimiento()
+    {
+        return $this->belongsTo(Establecimiento::class, 'CodigoEstablAdscripcion', 'Codigo')->withDefault();
     }
 
     public static function registraActualizaOld($asegurado)
@@ -56,7 +64,9 @@ class SisFiliacion extends ModelEXT {
         $oAsegurado->AfiliacionNroFormato = $asegurado[4];
         $oAsegurado->AfiliacionNroIntegrante = strlen($asegurado[5]) == 0 ? null : $asegurado[5];
         $oAsegurado->DocumentoTipo = $asegurado[6];
-        $oAsegurado->CodigoEstablAdscripcion = $asegurado[7];
+        // $oAsegurado->CodigoEstablAdscripcion = $asegurado[7];
+        $oAsegurado->CodigoEstablAdscripcion = substr('00000'.$asegurado[7], -5);
+
         $oAsegurado->AfiliacionFecha = Carbon::createFromFormat('d/m/Y', $asegurado[8])->format('d-m-Y');
         $oAsegurado->Paterno = $asegurado[9];
         $oAsegurado->Materno = $asegurado[10];
@@ -85,14 +95,14 @@ class SisFiliacion extends ModelEXT {
         $sisFiliacion->AfiliacionNroFormato = $data['NroContrato'];
         $sisFiliacion->AfiliacionNroIntegrante = null;
         $sisFiliacion->DocumentoTipo = $data['TipoDocumento'];
-        $sisFiliacion->CodigoEstablAdscripcion = $data['EESS'];
-        $sisFiliacion->AfiliacionFecha = Carbon::createFromFormat('Ymd', $data['FecAfiliacion'])->format('d-m-Y');    // 20211213
+        $sisFiliacion->CodigoEstablAdscripcion = substr('00000'.$data['EESS'], -5);
+        $sisFiliacion->AfiliacionFecha = Carbon::createFromFormat('Ymd', $data['FecAfiliacion'])->format('Y-m-d');    // 20211213
         $sisFiliacion->Paterno = $data['ApePaterno'];
         $sisFiliacion->Materno = $data['ApeMaterno'];
         $sisFiliacion->Pnombre = $data['Nombres'];
         $sisFiliacion->Onombres = null;
         $sisFiliacion->Genero = $data['Genero'];
-        $sisFiliacion->Fnacimiento = Carbon::createFromFormat('Ymd', $data['FecNacimiento'])->format('d-m-Y');     // 19950815
+        $sisFiliacion->Fnacimiento = Carbon::createFromFormat('Ymd', $data['FecNacimiento'])->format('Y-m-d');     // 19950815
         $sisFiliacion->IdDistritoDomicilio = $data['IdUbigeo'];
         $sisFiliacion->Estado = $data['Estado']=='ACTIVO';
         $sisFiliacion->Fbaja = null;

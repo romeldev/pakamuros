@@ -3,6 +3,7 @@
 namespace App\SIGH\SIGHMaster;
 
 use App\Models\ModelSIGH;
+use App\SIGH\SIGHCommon\Tarifa;
 
 class FuenteFinanciamiento extends ModelSIGH {
 
@@ -29,8 +30,19 @@ class FuenteFinanciamiento extends ModelSIGH {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdFuenteFinanciamiento,
-                'text'  => $item->Descripcion
+                'text'  => $item->Descripcion,
+                'tarifas' => $item->tarifas->map(function($tarifa) {
+                    return [
+                        'value' => $tarifa->idTipoFinanciamiento,
+                        'text' => $tarifa->tipoFinanciamiento->Descripcion,
+                    ];
+                }),
             ];
         });
+    }
+
+    public function tarifas()
+    {
+        return $this->hasMany(Tarifa::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
     }
 }

@@ -2,7 +2,6 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Services\Procedure;
 use App\Services\TicketGenerator;
 use App\SIGH\SIGHCommon\Atencion;
 use App\SIGH\SIGHCommon\Diagnostico;
@@ -13,14 +12,12 @@ use App\SIGH\SIGHMaster\RecetaDosis;
 use App\SIGH\SIGHMaster\RecetaEstado;
 use App\SIGH\SIGHMaster\RecetaVia;
 use App\SIGH\SIGHNegocios\RecetaAdmin;
-use Carbon\Carbon;
+use App\SIGH\SIGHNegocios\SolicitudProcAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\RecetaRequest;
 use Modules\Emergencia\Http\Resources\RecetaResource;
-
-use Dompdf\Dompdf;
 
 class RecetaController extends Controller
 {
@@ -98,14 +95,23 @@ class RecetaController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $receta = (new RecetaAdmin())->saveData(
-                $request->IdPunto,
-                now(),
-                $request->IdCuenta,
-                $request->IdServicio,
-                $request->IdMedico,
-                $request->detalles,
-            );
+
+            if($request->IdPunto!=0) {
+                $receta = (new RecetaAdmin())->saveData(
+                    $request->IdPunto,
+                    now(),
+                    $request->IdCuenta,
+                    $request->IdServicio,
+                    $request->IdMedico,
+                    $request->detalles,
+                );
+            }else {
+                $receta = (new SolicitudProcAdmin())->saveData(
+                    now(),
+                    $request->IdCuenta,
+                    $request->detalles,
+                );
+            }
             // return new RecetaResource($receta);
             DB::connection('sigh')->commit();
             return new RecetaResource($receta);
@@ -157,8 +163,11 @@ class RecetaController extends Controller
 
     public function ticket(Receta $receta)
     {
-        $view = view('emergencia::tickets.receta', compact('receta'))->render();
-        // return $view;
+        $title = $receta->IdPuntoCarga==5? 'RECETA MEDICA': 'SOLICITUD MEDICA';
+        $subTitle = $receta->IdPuntoCarga==5? 'Receta': 'Solicitud';
+
+        $view = view('emergencia::tickets.receta', compact('subTitle', 'title', 'receta'))->render();
+        return $view;
         return TicketGenerator::make($view, 80, 90);
-    }    
+    }
 }

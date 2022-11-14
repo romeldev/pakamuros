@@ -25,6 +25,7 @@ class SolicitudProcedimiento extends ModelSIGH {
         'IdCuenta' => 'integer',
         'IdProducto' => 'integer',
         'IdUsuario' => 'integer',
+        'FechaRegistro' => 'datetime',
     ];
 
     public function producto()

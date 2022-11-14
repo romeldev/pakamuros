@@ -238,7 +238,7 @@
                                                 ></v-select>
                                             </v-col>
 
-                                            
+
 
                                         </v-row>
                                     </v-col>
@@ -582,7 +582,7 @@ export default {
             }
         },
 
-        openForm({action='create', item=null, index=null}){
+        openForm({action='create', item=null, index=null, payload=null}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -596,8 +596,21 @@ export default {
                 this.getItem()
             }else{
                 this.form.FechaCreacion = this.$moment().format('YYYY-MM-DD')
-            }
 
+                if(payload) {
+                    this.form.IdDocIdentidad = payload.IdDocIdentidad
+                    this.form.NroDocumento = payload.NroDocumento
+                    this.form.ApellidoPaterno = payload.ApellidoPaterno
+                    this.form.ApellidoMaterno = payload.ApellidoMaterno
+                    this.form.PrimerNombre = payload.Nombres
+                    this.form.IdTipoSexo = payload.IdTipoSexo
+                    this.form.IdTipoEdad = payload.IdTipoEdad
+                    this.form.Edad = payload.Edad
+                    if(this.form.IdDocIdentidad==1){ // si es dni buscar automaticamente en local y reniec
+                        this.searchPaciente()
+                    }
+                }
+            }
 
             this.$nextTick(() => {
                 this.$refs.PacienteTutor.tab = 'tab-madre'

@@ -5,9 +5,7 @@
             <v-spacer></v-spacer>
 
             <v-btn color="info" x-small class="ml-3" rounded outlined
-                @click="getAfiliacion(this.form.IdPaciente)"
-                :loading="loadingAfiliacion"
-                v-if="this.form.IdPaciente"
+                @click="$refs.ConsultaFiliacion.openForm()"
             >
                 <v-icon small>mdi-magnify</v-icon>SIS
             </v-btn>
@@ -17,42 +15,59 @@
                 <!-- IdFuenteFinanciamiento -->
                 <v-col cols="12">
                     <v-select dense
-                        :items="meta.financiamientos"
+                        :items="meta.fuentesFinanciamiento"
                         :label="`Fte. Financiam/IAFA ${form.IdFuenteFinanciamiento||''}`"
                         v-model="form.IdFuenteFinanciamiento"
                         hide-details="auto"
                         :error="form.errors.has('IdFuenteFinanciamiento')"
                         :error-messages="form.errors.get('IdFuenteFinanciamiento')"
                         @change="changeFuenteFinanciamiento()"
+                        :readonly="_readonly"
                     ></v-select>
                 </v-col>
                 <!-- IdFormaPago -->
                 <v-col cols="12">
                     <v-select dense
-                        :items="tiposFinanciamiento"
+                        :items="_tiposFinanciamiento"
                         :label="`Producto/Plan ${form.IdFormaPago||''}`"
                         v-model="form.IdFormaPago"
                         hide-details="auto"
                         :error="form.errors.has('IdFormaPago')"
                         :error-messages="form.errors.get('IdFormaPago')"
                         :loading="loadingTiposFinanciamiento"
+                        @change="changeTipoFinanciamiento()"
+                        :readonly="_readonly"
                     ></v-select>
                 </v-col>
                 <!-- CodigoPrestacion -->
                 <v-col cols="12">
                     <v-autocomplete dense
-                        :items="sisServicios"
-                        label="Cod.Prestacion (SIS)"
+                        :items="_sisServicios"
+                        :label="`Cod.Prestacion (SIS) ${form.CodigoPrestacion || ''}`"
                         v-model="form.CodigoPrestacion"
                         hide-details="auto"
                         :error="form.errors.has('CodigoPrestacion')"
                         :error-messages="form.errors.get('CodigoPrestacion')"
                         :disabled="form.IdFuenteFinanciamiento!=3"
                         :loading="loadingServiciosSIS"
+                        :readonly="_readonly"
                     ></v-autocomplete>
+                </v-col>
+                <!-- IdSiaSis -->
+                <v-col cols="12">
+                    <v-text-field dense
+                        label="IdSiaSis"
+                        v-model="form.IdSiaSis"
+                        hide-details="auto"
+                        :error="form.errors.has('IdSiaSis')"
+                        :error-messages="form.errors.get('IdSiaSis')"
+                        disabled
+                    ></v-text-field>
                 </v-col>
             </v-row>
         </v-card-text>
+
+        <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion"/>
     </v-card>
 </template>
 
@@ -74,7 +89,32 @@ export default {
             loadingServiciosSIS: false,
         }
     },
+
+    computed: {
+        _tiposFinanciamiento () {
+            const fuente = this.meta.fuentesFinanciamiento.find(x => x.value == this.form.IdFuenteFinanciamiento)
+            return fuente? fuente.tarifas: []
+        },
+
+        _sisServicios() {
+            return this.meta.sisServicios.map( item => {
+                return {
+                    value: item.dServicioCodigo,
+                    text: item.dServicioCodigo+'- '+item.dServicio
+                }
+            })
+        },
+
+        _readonly() {
+            return !!this.form.IdAtencion
+        }
+    },
+
     methods: {
+        handleConsultaFiliacion({filiacion}) {
+           this.form.IdSiaSis = filiacion.idSiasis
+           this.$refs.ConsultaFiliacion.closeForm()
+        },
 
         async getAfiliacion(IdPaciente) {
             try {
@@ -86,11 +126,10 @@ export default {
                 const filiacion = data.filiacion
 
                 if(filiacion) {
-                    this.form.idSiasis = filiacion.idSiasis
+                    this.form.IdSiaSis = filiacion.idSiasis
                     this.form.IdFuenteFinanciamiento = 3
                     this.form.IdFormaPago = 2
-                    this.getTiposFinanciamientos()
-                    this.getSisServicios()
+                    // this.getSisServicios()
                 }else {
                     // this.form.idSiasis = null
                     // this.form.IdFuenteFinanciamiento = null
@@ -109,15 +148,21 @@ export default {
         },
 
         changeFuenteFinanciamiento() {
+            console.log('changeFuenteFinanciamiento')
             this.form.IdFormaPago = null
             this.form.CodigoPrestacion = null
-            this.getTiposFinanciamientos()
+            this.form.IdSiaSis = null
 
-            if(this.form.IdFuenteFinanciamiento==3) {
-                this.getSisServicios()
-            }
+            // if(this.form.IdFuenteFinanciamiento==3) {
+            //     this.getSisServicios()
+            // }
         },
 
+        changeTipoFinanciamiento() {
+            this.form.CodigoPrestacion = null
+        },
+
+        // NO USADO
         async getSisServicios() {
             try {
                 this.sisServicios = []
@@ -141,6 +186,7 @@ export default {
             }
         },
 
+        // NO USADO
         async getTiposFinanciamientos(){
             this.tiposFinanciamiento = []
             try {

@@ -8,12 +8,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
 use App\SIGH\SIGHCommon\Cama;
+use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\MedicoEspecialidad;
 use App\SIGH\SIGHCommon\Paciente;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHCommon\TipoFinanciamiento;
-use Illuminate\Support\Facades\DB;
+use App\SIGH\SIGHMaster\CatalogoPaquete;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
+use Modules\Repo\Http\Resources\CatalogoPaqueteResource;
 
 class MainController extends Controller
 {
@@ -191,5 +193,27 @@ class MainController extends Controller
         return response()->json(['data' => $data]);
     }
 
-   
+    public function diagnosticoPorCodigo($request)
+    {
+        $validator = Validator::make($request->all(), [
+            'Codigo' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json(['errors'=>$validator->errors()], 422);
+
+        $item = Diagnostico::where([
+            'CodigoCIE10' => $request->Codigo,
+            'EsActivo' => true,
+        ])->first();
+
+        return response()->json(['data' => $item]);
+    }
+
+
+    public function paquetes($request)
+    {
+        $data = CatalogoPaquete::with(['items'])->get()->append(['Precio', 'Importe']);
+        return CatalogoPaqueteResource::collection($data);
+    }
+
+
 }

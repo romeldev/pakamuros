@@ -40,6 +40,7 @@ class Diagnostico extends ModelSIGH {
         'IdCategoria' => 'integer',
         'IdTipoSexo' => 'integer',
         'FechaInicioVigencia' => 'datetime',
+        'EsActivo' => 'boolean'
     ];
 
     public function scopeDisplaySelect($builder)

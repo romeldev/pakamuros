@@ -70,5 +70,25 @@ export default {
                 Edad,
             })
         },
+
+        diagnosticoPorCodigo({ dispatch }, {Codigo}) {
+            return dispatch('fetch', {
+                resource: 'diagnosticoPorCodigo',
+                Codigo,
+            })
+        },
+
+        filiacionSis({ dispatch }, {Codigo}) {
+            return dispatch('fetch', {
+                resource: 'diagnosticoPorCodigo',
+                Codigo,
+            })
+        },
+
+        paquetes({ dispatch }) {
+            return dispatch('fetch', {
+                resource: 'paquetes',
+            })
+        },
     },
 }

@@ -9,6 +9,7 @@ use App\SIGH\SIGHMaster\FuenteFinanciamiento;
 use App\SIGH\SIGHMaster\Gravedad;
 use App\SIGH\SIGHMaster\OrigenAtencion;
 use App\SIGH\SIGHMaster\TipoServicio;
+use App\SIGH\SIGHModels\Enfermeria\Visita;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
@@ -128,8 +129,6 @@ class Atencion extends ModelSIGH {
         return $this->belongsTo(EstadoAtencion::class, 'idEstadoAtencion', 'IdEstadoAtencion')->withDefault();
     }
 
-
-
     public function tipoEdad()
     {
         return $this->belongsTo(Edad::class, 'IdTipoEdad', 'IdTipoEdad')->withDefault();
@@ -154,6 +153,12 @@ class Atencion extends ModelSIGH {
     {
         return $this->hasMany(Receta::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
+
+    public function visitas()
+    {
+        return $this->hasMany(Visita::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+    }
+
 
     public function recetaGrupos()
     {

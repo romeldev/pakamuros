@@ -95,19 +95,6 @@ export default {
             otrosCpt: [],
 
             meta: {},
-
-            puntos: {
-                farmacia:  5,
-                rayos:  21,
-                ecografiaO: 23,
-                ecografiaG: 20,
-                tomografia: 22,
-                anatomia: 3,
-                patologia: 2,
-                banco: 11,
-                rayos: 21,
-                otrosCpt: 0,
-            },
         }
     },
 

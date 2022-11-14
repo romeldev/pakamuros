@@ -1,30 +1,34 @@
-ALTER PROCEDURE [dbo].[AtencionesSeleccionarPorIdPaciente] (@idPaciente int, @idTipoServicio int) AS
-if @idTipoServicio = 1 or @idTipoServicio = 3
-    SELECT
-        dbo.Atenciones.*,
-        dbo.FacturacionCuentasAtencion.IdEstado,
-        dbo.FuentesFinanciamiento.Descripcion AS dPlan
-    FROM
-        dbo.Atenciones
-        INNER JOIN dbo.FacturacionCuentasAtencion ON dbo.Atenciones.IdCuentaAtencion = dbo.FacturacionCuentasAtencion.IdCuentaAtencion
-        LEFT OUTER JOIN dbo.FuentesFinanciamiento ON dbo.Atenciones.idFuenteFinanciamiento = dbo.FuentesFinanciamiento.IdFuenteFinanciamiento
-    WHERE
-        dbo.Atenciones.idPaciente = @idPaciente
-        and dbo.Atenciones.idTipoServicio = @idTipoServicio
-    order by
-        dbo.Atenciones.fechaIngreso,
-        dbo.Atenciones.horaIngreso
-else
-    SELECT
-        dbo.Atenciones.*,
-        dbo.FacturacionCuentasAtencion.IdEstado,
-        dbo.FuentesFinanciamiento.Descripcion AS dPlan
-    FROM
-        dbo.Atenciones
-        INNER JOIN dbo.FacturacionCuentasAtencion ON dbo.Atenciones.IdCuentaAtencion = dbo.FacturacionCuentasAtencion.IdCuentaAtencion
-        LEFT OUTER JOIN dbo.FuentesFinanciamiento ON dbo.Atenciones.idFuenteFinanciamiento = dbo.FuentesFinanciamiento.IdFuenteFinanciamiento
-    WHERE
-        dbo.Atenciones.idPaciente = @idPaciente
-        and dbo.Atenciones.idTipoServicio in (2, 4)
-    order by
-        dbo.Atenciones.IdCuentaAtencion desc
+SELECT
+    dbo.RecetaCabecera.idReceta,
+    dbo.RecetaCabecera.idMedicoReceta,
+    dbo.RecetaDetalle.idEstadoDetalle,
+    dbo.RecetaEstadosDetalle.Estado,
+    dbo.Medicos.IdEmpleado,
+    dbo.Empleados.ApellidoPaterno,
+    dbo.Empleados.ApellidoMaterno,
+    dbo.Empleados.Nombres,
+    dbo.RecetaDetalle.idItem,
+    dbo.FactCatalogoBienesInsumos.Codigo,
+    dbo.FactCatalogoBienesInsumos.Nombre as Medicamento,
+    dbo.RecetaDetalle.CantidadPedida,
+    dbo.RecetaDetalle.CantidadDespachada,
+    dbo.RecetaDetalle.idDosisRecetada,
+    dbo.RecetaDetalle.MotivoAnulacionMedico,
+    '' as Dosis,
+    '' as DatoProrenata
+FROM
+    dbo.RecetaCabecera
+    INNER JOIN dbo.RecetaDetalle ON dbo.RecetaCabecera.idReceta = dbo.RecetaDetalle.idReceta
+    INNER JOIN dbo.RecetaEstadosDetalle ON dbo.RecetaDetalle.idEstadoDetalle = dbo.RecetaEstadosDetalle.idEstadoDetalle
+    INNER JOIN dbo.FactCatalogoBienesInsumos ON dbo.RecetaDetalle.idItem = dbo.FactCatalogoBienesInsumos.IdProducto
+    INNER JOIN dbo.Medicos ON dbo.RecetaCabecera.idMedicoReceta = dbo.Medicos.IdMedico
+    INNER JOIN dbo.Empleados ON dbo.Medicos.IdEmpleado = dbo.Empleados.IdEmpleado
+WHERE dbo.RecetaCabecera.IdPuntoCarga = 5
+    and dbo.RecetaCabecera.IdEstado = 2
+    and dbo.RecetaCabecera.FechaReceta <= @FechaVisita
+    and not dbo.RecetaDetalle.CantidadDespachada is null
+
+    AND (
+        dbo.RecetaCabecera.idCuentaAtencion = @IdCuentaAtencion
+        and dbo.RecetaDetalle.idDosisRecetada is not null
+    )

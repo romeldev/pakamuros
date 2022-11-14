@@ -13,6 +13,7 @@ use Modules\Emergencia\Http\Resources\AtencionResource;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Requests\AdmisionConsultaTriajeRequest;
 use Modules\Emergencia\Http\Resources\TriajeResource;
+use Modules\Emergencia\Http\Resources\TriajeShowResource;
 use Modules\Emergencia\Models\Triaje;
 
 // use Barryvdh\DomPDF\Facade\Pdf;
@@ -25,7 +26,8 @@ class AdmisionController extends Controller
             'FuenteFinanciamiento',
             'ServicioEgreso',
             'Paciente.tipoNumeracion',
-            'estancias'
+            'estancias',
+            'cuenta',
         ])
         ->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);
@@ -146,13 +148,14 @@ class AdmisionController extends Controller
 
     public function consultaTriaje(AdmisionConsultaTriajeRequest $request)
     {
-        $triaje = Triaje::where([
-            'id' => $request->IdTriajeIngreso,
-            'Tipo' => Triaje::TIPO_PREADMIN,
-            'IdTipoServicio' => Triaje::TIPO_SERVICIO_EM,
-        ])->first();
+        $triaje = Triaje::whereIn('TipoAtencion', [Triaje::TA_CONSULTA_RAPIDA, Triaje::TA_DERIVACION_SERVICIO])
+            ->where([
+                'Tipo' => Triaje::TIPO_PREADMIN,
+                'IdTipoServicio' => Triaje::TIPO_SERVICIO_EM,
+                'IdTriaje' => $request->IdTriaje,
+            ])->first();
 
-        return new TriajeResource($triaje);
+        return new TriajeShowResource($triaje);
     }
 
     public function verificarHospitalizado(Request $request)

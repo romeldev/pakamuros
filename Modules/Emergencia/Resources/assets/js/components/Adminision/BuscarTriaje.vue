@@ -6,11 +6,11 @@
             rounded
             class="ml-3 triaje-input"
             placeholder="N° Triaje"
-            v-model="form.IdTriajeIngreso"
+            v-model="form.IdTriaje"
             :append-icon="isNew?'mdi-magnify': ''"
             hide-details="auto"
-            :error="form.errors.has('IdTriajeIngreso')"
-            :error-messages="form.errors.get('IdTriajeIngreso')"
+            :error="form.errors.has('IdTriaje')"
+            :error-messages="form.errors.get('IdTriaje')"
             @search="getTriaje()"
             @click:append="getTriaje()"
             :loading="loading"
@@ -59,7 +59,7 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdTriajeIngreso: this.form.IdTriajeIngreso,
+                    IdTriaje: this.form.IdTriaje,
                 }
                 const {data} = await this.form.get(`/emergencia/admisiones/consulta/triaje-ingreso`, {params})
                 this.$emit('loaded', {item: data.data})

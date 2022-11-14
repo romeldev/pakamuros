@@ -8,7 +8,7 @@ use App\SIGH\SIGHMaster\EstadoCuenta;
 class CuentaAtencion extends ModelSIGH {
 
     protected $table = 'FacturacionCuentasAtencion';
-    
+
     protected $primaryKey = 'IdCuentaAtencion';
 
     protected $fillable = [
@@ -22,11 +22,12 @@ class CuentaAtencion extends ModelSIGH {
         'HoraApertura',
         'FechaApertura',
         'IdPaciente',
-        'IdCuentaAtencion',
         'FechaCreacion',
     ];
 
     protected $casts = [
+        'IdEstado' => 'integer',
+        'IdPaciente' => 'integer',
         'FechaApertura' => 'date',
         'FechaCreacion' => 'datetime',
     ];

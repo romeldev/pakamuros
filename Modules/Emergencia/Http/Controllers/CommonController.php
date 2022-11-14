@@ -4,10 +4,12 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Models\Configuracion\TiposFinanciamiento;
 use App\Services\Procedure;
+use App\Services\ProcedureSIS;
 use App\SIGH\SIGHCommon\Cama;
 use App\SIGH\SIGHCommon\Diagnostico;
 use App\SIGH\SIGHCommon\Empleado;
 use App\SIGH\SIGHCommon\MedicoEspecialidad;
+use App\SIGH\SIGHCommon\Parametro;
 use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHCommon\Tarifa;
 use App\SIGH\SIGHCommon\TipoFinanciamiento;
@@ -31,6 +33,7 @@ use App\SIGH\SIGHMaster\SubClasificacionDx;
 use App\SIGH\SIGHMaster\SuSaludUPS;
 use App\SIGH\SIGHMaster\TipoReferencia;
 use App\SIGH\SIGHMaster\TipoServicio;
+use App\SIGH\SIGHModels\Enfermeria\CatalogoDominio;
 use App\SIGH\SIGHModels\Emergencia\CausaExternaMorbilidad;
 use App\SIGH\SIGHModels\Emergencia\ClaseAccidente;
 use App\SIGH\SIGHModels\Emergencia\GrupoOcupacionalALAB;
@@ -47,6 +50,7 @@ use App\SIGH\SIGHModels\Emergencia\UbicacionLesionado;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Models\Triaje;
 
 class CommonController extends Controller
 {
@@ -92,12 +96,18 @@ class CommonController extends Controller
     {
         $data['servicioTipos'] = TipoServicio::whereIn('IdTipoServicio', [2, 4])->get();
         $data['origenes'] = OrigenAtencion::where('IdTipoServicio', 2)->displaySelect();
-        $data['financiamientos'] = FuenteFinanciamiento::where('esActivo', 1)->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')->displaySelect();
         $data['gravedades'] = Gravedad::displaySelect();
         $data['referenciaTipos'] = TipoReferencia::get();
         $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
         $data['edades'] = Edad::displaySelect();
         $data['servicios'] = Servicio::where('IdTipoServicio', 2)->get(['IdServicio', 'IdEspecialidad', 'Codigo', 'Nombre', 'EsObservacionEmergencia']);
+
+        $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')
+        ->with('tarifas.tipoFinanciamiento')
+        ->displaySelect();
+
+        $data['sisServicios'] = ProcedureSIS::SisServiciosSeleccionarPorFiltro();
+
         return response()->json($data);
     }
 
@@ -415,13 +425,17 @@ class CommonController extends Controller
         $IdTipoServicio = $request->IdTipoServicio;
         $IdServicioIngreso = $request->IdServicioIngreso;
 
+        $data['tiposAtencion'] = Triaje::tiposAtencion();
+        // $data['IdTriajeEmergencia'] = ($p=Parametro::find(600))? $p->ValorInt: 0;
+        $data['IdTriajeEmergencia'] = 245;
+
         $data['edades'] = Edad::displaySelect();
         $data['sexos'] = Sexo::displaySelect();
         $data['gravedades'] = Gravedad::displaySelect();
         $data['motivosAtencion'] = MotivoAtencion::displaySelect();
-        $data['documentosIdentidad'] = DocIdentidad::displaySelect();
+        $data['documentosIdentidad'] = DocIdentidad::whereIn('IdDocIdentidad', [0,1,2,3,4,11])->displaySelect();
 
-        $data['subClasificacionesDx'] = SubClasificacionDx::where('IdClasificacionDx', $request->IdClasificacionDx)->displaySelect();
+        $data['subclasificacionesDx'] = SubClasificacionDx::where('IdClasificacionDx', $request->IdClasificacionDx)->displaySelect();
 
         if($IdTipoServicio){
             $data['origenes'] = OrigenAtencion::where('IdTipoServicio', $IdTipoServicio)->displaySelect();
@@ -453,6 +467,12 @@ class CommonController extends Controller
             $data['medicos'] = [];
         }
 
+        return response()->json($data);
+    }
+
+    public function getMetaVisitaForm($request)
+    {
+        $data['dominios'] = CatalogoDominio::with(['catalogoVariables.valoresCombo'])->get();
         return response()->json($data);
     }
 }

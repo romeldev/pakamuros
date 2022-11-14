@@ -13,19 +13,23 @@ class PacienteDatosAdd extends ModelSIGH {
     public $incrementing = false;
 
     protected $fillable = [
-        // 'idPaciente',
+        'idPaciente',
         'antecedentes',
         'antecedAlergico',
         'antecedObstetrico',
         'antecedQuirurgico',
         'antecedFamiliar',
         'antecedPatologico',
+        'madreDNI',
+        'madreApellidoPaterno',
+        'madreApellidoMaterno',
+        'madrePrimerNombre',
+        'madreSegundoNombre',
+        'NroOrdenHijo',
         'FNacimientoCalculada',
     ];
 
-
-    public static function DatosPersonalesAgregar()
-    {
-        dd('PacienteDatosAdd.php > DatosPersonalesAgregar()');
-    }
+    protected $casts = [
+        'idPaciente' => 'integer',
+    ];
 }
