@@ -53,6 +53,7 @@ class Examen extends Model
         'HoraTomaPrueba' => 'datetime:H:i',
         'child' => 'boolean',
         'examen_id' => 'integer',
+        'clave_e' => 'integer',
         'FechaVerificacion' => 'datetime:d-m-Y h:i A'
     ];
 

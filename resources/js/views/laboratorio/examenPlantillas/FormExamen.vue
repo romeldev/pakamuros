@@ -78,15 +78,15 @@
             </fieldset>
             <fieldset class="mt-10">
               <legend>Configuración avanzada(Opcional)</legend>
-              <v-row>
-                <v-col v-if="child" cols="12">
+              <div class="row">
+                <div class="col-12">
                   <v-autocomplete
                     dense
                     solo
                     single-line
                     clearable
+                    hide-details="auto"
                     multiple
-                    class="form-control"
                     label="Plantillas"
                     v-model="editedItem.parents_id"
                     :items="padres"
@@ -95,8 +95,8 @@
                     item-text="Descripcion"
                   >
                   </v-autocomplete>
-                </v-col>
-                <v-col cols="6" class="py-0">
+                </div>
+                <div class="col-md-6">
                   <v-text-field
                     width="40px"
                     :error-messages="errors.prioridad"
@@ -106,8 +106,8 @@
                     v-model="editedItem.prioridad"
                     label="Prioridad"
                   ></v-text-field>
-                </v-col>
-                <v-col cols="6" class="py-0">
+                </div>
+                <div class="col-md-6">
                   <v-text-field
                     width="40px"
                     :error-messages="errors.custom_view"
@@ -115,8 +115,8 @@
                     v-model="editedItem.custom_view"
                     label="vista personalizada"
                   ></v-text-field>
-                </v-col>
-              </v-row>
+                </div>
+              </div>
             </fieldset>
           </v-container>
         </v-card-text>
