@@ -7,8 +7,8 @@
         :items="meta['nivel_exp_caries']"
         label="Experiencia de caries"
         hide-details="auto"
-        :error="errors.has('riesgo_caries_ini.exp_caries_id')"
-        :error-messages="errors.get('riesgo_caries_ini.exp_caries_id')"
+        :error="errors.has(`riesgo_caries_${tipo}.exp_caries_id`)"
+        :error-messages="errors.get(`riesgo_caries_${tipo}.exp_caries_id`)"
         dense
         clearable
         outlined
@@ -21,8 +21,8 @@
         :items="meta['nivel_cons_azucar']"
         label="Consumo de Azúcares"
         hide-details="auto"
-        :error="errors.has('riesgo_caries_ini.cons_azucar_id')"
-        :error-messages="errors.get('riesgo_caries_ini.cons_azucar_id')"
+        :error="errors.has(`riesgo_caries_${tipo}.cons_azucar_id`)"
+        :error-messages="errors.get(`riesgo_caries_${tipo}.cons_azucar_id`)"
         dense
         clearable
         outlined
@@ -35,8 +35,8 @@
         :items="meta['nivel_estado_hig']"
         label="Estado de Higiene(IHO-s)"
         hide-details="auto"
-        :error="errors.has('riesgo_caries_ini.estado_higiene_id')"
-        :error-messages="errors.get('riesgo_caries_ini.estado_higiene_id')"
+        :error="errors.has(`riesgo_caries_${tipo}.estado_higiene_id`)"
+        :error-messages="errors.get(`riesgo_caries_${tipo}.estado_higiene_id`)"
         dense
         clearable
         outlined
@@ -49,8 +49,8 @@
         :items="meta['nivel_riesgo_caries']"
         label="Riesgo de Caries"
         hide-details="auto"
-        :error="errors.has('riesgo_caries_ini.nivel_riesgo_id')"
-        :error-messages="errors.get('riesgo_caries_ini.nivel_riesgo_id')"
+        :error="errors.has(`riesgo_caries_${tipo}.nivel_riesgo_id`)"
+        :error-messages="errors.get(`riesgo_caries_${tipo}.nivel_riesgo_id`)"
         dense
         clearable
         outlined
@@ -60,7 +60,7 @@
       <table width="100%">
         <tbody>
           <tr>
-            <td rowspan="7" width="30%">
+            <td rowspan="7" width="25%">
               <div class="svg-view">
                 <svg viewBox="0 0 260 160">
                   <g id="svgdienteone">
@@ -177,12 +177,12 @@
                             hide-details="auto"
                             :error="
                               errors.has(
-                                `riesgo_caries_ini.indice_hig_oral.${key}.resultado`
+                                `riesgo_caries_${tipo}.indice_hig_oral.${key}.resultado`
                               )
                             "
                             :error-messages="
                               errors.get(
-                                `riesgo_caries_ini.indice_hig_oral.${key}.resultado`
+                                `riesgo_caries_${tipo}.indice_hig_oral.${key}.resultado`
                               )
                             "
                             type="text"
@@ -201,15 +201,15 @@
                             hide-details="auto"
                             :error="
                               errors.has(
-                                `riesgo_caries_ini.indice_hig_oral.${
-                                  key + 5
+                                `riesgo_caries_${tipo}.indice_hig_oral.${
+                                  key + 6
                                 }.resultado`
                               )
                             "
                             :error-messages="
                               errors.get(
-                                `riesgo_caries_ini.indice_hig_oral.${
-                                  key + 5
+                                `riesgo_caries_${tipo}.indice_hig_oral.${
+                                  key + 6
                                 }.resultado`
                               )
                             "
@@ -236,8 +236,8 @@
               v-bind:value="indicepb"
               v-on:input="$emit('update:indicepb', $event)"
               hide-details="auto"
-              :error="errors.has('riesgo_caries_ini.indice_pb')"
-              :error-messages="errors.get('riesgo_caries_ini.indice_pb')"
+              :error="errors.has(`riesgo_caries_${tipo}.indice_pb`)"
+              :error-messages="errors.get(`riesgo_caries_${tipo}.indice_pb`)"
               type="text"
               pattern="[0-3]*"
               class="mr-4"
@@ -252,8 +252,8 @@
               v-bind:value="indicepc"
               v-on:input="$emit('update:indicepc', $event)"
               hide-details="auto"
-              :error="errors.has('riesgo_caries_ini.indice_pc')"
-              :error-messages="errors.get('riesgo_caries_ini.indice_pc')"
+              :error="errors.has(`riesgo_caries_${tipo}.indice_pc`)"
+              :error-messages="errors.get(`riesgo_caries_${tipo}.indice_pc`)"
               type="text"
               pattern="[0-3]*"
             />
@@ -268,8 +268,8 @@
               v-bind:value="ihos"
               v-on:input="$emit('update:ihos', $event)"
               hide-details="auto"
-              :error="errors.has('riesgo_caries_ini.iho_s')"
-              :error-messages="errors.get('riesgo_caries_ini.iho_s')"
+              :error="errors.has(`riesgo_caries_${tipo}.iho_s`)"
+              :error-messages="errors.get(`riesgo_caries_${tipo}.iho_s`)"
               type="text"
               pattern="[0-3]*"
             />
@@ -321,7 +321,6 @@ export default {
         return this.indiceHigOral;
       },
       set(value) {
-        console.log("set value", value);
         this.$emit("input", value);
       },
     },
@@ -376,7 +375,7 @@ input:invalid {
 }
 
 .svg-view {
-  width: 14rem !important;
+  width: 10rem !important;
 }
 
 svg * {

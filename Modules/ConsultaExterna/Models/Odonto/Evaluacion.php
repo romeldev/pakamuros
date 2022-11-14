@@ -30,6 +30,10 @@ class Evaluacion extends Model
         'especialista_id',
         'fecha_ultimo_tratamiento',
         'observaciones',
+        'cariados',
+        'perdidos',
+        'obturados',
+        'indice_cpod_ceod',
     ];
 
     protected $casts = [

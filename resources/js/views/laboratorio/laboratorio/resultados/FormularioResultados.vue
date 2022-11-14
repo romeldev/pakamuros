@@ -246,6 +246,9 @@
                                   <td v-if="examen.clave_e == 10124">
                                     <input
                                       v-model="input.adicional"
+                                      :disabled="
+                            deshabilitarInput(input.Resultado, subexamen)
+                          "
                                       type="text"
                                       class="form-control"
                                     />

@@ -190,12 +190,23 @@
                           :respHeaders.sync="RespHeaderDiag"
                           :items="form.diagnosticos"
                         >
-                        <template slot="clasificacion" slot-scope="{ item, index }">
+                          <template
+                            slot="clasificacion"
+                            slot-scope="{ item, index }"
+                          >
                             <v-select
                               :items="meta['subclasificacionDiagnostico']"
                               v-model="item.clasificacion_id"
-                              :error="form.errors.has(`diagnosticos.${index}.clasificacion_id`)"
-                              :label="isNull(item.clasificacion_id) ? 'seleccione' : null"
+                              :error="
+                                form.errors.has(
+                                  `diagnosticos.${index}.clasificacion_id`
+                                )
+                              "
+                              :label="
+                                isNull(item.clasificacion_id)
+                                  ? 'seleccione'
+                                  : null
+                              "
                               dense
                               hide-details
                             ></v-select>
@@ -224,14 +235,25 @@
                           :respHeaders.sync="RespHeaders"
                           :items="form.factCatTratamientos"
                         >
-                          <template slot="diagnostico" slot-scope="{ item, index }">
+                          <template
+                            slot="diagnostico"
+                            slot-scope="{ item, index }"
+                          >
                             <v-select
                               :items="form.diagnosticos"
                               item-text="CodigoCIE10"
                               item-value="diagnostico_id"
                               v-model="item.diagnostico_id"
-                              :error="form.errors.has(`factCatTratamientos.${index}.diagnostico_id`)"
-                              :label="isNull(item.diagnostico_id) ? 'seleccione' : null"
+                              :error="
+                                form.errors.has(
+                                  `factCatTratamientos.${index}.diagnostico_id`
+                                )
+                              "
+                              :label="
+                                isNull(item.diagnostico_id)
+                                  ? 'seleccione'
+                                  : null
+                              "
                               dense
                               hide-details
                             ></v-select>
@@ -309,34 +331,98 @@
               ></Odontograma>
             </div>
             <div class="col-md-6 text-center">
-              <strong>INICIAL</strong>
-              <RiesgoCariesForm
-                :errors="form.errors"
-                :evaluacionId="form.id"
-                :consAzucarId.sync="form.riesgo_caries_ini.cons_azucar_id"
-                :estadoHigieneId.sync="form.riesgo_caries_ini.estado_higiene_id"
-                :expCariesId.sync="form.riesgo_caries_ini.exp_caries_id"
-                :nivelRiesgoId.sync="form.riesgo_caries_ini.nivel_riesgo_id"
-                :indicepb.sync="form.riesgo_caries_ini.indice_pb"
-                :indicepc.sync="form.riesgo_caries_ini.indice_pc"
-                :ihos.sync="form.riesgo_caries_ini.iho_s"
-                :indiceHigOral.sync="form.riesgo_caries_ini.indice_hig_oral"
-              ></RiesgoCariesForm>
+              <div class="row">
+                <div class="col-md-3">
+                  <v-text-field
+                    dense
+                    flat
+                    outlined
+                    v-model="form.cariados"
+                    label="Cariados"
+                    hide-details="auto"
+                    :error="form.errors.has('cariados')"
+                    :error-messages="form.errors.get('cariados')"
+                    type="text"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <v-text-field
+                    dense
+                    flat
+                    outlined
+                    v-model="form.perdidos"
+                    label="Perdidos"
+                    hide-details="auto"
+                    :error="form.errors.has('perdidos')"
+                    :error-messages="form.errors.get('perdidos')"
+                    type="text"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <v-text-field
+                    dense
+                    flat
+                    outlined
+                    v-model="form.obturados"
+                    label="Obturados"
+                    hide-details="auto"
+                    :error="form.errors.has('obturados')"
+                    :error-messages="form.errors.get('obturados')"
+                    type="text"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <v-text-field
+                    dense
+                    flat
+                    outlined
+                    v-model="form.indice_cpod_ceod"
+                    label="CPOD/CEOD"
+                    hide-details="auto"
+                    :error="form.errors.has('indice_cpod_ceod')"
+                    :error-messages="form.errors.get('indice_cpod_ceod')"
+                    type="text"
+                  />
+                </div>
+              </div>
+              <strong class="mt-3">INICIAL</strong>
+              <div class="col-12">
+                <RiesgoCariesForm
+                  tipo="ini"
+                  :errors="form.errors"
+                  :evaluacionId="form.id"
+                  :consAzucarId.sync="form.riesgo_caries_ini.cons_azucar_id"
+                  :estadoHigieneId.sync="
+                    form.riesgo_caries_ini.estado_higiene_id
+                  "
+                  :expCariesId.sync="form.riesgo_caries_ini.exp_caries_id"
+                  :nivelRiesgoId.sync="form.riesgo_caries_ini.nivel_riesgo_id"
+                  :indicepb.sync="form.riesgo_caries_ini.indice_pb"
+                  :indicepc.sync="form.riesgo_caries_ini.indice_pc"
+                  :ihos.sync="form.riesgo_caries_ini.iho_s"
+                  :indiceHigOral.sync="form.riesgo_caries_ini.indice_hig_oral"
+                ></RiesgoCariesForm>
+              </div>
             </div>
             <div v-show="!isStore" class="col-md-6 text-center">
               <strong>FINAL</strong>
-              <RiesgoCariesForm
-                :errors="form.errors"
-                :evaluacionId="form.id"
-                :consAzucarId.sync="form.riesgo_caries_fin.cons_azucar_id"
-                :estadoHigieneId.sync="form.riesgo_caries_fin.estado_higiene_id"
-                :expCariesId.sync="form.riesgo_caries_fin.exp_caries_id"
-                :nivelRiesgoId.sync="form.riesgo_caries_fin.nivel_riesgo_id"
-                :indicepb.sync="form.riesgo_caries_fin.indice_pb"
-                :indicepc.sync="form.riesgo_caries_fin.indice_pc"
-                :ihos.sync="form.riesgo_caries_fin.iho_s"
-                :indiceHigOral.sync="form.riesgo_caries_fin.indice_hig_oral"
-              ></RiesgoCariesForm>
+              <div class="col-12">
+                <RiesgoCariesForm
+                  tipo="fin"
+                  :errors="form.errors"
+                  :evaluacionId="form.id"
+                  :consAzucarId.sync="form.riesgo_caries_fin.cons_azucar_id"
+                  :estadoHigieneId.sync="
+                    form.riesgo_caries_fin.estado_higiene_id
+                  "
+                  :expCariesId.sync="form.riesgo_caries_fin.exp_caries_id"
+                  :nivelRiesgoId.sync="form.riesgo_caries_fin.nivel_riesgo_id"
+                  :indicepb.sync="form.riesgo_caries_fin.indice_pb"
+                  :indicepc.sync="form.riesgo_caries_fin.indice_pc"
+                  :ihos.sync="form.riesgo_caries_fin.iho_s"
+                  :indiceHigOral.sync="form.riesgo_caries_fin.indice_hig_oral"
+                ></RiesgoCariesForm>
+              </div>
             </div>
           </div>
         </v-tab-item>
@@ -392,6 +478,10 @@ export default {
       edad_gestacional: null,
       especialista_id: null,
       observaciones: null,
+      cariados: null,
+      perdidos: null,
+      obturados: null,
+      indice_cpod_ceod: null,
       riesgo_caries_ini: {
         id: null,
         evaluacion_id: null,
@@ -430,7 +520,12 @@ export default {
     RespHeaderDiag: [
       { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "5rem" },
       { text: "Nombre", value: "Descripcion", sortable: false },
-      { text: "Clasificación", value: "clasificacion", sortable: false, width: "10rem" },
+      {
+        text: "Clasificación",
+        value: "clasificacion",
+        sortable: false,
+        width: "10rem",
+      },
       { text: "", value: "actions", sortable: false, width: "5rem" },
     ],
     RespHeaders: [
@@ -442,8 +537,8 @@ export default {
   }),
   computed: {
     ...mapState({
-      condicionesRaw: (state) => state.odontoMod.condiciones,
-      secciones: (state) => state.odontoMod.secciones,
+      condicionesRaw: (state) => state.ceStore.odonto.condiciones,
+      secciones: (state) => state.ceStore.odonto.secciones,
     }),
     condiciones() {
       return this.condicionesRaw.filter((c) => c.no_seccion || c.header);
@@ -487,14 +582,14 @@ export default {
   },
   methods: {
     ...mapActions({
-      loadOdontograma: "odontoMod/LOAD_ODONTOGRAMA",
-      update: "odontoMod/PROCESS_CONDICIONES_DIENTE",
-      exportDientes: "odontoMod/EXPORT_DIENTES",
-      processDientesRaw: "odontoMod/PROCESS_DIENTES_RAW",
-      insertCondicion: "odontoMod/INSERT_CONDICION_DIENTE",
+      loadOdontograma: "ceStore/odonto/LOAD_ODONTOGRAMA",
+      update: "ceStore/odonto/PROCESS_CONDICIONES_DIENTE",
+      exportDientes: "ceStore/odonto/EXPORT_DIENTES",
+      processDientesRaw: "ceStore/odonto/PROCESS_DIENTES_RAW",
+      insertCondicion: "ceStore/odonto/INSERT_CONDICION_DIENTE",
     }),
     ...mapMutations({
-      setOdontograma: "odontoMod/SET_ODONTOGRAMA",
+      setOdontograma: "ceStore/odonto/SET_ODONTOGRAMA",
     }),
     cleanForm() {
       this.condicion = null;
@@ -696,4 +791,15 @@ export default {
 </script>
 
 <style scoped>
+.border-box {
+  border: thin solid #333;
+}
+
+.border-top {
+  border-top: thin solid #333;
+}
+
+.border-bottom {
+  border-bottom: thin solid #333;
+}
 </style>

@@ -68,7 +68,7 @@
 
 <script>
 export default {
-  props: ["nuevoFormulario"],
+  props: { nuevoFormulario: Boolean, default: true },
   data: () => ({
     items: [],
     itemsSelected: [],
@@ -77,15 +77,14 @@ export default {
     searchItemsSelected: "",
   }),
   watch: {
-    itemsSelected(val){
-      this.$store.commit('SET_EXAMENES_ORDEN',this.itemsSelected);
+    itemsSelected(val) {
+      this.$store.commit("SET_EXAMENES_ORDEN", this.itemsSelected);
     },
-    nuevoFormulario(val){
+    nuevoFormulario(val) {
       if (val) {
-        this.getExamenes();
-        this.itemsSelected = [];
+        this.reset();
       }
-    }
+    },
   },
   created() {
     this.getExamenes();
@@ -117,7 +116,10 @@ export default {
           // console.log(error.config);
         });
     },
-    save() {},
+    reset() {
+      this.getExamenes();
+      this.itemsSelected = [];
+    },
     add(item) {
       let index = this.items.indexOf(item);
       var itemRemovido = this.items.splice(index, 1);
@@ -130,7 +132,9 @@ export default {
       this.items = [];
     },
     remove(item) {
-      let index = this.itemsSelected.findIndex((x) => x.Descripcion === item.Descripcion);
+      let index = this.itemsSelected.findIndex(
+        (x) => x.Descripcion === item.Descripcion
+      );
       var itemRemovido = this.itemsSelected.splice(index, 1);
       this.items.push(itemRemovido[0]);
     },

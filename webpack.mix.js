@@ -27,6 +27,7 @@ mix.webpackConfig({
             '@moduleCE': path.resolve(__dirname, 'Modules/ConsultaExterna/Resources/assets/js'),
             '@common': path.resolve(__dirname, 'resources/js/components/common'),
             '@moduleRepo': path.resolve(__dirname, 'Modules/Repo/Resources/assets/js'),
+            '@moduleCaja': path.resolve(__dirname, 'Modules/Caja/Resources/assets/js'),
             '@': path.resolve(__dirname, 'resources/js'),
         }
     }

@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Models\Facturacion;
+
+use App\Models\Paciente;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
@@ -41,9 +43,9 @@ class CajaComprobantePago extends Model
         "Exoneraciones",
         "Adelantos",
         "idTipoFinanciamiento",
-        "fechaEmision",
+        /*"fechaEmision",
         "DNI",
-        "TieneCredito"
+        "TieneCredito"*/
     ];
 
     public static function detalleComprobante($serie, $correlativo)
@@ -53,5 +55,64 @@ class CajaComprobantePago extends Model
     public static function detalleComprobanteFarmacia($serie, $correlativo)
     {
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$serie', @NroDocumento='$correlativo';");
+    }
+    public function getRUCAttribute($value)
+    {
+        //REMOVE SPACES
+        return strlen(trim($value)) == 11 ? trim($value) : null;
+    }
+    public function getDNIAttribute($value)
+    {
+        //REMOVE SPACES
+        return strlen(trim($value)) == 8 ? trim($value) : null;
+    }
+
+    public function getfechaEmisionAttribute($value)
+    {
+        return $this->FechaCobranza;
+    }
+
+    public function getUrlEmisionFactControlAttribute()
+    {
+        $configuracion      = app('config')->get('facturacion');
+        $url = $configuracion['url'];
+        //dd($this);
+        $factControl = $this->facturacionElectronicaEmitida;
+        if ($factControl && $factControl->respuesta) {
+            $respuesta = json_decode($factControl->respuesta);
+            if ($respuesta->success) {
+                return $url . "print/document/{$respuesta->data->external_id}";
+            }
+        }
+
+        return null;
+    }
+    public function getUrlAnulacionFactControlAttribute()
+    {
+        $configuracion      = app('config')->get('facturacion');
+        $url = $configuracion['url'];
+        $factControl = $this->facturacionElectronicaAnulada;
+        if ($factControl && $factControl->respuesta && $factControl->respuesta->success) {
+            $respuesta = json_decode($factControl->respuesta);
+            $url .= $respuesta->data->url;
+
+            return $url . "print/document/{$respuesta->data->url}";
+        }
+
+        return null;
+    }
+
+    public function facturacionElectronicaEmitida()
+    {
+        return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago')->where('tipo_operacion', 1);
+    }
+    public function facturacionElectronicaAnulada()
+    {
+        return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago')->where('tipo_operacion', 2);
+    }
+
+    public function paciente()
+    {
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
     }
 }

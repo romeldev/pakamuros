@@ -158,12 +158,12 @@ export default {
   },
   methods: {
     ...mapActions({
-      loadOdontograma: "odontoMod/LOAD_ODONTOGRAMA",
-      updateDiente: "odontoMod/PROCESS_CONDICIONES_DIENTE",
-      updateDientes: "odontoMod/PROCESS_CONDICIONES_DIENTES",
+      loadOdontograma: "ceStore/odonto/LOAD_ODONTOGRAMA",
+      updateDiente: "ceStore/odonto/PROCESS_CONDICIONES_DIENTE",
+      updateDientes: "ceStore/odonto/PROCESS_CONDICIONES_DIENTES",
     }),
     ...mapMutations({
-      setOdontograma: "odontoMod/SET_ODONTOGRAMA",
+      setOdontograma: "ceStore/odonto/SET_ODONTOGRAMA",
     }),
     async init() {
       this.odontograma = await this.loadOdontograma();

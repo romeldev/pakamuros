@@ -73,6 +73,10 @@ class EvaluacionCRUDResource extends JsonResource
                 ];
             }),
             'observaciones' => $this->observaciones,
+            'cariados' => $this->cariados,
+            'perdidos' => $this->perdidos,
+            'obturados' => $this->obturados,
+            'indice_cpod_ceod' => $this->indice_cpod_ceod,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

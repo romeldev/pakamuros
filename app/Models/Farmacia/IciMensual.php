@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class IciMensual extends Model
 {
-    protected $connection   = "sqlsrv_sigh";
+    //protected $connection   = "sqlsrv_sigh";
     protected $table = 'ici_mensual';
     public $incrementing = false;
 
@@ -16,6 +16,6 @@ class IciMensual extends Model
 
     public function getProductoAttribute()
     {
-        return FactCatalogoBienesInsumos::find($this->idproducto)->Nombre;
+        return FactCatalogoBienesInsumos::Where('Codigo',$this->CODIGO_MED)->first()->Nombre;
     }
 }

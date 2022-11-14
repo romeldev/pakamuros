@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class IciMensualCabecera extends Model
 {
-    protected $connection = "sqlsrv_sigh";
+    //protected $connection = "sqlsrv_sigh";
     protected $table = 'ici_mensual_cabecera';
     public $incrementing = false;
     protected $appends = ["almacen_descripcion"];

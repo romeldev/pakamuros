@@ -55,10 +55,10 @@ class IntegracionFacturacionController extends Controller
 
         if (!empty($objComprobante->RUC)) {
             // Comprobante emitido con factura
-            $objProveedor = Proveedor::where('Ruc', $objComprobante->RUC)->firstOrFail();
+            $objProveedor = needle(Proveedor::where('Ruc', $objComprobante->RUC)->first());
             $cliente["codigo_tipo_documento_identidad"] = "6";
-            $cliente["numero_documento"] = $objProveedor->Ruc;
-            $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial;
+            $cliente["numero_documento"] = $objComprobante->RUC;
+            $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial ?? $objComprobante->RazonSocial;
             $cliente["codigo_pais"] = "PE";
             $cliente["ugibeo"] = "60801";
             $cliente["direccion"] = $objProveedor->direccion;
@@ -207,7 +207,7 @@ class IntegracionFacturacionController extends Controller
             $item_codigo_interno = $objDetalle->Codigo;
             $item_descripcion = $objDetalle->Nombre;
             $item_codigo_producto_sunat = null;
-            $item_unidad_de_medida = $objDetalle->EsCPT == 1 ? "ZZ" : "NIU";
+            $item_unidad_de_medida = !empty($objDetalle->idProductoCPT) ? "ZZ" : "NIU";
             $item_cantidad = $objDetalle->Cantidad;
             $item_valor_unitario = $objDetalle->PrecioUnitario;
             $item_codigo_tipo_precio = "01";
@@ -255,6 +255,12 @@ class IntegracionFacturacionController extends Controller
         $adicional_nombreCaja = "Nombre caja: {$objDetalle->nombreCaja}";
         $adicional_usuarioDespacho = "Usuario caja: {$objDetalle->UsuarioDespacho}";
         $comprobanteAPI["informacion_adicional"] = "$adicional_idCajero|$adicional_idCajaGestion|$adicional_nombreCaja|$adicional_usuarioDespacho";
+        if (isset($objComprobante->paciente)) {
+            $adicional_nombrepaciente =  "Nombre Paciente: ".needle($objComprobante->paciente)->FullName;
+            $adicional_docpaciente =  "Doc. Paciente: ".needle($objComprobante->paciente)->NroDocumento;
+            $comprobanteAPI["informacion_adicional"] .= "|$adicional_nombrepaciente|$adicional_docpaciente";
+        }
+        $comprobanteAPI["informacion_adicional"] .= "|Observaciones: $objComprobante->Observaciones";
 
         // Codificar JSON
         $comprobanteAPIJSON = json_encode($comprobanteAPI);
@@ -316,10 +322,10 @@ class IntegracionFacturacionController extends Controller
 
         if (!empty($objComprobante->RUC)) {
             // Comprobante emitido con factura
-            $objProveedor = Proveedor::where('Ruc', $objComprobante->RUC)->firstOrFail();
+            $objProveedor = needle(Proveedor::where('Ruc', $objComprobante->RUC)->first());
             $cliente["codigo_tipo_documento_identidad"] = "6";
             $cliente["numero_documento"] = $objProveedor->Ruc;
-            $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial;
+            $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial  ?? $objComprobante->RazonSocial;;
             $cliente["codigo_pais"] = "PE";
             $cliente["ugibeo"] = "60801";
             $cliente["direccion"] = $objProveedor->direccion;
@@ -390,9 +396,9 @@ class IntegracionFacturacionController extends Controller
         $totalesRest = array();
         // ######################################################################################
         // Solo enviar si existe un descuento registrado
-//        if ($objComprobante->Exoneraciones > 0.00) {
-//            $totalesRest["total_descuentos"]                = $objComprobante->Exoneraciones;
-//        }
+        //if ($objComprobante->Exoneraciones > 0.00) {
+        //    $totalesRest["total_descuentos"]                = $objComprobante->Exoneraciones;
+        //}
         // ######################################################################################
 
         $totalesRest["total_exportacion"] = 0.00;
@@ -425,7 +431,7 @@ class IntegracionFacturacionController extends Controller
             $item_codigo_interno = $objDetalle->Codigo;
             $item_descripcion = $objDetalle->Nombre;
             $item_codigo_producto_sunat = null;
-            $item_unidad_de_medida = $objDetalle->EsCPT == 1 ? "ZZ" : "NIU";
+            $item_unidad_de_medida = !empty($objDetalle->idProductoCPT) ? "ZZ" : "NIU";
             $item_cantidad = $objDetalle->Cantidad;
             $item_valor_unitario = $objDetalle->PrecioUnitario;
             $item_codigo_tipo_precio = "01";
@@ -627,7 +633,7 @@ class IntegracionFacturacionController extends Controller
         if ($empleado) {
             $key = $empleado->key_fact;
         }
-        $key = $key ?? 'W6HC6ZMAolYDBCl8ZleEulJvTS2hicRV1xToBV0qRVYCmKBgzp';
+        $key = $key ?? $configuracion["key_autorization"] ?? 'W6HC6ZMAolYDBCl8ZleEulJvTS2hicRV1xToBV0qRVYCmKBgzp';
 
         // *****************************************************************
         // *****************************************************************

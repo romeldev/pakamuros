@@ -17,7 +17,6 @@
                 item-value="id"
                 item-text="nombre"
                 persistent-hint
-                return-object
                 class="pr-4"
               ></v-select>
             </v-col>
@@ -119,14 +118,6 @@ export default {
     reglaNull: [],
     errors: [],
   }),
-  watch: {
-    showModal(val) {
-      if (val == true) {
-        this.paramBusPac = "";
-        this.tipBusSelecPac = { id: "ApeNom", nombre: "Apellidos y Nombres" };
-      }
-    },
-  },
   mounted() {
     // Combo
     this.tiposBusquedasPac = [
@@ -137,7 +128,7 @@ export default {
     ];
 
     // Opcion seleccionada del combo
-    this.tipBusSelecPac = { id: "ApeNom", nombre: "Apellidos y Nombres" };
+    this.tipBusSelecPac = "ApeNom";
 
     // Tabla
     this.headers = [
@@ -160,6 +151,8 @@ export default {
   methods: {
     initialForm() {
       this.items = [];
+      this.paramBusPac = "";
+      this.tipBusSelecPac = "ApeNom";
       this.pagination = { per_page: 6 };
     },
     async handlePageChange(value) {
@@ -183,6 +176,9 @@ export default {
       return new Form()
         .get(`/${this.apiResource}?${this.getQueryParameters()}`)
         .then(({ data }) => {
+          if (data.data.length == 1) {
+            this.addPaciente(data.data[0]);
+          }
           this.items = data.data;
           this.pagination = data.meta;
           this.pagination.per_page = parseInt(data.meta.per_page);
@@ -193,13 +189,18 @@ export default {
       return QueryString.stringify({
         page: this.pagination.current_page,
         per_page: this.pagination.per_page,
-        tipo: this.tipBusSelecPac.id,
+        tipo: this.tipBusSelecPac,
         parametro: this.paramBusPac,
         service: this.metaService,
       });
     },
-    openModal() {
+    openModal(data) {
       this.initialForm();
+      if (data && data.filter) {
+        this.tipBusSelecPac = data.filter.type;
+        this.paramBusPac = data.filter.parameter;
+        this.getRecordsByFilter(true);
+      }
       this.showModal = true;
     },
     addPaciente(item) {

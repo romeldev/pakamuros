@@ -46,19 +46,29 @@ class CajaController extends Controller
 
     public function buscarComprobante(Request $request)
     {
+        $configuracion      = app('config')->get('facturacion');
         try {
             $serie          = strtoupper($request->serie);
-            $correlativo    = str_pad($request->correlativo, 8, "0", STR_PAD_LEFT);
-            $comprobante    = CajaComprobantePago::where('NroSerie', $serie)->where('NroDocumento', $correlativo)->first();
+            $correlativo    = str_pad($request->correlativo, 6, "0", STR_PAD_LEFT);
+            $comprobante    = CajaComprobantePago::where('NroSerie', $serie)->where(DB::raw("RTRIM(NroDocumento)"), $correlativo)->first();
 
             if($comprobante)
             {
                 if($comprobante->IdEstadoComprobante == 4)
                 {
+                    $comprobante->append('urlEmisionFactControl');
                     return ['status' => 200, 'message' => "OK", 'resultado' => $comprobante];
                 }
                 else
                 {
+                    $factControl = $comprobante->facturacionElectronicaAnulada;
+                    if ($factControl && $factControl->respuesta) {
+                        $respuesta = json_decode($factControl->respuesta);
+                        // Agregar URL del sitio web
+                        $configuracion      = app('config')->get('facturacion');
+                        $respuesta->url = $configuracion['url'];
+                        return response()->json(['data'=>['respuesta'=>$respuesta] ,'status' => 500, 'message' => "El comprobante ya ha sido anulado/devuelto."]);
+                    }
                     throw new \Exception("El comprobante ya ha sido anulado/devuelto.");
                 }
             }
@@ -76,6 +86,7 @@ class CajaController extends Controller
 
     public function registrarNotaCredito(Request $request)
     {
+
         $idCajero           = $request->IdEmpleado;
         $idGestionCaja      = $request->IdGestionCaja;
         $idComprobantePago  = $request->IdComprobantePago;
@@ -115,12 +126,20 @@ class CajaController extends Controller
                 $cajaDevolucion->montoDevuelto = $objComprobante->Total;
                 $cajaDevolucion->montoTotal = $objComprobante->Total;
                 $cajaDevolucion->idUsuario = $idCajero;
+                $cajaDevolucion->fechaDevolucion = dateFormat(Carbon::now(), 'd-m-Y H:i:s');
                 $cajaDevolucion->motivo = $motivoNota;
                 $cajaDevolucion->IdGestionCaja = $idGestionCaja;
                 $cajaDevolucion->IdEstadoComprobante = $objComprobante->IdEstadoComprobante;
                 $cajaDevolucion->notaCreditoNumero = $respuesta->data->number;
                 $cajaDevolucion->external_id = $respuesta->data->external_id;
                 $cajaDevolucion->save();
+
+                $factEmisionControl = HGJFacturacionElectronicaControl::where('idComprobantePago', $idComprobantePago)->first();
+                $factAnulacionControl = $factEmisionControl->replicate();
+                $factAnulacionControl->tipo_operacion = 2;
+                $factAnulacionControl->fecha = dateFormat(Carbon::now(), 'd-m-Y H:i:s');
+                $factAnulacionControl->respuesta = json_encode($respuesta);
+                $factAnulacionControl->save();
 
                 return ['status' => 200, 'message' => "Nota de crédito generada satisfactoriamente", 'resultado' => $respuesta];
             }

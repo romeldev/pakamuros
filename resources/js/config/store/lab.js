@@ -16,6 +16,9 @@ export const lab = {
         },
     },
     actions: {
+        CLEAR_EXAMENES_ORDEN: ({ commit }) => {
+            commit("SET_EXAMENES_ORDEN", null);
+        }
     },
     mutations: {
         SET_PACIENTE(state, value) {

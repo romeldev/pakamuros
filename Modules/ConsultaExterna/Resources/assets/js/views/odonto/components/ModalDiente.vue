@@ -110,8 +110,8 @@ export default {
   }),
   computed: {
     ...mapState({
-      condicionesRaw: (state) => state.odontoMod.condiciones,
-      seccionesRaw: (state) => state.odontoMod.secciones,
+      condicionesRaw: (state) => state.ceStore.odonto.condiciones,
+      seccionesRaw: (state) => state.ceStore.odonto.secciones,
     }),
     tieneEstado() {
       if (this.condicionesRaw) {
@@ -164,10 +164,10 @@ export default {
   },
   methods: {
     ...mapMutations({
-      updateDiente: "odontoMod/SET_CONDICIONES_DIENTE",
+      updateDiente: "ceStore/odonto/SET_CONDICIONES_DIENTE",
     }),
     ...mapActions({
-      insertCondicion: "odontoMod/INSERT_CONDICION_DIENTE",
+      insertCondicion: "ceStore/odonto/INSERT_CONDICION_DIENTE",
     }),
     openModal(data) {
       this.show = true;

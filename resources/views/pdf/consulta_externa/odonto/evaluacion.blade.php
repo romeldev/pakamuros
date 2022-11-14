@@ -127,10 +127,10 @@ $factCatTratamientosGroped = $factCatTratamientos->groupBy('diagnostico_text');
         </thead>
         <tbody>
             <tr class="border-box">
-                <td class="border-box text-center">0</td>
-                <td class="border-box text-center">0</td>
-                <td class="border-box text-center">0</td>
-                <td class="border-box text-center">0</td>
+                <td class="border-box text-center">{{$evaluacion->cariados}}</td>
+                <td class="border-box text-center">{{$evaluacion->perdidos}}</td>
+                <td class="border-box text-center">{{$evaluacion->obturados}}</td>
+                <td class="border-box text-center">{{$evaluacion->indice_cpod_ceod}}</td>
             </tr>
         </tbody>
     </table>
@@ -165,14 +165,15 @@ $factCatTratamientosGroped = $factCatTratamientos->groupBy('diagnostico_text');
             @foreach ($factCatTratamientosGroped as $diag => $factCatTratamientos)
                 <tr>
                     <td class="border-bottom-1">
-                        <b>DIAGNÓSTICO: </b> {{ $diag }} ({{$factCatTratamientos[0]['CodigoCIE10']}})
+                        <b>DIAGNÓSTICO: </b> {{ $diag }} ({{ $factCatTratamientos[0]['CodigoCIE10'] }})
                     </td>
                 </tr>
                 <tr>
                     <td class="border-none">
                         <b>TRATAMIENTOS: </b>
                         @foreach ($factCatTratamientos as $factCatTratamiento)
-                        ({{ $factCatTratamiento['Codigo'] }}) {{ $factCatTratamiento['Nombre'] }} ,
+                            ({{ $factCatTratamiento['Codigo'] }})
+                            {{ $factCatTratamiento['Nombre'] }} ,
                         @endforeach
                     </td>
                 </tr>

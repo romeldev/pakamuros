@@ -243,8 +243,8 @@ export default {
   }),
   computed: {
     ...mapState({
-      condicionesRaw: (state) => state.odontoMod.condiciones,
-      secciones: (state) => state.odontoMod.secciones,
+      condicionesRaw: (state) => state.ceStore.odonto.condiciones,
+      secciones: (state) => state.ceStore.odonto.secciones,
     }),
     apiResourceWithId() {
       return `${this.apiResource}/${this.evaluacionId}`;
@@ -274,10 +274,10 @@ export default {
   },
   methods: {
     ...mapActions({
-      update: "odontoMod/PROCESS_CONDICIONES_DIENTE",
-      exportDientes: "odontoMod/EXPORT_DIENTES",
-      processDientesRaw: "odontoMod/PROCESS_DIENTES_RAW",
-      insertCondicion: "odontoMod/INSERT_CONDICION_DIENTE",
+      update: "ceStore/odonto/PROCESS_CONDICIONES_DIENTE",
+      exportDientes: "ceStore/odonto/EXPORT_DIENTES",
+      processDientesRaw: "ceStore/odonto/PROCESS_DIENTES_RAW",
+      insertCondicion: "ceStore/odonto/INSERT_CONDICION_DIENTE",
     }),
     closeForm() {
       this.dialog = false;

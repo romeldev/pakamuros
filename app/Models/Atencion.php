@@ -19,6 +19,7 @@ class Atencion extends Model
     protected $casts = [
         'IdServicioIngreso' => 'integer',
         'IdMedicoIngreso' => 'integer',
+        'idFuenteFinanciamiento' => 'integer',
         'IdPaciente' => 'integer',
     ];
 
@@ -107,7 +108,7 @@ class Atencion extends Model
 
     public function getFuenteFinanciamientoTextAttribute()
     {
-        return $this->fuenteFinanciamiento_sgh->Descripcion;
+        return needle($this->fuenteFinanciamiento_sgh)->Descripcion;
     }
 
     public function getServicioIngresoTextAttribute()

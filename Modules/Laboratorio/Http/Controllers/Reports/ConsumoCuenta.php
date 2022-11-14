@@ -142,7 +142,8 @@ class ConsumoCuenta  extends Controller
             $respuesta["nroHistoria"]           = $resultado->NroHistoriaClinica;
             $respuesta["nombrePaciente"]        = "{$resultado->ApellidoPaterno} {$resultado->ApellidoMaterno} {$resultado->PrimerNombre} {$resultado->SegundoNombre}";
             $respuesta["meses"]                 = $meses;
-            $respuesta["nroCuentaRelacionada"]  = $this->getNumeroCuentaRelacionada($nroCuenta);;
+            $respuesta["nroCuentaRelacionada"]  = [];
+            //$respuesta["nroCuentaRelacionada"]  = $this->getNumeroCuentaRelacionada($nroCuenta);;
             $respuesta["lista_atenciones"]      = $this->getListaAtenciones($nroCuenta);
             $respuesta                          = collect($respuesta);
             return ['status' => 200, 'message' => 'OK', 'result' => $respuesta];

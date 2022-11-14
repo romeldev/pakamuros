@@ -69,6 +69,30 @@
                     <td>Razón Social / Paciente</td>
                     <td>{{ comprobante.RazonSocial }}</td>
                 </tr>
+                <tr>
+                    <td>Imprimir formato 50mm</td>
+                    <td>
+                        <template v-if="comprobante.urlEmisionFactControl">
+                          <a :href="`${comprobante.urlEmisionFactControl}/ticket_50`" target="_blank">Click aquí</a>
+                        </template>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Imprimir formato 80MM</td>
+                    <td>
+                        <template v-if="comprobante.urlEmisionFactControl">
+                          <a :href="`${comprobante.urlEmisionFactControl}/ticket`" target="_blank">Click aquí</a>
+                        </template>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Imprimir formato A4</td>
+                    <td>
+                        <template v-if="comprobante.urlEmisionFactControl">
+                          <a :href="`${comprobante.urlEmisionFactControl}/a4`" target="_blank">Click aquí</a>
+                        </template>
+                    </td>
+                </tr>
             </table>
         </div>
 
@@ -156,7 +180,8 @@ export default {
             NroSerie: '',
             NroDocumento: '',
             RazonSocial: '',
-            Total: ''
+            Total: '',
+            urlEmisionFactControl: '',
         },
         notaCredito: {
             data: {
@@ -222,6 +247,10 @@ export default {
                         this.mostrarFragmentoPagina = 2;
                         this.toastSuccess("Comprobante identificado satisfactoriamente");
                     } else {
+                        if (data.data && data.data.respuesta) {
+                            this.notaCredito = data.data.respuesta;
+                            this.mostrarFragmentoPagina = 3;
+                        }
                         this.toastError(data.message);
                     }
                 })
@@ -262,13 +291,13 @@ export default {
                             this.notaCredito = data.resultado;
                             this.mostrarFragmentoPagina = 3;
                             this.toastSuccess(data.message);
-                            this.loadingRegistrarNota = false;
                         } else {
                             this.toastError(data.message);
                         }
                     })
                     .finally(() => {
                         this.loadingBuscarComprobante = false;
+                        this.loadingRegistrarNota = false;
                     });
             }
             else

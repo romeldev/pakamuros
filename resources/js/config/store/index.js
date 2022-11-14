@@ -11,7 +11,8 @@ import { config } from './config';
 import { lab } from './lab';
 import { notification } from './notification';
 import { log } from './log';
-import { odontoMod } from '@moduleCE/plugins/store';
+//import { odontoMod } from '@moduleCE/plugins/store';
+import { ceStore } from "@moduleCE/store";
 import { emergencia } from '@moduleEmer/store/index';
 import { repo } from '@moduleRepo/store/index';
 
@@ -31,7 +32,7 @@ export default new Vuex.Store({
         lab,
         notification,
         log,
-        odontoMod: odontoMod,
+        ceStore,
         emergencia,
         repo,
     },

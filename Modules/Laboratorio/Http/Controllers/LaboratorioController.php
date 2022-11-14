@@ -18,7 +18,8 @@ class LaboratorioController extends Controller
     public function BuscarComprobantesPorNroSerie(Request $request)
     {
         $serie = $request->serie;
-        $correlativo = $request->nro_doc;
+        $correlativo    = str_pad($request->nro_doc, 6, "0", STR_PAD_LEFT);
+        //$correlativo = $request->nro_doc;
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion ?,?", [$serie, $correlativo]);
         $resultado = collect($resultado);
         $groups = $resultado->groupBy('idOrdenPago');
@@ -28,26 +29,34 @@ class LaboratorioController extends Controller
             $fecha = "";
             $paciente = null;
             $edad = null;
+            $sexo = null;
+            $DireccionDomicilio = null;
             if ($value->NroHistoriaClinica != null) {
                 $paciente = Paciente::firstWhere('NroHistoriaClinica', $value->NroHistoriaClinica);
                 $fecha = $paciente->FechaNacimiento;
-                $edad = $paciente->Edad;
+                $edad = $paciente->EdadText;
                 $full_name .= $paciente->SegundoNombre != null ? " $paciente->SegundoNombre" : '';
                 $full_name .= $paciente->TercerNombre != null ? " $paciente->TercerNombre" : '';
                 $fecha = Carbon::parse($fecha)->format('Y-m-d');
+                $sexo = needle($paciente->TipoSexo)->Descripcion;
+                $DireccionDomicilio = $paciente->DireccionDomicilio;
             }
             return [
                 [
                     'idOrdenPago'        => $key, // $key is what we grouped by, it'll be constant by each  group of rows
-                    'NroDocumento'       => strlen($value->DniPaciente) > 1 ? $value->DniPaciente : $value->DNI,
+                    'NroDocumento'       => strlen($value->DniPaciente) > 1 ? $value->DniPaciente : $value->RUC,
                     'IdPaciente'         => $value->IdPaciente ?? 0,
                     'NroHistoriaClinica' => $value->NroHistoriaClinica ?? 0,
                     'IdCuentaAtencion'   => $value->IdCuentaAtencion,
+                    'IdAtencion'         => $value->IdCuentaAtencion,
                     'FechaNacimiento'    => $fecha,
                     'Edad'               => $edad,
                     'IdTipoSexo'         => $value->NroHistoriaClinica != null ? ($paciente->IdTipoSexo == 2 ? 0 : 1) : 1,
+                    'Sexo'               => $sexo,
                     'serie'              => $value->NroSerie,
                     'nro_doc'            => $value->NroDocumento,
+                    'IdTipoSeguro'       => 1,
+                    'DireccionDomicilio' => $DireccionDomicilio,
                     'ApellidosNombres'   => $value->ApellidoPaterno != null ? $full_name : $value->RazonSocial,
                     'detalles'           => $group
                 ]
