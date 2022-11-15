@@ -218,6 +218,11 @@ class Paciente extends ModelSIGH {
         );
     }
 
+    public function episodioDetalles()
+    {
+        return $this->hasMany(EpisodioDetalle::class, 'idPaciente', 'IdPaciente');
+    }
+
     public function historia()
     {
         return $this->belongsTo(HistoriaClinica::class, 'NroHistoriaClinica', 'NroHistoriaClinica')->withDefault();

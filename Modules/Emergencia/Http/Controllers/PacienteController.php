@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\PacienteRequest;
+use Modules\Emergencia\Http\Resources\EpisodioClinicoResource;
+use Modules\Emergencia\Http\Resources\EpisodiosClinicos;
 use Modules\Emergencia\Http\Resources\PacienteAntecedentesResource;
 use Modules\Emergencia\Http\Resources\PacienteDetalleAtencionResource;
 use Modules\Emergencia\Http\Resources\PacienteInfoResource;
@@ -137,5 +139,15 @@ class PacienteController extends Controller
         }
 
         return response()->json($data);
+    }
+
+    public function getEpisodiosClinicos(Paciente $paciente)
+    {
+        $data = $paciente->episodioDetalles()
+            ->with(['paciente', 'atencion.tipoServicio', 'episodio'])
+            ->where('idPaciente', 79155)
+            ->orderBy('idEpisodio', 'desc')
+            ->get();
+        return EpisodioClinicoResource::collection($data);
     }
 }

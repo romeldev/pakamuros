@@ -3,10 +3,11 @@
 namespace App\SIGH\SIGHCommon;
 
 use App\Models\ModelSIGH;
+use App\SIGH\SIGHMaster\OrdenDx;
 use App\SIGH\SIGHMaster\SubClasificacionDx;
 
-
 class AtencionDiagnostico extends ModelSIGH {
+
     protected $table = 'AtencionesDiagnosticos';
 
     protected $primaryKey = 'IdAtencionDiagnostico';
@@ -19,6 +20,7 @@ class AtencionDiagnostico extends ModelSIGH {
         'labConfHIS',
         'GrupoHIS',
         'SubGrupoHIS',
+        'idordenDx'
     ];
 
     protected $casts = [
@@ -26,6 +28,7 @@ class AtencionDiagnostico extends ModelSIGH {
         'IdClasificacionDx' => 'integer',
         'IdDiagnostico' => 'integer',
         'IdSubclasificacionDx' => 'integer',
+        'idordenDx' => 'integer',
     ];
 
     public function diagnostico()
@@ -36,5 +39,10 @@ class AtencionDiagnostico extends ModelSIGH {
     public function subClasificacionDx()
     {
         return $this->belongsTo(SubClasificacionDx::class, 'IdSubclasificacionDx', 'IdSubclasificacionDx')->withDefault();
+    }
+
+    public function ordenDx()
+    {
+        return $this->belongsTo(OrdenDx::class, 'idordenDx', 'IdOrdenDx')->withDefault();
     }
 }

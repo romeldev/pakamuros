@@ -27,7 +27,8 @@ class SubClasificacionDx extends ModelSIGH {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdSubclasificacionDx,
-                'text'  => $item->Descripcion
+                'text'  => $item->Descripcion,
+                'text2'  => $item->Codigo.' - '.$item->Descripcion,
             ];
         });
     }

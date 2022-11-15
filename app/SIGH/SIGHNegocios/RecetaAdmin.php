@@ -17,8 +17,7 @@ class RecetaAdmin extends Receta {
 
 
         $diasVigencia = parametro(356)?? 0;
-        $fechaVigencia = $FechaReceta->addDays($diasVigencia);
-        // dd($FechaReceta, $fechaVigencia);
+        $fechaVigencia = $FechaReceta->copy()->addDays($diasVigencia);
 
         $this->IdPuntoCarga = $IdPuntoCarga;
         $this->FechaReceta = $FechaReceta;
@@ -26,7 +25,7 @@ class RecetaAdmin extends Receta {
         $this->idServicioReceta = $IdServicio;
         $this->idMedicoReceta = $IdMedico;
         $this->idEstado = 1; // Registrado
-        $this->fechaVigencia = Parametro::find(356);
+        $this->fechaVigencia = $fechaVigencia;
         $this->save();
 
         $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuenta);

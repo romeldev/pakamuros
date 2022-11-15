@@ -235,6 +235,15 @@ class Atencion extends ModelSIGH {
         return $this->hasMany(AtencionNacimiento::class, 'IdAtencion', 'IdAtencion');
     }
 
+    public function diagnosticosEgreso(): HasMany
+    {
+        return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')
+            ->whereHas('subClasificacionDx', function($query){
+                return $query->where('IdTipoServicio', 3);
+            })
+            ->whereIn('IdClasificacionDx', [3, 4, 5]);
+    }
+
     //TODO: deprecated
     public function factOrdenServicio()
     {
@@ -275,6 +284,30 @@ class Atencion extends ModelSIGH {
     {
         $fechaHora = Carbon::parse($this->FechaIngreso->format('d-m-Y').' '.$this->HoraIngreso);
         return $fechaHora;
+    }
+
+    public function getFechaHoraEgresoAttribute()
+    {
+        if($this->FechaEgreso){
+            if($this->HoraEgreso){
+                return Carbon::parse($this->FechaEgreso->format('d-m-Y').' '.$this->HoraEgreso);
+            }else{
+                return $this->FechaEgreso;
+            }
+        }
+        return null;
+    }
+
+    public function getFechaHoraEgresoAdministrativoAttribute()
+    {
+        if($this->FechaEgresoAdministrativo) {
+            if($this->HoraEgresoAdministrativo){
+                return Carbon::parse($this->FechaEgresoAdministrativo->format('d-m-Y').' '.$this->HoraEgresoAdministrativo);
+            }else{
+                return $this->FechaEgresoAdministrativo;
+            }
+        }
+        return null;
     }
 
 }

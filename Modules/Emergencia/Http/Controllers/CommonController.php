@@ -14,6 +14,8 @@ use App\SIGH\SIGHCommon\Servicio;
 use App\SIGH\SIGHCommon\Tarifa;
 use App\SIGH\SIGHCommon\TipoFinanciamiento;
 use App\SIGH\SIGHMaster\CatalogoPaquete;
+use App\SIGH\SIGHMaster\CondicionAlta;
+use App\SIGH\SIGHMaster\DestinoAtencion;
 use App\SIGH\SIGHMaster\DocIdentidad;
 use App\SIGH\SIGHMaster\Edad;
 use App\SIGH\SIGHMaster\EstadoCivil;
@@ -24,6 +26,7 @@ use App\SIGH\SIGHMaster\Gravedad;
 use App\SIGH\SIGHMaster\Idioma;
 use App\SIGH\SIGHMaster\NumeracionHistoria;
 use App\SIGH\SIGHMaster\Ocupacion;
+use App\SIGH\SIGHMaster\OrdenDx;
 use App\SIGH\SIGHMaster\OrigenAtencion;
 use App\SIGH\SIGHMaster\Pais;
 use App\SIGH\SIGHMaster\Procedencia;
@@ -32,6 +35,7 @@ use App\SIGH\SIGHMaster\RecetaVia;
 use App\SIGH\SIGHMaster\Sexo;
 use App\SIGH\SIGHMaster\SubClasificacionDx;
 use App\SIGH\SIGHMaster\SuSaludUPS;
+use App\SIGH\SIGHMaster\TipoAlta;
 use App\SIGH\SIGHMaster\TipoReferencia;
 use App\SIGH\SIGHMaster\TipoServicio;
 use App\SIGH\SIGHModels\Enfermeria\CatalogoDominio;
@@ -475,6 +479,37 @@ class CommonController extends Controller
     public function getMetaVisitaForm($request)
     {
         $data['dominios'] = CatalogoDominio::with(['catalogoVariables.valoresCombo'])->get();
+        return response()->json($data);
+    }
+
+    public function getMetaAltaForm($request)
+    {
+        $data['tiposDxEgreso'] = SubClasificacionDx::where([
+            'IdTipoServicio' => 3,
+            'IdClasificacionDx' => 3
+        ])->whereNotIn('IdSubclasificacionDx', [301, 302])->displaySelect();
+
+        $data['tiposDxMortalidad'] = SubClasificacionDx::where([
+            'IdTipoServicio' => 3,
+            'IdClasificacionDx' => 4
+        ])->displaySelect();
+
+        $data['tiposDxMuerteFetal'] = SubClasificacionDx::where([
+            'IdTipoServicio' => 3,
+            'IdClasificacionDx' => 5
+        ])->displaySelect();
+
+        $data['tiposDxComplicaciones'] = SubClasificacionDx::where([
+            'IdTipoServicio' => 3,
+            'IdClasificacionDx' => 6
+        ])->displaySelect();
+
+        $data['ordenesDx'] = OrdenDx::displaySelect();
+
+        $data['tiposReferencia'] = TipoReferencia::displaySelect();
+        $data['destinosAtencion'] = DestinoAtencion::where('IdTipoServicio', 2)->displaySelect();
+        $data['tiposAlta'] = TipoAlta::displaySelect();
+        $data['condicionesAlta'] = CondicionAlta::displaySelect();
         return response()->json($data);
     }
 }

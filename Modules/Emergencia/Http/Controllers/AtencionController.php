@@ -12,6 +12,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\AtencionRequest;
 use Modules\Emergencia\Http\Resources\AnamnesisResource;
+use Modules\Emergencia\Http\Resources\AtencionAltaResource;
 use Modules\Emergencia\Http\Resources\AtencionEnRecetaResource;
 use Modules\Emergencia\Http\Resources\AtencionFormResource;
 use Modules\Emergencia\Http\Resources\AtencionInfoResource;
@@ -149,6 +150,16 @@ class AtencionController extends Controller
     public function showInConsulta(Atencion $atencion)
     {
         return new AtencionShowInConsultaResource($atencion);
+    }
+
+    public function showInAlta(Atencion $atencion)
+    {
+        $atencion->load([
+            'diagnosticosEgreso.diagnostico',
+            'diagnosticosEgreso.subClasificacionDx',
+            'diagnosticosEgreso.ordenDx',
+        ]);
+        return new AtencionAltaResource($atencion);
     }
 
     public function destroy($id)

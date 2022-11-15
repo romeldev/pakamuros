@@ -48,30 +48,6 @@ class AtencionDatosAdicionales extends ModelSIGH {
         'referenciaOdniMedico',
         'acompanianteDNI',
         'emergenciaCorrelativo',
-
-        // 'idAtencion',
-        // 'DireccionDomicilio',
-        // 'NombreAcompaniante',
-        // 'Observacion',
-        // 'ProximaCita',
-        // 'NumeroDeHijos',
-        // 'IdSiaSis',
-        // 'FuaCodigoPrestacion',
-        // 'SisCodigo',
-        // 'IdTipoReferenciaDestino',
-        // 'IdTipoReferenciaOrigen',
-        // 'IdEstablecimientoDestino',
-        // 'IdEstablecimientoOrigen',
-        // 'IdEstablecimientoNoMinsaDestino',
-        // 'IdEstablecimientoNoMinsaOrigen',
-        // 'HuboInfeccionIntraHospitalaria',
-        // 'TieneNecropsia',
-        // 'IdMedicoRespNacimiento',
-        // 'RecienNacido',
-        // 'NroReferenciaOrigen',
-        // 'NroReferenciaDestino',
-        // 'SeImprimioFicha',
-        // 'NroExpediente', // GR 0402018
     ];
 
     protected $casts = [
@@ -88,5 +64,10 @@ class AtencionDatosAdicionales extends ModelSIGH {
     public function establecimientoOrigen()
     {
         return $this->belongsTo(Establecimiento::class, 'IdEstablecimientoOrigen', 'IdEstablecimiento');
+    }
+
+    public function establecimientoDestino()
+    {
+        return $this->belongsTo(Establecimiento::class, 'IdEstablecimientoDestino', 'IdEstablecimiento');
     }
 }

@@ -1,1 +1,743 @@
-(window.webpackJsonp=window.webpackJsonp||[]).push([[10],{"rji/":function(t,e,o){"use strict";o.r(e);var r=o("o0o1"),n=o.n(r);function a(t,e){var o=Object.keys(t);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(t);e&&(r=r.filter((function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable}))),o.push.apply(o,r)}return o}function i(t,e,o){return e in t?Object.defineProperty(t,e,{value:o,enumerable:!0,configurable:!0,writable:!0}):t[e]=o,t}function s(t,e,o,r,n,a,i){try{var s=t[a](i),l=s.value}catch(t){return void o(t)}s.done?e(l):Promise.resolve(l).then(r,n)}var l={props:{form:{type:Object,required:!0},donwload:{type:Boolean,default:!1},resource:{type:String,required:!0}},data:function(){return{see_more:!0,loading_submit:!1,almacenes:new Array,records:new Array,periods:[{value:"month",text:"Por mes"},{value:"between_months",text:"Entre meses"},{value:"date",text:"Por fecha"},{value:"between_dates",text:"Entre fechas"}],pickerOptionsDates:{disabledDate:function(t){return t=Moment(t).format("YYYY-MM-DD"),(void 0).form.date_start>t}}}},mounted:function(){var t,e=this;return(t=n.a.mark((function t(){return n.a.wrap((function(t){for(;;)switch(t.prev=t.next){case 0:return t.next=2,axios.get("/".concat(e.resource,"/filter")).then((function(t){e.almacenes=t.data.almacenes}));case 2:case"end":return t.stop()}}),t)})),function(){var e=this,o=arguments;return new Promise((function(r,n){var a=t.apply(e,o);function i(t){s(a,r,n,i,l,"next",t)}function l(t){s(a,r,n,i,l,"throw",t)}i(void 0)}))})()},methods:{clickSeeMore:function(){this.see_more=!this.see_more},clickDownload:function(t){var e=QueryString.stringify(function(t){for(var e=1;e<arguments.length;e++){var o=null!=arguments[e]?arguments[e]:{};e%2?a(Object(o),!0).forEach((function(e){i(t,e,o[e])})):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(o)):a(Object(o)).forEach((function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(o,e))}))}return t}({},this.form));window.open("/".concat(this.resource,"/").concat(t,"/?").concat(e),"_blank")},changeDisabledDates:function(){this.form.date_end<this.form.date_start&&(this.form.date_end=this.form.date_start)},changeDisabledMonths:function(){this.form.month_end<this.form.month_start&&(this.form.month_end=this.form.month_start)},changePeriod:function(){"month"===this.form.period&&(this.form.month_start=Moment().format("YYYY-MM"),this.form.month_end=Moment().format("YYYY-MM")),"between_months"===this.form.period&&(this.form.month_start=Moment().startOf("year").format("YYYY-MM"),this.form.month_end=Moment().endOf("year").format("YYYY-MM")),"date"===this.form.period&&(this.form.date_start=Moment().format("YYYY-MM-DD"),this.form.date_end=Moment().format("YYYY-MM-DD")),"between_dates"===this.form.period&&(this.form.date_start=Moment().startOf("month").format("YYYY-MM-DD"),this.form.date_end=Moment().endOf("month").format("YYYY-MM-DD"))}}},c=o("KHd+"),d=Object(c.a)(l,(function(){var t=this,e=t.$createElement,o=t._self._c||e;return o("div",{staticClass:"row"},[o("div",{staticClass:"col-md-12 col-lg-12 col-xl-12"},[o("div",{staticClass:"row justify-content-between"},[o("div",{staticClass:"col-lg-8 col-md-8 py-1"},[o("div",{staticClass:"form-group my-0"},[o("v-chip",{attrs:{label:"",outlined:""}},[o("v-icon",{attrs:{left:""}},[t._v(" mdi-label ")]),t._v(" "),t._t("title")],2),t._v(" "),t._m(0),t._v(" "),t.see_more?[o("a",{staticClass:"control-label font-weight-bold text-info font-custom",on:{click:t.clickSeeMore}},[o("strong",[t._v(" [- Ver menos]")])])]:[o("a",{staticClass:"control-label font-weight-bold text-info font-custom",on:{click:t.clickSeeMore}},[o("strong",[t._v(" [+ Ver más]")])])]],2)]),t._v(" "),o("div",{staticClass:"col-2 py-1"},[o("div",{staticClass:"form-group my-0"},[o("v-btn",{attrs:{small:"",color:"primary"},on:{click:function(e){return t.$emit("crudClicked",{action:"create"})}}},[o("v-icon",{attrs:{left:""}},[t._v(" mdi-file-outline ")]),t._v("\n            AGREGAR\n          ")],1)],1)])]),t._v(" "),t.see_more?o("div",{staticClass:"row mt-2"},[[o("div",{staticClass:"col-md-4 col-lg-3"},[o("v-autocomplete",{attrs:{items:t.almacenes,label:"Farmacia","hide-details":"",dense:"",outlined:"",clearable:"","item-value":"idAlmacen","item-text":"descripcion"},model:{value:t.form.almacen_id,callback:function(e){t.$set(t.form,"almacen_id",e)},expression:"form.almacen_id"}})],1)],t._v(" "),o("div",{staticClass:"col-md-3 col-lg-2"},[o("v-select",{attrs:{items:t.periods,label:"Periodo","hide-details":"",dense:"",outlined:""},on:{change:t.changePeriod},model:{value:t.form.period,callback:function(e){t.$set(t.form,"period",e)},expression:"form.period"}})],1),t._v(" "),"month"===t.form.period||"between_months"===t.form.period?[o("div",{staticClass:"col-md-4 col-lg-2"},[o("v-text-field",{attrs:{type:"month","value-format":"yyyy-MM",format:"MM/yyyy",label:"Mes de","hide-details":"",dense:"",outlined:""},on:{change:t.changeDisabledMonths},model:{value:t.form.month_start,callback:function(e){t.$set(t.form,"month_start",e)},expression:"form.month_start"}})],1)]:t._e(),t._v(" "),"between_months"===t.form.period?[o("div",{staticClass:"col-md-4 col-lg-2"},[o("v-text-field",{attrs:{type:"month","picker-options":t.pickerOptionsMonths,"value-format":"yyyy-MM",format:"MM/yyyy",label:"Mes al","hide-details":"",dense:"",outlined:""},model:{value:t.form.month_end,callback:function(e){t.$set(t.form,"month_end",e)},expression:"form.month_end"}})],1)]:t._e(),t._v(" "),"date"===t.form.period||"between_dates"===t.form.period?[o("div",{staticClass:"col-md-4 col-lg-2"},[o("v-text-field",{attrs:{type:"date","value-format":"yyyy-MM-dd",format:"dd/MM/yyyy",label:"Fecha del","hide-details":"",dense:"",outlined:""},on:{change:t.changeDisabledDates},model:{value:t.form.date_start,callback:function(e){t.$set(t.form,"date_start",e)},expression:"form.date_start"}})],1)]:t._e(),t._v(" "),"between_dates"===t.form.period?[o("div",{staticClass:"col-md-4 col-lg-2"},[o("v-text-field",{attrs:{type:"date","picker-options":t.pickerOptionsDates,"value-format":"yyyy-MM-dd",format:"dd/MM/yyyy",label:"Fecha al","hide-details":"",dense:"",outlined:""},model:{value:t.form.date_end,callback:function(e){t.$set(t.form,"date_end",e)},expression:"form.date_end"}})],1)]:t._e(),t._v(" "),o("div",{staticClass:"col-md-4 col-lg-2"},[o("v-btn",{attrs:{color:"primary",loading:t.loading_submit,outlined:""},on:{click:function(e){return e.preventDefault(),t.$emit("clicked")}}},[o("v-icon",{attrs:{left:""}},[t._v(" mdi-magnify ")]),t._v("\n          Buscar\n        ")],1)],1)],2):t._e()]),t._v(" "),t.donwload?o("div",{staticClass:"col-12"},[[o("v-btn",{attrs:{color:"error",disabled:"",loading:t.loading_submit},on:{click:function(e){return e.preventDefault(),t.clickDownload("pdf")}}},[o("v-icon",{attrs:{left:""}},[t._v(" mdi-file-pdf ")]),t._v("Exportar PDF")],1),t._v(" "),o("v-btn",{attrs:{color:"success",loading:t.loading_submit},on:{click:function(e){return e.preventDefault(),t.clickDownload("excel")}}},[o("v-icon",{attrs:{left:""}},[t._v(" mdi-microsoft-excel ")]),t._v("Exportar Excel")],1)]],2):t._e()])}),[function(){var t=this.$createElement,e=this._self._c||t;return e("label",{staticClass:"control-label font-custom"},[e("strong",[this._v("Filtros de busqueda ")])])}],!1,null,null,null);e.default=d.exports}}]);
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([[10],{
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+
+
+var _this = undefined;
+
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    form: {
+      type: Object,
+      required: true
+    },
+    donwload: {
+      type: Boolean,
+      "default": false
+    },
+    resource: {
+      type: String,
+      required: true
+    }
+  },
+  data: function data() {
+    return {
+      see_more: true,
+      loading_submit: false,
+      meta: new Array(),
+      records: new Array(),
+      periods: [{
+        value: "month",
+        text: "Por mes"
+      }, {
+        value: "between_months",
+        text: "Entre meses"
+      }, {
+        value: "date",
+        text: "Por fecha"
+      }, {
+        value: "between_dates",
+        text: "Entre fechas"
+      }],
+      pickerOptionsDates: {
+        disabledDate: function disabledDate(time) {
+          time = Moment(time).format("YYYY-MM-DD");
+          return _this.form.date_start > time;
+        }
+      }
+    };
+  },
+  mounted: function mounted() {
+    var _this2 = this;
+
+    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+        while (1) {
+          switch (_context.prev = _context.next) {
+            case 0:
+              _context.next = 2;
+              return axios.get("/".concat(_this2.resource, "/filter")).then(function (response) {
+                _this2.meta = response.data;
+              });
+
+            case 2:
+            case "end":
+              return _context.stop();
+          }
+        }
+      }, _callee);
+    }))();
+  },
+  methods: {
+    clickSeeMore: function clickSeeMore() {
+      this.see_more = this.see_more ? false : true;
+    },
+    clickDownload: function clickDownload(type) {
+      var query = QueryString.stringify(_objectSpread({}, this.form));
+      window.open("/".concat(this.resource, "/").concat(type, "/?").concat(query), "_blank");
+    },
+    changeDisabledDates: function changeDisabledDates() {
+      if (this.form.date_end < this.form.date_start) {
+        this.form.date_end = this.form.date_start;
+      } // this.loadAll();
+
+    },
+    changeDisabledMonths: function changeDisabledMonths() {
+      if (this.form.month_end < this.form.month_start) {
+        this.form.month_end = this.form.month_start;
+      } // this.loadAll();
+
+    },
+    changePeriod: function changePeriod() {
+      if (this.form.period === "month") {
+        this.form.month_start = Moment().format("YYYY-MM");
+        this.form.month_end = Moment().format("YYYY-MM");
+      }
+
+      if (this.form.period === "between_months") {
+        this.form.month_start = Moment().startOf("year").format("YYYY-MM"); //'2019-01';
+
+        this.form.month_end = Moment().endOf("year").format("YYYY-MM");
+      }
+
+      if (this.form.period === "date") {
+        this.form.date_start = Moment().format("YYYY-MM-DD");
+        this.form.date_end = Moment().format("YYYY-MM-DD");
+      }
+
+      if (this.form.period === "between_dates") {
+        this.form.date_start = Moment().startOf("month").format("YYYY-MM-DD");
+        this.form.date_end = Moment().endOf("month").format("YYYY-MM-DD");
+      } // this.loadAll();
+
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=template&id=836c8bcc&":
+/*!*******************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=template&id=836c8bcc& ***!
+  \*******************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("div", { staticClass: "row" }, [
+    _c("div", { staticClass: "col-md-12 col-lg-12 col-xl-12" }, [
+      _c("div", { staticClass: "row" }, [
+        _c("div", { staticClass: "col-lg-8 col-md-8 py-1" }, [
+          _c(
+            "div",
+            { staticClass: "form-group my-0" },
+            [
+              _vm._m(0),
+              _vm._v(" "),
+              !_vm.see_more
+                ? [
+                    _c(
+                      "a",
+                      {
+                        staticClass:
+                          "control-label font-weight-bold text-info font-custom",
+                        on: { click: _vm.clickSeeMore }
+                      },
+                      [_c("strong", [_vm._v(" [+ Ver más]")])]
+                    )
+                  ]
+                : [
+                    _c(
+                      "a",
+                      {
+                        staticClass:
+                          "control-label font-weight-bold text-info font-custom",
+                        on: { click: _vm.clickSeeMore }
+                      },
+                      [_c("strong", [_vm._v(" [- Ver menos]")])]
+                    )
+                  ]
+            ],
+            2
+          )
+        ])
+      ]),
+      _vm._v(" "),
+      _vm.see_more
+        ? _c(
+            "div",
+            { staticClass: "row mt-2" },
+            [
+              [
+                _c(
+                  "div",
+                  { staticClass: "col-md-4 col-lg-3" },
+                  [
+                    _c("v-autocomplete", {
+                      attrs: {
+                        items: _vm.meta.almacenes,
+                        label: "Farmacia",
+                        "hide-details": "",
+                        dense: "",
+                        outlined: "",
+                        clearable: "",
+                        "item-value": "idAlmacen",
+                        "item-text": "descripcion"
+                      },
+                      model: {
+                        value: _vm.form.almacen_id,
+                        callback: function($$v) {
+                          _vm.$set(_vm.form, "almacen_id", $$v)
+                        },
+                        expression: "form.almacen_id"
+                      }
+                    })
+                  ],
+                  1
+                )
+              ],
+              _vm._v(" "),
+              [
+                _c(
+                  "div",
+                  { staticClass: "col-md-4 col-lg-3" },
+                  [
+                    _c("v-autocomplete", {
+                      attrs: {
+                        items: _vm.meta.conceptos,
+                        label: "Concepto",
+                        "hide-details": "",
+                        dense: "",
+                        outlined: "",
+                        clearable: "",
+                        "item-value": "idTipoConcepto",
+                        "item-text": "Concepto"
+                      },
+                      model: {
+                        value: _vm.form.concepto_id,
+                        callback: function($$v) {
+                          _vm.$set(_vm.form, "concepto_id", $$v)
+                        },
+                        expression: "form.concepto_id"
+                      }
+                    })
+                  ],
+                  1
+                )
+              ],
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "col-md-3 col-lg-2" },
+                [
+                  _c("v-select", {
+                    attrs: {
+                      items: _vm.periods,
+                      label: "Periodo",
+                      "hide-details": "",
+                      dense: "",
+                      outlined: ""
+                    },
+                    on: { change: _vm.changePeriod },
+                    model: {
+                      value: _vm.form.period,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "period", $$v)
+                      },
+                      expression: "form.period"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _vm.form.period === "month" ||
+              _vm.form.period === "between_months"
+                ? [
+                    _c(
+                      "div",
+                      { staticClass: "col-md-4 col-lg-2" },
+                      [
+                        _c("v-text-field", {
+                          attrs: {
+                            type: "month",
+                            "value-format": "yyyy-MM",
+                            format: "MM/yyyy",
+                            label: "Mes de",
+                            "hide-details": "",
+                            dense: "",
+                            outlined: ""
+                          },
+                          on: { change: _vm.changeDisabledMonths },
+                          model: {
+                            value: _vm.form.month_start,
+                            callback: function($$v) {
+                              _vm.$set(_vm.form, "month_start", $$v)
+                            },
+                            expression: "form.month_start"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.form.period === "between_months"
+                ? [
+                    _c(
+                      "div",
+                      { staticClass: "col-md-4 col-lg-2" },
+                      [
+                        _c("v-text-field", {
+                          attrs: {
+                            type: "month",
+                            "picker-options": _vm.pickerOptionsMonths,
+                            "value-format": "yyyy-MM",
+                            format: "MM/yyyy",
+                            label: "Mes al",
+                            "hide-details": "",
+                            dense: "",
+                            outlined: ""
+                          },
+                          model: {
+                            value: _vm.form.month_end,
+                            callback: function($$v) {
+                              _vm.$set(_vm.form, "month_end", $$v)
+                            },
+                            expression: "form.month_end"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.form.period === "date" || _vm.form.period === "between_dates"
+                ? [
+                    _c(
+                      "div",
+                      { staticClass: "col-md-4 col-lg-2" },
+                      [
+                        _c("v-text-field", {
+                          attrs: {
+                            type: "date",
+                            "value-format": "yyyy-MM-dd",
+                            format: "dd/MM/yyyy",
+                            label: "Fecha del",
+                            "hide-details": "",
+                            dense: "",
+                            outlined: ""
+                          },
+                          on: { change: _vm.changeDisabledDates },
+                          model: {
+                            value: _vm.form.date_start,
+                            callback: function($$v) {
+                              _vm.$set(_vm.form, "date_start", $$v)
+                            },
+                            expression: "form.date_start"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.form.period === "between_dates"
+                ? [
+                    _c(
+                      "div",
+                      { staticClass: "col-md-4 col-lg-2" },
+                      [
+                        _c("v-text-field", {
+                          attrs: {
+                            type: "date",
+                            "picker-options": _vm.pickerOptionsDates,
+                            "value-format": "yyyy-MM-dd",
+                            format: "dd/MM/yyyy",
+                            label: "Fecha al",
+                            "hide-details": "",
+                            dense: "",
+                            outlined: ""
+                          },
+                          model: {
+                            value: _vm.form.date_end,
+                            callback: function($$v) {
+                              _vm.$set(_vm.form, "date_end", $$v)
+                            },
+                            expression: "form.date_end"
+                          }
+                        })
+                      ],
+                      1
+                    )
+                  ]
+                : _vm._e(),
+              _vm._v(" "),
+              _c(
+                "div",
+                { staticClass: "col-md-4 col-lg-2" },
+                [
+                  _c(
+                    "v-btn",
+                    {
+                      attrs: { color: "primary", loading: _vm.loading_submit },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          return _vm.$emit("clicked")
+                        }
+                      }
+                    },
+                    [
+                      _c("v-icon", { attrs: { left: "" } }, [
+                        _vm._v(" mdi-magnify ")
+                      ]),
+                      _vm._v("\n          Buscar\n        ")
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            2
+          )
+        : _vm._e()
+    ]),
+    _vm._v(" "),
+    _vm.donwload
+      ? _c(
+          "div",
+          { staticClass: "col-12" },
+          [
+            [
+              _c(
+                "v-btn",
+                {
+                  attrs: {
+                    color: "error",
+                    disabled: "",
+                    loading: _vm.loading_submit
+                  },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      return _vm.clickDownload("pdf")
+                    }
+                  }
+                },
+                [
+                  _c("v-icon", { attrs: { left: "" } }, [
+                    _vm._v(" mdi-file-pdf ")
+                  ]),
+                  _vm._v("Exportar PDF")
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { color: "success", loading: _vm.loading_submit },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      return _vm.clickDownload("excel")
+                    }
+                  }
+                },
+                [
+                  _c("v-icon", { attrs: { left: "" } }, [
+                    _vm._v(" mdi-microsoft-excel ")
+                  ]),
+                  _vm._v("Exportar Excel")
+                ],
+                1
+              )
+            ]
+          ],
+          2
+        )
+      : _vm._e()
+  ])
+}
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", { staticClass: "control-label font-custom" }, [
+      _c("strong", [_vm._v("Filtros de busqueda")])
+    ])
+  }
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue":
+/*!******************************************************************************!*\
+  !*** ./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue ***!
+  \******************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _NotaSalidaFilters_vue_vue_type_template_id_836c8bcc___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./NotaSalidaFilters.vue?vue&type=template&id=836c8bcc& */ "./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=template&id=836c8bcc&");
+/* harmony import */ var _NotaSalidaFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./NotaSalidaFilters.vue?vue&type=script&lang=js& */ "./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _NotaSalidaFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _NotaSalidaFilters_vue_vue_type_template_id_836c8bcc___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _NotaSalidaFilters_vue_vue_type_template_id_836c8bcc___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************!*\
+  !*** ./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./NotaSalidaFilters.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=template&id=836c8bcc&":
+/*!*************************************************************************************************************!*\
+  !*** ./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=template&id=836c8bcc& ***!
+  \*************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_template_id_836c8bcc___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./NotaSalidaFilters.vue?vue&type=template&id=836c8bcc& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/farmacia/reporte/components/NotaSalidaFilters.vue?vue&type=template&id=836c8bcc&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_template_id_836c8bcc___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_template_id_836c8bcc___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ })
+
+}]);

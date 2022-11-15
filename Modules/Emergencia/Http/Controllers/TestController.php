@@ -8,7 +8,8 @@ use App\Services\SISFiliacionService;
 
 use App\SIGH\SIGHCommon\Cama;
 use App\SIGH\SIGHCommon\CamaMovimiento;
-
+use App\SIGH\SIGHCommon\Episodio;
+use App\SIGH\SIGHCommon\EpisodioDetalle;
 use App\SIGH\SIGHCommon\Medico;
 use App\SIGH\SIGHCommon\MedicoEspecialidad;
 use App\SIGH\SIGHCommon\Receta;
@@ -29,9 +30,31 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $paquetes = CatalogoPaquete::with(['detalles.producto', 'items'])->get()->append('Precio');
+            // $episodio = Episodio::find([79155, 1]);
+            // $episodio = Episodio::with('detalles.atencion')->where('idPaciente', 79155)->where('idEpisodio', 1)->first();
+            // $episodio = Episodio::with('detalles.atencion')->find([79155, 1]);
+            $detalle = EpisodioDetalle::with(['paciente', 'atencion.tipoServicio', 'episodio'])
+            ->where('idPaciente', 79155)
+            ->orderBy('idEpisodio', 'desc')
+            ->get();
 
-            dd($paquetes->toArray());
+            $data = $detalle->map(function($detalle){
+                return [
+                    'IdEpisodio' => $detalle->idEpisodio,
+                    'FechaApertura' => $detalle->episodio->FechaApertura,
+                    'FechaCierre' => $detalle->episodio->FechaCierre,
+                    'Servicio' => $detalle->atencion->servicioEgreso->Nombre,
+                    'FechaIngreso' => $detalle->atencion->FechaIngreso,
+                    'IdCuentaAtencion' => $detalle->atencion->IdCuentaAtencion,
+                    'IdPaciente' => $detalle->idPaciente,
+                    'IdAtencion' => $detalle->atencion->IdAtencion,
+                    'IdTipoServicio' => $detalle->atencion->IdTipoServicio,
+                    'TipoServicio' => $detalle->atencion->tipoServicio->Descripcion,
+                ];
+            });
+
+
+            dd($data);
 
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {

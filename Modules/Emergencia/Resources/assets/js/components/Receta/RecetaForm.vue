@@ -808,7 +808,7 @@ export default {
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/recetas`: `/emergencia/recetas/${this.form.IdReceta}`
                 const {data} = await this.form.submit(method, url)
-                return
+                // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Diagnostico Registrado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })

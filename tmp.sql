@@ -1,34 +1,28 @@
+ALTER PROCEDURE [dbo].[AtencionesEpisodiosDetalleSeleccionarXpaciente] (@idPaciente int) AS
 SELECT
-    dbo.RecetaCabecera.idReceta,
-    dbo.RecetaCabecera.idMedicoReceta,
-    dbo.RecetaDetalle.idEstadoDetalle,
-    dbo.RecetaEstadosDetalle.Estado,
-    dbo.Medicos.IdEmpleado,
-    dbo.Empleados.ApellidoPaterno,
-    dbo.Empleados.ApellidoMaterno,
-    dbo.Empleados.Nombres,
-    dbo.RecetaDetalle.idItem,
-    dbo.FactCatalogoBienesInsumos.Codigo,
-    dbo.FactCatalogoBienesInsumos.Nombre as Medicamento,
-    dbo.RecetaDetalle.CantidadPedida,
-    dbo.RecetaDetalle.CantidadDespachada,
-    dbo.RecetaDetalle.idDosisRecetada,
-    dbo.RecetaDetalle.MotivoAnulacionMedico,
-    '' as Dosis,
-    '' as DatoProrenata
+    dbo.AtencionesEpisodiosDetalle.idEpisodio,
+    dbo.AtencionesEpisodiosCabecera.FechaApertura,
+    dbo.AtencionesEpisodiosCabecera.FechaCierre,
+    dbo.TiposServicio.Descripcion AS TipoServicio,
+    dbo.Servicios.Nombre AS Servicio,
+    dbo.Atenciones.FechaIngreso,
+    dbo.Atenciones.IdCuentaAtencion,
+    dbo.AtencionesEpisodiosCabecera.idPaciente,
+    dbo.Atenciones.IdAtencion,
+    dbo.Atenciones.IdTipoServicio,
+    Servicios_1.Nombre AS ServIng
 FROM
-    dbo.RecetaCabecera
-    INNER JOIN dbo.RecetaDetalle ON dbo.RecetaCabecera.idReceta = dbo.RecetaDetalle.idReceta
-    INNER JOIN dbo.RecetaEstadosDetalle ON dbo.RecetaDetalle.idEstadoDetalle = dbo.RecetaEstadosDetalle.idEstadoDetalle
-    INNER JOIN dbo.FactCatalogoBienesInsumos ON dbo.RecetaDetalle.idItem = dbo.FactCatalogoBienesInsumos.IdProducto
-    INNER JOIN dbo.Medicos ON dbo.RecetaCabecera.idMedicoReceta = dbo.Medicos.IdMedico
-    INNER JOIN dbo.Empleados ON dbo.Medicos.IdEmpleado = dbo.Empleados.IdEmpleado
-WHERE dbo.RecetaCabecera.IdPuntoCarga = 5
-    and dbo.RecetaCabecera.IdEstado = 2
-    and dbo.RecetaCabecera.FechaReceta <= @FechaVisita
-    and not dbo.RecetaDetalle.CantidadDespachada is null
-
-    AND (
-        dbo.RecetaCabecera.idCuentaAtencion = @IdCuentaAtencion
-        and dbo.RecetaDetalle.idDosisRecetada is not null
+    dbo.Servicios Servicios_1
+    RIGHT OUTER JOIN dbo.Atenciones ON Servicios_1.IdServicio = dbo.Atenciones.IdServicioIngreso
+    LEFT OUTER JOIN dbo.TiposServicio ON dbo.Atenciones.IdTipoServicio = dbo.TiposServicio.IdTipoServicio
+    LEFT OUTER JOIN dbo.Servicios ON dbo.Atenciones.IdServicioEgreso = dbo.Servicios.IdServicio
+    RIGHT OUTER JOIN dbo.AtencionesEpisodiosDetalle
+    INNER JOIN dbo.AtencionesEpisodiosCabecera ON dbo.AtencionesEpisodiosDetalle.idPaciente = dbo.AtencionesEpisodiosCabecera.idPaciente
+    AND dbo.AtencionesEpisodiosDetalle.idEpisodio = dbo.AtencionesEpisodiosCabecera.idEpisodio ON dbo.Atenciones.IdAtencion = dbo.AtencionesEpisodiosDetalle.idAtencion
+WHERE
+    (
+        dbo.AtencionesEpisodiosCabecera.idPaciente = @idPaciente
     )
+ORDER BY
+    dbo.AtencionesEpisodiosDetalle.idEpisodio desc,
+    dbo.Atenciones.FechaIngreso

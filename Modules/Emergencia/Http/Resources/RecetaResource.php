@@ -23,7 +23,7 @@ class RecetaResource extends JsonResource
             'IdMedico' => $this->idMedicoReceta,
             'IdPunto' => $this->IdPuntoCarga,
             'Fecha' => $this->FechaReceta,
-            
+
             'IdEstado' => $this->idEstado,
             'detalles' => $this->getDetalles(),
 
@@ -42,19 +42,19 @@ class RecetaResource extends JsonResource
             try {
                 $items[] = [
                     'IdReceta' => $detalle->idReceta,
-                    'IdItem' => $detalle->idItem,
+                    'IdProducto' => $detalle->idItem,
                     'IdDiagnostico' => $detalle->idDiagnostico,
                     'CodigoDiagnostico' => $detalle->diagnostico->CodigoCIE10,
                     'Cantidad' => $detalle->CantidadPedida,
-                    'NombreItem' => $detalle->item->Nombre,
-                    'CodigoItem' => $detalle->item->Codigo,
+                    'Nombre' => $detalle->item->Nombre,
+                    'Codigo' => $detalle->item->Codigo,
                     'Observaciones' => $detalle->observaciones,
                     'IdDosis' => $detalle->idDosisRecetada,
                     'IdVia' => $detalle->IdViaAdministracion,
 
                     'saldoActual' => $detalle->SaldoEnRegistroReceta,
                     'Precio' => $detalle->Precio,
-                    'Hay' => $this->IdPuntoCarga==5? ($detalle->SaldoEnRegistroReceta>0): ($detalle->Precio>0)                    
+                    'Hay' => $this->IdPuntoCarga==5? ($detalle->SaldoEnRegistroReceta>0): ($detalle->Precio>0)
                 ];
             } catch (\Exception $e) {
                 //throw $th;
