@@ -14,5 +14,4 @@ npm-debug.log
 yarn-error.log
 .envPrueba
 .envProduccion
-./.idea
-./.idea/*
+/.idea
