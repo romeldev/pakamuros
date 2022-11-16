@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Facturacion;
+namespace Modules\Caja\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -29,6 +29,24 @@ class Caja extends Model
         "FormatoImp2Cinta",
         "IdTipoComprobante2"
     ];
+
+    protected $casts = [
+        "IdCaja" => "integer",
+        "idTipoComprobante" => "integer",
+        "idPartida" => "integer",
+        "idCentroCosto" => "integer",
+        "IdTipoComprobante2" => "integer"
+    ];
+
+    public function scopeDisplaySelect($query)
+    {
+        return $query->orderBy('Descripcion', 'ASC')->get()->transform( function($row) {
+            return [
+                'value' => $row->IdCaja,
+                'text' => $row->Descripcion
+            ];
+        });
+    }
 
     public static function listarTodas()
     {

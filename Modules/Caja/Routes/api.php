@@ -1,6 +1,5 @@
 <?php
-
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -12,7 +11,12 @@ use Illuminate\Http\Request;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-
-Route::middleware('auth:api')->get('/caja', function (Request $request) {
-    return $request->user();
+Route::group(['prefix' => 'caja'], function () {
+    Route::post('buscar-comprobante', 'CajaController@buscarComprobante');
+    Route::post('caja-aperturada', 'CajaController@getCajaAperturada');
+    Route::post('registrar-notacredito', 'CajaController@registrarNotaCredito');
+    Route::post('cajeros', 'ReporteCajaController@cajeros');
+    Route::post('cajas', 'ReporteCajaController@cajas');
+    Route::post('reportes/cajero', 'ReporteCajaController@reportes');
+    Route::post('reportes/caja', 'ReporteCajaController@reportesCajaDiario');
 });

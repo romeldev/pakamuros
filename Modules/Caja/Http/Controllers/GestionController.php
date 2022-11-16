@@ -1,0 +1,36 @@
+<?php
+
+namespace Modules\Caja\Http\Controllers;
+
+use App\User;
+use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\Caja\Http\Resources\GestionResource;
+use Modules\Caja\Models\Caja;
+use Modules\Caja\Models\CajaComprobantePago;
+use Modules\Caja\Models\CajaTurno;
+
+class GestionController extends Controller
+{
+   public function filter(Request $request)
+   {
+     $meta = [];
+     $meta['cajas'] = Caja::DisplaySelect();
+     $meta['turnos'] = CajaTurno::DisplaySelect();
+     $meta['cajeros'] = User::CanBarItem(['GestionCaja'])->DisplaySelect();
+     return $meta;
+   }
+
+   public function records(Request $request)
+   {
+    //dd($request->all());
+     $records = $this->getData($request);
+     return GestionResource::collection($records->paginate());
+   }
+
+   public function getData($request){
+    $query = CajaComprobantePago::query();
+    return $query;
+   }
+}

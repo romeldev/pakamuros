@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Models\Caja;
+namespace Modules\Caja\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
 class CajaGestion extends Model
 {
     protected $connection   = "sqlsrv_sigh";
-    protected $table        = "CajaGestion";
+    protected $table        = "CajaEstadosComprobante";
     public $incrementing    = false;
     public $timestamps      = false;
     protected $primaryKey   = "IdGestionCaja";

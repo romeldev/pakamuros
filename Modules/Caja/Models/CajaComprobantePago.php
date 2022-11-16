@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Models\Facturacion;
+namespace Modules\Caja\Models;
 
+use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Paciente;
+use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
@@ -114,5 +116,30 @@ class CajaComprobantePago extends Model
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+    }
+
+    public function farmAlmacen()
+    {
+        return $this->belongsTo(FarmAlmacen::class, 'idFarmacia', 'idFarmacia');
+    }
+
+    public function cajasTiposOrden(){
+        return $this->belongsTo(CajaTipoOrden::class, 'IdTipoOrden', 'IdTipoOrden');
+    }
+
+    public function cajaTurno(){
+        return $this->belongsTo(CajaTurno::class, 'idTurno', 'idTurno');
+    }
+
+    public function caja(){
+        return $this->belongsTo(Caja::class, 'idCaja', 'idCaja');
+    }
+
+    public function cajero(){
+        return $this->belongsTo(User::class, 'IdCajero', 'IdEmpleado');
+    }
+
+    public function formaPago(){
+        return $this->belongsTo(TipoFinanciamiento::class, 'idFormaPago', 'idTipoFinanciamiento');
     }
 }

@@ -1,5 +1,4 @@
 <template>
-  <v-row justify="center">
     <v-dialog v-model="showModal" persistent :max-width="dialogWidth">
       <v-card>
         <v-card-title>
@@ -92,7 +91,6 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-  </v-row>
 </template>
 
 <script>
@@ -141,7 +139,7 @@ export default {
       { text: "Apellidos y Nombres", value: "ApellidosNombres" },
       { text: "N° Documento", value: "NroDocumento" },
       { text: "N° Historia", value: "NroHistoriaClinica" },
-      { text: "", value: "actions", sortable: false },
+      { text: "", value: "actions", sortable: false, width: "5rem"},
     ];
 
     this.footerProps = {

@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Facturacion;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\NuevoComprobante;
-use App\Models\Caja\CajaGestion;
-use App\Models\Facturacion\Caja;
-use App\Models\Facturacion\CajaComprobantePago;
+use Modules\Caja\Models\CajaGestion;
+use Modules\Caja\Models\Caja;
+use Modules\Caja\Models\CajaComprobantePago;
 use App\Models\Facturacion\Empleado;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\Models\Facturacion\Paciente;

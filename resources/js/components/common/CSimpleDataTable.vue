@@ -18,8 +18,8 @@
         <slot :name="head.value" :item="item">{{ item[head.value] }}</slot>
       </template>
     </v-data-table>
-    <div class="mt-3">
-      <div style="width='10rem;'">
+    <div class="row">
+      <div class="col-md-2">
         <v-select
           v-model="pagination.per_page"
           :items="[
@@ -37,7 +37,7 @@
           @change="handlePageSizeChange"
         ></v-select>
       </div>
-      <div style="width='20rem;'">
+      <div class="col-md-10">
         <v-pagination
           :disabled="loading_submit"
           @current-change="getRecords"
@@ -70,9 +70,9 @@ export default {
       required: false,
     },
     height: {
-        type: String,
-        required: false,
-    }
+      type: String,
+      required: false,
+    },
   },
   data() {
     return {
