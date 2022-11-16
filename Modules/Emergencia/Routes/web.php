@@ -46,6 +46,10 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/atenciones/{atencion}/show-in-consulta', 'AtencionController@showInConsulta');
     Route::get('/atenciones/{atencion}/show-in-alta', 'AtencionController@showInAlta');
 
+    //ALTA
+    Route::put('/atenciones/{atencion}/alta', 'AtencionController@saveAlta');
+    Route::delete('/atenciones/{atencion}/alta', 'AtencionController@deleteAlta');
+
     // ANAMNESIS
     Route::get('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@getAnamnesis');
     Route::post('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@saveAnamnesis');

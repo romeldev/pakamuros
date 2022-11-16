@@ -10,6 +10,7 @@ use App\SIGH\SIGHNegocios\ReporteCaja;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Http\Requests\AltaRequest;
 use Modules\Emergencia\Http\Requests\AtencionRequest;
 use Modules\Emergencia\Http\Resources\AnamnesisResource;
 use Modules\Emergencia\Http\Resources\AtencionAltaResource;
@@ -214,6 +215,33 @@ class AtencionController extends Controller
             $atencionEmergencia->save();
             DB::connection('sigh')->commit();
             return new AnamnesisResource($atencionEmergencia);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+
+    public function saveAlta(AltaRequest $request, $IdAtencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            dd('guardar alta');
+            DB::connection('sigh')->commit();
+            // return new AnamnesisResource($atencionEmergencia);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function deleteAlta(Request $request, $IdAtencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            dd('revertir alta');
+            DB::connection('sigh')->commit();
+            // return new AnamnesisResource($atencionEmergencia);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

@@ -141,14 +141,14 @@
                             :error-messages="form.errors.get('Pronostico')"
                         ></v-textarea>
                     </v-col>
-                    <!-- Tratamiento -->
+                    <!-- RecomendacionesyTratamiento -->
                     <v-col cols="12">
                         <v-textarea dense rows="2"
-                            label="Recomendaciones y Tratamiento"
-                            v-model="form.Tratamiento"
+                            label="Recomendaciones y RecomendacionesyTratamiento"
+                            v-model="form.RecomendacionesyTratamiento"
                             hide-details="auto"
-                            :error="form.errors.has('Tratamiento')"
-                            :error-messages="form.errors.get('Tratamiento')"
+                            :error="form.errors.has('RecomendacionesyTratamiento')"
+                            :error-messages="form.errors.get('RecomendacionesyTratamiento')"
                         ></v-textarea>
                     </v-col>
                     <!-- EnfermedadActual -->
@@ -187,6 +187,29 @@
                     </v-col>
                 </v-row>
             </v-card-text>
+            <v-card-actions>
+                <v-btn  v-if="tieneAlta">
+                    <v-icon left>mdi-printer</v-icon>
+                    Papeleta Alta
+                </v-btn>
+                <v-btn v-if="tieneAlta">
+                    <v-icon left>mdi-printer</v-icon>
+                    Epicrisis
+                </v-btn>
+                <v-spacer></v-spacer>
+                <v-btn color="success" v-if="!tieneAlta" @click="onSave()"
+                    :loading="saving"
+                >
+                    <v-icon left>mdi-check</v-icon>
+                    Aceptar
+                </v-btn>
+                <v-btn color="error" v-if="tieneAlta" @click="onDelete()"
+                    :loading="deleting"
+                >
+                    <v-icon left>mdi-close</v-icon>
+                    Revertir
+                </v-btn>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -208,6 +231,8 @@ export default {
             title: 'DEMO',
             dialog: false,
             loading: false,
+            saving: false,
+            deleting: false,
 
             form: new Form({
                 IdAtencion: null,
@@ -219,12 +244,13 @@ export default {
 
                 IdTipoAlta: null,
                 IdCamaEgreso: null,
-                NroActaDef: null,
+                NroActaDef: null, // datos adicionales alta
                 IdCondicionAlta: null,
                 FechaEgresoAdm: null,
 
+                // datos adicionales alta
                 Pronostico: null,
-                Tratamiento: null,
+                RecomendacionesyTratamiento: null,
                 EnfermedadActual: null,
 
                 IdTipoReferenciaDestino: null,
@@ -277,6 +303,12 @@ export default {
         this.getEpisodiosClinicos(79155)
     },
 
+    compunted: {
+        tieneAlta() {
+            return !!this.form.IdCondicionAlta
+        }
+    },
+
     methods: {
         changeDestinoAtencion() {
             this.form.IdTipoReferenciaDestino = null
@@ -317,7 +349,6 @@ export default {
             this.form.clear()
             this.dialog = false
         },
-
 
         async getMeta() {
             try {
@@ -384,6 +415,29 @@ export default {
             }
         },
 
+        async onSave() {
+            try {
+                this.saving = true
+                const {data} = await this.form.put(`/emergencia/atenciones/${this.form.IdAtencion}/alta`)
+
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
+
+        async onDelete() {
+            try {
+                this.deleting = true
+                const {data} = await this.form.delete(`/emergencia/atenciones/${this.form.IdAtencion}/alta`)
+
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.deleting = false
+            }
+        },
     }
 }
 </script>

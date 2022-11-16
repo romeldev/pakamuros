@@ -14,7 +14,22 @@ class Establecimiento extends ModelSIGH {
         'Codigo',
         'Nombre',
         'IdDistrito',
+        'IdTipoSubsector',
         'IdTipo',
+        'CodigoInstitucion',
+        'CodigoClasificación',
+        'codigoTipo',
+        'CódigoDISA',
+        'Dirección',
+        'Cnorte',
+        'Ceste',
+        'Cota',
+        'CodigoTipoCat',
+        'Estado',
+        'CodigoRed',
+        'CodigoMicrorred',
+        'Telefono',
+        'Horario',
     ];
 
     protected $casts = [

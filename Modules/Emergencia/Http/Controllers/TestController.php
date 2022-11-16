@@ -12,6 +12,7 @@ use App\SIGH\SIGHCommon\Episodio;
 use App\SIGH\SIGHCommon\EpisodioDetalle;
 use App\SIGH\SIGHCommon\Medico;
 use App\SIGH\SIGHCommon\MedicoEspecialidad;
+use App\SIGH\SIGHCommon\Paciente;
 use App\SIGH\SIGHCommon\Receta;
 use App\SIGH\SIGHCommon\RecetaDetalleView;
 use App\SIGH\SIGHCommon\Servicio;
@@ -30,6 +31,10 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+
+            $paciente = Paciente::find(1);
+
+            dd($paciente->toArray());
             // $episodio = Episodio::find([79155, 1]);
             // $episodio = Episodio::with('detalles.atencion')->where('idPaciente', 79155)->where('idEpisodio', 1)->first();
             // $episodio = Episodio::with('detalles.atencion')->find([79155, 1]);

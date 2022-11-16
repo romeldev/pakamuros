@@ -33,6 +33,13 @@ class AtencionAltaResource extends JsonResource
             'CodigoEstablecimientoDestino' => $this->datosAdicionales->establecimientoDestino->Codigo,
             'EstablecimientoDestino' => $this->datosAdicionales->establecimientoDestino->Nombre,
 
+
+            // DATOS ADICIONALES ALTA
+            'Pronostico' => $this->datosAdicionalesAlta->Pronostico,
+            'RecomendacionesyTratamiento' => $this->datosAdicionalesAlta->RecomendacionesyTratamiento,
+            'EnfermedadActual' => $this->datosAdicionalesAlta->EnfermedadActual,
+            'NroActaDef' => $this->datosAdicionalesAlta->NroActaDef,
+
             // RELACIONES
             'ServicioEgreso' => $this->ServicioEgreso->Nombre,
             'diagnosticosEgreso' => $this->diagnosticosEgreso->map(function($item){

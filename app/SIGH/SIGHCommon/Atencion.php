@@ -192,6 +192,11 @@ class Atencion extends ModelSIGH {
         return $this->hasOne(AtencionDatosAdicionales::class, 'idAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function datosAdicionalesAlta()
+    {
+        return $this->hasOne(AtencionDatosAdicionalesAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
     public function paciente(): BelongsTo
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');

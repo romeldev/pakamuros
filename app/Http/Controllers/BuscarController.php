@@ -19,6 +19,7 @@ use App\SIGH\SIGHMaster\CatalogoBienInsumoHosp;
 use App\SIGH\SIGHMaster\CatalogoServicioHosp;
 use App\SIGH\SIGHMaster\Distrito;
 use App\SIGH\SIGHMaster\Establecimiento;
+use App\SIGH\SIGHMaster\EstablecimientoNoMinsa;
 use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Constraint\IsTrue;
 use sghPuntosCargaBasicos;
@@ -303,9 +304,13 @@ class BuscarController extends Controller
     {
         $itemsPerPage = $request->itemsPerPage?? -1;
 
-        $query = Establecimiento::with(['distrito.provincia.departamento']);
+        if(!$request->NoMinsa) {
+            $query = Establecimiento::with(['distrito.provincia.departamento']);
+        }else {
+            $query = EstablecimientoNoMinsa::with(['distrito.provincia.departamento']);
+        }
 
-        $request->Codigo && $query->where('Codigo', $request->codigo);
+        $request->Codigo && $query->where('Codigo', $request->Codigo);
         $request->Nombre && $query->where('Nombre', 'like', "%$request->Nombre%");
         $request->IdDistrito && $query->where('IdDistrito', $request->IdDistrito);
 

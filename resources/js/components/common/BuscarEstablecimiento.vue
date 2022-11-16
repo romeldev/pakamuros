@@ -8,7 +8,7 @@
         <v-card>
             <v-card-title>
                 <v-icon v-if="icon" left>{{ icon }}</v-icon>
-                {{ title }}
+                {{ title }} {{ form.NoMinsa? 'No Minsa': '' }}
                 <v-spacer></v-spacer>
                 <v-btn @click="closeForm()" icon>
                     <v-icon>mdi-close</v-icon>
@@ -139,6 +139,7 @@ export default {
                 IdDistrito: null,
                 IdProvincia: null,
                 IdDepartamento: null, //6: Cajamarca
+                NoMinsa: 0
             }),
 
             headers: [
@@ -175,6 +176,7 @@ export default {
             totalItems: 0,
 
             loadItemsAtFirstTime: false,
+
         }
     },
 
@@ -200,8 +202,9 @@ export default {
             this.$emit('click:select', {item})
         },
 
-        async openForm() {
+        async openForm(NoMinsa=0) {
             this.dialog = true
+            this.form.NoMinsa = NoMinsa
 
             if( !this.loadedDepartamentos) this.getDepartamentos()
             // if(this.form.IdDepartamento) this.getProvincias()

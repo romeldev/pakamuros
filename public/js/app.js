@@ -34476,6 +34476,29 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -34492,6 +34515,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       title: 'DEMO',
       dialog: false,
       loading: false,
+      saving: false,
+      deleting: false,
       form: new Form({
         IdAtencion: null,
         IdDestinoAtencion: null,
@@ -34501,10 +34526,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdTipoAlta: null,
         IdCamaEgreso: null,
         NroActaDef: null,
+        // datos adicionales alta
         IdCondicionAlta: null,
         FechaEgresoAdm: null,
+        // datos adicionales alta
         Pronostico: null,
-        Tratamiento: null,
+        RecomendacionesyTratamiento: null,
         EnfermedadActual: null,
         IdTipoReferenciaDestino: null,
         IdEstablecimientoDestino: null,
@@ -34546,6 +34573,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   mounted: function mounted() {
     this.getEpisodiosClinicos(79155);
+  },
+  compunted: {
+    tieneAlta: function tieneAlta() {
+      return !!this.form.IdCondicionAlta;
+    }
   },
   methods: {
     changeDestinoAtencion: function changeDestinoAtencion() {
@@ -34777,6 +34809,86 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee5, null, [[0, 9, 12, 15]]);
       }))();
+    },
+    onSave: function onSave() {
+      var _this6 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
+        var _yield$_this6$form$pu, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
+          while (1) {
+            switch (_context6.prev = _context6.next) {
+              case 0:
+                _context6.prev = 0;
+                _this6.saving = true;
+                _context6.next = 4;
+                return _this6.form.put("/emergencia/atenciones/".concat(_this6.form.IdAtencion, "/alta"));
+
+              case 4:
+                _yield$_this6$form$pu = _context6.sent;
+                data = _yield$_this6$form$pu.data;
+                _context6.next = 11;
+                break;
+
+              case 8:
+                _context6.prev = 8;
+                _context6.t0 = _context6["catch"](0);
+
+                _this6.$toast('error', _context6.t0.message);
+
+              case 11:
+                _context6.prev = 11;
+                _this6.saving = false;
+                return _context6.finish(11);
+
+              case 14:
+              case "end":
+                return _context6.stop();
+            }
+          }
+        }, _callee6, null, [[0, 8, 11, 14]]);
+      }))();
+    },
+    onDelete: function onDelete() {
+      var _this7 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
+        var _yield$_this7$form$de, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
+          while (1) {
+            switch (_context7.prev = _context7.next) {
+              case 0:
+                _context7.prev = 0;
+                _this7.deleting = true;
+                _context7.next = 4;
+                return _this7.form["delete"]("/emergencia/atenciones/".concat(_this7.form.IdAtencion, "/alta"));
+
+              case 4:
+                _yield$_this7$form$de = _context7.sent;
+                data = _yield$_this7$form$de.data;
+                _context7.next = 11;
+                break;
+
+              case 8:
+                _context7.prev = 8;
+                _context7.t0 = _context7["catch"](0);
+
+                _this7.$toast('error', _context7.t0.message);
+
+              case 11:
+                _context7.prev = 11;
+                _this7.deleting = false;
+                return _context7.finish(11);
+
+              case 14:
+              case "end":
+                return _context7.stop();
+            }
+          }
+        }, _callee7, null, [[0, 8, 11, 14]]);
+      }))();
     }
   }
 });
@@ -34862,7 +34974,11 @@ __webpack_require__.r(__webpack_exports__);
   computed: {
     _establecimientoDestino: function _establecimientoDestino() {
       if (this.form.IdEstablecimientoDestino) {
-        return "".concat(this.form.CodigoEstablecimientoDestino, " - ").concat(this.form.EstablecimientoDestino);
+        if (this.form.CodigoEstablecimientoDestino) {
+          return "".concat(this.form.CodigoEstablecimientoDestino, " - ").concat(this.form.EstablecimientoDestino);
+        } else {
+          return this.form.EstablecimientoDestino;
+        }
       } else {
         return '';
       }
@@ -34877,9 +34993,13 @@ __webpack_require__.r(__webpack_exports__);
       this.form.CodigoEstablecimientoDestino = null;
       this.form.EstablecimientoDestino = null;
     },
+    openBuscarEstablecimiento: function openBuscarEstablecimiento() {
+      var noMinsa = this.form.IdTipoReferenciaDestino == 2 ? 1 : 0;
+      this.$refs.BuscarEstablecimiento.openForm(noMinsa);
+    },
     handleBuscarEstablecimiento: function handleBuscarEstablecimiento(_ref) {
       var item = _ref.item;
-      // console.log('handleBuscarEstablecimiento', data)
+      console.log('handleBuscarEstablecimiento', item);
       this.form.IdEstablecimientoDestino = item.IdEstablecimiento;
       this.form.CodigoEstablecimientoDestino = item.Codigo;
       this.form.EstablecimientoDestino = item.Nombre;
@@ -52806,8 +52926,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         Nombre: null,
         IdDistrito: null,
         IdProvincia: null,
-        IdDepartamento: null //6: Cajamarca
-
+        IdDepartamento: null,
+        //6: Cajamarca
+        NoMinsa: 0
       }),
       headers: [{
         value: 'select',
@@ -52858,18 +52979,22 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       });
     },
     openForm: function openForm() {
-      var _this = this;
+      var _arguments = arguments,
+          _this = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var NoMinsa;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
+                NoMinsa = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : 0;
                 _this.dialog = true;
+                _this.form.NoMinsa = NoMinsa;
                 if (!_this.loadedDepartamentos) _this.getDepartamentos(); // if(this.form.IdDepartamento) this.getProvincias()
                 // if(this.form.IdDistrito) this.getDistritos()
 
-              case 2:
+              case 4:
               case "end":
                 return _context.stop();
             }
@@ -206309,17 +206434,26 @@ var render = function() {
                         attrs: {
                           dense: "",
                           rows: "2",
-                          label: "Recomendaciones y Tratamiento",
+                          label:
+                            "Recomendaciones y RecomendacionesyTratamiento",
                           "hide-details": "auto",
-                          error: _vm.form.errors.has("Tratamiento"),
-                          "error-messages": _vm.form.errors.get("Tratamiento")
+                          error: _vm.form.errors.has(
+                            "RecomendacionesyTratamiento"
+                          ),
+                          "error-messages": _vm.form.errors.get(
+                            "RecomendacionesyTratamiento"
+                          )
                         },
                         model: {
-                          value: _vm.form.Tratamiento,
+                          value: _vm.form.RecomendacionesyTratamiento,
                           callback: function($$v) {
-                            _vm.$set(_vm.form, "Tratamiento", $$v)
+                            _vm.$set(
+                              _vm.form,
+                              "RecomendacionesyTratamiento",
+                              $$v
+                            )
                           },
-                          expression: "form.Tratamiento"
+                          expression: "form.RecomendacionesyTratamiento"
                         }
                       })
                     ],
@@ -206411,6 +206545,82 @@ var render = function() {
                 ],
                 1
               )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-card-actions",
+            [
+              _vm.tieneAlta
+                ? _c(
+                    "v-btn",
+                    [
+                      _c("v-icon", { attrs: { left: "" } }, [
+                        _vm._v("mdi-printer")
+                      ]),
+                      _vm._v("\n                Papeleta Alta\n            ")
+                    ],
+                    1
+                  )
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.tieneAlta
+                ? _c(
+                    "v-btn",
+                    [
+                      _c("v-icon", { attrs: { left: "" } }, [
+                        _vm._v("mdi-printer")
+                      ]),
+                      _vm._v("\n                Epicrisis\n            ")
+                    ],
+                    1
+                  )
+                : _vm._e(),
+              _vm._v(" "),
+              _c("v-spacer"),
+              _vm._v(" "),
+              !_vm.tieneAlta
+                ? _c(
+                    "v-btn",
+                    {
+                      attrs: { color: "success", loading: _vm.saving },
+                      on: {
+                        click: function($event) {
+                          return _vm.onSave()
+                        }
+                      }
+                    },
+                    [
+                      _c("v-icon", { attrs: { left: "" } }, [
+                        _vm._v("mdi-check")
+                      ]),
+                      _vm._v("\n                Aceptar\n            ")
+                    ],
+                    1
+                  )
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.tieneAlta
+                ? _c(
+                    "v-btn",
+                    {
+                      attrs: { color: "error", loading: _vm.deleting },
+                      on: {
+                        click: function($event) {
+                          return _vm.onDelete()
+                        }
+                      }
+                    },
+                    [
+                      _c("v-icon", { attrs: { left: "" } }, [
+                        _vm._v("mdi-close")
+                      ]),
+                      _vm._v("\n                Revertir\n            ")
+                    ],
+                    1
+                  )
+                : _vm._e()
             ],
             1
           )
@@ -206506,7 +206716,7 @@ var render = function() {
                     },
                     on: {
                       "click:append": function($event) {
-                        return _vm.$refs.BuscarEstablecimiento.openForm()
+                        return _vm.openBuscarEstablecimiento()
                       }
                     },
                     model: {
@@ -226551,7 +226761,13 @@ var render = function() {
                     _vm._v(_vm._s(_vm.icon))
                   ])
                 : _vm._e(),
-              _vm._v("\n            " + _vm._s(_vm.title) + "\n            "),
+              _vm._v(
+                "\n            " +
+                  _vm._s(_vm.title) +
+                  " " +
+                  _vm._s(_vm.form.NoMinsa ? "No Minsa" : "") +
+                  "\n            "
+              ),
               _c("v-spacer"),
               _vm._v(" "),
               _c(

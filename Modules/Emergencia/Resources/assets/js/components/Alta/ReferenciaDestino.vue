@@ -26,7 +26,7 @@
                         :error-messages="form.errors.get('IdEstablecimientoDestino')"
                         readonly
                         append-icon="mdi-magnify"
-                        @click:append="$refs.BuscarEstablecimiento.openForm()"
+                        @click:append="openBuscarEstablecimiento()"
                         :disabled="_disabled"
                     ></v-text-field>
                 </v-col>
@@ -64,7 +64,11 @@ export default {
     computed: {
         _establecimientoDestino() {
             if(this.form.IdEstablecimientoDestino){
-                return `${this.form.CodigoEstablecimientoDestino} - ${this.form.EstablecimientoDestino}`
+                if( this.form.CodigoEstablecimientoDestino ){
+                    return `${this.form.CodigoEstablecimientoDestino} - ${this.form.EstablecimientoDestino}`
+                }else {
+                    return this.form.EstablecimientoDestino
+                }
             }else{
                 return ''
             }
@@ -82,8 +86,13 @@ export default {
             this.form.EstablecimientoDestino = null
         },
 
+        openBuscarEstablecimiento() {
+            const noMinsa = this.form.IdTipoReferenciaDestino==2? 1: 0
+            this.$refs.BuscarEstablecimiento.openForm(noMinsa)
+        },
+
         handleBuscarEstablecimiento({item}) {
-            // console.log('handleBuscarEstablecimiento', data)
+            console.log('handleBuscarEstablecimiento', item)
             this.form.IdEstablecimientoDestino = item.IdEstablecimiento
             this.form.CodigoEstablecimientoDestino = item.Codigo
             this.form.EstablecimientoDestino = item.Nombre
