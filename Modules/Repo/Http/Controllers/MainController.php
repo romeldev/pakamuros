@@ -4,16 +4,15 @@ namespace Modules\Repo\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Services\ProcedureSIS;
+use App\SIGH\SIGHModels\Common\Cama;
+use App\SIGH\SIGHModels\Common\Diagnostico;
+use App\SIGH\SIGHModels\Common\MedicoEspecialidad;
+use App\SIGH\SIGHModels\Common\Paciente;
+use App\SIGH\SIGHModels\Common\Servicio;
+use App\SIGH\SIGHModels\Common\TipoFinanciamiento;
+use App\SIGH\SIGHModels\Maestra\CatalogoPaquete;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-
-use App\SIGH\SIGHCommon\Cama;
-use App\SIGH\SIGHCommon\Diagnostico;
-use App\SIGH\SIGHCommon\MedicoEspecialidad;
-use App\SIGH\SIGHCommon\Paciente;
-use App\SIGH\SIGHCommon\Servicio;
-use App\SIGH\SIGHCommon\TipoFinanciamiento;
-use App\SIGH\SIGHMaster\CatalogoPaquete;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 use Modules\Repo\Http\Resources\CatalogoPaqueteResource;
 

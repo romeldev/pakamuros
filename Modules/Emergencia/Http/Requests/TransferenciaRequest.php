@@ -2,13 +2,11 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\Diagnostico;
-use App\SIGH\SIGHCommon\Servicio;
+use App\SIGH\SIGHModels\Common\Atencion;
+use App\SIGH\SIGHModels\Common\Diagnostico;
+use App\SIGH\SIGHModels\Common\Servicio;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 
 class TransferenciaRequest extends FormRequest
 {

@@ -2,17 +2,15 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHNegocios\AtencionAdmin;
+use App\SIGH\SIGHModels\Common\Atencion;
+use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Http\Requests\AdmisionConsultaTriajeRequest;
 use Modules\Emergencia\Http\Requests\AtencionRequest;
 use Modules\Emergencia\Http\Resources\AtencionFormResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
-use Illuminate\Support\Facades\Validator;
-use Modules\Emergencia\Http\Requests\AdmisionConsultaTriajeRequest;
-use Modules\Emergencia\Http\Resources\TriajeResource;
 use Modules\Emergencia\Http\Resources\TriajeShowResource;
 use Modules\Emergencia\Models\Triaje;
 

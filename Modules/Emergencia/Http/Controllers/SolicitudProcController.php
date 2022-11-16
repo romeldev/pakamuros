@@ -2,11 +2,10 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Services\Procedure;
 use App\Services\TicketGenerator;
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\SolicitudProcedimiento;
-use App\SIGH\SIGHNegocios\SolicitudProcAdmin;
+use App\SIGH\SIGHModels\Common\Atencion;
+use App\SIGH\SIGHModels\Common\SolicitudProcedimiento;
+use App\SIGH\Negocios\SolicitudProcAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;

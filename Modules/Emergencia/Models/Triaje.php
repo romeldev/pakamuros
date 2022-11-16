@@ -3,15 +3,12 @@
 namespace Modules\Emergencia\Models;
 
 use App\Models\ModelBase;
-use App\Models\TipoSexo;
-use App\SIGH\SIGHCommon\Diagnostico;
-use App\SIGH\SIGHCommon\Empleado;
-use App\SIGH\SIGHCommon\Servicio;
-use App\SIGH\SIGHMaster\Edad;
-use App\SIGH\SIGHMaster\Gravedad;
-use App\SIGH\SIGHMaster\OrigenAtencion;
-use App\SIGH\SIGHMaster\Sexo;
-use App\SIGH\SIGHMaster\SubClasificacionDx;
+use App\SIGH\SIGHModels\Common\Empleado;
+use App\SIGH\SIGHModels\Common\Servicio;
+use App\SIGH\SIGHModels\Maestra\Edad;
+use App\SIGH\SIGHModels\Maestra\Gravedad;
+use App\SIGH\SIGHModels\Maestra\OrigenAtencion;
+use App\SIGH\SIGHModels\Maestra\Sexo;
 use Illuminate\Support\Facades\Storage;
 
 class Triaje extends ModelBase {

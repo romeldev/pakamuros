@@ -1,0 +1,14 @@
+<?php
+
+namespace App\SIGH\SIGHModels\Common;
+
+use Illuminate\Database\Eloquent\Model;
+
+class ModelEXT extends Model {
+
+    public $timestamps = false;
+
+    protected $connection = 'sqlsrv_sigh_externa';
+
+    protected $dateFormat = 'd-m-Y H:i';
+}

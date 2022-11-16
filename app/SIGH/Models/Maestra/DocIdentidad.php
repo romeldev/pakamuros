@@ -1,0 +1,33 @@
+<?php
+
+namespace App\SIGH\SIGHModels\Maestra;
+
+use App\Models\ModelSIGH;
+
+class DocIdentidad extends ModelSIGH {
+
+    protected $table = 'TiposDocIdentidad';
+
+    protected $primaryKey = 'IdDocIdentidad';
+
+    protected $fillable = [
+        'Descripcion',
+        'CodigoSUNASA',
+        'CodigoHIS',
+        'CodigoSIS',
+    ];
+
+    protected $casts = [
+        'IdDocIdentidad' => 'integer'
+    ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdDocIdentidad,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
+}

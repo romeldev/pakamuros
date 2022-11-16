@@ -2,11 +2,9 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\AtencionEmergencia;
-use App\SIGH\SIGHNegocios\AtencionAdmin;
-use App\SIGH\SIGHNegocios\AtencionEmerg;
-use App\SIGH\SIGHNegocios\ReporteCaja;
+use App\SIGH\SIGHModels\Common\Atencion;
+use App\SIGH\SIGHModels\Common\AtencionEmergencia;
+use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -18,8 +16,8 @@ use Modules\Emergencia\Http\Resources\AtencionEnRecetaResource;
 use Modules\Emergencia\Http\Resources\AtencionFormResource;
 use Modules\Emergencia\Http\Resources\AtencionInfoResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
-use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 use Modules\Emergencia\Http\Resources\AtencionShowInConsultaResource;
+use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 
 class AtencionController extends Controller
 {

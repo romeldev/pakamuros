@@ -2,24 +2,18 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Services\Procedure;
-use App\Services\ProcedureSIS;
 use App\Services\SISFiliacionService;
-
-use App\SIGH\SIGHCommon\Cama;
-use App\SIGH\SIGHCommon\CamaMovimiento;
-use App\SIGH\SIGHCommon\Episodio;
-use App\SIGH\SIGHCommon\EpisodioDetalle;
-use App\SIGH\SIGHCommon\Medico;
-use App\SIGH\SIGHCommon\MedicoEspecialidad;
-use App\SIGH\SIGHCommon\Paciente;
-use App\SIGH\SIGHCommon\Receta;
-use App\SIGH\SIGHCommon\RecetaDetalleView;
-use App\SIGH\SIGHCommon\Servicio;
-use App\SIGH\SIGHCommon\SisFiliacion;
-use App\SIGH\SIGHCommon\Tarifa;
-use App\SIGH\SIGHMaster\CatalogoPaquete;
-use App\SIGH\SIGHMaster\Especialidad;
+use App\SIGH\SIGHGalen\EdadDemo;
+use App\SIGH\SIGHModels\Common\Cama;
+use App\SIGH\SIGHModels\Common\CamaMovimiento;
+use App\SIGH\SIGHModels\Common\EpisodioDetalle;
+use App\SIGH\SIGHModels\Common\Medico;
+use App\SIGH\SIGHModels\Common\MedicoEspecialidad;
+use App\SIGH\SIGHModels\Common\Receta;
+use App\SIGH\SIGHModels\Common\RecetaDetalleView;
+use App\SIGH\SIGHModels\Common\Servicio;
+use App\SIGH\SIGHModels\Common\SisFiliacion;
+use App\SIGH\SIGHModels\Maestra\Especialidad;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -32,9 +26,11 @@ class TestController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
 
-            $paciente = Paciente::find(1);
+            $edad = EdadDemo::first();
 
-            dd($paciente->toArray());
+            dd($edad->toArray());
+
+
             // $episodio = Episodio::find([79155, 1]);
             // $episodio = Episodio::with('detalles.atencion')->where('idPaciente', 79155)->where('idEpisodio', 1)->first();
             // $episodio = Episodio::with('detalles.atencion')->find([79155, 1]);

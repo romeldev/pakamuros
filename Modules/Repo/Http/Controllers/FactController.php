@@ -3,18 +3,9 @@
 namespace Modules\Repo\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Services\ProcedureSIS;
+use App\SIGH\SIGHSis\ReglasFacturacion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-
-use App\SIGH\SIGHCommon\Cama;
-use App\SIGH\SIGHCommon\MedicoEspecialidad;
-use App\SIGH\SIGHCommon\Paciente;
-use App\SIGH\SIGHCommon\Servicio;
-use App\SIGH\SIGHCommon\TipoFinanciamiento;
-use App\SIGH\SIGHSis\ReglasFacturacion;
-use Illuminate\Support\Facades\DB;
-use Modules\Emergencia\Http\Resources\PacienteShowResource;
 
 class FactController extends Controller
 {

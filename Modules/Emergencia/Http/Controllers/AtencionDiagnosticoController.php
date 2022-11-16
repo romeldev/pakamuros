@@ -2,8 +2,8 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\SIGHCommon\AtencionDiagnostico;
-use App\SIGH\SIGHMaster\SubClasificacionDx;
+use App\SIGH\SIGHModels\Common\AtencionDiagnostico;
+use App\SIGH\SIGHModels\Maestra\SubClasificacionDx;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;

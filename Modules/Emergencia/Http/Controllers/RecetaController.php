@@ -3,16 +3,16 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\TicketGenerator;
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\Diagnostico;
-use App\SIGH\SIGHCommon\Medico;
-use App\SIGH\SIGHCommon\Receta;
-use App\SIGH\SIGHCommon\Servicio;
-use App\SIGH\SIGHMaster\RecetaDosis;
-use App\SIGH\SIGHMaster\RecetaEstado;
-use App\SIGH\SIGHMaster\RecetaVia;
-use App\SIGH\SIGHNegocios\RecetaAdmin;
-use App\SIGH\SIGHNegocios\SolicitudProcAdmin;
+use App\SIGH\SIGHModels\Common\Atencion;
+use App\SIGH\SIGHModels\Common\Diagnostico;
+use App\SIGH\SIGHModels\Common\Medico;
+use App\SIGH\SIGHModels\Common\Receta;
+use App\SIGH\SIGHModels\Common\Servicio;
+use App\SIGH\SIGHModels\Maestra\RecetaDosis;
+use App\SIGH\SIGHModels\Maestra\RecetaEstado;
+use App\SIGH\SIGHModels\Maestra\RecetaVia;
+use App\SIGH\Negocios\RecetaAdmin;
+use App\SIGH\Negocios\SolicitudProcAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;

@@ -3,10 +3,9 @@
 namespace App\SIGH\SIGHSis;
 
 use App\Services\Procedure;
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\FactCatalogoServiciosHosp;
-use App\SIGH\SIGHCommon\Parametro;
-use App\SIGH\SIGHCommon\TipoFinanciamiento;
+use App\SIGH\SIGHModels\Common\FactCatalogoServiciosHosp;
+use App\SIGH\SIGHModels\Common\Parametro;
+use App\SIGH\SIGHModels\Common\TipoFinanciamiento;
 use Carbon\Carbon;
 
 class ReglasFacturacion

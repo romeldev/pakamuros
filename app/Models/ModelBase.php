@@ -8,5 +8,6 @@ class ModelBase extends Model {
     // public $timestamps = false;
     protected $connection = 'sqlsrv';
 
-    protected $dateFormat = 'd-m-Y H:i';
+    // protected $dateFormat = 'd-m-Y H:i';
+    protected $dateFormat = 'Y-m-d H:i'; // ingles
 }

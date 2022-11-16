@@ -1,0 +1,44 @@
+<?php
+
+namespace App\SIGH\SIGHModels\Maestra;
+
+use App\Models\ModelSIGH;
+
+class Establecimiento extends ModelSIGH {
+
+    protected $table = 'Establecimientos';
+
+    protected $primaryKey = 'IdEstablecimiento';
+
+    protected $fillable = [
+        'Codigo',
+        'Nombre',
+        'IdDistrito',
+        'IdTipoSubsector',
+        'IdTipo',
+        'CodigoInstitucion',
+        'CodigoClasificación',
+        'codigoTipo',
+        'CódigoDISA',
+        'Dirección',
+        'Cnorte',
+        'Ceste',
+        'Cota',
+        'CodigoTipoCat',
+        'Estado',
+        'CodigoRed',
+        'CodigoMicrorred',
+        'Telefono',
+        'Horario',
+    ];
+
+    protected $casts = [
+        'IdDistrito' => 'integer',
+        'IdTipo ' => 'integer',
+    ];
+
+    public function distrito()
+    {
+        return $this->belongsTo(Distrito::class, 'IdDistrito', 'IdDistrito');
+    }
+}

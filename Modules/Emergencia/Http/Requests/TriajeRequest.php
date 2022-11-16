@@ -2,8 +2,8 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\SIGH\SIGHCommon\Diagnostico;
-use App\SIGH\SIGHCommon\Servicio;
+use App\SIGH\SIGHModels\Common\Diagnostico;
+use App\SIGH\SIGHModels\Common\Servicio;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Emergencia\Models\Triaje;
 

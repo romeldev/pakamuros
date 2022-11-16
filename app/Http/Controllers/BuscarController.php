@@ -8,22 +8,19 @@ use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
 use App\Models\SisFiliacion as ModelsSisFiliacion;
-use App\Services\Procedure;
-use App\SIGH\SIGHCommon\Diagnostico;
-use Illuminate\Http\Request;
 use App\Services\SISFiliacionService;
-use App\SIGH\SIGHCommon\Paciente;
-use App\SIGH\SIGHCommon\SisFiliacion;
-use App\SIGH\SIGHMaster\CatalogoBienInsumo;
-use App\SIGH\SIGHMaster\CatalogoBienInsumoHosp;
-use App\SIGH\SIGHMaster\CatalogoServicioHosp;
-use App\SIGH\SIGHMaster\Distrito;
-use App\SIGH\SIGHMaster\Establecimiento;
-use App\SIGH\SIGHMaster\EstablecimientoNoMinsa;
+use App\SIGH\SIGHModels\Common\Diagnostico;
+use App\SIGH\SIGHModels\Common\Paciente;
+use App\SIGH\SIGHModels\Common\SisFiliacion;
+use App\SIGH\SIGHModels\Maestra\CatalogoBienInsumoHosp;
+use App\SIGH\SIGHModels\Maestra\CatalogoServicioHosp;
+use App\SIGH\SIGHModels\Maestra\Distrito;
+use App\SIGH\SIGHModels\Maestra\Establecimiento;
+use App\SIGH\SIGHModels\Maestra\EstablecimientoNoMinsa;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use PHPUnit\Framework\Constraint\IsTrue;
-use sghPuntosCargaBasicos;
 use Illuminate\Support\Facades\Validator;
+use sghPuntosCargaBasicos;
 
 
 class BuscarController extends Controller
