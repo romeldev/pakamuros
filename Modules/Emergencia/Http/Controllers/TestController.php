@@ -4,16 +4,17 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\SISFiliacionService;
 use App\SIGH\SIGHGalen\EdadDemo;
-use App\SIGH\SIGHModels\Common\Cama;
-use App\SIGH\SIGHModels\Common\CamaMovimiento;
-use App\SIGH\SIGHModels\Common\EpisodioDetalle;
-use App\SIGH\SIGHModels\Common\Medico;
-use App\SIGH\SIGHModels\Common\MedicoEspecialidad;
-use App\SIGH\SIGHModels\Common\Receta;
-use App\SIGH\SIGHModels\Common\RecetaDetalleView;
-use App\SIGH\SIGHModels\Common\Servicio;
-use App\SIGH\SIGHModels\Common\SisFiliacion;
-use App\SIGH\SIGHModels\Maestra\Especialidad;
+use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\CamaMovimiento;
+use App\SIGH\Models\Common\EpisodioDetalle;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\MedicoEspecialidad;
+use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\RecetaDetalleView;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\SisFiliacion;
+use App\SIGH\Models\Common\VisitaMedica;
+use App\SIGH\Models\Maestra\Especialidad;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -26,36 +27,9 @@ class TestController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
 
-            $edad = EdadDemo::first();
+            $visitas = VisitaMedica::all();
 
-            dd($edad->toArray());
-
-
-            // $episodio = Episodio::find([79155, 1]);
-            // $episodio = Episodio::with('detalles.atencion')->where('idPaciente', 79155)->where('idEpisodio', 1)->first();
-            // $episodio = Episodio::with('detalles.atencion')->find([79155, 1]);
-            $detalle = EpisodioDetalle::with(['paciente', 'atencion.tipoServicio', 'episodio'])
-            ->where('idPaciente', 79155)
-            ->orderBy('idEpisodio', 'desc')
-            ->get();
-
-            $data = $detalle->map(function($detalle){
-                return [
-                    'IdEpisodio' => $detalle->idEpisodio,
-                    'FechaApertura' => $detalle->episodio->FechaApertura,
-                    'FechaCierre' => $detalle->episodio->FechaCierre,
-                    'Servicio' => $detalle->atencion->servicioEgreso->Nombre,
-                    'FechaIngreso' => $detalle->atencion->FechaIngreso,
-                    'IdCuentaAtencion' => $detalle->atencion->IdCuentaAtencion,
-                    'IdPaciente' => $detalle->idPaciente,
-                    'IdAtencion' => $detalle->atencion->IdAtencion,
-                    'IdTipoServicio' => $detalle->atencion->IdTipoServicio,
-                    'TipoServicio' => $detalle->atencion->tipoServicio->Descripcion,
-                ];
-            });
-
-
-            dd($data);
+            dd($visitas->toArray());
 
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {

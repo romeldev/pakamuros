@@ -3,10 +3,10 @@
 namespace Modules\Repo\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\SIGH\SIGHModels\Maestra\CentroPoblado;
-use App\SIGH\SIGHModels\Maestra\Departamento;
-use App\SIGH\SIGHModels\Maestra\Distrito;
-use App\SIGH\SIGHModels\Maestra\Provincia;
+use App\SIGH\Models\Maestra\CentroPoblado;
+use App\SIGH\Models\Maestra\Departamento;
+use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Maestra\Provincia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Enfermeria;
+namespace App\SIGH\Models\Enfermeria;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Common\Cama;
-use App\SIGH\SIGHModels\Common\Empleado;
-use App\SIGH\SIGHModels\Common\Servicio;
+use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Servicio;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 
 class Visita extends ModelSIGH {

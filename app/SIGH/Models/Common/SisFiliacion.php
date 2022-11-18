@@ -1,9 +1,9 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
-use App\SIGH\SIGHModels\Maestra\Distrito;
-use App\SIGH\SIGHModels\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Maestra\Establecimiento;
 use Carbon\Carbon;
 
 class SisFiliacion extends ModelEXT {
@@ -52,6 +52,19 @@ class SisFiliacion extends ModelEXT {
     public function establecimiento()
     {
         return $this->belongsTo(Establecimiento::class, 'CodigoEstablAdscripcion', 'Codigo')->withDefault();
+    }
+
+    public static function buscarPorPaciente($primerNombre, $segundoNombre, $apellidoPaterno, $apellidoMaterno, $fechaNacimiento): ?SisFiliacion
+    {
+        $nombres = trim(implode(' ', [$primerNombre, $segundoNombre]));
+        $filiacion = SisFiliacion::query()
+        ->where('Paterno', $apellidoPaterno)
+        ->where('Materno', $apellidoMaterno)
+        ->where('Pnombre', $nombres)
+        ->whereDate('Fnacimiento', $fechaNacimiento)
+        ->first();
+
+        return $filiacion;
     }
 
     public static function registraActualizaOld($asegurado)

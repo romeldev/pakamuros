@@ -6,7 +6,7 @@ use App\Exports\CommonExport;
 use App\Helpers\Needle;
 use App\Helpers\PeriodoHelper;
 use App\Models\Auditoria;
-use App\SIGH\SIGHModels\Common\Parametro;
+use App\SIGH\Models\Common\Parametro;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;

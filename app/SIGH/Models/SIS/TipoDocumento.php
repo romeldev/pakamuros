@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SIGH\SIGHModels\SIS;
+namespace App\SIGH\Models\SIS;
 
 use App\Models\ModelSIS;
 

@@ -2,9 +2,9 @@
 
 namespace App\SIGH\Negocios;
 
-use App\SIGH\SIGHModels\Common\Atencion;
-use App\SIGH\SIGHModels\Common\FactCatalogoBienInsumo;
-use App\SIGH\SIGHModels\Common\FactCatalogoServicio;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\FactCatalogoBienInsumo;
+use App\SIGH\Models\Common\FactCatalogoServicio;
 use sghTipoCondicion;
 use sghTipoProducto;
 

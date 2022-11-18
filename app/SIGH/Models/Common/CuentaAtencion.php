@@ -1,9 +1,9 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Maestra\EstadoCuenta;
+use App\SIGH\Models\Maestra\EstadoCuenta;
 
 class CuentaAtencion extends ModelSIGH {
 

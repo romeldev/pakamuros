@@ -9,7 +9,7 @@
         <v-card-text class="pa-0">
             <v-data-table dense
                 :headers="headers"
-                :items="items"
+                :items="_items"
                 disable-filtering
                 disable-pagination
                 disable-sort
@@ -24,6 +24,7 @@
                     </v-btn>
                 </template>
             </v-data-table>
+            <ErrorMessage :message="form.errors.get(formKey)" class="ml-3" />
         </v-card-text>
         <DiagnosticoForm ref="DiagnosticoForm"
             :ordenesDx="ordenesDx"
@@ -46,6 +47,8 @@ export default {
         items: { type: Array, default: () => [] },
         ordenesDx: { type: Array, default: () => [] },
         tiposDx: { type: Array, default: () => [] },
+        form: { type: Object },
+        formKey: { type: String },
     },
 
     data() {
@@ -59,10 +62,16 @@ export default {
                 { text: 'Orden', value: 'OrdenDx' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
-            
+
             // items: [],
 
             indexEdit: null,
+        }
+    },
+
+    computed: {
+        _items() {
+            return this.form[this.formKey]
         }
     },
 
@@ -73,21 +82,25 @@ export default {
 
         handleForm({action, item, index}){
             // console.log('handleForm', item)
-            let itemsTmp = JSON.parse(JSON.stringify(this.items))
+            let itemsTmp = JSON.parse(JSON.stringify(this._items))
             if(action=='create'){
                 const foundItem = itemsTmp.find(x => x.IdDiagnostico == item.IdDiagnostico)
                 if(foundItem){
                     this.$toast('warning', `El diagnostico "${item.Diagnostico}" ya fue agregado`)
                     return
                 }
-                itemsTmp.unshift(item)
+                // itemsTmp.unshift(item)
+
+                this._items.unshift(item)
             } else if(action=='delete'){
-                itemsTmp.splice(index, 1)
+                // itemsTmp.splice(index, 1)
             } else if(action=='edit'){
-                itemsTmp.splice(index, 1, item)
+                // itemsTmp.splice(index, 1, item)
             }
+
+            // this.form[this.formKey].push()
             this.$refs.DiagnosticoForm.closeForm()
-            this.$emit('update:items', itemsTmp)
+            // this.$emit('update:items', itemsTmp)
         },
     }
 }

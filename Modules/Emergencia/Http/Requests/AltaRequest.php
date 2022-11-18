@@ -27,8 +27,19 @@ class AltaRequest extends FormRequest
             'IdTipoAlta' => 'required',
             'IdCondicionAlta' => 'required',
             'IdMedicoEgreso' => 'required',
-            'DiagnosticosEgreso' => 'required',
+
+            // diagnosticoEgreso
+            'diagnosticosEgreso' => 'required|array|min:1',
+            'diagnosticosEgreso.*.IdDiagnostico' => 'required',
+            'diagnosticosEgreso.*.IdOrdenDx' => 'required',
+            'diagnosticosEgreso.*.IdSubclasificacionDx' => 'required',
         ];
+
+        if( in_array($this->IdDestinoAtencion, [24, 77, 78, 79])){
+            $rules['IdTipoReferenciaDestino'] = 'required';
+            $rules['IdEstablecimientoDestino'] = 'required';
+            $rules['NroReferenciaDestino'] = 'required';
+        }
 
         return $rules;
     }

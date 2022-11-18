@@ -2,7 +2,7 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\SIGH\SIGHModels\Common\Servicio;
+use App\SIGH\Models\Common\Servicio;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 

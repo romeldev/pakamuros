@@ -2,8 +2,9 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\SIGHModels\Common\Atencion;
-use App\SIGH\SIGHModels\Common\AtencionEmergencia;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\AtencionEmergencia;
+use App\SIGH\Negocios\AltaAdmin;
 use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -154,6 +155,7 @@ class AtencionController extends Controller
     public function showInAlta(Atencion $atencion)
     {
         $atencion->load([
+            'paciente',
             'diagnosticosEgreso.diagnostico',
             'diagnosticosEgreso.subClasificacionDx',
             'diagnosticosEgreso.ordenDx',
@@ -168,6 +170,12 @@ class AtencionController extends Controller
 
     public function info(Atencion $atencion)
     {
+        $atencion->load([
+            'estancias.servicio',
+            'estancias.medicoOrdena.empleado',
+            'estancias.cama',
+            'estancias.diagnostico',
+        ]);
         return new AtencionInfoResource($atencion);
     }
 
@@ -224,7 +232,10 @@ class AtencionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            dd('guardar alta');
+            $atencion = AltaAdmin::save($IdAtencion);
+
+            dd('ok!');
+
             DB::connection('sigh')->commit();
             // return new AnamnesisResource($atencionEmergencia);
         } catch (\Exception $e) {

@@ -2,7 +2,7 @@
 
 namespace Modules\Emergencia\Http\Resources;
 
-use App\SIGH\SIGHModels\Enfermeria\catalogoVariable;
+use App\SIGH\Models\Enfermeria\catalogoVariable;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class VisitaAtencionResource extends JsonResource

@@ -1,9 +1,9 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\Establecimiento;
 
 class AtencionDatosAdicionales extends ModelSIGH {
 
@@ -59,15 +59,18 @@ class AtencionDatosAdicionales extends ModelSIGH {
         'IdEstablecimientoNoMinsaOrigen' => 'integer',
         'IdEstablecimientoNoMinsaDestino' => 'integer',
         'IdMedicoRespNacimiento' => 'integer',
+
+        'TieneNecropsia' => 'boolean',
+        'HuboInfeccionIntraHospitalaria' => 'boolean',
     ];
 
     public function establecimientoOrigen()
     {
-        return $this->belongsTo(Establecimiento::class, 'IdEstablecimientoOrigen', 'IdEstablecimiento');
+        return $this->belongsTo(Establecimiento::class, 'IdEstablecimientoOrigen', 'IdEstablecimiento')->withDefault();
     }
 
     public function establecimientoDestino()
     {
-        return $this->belongsTo(Establecimiento::class, 'IdEstablecimientoDestino', 'IdEstablecimiento');
+        return $this->belongsTo(Establecimiento::class, 'IdEstablecimientoDestino', 'IdEstablecimiento')->withDefault();
     }
 }

@@ -2,7 +2,7 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\SIGH\SIGHModels\Common\Servicio;
+use App\SIGH\Models\Common\Servicio;
 use Illuminate\Foundation\Http\FormRequest;
 
 class EstanciaReceiveRequest extends FormRequest

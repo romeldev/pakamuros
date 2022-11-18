@@ -1,9 +1,9 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\Especialidad;
 
 class MedicoEspecialidad extends ModelSIGH {
 

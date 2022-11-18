@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use App\SIGH\SIGHCommon\Departamento;
 use App\SIGH\SIGHCommon\ModelSIGH;

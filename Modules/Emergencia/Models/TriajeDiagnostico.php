@@ -3,8 +3,8 @@
 namespace Modules\Emergencia\Models;
 
 use App\Models\ModelBase;
-use App\SIGH\SIGHModels\Common\Diagnostico;
-use App\SIGH\SIGHModels\Maestra\SubClasificacionDx;
+use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
 
 
 class TriajeDiagnostico extends ModelBase {

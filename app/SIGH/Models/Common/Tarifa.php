@@ -1,9 +1,9 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Maestra\FuenteFinanciamiento;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 
 class Tarifa extends ModelSIGH {
 

@@ -2,11 +2,11 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\SIGHModels\Common\Atencion;
-use App\SIGH\SIGHModels\Common\Receta;
-use App\SIGH\SIGHModels\Common\RecetaDetalleView;
-use App\SIGH\SIGHModels\Enfermeria\Variable;
-use App\SIGH\SIGHModels\Enfermeria\Visita;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\RecetaDetalleView;
+use App\SIGH\Models\Enfermeria\Variable;
+use App\SIGH\Models\Enfermeria\Visita;
 use App\SIGH\Negocios\VisitaAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

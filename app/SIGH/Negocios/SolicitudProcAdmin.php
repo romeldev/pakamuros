@@ -2,7 +2,7 @@
 
 namespace App\SIGH\Negocios;
 
-use App\SIGH\SIGHModels\Common\SolicitudProcedimiento;
+use App\SIGH\Models\Common\SolicitudProcedimiento;
 
 class SolicitudProcAdmin extends SolicitudProcedimiento {
 

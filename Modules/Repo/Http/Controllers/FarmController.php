@@ -3,7 +3,7 @@
 namespace Modules\Repo\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\SIGH\SIGHModels\Farmacia\Almacen;
+use App\SIGH\Models\Farmacia\Almacen;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 

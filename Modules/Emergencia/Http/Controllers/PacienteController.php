@@ -3,8 +3,8 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Classes\RENIEC;
-use App\SIGH\SIGHModels\Common\Paciente;
-use App\SIGH\SIGHModels\Common\PacienteDatosAdd;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\PacienteDatosAdd;
 use App\SIGH\Negocios\PacienteAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

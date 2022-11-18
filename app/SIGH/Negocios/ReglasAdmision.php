@@ -2,7 +2,7 @@
 
 namespace App\SIGH\Negocios;
 
-use App\SIGH\SIGHModels\Common\Paciente;
+use App\SIGH\Models\Common\Paciente;
 
 class ReglasAdmision {
 

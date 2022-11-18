@@ -1,21 +1,21 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Maestra\CentroPoblado;
-use App\SIGH\SIGHModels\Maestra\Distrito;
-use App\SIGH\SIGHModels\Maestra\DocIdentidad;
-use App\SIGH\SIGHModels\Maestra\Edad;
-use App\SIGH\SIGHModels\Maestra\EstadoCivil;
-use App\SIGH\SIGHModels\Maestra\Etnia;
-use App\SIGH\SIGHModels\Maestra\GradoInstruccion;
-use App\SIGH\SIGHModels\Maestra\Idioma;
-use App\SIGH\SIGHModels\Maestra\Ocupacion;
-use App\SIGH\SIGHModels\Maestra\Pais;
-use App\SIGH\SIGHModels\Maestra\Procedencia;
-use App\SIGH\SIGHModels\Maestra\Sexo;
-use App\SIGH\SIGHModels\Maestra\TipoNumeracionHistoria;
+use App\SIGH\Models\Maestra\CentroPoblado;
+use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\EstadoCivil;
+use App\SIGH\Models\Maestra\Etnia;
+use App\SIGH\Models\Maestra\GradoInstruccion;
+use App\SIGH\Models\Maestra\Idioma;
+use App\SIGH\Models\Maestra\Ocupacion;
+use App\SIGH\Models\Maestra\Pais;
+use App\SIGH\Models\Maestra\Procedencia;
+use App\SIGH\Models\Maestra\Sexo;
+use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 
 class Paciente extends ModelSIGH {
 

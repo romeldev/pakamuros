@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Maestra;
+namespace App\SIGH\Models\Maestra;
 
 use App\Models\ModelSIGH;
 use Illuminate\Database\Eloquent\Relations\HasMany;

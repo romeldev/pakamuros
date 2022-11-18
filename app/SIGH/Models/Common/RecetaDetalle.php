@@ -1,10 +1,10 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Maestra\CatalogoBienInsumo;
-use App\SIGH\SIGHModels\Maestra\CatalogoServicio;
+use App\SIGH\Models\Maestra\CatalogoBienInsumo;
+use App\SIGH\Models\Maestra\CatalogoServicio;
 
 class RecetaDetalle extends ModelSIGH {
 

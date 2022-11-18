@@ -2,10 +2,10 @@
 
 namespace App\SIGH\Negocios;
 
-use App\SIGH\SIGHModels\Common\Atencion;
-use App\SIGH\SIGHModels\Common\Receta;
-use App\SIGH\SIGHModels\Common\RecetaDetalle;
-use App\SIGH\SIGHModels\Maestra\CatalogoServicioHosp;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\RecetaDetalle;
+use App\SIGH\Models\Maestra\CatalogoServicioHosp;
 
 class RecetaAdmin extends Receta {
 

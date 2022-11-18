@@ -1,10 +1,10 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Maestra\OrdenDx;
-use App\SIGH\SIGHModels\Maestra\SubClasificacionDx;
+use App\SIGH\Models\Maestra\OrdenDx;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
 
 class AtencionDiagnostico extends ModelSIGH {
 

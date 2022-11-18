@@ -47,8 +47,8 @@ export default {
                 { value: 20, text: 'Ecografía General' },
                 { value: 23, text: 'Ecografía Obstetricia' },
                 { value: 22, text: 'Tomografía' },
-                { value: 3, text: 'Patologia Clinica' },
-                { value: 2, text: 'Anatomia Patologia' },
+                { value: 2, text: 'Patologia Clinica' },
+                { value: 3, text: 'Anatomia Patologia' },
                 { value: 11, text: 'Banco Sangre' },
             ]
         }

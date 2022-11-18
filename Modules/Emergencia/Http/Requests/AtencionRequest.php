@@ -2,10 +2,10 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\SIGH\SIGHModels\Common\Atencion;
-use App\SIGH\SIGHModels\Common\Cama;
-use App\SIGH\SIGHModels\Common\Paciente;
-use App\SIGH\SIGHModels\Common\Servicio;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Servicio;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AtencionRequest extends FormRequest

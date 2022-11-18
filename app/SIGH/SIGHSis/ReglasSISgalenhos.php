@@ -5,7 +5,7 @@ namespace App\SIGH\SIGHSis;
 use App\Services\Parametros;
 use App\Services\ProcedureEXT;
 use App\Services\ProcedureSIS;
-use App\SIGH\SIGHModels\Common\SisFiliacion;
+use App\SIGH\Models\Common\SisFiliacion;
 use sghTipoServicio;
 
 class ReglasSISgalenhos

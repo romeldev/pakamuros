@@ -1,9 +1,9 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Maestra;
+namespace App\SIGH\Models\Maestra;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Common\Servicio;
+use App\SIGH\Models\Common\Servicio;
 
 class PuntoCarga extends ModelSIGH {
 

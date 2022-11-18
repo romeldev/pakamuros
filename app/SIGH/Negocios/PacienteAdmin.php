@@ -2,10 +2,10 @@
 
 namespace App\SIGH\Negocios;
 
-use App\SIGH\SIGHModels\Common\Auditoria;
-use App\SIGH\SIGHModels\Common\GeneradorNroHistoriaClinica;
-use App\SIGH\SIGHModels\Common\Paciente;
-use App\SIGH\SIGHModels\Common\Parametro;
+use App\SIGH\Models\Common\Auditoria;
+use App\SIGH\Models\Common\GeneradorNroHistoriaClinica;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Parametro;
 use sghTipoNumeracionDeNroHistoria;
 
 class PacienteAdmin extends Paciente {

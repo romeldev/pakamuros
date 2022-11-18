@@ -3,20 +3,20 @@
 namespace App\SIGH\Negocios;
 
 use App\Services\Procedure;
-use App\SIGH\SIGHModels\Common\Atencion;
-use App\SIGH\SIGHModels\Common\AtencionDiagnostico;
-use App\SIGH\SIGHModels\Common\Auditoria;
-use App\SIGH\SIGHModels\Common\Cama;
-use App\SIGH\SIGHModels\Common\Estancia;
-use App\SIGH\SIGHModels\Common\SisFiliacion;
-use App\SIGH\SIGHModels\Facturacion\OrdenServicio;
-use App\SIGH\SIGHModels\Facturacion\OrdenServicioPago;
-use App\SIGH\SIGHModels\Facturacion\ServicioDespacho;
-use App\SIGH\SIGHModels\Facturacion\ServicioFinanciamiento;
-use App\SIGH\SIGHModels\Facturacion\ServicioPago;
-use App\SIGH\SIGHModels\Maestra\CatalogoServicio;
-use App\SIGH\SIGHModels\Maestra\CatalogoServicioHosp;
-use App\SIGH\SIGHModels\Maestra\SubClasificacionDx;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\Auditoria;
+use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\Estancia;
+use App\SIGH\Models\Common\SisFiliacion;
+use App\SIGH\Models\Facturacion\OrdenServicio;
+use App\SIGH\Models\Facturacion\OrdenServicioPago;
+use App\SIGH\Models\Facturacion\ServicioDespacho;
+use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
+use App\SIGH\Models\Facturacion\ServicioPago;
+use App\SIGH\Models\Maestra\CatalogoServicio;
+use App\SIGH\Models\Maestra\CatalogoServicioHosp;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\SIGHSis\ReglasFacturacion;
 use Carbon\Carbon;
 use Modules\Emergencia\Models\Triaje;
@@ -83,7 +83,7 @@ class AtencionAdmin extends Atencion {
         // Agregar Triaje (New)
         $this->saveTriaje();
 
-        dd('ok');
+        // dd('ok');
     }
 
     public function updateData()

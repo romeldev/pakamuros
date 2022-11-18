@@ -1,9 +1,9 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Maestra;
+namespace App\SIGH\Models\Maestra;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Common\TipoFinanciamiento;
+use App\SIGH\Models\Common\TipoFinanciamiento;
 
 // CatalogoBienInsumoFinanciamiento
 class CatalogoBienInsumoHosp extends ModelSIGH {

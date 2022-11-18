@@ -55,6 +55,8 @@ class AtencionAltaResource extends JsonResource
                     'OrdenDx' => $item->ordenDx->Descripcion,
                 ];
             }),
+
+            'Paciente' => $this->paciente
         ];
     }
 }

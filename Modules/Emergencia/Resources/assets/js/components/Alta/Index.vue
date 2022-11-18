@@ -117,15 +117,15 @@
                                     :error-messages="form.errors.get('IdCondicionAlta')"
                                 ></v-select>
                             </v-col>
-                            <!-- IdMedicoEgreso -->
+                            <!-- FechaHoraEgresoAdm -->
                             <v-col cols="12">
                                 <v-text-field dense
                                     type="datetime-local"
                                     label="Fecha alta adm."
-                                    v-model="form.FechaEgresoAdm"
+                                    v-model="form.FechaHoraEgresoAdm"
                                     hide-details="auto"
-                                    :error="form.errors.has('FechaEgresoAdm')"
-                                    :error-messages="form.errors.get('FechaEgresoAdm')"
+                                    :error="form.errors.has('FechaHoraEgresoAdm')"
+                                    :error-messages="form.errors.get('FechaHoraEgresoAdm')"
                                     disabled
                                 ></v-text-field>
                             </v-col>
@@ -141,10 +141,10 @@
                             :error-messages="form.errors.get('Pronostico')"
                         ></v-textarea>
                     </v-col>
-                    <!-- RecomendacionesyTratamiento -->
+                    <!-- Recomendaciones y Tratamiento -->
                     <v-col cols="12">
                         <v-textarea dense rows="2"
-                            label="Recomendaciones y RecomendacionesyTratamiento"
+                            label="Recomendaciones y Tratamiento"
                             v-model="form.RecomendacionesyTratamiento"
                             hide-details="auto"
                             :error="form.errors.has('RecomendacionesyTratamiento')"
@@ -183,6 +183,8 @@
                             :ordenesDx="meta.ordenesDx"
                             :tiposDx="meta.tiposDxEgreso"
                             :items.sync="form.diagnosticosEgreso"
+                            :form="form"
+                            formKey="diagnosticosEgreso"
                         />
                     </v-col>
                 </v-row>
@@ -271,8 +273,11 @@ export default {
                 diagnosticosMortalidad: [],
                 SeRealizoNecropsia: false,
 
-
                 ServicioEgreso: null,
+
+                // falta implementar
+                IdMedicoRespNacimiento: null,
+                TieneNecropsia: false,
             }),
 
             meta: {
@@ -296,6 +301,8 @@ export default {
 
             loadingMeta: false,
             loadedMeta: false,
+
+            tieneAlta: false
         }
     },
 
@@ -303,11 +310,6 @@ export default {
         this.getEpisodiosClinicos(79155)
     },
 
-    compunted: {
-        tieneAlta() {
-            return !!this.form.IdCondicionAlta
-        }
-    },
 
     methods: {
         changeDestinoAtencion() {
@@ -336,12 +338,7 @@ export default {
 
             await this.getAtencion(IdAtencion)
 
-            if(!this.form.FechaHoraEgreso) this.form.FechaHoraEgreso = this.$moment().format('YYYY-MM-DD HH:mm')
-            if(!this.form.FechaEgresoAdm) this.form.FechaEgresoAdm = this.$moment().format('YYYY-MM-DD HH:mm')
-
             this.getMedicosPorServicio()
-
-
         },
 
         closeForm() {
@@ -372,8 +369,17 @@ export default {
                 const {data} = await axios.get(`/emergencia/atenciones/${IdAtencion}/show-in-alta`)
 
                 this.form.fill(data.data)
-                this.form.FechaHoraEgreso = this.$moment(data.data.FechaHoraEgreso).format('YYYY-MM-DD HH:mm')
-                this.form.FechaHoraEgresoAdm = this.$moment(data.data.FechaHoraEgresoAdm).format('YYYY-MM-DD HH:mm')
+
+                if(this.form.IdCondicionAlta==null){
+                    this.form.EpisodioNuevo = true
+                    this.form.EpisodioCerrar = true
+                    this.form.FechaHoraEgreso = this.$moment().format('YYYY-MM-DD HH:mm')
+                    this.form.FechaHoraEgresoAdm = this.$moment().format('YYYY-MM-DD HH:mm')
+                }else {
+                    this.form.FechaHoraEgreso = this.$moment(data.data.FechaHoraEgreso).format('YYYY-MM-DD HH:mm')
+                    this.form.FechaHoraEgresoAdm = this.$moment(data.data.FechaHoraEgresoAdm).format('YYYY-MM-DD HH:mm')
+                }
+
             } catch (error) {
                 this.$toast('error', 'No se pudo cargar datos de la atencion')
             } finally {

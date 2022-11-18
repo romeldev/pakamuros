@@ -3,9 +3,9 @@
 namespace App\SIGH\Negocios;
 
 use App\Services\Procedure;
-use App\SIGH\SIGHModels\Common\Atencion;
-use App\SIGH\SIGHModels\Common\Cita;
-use App\SIGH\SIGHModels\Common\Parametro;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Cita;
+use App\SIGH\Models\Common\Parametro;
 
 class ReporteCaja {
 

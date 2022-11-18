@@ -92,7 +92,7 @@ export default {
         },
 
         handleBuscarEstablecimiento({item}) {
-            console.log('handleBuscarEstablecimiento', item)
+            // console.log('handleBuscarEstablecimiento', item)
             this.form.IdEstablecimientoDestino = item.IdEstablecimiento
             this.form.CodigoEstablecimientoDestino = item.Codigo
             this.form.EstablecimientoDestino = item.Nombre

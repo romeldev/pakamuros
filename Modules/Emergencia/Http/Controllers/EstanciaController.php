@@ -2,7 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\SIGHModels\Common\Estancia;
+use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Negocios\EstanciaAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

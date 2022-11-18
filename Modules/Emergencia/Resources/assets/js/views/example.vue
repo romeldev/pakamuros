@@ -1,22 +1,23 @@
 <template>
-
-<div>
-    <Alta  ref="Alta"/>
-</div>
-
+    <div>
+        <!-- <Alta  ref="Alta"/> -->
+        <VisitasMedicas ref="VisitasMedicas" />
+    </div>
 </template>
 
 <script>
 import Alta from './../components/Alta/Index.vue'
+import VisitasMedicas from './../components/VisitaMedica/Index.vue'
 
 export default {
     components: {
-        Alta
+        Alta,
+        VisitasMedicas,
     },
 
     mounted() {
-        // this.$refs.Alta.openForm(373302)
-        this.$refs.Alta.openForm(373328)
+        // this.$refs.Alta.openForm(373328)
+        this.$refs.VisitasMedicas.openForm(373328)
     },
 }
 </script>

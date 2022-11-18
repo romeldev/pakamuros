@@ -2,10 +2,10 @@
 
 namespace App\SIGH\Negocios;
 
-use App\SIGH\SIGHModels\Common\Atencion;
-use App\SIGH\SIGHModels\Common\Cama;
-use App\SIGH\SIGHModels\Common\Estancia;
-use App\SIGH\SIGHModels\Common\Servicio;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\Estancia;
+use App\SIGH\Models\Common\Servicio;
 use Carbon\Carbon;
 
 class EstanciaAdmin extends Estancia {

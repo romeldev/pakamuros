@@ -2,14 +2,14 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\SIGHModels\Common\Atencion;
-use App\SIGH\SIGHModels\Common\Diagnostico;
-use App\SIGH\SIGHModels\Common\Medico;
-use App\SIGH\SIGHModels\Common\Receta;
-use App\SIGH\SIGHModels\Common\Servicio;
-use App\SIGH\SIGHModels\Maestra\RecetaDosis;
-use App\SIGH\SIGHModels\Maestra\RecetaEstado;
-use App\SIGH\SIGHModels\Maestra\RecetaVia;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\RecetaDosis;
+use App\SIGH\Models\Maestra\RecetaEstado;
+use App\SIGH\Models\Maestra\RecetaVia;
 use App\SIGH\Negocios\RecetaAdmin;
 use Carbon\Carbon;
 use Illuminate\Http\Request;

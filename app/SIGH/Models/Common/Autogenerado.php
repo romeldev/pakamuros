@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use Carbon\Carbon;
 use function App\SIGH\SIGHCommon\mb_substr;

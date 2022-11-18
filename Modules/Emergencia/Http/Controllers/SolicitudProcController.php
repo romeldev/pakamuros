@@ -3,8 +3,8 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\TicketGenerator;
-use App\SIGH\SIGHModels\Common\Atencion;
-use App\SIGH\SIGHModels\Common\SolicitudProcedimiento;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\SolicitudProcedimiento;
 use App\SIGH\Negocios\SolicitudProcAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

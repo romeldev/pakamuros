@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Facturacion;
+namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
 

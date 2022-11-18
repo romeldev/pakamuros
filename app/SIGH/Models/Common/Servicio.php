@@ -1,11 +1,11 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Maestra\Edad;
-use App\SIGH\SIGHModels\Maestra\Especialidad;
-use App\SIGH\SIGHModels\Maestra\TipoServicio;
+use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\TipoServicio;
 
 class Servicio extends ModelSIGH {
 
@@ -54,6 +54,7 @@ class Servicio extends ModelSIGH {
         'IdProducto' => 'integer',
         'idEstado' => 'integer',
         'EsObservacionEmergencia' => 'boolean',
+        'UsaFUA' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)

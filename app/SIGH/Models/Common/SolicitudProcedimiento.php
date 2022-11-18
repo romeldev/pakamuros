@@ -1,9 +1,9 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Maestra\CatalogoServicio;
+use App\SIGH\Models\Maestra\CatalogoServicio;
 
 class SolicitudProcedimiento extends ModelSIGH {
 

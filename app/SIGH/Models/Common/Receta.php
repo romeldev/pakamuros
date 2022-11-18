@@ -1,10 +1,10 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Maestra\PuntoCarga;
-use App\SIGH\SIGHModels\Maestra\RecetaEstado;
+use App\SIGH\Models\Maestra\PuntoCarga;
+use App\SIGH\Models\Maestra\RecetaEstado;
 
 class Receta extends ModelSIGH {
 

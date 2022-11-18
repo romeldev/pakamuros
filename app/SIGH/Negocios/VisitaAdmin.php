@@ -2,10 +2,10 @@
 
 namespace App\SIGH\Negocios;
 
-use App\SIGH\SIGHModels\Enfermeria\CatalogoVariable;
-use App\SIGH\SIGHModels\Enfermeria\ValorCombo;
-use App\SIGH\SIGHModels\Enfermeria\Variable;
-use App\SIGH\SIGHModels\Enfermeria\Visita;
+use App\SIGH\Models\Enfermeria\CatalogoVariable;
+use App\SIGH\Models\Enfermeria\ValorCombo;
+use App\SIGH\Models\Enfermeria\Variable;
+use App\SIGH\Models\Enfermeria\Visita;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 

@@ -4,9 +4,9 @@ namespace Modules\Emergencia\Http\Requests;
 
 use App\Services\Parametros;
 use App\Services\Procedure;
-use App\SIGH\SIGHModels\Common\Diagnostico;
-use App\SIGH\SIGHModels\Common\Parametro;
-use App\SIGH\SIGHModels\Common\Servicio;
+use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Common\Servicio;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use sghOpciones;

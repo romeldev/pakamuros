@@ -1,15 +1,15 @@
 <?php
 
-namespace App\SIGH\SIGHModels\Common;
+namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\SIGHModels\Enfermeria\Visita;
-use App\SIGH\SIGHModels\Maestra\Edad;
-use App\SIGH\SIGHModels\Maestra\EstadoAtencion;
-use App\SIGH\SIGHModels\Maestra\FuenteFinanciamiento;
-use App\SIGH\SIGHModels\Maestra\Gravedad;
-use App\SIGH\SIGHModels\Maestra\OrigenAtencion;
-use App\SIGH\SIGHModels\Maestra\TipoServicio;
+use App\SIGH\Models\Enfermeria\Visita;
+use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\EstadoAtencion;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use App\SIGH\Models\Maestra\Gravedad;
+use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
