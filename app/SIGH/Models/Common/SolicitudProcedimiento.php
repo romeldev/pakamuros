@@ -3,7 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\Models\Maestra\CatalogoServicio;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 
 class SolicitudProcedimiento extends ModelSIGH {
 

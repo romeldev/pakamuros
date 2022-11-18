@@ -23,6 +23,9 @@ class Almacen extends ModelSIGH {
 
     protected $casts = [
         'idEstado' => 'boolean',
+        'idTipoLocales' => 'integer',
+        'idTipoSuministro' => 'integer',
+        'idEstado' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -33,6 +36,11 @@ class Almacen extends ModelSIGH {
                 'text'  => $item->descripcion
             ];
         });
+    }
+
+    public function saldos()
+    {
+        return $this->hasMany(Saldo::class, 'idAlmacen', 'idAlmacen');
     }
 
 }

@@ -12,8 +12,8 @@ use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\SisFiliacion;
-use App\SIGH\Models\Maestra\CatalogoBienInsumoHosp;
-use App\SIGH\Models\Maestra\CatalogoServicioHosp;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
+use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
@@ -694,6 +694,16 @@ class BuscarController extends Controller
                     'farmSaldo.Precio'
                 ])
                 ->get();
+
+            // $saldos = Saldo::whereHas('almacen', function($query){
+            //     return $query->where([
+            //         'farmAlmacen.idTipoSuministro' => '01',
+            //         'farmAlmacen.idEstado' => 1,
+            //         'farmAlmacen.idTipoLocales' => 'F',
+            //     ]);
+            // })
+            // ->with(['almacen'])
+            // ->get();
         }
         if(count($IdItemsServ)){
             $preciosServ = CatalogoServicioHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)

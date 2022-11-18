@@ -10,7 +10,7 @@ use App\SIGH\Models\Common\MedicoEspecialidad;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
-use App\SIGH\Models\Maestra\CatalogoPaquete;
+use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;

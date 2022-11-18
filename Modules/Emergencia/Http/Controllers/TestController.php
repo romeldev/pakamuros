@@ -14,6 +14,12 @@ use App\SIGH\Models\Common\RecetaDetalleView;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Common\VisitaMedica;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoPaquete;
+use App\SIGH\Models\Facturacion\CatalogoPaqueteDetalleV;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
+use App\SIGH\Models\Farmacia\Almacen;
+use App\SIGH\Models\Farmacia\Saldo;
 use App\SIGH\Models\Maestra\Especialidad;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -26,10 +32,32 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            //medicamentos con precios y saldos
 
-            $visitas = VisitaMedica::all();
+            //Notas: validar validar "activo" en precios
+            // $medicamentos = CatalogoBienInsumo::with([
+            //     'preciosActivos',
+            //     'saldosFarm',
+            // ])
+            // ->limit(10)->get();
+            // dd($medicamentos->toArray());
 
-            dd($visitas->toArray());
+            $paqueteDetalles = CatalogoPaqueteDetalleV::DinamicPrice()->limit(3)->get();
+
+
+            dd($paqueteDetalles->toArray());
+
+            $paquetes = CatalogoPaquete::with([
+                'items',
+                // 'items.precios',
+            ])
+            ->get();
+
+            $paquetes->load('items.precios');
+
+            dd($paquetes->toArray());
+
+
 
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {

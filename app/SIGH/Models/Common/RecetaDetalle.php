@@ -4,7 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\CatalogoBienInsumo;
-use App\SIGH\Models\Maestra\CatalogoServicio;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 
 class RecetaDetalle extends ModelSIGH {
 

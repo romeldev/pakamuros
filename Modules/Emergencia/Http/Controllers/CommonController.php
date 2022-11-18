@@ -22,7 +22,7 @@ use App\SIGH\Models\Emergencia\TipoTransporte;
 use App\SIGH\Models\Emergencia\TipoVehiculo;
 use App\SIGH\Models\Emergencia\UbicacionLesionado;
 use App\SIGH\Models\Enfermeria\CatalogoDominio;
-use App\SIGH\Models\Maestra\CatalogoPaquete;
+use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use App\SIGH\Models\Maestra\CondicionAlta;
 use App\SIGH\Models\Maestra\DestinoAtencion;
 use App\SIGH\Models\Maestra\DocIdentidad;

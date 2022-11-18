@@ -3,7 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\Models\Maestra\PuntoCarga;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\RecetaEstado;
 
 class Receta extends ModelSIGH {

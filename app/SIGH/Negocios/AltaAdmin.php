@@ -40,7 +40,7 @@ class AltaAdmin {
 
         // CARGA DATOS DE DIAGNOSTICOS DE EGRESO
 
-        $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionIngreso, $this->request->diagnosticosEgreso);
+        $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionIngreso, $alta->request->diagnosticosEgreso);
         // $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionEgreso, $this->request->diagnosticosComplicaciones);
         // $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionNacimiento, $this->request->diagnosticosNacimientos);
         // $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionComplicaciones, $this->request->diagnosticosMortalidad);

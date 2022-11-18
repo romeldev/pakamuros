@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Farmacia\Saldo;
 
 class CatalogoBienInsumo extends ModelSIGH {
 
@@ -46,4 +47,32 @@ class CatalogoBienInsumo extends ModelSIGH {
         'idTipoSalidaBienInsumo',
         'IdPaisOrigen',
     ];
+
+
+    public function precios()
+    {
+        return $this->hasMany(CatalogoBienInsumoHosp::class, 'IdProducto', 'IdProducto');
+    }
+
+    public function saldos()
+    {
+        return $this->hasMany(Saldo::class, 'idProducto', 'IdProducto');
+    }
+
+    public function preciosActivos()
+    {
+        return $this->precios()->where('Activo', true);
+    }
+
+    public function saldosFarm()
+    {
+        return $this->saldos()->whereHas('almacen', function($query){
+                return $query->where([
+                    'idTipoSuministro' => '01',
+                    'idEstado' => 1,
+                    'idTipoLocales' => 'F',
+                ]);
+            })
+        ;
+    }
 }

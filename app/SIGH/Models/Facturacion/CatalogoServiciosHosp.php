@@ -24,4 +24,15 @@ class CatalogoServiciosHosp extends ModelSIGH {
         'Activo' => 'boolean',
         'SeUsaSinPrecio' => 'boolean',
     ];
+
+    public function tipoFinanciamiento()
+    {
+        return $this->belongsTo(TipoFinanciamiento::class, 'IdTipoFinanciamiento', 'IdTipoFinanciamiento');
+    }
+
+    public function producto()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto');
+    }
+
 }

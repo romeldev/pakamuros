@@ -5,7 +5,7 @@ namespace App\SIGH\Negocios;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalle;
-use App\SIGH\Models\Maestra\CatalogoServicioHosp;
+use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 
 class RecetaAdmin extends Receta {
 
