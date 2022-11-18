@@ -6,22 +6,10 @@ use App\Models\ModelSIGH;
 
 class CajaEstadoComprobante extends ModelSIGH
 {
-    protected $table        = "CajaTurno";
-    public $timestamps      = false;
-    protected $primaryKey   = "IdTurno";
+    protected $table        = "CajaEstadosComprobante";
+    protected $primaryKey   = "IdEstadoComprobante";
 
     protected $casts = [
-        'IdTurno' => 'integer',
-        'Descripcion' => 'string',
+        'IdEstadoComprobante' => 'integer',
     ];
-
-    public function scopeDisplaySelect($query)
-    {
-        return $query->orderBy('Descripcion', 'ASC')->get()->transform( function($row) {
-            return [
-                'value' => $row->IdTurno,
-                'text' => $row->Descripcion
-            ];
-        });
-    }
 }

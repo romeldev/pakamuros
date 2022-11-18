@@ -1,23 +1,11 @@
 <?php
 
 namespace Modules\Caja\Models;
-use Illuminate\Database\Eloquent\Model;
 
-class CajaGestion extends Model
+use App\Models\ModelSIGH;
+
+class CajaTipoOrden extends ModelSIGH
 {
-    protected $connection   = "sqlsrv_sigh";
-    protected $table        = "CajaGestion";
-    public $incrementing    = false;
-    public $timestamps      = false;
-    protected $primaryKey   = "IdGestionCaja";
-    protected $dates        = ["FechaApertura", "FechaCierre"];
-    protected $fillable = [
-        'FechaApertura',
-        'EstadoLote',
-        'IdCaja',
-        'IdTurno',
-        'FechaCierre',
-        'TotalCobrado',
-        'IdCajero'
-    ];
+    protected $table        = "CajasTiposOrden";
+    protected $primaryKey   = "IdTipoOrden";
 }

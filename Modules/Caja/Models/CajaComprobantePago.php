@@ -50,6 +50,32 @@ class CajaComprobantePago extends Model
         "TieneCredito"*/
     ];
 
+    protected $casts = [
+        'IdComprobantePago' => 'integer',
+        'SubTotal' => 'float',
+        'IGV' => 'float',
+        'Total' => 'float',
+        'TipoCambio' => 'float',
+        'IdTipoComprobante' => 'integer',
+        'IdCuentaAtencion' => 'integer',
+        'IdEstadoComprobante' => 'integer',
+        'IdGestionCaja' => 'integer',
+        'IdTipoPago' => 'integer',
+        'IdTipoOrden' => 'integer',
+        'Dctos' => 'float',
+        'IdPaciente' => 'integer',
+        'IdCajero' => 'integer',
+        'idTurno' => 'integer',
+        'idCaja' => 'integer',
+        'idFormaPago' => 'integer',
+        'idFarmacia' => 'integer',
+        'Exoneraciones' => 'float',
+        'Adelantos' => 'float',
+        'idTipoFinanciamiento' => 'integer',
+        'fechaEmision' => 'date',
+        'TieneCredito' => 'boolean',
+    ];
+
     public static function detalleComprobante($serie, $correlativo)
     {
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion @NroSerie = '$serie', @NroDocumento='$correlativo';");
@@ -118,16 +144,16 @@ class CajaComprobantePago extends Model
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
     }
 
-    public function farmAlmacen()
+    public function farmacia()
     {
-        return $this->belongsTo(FarmAlmacen::class, 'idFarmacia', 'idFarmacia');
+        return $this->belongsTo(FarmAlmacen::class, 'idFarmacia', 'idAlmacen');
     }
 
-    public function cajasTiposOrden(){
+    public function tipoOrden(){
         return $this->belongsTo(CajaTipoOrden::class, 'IdTipoOrden', 'IdTipoOrden');
     }
 
-    public function cajaTurno(){
+    public function turno(){
         return $this->belongsTo(CajaTurno::class, 'idTurno', 'idTurno');
     }
 
@@ -141,5 +167,9 @@ class CajaComprobantePago extends Model
 
     public function formaPago(){
         return $this->belongsTo(TipoFinanciamiento::class, 'idFormaPago', 'idTipoFinanciamiento');
+    }
+
+    public function estadoComprobante(){
+        return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante');
     }
 }

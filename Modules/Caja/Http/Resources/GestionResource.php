@@ -14,24 +14,30 @@ class GestionResource extends JsonResource
      */
     public function toArray($request)
     {
+        $paciente = needle($this->paciente);
+        $farmacia = needle($this->farmacia);
         return [
             'NroSerie' => $this->NroSerie,
             'NroDocumento' => $this->NroDocumento,
             'RazonSocial' => $this->RazonSocial,
             'idTurno' => $this->idTurno,
-            'cajaTurno_text' => $this->cajaTurno->Descripcion,
+            'cajaTurno_text' => $this->turno->Descripcion,
             'idCaja' => $this->idCaja,
             'caja_text' => $this->caja->Descripcion,
             'IdCajero' => $this->IdCajero,
             'cajero_text' => $this->cajero->FullName,
             'idFormaPago' => $this->idFormaPago,
             'formaPago_text' => $this->formaPago->Descripcion,
-            //'paciente_text' => $this->paciente->FullName,
-            //'NroHistoriaClinica' => $this->paciente->NroHistoriaClinica,
+            'paciente_text' => $paciente->FullName,
+            'NroHistoriaClinica' => $paciente->NroHistoriaClinica,
             'FechaCobranza' => $this->FechaCobranza,
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdEstadoComprobante' => $this->IdEstadoComprobante,
-           //'estadoComprobante_text' => $this->estadoComprobante->Descripcion,
+            'estadoComprobante_text' => $this->estadoComprobante->Descripcion,
+            'IdTipoOrden' => $this->IdTipoOrden,
+            'tipoOrden_text' => $this->tipoOrden->Descripcion,
+            'idFarmacia' => $this->idFarmacia,
+            'farmacia_text' => $farmacia->descripcion,
         ];
         return parent::toArray($request);
     }

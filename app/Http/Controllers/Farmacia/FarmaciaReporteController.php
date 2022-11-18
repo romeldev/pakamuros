@@ -47,14 +47,22 @@ class FarmaciaReporteController extends Controller
 
     private function getNombreAlmacen($id)
     {
-        $detalles = DB::connection("sqlsrv_sigh")->select("exec farmAlmacenSeleccionarPorId ?", [$id]);
-        return $detalles[0]->descripcion ?? 'Todas las farmacias';
+        $detalles = DB::select("exec HGJ_FARM_ALMACENES_SELECCIONAR_POR_ID ?", [$id]);
+        if (count($detalles) > 0) {
+            return implode(', ',collect($detalles)->pluck('descripcion')->toArray());
+        }else{
+            return 'Todas las farmacias';
+        }
+        //return $detalles[0]->descripcion ?? 'Todas las farmacias';
     }
 
 
     public function reporte_saldo_almacen(Request $request)
     {
-        $almacen = $request->almacen;
+        $selectedAllFarm = $request->selectedAllFarm;
+        $almacen = json_decode($request->almacen);
+        $almacen = implode(', ', $almacen);
+        if ($selectedAllFarm == 1) $almacen = -1;
         $orden = $request->orden;
         $detalle = $request->detalle;
         $filtrosTexto = $this->getNombreAlmacen($almacen);
@@ -64,7 +72,7 @@ class FarmaciaReporteController extends Controller
             return $this->reporte_consolidado($almacen, $orden, $filtrosTexto);
         }
 
-        $detalles = DB::connection("sqlsrv_sigh")->select("exec FarmDevuelveSaldosConSinLotesPorAlmacen ?, ?, ?, '0'", [$almacen, $orden, $detalle]);
+        $detalles = DB::select("exec HGJ_FARM_DEVUELVE_SALDOS_CON_SIN_LOTES_POR_ALMACEN ?, ?, ?, '0'", [$almacen, $orden, $detalle]);
         $detalles = collect($detalles);
         $fecha = date("dmY");
 
@@ -150,19 +158,19 @@ class FarmaciaReporteController extends Controller
 
     private function relacionMesesPorPaciente($idPaciente, $fechaInicio, $fechaFin)
     {
-        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_FARMACIA_MESES_POR_PACIENTE ?, ?, ?", [$idPaciente, $fechaInicio, $fechaFin]);
+        return DB::select("exec HGJ_FARM_MESES_POR_PACIENTE ?, ?, ?", [$idPaciente, $fechaInicio, $fechaFin]);
     }
 
     private function relacionMesesPorCuenta($idCuenta)
     {
-        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_FARMACIA_MESES_POR_CUENTA ?", [$idCuenta]);
+        return DB::select("exec HGJ_FARM_MESES_POR_CUENTA ?", [$idCuenta]);
     }
 
     private function reporte_consumo_paciente_perfil($idPaciente, $idAtencion, $fechaInicio, $fechaFin, $idPerfil)
     {
 
         // Realizar consulta de datos
-        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE_PERFIL ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $fechaFin, $idAtencion, $idPerfil]);
+        $respuestas = DB::select("SET NOCOUNT ON; exec HGJ_FARM_CONSUMO_PACIENTE_PERFIL ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $fechaFin, $idAtencion, $idPerfil]);
         return $respuestas;
     }
 
@@ -177,7 +185,7 @@ class FarmaciaReporteController extends Controller
         $cabecera[] = ["text" => "DIAG", "value" => "diagnostico"];
 
         // Realizar consulta de datos
-        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE ?, ?, ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $idAtencion, $tipo]);
+        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_FARM_CONSUMO_PACIENTE ?, ?, ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $idAtencion, $tipo]);
 
         // Agregar nuevas columnas a cabecera
         if (count($respuestas) > 0) {
@@ -350,7 +358,8 @@ class FarmaciaReporteController extends Controller
             ->where("d.Cantidad", "!=", 0);
 
         if ($almacen != '-1') {
-            $query->where('s.IdAlmacen', $almacen);
+            $alm_arr = explode(",", $almacen);
+            $query->whereIn('s.IdAlmacen', $alm_arr);
         }
         if ($orden == 0) {
             $query->orderBy('i.Codigo', 'asc');
