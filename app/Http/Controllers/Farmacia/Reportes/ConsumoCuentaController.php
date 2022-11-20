@@ -59,7 +59,7 @@ class ConsumoCuentaController extends Controller
         {
             $resultado = $resultado[0];
             $idPaciente = $resultado->IdPaciente;
-            $atenciones = collect(DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_ATENCIONES_FARMACIA_PORIDPACIENTE ?", [$idPaciente]))
+            $atenciones = collect(DB::connection("sqlsrv_sigh")->select("exec HGJ_FARM_ATENCIONES_POR_IDPACIENTE ?", [$idPaciente]))
                 ->transform(function ($item)
                 {
                     $item->value = $item->IdAtencion;
@@ -88,7 +88,7 @@ class ConsumoCuentaController extends Controller
      */
     public function relacionMesesPorCuenta(string $cuentas)
     {
-        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_FARMACIA_MESES_POR_CUENTA ?", [$cuentas]);
+        return DB::select("exec HGJ_FARM_MESES_POR_CUENTA ?", [$cuentas]);
     }
 
     /**

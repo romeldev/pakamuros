@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class CajaGestion extends Model
 {
     protected $connection   = "sqlsrv_sigh";
-    protected $table        = "CajaEstadosComprobante";
+    protected $table        = "CajaGestion";
     public $incrementing    = false;
     public $timestamps      = false;
     protected $primaryKey   = "IdGestionCaja";
