@@ -2,6 +2,7 @@
 
 namespace Modules\Caja\Models;
 
+use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Paciente;
 use App\User;
