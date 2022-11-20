@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 class HGJFacturacionElectronicaControl extends Model
 {
     protected $table        = "HGJ_FACTURACION_ELECTRONICA_CONTROL";
-    //protected $connection   = "sqlsrv";
+    protected $connection   = "sqlsrv";
     public $timestamps      = false;
     protected $primaryKey   = "id";
     protected $fillable     = [
