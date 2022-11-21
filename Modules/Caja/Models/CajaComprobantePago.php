@@ -156,11 +156,11 @@ class CajaComprobantePago extends Model
     }
 
     public function turno(){
-        return $this->belongsTo(CajaTurno::class, 'idTurno', 'idTurno');
+        return $this->belongsTo(CajaTurno::class, 'idTurno', 'IdTurno');
     }
 
     public function caja(){
-        return $this->belongsTo(Caja::class, 'idCaja', 'idCaja');
+        return $this->belongsTo(Caja::class, 'idCaja', 'IdCaja');
     }
 
     public function cajero(){
@@ -168,7 +168,7 @@ class CajaComprobantePago extends Model
     }
 
     public function formaPago(){
-        return $this->belongsTo(TipoFinanciamiento::class, 'idFormaPago', 'idTipoFinanciamiento');
+        return $this->belongsTo(TipoFinanciamiento::class, 'idFormaPago', 'IdTipoFinanciamiento');
     }
 
     public function estadoComprobante(){
