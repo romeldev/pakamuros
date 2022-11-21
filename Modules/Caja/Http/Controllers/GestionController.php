@@ -32,8 +32,14 @@ class GestionController extends Controller
    }
 
    public function getData($request){
+    $periodo = perdiodohelper($request)->getPeriod('Y-m-d H:i:s');
+    $date_ini = $periodo->start;
+    $date_end = $periodo->end;
+
     $query = CajaComprobantePago::with(['caja','turno','cajero','formaPago','paciente','estadoComprobante','tipoOrden','farmacia'])
+    ->whereRaw("FechaCobranza BETWEEN {ts'$date_ini'} AND {ts'$date_end'}")
     ->orderBy('IdComprobantePago', 'desc');
+
 
     isset($request->caja_id) && $query->where('idCaja', $request->caja_id);
     isset($request->serie) && $query->where('NroSerie', $request->serie);
