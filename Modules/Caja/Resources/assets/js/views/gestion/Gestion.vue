@@ -43,6 +43,8 @@
         :apiResource="apiResource"
         :filters="filters"
         :donwload.sync="donwload"
+        height="60vh"
+        :headers="headers"
         ref="dataRef"
       >
         <template slot="actions" slot-scope="{ item }">
@@ -107,16 +109,20 @@ export default {
   }),
   created(){
     this.headers = [
-      { text: "N°", value: "id" },
-      { text: "Fecha", value: "fecha" },
-      { text: "Serie", value: "serie" },
-      { text: "N° Documento", value: "numero" },
-      { text: "Paciente", value: "paciente" },
-      { text: "Cajero", value: "cajero" },
-      { text: "Caja", value: "caja" },
-      { text: "Turno", value: "turno" },
-      { text: "Total", value: "total" },
-      { text: "Acciones", value: "actions", sortable: false },
+      { text: "N°Serie", value: "NroSerie" },
+      { text: "N°Doc", value: "NroDocumento" },
+      { text: "Raz.Soc.", value: "RazonSocial" },
+      { text: "Turno", value: "cajaTurno_text" },
+      { text: "Caja", value: "caja_text" },
+      { text: "Cajero", value: "cajero_text" },
+      { text: "Form.Pago", value: "formaPago_text" },
+      { text: "Paciente", value: "paciente_text" },
+      { text: "H.C.", value: "NroHistoriaClinica" },
+      { text: "N°Cuenta", value: "IdCuentaAtencion" },
+      { text: "F.Emision", value: "FechaCobranza" },
+      { text: "Estado", value: "estadoComprobante_text" },
+      { text: "Tipo", value: "tipoOrden_text" },
+      { text: "Farmacia", value: "farmacia_text" },
     ];
   },
   methods:{
@@ -134,5 +140,8 @@ export default {
 </script>
 
 <style>
-
+.scroller {
+  max-height: 500px;
+  overflow-y: auto;
+}
 </style>
