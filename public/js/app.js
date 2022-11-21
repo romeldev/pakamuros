@@ -12173,6 +12173,34 @@ __webpack_require__.r(__webpack_exports__);
         IdPaciente: IdPaciente,
         IdAtencion: IdAtencion
       });
+    },
+    // paquetesFarmacia({ dispatch }) {
+    //     return dispatch('fetch', {
+    //         resource: 'paquetesFarmacia',
+    //     })
+    // },
+    // paquetesServicios({ dispatch }) {
+    //     return dispatch('fetch', {
+    //         resource: 'paquetesServicios',
+    //     })
+    // },
+    paquetes: function paquetes(_ref4) {
+      var dispatch = _ref4.dispatch;
+      return dispatch('fetch', {
+        resource: 'catalogoPaquetes'
+      });
+    },
+    medicamentos: function medicamentos(_ref5) {
+      var dispatch = _ref5.dispatch;
+      return dispatch('fetch', {
+        resource: 'medicamentos'
+      });
+    },
+    procedimientos: function procedimientos(_ref6) {
+      var dispatch = _ref6.dispatch;
+      return dispatch('fetch', {
+        resource: 'procedimientos'
+      });
     }
   }
 });

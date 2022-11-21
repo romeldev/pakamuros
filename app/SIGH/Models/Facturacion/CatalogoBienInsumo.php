@@ -48,6 +48,11 @@ class CatalogoBienInsumo extends ModelSIGH {
         'IdPaisOrigen',
     ];
 
+    public function getCodigoAttribute()
+    {
+        return 'hola';
+    }
+
 
     public function precios()
     {

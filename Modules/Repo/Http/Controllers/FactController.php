@@ -3,6 +3,7 @@
 namespace Modules\Repo\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use App\SIGH\SIGHSis\ReglasFacturacion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -31,4 +32,5 @@ class FactController extends Controller
 
         return response()->json(['data' => $data]);
     }
+
 }

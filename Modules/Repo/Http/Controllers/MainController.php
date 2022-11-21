@@ -232,8 +232,6 @@ class MainController extends Controller
         $preciosServ = collect([]);
         $saldosServ = collect([]);
 
-        dd('aki');
-
         if(count($IdItemsFarm)){
             $preciosFarm = CatalogoBienInsumoHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
             ->whereIn('IdProducto', $IdItemsFarm)

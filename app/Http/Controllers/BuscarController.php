@@ -12,6 +12,7 @@ use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\SisFiliacion;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\Distrito;
@@ -531,34 +532,55 @@ class BuscarController extends Controller
 
         if($IdFarmacia==-1){ //TODOS LOS ITEMS
             // $data = Procedure::CatalogoBienesInsumosResumenSeleccionarPorFiltro('', ' ORDER BY Nombre');
-            // $query = CatalogoBienInsumo::select(['IdProducto', 'codigo', 'Nombre']);
-            // $request->Medicamento && $query->where('Nombre', 'like', "%$request->Medicamento%");
-            // $data = $query->orderBy('Nombre')->paginate(10);
+            $query = CatalogoBienInsumo::query();
 
-            $query = DB::connection('sigh')->table('FactCatalogoBienesInsumos');
             $request->Medicamento && $query->where('Nombre', 'like', "%$request->Medicamento%");
-            $data = $query->orderBy('Nombre')
-                ->select('IdProducto', 'Codigo', 'Nombre')
-                ->paginate(10);
 
+            $data = $query->orderBy('Nombre')
+                ->select([
+                    'IdProducto',
+                    'Codigo',
+                    'Nombre'
+                ])
+                ->paginate(10);
         }else { // SOLO ITEMS CON SALDO
             // exec farmSaldoTotalesSoloMayoresAcero
-            $query = DB::connection('sigh')->table('farmSaldo')
-                ->leftJoin('farmAlmacen', 'farmSaldo.idAlmacen', 'farmAlmacen.idAlmacen')
-                ->leftJoin('FactCatalogoBienesInsumos', 'farmSaldo.idProducto', 'FactCatalogoBienesInsumos.IdProducto')
-                ->where('farmSaldo.cantidad', '>', 0)
-                ->where('farmAlmacen.idTipoLocales', 'F');
+            $query = CatalogoBienInsumo::query();
 
-            $IdFarmacia && $query->where('farmAlmacen.idAlmacen', $IdFarmacia);
-            $request->Medicamento && $query->where('FactCatalogoBienesInsumos.Nombre', 'like', "%$request->Medicamento%");
-            $data = $query->orderBy('FactCatalogoBienesInsumos.Nombre')
-                ->select([
-                    'FactCatalogoBienesInsumos.IdProducto',
-                    'FactCatalogoBienesInsumos.Codigo',
-                    'FactCatalogoBienesInsumos.Nombre',
-                ])
-                ->distinct()
-                ->paginate(10);
+            $request->Medicamento && $query->where('Nombre', 'like', "%$request->Medicamento%");
+
+            $query->whereHas('saldos', function($query) use($IdFarmacia){
+                $query->where('cantidad', '>', 0)->whereHas('almacen', function($q) use($IdFarmacia) {
+                    $q->where('idTipoLocales', 'F');
+                    $IdFarmacia && $q->where('idAlmacen', $IdFarmacia);
+                    return $q;
+                });
+            });
+
+            $data = $query->orderBy('Nombre')
+            ->select([
+                'IdProducto',
+                'Codigo',
+                'Nombre',
+            ])
+            ->paginate(10);
+
+            // $query = DB::connection('sigh')->table('farmSaldo')
+            //     ->leftJoin('farmAlmacen', 'farmSaldo.idAlmacen', 'farmAlmacen.idAlmacen')
+            //     ->leftJoin('FactCatalogoBienesInsumos', 'farmSaldo.idProducto', 'FactCatalogoBienesInsumos.IdProducto')
+            //     ->where('farmSaldo.cantidad', '>', 0)
+            //     ->where('farmAlmacen.idTipoLocales', 'F');
+
+            // $IdFarmacia && $query->where('farmAlmacen.idAlmacen', $IdFarmacia);
+            // $request->Medicamento && $query->where('FactCatalogoBienesInsumos.Nombre', 'like', "%$request->Medicamento%");
+            // $data = $query->orderBy('FactCatalogoBienesInsumos.Nombre')
+            //     ->select([
+            //         'FactCatalogoBienesInsumos.IdProducto',
+            //         'FactCatalogoBienesInsumos.Codigo',
+            //         'FactCatalogoBienesInsumos.Nombre',
+            //     ])
+            //     ->distinct()
+            //     ->paginate(10);
         }
         return response()->json(['items' => $data]);
     }

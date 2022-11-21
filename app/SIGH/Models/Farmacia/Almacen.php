@@ -23,7 +23,6 @@ class Almacen extends ModelSIGH {
 
     protected $casts = [
         'idEstado' => 'boolean',
-        'idTipoLocales' => 'integer',
         'idTipoSuministro' => 'integer',
         'idEstado' => 'integer',
     ];
