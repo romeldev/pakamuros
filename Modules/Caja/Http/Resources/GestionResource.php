@@ -30,7 +30,7 @@ class GestionResource extends JsonResource
             'formaPago_text' => $this->formaPago->Descripcion,
             'paciente_text' => $paciente->FullName,
             'NroHistoriaClinica' => $paciente->NroHistoriaClinica,
-            'FechaCobranza' => $this->FechaCobranza,
+            'FechaCobranza' => $this->FechaCobranza->format('d-m-Y H:i:s'),
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdEstadoComprobante' => $this->IdEstadoComprobante,
             'estadoComprobante_text' => $this->estadoComprobante->Descripcion,
