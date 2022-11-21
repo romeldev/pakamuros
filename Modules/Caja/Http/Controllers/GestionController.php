@@ -30,7 +30,8 @@ class GestionController extends Controller
    }
 
    public function getData($request){
-    $query = CajaComprobantePago::orderBy('IdComprobantePago', 'desc');
+    $query = CajaComprobantePago::with(['caja','turno','cajero','formaPago','paciente','estadoComprobante','tipoOrden','farmacia'])
+    ->orderBy('IdComprobantePago', 'desc');
     return $query;
    }
 }
