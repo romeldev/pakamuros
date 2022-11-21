@@ -42,6 +42,10 @@
                 <v-tab href="#tab-recetas">
                     SOLICITUDES Y RECETAS
                 </v-tab>
+
+                <v-tab href="#tab-visitas">
+                    VISITAS
+                </v-tab>
             </v-tabs>
 
             <v-tabs-items v-model="tab">
@@ -51,9 +55,10 @@
                     />
                 </v-tab-item>
                 <v-tab-item value="tab-diagnosticos" eager>
-                    <Diagnosticos ref="Diagnosticos"
+                    <AtencionDiagnosticos ref="AtencionDiagnosticos"
                         :IdAtencion="IdAtencion"
-                        @refresh:items="handleRefreshDiagnosticos"
+                        :IdClasificacion="2"
+                        :diagnosticos.sync="diagnosticos"
                     />
                 </v-tab-item>
                 <v-tab-item value="tab-recetas" eager>
@@ -76,6 +81,13 @@
                         <SolicitudForm ref="SolicitudForm" :IdCuenta="atencion.IdAtencion" />
                     </v-card>
                 </v-tab-item>
+                <v-tab-item value="tab-visitas" eager>
+                    <VisitasMedicas ref="VisitasMedicas"
+                        :IdAtencion="atencion.IdAtencion"
+                        :IdServicio="_servicioActual.IdServicio"
+                        :IdMedico="_servicioActual.IdMedico"
+                    />
+                </v-tab-item>
             </v-tabs-items>
         </v-col>
     </v-row>
@@ -86,9 +98,11 @@ import InfoEstancias from './InfoEstancias.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoAdmision from './InfoAdmision.vue'
 import Anamnesis from './Anamnesis.vue'
-import Diagnosticos from './Diagnosticos.vue'
 import Recetas from './../Receta/Index.vue'
 import SolicitudForm from './../Solicitud/SolicitudForm.vue'
+import AtencionDiagnosticos from './../AtencionDiagnostico/Index.vue'
+
+import VisitasMedicas from './../VisitaMedica/Index.vue'
 
 export default {
     props: {
@@ -100,15 +114,16 @@ export default {
         InfoEstancias,
         InfoPaciente,
         InfoAdmision,
-        Diagnosticos,
+        AtencionDiagnosticos,
         Recetas,
         SolicitudForm,
         Anamnesis,
+        VisitasMedicas,
     },
 
     data() {
         return {
-            tab: 'tab-recetas',
+            tab: 'tab-visitas',
             // tab: 'tab-anamnesis',
             loading: false,
 
@@ -174,6 +189,10 @@ export default {
     },
 
     methods: {
+        handleUpdateDx(data) {
+            console.log('handleUpdateDx', data)
+        },
+
         handleRefreshDiagnosticos(data) {
             this.diagnosticos = data
         },
@@ -184,15 +203,16 @@ export default {
         },
 
         async getData() {
-            console.log('cargar anamnesis, diagnosticos, solicitudes')
+            // console.log('cargar anamnesis, diagnosticos, solicitudes')
             await this.getAtencion();
 
             // Selecciona el primer elemento
             this.$refs.InfoEstancias.selectFirst()
 
             // this.$refs.Anamnesis.getData()
-            this.$refs.Diagnosticos.getData()
+            this.$refs.AtencionDiagnosticos.getData()
             this.$refs.Recetas.getData()
+            this.$refs.VisitasMedicas.getData()
         },
 
         async getAtencion(){

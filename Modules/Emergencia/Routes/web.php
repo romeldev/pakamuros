@@ -105,5 +105,13 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/atenciones/{IdCuenta}/visitas/admin/medicamentos', 'VisitaController@adminMedicamentos');
 
 
-    Route::apiResource('/atenciones/{IdAtencion}/visitas-medicas', 'VisitaMedicaController');
+    Route::apiResource('/visitas-medicas', 'VisitaMedicaController')
+    ->parameters([
+        // 'visitas_medica' => 'visita_medica'
+        'visitas_medica' => 'visita'
+    ]);
+
+
+    Route::get('/visitas-medicas/{visitaMedica}/recetas-previas', 'VisitaMedicaController@recetasPrevias');
+    Route::get('/visitas-medicas/{visitaMedica}/recetas-previas/{receta}', 'VisitaMedicaController@recetaPreviaDetalle');
 });

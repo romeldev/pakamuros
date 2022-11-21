@@ -60,6 +60,11 @@ class Diagnostico extends ModelSIGH {
         return trim($this->CodigoCIE10).' - '.$this->Descripcion;
     }
 
+    public function getCodigoAttribute()
+    {
+        return trim($this->CodigoCIE10);
+    }
+
     public function validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad)
     {
         $errors = null;

@@ -18,13 +18,14 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteDetalleV;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Farmacia\Saldo;
 use App\SIGH\Models\Maestra\Especialidad;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-
+use Modules\BancoSangre\Models\Catalogo;
 
 class TestController extends Controller
 {
@@ -32,6 +33,16 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            // listar paquetes de farmacia
+
+            $this->getPaquetesFarmacia();
+
+
+            dd('ok');
+
+
+
+
             //medicamentos con precios y saldos
 
             //Notas: validar validar "activo" en precios
@@ -64,6 +75,42 @@ class TestController extends Controller
             DB::connection('sigh')->rollBack();
             dd($e->getMessage());
         }
+    }
+
+    public function getPaquetesFarmacia()
+    {
+        $paquetesFarm = CatalogoPaquete::farmacia()
+            ->with([
+                'items.farmPrecios',
+                'items.farmSaldos',
+            ])
+            ->first();
+        // dd($paquetesFarm->toArray());
+
+        $paquetesServ = CatalogoPaquete::servicios()
+            ->with([
+                'items.servPrecios',
+            ])
+            ->get();
+
+        dd($paquetesServ->toArray());
+
+
+
+        
+
+    
+        dd($paquetesFarm->toArray());
+
+
+        $medicamentos = CatalogoBienInsumoHosp::with([
+            'items.farmPrecios',
+            'items.farmSaldos',
+        ])->get();
+
+        dd($medicamentos->toArray());
+
+        // dd($paquetes->toArray());
     }
 
     public function consultarMedicamentosAdministrados()

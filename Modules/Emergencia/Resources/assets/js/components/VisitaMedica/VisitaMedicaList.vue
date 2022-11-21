@@ -23,6 +23,11 @@
                 hide-default-footer
                 :loading="loading"
             >
+
+                <template v-slot:[`item.Fecha`]="{ item }" >
+                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm')}}
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="clickCrud('edit', item, index )" icon small>
                         <v-icon small>mdi-pencil</v-icon>
@@ -41,12 +46,14 @@
 export default {
     props: {
         IdAtencion: { type: Number },
+        IdServicio: { type: Number },
+        IdMedico: { type: Number },
     },
 
     data() {
         return {
-            icon: 'mdi-file-eye-outline',
-            title: 'DIAGNOSTICOS',
+            icon: 'mdi-bed',
+            title: 'VISITAS MEDICAS',
             loading: false,
 
             form: new Form({
@@ -54,9 +61,10 @@ export default {
             }),
 
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
-                { text: 'Descripcion', value: 'Diagnostico' },
-                { text: 'Tipo', value: 'SubClasificacionDx' },
+                { text: 'ID', value: 'IdVisitaMedica' },
+                { text: 'Fecha', value: 'Fecha' },
+                { text: 'Medico', value: 'Medico' },
+                { text: 'Servicio', value: 'Servicio' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -82,7 +90,7 @@ export default {
                 const params = {
                     IdAtencion: this.IdAtencion,
                 }
-                const {data} = await this.form.get('/emergencia/atencion-diagnosticos', {params})
+                const {data} = await this.form.get('/emergencia/visitas-medicas', {params})
                 this.items = data.data
                 this.$emit('refresh:items', this.items)
             } catch (error) {
@@ -94,16 +102,14 @@ export default {
 
         updateItem({action, item, index}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
+                const index = this.items.findIndex(x => x.IdVisitaMedica==item.IdVisitaMedica)
                 this.items.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
+                const index = this.items.findIndex(x => x.IdVisitaMedica==item.IdVisitaMedica)
                 this.items.splice(index, 1)
             }else{
                 this.items.push(item)
             }
-
-            this.$emit('refresh:items', this.items)
         },
     }
 }

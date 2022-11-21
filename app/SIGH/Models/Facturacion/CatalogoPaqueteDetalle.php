@@ -3,7 +3,7 @@
 namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
-use App\SIGH\Models\Maestra\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 
 class CatalogoPaqueteDetalle extends ModelSIGH {
@@ -33,5 +33,4 @@ class CatalogoPaqueteDetalle extends ModelSIGH {
             return $this->belongsTo(CatalogoServicio::class, 'idProducto', 'IdProducto');
         }
     }
-
 }

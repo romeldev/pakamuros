@@ -733,7 +733,11 @@ class BuscarController extends Controller
                 $item['SaldoActual'] = $saldos->sum('cantidad');
                 $item['Hay'] = $item['SaldoActual'] > 0;
             }else { //servicio
+                
                 $precio = $preciosServ->firstWhere('IdProducto', $item['IdProducto']);
+
+                dd($precio);
+                
                 $item['Precio'] = $precio? $precio->PrecioUnitario: 0;
                 $item['Hay'] = $item['Precio'] > 0;
                 $item['SaldoActual'] = 0;

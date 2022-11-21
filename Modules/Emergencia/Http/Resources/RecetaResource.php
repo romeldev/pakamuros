@@ -31,6 +31,8 @@ class RecetaResource extends JsonResource
             'Medico' => $this->medico->empleado->ApellidosNombres,
             'Servicio' => $this->servicio->Nombre,
             'Estado' => $this->estado->Estado,
+
+            'IdVisitaMedica' => $this->IdVisitaMedica,
         ];
     }
 

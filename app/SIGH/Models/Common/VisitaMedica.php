@@ -2,7 +2,6 @@
 
 namespace App\SIGH\Models\Common;
 
-use App\Models\Atencion;
 use App\Models\ModelBase;
 
 class VisitaMedica extends ModelBase {
@@ -17,22 +16,22 @@ class VisitaMedica extends ModelBase {
         'IdAtencion',
         'IdServicio',
         'IdMedico',
-        'Evolucion',
         'Fecha',
 
         'Evolucion',
         'Subjetivo',
-        'Objetivo', // es el examen fisicoi
         'Apreciacion',
         'Plan',
 
+        'Objetivo', // es el examen fisicoi
         'EFGeneral',
         'EFRespiratorio',
         'EFCardiovascular',
         'EFAbdomen',
         'EFNeurologico',
-        'EFGenitourinario',
         'EFGenitouterino',
+        'EFLocomotor',
+        'Otros',
     ];
 
     protected $casts = [
@@ -55,5 +54,15 @@ class VisitaMedica extends ModelBase {
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function visitaDiagnosticos()
+    {
+        return $this->hasMany(AtencionDiagnostico::class, 'IdVisitaMedica', 'IdVisitaMedica');
+    }
+
+    public function recetas()
+    {
+        return $this->hasMany(Receta::class, 'IdVisitaMedica', 'IdVisitaMedica');
     }
 }

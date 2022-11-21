@@ -23,4 +23,5 @@ class RecetaDosis extends ModelSIGH {
             ];
         });
     }
+    
 }

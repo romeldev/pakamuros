@@ -20,7 +20,8 @@ class AtencionDiagnostico extends ModelSIGH {
         'labConfHIS',
         'GrupoHIS',
         'SubGrupoHIS',
-        'idordenDx'
+        'idordenDx',
+        'IdVisitaMedica',
     ];
 
     protected $casts = [
@@ -29,6 +30,7 @@ class AtencionDiagnostico extends ModelSIGH {
         'IdDiagnostico' => 'integer',
         'IdSubclasificacionDx' => 'integer',
         'idordenDx' => 'integer',
+        'IdVisitaMedica' => 'integer',
     ];
 
     public function diagnostico()

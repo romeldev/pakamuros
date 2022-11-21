@@ -4,7 +4,7 @@ namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
 
-class CatalogoServiciosHosp extends ModelSIGH {
+class CatalogoServicioHosp extends ModelSIGH {
 
     protected $table = 'FactCatalogoServiciosHosp';
 

@@ -5,8 +5,6 @@
             {{ title }}
             <v-spacer></v-spacer>
 
-
-
             <v-menu offset-y v-if="showBtnCreate">
                 <template v-slot:activator="{ attrs, on }">
                     <v-btn small text color="primary"

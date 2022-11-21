@@ -23,6 +23,8 @@ class PuntoCarga extends ModelSIGH {
         'idServicio' => 'integer',
     ];
 
+    const FARMACIA = 5;
+
     public function servicio()
     {
         return $this->belongsTo(Servicio::class, 'idServicio', 'IdServicio');

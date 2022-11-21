@@ -42,12 +42,12 @@ class CatalogoPaqueteDetalleV extends ModelSIGH {
     }
     public function servPrecios()
     {
-        return $this->hasMany(CatalogoServiciosHosp::class, 'IdProducto', 'idProducto');
+        return $this->hasMany(CatalogoServicioHosp::class, 'IdProducto', 'idProducto');
     }
 
     public function farmSaldos()
     {
-        return $this->hasMany(Saldo::class, 'idProducto', 'idProducto')->where('idPuntoCarga', 5)
+        return $this->hasMany(Saldo::class, 'idProducto', 'idProducto')
             ->whereHas('almacen', function($query){
                 return $query->where([
                     'idTipoSuministro' => '01',

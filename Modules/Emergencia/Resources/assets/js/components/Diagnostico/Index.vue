@@ -1,6 +1,11 @@
 <template>
     <div>
-        <ResourceList ref="resourceList" @click:crud="$refs.resourceForm.openForm($event)" />
+        <p> Upload2
+            {{ items}}
+        </p>
+        <ResourceList ref="resourceList" @click:crud="$refs.resourceForm.openForm($event)"
+            :diagnosticos.sync="items"
+        />
         <ResourceForm ref="resourceForm" @submited="$refs.resourceList.updateItem($event)" />
     </div>
 </template>
@@ -13,6 +18,16 @@ export default {
     components: {
         ResourceForm,
         ResourceList,
+    },
+
+    // props: {
+    //     diagnosticos: { type: Array, default: () => [] },
+    // },
+
+    data() {
+        return {
+            items: [],
+        }
     },
 
     methods: {

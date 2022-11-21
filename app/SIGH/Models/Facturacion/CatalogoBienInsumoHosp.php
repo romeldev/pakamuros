@@ -4,7 +4,7 @@ namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\TipoFinanciamiento;
-use App\SIGH\Models\Maestra\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 
 // CatalogoBienInsumoFinanciamiento
 class CatalogoBienInsumoHosp extends ModelSIGH {

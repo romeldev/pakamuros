@@ -40,6 +40,20 @@ class CatalogoPaquete extends ModelSIGH {
         return $this->items->sum('Importe');
     }
 
+    public function scopeFarmacia($query)
+    {
+        return $query->where('IdPuntoCarga', PuntoCarga::FARMACIA);
+    }
+
+    public function scopeServicios($query, $IdPuntoCarga=null)
+    {
+        if($IdPuntoCarga) {
+            return $query->where('IdPuntoCarga', $IdPuntoCarga);
+        }else {
+            return $query->where('IdPuntoCarga', '<>', PuntoCarga::FARMACIA);
+        }
+    }
+
     public function detalles()
     {
         return $this->hasMany(CatalogoPaqueteDetalle::class, 'idFactPaquete', 'idFactPaquete');

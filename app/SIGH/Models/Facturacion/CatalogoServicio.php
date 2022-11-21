@@ -45,11 +45,11 @@ class CatalogoServicio extends ModelSIGH {
 
     public function financiamientos()
     {
-        return $this->hasMany(CatalogoServiciosHosp::class, 'IdProducto', 'IdProducto');
+        return $this->hasMany(CatalogoServicioHosp::class, 'IdProducto', 'IdProducto');
     }
 
     public function precios()
     {
-        return $this->hasMany(CatalogoServiciosHosp::class, 'IdProducto', 'IdProducto');
+        return $this->hasMany(CatalogoServicioHosp::class, 'IdProducto', 'IdProducto');
     }
 }

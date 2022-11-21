@@ -27,6 +27,7 @@ class Receta extends ModelSIGH {
         'idComprobantePago',
         'idMedicoReceta',
         'fechaVigencia',
+        'IdVisitaMedica',
     ];
 
     protected $casts = [
@@ -39,6 +40,7 @@ class Receta extends ModelSIGH {
         'idMedicoReceta' => 'integer',
         'FechaReceta' => 'datetime',
         'fechaVigencia' => 'datetime',
+        'IdVisitaMedica' => 'integer',
     ];
 
     public static function puntos(): array

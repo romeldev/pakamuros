@@ -158,6 +158,9 @@ class RecetaController extends Controller
 
     public function show(Receta $receta)
     {
+        //TODO: cargar resultados solo para imagenes
+        // $receta->loadResult();
+        //cargar recetas
         return new RecetaResource($receta);
     }
 

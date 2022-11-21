@@ -27,7 +27,8 @@ class AtencionDiagnosticoRequest extends FormRequest
         $rules = [
             'IdAtencion' => 'required',
             'IdDiagnostico' => 'required',
-            'IdSubclasificacionDx' => 'required',
+            'IdOrdenDx' => 'required',
+            'IdSubClasificacionDx' => 'required',
         ];
 
         return $rules;

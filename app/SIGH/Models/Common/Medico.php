@@ -24,7 +24,7 @@ class Medico extends ModelSIGH {
 
     public function empleado()
     {
-        return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado');
+        return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
     }
 
     public function medicoEspecialidades()

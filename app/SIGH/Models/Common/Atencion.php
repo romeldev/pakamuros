@@ -159,6 +159,11 @@ class Atencion extends ModelSIGH {
         return $this->hasMany(Visita::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
 
+    public function visitasMedicas()
+    {
+        return $this->hasMany(VisitaMedica::class, 'IdAtencion', 'IdAtencion');
+    }
+
 
     public function recetaGrupos()
     {

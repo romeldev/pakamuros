@@ -408,7 +408,9 @@ class CommonController extends Controller
         // $data['diagnosticos'] = Diagnostico::where('EsActivo', true)->displaySelect();
         $scQuery = SubClasificacionDx::query();
         $request->IdClasificacionDx && $scQuery->where('IdClasificacionDx', $request->IdClasificacionDx);
-        $data['subClasificacionesDiagnostico'] = $scQuery->displaySelect();
+        $data['subClasificacionesDX'] = $scQuery->displaySelect();
+        $data['ordenesDx'] = OrdenDx::displaySelect();
+
         return response()->json($data);
     }
 

@@ -30,7 +30,6 @@
                             />
                             <!-- <v-btn @click="addData(item.ref)">Add</v-btn> -->
                         </v-col>
-
                     </v-row>
             </v-card-text>
             <v-card-actions>

@@ -6,6 +6,11 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class VisitaMedicamentoResource extends JsonResource
 {
+    public $servPrecios;
+
+    public $farmPrecios;
+
+    public $farmSaldos;
     /**
      * Transform the resource into an array.
      *
@@ -32,6 +37,27 @@ class VisitaMedicamentoResource extends JsonResource
             'CantidadDespachada' => $this->CantidadDespachada,
             'idDosisRecetada' => $this->idDosisRecetada,
             'MotivoAnulacionMedico' => $this->MotivoAnulacionMedico,
+
         ];
+    }
+
+
+    public function getPrecios()
+    {
+        // return $this->collects;
+        if($this->idPuntoCarga == 5) {
+            $this->precios = $this->farmPrecios->where('IdProducto', $this->IdProducto);
+        }else {
+            $this->precios = $this->servPrecios->where('IdProducto', $this->IdProducto);
+        }
+    }
+
+    public function getSaldos()
+    {
+        if($this->idPuntoCarga == 5) {
+            $this->saldos = $this->farmSaldos->where('IdProducto', $this->IdProducto);
+        }else {
+            $this->saldos = [];
+        }
     }
 }

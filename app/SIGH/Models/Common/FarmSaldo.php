@@ -3,7 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\Models\Maestra\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 
 class FarmSaldo extends ModelSIGH {
 

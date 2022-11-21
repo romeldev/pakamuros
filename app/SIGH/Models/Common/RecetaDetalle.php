@@ -3,8 +3,10 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\Models\Maestra\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
+use App\SIGH\Models\Maestra\RecetaDosis;
+use App\SIGH\Models\Maestra\RecetaVia;
 
 class RecetaDetalle extends ModelSIGH {
 
@@ -69,6 +71,16 @@ class RecetaDetalle extends ModelSIGH {
 
     public function diagnostico()
     {
-        return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico');
+        return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico')->withDefault();
+    }
+
+    public function via()
+    {
+        return $this->belongsTo(RecetaVia::class, 'IdViaAdministracion', 'IdViaAdministracion')->withDefault();
+    }
+
+    public function dosis()
+    {
+        return $this->belongsTo(RecetaDosis::class, 'idDosisRecetada', 'idDosis')->withDefault();
     }
 }

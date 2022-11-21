@@ -29,8 +29,9 @@ class CreateVisitasMedicasTable extends Migration
             $table->text('EFCardiovascular')->nullable();
             $table->text('EFAbdomen')->nullable();
             $table->text('EFNeurologico')->nullable();
-            $table->text('EFGenitourinario')->nullable();
             $table->text('EFGenitouterino')->nullable();
+            $table->text('EFLocomotor')->nullable();
+            $table->text('Otros')->nullable();
         });
 
         //agregar columas en db galenhos
