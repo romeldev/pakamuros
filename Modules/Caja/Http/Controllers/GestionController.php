@@ -30,7 +30,7 @@ class GestionController extends Controller
    }
 
    public function getData($request){
-    $query = CajaComprobantePago::query();
+    $query = CajaComprobantePago::orderBy('IdComprobantePago', 'desc');
     return $query;
    }
 }
