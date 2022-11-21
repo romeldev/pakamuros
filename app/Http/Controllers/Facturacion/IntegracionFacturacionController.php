@@ -324,7 +324,7 @@ class IntegracionFacturacionController extends Controller
             // Comprobante emitido con factura
             $objProveedor = needle(Proveedor::where('Ruc', $objComprobante->RUC)->first());
             $cliente["codigo_tipo_documento_identidad"] = "6";
-            $cliente["numero_documento"] = $objProveedor->Ruc;
+            $cliente["numero_documento"] = $objProveedor->Ruc ?? $objComprobante->RUC;
             $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial  ?? $objComprobante->RazonSocial;;
             $cliente["codigo_pais"] = "PE";
             $cliente["ugibeo"] = "60801";
