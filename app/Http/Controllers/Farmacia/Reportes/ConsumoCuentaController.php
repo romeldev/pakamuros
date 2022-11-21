@@ -59,7 +59,7 @@ class ConsumoCuentaController extends Controller
         {
             $resultado = $resultado[0];
             $idPaciente = $resultado->IdPaciente;
-            $atenciones = collect(DB::connection("sqlsrv_sigh")->select("exec HGJ_FARM_ATENCIONES_POR_IDPACIENTE ?", [$idPaciente]))
+            $atenciones = collect(DB::select("exec HGJ_FARM_ATENCIONES_POR_IDPACIENTE ?", [$idPaciente]))
                 ->transform(function ($item)
                 {
                     $item->value = $item->IdAtencion;
@@ -109,7 +109,7 @@ class ConsumoCuentaController extends Controller
      */
     private function datos(int $mes, string $cuentas)
     {
-        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_SP_REPORTE_CONSUMO_PACIENTE_CONSOLIDADO ?, ?", [$mes, "$cuentas"]);
+        $respuestas = DB::select("SET NOCOUNT ON; exec HGJ_FARM_CONSUMO_PACIENTE_CONSOLIDADO ?, ?", [$mes, "$cuentas"]);
         return $respuestas;
     }
 
