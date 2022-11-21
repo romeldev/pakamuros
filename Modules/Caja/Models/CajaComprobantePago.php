@@ -90,9 +90,10 @@ class CajaComprobantePago extends Model
         //REMOVE SPACES
         return strlen(trim($value)) == 11 ? trim($value) : null;
     }
-    public function getDNIAttribute($value)
+    public function getDNIAttribute()
     {
         //REMOVE SPACES
+        $value = $this->attributes["RUC"];
         return strlen(trim($value)) == 8 ? trim($value) : null;
     }
 

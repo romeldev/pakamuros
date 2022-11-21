@@ -116,6 +116,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
                 $cliente["codigo_tipo_documento_identidad"] = "1";
                 $cliente["numero_documento"] = $objComprobante->DNI;
             } else {
+                dd($objComprobante->DNI);
                 $cliente["codigo_tipo_documento_identidad"] = "0";
                 $cliente["numero_documento"] = "99999999";
             }
@@ -473,6 +474,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
         // Obtener API KEY DE CAJERO
         // *****************************************************************
         // *****************************************************************
+        dd($jsonToSend);
 
         $empleado = Empleado::find($idCajero);
         $key = null;
