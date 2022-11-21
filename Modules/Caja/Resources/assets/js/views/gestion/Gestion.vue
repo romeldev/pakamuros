@@ -41,7 +41,6 @@
     <v-card-text class="py-1">
       <c-simple-data-table
         :apiResource="apiResource"
-        :headers="headers"
         :filters="filters"
         :donwload.sync="donwload"
         ref="dataRef"
@@ -106,6 +105,20 @@ export default {
       turno_id: null,
     },
   }),
+  created(){
+    this.headers = [
+      { text: "N°", value: "id" },
+      { text: "Fecha", value: "fecha" },
+      { text: "Serie", value: "serie" },
+      { text: "N° Documento", value: "numero" },
+      { text: "Paciente", value: "paciente" },
+      { text: "Cajero", value: "cajero" },
+      { text: "Caja", value: "caja" },
+      { text: "Turno", value: "turno" },
+      { text: "Total", value: "total" },
+      { text: "Acciones", value: "actions", sortable: false },
+    ];
+  },
   methods:{
     buscarPaciente(){
       this.$refs.frmRef.openModal()

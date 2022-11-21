@@ -15,11 +15,24 @@ class HGJFacturacionElectronicaControl extends Model
         "tipo_operacion",
         "fecha",
         "enviado",
+        "procesado",
         "respuesta"
+    ];
+
+    protected $casts = [
+        "id" => "integer",
+        "idComprobantePago" => "integer",
+        "enviado" => "boolean",
+        "procesado" => "boolean"
     ];
 
     public function scopePendiente($query)
     {
         return $query->where('enviado', 0)->orderBy('id', 'asc');
+    }
+
+    public function scopePorProcesar($query)
+    {
+        return $query->where('procesado', 0);
     }
 }
