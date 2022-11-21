@@ -32,7 +32,7 @@ class GestionController extends Controller
    }
 
    public function getData($request){
-    $periodo = perdiodohelper($request)->getPeriod('Y-m-d H:i:s');
+    $periodo = perdiodohelper($request->all())->getPeriod('Y-m-d H:i:s');
     $date_ini = $periodo->start;
     $date_end = $periodo->end;
 
