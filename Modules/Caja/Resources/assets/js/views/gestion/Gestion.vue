@@ -11,10 +11,10 @@
       >
         <template slot="filters" slot-scope="{ meta }">
           <div class="col-md-2 col-lg-2">
-            <v-text-field v-model="filters.serie" label="Serie" hide-details outlined dense />
+            <v-select v-model="filters.serie" :items="meta['series']" label="Serie" hide-details outlined dense clearable/>
           </div>
           <div class="col-md-2 col-lg-2">
-            <v-text-field v-model="filters.numero" label="N° Documento" hide-details outlined dense />
+            <v-text-field v-model="filters.numero" label="N° Documento" hide-details outlined dense clearable/>
           </div>
           <div class="col-md-2 col-lg-2">
             <v-text-field label="N° HC" hide-details outlined dense

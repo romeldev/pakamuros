@@ -10,6 +10,7 @@ use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaTurno;
+use Modules\Caja\Models\Documento;
 
 class GestionController extends Controller
 {
@@ -19,6 +20,7 @@ class GestionController extends Controller
      $meta['cajas'] = Caja::DisplaySelect();
      $meta['turnos'] = CajaTurno::DisplaySelect();
      $meta['cajeros'] = User::CanBarItem(['GestionCaja'])->DisplaySelect();
+     $meta['series'] = Documento::DisplaySeries();
      return $meta;
    }
 
@@ -32,6 +34,13 @@ class GestionController extends Controller
    public function getData($request){
     $query = CajaComprobantePago::with(['caja','turno','cajero','formaPago','paciente','estadoComprobante','tipoOrden','farmacia'])
     ->orderBy('IdComprobantePago', 'desc');
+
+    isset($request->caja_id) && $query->where('idCaja', $request->caja_id);
+    isset($request->serie) && $query->where('NroSerie', $request->serie);
+    isset($request->hc) && $query->where('NroSerie', $request->hc);
+    isset($request->numero) && $query->where('NroDocumento', $request->numero);
+    isset($request->cajero_id) && $query->where('IdCajero', $request->cajero_id);
+    isset($request->turno_id) && $query->where('idTurno', $request->turno_id);
     return $query;
    }
 }
