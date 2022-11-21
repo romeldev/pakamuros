@@ -474,7 +474,6 @@ class IntegracionFacturacionFarmaciaController extends Controller
         // Obtener API KEY DE CAJERO
         // *****************************************************************
         // *****************************************************************
-        dd($jsonToSend);
 
         $empleado = Empleado::find($idCajero);
         $key = null;
