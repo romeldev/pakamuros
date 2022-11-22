@@ -91,7 +91,6 @@ export default {
       },
     },
     headerComputed() {
-      console.log(this.headers);
       if (this.headers && this.headers.length > 0) {
         return this.headers.map((item) => {
           return {

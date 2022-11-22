@@ -47,6 +47,9 @@
         :headers="headers"
         ref="dataRef"
       >
+      <template  slot="estadoComprobante_text" slot-scope="{ item }">
+        <v-chip :color="estadoColor(item)" x-small>{{ item.estadoComprobante_text }}</v-chip>
+      </template>
         <template slot="actions" slot-scope="{ item }">
           <v-menu bottom offset-y>
             <template v-slot:activator="{ on, attrs }">
@@ -134,7 +137,19 @@ export default {
     },
     loadData(data){
       this.filters.hc = data.NroHistoriaClinica;
-    }
+    },
+    estadoColor(item){
+      switch (item.IdEstadoComprobante) {
+        case 4:
+          return "success";
+        case 6:
+          return "warning";
+        case 9:
+          return "error";
+        default:
+          return "primary";
+      }
+    },
   }
 }
 </script>
