@@ -35,6 +35,9 @@
           <div class="col-md-2 col-lg-2">
             <v-select v-model="filters.turno_id" :items="meta['turnos']" label="Turno" hide-details outlined dense clearable />
           </div>
+          <div class="col-md-2 col-lg-2">
+            <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details outlined dense clearable />
+          </div>
         </template>
       </c-basic-filters>
     </v-card-title>
@@ -108,6 +111,7 @@ export default {
       hc: null,
       caja_id: null,
       turno_id: null,
+      estado_id: null,
     },
   }),
   created(){

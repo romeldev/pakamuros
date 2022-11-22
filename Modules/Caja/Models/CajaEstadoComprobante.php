@@ -12,4 +12,10 @@ class CajaEstadoComprobante extends ModelSIGH
     protected $casts = [
         'IdEstadoComprobante' => 'integer',
     ];
+
+
+    public function scopeDisplaySelect($query)
+    {
+        return $query->select('IdEstadoComprobante as value', 'Descripcion as text')->get();
+    }
 }

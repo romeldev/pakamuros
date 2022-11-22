@@ -9,6 +9,7 @@ use Illuminate\Routing\Controller;
 use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaComprobantePago;
+use Modules\Caja\Models\CajaEstadoComprobante;
 use Modules\Caja\Models\CajaTurno;
 use Modules\Caja\Models\Documento;
 
@@ -21,6 +22,7 @@ class GestionController extends Controller
      $meta['turnos'] = CajaTurno::DisplaySelect();
      $meta['cajeros'] = User::CanBarItem(['GestionCaja'])->DisplaySelect();
      $meta['series'] = Documento::DisplaySeries();
+     $meta['estados'] = CajaEstadoComprobante::DisplaySelect();
      return $meta;
    }
 
@@ -47,6 +49,7 @@ class GestionController extends Controller
     isset($request->numero) && $query->where('NroDocumento', $request->numero);
     isset($request->cajero_id) && $query->where('IdCajero', $request->cajero_id);
     isset($request->turno_id) && $query->where('idTurno', $request->turno_id);
+    isset($request->estado_id) && $query->where('IdEstadoComprobante', $request->estado_id);
     return $query;
    }
 }
