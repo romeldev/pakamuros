@@ -9,8 +9,8 @@
             <td class="text-center">
                 <img src="{{ asset('img/hosp-svg.jpg') }}" alt='Logo' width="150"><br>
                 <strong class="font-size-12">{{ $headerPage->nombre_establecimiento }}</strong> <br>
-                <span class="font-size-9">RUC: {{ $headerPage->ruc }} TELF: {{ $headerPage->telefono }}</span> <br>
-                <span class="font-size-9">{{ $headerPage->direccion }}</span> <br>
+                <span class="font-size-10">RUC: {{ $headerPage->ruc }} TELF: {{ $headerPage->telefono }}</span> <br>
+                <span class="font-size-10">{{ $headerPage->direccion }}</span> <br>
                 <strong class="font-size-12">TICKET DE CAJA</strong> <br>
             </td>
         </tr>
@@ -41,10 +41,10 @@
     <table width="100%" style="page-break-inside: auto!important;" class="no-collapse">
         <thead>
             <tr>
-                <th class="text-center font-size-9">CANT</th>
-                <th class="text-center font-size-9">CONCEPTO</th>
-                <th class="text-center font-size-9">P.UNIT</th>
-                <th class="text-center font-size-9">IMPORTE</th>
+                <td class="text-center font-size-9 border-bottom border-top">CANT</td>
+                <td class="text-center font-size-9 border-bottom border-top">CONCEPTO</td>
+                <td class="text-center font-size-9 border-bottom border-top">P.UNIT</td>
+                <td class="text-center font-size-9 border-bottom border-top">IMPORTE</td>
             </tr>
         </thead>
         <tbody>
@@ -53,8 +53,8 @@
                     @php($detalle = needle($detalle))
                     <td class="text-center style-detalles">{{ $detalle->Cantidad ?? $detalle->cantidad }}</td>
                     <td class="text-center style-detalles">{{ $detalle->NombreProducto }}</td>
-                    <td class="text-center style-detalles">{{ $detalle->PrecioUnitario }}</td>
-                    <td class="text-center style-detalles">{{ $detalle->Importe ?? $detalle->totalPorPagar }}</td>
+                    <td class="text-center style-detalles">{{formatMoney( $detalle->PrecioUnitario )}}</td>
+                    <td class="text-center style-detalles">{{formatMoney( $detalle->Importe ?? $detalle->totalPorPagar )}}</td>
                 </tr>
             @endforeach
         </tbody>
