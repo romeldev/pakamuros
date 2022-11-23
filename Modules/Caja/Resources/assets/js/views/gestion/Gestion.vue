@@ -139,8 +139,9 @@ export default {
     ];
   },
   methods:{
-    openDoc(event){
-        this.$refs.refDoc.open(event);
+    openDoc(data){
+        window.open(`/caja/document/${data.IdComprobantePago}`, '_blank');
+        //this.$refs.refDoc.open(event);
     },
     buscarPaciente(){
       this.$refs.frmRef.openModal()

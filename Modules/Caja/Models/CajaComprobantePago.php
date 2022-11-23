@@ -190,9 +190,9 @@ class CajaComprobantePago extends Model
         $init_height = 120;
         $config = [
             'format' => [80, $init_height],
-            'margin_left' => 2,
-            'margin_right' => 2,
-            'margin_top' => 2,
+            'margin_left' => 4,
+            'margin_right' => 4,
+            'margin_top' => 0,
             'margin_bottom' => 0,
         ];
         if ($height) {
@@ -202,7 +202,8 @@ class CajaComprobantePago extends Model
             $pdf = mpdfclass($config);
         }
         // retrieve data from model or just static date
-        $data['documento'] = new ComprobanteDocResource($this);
+        $data['document'] = (new ComprobanteDocResource($this))->toArray(null);
+        $data['detalles'] = $this->getDetalles();
         $pdf->loadView("caja::pdf.ticket", $data);
         $pageTotal = $pdf->getMpdf()->page;
         //change height of page
@@ -228,8 +229,8 @@ class CajaComprobantePago extends Model
 
     public function getDetalles(){
         $detalles = [];
-        $detalles = array_merge($detalles, $this->detallesPorServicios);
-        $detalles = array_merge($detalles, $this->detallesPorProductos);
+        $detalles = array_merge($detalles, $this->detallesPorServicios());
+        $detalles = array_merge($detalles, $this->detallesPorProductos());
         return $detalles;
     }
 }

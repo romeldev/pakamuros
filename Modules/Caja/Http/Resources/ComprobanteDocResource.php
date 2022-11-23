@@ -16,7 +16,9 @@ class ComprobanteDocResource extends JsonResource
     {
         $paciente = needle($this->paciente);
         $farmacia = needle($this->farmacia);
+       // dd($this->turno);
         return [
+            'IdComprobantePago' => $this->IdComprobantePago,
             'NroSerie' => $this->NroSerie,
             'NroDocumento' => $this->NroDocumento,
             'RazonSocial' => $this->RazonSocial,

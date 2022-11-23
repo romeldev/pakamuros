@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html>
 @php($headerPage = getDatosEncabezadoPdf())
-
+@php($document = needle($document))
 <body>
     <table width="100%">
         <tr>
             <td class="text-center">
                 <img src="{{ asset('img/hosp-svg.jpg') }}" alt='Logo' width="150"><br>
-                <strong class="title">{{ $headerPage->nombre_establecimiento }}</strong> <br>
-                <span class="font-size-10">RUC: {{ $headerPage->ruc }}  TELF: {{ $headerPage->telefono }}</span> <br>
-                <span class="font-size-10">{{ $headerPage->direccion }}</span> <br>
-                <strong class="title">TICKET DE CAJA</strong> <br>
+                <strong class="font-size-12">{{ $headerPage->nombre_establecimiento }}</strong> <br>
+                <span class="font-size-9">RUC: {{ $headerPage->ruc }}  TELF: {{ $headerPage->telefono }}</span> <br>
+                <span class="font-size-9">{{ $headerPage->direccion }}</span> <br>
+                <strong class="font-size-12">TICKET DE CAJA</strong> <br>
             </td>
         </tr>
     </table>
     <table width="100%">
         <tr>
-            <td width="60%">
+            <td width="55%">
                 <span>FECHA: {{ date('d-m-Y')}}</span>
             </td>
             <td>
@@ -24,30 +24,45 @@
             </td>
         </tr>
         <tr>
-
+            <td>
+                <span>N°H.C: {{ $document->NroHistoriaClinica }}</span>
+            </td>
+            <td>
+                <span>N°CUENTA: {{ $document->IdCuentaAtencion }}</span>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <span>PACIENTE: {{ $document->paciente_text }}</span>
+            </td>
         </tr>
     </table>
     <table width="100%" style="page-break-inside: auto!important;" class="no-collapse">
+        <thead>
+            <tr>
+                <th class="text-center font-size-9">CANT</th>
+                <th class="text-center font-size-9">CONCEPTO</th>
+                <th class="text-center font-size-9">P.UNIT</th>
+                <th class="text-center font-size-9">IMPORTE</th>
+            </tr>
+        </thead>
         <tbody>
-            <tr>
-                <td><b>Service Type</b></td>
-                <td><b>Price</b></td>
-            </tr>
-            <tr>
-                <td colspan="2">
-                    <hr>
-                </td>
-            </tr>
-            @for ($i = 0; $i < 30; $i++)
+            @foreach($detalles as $detalle)
                 <tr>
-                    <td><b>Clean Cars {{ $i }}</b></td>
-                    <td><b>15.7 USD</b></td>
+                    <td class="text-center style-detalles">{{ $detalle->Cantidad }}</td>
+                    <td class="text-center style-detalles">{{ $detalle->NombreProducto }}</td>
+                    <td class="text-center style-detalles">{{ $detalle->PrecioUnitario }}</td>
+                    <td class="text-center style-detalles">{{ $detalle->Importe }}</td>
                 </tr>
-            @endfor
+            @endforeach
         </tbody>
 
     </table>
 
 </body>
-
+<style>
+    .style-detalles {
+        font-size: 10px;
+    }
+</style>
 </html>
