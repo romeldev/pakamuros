@@ -40,6 +40,11 @@ class ComprobanteDocResource extends JsonResource
             'tipoOrden_text' => $this->tipoOrden->Descripcion,
             'idFarmacia' => $this->idFarmacia,
             'farmacia_text' => $farmacia->descripcion,
+            'SubTotal' => formatMoney($this->SubTotal),
+            'IGV' => formatMoney($this->IGV),
+            'Adelantos' => formatMoney($this->Adelantos),
+            'Exoneraciones' => formatMoney($this->Exoneraciones),
+            'Total' => sunatMoney($this->Total),
         ];
         return parent::toArray($request);
     }

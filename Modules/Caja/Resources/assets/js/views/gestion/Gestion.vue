@@ -124,6 +124,7 @@ export default {
     this.headers = [
       { text: "N°Serie", value: "NroSerie" },
       { text: "N°Doc", value: "NroDocumento" },
+      { text: "Total", value: "Total" },
       { text: "Raz.Soc.", value: "RazonSocial" },
       { text: "Turno", value: "cajaTurno_text" },
       { text: "Caja", value: "caja_text" },

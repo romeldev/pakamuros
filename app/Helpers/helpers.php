@@ -57,7 +57,7 @@ if (!function_exists('mpdfclass')) {
 if (!function_exists('snappy')) {
     function snappy($config = [], $type = "pdf")
     {
-        return new WKHtmlToPDF($config,$type);
+        return new WKHtmlToPDF($config, $type);
     }
 }
 
@@ -70,12 +70,12 @@ if (!function_exists('getDatosEncabezadoPdf')) {
         $cabecera["telefono"]              = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 207")[0]->ValorTexto;
         $cabecera["ruc"]                    = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 339")[0]->ValorTexto;
         $cabecera["usuario"]                = auth()->user()->FullName;
-        return (Object) $cabecera;
+        return (object) $cabecera;
     }
 }
 
 if (!function_exists('dateFormat')) {
-    function dateFormat($date ,$format = 'd-m-Y')
+    function dateFormat($date, $format = 'd-m-Y')
     {
         return  $date ? Carbon::parse($date)->format($format) : $date;
     }
@@ -84,7 +84,7 @@ if (!function_exists('dateFormat')) {
 if (!function_exists('moneyFormat')) {
     function moneyFormat($precio)
     {
-        return  $precio ? number_format($precio,2): $precio;
+        return  $precio ? number_format($precio, 2) : $precio;
     }
 }
 
@@ -96,22 +96,22 @@ if (!function_exists('perdiodohelper')) {
 }
 
 if (!function_exists('auditStore')) {
-    function auditStore($tabla, $accion = 'Registrar', $id, $detalle,bool $showDetails = true, $userId = null)
+    function auditStore($tabla, $accion = 'Registrar', $id, $detalle, bool $showDetails = true, $userId = null)
     {
         return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
     }
 }
 
 if (!function_exists('dbNow')) {
-    function nowDB($format=null, $conn=null)
+    function nowDB($format = null, $conn = null)
     {
-        $conn = $conn?? 'sqlsrv_sigh';
+        $conn = $conn ?? 'sqlsrv_sigh';
         $datetime = \DB::connection($conn)->select('select CURRENT_TIMESTAMP as datetime')[0]->datetime;
         $now =  \Carbon\Carbon::parse($datetime);
 
-        if($format){
+        if ($format) {
             return $now->format($format);
-        }else{
+        } else {
             return $now;
         }
     }
@@ -129,12 +129,12 @@ function parametroClass()
     return Parametro::class;
 }
 
-function parametro($IdParametro, $attribute='ValorTexto')
+function parametro($IdParametro, $attribute = 'ValorTexto')
 {
     $parametro = Parametro::find($IdParametro);
 
-    if($attribute){
-        return $parametro? $parametro->$attribute: null;
+    if ($attribute) {
+        return $parametro ? $parametro->$attribute : null;
     }
     return $parametro;
 }
@@ -153,10 +153,54 @@ if (!function_exists('formatMoney')) {
     }
 }
 
-if (!function_exists('sunatMoney')) {
-    function sunatMoney($value)
+if (!function_exists('formatMoneyToLetter')) {
+    function formatMoneyToLetter($value)
     {
-        return round($value, 2, PHP_ROUND_HALF_DOWN);
+        //$value = formatMoney($value);
+        //remove decimal
+        $value = explode('.', $value);
+        $decimal = $value[1] ?? 0;
+        $value = $value[0];
+        $decimal = $decimal;
+        $f = new NumberFormatter("es", NumberFormatter::SPELLOUT);
+        //completed with 2 digits
+        $decimal = str_pad($decimal, 2, '0', STR_PAD_LEFT);
+        //upper case all letters
+        return strtoupper($f->format($value)) ." CON $decimal/100";
     }
 }
 
+if (!function_exists('sunatMoney')) {
+    function sunatMoney($value)
+    {
+        /*$value = explode('.', $value);
+        $decimal = $value[1] ?? 0;
+        $value = $value[0];*/
+        //dd($value);
+        return number_format(round($value, 1, PHP_ROUND_HALF_UP), 2);
+    }
+}
+
+if (!function_exists('decimalToFractions')) {
+    function decimalToFractions($n, $tolerance = 1.e-6)
+    {
+        $h1 = 1;
+        $h2 = 0;
+        $k1 = 0;
+        $k2 = 1;
+        $b = 1 / $n;
+        do {
+            $b = 1 / $b;
+            $a = floor($b);
+            $aux = $h1;
+            $h1 = $a * $h1 + $h2;
+            $h2 = $aux;
+            $aux = $k1;
+            $k1 = $a * $k1 + $k2;
+            $k2 = $aux;
+            $b = $b - $a;
+        } while (abs($n - $h1 / $k1) > $n * $tolerance);
+
+        return "$h1/$k1";
+    }
+}

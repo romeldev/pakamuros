@@ -17,7 +17,7 @@
     </table>
     <table width="100%">
         <tr>
-            <td width="55%">
+            <td width="60%">
                 <span>FECHA: {{ date('d-m-Y') }}</span>
             </td>
             <td>
@@ -42,7 +42,7 @@
         <thead>
             <tr>
                 <td class="text-center font-size-9 border-bottom border-top">CANT</td>
-                <td class="text-center font-size-9 border-bottom border-top">CONCEPTO</td>
+                <td class="pl-2 font-size-9 border-bottom border-top">CONCEPTO</td>
                 <td class="text-center font-size-9 border-bottom border-top">P.UNIT</td>
                 <td class="text-center font-size-9 border-bottom border-top">IMPORTE</td>
             </tr>
@@ -51,19 +51,48 @@
             @foreach ($detalles as $detalle)
                 <tr>
                     @php($detalle = needle($detalle))
-                    <td class="text-center style-detalles">{{ $detalle->Cantidad ?? $detalle->cantidad }}</td>
-                    <td class="text-center style-detalles">{{ $detalle->NombreProducto }}</td>
-                    <td class="text-center style-detalles">{{formatMoney( $detalle->PrecioUnitario )}}</td>
-                    <td class="text-center style-detalles">{{formatMoney( $detalle->Importe ?? $detalle->totalPorPagar )}}</td>
+                    <td class="style-detalles align-top">{{ $detalle->Cantidad ?? $detalle->cantidad }}</td>
+                    <td class="style-detalles">{{ $detalle->NombreProducto }}</td>
+                    <td class="style-detalles align-top">{{formatMoney( $detalle->PrecioUnitario )}}</td>
+                    <td class="text-center style-detalles align-top">{{formatMoney( $detalle->Importe ?? $detalle->totalPorPagar )}}</td>
                 </tr>
             @endforeach
         </tbody>
-
+        <tbody>
+            <tr>
+                <td colspan="3" class="text-right font-size-9 border-top">SUBTOTAL</td>
+                <td class="text-center font-size-9 border-top">{{ $document->SubTotal }}</td>
+            </tr>
+            <tr>
+                <td colspan="3" class="text-right font-size-9">IGV</td>
+                <td class="text-center font-size-9">{{ $document->IGV }}</td>
+            </tr>
+            <tr>
+                <td colspan="3" class="text-right font-size-9">Adelantos</td>
+                <td class="text-center font-size-9">{{ $document->Adelantos }}</td>
+            </tr>
+            <tr>
+                <td colspan="3" class="text-right font-size-9 border-bottom">Exoneraciones</td>
+                <td class="text-center font-size-9 border-bottom">{{ $document->Exoneraciones }}</td>
+            </tr>
+            <tr>
+                <td colspan="3" class="text-right font-size-9">TOTAL</td>
+                <td class="text-center font-size-9">S/.{{ $document->Total }}</td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td colspan="4" class="text-center font-size-9 border-top">SON: {{ formatMoneyToLetter(sunatMoney($document->Total))}} NUEVOS SOLES</td>
+            </tr>
+        </tbody>
     </table>
 
 </body>
 <style>
     .style-detalles {
+        font-size: 10px;
+    }
+    span {
         font-size: 10px;
     }
 </style>
