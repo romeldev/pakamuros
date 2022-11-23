@@ -2,13 +2,14 @@
 <html>
 @php($headerPage = getDatosEncabezadoPdf())
 @php($document = needle($document))
+
 <body>
     <table width="100%">
         <tr>
             <td class="text-center">
                 <img src="{{ asset('img/hosp-svg.jpg') }}" alt='Logo' width="150"><br>
                 <strong class="font-size-12">{{ $headerPage->nombre_establecimiento }}</strong> <br>
-                <span class="font-size-9">RUC: {{ $headerPage->ruc }}  TELF: {{ $headerPage->telefono }}</span> <br>
+                <span class="font-size-9">RUC: {{ $headerPage->ruc }} TELF: {{ $headerPage->telefono }}</span> <br>
                 <span class="font-size-9">{{ $headerPage->direccion }}</span> <br>
                 <strong class="font-size-12">TICKET DE CAJA</strong> <br>
             </td>
@@ -17,10 +18,10 @@
     <table width="100%">
         <tr>
             <td width="55%">
-                <span>FECHA: {{ date('d-m-Y')}}</span>
+                <span>FECHA: {{ date('d-m-Y') }}</span>
             </td>
             <td>
-                <span>HORA: {{ date('H:i A')}}</span>
+                <span>HORA: {{ date('H:i A') }}</span>
             </td>
         </tr>
         <tr>
@@ -47,12 +48,13 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($detalles as $detalle)
+            @foreach ($detalles as $detalle)
                 <tr>
-                    <td class="text-center style-detalles">{{ $detalle->Cantidad }}</td>
+                    @php($detalle = needle($detalle))
+                    <td class="text-center style-detalles">{{ $detalle->Cantidad ?? $detalle->cantidad }}</td>
                     <td class="text-center style-detalles">{{ $detalle->NombreProducto }}</td>
                     <td class="text-center style-detalles">{{ $detalle->PrecioUnitario }}</td>
-                    <td class="text-center style-detalles">{{ $detalle->Importe }}</td>
+                    <td class="text-center style-detalles">{{ $detalle->Importe ?? $detalle->totalPorPagar }}</td>
                 </tr>
             @endforeach
         </tbody>
@@ -65,4 +67,5 @@
         font-size: 10px;
     }
 </style>
+
 </html>
