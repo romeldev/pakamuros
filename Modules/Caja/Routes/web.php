@@ -24,6 +24,7 @@ Route::prefix('caja')->group(function() {
     });
 
     Route::group(['prefix' => 'gestion'], function () {
+        Route::get('document', 'GestionController@document');
         Route::get('filter', 'GestionController@filter');
         Route::get('records', 'GestionController@records');
     });

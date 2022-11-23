@@ -7,6 +7,8 @@
         :items="records"
         :loading="loading_submit"
         loading-text="Cargando..."
+        @click:row="$emit('click:row', $event)"
+        @dblclick:row="dblclick"
         class="elevation-1"
         :height="height ? height : 'auto'"
         disable-pagination
@@ -119,6 +121,9 @@ export default {
     await this.getRecordsByFilter();
   },
   methods: {
+    dblclick(event, {item}){
+        this.$emit('dblclick:row',item)
+    },
     async handlePageChange(value) {
       this.page = value;
       await this.getRecordsByFilter();

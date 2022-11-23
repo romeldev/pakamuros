@@ -4,7 +4,7 @@ namespace Modules\Caja\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class GestionResource extends JsonResource
+class ComprobanteDocResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

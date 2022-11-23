@@ -8,6 +8,11 @@ table {
     border-collapse: collapse;
 }
 
+table.no-collapse {
+    border-spacing: 0.1px!important;
+    border-collapse: separate!important;
+}
+
 #watermark {
     position: fixed;
     top: 50%;

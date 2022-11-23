@@ -85,40 +85,40 @@ class MPDFClass
     }
 
     /**
-	 * Load a HTML string
-	 *
-	 * @param string $html
-	 * @return Pdf
-	 */
-	public function loadHTML($html)
-	{
+     * Load a HTML string
+     *
+     * @param string $html
+     * @return Pdf
+     */
+    public function loadHTML($html)
+    {
         array_push($this->buffer, $html);
-		return $this->mpdf->WriteHTML($html);
-	}
+        return $this->mpdf->WriteHTML($html);
+    }
 
-	/**
-	 * Load a HTML file
-	 *
-	 * @param string $file
-	 * @return Pdf
-	 */
-	public function loadFile($file)
-	{
-		return $this->mpdf->WriteHTML(File::get($file));
-	}
+    /**
+     * Load a HTML file
+     *
+     * @param string $file
+     * @return Pdf
+     */
+    public function loadFile($file)
+    {
+        return $this->mpdf->WriteHTML(File::get($file));
+    }
 
-	/**
-	 * Load a Header View and convert to Header HTML
-	 *
-	 * @param string $view
-	 * @param array $data
-	 * @param array $mergeData
-	 * @return Pdf
-	 */
-	public function loadHeaderView($view, $data = [], $mergeData = [])
-	{
-		return $this->mpdf->SetHTMLHeader(View::make($view, $data, $mergeData)->render());
-	}
+    /**
+     * Load a Header View and convert to Header HTML
+     *
+     * @param string $view
+     * @param array $data
+     * @param array $mergeData
+     * @return Pdf
+     */
+    public function loadHeaderView($view, $data = [], $mergeData = [])
+    {
+        return $this->mpdf->SetHTMLHeader(View::make($view, $data, $mergeData)->render());
+    }
 
     /**
      * Load a Header View and convert to Header HTML
@@ -138,29 +138,29 @@ class MPDFClass
         return $this->mpdf->SetFooter($footer);
     }
 
-	/**
-	 * Load a View and convert to HTML
-	 *
-	 * @param string $view
-	 * @param array $data
-	 * @param array $mergeData
-	 * @return Pdf
-	 */
-	public function loadView($view, $data = [], $mergeData = [])
-	{
+    /**
+     * Load a View and convert to HTML
+     *
+     * @param string $view
+     * @param array $data
+     * @param array $mergeData
+     * @return Pdf
+     */
+    public function loadView($view, $data = [], $mergeData = [])
+    {
         return $this->loadHTML(View::make($view, $data, $mergeData)->render());
-	}
-	/**
-	 * Load a View and convert to HTML
-	 *
-	 * @param string $view
-	 * @param array $data
-	 * @param array $mergeData
-	 * @return Pdf
-	 */
-	public function loadViewHeavy($view, $data = [], $mergeData = [])
-	{
-		$html = View::make($view, $data, $mergeData)->render();
+    }
+    /**
+     * Load a View and convert to HTML
+     *
+     * @param string $view
+     * @param array $data
+     * @param array $mergeData
+     * @return Pdf
+     */
+    public function loadViewHeavy($view, $data = [], $mergeData = [])
+    {
+        $html = View::make($view, $data, $mergeData)->render();
         $long_html = strlen($html);
         $long_int  = intval($long_html / 100000);
 
@@ -176,23 +176,23 @@ class MPDFClass
             $this->loadHTML($html);
         }
         return $this->mpdf;
-	}
+    }
 
-	/**
-	 * Load a View and convert to HTML
-	 *
-	 * @param string $view
-	 * @param array $data
-	 * @param array $mergeData
-	 * @return Pdf
-	 */
-	public function addView($view, $data = [], $mergeData = [], $pagebreak = true)
-	{
+    /**
+     * Load a View and convert to HTML
+     *
+     * @param string $view
+     * @param array $data
+     * @param array $mergeData
+     * @return Pdf
+     */
+    public function addView($view, $data = [], $mergeData = [], $pagebreak = true)
+    {
         if ($pagebreak) {
             $this->mpdf->WriteHTML('<pagebreak>');
         }
         return $this->loadHTML(View::make($view, $data, $mergeData)->render());
-	}
+    }
 
     /**
      * Output the PDF as a string.
@@ -254,9 +254,9 @@ class MPDFClass
         //get orientation
         $orientation = $this->mpdf->CurOrientation;
         //set dinamic height
-       $this->mpdf->_setPageSize(array($w, $h * $nb),$orientation);
+        $this->mpdf->_setPageSize(array($w, $h * $nb), $orientation);
         //remove page content
-        $newMpd = new MPDFClass(['format'=>array($w, $h * $nb)]);
+        $newMpd = new MPDFClass(['format' => array($w, $h * $nb)]);
         //load buffer pages
         foreach ($this->buffer as $html) {
             $newMpd->loadHTML($html);
@@ -264,5 +264,4 @@ class MPDFClass
 
         return $newMpd->mpdf->Output($filename, 'I');
     }
-
 }

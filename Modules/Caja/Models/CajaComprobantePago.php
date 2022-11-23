@@ -8,6 +8,7 @@ use App\Models\Paciente;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Modules\Caja\Http\Resources\ComprobanteDocResource;
 
 class CajaComprobantePago extends Model
 {
@@ -85,6 +86,7 @@ class CajaComprobantePago extends Model
     {
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$serie', @NroDocumento='$correlativo';");
     }
+
     public function getRUCAttribute($value)
     {
         //REMOVE SPACES
@@ -151,27 +153,83 @@ class CajaComprobantePago extends Model
         return $this->belongsTo(FarmAlmacen::class, 'idFarmacia', 'idAlmacen');
     }
 
-    public function tipoOrden(){
+    public function tipoOrden()
+    {
         return $this->belongsTo(CajaTipoOrden::class, 'IdTipoOrden', 'IdTipoOrden');
     }
 
-    public function turno(){
+    public function turno()
+    {
         return $this->belongsTo(CajaTurno::class, 'idTurno', 'IdTurno');
     }
 
-    public function caja(){
+    public function caja()
+    {
         return $this->belongsTo(Caja::class, 'idCaja', 'IdCaja');
     }
 
-    public function cajero(){
+    public function cajero()
+    {
         return $this->belongsTo(User::class, 'IdCajero', 'IdEmpleado');
     }
 
-    public function formaPago(){
+    public function formaPago()
+    {
         return $this->belongsTo(TipoFinanciamiento::class, 'idFormaPago', 'IdTipoFinanciamiento');
     }
 
-    public function estadoComprobante(){
+    public function estadoComprobante()
+    {
         return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante');
+    }
+
+    public function getTicket($height = null)
+    {
+        // boost the memory limit if it's low ;)
+        ini_set('memory_limit', '256M');
+        $init_height = 120;
+        $config = [
+            'format' => [80, $init_height],
+            'margin_left' => 2,
+            'margin_right' => 2,
+            'margin_top' => 2,
+            'margin_bottom' => 0,
+        ];
+        if ($height) {
+            $config['format'] = [80, $height];
+            $pdf = mpdfclass($config);
+        } else {
+            $pdf = mpdfclass($config);
+        }
+        // retrieve data from model or just static date
+        $data['documento'] = new ComprobanteDocResource($this);
+        $pdf->loadView("caja::pdf.ticket", $data);
+        $pageTotal = $pdf->getMpdf()->page;
+        //change height of page
+        if ($pageTotal > 1) {
+            if ($height) {
+                $init_height = $height;
+            }
+            $new_height = ($init_height * ($pageTotal - 1))  + $pdf->getMpdf()->y;
+            $pdf =  $this->getTicket($new_height);
+            return $pdf;
+        }
+        return $pdf->stream('root');
+    }
+
+    public function detallesPorServicios()
+    {
+        return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion @NroSerie = '$this->NroSerie', @NroDocumento='$this->NroDocumento';");
+    }
+    public function detallesPorProductos()
+    {
+        return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$this->NroSerie', @NroDocumento='$this->NroDocumento';");
+    }
+
+    public function getDetalles(){
+        $detalles = [];
+        $detalles = array_merge($detalles, $this->detallesPorServicios);
+        $detalles = array_merge($detalles, $this->detallesPorProductos);
+        return $detalles;
     }
 }

@@ -43,6 +43,7 @@
     </v-card-title>
     <v-card-text class="py-1">
       <c-simple-data-table
+        @dblclick:row="openDoc"
         :apiResource="apiResource"
         :filters="filters"
         :donwload.sync="donwload"
@@ -88,11 +89,16 @@
       </c-simple-data-table>
     </v-card-text>
     <CModalPaciente ref="frmRef" @selected="loadData"></CModalPaciente>
+    <Document ref="refDoc"></Document>
   </v-card>
 </template>
 
 <script>
+import Document from "./components/Document.vue";
 export default {
+    components: {
+        Document,
+    },
   data: () => ({
     donwload: false,
     apiResource: "caja/gestion",
@@ -133,6 +139,9 @@ export default {
     ];
   },
   methods:{
+    openDoc(event){
+        this.$refs.refDoc.open(event);
+    },
     buscarPaciente(){
       this.$refs.frmRef.openModal()
     },

@@ -6,7 +6,7 @@ use App\User;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Caja\Http\Resources\GestionResource;
+use Modules\Caja\Http\Resources\ComprobanteDocResource;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaEstadoComprobante;
@@ -30,7 +30,12 @@ class GestionController extends Controller
    {
     //dd($request->all());
      $records = $this->getData($request);
-     return GestionResource::collection($records->paginate());
+     return ComprobanteDocResource::collection($records->paginate());
+   }
+
+   public function document(Request $request){
+        $doc = CajaComprobantePago::first();
+        return $doc->getTicket();
    }
 
    public function getData($request){

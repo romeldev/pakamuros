@@ -18,7 +18,7 @@ class Postulante extends Model
 {
 
     protected $table = "bs_postulantes";
-    protected $dateFormat = "d-m-Y H:i:s";
+    protected $dateFormat = "Y-m-d H:i:s";
 
     protected $fillable = [
         "no_apto_perm",
