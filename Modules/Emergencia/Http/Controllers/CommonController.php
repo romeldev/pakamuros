@@ -23,6 +23,7 @@ use App\SIGH\Models\Emergencia\TipoVehiculo;
 use App\SIGH\Models\Emergencia\UbicacionLesionado;
 use App\SIGH\Models\Enfermeria\CatalogoDominio;
 use App\SIGH\Models\Facturacion\CatalogoPaquete;
+use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Maestra\CondicionAlta;
 use App\SIGH\Models\Maestra\DestinoAtencion;
 use App\SIGH\Models\Maestra\DocIdentidad;
@@ -419,6 +420,13 @@ class CommonController extends Controller
         $data['vias'] = RecetaVia::displaySelect();
         $data['dosis'] = RecetaDosis::displaySelect();
         $data['puntosConPaquetes'] = CatalogoPaquete::groupBy('IdPuntoCarga')->select('IdPuntoCarga')->get()->pluck('IdPuntoCarga');
+
+        $data['farmacias'] = Almacen::where('idTipoLocales', 'F')
+            ->where('idEstado', 1)
+            ->where('descripcion', 'like', 'FARMACIA%')
+            ->displaySelect();
+            
+
         return response()->json($data);
     }
 

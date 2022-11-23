@@ -34333,6 +34333,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     IdAtencion: {
@@ -34349,6 +34361,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     return {
       title: 'DIAGNOSTICO',
       dialog: false,
+      saving: false,
       form: new Form({
         IdAtencionDiagnostico: null,
         IdAtencion: null,
@@ -34572,7 +34585,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this4.$emit('submited', {
                     action: _this4.action,
                     item: data.data,
-                    index: _this4.index
+                    index: _this4.itemIndex
                   });
                 } else if (_this4.action == 'edit') {
                   _this4.$toast('success', 'Diagnostico actualizado!');
@@ -34580,7 +34593,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this4.$emit('submited', {
                     action: _this4.action,
                     item: data.data,
-                    index: _this4.index
+                    index: _this4.itemIndex
                   });
                 } else if (_this4.action == 'delete') {
                   _this4.$toast('info', 'Diagnostico eliminado!');
@@ -34588,7 +34601,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this4.$emit('submited', {
                     action: _this4.action,
                     item: _this4.form.data(),
-                    index: _this4.index
+                    index: _this4.itemIndex
                   });
                 }
 
@@ -34749,30 +34762,29 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _yield$axios$get = _context.sent;
                 data = _yield$axios$get.data;
                 _this.items = data.data;
-                console.log('emit refresh diagnosticos');
 
                 _this.$emit('update:diagnosticos', data.data);
 
-                _context.next = 15;
+                _context.next = 14;
                 break;
 
-              case 12:
-                _context.prev = 12;
+              case 11:
+                _context.prev = 11;
                 _context.t0 = _context["catch"](0);
 
                 _this.$toast('error', _context.t0.message);
 
-              case 15:
-                _context.prev = 15;
+              case 14:
+                _context.prev = 14;
                 _this.loading = false;
-                return _context.finish(15);
+                return _context.finish(14);
 
-              case 18:
+              case 17:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, null, [[0, 12, 15, 18]]);
+        }, _callee, null, [[0, 11, 14, 17]]);
       }))();
     },
     updateItem: function updateItem(_ref) {
@@ -34780,6 +34792,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           item = _ref.item,
           index = _ref.index;
 
+      // console.log({action, item, index})
       // console.log('updateItem', item)
       if (action == 'create') {
         this.items.unshift(item);
@@ -35345,6 +35358,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
 
 
 
@@ -35376,6 +35392,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     return {
       tab: 'tab-visitas',
       // tab: 'tab-anamnesis',
+      // tab: 'tab-recetas',
       loading: false,
       atencion: new Form({
         IdAtencion: null,
@@ -38742,6 +38759,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -38765,6 +38784,9 @@ __webpack_require__.r(__webpack_exports__);
       }
     },
     IdTipoFinanciamiento: {
+      type: Number
+    },
+    IdVisitaMedica: {
       type: Number
     }
   },
@@ -38802,8 +38824,16 @@ __webpack_require__.r(__webpack_exports__);
     };
   },
   methods: {
-    getData: function getData(config) {
-      this.$refs.ResourceList.getData(config);
+    getData: function getData() {
+      var IdVisitaMedica = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+      this.$refs.ResourceList.getData();
+    },
+    openForm: function openForm(config) {
+      var _this = this;
+
+      this.$nextTick(function () {
+        _this.$refs.ResourceForm.openForm(config);
+      });
     }
   }
 });
@@ -38822,12 +38852,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
 
-
-function _createForOfIteratorHelper(o, allowArrayLike) { var it; if (typeof Symbol === "undefined" || o[Symbol.iterator] == null) { if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; var F = function F() {}; return { s: F, n: function n() { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }, e: function e(_e) { throw _e; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var normalCompletion = true, didErr = false, err; return { s: function s() { it = o[Symbol.iterator](); }, n: function n() { var step = it.next(); normalCompletion = step.done; return step; }, e: function e(_e2) { didErr = true; err = _e2; }, f: function f() { try { if (!normalCompletion && it["return"] != null) it["return"](); } finally { if (didErr) throw err; } } }; }
-
-function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
-
-function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
 
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 
@@ -39079,6 +39103,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       "default": function _default() {
         return [];
       }
+    },
+    IdVisitaMedica: {
+      type: Number
     }
   },
   data: function data() {
@@ -39092,17 +39119,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       form: new Form({
         IdReceta: null,
         Fecha: null,
-        IdPunto: null,
+        IdPuntoCarga: null,
         IdCuenta: null,
         IdServicio: null,
         IdMedico: null,
         IdEstado: 1,
-        detalles: []
+        detalles: [],
+        IdVisitaMedica: null
       }),
       meta: {
         vias: [],
         dosis: [],
-        puntosConPaquetes: []
+        puntosConPaquetes: [],
+        farmacias: []
       },
       metaLoaded: false,
       index: null,
@@ -39124,7 +39153,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       extraRecetas: [],
       dialogExtraRecetas: false,
       extraRecetaHeaders: [{
-        value: 'IdPunto',
+        value: 'IdPuntoCarga',
         text: 'RECETA'
       }, {
         value: 'Generar',
@@ -39138,29 +39167,30 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var _this = this;
 
       return this.puntosCarga.find(function (x) {
-        return x.value == _this.form.IdPunto;
+        return x.value == _this.form.IdPuntoCarga;
       }) || {};
     },
     _title: function _title() {
       return this.punto.text;
     },
     _esFarmacia: function _esFarmacia() {
-      return this.form.IdPunto == 5;
+      return this.form.IdPuntoCarga == 5;
     },
     _showAddPack: function _showAddPack() {
-      return this.meta.puntosConPaquetes.includes(this.form.IdPunto);
+      return this.meta.puntosConPaquetes.includes(this.form.IdPuntoCarga);
     },
     _cabecera: function _cabecera() {
       return {
         'IdReceta': this.form.IdReceta,
-        'IdPunto': this.form.IdPunto,
+        'IdPuntoCarga': this.form.IdPuntoCarga,
         'IdCuenta': this.form.IdCuenta,
         'IdServicio': this.form.IdServicio || 'NULL',
-        'IdMedico': this.form.IdMedico || 'NULL'
+        'IdMedico': this.form.IdMedico || 'NULL',
+        'IdVisitaMedica': this.form.IdVisitaMedica || 'NULL'
       };
     },
     _headers: function _headers() {
-      if (this.form.IdPunto == 5) {
+      if (this.form.IdPuntoCarga == 5) {
         // Farmacia
         return [{
           value: 'Nombre',
@@ -39201,7 +39231,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           width: '50',
           align: 'center'
         }];
-      } else if (this.form.IdPunto == 0) {
+      } else if (this.form.IdPuntoCarga == 0) {
         // Otros
         return [{
           value: 'Nombre',
@@ -39257,41 +39287,39 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   methods: {
-    getPuntoTitle: function getPuntoTitle(IdPunto) {
+    getPuntoTitle: function getPuntoTitle(IdPuntoCarga) {
       var punto = this.puntosCarga.find(function (x) {
-        return x.value == IdPunto;
+        return x.value == IdPuntoCarga;
       });
       return punto ? punto.text : 'Uknown';
     },
     confirmSave: function confirmSave() {
-      var _this2 = this;
-
-      // mostrar las recetas extras que se van a generar
-      this.extraRecetas = [];
-      this.paquetes.forEach(function (paquete) {
-        paquete.items.forEach(function (item) {
-          if (item.IdPuntoCarga != _this2.form.IdPunto) {
-            _this2.addItemExtraReceta(item);
-          }
-        });
-      });
-
-      if (this.extraRecetas.length) {
-        this.dialogExtraRecetas = true;
-      } else {
-        this.onSubmit();
-      }
+      this.onSubmit(); // // mostrar las recetas extras que se van a generar
+      // this.extraRecetas = []
+      // this.paquetes.forEach(paquete => {
+      //     paquete.items.forEach(item => {
+      //         if(item.IdPuntoCarga!=this.form.IdPuntoCarga){
+      //             this.addItemExtraReceta(item)
+      //         }
+      //     })
+      // })
+      // if(this.extraRecetas.length){
+      //     this.dialogExtraRecetas = true
+      // }else{
+      //     this.onSubmit()
+      // }
     },
+    // NOTE: ya no se usa (quiza adelante)
     addItemExtraReceta: function addItemExtraReceta(item) {
       var receta = this.extraRecetas.find(function (x) {
-        return x.IdPunto == item.IdPuntoCarga;
+        return x.IdPuntoCarga == item.IdPuntoCarga;
       });
 
       if (!receta) {
         this.extraRecetas.push({
           IdReceta: null,
           Fecha: null,
-          IdPunto: item.IdPuntoCarga,
+          IdPuntoCarga: item.IdPuntoCarga,
           IdCuenta: this.form.IdCuenta,
           IdServicio: this.form.IdServicio,
           IdMedico: this.form.IdMedico,
@@ -39312,244 +39340,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }
       }
     },
-    demoPaquetes: function demoPaquetes() {
-      return [{
-        "IdFactPaquete": 54,
-        "Codigo": "ATEIMA",
-        "Descripcion": "ATENCION INMEDIATA DEL RECIEN NACIDO NIÑA",
-        "IdTipoFinanciamiento": 1,
-        "TipoPaquete": 3,
-        "IdPuntoCarga": 5,
-        "Precio": 7.029999999999999,
-        "Importe": 9.7,
-        "items": [{
-          "Codigo": "03576",
-          "Nombre": "FITOMENADIONA 1 mL 10 mg/mL INY",
-          "Importe": ".8100",
-          "Precio": ".8600",
-          "IdProducto": 816,
-          "IdPuntoCarga": 5,
-          "Cantidad": 1,
-          "SaldoActual": 598,
-          "Hay": true
-        }, {
-          "Codigo": "10554",
-          "Nombre": "CLAMP UMBILICAL DESCARTABLE   UNI",
-          "Importe": ".7500",
-          "Precio": "1.6400",
-          "IdProducto": 957,
-          "IdPuntoCarga": 5,
-          "Cantidad": 1,
-          "SaldoActual": 299,
-          "Hay": true
-        }, {
-          "Codigo": "11369",
-          "Nombre": "JERINGA DESCARTABLE 20 mL CON AGUJA 21 G X 1 1/2\"   UNI",
-          "Importe": ".8400",
-          "Precio": ".4400",
-          "IdProducto": 970,
-          "IdPuntoCarga": 5,
-          "Cantidad": 2,
-          "SaldoActual": 5904,
-          "Hay": true
-        }, {
-          "Codigo": "16571",
-          "Nombre": "GUANTE QUIRURGICO DESCARTABLE ESTERIL Nº 7 1/2 (PAR)   UNI",
-          "Importe": "1.7000",
-          "Precio": "1.1200",
-          "IdProducto": 1044,
-          "IdPuntoCarga": 5,
-          "Cantidad": 2,
-          "SaldoActual": 2771,
-          "Hay": true
-        }, {
-          "Codigo": "86900",
-          "Nombre": "TIPIFICACION DE SANGRE, ABO",
-          "Importe": "1.0000",
-          "Precio": "4.0100",
-          "IdProducto": 3841,
-          "IdPuntoCarga": 2,
-          "Cantidad": 1,
-          "Hay": true,
-          "SaldoActual": 0
-        }, {
-          "Codigo": "15288",
-          "Nombre": "BRAZALETE DE IDENTIFICACION PARA NI¥A (ROSADO)   UNI",
-          "Importe": ".5000",
-          "Precio": ".8100",
-          "IdProducto": 10496,
-          "IdPuntoCarga": 5,
-          "Cantidad": 1,
-          "SaldoActual": 6,
-          "Hay": true
-        }, {
-          "Codigo": "16597",
-          "Nombre": "HOJA DE BISTURI DESCARTABLE N§ 11   UNI",
-          "Importe": ".3000",
-          "Precio": ".2800",
-          "IdProducto": 11597,
-          "IdPuntoCarga": 5,
-          "Cantidad": 1,
-          "SaldoActual": 189,
-          "Hay": true
-        }, {
-          "Codigo": "16656",
-          "Nombre": "JERINGA DESCARTABLE 1 mL CON AGUJA 25 G X 5/8\"   UNI",
-          "Importe": ".4400",
-          "Precio": ".2900",
-          "IdProducto": 11649,
-          "IdPuntoCarga": 5,
-          "Cantidad": 2,
-          "SaldoActual": 4306,
-          "Hay": true
-        }, {
-          "Codigo": "20842",
-          "Nombre": "GASA FRACCIONADA ESTERIL 10 cm X 10 cm DE 8 PLIEGUES X 5 UNIDADES   UNI",
-          "Importe": "2.3600",
-          "Precio": 0,
-          "IdProducto": 15521,
-          "IdPuntoCarga": 5,
-          "Cantidad": 2,
-          "SaldoActual": 0,
-          "Hay": false
-        }, {
-          "Codigo": "86901",
-          "Nombre": "TIPIFICACION DE SANGRE; RH (D)",
-          "Importe": "1.0000",
-          "Precio": "2.6600",
-          "IdProducto": 50020,
-          "IdPuntoCarga": 2,
-          "Cantidad": 1,
-          "Hay": true,
-          "SaldoActual": 0
-        }]
-      }, {
-        "IdFactPaquete": 55,
-        "Codigo": "ATEIMO",
-        "Descripcion": "ATENCION INMEDIATA DEL RECIEN NACIDO NIÑO",
-        "IdTipoFinanciamiento": 1,
-        "TipoPaquete": 3,
-        "IdPuntoCarga": 5,
-        "Precio": 7.029999999999999,
-        "Importe": 9.7,
-        "items": [{
-          "Codigo": "03576",
-          "Nombre": "FITOMENADIONA 1 mL 10 mg/mL INY",
-          "Importe": ".8100",
-          "Precio": ".8600",
-          "IdProducto": 816,
-          "IdPuntoCarga": 5,
-          "Cantidad": 1,
-          "SaldoActual": 598,
-          "Hay": true
-        }, {
-          "Codigo": "10554",
-          "Nombre": "CLAMP UMBILICAL DESCARTABLE   UNI",
-          "Importe": ".7500",
-          "Precio": "1.6400",
-          "IdProducto": 957,
-          "IdPuntoCarga": 5,
-          "Cantidad": 1,
-          "SaldoActual": 299,
-          "Hay": true
-        }, {
-          "Codigo": "11369",
-          "Nombre": "JERINGA DESCARTABLE 20 mL CON AGUJA 21 G X 1 1/2\"   UNI",
-          "Importe": ".8400",
-          "Precio": ".4400",
-          "IdProducto": 970,
-          "IdPuntoCarga": 5,
-          "Cantidad": 2,
-          "SaldoActual": 5904,
-          "Hay": true
-        }, {
-          "Codigo": "15287",
-          "Nombre": "BRAZALETE DE IDENTIFICACION PARA NIÑO (CELESTE)   UNI",
-          "Importe": ".5000",
-          "Precio": 0,
-          "IdProducto": 1037,
-          "IdPuntoCarga": 5,
-          "Cantidad": 1,
-          "SaldoActual": 0,
-          "Hay": false
-        }, {
-          "Codigo": "16571",
-          "Nombre": "GUANTE QUIRURGICO DESCARTABLE ESTERIL Nº 7 1/2 (PAR)   UNI",
-          "Importe": "1.7000",
-          "Precio": "1.1200",
-          "IdProducto": 1044,
-          "IdPuntoCarga": 5,
-          "Cantidad": 2,
-          "SaldoActual": 2771,
-          "Hay": true
-        }, {
-          "Codigo": "86900",
-          "Nombre": "TIPIFICACION DE SANGRE, ABO",
-          "Importe": "1.0000",
-          "Precio": "4.0100",
-          "IdProducto": 3841,
-          "IdPuntoCarga": 2,
-          "Cantidad": 1,
-          "Hay": true,
-          "SaldoActual": 0
-        }, {
-          "Codigo": "16597",
-          "Nombre": "HOJA DE BISTURI DESCARTABLE N§ 11   UNI",
-          "Importe": ".3000",
-          "Precio": ".2800",
-          "IdProducto": 11597,
-          "IdPuntoCarga": 5,
-          "Cantidad": 1,
-          "SaldoActual": 189,
-          "Hay": true
-        }, {
-          "Codigo": "16656",
-          "Nombre": "JERINGA DESCARTABLE 1 mL CON AGUJA 25 G X 5/8\"   UNI",
-          "Importe": ".4400",
-          "Precio": ".2900",
-          "IdProducto": 11649,
-          "IdPuntoCarga": 5,
-          "Cantidad": 2,
-          "SaldoActual": 4306,
-          "Hay": true
-        }, {
-          "Codigo": "20842",
-          "Nombre": "GASA FRACCIONADA ESTERIL 10 cm X 10 cm DE 8 PLIEGUES X 5 UNIDADES   UNI",
-          "Importe": "2.3600",
-          "Precio": 0,
-          "IdProducto": 15521,
-          "IdPuntoCarga": 5,
-          "Cantidad": 2,
-          "SaldoActual": 0,
-          "Hay": false
-        }, {
-          "Codigo": "86901",
-          "Nombre": "TIPIFICACION DE SANGRE; RH (D)",
-          "Importe": "1.0000",
-          "Precio": "2.6600",
-          "IdProducto": 50020,
-          "IdPuntoCarga": 2,
-          "Cantidad": 1,
-          "Hay": true,
-          "SaldoActual": 0
-        }]
-      }];
-    },
     // OK
     openBuscarMedicamento: function openBuscarMedicamento() {
       this.$refs.BuscarMedicamento.openForm(this.IdTipoFinanciamiento);
     },
     // OK
     openBuscarProcedimiento: function openBuscarProcedimiento() {
-      this.$refs.BuscarProcedimiento.openForm(this.form.IdPunto, this.form.IdCuenta, this.IdTipoFinanciamiento);
+      this.$refs.BuscarProcedimiento.openForm(this.form.IdPuntoCarga, this.form.IdCuenta, this.IdTipoFinanciamiento);
     },
     // OK
     openBuscarPaquetes: function openBuscarPaquetes() {
-      this.$refs.BuscarPaquetes.openForm(this.form.IdPunto, this.IdTipoFinanciamiento);
+      this.$refs.BuscarPaquetes.openForm(this.form.IdPuntoCarga, this.IdTipoFinanciamiento);
     },
     // OK
     handleSelectMedicamento: function handleSelectMedicamento(_ref) {
-      var _this3 = this;
+      var _this2 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
         var item, foundItem;
@@ -39559,7 +39364,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 0:
                 item = _ref.item;
                 // console.log('handleSelectMedicamento', items)
-                foundItem = _this3.form.detalles.find(function (x) {
+                foundItem = _this2.form.detalles.find(function (x) {
                   return x.IdProducto == item.IdProducto;
                 });
 
@@ -39568,16 +39373,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   break;
                 }
 
-                _this3.$toast('warning', "El medicamento ".concat(item.Nombre, " ya fue agregado"), {
+                _this2.$toast('warning', "El medicamento ".concat(item.Nombre, " ya fue agregado"), {
                   position: 'toast-top-center'
                 });
 
                 return _context.abrupt("return");
 
               case 7:
-                _this3.addItem(item);
+                _this2.addItem(item);
 
-                _this3.$toast('info', "El medicamento ".concat(item.Nombre, " agregado!"), {
+                _this2.$toast('info', "El medicamento ".concat(item.Nombre, " agregado!"), {
                   position: 'toast-top-center'
                 });
 
@@ -39591,7 +39396,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     // OK
     handleSelectProcedimiento: function handleSelectProcedimiento(_ref2) {
-      var _this4 = this;
+      var _this3 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
         var item, foundItem;
@@ -39601,7 +39406,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 0:
                 item = _ref2.item;
                 // console.log('handleSelectProcedimiento', items)
-                foundItem = _this4.form.detalles.find(function (x) {
+                foundItem = _this3.form.detalles.find(function (x) {
                   return x.IdProducto == item.IdProducto;
                 });
 
@@ -39610,16 +39415,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   break;
                 }
 
-                _this4.$toast('warning', "El procedimiento ".concat(item.Nombre, " ya fue agregado"), {
+                _this3.$toast('warning', "El procedimiento ".concat(item.Nombre, " ya fue agregado"), {
                   position: 'toast-top-center'
                 });
 
                 return _context2.abrupt("return");
 
               case 7:
-                _this4.addItem(item);
+                _this3.addItem(item);
 
-                _this4.$toast('info', "El procedimiento ".concat(item.Nombre, " agregado!"), {
+                _this3.$toast('info', "El procedimiento ".concat(item.Nombre, " agregado!"), {
                   position: 'toast-top-center'
                 });
 
@@ -39633,18 +39438,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     // OK
     handleSelectPaquetes: function handleSelectPaquetes(data) {
-      var _this5 = this;
+      var _this4 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var paquete, foundItem, _iterator, _step, item;
-
+        var paquete, foundItem;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
           while (1) {
             switch (_context3.prev = _context3.next) {
               case 0:
-                // console.log('handleSelectPaquetes', paquete)
+                // console.log('handleSelectPaquetes', data)
                 paquete = data.item;
-                foundItem = _this5.paquetes.find(function (x) {
+                foundItem = _this4.paquetes.find(function (x) {
                   return x.IdFactPaquete == paquete.IdFactPaquete;
                 });
 
@@ -39653,39 +39457,30 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   break;
                 }
 
-                _this5.$toast('warning', "El paquete ".concat(paquete.Descripcion, " ya fue agregado"), {
+                _this4.$toast('warning', "El paquete ".concat(paquete.Descripcion, " ya fue agregado"), {
                   position: 'toast-top-center'
                 });
 
                 return _context3.abrupt("return");
 
               case 7:
-                _this5.addPack(paquete);
+                _this4.addPack(paquete);
 
-                _iterator = _createForOfIteratorHelper(paquete.items);
+                paquete.items.map(function (item) {
+                  item = JSON.parse(JSON.stringify(item));
 
-                try {
-                  for (_iterator.s(); !(_step = _iterator.n()).done;) {
-                    item = _step.value;
-                    item = JSON.parse(JSON.stringify(item));
-
-                    if (item.IdPuntoCarga == _this5.form.IdPunto) {
-                      _this5.addItem(item);
-                    }
+                  if (item.IdPuntoCarga == _this4.form.IdPuntoCarga) {
+                    _this4.addItem(item);
                   }
-                } catch (err) {
-                  _iterator.e(err);
-                } finally {
-                  _iterator.f();
-                }
+                });
 
-                _this5.$toast('info', "El paquete ".concat(paquete.Descripcion, " agregado!"), {
+                _this4.$toast('info', "El paquete ".concat(paquete.Descripcion, " agregado!"), {
                   position: 'toast-top-center'
                 });
 
-                _this5.$refs.BuscarPaquetes.closeForm();
+                _this4.$refs.BuscarPaquetes.closeForm();
 
-              case 12:
+              case 11:
               case "end":
                 return _context3.stop();
             }
@@ -39697,26 +39492,25 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.paquetes.push(item);
     },
     removePack: function removePack(paquete, index) {
-      var _this6 = this;
+      var _this5 = this;
 
       //eliminar/descontar los items del paquete que estan agregados al detalle
       paquete.items.forEach(function (item) {
-        if (item.IdPuntoCarga == _this6.form.IdPunto) {
-          var indexDetalle = _this6.form.detalles.findIndex(function (x) {
+        if (item.IdPuntoCarga == _this5.form.IdPuntoCarga) {
+          var indexDetalle = _this5.form.detalles.findIndex(function (x) {
             return x.IdProducto == item.IdProducto;
           });
 
           if (indexDetalle !== -1) {
-            var detalle = JSON.parse(JSON.stringify(_this6.form.detalles[indexDetalle]));
+            var detalle = JSON.parse(JSON.stringify(_this5.form.detalles[indexDetalle]));
             var cantidadTmp = detalle.Cantidad - item.Cantidad;
 
             if (cantidadTmp > 0) {
-              detalle.Cantidad = cantidadTmp; // console.log(`actualizar: ${detalle.Nombre}`)
+              detalle.Cantidad = cantidadTmp;
 
-              _this6.form.detalles.splice(indexDetalle, 1, detalle);
+              _this5.form.detalles.splice(indexDetalle, 1, detalle);
             } else {
-              // console.log(`eliminar: ${detalle.Nombre}`)
-              _this6.form.detalles.splice(indexDetalle, 1);
+              _this5.form.detalles.splice(indexDetalle, 1);
             }
           }
         }
@@ -39778,31 +39572,31 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.paquetes = [];
     },
     getMeta: function getMeta() {
-      var _this7 = this;
+      var _this6 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
-        var params, _yield$_this7$form$ge, data;
+        var params, _yield$_this6$form$ge, data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
           while (1) {
             switch (_context4.prev = _context4.next) {
               case 0:
                 _context4.prev = 0;
-                _this7.loadingMeta = true;
+                _this6.loadingMeta = true;
                 params = {
                   service: 'getMetaRecetaForm',
                   IdClasificacionDx: 2
                 };
                 _context4.next = 5;
-                return _this7.form.get('/emergencia/common', {
+                return _this6.form.get('/emergencia/common', {
                   params: params
                 });
 
               case 5:
-                _yield$_this7$form$ge = _context4.sent;
-                data = _yield$_this7$form$ge.data;
-                _this7.meta = data;
-                _this7.metaLoaded = true;
+                _yield$_this6$form$ge = _context4.sent;
+                data = _yield$_this6$form$ge.data;
+                _this6.meta = data;
+                _this6.metaLoaded = true;
                 _context4.next = 14;
                 break;
 
@@ -39810,11 +39604,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context4.prev = 11;
                 _context4.t0 = _context4["catch"](0);
 
-                _this7.$toast('error', _context4.t0.message);
+                _this6.$toast('error', _context4.t0.message);
 
               case 14:
                 _context4.prev = 14;
-                _this7.loadingMeta = false;
+                _this6.loadingMeta = false;
                 return _context4.finish(14);
 
               case 17:
@@ -39826,59 +39620,59 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     onSubmit: function onSubmit() {
-      var _this8 = this;
+      var _this7 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
-        var method, url, _yield$_this8$form$su, data;
+        var method, url, _yield$_this7$form$su, data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
-                _this8.dialogExtraRecetas = false;
-                _this8.form.extraRecetas = _this8.extraRecetas;
+                _this7.dialogExtraRecetas = false;
+                _this7.form.extraRecetas = _this7.extraRecetas;
                 _context5.prev = 2;
-                _this8.saving = true;
+                _this7.saving = true;
 
-                _this8.form.clear();
+                _this7.form.clear();
 
-                method = _this8.action == 'edit' ? 'PUT' : _this8.action == 'delete' ? 'DELETE' : 'POST';
-                url = method == 'POST' ? "/emergencia/recetas" : "/emergencia/recetas/".concat(_this8.form.IdReceta);
+                method = _this7.action == 'edit' ? 'PUT' : _this7.action == 'delete' ? 'DELETE' : 'POST';
+                url = method == 'POST' ? "/emergencia/recetas" : "/emergencia/recetas/".concat(_this7.form.IdReceta);
                 _context5.next = 9;
-                return _this8.form.submit(method, url);
+                return _this7.form.submit(method, url);
 
               case 9:
-                _yield$_this8$form$su = _context5.sent;
-                data = _yield$_this8$form$su.data;
+                _yield$_this7$form$su = _context5.sent;
+                data = _yield$_this7$form$su.data;
 
                 // return
-                if (_this8.action == 'create') {
-                  _this8.$toast('success', 'Diagnostico Registrado!');
+                if (_this7.action == 'create') {
+                  _this7.$toast('success', 'Diagnostico Registrado!');
 
-                  _this8.$emit('submited', {
-                    action: _this8.action,
+                  _this7.$emit('submited', {
+                    action: _this7.action,
                     item: data.data,
-                    index: _this8.index
+                    index: _this7.index
                   });
-                } else if (_this8.action == 'edit') {
-                  _this8.$toast('success', 'Diagnostico Actualizado!');
+                } else if (_this7.action == 'edit') {
+                  _this7.$toast('success', 'Diagnostico Actualizado!');
 
-                  _this8.$emit('submited', {
-                    action: _this8.action,
+                  _this7.$emit('submited', {
+                    action: _this7.action,
                     item: data.data,
-                    index: _this8.index
+                    index: _this7.index
                   });
-                } else if (_this8.action == 'delete') {
-                  _this8.$toast('info', 'Diagnostico Eliminado!');
+                } else if (_this7.action == 'delete') {
+                  _this7.$toast('info', 'Diagnostico Eliminado!');
 
-                  _this8.$emit('submited', {
-                    action: _this8.action,
-                    item: _this8.form.data(),
-                    index: _this8.index
+                  _this7.$emit('submited', {
+                    action: _this7.action,
+                    item: _this7.form.data(),
+                    index: _this7.index
                   });
                 }
 
-                _this8.closeForm();
+                _this7.closeForm();
 
                 _context5.next = 19;
                 break;
@@ -39888,16 +39682,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context5.t0 = _context5["catch"](2);
 
                 if (_context5.t0.response && _context5.t0.response.status == 422) {
-                  _this8.$toast('error', 'Complete toda la informacion requerida en la receta');
+                  _this7.$toast('error', 'Complete toda la informacion requerida en la receta');
                 }
 
                 if (!_context5.t0.response || _context5.t0.response.status != 422) {
-                  _this8.$toast('error', _context5.t0.message);
+                  _this7.$toast('error', _context5.t0.message);
                 }
 
               case 19:
                 _context5.prev = 19;
-                _this8.saving = false;
+                _this7.saving = false;
                 return _context5.finish(19);
 
               case 22:
@@ -39906,140 +39700,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             }
           }
         }, _callee5, null, [[2, 15, 19, 22]]);
-      }))();
-    },
-    // no usado
-    cargarPreciosDinamic: function cargarPreciosDinamic(IdTipoFinanciamiento, items) {
-      var _this9 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
-        var _yield$axios$post, data;
-
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
-          while (1) {
-            switch (_context6.prev = _context6.next) {
-              case 0:
-                _context6.prev = 0;
-                _context6.next = 3;
-                return axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
-                  IdTipoFinanciamiento: IdTipoFinanciamiento,
-                  items: items
-                });
-
-              case 3:
-                _yield$axios$post = _context6.sent;
-                data = _yield$axios$post.data;
-                return _context6.abrupt("return", data.data);
-
-              case 8:
-                _context6.prev = 8;
-                _context6.t0 = _context6["catch"](0);
-
-                _this9.$toast('error', 'No se pudo consultar precios/saldos dinamicos');
-
-                return _context6.abrupt("return", 'error');
-
-              case 12:
-                _context6.prev = 12;
-                _this9.loadingPrecios = false;
-                return _context6.finish(12);
-
-              case 15:
-              case "end":
-                return _context6.stop();
-            }
-          }
-        }, _callee6, null, [[0, 8, 12, 15]]);
-      }))();
-    },
-    //no usado
-    cargarPrecios: function cargarPrecios(IdTipoFinanciamiento, items, IdPuntoCarga) {
-      var _this10 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
-        var IdItems, params, _yield$_this10$form$g, data, precios, saldos;
-
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
-          while (1) {
-            switch (_context7.prev = _context7.next) {
-              case 0:
-                IdItems = items.map(function (x) {
-                  return x.IdProducto;
-                });
-                _context7.prev = 1;
-                _this10.loadingPrecios = true;
-                params = {
-                  IdTipoFinanciamiento: IdTipoFinanciamiento,
-                  IdItems: IdItems,
-                  IdPuntoCarga: IdPuntoCarga
-                };
-                _context7.next = 6;
-                return _this10.form.get('/buscar/medicamentos/precios-saldos', {
-                  params: params
-                });
-
-              case 6:
-                _yield$_this10$form$g = _context7.sent;
-                data = _yield$_this10$form$g.data;
-                precios = data.precios;
-                saldos = data.saldos;
-                items.map(function (item) {
-                  var precioItem = precios.find(function (x) {
-                    return x.IdProducto == item.IdProducto;
-                  });
-                  var precio = precioItem ? precioItem.PrecioUnitario : 0;
-                  var saldoActual = 0;
-                  var hay = precio > 0;
-
-                  if (IdPuntoCarga == 5) {
-                    var itemSaldos = saldos.filter(function (x) {
-                      return x.IdProducto == item.IdProducto;
-                    });
-
-                    if (_this10.IdAlmacen) {
-                      itemSaldos = itemSaldos.filter(function (x) {
-                        return x.idAlmacen == _this10.IdAlmacen;
-                      });
-                    }
-
-                    saldoActual = itemSaldos.reduce(function (a, b) {
-                      return a + parseFloat(b.cantidad);
-                    }, 0);
-                    hay = saldoActual > 0;
-                    console.log({
-                      saldoActual: saldoActual
-                    });
-                    console.log({
-                      hay: hay
-                    });
-                  }
-
-                  item.Precio = precio;
-                  item.Hay = hay;
-                  item.saldoActual = saldoActual;
-                  return item;
-                });
-                return _context7.abrupt("return", true);
-
-              case 14:
-                _context7.prev = 14;
-                _context7.t0 = _context7["catch"](1);
-
-                _this10.$toast('error', 'No se pudo consultar precios/saldos');
-
-                return _context7.abrupt("return", false);
-
-              case 18:
-                _context7.prev = 18;
-                _this10.loadingPrecios = false;
-                return _context7.finish(18);
-
-              case 21:
-              case "end":
-                return _context7.stop();
-            }
-          }
-        }, _callee7, null, [[1, 14, 18, 21]]);
       }))();
     }
   }
@@ -40064,8 +39724,8 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
+//
+//
 //
 //
 //
@@ -40174,11 +39834,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       "default": function _default() {
         return [];
       }
+    },
+    IdVisitaMedica: {
+      type: Number
     }
   },
   data: function data() {
-    var _puntos;
-
     return {
       icon: 'mdi-file-eye-outline',
       title: 'RECETAS Y SOLICITUDES',
@@ -40203,6 +39864,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: 'Punto',
         value: 'Punto'
       }, {
+        text: 'VM',
+        value: 'IdVisitaMedica',
+        align: 'center'
+      }, {
         text: '',
         value: 'actions',
         width: 100,
@@ -40211,7 +39876,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       recetas: [],
       otrosCpt: [],
       meta: {},
-      puntos: (_puntos = {
+      puntos: {
         farmacia: 5,
         rayos: 21,
         ecografiaO: 23,
@@ -40219,8 +39884,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         tomografia: 22,
         anatomia: 3,
         patologia: 2,
-        banco: 11
-      }, _defineProperty(_puntos, "rayos", 21), _defineProperty(_puntos, "otrosCpt", 0), _puntos)
+        banco: 11,
+        otrosCpt: 0
+      }
     };
   },
   computed: {
@@ -40237,18 +39903,20 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
       var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
       var index = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
-      var IdPunto = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : null;
+      var IdPuntoCarga = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : null;
 
       if (action == 'create') {
+        console.log('crear receta con visita medica', this.IdVisitaMedica);
         item = {
           IdReceta: null,
           Fecha: null,
-          IdPunto: IdPunto,
+          IdPuntoCarga: IdPuntoCarga,
           IdCuenta: this.IdCuenta,
           IdServicio: this.IdServicio,
           IdMedico: this.IdMedico,
           IdEstado: 1,
-          detalles: []
+          detalles: [],
+          IdVisitaMedica: this.IdVisitaMedica
         };
       } else {
         item = JSON.parse(JSON.stringify(item));
@@ -40274,7 +39942,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                 _this.loading = true;
                 params = {
                   IdAtencion: _this.IdAtencion,
-                  IdCuenta: _this.IdCuenta
+                  IdCuenta: _this.IdCuenta,
+                  IdVisitaMedica: _this.IdVisitaMedica
                 };
                 _context.next = 5;
                 return _this.form.get('/emergencia/recetas', {
@@ -40285,7 +39954,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                 _yield$_this$form$get = _context.sent;
                 data = _yield$_this$form$get.data;
                 _this.recetas = data.recetas.map(function (receta) {
-                  receta.Punto = _this.getPunto(receta.IdPunto).text;
+                  receta.Punto = _this.getPunto(receta.IdPuntoCarga).text;
                   return receta;
                 });
                 _this.otrosCpt = data.otrosCpt;
@@ -40311,16 +39980,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         }, _callee, null, [[0, 11, 14, 17]]);
       }))();
     },
-    getPunto: function getPunto(IdPunto) {
+    getPunto: function getPunto(IdPuntoCarga) {
       return this.puntosCarga.find(function (p) {
-        return p.value == IdPunto;
+        return p.value == IdPuntoCarga;
       }) || {};
     },
     updateItem: function updateItem(_ref) {
       var action = _ref.action,
           item = _ref.item,
           index = _ref.index;
-      this.getData(); // item.Punto = this.getPunto(item.IdPunto).text
+      this.getData(); // item.Punto = this.getPunto(item.IdPuntoCarga).text
       // if(action=='edit'){
       //     const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
       //     this.recetas.splice(index, 1, item)
@@ -44494,6 +44163,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -44510,6 +44186,23 @@ __webpack_require__.r(__webpack_exports__);
     },
     IdMedico: {
       type: Number
+    },
+    IdTipoFinanciamiento: {
+      type: Number
+    },
+    IdCuenta: {
+      type: Number
+    }
+  },
+  computed: {
+    info: function info() {
+      return {
+        'IdAtencion': this.IdAtencion,
+        'IdServicio': this.IdServicio,
+        'IdMedico': this.IdMedico,
+        'IdTipoFinanciamiento': this.IdTipoFinanciamiento,
+        'IdCuenta': this.IdCuenta
+      };
     }
   },
   methods: {
@@ -44727,9 +44420,26 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     IdVisitaMedica: {
+      type: Number
+    },
+    IdAtencion: {
+      type: Number
+    },
+    IdServicio: {
+      type: Number
+    },
+    IdMedico: {
+      type: Number
+    },
+    IdTipoFinanciamiento: {
+      type: Number
+    },
+    IdCuenta: {
       type: Number
     }
   },
@@ -44740,6 +44450,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       items: [],
       loading: false,
       dialog: false,
+      loadingDetalle: false,
       headers: [{
         text: 'Codigo',
         value: 'IdReceta'
@@ -44769,7 +44480,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdReceta: null,
         Punto: null,
         detalles: []
-      })
+      }),
+      loadingCopy: false,
+      indexCopy: null
     };
   },
   computed: {
@@ -44907,7 +44620,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context2.prev = _context2.next) {
               case 0:
                 _context2.prev = 0;
-                _this2.loading = true;
+                _this2.loadingDetalle = true;
                 _context2.next = 4;
                 return axios.get("/emergencia/visitas-medicas/".concat(_this2.IdVisitaMedica, "/recetas-previas/").concat(IdReceta));
 
@@ -44926,7 +44639,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
               case 12:
                 _context2.prev = 12;
-                _this2.loading = false;
+                _this2.loadingDetalle = false;
                 return _context2.finish(12);
 
               case 15:
@@ -44979,7 +44692,149 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     copyReceta: function copyReceta(item) {
-      alert('copiar receta', item);
+      var _this4 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
+        var _yield$axios$get3, data, receta, newReceta, detalles, result;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
+          while (1) {
+            switch (_context4.prev = _context4.next) {
+              case 0:
+                // 1. consultar la receta y detalle
+                // 2. consultar precios de los detalles
+                console.log(item.IdReceta);
+                _context4.prev = 1;
+                _this4.loadingCopy = true;
+                _context4.next = 5;
+                return axios.get("/emergencia/recetas/".concat(item.IdReceta));
+
+              case 5:
+                _yield$axios$get3 = _context4.sent;
+                data = _yield$axios$get3.data;
+                // this.$emit('click:copy', data.data)
+                receta = data.data;
+                newReceta = {
+                  IdReceta: null,
+                  Fecha: null,
+                  IdPuntoCarga: receta.IdPuntoCarga,
+                  IdCuenta: _this4.IdCuenta,
+                  IdServicio: _this4.IdServicio,
+                  IdMedico: _this4.IdMedico,
+                  IdVisitaMedica: _this4.IdVisitaMedica,
+                  IdEstado: 1
+                }; // {
+                //     "IdProducto": 850,
+                //     "IdDiagnostico": 3,
+                //     "CodigoDiagnostico": "A00.9",
+                //     "Cantidad": "2",
+                //     "Nombre": "LIDOCAINA 2% SIN PRESERVANTE X 20 ML, INYECTABLE",
+                //     "Codigo": "04390",
+                //     "Observaciones": "cada 12 horas",
+                //     "IdDosis": 1,
+                //     "IdVia": 1,
+                //     "saldoActual": "399", //se consulta
+                //     "Precio": "3.5000", //se consulta
+                //     "Hay": true //se consulta
+                // }
+
+                detalles = receta.detalles.map(function (x) {
+                  return {
+                    IdProducto: x.IdProducto,
+                    IdPuntoCarga: receta.IdPuntoCarga,
+                    IdDiagnostico: x.IdDiagnostico,
+                    //verificar si el diagnostico aun existe sino establecer en null
+                    CodigoDiagnostico: x.CodigoDiagnostico,
+                    //verificar si el diagnostico aun existe sino establecer en null
+                    Cantidad: x.Cantidad,
+                    Nombre: x.Nombre,
+                    Codigo: x.Codigo,
+                    Observaciones: x.Observaciones,
+                    IdDosis: x.IdDosis,
+                    IdVia: x.IdVia
+                  };
+                });
+                _context4.next = 12;
+                return _this4.getPrecioStock(detalles);
+
+              case 12:
+                result = _context4.sent;
+
+                if (!(result == 'error')) {
+                  _context4.next = 15;
+                  break;
+                }
+
+                return _context4.abrupt("return");
+
+              case 15:
+                newReceta.detalles = result;
+
+                _this4.$emit('click:copy', newReceta);
+
+                _context4.next = 23;
+                break;
+
+              case 19:
+                _context4.prev = 19;
+                _context4.t0 = _context4["catch"](1);
+                console.error(_context4.t0.message);
+
+                _this4.$toast('error', 'No se pudo consultar los datos de la receta');
+
+              case 23:
+                _context4.prev = 23;
+                _this4.loadingCopy = false;
+                return _context4.finish(23);
+
+              case 26:
+              case "end":
+                return _context4.stop();
+            }
+          }
+        }, _callee4, null, [[1, 19, 23, 26]]);
+      }))();
+    },
+    getPrecioStock: function getPrecioStock(items) {
+      var _arguments = arguments,
+          _this5 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
+        var IdFarmacia, _yield$axios$post, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
+          while (1) {
+            switch (_context5.prev = _context5.next) {
+              case 0:
+                IdFarmacia = _arguments.length > 1 && _arguments[1] !== undefined ? _arguments[1] : null;
+                _context5.prev = 1;
+                _context5.next = 4;
+                return axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
+                  IdTipoFinanciamiento: _this5.IdTipoFinanciamiento,
+                  items: items,
+                  IdFarmacia: IdFarmacia
+                });
+
+              case 4:
+                _yield$axios$post = _context5.sent;
+                data = _yield$axios$post.data;
+                return _context5.abrupt("return", data.data);
+
+              case 9:
+                _context5.prev = 9;
+                _context5.t0 = _context5["catch"](1);
+
+                _this5.$toast('Error', 'No se pudo obtener precios de items');
+
+                return _context5.abrupt("return", 'error');
+
+              case 13:
+              case "end":
+                return _context5.stop();
+            }
+          }
+        }, _callee5, null, [[1, 9]]);
+      }))();
     }
   }
 });
@@ -45000,6 +44855,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Objetivo_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Objetivo.vue */ "./Modules/Emergencia/Resources/assets/js/components/VisitaMedica/Objetivo.vue");
 /* harmony import */ var _AtencionDiagnostico_Index_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./../AtencionDiagnostico/Index.vue */ "./Modules/Emergencia/Resources/assets/js/components/AtencionDiagnostico/Index.vue");
 /* harmony import */ var _RecetasPrevias_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./RecetasPrevias.vue */ "./Modules/Emergencia/Resources/assets/js/components/VisitaMedica/RecetasPrevias.vue");
+/* harmony import */ var _Receta_Index_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./../Receta/Index.vue */ "./Modules/Emergencia/Resources/assets/js/components/Receta/Index.vue");
 
 
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
@@ -45164,6 +45020,27 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
 
 
 
@@ -45171,7 +45048,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   components: {
     Objetivo: _Objetivo_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     AtencionDiagnosticos: _AtencionDiagnostico_Index_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
-    RecetasPrevias: _RecetasPrevias_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
+    RecetasPrevias: _RecetasPrevias_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    Recetas: _Receta_Index_vue__WEBPACK_IMPORTED_MODULE_4__["default"]
   },
   props: {
     IdAtencion: {
@@ -45181,6 +45059,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       type: Number
     },
     IdMedico: {
+      type: Number
+    },
+    IdTipoFinanciamiento: {
+      type: Number
+    },
+    IdCuenta: {
       type: Number
     }
   },
@@ -45213,6 +45097,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         EFLocomotor: null,
         Otros: null
       }),
+      diagnosticos: [],
       medicos: [],
       loadingMedicos: false,
       meta: {},
@@ -45223,6 +45108,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   mounted: function mounted() {},
   methods: {
+    handleCopyReceta: function handleCopyReceta(receta) {
+      this.$refs.Recetas.openForm({
+        action: 'create',
+        item: receta,
+        index: null
+      });
+    },
     openForm: function openForm(_ref) {
       var _ref$action = _ref.action,
           action = _ref$action === void 0 ? 'create' : _ref$action,
@@ -45249,6 +45141,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.form.IdMedico = this.IdMedico;
         this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm');
       }
+
+      this.getMedicosPorServicio();
     },
     loadDiagnosticos: function loadDiagnosticos() {
       var _this = this;
@@ -45261,6 +45155,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var _this2 = this;
 
       this.$nextTick(function () {
+        _this2.$refs.Recetas.getData(_this2.form.IdVisitaMedica);
+
         _this2.$refs.RecetasPrevias.getData(_this2.form.IdVisitaMedica);
       });
     },
@@ -45355,6 +45251,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this4.form.fill(data.data);
 
                   _this4.loadDiagnosticos();
+
+                  _this4.loadRecetas();
                 } else if (_this4.action == 'edit') {
                   _this4.$toast('success', 'Visita actualizada!');
 
@@ -45521,6 +45419,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       type: Number
     },
     IdMedico: {
+      type: Number
+    },
+    IdTipoFinanciamiento: {
+      type: Number
+    },
+    IdCuenta: {
       type: Number
     }
   },
@@ -53388,7 +53292,26 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    farmacias: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
+    requireFarm: {
+      type: Boolean
+    }
+  },
   data: function data() {
     var _ref;
 
@@ -53416,10 +53339,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         text: 'NOMBRE'
       }],
       items: []
-    }, _defineProperty(_ref, "loading", false), _defineProperty(_ref, "farmacias", []), _defineProperty(_ref, "loadingFarmacias", false), _defineProperty(_ref, "loadedFarmacias", false), _defineProperty(_ref, "getDataAtInit", true), _defineProperty(_ref, "options", {
+    }, _defineProperty(_ref, "loading", false), _defineProperty(_ref, "options", {
       page: 1,
       itemsPerPage: 10
-    }), _defineProperty(_ref, "totalItems", 0), _defineProperty(_ref, "IdTipoFinanciamiento", null), _defineProperty(_ref, "loadingPrecio", false), _defineProperty(_ref, "selectedIndex", null), _ref;
+    }), _defineProperty(_ref, "totalItems", 0), _defineProperty(_ref, "IdTipoFinanciamiento", null), _defineProperty(_ref, "loadingPrecio", false), _defineProperty(_ref, "selectedIndex", null), _defineProperty(_ref, "farmacia", null), _ref;
   },
   watch: {
     options: {
@@ -53544,15 +53467,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                 _this3.dialog = true;
                 _this3.IdTipoFinanciamiento = IdTipoFinanciamiento;
 
-                if (!_this3.loadedFarmacias) {
-                  _this3.getFarmacias();
-                } // if(this.getDataAtInit){
-                //     this.getData()
-                //     this.getDataAtInit = false
-                // }
-
-
-              case 3:
+              case 2:
               case "end":
                 return _context3.stop();
             }
@@ -53568,6 +53483,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       this.form.clear();
       this.form.reset(); // this.items = []
     },
+    //TODO: ya no se usa
     getFarmacias: function getFarmacias() {
       var _this4 = this;
 
@@ -54324,6 +54240,30 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -54435,6 +54375,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       "default": function _default() {
         return [];
       }
+    },
+    farmacias: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
     }
   },
   data: function data() {
@@ -54446,7 +54392,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       dialog: false,
       search: "",
       form: new Form({
-        IdPuntoCarga: null
+        IdPuntoCarga: null,
+        IdTipoFinanciamiento: null,
+        IdFarmacia: null,
+        IdDiagnostico: null
       }),
       headers: [{
         text: '',
@@ -54480,8 +54429,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       ],
       items: [],
       loadedItems: false,
-      IdTipoFinanciamiento: null,
-      loadingPrecio: false,
+      loadingPrecios: false,
       selectedIndex: null,
       IdDiagnostico: null,
       ErrorDiagnostico: null
@@ -54502,63 +54450,78 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           'text': "".concat(x.Codigo, " - ").concat(x.Diagnostico)
         };
       });
+    },
+    _farmacias: function _farmacias() {
+      return [{
+        text: 'TODOS LOS ITEMS',
+        value: -1
+      }, {
+        text: 'SOLO ITEMS CON SALDOS',
+        value: 0
+      }].concat(_toConsumableArray(this.farmacias));
+    },
+    _esFarmacia: function _esFarmacia() {
+      return this.form.IdPuntoCarga == 5;
     }
   },
   methods: {
-    ingresaDiagnostico: function ingresaDiagnostico() {
-      this.ErrorDiagnostico = null;
-
-      if (!this.IdDiagnostico) {
-        this.ErrorDiagnostico = 'Seleccione el diagnostico';
-        return false;
-      }
-
-      return true;
+    validarDatos: function validarDatos() {
+      this.form.clear();
+      this.form.IdDiagnostico === null && this.form.errors.set('IdDiagnostico', 'Seleccione un diagnostico');
+      this._esFarmacia && this.form.IdFarmacia === null && this.form.errors.set('IdFarmacia', 'Seleccione loadingPreciosuna farmacia');
+      return this.form.errors.any() == false;
     },
     selectItem: function selectItem(item, index) {
       var _this2 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-        var result;
+        var detalles, result;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                if (!(_this2.ingresaDiagnostico() == false)) {
-                  _context.next = 2;
+                _this2.selectedIndex = index;
+
+                if (!(_this2.validarDatos() == false)) {
+                  _context.next = 3;
                   break;
                 }
 
                 return _context.abrupt("return");
 
-              case 2:
-                item.items = item.items.map(function (x) {
+              case 3:
+                detalles = item.items.filter(function (x) {
+                  return x.IdPuntoCarga == _this2.form.IdPuntoCarga;
+                }) // TODO: forzar a seleccionar solo detalles con el mismo punto que el paquete
+                .map(function (x) {
                   return {
                     IdProducto: x.IdProducto,
                     Codigo: x.Codigo,
                     Nombre: x.Nombre,
                     Cantidad: x.Cantidad,
-                    IdPuntoCarga: x.IdPuntoCarga,
-                    IdDiagnostico: _this2.IdDiagnostico
+                    IdPuntoCarga: x.IdPuntoCarga
                   };
                 });
-                _this2.selectedIndex = index;
-                item.IdPuntoCarga = _this2.form.IdPuntoCarga;
-                _context.next = 7;
-                return _this2.getPrecioStock(item.items);
+                _context.next = 6;
+                return _this2.getPrecioStock(detalles);
 
-              case 7:
+              case 6:
                 result = _context.sent;
 
                 if (!(result == 'error')) {
-                  _context.next = 10;
+                  _context.next = 9;
                   break;
                 }
 
                 return _context.abrupt("return");
 
-              case 10:
-                item.items = result;
+              case 9:
+                item.IdPuntoCarga = _this2.form.IdPuntoCarga;
+                item.items = result.map(function (x) {
+                  return _objectSpread(_objectSpread({}, x), {}, {
+                    IdDiagnostico: _this2.form.IdDiagnostico
+                  });
+                });
 
                 _this2.$emit('click:select', {
                   item: item
@@ -54583,10 +54546,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context2.prev = _context2.next) {
               case 0:
                 _context2.prev = 0;
-                _this3.loadingPrecio = true;
+                _this3.loadingPrecios = true;
                 _context2.next = 4;
                 return axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
-                  IdTipoFinanciamiento: _this3.IdTipoFinanciamiento,
+                  IdTipoFinanciamiento: _this3.form.IdTipoFinanciamiento,
                   items: items,
                   IdFarmacia: _this3.form.IdFarmacia > 0 ? _this3.form.IdFarmacia : null
                 });
@@ -54606,7 +54569,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
               case 13:
                 _context2.prev = 13;
-                _this3.loadingPrecio = false;
+                _this3.loadingPrecios = false;
                 return _context2.finish(13);
 
               case 16:
@@ -54619,8 +54582,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     openForm: function openForm(IdPuntoCarga, IdTipoFinanciamiento) {
       this.form.IdPuntoCarga = IdPuntoCarga;
-      this.IdTipoFinanciamiento = IdTipoFinanciamiento;
+      this.form.IdTipoFinanciamiento = IdTipoFinanciamiento;
       this.dialog = true;
+      if (this._esFarmacia) this.form.IdFarmacia = -1;
 
       if (!this.loadedItems) {
         this.getData();
@@ -54629,12 +54593,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     closeForm: function closeForm() {
       this.clearForm();
       this.dialog = false;
+      this.form.IdFarmacia = null;
     },
     clearForm: function clearForm() {
       this.form.clear();
       this.form.reset();
-      this.IdTipoFinanciamiento = null;
-      this.IdDiagnostico = null;
+      this.form.IdTipoFinanciamiento = null;
+      this.form.IdDiagnostico = null;
+      this.form.IdFarmacia = null;
     },
     getData: function getData() {
       var _this4 = this;
@@ -54673,100 +54639,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             }
           }
         }, _callee3, null, [[0, 9, 12, 15]]);
-      }))();
-    },
-    // TODO: ya no se usa
-    buscarProductos: function buscarProductos(paquete) {
-      var _this5 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee4() {
-        var _yield$_this5$form$ge, data;
-
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee4$(_context4) {
-          while (1) {
-            switch (_context4.prev = _context4.next) {
-              case 0:
-                _context4.prev = 0;
-                _this5.loadingPack = true;
-                _context4.next = 4;
-                return _this5.form.get("/buscar/paquetes/".concat(paquete.idFactPaquete));
-
-              case 4:
-                _yield$_this5$form$ge = _context4.sent;
-                data = _yield$_this5$form$ge.data;
-                paquete.productos = data.items;
-                paquete.productosCargados = true;
-                _context4.next = 13;
-                break;
-
-              case 10:
-                _context4.prev = 10;
-                _context4.t0 = _context4["catch"](0);
-
-                _this5.$toast('error', _context4.t0.message);
-
-              case 13:
-                _context4.prev = 13;
-                _this5.loadingPack = false;
-                return _context4.finish(13);
-
-              case 16:
-              case "end":
-                return _context4.stop();
-            }
-          }
-        }, _callee4, null, [[0, 10, 13, 16]]);
-      }))();
-    },
-    // TODO: ya no se usa
-    buscar: function buscar() {
-      var _this6 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
-        var params, _yield$_this6$form$ge, data;
-
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
-          while (1) {
-            switch (_context5.prev = _context5.next) {
-              case 0:
-                _context5.prev = 0;
-                _this6.loading = true;
-                _this6.items = [];
-                params = _objectSpread({}, _this6.form.data());
-                _context5.next = 6;
-                return _this6.form.get('/buscar/paquetes', {
-                  params: params
-                });
-
-              case 6:
-                _yield$_this6$form$ge = _context5.sent;
-                data = _yield$_this6$form$ge.data;
-                _this6.items = data.paquetes.map(function (x) {
-                  x.productos = [];
-                  x.productosCargados = false;
-                  x.idFactPaquete = parseInt(x.idFactPaquete);
-                  return x;
-                });
-                _context5.next = 14;
-                break;
-
-              case 11:
-                _context5.prev = 11;
-                _context5.t0 = _context5["catch"](0);
-
-                _this6.$toast('error', _context5.t0.message);
-
-              case 14:
-                _context5.prev = 14;
-                _this6.loading = false;
-                return _context5.finish(14);
-
-              case 17:
-              case "end":
-                return _context5.stop();
-            }
-          }
-        }, _callee5, null, [[0, 11, 14, 17]]);
       }))();
     }
   }
@@ -107786,6 +107658,25 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 // module
 exports.push([module.i, "\n.input-x-small[data-v-aeef47a2] {\r\n  height: 1.5rem !important;\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.span-x-small[data-v-aeef47a2] {\r\n  height: 1.5rem !important;\r\n  width: 7rem !important;\r\n  font-size: 0.8rem !important;\n}\n.width-input-x-small[data-v-aeef47a2] {\r\n  width: 10rem !important;\r\n  font-size: 0.8rem !important;\n}\n.height-input-x-small[data-v-aeef47a2] {\r\n  height: 1.5rem !important;\r\n  font-size: 0.8rem !important;\n}\n#btn-x-small[data-v-aeef47a2] {\r\n  width: 1.5rem;\r\n  height: 1.5rem;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarMedicamento.vue?vue&type=style&index=0&id=38f0f4ee&scoped=true&lang=css&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/BuscarMedicamento.vue?vue&type=style&index=0&id=38f0f4ee&scoped=true&lang=css& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.table-footer-prepend[data-v-38f0f4ee] {\n    margin-top: -58px;\n    height: 58px;\n}\n\n", ""]);
 
 // exports
 
@@ -179014,6 +178905,36 @@ if(false) {}
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarMedicamento.vue?vue&type=style&index=0&id=38f0f4ee&scoped=true&lang=css&":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/BuscarMedicamento.vue?vue&type=style&index=0&id=38f0f4ee&scoped=true&lang=css& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarMedicamento.vue?vue&type=style&index=0&id=38f0f4ee&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarMedicamento.vue?vue&type=style&index=0&id=38f0f4ee&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarPaquetes.vue?vue&type=style&index=0&id=bbbe7222&scoped=true&lang=css&":
 /*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/BuscarPaquetes.vue?vue&type=style&index=0&id=bbbe7222&scoped=true&lang=css& ***!
@@ -206245,7 +206166,12 @@ var render = function() {
                         ? _c(
                             "v-btn",
                             {
-                              attrs: { text: "", color: "primary", block: "" },
+                              attrs: {
+                                text: "",
+                                color: "primary",
+                                block: "",
+                                loading: _vm.saving
+                              },
                               on: {
                                 click: function($event) {
                                   return _vm.onSubmit()
@@ -206264,7 +206190,12 @@ var render = function() {
                         ? _c(
                             "v-btn",
                             {
-                              attrs: { text: "", color: "success", block: "" },
+                              attrs: {
+                                text: "",
+                                color: "success",
+                                block: "",
+                                loading: _vm.saving
+                              },
                               on: {
                                 click: function($event) {
                                   return _vm.onSubmit()
@@ -206283,7 +206214,12 @@ var render = function() {
                         ? _c(
                             "v-btn",
                             {
-                              attrs: { text: "", color: "error", block: "" },
+                              attrs: {
+                                text: "",
+                                color: "error",
+                                block: "",
+                                loading: _vm.saving
+                              },
                               on: {
                                 click: function($event) {
                                   return _vm.onSubmit()
@@ -207219,7 +207155,9 @@ var render = function() {
                     attrs: {
                       IdAtencion: _vm.atencion.IdAtencion,
                       IdServicio: _vm._servicioActual.IdServicio,
-                      IdMedico: _vm._servicioActual.IdMedico
+                      IdMedico: _vm._servicioActual.IdMedico,
+                      IdCuenta: _vm.atencion.IdCuenta,
+                      IdTipoFinanciamiento: _vm.atencion.IdTipoFinanciamiento
                     }
                   })
                 ],
@@ -210902,7 +210840,8 @@ var render = function() {
           diagnosticos: _vm.diagnosticos,
           IdServicio: _vm.IdServicio,
           IdMedico: _vm.IdMedico,
-          puntosCarga: _vm.puntosCarga
+          puntosCarga: _vm.puntosCarga,
+          IdVisitaMedica: _vm.IdVisitaMedica
         },
         on: {
           "click:crud": function($event) {
@@ -210918,7 +210857,8 @@ var render = function() {
           IdCuenta: _vm.IdCuenta,
           diagnosticos: _vm.diagnosticos,
           IdTipoFinanciamiento: _vm.IdTipoFinanciamiento,
-          puntosCarga: _vm.puntosCarga
+          puntosCarga: _vm.puntosCarga,
+          IdVisitaMedica: _vm.IdVisitaMedica
         },
         on: {
           submited: function($event) {
@@ -211618,13 +211558,13 @@ var render = function() {
                     scopedSlots: _vm._u(
                       [
                         {
-                          key: "item.IdPunto",
+                          key: "item.IdPuntoCarga",
                           fn: function(ref) {
                             var item = ref.item
                             return [
                               _vm._v(
                                 "\n                        " +
-                                  _vm._s(_vm.getPuntoTitle(item.IdPunto)) +
+                                  _vm._s(_vm.getPuntoTitle(item.IdPuntoCarga)) +
                                   "\n                    "
                               )
                             ]
@@ -211735,6 +211675,7 @@ var render = function() {
       _vm._v(" "),
       _c("BuscarMedicamento", {
         ref: "BuscarMedicamento",
+        attrs: { farmacias: _vm.meta.farmacias },
         on: { "click:select": _vm.handleSelectMedicamento }
       }),
       _vm._v(" "),
@@ -211745,7 +211686,10 @@ var render = function() {
       _vm._v(" "),
       _c("BuscarPaquetes", {
         ref: "BuscarPaquetes",
-        attrs: { diagnosticos: _vm.diagnosticos },
+        attrs: {
+          diagnosticos: _vm.diagnosticos,
+          farmacias: _vm.meta.farmacias
+        },
         on: { "click:select": _vm.handleSelectPaquetes }
       })
     ],
@@ -211783,7 +211727,13 @@ var render = function() {
         { staticClass: "d-flex py-2" },
         [
           _c("v-icon", { attrs: { left: "" } }, [_vm._v(_vm._s(_vm.icon))]),
-          _vm._v("\n        " + _vm._s(_vm.title) + "\n        "),
+          _vm._v(
+            "\n        " +
+              _vm._s(_vm.title) +
+              "\n\n        V: " +
+              _vm._s(_vm.IdVisitaMedica) +
+              "\n        "
+          ),
           _c("v-spacer"),
           _vm._v(" "),
           _vm.showBtnCreate
@@ -216869,12 +216819,16 @@ var render = function() {
   return _c(
     "div",
     [
+      _c("pre", [_vm._v(_vm._s(_vm.info))]),
+      _vm._v(" "),
       _c("ResourceList", {
         ref: "ResourceList",
         attrs: {
           IdAtencion: _vm.IdAtencion,
           IdServicio: _vm.IdServicio,
-          IdMedico: _vm.IdMedico
+          IdMedico: _vm.IdMedico,
+          IdTipoFinanciamiento: _vm.IdTipoFinanciamiento,
+          IdCuenta: _vm.IdCuenta
         },
         on: {
           "click:crud": function($event) {
@@ -216888,7 +216842,9 @@ var render = function() {
         attrs: {
           IdAtencion: _vm.IdAtencion,
           IdServicio: _vm.IdServicio,
-          IdMedico: _vm.IdMedico
+          IdMedico: _vm.IdMedico,
+          IdTipoFinanciamiento: _vm.IdTipoFinanciamiento,
+          IdCuenta: _vm.IdCuenta
         },
         on: {
           submited: function($event) {
@@ -217235,7 +217191,7 @@ var render = function() {
                       "disable-pagination": "",
                       "disable-sort": "",
                       "mobile-breakpoint": "0",
-                      loading: _vm.loading
+                      loading: _vm.loadingDetalle
                     },
                     scopedSlots: _vm._u(
                       [
@@ -217389,7 +217345,8 @@ var render = function() {
                               attrs: {
                                 icon: "",
                                 small: "",
-                                title: "Copiar Receta"
+                                title: "Copiar Receta",
+                                disabled: _vm.loadingCopy
                               },
                               on: {
                                 click: function($event) {
@@ -217795,7 +217752,13 @@ var render = function() {
                             staticClass: "m-3",
                             attrs: {
                               IdAtencion: _vm.IdAtencion,
-                              IdClasificacion: 7
+                              IdClasificacion: 7,
+                              diagnosticos: _vm.diagnosticos
+                            },
+                            on: {
+                              "update:diagnosticos": function($event) {
+                                _vm.diagnosticos = $event
+                              }
                             }
                           })
                         ],
@@ -217804,14 +217767,36 @@ var render = function() {
                       _vm._v(" "),
                       _c(
                         "v-tab-item",
-                        { staticClass: "p-3", attrs: { value: "tab-recetas" } },
+                        {
+                          staticClass: "p-3",
+                          attrs: { value: "tab-recetas", eager: "" }
+                        },
                         [
-                          _vm._v(
-                            "\n                        Recetas...\n                        "
-                          ),
+                          _c("Recetas", {
+                            ref: "Recetas",
+                            staticClass: "pb-3",
+                            attrs: {
+                              IdVisitaMedica: _vm.form.IdVisitaMedica,
+                              IdAtencion: _vm.IdAtencion,
+                              IdCuenta: _vm.IdCuenta,
+                              diagnosticos: _vm.diagnosticos,
+                              IdTipoFinanciamiento: _vm.IdTipoFinanciamiento,
+                              IdServicio: _vm.IdServicio,
+                              IdMedico: _vm.IdMedico
+                            }
+                          }),
+                          _vm._v(" "),
                           _c("RecetasPrevias", {
                             ref: "RecetasPrevias",
-                            attrs: { IdVisitaMedica: _vm.form.IdVisitaMedica }
+                            attrs: {
+                              IdVisitaMedica: _vm.form.IdVisitaMedica,
+                              IdAtencion: _vm.IdAtencion,
+                              IdServicio: _vm.IdServicio,
+                              IdMedico: _vm.IdMedico,
+                              IdTipoFinanciamiento: _vm.IdTipoFinanciamiento,
+                              IdCuenta: _vm.IdCuenta
+                            },
+                            on: { "click:copy": _vm.handleCopyReceta }
                           })
                         ],
                         1
@@ -227162,10 +227147,10 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarMedicamento.vue?vue&type=template&id=38f0f4ee&":
-/*!***************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/BuscarMedicamento.vue?vue&type=template&id=38f0f4ee& ***!
-  \***************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarMedicamento.vue?vue&type=template&id=38f0f4ee&scoped=true&":
+/*!***************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/common/BuscarMedicamento.vue?vue&type=template&id=38f0f4ee&scoped=true& ***!
+  \***************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -227997,42 +227982,37 @@ var render = function() {
           _c(
             "v-card-title",
             [
+              _vm.icon
+                ? _c("v-icon", { attrs: { left: "" } }, [
+                    _vm._v(_vm._s(_vm.icon))
+                  ])
+                : _vm._e(),
+              _vm._v("\n            " + _vm._s(_vm.title) + "\n            "),
+              _c("v-spacer"),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { icon: "" },
+                  on: {
+                    click: function($event) {
+                      return _vm.closeForm()
+                    }
+                  }
+                },
+                [_c("v-icon", [_vm._v("mdi-close")])],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-card-text",
+            [
               _c(
                 "v-row",
                 [
-                  _c(
-                    "v-col",
-                    { staticClass: "pb-0 d-flex", attrs: { cols: "12" } },
-                    [
-                      _vm.icon
-                        ? _c("v-icon", { attrs: { left: "" } }, [
-                            _vm._v(_vm._s(_vm.icon))
-                          ])
-                        : _vm._e(),
-                      _vm._v(
-                        "\n                    " +
-                          _vm._s(_vm.title) +
-                          "\n                    "
-                      ),
-                      _c("v-spacer"),
-                      _vm._v(" "),
-                      _c(
-                        "v-btn",
-                        {
-                          attrs: { icon: "" },
-                          on: {
-                            click: function($event) {
-                              return _vm.closeForm()
-                            }
-                          }
-                        },
-                        [_c("v-icon", [_vm._v("mdi-close")])],
-                        1
-                      )
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
                   _c(
                     "v-col",
                     { attrs: { cols: "12", sm: "6" } },
@@ -228045,15 +228025,15 @@ var render = function() {
                           items: _vm._diagnosticos,
                           label: "Diagnostico",
                           "hide-details": "auto",
-                          error: _vm.ErrorDiagnostico != null,
-                          "error-messages": _vm.ErrorDiagnostico
+                          error: _vm.form.errors.has("IdDiagnostico"),
+                          "error-messages": _vm.form.errors.get("IdDiagnostico")
                         },
                         model: {
-                          value: _vm.IdDiagnostico,
+                          value: _vm.form.IdDiagnostico,
                           callback: function($$v) {
-                            _vm.IdDiagnostico = $$v
+                            _vm.$set(_vm.form, "IdDiagnostico", $$v)
                           },
-                          expression: "IdDiagnostico"
+                          expression: "form.IdDiagnostico"
                         }
                       })
                     ],
@@ -228090,7 +228070,40 @@ var render = function() {
                       })
                     ],
                     1
-                  )
+                  ),
+                  _vm._v(" "),
+                  _vm._esFarmacia
+                    ? _c(
+                        "v-col",
+                        { attrs: { cols: "12" } },
+                        [
+                          _c("v-select", {
+                            attrs: {
+                              solo: "",
+                              dense: "",
+                              "single-line": "",
+                              items: _vm._farmacias,
+                              label: "Farmacia",
+                              "hide-details": "auto",
+                              error: _vm.form.errors.has("IdFarmacia"),
+                              "error-messages": _vm.form.errors.get(
+                                "IdFarmacia"
+                              )
+                            },
+                            model: {
+                              value: _vm.form.IdFarmacia,
+                              callback: function($$v) {
+                                _vm.$set(_vm.form, "IdFarmacia", $$v)
+                              },
+                              expression: "form.IdFarmacia"
+                            }
+                          })
+                        ],
+                        1
+                      )
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _c("v-col", [_c("pre", [_vm._v(_vm._s(_vm.form.data()))])])
                 ],
                 1
               )
@@ -228111,14 +228124,23 @@ var render = function() {
                   loading: _vm.loading,
                   search: _vm.search,
                   "disable-sort": "",
-                  "disable-pagination": "",
-                  "hide-default-footer": "",
                   "item-key": "IdFactPaquete",
                   "show-expand": "",
                   "single-expand": ""
                 },
                 scopedSlots: _vm._u(
                   [
+                    {
+                      key: "footer.prepend",
+                      fn: function() {
+                        return [
+                          _vm._v(
+                            "\n                    prepend\n                "
+                          )
+                        ]
+                      },
+                      proxy: true
+                    },
                     {
                       key: "item.Importe",
                       fn: function(ref) {
@@ -228145,8 +228167,11 @@ var render = function() {
                                 icon: "",
                                 small: "",
                                 loading:
-                                  _vm.loadingPrecio &&
+                                  _vm.loadingPrecios &&
                                   index == _vm.selectedIndex,
+                                disabled:
+                                  _vm.loadingPrecios &&
+                                  index != _vm.selectedIndex,
                                 title: "Seleccionar"
                               },
                               on: {
@@ -334279,9 +334304,11 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _BuscarMedicamento_vue_vue_type_template_id_38f0f4ee___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BuscarMedicamento.vue?vue&type=template&id=38f0f4ee& */ "./resources/js/components/common/BuscarMedicamento.vue?vue&type=template&id=38f0f4ee&");
+/* harmony import */ var _BuscarMedicamento_vue_vue_type_template_id_38f0f4ee_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BuscarMedicamento.vue?vue&type=template&id=38f0f4ee&scoped=true& */ "./resources/js/components/common/BuscarMedicamento.vue?vue&type=template&id=38f0f4ee&scoped=true&");
 /* harmony import */ var _BuscarMedicamento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BuscarMedicamento.vue?vue&type=script&lang=js& */ "./resources/js/components/common/BuscarMedicamento.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _BuscarMedicamento_vue_vue_type_style_index_0_id_38f0f4ee_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./BuscarMedicamento.vue?vue&type=style&index=0&id=38f0f4ee&scoped=true&lang=css& */ "./resources/js/components/common/BuscarMedicamento.vue?vue&type=style&index=0&id=38f0f4ee&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -334289,13 +334316,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _BuscarMedicamento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _BuscarMedicamento_vue_vue_type_template_id_38f0f4ee___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _BuscarMedicamento_vue_vue_type_template_id_38f0f4ee___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _BuscarMedicamento_vue_vue_type_template_id_38f0f4ee_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _BuscarMedicamento_vue_vue_type_template_id_38f0f4ee_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  null,
+  "38f0f4ee",
   null
   
 )
@@ -334321,19 +334348,35 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/components/common/BuscarMedicamento.vue?vue&type=template&id=38f0f4ee&":
-/*!*********************************************************************************************!*\
-  !*** ./resources/js/components/common/BuscarMedicamento.vue?vue&type=template&id=38f0f4ee& ***!
-  \*********************************************************************************************/
+/***/ "./resources/js/components/common/BuscarMedicamento.vue?vue&type=style&index=0&id=38f0f4ee&scoped=true&lang=css&":
+/*!***********************************************************************************************************************!*\
+  !*** ./resources/js/components/common/BuscarMedicamento.vue?vue&type=style&index=0&id=38f0f4ee&scoped=true&lang=css& ***!
+  \***********************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamento_vue_vue_type_style_index_0_id_38f0f4ee_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader!../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarMedicamento.vue?vue&type=style&index=0&id=38f0f4ee&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarMedicamento.vue?vue&type=style&index=0&id=38f0f4ee&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamento_vue_vue_type_style_index_0_id_38f0f4ee_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamento_vue_vue_type_style_index_0_id_38f0f4ee_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamento_vue_vue_type_style_index_0_id_38f0f4ee_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamento_vue_vue_type_style_index_0_id_38f0f4ee_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./resources/js/components/common/BuscarMedicamento.vue?vue&type=template&id=38f0f4ee&scoped=true&":
+/*!*********************************************************************************************************!*\
+  !*** ./resources/js/components/common/BuscarMedicamento.vue?vue&type=template&id=38f0f4ee&scoped=true& ***!
+  \*********************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamento_vue_vue_type_template_id_38f0f4ee___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarMedicamento.vue?vue&type=template&id=38f0f4ee& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarMedicamento.vue?vue&type=template&id=38f0f4ee&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamento_vue_vue_type_template_id_38f0f4ee___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamento_vue_vue_type_template_id_38f0f4ee_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./BuscarMedicamento.vue?vue&type=template&id=38f0f4ee&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/common/BuscarMedicamento.vue?vue&type=template&id=38f0f4ee&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamento_vue_vue_type_template_id_38f0f4ee_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamento_vue_vue_type_template_id_38f0f4ee___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_BuscarMedicamento_vue_vue_type_template_id_38f0f4ee_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

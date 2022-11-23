@@ -21,11 +21,11 @@ class RecetaResource extends JsonResource
             'IdCuenta' => $this->idCuentaAtencion,
             'IdServicio' => $this->idServicioReceta,
             'IdMedico' => $this->idMedicoReceta,
-            'IdPunto' => $this->IdPuntoCarga,
+            'IdPuntoCarga' => $this->IdPuntoCarga,
             'Fecha' => $this->FechaReceta,
 
             'IdEstado' => $this->idEstado,
-            'detalles' => $this->getDetalles(),
+            'detalles' => $this->getDetallesV(),
 
             //RELACIONES
             'Medico' => $this->medico->empleado->ApellidosNombres,
@@ -36,20 +36,20 @@ class RecetaResource extends JsonResource
         ];
     }
 
-    public function getDetalles()
+    public function getDetallesV()
     {
         $items =  [];
-        foreach($this->detalles as $detalle)
+        foreach($this->detallesV as $detalle)
         {
             try {
                 $items[] = [
                     'IdReceta' => $detalle->idReceta,
                     'IdProducto' => $detalle->idItem,
                     'IdDiagnostico' => $detalle->idDiagnostico,
-                    'CodigoDiagnostico' => $detalle->diagnostico->CodigoCIE10,
+                    'CodigoDiagnostico' => $detalle->diagnostico->Codigo,
                     'Cantidad' => $detalle->CantidadPedida,
-                    'Nombre' => $detalle->item->Nombre,
-                    'Codigo' => $detalle->item->Codigo,
+                    'Nombre' => $detalle->Nombre,
+                    'Codigo' => $detalle->Codigo,
                     'Observaciones' => $detalle->observaciones,
                     'IdDosis' => $detalle->idDosisRecetada,
                     'IdVia' => $detalle->IdViaAdministracion,

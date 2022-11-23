@@ -51,4 +51,19 @@ class RecetaDetalleView extends ModelSIGH {
     {
         return $this->belongsTo(RecetaEstadoDetalle::class, 'idEstadoDetalle', 'idEstadoDetalle')->withDefault();
     }
+
+    public function diagnostico()
+    {
+        return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico')->withDefault();
+    }
+
+    public function via()
+    {
+        return $this->belongsTo(RecetaVia::class, 'IdViaAdministracion', 'IdViaAdministracion')->withDefault();
+    }
+
+    public function dosis()
+    {
+        return $this->belongsTo(RecetaDosis::class, 'idDosisRecetada', 'idDosis')->withDefault();
+    }
 }

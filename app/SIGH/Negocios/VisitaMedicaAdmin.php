@@ -5,6 +5,7 @@ namespace App\SIGH\Negocios;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\VisitaMedica;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
+use Illuminate\Support\Facades\DB;
 
 class VisitaMedicaAdmin extends VisitaMedica {
 
@@ -102,5 +103,32 @@ class VisitaMedicaAdmin extends VisitaMedica {
             }
         }
         // dd('TODO: CREAR UNA COPIA PARA LOS DIAGNOSTICOS DE ATENCIONES SINO SE ACTUALIZA EL ORIGINAL');
+    }
+
+    public function deleteData() {
+        // $t1 = $visitaRecetas = $this->visitaRecetas()->delete();
+
+        DB::connection('sigh')->beginTransaction();
+        try {
+            // Eliminar recetas de la visita
+            foreach($this->visitaRecetas as $receta)
+            {
+                $receta->detalles()->delete();
+                $x = $receta->delete();
+            }
+
+            // Eliminar diagnosticos de la visita
+            $this->visitaDiagnosticos()->delete();
+
+            // return response()->json(['deleted' => true]);
+            DB::connection('sigh')->commit();
+            return response()->json(['deleted' => true]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            throw new Exception($e->getMessage(), 500);
+        }
+
+        $this->delete();
+        return true;
     }
 }

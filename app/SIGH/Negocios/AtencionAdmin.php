@@ -71,11 +71,11 @@ class AtencionAdmin extends Atencion {
         $this->saveAtencionEmergencia();
 
         // '****Actualiza Dato del Recien Nacido (que est� en la Cuenta de la Madre)....tabla: AtencionesNacimiento (ANALIZAR EN ESTE PROCESO)
-        // $this->saveSoloEmergencia(); //debe ir antes que saveDatosAdicionales
+        $this->saveSoloEmergencia(); //debe ir antes que saveDatosAdicionales
         // dd('atencion success', $this->toArray());
 
         // 'datos adicionales
-        // $this->saveDatosAdicionales();
+        $this->saveDatosAdicionales();
 
         // 'Agregar estancia en el servicio (y cama si es requerido)
         $this->saveEstanciaIngreso();
@@ -120,6 +120,7 @@ class AtencionAdmin extends Atencion {
 
     public function saveSoloEmergencia()
     {
+
         // servicio de facturacion para emergencia
         $IdServicio = ReglasFacturacion::ObtenerCodigoDeConsultaDeEmergencia();
         $PrecioUnitario = $this->getPrecioServicioEmergencia($IdServicio);
@@ -129,7 +130,7 @@ class AtencionAdmin extends Atencion {
         //     'PrecioUnitario' => $PrecioUnitario,
         // ]);
 
-        $IdTipoFinanciamiento = $this->IdFormaPago;
+        $IdTipoFinanciamiento = $this->IdTipoFinanciamiento;
         $IdFuenteFinanciamiento = $this->idFuenteFinanciamiento;
 
 
@@ -168,6 +169,9 @@ class AtencionAdmin extends Atencion {
 
         // TODO: si el financiamiento cambia eliminar las siguientes tablas y crear nuevamente
         if($this->isNew==false){ // modo edicion
+
+            dd('modo edicion');
+            
             // verificar si a cambiado el tipo financiamiento
             if($this->beforeIdTipoFinanciamiento != $this->IdTipoFinanciamiento) {
 
@@ -245,17 +249,16 @@ class AtencionAdmin extends Atencion {
 
     public function getPrecioServicioEmergencia($IdServicio)
     {
-
         $servicioHos = CatalogoServicioHosp::firstWhere([
             'IdProducto' => $IdServicio,
-            'IdTipoFinanciamiento' => $this->IdFormaPago,
+            'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
         ]);
 
         if( $servicioHos->PrecioUnitario == 0 && $servicioHos->SeUsaSinPrecio == false){
             $item = CatalogoServicio::find($IdServicio);
             $codigoNombre = $item->Codigo . " " . $item->Nombre;
 
-            $errorMessage = "Tiene problemas con el ID SERVICIO: ".$codigoNombre." para el PRODUCTO/PLAN: ".$this->IdFormaPago." ...consulte al ADMINISTRADOR DEL SISTEMA....";
+            $errorMessage = "Tiene problemas con el ID SERVICIO: ".$codigoNombre." para el PRODUCTO/PLAN: ".$this->IdTipoFinanciamiento." ...consulte al ADMINISTRADOR DEL SISTEMA....";
             throw new \Exception($errorMessage);
         }else{
             return $servicioHos->PrecioUnitario;
@@ -314,9 +317,10 @@ class AtencionAdmin extends Atencion {
         }
 
         $this->IdTipoGravedad = $this->request->IdTipoGravedad;
-        $this->IdFormaPago = $this->request->IdFormaPago;
+        $this->IdTipoFinanciamiento = $this->request->IdFormaPago;
         $this->idFuenteFinanciamiento = $this->request->IdFuenteFinanciamiento;
         $this->IdEstadoAtencion = 1;
+        $this->idSunasaPacienteHistorico = $this->paciente->sunasa->idSunasaPacienteHistorico; // NOTE: propio
         $this->save();
         // dd('atencion', $this->toArray());
         return $this;
@@ -324,19 +328,28 @@ class AtencionAdmin extends Atencion {
 
     public function saveCuenta()
     {
-        $this->cuenta->IdPaciente = $this->request->IdPaciente;
-        $this->cuenta->TotalAsegurado = 0;
-        $this->cuenta->TotalExonerado = 0;
-        $this->cuenta->TotalPagado = 0;
-        $this->cuenta->TotalPorPagar = 0;
-        $this->cuenta->IdEstado = sghEstadoCuenta::sghAbierto;
-        $this->cuenta->FechaApertura = $this->fechaHoraIngreso;
-        $this->cuenta->HoraApertura = $this->fechaHoraIngreso->format('H:i');
-        $this->cuenta->FechaCierre = null;
-        $this->cuenta->HoraCierre = null;
-        $this->cuenta->FechaCreacion = now();
+        if($this->cuenta->IdCuentaAtencion==null) {
+            $this->cuenta->IdPaciente = $this->request->IdPaciente;
+            $this->cuenta->TotalAsegurado = null;
+            $this->cuenta->TotalExonerado = null;
+            $this->cuenta->TotalPagado = null;
+            $this->cuenta->TotalPorPagar = null;
+            $this->cuenta->IdEstado = sghEstadoCuenta::sghAbierto;
+            $this->cuenta->FechaApertura = $this->fechaHoraIngreso;
+            $this->cuenta->HoraApertura = $this->fechaHoraIngreso->format('H:i');
+            $this->cuenta->FechaCierre = null;
+            $this->cuenta->HoraCierre = null;
+
+            $this->cuenta->FechaCreacion = now();
+            $this->cuenta->IdUsuarioCrea = auth()->id();
+        }else {
+            $this->cuenta->IdUsuarioModifica = auth()->id();
+            $this->cuenta->FechaModificacion = now();
+        }
+
         $this->cuenta->save();
-        // dd('cuenta', $this->cuenta->FechaApertura);
+
+        // dd('cuenta', $this->cuenta->toArray());
         return $this->cuenta;
     }
 
@@ -398,7 +411,7 @@ class AtencionAdmin extends Atencion {
             $ordenServicio->IdEstadoFacturacion = 1;               //'Registrado
             $ordenServicio->IdPaciente = $this->IdPaciente;
             $ordenServicio->IdPuntoCarga = 1;   //'Consumo Servicio
-            $ordenServicio->idTipoFinanciamiento = $this->IdFormaPago;             //'(Contado,sis,soat,convenio,exonerado)
+            $ordenServicio->idTipoFinanciamiento = $this->IdTipoFinanciamiento;             //'(Contado,sis,soat,convenio,exonerado)
             $ordenServicio->idFuenteFinanciamiento = $this->idFuenteFinanciamiento;
             $ordenServicio->IdUsuario = auth()->id();
             $ordenServicio->FechaDespacho = $now;
@@ -437,14 +450,16 @@ class AtencionAdmin extends Atencion {
                 $filiacion = SisFiliacion::find($this->request->IdSiaSis);
             }else {
                 // si no viene el codigo intentar buscar por datos del paciente
-                $nombres = trim(implode(' ', [$this->paciente->PrimerNombre, $this->paciente->SegundoNombre]));
-                $filiacion = SisFiliacion::query()
-                ->where('Paterno', $this->paciente->ApellidoPaterno)
-                ->where('Materno', $this->paciente->ApellidoMaterno)
-                ->where('Pnombre', $nombres)
-                ->whereDate('Fnacimiento', $this->paciente->FechaNacimiento)
-                ->get();
+                $filiacion = SisFiliacion::buscarPorPaciente(
+                    $this->paciente->PrimerNombre,
+                    $this->paciente->SegundoNombre,
+                    $this->paciente->ApellidoPaterno,
+                    $this->paciente->ApellidoMaterno,
+                    $this->paciente->FechaNacimiento
+                );
             }
+
+            // dd($filiacion->toArray());
 
             if($filiacion){
                 $this->datosAdicionales->IdSiaSis = $filiacion->idSiasis;
@@ -463,6 +478,8 @@ class AtencionAdmin extends Atencion {
             $this->datosAdicionales->SisCodigo = null;
             $this->datosAdicionales->FuaCodigoPrestacion = null;
         }
+
+        // dd('sis ok');
 
         // $this->datosAdicionales->idAtencion = $this->atencion->IdAtencion;
         // $this->datosAdicionales->NroExpediente = $this->request->NroExpediente; //NOTE: no implementado en la vista

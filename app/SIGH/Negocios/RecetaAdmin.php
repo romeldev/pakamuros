@@ -9,7 +9,7 @@ use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 
 class RecetaAdmin extends Receta {
 
-    public function saveData($IdPuntoCarga, $FechaReceta, $IdCuenta, $IdServicio, $IdMedico, $detalles=[])
+    public function saveData($IdPuntoCarga, $FechaReceta, $IdCuenta, $IdServicio, $IdMedico, $detalles=[], $IdVisitaMedica=null)
     {
         $isNew = !$this->idReceta;
         $detalles = collect($detalles);
@@ -25,6 +25,7 @@ class RecetaAdmin extends Receta {
         $this->idMedicoReceta = $IdMedico;
         $this->idEstado = 1; // Registrado
         $this->fechaVigencia = $fechaVigencia;
+        $this->IdVisitaMedica = $IdVisitaMedica;
         $this->save();
 
         $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuenta);
@@ -68,7 +69,7 @@ class RecetaAdmin extends Receta {
 
 
         $this->detalles()->saveMany($detalles);
-        $this->load('detalles');
+        $this->load('detallesV');
         // dd('receta', $this->toArray());
         return $this;
     }

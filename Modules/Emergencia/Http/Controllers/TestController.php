@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\SISFiliacionService;
 use App\SIGH\SIGHGalen\EdadDemo;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\CamaMovimiento;
 use App\SIGH\Models\Common\EpisodioDetalle;
@@ -33,40 +34,13 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            // listar paquetes de farmacia
+            
 
-            $this->getPaquetesFarmacia();
-
-
-            dd('ok');
+            $atencion = Atencion::find(373346);
 
 
+            dd($atencion->estancias);
 
-
-            //medicamentos con precios y saldos
-
-            //Notas: validar validar "activo" en precios
-            // $medicamentos = CatalogoBienInsumo::with([
-            //     'preciosActivos',
-            //     'saldosFarm',
-            // ])
-            // ->limit(10)->get();
-            // dd($medicamentos->toArray());
-
-            $paqueteDetalles = CatalogoPaqueteDetalleV::DinamicPrice()->limit(3)->get();
-
-
-            dd($paqueteDetalles->toArray());
-
-            $paquetes = CatalogoPaquete::with([
-                'items',
-                // 'items.precios',
-            ])
-            ->get();
-
-            $paquetes->load('items.precios');
-
-            dd($paquetes->toArray());
 
 
 

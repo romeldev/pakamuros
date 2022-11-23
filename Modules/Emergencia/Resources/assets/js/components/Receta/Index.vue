@@ -8,6 +8,7 @@
             :IdServicio="IdServicio"
             :IdMedico="IdMedico"
             :puntosCarga="puntosCarga"
+            :IdVisitaMedica="IdVisitaMedica"
         />
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
@@ -16,6 +17,7 @@
             :diagnosticos="diagnosticos"
             :IdTipoFinanciamiento="IdTipoFinanciamiento"
             :puntosCarga="puntosCarga"
+            :IdVisitaMedica="IdVisitaMedica"
         />
     </div>
 </template>
@@ -32,6 +34,8 @@ export default {
         IdMedico: { type: Number },
         diagnosticos: { type: Array, default: () => [] },
         IdTipoFinanciamiento: { type: Number },
+
+        IdVisitaMedica: { type: Number },
     },
 
     components: {
@@ -55,9 +59,16 @@ export default {
     },
 
     methods: {
-        getData(config) {
-            this.$refs.ResourceList.getData(config)
+        getData(IdVisitaMedica=null) {
+            this.$refs.ResourceList.getData()
+        },
+
+        openForm(config){
+            this.$nextTick(() => {
+                this.$refs.ResourceForm.openForm(config)
+            })
         }
+
     }
 }
 </script>

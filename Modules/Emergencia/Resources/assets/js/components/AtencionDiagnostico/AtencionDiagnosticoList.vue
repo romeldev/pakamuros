@@ -74,7 +74,6 @@ export default {
                 }
                 const {data} = await axios.get('/emergencia/atencion-diagnosticos', {params})
                 this.items = data.data
-                console.log('emit refresh diagnosticos')
                 this.$emit('update:diagnosticos', data.data)
             } catch (error) {
                 this.$toast('error', error.message)
@@ -85,6 +84,7 @@ export default {
 
 
         updateItem({action, item, index}){
+            // console.log({action, item, index})
             // console.log('updateItem', item)
             if(action=='create'){
                 this.items.unshift(item)

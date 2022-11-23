@@ -30,12 +30,17 @@ class RecetaController extends Controller
         $atencion = Atencion::with(['solicitudesProcedimientos.producto'])->firstWhere('IdCuentaAtencion', $request->IdCuenta);
 
         $recetas = Receta::with([
-            'detalles.diagnostico',
+            'detallesV.diagnostico',
             'servicio',
             'medico',
             'estado',
         ])->where('idCuentaAtencion', $request->IdCuenta)
         ->orderBy('idReceta', 'desc')
+        ->when($request->IdVisitaMedica, function($query) use($request){
+            return $query->where('IdVisitaMedica', $request->IdVisitaMedica);
+        }, function($query) {
+            // return $query->whereNull('IdVisitaMedica');
+        })
         ->get();
 
         $data['recetas'] = RecetaResource::collection($recetas);
@@ -96,29 +101,30 @@ class RecetaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
 
-            if($request->IdPunto!=0) {
+            if($request->IdPuntoCarga!=0) {
                 $receta = (new RecetaAdmin())->saveData(
-                    $request->IdPunto,
+                    $request->IdPuntoCarga,
                     now(),
                     $request->IdCuenta,
                     $request->IdServicio,
                     $request->IdMedico,
                     $request->detalles,
+                    $request->IdVisitaMedica,
                 );
 
-                $extraRecetas = [];
-                if( isset($request->extraRecetas[0])){
-                    foreach($request->extraRecetas as $row) {
-                        $extraRecetas[] = (new RecetaAdmin())->saveData(
-                            $row['IdPunto'],
-                            now(),
-                            $row['IdCuenta'],
-                            $row['IdServicio'],
-                            $row['IdMedico'],
-                            $row['detalles'],
-                        );
-                    }
-                }
+                // $extraRecetas = [];
+                // if( isset($request->extraRecetas[0])){
+                //     foreach($request->extraRecetas as $row) {
+                //         $extraRecetas[] = (new RecetaAdmin())->saveData(
+                //             $row['IdPuntoCarga'],
+                //             now(),
+                //             $row['IdCuenta'],
+                //             $row['IdServicio'],
+                //             $row['IdMedico'],
+                //             $row['detalles'],
+                //         );
+                //     }
+                // }
             }else {
                 $receta = (new SolicitudProcAdmin())->saveData(
                     now(),
@@ -140,7 +146,7 @@ class RecetaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $receta->saveData(
-                $request->IdPunto,
+                $request->IdPuntoCarga,
                 now(),
                 $request->IdCuenta,
                 $request->IdServicio,

@@ -3,7 +3,6 @@
 namespace App\SIGH\Models\Common;
 
 use Carbon\Carbon;
-use function App\SIGH\SIGHCommon\mb_substr;
 
 // EFECTIVIDAD
 // "items" => 72110
@@ -112,7 +111,7 @@ class Autogenerado {
 
     private function get1C($str)
     {
-        return mb_substr($str, 0, 1, "UTF-8");
+        mb_substr($str, 0, 1, "UTF-8");
     }
 
     private function get4C($str, $dev=false)

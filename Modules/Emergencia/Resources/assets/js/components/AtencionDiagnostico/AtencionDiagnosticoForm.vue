@@ -72,13 +72,25 @@
 
                     <!-- actions -->
                     <v-col cols="12" sm="4">
-                        <v-btn text color="primary" block v-if="action=='create'" @click="onSubmit()">
+                        <v-btn text color="primary" block
+                            v-if="action=='create'"
+                            @click="onSubmit()"
+                            :loading="saving"
+                        >
                             Agregar
                         </v-btn>
-                        <v-btn text color="success" block v-if="action=='edit'" @click="onSubmit()">
+                        <v-btn text color="success" block
+                            v-if="action=='edit'"
+                            @click="onSubmit()"
+                            :loading="saving"
+                        >
                             Modificar
                         </v-btn>
-                        <v-btn text color="error" block v-if="action=='delete'" @click="onSubmit()">
+                        <v-btn text color="error" block
+                            v-if="action=='delete'"
+                            @click="onSubmit()"
+                            :loading="saving"
+                        >
                             Remover
                         </v-btn>
                     </v-col>
@@ -103,6 +115,7 @@ export default {
         return {
             title: 'DIAGNOSTICO',
             dialog: false,
+            saving: false,
             form: new Form({
                 IdAtencionDiagnostico: null,
                 IdAtencion: null,
@@ -241,13 +254,13 @@ export default {
                 // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Diagnostico registrado!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.index })
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Diagnostico actualizado!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.index })
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'Diagnostico eliminado!')
-                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index })
+                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
                 }
                 this.closeForm()
             } catch (error) {

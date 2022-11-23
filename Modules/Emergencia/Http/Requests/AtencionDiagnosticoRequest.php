@@ -45,14 +45,14 @@ class AtencionDiagnosticoRequest extends FormRequest
                     foreach($errors as $key => $message) $validator->errors()->add('IdDiagnostico', $message);
                 }
 
-                if( $errors = $this->validaDiagnosticoUnico($atencion) ){
-                    foreach($errors as $key => $message) $validator->errors()->add($key, $message);
-                }
+                // if( $errors = $this->validaDiagnosticoUnico($atencion, $this->IdVisitaMedica) ){
+                //     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
+                // }
             });
         }
     }
 
-    public function validaDiagnosticoUnico(Atencion $atencion)
+    public function validaDiagnosticoUnico(Atencion $atencion, $IdVisitaMedica=null)
     {
         $errors = null;
 
@@ -60,6 +60,11 @@ class AtencionDiagnosticoRequest extends FormRequest
             ->where('IdClasificacionDx', sghTiposDiagnostico::sghHospitalizacionIngreso)
             ->where('IdDiagnostico', $this->IdDiagnostico)
             ->where('IdAtencionDiagnostico', '<>', $this->IdAtencionDiagnostico) //modo edicion
+            ->when($IdVisitaMedica, function($query) use($IdVisitaMedica){
+                return $query->where('IdVisitaMedica', $IdVisitaMedica);
+            }, function($query) {
+                return $query->whereNull('IdVisitaMedica');
+            })
             ->count();
 
         if($diagnosticosIngreso>0){

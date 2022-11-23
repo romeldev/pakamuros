@@ -86,6 +86,9 @@
                         :IdAtencion="atencion.IdAtencion"
                         :IdServicio="_servicioActual.IdServicio"
                         :IdMedico="_servicioActual.IdMedico"
+
+                        :IdCuenta="atencion.IdCuenta"
+                        :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     />
                 </v-tab-item>
             </v-tabs-items>
@@ -125,6 +128,7 @@ export default {
         return {
             tab: 'tab-visitas',
             // tab: 'tab-anamnesis',
+            // tab: 'tab-recetas',
             loading: false,
 
             atencion: new Form({

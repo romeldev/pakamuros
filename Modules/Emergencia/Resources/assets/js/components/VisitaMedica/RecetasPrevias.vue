@@ -21,7 +21,7 @@
                         disable-pagination
                         disable-sort
                         mobile-breakpoint="0"
-                        :loading="loading"
+                        :loading="loadingDetalle"
                     >
                         <template v-slot:[`item.index`]="{ index }" >
                             {{index + 1}}
@@ -71,7 +71,9 @@
                         <v-btn icon small @click="openForm(item)" title="Ver Detalle">
                             <v-icon small>mdi-eye</v-icon>
                         </v-btn>
-                        <v-btn icon small @click="copyReceta(item)" title="Copiar Receta">
+                        <v-btn icon small @click="copyReceta(item)" title="Copiar Receta"
+                            :disabled="loadingCopy"
+                        >
                             <v-icon small>mdi-content-copy</v-icon>
                         </v-btn>
                     </template>
@@ -85,7 +87,12 @@
 export default {
 
     props: {
-        IdVisitaMedica: { type: Number }
+        IdVisitaMedica: { type: Number },
+        IdAtencion: { type: Number },
+        IdServicio: { type: Number },
+        IdMedico: { type: Number },
+        IdTipoFinanciamiento: { type: Number },
+        IdCuenta: { type: Number },
     },
 
     data() {
@@ -96,6 +103,7 @@ export default {
             items: [],
             loading: false,
             dialog: false,
+            loadingDetalle: false,
 
             headers: [
                 { text: 'Codigo', value: 'IdReceta' },
@@ -112,7 +120,10 @@ export default {
                 IdReceta: null,
                 Punto: null,
                 detalles: [],
-            })
+            }),
+
+            loadingCopy: false,
+            indexCopy: null,
         }
     },
 
@@ -159,7 +170,7 @@ export default {
             await this.getDetalles(itemTmp.IdReceta) //consultar detalle
             console.log(this.form.data())
         },
-        
+
         closeForm(){
             this.form.reset()
             this.dialog = false
@@ -167,13 +178,13 @@ export default {
 
         async getDetalles(IdReceta) {
             try {
-                this.loading = true
+                this.loadingDetalle = true
                 const {data} = await axios.get(`/emergencia/visitas-medicas/${this.IdVisitaMedica}/recetas-previas/${IdReceta}`)
                 this.form.detalles = data.data
             } catch (error) {
                 this.$toast('error', 'No se pudo consultar las recetas y solicitudes previas')
             } finally {
-                this.loading = false
+                this.loadingDetalle = false
             }
         },
 
@@ -189,8 +200,86 @@ export default {
             }
         },
 
-        copyReceta(item) {
-            alert('copiar receta', item)
+        async copyReceta(item) {
+            // 1. consultar la receta y detalle
+            // 2. consultar precios de los detalles
+
+            console.log(item.IdReceta)
+            try {
+                this.loadingCopy = true
+                const {data} = await axios.get(`/emergencia/recetas/${item.IdReceta}`)
+                // this.$emit('click:copy', data.data)
+
+                const receta = data.data
+
+                 let newReceta = {
+                    IdReceta: null,
+                    Fecha: null,
+                    IdPuntoCarga: receta.IdPuntoCarga,
+                    IdCuenta: this.IdCuenta,
+                    IdServicio: this.IdServicio,
+                    IdMedico: this.IdMedico,
+                    IdVisitaMedica: this.IdVisitaMedica,
+                    IdEstado: 1,
+                }
+
+                // {
+                //     "IdProducto": 850,
+                //     "IdDiagnostico": 3,
+                //     "CodigoDiagnostico": "A00.9",
+                //     "Cantidad": "2",
+                //     "Nombre": "LIDOCAINA 2% SIN PRESERVANTE X 20 ML, INYECTABLE",
+                //     "Codigo": "04390",
+                //     "Observaciones": "cada 12 horas",
+                //     "IdDosis": 1,
+                //     "IdVia": 1,
+                //     "saldoActual": "399", //se consulta
+                //     "Precio": "3.5000", //se consulta
+                //     "Hay": true //se consulta
+                // }
+
+                const detalles = receta.detalles.map(x => {
+                    return {
+                        IdProducto: x.IdProducto,
+                        IdPuntoCarga: receta.IdPuntoCarga,
+                        IdDiagnostico: x.IdDiagnostico, //verificar si el diagnostico aun existe sino establecer en null
+                        CodigoDiagnostico: x.CodigoDiagnostico, //verificar si el diagnostico aun existe sino establecer en null
+                        Cantidad: x.Cantidad,
+                        Nombre: x.Nombre,
+                        Codigo: x.Codigo,
+                        Observaciones: x.Observaciones,
+                        IdDosis: x.IdDosis,
+                        IdVia: x.IdVia,
+                    }
+                })
+
+                const result = await this.getPrecioStock(detalles)
+                if(result=='error') return
+
+                newReceta.detalles = result
+
+                this.$emit('click:copy', newReceta)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'No se pudo consultar los datos de la receta')
+            } finally {
+                this.loadingCopy = false
+            }
+        },
+
+
+        async getPrecioStock(items, IdFarmacia=null) {
+            try {
+                const {data} = await axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
+                    IdTipoFinanciamiento: this.IdTipoFinanciamiento,
+                    items,
+                    IdFarmacia
+                })
+                return data.data
+            } catch (error) {
+                this.$toast('Error', 'No se pudo obtener precios de items')
+                return 'error'
+            }
         },
     }
 }

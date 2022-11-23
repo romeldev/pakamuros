@@ -94,6 +94,10 @@ class Atencion extends ModelSIGH {
         'idCondicionMaterna' => 'integer',
     ];
 
+    protected $appends = [
+        'IdTipoFinanciamiento'
+    ];
+
     public function getIdTipoFinanciamientoAttribute()
     {
         return $this->IdFormaPago;

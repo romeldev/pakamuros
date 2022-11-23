@@ -75,10 +75,8 @@ class VisitaMedicaController extends Controller
     {
         DB::beginTransaction();
         try {
-            $visitaMedica = VisitaMedica::find($IdVisitaMedica);
-            $t1 = $visitaMedica->visitaDiagnosticos()->delete();
-            $visitaMedica->delete();
-            //TODO: eliminar las recetas
+            $visitaMedica = VisitaMedicaAdmin::find($IdVisitaMedica);
+            $visitaMedica->deleteData();
             // return response()->json(['deleted' => true]);
             DB::commit();
             return response()->json(['deleted' => true]);

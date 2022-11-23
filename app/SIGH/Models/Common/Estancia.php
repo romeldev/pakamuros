@@ -47,10 +47,35 @@ class Estancia extends ModelSIGH {
         'IdUsuarioAuditoria' => 'integer',
     ];
 
+    protected $appends = [
+        'IdMedicoOrdena',
+        'IdMedicoRecibe',
+    ];
+
     public function getFechaHoraOcupacionAttribute()
     {
         $fechaHora = $this->FechaOcupacion->format('d-m-Y').' '.$this->HoraOcupacion;
         return Carbon::parse($fechaHora);
+    }
+
+    public function getIdMedicoOrdenaAttribute()
+    {
+        return $this->IdMedicoOrdenaOrigen;
+    }
+
+    public function getIdMedicoRecibeAttribute()
+    {
+        return $this->IdMedicoOrdena;
+    }
+
+    public function setIdMedicoOrdenaAttribute($value)
+    {
+        return $this->attributes['IdMedicoOrdenaOrigen'] = $value;
+    }
+
+    public function setIdMedicoRecibeAttribute($value)
+    {
+        return $this->attributes['IdMedicoOrdena'] = $value;
     }
 
     public function calDiasEstancia()

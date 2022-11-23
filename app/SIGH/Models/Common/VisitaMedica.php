@@ -61,7 +61,7 @@ class VisitaMedica extends ModelBase {
         return $this->hasMany(AtencionDiagnostico::class, 'IdVisitaMedica', 'IdVisitaMedica');
     }
 
-    public function recetas()
+    public function visitaRecetas()
     {
         return $this->hasMany(Receta::class, 'IdVisitaMedica', 'IdVisitaMedica');
     }

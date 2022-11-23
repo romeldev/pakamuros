@@ -23,6 +23,11 @@ class CuentaAtencion extends ModelSIGH {
         'FechaApertura',
         'IdPaciente',
         'FechaCreacion',
+
+        // (new)
+        'IdUsuarioCrea',
+        'IdUsuarioModifica',
+        'FechaModificacion',
     ];
 
     protected $casts = [
@@ -31,6 +36,9 @@ class CuentaAtencion extends ModelSIGH {
         'FechaApertura' => 'date',
         'FechaCierre' => 'date',
         'FechaCreacion' => 'datetime',
+        'IdUsuarioCrea' => 'integer',
+        'IdUsuarioModifica' => 'integer',
+        'FechaModificacion' => 'datetime',
     ];
 
     public function estado()

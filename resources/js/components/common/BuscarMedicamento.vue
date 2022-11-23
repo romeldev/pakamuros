@@ -65,7 +65,15 @@
                         </v-btn>
                     </template>
 
+
+                    <!-- <template v-slot:footer.prepend>
+                        hola mundo
+                    </template> -->
+
                 </v-data-table>
+
+                <!-- <div class="table-footer-prepend d-flex pl-2 align-center">
+                </div> -->
             </v-card-text>
         </v-card>
     </v-dialog>
@@ -73,6 +81,11 @@
 
 <script>
 export default {
+    props: {
+        farmacias: { type: Array, default: () => [] },
+        requireFarm: { type: Boolean },
+    },
+
     data() {
         return {
             icon: 'mdi-cube',
@@ -94,12 +107,6 @@ export default {
             items: [],
             loading: false,
 
-            farmacias: [],
-            loadingFarmacias: false,
-            loadedFarmacias: false,
-
-            getDataAtInit: true,
-
             options: {
                 page: 1,
                 itemsPerPage: 10,
@@ -109,6 +116,8 @@ export default {
             IdTipoFinanciamiento: null,
             loadingPrecio : false,
             selectedIndex: null,
+
+            farmacia: null,
         }
     },
 
@@ -164,15 +173,6 @@ export default {
         async openForm(IdTipoFinanciamiento) {
             this.dialog = true
             this.IdTipoFinanciamiento = IdTipoFinanciamiento
-
-            if(!this.loadedFarmacias){
-                this.getFarmacias()
-            }
-
-            // if(this.getDataAtInit){
-            //     this.getData()
-            //     this.getDataAtInit = false
-            // }
         },
 
         closeForm() {
@@ -186,6 +186,7 @@ export default {
             // this.items = []
         },
 
+        //TODO: ya no se usa
         async getFarmacias() {
             try {
                 this.loadingFarmacias = true
@@ -224,6 +225,10 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+    .table-footer-prepend {
+        margin-top: -58px;
+        height: 58px;
+    }
 
 </style>

@@ -48,6 +48,8 @@ export default {
         IdAtencion: { type: Number },
         IdServicio: { type: Number },
         IdMedico: { type: Number },
+        IdTipoFinanciamiento: { type: Number },
+        IdCuenta: { type: Number },
     },
 
     data() {
