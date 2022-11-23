@@ -2,14 +2,14 @@
 
 namespace Modules\BancoSangre\Models;
 
+use App\Models\ModelBase;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Respuestaencvf extends Model
+class Respuestaencvf extends ModelBase
 {
 
     protected $table = "bs_respuestas_enc_vf";
-    protected $dateFormat = "d-m-Y H:i:s";
     protected $appends = ['updated'];
 
     protected $fillable = [

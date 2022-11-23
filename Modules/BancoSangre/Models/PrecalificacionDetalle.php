@@ -2,14 +2,12 @@
 
 namespace Modules\BancoSangre\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\ModelBase;
 
-class PrecalificacionDetalle extends Model
+class PrecalificacionDetalle extends ModelBase
 {
 
     protected $table = "bs_precalificacion_detalles";
-    protected $dateFormat = "d-m-Y H:i:s";
     protected $with = ['permanencia'];
 
     protected $fillable = [

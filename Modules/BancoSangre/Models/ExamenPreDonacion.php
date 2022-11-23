@@ -2,12 +2,10 @@
 
 namespace Modules\BancoSangre\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelBase;
 
-class ExamenPreDonacion extends Model
+class ExamenPreDonacion extends ModelBase
 {
-
-    protected $dateFormat = "d-m-Y H:i:s";
     protected $table = "bs_examenes_pre_donacion";
 
     protected $fillable = [

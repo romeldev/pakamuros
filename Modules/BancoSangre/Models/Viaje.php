@@ -2,14 +2,12 @@
 
 namespace Modules\BancoSangre\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\ModelBase;
 
-class Viaje extends Model
+class Viaje extends ModelBase
 {
 
     protected $table = "bs_viajes";
-    protected $dateFormat = "d-m-Y H:i:s";
 
     protected $fillable = [
         "lugar",
