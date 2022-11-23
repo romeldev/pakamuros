@@ -2,51 +2,51 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Models\Configuracion\TiposFinanciamiento;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
-use App\SIGH\SIGHCommon\Cama;
-use App\SIGH\SIGHCommon\Diagnostico;
-use App\SIGH\SIGHCommon\Empleado;
-use App\SIGH\SIGHCommon\MedicoEspecialidad;
-use App\SIGH\SIGHCommon\Parametro;
-use App\SIGH\SIGHCommon\Servicio;
-use App\SIGH\SIGHCommon\Tarifa;
-use App\SIGH\SIGHCommon\TipoFinanciamiento;
-use App\SIGH\SIGHMaster\DocIdentidad;
-use App\SIGH\SIGHMaster\Edad;
-use App\SIGH\SIGHMaster\EstadoCivil;
-use App\SIGH\SIGHMaster\Etnia;
-use App\SIGH\SIGHMaster\FuenteFinanciamiento;
-use App\SIGH\SIGHMaster\GradoInstruccion;
-use App\SIGH\SIGHMaster\Gravedad;
-use App\SIGH\SIGHMaster\Idioma;
-use App\SIGH\SIGHMaster\NumeracionHistoria;
-use App\SIGH\SIGHMaster\Ocupacion;
-use App\SIGH\SIGHMaster\OrigenAtencion;
-use App\SIGH\SIGHMaster\Pais;
-use App\SIGH\SIGHMaster\Procedencia;
-use App\SIGH\SIGHMaster\RecetaDosis;
-use App\SIGH\SIGHMaster\RecetaVia;
-use App\SIGH\SIGHMaster\Sexo;
-use App\SIGH\SIGHMaster\SubClasificacionDx;
-use App\SIGH\SIGHMaster\SuSaludUPS;
-use App\SIGH\SIGHMaster\TipoReferencia;
-use App\SIGH\SIGHMaster\TipoServicio;
-use App\SIGH\SIGHModels\Enfermeria\CatalogoDominio;
-use App\SIGH\SIGHModels\Emergencia\CausaExternaMorbilidad;
-use App\SIGH\SIGHModels\Emergencia\ClaseAccidente;
-use App\SIGH\SIGHModels\Emergencia\GrupoOcupacionalALAB;
-use App\SIGH\SIGHModels\Emergencia\LugarEvento;
-use App\SIGH\SIGHModels\Emergencia\MotivoAtencion;
-use App\SIGH\SIGHModels\Emergencia\PosicionLesionadoALAB;
-use App\SIGH\SIGHModels\Emergencia\RelacionAgresorVictima;
-use App\SIGH\SIGHModels\Emergencia\Seguridad;
-use App\SIGH\SIGHModels\Emergencia\TipoAgenteAGAN;
-use App\SIGH\SIGHModels\Emergencia\TipoEvento;
-use App\SIGH\SIGHModels\Emergencia\TipoTransporte;
-use App\SIGH\SIGHModels\Emergencia\TipoVehiculo;
-use App\SIGH\SIGHModels\Emergencia\UbicacionLesionado;
+use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\MedicoEspecialidad;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Emergencia\CausaExternaMorbilidad;
+use App\SIGH\Models\Emergencia\ClaseAccidente;
+use App\SIGH\Models\Emergencia\GrupoOcupacionalALAB;
+use App\SIGH\Models\Emergencia\LugarEvento;
+use App\SIGH\Models\Emergencia\MotivoAtencion;
+use App\SIGH\Models\Emergencia\PosicionLesionadoALAB;
+use App\SIGH\Models\Emergencia\RelacionAgresorVictima;
+use App\SIGH\Models\Emergencia\Seguridad;
+use App\SIGH\Models\Emergencia\TipoAgenteAGAN;
+use App\SIGH\Models\Emergencia\TipoEvento;
+use App\SIGH\Models\Emergencia\TipoTransporte;
+use App\SIGH\Models\Emergencia\TipoVehiculo;
+use App\SIGH\Models\Emergencia\UbicacionLesionado;
+use App\SIGH\Models\Enfermeria\CatalogoDominio;
+use App\SIGH\Models\Facturacion\CatalogoPaquete;
+use App\SIGH\Models\Farmacia\Almacen;
+use App\SIGH\Models\Maestra\CondicionAlta;
+use App\SIGH\Models\Maestra\DestinoAtencion;
+use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\EstadoCivil;
+use App\SIGH\Models\Maestra\Etnia;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use App\SIGH\Models\Maestra\GradoInstruccion;
+use App\SIGH\Models\Maestra\Gravedad;
+use App\SIGH\Models\Maestra\Idioma;
+use App\SIGH\Models\Maestra\NumeracionHistoria;
+use App\SIGH\Models\Maestra\Ocupacion;
+use App\SIGH\Models\Maestra\OrdenDx;
+use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\Pais;
+use App\SIGH\Models\Maestra\Procedencia;
+use App\SIGH\Models\Maestra\RecetaDosis;
+use App\SIGH\Models\Maestra\RecetaVia;
+use App\SIGH\Models\Maestra\Sexo;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
+use App\SIGH\Models\Maestra\TipoAlta;
+use App\SIGH\Models\Maestra\TipoReferencia;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -409,7 +409,9 @@ class CommonController extends Controller
         // $data['diagnosticos'] = Diagnostico::where('EsActivo', true)->displaySelect();
         $scQuery = SubClasificacionDx::query();
         $request->IdClasificacionDx && $scQuery->where('IdClasificacionDx', $request->IdClasificacionDx);
-        $data['subClasificacionesDiagnostico'] = $scQuery->displaySelect();
+        $data['subClasificacionesDX'] = $scQuery->displaySelect();
+        $data['ordenesDx'] = OrdenDx::displaySelect();
+
         return response()->json($data);
     }
 
@@ -417,6 +419,14 @@ class CommonController extends Controller
     {
         $data['vias'] = RecetaVia::displaySelect();
         $data['dosis'] = RecetaDosis::displaySelect();
+        $data['puntosConPaquetes'] = CatalogoPaquete::groupBy('IdPuntoCarga')->select('IdPuntoCarga')->get()->pluck('IdPuntoCarga');
+
+        $data['farmacias'] = Almacen::where('idTipoLocales', 'F')
+            ->where('idEstado', 1)
+            ->where('descripcion', 'like', 'FARMACIA%')
+            ->displaySelect();
+            
+
         return response()->json($data);
     }
 
@@ -473,6 +483,37 @@ class CommonController extends Controller
     public function getMetaVisitaForm($request)
     {
         $data['dominios'] = CatalogoDominio::with(['catalogoVariables.valoresCombo'])->get();
+        return response()->json($data);
+    }
+
+    public function getMetaAltaForm($request)
+    {
+        $data['tiposDxEgreso'] = SubClasificacionDx::where([
+            'IdTipoServicio' => 3,
+            'IdClasificacionDx' => 3
+        ])->whereNotIn('IdSubclasificacionDx', [301, 302])->displaySelect();
+
+        $data['tiposDxMortalidad'] = SubClasificacionDx::where([
+            'IdTipoServicio' => 3,
+            'IdClasificacionDx' => 4
+        ])->displaySelect();
+
+        $data['tiposDxMuerteFetal'] = SubClasificacionDx::where([
+            'IdTipoServicio' => 3,
+            'IdClasificacionDx' => 5
+        ])->displaySelect();
+
+        $data['tiposDxComplicaciones'] = SubClasificacionDx::where([
+            'IdTipoServicio' => 3,
+            'IdClasificacionDx' => 6
+        ])->displaySelect();
+
+        $data['ordenesDx'] = OrdenDx::displaySelect();
+
+        $data['tiposReferencia'] = TipoReferencia::displaySelect();
+        $data['destinosAtencion'] = DestinoAtencion::where('IdTipoServicio', 2)->displaySelect();
+        $data['tiposAlta'] = TipoAlta::displaySelect();
+        $data['condicionesAlta'] = CondicionAlta::displaySelect();
         return response()->json($data);
     }
 }

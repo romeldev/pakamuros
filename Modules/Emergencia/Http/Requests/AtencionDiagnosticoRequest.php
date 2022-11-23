@@ -2,8 +2,8 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\Diagnostico;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Diagnostico;
 use Illuminate\Foundation\Http\FormRequest;
 use sghTiposDiagnostico;
 
@@ -27,7 +27,8 @@ class AtencionDiagnosticoRequest extends FormRequest
         $rules = [
             'IdAtencion' => 'required',
             'IdDiagnostico' => 'required',
-            'IdSubclasificacionDx' => 'required',
+            'IdOrdenDx' => 'required',
+            'IdSubClasificacionDx' => 'required',
         ];
 
         return $rules;
@@ -44,14 +45,14 @@ class AtencionDiagnosticoRequest extends FormRequest
                     foreach($errors as $key => $message) $validator->errors()->add('IdDiagnostico', $message);
                 }
 
-                if( $errors = $this->validaDiagnosticoUnico($atencion) ){
-                    foreach($errors as $key => $message) $validator->errors()->add($key, $message);
-                }
+                // if( $errors = $this->validaDiagnosticoUnico($atencion, $this->IdVisitaMedica) ){
+                //     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
+                // }
             });
         }
     }
 
-    public function validaDiagnosticoUnico(Atencion $atencion)
+    public function validaDiagnosticoUnico(Atencion $atencion, $IdVisitaMedica=null)
     {
         $errors = null;
 
@@ -59,6 +60,11 @@ class AtencionDiagnosticoRequest extends FormRequest
             ->where('IdClasificacionDx', sghTiposDiagnostico::sghHospitalizacionIngreso)
             ->where('IdDiagnostico', $this->IdDiagnostico)
             ->where('IdAtencionDiagnostico', '<>', $this->IdAtencionDiagnostico) //modo edicion
+            ->when($IdVisitaMedica, function($query) use($IdVisitaMedica){
+                return $query->where('IdVisitaMedica', $IdVisitaMedica);
+            }, function($query) {
+                return $query->whereNull('IdVisitaMedica');
+            })
             ->count();
 
         if($diagnosticosIngreso>0){

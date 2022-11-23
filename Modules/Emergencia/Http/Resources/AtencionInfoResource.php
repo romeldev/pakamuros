@@ -16,7 +16,7 @@ class AtencionInfoResource extends JsonResource
     {
         return [
             'IdPaciente' => $this->IdPaciente,
-            
+
             // ATENCION
             'IdAtencion' => $this->IdAtencion,
             'IdTipoServicio' => $this->IdTipoServicio,
@@ -71,6 +71,23 @@ class AtencionInfoResource extends JsonResource
             'EstablecimientoOrigen' => needle($this->datosAdicionales->establecimientoOrigen)->Nombre,
             'FuentaFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
             'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
+
+            'estancias' => $this->estancias->map(function($estancia) {
+                return [
+                    'IdEstanciaHospitalaria' => $estancia->IdEstanciaHospitalaria,
+                    'Secuencia' => $estancia->Secuencia,
+                    'IdCama' => $estancia->IdCama,
+                    'IdServicio' => $estancia->IdServicio,
+                    'IdMedicoOrdena' => $estancia->IdMedicoOrdena,
+                    'IdDiagnostico' => $estancia->IdDiagnostico,
+
+                    'Cama' => $estancia->cama->Codigo,
+                    'Servicio' => $estancia->servicio->Nombre,
+                    'MedicoOrdena' => $estancia->medicoOrdena->empleado->ApellidosNombres,
+                    'Diagnostico' => $estancia->diagnostico,
+                ];
+            }),
+
         ];
     }
 }

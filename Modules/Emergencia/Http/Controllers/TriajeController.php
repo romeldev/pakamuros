@@ -2,17 +2,15 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\SIGHCommon\Paciente;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Requests\TriajeRequest;
+use Modules\Emergencia\Http\Resources\TriajeHistorialResource;
 use Modules\Emergencia\Http\Resources\TriajeResource;
 use Modules\Emergencia\Http\Resources\TriajeShowResource;
-use Modules\Emergencia\Http\Resources\TriajeHistorialResource;
 use Modules\Emergencia\Models\Triaje;
-use Illuminate\Support\Facades\Validator;
 
 class TriajeController extends Controller
 {
@@ -27,7 +25,8 @@ class TriajeController extends Controller
         $query = Triaje::with(['servicio', 'empleado'])->where('IdTipoServicio', $request->IdTipoServicio);
 
         $request->IdTriaje && $query->where('IdTriaje', $request->IdTriaje);
-        $request->Fecha && $query->whereDate('created_at', '=', Carbon::parse($request->Fecha)->format('d-m-Y'));
+        // $request->Fecha && $query->whereDate('created_at', '=', Carbon::parse($request->Fecha)->format('d-m-Y'));
+        $request->Fecha && $query->whereDate('created_at', '=', $request->Fecha);
         $request->NroDocumento && $query->where('NroDocumento', $request->NroDocumento);
         $request->ApellidosNombres && $query->where('ApellidosNombres', 'like', "%$request->ApellidosNombres%");
 

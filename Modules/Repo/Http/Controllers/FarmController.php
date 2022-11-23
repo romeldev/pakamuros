@@ -3,7 +3,7 @@
 namespace Modules\Repo\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\SIGH\SIGHModels\Farmacia\Almacen;
+use App\SIGH\Models\Farmacia\Almacen;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -24,8 +24,9 @@ class FarmController extends Controller
         // exec LitarFarmxTipoSErvicioyServicio 2,70
         $data = Almacen::where('idTipoLocales', 'F')
             ->where('idEstado', 1)
-            ->where('descripcion', 'not like', 'COCHE%')
-            ->where('descripcion', 'not like', 'MALETIN%')
+            ->where('descripcion', 'like', 'FARMACIA%')
+            // ->where('descripcion', 'not like', 'COCHE%')
+            // ->where('descripcion', 'not like', 'MALETIN%')
             ->displaySelect();
         return response()->json(['data' => $data]);
     }

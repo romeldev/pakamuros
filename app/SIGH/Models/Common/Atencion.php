@@ -1,0 +1,327 @@
+<?php
+
+namespace App\SIGH\Models\Common;
+
+use App\Models\ModelSIGH;
+use App\SIGH\Models\Enfermeria\Visita;
+use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\EstadoAtencion;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use App\SIGH\Models\Maestra\Gravedad;
+use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\TipoServicio;
+use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
+use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
+use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
+use Carbon\Carbon;
+use Modules\Emergencia\Models\Triaje;
+
+class Atencion extends ModelSIGH {
+
+    use \Awobaz\Compoships\Compoships;
+
+    protected $table = 'Atenciones';
+
+    protected $primaryKey = 'IdAtencion';
+
+    protected $fillable = [
+        'IdPaciente',
+        'Edad',
+        'FechaIngreso',
+        'HoraIngreso',
+        'IdDestinoAtencion',
+        'IdTipoCondicionAlServicio',
+        'IdTipoCondicionALEstab',
+        'IdServicioIngreso',
+        'IdMedicoIngreso',
+        'IdEspecialidadMedico',
+        'IdMedicoEgreso',
+        'FechaEgreso',
+        'HoraEgreso',
+        'IdOrigenAtencion',
+        'FechaEgresoAdministrativo',
+        'HoraEgresoAdministrativo',
+        'IdCondicionAlta',
+        'IdTipoAlta',
+        'IdServicioEgreso',
+        'IdCamaIngreso',
+        'IdCamaEgreso',
+        'IdTipoGravedad',
+        'IdTipoEdad',
+        'IdCuentaAtencion',
+        'IdTipoServicio',
+        'IdFormaPago',
+        'idFuenteFinanciamiento',
+        'idEstadoAtencion',
+        'EsPacienteExterno',
+        'idSunasaPacienteHistorico',
+        'FyHInicioI',
+        'FyHFinal',
+        'idCondicionMaterna',
+    ];
+
+    protected $casts = [
+        'FechaIngreso' => 'date',
+        'FechaEgreso' => 'date',
+        'FechaEgresoAdministrativo' => 'date',
+
+        'IdPaciente' => 'integer',
+
+        'IdDestinoAtencion' => 'integer',
+        'IdTipoCondicionAlServicio' => 'integer',
+        'IdTipoCondicionALEstab' => 'integer',
+        'IdServicioIngreso' => 'integer',
+        'IdMedicoIngreso' => 'integer',
+        'IdEspecialidadMedico' => 'integer',
+        'IdMedicoEgreso' => 'integer',
+
+        'IdOrigenAtencion' => 'integer',
+
+        'IdCondicionAlta' => 'integer',
+        'IdTipoAlta' => 'integer',
+        'IdServicioEgreso' => 'integer',
+        'IdCamaIngreso' => 'integer',
+        'IdCamaEgreso' => 'integer',
+        'IdTipoGravedad' => 'integer',
+        'IdTipoEdad' => 'integer',
+        'IdCuentaAtencion' => 'integer',
+        'IdTipoServicio' => 'integer',
+        'IdFormaPago' => 'integer',
+        'idFuenteFinanciamiento' => 'integer',
+        'idEstadoAtencion' => 'integer',
+
+        'idSunasaPacienteHistorico' => 'integer',
+        'idCondicionMaterna' => 'integer',
+    ];
+
+    protected $appends = [
+        'IdTipoFinanciamiento'
+    ];
+
+    public function getIdTipoFinanciamientoAttribute()
+    {
+        return $this->IdFormaPago;
+    }
+
+    public function setIdTipoFinanciamientoAttribute($value)
+    {
+        $this->attributes['IdFormaPago'] = $value;
+    }
+
+    public function getIdCuentaAttribute()
+    {
+        return $this->IdCuentaAtencion;
+    }
+
+    public function setIdCuentaAttribute($value)
+    {
+        $this->attributes['IdCuentaAtencion'] = $value;
+    }
+
+    public function triajeIngreso()
+    {
+        return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->where('Tipo', 1)->withDefault();
+    }
+
+    public function origen()
+    {
+        return $this->belongsTo(OrigenAtencion::class, 'IdOrigenAtencion', 'IdOrigenAtencion')->withDefault();
+    }
+
+    public function estado()
+    {
+        return $this->belongsTo(EstadoAtencion::class, 'idEstadoAtencion', 'IdEstadoAtencion')->withDefault();
+    }
+
+    public function tipoEdad()
+    {
+        return $this->belongsTo(Edad::class, 'IdTipoEdad', 'IdTipoEdad')->withDefault();
+    }
+
+    public function tipoServicio()
+    {
+        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio')->withDefault();
+    }
+
+    public function gravedad()
+    {
+        return $this->belongsTo(Gravedad::class, 'IdTipoGravedad', 'IdTipoGravedad')->withDefault();
+    }
+
+    public function solicitudesProcedimientos()
+    {
+        return $this->hasMany(SolicitudProcedimiento::class, 'IdCuenta', 'IdCuentaAtencion');
+    }
+
+    public function recetas()
+    {
+        return $this->hasMany(Receta::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function visitas()
+    {
+        return $this->hasMany(Visita::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function visitasMedicas()
+    {
+        return $this->hasMany(VisitaMedica::class, 'IdAtencion', 'IdAtencion');
+    }
+
+
+    public function recetaGrupos()
+    {
+        return $this->recetas()->with(['servicio', 'medico.empleado'])
+        ->groupBy('idMedicoReceta')
+        ->groupBy('idCuentaAtencion')
+        ->groupBy('idServicioReceta')
+        ->groupBy('FechaReceta')
+        ->select(
+            'idMedicoReceta',
+            'idCuentaAtencion',
+            'idServicioReceta',
+            'FechaReceta'
+        )
+        ->orderBy('FechaReceta', 'desc')
+        ->get();
+    }
+
+    public function tipoFinanciamiento()
+    {
+        return $this->belongsTo(TipoFinanciamiento::class, 'IdFormaPago', 'IdTipoFinanciamiento')->withDefault();
+    }
+
+    public function fuenteFinanciamiento()
+    {
+        return $this->belongsTo(FuenteFinanciamiento::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento')->withDefault();
+    }
+
+    public function datosAdicionales()
+    {
+        return $this->hasOne(AtencionDatosAdicionales::class, 'idAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function datosAdicionalesAlta()
+    {
+        return $this->hasOne(AtencionDatosAdicionalesAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function paciente(): BelongsTo
+    {
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+    }
+
+    // TODO: deprecated
+    public function cuentaAtencion(): BelongsTo
+    {
+        return $this->belongsTo(CuentaAtencion::class, 'IdCuentaAtencion', 'IdCuentaAtencion')->withDefault();
+    }
+
+    public function cuenta(): BelongsTo
+    {
+        return $this->belongsTo(CuentaAtencion::class, 'IdCuentaAtencion', 'IdCuentaAtencion')->withDefault();
+    }
+
+    public function historiaSolicitada(): HasOne
+    {
+        return $this->hasOne(HistoriaSolicitada::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function atencionEmergencia(): HasOne
+    {
+        return $this->hasOne(AtencionEmergencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function atencionDiagnosticos(): HasMany
+    {
+        return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    // @alias
+    public function diagnosticos(): HasMany
+    {
+        return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    // @alias
+    public function nacimientos(): HasMany
+    {
+        return $this->hasMany(AtencionNacimiento::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function diagnosticosEgreso(): HasMany
+    {
+        return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')
+            ->whereHas('subClasificacionDx', function($query){
+                return $query->where('IdTipoServicio', 3);
+            })
+            ->whereIn('IdClasificacionDx', [3, 4, 5]);
+    }
+
+    //TODO: deprecated
+    public function factOrdenServicio()
+    {
+        return $this->hasOne(FactOrdenServicio::class, ['IdPaciente', 'IdCuentaAtencion'], ['IdPaciente', 'IdCuentaAtencion']);
+    }
+
+    public function ordenesServicios()
+    {
+        return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function medicoIngreso()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedicoIngreso', 'IdMedico');
+    }
+
+    public function servicioIngreso()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicioIngreso', 'IdServicio');
+    }
+
+    public function servicioEgreso()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicioEgreso', 'IdServicio');
+    }
+
+    public function estancias(): HasMany
+    {
+        return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function ultimaEstancia()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+    }
+
+    public function getFechaHoraIngresoAttribute()
+    {
+        $fechaHora = Carbon::parse($this->FechaIngreso->format('d-m-Y').' '.$this->HoraIngreso);
+        return $fechaHora;
+    }
+
+    public function getFechaHoraEgresoAttribute()
+    {
+        if($this->FechaEgreso){
+            if($this->HoraEgreso){
+                return Carbon::parse($this->FechaEgreso->format('d-m-Y').' '.$this->HoraEgreso);
+            }else{
+                return $this->FechaEgreso;
+            }
+        }
+        return null;
+    }
+
+    public function getFechaHoraEgresoAdministrativoAttribute()
+    {
+        if($this->FechaEgresoAdministrativo) {
+            if($this->HoraEgresoAdministrativo){
+                return Carbon::parse($this->FechaEgresoAdministrativo->format('d-m-Y').' '.$this->HoraEgresoAdministrativo);
+            }else{
+                return $this->FechaEgresoAdministrativo;
+            }
+        }
+        return null;
+    }
+
+}

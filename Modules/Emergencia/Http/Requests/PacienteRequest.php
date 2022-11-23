@@ -2,10 +2,10 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\SIGH\SIGHCommon\Autogenerado;
-use App\SIGH\SIGHCommon\GeneradorNroHistoriaClinica;
-use App\SIGH\SIGHCommon\Paciente;
-use App\SIGH\SIGHCommon\Parametro;
+use App\SIGH\Models\Common\Autogenerado;
+use App\SIGH\Models\Common\GeneradorNroHistoriaClinica;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Parametro;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use sghTipoNumeracionDeNroHistoria;

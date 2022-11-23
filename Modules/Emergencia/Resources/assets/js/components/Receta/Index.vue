@@ -8,6 +8,7 @@
             :IdServicio="IdServicio"
             :IdMedico="IdMedico"
             :puntosCarga="puntosCarga"
+            :IdVisitaMedica="IdVisitaMedica"
         />
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
@@ -16,6 +17,7 @@
             :diagnosticos="diagnosticos"
             :IdTipoFinanciamiento="IdTipoFinanciamiento"
             :puntosCarga="puntosCarga"
+            :IdVisitaMedica="IdVisitaMedica"
         />
     </div>
 </template>
@@ -32,6 +34,8 @@ export default {
         IdMedico: { type: Number },
         diagnosticos: { type: Array, default: () => [] },
         IdTipoFinanciamiento: { type: Number },
+
+        IdVisitaMedica: { type: Number },
     },
 
     components: {
@@ -42,22 +46,29 @@ export default {
     data() {
         return {
             puntosCarga: [
-                { value: 5, text: 'Farmacia', hasPack: true },
-                { value: 21, text: 'Rayos X', hasPack: true },
-                { value: 20, text: 'Ecografía General', hasPack: false },
-                { value: 23, text: 'Ecografía Obstetricia', hasPack: false },
-                { value: 22, text: 'Tomografía', hasPack: true },
-                { value: 3, text: 'Patologia Clinica', hasPack: true },
-                { value: 2, text: 'Anatomia Patologia', hasPack: true },
-                { value: 11, text: 'Banco Sangre', hasPack: true },
+                { value: 5, text: 'Farmacia' },
+                { value: 21, text: 'Rayos X' },
+                { value: 20, text: 'Ecografía General' },
+                { value: 23, text: 'Ecografía Obstetricia' },
+                { value: 22, text: 'Tomografía' },
+                { value: 2, text: 'Patologia Clinica' },
+                { value: 3, text: 'Anatomia Patologia' },
+                { value: 11, text: 'Banco Sangre' },
             ]
         }
     },
 
     methods: {
-        getData(config) {
-            this.$refs.ResourceList.getData(config)
+        getData(IdVisitaMedica=null) {
+            this.$refs.ResourceList.getData()
+        },
+
+        openForm(config){
+            this.$nextTick(() => {
+                this.$refs.ResourceForm.openForm(config)
+            })
         }
+
     }
 }
 </script>

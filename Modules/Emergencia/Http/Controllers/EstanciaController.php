@@ -2,9 +2,8 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\Estancia;
-use App\SIGH\SIGHNegocios\EstanciaAdmin;
+use App\SIGH\Models\Common\Estancia;
+use App\SIGH\Negocios\EstanciaAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -54,7 +53,7 @@ class EstanciaController extends Controller
 
         DB::connection('sigh')->beginTransaction();
         try {
-            
+
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();

@@ -2,19 +2,19 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\Receta;
-use App\SIGH\SIGHModels\Enfermeria\Variable;
-use App\SIGH\SIGHModels\Enfermeria\Visita;
-use App\SIGH\SIGHNegocios\VisitaAdmin;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\RecetaDetalleView;
+use App\SIGH\Models\Enfermeria\Variable;
+use App\SIGH\Models\Enfermeria\Visita;
+use App\SIGH\Negocios\VisitaAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\VisitaRequest;
 use Modules\Emergencia\Http\Resources\VisitaAtencionResource;
-use Modules\Emergencia\Http\Resources\VisitaResource;
-use App\SIGH\SIGHCommon\RecetaDetalleView;
 use Modules\Emergencia\Http\Resources\VisitaMedicamentoResource;
+use Modules\Emergencia\Http\Resources\VisitaResource;
 
 class VisitaController extends Controller
 {

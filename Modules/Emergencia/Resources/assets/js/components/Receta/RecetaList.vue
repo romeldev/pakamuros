@@ -3,9 +3,9 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
+
+            V: {{ IdVisitaMedica }}
             <v-spacer></v-spacer>
-
-
 
             <v-menu offset-y v-if="showBtnCreate">
                 <template v-slot:activator="{ attrs, on }">
@@ -90,6 +90,7 @@ export default {
         IdServicio: { type: Number },
         IdTipoFinanciamiento: { type: Number },
         puntosCarga: { type: Array, default: () => [] },
+        IdVisitaMedica: { type: Number },
     },
 
     data() {
@@ -109,6 +110,7 @@ export default {
                 { text: 'S', value: 'IdServicio' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Punto', value: 'Punto' },
+                { text: 'VM', value: 'IdVisitaMedica', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -126,7 +128,6 @@ export default {
                 anatomia: 3,
                 patologia: 2,
                 banco: 11,
-                rayos: 21,
                 otrosCpt: 0,
             },
         }
@@ -145,17 +146,19 @@ export default {
             window.open(url, '_blank')
         },
 
-        clickCrud(action='create', item=null, index=null, IdPunto=null) {
+        clickCrud(action='create', item=null, index=null, IdPuntoCarga=null) {
             if(action=='create'){
+                console.log('crear receta con visita medica', this.IdVisitaMedica)
                 item = {
                     IdReceta: null,
                     Fecha: null,
-                    IdPunto: IdPunto,
+                    IdPuntoCarga: IdPuntoCarga,
                     IdCuenta: this.IdCuenta,
                     IdServicio: this.IdServicio,
                     IdMedico: this.IdMedico,
                     IdEstado: 1,
                     detalles: [],
+                    IdVisitaMedica: this.IdVisitaMedica,
                 }
             }else {
                 item = JSON.parse(JSON.stringify(item))
@@ -170,10 +173,11 @@ export default {
                 const params = {
                     IdAtencion: this.IdAtencion,
                     IdCuenta: this.IdCuenta,
+                    IdVisitaMedica: this.IdVisitaMedica
                 }
                 const {data} = await this.form.get('/emergencia/recetas', {params})
                 this.recetas = data.recetas.map(receta => {
-                    receta.Punto = this.getPunto(receta.IdPunto).text
+                    receta.Punto = this.getPunto(receta.IdPuntoCarga).text
                     return receta
                 })
                 this.otrosCpt = data.otrosCpt
@@ -184,21 +188,22 @@ export default {
             }
         },
 
-        getPunto(IdPunto){
-            return this.puntosCarga.find(p => p.value == IdPunto) || {}
+        getPunto(IdPuntoCarga){
+            return this.puntosCarga.find(p => p.value == IdPuntoCarga) || {}
         },
 
         updateItem({action, item, index}){
-            item.Punto = this.getPunto(item.IdPunto).text
-            if(action=='edit'){
-                const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
-                this.recetas.splice(index, 1, item)
-            } else if(action=='delete'){
-                const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
-                this.recetas.splice(index, 1)
-            }else{
-                this.recetas.push(item)
-            }
+            this.getData()
+            // item.Punto = this.getPunto(item.IdPuntoCarga).text
+            // if(action=='edit'){
+            //     const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
+            //     this.recetas.splice(index, 1, item)
+            // } else if(action=='delete'){
+            //     const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
+            //     this.recetas.splice(index, 1)
+            // }else{
+            //     this.recetas.push(item)
+            // }
         }
     }
 }

@@ -2,12 +2,9 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\Servicio;
+use App\SIGH\Models\Common\Servicio;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 
 class AgregarTransferenciaRequest extends FormRequest
 {

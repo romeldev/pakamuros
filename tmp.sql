@@ -1,34 +1,28 @@
+ALTER PROCEDURE [dbo].[RecetasConCabeceraYdetalleSoloCpt] (@IdReceta Integer) AS
 SELECT
     dbo.RecetaCabecera.idReceta,
-    dbo.RecetaCabecera.idMedicoReceta,
-    dbo.RecetaDetalle.idEstadoDetalle,
-    dbo.RecetaEstadosDetalle.Estado,
-    dbo.Medicos.IdEmpleado,
-    dbo.Empleados.ApellidoPaterno,
-    dbo.Empleados.ApellidoMaterno,
-    dbo.Empleados.Nombres,
+    dbo.RecetaCabecera.IdPuntoCarga,
+    dbo.RecetaCabecera.idCuentaAtencion,
+    dbo.RecetaCabecera.idEstado,
     dbo.RecetaDetalle.idItem,
-    dbo.FactCatalogoBienesInsumos.Codigo,
-    dbo.FactCatalogoBienesInsumos.Nombre as Medicamento,
     dbo.RecetaDetalle.CantidadPedida,
-    dbo.RecetaDetalle.CantidadDespachada,
-    dbo.RecetaDetalle.idDosisRecetada,
-    dbo.RecetaDetalle.MotivoAnulacionMedico,
-    '' as Dosis,
-    '' as DatoProrenata
+    dbo.FactCatalogoServicios.Codigo,
+    dbo.FactCatalogoServicios.Nombre,
+    dbo.RecetaDetalle.Precio,
+    dbo.RecetaDetalle.Total,
+    dbo.RecetaCabecera.idComprobantePago,
+    (
+        SELECT
+            TOP 1 dbo.RecetaDetalleItem.DocumentoDespacho
+        FROM
+            dbo.RecetaDetalleItem
+        WHERE
+            dbo.RecetaDetalleItem.idReceta = dbo.RecetaCabecera.idReceta
+    ) AS DocumentoDespacho,
+    dbo.RecetaDetalle.observaciones
 FROM
-    dbo.RecetaCabecera
-    INNER JOIN dbo.RecetaDetalle ON dbo.RecetaCabecera.idReceta = dbo.RecetaDetalle.idReceta
-    INNER JOIN dbo.RecetaEstadosDetalle ON dbo.RecetaDetalle.idEstadoDetalle = dbo.RecetaEstadosDetalle.idEstadoDetalle
-    INNER JOIN dbo.FactCatalogoBienesInsumos ON dbo.RecetaDetalle.idItem = dbo.FactCatalogoBienesInsumos.IdProducto
-    INNER JOIN dbo.Medicos ON dbo.RecetaCabecera.idMedicoReceta = dbo.Medicos.IdMedico
-    INNER JOIN dbo.Empleados ON dbo.Medicos.IdEmpleado = dbo.Empleados.IdEmpleado
-WHERE dbo.RecetaCabecera.IdPuntoCarga = 5
-    and dbo.RecetaCabecera.IdEstado = 2
-    and dbo.RecetaCabecera.FechaReceta <= @FechaVisita
-    and not dbo.RecetaDetalle.CantidadDespachada is null
-
-    AND (
-        dbo.RecetaCabecera.idCuentaAtencion = @IdCuentaAtencion
-        and dbo.RecetaDetalle.idDosisRecetada is not null
-    )
+    dbo.FactCatalogoServicios
+    RIGHT OUTER JOIN dbo.RecetaDetalle ON dbo.FactCatalogoServicios.IdProducto = dbo.RecetaDetalle.idItem
+    LEFT OUTER JOIN dbo.RecetaCabecera ON dbo.RecetaDetalle.idReceta = dbo.RecetaCabecera.idReceta
+WHERE
+    dbo.RecetaCabecera.idReceta = @IdReceta

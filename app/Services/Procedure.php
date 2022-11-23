@@ -2,9 +2,8 @@
 
 namespace App\Services;
 
+use App\SIGH\Models\Common\Servicio;
 use Illuminate\Support\Facades\DB;
-
-use App\SIGH\SIGHCommon\Servicio;
 
 class Procedure
 {

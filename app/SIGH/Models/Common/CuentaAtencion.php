@@ -1,0 +1,55 @@
+<?php
+
+namespace App\SIGH\Models\Common;
+
+use App\Models\ModelSIGH;
+use App\SIGH\Models\Maestra\EstadoCuenta;
+
+class CuentaAtencion extends ModelSIGH {
+
+    protected $table = 'FacturacionCuentasAtencion';
+
+    protected $primaryKey = 'IdCuentaAtencion';
+
+    protected $fillable = [
+        'TotalPorPagar',
+        'IdEstado',
+        'TotalPagado',
+        'TotalAsegurado',
+        'TotalExonerado',
+        'HoraCierre',
+        'FechaCierre',
+        'HoraApertura',
+        'FechaApertura',
+        'IdPaciente',
+        'FechaCreacion',
+
+        // (new)
+        'IdUsuarioCrea',
+        'IdUsuarioModifica',
+        'FechaModificacion',
+    ];
+
+    protected $casts = [
+        'IdEstado' => 'integer',
+        'IdPaciente' => 'integer',
+        'FechaApertura' => 'date',
+        'FechaCierre' => 'date',
+        'FechaCreacion' => 'datetime',
+        'IdUsuarioCrea' => 'integer',
+        'IdUsuarioModifica' => 'integer',
+        'FechaModificacion' => 'datetime',
+    ];
+
+    public function estado()
+    {
+        return $this->belongsTo(EstadoCuenta::class, 'IdEstado', 'IdEstado')->withDefault();
+    }
+
+    public function orderServicioAdmisionEmergencia()
+    {
+        return $this->hasOne(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion')
+            ->where('IdPuntoCarga', 10)
+            ->withDefault(['IdPuntoCarga' => 10]);
+    }
+}

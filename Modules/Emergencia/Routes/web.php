@@ -44,24 +44,24 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');
     Route::get('/atenciones/{atencion}/info-estancias', 'AtencionController@infoEstancias');
     Route::get('/atenciones/{atencion}/show-in-consulta', 'AtencionController@showInConsulta');
+    Route::get('/atenciones/{atencion}/show-in-alta', 'AtencionController@showInAlta');
 
+    //ALTA
+    Route::put('/atenciones/{atencion}/alta', 'AtencionController@saveAlta');
+    Route::delete('/atenciones/{atencion}/alta', 'AtencionController@deleteAlta');
 
     // ANAMNESIS
     Route::get('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@getAnamnesis');
     Route::post('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@saveAnamnesis');
 
-
-
     Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
     Route::post('/admision/validar-infeccion-intrahos', 'AtencionControllerOId@validarInfeccionIntrahos');
-
 
     Route::get('/transferencias', 'TransferenciaController@index');
     Route::post('/transferencias', 'TransferenciaController@store');
     Route::delete('/transferencias/{IdEstancia}', 'TransferenciaController@destroy');
 
     Route::post('/transferencias/{IdEstancia}/recibir', 'TransferenciaController@recibir');
-
 
     //OK
     Route::apiResource('/pacientes', 'PacienteController');
@@ -71,6 +71,7 @@ Route::prefix('emergencia')->group(function() {
 
     Route::get('/pacientes/{paciente}/antecedentes', 'PacienteController@getAntecedentes');
     Route::post('/pacientes/{paciente}/antecedentes', 'PacienteController@updateAntecedentes');
+    Route::get('/pacientes/{paciente}/episodios-clinicos', 'PacienteController@getEpisodiosClinicos');
 
     // RECETA
     Route::apiResource('/recetas', 'RecetaController');
@@ -93,17 +94,24 @@ Route::prefix('emergencia')->group(function() {
     ])->only(['index', 'store', 'show', 'destroy']);
     Route::put('/estancias/{estancia}/receive', 'EstanciaController@receive');
 
-
     // TRIAJES
     Route::get('/triajes/historial', 'TriajeController@historial');
     Route::apiResource('/triajes', 'TriajeController');
     Route::get('/triajes/foto/{IdTriaje}', 'TriajeController@foto');
 
-
-
-    // VISITAS
+    // VISITAS ENFERMERIA
     Route::apiResource('/atenciones/{IdCuenta}/visitas', 'VisitaController');
     Route::get('/atenciones/{IdCuenta}/visitas/data/sv', 'VisitaController@getDataSV');
     Route::get('/atenciones/{IdCuenta}/visitas/admin/medicamentos', 'VisitaController@adminMedicamentos');
 
+
+    Route::apiResource('/visitas-medicas', 'VisitaMedicaController')
+    ->parameters([
+        // 'visitas_medica' => 'visita_medica'
+        'visitas_medica' => 'visita'
+    ]);
+
+
+    Route::get('/visitas-medicas/{visitaMedica}/recetas-previas', 'VisitaMedicaController@recetasPrevias');
+    Route::get('/visitas-medicas/{visitaMedica}/recetas-previas/{receta}', 'VisitaMedicaController@recetaPreviaDetalle');
 });

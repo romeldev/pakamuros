@@ -41,6 +41,7 @@
 export default {
     props: {
         IdAtencion: { type: Number },
+        diagnosticos: { type: Array, default: () => [] },
     },
 
     data() {
@@ -84,7 +85,7 @@ export default {
                 }
                 const {data} = await this.form.get('/emergencia/atencion-diagnosticos', {params})
                 this.items = data.data
-                this.$emit('refresh:items', this.items)
+                // this.$emit('update:diagnosticos', this.items)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -103,7 +104,7 @@ export default {
                 this.items.push(item)
             }
 
-            this.$emit('refresh:items', this.items)
+            // this.$emit('refresh:diagnosticos', this.items)
         },
     }
 }

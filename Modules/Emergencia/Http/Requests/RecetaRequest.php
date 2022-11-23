@@ -25,21 +25,21 @@ class RecetaRequest extends FormRequest
             'IdServicio' => 'required',
             'IdMedico' => 'required',
             'IdCuenta' => 'required',
-            'IdPunto' => 'required',
+            'IdPuntoCarga' => 'required',
             'detalles' => 'required|array|min:1',
         ];
 
-        if($this->IdPunto==5){
-            $rules["detalles.*.IdItem"] = [ 'required' ];
+        if($this->IdPuntoCarga==5){
+            $rules["detalles.*.IdProducto"] = [ 'required' ];
             $rules["detalles.*.IdDiagnostico"] = [ 'required' ];
             $rules["detalles.*.Cantidad"] = [ 'required', 'integer', 'gt:0' ];
             $rules["detalles.*.IdDosis"] = [ 'required'];
             $rules["detalles.*.IdVia"] = [ 'required'];
-        } else if($this->IdPunto==0) {// Otros CPT
-            $rules["detalles.*.IdItem"] = [ 'required' ];
+        } else if($this->IdPuntoCarga==0) {// Otros CPT
+            $rules["detalles.*.IdProducto"] = [ 'required' ];
             $rules["detalles.*.Cantidad"] = [ 'required', 'integer', 'gt:0' ];
         }else{
-            $rules["detalles.*.IdItem"] = [ 'required' ];
+            $rules["detalles.*.IdProducto"] = [ 'required' ];
             $rules["detalles.*.IdDiagnostico"] = [ 'required' ];
             $rules["detalles.*.Cantidad"] = [ 'required', 'integer', 'gt:0' ];
         }

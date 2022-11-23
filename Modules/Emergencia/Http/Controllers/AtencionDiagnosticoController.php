@@ -2,8 +2,8 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\SIGHCommon\AtencionDiagnostico;
-use App\SIGH\SIGHMaster\SubClasificacionDx;
+use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -18,8 +18,16 @@ class AtencionDiagnosticoController extends Controller
             'IdAtencion' => 'required'
         ]);
 
-        $data = AtencionDiagnostico::with(['diagnostico', 'subClasificacionDx'])
-            ->where('IdAtencion', $request->IdAtencion)->get();
+        $query = AtencionDiagnostico::with(['diagnostico', 'subClasificacionDx'])
+            ->where('IdAtencion', $request->IdAtencion);
+
+        if($request->IdVisitaMedica){
+            $query->where('IdVisitaMedica', $request->IdVisitaMedica);
+        }else {
+            $query->whereNull('IdVisitaMedica');
+        }
+
+        $data = $query->orderBy('IdAtencionDiagnostico', 'desc')->get();
 
         return AtencionDiagnosticoResource::collection($data);
     }
@@ -28,11 +36,13 @@ class AtencionDiagnosticoController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $subClasificacionDx = SubClasificacionDx::find($request->IdSubclasificacionDx);
+            $subClasificacionDx = SubClasificacionDx::find($request->IdSubClasificacionDx);
             $atencionDiagnostico = new AtencionDiagnostico();
+            $atencionDiagnostico->IdVisitaMedica = $request->IdVisitaMedica;
             $atencionDiagnostico->IdAtencion = $request->IdAtencion;
             $atencionDiagnostico->IdDiagnostico = $request->IdDiagnostico;
-            $atencionDiagnostico->IdSubclasificacionDx = $subClasificacionDx->IdSubclasificacionDx;
+            $atencionDiagnostico->IdSubclasificacionDx = $request->IdSubClasificacionDx;
+            $atencionDiagnostico->idordenDx = $request->IdOrdenDx;
             $atencionDiagnostico->IdClasificacionDx = $subClasificacionDx->IdClasificacionDx;
             $atencionDiagnostico->GrupoHIS = 0;
             $atencionDiagnostico->SubGrupoHIS = 0;
@@ -55,9 +65,10 @@ class AtencionDiagnosticoController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $subClasificacionDx = SubClasificacionDx::find($request->IdSubclasificacionDx);
+            $subClasificacionDx = SubClasificacionDx::find($request->IdSubClasificacionDx);
             $atencionDiagnostico->IdDiagnostico = $request->IdDiagnostico;
-            $atencionDiagnostico->IdSubclasificacionDx = $subClasificacionDx->IdSubclasificacionDx;
+            $atencionDiagnostico->IdSubclasificacionDx = $request->IdSubClasificacionDx;
+            $atencionDiagnostico->idordenDx = $request->IdOrdenDx;
             $atencionDiagnostico->IdClasificacionDx = $subClasificacionDx->IdClasificacionDx;
             $atencionDiagnostico->save();
             // return new AtencionDiagnosticoResource($atencionDiagnostico);

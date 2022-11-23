@@ -3,16 +3,16 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\TicketGenerator;
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\Diagnostico;
-use App\SIGH\SIGHCommon\Medico;
-use App\SIGH\SIGHCommon\Receta;
-use App\SIGH\SIGHCommon\Servicio;
-use App\SIGH\SIGHMaster\RecetaDosis;
-use App\SIGH\SIGHMaster\RecetaEstado;
-use App\SIGH\SIGHMaster\RecetaVia;
-use App\SIGH\SIGHNegocios\RecetaAdmin;
-use App\SIGH\SIGHNegocios\SolicitudProcAdmin;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\RecetaDosis;
+use App\SIGH\Models\Maestra\RecetaEstado;
+use App\SIGH\Models\Maestra\RecetaVia;
+use App\SIGH\Negocios\RecetaAdmin;
+use App\SIGH\Negocios\SolicitudProcAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -30,12 +30,17 @@ class RecetaController extends Controller
         $atencion = Atencion::with(['solicitudesProcedimientos.producto'])->firstWhere('IdCuentaAtencion', $request->IdCuenta);
 
         $recetas = Receta::with([
-            'detalles.diagnostico',
+            'detallesV.diagnostico',
             'servicio',
             'medico',
             'estado',
         ])->where('idCuentaAtencion', $request->IdCuenta)
         ->orderBy('idReceta', 'desc')
+        ->when($request->IdVisitaMedica, function($query) use($request){
+            return $query->where('IdVisitaMedica', $request->IdVisitaMedica);
+        }, function($query) {
+            // return $query->whereNull('IdVisitaMedica');
+        })
         ->get();
 
         $data['recetas'] = RecetaResource::collection($recetas);
@@ -96,15 +101,30 @@ class RecetaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
 
-            if($request->IdPunto!=0) {
+            if($request->IdPuntoCarga!=0) {
                 $receta = (new RecetaAdmin())->saveData(
-                    $request->IdPunto,
+                    $request->IdPuntoCarga,
                     now(),
                     $request->IdCuenta,
                     $request->IdServicio,
                     $request->IdMedico,
                     $request->detalles,
+                    $request->IdVisitaMedica,
                 );
+
+                // $extraRecetas = [];
+                // if( isset($request->extraRecetas[0])){
+                //     foreach($request->extraRecetas as $row) {
+                //         $extraRecetas[] = (new RecetaAdmin())->saveData(
+                //             $row['IdPuntoCarga'],
+                //             now(),
+                //             $row['IdCuenta'],
+                //             $row['IdServicio'],
+                //             $row['IdMedico'],
+                //             $row['detalles'],
+                //         );
+                //     }
+                // }
             }else {
                 $receta = (new SolicitudProcAdmin())->saveData(
                     now(),
@@ -126,7 +146,7 @@ class RecetaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $receta->saveData(
-                $request->IdPunto,
+                $request->IdPuntoCarga,
                 now(),
                 $request->IdCuenta,
                 $request->IdServicio,
@@ -144,6 +164,9 @@ class RecetaController extends Controller
 
     public function show(Receta $receta)
     {
+        //TODO: cargar resultados solo para imagenes
+        // $receta->loadResult();
+        //cargar recetas
         return new RecetaResource($receta);
     }
 

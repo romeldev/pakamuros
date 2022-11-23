@@ -30,5 +30,35 @@ export default {
                 IdAtencion,
             })
         },
+
+        // paquetesFarmacia({ dispatch }) {
+        //     return dispatch('fetch', {
+        //         resource: 'paquetesFarmacia',
+        //     })
+        // },
+
+        // paquetesServicios({ dispatch }) {
+        //     return dispatch('fetch', {
+        //         resource: 'paquetesServicios',
+        //     })
+        // },
+
+        paquetes({ dispatch }) {
+            return dispatch('fetch', {
+                resource: 'catalogoPaquetes',
+            })
+        },
+
+        medicamentos({ dispatch }) {
+            return dispatch('fetch', {
+                resource: 'medicamentos',
+            })
+        },
+
+        procedimientos({ dispatch }) {
+            return dispatch('fetch', {
+                resource: 'procedimientos',
+            })
+        },
     },
 }

@@ -2,8 +2,8 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\SIGH\SIGHModels\Enfermeria\catalogoVariable;
-use App\SIGH\SIGHModels\Enfermeria\Variable;
+use App\SIGH\Models\Enfermeria\catalogoVariable;
+use App\SIGH\Models\Enfermeria\Variable;
 use Illuminate\Foundation\Http\FormRequest;
 
 class VisitaRequest extends FormRequest

@@ -90,5 +90,14 @@ export default {
                 resource: 'paquetes',
             })
         },
+
+        preciosSaldosDinamic({ dispatch }, {IdTipoFinanciamiento, Items, IdFarmacia=null}) {
+            return dispatch('fetch', {
+                resource: 'preciosSaldosDinamic',
+                IdTipoFinanciamiento,
+                Items,
+                IdFarmacia,
+            })
+        },
     },
 }

@@ -2,22 +2,23 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\SIGHCommon\Atencion;
-use App\SIGH\SIGHCommon\AtencionEmergencia;
-use App\SIGH\SIGHNegocios\AtencionAdmin;
-use App\SIGH\SIGHNegocios\AtencionEmerg;
-use App\SIGH\SIGHNegocios\ReporteCaja;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\AtencionEmergencia;
+use App\SIGH\Negocios\AltaAdmin;
+use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Http\Requests\AltaRequest;
 use Modules\Emergencia\Http\Requests\AtencionRequest;
 use Modules\Emergencia\Http\Resources\AnamnesisResource;
+use Modules\Emergencia\Http\Resources\AtencionAltaResource;
 use Modules\Emergencia\Http\Resources\AtencionEnRecetaResource;
 use Modules\Emergencia\Http\Resources\AtencionFormResource;
 use Modules\Emergencia\Http\Resources\AtencionInfoResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
-use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 use Modules\Emergencia\Http\Resources\AtencionShowInConsultaResource;
+use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 
 class AtencionController extends Controller
 {
@@ -151,6 +152,17 @@ class AtencionController extends Controller
         return new AtencionShowInConsultaResource($atencion);
     }
 
+    public function showInAlta(Atencion $atencion)
+    {
+        $atencion->load([
+            'paciente',
+            'diagnosticosEgreso.diagnostico',
+            'diagnosticosEgreso.subClasificacionDx',
+            'diagnosticosEgreso.ordenDx',
+        ]);
+        return new AtencionAltaResource($atencion);
+    }
+
     public function destroy($id)
     {
         dd('destroy', $id);
@@ -158,6 +170,12 @@ class AtencionController extends Controller
 
     public function info(Atencion $atencion)
     {
+        $atencion->load([
+            'estancias.servicio',
+            'estancias.medicoOrdena.empleado',
+            'estancias.cama',
+            'estancias.diagnostico',
+        ]);
         return new AtencionInfoResource($atencion);
     }
 
@@ -203,6 +221,36 @@ class AtencionController extends Controller
             $atencionEmergencia->save();
             DB::connection('sigh')->commit();
             return new AnamnesisResource($atencionEmergencia);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+
+    public function saveAlta(AltaRequest $request, $IdAtencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $atencion = AltaAdmin::save($IdAtencion);
+
+            dd('ok!');
+
+            DB::connection('sigh')->commit();
+            // return new AnamnesisResource($atencionEmergencia);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function deleteAlta(Request $request, $IdAtencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            dd('revertir alta');
+            DB::connection('sigh')->commit();
+            // return new AnamnesisResource($atencionEmergencia);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

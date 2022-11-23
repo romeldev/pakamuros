@@ -10,18 +10,49 @@
             <v-card-title>
                 <v-icon v-if="icon" left>{{ icon }}</v-icon>
                 {{ title }}
-
-                P: {{ this.form.IdPuntoCarga}}
                 <v-spacer></v-spacer>
-                <v-text-field solo dense single-line
-                    type="search"
-                    label="Buscar..."
-                    v-model="search"
-                    hide-details="auto"
-                    :error="form.errors.has('search')"
-                    :error-message="form.errors.get('search')"
-                ></v-text-field>
+                <v-btn icon @click="closeForm()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
             </v-card-title>
+            <v-card-text>
+                <v-row>
+                    <v-col cols="12" sm="6">
+                        <v-select solo dense single-line
+                            :items="_diagnosticos"
+                            label="Diagnostico"
+                            v-model="form.IdDiagnostico"
+                            hide-details="auto"
+                            :error="form.errors.has('IdDiagnostico')"
+                            :error-messages="form.errors.get('IdDiagnostico')"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-text-field solo dense single-line
+                            type="search"
+                            label="Buscar"
+                            v-model="search"
+                            hide-details="auto"
+                            :error="form.errors.has('search')"
+                            :error-message="form.errors.get('search')"
+                            @search="getData()"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" v-if="_esFarmacia">
+                        <v-select solo dense single-line
+                            :items="_farmacias"
+                            label="Farmacia"
+                            v-model="form.IdFarmacia"
+                            hide-details="auto"
+                            :error="form.errors.has('IdFarmacia')"
+                            :error-messages="form.errors.get('IdFarmacia')"
+                        ></v-select>
+                    </v-col>
+                    <v-col>
+                        <pre>{{ form.data() }}</pre>
+                    </v-col>
+                </v-row>
+            </v-card-text>
             <v-card-text class="px-0 pb-0">
                 <!-- @item-expanded="clickExpanded" -->
                 <v-data-table  dense
@@ -31,21 +62,25 @@
                     :loading="loading"
                     :search="search"
                     disable-sort
-                    disable-pagination
-                    hide-default-footer
 
                     item-key="IdFactPaquete"
                     show-expand
                     single-expand
                 >
+                    <template v-slot:[`footer.prepend`]="">
+                        prepend
+                    </template>
+
                     <template v-slot:[`item.Importe`]="{ item }" >
                         {{ parseFloat(item.Importe).toFixed(2) }}
                     </template>
 
-                    <template v-slot:[`item.select`]="{ item }" >
-                        <v-btn icon small @click="selectItem(item)"
+                    <template v-slot:[`item.select`]="{ item, index }" >
+                        <v-btn icon small
+                            @click="selectItem(item, index)"
+                            :loading="loadingPrecios  && index==selectedIndex"
+                            :disabled="loadingPrecios  && index!=selectedIndex"
                             title="Seleccionar"
-                            :disabled="selecting"
                         >
                             <v-icon small>mdi-cursor-pointer</v-icon>
                         </v-btn>
@@ -75,17 +110,17 @@
 
                 </v-data-table>
             </v-card-text>
-
-            <v-card-actions>
-                <v-spacer></v-spacer>
-                <v-btn text @click="closeForm()">Cancelar</v-btn>
-            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
 
 <script>
 export default {
+    props: {
+        diagnosticos: { type: Array, default: () => [] },
+        farmacias: { type: Array, default: () => [] },
+    },
+
     data() {
         return {
             icon: 'mdi-cube',
@@ -95,8 +130,12 @@ export default {
 
             dialog: false,
             search: "",
+
             form: new Form({
                 IdPuntoCarga: null,
+                IdTipoFinanciamiento: null,
+                IdFarmacia: null,
+                IdDiagnostico: null,
             }),
 
             headers: [
@@ -104,7 +143,7 @@ export default {
                 { value: 'IdPuntoCarga', text: 'PUNTO' },
                 { value: 'Codigo', text: 'CODIGO' },
                 { value: 'Descripcion', text: 'DESCRIPCION' },
-                { value: 'Importe', text: 'IMPORTE', align: 'right' },
+                // { value: 'Importe', text: 'IMPORTE', align: 'right' },
                 { text: '', value: 'data-table-expand' },
             ],
 
@@ -112,15 +151,18 @@ export default {
                 { value: 'IdPuntoCarga', text: 'PUNTO' },
                 { value: 'Codigo', text: 'CODIGO' },
                 { value: 'Nombre', text: 'DESCRIPCION' },
-                { value: 'Cantidad', text: 'CANT', align: 'right' },
-                { value: 'Precio', text: 'PRECIO', align: 'right' },
-                { value: 'Importe', text: 'IMPORTE', align: 'right' },
+                // { value: 'Cantidad', text: 'CANT', align: 'right' },
+                // { value: 'Precio', text: 'PRECIO', align: 'right' },
+                // { value: 'Importe', text: 'IMPORTE', align: 'right' },
             ],
 
             items: [],
             loadedItems: false,
+            loadingPrecios : false,
+            selectedIndex: null,
 
-            selecting: false
+            IdDiagnostico: null,
+            ErrorDiagnostico: null,
         }
     },
 
@@ -128,18 +170,91 @@ export default {
         _items() {
             return this.items.filter(x => x.IdPuntoCarga == this.form.IdPuntoCarga)
             // return this.items
+        },
+
+        _diagnosticos() {
+            return this.diagnosticos.map(x => {
+                return {
+                    'value': x.IdDiagnostico,
+                    'text': `${x.Codigo} - ${x.Diagnostico}`,
+                }
+            })
+        },
+
+        _farmacias(){
+            return [
+                { text: 'TODOS LOS ITEMS', value: -1 },
+                { text: 'SOLO ITEMS CON SALDOS', value: 0 },
+                ...this.farmacias
+            ]
+        },
+
+        _esFarmacia() {
+            return this.form.IdPuntoCarga == 5
         }
     },
 
     methods: {
-        async selectItem(item) {
-            // console.log('item seleccionado', item)
+        validarDatos() {
+            this.form.clear()
+            this.form.IdDiagnostico===null && this.form.errors.set('IdDiagnostico', 'Seleccione un diagnostico')
+            this._esFarmacia && this.form.IdFarmacia===null && this.form.errors.set('IdFarmacia', 'Seleccione loadingPreciosuna farmacia')
+            return this.form.errors.any()==false
+        },
+
+        async selectItem(item, index) {
+            this.selectedIndex = index
+
+            if(this.validarDatos()==false) return
+
+            const detalles = item.items
+                .filter(x => x.IdPuntoCarga == this.form.IdPuntoCarga) // TODO: forzar a seleccionar solo detalles con el mismo punto que el paquete
+                .map(x => {
+                    return {
+                        IdProducto: x.IdProducto,
+                        Codigo: x.Codigo,
+                        Nombre: x.Nombre,
+                        Cantidad: x.Cantidad,
+                        IdPuntoCarga: x.IdPuntoCarga,
+                    }
+                })
+
+            const result = await this.getPrecioStock(detalles)
+
+            if(result=='error') return
+
+            item.IdPuntoCarga = this.form.IdPuntoCarga
+            item.items = result.map(x => {
+                return { ...x,
+                    IdDiagnostico: this.form.IdDiagnostico,
+                }
+            })
             this.$emit('click:select', {item})
         },
 
-        openForm(IdPuntoCarga) {
+        async getPrecioStock( items ) {
+            try {
+                this.loadingPrecios = true
+                const {data} = await axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
+                    IdTipoFinanciamiento: this.form.IdTipoFinanciamiento,
+                    items: items,
+                    IdFarmacia: (this.form.IdFarmacia>0? this.form.IdFarmacia: null)
+                })
+                return data.data
+            } catch (error) {
+                this.$toast('Error', 'No se pudo obtener precios de items')
+                return 'error'
+            } finally {
+                this.loadingPrecios = false
+            }
+        },
+
+        openForm(IdPuntoCarga, IdTipoFinanciamiento) {
             this.form.IdPuntoCarga = IdPuntoCarga
+            this.form.IdTipoFinanciamiento = IdTipoFinanciamiento
             this.dialog = true
+
+            if(this._esFarmacia) this.form.IdFarmacia = -1
 
             if(!this.loadedItems) {
                 this.getData()
@@ -149,11 +264,15 @@ export default {
         closeForm() {
             this.clearForm();
             this.dialog = false
+            this.form.IdFarmacia = null
         },
 
         clearForm() {
             this.form.clear()
             this.form.reset()
+            this.form.IdTipoFinanciamiento = null
+            this.form.IdDiagnostico = null
+            this.form.IdFarmacia = null
         },
 
         async getData() {
@@ -168,46 +287,6 @@ export default {
                 this.loading = false
             }
         },
-
-
-        // TODO: ya no se usa
-        async buscarProductos(paquete) {
-            try {
-                this.loadingPack = true
-                const {data} = await this.form.get(`/buscar/paquetes/${paquete.idFactPaquete}`)
-                paquete.productos = data.items
-                paquete.productosCargados = true
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingPack = false
-            }
-        },
-
-        // TODO: ya no se usa
-        async buscar() {
-            try {
-                this.loading = true
-                this.items = []
-                const params = {
-                    ...this.form.data()
-                }
-                const {data} = await this.form.get('/buscar/paquetes', {params})
-
-                this.items = data.paquetes.map( x => {
-                    x.productos = []
-                    x.productosCargados = false
-                    x.idFactPaquete = parseInt(x.idFactPaquete)
-                    return x;
-                })
-
-
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
-        }
     }
 }
 </script>

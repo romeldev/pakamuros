@@ -22,17 +22,14 @@ use App\Models\Paciente;
 use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
-use App\SIGH\SIGHMaster\CentroPoblado as SIGHMasterCentroPoblado;
-use App\SIGH\SIGHMaster\DocIdentidad;
-use App\SIGH\SIGHMaster\TipoServicio;
-use App\SIGH\SIGHModels\SIS\TipoDocumento;
-use App\SIGH\SIGHModels\SIS\TipoFormato;
+use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
+use App\SIGH\Models\SIS\TipoDocumento;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use Modules\BancoSangre\Models\TiposDonante;
 use sghTipoEstados;
 use sghTipoServicio;
-use Illuminate\Support\Facades\Validator;
 
 class CommonController extends Controller
 {
@@ -225,7 +222,7 @@ class CommonController extends Controller
             'dni' => 'required|digits:8',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
-    
+
         $persona = (array) RENIEC::searchDNI(request()->dni);
         if(count($persona)) {
             $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona ];
@@ -237,7 +234,7 @@ class CommonController extends Controller
 
 
     public function getMetaConsultaFiliacionSis(Request $request) {
-        $data['documentos'] = TipoDocumento::whereIn('ide_IdTipoDocumento', [1,3])->orderBy('ide_IdTipoDocumento')->displaySelect(); 
+        $data['documentos'] = TipoDocumento::whereIn('ide_IdTipoDocumento', [1,3])->orderBy('ide_IdTipoDocumento')->displaySelect();
         $data['formatos'] = ProcedureSIS::TipoFormatoSIS()->map(function($item, $index) {
             return [
                 'value' => $index.'-'.$item->lot_IdTablaSiasis,

@@ -105,11 +105,8 @@ Route::group(['prefix' => 'buscar'], function () {
     Route::get('paciente-sis', 'BuscarController@searchPacienteSIS');
     Route::get('medicamentos', 'BuscarController@searchMedicamentos');
     Route::get('procedimientos', 'BuscarController@searchProcedimientos');
-    Route::get('paquetes', 'BuscarController@searchPaquetes');
-    Route::get('paquetes/{IdPaquete}', 'BuscarController@searchPaqueteDetalles');
     Route::get('medicamentos/precios', 'BuscarController@searchMedicamentosPrecios');
     Route::get('medicamentos/saldos', 'BuscarController@searchMedicamentosSaldos');
-    Route::get('medicamentos/precios-saldos', 'BuscarController@searchMedicamentosPreciosSaldos');
     Route::post('medicamentos/precios-saldos-dinamic', 'BuscarController@searchMedicamentosPreciosSaldosDinamic');
     Route::get('persona', 'BuscarController@searchPersona');
 

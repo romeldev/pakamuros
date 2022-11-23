@@ -2,26 +2,31 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Services\Procedure;
-use App\Services\ProcedureSIS;
 use App\Services\SISFiliacionService;
-
-use App\SIGH\SIGHCommon\Cama;
-use App\SIGH\SIGHCommon\CamaMovimiento;
-
-use App\SIGH\SIGHCommon\Medico;
-use App\SIGH\SIGHCommon\MedicoEspecialidad;
-use App\SIGH\SIGHCommon\Receta;
-use App\SIGH\SIGHCommon\RecetaDetalleView;
-use App\SIGH\SIGHCommon\Servicio;
-use App\SIGH\SIGHCommon\SisFiliacion;
-use App\SIGH\SIGHCommon\Tarifa;
-use App\SIGH\SIGHMaster\CatalogoPaquete;
-use App\SIGH\SIGHMaster\Especialidad;
+use App\SIGH\SIGHGalen\EdadDemo;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\CamaMovimiento;
+use App\SIGH\Models\Common\EpisodioDetalle;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\MedicoEspecialidad;
+use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\RecetaDetalleView;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\SisFiliacion;
+use App\SIGH\Models\Common\VisitaMedica;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoPaquete;
+use App\SIGH\Models\Facturacion\CatalogoPaqueteDetalleV;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
+use App\SIGH\Models\Facturacion\PuntoCarga;
+use App\SIGH\Models\Farmacia\Almacen;
+use App\SIGH\Models\Farmacia\Saldo;
+use App\SIGH\Models\Maestra\Especialidad;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-
+use Modules\BancoSangre\Models\Catalogo;
 
 class TestController extends Controller
 {
@@ -29,15 +34,57 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $paquetes = CatalogoPaquete::with(['detalles.producto', 'items'])->get()->append('Precio');
+            
 
-            dd($paquetes->toArray());
+            $atencion = Atencion::find(373346);
+
+
+            dd($atencion->estancias);
+
+
+
 
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             dd($e->getMessage());
         }
+    }
+
+    public function getPaquetesFarmacia()
+    {
+        $paquetesFarm = CatalogoPaquete::farmacia()
+            ->with([
+                'items.farmPrecios',
+                'items.farmSaldos',
+            ])
+            ->first();
+        // dd($paquetesFarm->toArray());
+
+        $paquetesServ = CatalogoPaquete::servicios()
+            ->with([
+                'items.servPrecios',
+            ])
+            ->get();
+
+        dd($paquetesServ->toArray());
+
+
+
+        
+
+    
+        dd($paquetesFarm->toArray());
+
+
+        $medicamentos = CatalogoBienInsumoHosp::with([
+            'items.farmPrecios',
+            'items.farmSaldos',
+        ])->get();
+
+        dd($medicamentos->toArray());
+
+        // dd($paquetes->toArray());
     }
 
     public function consultarMedicamentosAdministrados()

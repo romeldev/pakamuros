@@ -6,9 +6,9 @@ use App\Exports\CommonExport;
 use App\Helpers\Needle;
 use App\Helpers\PeriodoHelper;
 use App\Models\Auditoria;
-use App\SIGH\SIGHCommon\Parametro;
-use Illuminate\Pagination\Paginator;
+use App\SIGH\Models\Common\Parametro;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -129,12 +129,12 @@ function parametroClass()
     return Parametro::class;
 }
 
-function parametro($IdParametro, $onlyValue=true)
+function parametro($IdParametro, $attribute='ValorTexto')
 {
     $parametro = Parametro::find($IdParametro);
 
-    if($onlyValue){
-        return $parametro? $parametro->ValorTexto: null;
+    if($attribute){
+        return $parametro? $parametro->$attribute: null;
     }
     return $parametro;
 }

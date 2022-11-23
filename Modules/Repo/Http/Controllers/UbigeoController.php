@@ -3,11 +3,11 @@
 namespace Modules\Repo\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\SIGH\Models\Maestra\CentroPoblado;
+use App\SIGH\Models\Maestra\Departamento;
+use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Maestra\Provincia;
 use Illuminate\Http\Request;
-use App\SIGH\SIGHMaster\CentroPoblado;
-use App\SIGH\SIGHMaster\Departamento;
-use App\SIGH\SIGHMaster\Distrito;
-use App\SIGH\SIGHMaster\Provincia;
 use Illuminate\Support\Facades\Validator;
 
 class UbigeoController extends Controller

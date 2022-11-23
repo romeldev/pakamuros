@@ -8,23 +8,35 @@
     >
         <v-card>
             <v-card-title>
-                <v-icon v-if="icon" left>{{ icon }}</v-icon>
-                {{ title }}
-                <v-spacer></v-spacer>
-                <v-text-field solo dense single-line
-                    type="search"
-                    label="Buscar..."
-                    v-model="search"
-                    hide-details="auto"
-                    :error="form.errors.has('search')"
-                    :error-message="form.errors.get('search')"
-                ></v-text-field>
+                <v-row>
+                    <v-col cols="12" class="pb-0 d-flex">
+                        <v-icon v-if="icon" left>{{ icon }}</v-icon>
+                        {{ title }}
+                        <v-spacer></v-spacer>
+
+                        <v-btn icon @click="closeForm()">
+                            <v-icon>mdi-close</v-icon>
+                        </v-btn>
+                    </v-col>
+
+                    <v-col cols="12" sm="6">
+                        <v-text-field solo dense single-line
+                            type="search"
+                            label="Buscar"
+                            v-model="search"
+                            hide-details="auto"
+                            :error="form.errors.has('search')"
+                            :error-message="form.errors.get('search')"
+                            @search="getData()"
+                        ></v-text-field>
+                    </v-col>
+                </v-row>
             </v-card-title>
+
             <v-card-text class="px-0 pb-0">
                     <v-data-table  dense
                         :fixed-header="!$vuetify.breakpoint.xsOnly"
-                        :height="!$vuetify.breakpoint.xsOnly ?'320px': 'auto'"
-
+                        :height="!$vuetify.breakpoint.xsOnly ?'360px': 'auto'"
                         :headers="headers"
                         :items="items"
                         :loading="loading"
@@ -32,32 +44,19 @@
                         disable-sort
                         disable-pagination
                         hide-default-footer
-                        item-key="IdProducto"
-                        v-model="selected"
-                        show-select
                         mobile-breakpoint="0"
                     >
-                        <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn icon @click="selectItem(item)" title="Seleccionar">
+                        <template v-slot:[`item.actions`]="{ item, index }" >
+                            <v-btn icon title="Seleccionar"
+                                @click="selectItem(item, index)"
+                                :loading="loadingPrecio  && index==selectedIndex"
+                            >
                                 <v-icon>mdi-cursor-pointer</v-icon>
                             </v-btn>
                         </template>
 
                     </v-data-table>
             </v-card-text>
-
-            <v-card-actions>
-                <b>{{ selected.length }} Seleccionados</b>
-                <v-spacer></v-spacer>
-                <v-btn text @click="closeForm()">Cancelar</v-btn>
-                <v-btn text color="primary"
-                    @click="$emit('click:agregar', { items: selected})"
-                    :disabled="selected.length==0"
-                >
-                    <v-icon left>mdi-plus</v-icon>
-                    Agregar
-                </v-btn>
-            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -82,27 +81,53 @@ export default {
             }),
 
             headers: [
+                { value: 'actions', text: '', align: 'center', width: 60 },
                 { value: 'IdProducto', text: 'IdProducto' },
                 { value: 'Codigo', text: 'CODIGO' },
                 { value: 'Nombre', text: 'NOMBRE' },
-                { value: 'idEstado', text: 'IDESTADO', align: 'center' },
+                // { value: 'idEstado', text: 'IDESTADO', align: 'center' },
             ],
 
-            selected: [],
-
             items: [],
+
+            IdTipoFinanciamiento: null,
+            loadingPrecio : false,
+            selectedIndex: null,
         }
     },
 
     methods: {
-        selectItem(item) {
-            this.$emit('selected', item)
+        async selectItem(item, index) {
+            // consultar precio
+            this.selectedIndex = index
+            item.IdPuntoCarga = this.form.IdPuntoCarga
+            item.Cantidad = 1
+            const result = await this.getPrecioStock(item)
+            if(result=='error') return
+            item = result[0]
+            this.$emit('click:select', {item})
         },
 
-        openForm(IdPuntoCarga, IdCuentaAtencion=null) {
+        async getPrecioStock( ...items ) {
+            try {
+                this.loadingPrecio = true
+                const {data} = await axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
+                    IdTipoFinanciamiento: this.IdTipoFinanciamiento,
+                    items: items,
+                })
+                return data.data
+            } catch (error) {
+                this.$toast('Error', 'No se pudo obtener el precio del procedimiento')
+                return 'error'
+            } finally {
+                this.loadingPrecio = false
+            }
+        },
+
+        openForm(IdPuntoCarga, IdCuentaAtencion=null, IdTipoFinanciamiento=null) {
             this.form.IdPuntoCarga = IdPuntoCarga
             this.form.IdCuentaAtencion = IdCuentaAtencion
-            this.selected = []
+            this.IdTipoFinanciamiento = IdTipoFinanciamiento
             this.dialog = true
             this.buscar()
         },
@@ -110,6 +135,7 @@ export default {
         closeForm() {
             this.clearForm();
             this.dialog = false
+            this.form.IdTipoFinanciamiento = null
         },
 
         clearForm() {

@@ -2,17 +2,13 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\Models\Configuracion\FactCatalogoServicios;
 use App\Services\Parametros;
 use App\Services\Procedure;
-use App\SIGH\SIGHCommon\Diagnostico;
-use App\SIGH\SIGHCommon\FactCatalogoServicio;
-use App\SIGH\SIGHCommon\Parametro;
-use App\SIGH\SIGHCommon\Servicio;
+use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Common\Servicio;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 use sghOpciones;
 use sghTipoServicio;
 

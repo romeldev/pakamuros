@@ -4,16 +4,15 @@ namespace Modules\Repo\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Services\ProcedureSIS;
+use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\MedicoEspecialidad;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-
-use App\SIGH\SIGHCommon\Cama;
-use App\SIGH\SIGHCommon\Diagnostico;
-use App\SIGH\SIGHCommon\MedicoEspecialidad;
-use App\SIGH\SIGHCommon\Paciente;
-use App\SIGH\SIGHCommon\Servicio;
-use App\SIGH\SIGHCommon\TipoFinanciamiento;
-use App\SIGH\SIGHMaster\CatalogoPaquete;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 use Modules\Repo\Http\Resources\CatalogoPaqueteResource;
 
@@ -213,6 +212,83 @@ class MainController extends Controller
     {
         $data = CatalogoPaquete::with(['items'])->get()->append(['Precio', 'Importe']);
         return CatalogoPaqueteResource::collection($data);
+    }
+
+    public function preciosSaldosDinamic(Request $request)
+    {
+        $request->validate([
+            'IdTipoFinanciamiento' => 'required',
+            'items' => 'required|min:1|array',
+            // 'IdPuntoCarga' => 'required',
+        ]);
+
+        // dd($request->IdTipoFinanciamientom, $request->items);
+        $items = collect($request->items);
+        $IdItemsFarm = $items->where('IdPuntoCarga', 5)->pluck('IdProducto')->toArray();
+        $IdItemsServ = $items->where('IdPuntoCarga', '<>', 5)->pluck('IdProducto')->toArray();
+
+        $preciosFarm = collect([]);
+        $saldosFarm = collect([]);
+        $preciosServ = collect([]);
+        $saldosServ = collect([]);
+
+        if(count($IdItemsFarm)){
+            $preciosFarm = CatalogoBienInsumoHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+            ->whereIn('IdProducto', $IdItemsFarm)
+            ->get();
+
+            $saldosFarm = DB::connection('sigh')->table('farmAlmacen')
+                ->rightJoin('farmSaldo', 'farmAlmacen.idAlmacen', 'farmSaldo.idAlmacen')
+                ->where([
+                    'farmAlmacen.idTipoSuministro' => '01',
+                    'farmAlmacen.idEstado' => 1,
+                    'farmAlmacen.idTipoLocales' => 'F',
+                ])
+                ->whereIn('farmSaldo.idProducto', $IdItemsFarm)
+                ->orderBy('farmAlmacen.idAlmacen')
+                ->select([
+                    'farmAlmacen.idAlmacen',
+                    'farmAlmacen.descripcion',
+                    'farmAlmacen.idTipoLocales',
+                    'farmAlmacen.idTipoSuministro',
+                    'farmAlmacen.idEstado',
+                    'farmSaldo.IdProducto',
+                    'farmSaldo.cantidad',
+                    'farmSaldo.Precio'
+                ])
+                ->get();
+        }
+        if(count($IdItemsServ)){
+            $preciosServ = CatalogoServicioHosp::where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+            ->whereIn('IdProducto', $IdItemsServ)
+            ->get();
+            // $saldosServ = [];
+        }
+
+        foreach($items as $key => $item)
+        {
+            if($item['IdPuntoCarga'] == 5){ // farmacia
+                $precio = $preciosFarm->firstWhere('IdProducto', $item['IdProducto']);
+                $saldos = $saldosFarm->where('IdProducto', $item['IdProducto']);
+                $item['Precio'] = $precio? $precio->PrecioUnitario: 0;
+
+                if($request->IdAlmacen) {
+                    $saldos = $saldos->where('idAlmacen', $request->IdAlmacen);
+                }
+
+                $item['SaldoActual'] = $saldos->sum('cantidad');
+                $item['Hay'] = $item['SaldoActual'] > 0;
+            }else { //servicio
+                $precio = $preciosServ->firstWhere('IdProducto', $item['IdProducto']);
+                $item['Precio'] = $precio? $precio->PrecioUnitario: 0;
+                $item['Hay'] = $item['Precio'] > 0;
+                $item['SaldoActual'] = 0;
+            }
+
+            $items[$key] = $item;
+        }
+
+        return response()->json(['data' => $items]);
     }
 
 
