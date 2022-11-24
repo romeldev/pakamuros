@@ -25,7 +25,7 @@
         </tr>
         <tr>
             <td colspan="2">
-                <span>CLIENTE: {{ $resource->RazonSocial }}</span>
+                <span class="font-size-9">CLIENTE: {{ $resource->paciente_text ?? $resource->RazonSocial}}</span>
             </td>
         </tr>
         @if ($resource->paciente_text)
@@ -35,11 +35,6 @@
                 </td>
                 <td>
                     <span>N°CUENTA: {{ $resource->IdCuentaAtencion }}</span>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2">
-                    <span>PACIENTE: {{ $resource->paciente_text }}</span>
                 </td>
             </tr>
         @endif
