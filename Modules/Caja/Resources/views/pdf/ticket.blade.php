@@ -20,7 +20,7 @@
     <table width="100%">
         <tr>
             <td colspan="2">
-                <span>F.H.EMISIÓN: {{ date('d-m-Y h:i A', strtotime($resource->FechaCobranza)) }}</span>
+                <span  class="font-size-9">F.H.EMISIÓN: {{ date('d-m-Y h:i A', strtotime($resource->FechaCobranza)) }}</span>
             </td>
         </tr>
         <tr>
@@ -31,10 +31,10 @@
         @if ($resource->paciente_text)
             <tr>
                 <td>
-                    <span>N°H.C: {{ $resource->NroHistoriaClinica }}</span>
+                    <span  class="font-size-9">N°H.C: {{ $resource->NroHistoriaClinica }}</span>
                 </td>
                 <td>
-                    <span>N°CUENTA: {{ $resource->IdCuentaAtencion }}</span>
+                    <span  class="font-size-9">N°CUENTA: {{ $resource->IdCuentaAtencion }}</span>
                 </td>
             </tr>
         @endif
