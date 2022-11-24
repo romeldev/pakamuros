@@ -48,7 +48,7 @@ class MPDFClass
             'tempDir' => ($this->getConfig('temp_dir')) ?: $tempDir,
         ]);
 
-        $this->mpdf->SetTitle($this->getConfig('title'));
+        //$this->mpdf->SetTitle($this->getConfig('title'));
         $this->mpdf->SetAuthor($this->getConfig('author'));
         $this->mpdf->SetWatermarkText($this->getConfig('watermark'));
         $this->mpdf->SetDisplayMode($this->getConfig('display_mode'));
@@ -59,7 +59,7 @@ class MPDFClass
         $this->mpdf->showWatermarkText  = $this->getConfig('show_watermark');
         $this->mpdf->showWatermarkImage  = $this->getConfig('show_watermark_image');
         $this->mpdf->watermark_font     = $this->getConfig('watermark_font');
-        $this->mpdf->watermarkTextAlpha = $this->getConfig('watermark_text_alpha');
+        //$this->mpdf->watermarkTextAlpha = $this->getConfig('watermark_text_alpha');
         $path_css = asset('css/style_pdf_print.css');
         $stylesheet = file_get_contents($path_css);
         $this->mpdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
@@ -232,34 +232,7 @@ class MPDFClass
      */
     public function stream($filename = 'document.pdf')
     {
+        $this->mpdf->SetTitle($filename);
         return $this->mpdf->Output($filename, 'I');
-    }
-
-    /**
-     * Return a response with the PDF to show in the browser
-     *
-     * @param string $filename
-     * @return \Symfony\Component\HttpFoundation\Response
-     */
-    public function streamTicket($filename = 'document.pdf')
-    {
-        //get page numbers
-        $nb = $this->mpdf->page;
-        //get page height
-        $h = $this->mpdf->h;
-        //get page width
-        $w = $this->mpdf->w;
-        //get orientation
-        $orientation = $this->mpdf->CurOrientation;
-        //set dinamic height
-        $this->mpdf->_setPageSize(array($w, $h * $nb), $orientation);
-        //remove page content
-        $newMpd = new MPDFClass(['format' => array($w, $h * $nb)]);
-        //load buffer pages
-        foreach ($this->buffer as $html) {
-            $newMpd->loadHTML($html);
-        }
-
-        return $newMpd->mpdf->Output($filename, 'I');
     }
 }

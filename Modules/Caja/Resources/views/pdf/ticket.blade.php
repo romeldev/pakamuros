@@ -9,7 +9,8 @@
             <td class="text-center">
                 <img src="{{ asset('img/hosp-svg.jpg') }}" alt='Logo' width="150"><br>
                 <strong class="font-size-12">{{ $headerPage->nombre_establecimiento }}</strong> <br>
-                <span class="font-size-9">RUC: {{ $headerPage->ruc }} TELF: {{ $headerPage->telefono }}</span> <br>
+                <span class="font-size-9">RUC: {{ $headerPage->ruc }}</span> <br>
+                <span class="font-size-9">CENTRAL TELF: {{ $headerPage->telefono }}</span> <br>
                 <span class="font-size-8">{{ $headerPage->direccion }}</span> <br>
                 <span class="font-size-10">{{$document->TipoComprobanteText}}</span> <br>
                 <strong class="font-size-12">{{ $resource->NroSerie }}-{{ $resource->NroDocumento }}</strong> <br>
@@ -117,7 +118,7 @@
                 <td class="text-center font-size-9  pt-20">Representación impresa de la boleta de venta electrónica</td>
             </tr>
             <tr>
-                <td class="text-center font-size-9">Autorizado mediante Resolución de Intendencia N° 034-005-0000001/SUNAT</td>
+                <td class="text-center font-size-9">Autorizado mediante Resolución de Intendencia N° 000128-2021/SUNAT</td>
             </tr>
         </tbody>
     </table>
