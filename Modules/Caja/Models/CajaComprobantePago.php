@@ -141,7 +141,7 @@ class CajaComprobantePago extends Model
         if (str_contains($tipo, "TICKET")) {
             $tipo = "BOLETA ELECTRONICA";
         }else{
-            $tipo .= "ELECTRONICA";
+            $tipo .= " ELECTRONICA";
         }
         return $tipo;
     }
