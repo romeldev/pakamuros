@@ -17,6 +17,7 @@ class VisitaMedicaResource extends JsonResource
         return [
             'IdVisitaMedica' => $this->IdVisitaMedica,
             'IdAtencion' => $this->IdAtencion,
+            'IdEstancia' => $this->IdEstancia,
             'IdServicio' => $this->IdServicio,
             'IdMedico' => $this->IdMedico,
             'Fecha' => $this->Fecha,
@@ -35,7 +36,6 @@ class VisitaMedicaResource extends JsonResource
             'EFGenitouterino' => $this->EFGenitouterino,
             'EFLocomotor' => $this->EFLocomotor,
             'Otros' => $this->Otros,
-
 
             // RELACIONES
             'Servicio' => $this->servicio->Nombre,

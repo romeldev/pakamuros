@@ -111,6 +111,10 @@ Route::prefix('emergencia')->group(function() {
         'visitas_medica' => 'visita'
     ]);
 
+    Route::apiResource('/visita-diagnosticos', 'VisitaDiagnosticoController')->parameters([
+        'visita-diagnosticos' => 'visitaDiagnostico'
+    ]);;
+
 
     Route::get('/visitas-medicas/{visitaMedica}/recetas-previas', 'VisitaMedicaController@recetasPrevias');
     Route::get('/visitas-medicas/{visitaMedica}/recetas-previas/{receta}', 'VisitaMedicaController@recetaPreviaDetalle');

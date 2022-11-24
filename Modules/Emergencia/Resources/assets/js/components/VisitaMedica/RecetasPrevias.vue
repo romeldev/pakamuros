@@ -47,12 +47,13 @@
             <v-card-subtitle class="d-flex py-2">
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
-                V: {{ this.IdVisitaMedica }}
+                <!-- V: {{ this.IdVisitaMedica }} -->
                 <v-spacer></v-spacer>
             </v-card-subtitle>
             <v-divider class="my-0" />
 
             <v-card-text class="px-0 py-0">
+                <!-- <pre>{{ _devInfo }}</pre> -->
                 <v-data-table dense
                     :headers="headers"
                     :items="items"
@@ -87,12 +88,14 @@
 export default {
 
     props: {
-        IdVisitaMedica: { type: Number },
+        diagnosticos: { type: Array, default: () => [] },
         IdAtencion: { type: Number },
+        IdCuenta: { type: Number },
+        IdTipoFinanciamiento: { type: Number },
+
         IdServicio: { type: Number },
         IdMedico: { type: Number },
-        IdTipoFinanciamiento: { type: Number },
-        IdCuenta: { type: Number },
+        IdVisitaMedica: { type: Number },
     },
 
     data() {
@@ -159,6 +162,17 @@ export default {
                     { value: 'Resultado', text: 'Resultado' },
                 ]
             }
+        },
+
+        _devInfo() {
+            return {
+                IdAtencion: this.IdAtencion,
+                IdCuenta: this.IdCuenta,
+                IdTipoFinanciamiento: this.IdTipoFinanciamiento,
+                IdServicio: this.IdServicio,
+                IdMedico: this.IdMedico,
+                IdVisitaMedica: this.IdVisitaMedica,
+            }
         }
     },
 
@@ -203,8 +217,6 @@ export default {
         async copyReceta(item) {
             // 1. consultar la receta y detalle
             // 2. consultar precios de los detalles
-
-            console.log(item.IdReceta)
             try {
                 this.loadingCopy = true
                 const {data} = await axios.get(`/emergencia/recetas/${item.IdReceta}`)
@@ -223,27 +235,13 @@ export default {
                     IdEstado: 1,
                 }
 
-                // {
-                //     "IdProducto": 850,
-                //     "IdDiagnostico": 3,
-                //     "CodigoDiagnostico": "A00.9",
-                //     "Cantidad": "2",
-                //     "Nombre": "LIDOCAINA 2% SIN PRESERVANTE X 20 ML, INYECTABLE",
-                //     "Codigo": "04390",
-                //     "Observaciones": "cada 12 horas",
-                //     "IdDosis": 1,
-                //     "IdVia": 1,
-                //     "saldoActual": "399", //se consulta
-                //     "Precio": "3.5000", //se consulta
-                //     "Hay": true //se consulta
-                // }
-
                 const detalles = receta.detalles.map(x => {
+                    const dx = this.diagnosticos.find( d => d.IdDiagnostico==x.IdDiagnostico)
                     return {
                         IdProducto: x.IdProducto,
                         IdPuntoCarga: receta.IdPuntoCarga,
-                        IdDiagnostico: x.IdDiagnostico, //verificar si el diagnostico aun existe sino establecer en null
-                        CodigoDiagnostico: x.CodigoDiagnostico, //verificar si el diagnostico aun existe sino establecer en null
+                        IdDiagnostico: dx? dx.IdDiagnostico: null, //verificar si el diagnostico aun existe sino establecer en null
+                        CodigoDiagnostico: dx? dx.Codigo: null, //verificar si el diagnostico aun existe sino establecer en null
                         Cantidad: x.Cantidad,
                         Nombre: x.Nombre,
                         Codigo: x.Codigo,
@@ -253,11 +251,11 @@ export default {
                     }
                 })
 
+                console.log({detalles})
+
                 const result = await this.getPrecioStock(detalles)
                 if(result=='error') return
-
                 newReceta.detalles = result
-
                 this.$emit('click:copy', newReceta)
             } catch (error) {
                 console.error(error.message)
@@ -266,7 +264,6 @@ export default {
                 this.loadingCopy = false
             }
         },
-
 
         async getPrecioStock(items, IdFarmacia=null) {
             try {

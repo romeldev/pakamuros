@@ -16,6 +16,7 @@ class CreateVisitasMedicasTable extends Migration
         Schema::create('visitas_medicas', function (Blueprint $table) {
             $table->id('IdVisitaMedica');
             $table->foreignId('IdAtencion')->nullable();
+            $table->foreignId('IdEstancia')->nullable();
             $table->foreignId('IdServicio')->nullable();
             $table->foreignId('IdMedico')->nullable();
             $table->datetime('Fecha');
@@ -34,12 +35,6 @@ class CreateVisitasMedicasTable extends Migration
             $table->text('Otros')->nullable();
         });
 
-        //agregar columas en db galenhos
-        Schema::connection('sigh')->table('AtencionesDiagnosticos', function (Blueprint $table) {
-            if( !Schema::connection('sigh')->hasColumn('AtencionesDiagnosticos', 'IdVisitaMedica') ){
-                $table->foreignId('IdVisitaMedica')->nullable();
-            }
-        });
         Schema::connection('sigh')->table('RecetaCabecera', function (Blueprint $table) {
             if( !Schema::connection('sigh')->hasColumn('RecetaCabecera', 'IdVisitaMedica') ){
                 $table->foreignId('IdVisitaMedica')->nullable();

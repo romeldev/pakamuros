@@ -22,11 +22,11 @@ class VisitaMedicaController extends Controller
     public function index(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'IdAtencion' => 'required',
+            'IdEstancia' => 'required',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $data = VisitaMedica::where('IdAtencion', $request->IdAtencion)->with([
+        $data = VisitaMedica::where('IdEstancia', $request->IdEstancia)->with([
             'medico',
             'servicio',
         ])
@@ -93,15 +93,15 @@ class VisitaMedicaController extends Controller
         ->first();
 
         if($visitaMedicaAnterior){
-            dd('cuando no es la primera visita');
-            $visitaRecetas = $visitaMedicaAnterior->recetas()
+
+
+            $visitaRecetas = $visitaMedicaAnterior->visitaRecetas()
                 ->with([
                     'medico',
                     'servicio',
                     'estado',
                     'puntoCarga',
                 ])
-                ->where('IdVisitamedica')
                 ->orderBy('idReceta', 'desc')
                 ->get();
             return RecetaPreviaResource::collection($visitaRecetas);
@@ -114,7 +114,6 @@ class VisitaMedicaController extends Controller
                     'estado',
                     'puntoCarga',
                 ])
-                ->where('IdVisitamedica')
                 ->orderBy('idReceta', 'desc')
                 ->get();
             return RecetaPreviaResource::collection($atencionRecetas);

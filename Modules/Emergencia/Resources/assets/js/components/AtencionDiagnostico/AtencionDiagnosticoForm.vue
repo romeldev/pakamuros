@@ -10,7 +10,6 @@
                 {{ title }}
                 <v-spacer></v-spacer>
                 A: {{ IdAtencion }} |
-                V: {{ IdVisitaMedica }} |
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
@@ -108,7 +107,6 @@ export default {
     props: {
         IdAtencion: { type: Number },
         IdClasificacion: { type: Number },
-        IdVisitaMedica: { type: Number },
     },
 
     data() {

@@ -21,12 +21,6 @@ class AtencionDiagnosticoController extends Controller
         $query = AtencionDiagnostico::with(['diagnostico', 'subClasificacionDx'])
             ->where('IdAtencion', $request->IdAtencion);
 
-        if($request->IdVisitaMedica){
-            $query->where('IdVisitaMedica', $request->IdVisitaMedica);
-        }else {
-            $query->whereNull('IdVisitaMedica');
-        }
-
         $data = $query->orderBy('IdAtencionDiagnostico', 'desc')->get();
 
         return AtencionDiagnosticoResource::collection($data);
@@ -38,7 +32,6 @@ class AtencionDiagnosticoController extends Controller
         try {
             $subClasificacionDx = SubClasificacionDx::find($request->IdSubClasificacionDx);
             $atencionDiagnostico = new AtencionDiagnostico();
-            $atencionDiagnostico->IdVisitaMedica = $request->IdVisitaMedica;
             $atencionDiagnostico->IdAtencion = $request->IdAtencion;
             $atencionDiagnostico->IdDiagnostico = $request->IdDiagnostico;
             $atencionDiagnostico->IdSubclasificacionDx = $request->IdSubClasificacionDx;

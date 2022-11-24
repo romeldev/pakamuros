@@ -2,8 +2,6 @@
     <v-card outlined>
         <v-card-subtitle class="pb-0 pt-2">
             {{ title }}
-
-            V: {{IdVisitaMedica}}
             <v-btn icon small color="primary" @click="openForm('create', null)">
                 <v-icon small>mdi-plus</v-icon>
             </v-btn>
@@ -37,7 +35,6 @@ export default {
     props: {
         IdAtencion: { type: Number },
         IdClasificacion: { type: Number },
-        IdVisitaMedica: { type: Number },
         diagnosticos: { type: Array, default: () => [] },
     },
 

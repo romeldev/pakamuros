@@ -35,6 +35,13 @@ class AtencionShowInConsultaResource extends JsonResource
             'FuenteFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
             'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
 
+            'IdEstanciaActual' => $this->estanciaActual->IdEstancia,
+            'IdServicioActual' => $this->estanciaActual->IdServicio,
+            'IdMedicoActual' => $this->estanciaActual->IdMedicoRecibe,
+            'LlegoAlServicioActual' => $this->estanciaActual->LlegoAlServicio,
+            'MedicoActual' => $this->estanciaActual->medicoRecibe->empleado->ApellidosNombres,
+            'ServicioActual' => $this->estanciaActual->servicio->Nombre,
+
             // Paciente
             'paciente' => [
                 'IdPaciente' => $this->paciente->IdPaciente,

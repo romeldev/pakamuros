@@ -14,6 +14,7 @@ class VisitaMedica extends ModelBase {
 
     protected $fillable = [
         'IdAtencion',
+        'IdEstancia',
         'IdServicio',
         'IdMedico',
         'Fecha',
@@ -58,7 +59,7 @@ class VisitaMedica extends ModelBase {
 
     public function visitaDiagnosticos()
     {
-        return $this->hasMany(AtencionDiagnostico::class, 'IdVisitaMedica', 'IdVisitaMedica');
+        return $this->hasMany(visitaDiagnostico::class, 'IdVisitaMedica', 'IdVisitaMedica');
     }
 
     public function visitaRecetas()

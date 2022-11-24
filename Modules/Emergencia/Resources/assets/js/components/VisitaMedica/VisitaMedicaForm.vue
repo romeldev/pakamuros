@@ -10,11 +10,10 @@
                 </v-btn>
             </v-card-title>
             <v-card-text class="p-0">
-
                 <v-card outlined tile>
                     <v-tabs
                         v-model="tab"
-                        background-color="primary"
+                        background-color="info"
                         dark
                         show-arrows
                     >
@@ -54,6 +53,7 @@
                                         :error="form.errors.has('IdMedico')"
                                         :error-messages="form.errors.get('IdMedico')"
                                         :loading="loadingMedicos"
+                                        :disabled="action!='create'"
                                     ></v-autocomplete>
                                 </v-col>
                                 <!-- Subjetivo -->
@@ -109,7 +109,6 @@
                                     ></v-textarea>
                                 </v-col>
 
-
                                 <!-- Header errors -->
                                 <!-- <v-col cols="12"> -->
                                     <error-message :message="form.errors.get('IdAtencion')" />
@@ -119,36 +118,33 @@
                             </v-row>
                         </v-tab-item>
                         <v-tab-item value="tab-diagnosticos" eager>
-                            <AtencionDiagnosticos ref="AtencionDiagnosticos"
+                            <VisitaDiagnosticos ref="VisitaDiagnosticos" class="m-3"
                                 :IdAtencion="IdAtencion"
                                 :IdClasificacion="7"
-                                class="m-3"
                                 :diagnosticos.sync="diagnosticos"
+                                :readMode="action=='show'"
                             />
                         </v-tab-item>
                         <v-tab-item value="tab-recetas" eager class="p-3">
                             <Recetas ref="Recetas"
-                                :IdVisitaMedica="form.IdVisitaMedica"
-
+                                :diagnosticos="diagnosticos"
                                 :IdAtencion="IdAtencion"
                                 :IdCuenta="IdCuenta"
-                                :diagnosticos="diagnosticos"
                                 :IdTipoFinanciamiento="IdTipoFinanciamiento"
-                                :IdServicio="IdServicio"
-                                :IdMedico="IdMedico"
-
                                 class="pb-3"
                             />
 
                             <RecetasPrevias ref="RecetasPrevias"
-                                :IdVisitaMedica="form.IdVisitaMedica"
-                                :IdAtencion="IdAtencion"
-                                :IdServicio="IdServicio"
-                                :IdMedico="IdMedico"
-                                :IdTipoFinanciamiento="IdTipoFinanciamiento"
-                                :IdCuenta="IdCuenta"
-
                                 @click:copy="handleCopyReceta"
+                                :diagnosticos="diagnosticos"
+
+                                :IdAtencion="IdAtencion"
+                                :IdCuenta="IdCuenta"
+                                :IdTipoFinanciamiento="IdTipoFinanciamiento"
+
+                                :IdMedico="form.IdMedico"
+                                :IdServicio="form.IdServicio"
+                                :IdVisitaMedica="form.IdVisitaMedica"
                             />
                         </v-tab-item>
                     </v-tabs-items>
@@ -178,23 +174,23 @@
 
 <script>
 import Objetivo from './Objetivo.vue'
-import AtencionDiagnosticos from './../AtencionDiagnostico/Index.vue'
+import VisitaDiagnosticos from './../VisitaDiagnostico/Index.vue'
 import RecetasPrevias from './RecetasPrevias.vue'
 import Recetas from './../Receta/Index.vue'
 
 export default {
     components: {
         Objetivo,
-        AtencionDiagnosticos,
+        VisitaDiagnosticos,
         RecetasPrevias,
         Recetas,
     },
     props: {
         IdAtencion: { type: Number },
-        IdServicio: { type: Number },
-        IdMedico: { type: Number },
         IdTipoFinanciamiento: { type: Number },
         IdCuenta: { type: Number },
+
+        IdEstanciaActual: { type: Number },
     },
     data() {
         return {
@@ -209,8 +205,10 @@ export default {
 
             form: new Form({
                 IdVisitaMedica: null,
+                IdCuenta: null,
                 IdAtencion: null,
                 IdServicio: null,
+                IdEstancia: null,
                 IdMedico: null,
                 Fecha: null,
 
@@ -246,9 +244,12 @@ export default {
         }
     },
 
-    mounted() {
-
+    computed: {
+        sameEstancia() {
+            return this.IdEstanciaActual == this.form.IdEstancia
+        },
     },
+
 
     methods: {
         handleCopyReceta(receta) {
@@ -260,9 +261,8 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
-            // this.tab = 'tab-datos'
-            this.tab = 'tab-recetas'
-
+            this.tab = 'tab-datos'
+            // this.tab = 'tab-recetas'
             const itemTmp = JSON.parse(JSON.stringify(item))
 
             if(action!='create'){
@@ -271,25 +271,29 @@ export default {
                 this.loadDiagnosticos()
                 this.loadRecetas()
             }else{
+                this.form.fill(itemTmp)
                 this.form.IdAtencion = this.IdAtencion
-                this.form.IdServicio = this.IdServicio
-                this.form.IdMedico = this.IdMedico
                 this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
             }
-
 
             this.getMedicosPorServicio()
         },
 
         loadDiagnosticos() {
             this.$nextTick(() => {
-                this.$refs.AtencionDiagnosticos.getData(this.form.IdVisitaMedica)
+                this.$refs.VisitaDiagnosticos.getData(this.form.IdVisitaMedica)
             })
         },
 
         loadRecetas() {
             this.$nextTick(() => {
-                this.$refs.Recetas.getData(this.form.IdVisitaMedica)
+                const recetaConfig = {
+                    IdServicio: this.form.IdServicio,
+                    IdMedico: this.form.IdMedico,
+                    IdVisitaMedica: this.form.IdVisitaMedica,
+                }
+                // console.log('loadReceta recetaConfig', recetaConfig)
+                this.$refs.Recetas.getData(recetaConfig)
                 this.$refs.RecetasPrevias.getData(this.form.IdVisitaMedica)
             })
         },
@@ -325,10 +329,15 @@ export default {
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/visitas-medicas`: `/emergencia/visitas-medicas/${this.form.IdVisitaMedica}`
                 const {data} = await this.form.submit(method, url)
+                // return;
                 if( this.action== 'create'){
                     this.$toast('success', 'Visita registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                     this.action = 'edit'
+
+
+                    data.data.Fecha = this.$moment(data.data.Fecha).format('YYYY-MM-DDTHH:mm')
+                    console.log(data.data.Fecha)
                     this.form.fill(data.data)
                     this.loadDiagnosticos()
                     this.loadRecetas()

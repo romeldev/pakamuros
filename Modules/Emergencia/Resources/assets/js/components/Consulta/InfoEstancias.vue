@@ -44,7 +44,7 @@ export default {
 
         return {
             icon: 'mdi-home-thermometer',
-            title: 'ESTANCIA',
+            title: 'SERVICIO',
             expand: true,
             itemGroup: null,
             estancia: null,
@@ -55,7 +55,7 @@ export default {
         itemGroup(value) {
             if( value!=undefined ) {
                 const estanciaTmp = this.estancias[value]
-                if(this.estancia==null || (this.estancia.IdEstanciaHospitalaria != estanciaTmp.IdEstanciaHospitalaria) ){
+                if(this.estancia==null || (this.estancia.IdEstancia != estanciaTmp.IdEstancia) ){
                     this.estancia = estanciaTmp
                     this.selectEstancia()
                 }

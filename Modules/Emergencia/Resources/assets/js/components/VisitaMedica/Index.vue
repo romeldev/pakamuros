@@ -1,21 +1,21 @@
 <template>
     <div>
-        <pre>{{info}}</pre>
+        <pre>{{_devInfo}}</pre>
         <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)"
             :IdAtencion="IdAtencion"
-            :IdServicio="IdServicio"
-            :IdMedico="IdMedico"
-
-            :IdTipoFinanciamiento="IdTipoFinanciamiento"
             :IdCuenta="IdCuenta"
+            :IdTipoFinanciamiento="IdTipoFinanciamiento"
+            :IdMedicoActual="IdMedicoActual"
+            :IdServicioActual="IdServicioActual"
+            :IdEstanciaActual="IdEstanciaActual"
+            :estancia="estancia"
         />
         <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
             :IdAtencion="IdAtencion"
-            :IdServicio="IdServicio"
-            :IdMedico="IdMedico"
-
-            :IdTipoFinanciamiento="IdTipoFinanciamiento"
             :IdCuenta="IdCuenta"
+            :IdTipoFinanciamiento="IdTipoFinanciamiento"
+
+            :IdEstanciaActual="IdEstanciaActual"
         />
     </div>
 </template>
@@ -31,27 +31,41 @@ export default {
     },
 
     props: {
-        IdAtencion: { type: Number },
-        IdServicio: { type: Number },
-        IdMedico: { type: Number },
-        IdTipoFinanciamiento: { type: Number },
         IdCuenta: { type: Number },
+        IdAtencion: { type: Number },
+        IdTipoFinanciamiento: { type: Number },
+        IdMedicoActual: { type: Number },
+        IdServicioActual: { type: Number },
+        IdEstanciaActual: { type: Number },
     },
 
     computed: {
-        info() {
+        _devInfo() {
             return {
-                'IdAtencion': this.IdAtencion,
-                'IdServicio': this.IdServicio,
-                'IdMedico': this.IdMedico,
-                'IdTipoFinanciamiento': this.IdTipoFinanciamiento,
-                'IdCuenta': this.IdCuenta,
+                IdCuenta: this.IdCuenta,
+                IdAtencion: this.IdAtencion,
+                IdTipoFinanciamiento: this.IdTipoFinanciamiento,
+                IdMedicoActual: this.IdMedicoActual,
+                IdServicioActual: this.IdServicioActual,
+                IdEstanciaActual: this.IdEstanciaActual
             }
         },
     },
 
+    data() {
+        return {
+            estancia: new Form({
+                IdEstancia: null,
+                IdMedicoRecibe: null,
+                IdServicio: null,
+                LlegoAlServicio: false,
+            }),
+        }
+    },
+
     methods: {
-        getData() {
+        getData(estancia) {
+            this.estancia.fill(estancia)
             this.$refs.ResourceList.getData()
         }
     }

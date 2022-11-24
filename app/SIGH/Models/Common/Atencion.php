@@ -94,7 +94,8 @@ class Atencion extends ModelSIGH {
     ];
 
     protected $appends = [
-        'IdTipoFinanciamiento'
+        'IdTipoFinanciamiento',
+        'IdCuenta',
     ];
 
     public function getIdTipoFinanciamientoAttribute()
@@ -116,6 +117,8 @@ class Atencion extends ModelSIGH {
     {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
+
+   
 
     public function triajeIngreso()
     {
@@ -289,6 +292,11 @@ class Atencion extends ModelSIGH {
     }
 
     public function ultimaEstancia()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+    }
+
+    public function estanciaActual()
     {
         return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
     }

@@ -2,22 +2,23 @@
     <div>
         <ResourceList ref="ResourceList"
             @click:crud="$refs.ResourceForm.openForm($event)"
+            :puntosCarga="puntosCarga"
+            :diagnosticos="diagnosticos"
+
             :IdAtencion="IdAtencion"
             :IdCuenta="IdCuenta"
-            :diagnosticos="diagnosticos"
+            :IdTipoFinanciamiento="IdTipoFinanciamiento"
+
             :IdServicio="IdServicio"
             :IdMedico="IdMedico"
-            :puntosCarga="puntosCarga"
             :IdVisitaMedica="IdVisitaMedica"
         />
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
-            :IdAtencion="IdAtencion"
-            :IdCuenta="IdCuenta"
-            :diagnosticos="diagnosticos"
-            :IdTipoFinanciamiento="IdTipoFinanciamiento"
             :puntosCarga="puntosCarga"
-            :IdVisitaMedica="IdVisitaMedica"
+            :diagnosticos="diagnosticos"
+
+            :IdTipoFinanciamiento="IdTipoFinanciamiento"
         />
     </div>
 </template>
@@ -28,14 +29,11 @@ import ResourceList from '../Receta/RecetaList.vue'
 
 export default {
     props: {
+        diagnosticos: { type: Array, default: () => [] },
+
         IdAtencion: { type: Number },
         IdCuenta: { type: Number },
-        IdServicio: { type: Number },
-        IdMedico: { type: Number },
-        diagnosticos: { type: Array, default: () => [] },
         IdTipoFinanciamiento: { type: Number },
-
-        IdVisitaMedica: { type: Number },
     },
 
     components: {
@@ -45,6 +43,10 @@ export default {
 
     data() {
         return {
+            IdServicio: null,
+            IdMedico: null,
+            IdVisitaMedica: null,
+
             puntosCarga: [
                 { value: 5, text: 'Farmacia' },
                 { value: 21, text: 'Rayos X' },
@@ -59,8 +61,14 @@ export default {
     },
 
     methods: {
-        getData(IdVisitaMedica=null) {
-            this.$refs.ResourceList.getData()
+        getData(config) {
+            this.IdServicio = config.IdServicio
+            this.IdMedico = config.IdMedico
+            this.IdVisitaMedica = config.IdVisitaMedica
+            // console.log('Receta > Index > getData() > config:', this.config.data())
+            this.$nextTick(() => {
+                this.$refs.ResourceList.getData()
+            })
         },
 
         openForm(config){

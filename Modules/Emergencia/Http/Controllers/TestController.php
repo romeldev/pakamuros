@@ -36,12 +36,13 @@ class TestController extends Controller
         try {
             
 
-            $atencion = Atencion::find(373346);
+            $atencion = Atencion::find(373403);
 
-
-            dd($atencion->estancias);
-
-
+            dd([
+                'estanciaActual' => $atencion->estanciaActual->toArray(),
+                // 'servicioActual' => $atencion->servicioActual,
+                // 'servicioActual' => $atencion->medicoActual,
+            ]);
 
 
             DB::connection('sigh')->commit();

@@ -22,8 +22,7 @@ class VisitaMedicaRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'IdAtencion' => 'required',
-            'IdServicio' => 'required',
+            'IdEstancia' => 'required',
             'IdMedico' => 'required',
             'Fecha' => 'required|date',
 

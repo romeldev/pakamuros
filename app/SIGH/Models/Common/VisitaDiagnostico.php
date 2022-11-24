@@ -26,8 +26,8 @@ class VisitaDiagnostico extends ModelBase {
         'IdAtencion' => 'integer',
         'IdClasificacionDx' => 'integer',
         'IdDiagnostico' => 'integer',
-        'IdSubclasificacionDx' => 'integer',
-        'idordenDx' => 'integer',
+        'IdSubClasificacionDx' => 'integer',
+        'IdOrdenDx' => 'integer',
         'IdVisitaMedica' => 'integer',
     ];
 

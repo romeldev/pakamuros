@@ -42,10 +42,6 @@
                 <v-tab href="#tab-recetas">
                     SOLICITUDES Y RECETAS
                 </v-tab>
-
-                <v-tab href="#tab-visitas">
-                    VISITAS
-                </v-tab>
             </v-tabs>
 
             <v-tabs-items v-model="tab">
@@ -64,32 +60,18 @@
                 <v-tab-item value="tab-recetas" eager>
                     <pre>{{ _servicioActual }}</pre>
                     <Recetas ref="Recetas"
+                        :diagnosticos="diagnosticos"
                         :IdAtencion="atencion.IdAtencion"
                         :IdCuenta="atencion.IdCuenta"
-                        :diagnosticos="diagnosticos"
                         :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
-
-                        :IdServicio="_servicioActual.IdServicio"
-                        :IdMedico="_servicioActual.IdMedico"
                     />
 
                     <v-card class="text-right mt-3" tile flat>
                         <v-btn text color="orange" v-if="atencion.IdAtencion" @click="$refs.SolicitudForm.openForm()">
                             Otros CPT
                         </v-btn>
-
                         <SolicitudForm ref="SolicitudForm" :IdCuenta="atencion.IdAtencion" />
                     </v-card>
-                </v-tab-item>
-                <v-tab-item value="tab-visitas" eager>
-                    <VisitasMedicas ref="VisitasMedicas"
-                        :IdAtencion="atencion.IdAtencion"
-                        :IdServicio="_servicioActual.IdServicio"
-                        :IdMedico="_servicioActual.IdMedico"
-
-                        :IdCuenta="atencion.IdCuenta"
-                        :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
-                    />
                 </v-tab-item>
             </v-tabs-items>
         </v-col>
@@ -105,8 +87,6 @@ import Recetas from './../Receta/Index.vue'
 import SolicitudForm from './../Solicitud/SolicitudForm.vue'
 import AtencionDiagnosticos from './../AtencionDiagnostico/Index.vue'
 
-import VisitasMedicas from './../VisitaMedica/Index.vue'
-
 export default {
     props: {
         IdPaciente: { type: Number },
@@ -121,14 +101,12 @@ export default {
         Recetas,
         SolicitudForm,
         Anamnesis,
-        VisitasMedicas,
     },
 
     data() {
         return {
-            tab: 'tab-visitas',
             // tab: 'tab-anamnesis',
-            // tab: 'tab-recetas',
+            tab: 'tab-recetas',
             loading: false,
 
             atencion: new Form({
@@ -169,6 +147,8 @@ export default {
             }),
 
             diagnosticos: [],
+
+            selectedEstancia: null,
         }
     },
 
@@ -202,8 +182,9 @@ export default {
         },
 
         handelSelectEstancia({estancia}) {
-            console.log('handelSelectEstancia', estancia)
-            // this.$refs.Procedimientos.getData(config)
+            // console.log('handelSelectEstancia', estancia)
+            this.selectedEstancia = estancia
+            this.loadRecetas()
         },
 
         async getData() {
@@ -215,8 +196,18 @@ export default {
 
             // this.$refs.Anamnesis.getData()
             this.$refs.AtencionDiagnosticos.getData()
-            this.$refs.Recetas.getData()
-            this.$refs.VisitasMedicas.getData()
+
+
+            // this.loadRecetas()
+        },
+
+        loadRecetas() {
+            const config = {
+                IdServicio: this.selectedEstancia.IdServicio,
+                IdMedico: this.selectedEstancia.IdMedicoRecibe,
+                IdVisitaMedica: null,
+            }
+            this.$refs.Recetas.getData(config)
         },
 
         async getAtencion(){

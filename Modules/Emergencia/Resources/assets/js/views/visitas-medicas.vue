@@ -10,12 +10,12 @@
                         item-value="IdEstancia"
                         item-text="Servicio"
                         label="SERVICIO"
-                        v-model="selectedServicio"
+                        v-model="selectedEstancia"
                         hide-details="auto"
                         return-object
                         item-color="warning"
                         :loading="loading"
-                        @change="handleChangeServicio"
+                        @change="handleChangeEstancia"
                     >
                         <template v-slot:selection="{item}">
                             <v-list-item >
@@ -26,7 +26,7 @@
                                         <span class="d-flex">
                                             <v-icon small left>mdi-calendar</v-icon>
                                             {{ item.FechaHoraOcupacion | moment('DD/MM/YYYY HH:mm')}}
-                                        </span>    
+                                        </span>
                                     </v-list-item-subtitle>
                                 </v-list-item-content>
                             </v-list-item >
@@ -39,7 +39,7 @@
                                     <span class="d-flex">
                                         <v-icon small left>mdi-calendar</v-icon>
                                         {{ item.FechaHoraOcupacion | moment('DD/MM/YYYY HH:mm')}}
-                                    </span>    
+                                    </span>
                                 </v-list-item-subtitle>
                             </v-list-item-content>
                         </template>
@@ -62,10 +62,20 @@
             </v-row>
         </v-col>
         <v-col cols="12" md="8" lg="9">
-            <pre>
-                {{ selectedServicio }}
-            </pre>
-            <!-- <VisitasMedicas ref="VisitasMedicas" /> -->
+            <!-- <pre>{{ selectedEstancia }}</pre> -->
+
+            Servicio actual: {{ atencion.IdServicioActual }} <br>
+            Servicio seleccionado: {{ selectedEstancia? selectedEstancia.IdServicio: null }}
+            <VisitasMedicas
+                ref="VisitasMedicas"
+                :IdAtencion="atencion.IdAtencion"
+                :IdCuenta="atencion.IdCuenta"
+                :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+
+                :IdServicioActual="atencion.IdServicioActual"
+                :IdMedicoActual="atencion.IdMedicoActual"
+                :IdEstanciaActual="atencion.IdEstanciaActual"
+            />
         </v-col>
     </v-row>
 </template>
@@ -73,12 +83,13 @@
 <script>
 import InfoPaciente from './../components/Consulta/InfoPaciente.vue'
 import InfoAdmision from './../components/Consulta/InfoAdmision.vue'
-// import VisitasMedicas from './../components/VisitaMedica/Index.vue'
+import VisitasMedicas from './../components/VisitaMedica/Index.vue'
 
 export default {
     components: {
         InfoPaciente,
         InfoAdmision,
+        VisitasMedicas,
     },
 
     data() {
@@ -120,35 +131,30 @@ export default {
 
                 // Ocupaciones
                 estancias: [],
+
+                IdEstanciaActual: null,
+                IdServicioActual: null,
+                IdMedicoActual: null,
+                LlegoAlServicioActual: null,
+                MedicoActual: null,
+                ServicioActual: null,
             }),
 
             diagnosticos: [],
 
-            selectedServicio: null,
+            selectedEstancia: null,
         }
     },
 
     mounted() {
-        this.atencion.IdAtencion = this.$route.params.id
+        this.atencion.IdAtencion = parseInt(this.$route.params.id)
         this.getAtencion(this.atencion.IdAtencion)
     },
 
     methods: {
-        handleChangeServicio() {
-            
-        },
-
-        async getVisitas(IdEstancia) {
-            try {
-                this.loading = true
-                const params =  { IdEstancia }
-                const {data} = await this.atencion.get(`/emergencia/visitas-medicas`, {params})
-                this.atencion.fill(data.data)
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', "No se pudo cargar los datos de la atencion")
-            } finally {
-                this.loading = false
+        handleChangeEstancia() {
+            if(this.selectedEstancia) {
+                this.$refs.VisitasMedicas.getData(this.selectedEstancia)
             }
         },
 
@@ -157,6 +163,8 @@ export default {
                 this.loadingAtencion = true
                 const {data} = await this.atencion.get(`/emergencia/atenciones/${IdAtencion}/show-in-consulta`)
                 this.atencion.fill(data.data)
+                this.selectedEstancia = this.atencion.estancias.length? JSON.parse(JSON.stringify(this.atencion.estancias[0])): null
+                this.handleChangeEstancia()
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', "No se pudo cargar los datos de la atencion")

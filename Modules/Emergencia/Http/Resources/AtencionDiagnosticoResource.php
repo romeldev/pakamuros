@@ -16,7 +16,6 @@ class AtencionDiagnosticoResource extends JsonResource
     {
         return [
             'IdAtencionDiagnostico' => $this->IdAtencionDiagnostico,
-            'IdVisitaMedica' => $this->IdVisitaMedica,
             'IdAtencion' => $this->IdAtencion,
             'IdClasificacionDx' => $this->IdClasificacionDx,
             'IdDiagnostico' => $this->IdDiagnostico,

@@ -24,17 +24,17 @@ class RecetaController extends Controller
     public function index(Request $request)
     {
         $request->validate([
-            'IdCuenta' => 'required',
+            'IdAtencion' => 'required',
         ]);
 
-        $atencion = Atencion::with(['solicitudesProcedimientos.producto'])->firstWhere('IdCuentaAtencion', $request->IdCuenta);
+        $atencion = Atencion::with(['solicitudesProcedimientos.producto'])->find($request->IdAtencion);
 
         $recetas = Receta::with([
             'detallesV.diagnostico',
             'servicio',
             'medico',
             'estado',
-        ])->where('idCuentaAtencion', $request->IdCuenta)
+        ])->where('idCuentaAtencion', $atencion->IdCuenta)
         ->orderBy('idReceta', 'desc')
         ->when($request->IdVisitaMedica, function($query) use($request){
             return $query->where('IdVisitaMedica', $request->IdVisitaMedica);
@@ -45,20 +45,20 @@ class RecetaController extends Controller
 
         $data['recetas'] = RecetaResource::collection($recetas);
 
-        $data['otrosCpt'] = $atencion->solicitudesProcedimientos->map(function($solpro) {
-            return [
-                "idReceta" => $solpro->IdSolicitudProc, //alias
-                "idItem" => $solpro->IdProducto,        //alias
-                "idDiagnostico" => null,        //no tiene diagnostico
-                "CodigoDiagnostico" => null,    //no tiene diagnostico
-                "CantidadPedida" =>$solpro->Cantidad,
-                "NombreItem" => $solpro->producto->Nombre,
-                "CodigoItem" => $solpro->producto->Codigo,
-                "observaciones" => $solpro->Observación,
-                "idDosisRecetada" => null,      //solo en farmacia
-                "IdViaAdministracion" => null,  //solo en farmacia
-            ];
-        });
+        // $data['otrosCpt'] = $atencion->solicitudesProcedimientos->map(function($solpro) {
+        //     return [
+        //         "idReceta" => $solpro->IdSolicitudProc, //alias
+        //         "idItem" => $solpro->IdProducto,        //alias
+        //         "idDiagnostico" => null,        //no tiene diagnostico
+        //         "CodigoDiagnostico" => null,    //no tiene diagnostico
+        //         "CantidadPedida" =>$solpro->Cantidad,
+        //         "NombreItem" => $solpro->producto->Nombre,
+        //         "CodigoItem" => $solpro->producto->Codigo,
+        //         "observaciones" => $solpro->Observación,
+        //         "idDosisRecetada" => null,      //solo en farmacia
+        //         "IdViaAdministracion" => null,  //solo en farmacia
+        //     ];
+        // });
 
         return response()->json($data);
     }
@@ -152,6 +152,7 @@ class RecetaController extends Controller
                 $request->IdServicio,
                 $request->IdMedico,
                 $request->detalles,
+                $request->IdVisitaMedica,
             );
             // return new RecetaResource($receta);
             DB::connection('sigh')->commit();

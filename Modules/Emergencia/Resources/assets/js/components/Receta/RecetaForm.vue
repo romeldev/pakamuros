@@ -219,14 +219,10 @@
 <script>
 export default {
     props: {
-        IdAtencion: { type: Number },
-        IdCuenta: { type: Number },
-        diagnosticos: { type: Array, default: () => [] },
-        IdMedico: { type: Number },
-        IdServicio: { type: Number },
-        IdTipoFinanciamiento: { type: Number },
         puntosCarga: { type: Array, default: () => [] },
-        IdVisitaMedica: { type: Number },
+        diagnosticos: { type: Array, default: () => [] },
+
+        IdTipoFinanciamiento: { type: Number },
     },
 
     data() {
