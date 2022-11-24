@@ -185,13 +185,14 @@ class CajaComprobantePago extends Model
 
     public function getTicket($format = 80, $height = null)
     {
+        //dd($format);
         // boost the memory limit if it's low ;)
         ini_set('memory_limit', '256M');
-        $init_height = 120;
+        $init_height = 200;
         $config = [
             'format' => [$format, $init_height],
-            'margin_left' => 4,
-            'margin_right' => 4,
+            'margin_left' => 0,
+            'margin_right' => 0,
             'margin_top' => 0,
             'margin_bottom' => 0,
         ];

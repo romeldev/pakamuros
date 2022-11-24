@@ -77,12 +77,12 @@
             </tr>
             <tr>
                 <td colspan="3" class="text-right font-size-9">TOTAL</td>
-                <td class="text-center font-size-9">S/.{{ $document->Total }}</td>
+                <td class="text-center font-size-9">S/ {{ $document->Total }}</td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td colspan="4" class="text-center font-size-9 border-top">SON: {{ formatMoneyToLetter(sunatMoney($document->Total))}} NUEVOS SOLES</td>
+                <td colspan="4" class="text-center font-size-9 border-top">SON: {{ formatMoneyToLetter(sunatMoney($document->Total))}} SOLES</td>
             </tr>
         </tbody>
     </table>

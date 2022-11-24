@@ -11,7 +11,7 @@
           <div class="col-md-9">
             <v-tabs v-model="tab" center-active>
               <v-tab>EPSON (80MM)</v-tab>
-              <v-tab>START (76MM)</v-tab>
+              <v-tab>START (60MM)</v-tab>
             </v-tabs>
           </div>
           <div class="col-md-3">
@@ -60,7 +60,7 @@ export default {
   }),
   computed:{
     fmt(){
-      return this.tab == 0 ? '80' : '76';
+      return this.tab == 0 ? '80' : '60';
     },
     url_formatted(){
       return this.url + '/' + this.fmt;
