@@ -232,7 +232,7 @@ class CajaComprobantePago extends Model
             $pdf =  $this->getTicket($format, $new_height);
             return $pdf;
         }
-        return $pdf->stream('root');
+        return $pdf->stream('PEDF FILE NAME.PDF');
     }
 
     public function detallesPorServicios()

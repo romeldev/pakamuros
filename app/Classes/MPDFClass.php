@@ -14,7 +14,6 @@ class MPDFClass
 
     protected $mpdf;
     protected $config = [];
-    protected $buffer = [];
 
     public function __construct($config = [])
     {
@@ -92,7 +91,6 @@ class MPDFClass
      */
     public function loadHTML($html)
     {
-        array_push($this->buffer, $html);
         return $this->mpdf->WriteHTML($html);
     }
 
