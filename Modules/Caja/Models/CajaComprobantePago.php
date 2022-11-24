@@ -134,6 +134,18 @@ class CajaComprobantePago extends Model
         return null;
     }
 
+    public function getTipoComprobanteTextAttribute()
+    {
+        //uppercase
+        $tipo = trim(strtoupper($this->tipoComprobante->Descripcion));
+        if (str_contains($tipo, "TICKET")) {
+            $tipo = "BOLETA ELECTRONICA";
+        }else{
+            $tipo .= "ELECTRONICA";
+        }
+        return $tipo;
+    }
+
     public function facturacionElectronicaEmitida()
     {
         return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago')->where('tipo_operacion', 1);
@@ -208,9 +220,7 @@ class CajaComprobantePago extends Model
             $pdf = mpdfclass($config);
         }
         // retrieve data from model or just static date
-        $data['document'] = (new ComprobanteDocResource($this))->toArray(null);
-        $data['detalles'] = $this->getDetalles();
-        $data['qr_data'] = $this->getQRInformation();
+        $data['document'] = $this;
         $pdf->loadView("caja::pdf.ticket", $data);
         $pageTotal = $pdf->getMpdf()->page;
         //change height of page
@@ -249,11 +259,16 @@ class CajaComprobantePago extends Model
             'numero' =>  trim($this->NroDocumento),
             'fecha' => $this->FechaEmision->format('d-m-Y'),
             'hora' => $this->FechaEmision->format('H:i'),
-            'monto' => $this->Total,
+            'monto' => sunatMoney($this->Total),
             'tipo' => trim( $this->tipoComprobante->Descripcion),
             'razonSocial' => isset($this->paciente) ? $paciente->FullName : $this->RazonSocial,
             'dni' => isset($this->paciente) ? $paciente->NroDocumento : $this->attributes["RUC"],
         ];
         return implode('|', $qr);
+    }
+
+    public function toResource()
+    {
+        return (new ComprobanteDocResource($this))->toArray(null);
     }
 }
