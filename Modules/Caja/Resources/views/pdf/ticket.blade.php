@@ -19,19 +19,16 @@
     </table>
     <table width="100%">
         <tr>
-            <td width="55%">
-                <span>FECHA: {{ date('d-m-Y', strtotime($resource->FechaCobranza)) }}</span>
-            </td>
-            <td>
-                <span>HORA: {{ date('h:i A', strtotime($resource->FechaCobranza)) }}</span>
+            <td colspan="2">
+                <span>F.H.EMISIÓN: {{ date('d-m-Y h:i A', strtotime($resource->FechaCobranza)) }}</span>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span>RAZ.SOC: {{ $resource->RazonSocial }}</span>
+                <span>CLIENTE: {{ $resource->RazonSocial }}</span>
             </td>
         </tr>
-        @if (isset($resource->IdCuentaAtencion))
+        @if ($resource->paciente_text)
             <tr>
                 <td>
                     <span>N°H.C: {{ $resource->NroHistoriaClinica }}</span>
