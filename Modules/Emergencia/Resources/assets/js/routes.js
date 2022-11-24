@@ -34,6 +34,12 @@ export default [
         name: "emer.consulta",
         component: require('@moduleEmer/views/consulta').default,
     },
+    // VISITAS MEDICAS
+    {
+        path: "/spa/emergencia/atenciones/:id/visitas-medicas",
+        name: "emer.visitas-medicas",
+        component: require('@moduleEmer/views/visitas-medicas').default,
+    },
     // TRIAJE
     {
         path: "/spa/emergencia/triajes",

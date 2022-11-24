@@ -21,7 +21,7 @@ class EstanciaController extends Controller
 
         // $atencion = Atencion::find($request->IdAtencion);
         $data = Estancia::where('IdAtencion', $request->IdAtencion)
-            ->with(['medicoOrdena.empleado', 'medicoOrdenaOrigen.empleado', 'servicio', 'cama', 'diagnostico'])
+            ->with(['medicoEnvia.empleado', 'medicoRecibe.empleado', 'servicio', 'cama', 'diagnostico'])
             ->orderBy('Secuencia', 'desc')->get();
 
         return EstanciaResource::collection($data);

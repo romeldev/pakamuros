@@ -7,7 +7,7 @@
             <v-btn color="primary"
                 small text
                 @click="clickCrud('create', null, null)"
-                v-if="ultimaEstancia.LlegoAlServicio"
+                v-if="estanciaActual.LlegoAlServicio"
             >
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
@@ -57,7 +57,7 @@ export default {
     data() {
         return {
             icon: 'mdi-swap-horizontal',
-            title: '',
+            title: 'DERIVACIONES DE SERVICIO',
             loading: false,
 
             form: new Form({
@@ -65,12 +65,12 @@ export default {
             }),
 
             headers: [
-                { text: 'Secuencia', value: 'Secuencia' },
+                { text: 'Secuencia', value: 'Secuencia', align: 'center' },
                 { text: 'Fecha', value: 'FechaHoraOcupacion' },
                 { text: 'Servicio', value: 'Servicio' },
                 { text: 'Cama', value: 'Cama' },
-                { text: 'Medico', value: 'MedicoOrdena' },
-                { text: 'Medico origen', value: 'MedicoOrdenaOrigen' },
+                { text: 'Medico Envia', value: 'MedicoEnvia' },
+                { text: 'Medico Recibe', value: 'MedicoRecibe' },
                 { text: 'Llego', value: 'LlegoAlServicio', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'right' },
             ],
@@ -88,23 +88,26 @@ export default {
     },
 
     computed: {
-        ultimaEstancia() {
+        estanciaActual() {
             return this.items[0] || {}
+        },
+
+        estanciaAnterior() {
+            return this.items[1] || {}
         }
     },
 
     methods: {
         clickCrud(action='create', item=null, index=null) {
-            let config = {}
+            let config = {
+                IdAtencion: this.IdAtencion
+            }
             if(action=='create') {
-                const ultimaEstancia = this.ultimaEstancia
-                config.IdTipoServicio = ultimaEstancia.IdTipoServicio
-                config.IdEspecialidad = ultimaEstancia.IdEspecialidad
-                config.IdAtencion = this.IdAtencion
-            }else {
-                config.IdTipoServicio = item.IdTipoServicio
-                config.IdEspecialidad = item.IdEspecialidad
-                config.IdAtencion = this.IdAtencion
+                const estanciaActual = this.estanciaActual
+                config.IdServicioEnvio = estanciaActual.IdServicio
+            }else{
+                const estanciaAnterior = this.estanciaAnterior
+                config.IdServicioEnvio = estanciaAnterior.IdServicio
             }
 
             this.$emit('click:crud', {action, item, index, config})
@@ -127,11 +130,12 @@ export default {
         },
 
         updateItem({action, item, index}){
-            if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
+            // console.log({action, item, index})
+            if(action=='edit' || action=='receive'){
+                // const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
                 this.items.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
+                // const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
                 this.items.splice(index, 1)
             }else{
                 this.items.unshift(item)

@@ -48,9 +48,18 @@ class Estancia extends ModelSIGH {
     ];
 
     protected $appends = [
-        'IdMedicoOrdena',
+        'IdMedicoEnvia',
         'IdMedicoRecibe',
     ];
+
+    public function getIdEstanciaAttribute()
+    {
+        return $this->IdEstanciaHospitalaria;
+    }
+    public function setIdEstanciaAttribute($value)
+    {
+        return $this->attributes['IdEstanciaHospitalaria'] = $value;
+    }
 
     public function getFechaHoraOcupacionAttribute()
     {
@@ -58,21 +67,19 @@ class Estancia extends ModelSIGH {
         return Carbon::parse($fechaHora);
     }
 
-    public function getIdMedicoOrdenaAttribute()
+    public function getIdMedicoEnviaAttribute()
     {
         return $this->IdMedicoOrdenaOrigen;
+    }
+    public function setIdMedicoEnviaAttribute($value)
+    {
+        return $this->attributes['IdMedicoOrdenaOrigen'] = $value;
     }
 
     public function getIdMedicoRecibeAttribute()
     {
         return $this->IdMedicoOrdena;
     }
-
-    public function setIdMedicoOrdenaAttribute($value)
-    {
-        return $this->attributes['IdMedicoOrdenaOrigen'] = $value;
-    }
-
     public function setIdMedicoRecibeAttribute($value)
     {
         return $this->attributes['IdMedicoOrdena'] = $value;
@@ -100,15 +107,25 @@ class Estancia extends ModelSIGH {
         return $this->belongsTo(servicio::class, 'IdServicio', 'IdServicio');
     }
 
-    public function medicoOrdena()
+    public function medicoEnvia()
     {
-        return $this->belongsTo(Medico::class, 'IdMedicoOrdena', 'IdMedico');
+        return $this->belongsTo(Medico::class, 'IdMedicoEnvia', 'IdMedico')->withDefault();
     }
 
-    public function medicoOrdenaOrigen()
+    public function medicoRecibe()
     {
-        return $this->belongsTo(Medico::class, 'IdMedicoOrdenaOrigen', 'IdMedico');
+        return $this->belongsTo(Medico::class, 'IdMedicoRecibe', 'IdMedico')->withDefault();
     }
+
+    // public function medicoOrdena()
+    // {
+    //     return $this->belongsTo(Medico::class, 'IdMedicoOrdena', 'IdMedico')->withDefault();
+    // }
+
+    // public function medicoOrdenaOrigen()
+    // {
+    //     return $this->belongsTo(Medico::class, 'IdMedicoOrdenaOrigen', 'IdMedico')->withDefault();
+    // }
 
     public function cama()
     {

@@ -57,15 +57,25 @@ class Cama extends ModelSIGH {
         return $this->belongsTo(TipoCama::class, 'IdTiposCama', 'IdTipoCama');
     }
 
-    public static function limpiarCamas($IdPaciente)
+    public static function desocupar($IdPaciente)
     {
-        $camas = Cama::where('IdPaciente', $IdPaciente)->update(['IdEstadoCama' => Cama::ESTADO_DISPONIBLE]);
+        $camas = Cama::where('IdPaciente', $IdPaciente)->get();
+
+        $camas->each(function($cama) {
+            $cama->update([
+                'IdEstadoCama' => Cama::ESTADO_DISPONIBLE,
+                'IdPaciente' => null,
+            ]);
+        });
+
         return $camas;
     }
 
     public static function ocupar($IdCama, $IdPaciente)
     {
-        Cama::limpiarCamas($IdPaciente);
+        $camasDesocupadas = Cama::desocupar($IdPaciente);
+        // dd($camasDesocupadas->toArray());
+
         $cama = Cama::find($IdCama);
         $cama->update([
             'IdEstadoCama' => Cama::ESTADO_OCUPADA,

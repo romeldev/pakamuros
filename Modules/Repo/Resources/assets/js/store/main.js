@@ -23,6 +23,13 @@ export default {
             })
         },
 
+        servicios({ dispatch }, {IdTipoServicio}) {
+            return dispatch('fetch', {
+                resource: 'servicios',
+                IdTipoServicio,
+            })
+        },
+
         paciente({ dispatch }, {IdPaciente}) {
             return dispatch('fetch', {
                 resource: 'paciente',

@@ -87,7 +87,7 @@
                 </v-col>
 
             </v-row>
-        
+
             <v-data-table
                 :headers="headers"
                 :items="items"
@@ -143,6 +143,13 @@
                                     <!-- <v-icon>mdi-doctor</v-icon> -->
                                 </v-list-item-icon>
                                 <v-list-item-title>Consulta Medica</v-list-item-title>
+                            </v-list-item>
+
+                            <v-list-item @click="$router.push({name: 'emer.visitas-medicas', params: { id: item.IdAtencion } })">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-clipboard-account-outline</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Visitas Medicas</v-list-item-title>
                             </v-list-item>
 
                             <v-list-item @click="openVisitas(item)">

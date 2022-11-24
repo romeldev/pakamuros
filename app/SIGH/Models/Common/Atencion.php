@@ -64,7 +64,6 @@ class Atencion extends ModelSIGH {
         'FechaIngreso' => 'date',
         'FechaEgreso' => 'date',
         'FechaEgresoAdministrativo' => 'date',
-
         'IdPaciente' => 'integer',
 
         'IdDestinoAtencion' => 'integer',
@@ -292,6 +291,11 @@ class Atencion extends ModelSIGH {
     public function ultimaEstancia()
     {
         return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+    }
+
+    public function financiamientoGeneraPago()
+    {
+        return $this->tipoFinanciamiento->GeneraPago==1;
     }
 
     public function getFechaHoraIngresoAttribute()

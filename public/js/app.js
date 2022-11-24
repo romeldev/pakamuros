@@ -10249,6 +10249,11 @@ __webpack_require__.r(__webpack_exports__);
   path: "/spa/emergencia/atenciones/:id/consulta",
   name: "emer.consulta",
   component: __webpack_require__(/*! @moduleEmer/views/consulta */ "./Modules/Emergencia/Resources/assets/js/views/consulta.vue")["default"]
+}, // VISITAS MEDICAS
+{
+  path: "/spa/emergencia/atenciones/:id/visitas-medicas",
+  name: "emer.visitas-medicas",
+  component: __webpack_require__(/*! @moduleEmer/views/visitas-medicas */ "./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue")["default"]
 }, // TRIAJE
 {
   path: "/spa/emergencia/triajes",
@@ -10962,6 +10967,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_triajes_vue_vue_type_template_id_5996e8e4___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_triajes_vue_vue_type_template_id_5996e8e4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue":
+/*!**************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue ***!
+  \**************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _visitas_medicas_vue_vue_type_template_id_153f2eac___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./visitas-medicas.vue?vue&type=template&id=153f2eac& */ "./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue?vue&type=template&id=153f2eac&");
+/* harmony import */ var _visitas_medicas_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./visitas-medicas.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _visitas_medicas_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _visitas_medicas_vue_vue_type_template_id_153f2eac___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _visitas_medicas_vue_vue_type_template_id_153f2eac___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_visitas_medicas_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./visitas-medicas.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_visitas_medicas_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue?vue&type=template&id=153f2eac&":
+/*!*********************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue?vue&type=template&id=153f2eac& ***!
+  \*********************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_visitas_medicas_vue_vue_type_template_id_153f2eac___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./visitas-medicas.vue?vue&type=template&id=153f2eac& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue?vue&type=template&id=153f2eac&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_visitas_medicas_vue_vue_type_template_id_153f2eac___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_visitas_medicas_vue_vue_type_template_id_153f2eac___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -12267,8 +12341,8 @@ req.keys().forEach(function (file) {
   if (filename != 'index') {
     modules[filename] = req(file)["default"];
   }
-});
-console.log('modules', modules);
+}); // console.log('modules', modules)
+
 var repo = {
   namespaced: true,
   modules: modules
@@ -12305,76 +12379,76 @@ __webpack_require__.r(__webpack_exports__);
         });
       });
     },
-    paciente: function paciente(_ref2, _ref3) {
+    servicios: function servicios(_ref2, _ref3) {
       var dispatch = _ref2.dispatch;
-      var IdPaciente = _ref3.IdPaciente;
+      var IdTipoServicio = _ref3.IdTipoServicio;
+      return dispatch('fetch', {
+        resource: 'servicios',
+        IdTipoServicio: IdTipoServicio
+      });
+    },
+    paciente: function paciente(_ref4, _ref5) {
+      var dispatch = _ref4.dispatch;
+      var IdPaciente = _ref5.IdPaciente;
       return dispatch('fetch', {
         resource: 'paciente',
         IdPaciente: IdPaciente
       });
     },
-    pacientePorDocumento: function pacientePorDocumento(_ref4, _ref5) {
-      var dispatch = _ref4.dispatch;
-      var NroDocumento = _ref5.NroDocumento,
-          _ref5$IdDocIdentidad = _ref5.IdDocIdentidad,
-          IdDocIdentidad = _ref5$IdDocIdentidad === void 0 ? 1 : _ref5$IdDocIdentidad;
+    pacientePorDocumento: function pacientePorDocumento(_ref6, _ref7) {
+      var dispatch = _ref6.dispatch;
+      var NroDocumento = _ref7.NroDocumento,
+          _ref7$IdDocIdentidad = _ref7.IdDocIdentidad,
+          IdDocIdentidad = _ref7$IdDocIdentidad === void 0 ? 1 : _ref7$IdDocIdentidad;
       return dispatch('fetch', {
         resource: 'pacientePorDocumento',
         IdDocIdentidad: IdDocIdentidad,
         NroDocumento: NroDocumento
       });
     },
-    medicosPorEspecialidad: function medicosPorEspecialidad(_ref6, _ref7) {
-      var dispatch = _ref6.dispatch;
-      var IdEspecialidad = _ref7.IdEspecialidad;
+    medicosPorEspecialidad: function medicosPorEspecialidad(_ref8, _ref9) {
+      var dispatch = _ref8.dispatch;
+      var IdEspecialidad = _ref9.IdEspecialidad;
       return dispatch('fetch', {
         resource: 'medicosPorEspecialidad',
         IdEspecialidad: IdEspecialidad
       });
     },
-    medicosPorServicio: function medicosPorServicio(_ref8, _ref9) {
-      var dispatch = _ref8.dispatch;
-      var IdServicio = _ref9.IdServicio;
+    medicosPorServicio: function medicosPorServicio(_ref10, _ref11) {
+      var dispatch = _ref10.dispatch;
+      var IdServicio = _ref11.IdServicio;
       return dispatch('fetch', {
         resource: 'medicosPorServicio',
         IdServicio: IdServicio
       });
     },
-    camasPorServicio: function camasPorServicio(_ref10, _ref11) {
-      var dispatch = _ref10.dispatch;
-      var IdServicio = _ref11.IdServicio;
+    camasPorServicio: function camasPorServicio(_ref12, _ref13) {
+      var dispatch = _ref12.dispatch;
+      var IdServicio = _ref13.IdServicio;
       return dispatch('fetch', {
         resource: 'camasPorServicio',
         IdServicio: IdServicio
       });
     },
-    tiposFinanciamientoPorFuente: function tiposFinanciamientoPorFuente(_ref12, _ref13) {
-      var dispatch = _ref12.dispatch;
-      var IdFuenteFinanciamiento = _ref13.IdFuenteFinanciamiento;
+    tiposFinanciamientoPorFuente: function tiposFinanciamientoPorFuente(_ref14, _ref15) {
+      var dispatch = _ref14.dispatch;
+      var IdFuenteFinanciamiento = _ref15.IdFuenteFinanciamiento;
       return dispatch('fetch', {
         resource: 'tiposFinanciamientoPorFuente',
         IdFuenteFinanciamiento: IdFuenteFinanciamiento
       });
     },
-    serviciosSIS: function serviciosSIS(_ref14, _ref15) {
-      var dispatch = _ref14.dispatch;
-      var IdTipoSexo = _ref15.IdTipoSexo,
-          Edad = _ref15.Edad;
+    serviciosSIS: function serviciosSIS(_ref16, _ref17) {
+      var dispatch = _ref16.dispatch;
+      var IdTipoSexo = _ref17.IdTipoSexo,
+          Edad = _ref17.Edad;
       return dispatch('fetch', {
         resource: 'serviciosSIS',
         IdTipoSexo: IdTipoSexo,
         Edad: Edad
       });
     },
-    diagnosticoPorCodigo: function diagnosticoPorCodigo(_ref16, _ref17) {
-      var dispatch = _ref16.dispatch;
-      var Codigo = _ref17.Codigo;
-      return dispatch('fetch', {
-        resource: 'diagnosticoPorCodigo',
-        Codigo: Codigo
-      });
-    },
-    filiacionSis: function filiacionSis(_ref18, _ref19) {
+    diagnosticoPorCodigo: function diagnosticoPorCodigo(_ref18, _ref19) {
       var dispatch = _ref18.dispatch;
       var Codigo = _ref19.Codigo;
       return dispatch('fetch', {
@@ -12382,18 +12456,26 @@ __webpack_require__.r(__webpack_exports__);
         Codigo: Codigo
       });
     },
-    paquetes: function paquetes(_ref20) {
+    filiacionSis: function filiacionSis(_ref20, _ref21) {
       var dispatch = _ref20.dispatch;
+      var Codigo = _ref21.Codigo;
+      return dispatch('fetch', {
+        resource: 'diagnosticoPorCodigo',
+        Codigo: Codigo
+      });
+    },
+    paquetes: function paquetes(_ref22) {
+      var dispatch = _ref22.dispatch;
       return dispatch('fetch', {
         resource: 'paquetes'
       });
     },
-    preciosSaldosDinamic: function preciosSaldosDinamic(_ref21, _ref22) {
-      var dispatch = _ref21.dispatch;
-      var IdTipoFinanciamiento = _ref22.IdTipoFinanciamiento,
-          Items = _ref22.Items,
-          _ref22$IdFarmacia = _ref22.IdFarmacia,
-          IdFarmacia = _ref22$IdFarmacia === void 0 ? null : _ref22$IdFarmacia;
+    preciosSaldosDinamic: function preciosSaldosDinamic(_ref23, _ref24) {
+      var dispatch = _ref23.dispatch;
+      var IdTipoFinanciamiento = _ref24.IdTipoFinanciamiento,
+          Items = _ref24.Items,
+          _ref24$IdFarmacia = _ref24.IdFarmacia,
+          IdFarmacia = _ref24$IdFarmacia === void 0 ? null : _ref24$IdFarmacia;
       return dispatch('fetch', {
         resource: 'preciosSaldosDinamic',
         IdTipoFinanciamiento: IdTipoFinanciamiento,
@@ -33971,6 +34053,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -35892,12 +35981,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
       icon: 'mdi-swap-horizontal',
-      // title: 'TRANSFERENCIA | ESTANCIA',
-      title: 'DERIVAR A SERVICIO',
+      title: 'DERIVACION DE SERVICIO',
       dialog: false,
       saving: false,
       loading: false,
@@ -35905,9 +35999,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       form: new Form({
         IdEstanciaHospitalaria: null,
         IdAtencion: null,
-        IdMedicoOrdenaOrigen: null,
+        IdMedicoEnvia: null,
         IdServicio: null,
-        IdMedicoOrdena: null,
+        IdMedicoRecibe: null,
         IdDiagnostico: null,
         Diagnostico: null,
         CodigoDiagnostico: null,
@@ -35920,26 +36014,34 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       action: null,
       IdTipoServicio: null,
       IdEspecialidad: null,
-      loadingServicios: false,
-      loadingMedicosOrdenan: false,
+      loadingMedicosEnvian: false,
       loadingMedicosReciben: false,
       loadingCamas: false,
       servicios: [],
-      medicosOrdenan: [],
+      loadingServicios: false,
+      loadedServicios: false,
+      medicosEnvian: [],
       medicosReciben: [],
-      camas: []
+      camas: [],
+      IdServicioEnvio: null
     };
   },
   mounted: function mounted() {},
+  computed: {
+    readonly: function readonly() {
+      return this.action == 'receive';
+    }
+  },
   methods: {
     handleBuscarDiagnostico: function handleBuscarDiagnostico(diagnostico) {
+      // console.log('handleBuscarDiagnostico', diagnostico)
       this.form.IdDiagnostico = diagnostico.IdDiagnostico;
       this.form.Diagnostico = diagnostico.Descripcion;
       this.form.CodigoDiagnostico = diagnostico.CodigoCIE10;
       this.$refs.buscarDiagnostico.closeForm();
     },
     changeServicio: function changeServicio() {
-      this.form.IdMedicoOrdena = null;
+      this.form.IdMedicoRecibe = null;
       this.getMedicosReciben();
     },
     openForm: function openForm(_ref) {
@@ -35960,36 +36062,34 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
                 _this.dialog = true;
                 _this.action = action;
-                console.log('estancia', item);
 
                 if (action != 'create') {
                   _this.form.fill(item);
 
                   _this.form.FechaHoraRecepcion = _this.$moment(item.FechaHoraOcupacion).format('YYYY-MM-DDTHH:mm');
                 } else {
+                  _this.form.IdAtencion = config.IdAtencion;
                   _this.form.FechaHoraRecepcion = _this.$moment().format('YYYY-MM-DDTHH:mm');
                 }
 
-                _this.IdTipoServicio = config.IdTipoServicio;
-                _this.IdEspecialidad = config.IdEspecialidad;
-                _this.form.IdAtencion = config.IdAtencion;
-                if (_this.action == 'receive') _this.getCamasPorServicio(_this.form.IdServicio);
+                _this.IdServicioEnvio = config.IdServicioEnvio;
 
-                _this.getMedicosOrdenan();
+                _this.getMedicosEnvian();
 
-                _context.next = 14;
-                return _this.getServicios();
+                if (action != 'create') _this.getMedicosReciben();
 
-              case 14:
-                if (!(action != 'create')) {
-                  _context.next = 17;
+                if (_this.loadedServicios) {
+                  _context.next = 12;
                   break;
                 }
 
-                _context.next = 17;
-                return _this.getMedicosReciben();
+                _context.next = 12;
+                return _this.getServicios();
 
-              case 17:
+              case 12:
+                if (_this.action == 'receive') _this.getCamasPorServicio(_this.form.IdServicio);
+
+              case 13:
               case "end":
                 return _context.stop();
             }
@@ -36076,7 +36176,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
                 // return
                 if (_this3.action == 'create') {
-                  _this3.$toast('success', 'Transferencia registrada!');
+                  _this3.$toast('success', 'Derivacion registrada!');
 
                   _this3.$emit('submited', {
                     action: _this3.action,
@@ -36084,7 +36184,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                     index: _this3.index
                   });
                 } else if (_this3.action == 'edit') {
-                  _this3.$toast('success', 'Transferencia actualizada!');
+                  _this3.$toast('success', 'Derivacion actualizada!');
 
                   _this3.$emit('submited', {
                     action: _this3.action,
@@ -36092,7 +36192,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                     index: _this3.index
                   });
                 } else if (_this3.action == 'delete') {
-                  _this3.$toast('info', 'Transferencia eliminada!');
+                  _this3.$toast('info', 'Derivacion eliminada!');
 
                   _this3.$emit('submited', {
                     action: _this3.action,
@@ -36150,10 +36250,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 data = _yield$_this4$form$su.data;
 
                 // return
-                _this4.$toast('success', 'Transferencia recibida!');
+                _this4.$toast('success', 'Derivacion recibida!');
 
                 _this4.$emit('submited', {
-                  action: 'update',
+                  action: _this4.action,
                   item: data.data,
                   index: _this4.index
                 });
@@ -36186,188 +36286,169 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var _this5 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee5() {
-        var params, _yield$_this5$form$ge, data;
-
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee5$(_context5) {
           while (1) {
             switch (_context5.prev = _context5.next) {
               case 0:
                 _context5.prev = 0;
                 _this5.loadingServicios = true;
-                params = {
-                  service: 'getServiciosPorTipoServicio',
-                  IdTipoServicio: _this5.IdTipoServicio
-                };
-                _context5.next = 5;
-                return _this5.form.get("/emergencia/common", {
-                  params: params
+                _context5.next = 4;
+                return _this5.$store.dispatch('repo/main/servicios', {
+                  IdTipoServicio: 2
                 });
 
-              case 5:
-                _yield$_this5$form$ge = _context5.sent;
-                data = _yield$_this5$form$ge.data;
-                _this5.servicios = data.map(function (x) {
-                  return _objectSpread(_objectSpread({}, x), {}, {
-                    value: parseInt(x.IdServicio),
-                    text: x.Nombre
-                  });
-                });
-                _context5.next = 13;
+              case 4:
+                _this5.servicios = _context5.sent;
+                _this5.loadedServicios = true;
+                _context5.next = 12;
                 break;
 
-              case 10:
-                _context5.prev = 10;
+              case 8:
+                _context5.prev = 8;
                 _context5.t0 = _context5["catch"](0);
+                console.error(_context5.t0.message);
 
-                _this5.$toast('error', _context5.t0.message);
+                _this5.$toast('error', 'No se pudo cargar los servicios');
 
-              case 13:
-                _context5.prev = 13;
+              case 12:
+                _context5.prev = 12;
                 _this5.loadingServicios = false;
-                return _context5.finish(13);
+                return _context5.finish(12);
 
-              case 16:
+              case 15:
               case "end":
                 return _context5.stop();
             }
           }
-        }, _callee5, null, [[0, 10, 13, 16]]);
+        }, _callee5, null, [[0, 8, 12, 15]]);
       }))();
     },
-    getMedicosOrdenan: function getMedicosOrdenan() {
+    getMedicosEnvian: function getMedicosEnvian() {
       var _this6 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee6() {
-        var servicio, params, _yield$_this6$form$ge, data;
-
+        var data;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee6$(_context6) {
           while (1) {
             switch (_context6.prev = _context6.next) {
               case 0:
-                servicio = _this6.servicios.find(function (x) {
-                  return x.IdServicio == _this6.form.IdServicio;
-                });
-                _context6.prev = 1;
-                _this6.loadingMedicosOrdenan = true;
-                params = {
-                  service: 'getMedicosPorEspecialidad',
-                  IdEspecialidad: _this6.IdEspecialidad
-                };
-                _context6.next = 6;
-                return _this6.form.get("/emergencia/common", {
-                  params: params
+                _context6.prev = 0;
+                _this6.loadingMedicosEnvian = true;
+                _context6.next = 4;
+                return _this6.$store.dispatch('repo/main/medicosPorServicio', {
+                  IdServicio: _this6.IdServicioEnvio
                 });
 
-              case 6:
-                _yield$_this6$form$ge = _context6.sent;
-                data = _yield$_this6$form$ge.data;
-                _this6.medicosOrdenan = data.map(function (x) {
-                  var nombreMedico = [x.ApellidoPaterno, x.ApellidoMaterno, x.Nombres].join(" ");
-                  return _objectSpread(_objectSpread({}, x), {}, {
+              case 4:
+                data = _context6.sent;
+                _this6.medicosEnvian = data.map(function (x) {
+                  return {
                     value: x.IdMedico,
-                    text: nombreMedico
-                  });
+                    text: x.Empleado
+                  };
                 });
-                _context6.next = 14;
+                _context6.next = 11;
                 break;
+
+              case 8:
+                _context6.prev = 8;
+                _context6.t0 = _context6["catch"](0);
+
+                _this6.$toast('error', "No se pudo cargar la lista medicos (envio)");
 
               case 11:
                 _context6.prev = 11;
-                _context6.t0 = _context6["catch"](1);
-
-                _this6.$toast('error', _context6.t0.message);
+                _this6.loadingMedicosEnvian = false;
+                return _context6.finish(11);
 
               case 14:
-                _context6.prev = 14;
-                _this6.loadingMedicosOrdenan = false;
-                return _context6.finish(14);
-
-              case 17:
               case "end":
                 return _context6.stop();
             }
           }
-        }, _callee6, null, [[1, 11, 14, 17]]);
+        }, _callee6, null, [[0, 8, 11, 14]]);
       }))();
     },
     getMedicosReciben: function getMedicosReciben() {
       var _this7 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee7() {
-        var servicio, params, _yield$_this7$form$ge, data;
-
+        var data;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee7$(_context7) {
           while (1) {
             switch (_context7.prev = _context7.next) {
               case 0:
-                servicio = _this7.servicios.find(function (x) {
-                  return x.IdServicio == _this7.form.IdServicio;
-                });
-                _context7.prev = 1;
+                _context7.prev = 0;
                 _this7.loadingMedicosReciben = true;
-                params = {
-                  service: 'getMedicosPorEspecialidad',
-                  IdEspecialidad: servicio.IdEspecialidad
-                };
-                _context7.next = 6;
-                return _this7.form.get("/emergencia/common", {
-                  params: params
+                _context7.next = 4;
+                return _this7.$store.dispatch('repo/main/medicosPorServicio', {
+                  IdServicio: _this7.form.IdServicio
                 });
 
-              case 6:
-                _yield$_this7$form$ge = _context7.sent;
-                data = _yield$_this7$form$ge.data;
+              case 4:
+                data = _context7.sent;
                 _this7.medicosReciben = data.map(function (x) {
-                  var nombreMedico = [x.ApellidoPaterno, x.ApellidoMaterno, x.Nombres].join(" ");
-                  return _objectSpread(_objectSpread({}, x), {}, {
+                  return {
                     value: x.IdMedico,
-                    text: nombreMedico
-                  });
+                    text: x.Empleado
+                  };
                 });
-                _context7.next = 14;
+                _context7.next = 11;
                 break;
+
+              case 8:
+                _context7.prev = 8;
+                _context7.t0 = _context7["catch"](0);
+
+                _this7.$toast('error', "No se pudo cargar la lista medicos (recibe)");
 
               case 11:
                 _context7.prev = 11;
-                _context7.t0 = _context7["catch"](1);
-
-                _this7.$toast('error', _context7.t0.message);
+                _this7.loadingMedicosReciben = false;
+                return _context7.finish(11);
 
               case 14:
-                _context7.prev = 14;
-                _this7.loadingMedicosReciben = false;
-                return _context7.finish(14);
-
-              case 17:
               case "end":
                 return _context7.stop();
             }
           }
-        }, _callee7, null, [[1, 11, 14, 17]]);
+        }, _callee7, null, [[0, 8, 11, 14]]);
       }))();
     },
     getCamasPorServicio: function getCamasPorServicio(IdServicio) {
       var _this8 = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8() {
-        var params, _yield$_this8$form$ge, data;
+        var servicio, params, _yield$_this8$form$ge, data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
           while (1) {
             switch (_context8.prev = _context8.next) {
               case 0:
-                _context8.prev = 0;
+                servicio = _this8.servicios.find(function (x) {
+                  return x.IdServicio == IdServicio;
+                });
+
+                if (servicio.EsObservacionEmergencia) {
+                  _context8.next = 3;
+                  break;
+                }
+
+                return _context8.abrupt("return");
+
+              case 3:
+                _context8.prev = 3;
                 _this8.loadingCamas = true;
                 params = {
                   service: 'getCamasPorServicio',
                   IdServicio: IdServicio
                 };
-                _context8.next = 5;
+                _context8.next = 8;
                 return _this8.form.get("/emergencia/common", {
                   params: params
                 });
 
-              case 5:
+              case 8:
                 _yield$_this8$form$ge = _context8.sent;
                 data = _yield$_this8$form$ge.data;
                 _this8.camas = data.map(function (x) {
@@ -36379,26 +36460,26 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                     disabled: x.IdEstadoCama == 3
                   });
                 });
-                _context8.next = 13;
+                _context8.next = 16;
                 break;
-
-              case 10:
-                _context8.prev = 10;
-                _context8.t0 = _context8["catch"](0);
-
-                _this8.$toast('error', _context8.t0.message);
 
               case 13:
                 _context8.prev = 13;
-                _this8.loadingCamas = false;
-                return _context8.finish(13);
+                _context8.t0 = _context8["catch"](3);
+
+                _this8.$toast('error', _context8.t0.message);
 
               case 16:
+                _context8.prev = 16;
+                _this8.loadingCamas = false;
+                return _context8.finish(16);
+
+              case 19:
               case "end":
                 return _context8.stop();
             }
           }
-        }, _callee8, null, [[0, 10, 13, 16]]);
+        }, _callee8, null, [[3, 13, 16, 19]]);
       }))();
     }
   }
@@ -36481,12 +36562,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: 'mdi-swap-horizontal',
-      title: '',
+      title: 'DERIVACIONES DE SERVICIO',
       loading: false,
       form: new Form({}),
       headers: [{
         text: 'Secuencia',
-        value: 'Secuencia'
+        value: 'Secuencia',
+        align: 'center'
       }, {
         text: 'Fecha',
         value: 'FechaHoraOcupacion'
@@ -36497,11 +36579,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'Cama',
         value: 'Cama'
       }, {
-        text: 'Medico',
-        value: 'MedicoOrdena'
+        text: 'Medico Envia',
+        value: 'MedicoEnvia'
       }, {
-        text: 'Medico origen',
-        value: 'MedicoOrdenaOrigen'
+        text: 'Medico Recibe',
+        value: 'MedicoRecibe'
       }, {
         text: 'Llego',
         value: 'LlegoAlServicio',
@@ -36520,8 +36602,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   mounted: function mounted() {// this.getData('328586')
   },
   computed: {
-    ultimaEstancia: function ultimaEstancia() {
+    estanciaActual: function estanciaActual() {
       return this.items[0] || {};
+    },
+    estanciaAnterior: function estanciaAnterior() {
+      return this.items[1] || {};
     }
   },
   methods: {
@@ -36529,17 +36614,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
       var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
       var index = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
-      var config = {};
+      var config = {
+        IdAtencion: this.IdAtencion
+      };
 
       if (action == 'create') {
-        var ultimaEstancia = this.ultimaEstancia;
-        config.IdTipoServicio = ultimaEstancia.IdTipoServicio;
-        config.IdEspecialidad = ultimaEstancia.IdEspecialidad;
-        config.IdAtencion = this.IdAtencion;
+        var estanciaActual = this.estanciaActual;
+        config.IdServicioEnvio = estanciaActual.IdServicio;
       } else {
-        config.IdTipoServicio = item.IdTipoServicio;
-        config.IdEspecialidad = item.IdEspecialidad;
-        config.IdAtencion = this.IdAtencion;
+        var estanciaAnterior = this.estanciaAnterior;
+        config.IdServicioEnvio = estanciaAnterior.IdServicio;
       }
 
       this.$emit('click:crud', {
@@ -36601,18 +36685,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           item = _ref.item,
           index = _ref.index;
 
-      if (action == 'edit') {
-        var _index = this.items.findIndex(function (x) {
-          return x.IdAtencionDiagnostico == item.IdAtencionDiagnostico;
-        });
-
-        this.items.splice(_index, 1, item);
+      // console.log({action, item, index})
+      if (action == 'edit' || action == 'receive') {
+        // const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
+        this.items.splice(index, 1, item);
       } else if (action == 'delete') {
-        var _index2 = this.items.findIndex(function (x) {
-          return x.IdAtencionDiagnostico == item.IdAtencionDiagnostico;
-        });
-
-        this.items.splice(_index2, 1);
+        // const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
+        this.items.splice(index, 1);
       } else {
         this.items.unshift(item);
       }
@@ -46130,6 +46209,249 @@ __webpack_require__.r(__webpack_exports__);
       IdTipoServicio: 2,
       IdServicioIngreso: 299
     };
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _components_Consulta_InfoPaciente_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./../components/Consulta/InfoPaciente.vue */ "./Modules/Emergencia/Resources/assets/js/components/Consulta/InfoPaciente.vue");
+/* harmony import */ var _components_Consulta_InfoAdmision_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./../components/Consulta/InfoAdmision.vue */ "./Modules/Emergencia/Resources/assets/js/components/Consulta/InfoAdmision.vue");
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+ // import VisitasMedicas from './../components/VisitaMedica/Index.vue'
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    InfoPaciente: _components_Consulta_InfoPaciente_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    InfoAdmision: _components_Consulta_InfoAdmision_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+  },
+  data: function data() {
+    return {
+      loading: false,
+      atencion: new Form({
+        IdAtencion: null,
+        IdCuenta: null,
+        IdServicioIngreso: null,
+        IdMedicoIngreso: null,
+        FechaHoraIngreso: null,
+        IdTipoGravedad: null,
+        IdFuenteFinanciamiento: null,
+        IdTipoFinanciamiento: null,
+        IdTipoServicio: null,
+        IdOrigenAtencion: null,
+        // Relaciones
+        TipoServicio: null,
+        Origen: null,
+        ServicioIngreso: null,
+        MedicoIngreso: null,
+        Gravedad: null,
+        FuenteFinanciamiento: null,
+        TipoFinanciamiento: null,
+        // Paciente
+        paciente: {
+          IdPaciente: null,
+          ApellidosNombres: null,
+          NroDocumento: null,
+          NroHistoriaClinica: null,
+          EdadText: null,
+          Sexo: null,
+          Ocupacion: null,
+          EstadoCivil: null
+        },
+        // Ocupaciones
+        estancias: []
+      }),
+      diagnosticos: [],
+      selectedServicio: null
+    };
+  },
+  mounted: function mounted() {
+    this.atencion.IdAtencion = this.$route.params.id;
+    this.getAtencion(this.atencion.IdAtencion);
+  },
+  methods: {
+    handleChangeServicio: function handleChangeServicio() {},
+    getVisitas: function getVisitas(IdEstancia) {
+      var _this = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var params, _yield$_this$atencion, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                _context.prev = 0;
+                _this.loading = true;
+                params = {
+                  IdEstancia: IdEstancia
+                };
+                _context.next = 5;
+                return _this.atencion.get("/emergencia/visitas-medicas", {
+                  params: params
+                });
+
+              case 5:
+                _yield$_this$atencion = _context.sent;
+                data = _yield$_this$atencion.data;
+
+                _this.atencion.fill(data.data);
+
+                _context.next = 14;
+                break;
+
+              case 10:
+                _context.prev = 10;
+                _context.t0 = _context["catch"](0);
+                console.error(_context.t0.message);
+
+                _this.$toast('error', "No se pudo cargar los datos de la atencion");
+
+              case 14:
+                _context.prev = 14;
+                _this.loading = false;
+                return _context.finish(14);
+
+              case 17:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee, null, [[0, 10, 14, 17]]);
+      }))();
+    },
+    getAtencion: function getAtencion(IdAtencion) {
+      var _this2 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _yield$_this2$atencio, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+          while (1) {
+            switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.prev = 0;
+                _this2.loadingAtencion = true;
+                _context2.next = 4;
+                return _this2.atencion.get("/emergencia/atenciones/".concat(IdAtencion, "/show-in-consulta"));
+
+              case 4:
+                _yield$_this2$atencio = _context2.sent;
+                data = _yield$_this2$atencio.data;
+
+                _this2.atencion.fill(data.data);
+
+                _context2.next = 13;
+                break;
+
+              case 9:
+                _context2.prev = 9;
+                _context2.t0 = _context2["catch"](0);
+                console.error(_context2.t0.message);
+
+                _this2.$toast('error', "No se pudo cargar los datos de la atencion");
+
+              case 13:
+                _context2.prev = 13;
+                _this2.loadingAtencion = false;
+                return _context2.finish(13);
+
+              case 16:
+              case "end":
+                return _context2.stop();
+            }
+          }
+        }, _callee2, null, [[0, 9, 13, 16]]);
+      }))();
+    }
   }
 });
 
@@ -205879,6 +206201,36 @@ var render = function() {
                                 {
                                   on: {
                                     click: function($event) {
+                                      return _vm.$router.push({
+                                        name: "emer.visitas-medicas",
+                                        params: { id: item.IdAtencion }
+                                      })
+                                    }
+                                  }
+                                },
+                                [
+                                  _c(
+                                    "v-list-item-icon",
+                                    [
+                                      _c("v-icon", [
+                                        _vm._v("mdi-clipboard-account-outline")
+                                      ])
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c("v-list-item-title", [
+                                    _vm._v("Visitas Medicas")
+                                  ])
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-list-item",
+                                {
+                                  on: {
+                                    click: function($event) {
                                       return _vm.openVisitas(item)
                                     }
                                   }
@@ -207614,23 +207966,23 @@ var render = function() {
                       _c("v-autocomplete", {
                         attrs: {
                           dense: "",
-                          items: _vm.medicosOrdenan,
+                          items: _vm.medicosEnvian,
                           label:
-                            "Medico Ordena " +
-                            (_vm.form.IdMedicoOrdenaOrigen || ""),
+                            "Medico Ordena " + (_vm.form.IdMedicoEnvia || ""),
                           "hide-details": "auto",
-                          error: _vm.form.errors.has("IdMedicoOrdenaOrigen"),
+                          error: _vm.form.errors.has("IdMedicoEnvia"),
                           "error-messages": _vm.form.errors.get(
-                            "IdMedicoOrdenaOrigen"
+                            "IdMedicoEnvia"
                           ),
-                          loading: _vm.loadingMedicosOrdenan
+                          loading: _vm.loadingMedicosEnvian,
+                          readonly: _vm.readonly
                         },
                         model: {
-                          value: _vm.form.IdMedicoOrdenaOrigen,
+                          value: _vm.form.IdMedicoEnvia,
                           callback: function($$v) {
-                            _vm.$set(_vm.form, "IdMedicoOrdenaOrigen", $$v)
+                            _vm.$set(_vm.form, "IdMedicoEnvia", $$v)
                           },
-                          expression: "form.IdMedicoOrdenaOrigen"
+                          expression: "form.IdMedicoEnvia"
                         }
                       })
                     ],
@@ -207645,12 +207997,15 @@ var render = function() {
                         attrs: {
                           dense: "",
                           items: _vm.servicios,
+                          "item-value": "IdServicio",
+                          "item-text": "Nombre",
                           label:
                             "Servicio Recibe " + (_vm.form.IdServicio || ""),
                           "hide-details": "auto",
                           error: _vm.form.errors.has("IdServicio"),
                           "error-messages": _vm.form.errors.get("IdServicio"),
-                          loading: _vm.loadingServicios
+                          loading: _vm.loadingServicios,
+                          readonly: _vm.readonly
                         },
                         on: {
                           change: function($event) {
@@ -207678,20 +208033,21 @@ var render = function() {
                           dense: "",
                           items: _vm.medicosReciben,
                           label:
-                            "Medico Recibe " + (_vm.form.IdMedicoOrdena || ""),
+                            "Medico Recibe " + (_vm.form.IdMedicoRecibe || ""),
                           "hide-details": "auto",
-                          error: _vm.form.errors.has("IdMedicoOrdena"),
+                          error: _vm.form.errors.has("IdMedicoRecibe"),
                           "error-messages": _vm.form.errors.get(
-                            "IdMedicoOrdena"
+                            "IdMedicoRecibe"
                           ),
-                          loading: _vm.loadingMedicosReciben
+                          loading: _vm.loadingMedicosReciben,
+                          readonly: _vm.readonly
                         },
                         model: {
-                          value: _vm.form.IdMedicoOrdena,
+                          value: _vm.form.IdMedicoRecibe,
                           callback: function($$v) {
-                            _vm.$set(_vm.form, "IdMedicoOrdena", $$v)
+                            _vm.$set(_vm.form, "IdMedicoRecibe", $$v)
                           },
-                          expression: "form.IdMedicoOrdena"
+                          expression: "form.IdMedicoRecibe"
                         }
                       })
                     ],
@@ -207711,7 +208067,8 @@ var render = function() {
                           error: _vm.form.errors.has("FechaHoraRecepcion"),
                           "error-messages": _vm.form.errors.get(
                             "FechaHoraRecepcion"
-                          )
+                          ),
+                          readonly: _vm.readonly
                         },
                         model: {
                           value: _vm.form.FechaHoraRecepcion,
@@ -207744,7 +208101,7 @@ var render = function() {
                           "error-messages": _vm.form.errors.get(
                             "IdDiagnostico"
                           ),
-                          "append-icon": "mdi-magnify",
+                          "append-icon": _vm.readonly ? "" : "mdi-magnify",
                           readonly: ""
                         },
                         on: {
@@ -207864,7 +208221,7 @@ var render = function() {
       _vm._v(" "),
       _c("BuscarDiagnostico", {
         ref: "buscarDiagnostico",
-        on: { selected: _vm.handleBuscarDiagnostico }
+        on: { "click:select": _vm.handleBuscarDiagnostico }
       })
     ],
     1
@@ -207904,7 +208261,7 @@ var render = function() {
           _vm._v("\n        " + _vm._s(_vm.title) + "\n        "),
           _c("v-spacer"),
           _vm._v(" "),
-          _vm.ultimaEstancia.LlegoAlServicio
+          _vm.estanciaActual.LlegoAlServicio
             ? _c(
                 "v-btn",
                 {
@@ -218778,6 +219135,212 @@ var render = function() {
           }
         }
       })
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue?vue&type=template&id=153f2eac&":
+/*!***************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/views/visitas-medicas.vue?vue&type=template&id=153f2eac& ***!
+  \***************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-row",
+    [
+      _c(
+        "v-col",
+        { attrs: { cols: "12", md: "4", lg: "3" } },
+        [
+          _c(
+            "v-row",
+            [
+              _c(
+                "v-col",
+                { staticClass: "mt-3", attrs: { cols: "12" } },
+                [
+                  _c("v-select", {
+                    attrs: {
+                      dense: "",
+                      outlined: "",
+                      items: _vm.atencion.estancias,
+                      "item-value": "IdEstancia",
+                      "item-text": "Servicio",
+                      label: "SERVICIO",
+                      "hide-details": "auto",
+                      "return-object": "",
+                      "item-color": "warning",
+                      loading: _vm.loading
+                    },
+                    on: { change: _vm.handleChangeServicio },
+                    scopedSlots: _vm._u([
+                      {
+                        key: "selection",
+                        fn: function(ref) {
+                          var item = ref.item
+                          return [
+                            _c(
+                              "v-list-item",
+                              [
+                                _c(
+                                  "v-list-item-content",
+                                  [
+                                    _c("v-list-item-title", [
+                                      _vm._v(_vm._s(item.Servicio))
+                                    ]),
+                                    _vm._v(" "),
+                                    _c("v-list-item-subtitle", [
+                                      _vm._v(
+                                        "\n                                    " +
+                                          _vm._s(item.MedicoRecibe) +
+                                          "\n                                    "
+                                      ),
+                                      _c(
+                                        "span",
+                                        { staticClass: "d-flex" },
+                                        [
+                                          _c(
+                                            "v-icon",
+                                            { attrs: { small: "", left: "" } },
+                                            [_vm._v("mdi-calendar")]
+                                          ),
+                                          _vm._v(
+                                            "\n                                        " +
+                                              _vm._s(
+                                                _vm._f("moment")(
+                                                  item.FechaHoraOcupacion,
+                                                  "DD/MM/YYYY HH:mm"
+                                                )
+                                              ) +
+                                              "\n                                    "
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ])
+                                  ],
+                                  1
+                                )
+                              ],
+                              1
+                            )
+                          ]
+                        }
+                      },
+                      {
+                        key: "item",
+                        fn: function(ref) {
+                          var item = ref.item
+                          return [
+                            _c(
+                              "v-list-item-content",
+                              [
+                                _c("v-list-item-title", [
+                                  _vm._v(_vm._s(item.Servicio))
+                                ]),
+                                _vm._v(" "),
+                                _c("v-list-item-subtitle", [
+                                  _vm._v(
+                                    "\n                                " +
+                                      _vm._s(item.MedicoRecibe) +
+                                      "\n                                "
+                                  ),
+                                  _c(
+                                    "span",
+                                    { staticClass: "d-flex" },
+                                    [
+                                      _c(
+                                        "v-icon",
+                                        { attrs: { small: "", left: "" } },
+                                        [_vm._v("mdi-calendar")]
+                                      ),
+                                      _vm._v(
+                                        "\n                                    " +
+                                          _vm._s(
+                                            _vm._f("moment")(
+                                              item.FechaHoraOcupacion,
+                                              "DD/MM/YYYY HH:mm"
+                                            )
+                                          ) +
+                                          "\n                                "
+                                      )
+                                    ],
+                                    1
+                                  )
+                                ])
+                              ],
+                              1
+                            )
+                          ]
+                        }
+                      }
+                    ]),
+                    model: {
+                      value: _vm.selectedServicio,
+                      callback: function($$v) {
+                        _vm.selectedServicio = $$v
+                      },
+                      expression: "selectedServicio"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                { attrs: { cols: "12" } },
+                [
+                  _c("InfoPaciente", {
+                    ref: "InfoPaciente",
+                    attrs: {
+                      paciente: _vm.atencion.paciente,
+                      loading: _vm.loading
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                { attrs: { cols: "12" } },
+                [
+                  _c("InfoAdmision", {
+                    ref: "InfoAdmision",
+                    attrs: { atencion: _vm.atencion, loading: _vm.loading }
+                  })
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("v-col", { attrs: { cols: "12", md: "8", lg: "9" } }, [
+        _c("pre", [
+          _vm._v("            " + _vm._s(_vm.selectedServicio) + "\n        ")
+        ])
+      ])
     ],
     1
   )

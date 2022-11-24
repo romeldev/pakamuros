@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 use Modules\Repo\Http\Resources\CatalogoPaqueteResource;
+use Modules\Repo\Http\Resources\ServicioResource;
 
 class MainController extends Controller
 {
@@ -289,6 +290,16 @@ class MainController extends Controller
         }
 
         return response()->json(['data' => $items]);
+    }
+
+
+    public function servicios(Request $request)
+    {
+        $servicios = Servicio::when($request->IdTipoServicio, function($query) use($request){
+            return $query->where('IdTipoServicio', $request->IdTipoServicio);
+        })->get();
+
+        return ServicioResource::collection($servicios);
     }
 
 

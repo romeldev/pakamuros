@@ -23,9 +23,9 @@ class EstanciaAdmin extends Estancia {
         $FechaHoraOcupacion = Carbon::parse($request->FechaHoraRecepcion);
 
         $this->IdServicio = $request->IdServicio;
-        $this->IdMedicoOrdena = $request->IdMedicoOrdena;
+        $this->IdMedicoEnvia = $request->IdMedicoEnvia;
         $this->IdAtencion = $request->IdAtencion;
-        $this->IdMedicoOrdenaOrigen = $request->IdMedicoOrdenaOrigen;
+        $this->IdMedicoRecibe = $request->IdMedicoRecibe;
         $this->IdDiagnostico = $request->IdDiagnostico;
 
         $this->FechaOcupacion = $FechaHoraOcupacion->format('d-m-Y');
@@ -42,6 +42,8 @@ class EstanciaAdmin extends Estancia {
         $this->IdFacturacionServicio = null;
         $this->save();
 
+        // dd('estancia', $this->toArray());
+
         // Actualizar servicioEgreso en la atencion
         $this->atencion->update([
             'IdServicioEgreso' => $this->IdServicio
@@ -52,6 +54,12 @@ class EstanciaAdmin extends Estancia {
         $ultimaEstancia->HoraDesocupacion = $this->HoraOcupacion;
         $ultimaEstancia->DiasEstancia = $ultimaEstancia->calDiasEstancia();
         $ultimaEstancia->save();
+        // dd('ultimaEstancia', $ultimaEstancia->toArray());
+
+        if($LlegoAlServicio) {
+            // Se libera al paciente de camas si el servicio transferido no es observacion (llega al servicio en automatico)
+            Cama::desocupar($this->atencion->IdPaciente);
+        }
         return $this;
     }
 
@@ -62,7 +70,7 @@ class EstanciaAdmin extends Estancia {
 
         // ESTANCIA ACTUAL
         if($this->IdCama){
-            self::desocuparCama($atencion->IdPaciente);
+            Cama::desocupar($atencion->IdPaciente);
         }
         $this->delete();
 
@@ -70,13 +78,14 @@ class EstanciaAdmin extends Estancia {
         $estanciaAnterior->FechaDesocupacion = null;
         $estanciaAnterior->HoraDesocupacion = null;
         $estanciaAnterior->DiasEstancia = null;
-        $estanciaAnterior->save();
 
-
-
-        if($estanciaAnterior->IdCama && $estanciaAnterior->LlegoAlServicio){
-            self::ocuparCama($estanciaAnterior->IdCama, $atencion->IdPaciente);
+        if($estanciaAnterior->LlegoAlServicio) {
+            if($estanciaAnterior->IdCama) {
+                // dd('volver a ocupar en el servicio anterior');
+                Cama::ocupar($estanciaAnterior->IdCama, $this->atencion->IdPaciente);
+            }
         }
+        $estanciaAnterior->save();
 
         // Actualizar servicioEgreso en la atencion
         $atencion->update([
@@ -86,32 +95,18 @@ class EstanciaAdmin extends Estancia {
         return true;
     }
 
-    public function receive()
+    public function receive($IdCama=null)
     {
         $this->LlegoAlServicio = true;
+        $this->IdCama = $IdCama;
         $this->save();
+
         if($this->IdCama){
-            self::ocuparCama($this->atencion->IdPaciente, $this->IdCama);
+            Cama::ocupar($this->IdCama, $this->atencion->IdPaciente);
+        }else {
+            dd('el servicio actual no require cama pero se libera al paciente de las camas');
+            Cama::desocupar($this->atencion->IdPaciente);
         }
         return $this;
-    }
-
-    public static function ocuparCama($IdPaciente, $IdCama)
-    {
-        self::desocuparCama($IdPaciente);
-        $x = Cama::where('IdCama', $IdCama)
-        ->update([
-            'IdPaciente' => $IdPaciente,
-            'IdEstadoCama' => 3,
-        ]);
-    }
-
-    public static function desocuparCama($IdPaciente)
-    {
-        $x = Cama::where('IdPaciente', $IdPaciente)
-        ->update([
-            'IdPaciente' => null,
-            'IdEstadoCama' => 1,
-        ]);
     }
 }

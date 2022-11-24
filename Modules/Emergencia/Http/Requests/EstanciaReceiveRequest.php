@@ -24,10 +24,8 @@ class EstanciaReceiveRequest extends FormRequest
     {
         $rules = [
             'IdAtencion' => 'required',
-            // 'IdMedicoOrdenaOrigen' => 'required',
-            'IdMedicoOrdena' => 'required',
+            'IdMedicoRecibe' => 'required',
             'IdServicio' => 'required',
-            // 'IdDiagnostico' => 'required',
             'FechaHoraRecepcion' => ['required', 'date_format:Y-m-d\TH:i', "before_or_equal:now" ],
         ];
 

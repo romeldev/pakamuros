@@ -10,6 +10,7 @@ import ResourceForm from './EstanciaForm.vue'
 import ResourceList from './EstanciaList.vue'
 
 export default {
+
     components: {
         ResourceForm,
         ResourceList,

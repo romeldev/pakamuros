@@ -63,7 +63,6 @@ class AtencionAdmin extends Atencion {
         // 'Agregar atencion
         $this->saveAtencion();
 
-
         // 'Agregar solicitud de prestamo
         $this->saveSolicitudPrestamo();
 
@@ -113,14 +112,8 @@ class AtencionAdmin extends Atencion {
         }
     }
 
-    public function financiamientoGeneraPago()
-    {
-        return $this->tipoFinanciamiento->GeneraPago==1;
-    }
-
     public function saveSoloEmergencia()
     {
-
         // servicio de facturacion para emergencia
         $IdServicio = ReglasFacturacion::ObtenerCodigoDeConsultaDeEmergencia();
         $PrecioUnitario = $this->getPrecioServicioEmergencia($IdServicio);
@@ -152,10 +145,10 @@ class AtencionAdmin extends Atencion {
         $ordenServicio->IdUsuario = auth()->id();
         $ordenServicio->FechaDespacho = $ordenServicio->FechaCreacion;
         $ordenServicio->IdUsuarioDespacho = auth()->id();
+        $ordenServicio->FechaHoraRealizaCpt = now();
         $ordenServicio->save();
         // dd('ordenServicio', $ordenServicio->toArray());
 
-        // 'Despachos
         $servicioDespacho = ServicioDespacho::updateOrCreate([
             'idOrden' => $ordenServicio->IdOrden,
             'IdProducto' => $IdServicio,
@@ -164,6 +157,9 @@ class AtencionAdmin extends Atencion {
             'Precio' => $PrecioUnitario,
             'Total' => $PrecioUnitario,
             'idReceta' => 0,
+            'labConfHIS' => '',
+            'GrupoHIS' => 0,
+            'SubGrupoHIS' => 0,
         ]);
         // dd('servicioDespacho', $servicioDespacho->toArray());
 
@@ -171,7 +167,7 @@ class AtencionAdmin extends Atencion {
         if($this->isNew==false){ // modo edicion
 
             dd('modo edicion');
-            
+
             // verificar si a cambiado el tipo financiamiento
             if($this->beforeIdTipoFinanciamiento != $this->IdTipoFinanciamiento) {
 
@@ -196,6 +192,7 @@ class AtencionAdmin extends Atencion {
                 // dd($t1, $t2, $t3);
             }
         }
+
 
         if($this->financiamientoGeneraPago()){
             // '***********Contado ***********
@@ -254,6 +251,8 @@ class AtencionAdmin extends Atencion {
             'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
         ]);
 
+        if(!$servicioHos) return 0;
+
         if( $servicioHos->PrecioUnitario == 0 && $servicioHos->SeUsaSinPrecio == false){
             $item = CatalogoServicio::find($IdServicio);
             $codigoNombre = $item->Codigo . " " . $item->Nombre;
@@ -276,7 +275,7 @@ class AtencionAdmin extends Atencion {
         $this->IdOrigenAtencion = $this->request->IdOrigenAtencion;
         $this->IdPaciente = $this->request->IdPaciente;
         $this->IdDestinoAtencion = null;
-        $this->FechaIngreso = $this->fechaHoraIngreso;
+        $this->FechaIngreso = $this->fechaHoraIngreso->format('Y-m-d');
         $this->HoraIngreso = $this->fechaHoraIngreso->format('H:i');
         $this->FechaEgreso = null;
         $this->HoraEgreso = null;
@@ -335,7 +334,7 @@ class AtencionAdmin extends Atencion {
             $this->cuenta->TotalPagado = null;
             $this->cuenta->TotalPorPagar = null;
             $this->cuenta->IdEstado = sghEstadoCuenta::sghAbierto;
-            $this->cuenta->FechaApertura = $this->fechaHoraIngreso;
+            $this->cuenta->FechaApertura = $this->fechaHoraIngreso->format('Y-m-d');
             $this->cuenta->HoraApertura = $this->fechaHoraIngreso->format('H:i');
             $this->cuenta->FechaCierre = null;
             $this->cuenta->HoraCierre = null;
@@ -346,9 +345,7 @@ class AtencionAdmin extends Atencion {
             $this->cuenta->IdUsuarioModifica = auth()->id();
             $this->cuenta->FechaModificacion = now();
         }
-
         $this->cuenta->save();
-
         // dd('cuenta', $this->cuenta->toArray());
         return $this->cuenta;
     }
@@ -364,7 +361,7 @@ class AtencionAdmin extends Atencion {
             // InicializarPrestamoAutomaticoEmerg()
             // $this->historiaSolicitada = new HistoriaSolicitada();
             $this->historiaSolicitada->IdPaciente = $this->paciente->IdPaciente;
-            $this->historiaSolicitada->FechaSolicitud = now();
+            $this->historiaSolicitada->FechaSolicitud = now()->format('Y-m-d');
             $this->historiaSolicitada->HoraSolicitud = now()->format('H:i');
             $this->historiaSolicitada->FechaRequerida = $this->FechaIngreso;
             $this->historiaSolicitada->HoraRequerida = $this->HoraIngreso;
@@ -374,7 +371,7 @@ class AtencionAdmin extends Atencion {
             $this->historiaSolicitada->FechaHoraReg = now();
             // $historiaSolicitada->IdAtencion = $this->IdAtencion;
             $this->historiaSolicitada->save();
-            // dd('historiaSolicitada', $this->historiaSolicitada->FechaSolicitud);
+            // dd('historiaSolicitada', $this->historiaSolicitada->toArray());
             return $this->historiaSolicitada;
         }
     }

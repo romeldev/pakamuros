@@ -48,10 +48,11 @@ class AtencionShowInConsultaResource extends JsonResource
             ],
 
             // Ocupaciones
-            'estancias' => $this->estancias()->with(['servicio', 'medicoOrdena.empleado', 'cama', 'diagnostico'])
+            'estancias' => $this->estancias()->with(['servicio', 'medicoRecibe.empleado', 'cama', 'diagnostico'])
                 ->orderBy('Secuencia', 'desc')
                 ->get()->map(function($estancia){
                     return [
+                        'IdEstancia' => $estancia->IdEstancia,
                         'Secuencia' => $estancia->Secuencia,
                         'FechaHoraOcupacion' => $estancia->FechaHoraOcupacion,
                         'IdServicio' => $estancia->IdServicio,
@@ -62,9 +63,12 @@ class AtencionShowInConsultaResource extends JsonResource
 
                         // Relaciones
                         'Servicio' => $estancia->servicio->Nombre,
-                        'MedicoOrdena' => $estancia->MedicoOrdena->empleado->ApellidosNombres,
+                        'MedicoOrdena' => $estancia->medicoRecibe->empleado->ApellidosNombres,
                         'Cama' => $estancia->cama->Codigo,
                         'Diagnostico' => $estancia->diagnostico->Descripcion,
+
+                        'IdMedicoRecibe' => $estancia->IdMedicoRecibe,
+                        'MedicoRecibe' => $estancia->medicoRecibe->empleado->ApellidosNombres,
                     ];
                 }),
         ];

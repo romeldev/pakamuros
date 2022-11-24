@@ -27,10 +27,10 @@ class EstanciaRequest extends FormRequest
     {
         $rules = [
             'IdAtencion' => 'required',
-            'IdMedicoOrdenaOrigen' => 'required',
-            'IdMedicoOrdena' => 'required',
             'IdServicio' => 'required',
-            // 'IdDiagnostico' => 'required',
+            'IdMedicoEnvia' => 'required',
+            'IdMedicoRecibe' => 'required',
+            'IdDiagnostico' => 'required',
             'FechaHoraRecepcion' => ['required', 'date_format:Y-m-d\TH:i', "before_or_equal:now" ],
         ];
 
@@ -57,9 +57,11 @@ class EstanciaRequest extends FormRequest
                     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
                 }
 
-                if( $errors = $this->validarEdadSexoServicio($servicio, $IdTipoEdad, $Edad, $IdTipoSexo) ){
-                    foreach($errors as $key => $message) $validator->errors()->add($key, $message);
+                //OK
+                if( $errors = $servicio->validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad) ){
+                    foreach($errors as $key => $message) $validator->errors()->add('IdServicio', $message);
                 }
+
 
                 if( $errors = $this->validarFechaTransferencia($atencion) ){
                     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
@@ -67,8 +69,8 @@ class EstanciaRequest extends FormRequest
 
                 if($this->IdDiagnostico){
                     $diagnostico = Diagnostico::find($this->IdDiagnostico);
-                    if( $errors = $this->validarEdadSexoDiagnostico($diagnostico, $IdTipoEdad, $Edad, $IdTipoSexo) ){
-                        foreach($errors as $key => $message) $validator->errors()->add($key, $message);
+                    if( $errors = $diagnostico->validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad) ){
+                        foreach($errors as $key => $message) $validator->errors()->add('IdDiagnostico', $message);
                     }
                 }
             });
@@ -78,40 +80,19 @@ class EstanciaRequest extends FormRequest
     public function validarServicioDistinto(Atencion $atencion, Servicio $servicio)
     {
         $errors = null;
-        $ultimaEstancia = $atencion->estancias()->orderBy('Secuencia', 'desc')->first();
+
+        $ultimaEstancia = $atencion->estancias()
+        ->when($this->IdEstanciaHospitalaria, function($query){
+            return $query->where('IdEstanciaHospitalaria', '<>', $this->IdEstanciaHospitalaria);
+        })
+        ->orderBy('Secuencia', 'desc')->first();
+
         if($ultimaEstancia->IdServicio == $servicio->IdServicio) {
             $errors['IdServicio'][] = "El paciente ya se encuentra en este servicio";
         }
         return $errors;
     }
 
-    public function validarEdadSexoDiagnostico(Diagnostico $diagnostico, $IdTipoEdad, $Edad, $IdTipoSexo)
-    {
-
-        $errors = null;
-
-        $edadFactorDias = [1 => 365, 2 => 30, 3 => 1, 4 => 0];
-        $factor = $edadFactorDias[$IdTipoEdad]?? 0;
-        $edadEnDias = $Edad * $factor;
-
-        $edadMin = $diagnostico->EdadMinDias;
-        $edadMax = $diagnostico->EdadMaxDias;
-
-        // if( !($edadEnDias >= $diagnostico->MinimaEdad && $edadEnDias <= $servicio->maximaEdad)) {
-        //     $errors['IdServicio'][] = "La edad del paciente no aplica en este servicio";
-        // }
-
-        // dd([
-        //     'DiagnosticoSexo' => $diagnostico->IdTipoSexo
-        // ]);
-
-
-        if($diagnostico->IdTipoSexo!=null && $diagnostico->IdTipoSexo != $IdTipoSexo) {
-            $errors['IdDiagnostico'][] = "La sexo del paciente no aplica en este diagnostico";
-        }
-
-        return $errors;
-    }
 
     public function validarFechaTransferencia(Atencion $atencion)
     {
@@ -127,25 +108,6 @@ class EstanciaRequest extends FormRequest
         if( $fechaHoraRecepcion->lte($fechaHoraServicioActual) ){
             $errors['FechaHoraRecepcion'][] = "La fecha de transferencia debe ser mayor a la fecha del servicio actual ". $fechaHoraServicioActual->format('d/m/Y H:i');
         }
-        return $errors;
-    }
-
-    public function validarEdadSexoServicio(Servicio $servicio, $IdTipoEdad, $Edad, $IdTipoSexo)
-    {
-        $errors = null;
-
-        $edadFactorDias = [1 => 365, 2 => 30, 3 => 1, 4 => 0];
-        $factor = $edadFactorDias[$IdTipoEdad]?? 0;
-        $edadEnDias = $Edad * $factor;
-
-        if( !($edadEnDias >= $servicio->MinimaEdad && $edadEnDias <= $servicio->maximaEdad)) {
-            $errors['IdServicio'][] = "La edad del paciente no aplica en este servicio";
-        }
-
-        if( $servicio->soloTipoSexo!=3 && $servicio->soloTipoSexo!=$IdTipoSexo ) {
-            $errors['IdServicio'][] = "La sexo del paciente no aplica en este servicio";
-        }
-
         return $errors;
     }
 }

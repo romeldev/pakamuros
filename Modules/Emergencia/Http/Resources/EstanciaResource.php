@@ -24,21 +24,23 @@ class EstanciaResource extends JsonResource
             'IdServicio' => $this->IdServicio,
             'IdCama' => $this->IdCama,
             'DiasEstancia' => $this->DiasEstancia,
-            'IdMedicoOrdena' => $this->IdMedicoOrdena,
             'IdFacturacionServicio' => $this->IdFacturacionServicio,
             'IdAtencion' => $this->IdAtencion,
             'LlegoAlServicio' => $this->LlegoAlServicio,
             'idProducto' => $this->idProducto,
-            'IdMedicoOrdenaOrigen' => $this->IdMedicoOrdenaOrigen,
             'IdDiagnostico' => $this->IdDiagnostico,
             'IdUsuarioAuditoria' => $this->IdUsuarioAuditoria,
+
+            'IdMedicoEnvia' => $this->IdMedicoEnvia,
+            'IdMedicoRecibe' => $this->IdMedicoRecibe,
+
+            'MedicoRecibe' => $this->medicoRecibe->empleado->ApellidosNombres,
+            'MedicoEnvia' => $this->medicoEnvia->empleado->ApellidosNombres,
 
             // RELACIONES
             'FechaHoraOcupacion' => $this->FechaHoraOcupacion,
             'Servicio' => $this->servicio->Nombre,
             'Cama' => $this->cama->Codigo,
-            'MedicoOrdena' => $this->medicoOrdena->empleado->ApellidosNombres,
-            'MedicoOrdenaOrigen' => needle(needle($this->medicoOrdenaOrigen)->empleado)->ApellidosNombres,
             'Diagnostico' => $this->diagnostico->Descripcion,
             'CodigoDiagnostico' => $this->diagnostico->CodigoCIE10,
             'EsObservacionEmergencia' => $this->servicio->EsObservacionEmergencia,

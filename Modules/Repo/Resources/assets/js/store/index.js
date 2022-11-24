@@ -6,9 +6,7 @@ req.keys().forEach(file => {
         modules[filename] = req(file).default
     }
 })
-
-console.log('modules', modules)
-
+// console.log('modules', modules)
 export const repo = {
     namespaced: true,
     modules
