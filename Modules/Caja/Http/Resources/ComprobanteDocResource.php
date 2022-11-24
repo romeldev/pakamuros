@@ -38,6 +38,8 @@ class ComprobanteDocResource extends JsonResource
             'estadoComprobante_text' => $this->estadoComprobante->Descripcion,
             'IdTipoOrden' => $this->IdTipoOrden,
             'tipoOrden_text' => $this->tipoOrden->Descripcion,
+            'IdTipoComprobante' => $this->IdTipoComprobante,
+            'tipoComprobante_text' => $this->tipoComprobante->Descripcion,
             'idFarmacia' => $this->idFarmacia,
             'farmacia_text' => $farmacia->descripcion,
             'SubTotal' => formatMoney($this->SubTotal),

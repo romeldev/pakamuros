@@ -11,32 +11,40 @@
                 <strong class="font-size-12">{{ $headerPage->nombre_establecimiento }}</strong> <br>
                 <span class="font-size-9">RUC: {{ $headerPage->ruc }} TELF: {{ $headerPage->telefono }}</span> <br>
                 <span class="font-size-8">{{ $headerPage->direccion }}</span> <br>
-                <strong class="font-size-12">TICKET DE CAJA</strong> <br>
+                <span class="font-size-10">BOLETA DE VENTA</span> <br>
+                <strong class="font-size-12">{{ $document->NroSerie }}-{{ $document->NroDocumento }}</strong> <br>
             </td>
         </tr>
     </table>
     <table width="100%">
         <tr>
             <td width="55%">
-                <span>FECHA: {{ date('d-m-Y') }}</span>
+                <span>FECHA: {{ date('d-m-Y', strtotime($document->FechaCobranza)) }}</span>
             </td>
             <td>
-                <span>HORA: {{ date('H:i A') }}</span>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <span>N°H.C: {{ $document->NroHistoriaClinica }}</span>
-            </td>
-            <td>
-                <span>N°CUENTA: {{ $document->IdCuentaAtencion }}</span>
+                <span>HORA: {{ date('h:i A', strtotime($document->FechaCobranza)) }}</span>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span>PACIENTE: {{ $document->paciente_text }}</span>
+                <span>RAZ.SOC: {{ $document->RazonSocial }}</span>
             </td>
         </tr>
+        @if (isset($document->IdCuentaAtencion))
+            <tr>
+                <td>
+                    <span>N°H.C: {{ $document->NroHistoriaClinica }}</span>
+                </td>
+                <td>
+                    <span>N°CUENTA: {{ $document->IdCuentaAtencion }}</span>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <span>PACIENTE: {{ $document->paciente_text }}</span>
+                </td>
+            </tr>
+        @endif
     </table>
     <table width="100%" style="page-break-inside: auto!important;" class="no-collapse">
         <thead>
@@ -53,8 +61,9 @@
                     @php($detalle = needle($detalle))
                     <td class="style-detalles align-top">{{ $detalle->Cantidad ?? $detalle->cantidad }}</td>
                     <td class="style-detalles">{{ $detalle->NombreProducto }}</td>
-                    <td class="style-detalles align-top">{{formatMoney( $detalle->PrecioUnitario )}}</td>
-                    <td class="text-center style-detalles align-top">{{formatMoney( $detalle->Importe ?? $detalle->totalPorPagar )}}</td>
+                    <td class="style-detalles align-top">{{ formatMoney($detalle->PrecioUnitario) }}</td>
+                    <td class="text-center style-detalles align-top">
+                        {{ formatMoney($detalle->Importe ?? $detalle->totalPorPagar) }}</td>
                 </tr>
             @endforeach
         </tbody>
@@ -82,7 +91,33 @@
         </tbody>
         <tbody>
             <tr>
-                <td colspan="4" class="text-center font-size-9 border-top">SON: {{ formatMoneyToLetter(sunatMoney($document->Total))}} SOLES</td>
+                <td colspan="4" class="text-center font-size-9 border-top">SON:
+                    {{ formatMoneyToLetter(sunatMoney($document->Total)) }} SOLES</td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="mt-10" width="100%">
+        <tbody>
+            <tr>
+                <td class="font-size-9">CAJERO(A): {{ $document->cajero_text }}</td>
+            </tr>
+            <tr>
+                <td class="font-size-9">CAJA: {{ $document->caja_text }}</td>
+            </tr>
+            <tr>
+                <td class="text-center pt-20">
+                    <img src={{ 'data:image/png;base64,' . DNS2D::getBarcodePNG($qr_data, 'QRCODE') }} alt="QRCODE"
+                        width="80" height="80" style="vertical-align:bottom" />
+                </td>
+            </tr>
+            <tr>
+                <td class="text-center font-size-9">CODÍGO HASH: {{hash('ripemd160', $qr_data)}}</td>
+            </tr>
+            <tr>
+                <td class="text-center font-size-9  pt-20">Representación impresa de la boleta de venta electrónica</td>
+            </tr>
+            <tr>
+                <td class="text-center font-size-9">Autorizado mediante Resolución de Intendencia N° 034-005-0000001/SUNAT</td>
             </tr>
         </tbody>
     </table>
@@ -92,6 +127,7 @@
     .style-detalles {
         font-size: 10px;
     }
+
     span {
         font-size: 10px;
     }

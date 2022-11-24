@@ -183,6 +183,11 @@ class CajaComprobantePago extends Model
         return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante');
     }
 
+    public function tipoComprobante()
+    {
+        return $this->belongsTo(TipoComprobante::class, 'IdTipoComprobante', 'IdTipoComprobante');
+    }
+
     public function getTicket($format = 80, $height = null)
     {
         //dd($format);
@@ -205,6 +210,7 @@ class CajaComprobantePago extends Model
         // retrieve data from model or just static date
         $data['document'] = (new ComprobanteDocResource($this))->toArray(null);
         $data['detalles'] = $this->getDetalles();
+        $data['qr_data'] = $this->getQRInformation();
         $pdf->loadView("caja::pdf.ticket", $data);
         $pageTotal = $pdf->getMpdf()->page;
         //change height of page
@@ -233,5 +239,21 @@ class CajaComprobantePago extends Model
         $detalles = array_merge($detalles, $this->detallesPorServicios());
         $detalles = array_merge($detalles, $this->detallesPorProductos());
         return $detalles;
+    }
+
+    public function getQRInformation()
+    {
+        $paciente = needle($this->paciente);
+        $qr = [
+            'serie' => $this->NroSerie,
+            'numero' =>  trim($this->NroDocumento),
+            'fecha' => $this->FechaEmision->format('d-m-Y'),
+            'hora' => $this->FechaEmision->format('H:i'),
+            'monto' => $this->Total,
+            'tipo' => trim( $this->tipoComprobante->Descripcion),
+            'razonSocial' => isset($this->paciente) ? $paciente->FullName : $this->RazonSocial,
+            'dni' => isset($this->paciente) ? $paciente->NroDocumento : $this->attributes["RUC"],
+        ];
+        return implode('|', $qr);
     }
 }
