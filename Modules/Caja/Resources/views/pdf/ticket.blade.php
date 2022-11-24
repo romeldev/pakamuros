@@ -59,7 +59,7 @@
             @foreach ($detalles as $detalle)
                 <tr>
                     @php($detalle = needle($detalle))
-                    <td class="style-detalles align-top">{{ $detalle->Cantidad ?? $detalle->cantidad }}</td>
+                    <td class="style-detalles align-top text-center">{{ $detalle->Cantidad ?? $detalle->cantidad }}</td>
                     <td class="style-detalles">{{ $detalle->NombreProducto }}</td>
                     <td class="style-detalles align-top">{{ formatMoney($detalle->PrecioUnitario) }}</td>
                     <td class="text-center style-detalles align-top">

@@ -196,8 +196,8 @@ class CajaComprobantePago extends Model
         $init_height = 200;
         $config = [
             'format' => [$format, $init_height],
-            'margin_left' => 1,
-            'margin_right' => 2,
+            'margin_left' => 3,
+            'margin_right' => 4,
             'margin_top' => 0,
             'margin_bottom' => 0,
         ];
