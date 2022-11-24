@@ -17,7 +17,7 @@
     </table>
     <table width="100%">
         <tr>
-            <td width="60%">
+            <td width="55%">
                 <span>FECHA: {{ date('d-m-Y') }}</span>
             </td>
             <td>
