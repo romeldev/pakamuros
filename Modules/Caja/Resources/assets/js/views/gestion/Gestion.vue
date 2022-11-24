@@ -141,8 +141,9 @@ export default {
   },
   methods:{
     openDoc(data){
-        window.open(`/caja/document/${data.IdComprobantePago}`, '_blank');
-        //this.$refs.refDoc.open(event);
+        //window.open(`/caja/document/${data.IdComprobantePago}`, '_blank');
+        let url = `/caja/document/print/${data.IdComprobantePago}`;
+        this.$refs.refDoc.open(url);
     },
     buscarPaciente(){
       this.$refs.frmRef.openModal()

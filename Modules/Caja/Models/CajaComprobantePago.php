@@ -183,20 +183,20 @@ class CajaComprobantePago extends Model
         return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante');
     }
 
-    public function getTicket($height = null)
+    public function getTicket($format = 80, $height = null)
     {
         // boost the memory limit if it's low ;)
         ini_set('memory_limit', '256M');
         $init_height = 120;
         $config = [
-            'format' => [80, $init_height],
+            'format' => [$format, $init_height],
             'margin_left' => 4,
             'margin_right' => 4,
             'margin_top' => 0,
             'margin_bottom' => 0,
         ];
         if ($height) {
-            $config['format'] = [80, $height];
+            $config['format'] = [$format, $height];
             $pdf = mpdfclass($config);
         } else {
             $pdf = mpdfclass($config);
@@ -212,7 +212,7 @@ class CajaComprobantePago extends Model
                 $init_height = $height;
             }
             $new_height = ($init_height * ($pageTotal - 1))  + $pdf->getMpdf()->y;
-            $pdf =  $this->getTicket($new_height);
+            $pdf =  $this->getTicket($format, $new_height);
             return $pdf;
         }
         return $pdf->stream('root');

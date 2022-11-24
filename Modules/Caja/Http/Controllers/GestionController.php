@@ -33,11 +33,11 @@ class GestionController extends Controller
         return ComprobanteDocResource::collection($records->paginate());
     }
 
-    public function document(CajaComprobantePago $doc)
+    public function document(CajaComprobantePago $doc,$format)
     {
         $doc->load(['caja', 'turno', 'cajero', 'formaPago',
         'paciente', 'estadoComprobante', 'tipoOrden', 'farmacia']);
-        return $doc->getTicket();
+        return $doc->getTicket($format);
     }
 
     public function getData($request)
