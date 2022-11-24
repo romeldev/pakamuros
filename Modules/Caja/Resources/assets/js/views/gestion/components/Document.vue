@@ -10,8 +10,9 @@
         <div class="row">
           <div class="col-md-9">
             <v-tabs v-model="tab" center-active>
-              <v-tab>EPSON (80MM)</v-tab>
-              <v-tab>START (60MM)</v-tab>
+              <v-tab>FORMATO (80MM)</v-tab>
+              <v-tab>FORMATO (70MM)</v-tab>
+              <v-tab>FORMATO (60MM)</v-tab>
             </v-tabs>
           </div>
           <div class="col-md-3">
@@ -44,29 +45,43 @@
 </template>
 
 <script>
+import { mapMutations, mapActions, mapState } from "vuex";
 export default {
   props: {
     title: { type: String, default: "" },
     width: { type: String, default: "200mm" },
-    height: { type: String, default: "50rem" },
+    height: { type: String, default: "32rem" },
     fullscreen: { type: Boolean, default: false },
     persistent: { type: Boolean, default: true },
   },
   data: () => ({
-    tab: 0,
     showModal: false,
     url: null,
     log: null,
   }),
   computed:{
+    ...mapState({
+      defaultPrinter: (state) => state.caja.config.defaultPrinter,
+    }),
+    tab:{
+        get(){
+            return this.defaultPrinter;
+        },
+        set(value){
+            this.setDefaultPrinter(value);
+        }
+    },
     fmt(){
-      return this.tab == 0 ? '80' : '60';
+        return this.tab == 0 ? '80' : this.tab == 1 ? '70' : '60';
     },
     url_formatted(){
       return this.url + '/' + this.fmt;
     }
   },
   methods: {
+    ...mapMutations({
+      setDefaultPrinter: "caja/config/SET_DEFAULT_PRINTER",
+    }),
     open(url, log = null) {
       this.url = url;
       if (log != null) {

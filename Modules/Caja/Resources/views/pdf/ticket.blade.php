@@ -9,8 +9,8 @@
             <td class="text-center">
                 <img src="{{ asset('img/hosp-svg.jpg') }}" alt='Logo' width="150"><br>
                 <strong class="font-size-12">{{ $headerPage->nombre_establecimiento }}</strong> <br>
-                <span class="font-size-10">RUC: {{ $headerPage->ruc }} TELF: {{ $headerPage->telefono }}</span> <br>
-                <span class="font-size-10">{{ $headerPage->direccion }}</span> <br>
+                <span class="font-size-9">RUC: {{ $headerPage->ruc }} TELF: {{ $headerPage->telefono }}</span> <br>
+                <span class="font-size-9">{{ $headerPage->direccion }}</span> <br>
                 <strong class="font-size-12">TICKET DE CAJA</strong> <br>
             </td>
         </tr>
