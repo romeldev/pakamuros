@@ -6,15 +6,25 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\RecetaDosis;
+use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
 use App\SIGH\Models\Maestra\RecetaVia;
+use Awobaz\Compoships\Compoships;
 
 class RecetaDetalle extends ModelSIGH {
 
+    use Compoships;
+    
     protected $table = 'RecetaDetalle';
 
     protected $primaryKey = null;
 
     public $incrementing = false;
+
+    const ESTADO_ANULADO = 0;	//Anulado por Médico
+    const ESTADO_RECETADO = 1;	//Recetado
+    const ESTADO_DESPACHADO = 2;	//Despachado
+    const ESTADO_DOSIS = 3;	//En Dosis al Paciente
+    const ESTADO_CONCLUIDO = 4;	//Concluido
 
     protected $fillable = [
         'idReceta',     //PK
@@ -82,5 +92,10 @@ class RecetaDetalle extends ModelSIGH {
     public function dosis()
     {
         return $this->belongsTo(RecetaDosis::class, 'idDosisRecetada', 'idDosis')->withDefault();
+    }
+
+    public function estadoDetalle()
+    {
+        return $this->belongsTo(RecetaEstadoDetalle::class, 'idEstadoDetalle', 'idEstadoDetalle')->withDefault();
     }
 }

@@ -26,6 +26,9 @@
                         <v-tab href="#tab-recetas" :disabled="action=='create'">
                             Solicitudes y Recetas
                         </v-tab>
+                        <v-tab href="#tab-indicaciones" :disabled="action=='create'">
+                            Indicaciones Medicas
+                        </v-tab>
                     </v-tabs>
 
                     <v-tabs-items v-model="tab">
@@ -126,12 +129,15 @@
                             />
                         </v-tab-item>
                         <v-tab-item value="tab-recetas" eager class="p-3">
+
+                            {{ recetas.length }}
                             <Recetas ref="Recetas"
                                 :diagnosticos="diagnosticos"
                                 :IdAtencion="IdAtencion"
                                 :IdCuenta="IdCuenta"
                                 :IdTipoFinanciamiento="IdTipoFinanciamiento"
                                 class="pb-3"
+                                :recetas.sync="recetas"
                             />
 
                             <RecetasPrevias ref="RecetasPrevias"
@@ -145,6 +151,12 @@
                                 :IdMedico="form.IdMedico"
                                 :IdServicio="form.IdServicio"
                                 :IdVisitaMedica="form.IdVisitaMedica"
+                            />
+                        </v-tab-item>
+                        <v-tab-item value="tab-indicaciones" eager>
+                            <Indicaciones ref="Indicaciones" class="m-2"
+                                :recetas="recetas"
+                                :dietas="meta.dietas"
                             />
                         </v-tab-item>
                     </v-tabs-items>
@@ -177,6 +189,7 @@ import Objetivo from './Objetivo.vue'
 import VisitaDiagnosticos from './../VisitaDiagnostico/Index.vue'
 import RecetasPrevias from './RecetasPrevias.vue'
 import Recetas from './../Receta/Index.vue'
+import Indicaciones from './Indicaciones.vue'
 
 export default {
     components: {
@@ -184,6 +197,7 @@ export default {
         VisitaDiagnosticos,
         RecetasPrevias,
         Recetas,
+        Indicaciones,
     },
     props: {
         IdAtencion: { type: Number },
@@ -199,7 +213,6 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            loadingMeta: false,
 
             tab: 'tab-datos',
 
@@ -229,15 +242,16 @@ export default {
             }),
 
             diagnosticos: [],
+            recetas: [],
 
             medicos: [],
             loadingMedicos: false,
 
             meta: {
-
+                dietas: []
             },
-
-            metaLoaded: false,
+            loadedMeta: false,
+            loadingMeta: false,
 
             index: null,
             action: null,
@@ -261,9 +275,12 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
-            this.tab = 'tab-datos'
+            // this.tab = 'tab-datos'
             // this.tab = 'tab-recetas'
+            this.tab = 'tab-indicaciones'
             const itemTmp = JSON.parse(JSON.stringify(item))
+
+            if(!this.loadedMeta) this.getMeta()
 
             if(action!='create'){
                 itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
@@ -277,6 +294,8 @@ export default {
             }
 
             this.getMedicosPorServicio()
+
+
         },
 
         loadDiagnosticos() {
@@ -310,10 +329,10 @@ export default {
         async getMeta() {
             try {
                 this.loadingMeta = true
-                const params = { service: 'getMetaAtencionDiagnosticoForm', IdClasificacionDx: 2 }
+                const params = { service: 'getMetaVisitaMedicaForm' }
                 const {data} = await this.form.get('/emergencia/common', {params})
                 this.meta = data
-                this.metaLoaded = true
+                this.loadedMeta = true
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

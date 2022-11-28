@@ -80,4 +80,12 @@ class Visita extends ModelSIGH {
             [ 'IdCuentaAtencion', 'IdVisita' ],
         );
     }
+
+    public function tratamientosDosis(): HasMany
+    {
+        return $this->hasMany(TratramientoDosis::class,
+            [ 'IdCuentaAtencion', 'IdVisita' ],
+            [ 'IdCuentaAtencion', 'IdVisita' ],
+        );
+    }
 }

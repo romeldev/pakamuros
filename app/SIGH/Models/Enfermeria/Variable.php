@@ -31,4 +31,13 @@ class Variable extends ModelSIGH {
     {
         return $this->belongsTo(CatalogoVariable::class, 'IdVariable', 'IdVariable');
     }
+
+    // public function getVariableDatoAttribute() {
+    //     $value = $this->attributes['VariableDato'];
+    //     if($this->IdVariable==3 && strlen($value)) {
+    //         $value = substr($value.'      ', 0, 6);
+    //         dd($value);
+    //     }
+    //     return $value;
+    // }
 }

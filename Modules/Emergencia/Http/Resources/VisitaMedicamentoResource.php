@@ -31,7 +31,7 @@ class VisitaMedicamentoResource extends JsonResource
 
             'IdItem' => $this->idItem,
             'Codigo' => $this->Codigo,
-            'Descripcion' => $this->Descripcion,
+            'Nombre' => $this->Nombre,
 
             'CantidadPedida' => $this->CantidadPedida,
             'CantidadDespachada' => $this->CantidadDespachada,

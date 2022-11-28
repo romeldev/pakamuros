@@ -28,7 +28,7 @@ class TriajeController extends Controller
         // $request->Fecha && $query->whereDate('created_at', '=', Carbon::parse($request->Fecha)->format('d-m-Y'));
         $request->Fecha && $query->whereDate('created_at', '=', $request->Fecha);
         $request->NroDocumento && $query->where('NroDocumento', $request->NroDocumento);
-        $request->ApellidosNombres && $query->where('ApellidosNombres', 'like', "%$request->ApellidosNombres%");
+        $request->ApellidosNombres && $query->whereRaw("REPLACE( CONCAT(ApellidoPaterno, ApellidoMaterno, Nombres), ' ', '') LIKE '%$request->ApellidosNombres%'");
 
         $data = $query->orderBy('created_at', 'desc')->paginate($itemsPerPage);
 
@@ -107,4 +107,20 @@ class TriajeController extends Controller
 
         return TriajeShowResource::collection($triajes);
     }
+
+    public function ticket(Triaje $triaje)
+    {
+        $triaje->load(['servicio', 'empleado']);
+        // dd($triaje->docIdentidad->Descripcion);
+        $view = view('emergencia::tickets.triaje', compact('triaje'));
+        // return $view;
+        $factor = 2.845;
+        $customPaper = [ 0, 0, 80*$factor, 140*$factor ];
+
+        $pdf = \App::make('dompdf.wrapper');
+        $pdf->setPaper($customPaper);
+        $pdf->loadHTML($view);
+        return $pdf->stream();
+
+    } 
 }

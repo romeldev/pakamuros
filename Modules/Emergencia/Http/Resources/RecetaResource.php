@@ -46,7 +46,7 @@ class RecetaResource extends JsonResource
                     'IdReceta' => $detalle->idReceta,
                     'IdProducto' => $detalle->idItem,
                     'IdDiagnostico' => $detalle->idDiagnostico,
-                    'CodigoDiagnostico' => $detalle->diagnostico->Codigo,
+                    
                     'Cantidad' => $detalle->CantidadPedida,
                     'Nombre' => $detalle->Nombre,
                     'Codigo' => $detalle->Codigo,
@@ -56,7 +56,13 @@ class RecetaResource extends JsonResource
 
                     'saldoActual' => $detalle->SaldoEnRegistroReceta,
                     'Precio' => $detalle->Precio,
-                    'Hay' => $this->IdPuntoCarga==5? ($detalle->SaldoEnRegistroReceta>0): ($detalle->Precio>0)
+                    'Hay' => $this->IdPuntoCarga==5? ($detalle->SaldoEnRegistroReceta>0): ($detalle->Precio>0),
+
+                    // RELACIONES
+                    'CodigoDiagnostico' => $detalle->diagnostico->Codigo,
+                    'Diagnostico' => $detalle->diagnostico->Descripcion,
+                    'Dosis' => $detalle->dosis->NumeroDosis,
+                    'Via' => $detalle->via->Descripcion,
                 ];
             } catch (\Exception $e) {
                 //throw $th;

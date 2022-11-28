@@ -13,7 +13,19 @@
             disable-pagination
             hide-default-footer
             :loading="loading"
-        ></v-data-table>
+        >
+            <template v-slot:[`item.Prorenata`]="{ item }" >
+                <input type="number"
+                    v-model="item.Prorenata"
+                    :class="{
+                        'input-cell': true,
+                        'input-invalid': form.errors.has(`detalles.${index}.Prorenata`)
+                    }"
+                    :title="form.errors.get(`detalles.${index}.Prorenata`) || '' "
+                    :disabled="item.IdEstadoRecetaDetalle!=2"
+                >
+            </template>
+        </v-data-table>
     </v-card>
 </template>
 
@@ -25,10 +37,9 @@ export default {
             title: 'ADMINISTRACION DE MEDICAMENTOS',
             loading: false,
             headers: [
-                { text: 'Código', value: 'Codigo' },
-                { text: 'Descripción', value: 'Descripcion' },
-                { text: 'Médico', value: 'Empleado' },
-                { text: 'Cantidad', value: 'CantidadPedida', align: 'center' },
+                { text: 'Nombre', value: 'Item' },
+                { text: 'Prorenata', value: 'Prorenata', width: 120 },
+                { text: 'Estado', value: 'EstadoRecetaDetalle' },
             ],
 
             form: new Form(),
@@ -37,19 +48,14 @@ export default {
         }
     },
 
-    mounted() {
-        this.getData()
-    },
-
     methods: {
         async getData(IdCuenta, IdVisita){
             try {
                 this.loading = true
                 const params = {
-                    IdCuenta,
-                    IdVisita
+                    IdVisita: IdVisita
                 }
-                const {data} = await this.form.get(`/emergencia/atenciones/1/visitas/admin/medicamentos`, {params})
+                const {data} = await this.form.get(`/emergencia/atenciones/${IdCuenta}/visitas-enfermeria/admin/medicamentos`, {params})
                 this.items = data.data
             } catch (error) {
                 this.$toast('error', error.message)
@@ -61,6 +67,23 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+    .input-cell {
+        width: 100% !important;
+        outline: 0 !important;
 
+        text-align-last:center !important;
+    }
+
+    .input-cell:focus {
+        border: solid;
+        border-width: 1px !important;
+        border-color: #2B81D6 !important
+    }
+
+    .input-invalid {
+        border: solid;
+        border-width: 1px !important;
+        border-color: red !important
+    }
 </style>

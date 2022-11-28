@@ -147,7 +147,7 @@
 
                             <v-list-item @click="$router.push({name: 'emer.visitas-medicas', params: { id: item.IdAtencion } })">
                                 <v-list-item-icon>
-                                    <v-icon>mdi-clipboard-account-outline</v-icon>
+                                    <v-icon>mdi-doctor</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Visitas Medicas</v-list-item-title>
                             </v-list-item>
@@ -204,6 +204,7 @@ export default {
             }),
 
             headers: [
+                { text: 'ID', value: 'IdAtencion' },
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Historia', value: 'NroHistoriaClinica' },
@@ -251,7 +252,7 @@ export default {
 
     methods: {
         openVisitas(atencion) {
-            this.$refs.Visitas.openForm(atencion.IdCuentaAtencion)
+            this.$refs.Visitas.openForm(atencion.IdAtencion, atencion.IdCuentaAtencion)
         },
         async openEstanciaForm(action='create', item, index) {
             this.index = index

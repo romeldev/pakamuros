@@ -1,6 +1,6 @@
 <template>
     <div>
-        <pre>{{_devInfo}}</pre>
+        <!-- <pre>{{_devInfo}}</pre> -->
         <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)"
             :IdAtencion="IdAtencion"
             :IdCuenta="IdCuenta"

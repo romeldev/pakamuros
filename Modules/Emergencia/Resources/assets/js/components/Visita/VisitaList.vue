@@ -61,6 +61,7 @@ export default {
     },
     props: {
         IdAtencion: { type: Number },
+        IdCuenta: { type: Number },
     },
 
     data() {
@@ -121,7 +122,7 @@ export default {
         clickCrud(action='create', item=null, index=null) {
             if(action=='create'){
                 item = {
-                    IdAtencion: this.IdAtencion
+                    IdCuenta: this.IdCuenta
                 }
             }
             this.$emit('click:crud', {action, item, index, atencion: this.atencion })
@@ -130,7 +131,7 @@ export default {
         async getData() {
             try {
                 this.loading = true
-                const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}/visitas`)
+                const {data} = await this.form.get(`/emergencia/atenciones/${this.IdCuenta}/visitas-enfermeria`)
                 this.items = data.items
                 Object.assign(this.atencion, data.atencion)
             } catch (error) {

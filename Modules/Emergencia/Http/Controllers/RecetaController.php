@@ -31,6 +31,8 @@ class RecetaController extends Controller
 
         $recetas = Receta::with([
             'detallesV.diagnostico',
+            'detallesV.via',
+            'detallesV.dosis',
             'servicio',
             'medico',
             'estado',

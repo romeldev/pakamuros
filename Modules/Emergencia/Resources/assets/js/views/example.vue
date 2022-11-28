@@ -1,37 +1,47 @@
 <template>
-    <div>
-        <!-- <Alta  ref="Alta"/> -->
+    <v-card width="300" class="mx-auto">
+        <v-card-title>
+            {{ presion }}
+        </v-card-title>
+        <v-card-text>
+            <!-- <v-text-field
+                label="Presion"
+                v-model="presion"
+            ></v-text-field> -->
 
-        <VisitasMedicas ref="VisitasMedicas"
-            :IdAtencion="373346"
-            :IdServicio="245"
-            :IdMedico="112"
-        />
+            <v-text-field-simplemask
+                v-model="presion"
+                label="Presion"
+                v-bind:properties="{
+                    readonly: false,
+                    outlined: true,
+                    error: true
+                }"
+                v-bind:options="{
+                    humanMask: '###/###',
+                    machineMask: '######',
+                    empty: null,
+                    applyAfter: false,
+                    alphanumeric: true,
+                    lowerCase: false,
+                }"
+            />
 
-        <!-- <AtencionDiagnosticos ref="AtencionDiagnosticos"
-            :IdAtencion="373346"
-            :IdClasificacion="7"
-        /> -->
-    </div>
+        </v-card-text>
+    </v-card>
 </template>
 
 <script>
-// import Alta from './../components/Alta/Index.vue'
-import VisitasMedicas from './../components/VisitaMedica/Index.vue'
-// import AtencionDiagnosticos from './../components/AtencionDiagnostico/Index.vue'
+import SimpleMask from "@/components/common/SimpleMask.vue";
 
 export default {
     components: {
-        // Alta,
-        VisitasMedicas,
-        // AtencionDiagnosticos,
+        "v-text-field-simplemask": SimpleMask,
     },
-
-    mounted() {
-        // this.$refs.Alta.openForm(373328)
-        this.$refs.VisitasMedicas.getData()
-        // this.$refs.AtencionDiagnosticos.getData()
-    },
+    data: () => ({
+        presion: '12080', // 1.23 or "1.23" or "" or null
+        label: "Simple Mask",
+    }),
 }
 </script>
 

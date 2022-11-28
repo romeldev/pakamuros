@@ -78,7 +78,7 @@ export default {
                 }
                 const {data} = await axios.get('/emergencia/visita-diagnosticos', {params})
                 this.items = data.data
-                this.$emit('update:diagnosticos', data.data)
+                this.$emit('update:diagnosticos', this.items)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -91,14 +91,13 @@ export default {
             // console.log({action, item, index})
             // console.log('updateItem', item)
             if(action=='create'){
-
-                console.log('updata list > create', item)
                 this.items.unshift(item)
             } else if(action=='delete'){
                 this.items.splice(index, 1)
             } else if(action=='edit'){
                 this.items.splice(index, 1, item)
             }
+            this.$emit('update:diagnosticos', this.items)
         },
     }
 }

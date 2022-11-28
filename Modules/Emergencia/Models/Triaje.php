@@ -3,8 +3,10 @@
 namespace Modules\Emergencia\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Gravedad;
 use App\SIGH\Models\Maestra\OrigenAtencion;
@@ -84,6 +86,10 @@ class Triaje extends ModelBase {
         'IdSiaSis',
         'CodigoEstablAdscripcion',
         'Foto',
+    ];
+
+    protected  $appends  = [
+        'EdadText'
     ];
 
     protected $casts = [
@@ -169,6 +175,16 @@ class Triaje extends ModelBase {
     public function TipoSexo()
     {
         return $this->belongsTo(Sexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
+    }
+
+    public function docIdentidad()
+    {
+        return $this->belongsTo(DocIdentidad::class, 'IdDocIdentidad', 'IdDocIdentidad')->withDefault();
+    }
+
+    public function cama()
+    {
+        return $this->belongsTo(Cama::class, 'IdCama', 'IdCama')->withDefault();
     }
 
     public function getEdadTextAttribute()

@@ -312,11 +312,11 @@ export default {
                 return [
                     { value: 'Nombre', text: ' NOMBRE' },
                     { value: 'IdDiagnostico', text: 'DX', width: '100', align: 'center' },
-                    { value: 'Cantidad', text: 'CANT', width: '80', align: 'center' },
                     { value: 'Hay', text: 'HAY', width: '30', align: 'center' }, //Hay haySaldo
                     { value: 'IdDosis', text: 'DOSIS', width: '80' },
                     { value: 'IdVia', text: 'VIA', width: '130', align: 'center'  },
                     { value: 'Observaciones', text: 'FRECUENCIA', width: '200', align: 'center' },
+                    { value: 'Cantidad', text: 'CANT', width: '80', align: 'center' },
                     { value: 'actions', text: '', width: '50', align: 'center'  },
                 ]
             }else if( this.form.IdPuntoCarga==0){// Otros

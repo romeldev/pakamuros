@@ -50,6 +50,7 @@
         "vue-toastr": "^2.1.2",
         "vue-web-cam": "^1.9.0",
         "vuetify": "^2.4.4",
+        "vuetify-mask": "^1.1.2",
         "vuex": "^3.5.1",
         "vuex-persistedstate": "^4.0.0-beta.1"
     }

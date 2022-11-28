@@ -63,9 +63,6 @@
         </v-col>
         <v-col cols="12" md="8" lg="9">
             <!-- <pre>{{ selectedEstancia }}</pre> -->
-
-            Servicio actual: {{ atencion.IdServicioActual }} <br>
-            Servicio seleccionado: {{ selectedEstancia? selectedEstancia.IdServicio: null }}
             <VisitasMedicas
                 ref="VisitasMedicas"
                 :IdAtencion="atencion.IdAtencion"

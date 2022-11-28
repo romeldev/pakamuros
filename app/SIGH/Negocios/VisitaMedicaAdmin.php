@@ -38,7 +38,7 @@ class VisitaMedicaAdmin extends VisitaMedica {
         if($this->isNew) {
             $this->copiarDiagnosticosPrevios();
         }else{
-            dd('no es nuevo');
+            // dd('no es nuevo');
         }
         return $this;
     }

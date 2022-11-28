@@ -120,33 +120,6 @@ Route::group(['prefix' => 'buscar'], function () {
 Route::get('common','CommonController@index');
 
 
-Route::get('consulta-sis', function() {
-
-    $cmd = 'C:\GalenHos\WebServiceSis\Debug\ProyectoWebService.exe';
-    $output=null;
-    $retval=null;
-    exec($cmd, $output, $retval);
-
-    dd([
-        'cmd' => $cmd,
-        'output' => $output,
-        'retval' => $retval,
-    ]);
-
-
-    // shell_exec('C:\GalenHos\WebServiceSis\Debug\ProyectoWebService.exe');
-
-    return 'ok';
-
-});
-
-/*
-Route::get('/test', function ()
-{
-    $prueba = \App\Models\Prueba::find(291617)->load('parentvalrefdet');
-    dd($prueba->toArray());
-});*/
-
 //Facturacion
 include __DIR__ . '/modules/FacturacionRoute.php';
 include __DIR__ . '/modules/MigracionTarifarioRoute.php';

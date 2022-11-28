@@ -2,24 +2,29 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use Illuminate\Support\Facades\Validator;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\RecetaDetalleView;
 use App\SIGH\Models\Enfermeria\Variable;
 use App\SIGH\Models\Enfermeria\Visita;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Negocios\VisitaAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\VisitaRequest;
+use Modules\Emergencia\Http\Resources\TratamientoDosisResource;
 use Modules\Emergencia\Http\Resources\VisitaAtencionResource;
 use Modules\Emergencia\Http\Resources\VisitaMedicamentoResource;
 use Modules\Emergencia\Http\Resources\VisitaResource;
 
-class VisitaController extends Controller
+class VisitaEnfermeriaController extends Controller
 {
     public function index(Request $request, $IdCuenta)
     {
+
         $items = Visita::where('IdCuentaAtencion', $IdCuenta)->with([
             'servicio',
             'empleado',
@@ -40,7 +45,7 @@ class VisitaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $visita = (new VisitaAdmin())->saveData($request);
-            // return new VisitaResource($visita);
+            return new VisitaResource($visita);
             DB::connection('sigh')->commit();
             return new VisitaResource($visita);
         } catch (\Exception $e) {
@@ -68,7 +73,7 @@ class VisitaController extends Controller
             ])->first();
 
             $visita->saveData($request);
-            // return new VisitaResource($visita);
+            return new VisitaResource($visita);
             DB::connection('sigh')->commit();
             return new VisitaResource($visita);
         } catch (\Exception $e) {
@@ -125,25 +130,38 @@ class VisitaController extends Controller
         return $variables;
     }
 
-    public function adminMedicamentos()
+    public function adminMedicamentos(Request $request, $IdCuenta)
     {
-        $IdCuenta = 362050;
-        $FechaVisita = now();
+        $atencion = Atencion::findCuenta($IdCuenta);
 
-        $data = RecetaDetalleView::with(['receta.medico.empleado', 'estadoDetalle'])
-        ->whereNotNull('CantidadDespachada')
-        ->whereHas('receta', function($query) use($IdCuenta, $FechaVisita) {
-            return $query->where('IdPuntoCarga', 5)
-                ->whereDate('FechaReceta', '<', $FechaVisita)
-                ->where('IdEstado', Receta::ESTADO_DESPACHO)
-                ->where(function($query) use($IdCuenta) {
-                    return $query->where('idCuentaAtencion', $IdCuenta)
-                        ->whereNotNull('idDosisRecetada');
-                })
-                ;
-        })
-        ->get();
+        $tratamientos = [];
 
-        return VisitaMedicamentoResource::collection($data);
+        // si hay visita devolver su tratamiento
+        if($IdVisita = $request->IdVisita){
+            $visita = $atencion->visitas()
+                ->with('tratamientosDosis.item')
+                ->firstWhere('IdVisita', $IdVisita);
+
+            $tratamientos = $visita->tratamientosDosis;
+        }else {
+            $itemsDespachados = RecetaDetalleView::whereHas('receta', function($query) use($IdCuenta) {
+                return $query->where('IdCuentaAtencion', $IdCuenta)
+                        ->where('IdPuntoCarga', PuntoCarga::FARMACIA)
+                        ->where('IdEstado', RecetaDetalle::ESTADO_DESPACHADO)
+                        ->whereDate('FechaReceta', '<=', now())
+                        ;
+            })
+            ->whereNotNull('idDosisRecetada')
+            ->whereNotNull('CantidadDespachada')
+            ->with(['receta.medico.empleado', 'estadoDetalle'])
+            ->get();
+
+            dd('generar tratamiento');
+    
+
+        }
+
+        return TratamientoDosisResource::collection($tratamientos);
+        // return VisitaMedicamentoResource::collection($items);
     }
 }

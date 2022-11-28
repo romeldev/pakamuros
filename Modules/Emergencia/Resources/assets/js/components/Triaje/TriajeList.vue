@@ -96,13 +96,40 @@
                     </span>
                 </template>
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn @click="clickCrud('edit', item, index )" icon small>
-                        <v-icon small>mdi-pencil</v-icon>
-                    </v-btn>
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small
+                                v-bind="attrs"
+                                v-on="on"
+                            >
+                                 <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list dense>
+                            <!-- <v-list-item @click="clickCrud('show', item, index )">
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item> -->
+                            <v-list-item @click="clickCrud('edit', item, index )">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-pencil</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Editar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="generateTicket(item)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-receipt</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Ticket</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item, index )">
+                                <v-list-item-icon>
+                                    <v-icon color="error">mdi-delete</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
 
-                    <v-btn @click="clickCrud('delete', item, index )" icon small>
-                        <v-icon small>mdi-delete</v-icon>
-                    </v-btn>
                 </template>
             </v-data-table>
         </v-card-text>
@@ -210,6 +237,11 @@ export default {
                 // this.items.push(item)
                 this.getData()
             }
+        },
+
+        generateTicket(item) {
+            const url = `/emergencia/triajes/${item.IdTriaje}/ticket`
+            window.open(url,'_blank');
         }
     }
 }

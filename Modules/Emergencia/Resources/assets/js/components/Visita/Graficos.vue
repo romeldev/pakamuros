@@ -113,7 +113,7 @@ export default {
         async getData() {
             try {
                 this.loading = true
-                const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}/visitas/data/sv`)
+                const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}/visitas-enfermeria/data/sv`)
                 this.form.fill(data)
             } catch (error) {
                 this.$toast('error', error.message)

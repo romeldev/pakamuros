@@ -97,12 +97,13 @@ Route::prefix('emergencia')->group(function() {
     // TRIAJES
     Route::get('/triajes/historial', 'TriajeController@historial');
     Route::apiResource('/triajes', 'TriajeController');
+    Route::get('/triajes/{triaje}/ticket', 'TriajeController@ticket');
     Route::get('/triajes/foto/{IdTriaje}', 'TriajeController@foto');
 
     // VISITAS ENFERMERIA
-    Route::apiResource('/atenciones/{IdCuenta}/visitas', 'VisitaController');
-    Route::get('/atenciones/{IdCuenta}/visitas/data/sv', 'VisitaController@getDataSV');
-    Route::get('/atenciones/{IdCuenta}/visitas/admin/medicamentos', 'VisitaController@adminMedicamentos');
+    Route::apiResource('/atenciones/{IdCuenta}/visitas-enfermeria', 'VisitaEnfermeriaController');
+    Route::get('/atenciones/{IdCuenta}/visitas-enfermeria/admin/medicamentos', 'VisitaEnfermeriaController@adminMedicamentos');
+    Route::get('/atenciones/{IdCuenta}/visitas-enfermeria/data/sv', 'VisitaEnfermeriaController@getDataSV');
 
 
     Route::apiResource('/visitas-medicas', 'VisitaMedicaController')
@@ -118,4 +119,7 @@ Route::prefix('emergencia')->group(function() {
 
     Route::get('/visitas-medicas/{visitaMedica}/recetas-previas', 'VisitaMedicaController@recetasPrevias');
     Route::get('/visitas-medicas/{visitaMedica}/recetas-previas/{receta}', 'VisitaMedicaController@recetaPreviaDetalle');
+
+    Route::post('/visitas-medicas/{visitaMedica}/inidicaciones/generar', 'VisitaMedicaController@generateIndicaciones');
+    Route::put('/visitas-medicas/{visitaMedica}/inidicaciones', 'VisitaMedicaController@updateIdicaciones');
 });

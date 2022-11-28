@@ -4,8 +4,15 @@
         width="600"
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
-        <ResourceList :IdAtencion="IdAtencion" ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)"  @click:close="dialog=false"/>
-        <ResourceForm :IdAtencion="IdAtencion" ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)" />
+        <ResourceList ref="ResourceList"
+            @click:crud="$refs.ResourceForm.openForm($event)"
+            @click:close="dialog=false"
+            :IdAtencion="IdAtencion"
+            :IdCuenta="IdCuenta"
+        />
+        <ResourceForm ref="ResourceForm"
+            @submited="$refs.ResourceList.updateItem($event)"
+        />
     </v-dialog>
 </template>
 
@@ -23,6 +30,7 @@ export default {
         return {
             dialog: false,
             IdAtencion: null,
+            IdCuenta: null,
         }
     },
 
@@ -36,9 +44,10 @@ export default {
             // $refs.resourceForm.openForm(e)
         },
 
-        openForm(IdAtencion) {
+        openForm(IdAtencion, IdCuenta) {
             this.dialog = true
             this.IdAtencion = IdAtencion
+            this.IdCuenta = IdCuenta
             this.$nextTick( () => {
                 this.$refs.ResourceList.getData()
             })

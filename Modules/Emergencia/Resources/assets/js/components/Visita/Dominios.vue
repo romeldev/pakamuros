@@ -30,56 +30,81 @@
                                 v-for="(variable, key) in dominio.catalogo_variables"
                                 :key="key"
                             >
-                                {{ `var-${variable.IdVariable}: ` }} {{ form.Variables[`var-${variable.IdVariable}`] }}
-                                <v-text-field dense outlined v-if="variable.Tipo=='ValorTexto'"
-                                    :label="variable.Texto"
-                                    v-model="form.Variables[`var-${variable.IdVariable}`]"
-                                    hide-details="auto"
-                                    ::error="form.errors.has(`Variables.var-${variable.IdVariable}`)"
-                                    :error-messages="form.errors.get(`Variables.var-${variable.IdVariable}`)"
-                                ></v-text-field>
+                                <!-- {{ `var-${variable.IdVariable}: ` }} {{ form.Variables[`var-${variable.IdVariable}`] }} -->
+                                <!-- configuracion estatica solo para Presion ya que es el unico que TieneFormatMask=true -->
+                                <template v-if="variable.TieneFormatoMask">
+                                    <SimpleMask
+                                        v-model="form.Variables[`var-${variable.IdVariable}`]"
+                                        :label="variable.Texto"
+                                        v-bind:properties="{
+                                            readonly: false,
+                                            outlined: true,
+                                            dense: true,
+                                            error: form.errors.has(`Variables.var-${variable.IdVariable}`),
+                                            errorMessages: form.errors.get(`Variables.var-${variable.IdVariable}`)
+                                        }"
+                                        v-bind:options="{
+                                            humanMask: '###/###',
+                                            machineMask: '######',
+                                            empty: null,
+                                            applyAfter: false,
+                                            alphanumeric: true,
+                                            lowerCase: false,
+                                        }"
+                                    />
+                                </template>
 
-                                <v-text-field dense outlined v-else-if="variable.Tipo=='ValorDouble' || variable.Tipo=='ValorEntero'"
-                                    type="number"
-                                    :label="variable.Texto"
-                                    v-model="form.Variables[`var-${variable.IdVariable}`]"
-                                    hide-details="auto"
-                                    :error="form.errors.has(`Variables.var-${variable.IdVariable}`)"
-                                    :error-messages="form.errors.get(`Variables.var-${variable.IdVariable}`)"
-                                ></v-text-field>
+                                <template v-else>
+                                    <v-text-field dense outlined v-if="variable.Tipo=='ValorTexto'"
+                                        :label="variable.Texto"
+                                        v-model="form.Variables[`var-${variable.IdVariable}`]"
+                                        hide-details="auto"
+                                        :error="form.errors.has(`Variables.var-${variable.IdVariable}`)"
+                                        :error-messages="form.errors.get(`Variables.var-${variable.IdVariable}`)"
+                                    ></v-text-field>
 
-                                <v-checkbox dense  v-else-if="variable.Tipo=='ValorCheck'"
-                                    :label="variable.Texto +` - ${variable.TextoTooltip}`"
-                                    v-model="form.Variables[`var-${variable.IdVariable}`]"
-                                    hide-details="auto"
-                                    :error="form.errors.has(`Variables.var-${variable.IdVariable}`)"
-                                    :error-messages="form.errors.get(`Variables.var-${variable.IdVariable}`)"
-                                ></v-checkbox>
+                                    <v-text-field dense outlined v-else-if="variable.Tipo=='ValorDouble' || variable.Tipo=='ValorEntero'"
+                                        type="number"
+                                        :label="variable.Texto"
+                                        v-model="form.Variables[`var-${variable.IdVariable}`]"
+                                        hide-details="auto"
+                                        :error="form.errors.has(`Variables.var-${variable.IdVariable}`)"
+                                        :error-messages="form.errors.get(`Variables.var-${variable.IdVariable}`)"
+                                    ></v-text-field>
 
-                                <v-select dense outlined v-else-if="variable.Tipo=='ValorCombo'"
-                                    :items="variable.valores_combo"
-                                    item-value="IdValorCombo"
-                                    item-text="ComboTexto"
-                                    type="number"
-                                    :label="variable.Texto"
-                                    v-model="form.Variables[`var-${variable.IdVariable}`]"
-                                    hide-details="auto"
-                                    :error="form.errors.has(`Variables.var-${variable.IdVariable}`)"
-                                    :error-messages="form.errors.get(`Variables.var-${variable.IdVariable}`)"
-                                ></v-select>
+                                    <v-checkbox dense  v-else-if="variable.Tipo=='ValorCheck'"
+                                        :label="variable.Texto +` - ${variable.TextoTooltip}`"
+                                        v-model="form.Variables[`var-${variable.IdVariable}`]"
+                                        hide-details="auto"
+                                        :error="form.errors.has(`Variables.var-${variable.IdVariable}`)"
+                                        :error-messages="form.errors.get(`Variables.var-${variable.IdVariable}`)"
+                                    ></v-checkbox>
 
-                                <v-select dense outlined v-else-if="variable.Tipo=='ValorMultiple'"
-                                    :items="variable.valores_combo"
-                                    item-value="IdValorCombo"
-                                    item-text="ComboTexto"
-                                    :multiple="variable.Tipo=='ValorMultiple'"
-                                    type="number"
-                                    :label="variable.Texto"
-                                    v-model="form.Variables[`var-${variable.IdVariable}`]"
-                                    hide-details="auto"
-                                    :error="form.errors.has(`Variables.var-${variable.IdVariable}`)"
-                                    :error-messages="form.errors.get(`Variables.var-${variable.IdVariable}`)"
-                                ></v-select>
+                                    <v-select dense outlined v-else-if="variable.Tipo=='ValorCombo'"
+                                        :items="variable.valores_combo"
+                                        item-value="IdValorCombo"
+                                        item-text="ComboTexto"
+                                        type="number"
+                                        :label="variable.Texto"
+                                        v-model="form.Variables[`var-${variable.IdVariable}`]"
+                                        hide-details="auto"
+                                        :error="form.errors.has(`Variables.var-${variable.IdVariable}`)"
+                                        :error-messages="form.errors.get(`Variables.var-${variable.IdVariable}`)"
+                                    ></v-select>
+
+                                    <v-select dense outlined v-else-if="variable.Tipo=='ValorMultiple'"
+                                        :items="variable.valores_combo"
+                                        item-value="IdValorCombo"
+                                        item-text="ComboTexto"
+                                        :multiple="variable.Tipo=='ValorMultiple'"
+                                        type="number"
+                                        :label="variable.Texto"
+                                        v-model="form.Variables[`var-${variable.IdVariable}`]"
+                                        hide-details="auto"
+                                        :error="form.errors.has(`Variables.var-${variable.IdVariable}`)"
+                                        :error-messages="form.errors.get(`Variables.var-${variable.IdVariable}`)"
+                                    ></v-select>
+                                </template>
                             </v-col>
                         </v-row>
                     </v-card-text>
@@ -90,10 +115,16 @@
 </template>
 
 <script>
+import SimpleMask from "@/components/common/SimpleMask.vue";
+
 export default {
     props: {
         dominios: { type: Array, default: () => [] },
         form: { type: Object },
+    },
+
+    components: {
+        "SimpleMask": SimpleMask,
     },
 
     data() {

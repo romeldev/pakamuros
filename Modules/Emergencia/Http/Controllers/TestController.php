@@ -15,6 +15,7 @@ use App\SIGH\Models\Common\RecetaDetalleView;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Common\VisitaMedica;
+use App\SIGH\Models\Enfermeria\TratramientoDosis;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteDetalleV;
@@ -34,15 +35,27 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            
 
-            $atencion = Atencion::find(373403);
+            $atencion = Atencion::findCuenta(373452);
 
-            dd([
-                'estanciaActual' => $atencion->estanciaActual->toArray(),
-                // 'servicioActual' => $atencion->servicioActual,
-                // 'servicioActual' => $atencion->medicoActual,
-            ]);
+            //$recetas depachadas
+            $recetas = Receta::where([
+                'IdCuentaAtencion' => 373452,
+                'IdPuntoCarga' => PuntoCarga::FARMACIA,
+                // 'IdEstado' => Receta::ESTADO_DESPACHO,
+            ])
+            ->whereDate('FechaReceta', '<=', now())
+            ->whereHas('detallesV', function($query) {
+                return $query->whereNotNull('idDosisRecetada');
+            })
+            ->with('detallesV')
+            ->get();
+
+
+            dd($recetas->toArray());
+
+            dd($atencion->recetas);
+
 
 
             DB::connection('sigh')->commit();
@@ -72,9 +85,9 @@ class TestController extends Controller
 
 
 
-        
 
-    
+
+
         dd($paquetesFarm->toArray());
 
 

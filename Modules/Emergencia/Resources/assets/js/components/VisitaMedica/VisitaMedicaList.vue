@@ -16,9 +16,9 @@
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">
-            Estancia Actual: {{ IdEstanciaActual }} <br>
+            <!-- Estancia Actual: {{ IdEstanciaActual }} <br>
             Estancia Select: {{ estancia.IdEstancia }} <br>
-            Misma Estancia: {{ sameEstancia }}
+            Misma Estancia: {{ sameEstancia }} -->
             <v-data-table dense
                 :headers="headers"
                 :items="items"

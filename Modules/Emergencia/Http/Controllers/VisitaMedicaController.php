@@ -14,8 +14,6 @@ use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Resources\RecetaPreviaDetalleResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaResource;
 use Modules\Emergencia\Http\Resources\VisitaMedicaResource;
-use Modules\Emergencia\Http\Resources\RecetaResource;
-use Modules\Emergencia\Http\Resources\RecetaShowResource;
 
 class VisitaMedicaController extends Controller
 {
@@ -127,5 +125,15 @@ class VisitaMedicaController extends Controller
             'diagnostico', 'via', 'dosis',
         ])->get();
         return RecetaPreviaDetalleResource::collection(($data));
+    }
+
+    public function generateIndicaciones(VisitaMedica $visitaMedica)
+    {
+        dd('generateIndicaciones');
+    }
+
+    public function updateIndicaciones(VisitaMedica $visitaMedica)
+    {
+        dd('updateIndicaciones');
     }
 }

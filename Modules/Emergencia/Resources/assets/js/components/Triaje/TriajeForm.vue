@@ -216,7 +216,7 @@
                                     <!-- IdMotivoAtencion -->
                                     <v-col cols="12">
                                         <v-autocomplete dense clearable
-                                            :items="meta.motivosAtencion"
+                                            :items="_motivosAtencion"
                                             label="Motivo Atencion"
                                             v-model="form.IdMotivoAtencion"
                                             hide-details="auto"
@@ -341,6 +341,7 @@ import Anamnesis from './Anamnesis.vue'
 import Diagnosticos from './Diagnosticos.vue'
 import Camara from './Camara.vue'
 import Historial from './Historial.vue'
+
 
 export default {
 
@@ -512,6 +513,11 @@ export default {
             if(!servicio) return false
             return servicio.EsObservacionEmergencia
         },
+
+        _motivosAtencion() {
+            console.log(this.form.IdTipoGravedad)
+            return this.meta.motivosAtencion.filter(x => x.IdPrioridad == this.form.IdTipoGravedad)
+        }
     },
 
     methods: {

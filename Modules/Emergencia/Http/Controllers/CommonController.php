@@ -5,6 +5,7 @@ namespace Modules\Emergencia\Http\Controllers;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
 use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\Dieta;
 use App\SIGH\Models\Common\MedicoEspecialidad;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
@@ -514,6 +515,12 @@ class CommonController extends Controller
         $data['destinosAtencion'] = DestinoAtencion::where('IdTipoServicio', 2)->displaySelect();
         $data['tiposAlta'] = TipoAlta::displaySelect();
         $data['condicionesAlta'] = CondicionAlta::displaySelect();
+        return response()->json($data);
+    }
+
+    public function getMetaVisitaMedicaForm($request)
+    {
+        $data['dietas'] = Dieta::displaySelect();
         return response()->json($data);
     }
 }

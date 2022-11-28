@@ -62,6 +62,13 @@ class VisitaResource extends JsonResource
             }
 
 
+            if($variable->IdVariable==3){
+                //formatear variable (Presion)
+
+                $x = $variable->VariableDato;
+            }
+
+
             return ['var-'.$variable->IdVariable => $valor];
         });
     }

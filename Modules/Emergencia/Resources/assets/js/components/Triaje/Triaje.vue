@@ -4,13 +4,35 @@
             <v-row>
                 <!-- Presion -->
                 <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense
+                    <!-- <v-text-field dense
                         label="Presion"
                         v-model="form.Presion"
                         hide-details="auto"
                         :error="form.errors.has('Presion')"
                         :error-messages="form.errors.get('Presion')"
-                    ></v-text-field>
+                    ></v-text-field> -->
+
+                    <SimpleMask
+                        v-model="form.Presion"
+                        label="Presion"
+                        v-bind:properties="{
+                            readonly: false,
+                            outlined: false,
+                            dense: true,
+                            error: form.errors.has('Presion'),
+                            errorMessages: form.errors.get('Presion'),
+                            hideDetails: 'auto'
+                        }"
+                        v-bind:options="{
+                            humanMask: '###/###',
+                            machineMask: '###/###',
+                            empty: null,
+                            applyAfter: false,
+                            alphanumeric: true,
+                            lowerCase: false,
+                        }"
+                    />
+
                 </v-col>
                 <!-- Temp -->
                 <v-col cols="12" sm="6" md="4">
@@ -69,7 +91,7 @@
                 <!-- Fr -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense
-                        label="FR"
+                        label="F.Respiratoria"
                         v-model="form.Fr"
                         hide-details="auto"
                         :error="form.errors.has('Fr')"
@@ -79,7 +101,7 @@
                 <!-- Fc -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense
-                        label="FC"
+                        label="F.Cardiaca"
                         v-model="form.Fc"
                         hide-details="auto"
                         :error="form.errors.has('Fc')"
@@ -92,6 +114,8 @@
 </template>
 
 <script>
+import SimpleMask from "@/components/common/SimpleMask.vue";
+
 export default {
     props: {
         form: {
@@ -99,6 +123,9 @@ export default {
             default: () => {}
         }
     },
+    components: {
+        SimpleMask,
+    }
 }
 </script>
 

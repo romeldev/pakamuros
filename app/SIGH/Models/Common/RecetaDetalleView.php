@@ -3,7 +3,9 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Maestra\RecetaDosis;
 use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
+use App\SIGH\Models\Maestra\RecetaVia;
 
 class RecetaDetalleView extends ModelSIGH {
 
@@ -30,7 +32,7 @@ class RecetaDetalleView extends ModelSIGH {
         'idDiagnostico',
 
         'Codigo',
-        'Descripcion',
+        'Nombre',
     ];
 
     protected $casts = [

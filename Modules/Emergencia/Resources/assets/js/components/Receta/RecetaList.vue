@@ -200,6 +200,9 @@ export default {
                     return receta
                 })
                 this.otrosCpt = data.otrosCpt
+
+                this.$emit('update:recetas', this.recetas)
+
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -223,6 +226,8 @@ export default {
             }else{
                 this.recetas.unshift(item)
             }
+
+            // this.$emit('update:recetas', this.recetas)
         }
     }
 }

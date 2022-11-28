@@ -226,6 +226,7 @@ export default {
             }
 
             this.getMedicosPorServicio()
+            this.$refs.Medicamentos.getData(this.form.IdCuenta, this.form.IdVisita);
         },
 
         closeForm(){
@@ -290,7 +291,7 @@ export default {
                 this.saving = true
                 this.form.clear()
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/atenciones/${this.form.IdCuenta}/visitas`: `/emergencia/atenciones/${this.form.IdCuenta}/visitas/${this.form.IdVisita}`
+                const url = method=='POST'? `/emergencia/atenciones/${this.form.IdCuenta}/visitas-enfermeria`: `/emergencia/atenciones/${this.form.IdCuenta}/visitas-enfermeria/${this.form.IdVisita}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){

@@ -98,6 +98,11 @@ class Atencion extends ModelSIGH {
         'IdCuenta',
     ];
 
+    public function scopeFindCuenta($query, $IdCuenta)
+    {
+        return $query->firstWhere('IdCuentaAtencion', $IdCuenta);
+    }
+
     public function getIdTipoFinanciamientoAttribute()
     {
         return $this->IdFormaPago;
@@ -118,7 +123,7 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
 
-   
+
 
     public function triajeIngreso()
     {
@@ -299,6 +304,11 @@ class Atencion extends ModelSIGH {
     public function estanciaActual()
     {
         return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+    }
+
+    public function visitasEnfermeria(): HasMany
+    {
+        return $this->hasMany(Visita::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
 
     public function financiamientoGeneraPago()

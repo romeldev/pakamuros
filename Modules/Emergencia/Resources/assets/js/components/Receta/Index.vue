@@ -12,6 +12,8 @@
             :IdServicio="IdServicio"
             :IdMedico="IdMedico"
             :IdVisitaMedica="IdVisitaMedica"
+
+            @update:recetas="$emit('update:recetas', $event)"
         />
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
