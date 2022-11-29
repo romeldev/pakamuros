@@ -245,7 +245,7 @@ class Atencion extends ModelSIGH {
     }
 
     // @alias
-    public function diagnosticos(): HasMany
+    public function diagnosticos()
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
     }

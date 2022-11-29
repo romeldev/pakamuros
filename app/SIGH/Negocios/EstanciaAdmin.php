@@ -101,6 +101,8 @@ class EstanciaAdmin extends Estancia {
         $this->IdCama = $IdCama;
         $this->save();
 
+        dd('calcular los dias en la estancia anterior');
+
         if($this->IdCama){
             Cama::ocupar($this->IdCama, $this->atencion->IdPaciente);
         }else {

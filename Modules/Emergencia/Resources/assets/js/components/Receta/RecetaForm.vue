@@ -21,9 +21,9 @@
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
-                <v-card outlined>
+                <!-- <v-card outlined>
                     <pre>{{ _cabecera }}</pre>
-                </v-card>
+                </v-card> -->
 
                 <!-- detalles -->
                 <v-data-table

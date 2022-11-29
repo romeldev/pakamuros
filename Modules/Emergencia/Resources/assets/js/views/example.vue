@@ -1,47 +1,29 @@
 <template>
-    <v-card width="300" class="mx-auto">
-        <v-card-title>
-            {{ presion }}
-        </v-card-title>
-        <v-card-text>
-            <!-- <v-text-field
-                label="Presion"
-                v-model="presion"
-            ></v-text-field> -->
-
-            <v-text-field-simplemask
-                v-model="presion"
-                label="Presion"
-                v-bind:properties="{
-                    readonly: false,
-                    outlined: true,
-                    error: true
-                }"
-                v-bind:options="{
-                    humanMask: '###/###',
-                    machineMask: '######',
-                    empty: null,
-                    applyAfter: false,
-                    alphanumeric: true,
-                    lowerCase: false,
-                }"
-            />
-
-        </v-card-text>
-    </v-card>
+    <div>
+        <!-- <AtencionDashboard /> -->
+        <Alta ref="Alta" />
+    </div>
 </template>
 
 <script>
-import SimpleMask from "@/components/common/SimpleMask.vue";
+
+// import AtencionDashboard from './../components/Atencion/Dashboard.vue'
+
+import Alta from './../components/Alta/Index.vue'
 
 export default {
     components: {
-        "v-text-field-simplemask": SimpleMask,
+        // AtencionDashboard,
+        Alta,
     },
-    data: () => ({
-        presion: '12080', // 1.23 or "1.23" or "" or null
-        label: "Simple Mask",
-    }),
+
+    mounted() {
+
+        this.$nextTick(() => {
+            this.$refs.Alta.openForm(373403)
+        })
+    }
+
 }
 </script>
 

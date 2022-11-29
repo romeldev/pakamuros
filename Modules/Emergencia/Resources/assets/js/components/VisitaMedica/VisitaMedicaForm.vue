@@ -26,9 +26,9 @@
                         <v-tab href="#tab-recetas" :disabled="action=='create'">
                             Solicitudes y Recetas
                         </v-tab>
-                        <v-tab href="#tab-indicaciones" :disabled="action=='create'">
+                        <!-- <v-tab href="#tab-indicaciones" :disabled="action=='create'">
                             Indicaciones Medicas
-                        </v-tab>
+                        </v-tab> -->
                     </v-tabs>
 
                     <v-tabs-items v-model="tab">
@@ -154,10 +154,10 @@
                             />
                         </v-tab-item>
                         <v-tab-item value="tab-indicaciones" eager>
-                            <Indicaciones ref="Indicaciones" class="m-2"
+                            <!-- <Indicaciones ref="Indicaciones" class="m-2"
                                 :recetas="recetas"
                                 :dietas="meta.dietas"
-                            />
+                            /> -->
                         </v-tab-item>
                     </v-tabs-items>
                 </v-card>
@@ -275,9 +275,9 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
-            // this.tab = 'tab-datos'
+            this.tab = 'tab-datos'
             // this.tab = 'tab-recetas'
-            this.tab = 'tab-indicaciones'
+            // this.tab = 'tab-indicaciones'
             const itemTmp = JSON.parse(JSON.stringify(item))
 
             if(!this.loadedMeta) this.getMeta()

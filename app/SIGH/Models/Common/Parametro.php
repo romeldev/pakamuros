@@ -35,4 +35,12 @@ class Parametro extends ModelSIGH {
         }
         return $parametro? strtoupper($parametro->ValorTexto): null;
     }
+
+    public static function CodigoConsultaEmergencia() {
+        $parametro = Parametro::firstWhere([
+            'Tipo' => 'Facturacion',
+            'Codigo' => 'CONSULTA_EMERGENCIA'
+        ]);
+        return $parametro? $parametro->ValorInt: null;
+    }
 }

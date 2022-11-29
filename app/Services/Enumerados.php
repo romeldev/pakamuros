@@ -22,7 +22,7 @@ abstract class sghTipoNumeracionDeNroHistoria
 	const sghSinHistoria = 9;
 }
 
-abstract class sghTipoServicio
+abstract class sghEmergenciaConsultorios
 {
 	const sghConsultaExterna = 1;
 	const sghEmergenciaConsultorios = 2;

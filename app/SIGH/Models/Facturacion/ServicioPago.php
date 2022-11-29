@@ -24,4 +24,6 @@ class ServicioPago extends ModelSIGH {
         'idOrdenPago' => 'integer',
         'idProducto' => 'integer',
     ];
+
+    
 }

@@ -26,6 +26,7 @@ class AtencionAltaResource extends JsonResource
             'IdServicioEgreso' => $this->IdServicioEgreso,
             'IdMedicoEgreso' => $this->IdMedicoEgreso,
             'IdCamaEgreso' => $this->IdCamaEgreso,
+            'IdPaciente' => $this->IdPaciente,
 
             'IdTipoReferenciaDestino' => $this->datosAdicionales->IdTipoReferenciaDestino,
             'IdEstablecimientoDestino' => $this->datosAdicionales->IdEstablecimientoDestino,

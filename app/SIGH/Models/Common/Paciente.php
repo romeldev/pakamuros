@@ -216,6 +216,16 @@ class Paciente extends ModelSIGH {
         );
     }
 
+    public function episodios()
+    {
+        return $this->hasMany(Episodio::class, 'idPaciente', 'IdPaciente');
+    }
+
+    public function ultimoEpisodio()
+    {
+        return $this->hasOne(Episodio::class, 'idPaciente', 'IdPaciente')->latest('idEpisodio');
+    }
+
     public function episodioDetalles()
     {
         return $this->hasMany(EpisodioDetalle::class, 'idPaciente', 'IdPaciente');

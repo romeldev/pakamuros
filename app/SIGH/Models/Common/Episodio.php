@@ -14,6 +14,8 @@ class Episodio extends ModelSIGH {
 
     protected $primaryKey = ['idPaciente', 'idEpisodio'];
 
+    public $incrementing = false;
+
     protected $fillable = [
         'idPaciente',
         'idEpisodio',

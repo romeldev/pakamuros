@@ -48,9 +48,9 @@
                             :error-messages="form.errors.get('IdFarmacia')"
                         ></v-select>
                     </v-col>
-                    <v-col>
+                    <!-- <v-col>
                         <pre>{{ form.data() }}</pre>
-                    </v-col>
+                    </v-col> -->
                 </v-row>
             </v-card-text>
             <v-card-text class="px-0 pb-0">

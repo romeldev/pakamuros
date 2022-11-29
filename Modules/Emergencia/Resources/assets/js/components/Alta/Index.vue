@@ -238,6 +238,7 @@ export default {
 
             form: new Form({
                 IdAtencion: null,
+                IdPaciente: null,
 
                 IdDestinoAtencion: null,
                 IdServicioEgreso: null,
@@ -307,7 +308,6 @@ export default {
     },
 
     mounted() {
-        this.getEpisodiosClinicos(79155)
     },
 
 
@@ -339,6 +339,8 @@ export default {
             await this.getAtencion(IdAtencion)
 
             this.getMedicosPorServicio()
+
+            this.getEpisodiosClinicos(this.form.IdPaciente)
         },
 
         closeForm() {

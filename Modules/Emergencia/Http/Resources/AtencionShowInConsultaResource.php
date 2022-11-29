@@ -52,6 +52,7 @@ class AtencionShowInConsultaResource extends JsonResource
                 'Sexo' => $this->paciente->sexo->Descripcion,
                 'Ocupacion' => $this->paciente->ocupacion->descripcion,
                 'EstadoCivil' => $this->paciente->estadoCivil->Descripcion,
+                'DocIdentidad' => $this->paciente->docIdentidad->Descripcion,
             ],
 
             // Ocupaciones
