@@ -1,17 +1,12 @@
 <!DOCTYPE html>
 <html>
-@php($headerPage = getDatosEncabezadoPdf())
 @php($detalles = $document->getDetalles())
 @php($resource = needle($document->toResource()))
 <body>
+    @include('pdf.common.header_ticket')
     <table width="100%">
         <tr>
             <td class="text-center">
-                <img src="{{ asset('img/hosp-svg.jpg') }}" alt='Logo' width="150"><br>
-                <strong class="font-size-12">{{ $headerPage->nombre_establecimiento }}</strong> <br>
-                <span class="font-size-9">RUC: {{ $headerPage->ruc }}</span> <br>
-                <span class="font-size-9">CENTRAL TELF: {{ $headerPage->telefono }}</span> <br>
-                <span class="font-size-8">{{ $headerPage->direccion }}</span> <br>
                 <span class="font-size-10">{{$document->TipoComprobanteText}}</span> <br>
                 <strong class="font-size-12">{{ $resource->NroSerie }}-{{ $resource->NroDocumento }}</strong> <br>
             </td>
@@ -39,6 +34,7 @@
             </tr>
         @endif
     </table>
+
     <table width="100%" style="page-break-inside: auto!important;" class="no-collapse">
         <thead>
             <tr>
@@ -59,6 +55,7 @@
                         {{ formatMoney($detalle->Importe ?? $detalle->totalPorPagar) }}</td>
                 </tr>
             @endforeach
+
         </tbody>
         <tbody>
             <tr>
@@ -89,6 +86,7 @@
             </tr>
         </tbody>
     </table>
+
     <table class="mt-10" width="100%">
         <tbody>
             <tr>
@@ -118,11 +116,11 @@
 </body>
 <style>
     .style-detalles {
-        font-size: 10px;
+        font-size: 9px;
     }
 
     span {
-        font-size: 10px;
+        font-size: 9px;
     }
 </style>
 

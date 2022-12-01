@@ -202,7 +202,6 @@ class CajaComprobantePago extends Model
 
     public function getTicket($format = 80, $height = null)
     {
-        //dd($format);
         // boost the memory limit if it's low ;)
         ini_set('memory_limit', '256M');
         $init_height = 200;
@@ -229,8 +228,7 @@ class CajaComprobantePago extends Model
                 $init_height = $height;
             }
             $new_height = ($init_height * ($pageTotal - 1))  + $pdf->getMpdf()->y;
-            $pdf =  $this->getTicket($format, $new_height);
-            return $pdf;
+            $this->getTicket($format, $new_height);
         }
         return $pdf->stream('COMPROBANTE DE PAGO.pdf');
     }
