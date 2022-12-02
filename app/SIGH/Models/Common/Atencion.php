@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Enfermeria\Visita;
+use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
@@ -122,7 +123,6 @@ class Atencion extends ModelSIGH {
     {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
-
 
 
     public function triajeIngreso()

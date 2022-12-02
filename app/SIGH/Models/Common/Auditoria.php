@@ -27,14 +27,13 @@ class Auditoria extends ModelSIGH {
 
     public static function Agregar($IdEmpleado, $Accion, $IdRegistro, $Tabla): ?Auditoria
     {
-        return null;
-        // return Auditoria::create([
-        //     'IdEmpleado' => $IdEmpleado,
-        //     'Accion' => $Accion,
-        //     'IdRegistro' => $IdRegistro,
-        //     'Tabla' => $Tabla,
-        //     'FechaHora' => now()
-        // ]);
+        return Auditoria::create([
+            'IdEmpleado' => $IdEmpleado,
+            'Accion' => $Accion,
+            'IdRegistro' => $IdRegistro,
+            'Tabla' => $Tabla,
+            'FechaHora' => now()
+        ]);
     }
 
     public static function AgregarV($IdEmpleado, $Accion, $IdRegistro, $Tabla, $idListItem, $nombrePc, $observaciones): Auditoria

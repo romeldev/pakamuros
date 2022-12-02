@@ -6,6 +6,7 @@ use App\Exports\CommonExport;
 use App\Helpers\Needle;
 use App\Helpers\PeriodoHelper;
 use App\Models\Auditoria;
+use App\SIGH\Models\Common\Auditoria as CommonAuditoria;
 use App\SIGH\Models\Common\Parametro;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
@@ -116,12 +117,15 @@ if (!function_exists('dbNow')) {
     }
 }
 
-
 function deviceName()
 {
     return 'browser';
 }
 
+function userId()
+{
+    return auth()->id();
+}
 
 function parametroClass()
 {

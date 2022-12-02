@@ -3,9 +3,12 @@
 namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
+use App\Traits\HasAudit;
 use Illuminate\Support\Facades\DB;
 
 class OrdenServicio extends ModelSIGH {
+
+    use HasAudit;
 
     protected $table = 'FactOrdenServicio';
 
@@ -41,14 +44,29 @@ class OrdenServicio extends ModelSIGH {
         'IdEstadoFacturacion' => 'integer',
     ];
 
+
+
     public function ordenServicioPago()
     {
         return $this->hasOne(OrdenServicioPago::class, 'idOrden', 'IdOrden');
     }
 
+    // NOTE: deprecated (buscar coicidencias para eliminar)
     public function facturacionServicioDespachos()
     {
         return $this->hasMany(ServicioDespacho::class, 'idOrden', 'IdOrden');
+        // ->where('IdProducto', '4598') // para emergencia
+    }
+
+    public function despachos()
+    {
+        return $this->hasMany(ServicioDespacho::class, 'idOrden', 'IdOrden');
+        // ->where('IdProducto', '4598') // para emergencia
+    }
+
+    public function despacho()
+    {
+        return $this->hasOne(ServicioDespacho::class, 'idOrden', 'IdOrden');
         // ->where('IdProducto', '4598') // para emergencia
     }
 

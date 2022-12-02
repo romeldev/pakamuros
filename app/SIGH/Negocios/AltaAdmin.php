@@ -10,12 +10,20 @@ use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Episodio;
 use App\SIGH\Models\Common\EpisodioDetalle;
+use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
+use App\SIGH\Models\Facturacion\OrdenServicio;
+use App\SIGH\Models\Facturacion\OrdenServicioPago;
+use App\SIGH\Models\Facturacion\ServicioDespacho;
+use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
 use Carbon\Carbon;
 use sghEmergenciaConsultorios;
 use sghEstadoCuenta;
+use sghEstadoFacturacion;
+use sghFuenteFinanciamiento;
+use sghTipoFinanciamiento;
 use sghTiposDiagnostico;
 use sghTipoServicio;
 
@@ -63,6 +71,86 @@ class AltaAdmin {
         return $alta->getAtencion();
     }
 
+    public function ActualizarEstanciaHospitalaria($estancias)
+    {
+        $modificarEstancias = true;
+        $registrarServicio = true;
+
+        if(count($estancias)) {
+            foreach($estancias as $estancia) {
+                if( !!$estancia->IdFacturacionServicio) { // <>0
+                    dd('no modifica');
+                    $modificarEstancias = false;
+                    break;
+                }
+                if( !$estancia->FechaOcupacion || !$estancia->FechaDesocupacion){
+                    $registrarServicio = false;
+                }
+            }
+        }else {
+            return false;
+        }
+
+        // dd([
+        //     'modificarEstancias' => $modificarEstancias,
+        //     'registrarServicio' => $registrarServicio,
+        // ]);
+
+        if( $modificarEstancias ){
+            // exec AtencionesEstanciaHospitalariaEliminaXidAtencion
+
+            // NOTE: en el codigo original se elimina las estancias y luego se vuelve a crear
+            // esta flujo no debe continuar asi ya que cambia los PK de la tabla estancias que
+            // se usa para enlazar a las visitas medicas y recetas
+            // $deletes = $this->atencion->estancias()->delete(); // NO USAR!!
+
+            // 'Si es que ya se completaron todos las estancias, (el paciente ha sido dado de alta)
+            if($registrarServicio) {
+                // 'Crear orden de servicio
+                $ordenServicio = new OrdenServicio();
+                $ordenServicio->FechaCreacion = now();
+                $ordenServicio->FechaModificacion = 0;
+                $ordenServicio->FechaOrden = now();
+                $ordenServicio->IdAtencion = $this->atencion->IdAtencion;
+                $ordenServicio->IdOrden = 0;
+                $ordenServicio->IdPuntoCarga = 8; //Servicios Hosp. y Emerg.
+                $ordenServicio->IdUsuarioAuditoria = auth()->id();
+                $ordenServicio->IdUsuarioCrea = auth()->id();
+
+                // Inserta en la tabla de estancias y en FacturacionServicios
+                // vb6: AgregarServicioyEstanciaHospitalaria()
+                foreach($this->atencion->estancias as $estancia) {
+                    if($servicio = $estancia->servicio) { //se verifica en base de datos la relacion
+                        if($estancia->FechaHoraOcupacion && $estancia->FechaHoraDesocupacion) {
+                            // $ordenServicio->IdOrden = oDoFactordenServicio.IdOrden
+                            $ordenServicio->IdAtencion = $this->atencion->IdAtencion;
+                            $ordenServicio->IdFacturacionServicio = 0;
+                            $ordenServicio->idFuenteFinanciamiento = sghFuenteFinanciamiento::sghFFPaciente;
+                            $ordenServicio->idTipoFinanciamiento = sghTipoFinanciamiento::sghPacienteNormal;
+                            $ordenServicio->Cantidad = $estancia->DiasEstancia * 24;
+                            $ordenServicio->idProducto = $servicio->IdProducto;
+                            $ordenServicio->IdUsuarioAuditoria = auth()->id();
+                            $ordenServicio->IdEstadoFacturacion = sghEstadoFacturacion::sghRegistrado;
+                            $ordenServicio->FechaAutorizaPendiente = 0;
+                            $ordenServicio->FechaAutorizaSeguro = 0;
+                            $ordenServicio->IdCentroCosto = 0;
+                            $ordenServicio->IdUsuarioAutorizaPendiente = 0;
+                            $ordenServicio->IdUsuarioAutorizaSeguro = 0;
+                            $ordenServicio->PrecioUnitario = 0;
+                            $ordenServicio->TotalPorPagar = 0;
+                            $ordenServicio->IdServicioInternamiento = $estancia->IdServicio;
+                            $ordenServicio->IdPuntoCarga = 8;
+                        }
+                    }
+                }
+
+                dd('ordenServicio', $ordenServicio->toArray());
+            }
+        }
+
+        dd('ActualizarEstanciaHospitalaria()', $estancias);
+    }
+
     public function modificarDatos()
     {
         $this->saveEpisodio();
@@ -70,7 +158,7 @@ class AltaAdmin {
         // ModificarDatos = oDatosAltaMedica.AltaMedicaDatosAdicionalesAgregar(txtcuenta.Text, txtpronostico.Text, txtratamiento.Text, txtEnfermedadActual.Text, txtNroActaDef.Text)
         // ModificarDatos = mo_AdminAdmision.RegistrarCuentasEmerHosp(Me.idCuentaAtencion, Me.IdPaciente)
 
-        
+
         // exec AtencionesDatosAdicionalesAltaInsertar
         $this->saveDatosAdicionalesAlta();
 
@@ -104,11 +192,13 @@ class AltaAdmin {
 
         // 'Agregar diagnosticos (OK)
 
-        // 'Modificar estancias hospitalaria solo si la cuenta aun esta abierta (TODO: ANALIZAR)
+        // 'Modificar estancias hospitalaria solo si la cuenta aun esta abierta (TODO: OK)
         if($this->atencion->cuenta->IdEstado==sghEstadoCuenta::sghAbierto || $this->atencion->cuenta->IdEstado==sghEstadoCuenta::sghConAltaMedica){
             // oEstanciaHospitalaria.ActualizarEstanciaHospitalaria(oOcupaciones, oDoAtencion)
+            // TODO: Acualmete el codigo no causa efecto mas que regenerar las estancias (elimina y las vueve a crear)
+            // las funciones relacionadas a la facturacion no estan persistiendo en db
+            // $this->ActualizarEstanciaHospitalaria($this->atencion->estancias);
         }
-
 
         // 'Agregar nacimientos TODO: no diseñado aun
 
@@ -126,16 +216,20 @@ class AltaAdmin {
             }
 
             // 'Genera Facturacion por ESTADIA
-            if('ldFechaEgresoMedicoAnterior' <> 'oDoAtencion.fechaEgreso') {
+            $fechaEgresoMedicoAnterior = Carbon::parse('1900-01-01');
+
+            if( $fechaEgresoMedicoAnterior != $this->atencion->FechaEgreso->format('Y-m-d')) {
+
                 $lnDiasEstancia = 0;
                 $lnHorasEstancia = 0;
                 // Dim lcCodServicio As String
-                $lbEliminaConsultaEmerg = false;
+                $eliminaConsultaEmerg = false;
                 $lnHorasEstancia = 16;
                 $lcHoraEstanciaMax = 1; //TODO: buscar valor real (ejm: despues de la 1am se cuenta un dia mas)
 
-
+                $lcHoraEstanciaMax = parametro(201);
                 // 'Dias de Estancia
+
                 // '19062017
                 $lnDiasEstancia = $this->DiasDelPacienteEnHospitalizacionEmergencia1(
                     $this->atencion->FechaIngreso,
@@ -144,6 +238,7 @@ class AltaAdmin {
                     $this->atencion->HoraEgreso,
                     $lcHoraEstanciaMax
                 );
+
                 if($lnDiasEstancia==0) $lnDiasEstancia = 1;
 
                 // 'Horas de Estancia
@@ -154,7 +249,7 @@ class AltaAdmin {
                     $this->atencion->HoraEgreso,
                 );
                 // dd($lnDiasEstancia, $lnHorasEstancia);
-                
+
                 // 'Codigo Servicio
                 if( $this->atencion->IdTipoServicio == sghTipoServicio::sghHospitalizacion){
                     $lnIdServicio = parametro(202);
@@ -162,17 +257,163 @@ class AltaAdmin {
                     $lnIdServicio = parametro(203);
                     // dd($lnIdServicio);
                     if( $this->atencion->IdFuenteFinanciamiento == 4) { //'solo SOAT
-                        $lbEliminaConsultaEmerg = true;
+                        $eliminaConsultaEmerg = true;
                     }
                  }else if( $lnHorasEstancia <= 24) {  //'Emergencia Entre 12 y 24 horas
                     $lnIdServicio = parametro(204);
                     if( $this->atencion->IdFuenteFinanciamiento == 4) {  //'solo SOAT
-                        $lbEliminaConsultaEmerg = true;
+                        $eliminaConsultaEmerg = true;
                     }
                 }else {                               //'Emergencia >24 horas
                     $lnIdServicio = parametro(204);
                     if( $this->atencion->IdFuenteFinanciamiento == 4) {  //'solo SOAT
-                        $lbEliminaConsultaEmerg = true;
+                        $eliminaConsultaEmerg = true;
+                    }
+                }
+
+
+                // if( $lnIdServicio > 0) {
+                if( $lnIdServicio == 0) { // TODO: modev
+                    // 'elimina Codigo Servicio (cabecera/detalle) por Estancia de la Cuenta de Atencion
+                    // Set $ordenes = mo_ReglasFacturacion.FactOrdenServicioFiltraPorIdCuenta($this->atencion->IdCuentaAtencion);
+
+                    $ordenes = $this->atencion->ordenesServicios()->whereHas('despacho')
+                    ->with('despacho')
+                    ->orderBy('IdOrden')
+                    ->get();
+                    // dd('ordenes', $ordenes->toArray());
+
+                    if( $ordenes->count() > 0) {
+                        foreach($ordenes as $orden) {
+                            if($orden->IdPuntoCarga == 9){ //Tiempo de Internamiento
+                                dd('implementar solo cuando es hospitalizacion');
+                                // '**********solo Hospitalizacion
+                                // oDoFactOrdenServ.idorden = $orden->idorden
+                                // oDoFacturacionServicioFinanc.idorden = $orden->idorden
+                                // oDoFacturacionServicioDesp.idorden = $orden->idorden
+                                // Set oRsTmp1 = mo_ReglasFacturacion.FactOrdenServicioPagosSeleccionarPorIdOrden($orden->idorden, oConexion)
+                                // If oRsTmp1.RecordCount > 0 Then
+                                // If oRsTmp1.Fields!IdEstadoFacturacion = 1 Then
+                                //         oDOFactOrdenServicioPagos.idorden = oRsTmp1.Fields!idorden
+                                //         oDOFactOrdenServicioPagos.idOrdenPago = oRsTmp1.Fields!idOrdenPago
+                                //         oDoFacturacionServicioPagos.idOrdenPago = oRsTmp1.Fields!idOrdenPago
+                                //         If Not oFacturacionServicioPagos.Eliminar(oDoFacturacionServicioPagos) Then
+                                //         bProcesoOK = False: ms_MensajeError = oFacturacionServicioPagos.MensajeError: GoTo Terminar
+                                //         End If
+                                //         If Not oFactServicioPagos.Eliminar(oDOFactOrdenServicioPagos) Then
+                                //         bProcesoOK = False: ms_MensajeError = oFactServicioPagos.MensajeError: GoTo Terminar
+                                //         End If
+                                // End If
+                                // End If
+                                // oDoFacturacionServicioFinanc.IdUsuarioAuditoria = $this->atencion->IdUsuarioAuditoria
+                                // If Not oFacturacionServicioFinan.Eliminar(oDoFacturacionServicioFinanc) Then
+                                //     bProcesoOK = False: ms_MensajeError = oFacturacionServicioFinan.MensajeError: GoTo Terminar
+                                // End If
+                                // oDoFacturacionServicioDesp.IdUsuarioAuditoria = $this->atencion->IdUsuarioAuditoria
+                                // If Not oFacturacionServicioDespacho.Eliminar(oDoFacturacionServicioDesp) Then
+                                //     bProcesoOK = False: ms_MensajeError = oFacturacionServicioDespacho.MensajeError: GoTo Terminar
+                                // End If
+                                // oDoFactOrdenServ.IdUsuarioAuditoria = $this->atencion->IdUsuarioAuditoria
+                                // If Not oFactOrdenesServicio.Eliminar(oDoFactOrdenServ) Then
+                                //     bProcesoOK = False: ms_MensajeError = oFactOrdenesServicio.MensajeError: GoTo Terminar
+                                // End If
+                            } else if ($orden->IdPuntoCarga == 10){ // Admisión Emergencia
+                                // '*********solo Emergencia
+                                dd('Testear: AltaAdmin.php > modificarDatos() > $orden->IdPuntoCarga == 10');
+                                // if( $eliminaConsultaEmerg == true and $orden->despacho->IdProducto == parametro(202)) {
+                                if( $eliminaConsultaEmerg != true and $orden->despacho->IdProducto != parametro(202)) { //modev
+                                    // 'Consulta Emergencia/Solo SOAT
+                                    $financiamiento = ServicioFinanciamiento::firstWhere('idOrden', $orden->IdOrden);
+                                    $financiamiento->query()->delete();
+                                    Auditoria::Agregar( auth()->id(),'E', $orden->IdOrden, 'FacturacionServicioFinanciamientos');
+
+                                    $orden->update(['IdEstadoFacturacion' => 9]);
+                                    Auditoria::Agregar( auth()->id(),'M', $orden->IdOrden, 'FacturacionServicioFinanciamientos');
+                                }
+                            }
+                        }
+                    }
+
+                    $IdTipoFinanciamiento = $this->atencion->IdTipoFinanciamiento;
+                    // 'Crear orden de servicio
+                    $ordenServicio = new OrdenServicio();
+                    $ordenServicio->FechaCreacion = now();
+                    $ordenServicio->IdCuentaAtencion = $this->atencion->IdCuentaAtencion;
+                    $ordenServicio->IdServicioPaciente = $this->atencion->IdServicioEgreso;
+                    $ordenServicio->IdEstadoFacturacion = 1;               //'Registrado;
+                    $ordenServicio->IdPaciente = $this->atencion->IdPaciente;
+                    $ordenServicio->IdPuntoCarga = $this->atencion->IdTipoServicio==sghTipoServicio::sghHospitalizacion? 9: 10;
+                    $ordenServicio->idTipoFinanciamiento = $IdTipoFinanciamiento;
+                    $ordenServicio->idFuenteFinanciamiento = $this->atencion->idFuenteFinanciamiento;
+                    $ordenServicio->IdUsuario = auth()->id();
+                    $ordenServicio->FechaDespacho = $ordenServicio->FechaCreacion;
+                    $ordenServicio->IdUsuarioDespacho = auth()->id();
+                    $ordenServicio->save();
+                    // dd('ordenServicio', $ordenServicio->toArray());
+                    // dd(Auditoria::latest('IdAuditoria')->limit(10)->get()->toArray());
+
+
+                    if($this->atencion->tipoFinanciamiento->generaReciboPago==false) {// modev: ==false
+                        // '***********Contado ***********
+                        $ordenServicioPago = new OrdenServicioPago();
+                        $ordenServicioPago->FechaCreacion = now();
+                        $ordenServicioPago->IdEstadoFacturacion = 1;   //'Registrado
+                        $ordenServicioPago->idOrden = $ordenServicio->IdOrden;
+                        $ordenServicioPago->idUsuario = auth()->id();
+                        $ordenServicioPago->save();
+                        // dd('ordenServicioPago', $ordenServicioPago->toArray());
+                        // dd(Auditoria::latest('IdAuditoria')->limit(10)->get()->toArray());
+                    }
+
+                    foreach($this->atencion->estancias as $estancia) {
+                        // 'Crear Detalle de servicio
+                        dd($estancia->toArray());
+                        $servicioDespacho = new ServicioDespacho();
+                        $servicioDespacho->cantidad = $estancia->CantidadEstancia;
+                        $servicioDespacho->idOrden = $ordenServicio->IdOrden;
+                        $servicioDespacho->idproducto = $estancia->idProducto;
+                        $servicioDespacho->Precio = $estancia->PrecioEstancia;
+                        $servicioDespacho->Total = round($estancia->CantidadEstancia * $estancia->PrecioEstancia, 2);
+                        $servicioDespacho->idReceta = 0;
+
+                        dd('servicioDespacho', $servicioDespacho->toArray());
+
+                        // If Not oFacturacionServicioDespacho.Insertar(oDoFacturacionServicioDesp) Then
+                        //     bProcesoOK = False: ms_MensajeError = oFacturacionServicioDespacho.MensajeError: GoTo Terminar
+                        // End If
+
+                        // If mo_ReglasFacturacion.TiposFinanciamientoGeneraReciboPago(lnIdtipoFinanciamiento, oConexion) = True Then
+                        // '***********Contado ***********
+                        // With oDoFacturacionServicioPagos
+                        //     .cantidad = oRsEstancia.Fields!CantidadEstancia
+                        //     .idOrdenPago = oDOFactOrdenServicioPagos.idOrdenPago
+                        //     .idproducto = oRsEstancia.Fields!idproducto
+                        //     .IdUsuarioAuditoria = $this->atencion->IdUsuarioAuditoria
+                        //     .Precio = oRsEstancia.Fields!PrecioEstancia
+                        //     .total = Round(oRsEstancia.Fields!CantidadEstancia * oRsEstancia.Fields!PrecioEstancia, 2)
+                        // End With
+                        // If Not oFacturacionServicioPagos.Insertar(oDoFacturacionServicioPagos) Then
+                        //     bProcesoOK = False: ms_MensajeError = oFacturacionServicioPagos.MensajeError: GoTo Terminar
+                        // End If
+                        // Else
+                        // '***********Sis,Soat,exoneracion, convenio ***********
+                        // With oDoFacturacionServicioFinanc
+                        //     .CantidadFinanciada = oRsEstancia.Fields!CantidadEstancia
+                        //     .FechaAutoriza = lcBuscaParametro.RetornaFechaHoraServidorSQL()
+                        //     .idorden = oDoFactOrdenServ.idorden
+                        //     .idproducto = oRsEstancia.Fields!idproducto
+                        //     .IdTipoFinanciamiento = lnIdtipoFinanciamiento
+                        //     .IdUsuarioAuditoria = $this->atencion->IdUsuarioAuditoria
+                        //     .IdUsuarioAutoriza = $this->atencion->IdUsuarioAuditoria
+                        //     .PrecioFinanciado = oRsEstancia.Fields!PrecioEstancia
+                        //     .TotalFinanciado = Round(oRsEstancia.Fields!CantidadEstancia * oRsEstancia.Fields!PrecioEstancia, 2)
+                        //     .idFuenteFinanciamiento = $this->atencion->idFuenteFinanciamiento
+                        // End With
+                        // If Not oFacturacionServicioFinan.Insertar(oDoFacturacionServicioFinanc) Then
+                        //     bProcesoOK = False: GoTo Terminar
+                        // End If
+                        // End If
+                        // oRsEstancia.MoveNext
                     }
                 }
 
@@ -193,7 +434,6 @@ class AltaAdmin {
         $horaEstanciaMax
     ){
         // $horaAlta = "01:00";
-        // dd($horaAlta);
         $fechaInicial = Carbon::create($fechaIngreso->format('Y-m-d').' '.$horaIngreso);
         $fechaFinal = Carbon::create($fechaAlta->format('Y-m-d').' '.$horaAlta);
         $horaAltaInt =  (int)$fechaFinal->format('h');
@@ -308,7 +548,7 @@ class AltaAdmin {
         //     lnSecuenciaTransferencia,
         //     0,
         //     mo_Atenciones.IdCamaEgreso
-    
+
     }
 
     public function saveCuenta()
@@ -452,7 +692,7 @@ class AltaAdmin {
         //     Dim diag As Object
         //     Dim nameList As String
         //     Dim valido As Integer
-            
+
         //     Do While oRow.HasNextSibling
         //         Set oRow = oRow.GetSibling(ssSiblingRowNext)
         //         Set oDiagnostico = New DOAtencionDiagnostico
@@ -573,5 +813,215 @@ class AltaAdmin {
     public function getAtencion(): Atencion
     {
         return $this->atencion;
+    }
+
+
+    public function GeneraEstanciaPorCadaServicioHospitalizado(
+        int $lnIdCuentaAtencion,
+        $ldFechaAltaMedica,
+        string $lcHoraAltaMedica,
+        array &$mrs_FacturacionProductos,
+        float &$lnTotalPagarEstancia,
+        int &$lnDiasEstanciaTotal
+    ){
+        // $mo_ReglasCaja As New SIGHNegocios.ReglasCaja
+        // $mo_ReglasFacturacion As New SIGHNegocios.ReglasFacturacion
+        // $oBuscaDiasPaciente As New SIGHDatos.Parametros
+        $lnNroTransferenciaServicios = null;
+        $lnHorasEstanciaTotal = null;
+        $lnComoSeTrabajaEnEstadoCuenta = null;
+        $lnIdtipoFinanciamiento = null;
+        $lnIdFuenteFinanciamiento = null;
+        $lnHorasAcumuladas = null;
+        $lnTransferencia = null;
+        $lnDiasAcumuladas = null;
+        $lnPrecioDespacho = null;
+        $lnCantidad = null;
+        $lnCantidadSIS = null;
+        $lnPrecioSIS = null;
+        $lnImporteSIS = null;
+        $lnCantidadSOAT = null;
+        $lnPrecioSOAT = null;
+        $lnImporteSOAT = null;
+        $lnCantidadCONV = null;
+        $lnPrecioCONV = null;
+        $lnImporteCONV = null;
+        $lcEsCONVENIO = null;
+        $lnImporteEXO = null;
+        $lnCantidadPagar = null;
+        $lnPrecioPagar = null;
+        $lnTotalPagar = null;
+        $lnPrecioParticular = null;
+        $lnCantidadEstancia = null;
+        $lnPrecioEstancia = null;
+        $lnidEstadoFacturacion = null;
+        $lnImporteEnBoleta = null;
+        $lbNuevoProducto = false;
+        $lcHoraEstanciaMax = null;
+
+        // $oRsTmp = ReglasFacturacion::AtencionesEstanciaHospitalariaSeleccionarPorIdCuentaAtencion($lnIdCuentaAtencion);
+
+        $atencion = Atencion::findCuenta($lnIdCuentaAtencion);
+
+        $estancias = Estancia::with('servicio', 'atencion', 'producto')
+        ->where('IdAtencion', $atencion->IdAtencion)
+        ->orderBy('FechaOcupacion')
+        ->orderBy('HoraOcupacion')
+        ->get();
+        // dd($atencion->toArray(), $estancias->toArray());
+
+        $lnNroTransferenciaServicios = $estancias->count();
+        if ($lnNroTransferenciaServicios > 0){
+            $lcHoraEstanciaMax = parametro(201);
+
+            // With oRsTmpProductos
+            //     .Fields.Append "IdProducto", adInteger, 4, adFldIsNullable
+            //     .LockType = adLockOptimistic
+            //     .Open
+            // End With
+
+            // oRsTmp.MoveFirst
+
+            $lnDiasEstanciaTotal = $this->DiasDelPacienteEnHospitalizacionEmergencia1(
+                $atencion->FechaIngreso,
+                $atencion->HoraIngreso,
+                $ldFechaAltaMedica,
+                $lcHoraAltaMedica,
+                $lcHoraEstanciaMax
+            );
+
+            dd('lnDiasEstanciaTotal', $lnDiasEstanciaTotal);
+
+            // lnComoSeTrabajaEnEstadoCuenta = mo_ReglasFacturacion.TiposFinanciamientoDevuelveComoSeTrabajaEnEstadoCuenta(oRsTmp.Fields!IdTipoFinanciamiento, oConexion)
+            // lnIdtipoFinanciamiento = oRsTmp.Fields!IdTipoFinanciamiento
+            // lnIdFuenteFinanciamiento = oRsTmp.Fields!idFuenteFinanciamiento
+            // lnHorasAcumuladas = 0
+            // lnDiasAcumuladas = 0
+            // lnTransferencia = 1
+            // lnTotalPagarEstancia = 0
+            // Do While Not oRsTmp.EOF
+
+                // lnPrecioParticular = mo_ReglasCaja.FactCatalogoServicioDevuelvePrecioUnitario(oRsTmp.Fields!idproducto, 1)
+                // lnPrecioParticular = lnPrecioParticular
+                // lnPrecioDespacho = mo_ReglasCaja.FactCatalogoServicioDevuelvePrecioUnitario(oRsTmp.Fields!idproducto, oRsTmp.Fields!IdTipoFinanciamiento)
+                // If lnNroTransferenciaServicios = 1 Then
+                //     lnCantidad = lnDiasEstanciaTotal
+                // ElseIf lnNroTransferenciaServicios = lnTransferencia Then
+                //     lnCantidad = lnDiasEstanciaTotal - lnDiasAcumuladas
+                //     lnDiasAcumuladas = lnDiasAcumuladas + lnCantidad
+
+                // Else
+                //     If IsNull(oRsTmp.Fields!fechaDesocupacion) Then
+                //             lnCantidad = oBuscaDiasPaciente.DiasDelPacienteEnHospitalizacionEmergencia1(oRsTmp.Fields!fechaOcupacion, _
+                //                                         oRsTmp.Fields!HoraOcupacion, ldFechaAltaMedica, lcHoraAltaMedica, lcHoraEstanciaMax)
+                //     Else
+                //             lnCantidad = oBuscaDiasPaciente.DiasDelPacienteEnHospitalizacionEmergencia1(oRsTmp.Fields!fechaOcupacion, oRsTmp.Fields!HoraOcupacion, oRsTmp.Fields!fechaDesocupacion, _
+                //                                         oRsTmp.Fields!HoraDesocupacion, lcHoraEstanciaMax)
+                //     End If
+
+                // lnDiasAcumuladas = lnDiasAcumuladas + lnCantidad
+                // End If
+                // lnTransferencia = lnTransferencia + 1
+
+                // lnidEstadoFacturacion = 1
+                // lnImporteEnBoleta = 0
+                // lbNuevoProducto = True
+                // If oRsTmpProductos.RecordCount > 0 Then
+                //     oRsTmpProductos.MoveFirst
+                //     oRsTmpProductos.Find "idProducto=" & oRsTmp!idproducto
+                //     If oRsTmpProductos.EOF Then
+                //         lbNuevoProducto = False
+                //     End If
+                // End If
+                // If lbNuevoProducto = True Then
+                //     Set oRs = mo_ReglasFacturacion.FacturacionServicioPagosPorIdCuentaIdProducto(lnIdCuentaAtencion, oRsTmp!idproducto)
+                //     If oRs.RecordCount > 0 Then
+                //     oRs.MoveFirst
+                //     lnPrecioDespacho = oRs.Fields!Precio
+                //     lnidEstadoFacturacion = 4
+                //     Do While Not oRs.EOF
+                //         lnImporteEnBoleta = Round(oRs.Fields!cantidad * oRs.Fields!Precio, 2)
+                //         oRs.MoveNext
+                //     Loop
+                //     End If
+                //     oRs.Close
+                //     oRsTmpProductos.AddNew
+                //     oRsTmpProductos.Fields!idproducto = oRsTmp!idproducto
+                //     oRsTmpProductos.Update
+                // End If
+
+                // Select Case lnComoSeTrabajaEnEstadoCuenta
+                // Case sghTrabajaSeguroSIS
+                //     lnCantidadSIS = lnCantidad
+                //     lnPrecioSIS = lnPrecioDespacho
+                //     lnImporteSIS = Round(lnCantidad * lnPrecioDespacho, 2)
+                //     lnTotalPagarEstancia = lnTotalPagarEstancia + lnImporteSIS
+                //     lnCantidadEstancia = lnCantidadSIS
+                //     lnPrecioEstancia = lnPrecioSIS
+                // Case sghTrabajaSeguroSOAT
+                //     lnCantidadSOAT = lnCantidad
+                //     lnPrecioSOAT = lnPrecioDespacho
+                //     lnImporteSOAT = Round(lnCantidad * lnPrecioDespacho, 2)
+                //     lnTotalPagarEstancia = lnTotalPagarEstancia + lnImporteSOAT
+                //     lnCantidadEstancia = lnCantidadSOAT
+                //     lnPrecioEstancia = lnPrecioSOAT
+                // Case sghTrabajaSeguroConvenios
+                //     lnPrecioCONV = lnPrecioDespacho
+                //     lcEsCONVENIO = "Si"
+                //     lnCantidadCONV = lnCantidad
+                //     lnImporteCONV = Round(lnCantidad * lnPrecioDespacho, 2)
+                //     lnTotalPagarEstancia = lnTotalPagarEstancia + lnImporteCONV
+                //     lnCantidadEstancia = lnCantidadCONV
+                //     lnPrecioEstancia = lnPrecioCONV
+                // Case Else           'exoneraciones/particular hospitalizado
+                //     lnImporteEXO = 0
+                //     lnCantidadPagar = lnCantidad
+                //     lnTotalPagar = Round(lnCantidad * lnPrecioDespacho, 2)
+                //     lnTotalPagarEstancia = lnTotalPagarEstancia + lnTotalPagar
+                //     lnCantidadEstancia = lnCantidadPagar
+                //     lnPrecioEstancia = lnPrecioDespacho
+                // End Select
+
+                // mrs_FacturacionProductos.AddNew
+                // $facturacionProductos->idproducto = oRsTmp!idproducto
+                // $facturacionProductos->Codigo = Trim(Str(oRsTmp!codigoSIS))
+                // $facturacionProductos->nombreProducto = Left(Trim(oRsTmp!nombreProducto), 254)
+                // $facturacionProductos->CantidadPagar = lnCantidad  'cantidad inicial (no varia) ' ver anterior codigo
+                // $facturacionProductos->PrecioUnitario = lnPrecioParticular    'rs!precio  'precio de venta
+                // $facturacionProductos->TotalPagar = Round(lnCantidad * lnPrecioParticular, 2)    'rs!Total
+                // $facturacionProductos->CantidadSIS = lnCantidadSIS
+                // $facturacionProductos->PrecioSIS = lnPrecioSIS
+                // $facturacionProductos->ImporteSIS = lnImporteSIS
+                // $facturacionProductos->CantidadSOAT = lnCantidadSOAT
+                // $facturacionProductos->PrecioSOAT = lnPrecioSOAT
+                // $facturacionProductos->ImporteSOAT = lnImporteSOAT
+                // $facturacionProductos->importeEXO = lnImporteEXO
+                // $facturacionProductos->IdPuntoCarga = sghPtoCargaAdmisionHospitalizacion
+                // $facturacionProductos->IdEstadoFacturacion = lnidEstadoFacturacion
+                // $facturacionProductos->cantidad = lnCantidadPagar 'cantidad a pagar en caja (varia)
+                // $facturacionProductos->totalPorPagar = lnTotalPagar  '(a pagar en caja)
+                // $facturacionProductos->idorden = 0
+                // $facturacionProductos->IdUsuarioAutorizaSeguro = 738
+                // $facturacionProductos->IdUsuarioAutorizaDevolucion = 738
+                // $facturacionProductos->IdTipoFinanciamiento = lnIdtipoFinanciamiento
+                // $facturacionProductos->PrecioConv = lnPrecioCONV
+                // $facturacionProductos->esConvenio = lcEsCONVENIO
+                // $facturacionProductos->FechaOrden = Date
+                // $facturacionProductos->cantidadConv = lnCantidadCONV
+                // $facturacionProductos->ImporteConv = lnImporteCONV
+                // $facturacionProductos->idFuenteFinanciamiento = lnIdFuenteFinanciamiento
+                // $facturacionProductos->ImporteEnBoleta = lnImporteEnBoleta
+                // $facturacionProductos->ComoSeTrabajaEnEstadoCuenta = lnComoSeTrabajaEnEstadoCuenta
+                // $facturacionProductos->fechaDespacho = Date
+                // $facturacionProductos->CantidadEstancia = lnCantidadEstancia
+                // $facturacionProductos->PrecioEstancia = lnPrecioEstancia
+            // Loop
+        }
+        // oRsTmp.Close
+        // If oRsTmpProductos.State = 1 Then oRsTmpProductos.Close
+        // Set oRsTmpProductos = Nothing
+        // Set oRsTmp = Nothing
+        // Set mo_ReglasCaja = Nothing
+        // Set oRs = Nothing
     }
 }

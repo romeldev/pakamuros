@@ -3,8 +3,15 @@
 namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Auditoria;
+use App\Traits\HasAudit;
 
 class OrdenServicioPago extends ModelSIGH {
+
+    use HasAudit;
+
+    // public $auditModelTable = 'FactOrdenServicioPagos';
+    // public $auditModelId = 'idOrdenPago';
 
     protected $table = 'FactOrdenServicioPagos';
 
@@ -36,5 +43,32 @@ class OrdenServicioPago extends ModelSIGH {
         return $this->hasMany(ServicioPago::class, 'idOrdenPago', 'idOrdenPago');
     }
 
+    protected $attributes =  [
+        'ImporteExonerado' => 0,
+    ];
 
+    // public static function boot()
+    // {
+    //     parent::boot();
+    //     static::created(function ($item) {
+    //         $modelId = $item->attributes[$item->getKeyName()];
+    //         $modelTable = $item->getTable();
+    //         $x = Auditoria::Agregar(auth()->id(),'A', $modelId, $modelTable);
+    //         // dd('saved', $x->toArray());
+    //     });
+
+    //     static::updated(function ($item) {
+    //         $modelId = $item->attributes[$item->getKeyName()];
+    //         $modelTable = $item->getTable();
+    //         $x = Auditoria::Agregar(auth()->id(),'M', $modelId, $modelTable);
+    //         // dd('updated', $x->toArray());
+    //     });
+
+    //     static::deleted(function ($item) {
+    //         $modelId = $item->attributes[$item->getKeyName()];
+    //         $modelTable = $item->getTable();
+    //         $x = Auditoria::Agregar(auth()->id(),'E', $modelId, $modelTable);
+    //         // dd('deleted', $x->toArray());
+    //     });
+    // }
 }

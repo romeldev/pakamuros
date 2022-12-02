@@ -16,7 +16,7 @@ class TratramientoDosis extends ModelSIGH {
 
     protected $table = 'Enfermeria_TratamientoDosis';
 
-    protected $primaryKey   = ['IdCuentaAtencion', 'IdVisita'];
+    protected $primaryKey = ['IdCuentaAtencion', 'IdVisita'];
 
     public $incrementing = false;
 

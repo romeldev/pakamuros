@@ -21,9 +21,11 @@ use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteDetalleV;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\PuntoCarga;
+use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
 use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Farmacia\Saldo;
 use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Negocios\AltaAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -35,27 +37,18 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            $facturacionProductos = [];
+            $lnTotalPagarEstancia = 100;
+            $lnDiasEstanciaTotal = 9;
 
-            $atencion = Atencion::findCuenta(373452);
-
-            //$recetas depachadas
-            $recetas = Receta::where([
-                'IdCuentaAtencion' => 373452,
-                'IdPuntoCarga' => PuntoCarga::FARMACIA,
-                // 'IdEstado' => Receta::ESTADO_DESPACHO,
-            ])
-            ->whereDate('FechaReceta', '<=', now())
-            ->whereHas('detallesV', function($query) {
-                return $query->whereNotNull('idDosisRecetada');
-            })
-            ->with('detallesV')
-            ->get();
-
-
-            dd($recetas->toArray());
-
-            dd($atencion->recetas);
-
+            (new AltaAdmin(373403))->GeneraEstanciaPorCadaServicioHospitalizado(
+                373446,
+                now(),
+                now()->format('h:i'),
+                $facturacionProductos,
+                $lnTotalPagarEstancia,
+                $lnDiasEstanciaTotal
+            );
 
 
             DB::connection('sigh')->commit();

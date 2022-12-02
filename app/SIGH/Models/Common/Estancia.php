@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Carbon\Carbon;
 
 class Estancia extends ModelSIGH {
@@ -50,6 +51,8 @@ class Estancia extends ModelSIGH {
     protected $appends = [
         'IdMedicoEnvia',
         'IdMedicoRecibe',
+        'FechaHoraOcupacion',
+        'FechaHoraDesocupacion',
     ];
 
     public function getIdEstanciaAttribute()
@@ -64,6 +67,12 @@ class Estancia extends ModelSIGH {
     public function getFechaHoraOcupacionAttribute()
     {
         $fechaHora = $this->FechaOcupacion->format('d-m-Y').' '.$this->HoraOcupacion;
+        return Carbon::parse($fechaHora);
+    }
+
+    public function getFechaHoraDesocupacionAttribute()
+    {
+        $fechaHora = $this->FechaDesocupacion->format('d-m-Y').' '.$this->HoraDesocupacion;
         return Carbon::parse($fechaHora);
     }
 
@@ -140,6 +149,11 @@ class Estancia extends ModelSIGH {
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function producto()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'idProducto', 'IdProducto');
     }
 
     public function ocuparCama2()
