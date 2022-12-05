@@ -16,7 +16,7 @@ class FactCatalogoPaquete extends Model
     {
         $query =    "select distinct p.idFactPaquete, p.Descripcion
                     from FactCatalogoPaquete p
-                    where p.idFactPaquete in (select valorInt from h_farmacia_config where clave = 'REPORTE_PERFIL' and tipo = 'int')";
+                    where p.idFactPaquete in (select valorInt from SISJAEN.dbo.h_farmacia_config where clave = 'REPORTE_PERFIL' and tipo = 'int')";
         return DB::connection("sqlsrv_sigh")->select($query);
     }
 

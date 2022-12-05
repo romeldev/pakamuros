@@ -1,21 +1,14 @@
 <?php
 
-namespace App\Http\Controllers\Caja;
+namespace Modules\Caja\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Jobs\NuevoComprobante;
-use App\Models\Caja\GestionCajaProductosView;
-use App\Models\Facturacion\Caja;
-use App\Models\Facturacion\CajaComprobantePago;
-use App\Models\Facturacion\HGJFacturacionElectronicaControl;
-use App\Models\Facturacion\Paciente;
-use App\Models\Facturacion\Proveedor;
+use Modules\Caja\Models\Caja;
 use Barryvdh\DomPDF\Facade as PDF;
-use Carbon\Carbon;
-use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Modules\Caja\Models\GestionCajaProductosView;
 use Mpdf\HTMLParserMode;
 use Mpdf\Mpdf;
 

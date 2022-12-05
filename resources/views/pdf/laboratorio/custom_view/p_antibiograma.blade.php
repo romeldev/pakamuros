@@ -202,7 +202,7 @@
                                             {{ $prueba2['Resultado'] == 'RESISTENTE' ? 'X' : '' }}
                                         </td>
                                         <td class="border-box">
-                                            {{ $prueba1['adicional'] }}
+                                            {{ $prueba2['adicional'] }}
                                         </td>
                                     </tr>>
                                 @endforeach

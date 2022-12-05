@@ -8,17 +8,15 @@ use App\Models\Admision\Pais;
 use App\Models\Admision\TipoDocIdentidad;
 use App\Models\Admision\TipoEstadoCivil;
 use App\Models\Admision\TipoOcupacion;
+use App\Models\ModelBase;
 use App\Models\Paciente;
 use App\Models\TipoSexo;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Postulante extends Model
+class Postulante extends ModelBase
 {
 
     protected $table = "bs_postulantes";
-    protected $dateFormat = "d-m-Y H:i:s";
 
     protected $fillable = [
         "no_apto_perm",

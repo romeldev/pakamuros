@@ -2,7 +2,7 @@
   <div class="row">
     <div class="col-md-12 col-lg-12 col-xl-12">
       <div class="row justify-content-between">
-        <div class="col-lg-10 col-md-10 py-1">
+        <div class="col-md-10 py-1">
           <div class="form-group my-0">
             <v-chip label outlined>
               <v-icon left> mdi-label </v-icon>
@@ -27,7 +27,7 @@
             </template>
           </div>
         </div>
-        <div class="col-2 py-1" v-if="create">
+        <div class="col-md-1 py-1" v-if="create">
           <div class="form-group my-0">
             <v-btn
               small
@@ -133,26 +133,28 @@
         </div>
       </div>
     </div>
-    <div class="col-12" v-if="donwload">
-      <slot name="downloads">
-        <template>
-          <v-btn
-            color="error"
-            v-if="pdf"
-            @click.prevent="clickDownload('pdf')"
-            :loading="loading_submit"
-            ><v-icon left> mdi-file-pdf </v-icon>Exportar PDF</v-btn
-          >
-          <v-btn
-            color="success"
-            v-if="excel"
-            @click.prevent="clickDownload('excel')"
-            :loading="loading_submit"
-            ><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel</v-btn
-          >
-        </template>
-      </slot>
-    </div>
+    <template v-if="(pdf || excel)? donwload : false">
+      <div class="col-12">
+        <slot name="downloads">
+          <template>
+            <v-btn
+              color="error"
+              v-if="pdf"
+              @click.prevent="clickDownload('pdf')"
+              :loading="loading_submit"
+              ><v-icon left> mdi-file-pdf </v-icon>Exportar PDF</v-btn
+            >
+            <v-btn
+              color="success"
+              v-if="excel"
+              @click.prevent="clickDownload('excel')"
+              :loading="loading_submit"
+              ><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel</v-btn
+            >
+          </template>
+        </slot>
+      </div>
+    </template>
   </div>
 </template>
 
@@ -168,7 +170,7 @@ export default {
     resource: { type: String, required: true },
   },
   data: () => ({
-    see_more: true,
+    see_more: false,
     loading_submit: false,
     meta: new Array(),
     records: new Array(),

@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Facturacion;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\NuevoComprobante;
-use App\Models\Caja\CajaGestion;
-use App\Models\Facturacion\Caja;
-use App\Models\Facturacion\CajaComprobantePago;
+use Modules\Caja\Models\CajaGestion;
+use Modules\Caja\Models\Caja;
+use Modules\Caja\Models\CajaComprobantePago;
 use App\Models\Facturacion\Empleado;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\Models\Facturacion\Paciente;
@@ -324,7 +324,7 @@ class IntegracionFacturacionController extends Controller
             // Comprobante emitido con factura
             $objProveedor = needle(Proveedor::where('Ruc', $objComprobante->RUC)->first());
             $cliente["codigo_tipo_documento_identidad"] = "6";
-            $cliente["numero_documento"] = $objProveedor->Ruc;
+            $cliente["numero_documento"] = $objProveedor->Ruc ?? $objComprobante->RUC;
             $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial  ?? $objComprobante->RazonSocial;;
             $cliente["codigo_pais"] = "PE";
             $cliente["ugibeo"] = "60801";

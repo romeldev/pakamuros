@@ -14,7 +14,6 @@ class MPDFClass
 
     protected $mpdf;
     protected $config = [];
-    protected $buffer = [];
 
     public function __construct($config = [])
     {
@@ -49,7 +48,7 @@ class MPDFClass
             'tempDir' => ($this->getConfig('temp_dir')) ?: $tempDir,
         ]);
 
-        $this->mpdf->SetTitle($this->getConfig('title'));
+        //$this->mpdf->SetTitle($this->getConfig('title'));
         $this->mpdf->SetAuthor($this->getConfig('author'));
         $this->mpdf->SetWatermarkText($this->getConfig('watermark'));
         $this->mpdf->SetDisplayMode($this->getConfig('display_mode'));
@@ -60,7 +59,7 @@ class MPDFClass
         $this->mpdf->showWatermarkText  = $this->getConfig('show_watermark');
         $this->mpdf->showWatermarkImage  = $this->getConfig('show_watermark_image');
         $this->mpdf->watermark_font     = $this->getConfig('watermark_font');
-        $this->mpdf->watermarkTextAlpha = $this->getConfig('watermark_text_alpha');
+        //$this->mpdf->watermarkTextAlpha = $this->getConfig('watermark_text_alpha');
         $path_css = asset('css/style_pdf_print.css');
         $stylesheet = file_get_contents($path_css);
         $this->mpdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
@@ -85,40 +84,39 @@ class MPDFClass
     }
 
     /**
-	 * Load a HTML string
-	 *
-	 * @param string $html
-	 * @return Pdf
-	 */
-	public function loadHTML($html)
-	{
-        array_push($this->buffer, $html);
-		return $this->mpdf->WriteHTML($html);
-	}
+     * Load a HTML string
+     *
+     * @param string $html
+     * @return Pdf
+     */
+    public function loadHTML($html)
+    {
+        return $this->mpdf->WriteHTML($html);
+    }
 
-	/**
-	 * Load a HTML file
-	 *
-	 * @param string $file
-	 * @return Pdf
-	 */
-	public function loadFile($file)
-	{
-		return $this->mpdf->WriteHTML(File::get($file));
-	}
+    /**
+     * Load a HTML file
+     *
+     * @param string $file
+     * @return Pdf
+     */
+    public function loadFile($file)
+    {
+        return $this->mpdf->WriteHTML(File::get($file));
+    }
 
-	/**
-	 * Load a Header View and convert to Header HTML
-	 *
-	 * @param string $view
-	 * @param array $data
-	 * @param array $mergeData
-	 * @return Pdf
-	 */
-	public function loadHeaderView($view, $data = [], $mergeData = [])
-	{
-		return $this->mpdf->SetHTMLHeader(View::make($view, $data, $mergeData)->render());
-	}
+    /**
+     * Load a Header View and convert to Header HTML
+     *
+     * @param string $view
+     * @param array $data
+     * @param array $mergeData
+     * @return Pdf
+     */
+    public function loadHeaderView($view, $data = [], $mergeData = [])
+    {
+        return $this->mpdf->SetHTMLHeader(View::make($view, $data, $mergeData)->render());
+    }
 
     /**
      * Load a Header View and convert to Header HTML
@@ -138,29 +136,29 @@ class MPDFClass
         return $this->mpdf->SetFooter($footer);
     }
 
-	/**
-	 * Load a View and convert to HTML
-	 *
-	 * @param string $view
-	 * @param array $data
-	 * @param array $mergeData
-	 * @return Pdf
-	 */
-	public function loadView($view, $data = [], $mergeData = [])
-	{
+    /**
+     * Load a View and convert to HTML
+     *
+     * @param string $view
+     * @param array $data
+     * @param array $mergeData
+     * @return Pdf
+     */
+    public function loadView($view, $data = [], $mergeData = [])
+    {
         return $this->loadHTML(View::make($view, $data, $mergeData)->render());
-	}
-	/**
-	 * Load a View and convert to HTML
-	 *
-	 * @param string $view
-	 * @param array $data
-	 * @param array $mergeData
-	 * @return Pdf
-	 */
-	public function loadViewHeavy($view, $data = [], $mergeData = [])
-	{
-		$html = View::make($view, $data, $mergeData)->render();
+    }
+    /**
+     * Load a View and convert to HTML
+     *
+     * @param string $view
+     * @param array $data
+     * @param array $mergeData
+     * @return Pdf
+     */
+    public function loadViewHeavy($view, $data = [], $mergeData = [])
+    {
+        $html = View::make($view, $data, $mergeData)->render();
         $long_html = strlen($html);
         $long_int  = intval($long_html / 100000);
 
@@ -176,23 +174,23 @@ class MPDFClass
             $this->loadHTML($html);
         }
         return $this->mpdf;
-	}
+    }
 
-	/**
-	 * Load a View and convert to HTML
-	 *
-	 * @param string $view
-	 * @param array $data
-	 * @param array $mergeData
-	 * @return Pdf
-	 */
-	public function addView($view, $data = [], $mergeData = [], $pagebreak = true)
-	{
+    /**
+     * Load a View and convert to HTML
+     *
+     * @param string $view
+     * @param array $data
+     * @param array $mergeData
+     * @return Pdf
+     */
+    public function addView($view, $data = [], $mergeData = [], $pagebreak = true)
+    {
         if ($pagebreak) {
             $this->mpdf->WriteHTML('<pagebreak>');
         }
         return $this->loadHTML(View::make($view, $data, $mergeData)->render());
-	}
+    }
 
     /**
      * Output the PDF as a string.
@@ -234,35 +232,7 @@ class MPDFClass
      */
     public function stream($filename = 'document.pdf')
     {
+        $this->mpdf->SetTitle($filename);
         return $this->mpdf->Output($filename, 'I');
     }
-
-    /**
-     * Return a response with the PDF to show in the browser
-     *
-     * @param string $filename
-     * @return \Symfony\Component\HttpFoundation\Response
-     */
-    public function streamTicket($filename = 'document.pdf')
-    {
-        //get page numbers
-        $nb = $this->mpdf->page;
-        //get page height
-        $h = $this->mpdf->h;
-        //get page width
-        $w = $this->mpdf->w;
-        //get orientation
-        $orientation = $this->mpdf->CurOrientation;
-        //set dinamic height
-       $this->mpdf->_setPageSize(array($w, $h * $nb),$orientation);
-        //remove page content
-        $newMpd = new MPDFClass(['format'=>array($w, $h * $nb)]);
-        //load buffer pages
-        foreach ($this->buffer as $html) {
-            $newMpd->loadHTML($html);
-        }
-
-        return $newMpd->mpdf->Output($filename, 'I');
-    }
-
 }

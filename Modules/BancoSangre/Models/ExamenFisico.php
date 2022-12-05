@@ -2,13 +2,12 @@
 
 namespace Modules\BancoSangre\Models;
 
+use App\Models\ModelBase;
 use App\User;
-use Illuminate\Database\Eloquent\Model;
 
-class ExamenFisico extends Model
+class ExamenFisico extends ModelBase
 {
     protected $table = "bs_examenes_fisicos";
-    protected $dateFormat = "d-m-Y H:i:s";
 
     protected $fillable = [
         'peso',

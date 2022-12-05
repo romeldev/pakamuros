@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Caja;
+namespace Modules\Caja\Models;
 
 use Illuminate\Database\Eloquent\Model;
 

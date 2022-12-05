@@ -45,6 +45,9 @@ class NuevoComprobanteFarmacia implements ShouldQueue
             }
             $objFacturacionControl->respuesta   = (string) $respuestaJSON;
             $objFacturacionControl->enviado     = 1;
+            if (($respuesta = json_decode($respuestaJSON)) && $respuesta->success) {
+                $objFacturacionControl->procesado     = 1;
+            }
             $objFacturacionControl->save();
         } catch (Exception $e)
         {

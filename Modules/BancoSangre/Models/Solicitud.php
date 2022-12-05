@@ -2,17 +2,14 @@
 
 namespace Modules\BancoSangre\Models;
 
+use App\Models\ModelBase;
 use App\Models\Paciente;
 use App\User;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Solicitud extends Model
+class Solicitud extends ModelBase
 {
 
     protected $table = "bs_solicitudes";
-    protected $dateFormat = "d-m-Y H:i:s";
 
     protected $fillable = [
         "edad_postulante_anos",

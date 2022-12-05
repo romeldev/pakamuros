@@ -11,6 +11,24 @@
 |
 */
 
+use Illuminate\Support\Facades\Route;
+
 Route::prefix('caja')->group(function() {
-    Route::get('/', 'CajaController@index');
+
+    Route::get('document/print/{doc}/{format}', 'GestionController@document');
+
+    Route::name('caja.')->group( function () {
+        Route::get('reporte_diario', 'ReporteCajaController@reporte_diario')->name('reporte_diario');
+        Route::post('reporte_diario', 'ReporteCajaController@reporte_diario');
+        Route::get('reporte_diario/{idCajaGestion}', 'ReporteCajaController@pdf_reporte_diario')->name('pdf_reporte_diario');
+        Route::get('reporte_diario_cajero/{idCajaGestion}/{format_pdf}', 'ReporteCajaController@pdf_reporte_diario_cajero')->middleware('auth')->name('pdf_reporte_diario_cajero');
+        Route::get('reporte_diario_caja/{idCaja}/{fecha}', 'ReporteCajaController@pdf_reporte_diario_caja')->middleware('auth')->name('pdf_reporte_diario_caja');
+    });
+
+    Route::group(['prefix' => 'gestion'], function () {
+        Route::get('document', 'GestionController@document');
+        Route::get('filter', 'GestionController@filter');
+        Route::get('records', 'GestionController@records');
+    });
 });
+

@@ -13,11 +13,13 @@ import { notification } from './notification';
 import { log } from './log';
 //import { odontoMod } from '@moduleCE/plugins/store';
 import { ceStore } from "@moduleCE/store";
+import { caja } from "@moduleCaja/store";
 import { emergencia } from '@moduleEmer/store/index';
 import { repo } from '@moduleRepo/store/index';
 
 const dataState = new createPersistedState({
-    paths: ['auth.user', 'auth.cargos', 'auth.items', 'auth.groups', 'auth.reportPermissions', 'lab.paciente', 'lab.pruebaOrden', 'config.env', 'log.logs'],
+    paths: ['auth.user', 'auth.cargos', 'auth.items', 'auth.groups', 'auth.reportPermissions',
+        'lab.paciente', 'lab.pruebaOrden', 'config.env', 'log.logs','caja.config.defaultPrinter'],
     storage: {
         getItem: (key) => ls.get(key),
         setItem: (key, value) => ls.set(key, value),
@@ -35,6 +37,7 @@ export default new Vuex.Store({
         ceStore,
         emergencia,
         repo,
+        caja,
     },
     plugins: [dataState],
 });
