@@ -426,7 +426,7 @@ class CommonController extends Controller
             ->where('idEstado', 1)
             ->where('descripcion', 'like', 'FARMACIA%')
             ->displaySelect();
-            
+
 
         return response()->json($data);
     }
@@ -437,8 +437,6 @@ class CommonController extends Controller
         $IdServicioIngreso = $request->IdServicioIngreso;
 
         $data['tiposAtencion'] = Triaje::tiposAtencion();
-        // $data['IdTriajeEmergencia'] = ($p=Parametro::find(600))? $p->ValorInt: 0;
-        $data['IdTriajeEmergencia'] = 245;
 
         $data['edades'] = Edad::displaySelect();
         $data['sexos'] = Sexo::displaySelect();
@@ -450,33 +448,34 @@ class CommonController extends Controller
 
         if($IdTipoServicio){
             $data['origenes'] = OrigenAtencion::where('IdTipoServicio', $IdTipoServicio)->displaySelect();
-            $data['servicios'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->displaySelect();
+            $data['servicios'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->whereNotIn('IdServicio', [299, 1359])->displaySelect();
+            $data['serviciosTriaje'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->whereIn('IdServicio', [299, 1359])->displaySelect();
         }else{
             $data['origenes'] = [];
             $data['servicios'] = [];
         }
 
-        if($IdServicioIngreso && $servicio = Servicio::find($IdServicioIngreso)){
+        // if($IdServicioIngreso && $servicio = Servicio::find($IdServicioIngreso)){
 
-            $medicosEspecialidad = MedicoEspecialidad::where('IdEspecialidad', $servicio->IdEspecialidad)
-                    ->with(['medico.empleado', 'especialidad'])
-                    ->get();
+        //     $medicosEspecialidad = MedicoEspecialidad::where('IdEspecialidad', $servicio->IdEspecialidad)
+        //             ->with(['medico.empleado', 'especialidad'])
+        //             ->get();
 
-            $items = $medicosEspecialidad->map(function($me) {
-                return [
-                    'IdEmpleado' => $me->medico->empleado->IdEmpleado,
-                    'Empleado' => $me->medico->empleado->ApellidosNombres,
-                    'EsActivo' => $me->medico->empleado->esActivo,
-                    'CodigoPlanilla' => $me->medico->empleado->CodigoPlanilla,
-                    'IdMedico' => $me->IdMedico,
-                    'Colegiatura' => $me->medico->Colegiatura,
-                    'Especialidad' => $me->especialidad->Nombre,
-                ];
-            });
-            $data['medicos'] = $items;
-        }else{
-            $data['medicos'] = [];
-        }
+        //     $items = $medicosEspecialidad->map(function($me) {
+        //         return [
+        //             'IdEmpleado' => $me->medico->empleado->IdEmpleado,
+        //             'Empleado' => $me->medico->empleado->ApellidosNombres,
+        //             'EsActivo' => $me->medico->empleado->esActivo,
+        //             'CodigoPlanilla' => $me->medico->empleado->CodigoPlanilla,
+        //             'IdMedico' => $me->IdMedico,
+        //             'Colegiatura' => $me->medico->Colegiatura,
+        //             'Especialidad' => $me->especialidad->Nombre,
+        //         ];
+        //     });
+        //     $data['medicos'] = $items;
+        // }else{
+        //     $data['medicos'] = [];
+        // }
 
         return response()->json($data);
     }

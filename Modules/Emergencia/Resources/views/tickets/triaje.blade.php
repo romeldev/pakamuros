@@ -56,12 +56,41 @@
                 </td>
             </tr>
         </tbody>
-
-        <tfoot>
-            <tr>
-                <td colspan="4" class="text-italic text-right">Usuario: {{ ucfirst(auth()->user()->Usuario) }}</td>
-                {{-- <td colspan="2" class="text-right">Impresion: {{ now()->format('d/m/Y H:i A') }}</td> --}}
-            </tr>
-        </tfoot>
     </table>
+
+    {{-- Diagnosticos --}}
+    <table border="0" width="100%" class="table">
+        <thead>
+            <tr class="text-left text-bold">
+                <td colspan="2">
+                    DIANOGSTICOS
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($triaje->triajeDiagnosticos as $item)
+                <tr>
+                    <td class="width-40">{{ $item->diagnostico->codigo }}</td>
+                    <td>{{ $item->diagnostico->Descripcion }}</td>
+                </tr>
+            @endforeach
+
+            <tr>
+                <td colspan="2">
+                    <hr class="dashed">
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" class="text-right">
+                    Usuario: {{ ucfirst(auth()->user()->Usuario) }}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    {{-- <hr class="dashed">
+    <span style="display: block; text-align: right;">
+        Usuario: {{ ucfirst(auth()->user()->Usuario) }}
+    </span> --}}
 @endsection

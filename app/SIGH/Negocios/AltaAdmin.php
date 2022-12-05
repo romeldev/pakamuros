@@ -18,6 +18,7 @@ use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Facturacion\OrdenServicioPago;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
+use App\SIGH\SIGHSis\ReglasFacturacion;
 use Carbon\Carbon;
 use sghEmergenciaConsultorios;
 use sghEstadoCuenta;
@@ -879,7 +880,6 @@ class AltaAdmin {
             //     .LockType = adLockOptimistic
             //     .Open
             // End With
-
             // oRsTmp.MoveFirst
 
             $lnDiasEstanciaTotal = $this->DiasDelPacienteEnHospitalizacionEmergencia1(
@@ -889,20 +889,20 @@ class AltaAdmin {
                 $lcHoraAltaMedica,
                 $lcHoraEstanciaMax
             );
+            // dd('lnDiasEstanciaTotal', $lnDiasEstanciaTotal);
 
-            dd('lnDiasEstanciaTotal', $lnDiasEstanciaTotal);
+            $lnComoSeTrabajaEnEstadoCuenta = ReglasFacturacion::TiposFinanciamientoDevuelveComoSeTrabajaEnEstadoCuenta($atencion->IdTipoFinanciamiento);
+            $lnIdtipoFinanciamiento = $atencion->IdTipoFinanciamiento;
+            $lnIdFuenteFinanciamiento = $atencion->idFuenteFinanciamiento;
+            $lnHorasAcumuladas = 0;
+            $lnDiasAcumuladas = 0;
+            $lnTransferencia = 1;
+            $lnTotalPagarEstancia = 0;
 
-            // lnComoSeTrabajaEnEstadoCuenta = mo_ReglasFacturacion.TiposFinanciamientoDevuelveComoSeTrabajaEnEstadoCuenta(oRsTmp.Fields!IdTipoFinanciamiento, oConexion)
-            // lnIdtipoFinanciamiento = oRsTmp.Fields!IdTipoFinanciamiento
-            // lnIdFuenteFinanciamiento = oRsTmp.Fields!idFuenteFinanciamiento
-            // lnHorasAcumuladas = 0
-            // lnDiasAcumuladas = 0
-            // lnTransferencia = 1
-            // lnTotalPagarEstancia = 0
-            // Do While Not oRsTmp.EOF
-
-                // lnPrecioParticular = mo_ReglasCaja.FactCatalogoServicioDevuelvePrecioUnitario(oRsTmp.Fields!idproducto, 1)
-                // lnPrecioParticular = lnPrecioParticular
+            foreach($estancias as $estancia)
+            {
+                // $lnPrecioParticular = ReglasCaja::FactCatalogoServicioDevuelvePrecioUnitario(oRsTmp.Fields!idproducto, 1)
+                // $lnPrecioParticular = lnPrecioParticular
                 // lnPrecioDespacho = mo_ReglasCaja.FactCatalogoServicioDevuelvePrecioUnitario(oRsTmp.Fields!idproducto, oRsTmp.Fields!IdTipoFinanciamiento)
                 // If lnNroTransferenciaServicios = 1 Then
                 //     lnCantidad = lnDiasEstanciaTotal
@@ -1015,7 +1015,7 @@ class AltaAdmin {
                 // $facturacionProductos->fechaDespacho = Date
                 // $facturacionProductos->CantidadEstancia = lnCantidadEstancia
                 // $facturacionProductos->PrecioEstancia = lnPrecioEstancia
-            // Loop
+            }
         }
         // oRsTmp.Close
         // If oRsTmpProductos.State = 1 Then oRsTmpProductos.Close

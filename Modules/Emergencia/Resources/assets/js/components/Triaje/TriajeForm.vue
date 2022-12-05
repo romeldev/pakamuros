@@ -25,17 +25,29 @@
                             </v-card-subtitle>
                             <v-card-text>
                                 <v-row>
+                                    <!-- ServicioTriajeId -->
+                                    <v-col cols="12">
+                                        <v-select dense
+                                            :items="meta.serviciosTriaje"
+                                            label="Servicio Triaje"
+                                            v-model="form.IdServicioTriaje"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdServicioTriaje')"
+                                            :error-messages="form.errors.get('IdServicioTriaje')"
+                                            @change="changeServicioTriaje"
+                                        ></v-select>
+                                    </v-col>
+
                                     <!-- IdEmpleado -->
                                     <v-col cols="12" sm="6">
                                         <v-autocomplete dense
-                                            :items="meta.medicos"
-                                            item-value="IdEmpleado"
-                                            item-text="Empleado"
+                                            :items="medicos"
                                             label="Profesional de la Salud"
                                             v-model="form.IdEmpleado"
                                             hide-details="auto"
                                             :error="form.errors.has('IdEmpleado')"
                                             :error-messages="form.errors.get('IdEmpleado')"
+                                            :loading="loadingMedicos"
                                         ></v-autocomplete>
                                     </v-col>
 
@@ -56,7 +68,7 @@
                                     <v-col cols="12" v-show="seDerivaAServicio">
                                         <v-select dense
                                             :items="meta.servicios"
-                                            label="Enviar a Servicio"
+                                            :label="`Enviar a Servicio ${form.IdServicio}`"
                                             v-model="form.IdServicio"
                                             hide-details="auto"
                                             :error="form.errors.has('IdServicio')"
@@ -215,14 +227,21 @@
 
                                     <!-- IdMotivoAtencion -->
                                     <v-col cols="12">
-                                        <v-autocomplete dense clearable
+                                        <!-- <v-autocomplete dense clearable
                                             :items="_motivosAtencion"
                                             label="Motivo Atencion"
                                             v-model="form.IdMotivoAtencion"
                                             hide-details="auto"
                                             :error="form.errors.has('IdMotivoAtencion')"
                                             :error-messages="form.errors.get('IdMotivoAtencion')"
-                                        ></v-autocomplete>
+                                        ></v-autocomplete> -->
+                                        <v-textarea dense rows="2"
+                                            label="Motivo de Consulta"
+                                            v-model="form.MotivoConsulta"
+                                            hide-details="auto"
+                                            :error="form.errors.has('MotivoConsulta')"
+                                            :error-messages="form.errors.get('MotivoConsulta')"
+                                        ></v-textarea>
                                     </v-col>
 
                                     <!-- FiliacionSIS -->
@@ -279,10 +298,6 @@
                                     <v-icon color="error" left small v-if="hasErrorDiagnosticos">mdi-alert</v-icon>
                                     Diagnosticos
                                 </v-tab>
-                                <v-tab href="#tab-anamnesis">
-                                    <v-icon color="error" left small v-if="hasErrorAnamnesis">mdi-alert</v-icon>
-                                    Anamnesis
-                                </v-tab>
                             </v-tabs>
 
                             <v-tabs-items v-model="tab">
@@ -294,9 +309,6 @@
                                         :form="form"
                                         :subclasificacionesDx="meta.subclasificacionesDx"
                                     />
-                                </v-tab-item>
-                                <v-tab-item value="tab-anamnesis">
-                                    <Anamnesis :form="form"/>
                                 </v-tab-item>
                             </v-tabs-items>
                         </v-card>
@@ -371,11 +383,13 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            tab: 'tab-diagnosticos',
+            tab: 'tab-triaje',
+            // tab: 'tab-diagnosticos',
 
             form: new Form({
-                IdTriaje: null,
+                IdServicioTriaje: null,
 
+                IdTriaje: null,
 
                 // DATOS ATENCION
                 IdTipoServicio: this.IdTipoServicio,
@@ -458,7 +472,7 @@ export default {
                 sexos: [],
                 gravedades: [],
                 servicios: [],
-                medicos: [],
+                serviciosTriaje: [],
                 motivosAtencion: [],
                 documentosIdentidad: [],
                 subclasificacionesDx: [],
@@ -475,6 +489,10 @@ export default {
 
             index: null,
             action: null,
+
+
+            medicos: [],
+            loadingMedicos: false,
         }
     },
 
@@ -521,6 +539,12 @@ export default {
     },
 
     methods: {
+
+        changeServicioTriaje () {
+            this.form.IdEmpleado = null
+            this.getMedicosPorServicio(this.form.IdServicioTriaje)
+        },
+
         openConsultaFiliacion() {
             this.$refs.ConsultaFiliacion.openForm()
         },
@@ -537,9 +561,9 @@ export default {
 
         changeTipoAtencion() {
             this.form.IdServicio = null
-            if(this.form.TipoAtencion==1) { // CONSULTA RAPIDA
-                this.form.IdServicio = this.meta.IdTriajeEmergencia
-            }
+            // if( this.form.TipoAtencion==1) { //consulta rapida
+            //     this.form.IdServicio = this.form.IdServicioTriaje
+            // }
             this.changeServicio()
         },
 
@@ -592,6 +616,7 @@ export default {
             this.dialog = true
             this.action = action
             this.filiacion = {}
+            this.tab = 'tab-triaje'
 
             this.$nextTick( () =>  {
                 this.$refs.Historial.clearItems()
@@ -604,6 +629,8 @@ export default {
                 const {data} = await this.form.get(`/emergencia/triajes/${item.IdTriaje}`)
                 this.loading = false
                 this.form.fill(data.data)
+
+                this.getMedicosPorServicio(this.form.IdServicioTriaje)
 
                 if(this.servicioRequiereCama){
                     this.getCamasPorServicio()
@@ -767,7 +794,26 @@ export default {
             } finally {
                 this.loadingFiliacion = false
             }
-        }
+        },
+
+        async getMedicosPorServicio(IdServicio) {
+            try {
+                this.loadingMedicos = true
+                this.medicos = []
+                const items = await this.$store.dispatch('repo/main/medicosPorServicio', {IdServicio})
+                this.medicos = items.map( x => {
+                    return {
+                        value: x.IdEmpleado,
+                        text: x.Empleado
+                    }
+                })
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrio un error al cargar los medicos del servicio')
+            } finally {
+                this.loadingMedicos = false
+            }
+        },
     }
 }
 </script>

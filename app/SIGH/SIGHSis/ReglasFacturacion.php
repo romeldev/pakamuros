@@ -10,9 +10,10 @@ use Carbon\Carbon;
 
 class ReglasFacturacion
 {
-    public static function AtencionesEstanciaHospitalariaSeleccionarPorIdCuentaAtencion($IdCuenta)
+    public static function TiposFinanciamientoDevuelveComoSeTrabajaEnEstadoCuenta($lnIdtipoFinanciamiento)
     {
-        // exec AtencionesEstanciaHospitalariaSeleccionarPorIdCuentaAtencion
+        $tipoFinanciamiento = TipoFinanciamiento::find($lnIdtipoFinanciamiento);
+        return $tipoFinanciamiento->GeneraPago;
     }
 
     public static function TiposFinanciamientoGeneraReciboPago($lnIdtipoFinanciamiento)

@@ -25,6 +25,7 @@ class TriajeRequest extends FormRequest
     public function rules()
     {
         $rules = [
+            'IdServicioTriaje' => 'required',
             'TipoAtencion' => [ 'required', 'in:'.Triaje::tiposAtencion()->implode('value', ',') ],
             'IdTipoServicio' => 'required',
             'IdOrigenAtencion' => 'required',
@@ -34,7 +35,6 @@ class TriajeRequest extends FormRequest
 
             // PACIENTE
             'IdDocIdentidad' => 'required',
-            'NroDocumento' => 'required|numeric',
             'IdTipoEdad' => 'required',
             'IdTipoSexo' => 'required',
             'Edad' => 'required|integer',
@@ -75,7 +75,12 @@ class TriajeRequest extends FormRequest
             'diagnosticos.*.IdSubclasificacionDx' => 'required',
         ];
 
-        if( $this->TipoAtencion!= Triaje::TA_ALTA_DIRECTA){
+
+        if($this->IdDocIdentidad!=0) { // != SIN DOCUMENTO
+            $rules['NroDocumento'] = 'required|numeric';
+        }
+
+        if($this->TipoAtencion==Triaje::TA_DERIVACION_SERVICIO){
             $rules['IdServicio'] = 'required';
 
             if($this->IdServicio && ($servicio = Servicio::find($this->IdServicio))) {
@@ -106,7 +111,14 @@ class TriajeRequest extends FormRequest
                     }
                 }
 
-                if( $this->TipoAtencion!= Triaje::TA_ALTA_DIRECTA){
+                if( $this->TipoAtencion == Triaje::TA_CONSULTA_RAPIDA){
+                    $servicio = Servicio::find($this->IdServicioTriaje);
+                    if( $errors = $servicio->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad)){
+                        foreach($errors as $key => $message) $validator->errors()->add('IdServicioTriaje', $message);
+                    }
+                }
+
+                if( $this->TipoAtencion == Triaje::TA_DERIVACION_SERVICIO){
                     $servicio = Servicio::find($this->IdServicio);
                     if( $errors = $servicio->validarSexoYEdad($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad)){
                         foreach($errors as $key => $message) $validator->errors()->add('IdServicio', $message);

@@ -150,6 +150,7 @@ return array(
          * @var string
          */
         "default_font" => "serif",
+        // "default_font" => "arial",
 
         /**
          * Image DPI setting

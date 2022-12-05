@@ -33090,32 +33090,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                 _this2.getMedicosPorEspecialidad(); // this.getMedicosPorServicio()
 
 
-                if (_this2.form.EsObservacionEmergencia == 1) _this2.getCamasPorServicio();
+                if (_this2.form.EsObservacionEmergencia == 1) _this2.getCamasPorServicio(); // si es un pacientes SIN DOCUMENTO
 
-                _this2.$store.dispatch('repo/main/pacientePorDocumento', {
-                  IdDocIdentidad: item.IdDocIdentidad,
-                  NroDocumento: item.NroDocumento
-                }).then(function (paciente) {
-                  if (paciente) {
-                    _this2.form.IdPaciente = paciente.IdPaciente;
+                if (item.IdDocIdentidad == 0) {
+                  _this2.openCreatePaciente(item);
+                } else {
+                  _this2.$store.dispatch('repo/main/pacientePorDocumento', {
+                    IdDocIdentidad: item.IdDocIdentidad,
+                    NroDocumento: item.NroDocumento
+                  }).then(function (paciente) {
+                    if (paciente) {
+                      _this2.form.IdPaciente = paciente.IdPaciente;
 
-                    _this2.$refs.AdmisionPaciente.getPaciente(_this2.form.IdPaciente);
-                  } else {
-                    // console.warn('no se encontra el paciente por tipo y numero de documento, se sugiere crear uno nuevo')
-                    var payload = {
-                      IdDocIdentidad: item.IdDocIdentidad,
-                      NroDocumento: item.NroDocumento,
-                      ApellidoMaterno: item.ApellidoMaterno,
-                      ApellidoPaterno: item.ApellidoPaterno,
-                      Nombres: item.Nombres,
-                      IdTipoEdad: item.IdTipoEdad,
-                      Edad: item.Edad,
-                      IdTipoSexo: item.IdTipoSexo
-                    };
-
-                    _this2.$refs.AdmisionPaciente.openFormPaciente('create', null, payload);
-                  }
-                });
+                      _this2.$refs.AdmisionPaciente.getPaciente(_this2.form.IdPaciente);
+                    } else {
+                      // console.warn('no se encontra el paciente por tipo y numero de documento, se sugiere crear uno nuevo')
+                      _this2.openCreatePaciente(item);
+                    }
+                  });
+                }
 
               case 17:
               case "end":
@@ -33124,6 +33117,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           }
         }, _callee2);
       }))();
+    },
+    openCreatePaciente: function openCreatePaciente(triaje) {
+      var payload = {
+        IdDocIdentidad: triaje.IdDocIdentidad,
+        NroDocumento: triaje.NroDocumento,
+        ApellidoMaterno: triaje.ApellidoMaterno,
+        ApellidoPaterno: triaje.ApellidoPaterno,
+        Nombres: triaje.Nombres,
+        IdTipoEdad: triaje.IdTipoEdad,
+        Edad: triaje.Edad,
+        IdTipoSexo: triaje.IdTipoSexo
+      };
+      this.$refs.AdmisionPaciente.openFormPaciente('create', null, payload);
     },
     handleChangePaciente: function handleChangePaciente(_ref4) {
       var item = _ref4.item;
@@ -43836,6 +43842,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -43868,8 +43886,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       dialog: false,
       saving: false,
       loading: false,
-      tab: 'tab-diagnosticos',
+      tab: 'tab-triaje',
+      // tab: 'tab-diagnosticos',
       form: new Form((_Form = {
+        IdServicioTriaje: null,
         IdTriaje: null,
         // DATOS ATENCION
         IdTipoServicio: this.IdTipoServicio,
@@ -43905,7 +43925,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         sexos: [],
         gravedades: [],
         servicios: [],
-        medicos: [],
+        serviciosTriaje: [],
         motivosAtencion: [],
         documentosIdentidad: [],
         subclasificacionesDx: [],
@@ -43918,7 +43938,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       camas: [],
       loadingCamas: false,
       index: null,
-      action: null
+      action: null,
+      medicos: [],
+      loadingMedicos: false
     };
   },
   mounted: function mounted() {// this.openForm('create')
@@ -43972,6 +43994,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     }
   },
   methods: {
+    changeServicioTriaje: function changeServicioTriaje() {
+      this.form.IdEmpleado = null;
+      this.getMedicosPorServicio(this.form.IdServicioTriaje);
+    },
     openConsultaFiliacion: function openConsultaFiliacion() {
       this.$refs.ConsultaFiliacion.openForm();
     },
@@ -43985,12 +44011,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       }
     },
     changeTipoAtencion: function changeTipoAtencion() {
-      this.form.IdServicio = null;
-
-      if (this.form.TipoAtencion == 1) {
-        // CONSULTA RAPIDA
-        this.form.IdServicio = this.meta.IdTriajeEmergencia;
-      }
+      this.form.IdServicio = null; // if( this.form.TipoAtencion==1) { //consulta rapida
+      //     this.form.IdServicio = this.form.IdServicioTriaje
+      // }
 
       this.changeServicio();
     },
@@ -44050,35 +44073,38 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                 _this3.dialog = true;
                 _this3.action = action;
                 _this3.filiacion = {};
+                _this3.tab = 'tab-triaje';
 
                 _this3.$nextTick(function () {
                   _this3.$refs.Historial.clearItems();
                 });
 
                 if (_this3.loadedMeta) {
-                  _context.next = 10;
+                  _context.next = 11;
                   break;
                 }
 
-                _context.next = 10;
+                _context.next = 11;
                 return _this3.getMeta();
 
-              case 10:
+              case 11:
                 if (!(action != 'create')) {
-                  _context.next = 20;
+                  _context.next = 22;
                   break;
                 }
 
                 _this3.loading = true;
-                _context.next = 14;
+                _context.next = 15;
                 return _this3.form.get("/emergencia/triajes/".concat(item.IdTriaje));
 
-              case 14:
+              case 15:
                 _yield$_this3$form$ge = _context.sent;
                 data = _yield$_this3$form$ge.data;
                 _this3.loading = false;
 
                 _this3.form.fill(data.data);
+
+                _this3.getMedicosPorServicio(_this3.form.IdServicioTriaje);
 
                 if (_this3.servicioRequiereCama) {
                   _this3.getCamasPorServicio();
@@ -44088,7 +44114,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                   _this3.$refs.Historial.getData();
                 });
 
-              case 20:
+              case 22:
               case "end":
                 return _context.stop();
             }
@@ -44445,6 +44471,54 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           }
         }, _callee7, null, [[0, 11, 14, 17]]);
       }))();
+    },
+    getMedicosPorServicio: function getMedicosPorServicio(IdServicio) {
+      var _this10 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee8() {
+        var items;
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee8$(_context8) {
+          while (1) {
+            switch (_context8.prev = _context8.next) {
+              case 0:
+                _context8.prev = 0;
+                _this10.loadingMedicos = true;
+                _this10.medicos = [];
+                _context8.next = 5;
+                return _this10.$store.dispatch('repo/main/medicosPorServicio', {
+                  IdServicio: IdServicio
+                });
+
+              case 5:
+                items = _context8.sent;
+                _this10.medicos = items.map(function (x) {
+                  return {
+                    value: x.IdEmpleado,
+                    text: x.Empleado
+                  };
+                });
+                _context8.next = 13;
+                break;
+
+              case 9:
+                _context8.prev = 9;
+                _context8.t0 = _context8["catch"](0);
+                console.error(_context8.t0.message);
+
+                _this10.$toast('error', 'Ocurrio un error al cargar los medicos del servicio');
+
+              case 13:
+                _context8.prev = 13;
+                _this10.loadingMedicos = false;
+                return _context8.finish(13);
+
+              case 16:
+              case "end":
+                return _context8.stop();
+            }
+          }
+        }, _callee8, null, [[0, 9, 13, 16]]);
+      }))();
     }
   }
 });
@@ -44639,8 +44713,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'ID',
         value: 'IdTriaje'
       }, {
-        text: 'T.ATENCION',
-        value: 'TipoAtencionText'
+        text: 'S.Triaje',
+        value: 'ServicioTriaje'
       }, {
         text: 'Fecha',
         value: 'created_at'
@@ -44650,6 +44724,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: 'Paciente',
         value: 'ApellidosNombres'
+      }, {
+        text: 'T.Atencion',
+        value: 'TipoAtencionText'
       }, {
         text: 'Servicio.Deriv',
         value: 'Servicio'
@@ -220855,14 +220932,48 @@ var render = function() {
                                 [
                                   _c(
                                     "v-col",
+                                    { attrs: { cols: "12" } },
+                                    [
+                                      _c("v-select", {
+                                        attrs: {
+                                          dense: "",
+                                          items: _vm.meta.serviciosTriaje,
+                                          label: "Servicio Triaje",
+                                          "hide-details": "auto",
+                                          error: _vm.form.errors.has(
+                                            "IdServicioTriaje"
+                                          ),
+                                          "error-messages": _vm.form.errors.get(
+                                            "IdServicioTriaje"
+                                          )
+                                        },
+                                        on: {
+                                          change: _vm.changeServicioTriaje
+                                        },
+                                        model: {
+                                          value: _vm.form.IdServicioTriaje,
+                                          callback: function($$v) {
+                                            _vm.$set(
+                                              _vm.form,
+                                              "IdServicioTriaje",
+                                              $$v
+                                            )
+                                          },
+                                          expression: "form.IdServicioTriaje"
+                                        }
+                                      })
+                                    ],
+                                    1
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "v-col",
                                     { attrs: { cols: "12", sm: "6" } },
                                     [
                                       _c("v-autocomplete", {
                                         attrs: {
                                           dense: "",
-                                          items: _vm.meta.medicos,
-                                          "item-value": "IdEmpleado",
-                                          "item-text": "Empleado",
+                                          items: _vm.medicos,
                                           label: "Profesional de la Salud",
                                           "hide-details": "auto",
                                           error: _vm.form.errors.has(
@@ -220870,7 +220981,8 @@ var render = function() {
                                           ),
                                           "error-messages": _vm.form.errors.get(
                                             "IdEmpleado"
-                                          )
+                                          ),
+                                          loading: _vm.loadingMedicos
                                         },
                                         model: {
                                           value: _vm.form.IdEmpleado,
@@ -220940,7 +221052,9 @@ var render = function() {
                                         attrs: {
                                           dense: "",
                                           items: _vm.meta.servicios,
-                                          label: "Enviar a Servicio",
+                                          label:
+                                            "Enviar a Servicio " +
+                                            _vm.form.IdServicio,
                                           "hide-details": "auto",
                                           error: _vm.form.errors.has(
                                             "IdServicio"
@@ -221505,30 +221619,29 @@ var render = function() {
                                     "v-col",
                                     { attrs: { cols: "12" } },
                                     [
-                                      _c("v-autocomplete", {
+                                      _c("v-textarea", {
                                         attrs: {
                                           dense: "",
-                                          clearable: "",
-                                          items: _vm._motivosAtencion,
-                                          label: "Motivo Atencion",
+                                          rows: "2",
+                                          label: "Motivo de Consulta",
                                           "hide-details": "auto",
                                           error: _vm.form.errors.has(
-                                            "IdMotivoAtencion"
+                                            "MotivoConsulta"
                                           ),
                                           "error-messages": _vm.form.errors.get(
-                                            "IdMotivoAtencion"
+                                            "MotivoConsulta"
                                           )
                                         },
                                         model: {
-                                          value: _vm.form.IdMotivoAtencion,
+                                          value: _vm.form.MotivoConsulta,
                                           callback: function($$v) {
                                             _vm.$set(
                                               _vm.form,
-                                              "IdMotivoAtencion",
+                                              "MotivoConsulta",
                                               $$v
                                             )
                                           },
-                                          expression: "form.IdMotivoAtencion"
+                                          expression: "form.MotivoConsulta"
                                         }
                                       })
                                     ],
@@ -221751,30 +221864,6 @@ var render = function() {
                                   )
                                 ],
                                 1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-tab",
-                                { attrs: { href: "#tab-anamnesis" } },
-                                [
-                                  _vm.hasErrorAnamnesis
-                                    ? _c(
-                                        "v-icon",
-                                        {
-                                          attrs: {
-                                            color: "error",
-                                            left: "",
-                                            small: ""
-                                          }
-                                        },
-                                        [_vm._v("mdi-alert")]
-                                      )
-                                    : _vm._e(),
-                                  _vm._v(
-                                    "\n                                Anamnesis\n                            "
-                                  )
-                                ],
-                                1
                               )
                             ],
                             1
@@ -221810,15 +221899,6 @@ var render = function() {
                                         _vm.meta.subclasificacionesDx
                                     }
                                   })
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-tab-item",
-                                { attrs: { value: "tab-anamnesis" } },
-                                [
-                                  _c("Anamnesis", { attrs: { form: _vm.form } })
                                 ],
                                 1
                               )

@@ -17,6 +17,7 @@ class TriajeShowResource extends JsonResource
         return [
             // DATOS ATENCION
             'IdTriaje' => $this->IdTriaje,
+            'IdServicioTriaje' => $this->IdServicioTriaje,
             'Tipo' => $this->Tipo,
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdServicio' => $this->IdServicio,

@@ -17,6 +17,7 @@ class CreateEmTriajesTable extends Migration
             $table->id('IdTriaje');
 
             // DATOS ATENCION
+            $table->foreignId('IdServicioTriaje')->nullable();
             $table->integer('Tipo')->nullable(); // preadmin, atencion, visita
             $table->integer('TipoAtencion')->nullable();
             $table->foreignId('IdTipoServicio')->nullable();

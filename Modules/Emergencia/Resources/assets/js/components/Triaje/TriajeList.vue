@@ -167,10 +167,11 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdTriaje' },
-                { text: 'T.ATENCION', value: 'TipoAtencionText' },
+                { text: 'S.Triaje', value: 'ServicioTriaje' },
                 { text: 'Fecha', value: 'created_at' },
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
+                { text: 'T.Atencion', value: 'TipoAtencionText' },
                 { text: 'Servicio.Deriv', value: 'Servicio' },
                 { text: 'Responsable', value: 'Empleado' },
                 { text: '', value: 'actions', width: 100, align: 'center' },

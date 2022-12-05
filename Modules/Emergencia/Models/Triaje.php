@@ -37,6 +37,7 @@ class Triaje extends ModelBase {
 
     protected $fillable = [
         // DATOS ATENCION
+        'IdServicioTriaje',
         'Tipo',
         'TipoAtencion', // DERIVACION A SERVICIO, ALTA DIRECTA,
         'IdTipoServicio',
@@ -94,6 +95,7 @@ class Triaje extends ModelBase {
 
     protected $casts = [
         'IdTipoServicio' => 'integer',
+        'IdServicioTriaje' => 'integer',
         'IdServicio' => 'integer',
         'IdOrigenAtencion' => 'integer',
         'IdTipoGravedad' => 'integer',
@@ -151,6 +153,12 @@ class Triaje extends ModelBase {
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
     }
+
+    public function servicioTriaje()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicioTriaje', 'IdServicio')->withDefault();
+    }
+
 
     public function empleado()
     {
@@ -214,14 +222,24 @@ class Triaje extends ModelBase {
     public function saveData($request)
     {
         // DATOS ATENCION
-        $this->IdAtencion = null;
+        // $this->IdAtencion = null;
+        $this->IdServicioTriaje = $request->IdServicioTriaje;
         $this->IdTipoServicio = $request->IdTipoServicio;
         $this->IdOrigenAtencion = $request->IdOrigenAtencion;
         $this->IdTipoGravedad = $request->IdTipoGravedad;
         $this->IdEmpleado = $request->IdEmpleado;
         $this->IdMotivoAtencion = $request->IdMotivoAtencion;
         $this->TipoAtencion = $request->TipoAtencion;
-        $this->IdServicio = $request->tiposAtencion!=Triaje::TA_ALTA_DIRECTA? $request->IdServicio: null;
+
+        if($this->TipoAtencion==Triaje::TA_ALTA_DIRECTA){
+            $this->IdServicio = null;
+        }
+        else if($this->TipoAtencion==Triaje::TA_CONSULTA_RAPIDA){
+            $this->IdServicio = $request->IdServicioTriaje;
+        }
+        else {
+            $this->IdServicio = $request->IdServicio;
+        }
 
         $this->IdCama = null;
         if($this->IdServicio && $this->servicio->EsObservacionEmergencia){

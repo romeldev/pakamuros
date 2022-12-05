@@ -432,28 +432,39 @@ export default {
 
             if(this.form.EsObservacionEmergencia==1) this.getCamasPorServicio()
 
-            this.$store.dispatch('repo/main/pacientePorDocumento', {
-                IdDocIdentidad: item.IdDocIdentidad,
-                NroDocumento: item.NroDocumento,
-            }).then(paciente => {
-                if( paciente ){
-                    this.form.IdPaciente = paciente.IdPaciente
-                    this.$refs.AdmisionPaciente.getPaciente(this.form.IdPaciente)
-                }else {
-                    // console.warn('no se encontra el paciente por tipo y numero de documento, se sugiere crear uno nuevo')
-                    const payload = {
-                        IdDocIdentidad: item.IdDocIdentidad,
-                        NroDocumento: item.NroDocumento,
-                        ApellidoMaterno: item.ApellidoMaterno,
-                        ApellidoPaterno: item.ApellidoPaterno,
-                        Nombres: item.Nombres,
-                        IdTipoEdad: item.IdTipoEdad,
-                        Edad: item.Edad,
-                        IdTipoSexo: item.IdTipoSexo,
+
+            // si es un pacientes SIN DOCUMENTO
+
+            if( item.IdDocIdentidad == 0){
+                this.openCreatePaciente(item)
+            }else {
+                this.$store.dispatch('repo/main/pacientePorDocumento', {
+                    IdDocIdentidad: item.IdDocIdentidad,
+                    NroDocumento: item.NroDocumento,
+                }).then(paciente => {
+                    if( paciente ){
+                        this.form.IdPaciente = paciente.IdPaciente
+                        this.$refs.AdmisionPaciente.getPaciente(this.form.IdPaciente)
+                    }else {
+                        // console.warn('no se encontra el paciente por tipo y numero de documento, se sugiere crear uno nuevo')
+                        this.openCreatePaciente(item)
                     }
-                    this.$refs.AdmisionPaciente.openFormPaciente('create', null, payload)
-                }
-            })
+                })
+            }
+        },
+
+        openCreatePaciente(triaje) {
+            const payload = {
+                IdDocIdentidad: triaje.IdDocIdentidad,
+                NroDocumento: triaje.NroDocumento,
+                ApellidoMaterno: triaje.ApellidoMaterno,
+                ApellidoPaterno: triaje.ApellidoPaterno,
+                Nombres: triaje.Nombres,
+                IdTipoEdad: triaje.IdTipoEdad,
+                Edad: triaje.Edad,
+                IdTipoSexo: triaje.IdTipoSexo,
+            }
+            this.$refs.AdmisionPaciente.openFormPaciente('create', null, payload)
         },
 
         handleChangePaciente({item}) {

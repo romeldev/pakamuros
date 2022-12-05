@@ -35,6 +35,7 @@
             .width-80 { width: 80px; }
             .width-70 { width: 70px; }
             .width-80 { width: 80px; }
+            .width-40 { width: 40px; }
 
             .text-italic { font-style: italic; }
 

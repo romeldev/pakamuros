@@ -17,6 +17,7 @@ class TriajeResource extends JsonResource
         return [
             // DATOS ATENCION
             'IdTriaje' => $this->IdTriaje,
+            'IdServicioTriaje' => $this->IdServicioTriaje,
             'TipoAtencion' => $this->TipoAtencion,
             'TipoAtencionText' => $this->TipoAtencionText,
             'IdServicio' => $this->IdServicio,
@@ -34,6 +35,7 @@ class TriajeResource extends JsonResource
             // RELACIONES
             'Empleado' => $this->empleado->ApellidosNombres,
             'Servicio' => $this->servicio->Nombre,
+            'ServicioTriaje' => $this->servicioTriaje->Nombre,
         ];
     }
 }
