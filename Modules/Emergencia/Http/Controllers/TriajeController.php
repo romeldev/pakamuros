@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Services\Ticket;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -113,14 +114,17 @@ class TriajeController extends Controller
         $triaje->load(['servicio', 'empleado']);
         // dd($triaje->docIdentidad->Descripcion);
         $view = view('emergencia::tickets.triaje', compact('triaje'));
+
         // return $view;
-        $factor = 2.845;
-        $customPaper = [ 0, 0, 80*$factor, 140*$factor ];
 
-        $pdf = \App::make('dompdf.wrapper');
-        $pdf->setPaper($customPaper);
-        $pdf->loadHTML($view);
-        return $pdf->stream();
+        return Ticket::generate($view, 80, null, 'Triaje.pdf');
 
-    } 
+        // return $view;
+        // $factor = 2.845;
+        // $customPaper = [ 0, 0, 80*$factor, 140*$factor ];
+        // $pdf = \App::make('dompdf.wrapper');
+        // $pdf->setPaper($customPaper);
+        // $pdf->loadHTML($view);
+        // return $pdf->stream();
+    }
 }

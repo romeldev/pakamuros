@@ -49,9 +49,9 @@ if (!function_exists('paginate')) {
 }
 
 if (!function_exists('mpdfclass')) {
-    function mpdfclass($config = [])
+    function mpdfclass($config = [], $style=true)
     {
-        return new MPDFClass($config);;
+        return new MPDFClass($config, $style);
     }
 }
 

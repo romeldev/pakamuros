@@ -193,7 +193,7 @@ class RecetaController extends Controller
         $subTitle = $receta->IdPuntoCarga==5? 'Receta': 'Solicitud';
 
         $view = view('emergencia::tickets.receta', compact('subTitle', 'title', 'receta'))->render();
-        return $view;
+        // return $view;
         return TicketGenerator::make($view, 80, 90);
     }
 }

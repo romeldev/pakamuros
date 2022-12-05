@@ -20,10 +20,12 @@ use App\SIGH\Models\Facturacion\ServicioDespacho;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
 use App\SIGH\SIGHSis\ReglasFacturacion;
 use Carbon\Carbon;
+use sghComoSeTrabajaEnEstadoCuentaLosSeguros;
 use sghEmergenciaConsultorios;
 use sghEstadoCuenta;
 use sghEstadoFacturacion;
 use sghFuenteFinanciamiento;
+use sghPuntosCargaBasicos;
 use sghTipoFinanciamiento;
 use sghTiposDiagnostico;
 use sghTipoServicio;
@@ -816,7 +818,7 @@ class AltaAdmin {
         return $this->atencion;
     }
 
-
+    // ReglasAdmision.cls
     public function GeneraEstanciaPorCadaServicioHospitalizado(
         int $lnIdCuentaAtencion,
         $ldFechaAltaMedica,
@@ -860,6 +862,11 @@ class AltaAdmin {
         $lbNuevoProducto = false;
         $lcHoraEstanciaMax = null;
 
+
+        $facturacionProductos = [];
+
+
+
         // $oRsTmp = ReglasFacturacion::AtencionesEstanciaHospitalariaSeleccionarPorIdCuentaAtencion($lnIdCuentaAtencion);
 
         $atencion = Atencion::findCuenta($lnIdCuentaAtencion);
@@ -872,6 +879,7 @@ class AltaAdmin {
         // dd($atencion->toArray(), $estancias->toArray());
 
         $lnNroTransferenciaServicios = $estancias->count();
+
         if ($lnNroTransferenciaServicios > 0){
             $lcHoraEstanciaMax = parametro(201);
 
@@ -899,123 +907,148 @@ class AltaAdmin {
             $lnTransferencia = 1;
             $lnTotalPagarEstancia = 0;
 
-            foreach($estancias as $estancia)
+            // dd($estancias->toArray());
+
+
+            foreach($estancias as $key => $estancia)
             {
                 // $lnPrecioParticular = ReglasCaja::FactCatalogoServicioDevuelvePrecioUnitario(oRsTmp.Fields!idproducto, 1)
-                // $lnPrecioParticular = lnPrecioParticular
+                $lnPrecioParticular = $estancia->producto->precios()->firstWhere('IdTipoFinanciamiento', 1)->PrecioUnitario;
                 // lnPrecioDespacho = mo_ReglasCaja.FactCatalogoServicioDevuelvePrecioUnitario(oRsTmp.Fields!idproducto, oRsTmp.Fields!IdTipoFinanciamiento)
-                // If lnNroTransferenciaServicios = 1 Then
-                //     lnCantidad = lnDiasEstanciaTotal
-                // ElseIf lnNroTransferenciaServicios = lnTransferencia Then
-                //     lnCantidad = lnDiasEstanciaTotal - lnDiasAcumuladas
-                //     lnDiasAcumuladas = lnDiasAcumuladas + lnCantidad
+                $lnPrecioDespacho = $estancia->producto->precios()->firstWhere('IdTipoFinanciamiento', $atencion->IdTipoFinanciamiento)->PrecioUnitario;
 
-                // Else
-                //     If IsNull(oRsTmp.Fields!fechaDesocupacion) Then
-                //             lnCantidad = oBuscaDiasPaciente.DiasDelPacienteEnHospitalizacionEmergencia1(oRsTmp.Fields!fechaOcupacion, _
-                //                                         oRsTmp.Fields!HoraOcupacion, ldFechaAltaMedica, lcHoraAltaMedica, lcHoraEstanciaMax)
-                //     Else
-                //             lnCantidad = oBuscaDiasPaciente.DiasDelPacienteEnHospitalizacionEmergencia1(oRsTmp.Fields!fechaOcupacion, oRsTmp.Fields!HoraOcupacion, oRsTmp.Fields!fechaDesocupacion, _
-                //                                         oRsTmp.Fields!HoraDesocupacion, lcHoraEstanciaMax)
-                //     End If
+                if ($lnNroTransferenciaServicios == 1) {
+                    // dd('uno');
+                    $lnCantidad = $lnDiasEstanciaTotal;
+                }else if($lnNroTransferenciaServicios == $lnTransferencia){
+                    $lnCantidad = $lnDiasEstanciaTotal - $lnDiasAcumuladas;
+                    $lnDiasAcumuladas = $lnDiasAcumuladas + $lnCantidad;
+                }else {
+                    // dd('tres');
+                    if( $estancia->FechaDesocupacion==null) {
+                        $lnCantidad = $this->DiasDelPacienteEnHospitalizacionEmergencia1(
+                            $estancia->FechaOcupacion,
+                            $estancia->HoraOcupacion,
+                            $ldFechaAltaMedica,
+                            $lcHoraAltaMedica,
+                            $lcHoraEstanciaMax
+                        );
+                    }else{
+                        $lnCantidad = $this->DiasDelPacienteEnHospitalizacionEmergencia1(
+                            $estancia->FechaOcupacion,
+                            $estancia->HoraOcupacion,
+                            $estancia->FechaDesocupacion,
+                            $estancia->HoraDesocupacion,
+                            $lcHoraEstanciaMax
+                        );
+                    }
+                    $lnDiasAcumuladas = $lnDiasAcumuladas + $lnCantidad;
+                }
 
-                // lnDiasAcumuladas = lnDiasAcumuladas + lnCantidad
-                // End If
-                // lnTransferencia = lnTransferencia + 1
+                $lnTransferencia = $lnTransferencia + 1;
 
-                // lnidEstadoFacturacion = 1
-                // lnImporteEnBoleta = 0
-                // lbNuevoProducto = True
-                // If oRsTmpProductos.RecordCount > 0 Then
-                //     oRsTmpProductos.MoveFirst
-                //     oRsTmpProductos.Find "idProducto=" & oRsTmp!idproducto
-                //     If oRsTmpProductos.EOF Then
-                //         lbNuevoProducto = False
-                //     End If
-                // End If
-                // If lbNuevoProducto = True Then
-                //     Set oRs = mo_ReglasFacturacion.FacturacionServicioPagosPorIdCuentaIdProducto(lnIdCuentaAtencion, oRsTmp!idproducto)
-                //     If oRs.RecordCount > 0 Then
-                //     oRs.MoveFirst
-                //     lnPrecioDespacho = oRs.Fields!Precio
-                //     lnidEstadoFacturacion = 4
-                //     Do While Not oRs.EOF
-                //         lnImporteEnBoleta = Round(oRs.Fields!cantidad * oRs.Fields!Precio, 2)
-                //         oRs.MoveNext
-                //     Loop
-                //     End If
-                //     oRs.Close
-                //     oRsTmpProductos.AddNew
-                //     oRsTmpProductos.Fields!idproducto = oRsTmp!idproducto
-                //     oRsTmpProductos.Update
-                // End If
+                $lnidEstadoFacturacion = 1;
+                $lnImporteEnBoleta = 0;
+                $lbNuevoProducto = True;
+                if( 'oRsTmpProductos.RecordCount' > 0) {
+                    // oRsTmpProductos.MoveFirst
+                    // oRsTmpProductos.Find "idProducto=" & oRsTmp!idproducto
+                    // If oRsTmpProductos.EOF Then
+                    //     lbNuevoProducto = False
+                    // End If
+                }
+                if ($lbNuevoProducto==true){
+                    $oRs = ReglasFacturacion::FacturacionServicioPagosPorIdCuentaIdProducto($atencion->IdCuenta, $estancia->idProducto);
 
-                // Select Case lnComoSeTrabajaEnEstadoCuenta
-                // Case sghTrabajaSeguroSIS
-                //     lnCantidadSIS = lnCantidad
-                //     lnPrecioSIS = lnPrecioDespacho
-                //     lnImporteSIS = Round(lnCantidad * lnPrecioDespacho, 2)
-                //     lnTotalPagarEstancia = lnTotalPagarEstancia + lnImporteSIS
-                //     lnCantidadEstancia = lnCantidadSIS
-                //     lnPrecioEstancia = lnPrecioSIS
-                // Case sghTrabajaSeguroSOAT
-                //     lnCantidadSOAT = lnCantidad
-                //     lnPrecioSOAT = lnPrecioDespacho
-                //     lnImporteSOAT = Round(lnCantidad * lnPrecioDespacho, 2)
-                //     lnTotalPagarEstancia = lnTotalPagarEstancia + lnImporteSOAT
-                //     lnCantidadEstancia = lnCantidadSOAT
-                //     lnPrecioEstancia = lnPrecioSOAT
-                // Case sghTrabajaSeguroConvenios
-                //     lnPrecioCONV = lnPrecioDespacho
-                //     lcEsCONVENIO = "Si"
-                //     lnCantidadCONV = lnCantidad
-                //     lnImporteCONV = Round(lnCantidad * lnPrecioDespacho, 2)
-                //     lnTotalPagarEstancia = lnTotalPagarEstancia + lnImporteCONV
-                //     lnCantidadEstancia = lnCantidadCONV
-                //     lnPrecioEstancia = lnPrecioCONV
-                // Case Else           'exoneraciones/particular hospitalizado
-                //     lnImporteEXO = 0
-                //     lnCantidadPagar = lnCantidad
-                //     lnTotalPagar = Round(lnCantidad * lnPrecioDespacho, 2)
-                //     lnTotalPagarEstancia = lnTotalPagarEstancia + lnTotalPagar
-                //     lnCantidadEstancia = lnCantidadPagar
-                //     lnPrecioEstancia = lnPrecioDespacho
-                // End Select
+                    // dd('oRs', $oRs);
 
+                    // If oRs.RecordCount > 0 Then
+                    // oRs.MoveFirst
+                    // lnPrecioDespacho = oRs.Fields!Precio
+                    // lnidEstadoFacturacion = 4
+                    // Do While Not oRs.EOF
+                    //     lnImporteEnBoleta = Round(oRs.Fields!cantidad * oRs.Fields!Precio, 2)
+                    //     oRs.MoveNext
+                    // Loop
+                    // End If
+                    // oRs.Close
+                    // oRsTmpProductos.AddNew
+                    // $oRsTmpProductos.Fields!idproducto = oRsTmp!idproducto
+                    // oRsTmpProductos.Update
+                }
+
+                // dd($lnComoSeTrabajaEnEstadoCuenta);
+
+                switch($lnComoSeTrabajaEnEstadoCuenta) {
+                    case sghComoSeTrabajaEnEstadoCuentaLosSeguros::sghTrabajaSeguroSIS:
+                        $lnCantidadSIS = $lnCantidad;
+                        $lnPrecioSIS = $lnPrecioDespacho;
+                        $lnImporteSIS = round($lnCantidad * $lnPrecioDespacho, 2);
+                        $lnTotalPagarEstancia = $lnTotalPagarEstancia + $lnImporteSIS;
+                        $lnCantidadEstancia = $lnCantidadSIS;
+                        $lnPrecioEstancia = $lnPrecioSIS;
+                    case sghComoSeTrabajaEnEstadoCuentaLosSeguros::sghTrabajaSeguroSOAT:
+                        $lnCantidadSOAT = $lnCantidad;
+                        $lnPrecioSOAT = $lnPrecioDespacho;
+                        $lnImporteSOAT = round($lnCantidad * $lnPrecioDespacho, 2);
+                        $lnTotalPagarEstancia = $lnTotalPagarEstancia + $lnImporteSOAT;
+                        $lnCantidadEstancia = $lnCantidadSOAT;
+                        $lnPrecioEstancia = $lnPrecioSOAT;
+                    case sghComoSeTrabajaEnEstadoCuentaLosSeguros::sghTrabajaSeguroConvenios:
+                        $lnPrecioCONV = $lnPrecioDespacho;
+                        $lcEsCONVENIO = "Si";
+                        $lnCantidadCONV = $lnCantidad;
+                        $lnImporteCONV = round($lnCantidad * $lnPrecioDespacho, 2);
+                        $lnTotalPagarEstancia = $lnTotalPagarEstancia + $lnImporteCONV;
+                        $lnCantidadEstancia = $lnCantidadCONV;
+                        $lnPrecioEstancia = $lnPrecioCONV;
+                    default: //'exoneraciones/particular hospitalizado
+                        $lnImporteEXO = 0;
+                        $lnCantidadPagar = $lnCantidad;
+                        $lnTotalPagar = round($lnCantidad * $lnPrecioDespacho, 2);
+                        $lnTotalPagarEstancia = $lnTotalPagarEstancia + $lnTotalPagar;
+                        $lnCantidadEstancia = $lnCantidadPagar;
+                        $lnPrecioEstancia = $lnPrecioDespacho;
+                }
+                $item = (object)[];
                 // mrs_FacturacionProductos.AddNew
-                // $facturacionProductos->idproducto = oRsTmp!idproducto
-                // $facturacionProductos->Codigo = Trim(Str(oRsTmp!codigoSIS))
-                // $facturacionProductos->nombreProducto = Left(Trim(oRsTmp!nombreProducto), 254)
-                // $facturacionProductos->CantidadPagar = lnCantidad  'cantidad inicial (no varia) ' ver anterior codigo
-                // $facturacionProductos->PrecioUnitario = lnPrecioParticular    'rs!precio  'precio de venta
-                // $facturacionProductos->TotalPagar = Round(lnCantidad * lnPrecioParticular, 2)    'rs!Total
-                // $facturacionProductos->CantidadSIS = lnCantidadSIS
-                // $facturacionProductos->PrecioSIS = lnPrecioSIS
-                // $facturacionProductos->ImporteSIS = lnImporteSIS
-                // $facturacionProductos->CantidadSOAT = lnCantidadSOAT
-                // $facturacionProductos->PrecioSOAT = lnPrecioSOAT
-                // $facturacionProductos->ImporteSOAT = lnImporteSOAT
-                // $facturacionProductos->importeEXO = lnImporteEXO
-                // $facturacionProductos->IdPuntoCarga = sghPtoCargaAdmisionHospitalizacion
-                // $facturacionProductos->IdEstadoFacturacion = lnidEstadoFacturacion
-                // $facturacionProductos->cantidad = lnCantidadPagar 'cantidad a pagar en caja (varia)
-                // $facturacionProductos->totalPorPagar = lnTotalPagar  '(a pagar en caja)
-                // $facturacionProductos->idorden = 0
-                // $facturacionProductos->IdUsuarioAutorizaSeguro = 738
-                // $facturacionProductos->IdUsuarioAutorizaDevolucion = 738
-                // $facturacionProductos->IdTipoFinanciamiento = lnIdtipoFinanciamiento
-                // $facturacionProductos->PrecioConv = lnPrecioCONV
-                // $facturacionProductos->esConvenio = lcEsCONVENIO
-                // $facturacionProductos->FechaOrden = Date
-                // $facturacionProductos->cantidadConv = lnCantidadCONV
-                // $facturacionProductos->ImporteConv = lnImporteCONV
-                // $facturacionProductos->idFuenteFinanciamiento = lnIdFuenteFinanciamiento
-                // $facturacionProductos->ImporteEnBoleta = lnImporteEnBoleta
-                // $facturacionProductos->ComoSeTrabajaEnEstadoCuenta = lnComoSeTrabajaEnEstadoCuenta
-                // $facturacionProductos->fechaDespacho = Date
-                // $facturacionProductos->CantidadEstancia = lnCantidadEstancia
-                // $facturacionProductos->PrecioEstancia = lnPrecioEstancia
+                $item->idProducto = $estancia->idProducto;
+                // $facturacionProductos->Codigo = Trim(Str(oRsTmp!codigoSIS));
+                $item->Codigo = trim($estancia->producto->codigoSIS);
+                $item->nombreProducto = trim($estancia->producto->nombreProducto);
+                $item->CantidadPagar = $lnCantidad;  //'cantidad inicial (no varia) ' ver anterior codigo
+                $item->PrecioUnitario = $lnPrecioParticular;    //'rs!precio  'precio de venta
+                $item->TotalPagar = round($lnCantidad * $lnPrecioParticular, 2);    //'rs!Total
+                $item->CantidadSIS = $lnCantidadSIS;
+                $item->PrecioSIS = $lnPrecioSIS;
+                $item->ImporteSIS = $lnImporteSIS;
+                $item->CantidadSOAT = $lnCantidadSOAT;
+                $item->PrecioSOAT = $lnPrecioSOAT;
+                $item->ImporteSOAT = $lnImporteSOAT;
+                $item->importeEXO = $lnImporteEXO;
+                $item->IdPuntoCarga = sghPuntosCargaBasicos::sghPtoCargaAdmisionHospitalizacion;
+                $item->IdEstadoFacturacion = $lnidEstadoFacturacion;
+                $item->cantidad = $lnCantidadPagar; //'cantidad a pagar en caja (varia);
+                $item->totalPorPagar = $lnTotalPagar;  //'(a pagar en caja);
+                $item->idorden = 0;
+                $item->IdUsuarioAutorizaSeguro = 738;
+                $item->IdUsuarioAutorizaDevolucion = 738;
+                $item->IdTipoFinanciamiento = $lnIdtipoFinanciamiento;
+                $item->PrecioConv = $lnPrecioCONV;
+                $item->esConvenio = $lcEsCONVENIO;
+                $item->FechaOrden = now();
+                $item->cantidadConv = $lnCantidadCONV;
+                $item->ImporteConv = $lnImporteCONV;
+                $item->idFuenteFinanciamiento = $lnIdFuenteFinanciamiento;
+                $item->ImporteEnBoleta = $lnImporteEnBoleta;
+                $item->ComoSeTrabajaEnEstadoCuenta = $lnComoSeTrabajaEnEstadoCuenta;
+                $item->fechaDespacho = now();
+                $item->CantidadEstancia = $lnCantidadEstancia;
+                $item->PrecioEstancia = $lnPrecioEstancia;
+                $facturacionProductos[] = $item;
             }
+
+            dd('facturacionProductos', $facturacionProductos);
         }
         // oRsTmp.Close
         // If oRsTmpProductos.State = 1 Then oRsTmpProductos.Close
@@ -1023,5 +1056,7 @@ class AltaAdmin {
         // Set oRsTmp = Nothing
         // Set mo_ReglasCaja = Nothing
         // Set oRs = Nothing
+
+        dd('finish!');
     }
 }

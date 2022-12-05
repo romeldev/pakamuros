@@ -10,6 +10,13 @@ use Carbon\Carbon;
 
 class ReglasFacturacion
 {
+
+    public static function FacturacionServicioPagosPorIdCuentaIdProducto($IdCuentaAtencion, $IdProducto)
+    {
+        $data = Procedure::FacturacionServicioPagosPorIdCuentaIdProducto($IdCuentaAtencion, $IdProducto);
+        return $data;
+    }
+
     public static function TiposFinanciamientoDevuelveComoSeTrabajaEnEstadoCuenta($lnIdtipoFinanciamiento)
     {
         $tipoFinanciamiento = TipoFinanciamiento::find($lnIdtipoFinanciamiento);

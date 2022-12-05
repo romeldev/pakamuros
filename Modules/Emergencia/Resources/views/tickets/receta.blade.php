@@ -1,4 +1,4 @@
-@extends('emergencia::layouts.ticket2')
+@extends('emergencia::layouts.ticket')
 
 @section('content')
 

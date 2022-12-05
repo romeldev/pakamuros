@@ -4,27 +4,23 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-        <title>Ticket</title>
-    </head>
-    <body>
+        <title>Romel</title>
+
         <style>
 
-            @page { margin: 20px; }
+            /* @page { margin: 20px; } */
             /* body { margin: 10px; } */
 
-            body {
-                font-family: Arial, Helvetica, sans-serif;
-                font-size: 12px;
-                
-            }
+
 
             .text-center { text-align: center }
             .text-right { text-align: right }
 
             .text-bold {
-                font-weight: 600
+                font-weight: bold !important;
             }
 
+            .font-size-9 { font-size: 9px }
             .text-size-12 { font-size: 12px }
             .text-size-14 { font-size: 14px }
             .text-size-16 { font-size: 16px }
@@ -44,7 +40,15 @@
                 border-top: 1px dashed;
             }
 
+            body {
+                font-size: 10px !important;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+
         </style>
+    </head>
+    <body>
+
 
 
         @yield('content')
