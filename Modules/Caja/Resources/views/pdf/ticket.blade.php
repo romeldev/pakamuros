@@ -5,7 +5,7 @@
 
 <body>
     @if ($document->IdEstadoComprobante != 4)
-        <span class="stamp">Declined</span>
+        <watermarktext content="{{ $resource->estadoComprobante_text }}" alpha="0.5"/>
     @endif
     @include('pdf.common.header_ticket')
     <table width="100%">
@@ -53,7 +53,8 @@
             @foreach ($detalles as $detalle)
                 <tr>
                     @php($detalle = needle($detalle))
-                    <td class="style-detalles align-top text-center">{{ $detalle->Cantidad ?? $detalle->cantidad }}</td>
+                    <td class="style-detalles align-top text-center">{{ $detalle->Cantidad ?? $detalle->cantidad }}
+                    </td>
                     <td class="style-detalles">{{ $detalle->NombreProducto }}</td>
                     <td class="style-detalles align-top">{{ formatMoney($detalle->PrecioUnitario) }}</td>
                     <td class="text-center style-detalles align-top">
@@ -107,19 +108,21 @@
                 </td>
             </tr>
             <tr>
-                <td class="text-center font-size-9">CODÍGO HASH: {{ hash('ripemd160', $document->getQRInformation()) }}
+                <td class="text-center font-size-9">CODÍGO HASH:
+                    {{ hash('ripemd160', $document->getQRInformation()) }}
                 </td>
             </tr>
             <tr>
-                <td class="text-center font-size-9  pt-20">Representación impresa de la boleta de venta electrónica</td>
+                <td class="text-center font-size-9  pt-20">Representación impresa de la boleta de venta electrónica
+                </td>
             </tr>
             <tr>
-                <td class="text-center font-size-9">Autorizado mediante Resolución de Intendencia N° 000128-2021/SUNAT
+                <td class="text-center font-size-9">Autorizado mediante Resolución de Intendencia N°
+                    000128-2021/SUNAT
                 </td>
             </tr>
         </tbody>
     </table>
-
 </body>
 <style>
     .style-detalles {
@@ -128,24 +131,6 @@
 
     span {
         font-size: 9px;
-    }
-
-    .stamp {
-        font-size: 3rem;
-        font-weight: 700;
-        padding: 0.25rem 1rem;
-        text-transform: uppercase;
-        color: #D23 !important;
-        border: 0.5rem double #D23 !important;
-        transform: rotate(3deg) !important;
-        -webkit-mask-position: 2rem 3rem !important;
-        font-size: 2rem !important;
-        -webkit-mask-image: url('/img/grunge.png');
-        position: fixed;
-        top: 50%;
-        left: 45%;
-        /* bring your own prefixes */
-        transform: translate(-50%, -50%);
     }
 </style>
 
