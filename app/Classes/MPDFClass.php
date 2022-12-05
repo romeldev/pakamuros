@@ -15,7 +15,7 @@ class MPDFClass
     protected $mpdf;
     protected $config = [];
 
-    public function __construct($config = [])
+    public function __construct($config = [], $style=true)
     {
         $this->config = $config;
 
@@ -60,9 +60,11 @@ class MPDFClass
         $this->mpdf->showWatermarkImage  = $this->getConfig('show_watermark_image');
         $this->mpdf->watermark_font     = $this->getConfig('watermark_font');
         //$this->mpdf->watermarkTextAlpha = $this->getConfig('watermark_text_alpha');
-        $path_css = asset('css/style_pdf_print.css');
-        $stylesheet = file_get_contents($path_css);
-        $this->mpdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
+        if ($style) {
+            $path_css = asset('css/style_pdf_print.css');
+            $stylesheet = file_get_contents($path_css);
+            $this->mpdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
+        }
     }
 
     protected function getConfig($key)

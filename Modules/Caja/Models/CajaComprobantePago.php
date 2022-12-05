@@ -220,6 +220,7 @@ class CajaComprobantePago extends Model
         }
         // retrieve data from model or just static date
         $data['document'] = $this;
+        //return view("caja::pdf.ticket", $data);
         $pdf->loadView("caja::pdf.ticket", $data);
         $pageTotal = $pdf->getMpdf()->page;
         //change height of page
