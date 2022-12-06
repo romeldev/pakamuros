@@ -46,6 +46,12 @@ class AtencionResource extends JsonResource
 
             // RELACIONES
             'IdEstadoCuenta' => $this->cuenta->IdEstado,
+            'estancias' => $this->estancias->map(function($estancia) {
+                return [
+                    'IdEstancia' => $estancia->IdEstanciaHospitalaria,
+                    'Servicio' => $estancia->servicio->Nombre,
+                ];
+            }),
         ];
     }
 }

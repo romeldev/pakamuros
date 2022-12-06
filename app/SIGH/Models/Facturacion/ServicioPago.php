@@ -25,5 +25,10 @@ class ServicioPago extends ModelSIGH {
         'idProducto' => 'integer',
     ];
 
-    
+    public function ordenServicioPago()
+    {
+        return $this->belongsTo(OrdenServicioPago::class, 'idOrdenPago', 'idOrdenPago');
+    }
+
+
 }

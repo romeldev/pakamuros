@@ -2344,16 +2344,15 @@ __webpack_require__.r(__webpack_exports__);
   icon: "mdi-ambulance",
   clave: "KE",
   title: "Emergencia",
-  items: [{
+  items: [// {
+  //     icon: "mdi-file-document-outline",
+  //     title: "Zebra",
+  //     to: { name: "hospitalizacion.admision" },
+  //     clave: "AdmisionConsultorioEmerg",
+  // },
+  {
     icon: "mdi-file-document-outline",
-    title: "Zebra",
-    to: {
-      name: "hospitalizacion.admision"
-    },
-    clave: "AdmisionConsultorioEmerg"
-  }, {
-    icon: "mdi-file-document-outline",
-    title: "Admision (nueva)",
+    title: "Admisión",
     to: {
       name: "emer.admisiones"
     },

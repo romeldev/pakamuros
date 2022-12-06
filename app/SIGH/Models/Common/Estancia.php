@@ -72,8 +72,11 @@ class Estancia extends ModelSIGH {
 
     public function getFechaHoraDesocupacionAttribute()
     {
-        $fechaHora = $this->FechaDesocupacion->format('d-m-Y').' '.$this->HoraDesocupacion;
-        return Carbon::parse($fechaHora);
+        if($this->FechaDesocupacion){
+            $fechaHora = $this->FechaDesocupacion->format('d-m-Y').' '.$this->HoraDesocupacion;
+            return Carbon::parse($fechaHora);
+        }
+        return null;
     }
 
     public function getIdMedicoEnviaAttribute()
@@ -154,6 +157,17 @@ class Estancia extends ModelSIGH {
     public function producto()
     {
         return $this->belongsTo(CatalogoServicio::class, 'idProducto', 'IdProducto');
+    }
+
+    public static function anterior($IdEstancia): ?Estancia
+    {
+        $estancia = Estancia::find($IdEstancia);
+        $estanciaAnterior = Estancia::where('IdAtencion', $estancia->IdAtencion)
+            ->where('Secuencia', $estancia->Secuencia-1)
+            ->latest('Secuencia')
+            ->first();
+
+        return $estanciaAnterior;
     }
 
     public function ocuparCama2()

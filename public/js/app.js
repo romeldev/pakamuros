@@ -11215,6 +11215,11 @@ __webpack_require__.r(__webpack_exports__);
   path: "/spa/emergencia/atenciones",
   name: "emer.atenciones",
   component: __webpack_require__(/*! @moduleEmer/views/atenciones */ "./Modules/Emergencia/Resources/assets/js/views/atenciones.vue")["default"]
+}, // ANTENCION
+{
+  path: "/spa/emergencia/atencion/:id",
+  name: "emer.atencion",
+  component: __webpack_require__(/*! @moduleEmer/views/atencion */ "./Modules/Emergencia/Resources/assets/js/views/atencion.vue")["default"]
 }, // ESTANCIAS
 {
   path: "/spa/emergencia/atenciones/:id/estancias",
@@ -11460,6 +11465,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_admisiones_vue_vue_type_template_id_0762bea0___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_admisiones_vue_vue_type_template_id_0762bea0___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/views/atencion.vue":
+/*!*******************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/views/atencion.vue ***!
+  \*******************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _atencion_vue_vue_type_template_id_2036adaf___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./atencion.vue?vue&type=template&id=2036adaf& */ "./Modules/Emergencia/Resources/assets/js/views/atencion.vue?vue&type=template&id=2036adaf&");
+/* harmony import */ var _atencion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./atencion.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/views/atencion.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _atencion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _atencion_vue_vue_type_template_id_2036adaf___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _atencion_vue_vue_type_template_id_2036adaf___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Emergencia/Resources/assets/js/views/atencion.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/views/atencion.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/views/atencion.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_atencion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./atencion.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/atencion.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_atencion_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/views/atencion.vue?vue&type=template&id=2036adaf&":
+/*!**************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/views/atencion.vue?vue&type=template&id=2036adaf& ***!
+  \**************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_atencion_vue_vue_type_template_id_2036adaf___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../node_modules/vue-loader/lib??vue-loader-options!./atencion.vue?vue&type=template&id=2036adaf& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/atencion.vue?vue&type=template&id=2036adaf&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_atencion_vue_vue_type_template_id_2036adaf___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_atencion_vue_vue_type_template_id_2036adaf___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -34203,27 +34277,58 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
               case 7:
                 _yield$_this9$form$su = _context8.sent;
                 data = _yield$_this9$form$su.data;
-                return _context8.abrupt("return");
 
-              case 14:
-                _context8.prev = 14;
+                // return
+                if (_this9.action == 'create') {
+                  _this9.$toast('success', 'Atencion Registrada!');
+
+                  _this9.$emit('submited', {
+                    action: _this9.action,
+                    item: data.data,
+                    index: _this9.index
+                  });
+                } else if (_this9.action == 'edit') {
+                  _this9.$toast('success', 'Atencion Actualizada!');
+
+                  _this9.$emit('submited', {
+                    action: _this9.action,
+                    item: data.data,
+                    index: _this9.index
+                  });
+                } else if (_this9.action == 'delete') {
+                  _this9.$toast('info', 'Atencion Eliminada!');
+
+                  _this9.$emit('submited', {
+                    action: _this9.action,
+                    item: _this9.form.data(),
+                    index: _this9.index
+                  });
+                }
+
+                _this9.closeForm();
+
+                _context8.next = 16;
+                break;
+
+              case 13:
+                _context8.prev = 13;
                 _context8.t0 = _context8["catch"](0);
 
                 if (!_context8.t0.response || _context8.t0.response && _context8.t0.response.status != 422) {
                   _this9.$toast('error', _context8.t0.message);
                 }
 
-              case 17:
-                _context8.prev = 17;
+              case 16:
+                _context8.prev = 16;
                 _this9.saving = false;
-                return _context8.finish(17);
+                return _context8.finish(16);
 
-              case 20:
+              case 19:
               case "end":
                 return _context8.stop();
             }
           }
-        }, _callee8, null, [[0, 14, 17, 20]]);
+        }, _callee8, null, [[0, 13, 16, 19]]);
       }))();
     },
     getDeudas: function getDeudas() {
@@ -34535,12 +34640,61 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+// import CModalReportView from "../../../../../../../resources/js/components/common/CModalReportView.vue";
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
       icon: 'mdi-clipboard-file-outline',
       title: 'ADMISION DE EMERGENCIA',
       loading: false,
+      apiResource: 'hospitalizacion/admision',
       form: new Form({
         // Fecha: this.$moment().format('YYYY-MM-DD'),
         Fecha: null,
@@ -34589,7 +34743,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: '',
         value: 'actions',
-        width: 100,
+        width: 140,
         align: 'center'
       }],
       items: [],
@@ -34666,6 +34820,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     // this.clickCrud('create', null, null)
   },
   methods: {
+    printPulsera: function printPulsera(idAtencion) {
+      var idEstancia = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      this.$refs.don_mdl_rep_vw.openModal("/".concat(this.apiResource, "/print/").concat(idAtencion).concat(idEstancia ? "?idEstancia=" + idEstancia : ""));
+    },
     consultaSIS: function consultaSIS() {
       var _this = this;
 
@@ -36540,6 +36698,7 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
+//
 //
 //
 //
@@ -45418,6 +45577,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     IdTipoServicio: {
@@ -45465,6 +45625,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: 'Responsable',
         value: 'Empleado'
+      }, {
+        text: 'Atencion',
+        value: 'IdAtencion'
       }, {
         text: '',
         value: 'actions',
@@ -49430,6 +49593,110 @@ __webpack_require__.r(__webpack_exports__);
   components: {
     ResourceList: _components_Adminision_AdmisionList_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
     ResourceForm: _components_Adminision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/atencion.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/views/atencion.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      title: 'ATENCION',
+      menus: [{
+        text: 'ADMISION',
+        path: 'admision',
+        icon: 'mdi-file'
+      }, {
+        text: 'TRIAJE',
+        path: 'triaje',
+        icon: 'mdi-stethoscope'
+      }, {
+        text: 'CONSULTA',
+        path: 'consulta',
+        icon: 'mdi-clipboard-text-outline'
+      }, {
+        text: 'EVOLUCION',
+        path: 'evolucion',
+        icon: 'mdi-chart-line-variant'
+      }, {
+        text: 'ENFERMERIA',
+        path: 'enfermeria',
+        icon: 'mdi-bed'
+      }, {
+        text: 'DERIVACION',
+        path: 'derivacion',
+        icon: 'mdi-swap-horizontal'
+      }],
+      selectedItem: null,
+      IdAtencion: this.$route.params.id
+    };
+  },
+  created: function created() {
+    console.log('IdAtencion', this.IdAtencion);
+  },
+  computed: {
+    items: function items() {
+      var _this = this;
+
+      return this.menus.map(function (menu) {
+        return _objectSpread(_objectSpread({}, menu), {}, {
+          to: "/emergencia/atencion/".concat(_this.IdAtencion, "/").concat(menu.path)
+        });
+      });
+    }
   }
 });
 
@@ -211955,7 +212222,132 @@ var render = function() {
                           ])
                         ],
                         1
-                      )
+                      ),
+                      _vm._v(" "),
+                      item.estancias.length < 2
+                        ? _c(
+                            "v-btn",
+                            {
+                              attrs: { icon: "", small: "" },
+                              on: {
+                                click: function($event) {
+                                  return _vm.printPulsera(item.IdAtencion)
+                                }
+                              }
+                            },
+                            [
+                              _c("v-icon", { attrs: { small: "" } }, [
+                                _vm._v("mdi-printer")
+                              ])
+                            ],
+                            1
+                          )
+                        : _c(
+                            "v-menu",
+                            {
+                              attrs: { bottom: "", "offset-y": "" },
+                              scopedSlots: _vm._u(
+                                [
+                                  {
+                                    key: "activator",
+                                    fn: function(ref) {
+                                      var on = ref.on
+                                      var attrs = ref.attrs
+                                      return [
+                                        _c(
+                                          "v-btn",
+                                          _vm._g(
+                                            _vm._b(
+                                              {
+                                                staticClass: "ma-0",
+                                                attrs: {
+                                                  icon: "",
+                                                  color: "primary",
+                                                  small: ""
+                                                }
+                                              },
+                                              "v-btn",
+                                              attrs,
+                                              false
+                                            ),
+                                            on
+                                          ),
+                                          [
+                                            _c(
+                                              "v-icon",
+                                              { attrs: { small: "" } },
+                                              [
+                                                _vm._v(
+                                                  "\n                                mdi-printer\n                            "
+                                                )
+                                              ]
+                                            )
+                                          ],
+                                          1
+                                        )
+                                      ]
+                                    }
+                                  }
+                                ],
+                                null,
+                                true
+                              )
+                            },
+                            [
+                              _vm._v(" "),
+                              _c(
+                                "v-list",
+                                { attrs: { dense: "" } },
+                                _vm._l(item.estancias, function(
+                                  estancia,
+                                  index
+                                ) {
+                                  return _c(
+                                    "v-list-item",
+                                    {
+                                      key: index,
+                                      on: {
+                                        click: function($event) {
+                                          return _vm.printPulsera(
+                                            item.IdAtencion,
+                                            estancia.IdEstancia
+                                          )
+                                        }
+                                      }
+                                    },
+                                    [
+                                      _c(
+                                        "v-list-item-title",
+                                        { staticClass: "success--text" },
+                                        [
+                                          _c(
+                                            "v-icon",
+                                            {
+                                              attrs: {
+                                                left: "",
+                                                "x-small": "",
+                                                color: "success"
+                                              }
+                                            },
+                                            [_vm._v(" mdi-printer ")]
+                                          ),
+                                          _vm._v(
+                                            "\n                        " +
+                                              _vm._s(estancia.Servicio) +
+                                              "\n                        "
+                                          )
+                                        ],
+                                        1
+                                      )
+                                    ],
+                                    1
+                                  )
+                                }),
+                                1
+                              )
+                            ],
+                            1
+                          )
                     ]
                   }
                 }
@@ -211966,7 +212358,9 @@ var render = function() {
           })
         ],
         1
-      )
+      ),
+      _vm._v(" "),
+      _c("c-modal-report-view", { ref: "don_mdl_rep_vw" })
     ],
     1
   )
@@ -214126,39 +214520,6 @@ var render = function() {
                             "v-list",
                             { attrs: { dense: "" } },
                             [
-                              item.LlegoAlServicio
-                                ? _c(
-                                    "v-list-item",
-                                    {
-                                      on: {
-                                        click: function($event) {
-                                          return _vm.openEstanciaForm(
-                                            "create",
-                                            item,
-                                            index
-                                          )
-                                        }
-                                      }
-                                    },
-                                    [
-                                      _c(
-                                        "v-list-item-icon",
-                                        [
-                                          _c("v-icon", [
-                                            _vm._v("mdi-swap-horizontal")
-                                          ])
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c("v-list-item-title", [
-                                        _vm._v("Derivar a Servicio.")
-                                      ])
-                                    ],
-                                    1
-                                  )
-                                : _vm._e(),
-                              _vm._v(" "),
                               !item.LlegoAlServicio
                                 ? _c(
                                     "v-list-item",
@@ -214290,7 +214651,9 @@ var render = function() {
                                     1
                                   ),
                                   _vm._v(" "),
-                                  _c("v-list-item-title", [_vm._v("Estancias")])
+                                  _c("v-list-item-title", [
+                                    _vm._v("Derivacion")
+                                  ])
                                 ],
                                 1
                               )
@@ -223793,34 +224156,68 @@ var render = function() {
             scopedSlots: _vm._u(
               [
                 {
+                  key: "item.IdAtencion",
+                  fn: function(ref) {
+                    var item = ref.item
+                    return [
+                      item.IdAtencion
+                        ? _c(
+                            "v-chip",
+                            {
+                              attrs: { small: "", color: "primary" },
+                              on: {
+                                click: function($event) {
+                                  return _vm.$router.push({
+                                    name: "emer.atencion",
+                                    params: { id: item.IdAtencion }
+                                  })
+                                }
+                              }
+                            },
+                            [
+                              _vm._v(
+                                "\n                    " +
+                                  _vm._s(item.IdAtencion) +
+                                  "\n                "
+                              )
+                            ]
+                          )
+                        : _vm._e()
+                    ]
+                  }
+                },
+                {
                   key: "item.created_at",
                   fn: function(ref) {
                     var item = ref.item
                     return [
                       _vm._v(
                         "\n                " +
-                          _vm._s(_vm._f("moment")(item.created_at, "L LT")) +
+                          _vm._s(
+                            _vm._f("moment")(
+                              item.created_at,
+                              "DD/MM/YYYY hh:mm A"
+                            )
+                          ) +
                           "\n            "
                       )
                     ]
                   }
                 },
                 {
-                  key: "item.ServicioEnvio",
+                  key: "item.Servicio",
                   fn: function(ref) {
                     var item = ref.item
                     return [
-                      item.SeEnviaAServicio
+                      item.TipoAtencion == 2
                         ? _c("span", [
                             _vm._v(
                               "\n                    " +
-                                _vm._s(item.ServicioEnvio) +
+                                _vm._s(item.Servicio) +
                                 "\n                "
                             )
                           ])
-                        : _c("span", [
-                            _vm._v("\n                    NO\n                ")
-                          ])
+                        : _vm._e()
                     ]
                   }
                 },
@@ -227262,6 +227659,111 @@ var render = function() {
           }
         }
       })
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/atencion.vue?vue&type=template&id=2036adaf&":
+/*!********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/views/atencion.vue?vue&type=template&id=2036adaf& ***!
+  \********************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    { staticClass: "d-flex mt-2" },
+    [
+      _c(
+        "v-card",
+        { attrs: { width: "300px", tile: "" } },
+        [
+          _c(
+            "v-list",
+            { attrs: { dense: "" } },
+            [
+              _c("v-subheader", [
+                _vm._v(_vm._s(_vm.title) + " " + _vm._s(_vm.IdAtencion))
+              ]),
+              _vm._v(" "),
+              _c(
+                "v-list-item-group",
+                {
+                  attrs: { color: "primary", "no-action": "" },
+                  model: {
+                    value: _vm.selectedItem,
+                    callback: function($$v) {
+                      _vm.selectedItem = $$v
+                    },
+                    expression: "selectedItem"
+                  }
+                },
+                _vm._l(_vm.items, function(item, i) {
+                  return _c(
+                    "v-list-item",
+                    { key: i, attrs: { to: item.to, router: "", exact: "" } },
+                    [
+                      _c(
+                        "v-list-item-icon",
+                        [
+                          _c("v-icon", {
+                            domProps: { textContent: _vm._s(item.icon) }
+                          })
+                        ],
+                        1
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-list-item-content",
+                        [
+                          _vm._v(
+                            "\n                    " +
+                              _vm._s(item.to) +
+                              "\n                    "
+                          ),
+                          _c("v-list-item-title", {
+                            domProps: { textContent: _vm._s(item.text) }
+                          })
+                        ],
+                        1
+                      )
+                    ],
+                    1
+                  )
+                }),
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-card",
+        {
+          staticClass: "ml-3",
+          attrs: { width: "100%", tile: "", outlined: "" }
+        },
+        [_c("router-view")],
+        1
+      )
     ],
     1
   )
@@ -345153,18 +345655,8 @@ if (token) {
 
 
 window.Pusher = __webpack_require__(/*! pusher-js */ "./node_modules/pusher-js/dist/web/pusher.js");
-window.Echo = new laravel_echo__WEBPACK_IMPORTED_MODULE_0__["default"]({
-  broadcaster: 'pusher',
-  key: "a780fbb9fdb4016bd2e7",
-  cluster: "eu",
-  wsHost: window.location.hostname,
-  wsPort: 6001,
-  //wssPort: 6001,
-  disableStats: true,
-  encrypted: false,
-  //enabledTransports: ['ws','wss'],
-  enabledTransports: ['ws']
-});
+
+if (false) {}
 
 /***/ }),
 

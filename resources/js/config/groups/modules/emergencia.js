@@ -3,15 +3,15 @@ export default {
     clave: "KE",
     title: "Emergencia",
     items: [
+        // {
+        //     icon: "mdi-file-document-outline",
+        //     title: "Zebra",
+        //     to: { name: "hospitalizacion.admision" },
+        //     clave: "AdmisionConsultorioEmerg",
+        // },
         {
             icon: "mdi-file-document-outline",
-            title: "Zebra",
-            to: { name: "hospitalizacion.admision" },
-            clave: "AdmisionConsultorioEmerg",
-        },
-        {
-            icon: "mdi-file-document-outline",
-            title: "Admision (nueva)",
+            title: "Admisión",
             to: {name: "emer.admisiones"},
             clave: "AdmisionConsultorioEmerg",
         },

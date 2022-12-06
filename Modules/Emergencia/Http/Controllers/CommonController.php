@@ -448,8 +448,10 @@ class CommonController extends Controller
 
         if($IdTipoServicio){
             $data['origenes'] = OrigenAtencion::where('IdTipoServicio', $IdTipoServicio)->displaySelect();
-            $data['servicios'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->whereNotIn('IdServicio', [299, 1359])->displaySelect();
-            $data['serviciosTriaje'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->whereIn('IdServicio', [299, 1359])->displaySelect();
+            // $data['servicios'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->whereNotIn('IdServicio', [299, 1359])->displaySelect();
+            $data['servicios'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->where('EsTriaje', false)->displaySelect();
+            // $data['serviciosTriaje'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->whereIn('IdServicio', [299, 1359])->displaySelect();
+            $data['serviciosTriaje'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->where('EsTriaje', true)->displaySelect();
         }else{
             $data['origenes'] = [];
             $data['servicios'] = [];

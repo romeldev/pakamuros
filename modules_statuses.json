@@ -9,5 +9,6 @@
     "CentroQuirurgico": true,
     "ConsultaExterna": true,
     "Repo": true,
-    "Caja": true
+    "Caja": true,
+    "AddEsTriajeColumnServiciosTable": true
 }

@@ -22,6 +22,14 @@ export default [
         name: "emer.atenciones",
         component: require('@moduleEmer/views/atenciones').default,
     },
+
+    // ANTENCION
+    {
+        path: "/spa/emergencia/atencion/:id",
+        name: "emer.atencion",
+        component: require('@moduleEmer/views/atencion').default,
+    },
+
     // ESTANCIAS
     {
         path: "/spa/emergencia/atenciones/:id/estancias",

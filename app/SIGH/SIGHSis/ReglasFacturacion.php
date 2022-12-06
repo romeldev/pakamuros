@@ -6,6 +6,7 @@ use App\Services\Procedure;
 use App\SIGH\Models\Common\FactCatalogoServiciosHosp;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Facturacion\ServicioPago;
 use Carbon\Carbon;
 
 class ReglasFacturacion
@@ -13,6 +14,22 @@ class ReglasFacturacion
 
     public static function FacturacionServicioPagosPorIdCuentaIdProducto($IdCuentaAtencion, $IdProducto)
     {
+        $data = ServicioPago::with([
+            'ordenServicioPago' => function($query) {
+                return $query->with('ordenServicio')->where('idComprobantePago', '>', 0)
+                ->where('IdEstadoFacturacion', 4);
+            }
+        ])
+        ->whereHas('ordenServicioPago', function($query) {
+            return $query->where('idComprobantePago', '>', 0)
+                ->where('IdEstadoFacturacion', 4);
+        })
+        ->whereHas('ordenServicioPago.ordenServicio', function($query) use($IdCuentaAtencion) {
+            return $query->where('IdCuentaAtencion', $IdCuentaAtencion);
+        })
+        ->where('idProducto', $IdProducto)
+        ->get();
+
         $data = Procedure::FacturacionServicioPagosPorIdCuentaIdProducto($IdCuentaAtencion, $IdProducto);
         return $data;
     }

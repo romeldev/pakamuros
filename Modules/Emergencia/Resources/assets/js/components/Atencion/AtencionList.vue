@@ -120,14 +120,14 @@
                         </template>
 
                         <v-list dense>
-                            <v-list-item @click="openEstanciaForm('create', item, index)"
+                            <!-- <v-list-item @click="openEstanciaForm('create', item, index)"
                                 v-if="item.LlegoAlServicio"
                             >
                                 <v-list-item-icon>
                                     <v-icon>mdi-swap-horizontal</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Derivar a Servicio.</v-list-item-title>
-                            </v-list-item>
+                            </v-list-item> -->
                             <v-list-item @click="openEstanciaForm('receive', item, index)"
                                 v-if="!item.LlegoAlServicio"
                             >
@@ -163,7 +163,8 @@
                                 <v-list-item-icon>
                                     <v-icon>mdi-home-group</v-icon>
                                 </v-list-item-icon>
-                                <v-list-item-title>Estancias</v-list-item-title>
+                                <!-- <v-list-item-title>Estancias</v-list-item-title> -->
+                                <v-list-item-title>Derivacion</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>

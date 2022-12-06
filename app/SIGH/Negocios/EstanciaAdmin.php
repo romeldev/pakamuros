@@ -101,14 +101,36 @@ class EstanciaAdmin extends Estancia {
         $this->IdCama = $IdCama;
         $this->save();
 
-        dd('calcular los dias en la estancia anterior');
+        // dd('calcular los dias en la estancia anterior');
+        // $estanciaAnterior = $this->atencion->estancias()
+        //     ->where('IdEstanciaHospitalaria', '<>', $this->IdEstanciaHospitalaria)
+        //     ->latest('Secuencia')->first();
+        $estanciaAnterior = Estancia::anterior($this->IdEstanciaHospitalaria);
+
+        if($estanciaAnterior) {
+            $estanciaAnterior->FechaDesocupacion = now()->format('Y-m-d');
+            $estanciaAnterior->HoraDesocupacion = now()->format('h:i');
+            $estanciaAnterior->DiasEstancia = $estanciaAnterior->calDiasEstancia();
+            $estanciaAnterior->save();
+        }
+        // dd('estanciaAnterior', $estanciaAnterior->toArray());
 
         if($this->IdCama){
             Cama::ocupar($this->IdCama, $this->atencion->IdPaciente);
         }else {
-            dd('el servicio actual no require cama pero se libera al paciente de las camas');
+            // dd('el servicio actual no require cama pero se libera al paciente de las camas');
             Cama::desocupar($this->atencion->IdPaciente);
         }
         return $this;
+    }
+
+    public function estanciaAnterior()
+    {
+        $estancia = \App\SIGH\Models\Common\Estancia::where('IdAtencion', $this->IdAtencion)
+            ->where('Secuencia', $this->Secuencia-1)
+            ->latest('Secuencia')
+            ->first();
+
+        dd('estancia', $estancia);
     }
 }

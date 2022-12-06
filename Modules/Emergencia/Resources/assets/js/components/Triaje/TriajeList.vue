@@ -14,7 +14,6 @@
                         Nuevo
                     </v-btn>
                 </v-col>
-
                 <v-col cols="12">
                     <v-row>
                         <!-- IdTriaje -->
@@ -29,7 +28,6 @@
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
-
                         <!-- NroDocumento -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
@@ -42,7 +40,6 @@
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
-
                         <!-- ApellidosNombres -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
@@ -84,17 +81,21 @@
                 :server-items-length="totalItems"
                 mobile-breakpoint="0"
             >
+                <template v-slot:[`item.IdAtencion`]="{ item }" >
+                    <v-chip small color="primary" v-if="item.IdAtencion" @click="$router.push({name: 'emer.atencion', params: {id: item.IdAtencion} })">
+                        {{ item.IdAtencion }}
+                    </v-chip>
+                </template>
+
                 <template v-slot:[`item.created_at`]="{ item }" >
-                    {{ item.created_at | moment('L LT')}}
+                    {{ item.created_at | moment('DD/MM/YYYY hh:mm A')}}
                 </template>
-                <template v-slot:[`item.ServicioEnvio`]="{ item }" >
-                    <span v-if="item.SeEnviaAServicio">
-                        {{ item.ServicioEnvio }}
-                    </span>
-                    <span v-else>
-                        NO
+                <template v-slot:[`item.Servicio`]="{ item }" >
+                    <span v-if="item.TipoAtencion==2">
+                        {{ item.Servicio }}
                     </span>
                 </template>
+
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -174,6 +175,7 @@ export default {
                 { text: 'T.Atencion', value: 'TipoAtencionText' },
                 { text: 'Servicio.Deriv', value: 'Servicio' },
                 { text: 'Responsable', value: 'Empleado' },
+                { text: 'Atencion', value: 'IdAtencion' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
