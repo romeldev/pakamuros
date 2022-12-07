@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporte_ici_mensual" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b6307604-3498-4a58-afe7-fd4d604e8795">
 	<property name="ireport.zoom" value="2.0"/>
-	<property name="ireport.x" value="624"/>
+	<property name="ireport.x" value="169"/>
 	<property name="ireport.y" value="101"/>
 	<parameter name="codigo_pre" class="java.lang.String">
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
@@ -16,7 +16,7 @@
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
 	</parameter>
 	<queryString>
-		<![CDATA[select * from SIGH.dbo.HGJ_VIEW_REPORTE_ICI_MENSUAL
+		<![CDATA[select * from SISJAEN.dbo.HGJ_VIEW_REPORTE_ICI_MENSUAL
 where codigo_pre = $P{codigo_pre} and tipsum = 'S' and annomes = $P{annomes}
 order by nombre_medicamento asc]]>
 	</queryString>
@@ -75,21 +75,21 @@ order by nombre_medicamento asc]]>
 	<field name="corregido" class="java.lang.Integer"/>
 	<field name="obs" class="java.lang.String"/>
 	<field name="nombre_medicamento" class="java.lang.String"/>
-	<field name="subtotal_saldo" class="java.lang.Double"/>
-	<field name="subtotal_ingresos" class="java.lang.Double"/>
-	<field name="subtotal_ventas" class="java.lang.Double"/>
-	<field name="subtotal_sis" class="java.lang.Double"/>
-	<field name="subtotal_intersan" class="java.lang.Double"/>
-	<field name="subtotal_fac_perd" class="java.lang.Double"/>
-	<field name="subtotal_defnac" class="java.lang.Double"/>
-	<field name="subtotal_exo" class="java.lang.Double"/>
-	<field name="subtotal_soat" class="java.lang.Double"/>
-	<field name="subtotal_credhosp" class="java.lang.Double"/>
-	<field name="subtotal_otr_conv" class="java.lang.Double"/>
-	<field name="subtotal_vencido" class="java.lang.Double"/>
-	<field name="subtotal_merma" class="java.lang.Double"/>
-	<field name="subtotal_otras_salidas" class="java.lang.Double"/>
-	<field name="subtotal_stockfin" class="java.lang.Double"/>
+	<field name="subtotal_saldo" class="java.math.BigDecimal"/>
+	<field name="subtotal_ingresos" class="java.math.BigDecimal"/>
+	<field name="subtotal_ventas" class="java.math.BigDecimal"/>
+	<field name="subtotal_sis" class="java.math.BigDecimal"/>
+	<field name="subtotal_intersan" class="java.math.BigDecimal"/>
+	<field name="subtotal_fac_perd" class="java.math.BigDecimal"/>
+	<field name="subtotal_defnac" class="java.math.BigDecimal"/>
+	<field name="subtotal_exo" class="java.math.BigDecimal"/>
+	<field name="subtotal_soat" class="java.math.BigDecimal"/>
+	<field name="subtotal_credhosp" class="java.math.BigDecimal"/>
+	<field name="subtotal_otr_conv" class="java.math.BigDecimal"/>
+	<field name="subtotal_vencido" class="java.math.BigDecimal"/>
+	<field name="subtotal_merma" class="java.math.BigDecimal"/>
+	<field name="subtotal_otras_salidas" class="java.math.BigDecimal"/>
+	<field name="subtotal_stockfin" class="java.math.BigDecimal"/>
 	<field name="forma_farmaceutica" class="java.lang.String"/>
 	<field name="subtotal_distri" class="java.lang.Double"/>
 	<field name="rec_vtas" class="java.lang.Integer"/>
@@ -101,6 +101,14 @@ order by nombre_medicamento asc]]>
 	<field name="rec_crehos" class="java.lang.Integer"/>
 	<field name="rec_otrcon" class="java.lang.Integer"/>
 	<field name="estado" class="java.lang.Integer"/>
+	<field name="subtotal_reingre" class="java.math.BigDecimal"/>
+	<field name="subtotal_transf" class="java.math.BigDecimal"/>
+	<field name="subtotal_ventainst" class="java.math.BigDecimal"/>
+	<field name="subtotal_do_saldo" class="java.math.BigDecimal"/>
+	<field name="subtotal_do_ingre" class="java.math.BigDecimal"/>
+	<field name="subtotal_do_con" class="java.math.BigDecimal"/>
+	<field name="subtotal_do_otr" class="java.math.BigDecimal"/>
+	<field name="subtotal_do_stk" class="java.math.BigDecimal"/>
 	<variable name="subtotal_saldo_1" class="java.lang.Double" calculation="Sum">
 		<variableExpression><![CDATA[$F{subtotal_saldo}]]></variableExpression>
 	</variable>
