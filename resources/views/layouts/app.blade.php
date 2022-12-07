@@ -35,7 +35,6 @@
         .bk-img {
             width: 100%;
             height: 100vh;
-            opacity: 0.9;
             /*margin-top: 5rem;*/
         }
         .bg-white-03 {

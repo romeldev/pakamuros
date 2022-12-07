@@ -85,7 +85,6 @@
         img {
             width: 100%;
             height: 100vh;
-            opacity: 0.9;
         }
     </style>
 </head>
