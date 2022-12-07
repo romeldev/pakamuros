@@ -11458,6 +11458,9 @@ __webpack_require__.r(__webpack_exports__);
   namespaced: true,
   state: {
     IdAtencion: null,
+    atencion: {
+      paciente: {}
+    },
     atencionLoaded: false,
     estancias: [],
     estanciasLoaded: false,
@@ -37811,15 +37814,55 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     atencion: function atencion(state) {
       return state.emergencia.atencion.atencion;
     }
-  })),
+  })), {}, {
+    paciente: function paciente() {
+      var _this$atencion$pacien;
+
+      return (_this$atencion$pacien = this.atencion.paciente) !== null && _this$atencion$pacien !== void 0 ? _this$atencion$pacien : {};
+    },
+    pacienteText: function pacienteText() {
+      var parts = [this.paciente.ApellidosNombres, this.paciente.Sexo, this.paciente.EdadText];
+      return parts.join(" | ");
+    },
+    sexoIcon: function sexoIcon() {
+      return this.paciente.IdTipoSexo == 1 ? 'mdi-human-male' : 'mdi-human-female';
+    },
+    sexoColor: function sexoColor() {
+      return this.paciente.IdTipoSexo == 1 ? 'blue' : 'pink';
+    }
+  }),
   mounted: function mounted() {
-    console.log(this.$store.emergencia);
+    console.log(this.$store.state.emergencia.atencion);
   }
 });
 
@@ -50716,6 +50759,79 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -50728,6 +50844,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       group: null,
       title: 'ATENCION',
       fab: null,
+      menu: null,
       menus: [{
         text: 'ADMISION',
         path: 'emer.atencion.admision',
@@ -216017,9 +216134,70 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _c(
-    "v-card",
-    { attrs: { color: "info" } },
-    [_c("v-card-text", [_c("pre", [_vm._v(_vm._s(_vm.atencion))])])],
+    "v-alert",
+    { attrs: { icon: "mdi-file", prominent: "", text: "", type: "info" } },
+    [
+      _c(
+        "v-row",
+        [
+          _c(
+            "v-col",
+            { attrs: { cols: "12", sm: "6" } },
+            [
+              _c(
+                "v-chip",
+                {
+                  staticClass: "ma-2",
+                  attrs: { color: "green", "text-color": "white" }
+                },
+                [
+                  _vm._v(
+                    "\n                Cuenta: #" +
+                      _vm._s(_vm.atencion.IdCuenta) +
+                      "\n            "
+                  )
+                ]
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-col",
+            { attrs: { cols: "12", sm: "6" } },
+            [
+              _vm.atencion.paciente.IdTipoSexo
+                ? _c("v-icon", {
+                    attrs: {
+                      color: _vm.paciente.IdTipoSexo == 1 ? "blue" : "pink",
+                      left: ""
+                    },
+                    domProps: {
+                      innerHTML: _vm._s(
+                        _vm.paciente.IdTipoSexo == 1
+                          ? "mdi-human-male"
+                          : "mdi-human-female"
+                      )
+                    }
+                  })
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.atencion.paciente.IdTipoSexo
+                ? _c("span", [
+                    _vm._v(
+                      "\n                " +
+                        _vm._s(_vm.pacienteText) +
+                        "\n            "
+                    )
+                  ])
+                : _vm._e()
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
     1
   )
 }
@@ -229221,19 +229399,124 @@ var render = function() {
       _c("router-view"),
       _vm._v(" "),
       _c(
-        "v-btn",
+        "v-speed-dial",
         {
-          staticClass: "v-btn--example",
-          attrs: {
-            fab: "",
-            large: "",
-            dark: "",
-            bottom: "",
-            right: "",
-            fixed: ""
+          staticStyle: { "margin-top": "100px", width: "180px" },
+          attrs: { bottom: "", right: "", fixed: "", direction: "top" },
+          scopedSlots: _vm._u([
+            {
+              key: "activator",
+              fn: function() {
+                return [
+                  _c(
+                    "v-btn",
+                    {
+                      staticStyle: { "margin-left": "120px" },
+                      attrs: { color: "blue darken-2", dark: "", fab: "" },
+                      model: {
+                        value: _vm.fab,
+                        callback: function($$v) {
+                          _vm.fab = $$v
+                        },
+                        expression: "fab"
+                      }
+                    },
+                    [
+                      _c("v-icon", [
+                        _vm._v(
+                          "\n                    " +
+                            _vm._s(
+                              _vm.fab ? "mdi-close" : "mdi-account-circle"
+                            ) +
+                            "\n                "
+                        )
+                      ])
+                    ],
+                    1
+                  )
+                ]
+              },
+              proxy: true
+            }
+          ]),
+          model: {
+            value: _vm.fab,
+            callback: function($$v) {
+              _vm.fab = $$v
+            },
+            expression: "fab"
           }
         },
-        [_c("v-icon", [_vm._v("mdi-magnify")])],
+        [
+          _vm._v(" "),
+          _c(
+            "v-card",
+            { attrs: { width: "300px", tile: "" } },
+            [
+              _c(
+                "v-list",
+                { attrs: { dense: "" } },
+                [
+                  _c("v-subheader", [
+                    _vm._v(_vm._s(_vm.title) + " " + _vm._s(_vm.IdAtencion))
+                  ]),
+                  _vm._v(" "),
+                  _c(
+                    "v-list-item-group",
+                    {
+                      attrs: { color: "primary", "no-action": "" },
+                      model: {
+                        value: _vm.selectedItem,
+                        callback: function($$v) {
+                          _vm.selectedItem = $$v
+                        },
+                        expression: "selectedItem"
+                      }
+                    },
+                    _vm._l(_vm.menus, function(item, i) {
+                      return _c(
+                        "v-list-item",
+                        {
+                          key: i,
+                          attrs: {
+                            to: { name: item.path },
+                            router: "",
+                            exact: ""
+                          }
+                        },
+                        [
+                          _c(
+                            "v-list-item-icon",
+                            [
+                              _c("v-icon", {
+                                domProps: { textContent: _vm._s(item.icon) }
+                              })
+                            ],
+                            1
+                          ),
+                          _vm._v(" "),
+                          _c(
+                            "v-list-item-content",
+                            [
+                              _c("v-list-item-title", {
+                                domProps: { textContent: _vm._s(item.text) }
+                              })
+                            ],
+                            1
+                          )
+                        ],
+                        1
+                      )
+                    }),
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
         1
       )
     ],

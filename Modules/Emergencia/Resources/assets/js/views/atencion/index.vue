@@ -37,8 +37,7 @@
 
         <router-view />
 
-
-        <v-btn
+        <!-- <v-btn
             fab
             large
             dark
@@ -47,9 +46,83 @@
             fixed
         >
             <v-icon>mdi-magnify</v-icon>
-        </v-btn>
+        </v-btn> -->
 
-        <!-- <button type="button" aria-label="Scroll to top" title="Scroll to top" class="v-btn v-btn--bottom v-btn--contained v-btn--fab v-btn--fixed v-btn--right v-btn--round theme--dark v-size--large red" style="transform-origin: center center;"><span class="v-btn__content"><i aria-hidden="true" class="v-icon notranslate mdi mdi-chevron-up theme--dark"></i></span></button> -->
+        <v-speed-dial
+            v-model="fab"
+            bottom
+            right
+            fixed
+            style="margin-top: 100px; width: 180px;"
+            direction="top"
+        >
+            <template v-slot:activator>
+                <v-btn
+                    v-model="fab"
+                    color="blue darken-2"
+                    dark
+                    fab
+                    style="margin-left: 120px;"
+                >
+                    <v-icon>
+                        {{ fab? 'mdi-close': 'mdi-account-circle' }}
+                    </v-icon>
+                </v-btn>
+            </template>
+
+            <v-card  width="300px" tile>
+                <v-list dense>
+                    <v-subheader>{{title}} {{ IdAtencion }}</v-subheader>
+                    <v-list-item-group
+                        v-model="selectedItem"
+                        color="primary"
+                        no-action
+                    >
+                        <v-list-item
+                            v-for="(item, i) in menus"
+                            :key="i"
+                            :to="{name: item.path }"
+                            router
+                            exact
+                        >
+                            <v-list-item-icon>
+                                <v-icon v-text="item.icon"></v-icon>
+                            </v-list-item-icon>
+                            <v-list-item-content>
+                                <v-list-item-title v-text="item.text"></v-list-item-title>
+                            </v-list-item-content>
+                        </v-list-item>
+                    </v-list-item-group>
+                </v-list>
+            </v-card>
+            <!-- <v-btn
+                fab
+                dark
+                small
+                color="green"
+            >
+                <v-icon>mdi-pencil</v-icon>
+            </v-btn>
+            <v-btn
+                fab
+                dark
+                small
+                color="indigo"
+            >
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
+            <v-btn
+                fab
+                dark
+                small
+                color="red"
+            >
+                <v-icon>mdi-delete</v-icon>
+            </v-btn> -->
+        </v-speed-dial>
+
+
+
 
     </div>
 
@@ -71,6 +144,7 @@ export default {
             group: null,
             title: 'ATENCION',
             fab: null,
+            menu: null,
             menus: [
                 { text: 'ADMISION', path: 'emer.atencion.admision', icon: 'mdi-file' },
                 { text: 'TRIAJE', path: 'emer.atencion.triaje', icon: 'mdi-stethoscope' },
