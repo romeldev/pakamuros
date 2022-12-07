@@ -34,9 +34,9 @@
 
         .bk-img {
             width: 100%;
-            height: 90vh;
+            height: 100vh;
             opacity: 0.9;
-            margin-top: 5rem;
+            /*margin-top: 5rem;*/
         }
         .bg-white-03 {
             background-color: rgba(255, 255, 255, 0.3);
@@ -48,7 +48,7 @@
     <div id="app" class="bk_container">
         <img class="bk-img" src="{{ asset('img/background.jpg') }}" alt="background" width="100vw" height="100vh">
         <div class="bk_center">
-            <nav class="navbar navbar-expand-md navbar-light bg-white-03 shadow-sm">
+            <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
                 <div class="container">
                     <a class="navbar-brand" href="{{ url('/') }}">
                         {{ config('app.name', 'Laravel') }}
