@@ -82,21 +82,30 @@
             font-size: 18px;
         }
 
-        img {
+        .bk_img {
             width: 100%;
             height: 100vh;
+        }
+
+        .pez_img {
+            position: absolute;
+            text-align: center;
+            top: 10%;
+            right: 5%;
+            opacity: 0.5;
         }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <img src="{{ asset('img/background.jpg') }}" alt="background" width="100vw" height="100vh">
+        <img class="bk_img" src="{{ asset('img/background.jpg') }}" alt="background">
+        <img class="pez_img" src="{{ asset('img/carachama.png') }}" alt="carachama">
         <div class="flex-center position-ref full-height center">
             @if (Route::has('login'))
                 <div class="top-right links">
                     @auth
-                       <a href="{{ url('/spa') }}"><b>Inicio</b></a>
+                        <a href="{{ url('/spa') }}"><b>Inicio</b></a>
                     @else
                         <a href="{{ route('login') }}"><b>INICIAR SESIÓN</b></a>
                     @endauth
