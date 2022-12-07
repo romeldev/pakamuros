@@ -91,8 +91,20 @@
             position: absolute;
             text-align: center;
             top: 10%;
-            right: 5%;
+            right: 0%;
             opacity: 0.5;
+        }
+
+        .pez_img:hover {
+            -webkit-transform: scaleX(-1);
+            transform: scaleX(-1);
+            opacity: 0.8;
+        }
+
+        @media only screen and (min-width: 600px) {
+            .pez_img {
+                right: 20%;
+            }
         }
     </style>
 </head>
@@ -100,7 +112,6 @@
 <body>
     <div class="container">
         <img class="bk_img" src="{{ asset('img/background.jpg') }}" alt="background">
-        <img class="pez_img" src="{{ asset('img/carachama.png') }}" alt="carachama">
         <div class="flex-center position-ref full-height center">
             @if (Route::has('login'))
                 <div class="top-right links">
@@ -124,6 +135,7 @@
                 </div>
             </div>
         </div>
+        <img class="pez_img" src="{{ asset('img/carachama.png') }}" alt="carachama">
 
     </div>
 </body>
