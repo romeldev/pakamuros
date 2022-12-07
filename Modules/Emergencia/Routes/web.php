@@ -53,6 +53,12 @@ Route::prefix('emergencia')->group(function() {
     // ANAMNESIS
     Route::get('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@getAnamnesis');
     Route::post('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@saveAnamnesis');
+    
+    // GET_TRIAJE
+    Route::get('/atenciones/{atencion}/triaje', 'AtencionController@getTriaje');
+
+
+
 
     Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
     Route::post('/admision/validar-infeccion-intrahos', 'AtencionControllerOId@validarInfeccionIntrahos');

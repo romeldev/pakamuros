@@ -27,7 +27,39 @@ export default [
     {
         path: "/spa/emergencia/atencion/:id",
         name: "emer.atencion",
-        component: require('@moduleEmer/views/atencion').default,
+        component: require('@moduleEmer/views/atencion/index').default,
+        children: [
+            {
+                path: "admision",
+                name: "emer.atencion.admision",
+                component: require('@moduleEmer/views/atencion/admision').default,
+            },
+            {
+                path: "triaje",
+                name: "emer.atencion.triaje",
+                component: require('@moduleEmer/views/atencion/triaje').default,
+            },
+            {
+                path: "consulta",
+                name: "emer.atencion.consulta",
+                component: require('@moduleEmer/views/atencion/consulta').default,
+            },
+            {
+                path: "evolucion",
+                name: "emer.atencion.evolucion",
+                component: require('@moduleEmer/views/atencion/evolucion').default,
+            },
+            {
+                path: "enfermeria",
+                name: "emer.atencion.enfermeria",
+                component: require('@moduleEmer/views/atencion/enfermeria').default,
+            },
+            {
+                path: "derivacion",
+                name: "emer.atencion.derivacion",
+                component: require('@moduleEmer/views/atencion/derivacion').default,
+            },
+        ]
     },
 
     // ESTANCIAS

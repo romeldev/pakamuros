@@ -53,7 +53,10 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
+
 export default {
+
     data() {
         return {
             icon: 'mdi-swap-horizontal',
@@ -75,19 +78,32 @@ export default {
                 { text: '', value: 'actions', width: 100, align: 'right' },
             ],
 
-            items: [],
+            // items: [],
 
             meta: {},
 
-            IdAtencion: null,
+            // IdAtencion: null,
         }
     },
 
+    watch: {
+        // atencionLoaded(value) {
+        //     if(value) {
+        //         this.getData()
+        //     }
+        // }
+    },
+
     mounted() {
-        // this.getData('328586')
+        this.getData()
     },
 
     computed: {
+        ...mapState({
+            atencionLoaded: (state) => state.emergencia.atencion.atencionLoaded,
+            items: (state) => state.emergencia.atencion.estancias,
+        }),
+
         estanciaActual() {
             return this.items[0] || {}
         },
@@ -100,7 +116,7 @@ export default {
     methods: {
         clickCrud(action='create', item=null, index=null) {
             let config = {
-                IdAtencion: this.IdAtencion
+                IdAtencion: this.$store.state.emergencia.atencion.IdAtencion
             }
             if(action=='create') {
                 const estanciaActual = this.estanciaActual
@@ -113,20 +129,24 @@ export default {
             this.$emit('click:crud', {action, item, index, config})
         },
 
-        async getData(IdAtencion) {
-            this.IdAtencion = IdAtencion
-            try {
-                this.loading = true
-                const params = {
-                    IdAtencion: this.IdAtencion,
-                }
-                const {data} = await this.form.get('/emergencia/estancias', {params})
-                this.items = data.data
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
+        async getData() {
+            this.loading = true
+            await this.$store.dispatch('emergencia/atencion/getEstancias')
+            this.loading = false
+            // try {
+            //     this.loading = true
+            //     const params = {
+            //         IdAtencion: this.IdAtencion,
+            //     }
+            //     const {data} = await this.form.get('/emergencia/estancias', {params})
+            //     this.items = data.data
+
+            //     this.$store.commit('emergencia/atencion/SET_ESTANCIAS', data.data)
+            // } catch (error) {
+            //     this.$toast('error', error.message)
+            // } finally {
+            //     this.loading = false
+            // }
         },
 
         updateItem({action, item, index}){

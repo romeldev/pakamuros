@@ -27,7 +27,7 @@ class AnamnesisResource extends JsonResource
             'EFNeurologico' => $this->EFNeurologico,
             'EFGentouriano' => $this->EFGentouriano,
             'EFLocomotor' => $this->EFLocomotor,
-            'EFOtros' => $this->Otros,
+            'Otros' => $this->Otros,
             'Evolucion' => $this->Evolucion,
         ];
     }
