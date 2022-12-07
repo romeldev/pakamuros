@@ -24,7 +24,7 @@ class JasperHelper
      */
     private static function getDBConnectionForJasper(): array
     {
-        $dbConnection = (config('database.connections'))["sqlsrv"];
+        $dbConnection = (config('database.connections'))["sqlsrv_sigh"];
         $jdbc_url = "jdbc:sqlserver://{$dbConnection["host"]}:{$dbConnection["port"]};databaseName={$dbConnection["database"]}";
         $arrayConnection = [
             'driver' => "generic",
