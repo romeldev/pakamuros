@@ -2,6 +2,7 @@ import Vue from "vue";
 import VueRouter from "vue-router";
 import store from '../config/store/index';
 import { unauthorizedRoute } from './unauthorized';
+import { noFound } from './noFound';
 
 Vue.use(VueRouter);
 
@@ -22,6 +23,7 @@ const routes = [
     },
     //Authorized siempre tiene que ir al final
     unauthorizedRoute,
+    noFound
 ];
 
 
