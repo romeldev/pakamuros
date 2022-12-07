@@ -16,6 +16,10 @@ class IciMensual extends Model
 
     public function getProductoAttribute()
     {
-        return FactCatalogoBienesInsumos::Where('Codigo',$this->codigo_med)->first()->Nombre;
+        return $this->item->Nombre;
+    }
+
+    public function item(){
+        return $this->hasOne(FactCatalogoBienesInsumos::class,'Codigo','codigo_med');
     }
 }

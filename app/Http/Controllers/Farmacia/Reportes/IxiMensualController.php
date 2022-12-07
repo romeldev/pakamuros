@@ -87,7 +87,7 @@ class IxiMensualController extends Controller
 
     public function excel_all(string $periodo)
     {
-        $detalles = IciMensual::where('annomes', $periodo)->get();
+        $detalles = IciMensual::with('item')->where('annomes', $periodo)->get();
         return Excel::download(new IciMensualExport($detalles, $periodo), "MENSUAL-$periodo.xlsx");
     }
 

@@ -28,7 +28,7 @@ class FarmaciaReporteController extends Controller
         $mes = date("m", $tiempo);
         $anio = date("Y", $tiempo);
         $periodo = $anio . $mes . $dia;
-        $detalles = IciDiario::where('PERIODO', $periodo)->get();
+        $detalles = IciDiario::with('item')->where('PERIODO', $periodo)->get();
         return Excel::download(new IciDiarioExport($detalles, $periodo), "ICIDIARIO-$periodo.xlsx");
         //        return view('excel.Farmacia.IciDiario', compact('detalles', 'periodo'));
     }
