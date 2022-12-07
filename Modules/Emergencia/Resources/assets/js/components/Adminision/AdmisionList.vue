@@ -131,14 +131,61 @@
                     <!-- <v-btn @click="printInvoice(item )" icon small>
                         <v-icon small>mdi-file</v-icon>
                     </v-btn> -->
+
+                    <v-btn
+                        v-if="item.estancias.length < 2"
+                        icon
+                        @click="printPulsera(item.IdAtencion)"
+                        small
+                    >
+                        <v-icon small>mdi-printer</v-icon>
+                    </v-btn>
+                    <v-menu bottom offset-y v-else>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon
+                                class="ma-0"
+                                v-bind="attrs"
+                                v-on="on"
+                                color="primary"
+                                small
+                            >
+                                <!-- Estancias -->
+                                <v-icon small>
+                                    mdi-printer
+                                </v-icon>
+                                <!-- <v-icon right>
+                                    mdi-arrow-down-drop-circle-outline
+                                </v-icon> -->
+                            </v-btn>
+                        </template>
+                        <v-list dense>
+                        <v-list-item
+                            v-for="(estancia, index) in item.estancias"
+                            :key="index"
+                            @click="printPulsera(item.IdAtencion, estancia.IdEstancia)"
+                        >
+                            <v-list-item-title class="success--text">
+                            <v-icon left x-small color="success"> mdi-printer </v-icon>
+                            {{ estancia.Servicio }}
+                            </v-list-item-title>
+                        </v-list-item>
+                        </v-list>
+                    </v-menu>
+
                 </template>
             </v-data-table>
         </v-card-text>
+
+
+        <c-modal-report-view
+            ref="don_mdl_rep_vw"
+        ></c-modal-report-view>
+
     </v-card>
 </template>
 
 <script>
-
+// import CModalReportView from "../../../../../../../resources/js/components/common/CModalReportView.vue";
 export default {
 
     data() {
@@ -146,6 +193,7 @@ export default {
             icon: 'mdi-clipboard-file-outline',
             title: 'ADMISION DE EMERGENCIA',
             loading: false,
+            apiResource: 'hospitalizacion/admision',
 
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
@@ -171,7 +219,7 @@ export default {
                 { text: 'Plan', value: 'Plan' },
                 { text: 'Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Usuario', value: 'text' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: '', value: 'actions', width: 140, align: 'center' },
             ],
 
             items: [],
@@ -219,7 +267,13 @@ export default {
 
     methods: {
 
-
+        printPulsera(idAtencion, idEstancia = null) {
+            this.$refs.don_mdl_rep_vw.openModal(
+                `/${this.apiResource}/print/${idAtencion}${
+                idEstancia ? "?idEstancia=" + idEstancia : ""
+                }`
+            );
+        },
 
         async consultaSIS() {
             try {

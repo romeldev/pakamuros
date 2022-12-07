@@ -43,6 +43,11 @@ class OrdenServicioPago extends ModelSIGH {
         return $this->hasMany(ServicioPago::class, 'idOrdenPago', 'idOrdenPago');
     }
 
+    public function ordenServicio()
+    {
+        return $this->belongsTo(OrdenServicio::class, 'idOrden', 'IdOrden');
+    }
+
     protected $attributes =  [
         'ImporteExonerado' => 0,
     ];

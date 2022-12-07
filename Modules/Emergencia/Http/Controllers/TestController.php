@@ -20,12 +20,15 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteDetalleV;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
+use App\SIGH\Models\Facturacion\OrdenServicioPago;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
+use App\SIGH\Models\Facturacion\ServicioPago;
 use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Farmacia\Saldo;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Negocios\AltaAdmin;
+use App\SIGH\SIGHSis\ReglasFacturacion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -37,6 +40,7 @@ class TestController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+
             $facturacionProductos = [];
             $lnTotalPagarEstancia = 100;
             $lnDiasEstanciaTotal = 9;

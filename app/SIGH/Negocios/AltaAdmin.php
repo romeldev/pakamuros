@@ -958,19 +958,26 @@ class AltaAdmin {
                     // End If
                 }
                 if ($lbNuevoProducto==true){
-                    $oRs = ReglasFacturacion::FacturacionServicioPagosPorIdCuentaIdProducto($atencion->IdCuenta, $estancia->idProducto);
+                    // $oRs = ReglasFacturacion::FacturacionServicioPagosPorIdCuentaIdProducto($atencion->IdCuenta, $estancia->idProducto);
 
-                    // dd('oRs', $oRs);
+                    $oRs = ReglasFacturacion::FacturacionServicioPagosPorIdCuentaIdProducto(366219, 52119);
 
-                    // If oRs.RecordCount > 0 Then
-                    // oRs.MoveFirst
-                    // lnPrecioDespacho = oRs.Fields!Precio
-                    // lnidEstadoFacturacion = 4
-                    // Do While Not oRs.EOF
-                    //     lnImporteEnBoleta = Round(oRs.Fields!cantidad * oRs.Fields!Precio, 2)
-                    //     oRs.MoveNext
-                    // Loop
-                    // End If
+                    // dd('oRs', $oRs->toArray());
+
+                    if( $oRs->count() > 0){
+                        // oRs.MoveFirst
+                        $lnPrecioDespacho = $oRs->first()->precio;
+                        $lnidEstadoFacturacion = 4;
+                        // Do While Not oRs.EOF
+                        //     lnImporteEnBoleta = Round(oRs.Fields!cantidad * oRs.Fields!Precio, 2)
+                        //     oRs.MoveNext
+                        // Loop
+                    }
+
+                    dd([
+                        'lnPrecioDespacho' => $lnPrecioDespacho,
+                        'lnidEstadoFacturacion' => $lnidEstadoFacturacion,
+                    ]);
                     // oRs.Close
                     // oRsTmpProductos.AddNew
                     // $oRsTmpProductos.Fields!idproducto = oRsTmp!idproducto

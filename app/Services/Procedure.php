@@ -16305,7 +16305,7 @@ class Procedure
 
 	public static function FacturacionServicioPagosPorIdCuentaIdProducto($IdCuentaAtencion, $idProducto) {
 		$data = self::DB()->select("EXEC FacturacionServicioPagosPorIdCuentaIdProducto ?,?", [$IdCuentaAtencion, $idProducto]);
-		return $data;
+		return collect($data);
 	}
 
 	public static function HIS_CodigosActividadesEliminar($IdHisCodActvidad, $IdUsuarioAuditoria) {

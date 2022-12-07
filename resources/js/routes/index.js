@@ -33,18 +33,20 @@ const router = new VueRouter({
 });
 
 
-router.beforeEach((to, from, next) => {
-    if (to.matched.some(record => record.meta.requiresAuth)) {
-        store.dispatch('authenticate').then((res) => {
-            if (res) {
-                next();
-            } else {
-                window.location.href = window.location.href;
-            }
-        });
-    } else {
-        next();
-    }
-});
+if( !process.env.MIX_DEV_WITHOUT_CSRF ) {
+    router.beforeEach((to, from, next) => {
+        if (to.matched.some(record => record.meta.requiresAuth)) {
+            store.dispatch('authenticate').then((res) => {
+                if (res) {
+                    next();
+                } else {
+                    window.location.href = window.location.href;
+                }
+            });
+        } else {
+            next();
+        }
+    });
+}
 
 export default router;

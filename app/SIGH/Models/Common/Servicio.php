@@ -46,6 +46,9 @@ class Servicio extends ModelSIGH {
         'MaxCuposAdicionales',
         'emergenciaCorrelativo',
         'NoUsaMensajeTexto',
+
+        // (new)
+        'NoUsaMensajeTexto',
     ];
 
     protected $casts = [
@@ -55,6 +58,8 @@ class Servicio extends ModelSIGH {
         'idEstado' => 'integer',
         'EsObservacionEmergencia' => 'boolean',
         'UsaFUA' => 'boolean',
+
+        'EsTriaje' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)

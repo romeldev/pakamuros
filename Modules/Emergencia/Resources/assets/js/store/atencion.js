@@ -1,0 +1,137 @@
+export default {
+    namespaced: true,
+
+    state: {
+        IdAtencion: null,
+        atencionLoaded: false,
+
+        estancias: [],
+        estanciasLoaded: false,
+
+        anamnesis: {},
+        anemesisLoaded: false,
+
+        triaje: {},
+        triajeLoaded: false,
+    },
+
+    getters: {
+        GET_APPNAME: (state) => state.appname
+    },
+
+    mutations: {
+        SET_ID_ATENCION: (state, value) => {
+            state.IdAtencion = value
+        },
+
+        SET_ATENCION: (state, value) => {
+            state.atencion = value
+            state.atencionLoaded = true
+        },
+
+        SET_ANAMNESIS: (state, value) => {
+            state.anamnesis = value
+            state.anemesisLoaded = true
+        },
+
+        SET_ESTANCIAS: (state, value) => {
+            state.estancias = value
+            state.estanciasLoaded = true
+        },
+
+        SET_TRIAJE: (state, value) => {
+            state.triaje = value
+            state.triajeLoaded = true
+        },
+    },
+
+    actions: {
+        fetch( store, {url, method, data={}, params={}} ) {
+            return new Promise((resolve, reject) => {
+                axios({ method, url, data, params})
+                .then( ({data}) => {
+                    resolve(data.data)
+                    return data.data
+                }, err => {
+                    reject(err)
+                    return null
+                })
+            })
+        },
+
+        fetchAtencion({ dispatch, commit }, IdAtencion) {
+            commit('SET_ID_ATENCION', IdAtencion)
+            return dispatch('fetch', {
+                url: `/emergencia/atenciones/${IdAtencion}/info`,
+                method: 'GET',
+                params: { IdAtencion },
+            }).then( data => {
+                commit('SET_ATENCION', data)
+            })
+        },
+
+        fetchEstancias({commit, state}) {
+            const params = { IdAtencion: state.IdAtencion }
+            return new Promise((resolve, reject) => {
+                axios.get('/emergencia/estancias', {params})
+                .then( ({data}) => {
+                    commit('SET_ESTANCIAS', data.data)
+                    resolve(data.data)
+                }, error => {
+                    console.error('fetchEstancias', error.message)
+                    reject([])
+                })
+            })
+        },
+
+        fetchAnamnesis({commit, state}) {
+            return new Promise((resolve, reject) => {
+                axios.get(`/emergencia/atenciones/${state.IdAtencion}/anamnesis`)
+                .then( ({data}) => {
+                    commit('SET_ANAMNESIS', data.data)
+                    resolve(data.data)
+                }, error => {
+                    console.error('fetchAnamnesis', error.message)
+                    reject({})
+                })
+            })
+        },
+
+        fetchTriaje({commit, state}) {
+            return new Promise((resolve, reject) => {
+                axios.get(`/emergencia/atenciones/${state.IdAtencion}/triaje`)
+                .then( ({data}) => {
+                    commit('SET_TRIAJE', data.data)
+                    resolve(data.data)
+                }, error => {
+                    console.error('fetchAnamnesis', error.message)
+                    reject({})
+                })
+            })
+        },
+
+        getAnamnesis({dispatch, state}) {
+            if(state.anemesisLoaded) {
+                return state.anamnesis
+            }else {
+                return dispatch('fetchAnamnesis')
+            }
+        },
+
+        getTriaje({dispatch, state}) {
+            if(state.triajeLoaded) {
+                return state.triaje
+            }else {
+                return dispatch('fetchTriaje')
+            }
+        },
+
+        getEstancias({dispatch, state}) {
+            if(state.estanciasLoaded) {
+                return state.estancias
+            }else {
+                return dispatch('fetchEstancias')
+            }
+        },
+    },
+}

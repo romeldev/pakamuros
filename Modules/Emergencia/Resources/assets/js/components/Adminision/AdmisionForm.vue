@@ -656,10 +656,11 @@ export default {
                 this.saving = true
                 this.form.clear()
 
+
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/atenciones`: `/emergencia/atenciones/${this.IdAtencion}`
                 const {data} = await this.form.submit(method, url)
-                return
+                // return
 
                 if( this.action== 'create'){
                     this.$toast('success', 'Atencion Registrada!')

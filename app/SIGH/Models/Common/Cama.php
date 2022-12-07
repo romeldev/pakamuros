@@ -74,8 +74,6 @@ class Cama extends ModelSIGH {
     public static function ocupar($IdCama, $IdPaciente)
     {
         $camasDesocupadas = Cama::desocupar($IdPaciente);
-        // dd($camasDesocupadas->toArray());
-
         $cama = Cama::find($IdCama);
         $cama->update([
             'IdEstadoCama' => Cama::ESTADO_OCUPADA,

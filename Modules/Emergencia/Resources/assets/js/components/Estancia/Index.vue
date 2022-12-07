@@ -1,7 +1,7 @@
 <template>
     <div>
-        <ResourceList ref="resourceList" @click:crud="$refs.resourceForm.openForm($event)" />
-        <ResourceForm ref="resourceForm" @submited="$refs.resourceList.updateItem($event)" />
+        <ResourceList ref="resourceList" @click:crud="$refs.resourceForm.openForm($event)"/>
+        <ResourceForm ref="resourceForm" @submited="$refs.resourceList.updateItem($event)"/>
     </div>
 </template>
 
@@ -17,9 +17,9 @@ export default {
     },
 
     methods: {
-        getData(IdAtencion) {
-            this.$refs.resourceList.getData(IdAtencion)
-        }
+        // getData() {
+        //     this.$refs.resourceList.getData()
+        // }
     }
 }
 </script>

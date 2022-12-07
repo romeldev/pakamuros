@@ -1,10 +1,9 @@
 <template>
-    <v-card outlined :loading="loading">
+    <v-card outlined :loading="loading" tile flat>
         <v-card-subtitle class="d-flex py-2">
             <v-icon left v-if="icon">{{icon}}</v-icon>
             {{ title }}
-
-            change: {{ dataChanged }}
+            <!-- change: {{ dataChanged }} -->
             <v-spacer></v-spacer>
             <v-btn small outlined color="primary"
                 @click="onSubmit"
@@ -14,7 +13,7 @@
                 Guardar
             </v-btn>
         </v-card-subtitle>
-        <v-card-text>
+        <v-card-text class="pt-0">
             <!-- Anamnesis -->
             <v-card class="mb-3" outlined>
                 <v-card-subtitle>Anamnesis</v-card-subtitle>
@@ -140,24 +139,6 @@
                     </v-row>
                 </v-card-text>
             </v-card>
-
-            <!-- Evolucion -->
-            <v-card class="mb-0" outlined>
-                <!-- <v-card-subtitle>Evolucion</v-card-subtitle> -->
-                <v-card-text>
-                    <v-row>
-                        <v-col cols="12">
-                            <v-textarea dense rows="3"
-                                label="Evolucion"
-                                v-model="form.Evolucion"
-                                hide-details="auto"
-                                :error="form.errors.has('Evolucion')"
-                                :error-messages="form.errors.get('Evolucion')"
-                            ></v-textarea>
-                        </v-col>
-                    </v-row>
-                </v-card-text>
-            </v-card>
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
@@ -173,11 +154,10 @@
 </template>
 
 <script>
-export default {
-    props: {
-        IdAtencion: { type: Number }
-    },
 
+import { mapState } from 'vuex'
+
+export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
@@ -198,7 +178,6 @@ export default {
                 EFGentouriano: null,
                 EFLocomotor: null,
                 Otros: null,
-                Evolucion: null,
             }),
 
             formDB: new Form({
@@ -214,13 +193,12 @@ export default {
                 EFGentouriano: null,
                 EFLocomotor: null,
                 Otros: null,
-                Evolucion: null,
             })
         }
     },
 
     mounted() {
-
+        this.getData()
     },
 
     computed: {
@@ -236,27 +214,29 @@ export default {
                 }
             }
             return changed
-            // Object.keys(this.form.data()).forEach(key => {
+        },
 
-            //     console.log(key)
-            // })
-            // return JSON.stringify(this.formDB.data())!=JSON.stringify(this.form.data())
-        }
+        ...mapState({
+            IdAtencion: (state) => state.emergencia.atencion.IdAtencion 
+        }),
     },
 
     methods: {
         async getData() {
-            try {
-                this.loading = true
-                const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}/anamnesis`)
-                const item = data.data
-                this.formDB.fill(item)
-                this.form.fill(item)
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
+            const data = await this.$store.dispatch('emergencia/atencion/getAnamnesis')
+            this.formDB.fill(data)
+            this.form.fill(data)
+            // try {
+            //     this.loading = true
+            //     const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}/anamnesis`)
+            //     const item = data.data
+            //     this.formDB.fill(item)
+            //     this.form.fill(item)
+            // } catch (error) {
+            //     this.$toast('error', error.message)
+            // } finally {
+            //     this.loading = false
+            // }
         },
 
         async onSubmit() {
@@ -269,7 +249,7 @@ export default {
                     ? `/emergencia/atenciones/${this.IdAtencion}/anamnesis`
                     : `/emergencia/atenciones/${this.IdAtencion}/anamnesis`
                 const {data} = await this.form.submit(method, url)
-
+                this.$store.commit('emergencia/atencion/SET_ANAMNESIS', data.data)
                 this.formDB.fill(data.data)
                 this.form.fill(data.data)
                 this.$toast('success', 'Datos Guardados!')

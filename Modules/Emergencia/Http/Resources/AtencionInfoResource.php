@@ -78,13 +78,15 @@ class AtencionInfoResource extends JsonResource
                     'Secuencia' => $estancia->Secuencia,
                     'IdCama' => $estancia->IdCama,
                     'IdServicio' => $estancia->IdServicio,
-                    'IdMedicoOrdena' => $estancia->IdMedicoOrdena,
+                    'IdMedicoEnvia' => $estancia->IdMedicoEnvia,
+                    'IdMedicoRecibe' => $estancia->IdMedicoRecibe,
                     'IdDiagnostico' => $estancia->IdDiagnostico,
 
                     'Cama' => $estancia->cama->Codigo,
                     'Servicio' => $estancia->servicio->Nombre,
-                    'MedicoOrdena' => $estancia->medicoOrdena->empleado->ApellidosNombres,
                     'Diagnostico' => $estancia->diagnostico,
+                    'MedicoEnvia' => $estancia->medicoEnvia->empleado->ApellidosNombres,
+                    'MedicoRecibe' => $estancia->medicoRecibe->empleado->ApellidosNombres,
                 ];
             }),
 

@@ -19,6 +19,8 @@ use Modules\Emergencia\Http\Resources\AtencionInfoResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
 use Modules\Emergencia\Http\Resources\AtencionShowInConsultaResource;
 use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
+use Modules\Emergencia\Http\Resources\TriajeShowResource;
+use Modules\Emergencia\Models\Triaje;
 
 class AtencionController extends Controller
 {
@@ -172,7 +174,7 @@ class AtencionController extends Controller
     {
         $atencion->load([
             'estancias.servicio',
-            'estancias.medicoOrdena.empleado',
+            'estancias.medicoRecibe.empleado',
             'estancias.cama',
             'estancias.diagnostico',
         ]);
@@ -255,6 +257,12 @@ class AtencionController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function getTriaje(Request $request, Atencion $atencion)
+    {
+        $triaje = $atencion->triajeIngreso?? new Triaje();
+        return new TriajeShowResource($triaje);
     }
 
 }
