@@ -25,6 +25,7 @@ class SOAPPost
     {
         $template = new Template();
         $this->xmlUnsigned = XmlFormat::format($template->xml($xmlView, $data));
+        return $this->xmlUnsigned;
     }
 
     public function send()

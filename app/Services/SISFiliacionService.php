@@ -57,13 +57,52 @@ class SISFiliacionService {
         curl_close($curl);
         $str_resp = str_replace('soap:', '', $str_resp);
         $xml = simplexml_load_string($str_resp);
-        // $json = json_encode($xml);
         return $xml;
     }
 
     public function getData($autorization, $dni, $opcion, $params=[])
     {
-        $xmlUnsigned = $this->buildData($autorization, $dni, $opcion, $params);
+
+        $parametros  = (object)[
+            "autorization" => $autorization,
+            "dni" => $dni,
+            "opcion" => $opcion,
+            "params" => $params,
+        ];
+        $url = "http://app.sis.gob.pe/sisWSAFI/Service.asmx";
+        $action = 'http://sis.gob.pe/ConsultarAfiliadoFuaE';
+        $sisSOAP = new SOAPPost($url,$action);
+        $x = $sisSOAP->createXmlUnsigned('NewSisFiliacion',$parametros);
+        $xml = $sisSOAP->send();
+        $json = json_encode($xml, true);
+        $array = json_decode($json, true);
+        $respuesta = $xml->Body->BuscarAseguradosResponse->BuscarAseguradosResult;
+
+        $data = $array['Body']['ConsultarAfiliadoFuaEResponse']['ConsultarAfiliadoFuaEResult']?? null;
+        // dd($data);
+        return $data;
+
+        dd($respuesta);
+
+        if (count($respuesta) > 0) {
+            $respuesta = utf8_encode($respuesta);
+            $respuestaArray = explode('|', $respuesta);
+            return ($respuestaArray[0] == "-1") ? null : $respuestaArray;
+        } else {
+            return null;
+        }
+
+
+        $data = [
+            'autorization' => $autorization,
+            'dni' => $dni,
+            'opcion' => $opcion,
+            'params' => $params
+        ];
+
+        // $xmlUnsigned = $this->buildData($autorization, $dni, $opcion, $params);
+        $xmlUnsigned = view('emergencia::NewSisFiliacion', compact('data'))->render();
+
         $xml = $this->fetch('http://app.sis.gob.pe/sisWSAFI/Service.asmx', $xmlUnsigned);
         $json = json_encode($xml, true);
 
@@ -84,7 +123,7 @@ class SISFiliacionService {
         $array = json_decode($json, true);
 
         $data = $array['Body']['ConsultarAfiliadoFuaEResponse']['ConsultarAfiliadoFuaEResult']?? null;
-        // dd($data);
+        dd($data);
         return $data;
     }
 
