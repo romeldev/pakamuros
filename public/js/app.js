@@ -224326,10 +224326,6 @@ var render = function() {
     "v-card",
     { attrs: { flat: "" } },
     [
-      _c("v-card-title", [
-        _vm._v("\n        Edad en dias:" + _vm._s(_vm.edadDias) + "\n    ")
-      ]),
-      _vm._v(" "),
       _c(
         "v-card-text",
         [
@@ -224827,9 +224823,7 @@ var render = function() {
                                         attrs: {
                                           dense: "",
                                           items: _vm.meta.servicios,
-                                          label:
-                                            "Enviar a Servicio " +
-                                            _vm.form.IdServicio,
+                                          label: "Enviar a Servicio",
                                           "hide-details": "auto",
                                           error: _vm.form.errors.has(
                                             "IdServicio"

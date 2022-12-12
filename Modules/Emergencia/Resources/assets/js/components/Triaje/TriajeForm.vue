@@ -68,7 +68,7 @@
                                     <v-col cols="12" v-show="seDerivaAServicio">
                                         <v-select dense
                                             :items="meta.servicios"
-                                            :label="`Enviar a Servicio ${form.IdServicio}`"
+                                            :label="`Enviar a Servicio`"
                                             v-model="form.IdServicio"
                                             hide-details="auto"
                                             :error="form.errors.has('IdServicio')"
