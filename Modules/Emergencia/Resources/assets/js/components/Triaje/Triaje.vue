@@ -1,5 +1,8 @@
 <template>
     <v-card flat>
+        <v-card-title>
+            Edad en dias:{{ edadDias}}
+        </v-card-title>
         <v-card-text>
             <v-row>
                 <!-- Presion -->
@@ -43,6 +46,8 @@
                         :error="form.errors.has('Temp')"
                         :error-messages="form.errors.get('Temp')"
                         suffix="°C"
+
+
                     ></v-text-field>
                 </v-col>
                 <!-- Peso -->
@@ -80,7 +85,7 @@
                 <!-- Sato2 -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense
-                        label="SATO2"
+                        :label="`SATO2 ${rangoSat}`"
                         v-model="form.Sato2"
                         hide-details="auto"
                         :error="form.errors.has('Sato2')"
@@ -109,12 +114,21 @@
                     ></v-text-field>
                 </v-col>
             </v-row>
+
+            <v-row>
+                <v-col>
+                    <alerta-valor title="Frecuencia Cardiaca" :estado="validarFC"></alerta-valor>
+                    <alerta-valor title="Frecuencia Respiratoria" :estado="validarFR"></alerta-valor>
+                    <alerta-valor title="Saturacion Oxigeno" :estado="validarSat"></alerta-valor>
+                </v-col>
+            </v-row>
         </v-card-text>
     </v-card>
 </template>
 
 <script>
 import SimpleMask from "@/components/common/SimpleMask.vue";
+import AlertaValor from './AlertaValor.vue'
 
 export default {
     props: {
@@ -125,6 +139,173 @@ export default {
     },
     components: {
         SimpleMask,
+        AlertaValor,
+    },
+
+
+    data() {
+        return {
+            validar: {
+                Presion: null,
+                Sistole: null,
+                Diastole: null,
+                Temp: [36, 37],
+                Peso: null,
+                Talla: null,
+                Pulso: null,
+                Sato2: null,
+                Fr: null,
+                Fc: null,
+            }
+        }
+    },
+
+    computed: {
+        rangoSat() {
+            return '('+[95, 100].join('-')+')'
+        },
+
+        edadDias() {
+            let tipoEdad = this.form.IdTipoEdad
+            let edad = this.isNull(this.form.Edad)? 0: parseInt(this.form.Edad)
+            if(isNaN(edad)) edad = 0
+
+            if( !this.isNull(tipoEdad) ){
+                if( tipoEdad==1) { //anios
+                    return edad * 365
+                }
+                if( tipoEdad==2) { //mes
+                    return edad * 30
+                }
+                if( tipoEdad==3) { //dias
+                    return edad * 1
+                }
+                if( tipoEdad==4) { //horas
+                    return edad * 0
+                }
+            }
+            return 0
+        },
+
+        validarFC() {
+            let result = null
+            let valor = parseFloat(this.form.Fc)
+            if(this.edadDias > 0 && !isNaN(valor)) {
+                if( this.edadDias <= 90){
+                    if(valor < 110){
+                        result = 'down'
+                    }else if(valor > 160){
+                        result = 'up'
+                    }
+                }else if( this.edadDias <= 180){
+                    if(valor < 110){
+                        result = 'down'
+                    }else if(valor > 150){
+                        result = 'up'
+                    }
+                }else if( this.edadDias <= 365){
+                    if(valor < 90){
+                        result = 'down'
+                    }else if(valor > 130){
+                        result = 'up'
+                    }
+                }else if( this.edadDias <= 1095){
+                    if(valor < 80){
+                        result = 'down'
+                    }else if(valor > 125){
+                        result = 'up'
+                    }
+                }else if( this.edadDias <= 2190){
+                    if(valor < 70){
+                        result = 'down'
+                    }else if(valor > 125){
+                        result = 'up'
+                    }
+                }else if( this.edadDias <= 4380){
+                    if(valor < 60){
+                        result = 'down'
+                    }else if(valor > 100){
+                        result = 'up'
+                    }
+                }else{
+                    if(valor < 60){
+                        result = 'down'
+                    }else if(valor > 100){
+                        result = 'up'
+                    }
+                }
+            }
+            return result
+        },
+
+        validarFR() {
+            let result = null
+            let valor = parseFloat(this.form.Fr)
+            if(this.edadDias > 0 && !isNaN(valor)) {
+                if( this.edadDias <= 90){
+                    if(valor < 30){
+                        result = 'down'
+                    }else if(valor > 60){
+                        result = 'up'
+                    }
+                }else if( this.edadDias <= 180){
+                    if(valor < 30){
+                        result = 'down'
+                    }else if(valor > 45){
+                        result = 'up'
+                    }
+                }else if( this.edadDias <= 365){
+                    if(valor < 25){
+                        result = 'down'
+                    }else if(valor > 40){
+                        result = 'up'
+                    }
+                }else if( this.edadDias <= 1095){
+                    if(valor < 20){
+                        result = 'down'
+                    }else if(valor > 30){
+                        result = 'up'
+                    }
+                }else if( this.edadDias <= 2190){
+                    if(valor < 20){
+                        result = 'down'
+                    }else if(valor > 25){
+                        result = 'up'
+                    }
+                }else if( this.edadDias <= 4380){
+                    if(valor < 14){
+                        result = 'down'
+                    }else if(valor > 22){
+                        result = 'up'
+                    }
+                }else{
+                    if(valor < 12){
+                        result = 'down'
+                    }else if(valor > 18){
+                        result = 'up'
+                    }
+                }
+            }
+            return result
+        },
+
+        validarSat() {
+            let result = null
+            let valor = parseInt(this.form.Sato2)
+            if(!isNaN(valor)) {
+                if(valor < 95){
+                    result = 'down'
+                }else if(valor > 100){
+                    result = 'up'
+                }
+            }
+            return result
+        }
+    },
+
+
+    methods: {
+
     }
 }
 </script>

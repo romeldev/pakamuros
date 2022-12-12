@@ -9477,6 +9477,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue":
+/*!**********************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue ***!
+  \**********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _AlertaValor_vue_vue_type_template_id_bab57446___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AlertaValor.vue?vue&type=template&id=bab57446& */ "./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue?vue&type=template&id=bab57446&");
+/* harmony import */ var _AlertaValor_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AlertaValor.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _AlertaValor_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _AlertaValor_vue_vue_type_template_id_bab57446___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _AlertaValor_vue_vue_type_template_id_bab57446___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AlertaValor_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AlertaValor.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AlertaValor_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue?vue&type=template&id=bab57446&":
+/*!*****************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue?vue&type=template&id=bab57446& ***!
+  \*****************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AlertaValor_vue_vue_type_template_id_bab57446___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AlertaValor.vue?vue&type=template&id=bab57446& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue?vue&type=template&id=bab57446&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AlertaValor_vue_vue_type_template_id_bab57446___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AlertaValor_vue_vue_type_template_id_bab57446___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue":
 /*!********************************************************************************!*\
   !*** ./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue ***!
@@ -43987,6 +44056,33 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['title', 'estado']
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=script&lang=js&":
 /*!*****************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=script&lang=js& ***!
@@ -44994,6 +45090,20 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_common_SimpleMask_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/components/common/SimpleMask.vue */ "./resources/js/components/common/SimpleMask.vue");
+/* harmony import */ var _AlertaValor_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AlertaValor.vue */ "./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -45110,6 +45220,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     form: {
@@ -45118,8 +45229,178 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   components: {
-    SimpleMask: _components_common_SimpleMask_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
-  }
+    SimpleMask: _components_common_SimpleMask_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
+    AlertaValor: _AlertaValor_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  data: function data() {
+    return {
+      validar: {
+        Presion: null,
+        Sistole: null,
+        Diastole: null,
+        Temp: [36, 37],
+        Peso: null,
+        Talla: null,
+        Pulso: null,
+        Sato2: null,
+        Fr: null,
+        Fc: null
+      }
+    };
+  },
+  computed: {
+    rangoSat: function rangoSat() {
+      return '(' + [95, 100].join('-') + ')';
+    },
+    edadDias: function edadDias() {
+      var tipoEdad = this.form.IdTipoEdad;
+      var edad = this.isNull(this.form.Edad) ? 0 : parseInt(this.form.Edad);
+      if (isNaN(edad)) edad = 0;
+
+      if (!this.isNull(tipoEdad)) {
+        if (tipoEdad == 1) {
+          //anios
+          return edad * 365;
+        }
+
+        if (tipoEdad == 2) {
+          //mes
+          return edad * 30;
+        }
+
+        if (tipoEdad == 3) {
+          //dias
+          return edad * 1;
+        }
+
+        if (tipoEdad == 4) {
+          //horas
+          return edad * 0;
+        }
+      }
+
+      return 0;
+    },
+    validarFC: function validarFC() {
+      var result = null;
+      var valor = parseFloat(this.form.Fc);
+
+      if (this.edadDias > 0 && !isNaN(valor)) {
+        if (this.edadDias <= 90) {
+          if (valor < 110) {
+            result = 'down';
+          } else if (valor > 160) {
+            result = 'up';
+          }
+        } else if (this.edadDias <= 180) {
+          if (valor < 110) {
+            result = 'down';
+          } else if (valor > 150) {
+            result = 'up';
+          }
+        } else if (this.edadDias <= 365) {
+          if (valor < 90) {
+            result = 'down';
+          } else if (valor > 130) {
+            result = 'up';
+          }
+        } else if (this.edadDias <= 1095) {
+          if (valor < 80) {
+            result = 'down';
+          } else if (valor > 125) {
+            result = 'up';
+          }
+        } else if (this.edadDias <= 2190) {
+          if (valor < 70) {
+            result = 'down';
+          } else if (valor > 125) {
+            result = 'up';
+          }
+        } else if (this.edadDias <= 4380) {
+          if (valor < 60) {
+            result = 'down';
+          } else if (valor > 100) {
+            result = 'up';
+          }
+        } else {
+          if (valor < 60) {
+            result = 'down';
+          } else if (valor > 100) {
+            result = 'up';
+          }
+        }
+      }
+
+      return result;
+    },
+    validarFR: function validarFR() {
+      var result = null;
+      var valor = parseFloat(this.form.Fr);
+
+      if (this.edadDias > 0 && !isNaN(valor)) {
+        if (this.edadDias <= 90) {
+          if (valor < 30) {
+            result = 'down';
+          } else if (valor > 60) {
+            result = 'up';
+          }
+        } else if (this.edadDias <= 180) {
+          if (valor < 30) {
+            result = 'down';
+          } else if (valor > 45) {
+            result = 'up';
+          }
+        } else if (this.edadDias <= 365) {
+          if (valor < 25) {
+            result = 'down';
+          } else if (valor > 40) {
+            result = 'up';
+          }
+        } else if (this.edadDias <= 1095) {
+          if (valor < 20) {
+            result = 'down';
+          } else if (valor > 30) {
+            result = 'up';
+          }
+        } else if (this.edadDias <= 2190) {
+          if (valor < 20) {
+            result = 'down';
+          } else if (valor > 25) {
+            result = 'up';
+          }
+        } else if (this.edadDias <= 4380) {
+          if (valor < 14) {
+            result = 'down';
+          } else if (valor > 22) {
+            result = 'up';
+          }
+        } else {
+          if (valor < 12) {
+            result = 'down';
+          } else if (valor > 18) {
+            result = 'up';
+          }
+        }
+      }
+
+      return result;
+    },
+    validarSat: function validarSat() {
+      var result = null;
+      var valor = parseInt(this.form.Sato2);
+
+      if (!isNaN(valor)) {
+        if (valor < 95) {
+          result = 'down';
+        } else if (valor > 100) {
+          result = 'up';
+        }
+      }
+
+      return result;
+    }
+  },
+  methods: {}
 });
 
 /***/ }),
@@ -222507,6 +222788,45 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue?vue&type=template&id=bab57446&":
+/*!***********************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Triaje/AlertaValor.vue?vue&type=template&id=bab57446& ***!
+  \***********************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _vm.estado
+    ? _c("span", { staticStyle: { display: "block" } }, [
+        _vm._v("\n    " + _vm._s(_vm.title) + ":\n    "),
+        _vm.estado == "up"
+          ? _c("span", { staticClass: "red--text" }, [
+              _c("b", [_vm._v("Alta")])
+            ])
+          : _vm._e(),
+        _vm._v(" "),
+        _vm.estado == "down"
+          ? _c("span", { staticClass: "orange--text" }, [
+              _c("b", [_vm._v("Bajo")])
+            ])
+          : _vm._e()
+      ])
+    : _vm._e()
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=template&id=4580b56b&":
 /*!*********************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Triaje/Anamnesis.vue?vue&type=template&id=4580b56b& ***!
@@ -224006,6 +224326,10 @@ var render = function() {
     "v-card",
     { attrs: { flat: "" } },
     [
+      _c("v-card-title", [
+        _vm._v("\n        Edad en dias:" + _vm._s(_vm.edadDias) + "\n    ")
+      ]),
+      _vm._v(" "),
       _c(
         "v-card-text",
         [
@@ -224154,7 +224478,7 @@ var render = function() {
                   _c("v-text-field", {
                     attrs: {
                       dense: "",
-                      label: "SATO2",
+                      label: "SATO2 " + _vm.rangoSat,
                       "hide-details": "auto",
                       error: _vm.form.errors.has("Sato2"),
                       "error-messages": _vm.form.errors.get("Sato2"),
@@ -224214,6 +224538,39 @@ var render = function() {
                         _vm.$set(_vm.form, "Fc", $$v)
                       },
                       expression: "form.Fc"
+                    }
+                  })
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-row",
+            [
+              _c(
+                "v-col",
+                [
+                  _c("alerta-valor", {
+                    attrs: {
+                      title: "Frecuencia Cardiaca",
+                      estado: _vm.validarFC
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c("alerta-valor", {
+                    attrs: {
+                      title: "Frecuencia Respiratoria",
+                      estado: _vm.validarFR
+                    }
+                  }),
+                  _vm._v(" "),
+                  _c("alerta-valor", {
+                    attrs: {
+                      title: "Saturacion Oxigeno",
+                      estado: _vm.validarSat
                     }
                   })
                 ],
