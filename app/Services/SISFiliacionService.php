@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Classes\SOAP\SOAPPost;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request;
 
@@ -33,31 +34,54 @@ class SISFiliacionService {
         return $data;
     }
 
+    public function fetch($url, $data)
+    {
+        $curl = curl_init();
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $url,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => $data,
+            CURLOPT_HTTPHEADER => array(
+                'Content-Type: text/xml; charset=utf-8',
+                "SOAPAction: http://sis.gob.pe/ConsultarAfiliadoFuaE",
+            ),
+        ));
+
+        $str_resp = curl_exec($curl);
+        curl_close($curl);
+        $str_resp = str_replace('soap:', '', $str_resp);
+        $xml = simplexml_load_string($str_resp);
+        // $json = json_encode($xml);
+        return $xml;
+    }
+
     public function getData($autorization, $dni, $opcion, $params=[])
     {
+        $xmlUnsigned = $this->buildData($autorization, $dni, $opcion, $params);
+        $xml = $this->fetch('http://app.sis.gob.pe/sisWSAFI/Service.asmx', $xmlUnsigned);
+        $json = json_encode($xml, true);
 
-        $client = new Client();
-        $headers = [
-            'Content-Type' => 'text/xml; charset=utf-8',
-            'SOAPAction' => 'http://sis.gob.pe/ConsultarAfiliadoFuaE',
-        ];
-        $body = $this->buildData($autorization, $dni, $opcion, $params);
+        // $client = new Client();
+        // $headers = [
+        //     'Content-Type' => 'text/xml; charset=utf-8',
+        //     'SOAPAction' => 'http://sis.gob.pe/ConsultarAfiliadoFuaE',
+        // ];
+        // $body = $this->buildData($autorization, $dni, $opcion, $params);
 
-        $request = new Request('POST', 'http://app.sis.gob.pe/sisWSAFI/Service.asmx', $headers, $body);
-        // $res = $client->sendAsync($request)->wait();
-        $res = $client->sendAsync($request, ['timeout' => '45'])->wait(true);
+        // $request = new Request('POST', 'http://app.sis.gob.pe/sisWSAFI/Service.asmx', $headers, $body);
+        // // $res = $client->sendAsync($request)->wait();
+        // $res = $client->sendAsync($request, ['timeout' => '45'])->wait(true);
 
-
-        $xml = str_replace('soap:', '', $res->getBody());
-        $xml = simplexml_load_string($xml);
-        $json = json_encode($xml);
+        // $xml = str_replace('soap:', '', $res->getBody());
+        // $xml = simplexml_load_string($xml);
+        // $json = json_encode($xml);
         $array = json_decode($json,TRUE);
-
-        dd([
-            'xml' => $xml,
-            'json' => $json,
-            'array' => $array,
-        ]);
 
         $data = $array['Body']['ConsultarAfiliadoFuaEResponse']['ConsultarAfiliadoFuaEResult']?? null;
         // dd($data);
