@@ -81,7 +81,7 @@ class SISFiliacionService {
         // $xml = str_replace('soap:', '', $res->getBody());
         // $xml = simplexml_load_string($xml);
         // $json = json_encode($xml);
-        $array = json_decode($json,TRUE);
+        $array = json_decode($json, true);
 
         $data = $array['Body']['ConsultarAfiliadoFuaEResponse']['ConsultarAfiliadoFuaEResult']?? null;
         // dd($data);
