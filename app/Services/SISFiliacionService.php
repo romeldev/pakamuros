@@ -176,6 +176,36 @@ class SISFiliacionService {
 
     public function getAutorization($usuario, $clave)
     {
+        $xml = $this->buildCredenciales($usuario, $clave);
+        $response = Http::post(env('FETCH_BRIDGE'), [
+            'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
+            'method' => 'POST',
+            'body' => $xml,
+            'headers' => [
+                'content-type' => 'text/xml; charset=utf-8',
+                "SOAPAction" => "http://sis.gob.pe/GetSession",
+            ]
+        ]);
+
+        $xml = json_decode($response->body());
+        $xml = str_replace('soap:', '', $xml);
+        $xml = simplexml_load_string($xml);
+
+        $session = (string) $xml->Body->GetSessionResponse->GetSessionResult;
+
+        return $session;
+
+
+        dd($xml);
+
+        $xml = str_replace('soap:', '', $response->body());
+        $xml = simplexml_load_string($xml);
+        $json = json_encode($xml);
+        $array = json_decode($json,TRUE);
+
+        dd($array);
+
+
         $client = new Client();
         $headers = [
             'Content-Type' => 'text/xml; charset=utf-8',
