@@ -1,8 +1,8 @@
 <template>
     <v-card flat>
-        <v-card-title>
+        <!-- <v-card-title>
             Edad en dias:{{ edadDias}}
-        </v-card-title>
+        </v-card-title> -->
         <v-card-text>
             <v-row>
                 <!-- Presion -->
