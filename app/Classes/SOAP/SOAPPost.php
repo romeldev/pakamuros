@@ -26,6 +26,7 @@ class SOAPPost
         $template = new Template();
         $this->xmlUnsigned = XmlFormat::format($template->xml($xmlView, $data));
     }
+
     public function send()
     {
         curl_setopt_array($this->curl, array(
