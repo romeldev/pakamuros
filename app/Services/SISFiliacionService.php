@@ -45,7 +45,7 @@ class SISFiliacionService {
 
         $request = new Request('POST', 'http://app.sis.gob.pe/sisWSAFI/Service.asmx', $headers, $body);
         // $res = $client->sendAsync($request)->wait();
-        $res = $client->sendAsync($request, ['timeout' => '5'])->wait(true);
+        $res = $client->sendAsync($request, ['timeout' => '45'])->wait(true);
 
 
         $xml = str_replace('soap:', '', $res->getBody());
