@@ -3,6 +3,7 @@ export default {
 
     state: {
         IdAtencion: null,
+        atencion: { paciente: {} },
         atencionLoaded: false,
 
         estancias: [],

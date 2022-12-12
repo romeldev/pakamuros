@@ -19,6 +19,7 @@ class AtencionInfoResource extends JsonResource
 
             // ATENCION
             'IdAtencion' => $this->IdAtencion,
+            'IdCuenta' => $this->IdCuenta,
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdServicioIngreso' => $this->IdServicioIngreso,
@@ -63,6 +64,7 @@ class AtencionInfoResource extends JsonResource
             'IdTipoAgenteAGAN' => $this->atencionEmergencia->IdTipoAgenteAGAN,
 
             // RELACIONES
+
             'TipoServicio' => $this->tipoServicio->Descripcion,
             'Origen' => $this->origen->Descripcion,
             'ServicioIngreso' => $this->servicioIngreso->Nombre,
@@ -90,6 +92,7 @@ class AtencionInfoResource extends JsonResource
                 ];
             }),
 
+            'paciente' => new PacienteShowResource($this->paciente),
         ];
     }
 }
