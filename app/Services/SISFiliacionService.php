@@ -35,6 +35,7 @@ class SISFiliacionService {
 
     public function getData($autorization, $dni, $opcion, $params=[])
     {
+
         $client = new Client();
         $headers = [
             'Content-Type' => 'text/xml; charset=utf-8',
@@ -42,15 +43,21 @@ class SISFiliacionService {
         ];
         $body = $this->buildData($autorization, $dni, $opcion, $params);
 
-
-
         $request = new Request('POST', 'http://app.sis.gob.pe/sisWSAFI/Service.asmx', $headers, $body);
-        $res = $client->sendAsync($request)->wait();
+        // $res = $client->sendAsync($request)->wait();
+        $res = $client->sendAsync($request, ['timeout' => '5'])->wait(true);
+
 
         $xml = str_replace('soap:', '', $res->getBody());
         $xml = simplexml_load_string($xml);
         $json = json_encode($xml);
         $array = json_decode($json,TRUE);
+
+        dd([
+            'xml' => $xml,
+            'json' => $json,
+            'array' => $array,
+        ]);
 
         $data = $array['Body']['ConsultarAfiliadoFuaEResponse']['ConsultarAfiliadoFuaEResult']?? null;
         // dd($data);
