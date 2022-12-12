@@ -39,10 +39,6 @@ class SISFiliacionService {
     public function fetch($url, $data)
     {
 
-
-
-
-
         $curl = curl_init();
         curl_setopt_array($curl, array(
             CURLOPT_URL => $url,
@@ -54,10 +50,10 @@ class SISFiliacionService {
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'POST',
             CURLOPT_POSTFIELDS => $data,
-            CURLOPT_HTTPHEADER => array(
-                'Content-Type: text/xml; charset=utf-8',
-                "SOAPAction: http://sis.gob.pe/ConsultarAfiliadoFuaE",
-            ),
+            // CURLOPT_HTTPHEADER => array(
+            //     'Content-Type: text/xml; charset=utf-8',
+            //     "SOAPAction: http://sis.gob.pe/ConsultarAfiliadoFuaE",
+            // ),
         ));
 
         $str_resp = curl_exec($curl);
@@ -87,6 +83,18 @@ class SISFiliacionService {
                 "SOAPAction" => "http://sis.gob.pe/ConsultarAfiliadoFuaE",
             ]
         ]);
+
+        // $response = $this->fetch(env('FETCH_BRIDGE'), [
+        //     'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
+        //     'method' => 'POST',
+        //     'body' => $xml,
+        //     'headers' => [
+        //         'content-type' => 'text/xml; charset=utf-8',
+        //         "SOAPAction" => "http://sis.gob.pe/ConsultarAfiliadoFuaE",
+        //     ]
+        // ]);
+        // dd($response);
+
         $xml = json_decode($response->body());
         $xml = str_replace('soap:', '', $xml);
         $xml = simplexml_load_string($xml);
