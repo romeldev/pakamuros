@@ -12,7 +12,8 @@ class SisFiliacion extends ModelEXT {
 
     protected $primaryKey = 'idSiasis';
 
-    protected $dateFormat = 'Y-m-d H:i';
+    // protected $dateFormat = 'Y-m-d H:i';
+    protected $dateFormat = 'd-m-Y';
 
     protected $fillable = [
         'idSiasis',
@@ -40,8 +41,8 @@ class SisFiliacion extends ModelEXT {
     ];
 
     protected $casts = [
-        'AfiliacionFecha' => 'datetime',
-        'Fnacimiento' => 'datetime',
+        'AfiliacionFecha' => 'date',
+        'Fnacimiento' => 'date',
     ];
 
     public function distritoDomicilio()
@@ -109,13 +110,18 @@ class SisFiliacion extends ModelEXT {
         $sisFiliacion->AfiliacionNroIntegrante = null;
         $sisFiliacion->DocumentoTipo = $data['TipoDocumento'];
         $sisFiliacion->CodigoEstablAdscripcion = substr('00000'.$data['EESS'], -5);
-        $sisFiliacion->AfiliacionFecha = Carbon::createFromFormat('Ymd', $data['FecAfiliacion'])->format('Y-m-d');    // 20211213
+        $sisFiliacion->AfiliacionFecha = Carbon::createFromFormat('Ymd', $data['FecAfiliacion'])->format('d-m-Y');    // 20211213
+
+        // dd($sisFiliacion->toArray());
+        
+        // $sisFiliacion->AfiliacionFecha = Carbon::createFromFormat('Ymd', $data['FecAfiliacion'])->format('Y-m-d');    // 20211213
         $sisFiliacion->Paterno = $data['ApePaterno'];
         $sisFiliacion->Materno = $data['ApeMaterno'];
         $sisFiliacion->Pnombre = $data['Nombres'];
         $sisFiliacion->Onombres = null;
         $sisFiliacion->Genero = $data['Genero'];
-        $sisFiliacion->Fnacimiento = Carbon::createFromFormat('Ymd', $data['FecNacimiento'])->format('Y-m-d');     // 19950815
+        $sisFiliacion->Fnacimiento = Carbon::createFromFormat('Ymd', $data['FecNacimiento'])->format('d-m-Y');     // 19950815
+        // $sisFiliacion->Fnacimiento = Carbon::createFromFormat('Ymd', $data['FecNacimiento'])->format('Y-m-d');     // 19950815
         $sisFiliacion->IdDistritoDomicilio = $data['IdUbigeo'];
         $sisFiliacion->Estado = $data['Estado']=='ACTIVO';
         $sisFiliacion->Fbaja = null;
