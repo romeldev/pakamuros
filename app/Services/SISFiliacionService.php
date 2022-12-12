@@ -6,6 +6,8 @@ use App\Classes\SOAP\SOAPPost;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request;
 
+use Illuminate\Support\Facades\Http;
+
 class SISFiliacionService {
 
 
@@ -36,6 +38,11 @@ class SISFiliacionService {
 
     public function fetch($url, $data)
     {
+
+
+
+
+
         $curl = curl_init();
         curl_setopt_array($curl, array(
             CURLOPT_URL => $url,
@@ -62,6 +69,35 @@ class SISFiliacionService {
 
     public function getData($autorization, $dni, $opcion, $params=[])
     {
+        $data = [
+            'autorization' => $autorization,
+            'dni' => $dni,
+            'opcion' => $opcion,
+            'params' => $params,
+        ];
+
+        $xml = view('emergencia::NewSisFiliacion', compact('data'))->render();
+
+        $response = Http::post(env('FETCH_BRIDGE'), [
+            'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
+            'method' => 'POST',
+            'body' => $xml,
+            'headers' => [
+                'content-type' => 'text/xml; charset=utf-8',
+                "SOAPAction" => "http://sis.gob.pe/ConsultarAfiliadoFuaE",
+            ]
+        ]);
+        $xml = json_decode($response->body());
+        $xml = str_replace('soap:', '', $xml);
+        $xml = simplexml_load_string($xml);
+
+        $data = null;
+        if($response->status()==200) {
+            $data = (array) $xml->Body->ConsultarAfiliadoFuaEResponse->ConsultarAfiliadoFuaEResult?? null;
+        }
+
+        return $data;
+
 
         $parametros  = (object)[
             "autorization" => $autorization,
@@ -74,18 +110,21 @@ class SISFiliacionService {
         $sisSOAP = new SOAPPost($url,$action);
         $x = $sisSOAP->createXmlUnsigned('NewSisFiliacion',$parametros);
         $xml = $sisSOAP->send();
-        $json = json_encode($xml, true);
-        $array = json_decode($json, true);
-        $respuesta = $xml->Body->BuscarAseguradosResponse->BuscarAseguradosResult;
-
-        $data = $array['Body']['ConsultarAfiliadoFuaEResponse']['ConsultarAfiliadoFuaEResult']?? null;
-        // dd($data);
-        return $data;
+        // $json = json_encode($xml, true);
+        // $array = json_decode($json, true);
+        $respuesta = $xml->Body->ConsultarAfiliadoFuaEResponse->ConsultarAfiliadoFuaEResult?? null;
 
         dd($respuesta);
 
+
+        // $data = $array['Body']['ConsultarAfiliadoFuaEResponse']['ConsultarAfiliadoFuaEResult']?? null;
+        // return $data;
+
         if (count($respuesta) > 0) {
             $respuesta = utf8_encode($respuesta);
+
+            dd($respuesta);
+
             $respuestaArray = explode('|', $respuesta);
             return ($respuestaArray[0] == "-1") ? null : $respuestaArray;
         } else {
