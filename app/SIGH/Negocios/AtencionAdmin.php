@@ -20,10 +20,11 @@ use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\SIGHSis\ReglasFacturacion;
 use Carbon\Carbon;
 use Modules\Emergencia\Models\Triaje;
-use sghEstadoCuenta;
-use sghFuenteFinanciamiento;
-use sghTipoNumeracionDeNroHistoria;
-use sghTipoServicio;
+
+use App\Services\sghEstadoCuenta;
+use App\Services\sghFuenteFinanciamiento;
+use App\Services\sghTipoNumeracionDeNroHistoria;
+use App\Services\sghTipoServicio;
 
 class AtencionAdmin extends Atencion {
 

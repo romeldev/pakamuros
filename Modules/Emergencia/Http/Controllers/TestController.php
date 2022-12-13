@@ -41,6 +41,8 @@ class TestController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
 
+            dd( sghOpciones_sghEliminar );
+
             $facturacionProductos = [];
             $lnTotalPagarEstancia = 100;
             $lnDiasEstanciaTotal = 9;

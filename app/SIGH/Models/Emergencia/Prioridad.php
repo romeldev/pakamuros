@@ -4,7 +4,7 @@ namespace App\SIGH\Models\Emergencia;
 
 use App\Models\ModelSIGH;
 
-class TipoPrioridad extends ModelSIGH {
+class Prioridad extends ModelSIGH {
 
     protected $table = 'TiposPrioridadEmergencia';
 
