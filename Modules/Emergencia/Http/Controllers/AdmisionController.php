@@ -26,6 +26,8 @@ class AdmisionController extends Controller
             'Paciente.tipoNumeracion',
             'estancias.servicio',
             'cuenta',
+            'cuenta.UsuarioCrea',
+            'cuenta.UsuarioModifica',
         ])
         ->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);

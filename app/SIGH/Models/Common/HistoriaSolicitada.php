@@ -29,5 +29,6 @@ class HistoriaSolicitada extends ModelSIGH {
     protected $casts = [
         'FechaSolicitud' => 'date',
         'FechaRequerida' => 'date',
+        'FechaHoraReg' => 'datetime',
     ];
 }
