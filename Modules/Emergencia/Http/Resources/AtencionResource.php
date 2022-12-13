@@ -52,6 +52,12 @@ class AtencionResource extends JsonResource
                     'Servicio' => $estancia->servicio->Nombre,
                 ];
             }),
+
+            'IdUsuarioCrea' => $this->cuenta->IdUsuarioCrea,
+            'IdUsuarioModifica' => $this->cuenta->IdUsuarioModifica,
+
+            'UsuarioCrea' => $this->cuenta->usuarioCrea->Usuario,
+            'UsuarioModifica' => $this->cuenta->usuarioModifica->Usuario,
         ];
     }
 }

@@ -196,8 +196,8 @@ export default {
             apiResource: 'hospitalizacion/admision',
 
             form: new Form({
-                // Fecha: this.$moment().format('YYYY-MM-DD'),
-                Fecha: null,
+                Fecha: this.$moment().format('YYYY-MM-DD'),
+                // Fecha: null,
                 NroCuenta: null,
                 NroDocumento: null,
                 NroHistoriaClinica: null,
@@ -218,7 +218,7 @@ export default {
                 // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
                 { text: 'Plan', value: 'Plan' },
                 { text: 'Estado', value: 'EstadoCuenta', align: 'center' },
-                { text: 'Usuario', value: 'text' },
+                { text: 'Usuario', value: 'UsuarioCrea' },
                 { text: '', value: 'actions', width: 140, align: 'center' },
             ],
 

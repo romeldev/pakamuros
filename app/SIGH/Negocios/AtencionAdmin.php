@@ -125,6 +125,8 @@ class AtencionAdmin extends Atencion {
         $this->saveAtencionEmergencia();
         // dd('atencionEmergencia', $this->atencionEmergencia->toArray());
 
+        // dd('todo ok');
+
         return $this;
     }
 
@@ -132,7 +134,12 @@ class AtencionAdmin extends Atencion {
     {
         if( $this->request->IdTriaje ){
             $triaje = Triaje::find($this->request->IdTriaje);
-            $triaje->update(['IdAtencion' => $this->IdAtencion]);
+            $triaje->IdAtencion = $this->IdAtencion;
+            $triaje->save();
+
+            // dd('triaje', $triaje->toArray());
+
+            // $triaje->update(['IdAtencion' => $this->IdAtencion]);
 
             // Copiamos los diagnosticos de triaje a la atencion
             foreach($triaje->triajeDiagnosticos as $triajeDiagnostico)
@@ -383,6 +390,7 @@ class AtencionAdmin extends Atencion {
             $this->cuenta->IdUsuarioModifica = auth()->id();
             $this->cuenta->FechaModificacion = now();
         }
+        
         $this->cuenta->save();
         // dd('cuenta', $this->cuenta->toArray());
         return $this->cuenta;

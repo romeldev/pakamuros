@@ -35421,8 +35421,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       loading: false,
       apiResource: 'hospitalizacion/admision',
       form: new Form({
-        // Fecha: this.$moment().format('YYYY-MM-DD'),
-        Fecha: null,
+        Fecha: this.$moment().format('YYYY-MM-DD'),
+        // Fecha: null,
         NroCuenta: null,
         NroDocumento: null,
         NroHistoriaClinica: null,
@@ -35464,7 +35464,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         align: 'center'
       }, {
         text: 'Usuario',
-        value: 'text'
+        value: 'UsuarioCrea'
       }, {
         text: '',
         value: 'actions',

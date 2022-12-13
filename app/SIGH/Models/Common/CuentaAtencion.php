@@ -33,7 +33,7 @@ class CuentaAtencion extends ModelSIGH {
     protected $casts = [
         'IdEstado' => 'integer',
         'IdPaciente' => 'integer',
-        'FechaApertura' => 'date:Y-m-d',
+        'FechaApertura' => 'date',
         'FechaCierre' => 'date',
         'FechaCreacion' => 'datetime',
         'IdUsuarioCrea' => 'integer',
@@ -51,5 +51,15 @@ class CuentaAtencion extends ModelSIGH {
         return $this->hasOne(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion')
             ->where('IdPuntoCarga', 10)
             ->withDefault(['IdPuntoCarga' => 10]);
+    }
+
+    public function usuarioCrea()
+    {
+        return $this->belongsTo(Empleado::class, 'IdUsuarioCrea', 'IdEmpleado')->withDefault();
+    }
+
+    public function usuarioModifica()
+    {
+        return $this->belongsTo(Empleado::class, 'IdUsuarioModifica', 'IdEmpleado')->withDefault();
     }
 }
