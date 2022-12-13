@@ -8,7 +8,6 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Parametro;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
-use sghTipoNumeracionDeNroHistoria;
 
 class PacienteRequest extends FormRequest
 {
@@ -35,7 +34,7 @@ class PacienteRequest extends FormRequest
             'FechaNacimiento' => 'required|date',
         ];
 
-        if($this->IdTipoNumeracion==sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual){
+        if($this->IdTipoNumeracion==sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual){
             $rules['NroHistoriaClinica'] = 'required_if:IdTipoNumeracion,2';
         }
 
@@ -122,7 +121,7 @@ class PacienteRequest extends FormRequest
 
     public function historiaUnica() {
         $errors = null;
-        if( in_array($this->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada])) {
+        if( in_array($this->IdTipoNumeracion, [sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual, sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaAutomatica, sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaReciclada])) {
             // rsPacientes = mo_AdminAdmision.PacientesObtenerConElMismoNroHistoriaDefinitiva(oDOPaciente)
 
             $NroHistoriaClinica = GeneradorNroHistoriaClinica::nextNumero($this->IdTipoNumeracion);
