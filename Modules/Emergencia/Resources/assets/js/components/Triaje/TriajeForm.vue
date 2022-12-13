@@ -81,7 +81,7 @@
                                     <v-col cols="12" v-show="servicioRequiereCama">
                                         <v-select dense
                                             :items="camas"
-                                            :label="`Cama requerido: ${servicioRequiereCama}`"
+                                            label="Cama"
                                             v-model="form.IdCama"
                                             hide-details="auto"
                                             :error="form.errors.has('IdCama')"
@@ -332,16 +332,19 @@
                     @click="onSubmit()"
                     v-if="action=='create'"
                     :loading="saving"
+                    :disabled="loadingForm"
                 >Crear</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"
                     :loading="saving"
+                    :disabled="loadingForm"
                 >Actualizar</v-btn>
                 <v-btn color="error"
                     @click="onSubmit()"
                     v-if="action=='delete'"
                     :loading="saving"
+                    :disabled="loadingForm"
                 >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
@@ -357,7 +360,6 @@ import Anamnesis from './Anamnesis.vue'
 import Diagnosticos from './Diagnosticos.vue'
 import Camara from './Camara.vue'
 import Historial from './Historial.vue'
-
 
 export default {
 
@@ -505,6 +507,11 @@ export default {
     },
 
     computed: {
+
+        loadingForm() {
+            return ( this.loadingMeta || this.loading);
+        },
+
         seDerivaAServicio() {
             return this.form.TipoAtencion == 2
         },

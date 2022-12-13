@@ -44,6 +44,12 @@
                 <td colspan="3">{{ $servicio }}</td>
             </tr>
             <tr>
+                <td class="text-bold width-80">ORIGEN:</td>
+                <td>{{ $triaje->origenAtencion->Descripcion }}</td>
+                <td class="text-bold text-right width-80">GRAVEDAD:</td>
+                <td>{{ $triaje->tipoGravedad->Descripcion  }}</td>
+            </tr>
+            <tr>
                 <td class="text-bold width-80">MEDICO:</td>
                 <td colspan="3">{{ $triaje->empleado->ApellidosNombres  }}</td>
             </tr>
@@ -71,6 +77,8 @@
                 <td class="text-bold width-80">FECHA:</td>
                 <td colspan="3">{{ $triaje->created_at->format('d/m/Y h:i A') }}</td>
             </tr>
+
+
         </tbody>
     </table>
 

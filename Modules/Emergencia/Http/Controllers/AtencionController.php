@@ -5,12 +5,10 @@ namespace Modules\Emergencia\Http\Controllers;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionEmergencia;
 use App\SIGH\Negocios\AltaAdmin;
-use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\AltaRequest;
-use Modules\Emergencia\Http\Requests\AtencionRequest;
 use Modules\Emergencia\Http\Resources\AnamnesisResource;
 use Modules\Emergencia\Http\Resources\AtencionAltaResource;
 use Modules\Emergencia\Http\Resources\AtencionEnRecetaResource;
@@ -77,70 +75,6 @@ class AtencionController extends Controller
         ->paginate($itemsPerPage);
 
         return AtencionResource::collection($data);
-    }
-
-    public function store(AtencionRequest $request)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            // $atencionEmerg = new AtencionEmerg();
-            // $atencionEmerg->registrar($request);
-            // $atencion = $atencionEmerg->atencion;
-            $atencion = new AtencionAdmin();
-            $atencion->saveData($request);
-
-            // dd('atencion creada', $atencion->toArray());
-            // $lcApP = $atencionEmerg->verSiTieneServicioAutomaticoPorEstancia();
-            // $message = "Los datos se agregaron correctamente para la Historia N°: ".$atencion->paciente->NroHistoriaClinica." N° Cuenta: ".$atencion->IdCuentaAtencion.' '.$lcApP;
-            // $report = new ReporteCaja();
-            // $report->ImpresionPreCuenta($atencion->IdAtencion, 'EMERGENCIA');
-
-            //             CambiarEstado // TODO: depende de un procedimiento que no existe en db jaen
-            //             mo_AdminArchivoClinico.generadorNroHistoriaClinicaActualizaNroAutomaticoDeHistoriaClinica oConexion
-            //             Me.btnImprimir.Enabled = True
-            //             Me.btnImprimir.Visible = False
-            //             Me.btnAceptar.Enabled = False
-            //             Me.btnNuevoAdmisionHospDetalle.Visible = True
-            //             '****************************************************
-
-            //             If Me.chkPacienteNuevo.Value = 1 Then
-            //                btnImprimeFiliacion.Enabled = True
-            //             End If
-
-            //             If wxParametro357 = "S" Then
-            //                 If txtNroCuenta.Text <> "" Then ImprimePreCuenta 'Impresion directa del ticket de admision en Hospitalizacion y emergencia
-            //             End If
-            //             If ml_TipoServicio = sghEmergenciaConsultorios Then
-            //                 If mo_Atenciones.IdFuenteFinanciamiento = sghFuenteFinanciamiento.sghFFSIS And lcElServicioUsaGalenHos = "S" Then
-            //                      ml_sis = 1
-            //                      btnImprimeFichaSIS_Click
-            //                      btnImprimeFichaSIS.Visible = False
-            //                 End If
-            //             End If
-
-            // return new AtencionResource($atencion);
-            // return response()->json('Datos Guardados!');
-            DB::connection('sigh')->commit();
-            return new AtencionResource($atencion);
-            // return response()->json('Datos Guardados!');
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
-
-    public function update(AtencionRequest $request, AtencionAdmin $atencion)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            $atencion->saveData($request);
-            // return new AtencionResource($atencion);
-            DB::connection('sigh')->commit();
-            return new AtencionResource($atencion);
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
     }
 
     public function show(Atencion $atencion)

@@ -34940,7 +34940,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                 _context7.prev = 0;
                 _this8.loading = true;
                 _context7.next = 4;
-                return _this8.form.get("/emergencia/atenciones/".concat(_this8.IdAtencion));
+                return _this8.form.get("/emergencia/admisiones/".concat(_this8.IdAtencion));
 
               case 4:
                 _yield$_this8$form$ge = _context7.sent;
@@ -34995,7 +34995,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                 _this9.form.clear();
 
                 method = _this9.action == 'edit' ? 'PUT' : _this9.action == 'delete' ? 'DELETE' : 'POST';
-                url = method == 'POST' ? "/emergencia/atenciones" : "/emergencia/atenciones/".concat(_this9.IdAtencion);
+                url = method == 'POST' ? "/emergencia/admisiones" : "/emergencia/admisiones/".concat(_this9.IdAtencion);
                 _context8.next = 7;
                 return _this9.form.submit(method, url);
 
@@ -35005,7 +35005,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 
                 // return
                 if (_this9.action == 'create') {
-                  _this9.$toast('success', 'Atencion Registrada!');
+                  _this9.$toast('success', 'Admision Registrada!');
 
                   _this9.$emit('submited', {
                     action: _this9.action,
@@ -35013,7 +35013,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                     index: _this9.index
                   });
                 } else if (_this9.action == 'edit') {
-                  _this9.$toast('success', 'Atencion Actualizada!');
+                  _this9.$toast('success', 'Admision Actualizada!');
 
                   _this9.$emit('submited', {
                     action: _this9.action,
@@ -35021,7 +35021,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                     index: _this9.index
                   });
                 } else if (_this9.action == 'delete') {
-                  _this9.$toast('info', 'Atencion Eliminada!');
+                  _this9.$toast('info', 'Admision Eliminada!');
 
                   _this9.$emit('submited', {
                     action: _this9.action,
@@ -45786,6 +45786,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
 
 
 
@@ -45878,6 +45881,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   mounted: function mounted() {// this.openForm('create')
   },
   computed: {
+    loadingForm: function loadingForm() {
+      return this.loadingMeta || this.loading;
+    },
     seDerivaAServicio: function seDerivaAServicio() {
       return this.form.TipoAtencion == 2;
     },
@@ -224871,9 +224877,7 @@ var render = function() {
                                         attrs: {
                                           dense: "",
                                           items: _vm.camas,
-                                          label:
-                                            "Cama requerido: " +
-                                            _vm.servicioRequiereCama,
+                                          label: "Cama",
                                           "hide-details": "auto",
                                           error: _vm.form.errors.has("IdCama"),
                                           "error-messages": _vm.form.errors.get(
@@ -225737,7 +225741,11 @@ var render = function() {
                 ? _c(
                     "v-btn",
                     {
-                      attrs: { color: "primary", loading: _vm.saving },
+                      attrs: {
+                        color: "primary",
+                        loading: _vm.saving,
+                        disabled: _vm.loadingForm
+                      },
                       on: {
                         click: function($event) {
                           return _vm.onSubmit()
@@ -225752,7 +225760,11 @@ var render = function() {
                 ? _c(
                     "v-btn",
                     {
-                      attrs: { color: "success", loading: _vm.saving },
+                      attrs: {
+                        color: "success",
+                        loading: _vm.saving,
+                        disabled: _vm.loadingForm
+                      },
                       on: {
                         click: function($event) {
                           return _vm.onSubmit()
@@ -225767,7 +225779,11 @@ var render = function() {
                 ? _c(
                     "v-btn",
                     {
-                      attrs: { color: "error", loading: _vm.saving },
+                      attrs: {
+                        color: "error",
+                        loading: _vm.saving,
+                        disabled: _vm.loadingForm
+                      },
                       on: {
                         click: function($event) {
                           return _vm.onSubmit()
