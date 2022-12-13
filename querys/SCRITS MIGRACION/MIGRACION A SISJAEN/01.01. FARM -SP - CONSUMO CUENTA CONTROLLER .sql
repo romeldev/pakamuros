@@ -1,19 +1,19 @@
 CREATE PROCEDURE [dbo].[HGJ_FARM_ATENCIONES_POR_IDPACIENTE](@IdPaciente int) as
 BEGIN
-	select 
-	a.IdAtencion, 
+	select
+	a.IdAtencion,
 	CAST(a.Edad as varchar(10)) + ' '+ te.Descripcion as Edad,
 	CONVERT(varchar, a.FechaIngreso, 103) +' '+CAST(a.HoraIngreso as varchar) as FechaIngreso,
 	f.Descripcion as FuenteFinanciamiento,
 	COALESCE(CONVERT(varchar, a.FechaEgreso, 103), '') +' '+COALESCE(CAST(a.HoraEgreso as varchar), '') as FechaEgreso,
 	s.Nombre+' ('+e.Nombre+')' as Servicio,
 	em.ApellidoPaterno+' '+em.ApellidoMaterno+' '+em.Nombres as Medico,
-	(select COUNT(*) from SIGH.dbo.farmMovimientoVentas v inner join SIGH.dbo.farmMovimiento mov on (v.movNumero = mov.MovNumero and v.movTipo = mov.MovTipo and mov.idEstadoMovimiento = 1) 
+	(select COUNT(*) from SIGH.dbo.farmMovimientoVentas v inner join SIGH.dbo.farmMovimiento mov on (v.movNumero = mov.MovNumero and v.movTipo = mov.MovTipo and mov.idEstadoMovimiento = 1)
 	where v.idCuentaAtencion = a.IdCuentaAtencion) as NroRecetas,
 	'' as TipoServicio,
 	'' as Color
-	from 
-	SIGH.dbo.Atenciones a 
+	from
+	SIGH.dbo.Atenciones a
 	inner join SIGH.dbo.FuentesFinanciamiento f  on a.idFuenteFinanciamiento = f.IdFuenteFinanciamiento
 	inner join SIGH.dbo.Servicios s on a.IdServicioIngreso = s.IdServicio
 	inner join SIGH.dbo.Especialidades e on s.IdEspecialidad = e.IdEspecialidad
@@ -171,3 +171,22 @@ BEGIN
 	delete from HGJ_FARM_REPORTE_CONSUMO_PACIENTE where token = @token;
 
 END;
+GO
+
+CREATE procedure HGJ_SP_DESCRIPCION_PACIENTE(@IdPaciente int) as
+ BEGIN
+	if exists (select IdPaciente from SIGH.dbo.Pacientes where IdPaciente = @IdPaciente) begin
+		select IdPaciente as id_paciente, ''
+		+coalesce(ApellidoPaterno, '') +' '
+		+coalesce(ApellidoMaterno, '') +' '
+		+coalesce(PrimerNombre, '') +' '
+		+coalesce(SegundoNombre, '') +' '
+		+'| FNAC. '+CONVERT(varchar, FechaNacimiento, 103) +' '
+		+'(HC: '+CAST(NroHistoriaClinica as varchar(10))+')'
+		as descrip_paciente
+		 from SIGH.dbo.Pacientes where IdPaciente = @IdPaciente;
+	end
+	else begin
+		select '' as  id_paciente, '' as descrip_paciente
+	end;
+ END;

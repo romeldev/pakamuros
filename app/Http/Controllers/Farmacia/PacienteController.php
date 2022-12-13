@@ -11,6 +11,6 @@ class PacienteController extends Controller
 {
     public static function descripcionCorta($idPaciente)
     {
-        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_DESCRIPCION_PACIENTE ?", [$idPaciente])[0];
+        return DB::select("exec HGJ_SP_DESCRIPCION_PACIENTE ?", [$idPaciente])[0];
     }
 }
