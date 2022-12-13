@@ -4,8 +4,6 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\Services\Procedure;
-use sghTipoNumeracionDeNroHistoria;
-use function App\SIGH\SIGHCommon\dd;
 
 class GeneradorNroHistoriaClinica extends ModelSIGH {
 
@@ -47,7 +45,7 @@ class GeneradorNroHistoriaClinica extends ModelSIGH {
             $generador->update(['NroHistoriaClinica' => $NroHistoriaClinica+1]);
         }
 
-        if($IdTipoNumeracion == sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica){
+        if($IdTipoNumeracion == sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaAutomatica){
             $historia = HistoriaClinica::find($NroHistoriaClinica);
             if($historia) {
                 dd('HistoriaClinica.php > GenerarNroHistoria actualiza NroHistoria');
@@ -65,7 +63,7 @@ class GeneradorNroHistoriaClinica extends ModelSIGH {
     {
         $NroHistoriaClinica = Procedure::HistoriasClinicasGenerarNroHistoria($IdTipoNumeracion);
 
-        if($IdTipoNumeracion == sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica){
+        if($IdTipoNumeracion == sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaAutomatica){
             $rsTmp1 = Procedure::HistoriasClinicasSeleccionarPorId($NroHistoriaClinica);
             if(count($rsTmp1)) {
                 dd('HistoriaClinica.php > GenerarNroHistoria actualiza NroHistoria');

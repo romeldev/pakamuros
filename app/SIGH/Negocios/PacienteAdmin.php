@@ -6,7 +6,6 @@ use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\GeneradorNroHistoriaClinica;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Parametro;
-use sghTipoNumeracionDeNroHistoria;
 
 class PacienteAdmin extends Paciente {
 
@@ -102,7 +101,7 @@ class PacienteAdmin extends Paciente {
     {
         $this->historia->IdPaciente = $this->IdPaciente;
         $this->historia->IdTipoNumeracion  = $this->IdTipoNumeracion;
-        if( $this->historia->IdTipoNumeracion != sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual){
+        if( $this->historia->IdTipoNumeracion != sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual){
             if( Parametro::select(287) == "S"){ //'Requerimiento INSNSB, Actualizado por FCV 30032015
                 $this->historia->NroHistoriaClinica = $this->NroDocumento;
             }else{
@@ -110,7 +109,7 @@ class PacienteAdmin extends Paciente {
             }
         }
 
-        if( $this->historia->IdTipoNumeracion == sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada){
+        if( $this->historia->IdTipoNumeracion == sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaReciclada){
             throw new \Exception("La opcion de Historias Recicladas aun no esta implementada", 501);
         }
 
@@ -120,9 +119,9 @@ class PacienteAdmin extends Paciente {
         $this->historia->idTipoHistoria = 1;
 
         if( in_array($this->historia->IdTipoNumeracion, [
-            sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual,
-            sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica,
-            sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada
+            sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual,
+            sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaAutomatica,
+            sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaReciclada
         ])){
             $this->historia->save();
             // dd('historia', $historia->toArray());
