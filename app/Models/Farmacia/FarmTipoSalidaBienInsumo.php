@@ -10,4 +10,14 @@ class FarmTipoSalidaBienInsumo extends Model
     protected $connection   = "sqlsrv_sigh";
     protected $table = 'farmTipoSalidaBienInsumo';
     public $incrementing = false;
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->orderBy('tipo')->get()->transform(function ($item) {
+            return [
+                'value' => $item->idTipoSalidaBienInsumo,
+                'text'  => $item->tipo
+            ];
+        });
+    }
 }

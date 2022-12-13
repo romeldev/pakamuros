@@ -1,4 +1,7 @@
 <!-- Styles -->
+@php
+    $tiposSalidas = \App\Models\Farmacia\FarmTipoSalidaBienInsumo::get();
+@endphp
 <link href="{{ mix('css/style_pdf_print.css')  }}" rel="stylesheet">
 <table border="1px">
     <thead>
@@ -32,7 +35,8 @@
                 <td>{{ $detalle->cantidad }}</td>
                 <td>{{ $detalle->PrecioDistribucion }}</td>
                 <td>{{ $detalle->cantidad * $detalle->Precio }}</td>
-                <td>{{ $detalle->IdTipoSalidaBienInsumo == 1?'VENTA':'INTERSAN' }}</td>
+                {{-- <td>{{ $detalle->IdTipoSalidaBienInsumo == 1?'VENTA':'INTERSAN' }}</td> --}}
+                <td>{{ needle($tiposSalidas->where('idTipoSalidaBienInsumo', $detalle->IdTipoSalidaBienInsumo)->first())->tipo  }}</td>
             </tr>
         @endforeach
     </tbody>
