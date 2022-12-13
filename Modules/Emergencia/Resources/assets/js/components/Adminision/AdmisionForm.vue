@@ -628,7 +628,7 @@ export default {
         async getItem() {
             try {
                 this.loading = true
-                const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}`)
+                const {data} = await this.form.get(`/emergencia/admisiones/${this.IdAtencion}`)
                 const item = data.data
 
 
@@ -658,18 +658,18 @@ export default {
 
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/atenciones`: `/emergencia/atenciones/${this.IdAtencion}`
+                const url = method=='POST'? `/emergencia/admisiones`: `/emergencia/admisiones/${this.IdAtencion}`
                 const {data} = await this.form.submit(method, url)
                 // return
 
                 if( this.action== 'create'){
-                    this.$toast('success', 'Atencion Registrada!')
+                    this.$toast('success', 'Admision Registrada!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Atencion Actualizada!')
+                    this.$toast('success', 'Admision Actualizada!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Atencion Eliminada!')
+                    this.$toast('info', 'Admision Eliminada!')
                     this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
                 }
                 this.closeForm()

@@ -26,10 +26,7 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/admision/meta', 'AtencionControllerOId@metaData');
     Route::get('/admision/buscar-paciente', 'AtencionControllerOId@buscarPaciente');
 
-
-    Route::apiResource('/atenciones', 'AtencionController')->parameters([
-        'atenciones' => 'atencion'
-    ]);
+    
 
     Route::apiResource('/admisiones', 'AdmisionController')->parameters([
         'admisiones' => 'atencion'
@@ -41,6 +38,9 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/admisiones/verificar/hospitalizado', 'AdmisionController@verificarHospitalizado');
 
 
+    // Route::apiResource('/atenciones', 'AtencionController')->parameters([
+    //     'atenciones' => 'atencion'
+    // ]);
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');
     Route::get('/atenciones/{atencion}/info-estancias', 'AtencionController@infoEstancias');
     Route::get('/atenciones/{atencion}/show-in-consulta', 'AtencionController@showInConsulta');

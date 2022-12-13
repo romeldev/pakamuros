@@ -5,14 +5,12 @@ namespace App\SIGH\Negocios;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\FactCatalogoBienInsumo;
 use App\SIGH\Models\Common\FactCatalogoServicio;
-use sghTipoCondicion;
-use sghTipoProducto;
 
 class ReglasComunes {
 
     public static function DevuelveNombreMedicamentoOServicioSegunId($IdBienOServicio, $lnBienOServicio){
         $nombre = "";
-        if( $lnBienOServicio == sghTipoProducto::sghbien){
+        if( $lnBienOServicio == sghTipoProducto_sghbien){
             $item = FactCatalogoBienInsumo::find($IdBienOServicio);
             $nombre = $item->Codigo . " " . $item->Nombre;
         }else{
@@ -75,8 +73,8 @@ class ReglasComunes {
 
 
         if($atenciones->count()==0){
-            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionNuevo;
-            $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+            $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionNuevo;
+            $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
         }else{
             $atencionEstablecimiento = $atenciones->first();
 
@@ -89,201 +87,201 @@ class ReglasComunes {
 
             switch ($atencionEstablecimiento->idTipoCondicionAlEstab) {
 
-                case sghTipoCondicion::sghTipoCondicionNuevo:
+                case sghTipoCondicion_sghTipoCondicionNuevo:
                     switch ($atencionEstablecimiento->idTipoCondicionAlServicio) {
-                        case sghTipoCondicion::sghTipoCondicionNuevo:          //'N,N
+                        case sghTipoCondicion_sghTipoCondicionNuevo:          //'N,N
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso) ) {
-                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+                                $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionContinuador;
 
                                 if( $atencionServicio == null) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                                 } else {
 
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                     } else {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionReingresante;
                                     }
                                 }
                             } else {
-                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
+                                $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionReingresante;
 
                                 if( $atencionServicio == null) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                                 } else {
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                     } else {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionReingresante;
                                     }
                                 }
                             }
                             break;
-                        case sghTipoCondicion::sghTipoCondicionReingresante:   //'N,R
+                        case sghTipoCondicion_sghTipoCondicionReingresante:   //'N,R
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+                                $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionContinuador;
 
                                 if( $atencionServicio == null) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                                 } else {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                 }
                             } else {
 
-                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
+                                $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionReingresante;
                                 if( $atencionServicio == null) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                                 } else {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                 }
                             }
                             break;
-                        case sghTipoCondicion::sghTipoCondicionContinuador:    //'N,C
+                        case sghTipoCondicion_sghTipoCondicionContinuador:    //'N,C
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+                                $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionContinuador;
 
                                 if( $atencionServicio == null) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                                 } else {
 
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                     } else {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionReingresante;
                                     }
                                 }
                             } else {
-                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
+                                $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionReingresante;
 
                                 if( $atencionServicio == null) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                                 } else {
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                     } else {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionReingresante;
                                     }
                                 }
                             }
                             break;
                     }
                     break;
-                case sghTipoCondicion::sghTipoCondicionReingresante:
+                case sghTipoCondicion_sghTipoCondicionReingresante:
                     switch ($atencionEstablecimiento->idTipoCondicionAlServicio) {
-                        case sghTipoCondicion::sghTipoCondicionNuevo:          //'R,N
-                            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+                        case sghTipoCondicion_sghTipoCondicionNuevo:          //'R,N
+                            $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionContinuador;
 
                             if( $atencionServicio == null) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                             } else {
 
                                 if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                 } else {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionReingresante;
                                 }
                             }
                             break;
-                        case sghTipoCondicion::sghTipoCondicionReingresante:   //'R,R
-                            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+                        case sghTipoCondicion_sghTipoCondicionReingresante:   //'R,R
+                            $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionContinuador;
 
                             if( $atencionServicio == null) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                             } else {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                             }
                             break;
-                        case sghTipoCondicion::sghTipoCondicionContinuador:    //'R,C
-                            $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+                        case sghTipoCondicion_sghTipoCondicionContinuador:    //'R,C
+                            $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionContinuador;
 
                             if( $atencionServicio == null) {
-                                $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                             } else {
 
                                 if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                 } else {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionReingresante;
                                 }
                             }
                             break;
                     }
                     break;
-                case sghTipoCondicion::sghTipoCondicionContinuador:
+                case sghTipoCondicion_sghTipoCondicionContinuador:
                     switch ($atencionEstablecimiento->idTipoCondicionAlServicio) {
-                        case sghTipoCondicion::sghTipoCondicionNuevo:          //'C,N
+                        case sghTipoCondicion_sghTipoCondicionNuevo:          //'C,N
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+                                $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionContinuador;
 
                                 if( $atencionServicio == null) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                                 } else {
 
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                     } else {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionReingresante;
                                     }
                                 }
                             } else {
-                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
+                                $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionReingresante;
 
                                 if( $atencionServicio == null) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                                 } else {
 
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                     } else {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionReingresante;
                                     }
                                 }
                             }
                             break;
-                        case sghTipoCondicion::sghTipoCondicionReingresante:   //'C,R
+                        case sghTipoCondicion_sghTipoCondicionReingresante:   //'C,R
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+                                $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionContinuador;
 
                                 if( $atencionServicio == null) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                                 } else {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                 }
                             } else {
-                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
+                                $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionReingresante;
 
                                 if( $atencionServicio == null) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                                 } else {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                 }
                             }
                             break;
-                        case sghTipoCondicion::sghTipoCondicionContinuador:    //'C,C
+                        case sghTipoCondicion_sghTipoCondicionContinuador:    //'C,C
                             if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionContinuador;
+                                $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionContinuador;
 
                                 if( $atencionServicio == null) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                                 } else {
 
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                     } else {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionReingresante;
                                     }
                                 }
                             } else {
-                                $IdCondicionEstablecimiento = sghTipoCondicion::sghTipoCondicionReingresante;
+                                $IdCondicionEstablecimiento = sghTipoCondicion_sghTipoCondicionReingresante;
 
                                 if( $atencionServicio == null) {
-                                    $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionNuevo;
+                                    $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionNuevo;
                                 } else {
 
                                     if( Year($atencionEstablecimiento->FechaIngreso) == Year($FechaIngreso)) {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionContinuador;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionContinuador;
                                     } else {
-                                        $IdCondicionServicio = sghTipoCondicion::sghTipoCondicionReingresante;
+                                        $IdCondicionServicio = sghTipoCondicion_sghTipoCondicionReingresante;
                                     }
                                 }
                             }

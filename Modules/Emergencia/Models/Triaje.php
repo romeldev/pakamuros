@@ -159,7 +159,6 @@ class Triaje extends ModelBase {
         return $this->belongsTo(Servicio::class, 'IdServicioTriaje', 'IdServicio')->withDefault();
     }
 
-
     public function empleado()
     {
         return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();

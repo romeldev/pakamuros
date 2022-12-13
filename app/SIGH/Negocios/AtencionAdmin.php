@@ -21,9 +21,6 @@ use App\SIGH\SIGHSis\ReglasFacturacion;
 use Carbon\Carbon;
 use Modules\Emergencia\Models\Triaje;
 
-use App\Services\sghEstadoCuenta;
-use App\Services\sghFuenteFinanciamiento;
-use App\Services\sghTipoNumeracionDeNroHistoria;
 use App\Services\sghTipoServicio;
 
 class AtencionAdmin extends Atencion {
@@ -86,9 +83,49 @@ class AtencionAdmin extends Atencion {
         // dd('ok');
     }
 
-    public function updateData()
+    public function updateData($request)
     {
+        $this->request = $request;
+        $this->fechaHoraIngreso = Carbon::parse($this->request->FechaHoraIngreso);
 
+        // DATOS DE LA ATENCION
+        $this->IdOrigenAtencion = $this->request->IdOrigenAtencion;
+        $this->IdServicioIngreso = $this->request->IdServicioIngreso;
+        $this->FechaIngreso = $this->fechaHoraIngreso->format('Y-m-d');
+        $this->HoraIngreso = $this->fechaHoraIngreso->format('H:i');
+        $this->IdMedicoIngreso = $this->request->IdMedicoIngreso;
+        $this->Edad = $this->request->Edad;
+        $this->IdTipoEdad = $this->request->IdTipoEdad;
+        $this->IdTipoGravedad = $this->request->IdTipoGravedad;
+        $this->save();
+        // dd('atencion', $this->toArray());
+
+        // DATOS ADICIONALES DE LA ATENCION
+        $this->datosAdicionales->NombreAcompaniante = $this->request->NombreAcompaniante;
+        if($this->request->IdTipoReferenciaOrigen) {
+            $this->datosAdicionales->IdTipoReferenciaOrigen = $this->request->IdTipoReferenciaOrigen;
+            $this->datosAdicionales->NroReferenciaOrigen = $this->request->NroReferenciaOrigen;
+            if( $this->request->IdTipoReferenciaOrigen == 1){
+                $this->datosAdicionales->IdEstablecimientoOrigen = $this->request->IdEstablecimientoOrigen;
+                $this->datosAdicionales->IdEstablecimientoNoMinsaOrigen = null;
+            }else{
+                $this->datosAdicionales->IdEstablecimientoOrigen = null;
+                $this->datosAdicionales->IdEstablecimientoNoMinsaOrigen = $this->request->IdEstablecimientoOrigen;
+            }
+        }else {
+            $this->datosAdicionales->IdTipoReferenciaOrigen = null;
+            $this->datosAdicionales->NroReferenciaOrigen = null;
+            $this->datosAdicionales->IdEstablecimientoOrigen = null;
+            $this->datosAdicionales->IdEstablecimientoNoMinsaOrigen = null;
+        }
+        $this->datosAdicionales->save();
+        // dd('datosAdicionales', $this->datosAdicionales->toArray());
+        
+        // causasExternas
+        $this->saveAtencionEmergencia();
+        // dd('atencionEmergencia', $this->atencionEmergencia->toArray());
+
+        return $this;
     }
 
     public function saveTriaje()
@@ -334,7 +371,7 @@ class AtencionAdmin extends Atencion {
             $this->cuenta->TotalExonerado = null;
             $this->cuenta->TotalPagado = null;
             $this->cuenta->TotalPorPagar = null;
-            $this->cuenta->IdEstado = sghEstadoCuenta::sghAbierto;
+            $this->cuenta->IdEstado = sghEstadoCuenta_sghAbierto;
             $this->cuenta->FechaApertura = $this->fechaHoraIngreso->format('Y-m-d');
             $this->cuenta->HoraApertura = $this->fechaHoraIngreso->format('H:i');
             $this->cuenta->FechaCierre = null;
@@ -354,9 +391,9 @@ class AtencionAdmin extends Atencion {
     public function saveSolicitudPrestamo()
     {
         if( in_array($this->paciente->IdTipoNumeracion, [
-            sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaManual,
-            sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaAutomatica,
-            sghTipoNumeracionDeNroHistoria::sghHistoriaDefinitivaReciclada
+            sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual,
+            sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaAutomatica,
+            sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaReciclada
             ])
         ){
             // InicializarPrestamoAutomaticoEmerg()
@@ -399,7 +436,7 @@ class AtencionAdmin extends Atencion {
 
     public function saveDatosAdicionales()
     {
-        if( $this->IdTipoServicio == sghTipoServicio::sghEmergenciaConsultorios){
+        if( $this->IdTipoServicio == sghTipoServicio_sghEmergenciaConsultorios){
 
             $now = now();
             $ordenServicio = new OrdenServicio();
@@ -442,7 +479,7 @@ class AtencionAdmin extends Atencion {
         $this->datosAdicionales->DireccionDomicilio = $this->paciente->DireccionDomicilio;
         $this->datosAdicionales->NombreAcompaniante = $this->request->NombreAcompaniante;
 
-        if( $this->request->IdFuenteFinanciamiento == sghFuenteFinanciamiento::sghFFSIS){
+        if( $this->request->IdFuenteFinanciamiento == sghFuenteFinanciamiento_sghFFSIS){
             $filiacion = null;
             if( $this->request->IdSiaSis){
                 $filiacion = SisFiliacion::find($this->request->IdSiaSis);
