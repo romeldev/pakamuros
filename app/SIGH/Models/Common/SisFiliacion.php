@@ -13,7 +13,10 @@ class SisFiliacion extends ModelEXT {
     protected $primaryKey = 'idSiasis';
 
     // protected $dateFormat = 'Y-m-d H:i';
-    protected $dateFormat = 'd-m-Y';
+    // protected $dateFormat = 'd-m-Y'; //pro
+    // protected $dateFormat = 'Y-m-d'; //dev
+
+    public $incrementing = false;
 
     protected $fillable = [
         'idSiasis',
@@ -44,6 +47,11 @@ class SisFiliacion extends ModelEXT {
         'AfiliacionFecha' => 'date',
         'Fnacimiento' => 'date',
     ];
+
+    public function getDateFormat()
+    {
+        return env('DEV_EXT_DATE_FORMAT', 'd-m-Y');
+    }
 
     public function distritoDomicilio()
     {
@@ -101,6 +109,14 @@ class SisFiliacion extends ModelEXT {
 
     public static function registraActualiza($data): SisFiliacion
     {
+        $nombres = explode(' ', $data['Nombres']);
+        $Pnombre = $nombres[0];
+        unset($nombres['0']);
+        $Onombres = implode(" ", $nombres);
+
+        $AfiliacionFecha = Carbon::createFromFormat('Ymd', $data['FecAfiliacion'])->format('d-m-Y');
+        $fBaja = $data['FecCaducidad']? Carbon::createFromFormat('Ymd', $data['FecCaducidad'])->format('d-m-Y'): null;
+
         $sisFiliacion = SisFiliacion::find($data['IdNumReg'])?? new SisFiliacion();
         $sisFiliacion->idSiasis = $data['IdNumReg'];
         $sisFiliacion->Codigo = $data['Tabla'];
@@ -110,59 +126,22 @@ class SisFiliacion extends ModelEXT {
         $sisFiliacion->AfiliacionNroIntegrante = null;
         $sisFiliacion->DocumentoTipo = $data['TipoDocumento'];
         $sisFiliacion->CodigoEstablAdscripcion = substr('00000'.$data['EESS'], -5);
-        $sisFiliacion->AfiliacionFecha = Carbon::createFromFormat('Ymd', $data['FecAfiliacion'])->format('d-m-Y');    // 20211213
-
-        // dd($sisFiliacion->toArray());
-        
-        // $sisFiliacion->AfiliacionFecha = Carbon::createFromFormat('Ymd', $data['FecAfiliacion'])->format('Y-m-d');    // 20211213
+        $sisFiliacion->AfiliacionFecha = $AfiliacionFecha;
         $sisFiliacion->Paterno = $data['ApePaterno'];
         $sisFiliacion->Materno = $data['ApeMaterno'];
-        $sisFiliacion->Pnombre = $data['Nombres'];
-        $sisFiliacion->Onombres = null;
+        $sisFiliacion->Pnombre = $Pnombre;
+        $sisFiliacion->Onombres = $Onombres?? null;
         $sisFiliacion->Genero = $data['Genero'];
         $sisFiliacion->Fnacimiento = Carbon::createFromFormat('Ymd', $data['FecNacimiento'])->format('d-m-Y');     // 19950815
-        // $sisFiliacion->Fnacimiento = Carbon::createFromFormat('Ymd', $data['FecNacimiento'])->format('Y-m-d');     // 19950815
         $sisFiliacion->IdDistritoDomicilio = $data['IdUbigeo'];
         $sisFiliacion->Estado = $data['Estado']=='ACTIVO';
-        $sisFiliacion->Fbaja = null;
+        $sisFiliacion->Fbaja = $fBaja;
         $sisFiliacion->DocumentoNumero = $data['NroDocumento'];
-        $sisFiliacion->MotivoBaja = null;
-        $sisFiliacion->FbajaOK = null;
-        $sisFiliacion->canal = null;
+        $sisFiliacion->MotivoBaja = null; // always
+        $sisFiliacion->FbajaOK = null; // always
+        $sisFiliacion->canal = null; // always
         $sisFiliacion->save();
+        // $sisFiliacion->refresh();
         return $sisFiliacion;
-        // "IdError" => "0"
-        // "Resultado" => "DATOS EXITOSOS"
-        // __"TipoDocumento" => "1"
-        // __"NroDocumento" => "72918104"
-        // __"ApePaterno" => "DIAZ"
-        // __"ApeMaterno" => "RAMOS"
-        // __"Nombres" => "ROMEL HAMMERLIN"
-        // __"FecAfiliacion" => "20211213"
-        // __"EESS" => "00004210"
-        // "DescEESS" => "GRAL. JAEN"
-        // "EESSUbigeo" => "060801"
-        // "DescEESSUbigeo" => "Dpto: CAJAMARCA - Prov: JAÉN - Dist: JAÉN"
-        // "Regimen" => "1"
-        // "TipoSeguro" => "05"
-        // "DescTipoSeguro" => "SUBSIDIADO (SIS PARA TODOS)"
-        // "Contrato" => "2-72918104"
-        // "FecCaducidad" => []
-        // __"Estado" => "ACTIVO"
-        // __"Tabla" => "7"
-        // __"IdNumReg" => "17249406"
-        // __"Genero" => "1"
-        // __"FecNacimiento" => "19950815"
-        // __"IdUbigeo" => "060801"
-        // __"Disa" => "160"
-        // __"TipoFormato" => "2"
-        // "NroContrato" => "72918104"
-        // "Correlativo" => []
-        // "IdPlan" => "3"
-        // "IdGrupoPoblacional" => "60"
-        // "MsgConfidencial" => """
-        //     Su consulta esta siendo registrada con su identificacion.
-        //             Recuerde que usted es responsable por la confidencialidad de la informacion consultada, segun la Ley de Proteccion de Datos Personales.
-        //     """
     }
 }
