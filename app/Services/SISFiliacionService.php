@@ -33,7 +33,7 @@ class SISFiliacionService {
         return $data;
     }
 
-    
+
 
     public function getData($autorization, $dni, $opcion, $params=[])
     {
@@ -89,7 +89,10 @@ class SISFiliacionService {
     public function getAutorization($usuario, $clave)
     {
         $xml = $this->buildCredenciales($usuario, $clave);
-        $response = Http::post(env('FETCH_BRIDGE'), [
+
+        $fetchService = config('app.fetch_bridge');
+
+        $response = Http::post($fetchService, [
             'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
             'method' => 'POST',
             'body' => $xml,
