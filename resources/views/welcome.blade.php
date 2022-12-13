@@ -135,7 +135,7 @@
                 </div>
             </div>
         </div>
-        <img class="pez_img" src="{{ asset('img/carachama.png') }}" alt="carachama">
+        {{-- <img class="pez_img" src="{{ asset('img/carachama.png') }}" alt="carachama"> --}}
 
     </div>
 </body>
