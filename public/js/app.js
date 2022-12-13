@@ -45782,6 +45782,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
 
 
 
@@ -225509,7 +225513,8 @@ var render = function() {
                                                     {
                                                       attrs: {
                                                         cols: "12",
-                                                        sm: "6"
+                                                        sm: "6",
+                                                        md: "4"
                                                       }
                                                     },
                                                     [
@@ -225529,7 +225534,8 @@ var render = function() {
                                                     {
                                                       attrs: {
                                                         cols: "12",
-                                                        sm: "6"
+                                                        sm: "6",
+                                                        md: "4"
                                                       }
                                                     },
                                                     [
@@ -225538,6 +225544,26 @@ var render = function() {
                                                           _vm._s(
                                                             _vm.filiacion
                                                               .idSiasis
+                                                          ) +
+                                                          "\n                                            "
+                                                      )
+                                                    ]
+                                                  ),
+                                                  _vm._v(" "),
+                                                  _c(
+                                                    "v-col",
+                                                    {
+                                                      attrs: {
+                                                        cols: "12",
+                                                        sm: "6",
+                                                        md: "4"
+                                                      }
+                                                    },
+                                                    [
+                                                      _vm._v(
+                                                        "\n                                                F.Baja: " +
+                                                          _vm._s(
+                                                            _vm.filiacion.Fbaja
                                                           ) +
                                                           "\n                                            "
                                                       )

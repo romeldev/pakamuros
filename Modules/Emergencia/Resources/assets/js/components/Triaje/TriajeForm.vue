@@ -271,12 +271,16 @@
                                                     DISTRITO: {{ filiacion.DescEESSUbigeo }}
                                                 </v-col>
 
-                                                <v-col cols="12" sm="6">
+                                                <v-col cols="12" sm="6" md="4">
                                                     FORMATO: {{ filiacion.AfiliacionNroFormato }}
                                                 </v-col>
 
-                                                <v-col cols="12" sm="6">
+                                                <v-col cols="12" sm="6" md="4">
                                                     IDSIASIS: {{ filiacion.idSiasis }}
+                                                </v-col>
+
+                                                <v-col cols="12" sm="6" md="4">
+                                                    F.Baja: {{ filiacion.Fbaja }}
                                                 </v-col>
                                             </v-row>
                                         </v-alert>
