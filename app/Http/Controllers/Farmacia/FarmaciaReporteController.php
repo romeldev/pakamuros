@@ -185,7 +185,7 @@ class FarmaciaReporteController extends Controller
         $cabecera[] = ["text" => "DIAG", "value" => "diagnostico"];
 
         // Realizar consulta de datos
-        $respuestas = DB::connection("sqlsrv_sigh")->select("SET NOCOUNT ON; exec HGJ_FARM_CONSUMO_PACIENTE ?, ?, ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $idAtencion, $tipo]);
+        $respuestas = DB::select("SET NOCOUNT ON; exec HGJ_FARM_CONSUMO_PACIENTE ?, ?, ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $idAtencion, $tipo]);
 
         // Agregar nuevas columnas a cabecera
         if (count($respuestas) > 0) {
