@@ -111,7 +111,7 @@
                             <v-row class="mt-0 pt-0">
 
                                 <v-col cols="12" lg="3">
-                                    <v-text-field label="N° Cuenta" v-model="atencion.IdAtencion"
+                                    <v-text-field label="N° Cuenta" v-model="atencion.IdCuentaAtencion"
                                                   disabled></v-text-field>
                                 </v-col>
 
@@ -309,7 +309,7 @@ export default {
             }
         },
         paciente: function(val) {
-            this.atencion.IdAtencion = null;
+            this.atencion.IdCuentaAtencion = null;
             this.atencion.FuenteFinanciamiento = null;
         },
 
@@ -403,6 +403,7 @@ export default {
                 FechaIngreso: null,
                 FuenteFinanciamiento: null,
                 IdAtencion: null,
+                IdCuentaAtencion: null,
                 Medico: null,
                 NroRecetas: null,
                 Servicio: null
@@ -437,6 +438,7 @@ export default {
                 solicitud: 'listado-consumo',
                 IdPaciente: this.paciente.IdPaciente,
                 IdAtencion: this.atencion.IdAtencion,
+                IdCuentaAtencion: this.atencion.IdCuentaAtencion,
                 FechaInicio: this.fechaInicio,
                 FechaFin: this.fechaFin,
             }).then(({data}) => {
@@ -458,6 +460,7 @@ export default {
                 solicitud: 'listado-perfil',
                 IdPaciente: this.paciente.IdPaciente,
                 IdAtencion: this.atencion.IdAtencion,
+                IdCuentaAtencion: this.atencion.IdCuentaAtencion,
                 FechaInicio: this.fechaInicio,
                 FechaFin: this.fechaFin,
                 IdPerfil: this.comboPerfilSelected
@@ -526,9 +529,11 @@ export default {
 
             let query = "?";
             let tempIdAtencion = (this.atencion.IdAtencion == undefined)?0:this.atencion.IdAtencion;
+            let tempIdCuentaAtencion = (this.atencion.IdCuentaAtencion == undefined)?0:this.atencion.IdCuentaAtencion;
             query = query + `solicitud=listado-consumo&`;
             query = query + `IdPaciente=${this.paciente.IdPaciente}&`;
             query = query + `IdAtencion=${tempIdAtencion}&`;
+            query = query + `IdCuentaAtencion=${tempIdCuentaAtencion}&`;
             query = query + `FechaInicio=${this.fechaInicio}&`;
             query = query + `FechaFin=${this.fechaFin}&`;
             query = query + `IdPerfil=${this.comboPerfilSelected}`;

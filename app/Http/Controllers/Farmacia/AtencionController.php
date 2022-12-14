@@ -12,7 +12,7 @@ class AtencionController extends Controller
     public function buscarPorPacienteId(Request $request)
     {
         $idPaciente = $request->parametro;
-        $atenciones = DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_ATENCIONES_FARMACIA_PORIDPACIENTE ?", [$idPaciente]);
+        $atenciones = DB::select("exec HGJ_FARM_ATENCIONES_POR_IDPACIENTE ?", [$idPaciente]);
 
         if (count($atenciones)>0) {
             return ['status' => 200, 'message' => 'OK', 'atenciones' => $atenciones];
@@ -23,6 +23,6 @@ class AtencionController extends Controller
 
     public static function descripcionCorta($idCuenta)
     {
-        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_DESCRIPCION_ATENCION ?", [$idCuenta])[0];
+        return DB::select("exec HGJ_SP_DESCRIPCION_ATENCION ?", [$idCuenta])[0];
     }
 }

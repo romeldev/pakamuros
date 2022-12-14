@@ -2,6 +2,7 @@ CREATE PROCEDURE [dbo].[HGJ_FARM_ATENCIONES_POR_IDPACIENTE](@IdPaciente int) as
 BEGIN
 	select
 	a.IdAtencion,
+	a.IdCuentaAtencion,
 	CAST(a.Edad as varchar(10)) + ' '+ te.Descripcion as Edad,
 	CONVERT(varchar, a.FechaIngreso, 103) +' '+CAST(a.HoraIngreso as varchar) as FechaIngreso,
 	f.Descripcion as FuenteFinanciamiento,
@@ -188,5 +189,34 @@ CREATE procedure HGJ_SP_DESCRIPCION_PACIENTE(@IdPaciente int) as
 	end
 	else begin
 		select '' as  id_paciente, '' as descrip_paciente
+	end;
+ END;
+
+GO
+
+CREATE PROCEDURE HGJ_SP_DESCRIPCION_ATENCION (@IdCuentaAtencion int) AS
+ BEGIN
+	if exists (select IdAtencion from SIGH.dbo.Atenciones where IdAtencion = @IdCuentaAtencion) begin
+		select
+		a.IdPaciente as id_paciente,
+		+coalesce(ApellidoPaterno, '') +' '
+		+coalesce(ApellidoMaterno, '') +' '
+		+coalesce(PrimerNombre, '') +' '
+		+coalesce(SegundoNombre, '') +' '
+		+'| FNAC. '+CONVERT(varchar, FechaNacimiento, 103) +' '
+		+'(HC: '+CAST(NroHistoriaClinica as varchar(10))+')' as descrip_paciente,
+		+'N° Cuenta: '+CAST(a.IdCuentaAtencion as varchar(20))+' - '
+		+' F. Ingreso: '+CONVERT(varchar, FechaIngreso, 103)+' '
+		+'('+SIGH.dbo.hgj_tipo_servicio_descripcion(IdTipoServicio)+') '+
+		+'(Est: '+ec.Descripcion+')' as descrip_cuenta
+		from
+		SIGH.dbo.Atenciones a
+		inner join SIGH.dbo.FacturacionCuentasAtencion c on a.IdCuentaAtencion = c.IdCuentaAtencion
+		inner join SIGH.dbo.EstadosCuenta ec on c.IdEstado = ec.IdEstado
+		inner join SIGH.dbo.Pacientes p on a.IdPaciente = p.IdPaciente
+		where a.IdCuentaAtencion = @IdCuentaAtencion;
+	end
+	else begin
+		select '' as id_paciente, '' as descrip_paciente, '' as descrip_cuenta;
 	end;
  END;

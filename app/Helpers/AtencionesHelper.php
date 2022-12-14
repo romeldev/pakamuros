@@ -7,6 +7,6 @@ class AtencionesHelper
 {
     public static function descripcionCorta($idCuenta)
     {
-        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_DESCRIPCION_ATENCION ?", [$idCuenta])[0];
+        return DB::select("exec HGJ_SP_DESCRIPCION_ATENCION ?", [$idCuenta])[0];
     }
 }

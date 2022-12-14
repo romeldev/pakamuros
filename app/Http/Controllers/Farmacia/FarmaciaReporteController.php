@@ -161,20 +161,20 @@ class FarmaciaReporteController extends Controller
         return DB::select("exec HGJ_FARM_MESES_POR_PACIENTE ?, ?, ?", [$idPaciente, $fechaInicio, $fechaFin]);
     }
 
-    private function relacionMesesPorCuenta($idCuenta)
+    private function relacionMesesPorCuenta($idCuentaAtencion)
     {
-        return DB::select("exec HGJ_FARM_MESES_POR_CUENTA ?", [$idCuenta]);
+        return DB::select("exec HGJ_FARM_MESES_POR_CUENTA ?", [$idCuentaAtencion]);
     }
 
-    private function reporte_consumo_paciente_perfil($idPaciente, $idAtencion, $fechaInicio, $fechaFin, $idPerfil)
+    private function reporte_consumo_paciente_perfil($idPaciente, $idCuentaAtencion, $fechaInicio, $fechaFin, $idPerfil)
     {
 
         // Realizar consulta de datos
-        $respuestas = DB::select("SET NOCOUNT ON; exec HGJ_FARM_CONSUMO_PACIENTE_PERFIL ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $fechaFin, $idAtencion, $idPerfil]);
+        $respuestas = DB::select("SET NOCOUNT ON; exec HGJ_FARM_CONSUMO_PACIENTE_PERFIL ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $fechaFin, $idCuentaAtencion, $idPerfil]);
         return $respuestas;
     }
 
-    private function reporte_consumo_paciente_data($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $tipo = "fechas")
+    private function reporte_consumo_paciente_data($idPaciente, $idCuentaAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $tipo = "fechas")
     {
         // Construir cabecera
         $cabecera = array();
@@ -185,7 +185,7 @@ class FarmaciaReporteController extends Controller
         $cabecera[] = ["text" => "DIAG", "value" => "diagnostico"];
 
         // Realizar consulta de datos
-        $respuestas = DB::select("SET NOCOUNT ON; exec HGJ_FARM_CONSUMO_PACIENTE ?, ?, ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $idAtencion, $tipo]);
+        $respuestas = DB::select("SET NOCOUNT ON; exec HGJ_FARM_CONSUMO_PACIENTE ?, ?, ?, ?, ?, ?, ?", [$idPaciente, $fechaInicio, $horaInicio, $fechaFin, $horaFin, $idCuentaAtencion, $tipo]);
 
         // Agregar nuevas columnas a cabecera
         if (count($respuestas) > 0) {
@@ -237,19 +237,21 @@ class FarmaciaReporteController extends Controller
                     // Parametros de consulta
                     $idPaciente = $request->IdPaciente;
                     $idAtencion = $request->IdAtencion;
+                    $idCuentaAtencion = $request->IdCuentaAtencion;
                     $fechaInicio = $request->FechaInicio;
                     $fechaFin = $request->FechaFin;
-                    return $this->reporte_consumo_paciente_data($idPaciente, $idAtencion, $fechaInicio, null, $fechaFin, null, 'web');
+                    return $this->reporte_consumo_paciente_data($idPaciente, $idCuentaAtencion, $fechaInicio, null, $fechaFin, null, 'web');
                 }
                 break;
             case 'listado-perfil': {
                     // Parametros de consulta
                     $idPaciente = $request->IdPaciente;
                     $idAtencion = $request->IdAtencion;
+                    $idCuentaAtencion = $request->IdCuentaAtencion;
                     $fechaInicio = $request->FechaInicio;
                     $fechaFin = $request->FechaFin;
                     $idPerfil = $request->IdPerfil;
-                    return $this->reporte_consumo_paciente_perfil($idPaciente, $idAtencion, $fechaInicio,  $fechaFin, $idPerfil);
+                    return $this->reporte_consumo_paciente_perfil($idPaciente, $idCuentaAtencion, $fechaInicio,  $fechaFin, $idPerfil);
                 }
                 break;
         }
@@ -265,15 +267,15 @@ class FarmaciaReporteController extends Controller
         return $cabecera;
     }
 
-    private function getCabeceraReporteConsumoDiagnostico($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin)
+    private function getCabeceraReporteConsumoDiagnostico($idPaciente, $idCuentaAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin)
     {
         $datosCabeceraReporte = array();
-        $datosCabeceraReporte["filtro"] = ($idAtencion == null or $idAtencion == 0) ? "Por paciente, Fecha inicio: $fechaInicio - Fecha fin: $fechaFin" : " Por N° de cuenta";
+        $datosCabeceraReporte["filtro"] = ($idCuentaAtencion == null or $idCuentaAtencion == 0) ? "Por paciente, Fecha inicio: $fechaInicio - Fecha fin: $fechaFin" : " Por N° de cuenta";
 
-        if ($idAtencion == null or $idAtencion == 0) {
+        if ($idCuentaAtencion == null or $idCuentaAtencion == 0) {
             $datosCabeceraReporte["paciente"] = PacienteController::descripcionCorta($idPaciente)->descrip_paciente;
         } else {
-            $peticion = AtencionController::descripcionCorta($idAtencion);
+            $peticion = AtencionController::descripcionCorta($idCuentaAtencion);
             $datosCabeceraReporte["paciente"] = $peticion->descrip_paciente . '<br>' . $peticion->descrip_cuenta;
         }
 
@@ -286,6 +288,7 @@ class FarmaciaReporteController extends Controller
         // Parametros de solicitud
         $idPaciente = $request->IdPaciente;
         $idAtencion = $request->IdAtencion ?? 0;
+        $idCuentaAtencion = $request->IdCuentaAtencion ?? 0;
         $fechaInicio = $request->FechaInicio;
         $fechaFin = $request->FechaFin;
         $horaInicio = null;
@@ -297,19 +300,19 @@ class FarmaciaReporteController extends Controller
         $datosEncabezadoPdf = (object)$this->getDatosEncabezadoPdf();
 
         // Parametros de cabecera del reporte
-        $datosCabeceraReporte = (object) $this->getCabeceraReporteConsumoDiagnostico($idPaciente, $idAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin);
+        $datosCabeceraReporte = (object) $this->getCabeceraReporteConsumoDiagnostico($idPaciente, $idCuentaAtencion, $fechaInicio, $horaInicio, $fechaFin, $horaFin);
 
         // --------------------------------------------------------------------------
         // INICIALIZAR REPORTE PDF
         $pdf = new MPDFClass(["margin_top" => 20, "format" => "A4", "title" => "Reporte de consumo por paciente", "orientation" => "landscape"]);
 
         // AGREGAR PÁGINAS
-        $mesesReporte = ($idAtencion == 0) ? $this->relacionMesesPorPaciente($idPaciente, $fechaInicio, $fechaFin) : $this->relacionMesesPorCuenta($idAtencion);
+        $mesesReporte = ($idCuentaAtencion == 0) ? $this->relacionMesesPorPaciente($idPaciente, $fechaInicio, $fechaFin) : $this->relacionMesesPorCuenta($idCuentaAtencion);
         $pdf->loadHeaderView('pdf.farmacia.header_landscape', compact('datosEncabezadoPdf'));
 
         foreach ($mesesReporte as $key => $mesReporte) {
             $mesDescripcion = $mesReporte->descrip_mes . ' ' . $mesReporte->anio;
-            $listadoConsumo = $this->reporte_consumo_paciente_data($idPaciente, $idAtencion, $mesReporte->fecha_inicio, $horaInicio, $mesReporte->fecha_fin, $horaFin);
+            $listadoConsumo = $this->reporte_consumo_paciente_data($idPaciente, $idCuentaAtencion, $mesReporte->fecha_inicio, $horaInicio, $mesReporte->fecha_fin, $horaFin);
             $datosEncabezadoConsumo = $listadoConsumo["cabecera"];
             $listadoConsumo = $listadoConsumo["listado"];
 
@@ -322,7 +325,7 @@ class FarmaciaReporteController extends Controller
 
         // Agregar hoja de perfil
         if (isset($idPerfil) and $idPerfil != "null" and $idPerfil != null) {
-            $listadoPerfil = $this->reporte_consumo_paciente_perfil($idPaciente, $idAtencion, $fechaInicio, $fechaFin, $idPerfil);
+            $listadoPerfil = $this->reporte_consumo_paciente_perfil($idPaciente, $idCuentaAtencion, $fechaInicio, $fechaFin, $idPerfil);
             $pdf->addView('pdf.farmacia.consumo_paciente_perfil', compact('datosCabeceraReporte', 'listadoPerfil'), [], true);
         }
 
